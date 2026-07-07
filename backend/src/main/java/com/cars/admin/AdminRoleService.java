@@ -33,7 +33,9 @@ public class AdminRoleService {
             if (b.getId().equals(SUPER_ADMIN_ROLE_ID)) return 1;
             return 0;
         });
-        return roles.stream().map(AdminRoleResponse::from).toList();
+        return roles.stream()
+                .map(role -> AdminRoleResponse.from(role, adminProfileRepository.countByRole_Id(role.getId())))
+                .toList();
     }
 
     public List<AdminPermissionResponse> listPermissions(User admin) {
@@ -90,22 +92,39 @@ public class AdminRoleService {
     }
 
     @Transactional
-    public void deleteRole(User admin, Long id) {
+    public void deleteRole(User admin, Long id, Long reassignRoleId) {
         adminPermissionService.requireRolesManage(admin);
         if (id.equals(SUPER_ADMIN_ROLE_ID)) {
             throw new IllegalStateException("Cannot delete Super Admin role");
         }
         List<AdminProfile> assignedProfiles = adminProfileRepository.findAllByRoleIdWithUser(id);
         if (!assignedProfiles.isEmpty()) {
-            String assignees = assignedProfiles.stream()
-                    .map(profile -> profile.getUser().getEmail())
-                    .collect(Collectors.joining(", "));
-            throw new IllegalStateException(
-                    "Cannot delete role because it is assigned to "
-                            + assignedProfiles.size()
-                            + " admin user(s): "
-                            + assignees
-            );
+            if (reassignRoleId == null) {
+                String assignees = assignedProfiles.stream()
+                        .map(profile -> profile.getUser().getEmail())
+                        .collect(Collectors.joining(", "));
+                throw new IllegalStateException(
+                        "Cannot delete role because it is assigned to "
+                                + assignedProfiles.size()
+                                + " admin user(s): "
+                                + assignees
+                );
+            }
+            if (reassignRoleId.equals(id)) {
+                throw new IllegalArgumentException("Reassign role must differ from role being deleted");
+            }
+            AdminRole targetRole = roleRepository.findById(reassignRoleId)
+                    .orElseThrow(() -> new IllegalArgumentException("Reassign role not found"));
+            if (targetRole.getId().equals(SUPER_ADMIN_ROLE_ID)) {
+                throw new IllegalArgumentException("Cannot assign Super Admin role");
+            }
+            for (AdminProfile profile : assignedProfiles) {
+                if (profile.isSuperAdmin()) {
+                    throw new IllegalStateException("Cannot reassign Super Admin to another role via delete");
+                }
+                profile.setRole(targetRole);
+                adminProfileRepository.save(profile);
+            }
         }
         roleRepository.deleteById(id);
     }

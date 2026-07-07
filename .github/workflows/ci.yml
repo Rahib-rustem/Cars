@@ -29,4 +29,4 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn -f backend/pom.xml compile -DskipTests
+      - run: mvn -f backend/pom.xml test

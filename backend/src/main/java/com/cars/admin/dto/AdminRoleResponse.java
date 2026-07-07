@@ -13,8 +13,13 @@ public class AdminRoleResponse {
     private String name;
     private String description;
     private List<AdminPermissionResponse> permissions;
+    private long assignedAdminCount;
 
     public static AdminRoleResponse from(AdminRole role) {
+        return from(role, 0);
+    }
+
+    public static AdminRoleResponse from(AdminRole role, long assignedAdminCount) {
         List<AdminPermissionResponse> perms = role.getPermissions() == null
                 ? List.of()
                 : role.getPermissions().stream()
@@ -26,6 +31,7 @@ public class AdminRoleResponse {
                 .name(role.getName())
                 .description(role.getDescription())
                 .permissions(perms)
+                .assignedAdminCount(assignedAdminCount)
                 .build();
     }
 }

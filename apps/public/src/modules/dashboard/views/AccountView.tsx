@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Button, Input, Textarea, Alert, PageLoader, Card, CardBody } from '@/design-system';
+import { Button, Input, Textarea, Alert, PageLoader, Card, CardBody, CitySelect } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
+import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { AsyncStatus } from '@cars/types';
 import { dashboardApi } from '../services/dashboardApi';
 import type { Dealer } from '@cars/types';
@@ -11,6 +12,7 @@ import type { Dealer } from '@cars/types';
 export function AccountView() {
   const { t }    = useI18n();
   const { user } = useAuth();
+  const loadCities = useLoadCities();
 
   const [profile, setProfile]       = useState<Dealer | null>(null);
   const [loadError, setLoadError]   = useState(false);
@@ -122,7 +124,15 @@ export function AccountView() {
               <Input label={t('dealer.contact')} value={form.phone}    onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}    placeholder="+994 50 000 0000" />
               <Input label="WhatsApp"             value={form.whatsapp} onChange={(e) => setForm((f) => ({ ...f, whatsapp: e.target.value }))} placeholder="+994 50 000 0000" />
               <Input label={t('dealer.location')} value={form.address} onChange={(e) => setForm((f) => ({ ...f, address: e.target.value }))}  placeholder="Ünvan" />
-              <Input label={t('car.location')}    value={form.city}    onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))}     placeholder="Bakı" />
+              <CitySelect
+                label={t('car.location')}
+                value={form.city}
+                onChange={(city) => setForm((f) => ({ ...f, city }))}
+                loadCities={loadCities}
+                placeholder={t('admin.dealers.selectCity')}
+                searchPlaceholder={t('action.search')}
+                emptyMessage={t('admin.cars.citiesLoadError')}
+              />
               <Input label={t('dealer.website')}  value={form.website} onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}  placeholder="https://salon.az" className="sm:col-span-2" />
               <Input label="İş saatları"          value={form.workingHours} onChange={(e) => setForm((f) => ({ ...f, workingHours: e.target.value }))} placeholder="09:00–18:00, B.e.–Şənbə" className="sm:col-span-2" />
             </div>

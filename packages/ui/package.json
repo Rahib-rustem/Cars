@@ -10,6 +10,7 @@
     "./components": "./src/components/index.ts",
     "./data-table": "./src/components/DataTable/index.ts",
     "./hooks/useDebouncedValue": "./src/hooks/useDebouncedValue.ts",
+    "./searchable-select": "./src/components/searchable-select/index.ts",
     "./overlays": "./src/components/overlays/index.ts",
     "./icons": "./src/components/icons/index.tsx"
   },

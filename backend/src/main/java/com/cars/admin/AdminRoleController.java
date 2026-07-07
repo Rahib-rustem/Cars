@@ -68,9 +68,10 @@ public class AdminRoleController {
     @RequirePermission("roles.manage")
     public ResponseEntity<Void> deleteRole(
             @AuthenticationPrincipal User admin,
-            @PathVariable Long id
+            @PathVariable Long id,
+            @RequestParam(required = false) Long reassignRoleId
     ) {
-        adminRoleService.deleteRole(admin, id);
+        adminRoleService.deleteRole(admin, id, reassignRoleId);
         return ResponseEntity.noContent().build();
     }
 }

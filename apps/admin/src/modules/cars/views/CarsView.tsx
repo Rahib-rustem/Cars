@@ -3,6 +3,8 @@ import {
   useGetCarsQuery,
   useBulkArchiveCarsMutation,
   useBulkDeleteCarsMutation,
+  useDeleteCarMutation,
+  useArchiveCarMutation,
 } from '@/services/endpoints/cars/carsApi';
 import type { AdminCar, CarStatus } from '@cars/types';
 import { Badge, Button, FilterPills, type FilterOption } from '@cars/ui/components';
@@ -13,6 +15,9 @@ import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { BulkActionBar } from '@/shared/components/BulkActionBar';
+import { PermissionGate } from '@/shared/components/PermissionGate';
+import { usePermissions } from '@/shared/hooks/usePermissions';
+import { CarFormModal } from '@/modules/cars/components/CarFormModal';
 
 const STATUS_OPTIONS: FilterOption<CarStatus | ''>[] = [
   { value: '', label: t('common.all') },
@@ -40,11 +45,19 @@ const STATUS_LABELS: Record<CarStatus, string> = {
 };
 
 export function CarsView() {
+  const { hasPermission } = usePermissions();
+  const canUpdate = hasPermission('cars.update');
+  const canDelete = hasPermission('cars.delete');
+  const canSelect = canUpdate || canDelete;
   const [status, setStatus] = useState<CarStatus | ''>('');
   const [selected, setSelected] = useState<Array<string | number>>([]);
+  const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState<AdminCar | null>(null);
   const table = useServerTable(20);
   const [bulkArchive, { isLoading: archiving }] = useBulkArchiveCarsMutation();
   const [bulkDelete, { isLoading: deleting }] = useBulkDeleteCarsMutation();
+  const [archiveCar] = useArchiveCarMutation();
+  const [deleteCar] = useDeleteCarMutation();
   const confirm = useConfirm();
   const toast = useToast();
 
@@ -131,9 +144,32 @@ export function CarsView() {
     toast.success(t('toast.cars.deleted', { count: String(ids.length) }));
   }
 
+  async function handleDelete(car: AdminCar) {
+    const ok = await confirm({
+      title: t('action.delete'),
+      message: t('admin.cars.deleteConfirm'),
+      confirmLabel: t('action.delete'),
+      cancelLabel: t('action.cancel'),
+      variant: 'danger',
+    });
+    if (!ok) return;
+    await deleteCar(car.id).unwrap();
+    toast.success(t('toast.cars.deleted', { count: '1' }));
+  }
+
+  async function handleArchive(car: AdminCar) {
+    await archiveCar(car.id).unwrap();
+    toast.success(t('toast.cars.archived', { count: '1' }));
+  }
+
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-gray-900">{t('admin.cars.title')}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-gray-900">{t('admin.cars.title')}</h1>
+        <PermissionGate permission="cars.create">
+          <Button onClick={() => setCreating(true)}>{t('admin.cars.create')}</Button>
+        </PermissionGate>
+      </div>
 
       <FilterPills
         options={STATUS_OPTIONS}
@@ -149,7 +185,7 @@ export function CarsView() {
         emptyDescription={t('admin.cars.empty.desc')}
         emptyIcon="🚗"
         storageKey="admin-cars"
-        selectable
+        selectable={canSelect}
         selectedKeys={selected}
         onSelectionChange={setSelected}
         serverSide
@@ -159,17 +195,48 @@ export function CarsView() {
         onSortChange={table.setSort}
         pagination={table.paginationProps(page)}
         rowKey="id"
+        onRowClick={(car) => {
+          if (canUpdate) setEditing(car);
+        }}
+        actions={(car) => (
+          <div className="flex gap-2">
+            <PermissionGate permission="cars.update">
+              <Button size="sm" variant="secondary" onClick={() => setEditing(car)}>
+                {t('action.edit')}
+              </Button>
+            </PermissionGate>
+            <PermissionGate permission="cars.update">
+              <Button size="sm" variant="secondary" onClick={() => handleArchive(car)}>
+                {t('admin.cars.bulk.archive')}
+              </Button>
+            </PermissionGate>
+            <PermissionGate permission="cars.delete">
+              <Button size="sm" variant="danger" onClick={() => handleDelete(car)}>
+                {t('action.delete')}
+              </Button>
+            </PermissionGate>
+          </div>
+        )}
         toolbarExtra={
-          <BulkActionBar count={selected.length}>
-            <Button size="sm" variant="secondary" onClick={handleBulkArchive} isLoading={archiving}>
-              {t('admin.cars.bulk.archive')}
-            </Button>
-            <Button size="sm" variant="danger" onClick={handleBulkDelete} isLoading={deleting}>
-              {t('admin.cars.bulk.delete')}
-            </Button>
-          </BulkActionBar>
+          canSelect ? (
+            <BulkActionBar count={selected.length}>
+              <PermissionGate permission="cars.update">
+                <Button size="sm" variant="secondary" onClick={handleBulkArchive} isLoading={archiving}>
+                  {t('admin.cars.bulk.archive')}
+                </Button>
+              </PermissionGate>
+              <PermissionGate permission="cars.delete">
+                <Button size="sm" variant="danger" onClick={handleBulkDelete} isLoading={deleting}>
+                  {t('admin.cars.bulk.delete')}
+                </Button>
+              </PermissionGate>
+            </BulkActionBar>
+          ) : undefined
         }
       />
+
+      {creating && <CarFormModal onClose={() => setCreating(false)} />}
+      {editing && <CarFormModal car={editing} onClose={() => setEditing(null)} />}
     </div>
   );
 }

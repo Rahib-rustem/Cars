@@ -4,12 +4,14 @@ import com.cars.admin.dto.*;
 import com.cars.car.*;
 import com.cars.dealer.*;
 import com.cars.notification.NotificationService;
+import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,10 +28,12 @@ public class AdminService {
     private static final Map<String, String> DEALER_SORT = Map.of("email", "user.email");
 
     private final CarRepository carRepository;
+    private final CarService carService;
     private final DealerRepository dealerRepository;
     private final UserRepository userRepository;
     private final DealerVerificationRepository verificationRepository;
     private final NotificationService notificationService;
+    private final PasswordEncoder passwordEncoder;
 
     // ─────────────────────────────────────────────
     // CARS
@@ -42,9 +46,20 @@ public class AdminService {
     }
 
     public AdminCarResponse getCar(Long id) {
-        Car car = carRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Car not found: " + id));
+        Car car = getCarOrThrow(id);
         return AdminCarResponse.from(car);
+    }
+
+    @Transactional
+    public AdminCarResponse createCar(AdminCreateCarRequest request) {
+        CarResponse created = carService.createCarForDealer(request, request.getDealerId());
+        return AdminCarResponse.from(getCarOrThrow(created.getId()));
+    }
+
+    @Transactional
+    public AdminCarResponse updateCar(Long id, CreateCarRequest request) {
+        carService.updateCarAsAdmin(id, request);
+        return AdminCarResponse.from(getCarOrThrow(id));
     }
 
     @Transactional
@@ -157,6 +172,86 @@ public class AdminService {
         return mapDealer(dealerRepository.save(dealer));
     }
 
+    @Transactional
+    public AdminDealerResponse createDealer(AdminCreateDealerRequest request) {
+        if (userRepository.existsByEmail(request.getEmail().trim().toLowerCase())) {
+            throw new IllegalArgumentException("Email already in use");
+        }
+
+        User user = User.builder()
+                .firstName(request.getFirstName().trim())
+                .lastName(request.getLastName().trim())
+                .email(request.getEmail().trim().toLowerCase())
+                .phone(request.getPhone().trim())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .role(Role.DEALER)
+                .build();
+        user = userRepository.save(user);
+
+        Dealer dealer = Dealer.builder()
+                .companyName(request.getCompanyName().trim())
+                .city(blankToNull(request.getCity()))
+                .website(blankToNull(request.getWebsite()))
+                .address(blankToNull(request.getAddress()))
+                .user(user)
+                .build();
+        dealer = dealerRepository.save(dealer);
+        return mapDealer(dealer);
+    }
+
+    @Transactional
+    public AdminDealerResponse updateDealer(Long id, AdminUpdateDealerRequest request) {
+        Dealer dealer = getDealerOrThrow(id);
+        User user = dealer.getUser();
+
+        if (request.getFirstName() != null && !request.getFirstName().isBlank()) {
+            user.setFirstName(request.getFirstName().trim());
+        }
+        if (request.getLastName() != null && !request.getLastName().isBlank()) {
+            user.setLastName(request.getLastName().trim());
+        }
+        if (request.getEmail() != null && !request.getEmail().isBlank()) {
+            String email = request.getEmail().trim().toLowerCase();
+            if (!email.equals(user.getEmail()) && userRepository.existsByEmail(email)) {
+                throw new IllegalArgumentException("Email already in use");
+            }
+            user.setEmail(email);
+        }
+        if (request.getPhone() != null && !request.getPhone().isBlank()) {
+            user.setPhone(request.getPhone().trim());
+        }
+        if (request.getPassword() != null && !request.getPassword().isBlank()) {
+            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
+        if (request.getEnabled() != null) {
+            user.setEnabled(request.getEnabled());
+        }
+        if (request.getCompanyName() != null && !request.getCompanyName().isBlank()) {
+            dealer.setCompanyName(request.getCompanyName().trim());
+        }
+        if (request.getCity() != null) {
+            dealer.setCity(blankToNull(request.getCity()));
+        }
+        if (request.getWebsite() != null) {
+            dealer.setWebsite(blankToNull(request.getWebsite()));
+        }
+        if (request.getAddress() != null) {
+            dealer.setAddress(blankToNull(request.getAddress()));
+        }
+
+        userRepository.save(user);
+        return mapDealer(dealerRepository.save(dealer));
+    }
+
+    @Transactional
+    public void deleteDealer(Long id) {
+        Dealer dealer = getDealerOrThrow(id);
+        Long userId = dealer.getUser().getId();
+        dealerRepository.delete(dealer);
+        dealerRepository.flush();
+        userRepository.deleteById(userId);
+    }
+
     // ─────────────────────────────────────────────
     // USERS
     // ─────────────────────────────────────────────
@@ -178,6 +273,100 @@ public class AdminService {
         }
         user.setEnabled(enabled);
         return AdminUserResponse.from(userRepository.save(user));
+    }
+
+    @Transactional
+    public AdminUserResponse createUser(AdminCreateUserRequest request) {
+        if (request.getRole() == Role.ADMIN) {
+            throw new IllegalArgumentException("Admin accounts are managed under Admin Users");
+        }
+        if (userRepository.existsByEmail(request.getEmail().trim().toLowerCase())) {
+            throw new IllegalArgumentException("Email already in use");
+        }
+        if (request.getRole() == Role.DEALER
+                && (request.getCompanyName() == null || request.getCompanyName().isBlank())) {
+            throw new IllegalArgumentException("Company name is required for dealers");
+        }
+
+        User user = User.builder()
+                .firstName(request.getFirstName().trim())
+                .lastName(request.getLastName().trim())
+                .email(request.getEmail().trim().toLowerCase())
+                .phone(request.getPhone().trim())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .role(request.getRole())
+                .build();
+        user = userRepository.save(user);
+
+        if (user.getRole() == Role.DEALER) {
+            Dealer dealer = Dealer.builder()
+                    .companyName(request.getCompanyName().trim())
+                    .user(user)
+                    .build();
+            dealerRepository.save(dealer);
+        }
+
+        return AdminUserResponse.from(userRepository.findById(user.getId()).orElseThrow());
+    }
+
+    @Transactional
+    public AdminUserResponse updateUser(Long id, AdminUpdateUserRequest request) {
+        User user = getUserOrThrow(id);
+        if (user.getRole() == Role.ADMIN) {
+            throw new IllegalArgumentException("Admin accounts are managed under Admin Users");
+        }
+        if (request.getRole() == Role.ADMIN) {
+            throw new IllegalArgumentException("Cannot assign admin role here");
+        }
+
+        if (request.getFirstName() != null && !request.getFirstName().isBlank()) {
+            user.setFirstName(request.getFirstName().trim());
+        }
+        if (request.getLastName() != null && !request.getLastName().isBlank()) {
+            user.setLastName(request.getLastName().trim());
+        }
+        if (request.getEmail() != null && !request.getEmail().isBlank()) {
+            String email = request.getEmail().trim().toLowerCase();
+            if (!email.equals(user.getEmail()) && userRepository.existsByEmail(email)) {
+                throw new IllegalArgumentException("Email already in use");
+            }
+            user.setEmail(email);
+        }
+        if (request.getPhone() != null && !request.getPhone().isBlank()) {
+            user.setPhone(request.getPhone().trim());
+        }
+        if (request.getPassword() != null && !request.getPassword().isBlank()) {
+            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
+        if (request.getEnabled() != null) {
+            user.setEnabled(request.getEnabled());
+        }
+        if (request.getRole() != null && request.getRole() != user.getRole()) {
+            if (user.getRole() == Role.DEALER && request.getRole() == Role.BUYER) {
+                if (user.getDealer() != null) {
+                    dealerRepository.delete(user.getDealer());
+                }
+            } else if (request.getRole() == Role.DEALER && user.getRole() == Role.BUYER) {
+                if (user.getDealer() == null) {
+                    dealerRepository.save(Dealer.builder()
+                            .companyName(user.getFirstName() + " " + user.getLastName())
+                            .user(user)
+                            .build());
+                }
+            }
+            user.setRole(request.getRole());
+        }
+
+        return AdminUserResponse.from(userRepository.save(user));
+    }
+
+    @Transactional
+    public void deleteUser(Long id) {
+        User user = getUserOrThrow(id);
+        if (user.getRole() == Role.ADMIN) {
+            throw new IllegalArgumentException("Admin accounts are managed under Admin Users");
+        }
+        userRepository.delete(user);
     }
 
     // ─────────────────────────────────────────────
@@ -295,5 +484,9 @@ public class AdminService {
                         ((Number) row[1]).longValue()
                 ))
                 .toList();
+    }
+
+    private static String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
     }
 }

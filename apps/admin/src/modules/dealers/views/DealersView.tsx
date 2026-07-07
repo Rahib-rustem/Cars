@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   useGetDealersQuery,
   useVerifyDealerMutation,
+  useDisableDealerMutation,
+  useDeleteDealerMutation,
   useGetVerificationRequestsQuery,
   useApproveVerificationRequestMutation,
   useRejectVerificationRequestMutation,
@@ -19,10 +21,14 @@ import {
   type FilterOption,
 } from '@cars/ui/components';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { useConfirm, useToast } from '@cars/ui/overlays';
 import { formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
+import { PermissionGate } from '@/shared/components/PermissionGate';
+import { usePermissions } from '@/shared/hooks/usePermissions';
+import { DealerFormModal } from '@/modules/dealers/components/DealerFormModal';
 
 const FILTER_OPTIONS: FilterOption<DealerVerificationFilter>[] = [
   { value: DVF.ALL, label: t('common.all') },
@@ -37,10 +43,16 @@ function filterToParams(filter: DealerVerificationFilter): Record<string, unknow
   return {};
 }
 
-function DealersTab() {
+function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
+  const { hasPermission } = usePermissions();
+  const canUpdate = hasPermission('dealers.update');
   const [filter, setFilter] = useState<DealerVerificationFilter>(DVF.ALL);
   const table = useServerTable(20);
   const [verifyDealer] = useVerifyDealerMutation();
+  const [disableDealer] = useDisableDealerMutation();
+  const [deleteDealer] = useDeleteDealerMutation();
+  const confirm = useConfirm();
+  const toast = useToast();
 
   useEffect(() => {
     table.setPage(0);
@@ -99,6 +111,19 @@ function DealersTab() {
     [],
   );
 
+  async function handleDelete(d: AdminDealer) {
+    const ok = await confirm({
+      title: t('action.delete'),
+      message: t('admin.dealers.deleteConfirm', { name: d.companyName }),
+      confirmLabel: t('action.delete'),
+      cancelLabel: t('action.cancel'),
+      variant: 'danger',
+    });
+    if (!ok) return;
+    await deleteDealer(d.id).unwrap();
+    toast.success(t('toast.dealers.deleted'));
+  }
+
   return (
     <div className="space-y-4">
       <FilterPills
@@ -120,13 +145,37 @@ function DealersTab() {
         onSortChange={table.setSort}
         pagination={table.paginationProps(page)}
         rowKey="id"
-        actions={(d) =>
-          !d.verified ? (
-            <Button size="sm" onClick={() => verifyDealer({ id: d.id, tier: 'TIER_2' })}>
-              {t('action.verify')}
-            </Button>
-          ) : null
-        }
+        onRowClick={(d) => {
+          if (canUpdate) onEdit(d);
+        }}
+        actions={(d) => (
+          <div className="flex flex-wrap gap-2">
+            <PermissionGate permission="dealers.update">
+              <Button size="sm" variant="secondary" onClick={() => onEdit(d)}>
+                {t('action.edit')}
+              </Button>
+            </PermissionGate>
+            {!d.verified && (
+              <PermissionGate permission="dealers.update">
+                <Button size="sm" onClick={() => verifyDealer({ id: d.id, tier: 'TIER_2' })}>
+                  {t('action.verify')}
+                </Button>
+              </PermissionGate>
+            )}
+            {d.enabled && (
+              <PermissionGate permission="dealers.update">
+                <Button size="sm" variant="danger" onClick={() => disableDealer(d.id)}>
+                  {t('action.block')}
+                </Button>
+              </PermissionGate>
+            )}
+            <PermissionGate permission="dealers.delete">
+              <Button size="sm" variant="danger" onClick={() => handleDelete(d)}>
+                {t('action.delete')}
+              </Button>
+            </PermissionGate>
+          </div>
+        )}
       />
     </div>
   );
@@ -208,19 +257,21 @@ function VerificationRequestsTab() {
         pagination={table.paginationProps(page)}
         rowKey="id"
         actions={(r) => (
-          <div className="flex gap-2">
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={() => { setRejectTarget(r.id); setRejectReason(''); }}
-              isLoading={loadingId === r.id}
-            >
-              {t('action.reject')}
-            </Button>
-            <Button size="sm" onClick={() => handleApprove(r.id)} isLoading={loadingId === r.id}>
-              {t('action.approve')}
-            </Button>
-          </div>
+          <PermissionGate permission="dealers.update">
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => { setRejectTarget(r.id); setRejectReason(''); }}
+                isLoading={loadingId === r.id}
+              >
+                {t('action.reject')}
+              </Button>
+              <Button size="sm" onClick={() => handleApprove(r.id)} isLoading={loadingId === r.id}>
+                {t('action.approve')}
+              </Button>
+            </div>
+          </PermissionGate>
         )}
       />
 
@@ -252,11 +303,20 @@ function VerificationRequestsTab() {
 }
 
 export function DealersView() {
+  const { hasPermission } = usePermissions();
+  const canCreate = hasPermission('dealers.create');
   const [tab, setTab] = useState('dealers');
+  const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState<AdminDealer | null>(null);
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-gray-900">{t('admin.dealers.title')}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-gray-900">{t('admin.dealers.title')}</h1>
+        {tab === 'dealers' && canCreate && (
+          <Button onClick={() => setCreating(true)}>{t('admin.dealers.create')}</Button>
+        )}
+      </div>
 
       <Tabs
         tabs={[
@@ -267,7 +327,14 @@ export function DealersView() {
         onChange={setTab}
       />
 
-      {tab === 'dealers' ? <DealersTab /> : <VerificationRequestsTab />}
+      {tab === 'dealers' ? (
+        <DealersTab onEdit={setEditing} />
+      ) : (
+        <VerificationRequestsTab />
+      )}
+
+      {creating && <DealerFormModal onClose={() => setCreating(false)} />}
+      {editing && <DealerFormModal dealer={editing} onClose={() => setEditing(null)} />}
     </div>
   );
 }

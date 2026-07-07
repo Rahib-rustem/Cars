@@ -8,7 +8,7 @@ import {
   useDeleteRoleMutation,
 } from '@/services/endpoints/roles/rolesApi';
 import type { AdminRoleDto } from '@cars/types';
-import { Button, Input, Card, CardBody, PageLoader, Alert } from '@cars/ui/components';
+import { Button, Input, Card, CardBody, PageLoader, Alert, Select } from '@cars/ui/components';
 import { PermissionPicker } from '@/shared/components/PermissionPicker';
 import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import { EditIcon, TrashIcon } from '@cars/ui/icons';
@@ -50,6 +50,17 @@ export function RolesView() {
   const [form, setForm] = useState<RoleForm>(EMPTY_FORM);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [reassignTarget, setReassignTarget] = useState<AdminRoleDto | null>(null);
+  const [reassignRoleId, setReassignRoleId] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  const reassignRoleOptions = useMemo(
+    () =>
+      (roles ?? [])
+        .filter((r) => r.id !== SUPER_ADMIN_ROLE_ID && r.id !== reassignTarget?.id)
+        .map((r) => ({ value: String(r.id), label: r.name })),
+    [roles, reassignTarget],
+  );
 
   const systemPermissions = useMemo(
     () => getAllSystemPermissions(Array.isArray(dbPermissions) ? dbPermissions : []),
@@ -184,8 +195,30 @@ export function RolesView() {
     }
   }
 
+  async function performDelete(roleId: number, targetRoleId?: number) {
+    setDeleting(true);
+    try {
+      await deleteRole({ id: roleId, reassignRoleId: targetRoleId }).unwrap();
+      toast.success(t('toast.roles.deleted'));
+      setReassignTarget(null);
+      setReassignRoleId('');
+      refetchRoles();
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   async function handleDelete(role: AdminRoleDto) {
     if (role.id === SUPER_ADMIN_ROLE_ID) return;
+
+    if ((role.assignedAdminCount ?? 0) > 0) {
+      setReassignTarget(role);
+      setReassignRoleId('');
+      return;
+    }
+
     const ok = await confirm({
       title: t('action.delete'),
       message: t('admin.roles.deleteConfirm', { name: role.name }),
@@ -194,13 +227,12 @@ export function RolesView() {
       variant: 'danger',
     });
     if (!ok) return;
-    try {
-      await deleteRole(role.id).unwrap();
-      toast.success(t('toast.roles.deleted'));
-      refetchRoles();
-    } catch (err) {
-      toast.error(getApiErrorMessage(err, t('common.error'), t));
-    }
+    await performDelete(role.id);
+  }
+
+  async function confirmReassignDelete() {
+    if (!reassignTarget || !reassignRoleId) return;
+    await performDelete(reassignTarget.id, Number(reassignRoleId));
   }
 
   if (isLoading) return <PageLoader className="py-20" />;
@@ -337,6 +369,55 @@ export function RolesView() {
               </Button>
             </div>
           </form>
+        </Modal>
+      )}
+
+      {reassignTarget && (
+        <Modal
+          open
+          onClose={() => {
+            if (!deleting) {
+              setReassignTarget(null);
+              setReassignRoleId('');
+            }
+          }}
+          title={t('admin.roles.reassignTitle', { name: reassignTarget.name })}
+          className="max-w-md"
+        >
+          <div className="space-y-4">
+            <p className="text-sm text-gray-600">
+              {t('admin.roles.reassignDescription', {
+                count: String(reassignTarget.assignedAdminCount ?? 0),
+              })}
+            </p>
+            <Select
+              label={t('admin.roles.reassignTo')}
+              value={reassignRoleId}
+              onChange={(e) => setReassignRoleId(e.target.value)}
+              placeholder={t('admin.roles.reassignPlaceholder')}
+              options={reassignRoleOptions}
+            />
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setReassignTarget(null);
+                  setReassignRoleId('');
+                }}
+                disabled={deleting}
+              >
+                {t('action.cancel')}
+              </Button>
+              <Button
+                variant="danger"
+                onClick={confirmReassignDelete}
+                disabled={!reassignRoleId}
+                isLoading={deleting}
+              >
+                {t('action.delete')}
+              </Button>
+            </div>
+          </div>
         </Modal>
       )}
     </div>

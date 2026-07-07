@@ -43,9 +43,14 @@ export const rolesApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['Roles'],
     }),
-    deleteRole: builder.mutation<void, number>({
-      query: (id) => ({ url: `/admin/roles/${id}`, method: 'DELETE' }),
-      invalidatesTags: ['Roles'],
+    deleteRole: builder.mutation<void, { id: number; reassignRoleId?: number }>({
+      query: ({ id, reassignRoleId }) => ({
+        url: reassignRoleId
+          ? `/admin/roles/${id}?reassignRoleId=${reassignRoleId}`
+          : `/admin/roles/${id}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Roles', 'AdminStaff'],
     }),
   }),
 });

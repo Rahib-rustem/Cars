@@ -29,17 +29,21 @@ JOIN admin_permissions p_crud ON p_crud.perm_key IN (
 )
 ON CONFLICT DO NOTHING;
 
--- Moderator role: explicit CRUD permissions (drop legacy manage to avoid duplicates in UI)
-DELETE FROM admin_role_permissions
-WHERE role_id = 2
-  AND permission_id IN (
-      SELECT id FROM admin_permissions
-      WHERE perm_key IN ('cars.manage', 'moderation.manage')
-  );
+-- Moderator role: explicit CRUD permissions (drop legacy manage to avoid duplicates in UI).
+-- Uses role name so migration survives deleted/recreated system roles.
+DELETE FROM admin_role_permissions rp
+USING admin_roles r, admin_permissions p
+WHERE rp.role_id = r.id
+  AND r.name = 'Moderator'
+  AND rp.permission_id = p.id
+  AND p.perm_key IN ('cars.manage', 'moderation.manage');
 
 INSERT INTO admin_role_permissions (role_id, permission_id)
-SELECT 2, id FROM admin_permissions
-WHERE perm_key IN (
+SELECT r.id, p.id
+FROM admin_roles r
+CROSS JOIN admin_permissions p
+WHERE r.name = 'Moderator'
+  AND p.perm_key IN (
     'cars.read', 'cars.create', 'cars.update', 'cars.delete',
     'moderation.read', 'moderation.create', 'moderation.update', 'moderation.delete',
     'dealers.read', 'statistics.read'

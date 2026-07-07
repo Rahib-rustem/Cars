@@ -6,7 +6,11 @@ ON CONFLICT (perm_key) DO NOTHING;
 
 -- Super Admin role
 INSERT INTO admin_role_permissions (role_id, permission_id)
-SELECT 1, id FROM admin_permissions WHERE perm_key = 'dashboard.read'
+SELECT r.id, p.id
+FROM admin_roles r
+CROSS JOIN admin_permissions p
+WHERE r.name = 'Super Admin'
+  AND p.perm_key = 'dashboard.read'
 ON CONFLICT DO NOTHING;
 
 -- Roles that can view statistics also get dashboard overview

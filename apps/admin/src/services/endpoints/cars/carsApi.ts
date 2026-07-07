@@ -3,7 +3,7 @@ import {
   decrementPendingModeration,
   incrementPendingModeration,
 } from '@/store/slices/sidebarSlice';
-import type { AdminCar, BulkActionResult, Page, CarStatus } from '@cars/types';
+import type { AdminCar, AdminCreateCarRequest, BulkActionResult, CreateCarRequest, Page, CarStatus } from '@cars/types';
 
 export interface CarsQueryParams {
   status?: CarStatus;
@@ -93,11 +93,24 @@ export const carsApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['Cars', 'Statistics'],
     }),
+    getCar: builder.query<AdminCar, number>({
+      query: (id) => `/admin/cars/${id}`,
+      providesTags: (_r, _e, id) => [{ type: 'Cars', id }],
+    }),
+    createCar: builder.mutation<AdminCar, AdminCreateCarRequest>({
+      query: (body) => ({ url: '/admin/cars', method: 'POST', body }),
+      invalidatesTags: ['Cars', 'Statistics', 'ModerationQueue'],
+    }),
+    updateCar: builder.mutation<AdminCar, { id: number; body: CreateCarRequest }>({
+      query: ({ id, body }) => ({ url: `/admin/cars/${id}`, method: 'PUT', body }),
+      invalidatesTags: ['Cars', 'Statistics', 'ModerationQueue'],
+    }),
   }),
 });
 
 export const {
   useGetCarsQuery,
+  useGetCarQuery,
   useGetModerationQueueQuery,
   useGetModerationCountQuery,
   useLazyGetModerationQueueQuery,
@@ -105,6 +118,8 @@ export const {
   useRejectCarMutation,
   useArchiveCarMutation,
   useDeleteCarMutation,
+  useCreateCarMutation,
+  useUpdateCarMutation,
   useBulkArchiveCarsMutation,
   useBulkDeleteCarsMutation,
 } = carsApi;

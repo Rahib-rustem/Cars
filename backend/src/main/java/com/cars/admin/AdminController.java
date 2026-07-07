@@ -2,6 +2,7 @@ package com.cars.admin;
 
 import com.cars.admin.dto.*;
 import com.cars.car.CarStatus;
+import com.cars.car.CreateCarRequest;
 import com.cars.user.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,7 @@ public class AdminController {
     // ─────────────────────────────────────────────
 
     @GetMapping("/cars")
+    @RequirePermission("cars.read")
     public ResponseEntity<Page<AdminCarResponse>> getCars(
             @RequestParam(required = false) CarStatus status,
             @RequestParam(required = false) String search,
@@ -36,16 +38,34 @@ public class AdminController {
     }
 
     @GetMapping("/cars/{id}")
+    @RequirePermission("cars.read")
     public ResponseEntity<AdminCarResponse> getCar(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.getCar(id));
     }
 
+    @PostMapping("/cars")
+    @RequirePermission("cars.create")
+    public ResponseEntity<AdminCarResponse> createCar(@Valid @RequestBody AdminCreateCarRequest request) {
+        return ResponseEntity.status(201).body(adminService.createCar(request));
+    }
+
+    @PutMapping("/cars/{id}")
+    @RequirePermission("cars.update")
+    public ResponseEntity<AdminCarResponse> updateCar(
+            @PathVariable Long id,
+            @Valid @RequestBody CreateCarRequest request
+    ) {
+        return ResponseEntity.ok(adminService.updateCar(id, request));
+    }
+
     @PatchMapping("/cars/{id}/approve")
+    @RequirePermission("moderation.update")
     public ResponseEntity<AdminCarResponse> approveCar(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.approveCar(id));
     }
 
     @PatchMapping("/cars/{id}/reject")
+    @RequirePermission("moderation.update")
     public ResponseEntity<AdminCarResponse> rejectCar(
             @PathVariable Long id,
             @Valid @RequestBody RejectCarRequest request
@@ -54,22 +74,26 @@ public class AdminController {
     }
 
     @PatchMapping("/cars/{id}/archive")
+    @RequirePermission("cars.update")
     public ResponseEntity<AdminCarResponse> archiveCar(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.archiveCar(id));
     }
 
     @DeleteMapping("/cars/{id}")
+    @RequirePermission("cars.delete")
     public ResponseEntity<Void> deleteCar(@PathVariable Long id) {
         adminService.deleteCar(id);
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/cars/bulk/archive")
+    @RequirePermission("cars.update")
     public ResponseEntity<BulkActionResponse> bulkArchiveCars(@Valid @RequestBody BulkIdsRequest request) {
         return ResponseEntity.ok(adminService.bulkArchiveCars(request.getIds()));
     }
 
     @PostMapping("/cars/bulk/delete")
+    @RequirePermission("cars.delete")
     public ResponseEntity<BulkActionResponse> bulkDeleteCars(@Valid @RequestBody BulkIdsRequest request) {
         return ResponseEntity.ok(adminService.bulkDeleteCars(request.getIds()));
     }
@@ -79,6 +103,7 @@ public class AdminController {
     // ─────────────────────────────────────────────
 
     @GetMapping("/moderation/queue")
+    @RequirePermission("moderation.read")
     public ResponseEntity<Page<AdminCarResponse>> getModerationQueue(
             @RequestParam(required = false) String search,
             @PageableDefault(size = 20, sort = "createdAt") Pageable pageable
@@ -87,6 +112,7 @@ public class AdminController {
     }
 
     @GetMapping("/moderation/count")
+    @RequirePermission("moderation.read")
     public ResponseEntity<java.util.Map<String, Long>> getModerationCount() {
         return ResponseEntity.ok(java.util.Map.of("count", adminService.getModerationCount()));
     }
@@ -96,6 +122,7 @@ public class AdminController {
     // ─────────────────────────────────────────────
 
     @GetMapping("/dealers")
+    @RequirePermission("dealers.read")
     public ResponseEntity<Page<AdminDealerResponse>> getDealers(
             @RequestParam(required = false) Boolean verified,
             @RequestParam(required = false) String search,
@@ -105,11 +132,35 @@ public class AdminController {
     }
 
     @GetMapping("/dealers/{id}")
+    @RequirePermission("dealers.read")
     public ResponseEntity<AdminDealerResponse> getDealer(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.getDealer(id));
     }
 
+    @PostMapping("/dealers")
+    @RequirePermission("dealers.create")
+    public ResponseEntity<AdminDealerResponse> createDealer(@Valid @RequestBody AdminCreateDealerRequest request) {
+        return ResponseEntity.status(201).body(adminService.createDealer(request));
+    }
+
+    @PutMapping("/dealers/{id}")
+    @RequirePermission("dealers.update")
+    public ResponseEntity<AdminDealerResponse> updateDealer(
+            @PathVariable Long id,
+            @Valid @RequestBody AdminUpdateDealerRequest request
+    ) {
+        return ResponseEntity.ok(adminService.updateDealer(id, request));
+    }
+
+    @DeleteMapping("/dealers/{id}")
+    @RequirePermission("dealers.delete")
+    public ResponseEntity<Void> deleteDealer(@PathVariable Long id) {
+        adminService.deleteDealer(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @PatchMapping("/dealers/{id}/verify")
+    @RequirePermission("dealers.update")
     public ResponseEntity<AdminDealerResponse> verifyDealer(
             @PathVariable Long id,
             @Valid @RequestBody VerifyDealerRequest request,
@@ -119,6 +170,7 @@ public class AdminController {
     }
 
     @PatchMapping("/dealers/{id}/disable")
+    @RequirePermission("dealers.update")
     public ResponseEntity<AdminDealerResponse> disableDealer(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.disableDealer(id));
     }
@@ -128,6 +180,7 @@ public class AdminController {
     // ─────────────────────────────────────────────
 
     @GetMapping("/users")
+    @RequirePermission("users.read")
     public ResponseEntity<Page<AdminUserResponse>> getUsers(
             @RequestParam(required = false) String search,
             @PageableDefault(size = 20, sort = "createdAt") Pageable pageable
@@ -136,16 +189,41 @@ public class AdminController {
     }
 
     @GetMapping("/users/{id}")
+    @RequirePermission("users.read")
     public ResponseEntity<AdminUserResponse> getUser(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.getUser(id));
     }
 
+    @PostMapping("/users")
+    @RequirePermission("users.create")
+    public ResponseEntity<AdminUserResponse> createUser(@Valid @RequestBody AdminCreateUserRequest request) {
+        return ResponseEntity.status(201).body(adminService.createUser(request));
+    }
+
+    @PutMapping("/users/{id}")
+    @RequirePermission("users.update")
+    public ResponseEntity<AdminUserResponse> updateUser(
+            @PathVariable Long id,
+            @Valid @RequestBody AdminUpdateUserRequest request
+    ) {
+        return ResponseEntity.ok(adminService.updateUser(id, request));
+    }
+
+    @DeleteMapping("/users/{id}")
+    @RequirePermission("users.delete")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        adminService.deleteUser(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @PatchMapping("/users/{id}/enable")
+    @RequirePermission("users.update")
     public ResponseEntity<AdminUserResponse> enableUser(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.toggleUserEnabled(id, true));
     }
 
     @PatchMapping("/users/{id}/disable")
+    @RequirePermission("users.update")
     public ResponseEntity<AdminUserResponse> disableUser(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.toggleUserEnabled(id, false));
     }
@@ -155,6 +233,7 @@ public class AdminController {
     // ─────────────────────────────────────────────
 
     @GetMapping("/verification-requests")
+    @RequirePermission("dealers.read")
     public ResponseEntity<Page<AdminVerificationRequestResponse>> getVerificationRequests(
             @RequestParam(defaultValue = "PENDING") String status,
             @PageableDefault(size = 20) Pageable pageable
@@ -163,6 +242,7 @@ public class AdminController {
     }
 
     @PatchMapping("/verification-requests/{id}/approve")
+    @RequirePermission("dealers.update")
     public ResponseEntity<AdminVerificationRequestResponse> approveVerificationRequest(
             @PathVariable Long id,
             @AuthenticationPrincipal User admin
@@ -171,6 +251,7 @@ public class AdminController {
     }
 
     @PatchMapping("/verification-requests/{id}/reject")
+    @RequirePermission("dealers.update")
     public ResponseEntity<AdminVerificationRequestResponse> rejectVerificationRequest(
             @PathVariable Long id,
             @Valid @RequestBody RejectVerificationRequest request,

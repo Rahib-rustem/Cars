@@ -7,6 +7,7 @@ export { Card, CardHeader, CardBody, CardFooter } from './components/Card';
 export { Select, type SelectProps } from './components/Select';
 export { Spinner } from './components/Spinner';
 export { Tabs, Alert, type AlertProps, PageLoader, FilterPills, type FilterOption, EmptyState } from '@cars/ui/components';
+export { CitySelect, SearchableSelect, type SearchableSelectOption } from '@cars/ui/searchable-select';
 export { cn } from './utils/cn';
 
 // ── App-specific components (public app only) ──────────────────────────────

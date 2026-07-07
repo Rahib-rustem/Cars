@@ -1,7 +1,8 @@
 'use client';
 
-import { Input, Select, Textarea } from '@/design-system';
+import { Input, Select, Textarea, CitySelect } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import type { ListingFormState } from './listingFormSchema';
 
@@ -13,6 +14,7 @@ interface Props {
 
 export function Step2Specs({ form, errors, onChange }: Props) {
   const { t } = useI18n();
+  const loadCities = useLoadCities();
 
   const fuelOptions         = Object.entries(FUEL_TYPE_LABELS).map(([v, l]) => ({ value: v, label: l }));
   const transmissionOptions = Object.entries(TRANSMISSION_LABELS).map(([v, l]) => ({ value: v, label: l }));
@@ -98,15 +100,18 @@ export function Step2Specs({ form, errors, onChange }: Props) {
           onChange={(e) => onChange({ vin: e.target.value })}
           className="sm:col-span-2"
         />
-        <Input
-          label={t('car.location')}
-          placeholder="Bakı"
-          value={form.location}
-          onChange={(e) => onChange({ location: e.target.value })}
-          error={errors.includes('location') ? t('car.location') : undefined}
-          required
-          className="sm:col-span-2"
-        />
+        <div className="sm:col-span-2">
+          <CitySelect
+            label={t('car.location')}
+            value={form.location}
+            onChange={(location) => onChange({ location })}
+            loadCities={loadCities}
+            placeholder={t('admin.dealers.selectCity')}
+            searchPlaceholder={t('action.search')}
+            emptyMessage={t('admin.cars.citiesLoadError')}
+            error={errors.includes('location') ? t('car.location') : undefined}
+          />
+        </div>
       </div>
 
       <Textarea

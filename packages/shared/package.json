@@ -7,7 +7,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./i18n": "./src/i18n/index.ts",
-    "./seo": "./src/seo/index.ts"
+    "./seo": "./src/seo/index.ts",
+    "./cities": "./src/cities/index.ts"
   },
   "devDependencies": {
     "@cars/types": "*"

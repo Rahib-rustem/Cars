@@ -19,6 +19,13 @@ public class AdminCarResponse {
     private String model;
     private Integer year;
     private BigDecimal price;
+    private Integer mileage;
+    private String color;
+    private FuelType fuelType;
+    private Transmission transmission;
+    private CarCondition condition;
+    private String bodyType;
+    private String description;
     private CarStatus status;
     private String slug;
     private String vin;
@@ -59,6 +66,13 @@ public class AdminCarResponse {
                 .model(car.getModel())
                 .year(car.getYear())
                 .price(car.getPrice())
+                .mileage(car.getMileage())
+                .color(car.getColor())
+                .fuelType(car.getFuelType())
+                .transmission(car.getTransmission())
+                .condition(car.getCondition())
+                .bodyType(car.getBodyType())
+                .description(car.getDescription())
                 .status(car.getStatus())
                 .slug(car.getSlug())
                 .vin(car.getVin())

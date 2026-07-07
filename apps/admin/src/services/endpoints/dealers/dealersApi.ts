@@ -58,13 +58,58 @@ export const dealersApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['VerificationRequests'],
     }),
+    getDealer: builder.query<AdminDealer, number>({
+      query: (id) => `/admin/dealers/${id}`,
+      providesTags: (_r, _e, id) => [{ type: 'Dealers', id }],
+    }),
+    createDealer: builder.mutation<AdminDealer, AdminCreateDealerPayload>({
+      query: (body) => ({ url: '/admin/dealers', method: 'POST', body }),
+      invalidatesTags: ['Dealers', 'Statistics'],
+    }),
+    updateDealer: builder.mutation<AdminDealer, { id: number; body: AdminUpdateDealerPayload }>({
+      query: ({ id, body }) => ({ url: `/admin/dealers/${id}`, method: 'PUT', body }),
+      invalidatesTags: ['Dealers', 'Statistics'],
+    }),
+    deleteDealer: builder.mutation<void, number>({
+      query: (id) => ({ url: `/admin/dealers/${id}`, method: 'DELETE' }),
+      invalidatesTags: ['Dealers', 'Statistics', 'Cars'],
+    }),
   }),
 });
 
+export interface AdminCreateDealerPayload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  password: string;
+  companyName: string;
+  city?: string;
+  website?: string;
+  address?: string;
+}
+
+export interface AdminUpdateDealerPayload {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  password?: string;
+  enabled?: boolean;
+  companyName?: string;
+  city?: string;
+  website?: string;
+  address?: string;
+}
+
 export const {
   useGetDealersQuery,
+  useGetDealerQuery,
   useVerifyDealerMutation,
   useDisableDealerMutation,
+  useCreateDealerMutation,
+  useUpdateDealerMutation,
+  useDeleteDealerMutation,
   useGetVerificationRequestsQuery,
   useApproveVerificationRequestMutation,
   useRejectVerificationRequestMutation,

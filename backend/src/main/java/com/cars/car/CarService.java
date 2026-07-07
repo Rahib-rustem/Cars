@@ -59,10 +59,20 @@ public class CarService {
     }
 
     @Transactional
+    public CarResponse createCarForDealer(CreateCarRequest request, Long dealerId) {
+        Dealer dealer = dealerRepository.findById(dealerId)
+                .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Dealer not found: " + dealerId));
+        return saveNewCar(request, dealer);
+    }
+
+    @Transactional
     public CarResponse createCar(CreateCarRequest request, Long userId) {
         Dealer dealer = dealerRepository.findByUserId(userId)
                 .orElseThrow(() -> new AccessDeniedException("User is not a dealer"));
+        return saveNewCar(request, dealer);
+    }
 
+    private CarResponse saveNewCar(CreateCarRequest request, Dealer dealer) {
         Car car = Car.builder()
                 .make(request.getMake())
                 .model(request.getModel())
@@ -103,6 +113,13 @@ public class CarService {
     }
 
     @Transactional
+    public CarResponse updateCarAsAdmin(Long id, CreateCarRequest request) {
+        Car car = carRepository.findById(id)
+                .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Car not found: " + id));
+        return applyCarUpdate(car, request);
+    }
+
+    @Transactional
     public CarResponse updateCar(Long id, CreateCarRequest request, Long userId) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Car not found: " + id));
@@ -111,6 +128,10 @@ public class CarService {
             throw new AccessDeniedException("You don't own this listing");
         }
 
+        return applyCarUpdate(car, request);
+    }
+
+    private CarResponse applyCarUpdate(Car car, CreateCarRequest request) {
         CarStatus previousStatus = car.getStatus();
 
         car.setMake(request.getMake());
@@ -147,6 +168,13 @@ public class CarService {
             notificationService.listingSubmittedForReview(car);
         }
         return CarResponse.from(car);
+    }
+
+    @Transactional
+    public void deleteCarAsAdmin(Long id) {
+        Car car = carRepository.findById(id)
+                .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Car not found: " + id));
+        carRepository.delete(car);
     }
 
     @Transactional

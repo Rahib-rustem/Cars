@@ -365,6 +365,13 @@ export interface AdminCar {
   model: string;
   year: number;
   price: number;
+  mileage: number;
+  color: string;
+  fuelType: FuelType;
+  transmission: Transmission;
+  condition: CarCondition;
+  bodyType: string | null;
+  description: string | null;
   status: CarStatus;
   slug: string | null;
   vin: string | null;
@@ -388,13 +395,28 @@ export interface AdminCar {
   updatedAt: string;
 }
 
+export interface AdminCreateCarRequest extends CreateCarRequest {
+  dealerId: number;
+}
+
+export interface City {
+  id: number;
+  name: string;
+  slug: string;
+}
+
 export interface AdminDealer {
   id: number;
+  userId: number;
+  firstName: string;
+  lastName: string;
   companyName: string;
   email: string;
   phone: string | null;
   city: string | null;
   website: string | null;
+  address: string | null;
+  enabled: boolean;
   logoUrl: string | null;
   slug: string | null;
   verified: boolean;
@@ -437,6 +459,7 @@ export interface AdminRoleDto {
   name: string;
   description: string | null;
   permissions: AdminPermissionDto[];
+  assignedAdminCount?: number;
 }
 
 export interface AdminPermissionDto {

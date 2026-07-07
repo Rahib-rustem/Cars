@@ -7,6 +7,7 @@ import sidebarReducer from './slices/sidebarSlice';
 // Register RTK Query endpoint slices
 import '@/services/endpoints/auth/authApi';
 import '@/services/endpoints/cars/carsApi';
+import '@/services/endpoints/cities/citiesApi';
 import '@/services/endpoints/dealers/dealersApi';
 import '@/services/endpoints/users/usersApi';
 import '@/services/endpoints/statistics/statisticsApi';

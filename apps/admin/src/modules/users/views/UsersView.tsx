@@ -1,12 +1,21 @@
-import { useMemo } from 'react';
-import { useGetUsersQuery, useEnableUserMutation, useDisableUserMutation } from '@/services/endpoints/users/usersApi';
+import { useMemo, useState } from 'react';
+import {
+  useGetUsersQuery,
+  useEnableUserMutation,
+  useDisableUserMutation,
+  useDeleteUserMutation,
+} from '@/services/endpoints/users/usersApi';
 import type { AdminUser } from '@cars/types';
 import { Button, Badge } from '@cars/ui/components';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { useConfirm, useToast } from '@cars/ui/overlays';
 import { formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
+import { PermissionGate } from '@/shared/components/PermissionGate';
+import { usePermissions } from '@/shared/hooks/usePermissions';
+import { UserFormModal } from '@/modules/users/components/UserFormModal';
 
 const ROLE_COLORS: Record<string, 'blue' | 'green' | 'gray'> = {
   BUYER: 'blue',
@@ -14,13 +23,34 @@ const ROLE_COLORS: Record<string, 'blue' | 'green' | 'gray'> = {
 };
 
 export function UsersView() {
+  const { hasPermission } = usePermissions();
+  const canUpdate = hasPermission('users.update');
+  const canDelete = hasPermission('users.delete');
+  const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState<AdminUser | null>(null);
   const table = useServerTable(20);
   const { data: page, isLoading, isFetching } = useGetUsersQuery(table.queryParams);
   const [enableUser] = useEnableUserMutation();
   const [disableUser] = useDisableUserMutation();
+  const [deleteUser] = useDeleteUserMutation();
+  const confirm = useConfirm();
+  const toast = useToast();
 
   async function toggle(id: number, enabled: boolean) {
     await (enabled ? disableUser(id) : enableUser(id));
+  }
+
+  async function handleDelete(u: AdminUser) {
+    const ok = await confirm({
+      title: t('action.delete'),
+      message: t('admin.users.deleteConfirm', { name: `${u.firstName} ${u.lastName}` }),
+      confirmLabel: t('action.delete'),
+      cancelLabel: t('action.cancel'),
+      variant: 'danger',
+    });
+    if (!ok) return;
+    await deleteUser(u.id).unwrap();
+    toast.success(t('toast.users.deleted'));
   }
 
   const columns = useMemo<DataTableColumn<AdminUser>[]>(
@@ -69,7 +99,12 @@ export function UsersView() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-gray-900">{t('admin.users.title')}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-gray-900">{t('admin.users.title')}</h1>
+        <PermissionGate permission="users.create">
+          <Button onClick={() => setCreating(true)}>{t('admin.users.create')}</Button>
+        </PermissionGate>
+      </div>
 
       <DataTable
         columns={columns}
@@ -78,7 +113,7 @@ export function UsersView() {
         loading={isLoading || isFetching}
         emptyIcon="👤"
         storageKey="admin-users"
-        selectable
+        selectable={canUpdate || canDelete}
         serverSide
         searchValue={table.search}
         onSearchChange={table.setSearch}
@@ -86,16 +121,36 @@ export function UsersView() {
         onSortChange={table.setSort}
         pagination={table.paginationProps(page)}
         rowKey="id"
+        onRowClick={(u) => {
+          if (canUpdate) setEditing(u);
+        }}
         actions={(u) => (
-          <Button
-            size="sm"
-            variant={u.enabled ? 'danger' : 'secondary'}
-            onClick={() => toggle(u.id, u.enabled)}
-          >
-            {u.enabled ? t('action.block') : t('action.enable')}
-          </Button>
+          <div className="flex gap-2">
+            <PermissionGate permission="users.update">
+              <Button size="sm" variant="secondary" onClick={() => setEditing(u)}>
+                {t('action.edit')}
+              </Button>
+            </PermissionGate>
+            <PermissionGate permission="users.update">
+              <Button
+                size="sm"
+                variant={u.enabled ? 'danger' : 'secondary'}
+                onClick={() => toggle(u.id, u.enabled)}
+              >
+                {u.enabled ? t('action.block') : t('action.enable')}
+              </Button>
+            </PermissionGate>
+            <PermissionGate permission="users.delete">
+              <Button size="sm" variant="danger" onClick={() => handleDelete(u)}>
+                {t('action.delete')}
+              </Button>
+            </PermissionGate>
+          </div>
         )}
       />
+
+      {creating && <UserFormModal onClose={() => setCreating(false)} />}
+      {editing && <UserFormModal user={editing} onClose={() => setEditing(null)} />}
     </div>
   );
 }

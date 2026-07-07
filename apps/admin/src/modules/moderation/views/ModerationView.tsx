@@ -11,6 +11,7 @@ import { formatPrice, formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
+import { PermissionGate } from '@/shared/components/PermissionGate';
 
 type ViewMode = 'cards' | 'table';
 
@@ -117,14 +118,16 @@ export function ModerationView() {
           pagination={table.paginationProps(page)}
           rowKey="id"
           actions={(car) => (
-            <div className="flex gap-2">
-              <Button size="sm" variant="secondary" onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}>
-                {t('action.reject')}
-              </Button>
-              <Button size="sm" onClick={() => approve(car.id)} isLoading={actionLoading === car.id}>
-                {t('action.approve')}
-              </Button>
-            </div>
+            <PermissionGate permission="moderation.update">
+              <div className="flex gap-2">
+                <Button size="sm" variant="secondary" onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}>
+                  {t('action.reject')}
+                </Button>
+                <Button size="sm" onClick={() => approve(car.id)} isLoading={actionLoading === car.id}>
+                  {t('action.approve')}
+                </Button>
+              </div>
+            </PermissionGate>
           )}
         />
       ) : loading ? null : empty ? (
@@ -158,19 +161,21 @@ export function ModerationView() {
                       </div>
                       <p className="mt-2 text-xs text-gray-400">{formatShortDate(car.createdAt)}</p>
                     </div>
-                    <div className="flex shrink-0 gap-2">
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}
-                        isLoading={actionLoading === car.id}
-                      >
-                        {t('action.reject')}
-                      </Button>
-                      <Button size="sm" onClick={() => approve(car.id)} isLoading={actionLoading === car.id}>
-                        {t('action.approve')}
-                      </Button>
-                    </div>
+                    <PermissionGate permission="moderation.update">
+                      <div className="flex shrink-0 gap-2">
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}
+                          isLoading={actionLoading === car.id}
+                        >
+                          {t('action.reject')}
+                        </Button>
+                        <Button size="sm" onClick={() => approve(car.id)} isLoading={actionLoading === car.id}>
+                          {t('action.approve')}
+                        </Button>
+                      </div>
+                    </PermissionGate>
                   </div>
                 </CardBody>
               </Card>
