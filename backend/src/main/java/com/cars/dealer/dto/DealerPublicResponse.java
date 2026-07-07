@@ -1,0 +1,39 @@
+package com.cars.dealer.dto;
+
+import com.cars.dealer.DealerTier;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class DealerPublicResponse {
+    private Long id;
+    private String companyName;
+    private String description;
+    private String logoUrl;
+    private String coverPhotoUrl;
+    private String website;
+    private String address;
+    private String city;
+    private String country;
+    private String phone;
+    private String whatsapp;
+    private String workingHours;
+    private String slug;
+    private boolean verified;
+    private DealerTier tier;
+    private boolean offersFinancing;
+    private boolean offersTradeIn;
+    private boolean offersWarranty;
+    private boolean offersTestDrive;
+    private LocalDateTime createdAt;
+    private long activeListingCount;
+    /** Included on detail endpoints only */
+    private String contactEmail;
+}

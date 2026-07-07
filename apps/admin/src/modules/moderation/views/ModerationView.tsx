@@ -1,0 +1,235 @@
+import { useMemo, useState } from 'react';
+import {
+  useGetModerationQueueQuery,
+  useApproveCarMutation,
+  useRejectCarMutation,
+} from '@/services/endpoints/cars/carsApi';
+import type { AdminCar } from '@cars/types';
+import { Button, Badge, EmptyState, Card, CardBody, Input } from '@cars/ui/components';
+import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { formatPrice, formatShortDate } from '@cars/shared';
+import { t } from '@/shared/utils/t';
+import { useServerTable } from '@/shared/hooks/useServerTable';
+import { getTableLabels } from '@/shared/utils/tableLabels';
+
+type ViewMode = 'cards' | 'table';
+
+export function ModerationView() {
+  const table = useServerTable(20);
+  const { data: page, isLoading, isFetching } = useGetModerationQueueQuery(table.queryParams);
+  const [approveCar] = useApproveCarMutation();
+  const [rejectCar] = useRejectCarMutation();
+  const [viewMode, setViewMode] = useState<ViewMode>('cards');
+  const [actionLoading, setActionLoading] = useState<number | null>(null);
+  const [rejectTarget, setRejectTarget] = useState<number | null>(null);
+  const [rejectReason, setRejectReason] = useState('');
+
+  async function approve(id: number) {
+    setActionLoading(id);
+    try {
+      await approveCar(id).unwrap();
+    } finally {
+      setActionLoading(null);
+    }
+  }
+
+  async function confirmReject() {
+    if (!rejectTarget || !rejectReason.trim()) return;
+    setActionLoading(rejectTarget);
+    try {
+      await rejectCar({ id: rejectTarget, reason: rejectReason.trim() }).unwrap();
+      setRejectTarget(null);
+      setRejectReason('');
+    } finally {
+      setActionLoading(null);
+    }
+  }
+
+  const columns = useMemo<DataTableColumn<AdminCar>[]>(
+    () => [
+      {
+        key: 'make',
+        label: t('car.make'),
+        sortable: true,
+        render: (car) => `${car.make} ${car.model} ${car.year}`,
+      },
+      {
+        key: 'price',
+        label: t('car.price'),
+        sortable: true,
+        render: (car) => formatPrice(car.price),
+      },
+      { key: 'dealerName', label: t('dealer.title'), sortable: true },
+      {
+        key: 'createdAt',
+        label: t('admin.users.registered'),
+        sortable: true,
+        render: (car) => formatShortDate(car.createdAt),
+      },
+    ],
+    [],
+  );
+
+  const loading = isLoading || isFetching;
+  const empty = !page || page.empty;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-gray-900">{t('admin.mod.title')}</h1>
+        <div className="flex items-center gap-2">
+          {page && (
+            <Badge variant="orange">
+              {t('admin.mod.waiting', { count: String(page.totalElements) })}
+            </Badge>
+          )}
+          <Button
+            size="sm"
+            variant={viewMode === 'cards' ? 'primary' : 'secondary'}
+            onClick={() => setViewMode('cards')}
+          >
+            {t('admin.mod.view.cards')}
+          </Button>
+          <Button
+            size="sm"
+            variant={viewMode === 'table' ? 'primary' : 'secondary'}
+            onClick={() => setViewMode('table')}
+          >
+            {t('admin.mod.view.table')}
+          </Button>
+        </div>
+      </div>
+
+      {viewMode === 'table' ? (
+        <DataTable
+          columns={columns}
+          data={page?.content ?? []}
+          labels={getTableLabels()}
+          loading={loading}
+          emptyIcon="✅"
+          emptyDescription={t('admin.mod.empty.desc')}
+          storageKey="admin-moderation"
+          serverSide
+          searchValue={table.search}
+          onSearchChange={table.setSearch}
+          sort={table.sort}
+          onSortChange={table.setSort}
+          pagination={table.paginationProps(page)}
+          rowKey="id"
+          actions={(car) => (
+            <div className="flex gap-2">
+              <Button size="sm" variant="secondary" onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}>
+                {t('action.reject')}
+              </Button>
+              <Button size="sm" onClick={() => approve(car.id)} isLoading={actionLoading === car.id}>
+                {t('action.approve')}
+              </Button>
+            </div>
+          )}
+        />
+      ) : loading ? null : empty ? (
+        <EmptyState icon="✅" title={t('admin.mod.empty')} description={t('admin.mod.empty.desc')} />
+      ) : (
+        <>
+          <div className="space-y-3">
+            {page.content.map((car) => (
+              <Card key={car.id}>
+                <CardBody>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-semibold text-gray-900">
+                          {car.make} {car.model} {car.year}
+                        </h3>
+                        <Badge variant="blue">{formatPrice(car.price)}</Badge>
+                      </div>
+                      <p className="mt-0.5 text-sm text-gray-500">
+                        {car.dealerName}
+                        {car.dealerVerified && (
+                          <span className="ml-1.5 text-green-600" title={t('dealer.verified')}>✓</span>
+                        )}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {car.isOfficial && <Badge variant="green">{t('badge.official')}</Badge>}
+                        {car.hasShowroom && <Badge variant="blue">{t('badge.showroom')}</Badge>}
+                        {car.vinVerified && <Badge variant="gray">{t('badge.vin')}</Badge>}
+                        {car.creditAvailable && <Badge variant="orange">{t('badge.credit')}</Badge>}
+                        {car.barterPossible && <Badge variant="primary">{t('badge.barter')}</Badge>}
+                      </div>
+                      <p className="mt-2 text-xs text-gray-400">{formatShortDate(car.createdAt)}</p>
+                    </div>
+                    <div className="flex shrink-0 gap-2">
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}
+                        isLoading={actionLoading === car.id}
+                      >
+                        {t('action.reject')}
+                      </Button>
+                      <Button size="sm" onClick={() => approve(car.id)} isLoading={actionLoading === car.id}>
+                        {t('action.approve')}
+                      </Button>
+                    </div>
+                  </div>
+                </CardBody>
+              </Card>
+            ))}
+          </div>
+          {page.totalPages > 1 && (
+            <div className="flex justify-center gap-2 pt-2">
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={page.first}
+                onClick={() => table.setPage(table.page - 1)}
+              >
+                {t('common.previous')}
+              </Button>
+              <span className="flex items-center text-sm text-gray-500">
+                {t('common.page')} {page.number + 1} / {page.totalPages}
+              </span>
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={page.last}
+                onClick={() => table.setPage(table.page + 1)}
+              >
+                {t('common.next')}
+              </Button>
+            </div>
+          )}
+        </>
+      )}
+
+      {rejectTarget !== null && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <Card className="w-full max-w-md">
+            <CardBody className="space-y-4">
+              <h2 className="text-lg font-semibold text-gray-900">{t('admin.mod.reject.reason')}</h2>
+              <Input
+                label={t('admin.mod.reject.reason')}
+                value={rejectReason}
+                onChange={(e) => setRejectReason(e.target.value)}
+                placeholder={t('admin.mod.reject.placeholder')}
+                autoFocus
+              />
+              <div className="flex justify-end gap-2">
+                <Button variant="secondary" onClick={() => setRejectTarget(null)}>
+                  {t('action.cancel')}
+                </Button>
+                <Button
+                  onClick={confirmReject}
+                  disabled={!rejectReason.trim()}
+                  isLoading={actionLoading === rejectTarget}
+                >
+                  {t('action.reject')}
+                </Button>
+              </div>
+            </CardBody>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}

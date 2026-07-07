@@ -1,0 +1,76 @@
+package com.cars.dashboard;
+
+import com.cars.auth.ChangePasswordRequest;
+import com.cars.auth.AuthService;
+import com.cars.car.*;
+import com.cars.dealer.*;
+import com.cars.inquiry.Inquiry;
+import com.cars.inquiry.InquiryRepository;
+import com.cars.user.User;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+
+@Service
+@RequiredArgsConstructor
+public class DashboardService {
+
+    private final CarRepository carRepository;
+    private final CarService carService;
+    private final DealerService dealerService;
+    private final InquiryRepository inquiryRepository;
+    private final AuthService authService;
+
+    public DealerStatsResponse getStats(Long userId) {
+        Dealer dealer = dealerService.getDealerByUserId(userId);
+        Long dealerId = dealer.getId();
+
+        long active   = carRepository.countByDealerIdAndStatus(dealerId, CarStatus.ACTIVE);
+        long pending  = carRepository.countByDealerIdAndStatus(dealerId, CarStatus.PENDING_REVIEW);
+        long views    = carRepository.sumViewCountByDealerId(dealerId);
+        long inquiries = inquiryRepository.countByCarDealerIdAndCreatedAtAfter(
+                dealerId, LocalDate.now().withDayOfMonth(1).atStartOfDay()
+        );
+
+        return DealerStatsResponse.builder()
+                .activeListings(active)
+                .pendingListings(pending)
+                .totalViews(views)
+                .inquiriesThisMonth(inquiries)
+                .build();
+    }
+
+    public Page<CarResponse> getMyListings(Long userId, CarStatus status, Pageable pageable) {
+        Dealer dealer = dealerService.getDealerByUserId(userId);
+        return carService.getDealerCars(dealer.getId(), status, pageable);
+    }
+
+    public Page<DashboardInquiryResponse> getMyInquiries(Long userId, Boolean read, Pageable pageable) {
+        Dealer dealer = dealerService.getDealerByUserId(userId);
+        Page<Inquiry> page = read == null
+                ? inquiryRepository.findByCarDealerId(dealer.getId(), pageable)
+                : inquiryRepository.findByCarDealerIdAndRead(dealer.getId(), read, pageable);
+        return page.map(DashboardInquiryResponse::from);
+    }
+
+    public Dealer getProfile(Long userId) {
+        return dealerService.getDealerByUserId(userId);
+    }
+
+    public Dealer updateProfile(Long userId, DealerProfileUpdateRequest request) {
+        return dealerService.updateProfile(userId, request);
+    }
+
+    public void changePassword(Long userId, ChangePasswordRequest request) {
+        authService.changePassword(userId, request);
+    }
+
+    @Transactional
+    public DealerVerificationRequest requestVerification(Long userId, DealerVerificationSubmitRequest request) {
+        return dealerService.submitVerificationRequest(userId, request);
+    }
+}

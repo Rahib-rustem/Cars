@@ -1,0 +1,121 @@
+package com.cars.car;
+
+import com.cars.dealer.Dealer;
+import com.cars.inquiry.Inquiry;
+import com.cars.media.CarMedia;
+import jakarta.persistence.*;
+import lombok.*;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "cars")
+@EntityListeners(AuditingEntityListener.class)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Car {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String make;
+
+    @Column(nullable = false)
+    private String model;
+
+    @Column(nullable = false)
+    private Integer year;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal price;
+
+    @Column(nullable = false)
+    private Integer mileage;
+
+    @Column(nullable = false)
+    private String color;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private FuelType fuelType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Transmission transmission;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private CarCondition condition;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private CarStatus status = CarStatus.PENDING_REVIEW;
+
+    private String bodyType;
+    private Integer engineSize;
+    private Integer horsepower;
+    private Integer doors;
+    private Integer seats;
+
+    @Column(length = 4000)
+    private String description;
+
+    private String vin;
+    private String location;
+    private String country;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private Integer viewCount = 0;
+
+    // Listing condition badges (set by dealer)
+    private Boolean isOfficial       = false;
+    private Boolean hasShowroom      = false;
+    private Boolean vinVerified      = false;
+    private Boolean availableByOrder = false;
+    private Boolean creditAvailable  = false;
+    private BigDecimal creditRate;
+    private Boolean barterPossible   = false;
+
+    // AI price intelligence (computed nightly)
+    @Enumerated(EnumType.STRING)
+    private PriceBadge priceBadge;
+    private BigDecimal estimatedFairPrice;
+    private LocalDateTime priceBadgeUpdatedAt;
+
+    // SEO slug + moderation
+    @Column(unique = true)
+    private String slug;
+    private String rejectionReason;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "dealer_id", nullable = false)
+    private Dealer dealer;
+
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<CarMedia> media = new ArrayList<>();
+
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL)
+    @Builder.Default
+    private List<Inquiry> inquiries = new ArrayList<>();
+
+    @CreatedDate
+    @Column(updatable = false)
+    private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
+}

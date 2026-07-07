@@ -1,0 +1,175 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  useGetCarsQuery,
+  useBulkArchiveCarsMutation,
+  useBulkDeleteCarsMutation,
+} from '@/services/endpoints/cars/carsApi';
+import type { AdminCar, CarStatus } from '@cars/types';
+import { Badge, Button, FilterPills, type FilterOption } from '@cars/ui/components';
+import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { useConfirm, useToast } from '@cars/ui/overlays';
+import { formatPrice } from '@cars/shared';
+import { t } from '@/shared/utils/t';
+import { useServerTable } from '@/shared/hooks/useServerTable';
+import { getTableLabels } from '@/shared/utils/tableLabels';
+import { BulkActionBar } from '@/shared/components/BulkActionBar';
+
+const STATUS_OPTIONS: FilterOption<CarStatus | ''>[] = [
+  { value: '', label: t('common.all') },
+  { value: 'PENDING_REVIEW', label: t('status.pending') },
+  { value: 'ACTIVE', label: t('status.active') },
+  { value: 'REJECTED', label: t('status.rejected') },
+  { value: 'SOLD', label: t('status.sold') },
+  { value: 'ARCHIVED', label: t('status.archived') },
+];
+
+const STATUS_COLORS: Record<CarStatus, 'orange' | 'green' | 'red' | 'blue' | 'gray'> = {
+  PENDING_REVIEW: 'orange',
+  ACTIVE: 'green',
+  REJECTED: 'red',
+  SOLD: 'blue',
+  ARCHIVED: 'gray',
+};
+
+const STATUS_LABELS: Record<CarStatus, string> = {
+  PENDING_REVIEW: t('status.pending'),
+  ACTIVE: t('status.active'),
+  REJECTED: t('status.rejected'),
+  SOLD: t('status.sold'),
+  ARCHIVED: t('status.archived'),
+};
+
+export function CarsView() {
+  const [status, setStatus] = useState<CarStatus | ''>('');
+  const [selected, setSelected] = useState<Array<string | number>>([]);
+  const table = useServerTable(20);
+  const [bulkArchive, { isLoading: archiving }] = useBulkArchiveCarsMutation();
+  const [bulkDelete, { isLoading: deleting }] = useBulkDeleteCarsMutation();
+  const confirm = useConfirm();
+  const toast = useToast();
+
+  useEffect(() => {
+    table.setPage(0);
+  }, [status, table.setPage]);
+
+  const {
+    data: page,
+    isLoading,
+    isFetching,
+  } = useGetCarsQuery(
+    { ...table.queryParams, ...(status ? { status } : {}) },
+    { refetchOnMountOrArgChange: true },
+  );
+
+  const columns = useMemo<DataTableColumn<AdminCar>[]>(
+    () => [
+      {
+        key: 'make',
+        label: t('car.make'),
+        sortable: true,
+        render: (car) => (
+          <div>
+            <p className="font-medium text-gray-900">
+              {car.make} {car.model} {car.year}
+            </p>
+            <p className="text-xs text-gray-400">{car.location ?? '—'}</p>
+          </div>
+        ),
+      },
+      {
+        key: 'price',
+        label: t('car.price'),
+        sortable: true,
+        align: 'right',
+        render: (car) => <span className="font-medium">{formatPrice(car.price)}</span>,
+      },
+      {
+        key: 'dealerName',
+        label: t('dealer.title'),
+        sortable: true,
+      },
+      {
+        key: 'status',
+        label: t('car.status'),
+        sortable: true,
+        render: (car) => (
+          <Badge variant={STATUS_COLORS[car.status]}>{STATUS_LABELS[car.status]}</Badge>
+        ),
+      },
+      {
+        key: 'viewCount',
+        label: t('car.views'),
+        sortable: true,
+        align: 'right',
+        render: (car) => <span className="text-gray-500">{car.viewCount}</span>,
+      },
+    ],
+    [],
+  );
+
+  async function handleBulkArchive() {
+    const ids = selected.map(Number);
+    if (!ids.length) return;
+    await bulkArchive(ids).unwrap();
+    setSelected([]);
+    toast.success(t('toast.cars.archived', { count: String(ids.length) }));
+  }
+
+  async function handleBulkDelete() {
+    const ids = selected.map(Number);
+    if (!ids.length) return;
+    const ok = await confirm({
+      title: t('admin.cars.bulk.delete'),
+      message: t('admin.cars.bulk.deleteConfirm', { count: String(ids.length) }),
+      confirmLabel: t('action.delete'),
+      cancelLabel: t('action.cancel'),
+      variant: 'danger',
+    });
+    if (!ok) return;
+    await bulkDelete(ids).unwrap();
+    setSelected([]);
+    toast.success(t('toast.cars.deleted', { count: String(ids.length) }));
+  }
+
+  return (
+    <div className="space-y-5">
+      <h1 className="text-2xl font-bold text-gray-900">{t('admin.cars.title')}</h1>
+
+      <FilterPills
+        options={STATUS_OPTIONS}
+        value={status}
+        onChange={(v) => setStatus(v as CarStatus | '')}
+      />
+
+      <DataTable
+        columns={columns}
+        data={page?.content ?? []}
+        labels={getTableLabels()}
+        loading={isLoading || isFetching}
+        emptyDescription={t('admin.cars.empty.desc')}
+        emptyIcon="🚗"
+        storageKey="admin-cars"
+        selectable
+        selectedKeys={selected}
+        onSelectionChange={setSelected}
+        serverSide
+        searchValue={table.search}
+        onSearchChange={table.setSearch}
+        sort={table.sort}
+        onSortChange={table.setSort}
+        pagination={table.paginationProps(page)}
+        rowKey="id"
+        toolbarExtra={
+          <BulkActionBar count={selected.length}>
+            <Button size="sm" variant="secondary" onClick={handleBulkArchive} isLoading={archiving}>
+              {t('admin.cars.bulk.archive')}
+            </Button>
+            <Button size="sm" variant="danger" onClick={handleBulkDelete} isLoading={deleting}>
+              {t('admin.cars.bulk.delete')}
+            </Button>
+          </BulkActionBar>
+        }
+      />
+    </div>
+  );
+}

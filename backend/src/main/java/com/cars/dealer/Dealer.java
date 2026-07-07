@@ -1,0 +1,84 @@
+package com.cars.dealer;
+
+import com.cars.car.Car;
+import com.cars.user.User;
+import jakarta.persistence.*;
+import lombok.*;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "dealers")
+@EntityListeners(AuditingEntityListener.class)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Dealer {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String companyName;
+
+    @Column(length = 1000)
+    private String description;
+
+    private String logoUrl;
+    private String website;
+    private String address;
+    private String city;
+    private String country;
+    private String phone;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private boolean verified = false;
+
+    private String coverPhotoUrl;
+    private String whatsapp;
+    @Column(columnDefinition = "TEXT")
+    private String workingHours;
+
+    private Boolean offersFinancing = false;
+    private Boolean offersTradeIn   = false;
+    private Boolean offersWarranty  = false;
+    private Boolean offersTestDrive = false;
+
+    @Column(unique = true)
+    private String slug;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private DealerTier tier = DealerTier.TIER_1;
+
+    private LocalDateTime verifiedAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "verified_by")
+    private User verifiedBy;
+
+    @OneToOne
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
+
+    @OneToMany(mappedBy = "dealer", cascade = CascadeType.ALL)
+    @Builder.Default
+    private List<Car> cars = new ArrayList<>();
+
+    @CreatedDate
+    @Column(updatable = false)
+    private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    private LocalDateTime updatedAt;
+}

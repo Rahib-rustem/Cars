@@ -1,0 +1,41 @@
+import * as React from 'react';
+import { cn } from '../cn';
+
+export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label?: string;
+  error?: string;
+  hint?: string;
+}
+
+export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
+  ({ className, label, error, hint, id, ...props }, ref) => {
+    const inputId = id ?? React.useId();
+    return (
+      <div className="flex flex-col gap-1.5">
+        {label && (
+          <label htmlFor={inputId} className="text-sm font-medium text-gray-700">
+            {label}
+            {props.required && <span className="ml-1 text-red-500">*</span>}
+          </label>
+        )}
+        <textarea
+          ref={ref}
+          id={inputId}
+          rows={props.rows ?? 4}
+          className={cn(
+            'w-full resize-y rounded-lg border bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400',
+            'transition-colors focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-0 focus:border-primary-600',
+            error ? 'border-red-400' : 'border-gray-200',
+            className
+          )}
+          aria-describedby={error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined}
+          aria-invalid={!!error}
+          {...props}
+        />
+        {error && <p id={`${inputId}-error`} className="text-xs text-red-600">{error}</p>}
+        {hint && !error && <p id={`${inputId}-hint`} className="text-xs text-gray-500">{hint}</p>}
+      </div>
+    );
+  }
+);
+Textarea.displayName = 'Textarea';

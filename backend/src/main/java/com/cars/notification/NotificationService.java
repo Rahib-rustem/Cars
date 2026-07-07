@@ -1,0 +1,147 @@
+package com.cars.notification;
+
+import com.cars.user.User;
+import com.cars.user.UserRepository;
+import com.cars.user.Role;
+import com.cars.admin.AdminPermissionService;
+import com.cars.car.Car;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Map;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class NotificationService {
+
+    private final NotificationRepository notificationRepository;
+    private final UserRepository userRepository;
+    private final AdminPermissionService adminPermissionService;
+    private final NotificationWebSocketHandler wsHandler;
+
+    // ─────────────────────────────────────────────
+    // Send helpers — called from other services
+    // ─────────────────────────────────────────────
+
+    @Transactional
+    public Notification send(Long userId, NotificationType type, NotificationCategory category,
+                             String title, String message, String link, Map<String, Object> metadata) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + userId));
+
+        Notification notification = Notification.builder()
+                .user(user)
+                .type(type)
+                .category(category)
+                .title(title)
+                .message(message)
+                .link(link)
+                .metadata(metadata)
+                .build();
+
+        notification = notificationRepository.save(notification);
+
+        // Push via WebSocket (non-blocking — if user is offline, they get it on next open)
+        wsHandler.sendToUser(user.getEmail(), NotificationDto.from(notification));
+        return notification;
+    }
+
+    // Convenience overloads used throughout the codebase
+
+    public void carApproved(Long userId, Long carId, String carTitle, String slug) {
+        send(userId, NotificationType.SUCCESS, NotificationCategory.CAR_APPROVED,
+                "Elanınız təsdiqləndi",
+                "\"" + carTitle + "\" elanı aktiv oldu.",
+                "/cars/" + slug,
+                Map.of("carId", carId));
+    }
+
+    public void carRejected(Long userId, Long carId, String carTitle, String reason) {
+        send(userId, NotificationType.ERROR, NotificationCategory.CAR_REJECTED,
+                "Elanınız rədd edildi",
+                "\"" + carTitle + "\" rədd edildi. Səbəb: " + reason,
+                "/dashboard/listings",
+                Map.of("carId", carId, "reason", reason));
+    }
+
+    public void inquiryReceived(Long dealerUserId, Long inquiryId, String carTitle) {
+        send(dealerUserId, NotificationType.INFO, NotificationCategory.INQUIRY_RECEIVED,
+                "Yeni sorğu",
+                "\"" + carTitle + "\" elanınıza yeni sorğu var.",
+                "/dashboard/inquiries",
+                Map.of("inquiryId", inquiryId));
+    }
+
+    public void dealerVerified(Long userId, String companyName) {
+        send(userId, NotificationType.SUCCESS, NotificationCategory.DEALER_VERIFIED,
+                "Hesabınız doğrulandı",
+                "\"" + companyName + "\" salon kimi doğrulandı.",
+                "/dashboard",
+                null);
+    }
+
+    public void dealerVerificationRejected(Long userId, String reason) {
+        send(userId, NotificationType.ERROR, NotificationCategory.DEALER_VERIFICATION_REJECTED,
+                "Doğrulama sorğunuz rədd edildi",
+                "Səbəb: " + reason,
+                "/dashboard",
+                Map.of("reason", reason));
+    }
+
+    /** Notify all admins who can moderate when a listing enters the review queue. */
+    public void listingSubmittedForReview(Car car) {
+        String carTitle = car.getYear() + " " + car.getMake() + " " + car.getModel();
+        String dealerName = car.getDealer().getCompanyName();
+        String message = dealerName + " — \"" + carTitle + "\" moderasiya gözləyir.";
+
+        for (User admin : userRepository.findByRole(Role.ADMIN)) {
+            if (!admin.isEnabled() || !canModerate(admin)) {
+                continue;
+            }
+            send(admin.getId(), NotificationType.INFO, NotificationCategory.MODERATION,
+                    "Yeni elan moderasiyada",
+                    message,
+                    "/moderation",
+                    Map.of("carId", car.getId(), "dealerId", car.getDealer().getId()));
+        }
+    }
+
+    private boolean canModerate(User admin) {
+        if (adminPermissionService.isSuperAdmin(admin.getId())) {
+            return true;
+        }
+        return adminPermissionService.getPermissions(admin).stream()
+                .anyMatch(p -> p.equals("*")
+                        || p.equals("moderation.read")
+                        || p.equals("moderation.manage"));
+    }
+
+    // ─────────────────────────────────────────────
+    // REST queries
+    // ─────────────────────────────────────────────
+
+    public Page<NotificationDto> getNotifications(Long userId, Pageable pageable) {
+        return notificationRepository.findByUserIdOrderByCreatedAtDesc(userId, pageable)
+                .map(NotificationDto::from);
+    }
+
+    public long getUnreadCount(Long userId) {
+        return notificationRepository.countByUserIdAndReadFalse(userId);
+    }
+
+    @Transactional
+    public void markRead(Long userId, UUID id) {
+        notificationRepository.markReadByIdAndUserId(id, userId);
+    }
+
+    @Transactional
+    public void markAllRead(Long userId) {
+        notificationRepository.markAllReadByUserId(userId);
+    }
+}

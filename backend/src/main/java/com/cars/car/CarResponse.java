@@ -1,0 +1,131 @@
+package com.cars.car;
+
+import com.cars.media.CarMedia;
+import com.cars.media.MediaType;
+import lombok.Builder;
+import lombok.Data;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Data
+@Builder
+public class CarResponse {
+    private Long id;
+    private String make;
+    private String model;
+    private Integer year;
+    private BigDecimal price;
+    private Integer mileage;
+    private String color;
+    private FuelType fuelType;
+    private Transmission transmission;
+    private CarCondition condition;
+    private CarStatus status;
+    private String bodyType;
+    private Integer engineSize;
+    private Integer horsepower;
+    private Integer doors;
+    private Integer seats;
+    private String description;
+    private String vin;
+    private String location;
+    private String country;
+    private Integer viewCount;
+
+    // Listing condition badges
+    private Boolean isOfficial;
+    private Boolean hasShowroom;
+    private Boolean vinVerified;
+    private Boolean availableByOrder;
+    private Boolean creditAvailable;
+    private java.math.BigDecimal creditRate;
+    private Boolean barterPossible;
+
+    // AI price badge
+    private PriceBadge priceBadge;
+    private java.math.BigDecimal estimatedFairPrice;
+
+    // Slug + moderation
+    private String slug;
+    private String rejectionReason;
+
+    private Long dealerId;
+    private String dealerName;
+    private String dealerSlug;
+    private Boolean dealerVerified;
+    private String primaryImageUrl;
+    private List<MediaItem> media;
+    private LocalDateTime createdAt;
+
+    @Data
+    @Builder
+    public static class MediaItem {
+        private Long id;
+        private String url;
+        private MediaType mediaType;
+        private boolean isPrimary;
+        private Integer displayOrder;
+    }
+
+    public static CarResponse from(Car car) {
+        String primaryImage = car.getMedia().stream()
+                .filter(CarMedia::isPrimary)
+                .map(CarMedia::getUrl)
+                .findFirst()
+                .orElse(car.getMedia().isEmpty() ? null : car.getMedia().get(0).getUrl());
+
+        List<MediaItem> mediaItems = car.getMedia().stream()
+                .map(m -> MediaItem.builder()
+                        .id(m.getId())
+                        .url(m.getUrl())
+                        .mediaType(m.getMediaType())
+                        .isPrimary(m.isPrimary())
+                        .displayOrder(m.getDisplayOrder())
+                        .build())
+                .toList();
+
+        return CarResponse.builder()
+                .id(car.getId())
+                .make(car.getMake())
+                .model(car.getModel())
+                .year(car.getYear())
+                .price(car.getPrice())
+                .mileage(car.getMileage())
+                .color(car.getColor())
+                .fuelType(car.getFuelType())
+                .transmission(car.getTransmission())
+                .condition(car.getCondition())
+                .status(car.getStatus())
+                .bodyType(car.getBodyType())
+                .engineSize(car.getEngineSize())
+                .horsepower(car.getHorsepower())
+                .doors(car.getDoors())
+                .seats(car.getSeats())
+                .description(car.getDescription())
+                .vin(car.getVin())
+                .location(car.getLocation())
+                .country(car.getCountry())
+                .viewCount(car.getViewCount())
+                .isOfficial(car.getIsOfficial())
+                .hasShowroom(car.getHasShowroom())
+                .vinVerified(car.getVinVerified())
+                .availableByOrder(car.getAvailableByOrder())
+                .creditAvailable(car.getCreditAvailable())
+                .creditRate(car.getCreditRate())
+                .barterPossible(car.getBarterPossible())
+                .priceBadge(car.getPriceBadge())
+                .estimatedFairPrice(car.getEstimatedFairPrice())
+                .slug(car.getSlug())
+                .rejectionReason(car.getRejectionReason())
+                .dealerId(car.getDealer().getId())
+                .dealerName(car.getDealer().getCompanyName())
+                .dealerSlug(car.getDealer().getSlug())
+                .dealerVerified(car.getDealer().isVerified())
+                .primaryImageUrl(primaryImage)
+                .media(mediaItems)
+                .createdAt(car.getCreatedAt())
+                .build();
+    }
+}

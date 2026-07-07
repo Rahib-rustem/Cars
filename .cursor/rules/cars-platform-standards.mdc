@@ -1,0 +1,125 @@
+---
+description: Cars.az monorepo architecture — structure, i18n, UI, AWS, and code quality standards
+alwaysApply: true
+---
+
+# Cars.az Platform Standards
+
+Follow these conventions on every change. Do not break the agreed structure.
+
+## Monorepo layout
+
+```
+apps/admin/          Vite + React — internal admin (Redux RTK Query)
+apps/public/         Next.js App Router — public site + dealer dashboard
+packages/ui/         Design system primitives (@cars/ui)
+packages/shared/     i18n, formatters, SEO helpers (@cars/shared)
+packages/types/      Shared TypeScript types & enums (@cars/types)
+backend/             Spring Boot API (Java)
+```
+
+## Infrastructure (AWS)
+
+| Environment | Database | Media / Email / SMS |
+|-------------|----------|---------------------|
+| **Daily local dev** (default) | Docker Postgres (`npm run db:up`) | **Off** — `./data/uploads`, console logs |
+| **Optional AWS dev test** | Docker Postgres | Real dev S3/SES via `.env.aws-dev.example` |
+| **Production** (`SPRING_PROFILES_ACTIVE=prod`) | RDS | S3, SES, SNS |
+
+- Default profile: `dev` (`spring.profiles.default=dev`)
+- Env templates: `.env.development.example` (daily), `.env.aws-dev.example` (AWS test), `.env.example` (full reference)
+- All secrets and service URLs via **environment variables** / Spring profiles — never hardcode localhost in prod paths
+- Media upload flow stays S3-compatible; local dev uses `/api/media/local/` + `/media/files/` when `AWS_ENABLED=false`
+- Email: `EMAIL_ENABLED=false` logs reset links; SES when enabled in prod
+
+## Internationalization — mandatory
+
+**Never hardcode user-visible text** (labels, buttons, errors, success toasts, empty states, placeholders, aria-labels, confirm dialogs).
+
+1. Add keys to **all three** locales: `packages/shared/src/i18n/translations/{az,en,ru}.ts`
+2. Use dot-namespaced keys: `admin.cars.title`, `action.save`, `error.network`
+3. Interpolation: `t('key', { count: '5' })` — never string-concatenate sentences
+4. **Admin**: `import { t } from '@/shared/utils/t'`
+5. **Public** (RSC or client): `import { getT } from '@cars/shared/i18n'` then `const t = getT('az')`
+6. Backend user-facing notifications/emails: prefer i18n-ready messages or clearly marked AZ defaults until email i18n is added
+
+```tsx
+// ❌ BAD
+<Button>Save</Button>
+throw new Error('Car not found');
+
+// ✅ GOOD
+<Button>{t('common.save')}</Button>
+// Backend: use meaningful exception keys or DTO messages consumed by frontend i18n
+```
+
+## UI & design system — mandatory
+
+**No raw HTML form controls or unstyled elements** for interactive UI (buttons, inputs, selects, tables, badges, cards).
+
+| App | Import from |
+|-----|-------------|
+| **Public** | `@/design-system` (re-exports `@cars/ui`) |
+| **Admin** | `@cars/ui/components` (server-safe) |
+| **Admin tables** | `@cars/ui/data-table` (client-only — has `"use client"`) |
+| **Overlays** (Modal, Toast, Confirm, Dropdown) | `@cars/ui/overlays` (client-only) |
+| **Icons** | `@cars/ui/icons` |
+
+Rules:
+- Lists/admin data → **`DataTable`** + `useServerTable` + `getTableLabels()` — not raw `<table>`
+- Dates/prices → `@cars/shared` formatters (`formatPrice`, `formatShortDate`, `formatDateTime`)
+- Loading → `PageLoader` / `Skeleton`; empty → `EmptyState`
+- Next.js: never export client components (hooks) from `@cars/ui/components` barrel — use separate entry points (`@cars/ui/data-table`) so RSC pages stay valid
+- New interactive components in `@cars/ui` must include `"use client"` and a dedicated export path if used from Next.js
+
+## Frontend module structure
+
+```
+apps/{app}/src/modules/{feature}/
+  views/          Page-level components (CarsView, LoginView)
+  components/     Feature-specific subcomponents
+  services/       Feature API hooks (if not in global RTK endpoints)
+apps/{app}/src/shared/
+  components/     Cross-feature layout, guards, notifications
+  hooks/          useServerTable, usePermissions, etc.
+  utils/          t.ts, tableLabels.ts, formatters
+apps/{app}/src/services/endpoints/{domain}/  RTK Query injectEndpoints
+```
+
+- **Admin auth/state**: Redux + RTK Query only — no `AuthContext`
+- **Public auth**: RTK or server session as established — follow existing patterns
+- **Permissions**: `usePermissions`, `ProtectedRoute`, backend `perm_key` strings — not ad-hoc role checks
+- **Enums/status**: import from `@cars/types` — never `'ACTIVE'` string literals in app code
+
+## Backend structure
+
+```
+backend/src/main/java/com/cars/{domain}/
+  *Controller.java    REST layer — thin, delegates to service
+  *Service.java        Business logic, @Transactional
+  *Repository.java     Spring Data JPA
+  dto/                 Request/response DTOs — never expose entities directly
+```
+
+- Pagination: Spring **0-based** `page`; frontend sends `page`, `size`, `search`, `sort=field,dir`
+- Admin endpoints under `/api/admin/*`, guarded `@PreAuthorize("hasRole('ADMIN')")`
+- Permissions: `admin_permissions.perm_key` (`cars.read`, `roles.manage`, etc.)
+- Use `JpaSpecificationExecutor` + specs for search; map sort aliases in `AdminPageUtils`
+- User notifications via `NotificationService` + WebSocket — not inline hardcoded push logic in controllers
+
+## Code quality
+
+- **Minimal diff** — only change what the task requires; match surrounding style
+- **No over-engineering** — no premature abstractions or one-off helpers
+- **No `prompt()` / `alert()` / `window.confirm()`** — use `@cars/ui/overlays` (`useConfirm`, `Modal`) with i18n labels
+- **Type-check** after frontend changes: `npm run type-check` in affected workspace
+- **Compile** after backend changes: `mvn compile` in `backend/`
+
+## Quick checklist before finishing
+
+- [ ] All new UI strings have `az` + `en` + `ru` keys
+- [ ] Components from design system, not raw HTML
+- [ ] Types/enums from `@cars/types`
+- [ ] Files placed in correct `modules/` or `packages/` location
+- [ ] Client/server boundary respected for Next.js
+- [ ] AWS/env-based config — nothing localhost-only in production paths

@@ -1,0 +1,98 @@
+package com.cars.car;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificationExecutor<Car> {
+
+    Page<Car> findByDealerIdAndStatus(Long dealerId, CarStatus status, Pageable pageable);
+
+    Page<Car> findByDealerId(Long dealerId, Pageable pageable);
+
+    Page<Car> findByStatus(CarStatus status, Pageable pageable);
+
+    Optional<Car> findBySlug(String slug);
+
+    boolean existsBySlug(String slug);
+
+    @Modifying
+    @Query("UPDATE Car c SET c.viewCount = c.viewCount + 1 WHERE c.id = :id")
+    void incrementViewCount(@Param("id") Long id);
+
+    long countByDealerId(Long dealerId);
+
+    long countByStatus(CarStatus status);
+
+    // For admin moderation queue
+    Page<Car> findByStatusOrderByCreatedAtAsc(CarStatus status, Pageable pageable);
+
+    // For dealer limits — active listing count
+    long countByDealerIdAndStatus(Long dealerId, CarStatus status);
+
+    @Query("SELECT COALESCE(SUM(c.viewCount), 0) FROM Car c WHERE c.dealer.id = :dealerId")
+    long sumViewCountByDealerId(@Param("dealerId") Long dealerId);
+
+    // For dealer limits — listings created today
+    @Query(value = """
+            SELECT COUNT(*) FROM cars
+            WHERE dealer_id = :dealerId
+              AND created_at >= CURRENT_DATE
+              AND created_at < CURRENT_DATE + INTERVAL '1 day'
+            """, nativeQuery = true)
+    long countCreatedTodayByDealer(@Param("dealerId") Long dealerId);
+
+    // For AI price badge computation — median price in same bucket
+    @Query(value = """
+            SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY price)
+            FROM cars
+            WHERE LOWER(make) = LOWER(:make)
+              AND LOWER(model) = LOWER(:model)
+              AND ABS(year - :year) <= 1
+              AND condition = :condition
+              AND status = 'ACTIVE'
+              AND id != :excludeId
+            """, nativeQuery = true)
+    Optional<BigDecimal> findMedianPrice(
+            @Param("make") String make,
+            @Param("model") String model,
+            @Param("year") int year,
+            @Param("condition") String condition,
+            @Param("excludeId") Long excludeId
+    );
+
+    // For price badge nightly job — all active cars needing recomputation
+    @Query("SELECT c FROM Car c WHERE c.status = 'ACTIVE' AND (c.priceBadgeUpdatedAt IS NULL OR c.priceBadgeUpdatedAt < :cutoff)")
+    List<Car> findCarsNeedingPriceBadgeUpdate(@Param("cutoff") java.time.LocalDateTime cutoff);
+
+    // Statistics
+    @Query(value = """
+            SELECT DATE_TRUNC('month', created_at) AS month, COUNT(*) AS count
+            FROM cars
+            WHERE created_at >= NOW() - INTERVAL '1 month' * :months
+            GROUP BY DATE_TRUNC('month', created_at)
+            ORDER BY month
+            """, nativeQuery = true)
+    List<Object[]> findMonthlyListingCounts(@Param("months") int months);
+
+    @Query(value = "SELECT fuel_type, COUNT(*) FROM cars WHERE status = 'ACTIVE' GROUP BY fuel_type", nativeQuery = true)
+    List<Object[]> findFuelTypeDistribution();
+
+    // Top listings by views or inquiries
+    @Query("SELECT c FROM Car c WHERE c.status = 'ACTIVE' ORDER BY c.viewCount DESC")
+    Page<Car> findTopByViews(Pageable pageable);
+
+    // SEO sitemap
+    @Query("SELECT c.slug, COALESCE(c.updatedAt, c.createdAt) FROM Car c WHERE c.status = :status AND c.slug IS NOT NULL")
+    List<Object[]> findSitemapEntries(@Param("status") CarStatus status);
+}

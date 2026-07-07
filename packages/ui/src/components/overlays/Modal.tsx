@@ -1,0 +1,74 @@
+'use client';
+
+import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { cn } from '../../cn';
+import { XIcon } from '../icons';
+
+export interface ModalProps {
+  open: boolean;
+  onClose: () => void;
+  title?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  /** Accessible label when title is omitted */
+  ariaLabel?: string;
+}
+
+export function Modal({ open, onClose, title, children, className, ariaLabel }: ModalProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose();
+    }
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [open, onClose]);
+
+  if (!open || typeof document === 'undefined') return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      role="presentation"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={typeof title === 'string' ? title : ariaLabel}
+        className={cn(
+          'w-full max-w-md rounded-xl border border-gray-100 bg-white shadow-xl',
+          className,
+        )}
+      >
+        {(title != null || ariaLabel) && (
+          <div className="flex items-start justify-between gap-3 border-b border-gray-100 px-5 py-4">
+            {title != null && (
+              <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="ml-auto rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+              aria-label="Close"
+            >
+              <XIcon size={18} />
+            </button>
+          </div>
+        )}
+        <div className="px-5 py-4">{children}</div>
+      </div>
+    </div>,
+    document.body,
+  );
+}

@@ -1,0 +1,495 @@
+export * from './dashboard';
+
+// ─────────────────────────────────────────────
+// UI State Enums
+// ─────────────────────────────────────────────
+
+/** General async operation status — use instead of string literals 'idle'|'loading'|... */
+export enum AsyncStatus {
+  IDLE    = 'IDLE',
+  LOADING = 'LOADING',
+  SUCCESS = 'SUCCESS',
+  ERROR   = 'ERROR',
+}
+
+/** Login screen tab */
+export enum LoginTab {
+  BUYER  = 'BUYER',
+  DEALER = 'DEALER',
+}
+
+/** Phone OTP flow step */
+export enum OtpStep {
+  PHONE = 'PHONE',
+  OTP   = 'OTP',
+}
+
+/** Admin dealer verification filter */
+export enum DealerVerificationFilter {
+  ALL        = 'ALL',
+  VERIFIED   = 'VERIFIED',
+  UNVERIFIED = 'UNVERIFIED',
+}
+
+// ─────────────────────────────────────────────
+// Domain Enums (mirror backend Java enums)
+// ─────────────────────────────────────────────
+
+export type Role = 'BUYER' | 'DEALER' | 'ADMIN';
+
+export type CarStatus = 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED';
+
+export type FuelType = 'PETROL' | 'DIESEL' | 'ELECTRIC' | 'HYBRID' | 'LPG' | 'CNG';
+
+export type Transmission = 'MANUAL' | 'AUTOMATIC' | 'CVT' | 'SEMI_AUTOMATIC';
+
+export type CarCondition = 'NEW' | 'USED' | 'SALVAGE';
+
+export type PriceBadge = 'GREAT_DEAL' | 'GOOD_PRICE' | 'FAIR' | 'HIGH_PRICE' | 'OVERPRICED' | 'INSUFFICIENT_DATA';
+
+export type DealerTier = 'TIER_1' | 'TIER_2';
+
+export type NotificationType = 'INFO' | 'SUCCESS' | 'WARNING' | 'ERROR';
+
+export type NotificationCategory =
+  | 'CAR_APPROVED'
+  | 'CAR_REJECTED'
+  | 'CAR_SOLD'
+  | 'INQUIRY_RECEIVED'
+  | 'DEALER_VERIFIED'
+  | 'DEALER_DISABLED'
+  | 'SYSTEM'
+  | 'MODERATION';
+
+export type MediaType = 'IMAGE' | 'VIDEO';
+
+// ─────────────────────────────────────────────
+// API Pagination
+// ─────────────────────────────────────────────
+
+export interface Page<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  number: number;       // current page (0-based)
+  size: number;
+  first: boolean;
+  last: boolean;
+  empty: boolean;
+}
+
+// ─────────────────────────────────────────────
+// Auth
+// ─────────────────────────────────────────────
+
+export interface AuthResponse {
+  token: string;
+  userId: number;
+  email: string;
+  firstName: string;
+  lastName: string;
+  role: Role;
+  dealerId: number | null;
+  /** Present for ADMIN role */
+  isSuperAdmin?: boolean;
+  permissions?: string[];
+}
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface AdminRegisterRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  phone: string;
+}
+
+export interface AdminSetupStatus {
+  registrationAllowed: boolean;
+}
+
+export interface RegisterRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  phone: string;
+  role?: Role;
+  companyName?: string;
+}
+
+export interface OtpSendRequest {
+  phone: string;
+}
+
+export interface OtpVerifyRequest {
+  phone: string;
+  code: string;
+}
+
+// ─────────────────────────────────────────────
+// Car Media
+// ─────────────────────────────────────────────
+
+export interface CarMediaItem {
+  id: number;
+  url: string;
+  mediaType: MediaType;
+  isPrimary: boolean;
+  displayOrder: number;
+}
+
+// ─────────────────────────────────────────────
+// Car
+// ─────────────────────────────────────────────
+
+export interface Car {
+  id: number;
+  make: string;
+  model: string;
+  year: number;
+  price: number;
+  mileage: number;
+  color: string;
+  fuelType: FuelType;
+  transmission: Transmission;
+  condition: CarCondition;
+  status: CarStatus;
+  bodyType: string | null;
+  engineSize: number | null;
+  horsepower: number | null;
+  doors: number | null;
+  seats: number | null;
+  description: string | null;
+  vin: string | null;
+  location: string | null;
+  country: string | null;
+  viewCount: number;
+
+  // Listing badges
+  isOfficial: boolean;
+  hasShowroom: boolean;
+  vinVerified: boolean;
+  availableByOrder: boolean;
+  creditAvailable: boolean;
+  creditRate: number | null;
+  barterPossible: boolean;
+
+  // Price intelligence
+  priceBadge: PriceBadge | null;
+  estimatedFairPrice: number | null;
+
+  // SEO
+  slug: string;
+  rejectionReason: string | null;
+
+  // Dealer
+  dealerId: number;
+  dealerName: string;
+  dealerSlug: string | null;
+  dealerVerified: boolean;
+
+  primaryImageUrl: string | null;
+  media: CarMediaItem[];
+  createdAt: string;
+}
+
+export interface CreateCarRequest {
+  make: string;
+  model: string;
+  year: number;
+  price: number;
+  mileage: number;
+  color: string;
+  fuelType: FuelType;
+  transmission: Transmission;
+  condition: CarCondition;
+  bodyType?: string;
+  engineSize?: number;
+  horsepower?: number;
+  doors?: number;
+  seats?: number;
+  description?: string;
+  vin?: string;
+  location?: string;
+  country?: string;
+  // Badges
+  isOfficial?: boolean;
+  hasShowroom?: boolean;
+  vinVerified?: boolean;
+  availableByOrder?: boolean;
+  creditAvailable?: boolean;
+  creditRate?: number;
+  barterPossible?: boolean;
+  /** Pre-uploaded S3 URLs — backend attaches as CarMediaItem rows */
+  imageUrls?: string[];
+  videoUrl?: string;
+}
+
+export interface CarFilterParams {
+  make?: string;
+  model?: string;
+  yearMin?: number;
+  yearMax?: number;
+  priceMin?: number;
+  priceMax?: number;
+  mileageMax?: number;
+  fuelType?: FuelType;
+  transmission?: Transmission;
+  condition?: CarCondition;
+  bodyType?: string;
+  location?: string;
+  page?: number;
+  size?: number;
+  sort?: string;
+}
+
+// ─────────────────────────────────────────────
+// Dealer
+// ─────────────────────────────────────────────
+
+export interface Dealer {
+  id: number;
+  companyName: string;
+  description: string | null;
+  logoUrl: string | null;
+  coverPhotoUrl: string | null;
+  website: string | null;
+  address: string | null;
+  city: string | null;
+  country: string | null;
+  phone: string | null;
+  whatsapp: string | null;
+  workingHours: string | null;
+  slug: string | null;
+  verified: boolean;
+  tier: DealerTier;
+  offersFinancing: boolean;
+  offersTradeIn: boolean;
+  offersWarranty: boolean;
+  offersTestDrive: boolean;
+  createdAt: string;
+}
+
+/** Public dealer profile — includes listing count; email only on detail */
+export interface DealerPublic extends Dealer {
+  activeListingCount: number;
+  contactEmail?: string | null;
+}
+
+// ─────────────────────────────────────────────
+// SEO
+// ─────────────────────────────────────────────
+
+export interface SitemapEntry {
+  path: string;
+  lastModified: string;
+}
+
+export interface SitemapData {
+  cars: SitemapEntry[];
+  dealers: SitemapEntry[];
+}
+
+export interface DealerProfileUpdate {
+  description?: string;
+  website?: string;
+  address?: string;
+  city?: string;
+  phone?: string;
+  whatsapp?: string;
+  workingHours?: string;
+  offersFinancing?: boolean;
+  offersTradeIn?: boolean;
+  offersWarranty?: boolean;
+  offersTestDrive?: boolean;
+}
+
+export interface DealerVerificationRequest {
+  showroomAddress: string;
+  businessRegNo?: string;
+  taxId?: string;
+  documents?: string[];
+}
+
+// ─────────────────────────────────────────────
+// Inquiry
+// ─────────────────────────────────────────────
+
+export interface Inquiry {
+  id: number;
+  message: string;
+  contactName: string;
+  contactEmail: string;
+  contactPhone: string | null;
+  read: boolean;
+  carId: number;
+  buyerId: number | null;
+  createdAt: string;
+}
+
+export interface CreateInquiryRequest {
+  message: string;
+  contactName: string;
+  contactEmail: string;
+  contactPhone?: string;
+}
+
+// ─────────────────────────────────────────────
+// Notification
+// ─────────────────────────────────────────────
+
+export interface Notification {
+  id: string;   // UUID
+  type: NotificationType;
+  category: NotificationCategory;
+  title: string;
+  message: string;
+  link: string | null;
+  metadata: Record<string, unknown> | null;
+  read: boolean;
+  createdAt: string;
+}
+
+// ─────────────────────────────────────────────
+// Admin DTOs
+// ─────────────────────────────────────────────
+
+export interface AdminCar {
+  id: number;
+  make: string;
+  model: string;
+  year: number;
+  price: number;
+  status: CarStatus;
+  slug: string | null;
+  vin: string | null;
+  location: string | null;
+  viewCount: number;
+  rejectionReason: string | null;
+  priceBadge: PriceBadge | null;
+  isOfficial: boolean;
+  hasShowroom: boolean;
+  vinVerified: boolean;
+  availableByOrder: boolean;
+  creditAvailable: boolean;
+  creditRate: number | null;
+  barterPossible: boolean;
+  dealerId: number;
+  dealerName: string;
+  dealerEmail: string;
+  dealerVerified: boolean;
+  primaryImageUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminDealer {
+  id: number;
+  companyName: string;
+  email: string;
+  phone: string | null;
+  city: string | null;
+  website: string | null;
+  logoUrl: string | null;
+  slug: string | null;
+  verified: boolean;
+  tier: DealerTier;
+  activeCarsCount: number;
+  totalCarsCount: number;
+  verifiedAt: string | null;
+  verifiedByName: string | null;
+  createdAt: string;
+}
+
+export interface AdminUser {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  role: Role;
+  enabled: boolean;
+  phoneVerified: boolean;
+  emailVerified: boolean;
+  dealerId: number | null;
+  createdAt: string;
+}
+
+export interface AdminStats {
+  totalListings: number;
+  pendingModeration: number;
+  activeListings: number;
+  totalDealers: number;
+  verifiedDealers: number;
+  totalUsers: number;
+  monthlyListings: { month: string; count: number }[];
+  monthlyDealers: { month: string; count: number }[];
+  fuelTypeDistribution: Record<string, number>;
+}
+
+export interface AdminRoleDto {
+  id: number;
+  name: string;
+  description: string | null;
+  permissions: AdminPermissionDto[];
+}
+
+export interface AdminPermissionDto {
+  id: number;
+  key: string;
+  description: string | null;
+}
+
+export interface AdminStaffDto {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  enabled: boolean;
+  superAdmin: boolean;
+  role: AdminRoleDto | null;
+  createdAt: string;
+}
+
+export interface CreateAdminStaffRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  password: string;
+  roleId: number;
+}
+
+export interface UpdateAdminStaffRequest {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  password?: string;
+  enabled?: boolean;
+  roleId?: number;
+}
+
+export interface DealerVerificationRequestDto {
+  id: number;
+  dealerId: number;
+  companyName: string;
+  email: string;
+  status: string;
+  businessRegNo: string | null;
+  taxId: string | null;
+  showroomAddress: string | null;
+  documents: string[] | null;
+  rejectionReason: string | null;
+  createdAt: string;
+}
+
+export interface BulkActionResult {
+  affected: number;
+}

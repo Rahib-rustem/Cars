@@ -1,0 +1,164 @@
+package com.cars.auth;
+
+import com.cars.user.Role;
+import com.cars.user.User;
+import com.cars.user.UserRepository;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import software.amazon.awssdk.services.sns.SnsClient;
+import software.amazon.awssdk.services.sns.model.PublishRequest;
+
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+@Service
+@Slf4j
+public class OtpService {
+
+    private final OtpRepository otpRepository;
+    private final UserRepository userRepository;
+    private final JwtUtil jwtUtil;
+    private final SnsClient snsClient;
+
+    public OtpService(
+            OtpRepository otpRepository,
+            UserRepository userRepository,
+            JwtUtil jwtUtil,
+            @Autowired(required = false) SnsClient snsClient
+    ) {
+        this.otpRepository = otpRepository;
+        this.userRepository = userRepository;
+        this.jwtUtil = jwtUtil;
+        this.snsClient = snsClient;
+    }
+
+    @Value("${app.otp.expiry-minutes:5}")
+    private int otpExpiryMinutes;
+
+    @Value("${app.otp.max-attempts:3}")
+    private int maxAttempts;
+
+    @Value("${app.sms.enabled:false}")
+    private boolean smsEnabled;
+
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    // ─────────────────────────────────────────────
+    // Send OTP
+    // ─────────────────────────────────────────────
+
+    @Transactional
+    public void sendOtp(String phone) {
+        // Rate limiting: max 3 OTPs per 10 minutes
+        LocalDateTime tenMinutesAgo = LocalDateTime.now().minusMinutes(10);
+        long recentCount = otpRepository.countRecentByPhone(phone, tenMinutesAgo);
+        if (recentCount >= 3) {
+            throw new IllegalStateException("Too many OTP requests. Please wait before trying again.");
+        }
+
+        String code = generateCode();
+        OtpCode otp = OtpCode.builder()
+                .phone(phone)
+                .code(code)
+                .expiresAt(LocalDateTime.now().plusMinutes(otpExpiryMinutes))
+                .build();
+        otpRepository.save(otp);
+
+        sendSms(phone, code);
+        log.info("OTP sent to {}", maskPhone(phone));
+    }
+
+    // ─────────────────────────────────────────────
+    // Verify OTP and return JWT
+    // ─────────────────────────────────────────────
+
+    @Transactional
+    public AuthResponse verifyOtp(String phone, String code) {
+        OtpCode otp = otpRepository
+                .findFirstByPhoneAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(phone, LocalDateTime.now())
+                .orElseThrow(() -> new BadCredentialsException("OTP expired or not found"));
+
+        otp.setAttempts(otp.getAttempts() + 1);
+        if (otp.getAttempts() > maxAttempts) {
+            throw new BadCredentialsException("OTP attempt limit exceeded. Please request a new code.");
+        }
+
+        if (!otp.getCode().equals(code)) {
+            otpRepository.save(otp);
+            throw new BadCredentialsException("Invalid OTP code");
+        }
+
+        otp.setUsed(true);
+        otpRepository.save(otp);
+
+        // Create buyer account on first login
+        User user = userRepository.findByPhone(phone)
+                .orElseGet(() -> userRepository.save(
+                        User.builder()
+                                .phone(phone)
+                                .email(phone + "@otp.placeholder")
+                                .password("")
+                                .firstName("")
+                                .lastName("")
+                                .role(Role.BUYER)
+                                .phoneVerified(true)
+                                .build()
+                ));
+
+        if (!user.isEnabled()) {
+            throw new BadCredentialsException("Account is disabled");
+        }
+
+        String token = jwtUtil.generateToken(
+                org.springframework.security.core.userdetails.User
+                        .withUsername(user.getEmail())
+                        .password("{noop}")
+                        .authorities("ROLE_" + user.getRole().name())
+                        .build()
+        );
+
+        return AuthResponse.builder()
+                .token(token)
+                .userId(user.getId())
+                .email(user.getEmail())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .role(user.getRole())
+                .build();
+    }
+
+    // ─────────────────────────────────────────────
+    // Helpers
+    // ─────────────────────────────────────────────
+
+    private String generateCode() {
+        return String.format("%06d", RANDOM.nextInt(1_000_000));
+    }
+
+    private String maskPhone(String phone) {
+        if (phone.length() <= 4) return "****";
+        return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 2);
+    }
+
+    private void sendSms(String phone, String code) {
+        if (!smsEnabled || snsClient == null) {
+            // Development mode: log the OTP instead of sending
+            log.info("[DEV] OTP for {}: {}", maskPhone(phone), code);
+            return;
+        }
+        try {
+            snsClient.publish(PublishRequest.builder()
+                    .phoneNumber(phone)
+                    .message("Cars.az - Doğrulama kodu: " + code + ". 5 dəqiqə ərzində etibarlıdır.")
+                    .build());
+        } catch (Exception e) {
+            log.error("Failed to send SMS to {}: {}", maskPhone(phone), e.getMessage());
+            throw new RuntimeException("SMS göndərilmədi. Bir az sonra cəhd edin.");
+        }
+    }
+}

@@ -1,0 +1,15 @@
+// ── Shared primitives (re-exported from packages/ui) ──────────────────────
+export { Button, type ButtonProps } from './components/Button';
+export { Input, type InputProps } from './components/Input';
+export { Textarea, type TextareaProps } from '@cars/ui/components';
+export { Badge, type BadgeProps } from './components/Badge';
+export { Card, CardHeader, CardBody, CardFooter } from './components/Card';
+export { Select, type SelectProps } from './components/Select';
+export { Spinner } from './components/Spinner';
+export { Tabs, Alert, type AlertProps, PageLoader, FilterPills, type FilterOption, EmptyState } from '@cars/ui/components';
+export { cn } from './utils/cn';
+
+// ── App-specific components (public app only) ──────────────────────────────
+export { ListingImageBadges, ListingDetailBadges, PriceBadge } from './components/ListingBadges';
+export { Pagination } from './components/Pagination';
+export { PhoneInput } from './components/PhoneInput';

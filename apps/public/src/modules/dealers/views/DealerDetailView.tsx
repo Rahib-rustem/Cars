@@ -1,0 +1,113 @@
+import { notFound } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { dealerSchema, breadcrumbSchema } from '@cars/shared/seo';
+import { getT } from '@cars/shared/i18n';
+import { BuildingIcon } from '@cars/ui/icons';
+import type { DealerPublic } from '@cars/types';
+import { Badge, PageLoader } from '@/design-system';
+import { JsonLd } from '@/shared/components/seo/JsonLd';
+import { dealersApi } from '../services/dealersApi';
+import { DealerContactCard } from '../components/DealerContactCard';
+import { DealerListingGrid } from '../components/DealerListingGrid';
+
+const t = getT('az');
+
+export async function getDealer(slug: string): Promise<DealerPublic | null> {
+  try {
+    const isId = /^\d+$/.test(slug);
+    return isId
+      ? await dealersApi.getById(Number(slug))
+      : await dealersApi.getBySlug(slug);
+  } catch {
+    return null;
+  }
+}
+
+interface Props {
+  slug: string;
+  searchParams: Record<string, string>;
+}
+
+export async function DealerDetailView({ slug, searchParams }: Props) {
+  const dealer = await getDealer(slug);
+  if (!dealer) notFound();
+
+  const page = Number(searchParams.page ?? '0') || 0;
+  const sinceYear = dealer.createdAt
+    ? new Date(dealer.createdAt).getFullYear()
+    : null;
+
+  const dealerPath = dealer.slug ? `/dealers/${dealer.slug}` : `/dealers/${dealer.id}`;
+  const breadcrumbs = breadcrumbSchema([
+    { name: t('nav.home'), path: '/' },
+    { name: t('dealers.page.title'), path: '/dealers' },
+    { name: dealer.companyName, path: dealerPath },
+  ]);
+
+  return (
+    <>
+      <JsonLd data={[dealerSchema(dealer), breadcrumbs]} />
+
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <nav className="mb-6 text-sm text-gray-500" aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li><Link href="/" className="hover:text-gray-700">{t('nav.home')}</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link href="/dealers" className="hover:text-gray-700">{t('dealers.page.title')}</Link></li>
+            <li aria-hidden="true">/</li>
+            <li className="font-medium text-gray-900">{dealer.companyName}</li>
+          </ol>
+        </nav>
+
+        <div className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-start">
+          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gray-100">
+            {dealer.logoUrl ? (
+              <Image
+                src={dealer.logoUrl}
+                alt={dealer.companyName}
+                fill
+                className="object-cover"
+                sizes="80px"
+                priority
+              />
+            ) : (
+              <BuildingIcon size={36} className="text-gray-300" />
+            )}
+          </div>
+          <div className="flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-2xl font-bold text-gray-900">{dealer.companyName}</h1>
+              {dealer.verified && (
+                <Badge variant="green">{t('dealer.verified')}</Badge>
+              )}
+            </div>
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
+              {dealer.city && <span>{dealer.city}</span>}
+              {sinceYear && (
+                <span>{t('dealer.since', { year: String(sinceYear) })}</span>
+              )}
+              <span>{t('dealer.active.listings', { count: String(dealer.activeListingCount) })}</span>
+            </div>
+            {dealer.description && (
+              <p className="mt-3 max-w-2xl text-gray-600">{dealer.description}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-3">
+          <aside className="lg:col-span-1">
+            <DealerContactCard dealer={dealer} />
+          </aside>
+          <main className="lg:col-span-2">
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('dealer.listings')}</h2>
+            <Suspense fallback={<PageLoader />}>
+              <DealerListingGrid dealerId={dealer.id} page={page} />
+            </Suspense>
+          </main>
+        </div>
+      </div>
+    </>
+  );
+}

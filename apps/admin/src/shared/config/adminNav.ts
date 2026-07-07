@@ -1,0 +1,53 @@
+import type { ComponentType, SVGProps } from 'react';
+import {
+  BarChartIcon,
+  SearchIcon,
+  CarIcon,
+  BuildingIcon,
+  UsersIcon,
+  TrendingUpIcon,
+  SettingsIcon,
+  UserIcon,
+} from '@cars/ui/icons';
+import { hasPermissionKey } from '@/shared/utils/hasPermissionKey';
+
+type IconComponent = ComponentType<SVGProps<SVGSVGElement> & { size?: number }>;
+
+export interface AdminNavItem {
+  to: string;
+  labelKey: string;
+  Icon: IconComponent;
+  permission: string;
+}
+
+/** Sidebar nav + default landing route order (first match wins). */
+export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
+  { to: '/dashboard', labelKey: 'admin.dash.title', Icon: BarChartIcon, permission: 'dashboard.read' },
+  { to: '/moderation', labelKey: 'admin.mod.title', Icon: SearchIcon, permission: 'moderation.read' },
+  { to: '/cars', labelKey: 'admin.cars.title', Icon: CarIcon, permission: 'cars.read' },
+  { to: '/dealers', labelKey: 'admin.dealers.title', Icon: BuildingIcon, permission: 'dealers.read' },
+  { to: '/users', labelKey: 'admin.users.title', Icon: UsersIcon, permission: 'users.read' },
+  { to: '/admin-users', labelKey: 'admin.staff.title', Icon: UserIcon, permission: 'admin_users.manage' },
+  { to: '/statistics', labelKey: 'admin.stats.title', Icon: TrendingUpIcon, permission: 'statistics.read' },
+  { to: '/roles', labelKey: 'admin.roles.title', Icon: SettingsIcon, permission: 'roles.manage' },
+];
+
+export function getFirstAccessibleAdminPath(
+  permissions: string[],
+  isSuperAdmin: boolean,
+): string {
+  if (isSuperAdmin) return '/dashboard';
+  const match = ADMIN_NAV_ITEMS.find((item) => hasPermissionKey(permissions, item.permission));
+  return match?.to ?? '/dashboard';
+}
+
+export function canAccessAdminPath(
+  permissions: string[],
+  path: string,
+  isSuperAdmin: boolean,
+): boolean {
+  if (isSuperAdmin) return true;
+  const item = ADMIN_NAV_ITEMS.find((nav) => nav.to === path);
+  if (!item) return true;
+  return hasPermissionKey(permissions, item.permission);
+}

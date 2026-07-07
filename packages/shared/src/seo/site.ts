@@ -1,0 +1,22 @@
+/** Central site configuration for SEO — single source of truth */
+
+const DEFAULT_SITE_URL = 'https://cars.az';
+
+/** Public site origin (no trailing slash). Override via NEXT_PUBLIC_SITE_URL */
+export function getSiteUrl(): string {
+  const fromEnv =
+    typeof process !== 'undefined'
+      ? process.env.NEXT_PUBLIC_SITE_URL
+      : undefined;
+  return (fromEnv ?? DEFAULT_SITE_URL).replace(/\/$/, '');
+}
+
+export const SITE_NAME = 'Cars.az';
+export const SITE_LOCALE = 'az_AZ';
+export const SITE_LANGUAGE = 'az';
+
+/** Build absolute URL from a path segment */
+export function absoluteUrl(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return `${getSiteUrl()}${normalized}`;
+}

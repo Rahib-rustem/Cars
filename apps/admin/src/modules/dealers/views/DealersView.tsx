@@ -1,0 +1,273 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  useGetDealersQuery,
+  useVerifyDealerMutation,
+  useGetVerificationRequestsQuery,
+  useApproveVerificationRequestMutation,
+  useRejectVerificationRequestMutation,
+} from '@/services/endpoints/dealers/dealersApi';
+import type { AdminDealer, DealerVerificationFilter, DealerVerificationRequestDto } from '@cars/types';
+import { DealerVerificationFilter as DVF } from '@cars/types';
+import {
+  Button,
+  Badge,
+  FilterPills,
+  Tabs,
+  Card,
+  CardBody,
+  Input,
+  type FilterOption,
+} from '@cars/ui/components';
+import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { formatShortDate } from '@cars/shared';
+import { t } from '@/shared/utils/t';
+import { useServerTable } from '@/shared/hooks/useServerTable';
+import { getTableLabels } from '@/shared/utils/tableLabels';
+
+const FILTER_OPTIONS: FilterOption<DealerVerificationFilter>[] = [
+  { value: DVF.ALL, label: t('common.all') },
+  { value: DVF.UNVERIFIED, label: t('admin.dealers.unverified') },
+  { value: DVF.VERIFIED, label: t('admin.dealers.verified') },
+];
+
+function filterToParams(filter: DealerVerificationFilter): Record<string, unknown> {
+  if (filter === DVF.ALL) return {};
+  if (filter === DVF.VERIFIED) return { verified: true };
+  if (filter === DVF.UNVERIFIED) return { verified: false };
+  return {};
+}
+
+function DealersTab() {
+  const [filter, setFilter] = useState<DealerVerificationFilter>(DVF.ALL);
+  const table = useServerTable(20);
+  const [verifyDealer] = useVerifyDealerMutation();
+
+  useEffect(() => {
+    table.setPage(0);
+  }, [filter, table.setPage]);
+
+  const { data: page, isLoading, isFetching } = useGetDealersQuery(
+    { ...table.queryParams, ...filterToParams(filter) },
+    { refetchOnMountOrArgChange: true },
+  );
+
+  const columns = useMemo<DataTableColumn<AdminDealer>[]>(
+    () => [
+      {
+        key: 'companyName',
+        label: t('dealer.title'),
+        sortable: true,
+        render: (d) => (
+          <div>
+            <p className="font-medium text-gray-900">{d.companyName}</p>
+            <p className="text-xs text-gray-400">{d.city ?? '—'}</p>
+          </div>
+        ),
+      },
+      { key: 'email', label: t('auth.email'), sortable: true },
+      {
+        key: 'activeCarsCount',
+        label: t('dealer.listings'),
+        sortable: true,
+        render: (d) => (
+          <>
+            <span className="font-medium">{d.activeCarsCount}</span>
+            <span className="text-gray-400"> / {d.totalCarsCount}</span>
+          </>
+        ),
+      },
+      {
+        key: 'verified',
+        label: t('car.status'),
+        sortable: true,
+        render: (d) =>
+          d.verified ? (
+            <Badge variant="green">
+              {t('admin.dealers.verified')} · {d.tier}
+            </Badge>
+          ) : (
+            <Badge variant="orange">{t('status.pending')}</Badge>
+          ),
+      },
+      {
+        key: 'createdAt',
+        label: t('admin.users.registered'),
+        sortable: true,
+        render: (d) => <span className="text-gray-500">{formatShortDate(d.createdAt)}</span>,
+      },
+    ],
+    [],
+  );
+
+  return (
+    <div className="space-y-4">
+      <FilterPills
+        options={FILTER_OPTIONS}
+        value={filter}
+        onChange={(v) => setFilter(v as DealerVerificationFilter)}
+      />
+      <DataTable
+        columns={columns}
+        data={page?.content ?? []}
+        labels={getTableLabels()}
+        loading={isLoading || isFetching}
+        storageKey="admin-dealers"
+        selectable
+        serverSide
+        searchValue={table.search}
+        onSearchChange={table.setSearch}
+        sort={table.sort}
+        onSortChange={table.setSort}
+        pagination={table.paginationProps(page)}
+        rowKey="id"
+        actions={(d) =>
+          !d.verified ? (
+            <Button size="sm" onClick={() => verifyDealer({ id: d.id, tier: 'TIER_2' })}>
+              {t('action.verify')}
+            </Button>
+          ) : null
+        }
+      />
+    </div>
+  );
+}
+
+function VerificationRequestsTab() {
+  const table = useServerTable(20);
+  const { data: page, isLoading, isFetching } = useGetVerificationRequestsQuery({
+    status: 'PENDING',
+    ...table.queryParams,
+  });
+  const [approve] = useApproveVerificationRequestMutation();
+  const [reject] = useRejectVerificationRequestMutation();
+  const [rejectTarget, setRejectTarget] = useState<number | null>(null);
+  const [rejectReason, setRejectReason] = useState('');
+  const [loadingId, setLoadingId] = useState<number | null>(null);
+
+  const columns = useMemo<DataTableColumn<DealerVerificationRequestDto>[]>(
+    () => [
+      {
+        key: 'companyName',
+        label: t('dealer.title'),
+        render: (r) => (
+          <div>
+            <p className="font-medium">{r.companyName}</p>
+            <p className="text-xs text-gray-400">{r.email}</p>
+          </div>
+        ),
+      },
+      { key: 'businessRegNo', label: t('admin.verification.regNo') },
+      { key: 'taxId', label: t('admin.verification.taxId') },
+      {
+        key: 'showroomAddress',
+        label: t('admin.verification.address'),
+        render: (r) => r.showroomAddress ?? '—',
+      },
+      {
+        key: 'createdAt',
+        label: t('admin.users.registered'),
+        sortable: true,
+        render: (r) => formatShortDate(r.createdAt),
+      },
+    ],
+    [],
+  );
+
+  async function handleApprove(id: number) {
+    setLoadingId(id);
+    try {
+      await approve(id).unwrap();
+    } finally {
+      setLoadingId(null);
+    }
+  }
+
+  async function confirmReject() {
+    if (!rejectTarget || !rejectReason.trim()) return;
+    setLoadingId(rejectTarget);
+    try {
+      await reject({ id: rejectTarget, reason: rejectReason.trim() }).unwrap();
+      setRejectTarget(null);
+      setRejectReason('');
+    } finally {
+      setLoadingId(null);
+    }
+  }
+
+  return (
+    <>
+      <DataTable
+        columns={columns}
+        data={page?.content ?? []}
+        labels={getTableLabels()}
+        loading={isLoading || isFetching}
+        emptyIcon="📋"
+        storageKey="admin-verification"
+        serverSide
+        searchable={false}
+        pagination={table.paginationProps(page)}
+        rowKey="id"
+        actions={(r) => (
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => { setRejectTarget(r.id); setRejectReason(''); }}
+              isLoading={loadingId === r.id}
+            >
+              {t('action.reject')}
+            </Button>
+            <Button size="sm" onClick={() => handleApprove(r.id)} isLoading={loadingId === r.id}>
+              {t('action.approve')}
+            </Button>
+          </div>
+        )}
+      />
+
+      {rejectTarget !== null && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <Card className="w-full max-w-md">
+            <CardBody className="space-y-4">
+              <h2 className="text-lg font-semibold">{t('admin.verification.rejectTitle')}</h2>
+              <Input
+                label={t('admin.mod.reject.reason')}
+                value={rejectReason}
+                onChange={(e) => setRejectReason(e.target.value)}
+                autoFocus
+              />
+              <div className="flex justify-end gap-2">
+                <Button variant="secondary" onClick={() => setRejectTarget(null)}>
+                  {t('action.cancel')}
+                </Button>
+                <Button onClick={confirmReject} disabled={!rejectReason.trim()} isLoading={loadingId === rejectTarget}>
+                  {t('action.reject')}
+                </Button>
+              </div>
+            </CardBody>
+          </Card>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function DealersView() {
+  const [tab, setTab] = useState('dealers');
+
+  return (
+    <div className="space-y-5">
+      <h1 className="text-2xl font-bold text-gray-900">{t('admin.dealers.title')}</h1>
+
+      <Tabs
+        tabs={[
+          { key: 'dealers', label: t('admin.dealers.tab.all') },
+          { key: 'verification', label: t('admin.dealers.tab.verification') },
+        ]}
+        active={tab}
+        onChange={setTab}
+      />
+
+      {tab === 'dealers' ? <DealersTab /> : <VerificationRequestsTab />}
+    </div>
+  );
+}
