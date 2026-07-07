@@ -62,10 +62,11 @@ export function capitalize(str: string): string {
 import type { FuelType, Transmission, CarCondition, PriceBadge } from '@cars/types';
 
 export const FUEL_TYPE_LABELS: Record<FuelType, string> = {
-  PETROL: 'Benzin',
+  GASOLINE: 'Benzin',
   DIESEL: 'Dizel',
   ELECTRIC: 'Elektrik',
   HYBRID: 'Hibrid',
+  PLUG_IN_HYBRID: 'Plug-in hibrid',
   LPG: 'Qaz (LPG)',
   CNG: 'CNG',
 };
@@ -80,7 +81,7 @@ export const TRANSMISSION_LABELS: Record<Transmission, string> = {
 export const CONDITION_LABELS: Record<CarCondition, string> = {
   NEW: 'Yeni',
   USED: 'İşlənmiş',
-  SALVAGE: 'Zərərli',
+  CERTIFIED_PRE_OWNED: 'Sertifikatlı',
 };
 
 export const PRICE_BADGE_CONFIG: Record<PriceBadge, { label: string; color: string }> = {

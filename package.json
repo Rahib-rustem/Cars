@@ -19,7 +19,9 @@
     "type-check": "turbo type-check",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
-    "db:logs": "docker compose logs -f postgres"
+    "db:logs": "docker compose logs -f postgres",
+    "s3:setup-dev": "bash scripts/setup-s3-dev-bucket.sh",
+    "s3:verify": "bash scripts/verify-s3-mode.sh"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.19.1",

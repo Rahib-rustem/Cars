@@ -31,7 +31,11 @@ public class MediaService {
     private static final Set<String> ALLOWED_IMAGE_TYPES = Set.of(
             "image/jpeg", "image/png", "image/webp"
     );
+    private static final Set<String> ALLOWED_VIDEO_TYPES = Set.of(
+            "video/mp4", "video/quicktime"
+    );
     private static final long MAX_IMAGE_BYTES = 10 * 1024 * 1024L;
+    private static final long MAX_VIDEO_BYTES = 200 * 1024 * 1024L;
 
     private final CarRepository carRepository;
     private final CarMediaRepository carMediaRepository;
@@ -68,15 +72,30 @@ public class MediaService {
         this.s3Presigner = s3Presigner;
     }
 
-    /** Pre-create upload — dealer uploads before listing exists */
+    /** Pre-create upload — user uploads before listing exists */
     public PresignResponse createPresignedUpload(Long userId, PresignRequest request) {
         String contentType = request.getContentType() != null ? request.getContentType() : "image/jpeg";
-        if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
-            throw new IllegalArgumentException("Unsupported content type: " + contentType);
+        boolean isVideo = "VIDEO".equalsIgnoreCase(request.getMediaType());
+
+        if (isVideo) {
+            if (!ALLOWED_VIDEO_TYPES.contains(contentType)) {
+                throw new IllegalArgumentException("Unsupported video type: " + contentType);
+            }
+            if (request.getFileSize() != null && request.getFileSize() > MAX_VIDEO_BYTES) {
+                throw new IllegalArgumentException("Video exceeds maximum size of 200 MB");
+            }
+        } else {
+            if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
+                throw new IllegalArgumentException("Unsupported content type: " + contentType);
+            }
+            if (request.getFileSize() != null && request.getFileSize() > MAX_IMAGE_BYTES) {
+                throw new IllegalArgumentException("Image exceeds maximum size of 10 MB");
+            }
         }
 
         String ext = extensionFromFilename(request.getFilename(), contentType);
-        String storageKey = String.format("%d/%s%s", userId, UUID.randomUUID(), ext);
+        String folder = isVideo ? "videos" : "photos";
+        String storageKey = String.format("%d/%s/%s%s", userId, folder, UUID.randomUUID(), ext);
 
         if (!awsEnabled) {
             String uploadUrl = backendPublicUrl + "/api/media/local/" + storageKey;
@@ -113,7 +132,7 @@ public class MediaService {
         Car car = carRepository.findById(carId)
                 .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Car not found"));
 
-        if (!car.getDealer().getUser().getId().equals(userId)) {
+        if (!car.isOwnedBy(userId)) {
             throw new AccessDeniedException("Not authorized");
         }
 
@@ -154,7 +173,7 @@ public class MediaService {
         CarMedia media = carMediaRepository.findById(mediaId)
                 .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Media not found"));
 
-        if (!media.getCar().getDealer().getUser().getId().equals(userId)) {
+        if (!media.getCar().isOwnedBy(userId)) {
             throw new AccessDeniedException("Not authorized");
         }
 
@@ -210,6 +229,8 @@ public class MediaService {
         }
         if ("image/png".equals(contentType)) return ".png";
         if ("image/webp".equals(contentType)) return ".webp";
+        if ("video/mp4".equals(contentType)) return ".mp4";
+        if ("video/quicktime".equals(contentType)) return ".mov";
         return ".jpg";
     }
 

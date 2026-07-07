@@ -46,6 +46,10 @@ public class OtpService {
     @Value("${app.sms.enabled:false}")
     private boolean smsEnabled;
 
+    /** Dev only: include OTP in POST /otp/send JSON (never enable in production). */
+    @Value("${app.otp.expose-code-in-response:false}")
+    private boolean exposeCodeInResponse;
+
     private static final SecureRandom RANDOM = new SecureRandom();
 
     // ─────────────────────────────────────────────
@@ -53,7 +57,7 @@ public class OtpService {
     // ─────────────────────────────────────────────
 
     @Transactional
-    public void sendOtp(String phone) {
+    public OtpSendResponse sendOtp(String phone) {
         // Rate limiting: max 3 OTPs per 10 minutes
         LocalDateTime tenMinutesAgo = LocalDateTime.now().minusMinutes(10);
         long recentCount = otpRepository.countRecentByPhone(phone, tenMinutesAgo);
@@ -71,6 +75,14 @@ public class OtpService {
 
         sendSms(phone, code);
         log.info("OTP sent to {}", maskPhone(phone));
+
+        OtpSendResponse.OtpSendResponseBuilder response = OtpSendResponse.builder()
+                .message("OTP sent");
+        if (exposeCodeInResponse || !smsEnabled) {
+            response.code(code);
+            log.info("[DEV] OTP code returned in API response for {}", maskPhone(phone));
+        }
+        return response.build();
     }
 
     // ─────────────────────────────────────────────

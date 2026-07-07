@@ -53,7 +53,7 @@ public class CarController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('DEALER')")
+    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
     public ResponseEntity<CarResponse> createCar(
             @Valid @RequestBody CreateCarRequest request,
             @AuthenticationPrincipal User user
@@ -62,7 +62,7 @@ public class CarController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('DEALER')")
+    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
     public ResponseEntity<CarResponse> updateCar(
             @PathVariable Long id,
             @Valid @RequestBody CreateCarRequest request,
@@ -72,7 +72,7 @@ public class CarController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('DEALER', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
     public ResponseEntity<Void> deleteCar(
             @PathVariable Long id,
             @AuthenticationPrincipal User user
@@ -83,7 +83,7 @@ public class CarController {
     }
 
     @PatchMapping("/{id}/sold")
-    @PreAuthorize("hasRole('DEALER')")
+    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
     public ResponseEntity<CarResponse> markSold(
             @PathVariable Long id,
             @AuthenticationPrincipal User user

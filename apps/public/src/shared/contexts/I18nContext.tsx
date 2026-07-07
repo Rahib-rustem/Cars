@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { getT, type Locale, type TranslationKey, DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@cars/shared/i18n';
 import { getCookie, setCookie } from '@cars/shared';
 
@@ -13,10 +13,14 @@ interface I18nContextValue {
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(() => {
+  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+
+  useEffect(() => {
     const saved = getCookie('locale') as Locale | null;
-    return saved && SUPPORTED_LOCALES.includes(saved) ? saved : DEFAULT_LOCALE;
-  });
+    if (saved && SUPPORTED_LOCALES.includes(saved)) {
+      setLocaleState(saved);
+    }
+  }, []);
 
   const setLocale = useCallback((newLocale: Locale) => {
     setLocaleState(newLocale);

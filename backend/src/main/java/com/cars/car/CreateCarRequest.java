@@ -63,6 +63,7 @@ public class CreateCarRequest {
     private Boolean barterPossible;
 
     /** Pre-uploaded S3 URLs — attached as CarMedia rows on create/update */
-    private java.util.List<String> imageUrls;
+    @NotEmpty(message = "At least one photo is required")
+    private java.util.List<@NotBlank String> imageUrls;
     private String videoUrl;
 }

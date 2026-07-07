@@ -1,23 +1,41 @@
 'use client';
 
-import { Input, Select, Textarea, CitySelect } from '@/design-system';
+import { useMemo } from 'react';
+import { Input, Textarea, CitySelect } from '@/design-system';
+import { IconSelect } from '@cars/ui/icon-select';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
-import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
+import { getListingSuggestions } from '@cars/shared/listing-suggestions';
+import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
+import type { TranslationKey } from '@cars/shared/i18n';
+import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import type { ListingFormState } from './listingFormSchema';
+import { AiSuggestionsPanel } from './AiSuggestionsPanel';
+import { getFuelOptions, getTransmissionOptions } from './listingFormIcons';
 
 interface Props {
-  form:    ListingFormState;
-  errors:  string[];
+  form: ListingFormState;
+  errors: string[];
   onChange: (patch: Partial<ListingFormState>) => void;
+}
+
+function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): string {
+  return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
 }
 
 export function Step2Specs({ form, errors, onChange }: Props) {
   const { t } = useI18n();
   const loadCities = useLoadCities();
-
-  const fuelOptions         = Object.entries(FUEL_TYPE_LABELS).map(([v, l]) => ({ value: v, label: l }));
-  const transmissionOptions = Object.entries(TRANSMISSION_LABELS).map(([v, l]) => ({ value: v, label: l }));
+  const suggestions = useMemo(
+    () =>
+      getListingSuggestions({
+        make: form.make,
+        model: form.model,
+        year: form.year,
+        condition: form.condition,
+      }),
+    [form.make, form.model, form.year, form.condition],
+  );
 
   return (
     <div className="space-y-6">
@@ -42,19 +60,19 @@ export function Step2Specs({ form, errors, onChange }: Props) {
           error={errors.includes('mileage') ? t('car.mileage') : undefined}
           required
         />
-        <Select
+        <IconSelect
           label={t('car.fuel')}
-          options={fuelOptions}
+          options={getFuelOptions()}
           value={form.fuelType}
-          onChange={(e) => onChange({ fuelType: e.target.value as ListingFormState['fuelType'] })}
+          onChange={(fuelType) => onChange({ fuelType: fuelType as ListingFormState['fuelType'] })}
           placeholder={t('action.filter')}
           error={errors.includes('fuelType') ? t('car.fuel') : undefined}
         />
-        <Select
+        <IconSelect
           label={t('car.transmission')}
-          options={transmissionOptions}
+          options={getTransmissionOptions()}
           value={form.transmission}
-          onChange={(e) => onChange({ transmission: e.target.value as ListingFormState['transmission'] })}
+          onChange={(transmission) => onChange({ transmission: transmission as ListingFormState['transmission'] })}
           placeholder={t('action.filter')}
           error={errors.includes('transmission') ? t('car.transmission') : undefined}
         />
@@ -116,49 +134,49 @@ export function Step2Specs({ form, errors, onChange }: Props) {
 
       <Textarea
         label={t('car.description')}
-        placeholder="Avtomobil haqqında ətraflı məlumat..."
+        placeholder={t('car.description.placeholder')}
         rows={4}
         value={form.description}
         onChange={(e) => onChange({ description: e.target.value })}
       />
 
-      {/* Listing badges */}
-      <div>
-        <p className="mb-3 text-sm font-medium text-gray-700">Elan nişanları</p>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {([
-            ['isOfficial',       t('badge.official')],
-            ['hasShowroom',      t('badge.showroom')],
-            ['vinVerified',      t('badge.vin')],
-            ['availableByOrder', t('badge.order')],
-            ['barterPossible',   t('badge.barter')],
-            ['creditAvailable',  t('badge.credit')],
-          ] as [keyof ListingFormState, string][]).map(([key, label]) => (
-            <label key={key} className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 p-3 hover:bg-gray-50">
-              <input
-                type="checkbox"
-                checked={form[key] as boolean}
-                onChange={(e) => onChange({ [key]: e.target.checked })}
-                className="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
-              />
-              <span className="text-sm text-gray-700">{label}</span>
-            </label>
-          ))}
-        </div>
-        {form.creditAvailable && (
-          <div className="mt-3">
-            <Input
-              label={`${t('car.credit.rate')} (%)`}
-              type="number"
-              placeholder="12"
-              min={0}
-              max={100}
-              value={form.creditRate}
-              onChange={(e) => onChange({ creditRate: e.target.value })}
-            />
-          </div>
-        )}
-      </div>
+      <AiSuggestionsPanel
+        suggestions={suggestions}
+        onApply={(patch) => {
+          const updates: Partial<ListingFormState> = {};
+          if (patch.priceMin != null && patch.priceMax != null) {
+            updates.price = String(Math.round((patch.priceMin + patch.priceMax) / 2));
+          }
+          if (patch.fuelType) updates.fuelType = patch.fuelType;
+          if (patch.transmission) updates.transmission = patch.transmission;
+          if (patch.description) updates.description = patch.description;
+          onChange(updates);
+        }}
+      />
+
+      <ListingBadgePicker
+        title={t('car.listingBadges')}
+        value={{
+          isOfficial: form.isOfficial,
+          hasShowroom: form.hasShowroom,
+          vinVerified: form.vinVerified,
+          availableByOrder: form.availableByOrder,
+          barterPossible: form.barterPossible,
+          creditAvailable: form.creditAvailable,
+          creditRate: form.creditRate ? Number(form.creditRate) : null,
+        }}
+        onChange={(patch) => {
+          const { creditRate, ...rest } = patch;
+          onChange({
+            ...rest,
+            ...(creditRate !== undefined
+              ? { creditRate: creditRate != null ? String(creditRate) : '' }
+              : {}),
+          });
+        }}
+        getLabel={(key) => badgeLabel(key, t)}
+        creditRateLabel={t('car.creditRate.label')}
+      />
     </div>
   );
 }

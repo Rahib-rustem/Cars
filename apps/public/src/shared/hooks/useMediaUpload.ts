@@ -1,0 +1,114 @@
+'use client';
+
+import { useCallback, useState } from 'react';
+import { LISTING_MEDIA, validateImageFile, validateVideoFile } from '@cars/shared/media';
+import { apiClient, getAuthToken } from '@/shared/libs/api';
+
+interface PresignedResponse {
+  uploadUrl: string;
+  publicUrl: string;
+}
+
+export async function uploadFileViaPresign(file: File, mediaType: 'IMAGE' | 'VIDEO'): Promise<string> {
+  const { data } = await apiClient.post<PresignedResponse>('/media/presign', {
+    filename: file.name,
+    contentType: file.type,
+    mediaType,
+    fileSize: file.size,
+  });
+
+  const headers: Record<string, string> = { 'Content-Type': file.type };
+  if (data.uploadUrl.includes('/api/media/local/')) {
+    const token = getAuthToken();
+    if (token) headers.Authorization = `Bearer ${token}`;
+  }
+
+  const res = await fetch(data.uploadUrl, { method: 'PUT', body: file, headers });
+  if (!res.ok) throw new Error('Upload failed');
+  return data.publicUrl;
+}
+
+/** Upload guest-selected files after OTP login. */
+export async function uploadPendingMedia(
+  images: File[],
+  video: File | null,
+  onProgress?: (message: string) => void,
+): Promise<{ imageUrls: string[]; videoUrl: string }> {
+  const imageUrls: string[] = [];
+
+  for (let i = 0; i < images.length; i++) {
+    onProgress?.(`${i + 1}/${images.length}`);
+    imageUrls.push(await uploadFileViaPresign(images[i], 'IMAGE'));
+  }
+
+  let videoUrl = '';
+  if (video) {
+    onProgress?.('video');
+    videoUrl = await uploadFileViaPresign(video, 'VIDEO');
+  }
+
+  return { imageUrls, videoUrl };
+}
+
+export function useMediaUpload() {
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState('');
+  const [error, setError] = useState('');
+
+  const uploadImages = useCallback(async (files: FileList | File[], currentCount: number) => {
+    const list = Array.from(files);
+    if (currentCount + list.length > LISTING_MEDIA.maxImages) {
+      setError('maxPhotos');
+      return null;
+    }
+
+    setUploading(true);
+    setError('');
+    const uploaded: string[] = [];
+
+    try {
+      for (let i = 0; i < list.length; i++) {
+        const file = list[i];
+        const check = validateImageFile(file);
+        if (!check.ok) {
+          setError(check.error === 'size' ? 'imageSize' : 'imageType');
+          break;
+        }
+        setProgress(`${i + 1}/${list.length}`);
+        uploaded.push(await uploadFileViaPresign(file, 'IMAGE'));
+      }
+      return uploaded;
+    } catch {
+      setError('uploadFailed');
+      return null;
+    } finally {
+      setUploading(false);
+      setProgress('');
+    }
+  }, []);
+
+  const uploadVideo = useCallback(async (file: File) => {
+    const check = validateVideoFile(file);
+    if (!check.ok) {
+      setError(check.error === 'size' ? 'videoSize' : 'videoType');
+      return null;
+    }
+
+    setUploading(true);
+    setError('');
+    try {
+      setProgress('1/1');
+      return await uploadFileViaPresign(file, 'VIDEO');
+    } catch {
+      setError('uploadFailed');
+      return null;
+    } finally {
+      setUploading(false);
+      setProgress('');
+    }
+  }, []);
+
+  const clearError = useCallback(() => setError(''), []);
+
+  return { uploading, progress, error, uploadImages, uploadVideo, clearError };
+}

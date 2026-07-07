@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="az" className={inter.variable}>
-      <body className="min-h-screen flex flex-col font-sans">
+    <html lang="az" className={inter.variable} suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col font-sans" suppressHydrationWarning>
         <I18nProvider>
           <OverlaysProvider>
             <AuthProvider>

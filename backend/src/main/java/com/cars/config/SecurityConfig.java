@@ -49,7 +49,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/seo/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/media/files/**").permitAll()
                 .requestMatchers("/api/dashboard/**").hasRole("DEALER")
-                .requestMatchers("/api/media/presign").hasRole("DEALER")
+                .requestMatchers("/api/account/**").hasAnyRole("BUYER", "DEALER", "ADMIN")
+                .requestMatchers("/api/media/presign").hasAnyRole("DEALER", "BUYER", "ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/media/local/**").hasAnyRole("DEALER", "BUYER", "ADMIN")
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers("/ws/**").permitAll()   // WebSocket — JWT validated in handshake
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")

@@ -1,4 +1,7 @@
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/CarsApplication.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/account/AccountController.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/account/AccountService.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/account/AccountSummaryResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/admin/AdminController.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/admin/AdminMeController.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/admin/AdminPageUtils.java
@@ -55,6 +58,7 @@
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/OtpCode.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/OtpRepository.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/OtpRequest.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/OtpSendResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/OtpService.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/OtpVerifyRequest.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/PasswordResetToken.java

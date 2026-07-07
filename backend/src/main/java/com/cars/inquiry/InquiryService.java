@@ -33,9 +33,11 @@ public class InquiryService {
                 .build();
 
         Inquiry saved = inquiryRepository.save(inquiry);
-        Long dealerUserId = car.getDealer().getUser().getId();
-        notificationService.inquiryReceived(dealerUserId, saved.getId(),
-                car.getMake() + " " + car.getModel());
+        User seller = car.getSellerUser();
+        if (seller != null) {
+            notificationService.inquiryReceived(seller.getId(), saved.getId(),
+                    car.getMake() + " " + car.getModel());
+        }
         return saved;
     }
 

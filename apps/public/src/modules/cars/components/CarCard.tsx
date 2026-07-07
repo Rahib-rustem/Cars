@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Car } from '@cars/types';
 import { Badge } from '@/design-system';
 import { CarIcon } from '@cars/ui/icons';
 import { formatPrice, formatMileage, FUEL_TYPE_LABELS } from '@cars/shared';
 import { ListingImageBadges, PriceBadge } from '@/design-system';
+import { ListingImage } from '@/shared/components/ListingImage';
 
 interface CarCardProps {
   car: Car;
@@ -20,7 +20,7 @@ export function CarCard({ car }: CarCardProps) {
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-t-xl bg-gray-100">
         {car.primaryImageUrl ? (
-          <Image
+          <ListingImage
             src={car.primaryImageUrl}
             alt={`${car.make} ${car.model} ${car.year}`}
             fill

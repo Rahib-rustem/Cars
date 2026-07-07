@@ -7,10 +7,16 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button } from '@/design-system';
 import { MenuIcon, XIcon, LogoutIcon } from '@cars/ui/icons';
 
+function accountHref(role: string | undefined): string {
+  if (role === 'DEALER' || role === 'ADMIN') return '/dashboard';
+  return '/account';
+}
+
 export function Navbar() {
   const { user, logout } = useAuth();
   const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
+  const homeLink = user ? accountHref(user.role) : '/login';
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur-sm">
@@ -32,16 +38,24 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           {user ? (
             <>
-              <Link href="/dashboard"><Button variant="ghost" size="sm">{t('nav.dashboard')}</Button></Link>
-              <Link href="/cars/create"><Button size="sm">{t('nav.post')}</Button></Link>
+              <Button variant="ghost" size="sm" asChild>
+                <Link href={homeLink}>{user.role === 'BUYER' ? t('account.title') : t('nav.dashboard')}</Link>
+              </Button>
+              <Button size="sm" asChild>
+                <Link href="/cars/create">{t('nav.post')}</Link>
+              </Button>
               <Button variant="ghost" size="sm" leftIcon={<LogoutIcon size={15} />} onClick={logout} className="hidden md:inline-flex">
                 {t('nav.logout')}
               </Button>
             </>
           ) : (
             <>
-              <Link href="/login"><Button variant="ghost" size="sm">{t('nav.login')}</Button></Link>
-              <Link href="/cars/create"><Button size="sm">{t('nav.post')}</Button></Link>
+              <Button variant="ghost" size="sm" asChild>
+                <Link href="/login">{t('nav.login')}</Link>
+              </Button>
+              <Button size="sm" asChild>
+                <Link href="/cars/create">{t('nav.post')}</Link>
+              </Button>
             </>
           )}
           <Button
@@ -66,8 +80,8 @@ export function Navbar() {
               {t('nav.dealers')}
             </Link>
             {user && (
-              <Link href="/dashboard" className="py-2 text-sm font-medium text-gray-700" onClick={() => setMenuOpen(false)}>
-                {t('nav.dashboard')}
+              <Link href={homeLink} className="py-2 text-sm font-medium text-gray-700" onClick={() => setMenuOpen(false)}>
+                {user.role === 'BUYER' ? t('account.title') : t('nav.dashboard')}
               </Link>
             )}
           </div>

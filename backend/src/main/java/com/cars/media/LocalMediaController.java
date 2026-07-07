@@ -27,7 +27,7 @@ public class LocalMediaController {
     private String storagePath;
 
     @PutMapping("/{*relativeKey}")
-    @PreAuthorize("hasRole('DEALER')")
+    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
     public ResponseEntity<Void> upload(
             @PathVariable String relativeKey,
             @RequestBody byte[] body,

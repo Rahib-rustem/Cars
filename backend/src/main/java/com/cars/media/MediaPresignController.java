@@ -16,7 +16,7 @@ public class MediaPresignController {
     private final MediaService mediaService;
 
     @PostMapping("/presign")
-    @PreAuthorize("hasRole('DEALER')")
+    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
     public ResponseEntity<PresignResponse> presign(
             @RequestBody PresignRequest request,
             @AuthenticationPrincipal User user

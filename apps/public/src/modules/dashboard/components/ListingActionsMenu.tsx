@@ -12,9 +12,10 @@ interface Props {
   id: number;
   status: CarStatus;
   onDone: () => void;
+  editPath?: string;
 }
 
-export function ListingActionsMenu({ id, status, onDone }: Props) {
+export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
   const { t } = useI18n();
   const router = useRouter();
   const confirm = useConfirm();
@@ -66,7 +67,7 @@ export function ListingActionsMenu({ id, status, onDone }: Props) {
     {
       key: 'edit',
       label: t('action.edit'),
-      onClick: () => router.push(`/dashboard/listings/${id}/edit`),
+      onClick: () => router.push(editPath ?? `/dashboard/listings/${id}/edit`),
       disabled: busy,
     },
     ...(status === 'ACTIVE'

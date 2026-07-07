@@ -6,6 +6,7 @@ import { Button, Input, Alert } from '@cars/ui/components';
 import { EyeIcon, EyeOffIcon } from '@cars/ui/icons';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useLoginRedirect } from '@/shared/hooks/useLoginRedirect';
 import { authApi } from '../services/authApi';
 import { AsyncStatus } from '@cars/types';
 
@@ -13,6 +14,7 @@ export function DealerLoginForm() {
   const router    = useRouter();
   const { login } = useAuth();
   const { t }     = useI18n();
+  const redirectTo = useLoginRedirect('/dashboard');
 
   const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
@@ -29,7 +31,7 @@ export function DealerLoginForm() {
       const res = await authApi.login({ email, password });
       login(res.data);
       setStatus(AsyncStatus.SUCCESS);
-      router.push(res.data.role === 'DEALER' ? '/dashboard' : '/');
+      router.push(redirectTo);
     } catch (err: unknown) {
       const httpStatus = (err as { response?: { status?: number } })?.response?.status;
       setError(

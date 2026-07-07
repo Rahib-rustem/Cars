@@ -8,6 +8,8 @@ import com.cars.media.CarMediaRepository;
 import com.cars.media.MediaService;
 import com.cars.media.MediaType;
 import com.cars.notification.NotificationService;
+import com.cars.user.User;
+import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,11 +26,13 @@ public class CarService {
 
     private final CarRepository carRepository;
     private final DealerRepository dealerRepository;
+    private final UserRepository userRepository;
     private final CarMediaRepository carMediaRepository;
     private final MediaService mediaService;
     private final SlugService slugService;
     private final NotificationService notificationService;
 
+    @Transactional(readOnly = true)
     public Page<CarResponse> getCars(
             String make, String model, Integer yearMin, Integer yearMax,
             BigDecimal priceMin, BigDecimal priceMax, Integer mileageMax,
@@ -60,19 +64,45 @@ public class CarService {
 
     @Transactional
     public CarResponse createCarForDealer(CreateCarRequest request, Long dealerId) {
+        if (dealerId == null) {
+            throw new IllegalArgumentException("dealerId is required");
+        }
         Dealer dealer = dealerRepository.findById(dealerId)
                 .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Dealer not found: " + dealerId));
-        return saveNewCar(request, dealer);
+        return saveNewCar(request, dealer, null);
+    }
+
+    @Transactional
+    public CarResponse createCarAsAdmin(com.cars.admin.dto.AdminCreateCarRequest request) {
+        Dealer dealer = null;
+        User owner = null;
+
+        if (request.getDealerId() != null) {
+            dealer = dealerRepository.findById(request.getDealerId())
+                    .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException(
+                            "Dealer not found: " + request.getDealerId()));
+        }
+        if (request.getUserId() != null) {
+            owner = userRepository.findById(request.getUserId())
+                    .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException(
+                            "User not found: " + request.getUserId()));
+        }
+
+        return saveNewCar(request, dealer, owner);
     }
 
     @Transactional
     public CarResponse createCar(CreateCarRequest request, Long userId) {
-        Dealer dealer = dealerRepository.findByUserId(userId)
-                .orElseThrow(() -> new AccessDeniedException("User is not a dealer"));
-        return saveNewCar(request, dealer);
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("User not found: " + userId));
+        Dealer dealer = dealerRepository.findByUserId(userId).orElse(null);
+        if (dealer != null) {
+            return saveNewCar(request, dealer, null);
+        }
+        return saveNewCar(request, null, user);
     }
 
-    private CarResponse saveNewCar(CreateCarRequest request, Dealer dealer) {
+    private CarResponse saveNewCar(CreateCarRequest request, Dealer dealer, User owner) {
         Car car = Car.builder()
                 .make(request.getMake())
                 .model(request.getModel())
@@ -100,6 +130,7 @@ public class CarService {
                 .creditRate(request.getCreditRate())
                 .barterPossible(Boolean.TRUE.equals(request.getBarterPossible()))
                 .dealer(dealer)
+                .owner(owner)
                 .status(CarStatus.PENDING_REVIEW)
                 .build();
 
@@ -124,7 +155,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Car not found: " + id));
 
-        if (!car.getDealer().getUser().getId().equals(userId)) {
+        if (!car.isOwnedBy(userId)) {
             throw new AccessDeniedException("You don't own this listing");
         }
 
@@ -182,7 +213,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Car not found: " + id));
 
-        if (!isAdmin && !car.getDealer().getUser().getId().equals(userId)) {
+        if (!isAdmin && !car.isOwnedBy(userId)) {
             throw new AccessDeniedException("You don't own this listing");
         }
 
@@ -202,7 +233,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Car not found: " + id));
 
-        if (!car.getDealer().getUser().getId().equals(userId)) {
+        if (!car.isOwnedBy(userId)) {
             throw new AccessDeniedException("You don't own this listing");
         }
 
@@ -210,11 +241,20 @@ public class CarService {
         return CarResponse.from(carRepository.save(car));
     }
 
+    @Transactional(readOnly = true)
     public Page<CarResponse> getDealerCars(Long dealerId, CarStatus status, Pageable pageable) {
         if (status != null) {
             return carRepository.findByDealerIdAndStatus(dealerId, status, pageable).map(CarResponse::from);
         }
         return carRepository.findByDealerId(dealerId, pageable).map(CarResponse::from);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<CarResponse> getOwnerCars(Long ownerId, CarStatus status, Pageable pageable) {
+        if (status != null) {
+            return carRepository.findByOwnerIdAndStatus(ownerId, status, pageable).map(CarResponse::from);
+        }
+        return carRepository.findByOwnerId(ownerId, pageable).map(CarResponse::from);
     }
 
     private void attachMedia(Car car, java.util.List<String> imageUrls, String videoUrl) {

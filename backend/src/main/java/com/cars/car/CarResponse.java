@@ -55,6 +55,11 @@ public class CarResponse {
     private String dealerName;
     private String dealerSlug;
     private Boolean dealerVerified;
+
+    private Long ownerId;
+    private String ownerName;
+    private String ownerPhone;
+
     private String primaryImageUrl;
     private List<MediaItem> media;
     private LocalDateTime createdAt;
@@ -119,10 +124,15 @@ public class CarResponse {
                 .estimatedFairPrice(car.getEstimatedFairPrice())
                 .slug(car.getSlug())
                 .rejectionReason(car.getRejectionReason())
-                .dealerId(car.getDealer().getId())
-                .dealerName(car.getDealer().getCompanyName())
-                .dealerSlug(car.getDealer().getSlug())
-                .dealerVerified(car.getDealer().isVerified())
+                .dealerId(car.getDealer() != null ? car.getDealer().getId() : null)
+                .dealerName(car.getDealer() != null ? car.getDealer().getCompanyName() : null)
+                .dealerSlug(car.getDealer() != null ? car.getDealer().getSlug() : null)
+                .dealerVerified(car.getDealer() != null ? car.getDealer().isVerified() : null)
+                .ownerId(car.getOwner() != null ? car.getOwner().getId() : null)
+                .ownerName(car.getOwner() != null
+                        ? car.getOwner().getFirstName() + " " + car.getOwner().getLastName()
+                        : null)
+                .ownerPhone(car.getOwner() != null ? car.getOwner().getPhone() : null)
                 .primaryImageUrl(primaryImage)
                 .media(mediaItems)
                 .createdAt(car.getCreatedAt())

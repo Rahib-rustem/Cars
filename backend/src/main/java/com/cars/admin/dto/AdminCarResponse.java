@@ -43,11 +43,17 @@ public class AdminCarResponse {
     private BigDecimal creditRate;
     private Boolean barterPossible;
 
-    // Dealer info
+    // Dealer info (optional — private listings have no dealership)
     private Long dealerId;
     private String dealerName;
     private String dealerEmail;
     private Boolean dealerVerified;
+
+    // Private seller (when dealer is absent)
+    private Long ownerId;
+    private String ownerName;
+    private String ownerEmail;
+    private String ownerPhone;
 
     private String primaryImageUrl;
     private LocalDateTime createdAt;
@@ -87,10 +93,16 @@ public class AdminCarResponse {
                 .creditAvailable(car.getCreditAvailable())
                 .creditRate(car.getCreditRate())
                 .barterPossible(car.getBarterPossible())
-                .dealerId(car.getDealer().getId())
-                .dealerName(car.getDealer().getCompanyName())
-                .dealerEmail(car.getDealer().getUser().getEmail())
-                .dealerVerified(car.getDealer().isVerified())
+                .dealerId(car.getDealer() != null ? car.getDealer().getId() : null)
+                .dealerName(car.getDealer() != null ? car.getDealer().getCompanyName() : null)
+                .dealerEmail(car.getDealer() != null ? car.getDealer().getUser().getEmail() : null)
+                .dealerVerified(car.getDealer() != null ? car.getDealer().isVerified() : null)
+                .ownerId(car.getOwner() != null ? car.getOwner().getId() : null)
+                .ownerName(car.getOwner() != null
+                        ? car.getOwner().getFirstName() + " " + car.getOwner().getLastName()
+                        : null)
+                .ownerEmail(car.getOwner() != null ? car.getOwner().getEmail() : null)
+                .ownerPhone(car.getOwner() != null ? car.getOwner().getPhone() : null)
                 .primaryImageUrl(primaryImage)
                 .createdAt(car.getCreatedAt())
                 .updatedAt(car.getUpdatedAt())

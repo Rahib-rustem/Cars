@@ -14,14 +14,20 @@ interface PhoneInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElemen
   onChange: (value: string) => void;
 }
 
+function normalizeLocalDigits(input: string): string {
+  let digits = input.replace(/\D/g, '');
+  if (digits.startsWith('994')) digits = digits.slice(3);
+  return digits.slice(0, 9);
+}
+
 export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
   ({ label, error, value, onChange, className, ...props }, ref) => {
     function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-      const raw = e.target.value.replace(/\D/g, '');
-      onChange(raw ? `+994${raw.slice(3)}` : '');
+      const local = normalizeLocalDigits(e.target.value);
+      onChange(local ? `+994${local}` : '');
     }
 
-    const display = value.startsWith('+994') ? value : '';
+    const display = value.startsWith('+994') ? value.slice(4) : '';
 
     return (
       <div className="flex flex-col gap-1.5">
@@ -33,12 +39,14 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           <input
             ref={ref}
             type="tel"
-            value={display.replace('+994', '')}
+            inputMode="numeric"
+            autoComplete="tel-national"
+            value={display}
             onChange={handleChange}
             placeholder="50 123 45 67"
             className={cn(
               'flex-1 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none',
-              className
+              className,
             )}
             {...props}
           />
@@ -46,6 +54,6 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
         {error && <p className="text-xs text-red-600">{error}</p>}
       </div>
     );
-  }
+  },
 );
 PhoneInput.displayName = 'PhoneInput';

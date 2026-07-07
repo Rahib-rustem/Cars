@@ -97,18 +97,26 @@ public class NotificationService {
     /** Notify all admins who can moderate when a listing enters the review queue. */
     public void listingSubmittedForReview(Car car) {
         String carTitle = car.getYear() + " " + car.getMake() + " " + car.getModel();
-        String dealerName = car.getDealer().getCompanyName();
-        String message = dealerName + " — \"" + carTitle + "\" moderasiya gözləyir.";
+        String sellerName = car.getSellerDisplayName() != null ? car.getSellerDisplayName() : "Fərdi satıcı";
+        String message = sellerName + " — \"" + carTitle + "\" moderasiya gözləyir.";
 
         for (User admin : userRepository.findByRole(Role.ADMIN)) {
             if (!admin.isEnabled() || !canModerate(admin)) {
                 continue;
             }
+            var metadata = new java.util.HashMap<String, Object>();
+            metadata.put("carId", car.getId());
+            if (car.getDealer() != null) {
+                metadata.put("dealerId", car.getDealer().getId());
+            }
+            if (car.getOwner() != null) {
+                metadata.put("ownerId", car.getOwner().getId());
+            }
             send(admin.getId(), NotificationType.INFO, NotificationCategory.MODERATION,
                     "Yeni elan moderasiyada",
                     message,
                     "/moderation",
-                    Map.of("carId", car.getId(), "dealerId", car.getDealer().getId()));
+                    metadata);
         }
     }
 

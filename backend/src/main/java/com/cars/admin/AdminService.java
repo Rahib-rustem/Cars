@@ -52,7 +52,7 @@ public class AdminService {
 
     @Transactional
     public AdminCarResponse createCar(AdminCreateCarRequest request) {
-        CarResponse created = carService.createCarForDealer(request, request.getDealerId());
+        CarResponse created = carService.createCarAsAdmin(request);
         return AdminCarResponse.from(getCarOrThrow(created.getId()));
     }
 
@@ -68,10 +68,12 @@ public class AdminService {
         car.setStatus(CarStatus.ACTIVE);
         car.setRejectionReason(null);
         Car saved = carRepository.save(car);
-        // Notify the dealer
-        Long dealerUserId = car.getDealer().getUser().getId();
-        notificationService.carApproved(dealerUserId, car.getId(),
-                car.getMake() + " " + car.getModel(), car.getSlug());
+        // Notify the seller (dealer account or private owner)
+        User seller = car.getSellerUser();
+        if (seller != null) {
+            notificationService.carApproved(seller.getId(), car.getId(),
+                    car.getMake() + " " + car.getModel(), car.getSlug());
+        }
         return AdminCarResponse.from(saved);
     }
 
@@ -81,9 +83,11 @@ public class AdminService {
         car.setStatus(CarStatus.REJECTED);
         car.setRejectionReason(reason);
         Car saved = carRepository.save(car);
-        Long dealerUserId = car.getDealer().getUser().getId();
-        notificationService.carRejected(dealerUserId, car.getId(),
-                car.getMake() + " " + car.getModel(), reason);
+        User seller = car.getSellerUser();
+        if (seller != null) {
+            notificationService.carRejected(seller.getId(), car.getId(),
+                    car.getMake() + " " + car.getModel(), reason);
+        }
         return AdminCarResponse.from(saved);
     }
 

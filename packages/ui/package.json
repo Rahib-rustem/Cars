@@ -11,6 +11,10 @@
     "./data-table": "./src/components/DataTable/index.ts",
     "./hooks/useDebouncedValue": "./src/hooks/useDebouncedValue.ts",
     "./searchable-select": "./src/components/searchable-select/index.ts",
+    "./listing-badges": "./src/components/listing-badges/index.ts",
+    "./color-picker": "./src/components/color-picker/index.ts",
+    "./icon-select": "./src/components/icon-select/index.ts",
+    "./listing-media": "./src/components/listing-media/index.ts",
     "./overlays": "./src/components/overlays/index.ts",
     "./icons": "./src/components/icons/index.tsx"
   },

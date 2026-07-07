@@ -39,11 +39,11 @@ export type Role = 'BUYER' | 'DEALER' | 'ADMIN';
 
 export type CarStatus = 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED';
 
-export type FuelType = 'PETROL' | 'DIESEL' | 'ELECTRIC' | 'HYBRID' | 'LPG' | 'CNG';
+export type FuelType = 'GASOLINE' | 'DIESEL' | 'ELECTRIC' | 'HYBRID' | 'PLUG_IN_HYBRID' | 'LPG' | 'CNG';
 
 export type Transmission = 'MANUAL' | 'AUTOMATIC' | 'CVT' | 'SEMI_AUTOMATIC';
 
-export type CarCondition = 'NEW' | 'USED' | 'SALVAGE';
+export type CarCondition = 'NEW' | 'USED' | 'CERTIFIED_PRE_OWNED';
 
 export type PriceBadge = 'GREAT_DEAL' | 'GOOD_PRICE' | 'FAIR' | 'HIGH_PRICE' | 'OVERPRICED' | 'INSUFFICIENT_DATA';
 
@@ -126,6 +126,12 @@ export interface OtpSendRequest {
   phone: string;
 }
 
+export interface OtpSendResponse {
+  message: string;
+  /** OTP code — present in dev when backend exposes it (app.otp.expose-code-in-response). */
+  code?: string;
+}
+
 export interface OtpVerifyRequest {
   phone: string;
   code: string;
@@ -187,11 +193,16 @@ export interface Car {
   slug: string;
   rejectionReason: string | null;
 
-  // Dealer
-  dealerId: number;
-  dealerName: string;
+  // Dealer (optional — private listings have no dealership)
+  dealerId: number | null;
+  dealerName: string | null;
   dealerSlug: string | null;
-  dealerVerified: boolean;
+  dealerVerified: boolean | null;
+
+  // Private seller
+  ownerId: number | null;
+  ownerName: string | null;
+  ownerPhone: string | null;
 
   primaryImageUrl: string | null;
   media: CarMediaItem[];
@@ -386,17 +397,22 @@ export interface AdminCar {
   creditAvailable: boolean;
   creditRate: number | null;
   barterPossible: boolean;
-  dealerId: number;
-  dealerName: string;
-  dealerEmail: string;
-  dealerVerified: boolean;
+  dealerId: number | null;
+  dealerName: string | null;
+  dealerEmail: string | null;
+  dealerVerified: boolean | null;
+  ownerId: number | null;
+  ownerName: string | null;
+  ownerEmail: string | null;
+  ownerPhone: string | null;
   primaryImageUrl: string | null;
   createdAt: string;
   updatedAt: string;
 }
 
 export interface AdminCreateCarRequest extends CreateCarRequest {
-  dealerId: number;
+  dealerId?: number | null;
+  userId?: number | null;
 }
 
 export interface City {

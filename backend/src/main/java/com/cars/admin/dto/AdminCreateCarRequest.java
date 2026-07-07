@@ -1,7 +1,6 @@
 package com.cars.admin.dto;
 
 import com.cars.car.CreateCarRequest;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -9,6 +8,9 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 public class AdminCreateCarRequest extends CreateCarRequest {
 
-    @NotNull
+    /** Optional — omit for private-seller listings (turbo.az style). */
     private Long dealerId;
+
+    /** Optional — assign listing to a registered user when no dealership is selected. */
+    private Long userId;
 }

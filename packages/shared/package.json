@@ -8,7 +8,11 @@
     ".": "./src/index.ts",
     "./i18n": "./src/i18n/index.ts",
     "./seo": "./src/seo/index.ts",
-    "./cities": "./src/cities/index.ts"
+    "./cities": "./src/cities/index.ts",
+    "./listing-badges": "./src/listing-badges/index.ts",
+    "./media": "./src/media/index.ts",
+    "./listing-colors": "./src/listing-colors/index.ts",
+    "./listing-suggestions": "./src/listing-suggestions/index.ts"
   },
   "devDependencies": {
     "@cars/types": "*"

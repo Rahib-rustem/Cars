@@ -20,6 +20,14 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
 
     Page<Car> findByDealerId(Long dealerId, Pageable pageable);
 
+    Page<Car> findByOwnerId(Long ownerId, Pageable pageable);
+
+    Page<Car> findByOwnerIdAndStatus(Long ownerId, CarStatus status, Pageable pageable);
+
+    long countByOwnerId(Long ownerId);
+
+    long countByOwnerIdAndStatus(Long ownerId, CarStatus status);
+
     Page<Car> findByStatus(CarStatus status, Pageable pageable);
 
     Optional<Car> findBySlug(String slug);

@@ -13,6 +13,7 @@ import {
   formToRequest,
   validateStep1,
   validateStep2,
+  validateStep3,
   type ListingFormState,
 } from '../components/create-listing/listingFormSchema';
 import { Step1Vehicle }  from '../components/create-listing/Step1Vehicle';
@@ -23,6 +24,7 @@ import type { Car } from '@cars/types';
 
 interface Props {
   listingId: number;
+  successPath?: string;
 }
 
 function carToForm(car: Car): ListingFormState {
@@ -46,7 +48,7 @@ function carToForm(car: Car): ListingFormState {
   };
 }
 
-export function EditListingView({ listingId }: Props) {
+export function EditListingView({ listingId, successPath = '/dashboard/listings' }: Props) {
   const router  = useRouter();
   const { t }   = useI18n();
   const toast   = useToast();
@@ -75,6 +77,7 @@ export function EditListingView({ listingId }: Props) {
     const errors =
       currentStep === CreateListingStep.VEHICLE ? validateStep1(form!) :
       currentStep === CreateListingStep.SPECS   ? validateStep2(form!) :
+      currentStep === CreateListingStep.MEDIA   ? validateStep3(form!) :
       [];
     if (errors.length) { setFieldErrors(errors); return; }
     setFieldErrors([]);
@@ -93,7 +96,7 @@ export function EditListingView({ listingId }: Props) {
       await dashboardApi.updateListing(listingId, formToRequest(form!));
       toast.success(t('toast.listing.updated'));
       setSubmitStatus(AsyncStatus.SUCCESS);
-      router.push('/dashboard/listings');
+      router.push(successPath);
     } catch {
       setSubmitError(t('common.error'));
       setSubmitStatus(AsyncStatus.ERROR);
@@ -140,7 +143,17 @@ export function EditListingView({ listingId }: Props) {
       <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
         {currentStep === CreateListingStep.VEHICLE && <Step1Vehicle form={form} errors={fieldErrors} onChange={patch} />}
         {currentStep === CreateListingStep.SPECS   && <Step2Specs   form={form} errors={fieldErrors} onChange={patch} />}
-        {currentStep === CreateListingStep.MEDIA   && <Step3Media   form={form} onChange={patch} />}
+        {currentStep === CreateListingStep.MEDIA   && (
+          <Step3Media
+            form={form}
+            errors={fieldErrors}
+            onChange={patch}
+            pendingImages={[]}
+            pendingVideo={null}
+            onPendingImagesChange={() => {}}
+            onPendingVideoChange={() => {}}
+          />
+        )}
         {currentStep === CreateListingStep.REVIEW  && <Step4Review  form={form} />}
       </div>
 

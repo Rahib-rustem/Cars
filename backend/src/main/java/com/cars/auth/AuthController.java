@@ -60,9 +60,8 @@ public class AuthController {
     }
 
     @PostMapping("/otp/send")
-    public ResponseEntity<Void> sendOtp(@Valid @RequestBody OtpRequest request) {
-        otpService.sendOtp(request.getPhone());
-        return ResponseEntity.ok().build();
+    public ResponseEntity<OtpSendResponse> sendOtp(@Valid @RequestBody OtpRequest request) {
+        return ResponseEntity.ok(otpService.sendOtp(request.getPhone()));
     }
 
     @PostMapping("/otp/verify")

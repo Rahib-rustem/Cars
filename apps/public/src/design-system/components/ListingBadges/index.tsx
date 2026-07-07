@@ -1,10 +1,10 @@
-/**
- * ListingBadges — renders the overlay badges on car listing cards and detail pages.
- * App-specific: only the public app needs these.
- */
+'use client';
+
 import type { Car } from '@cars/types';
 import { Badge } from '@cars/ui';
+import { ListingFeatureBadges, listingBadgeLabelResolver } from '@cars/ui/listing-badges';
 import { PRICE_BADGE_CONFIG } from '@cars/shared';
+import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface ListingBadgesProps {
   car: Pick<Car, 'isOfficial' | 'hasShowroom' | 'vinVerified' | 'availableByOrder' | 'dealerVerified'>;
@@ -13,21 +13,14 @@ interface ListingBadgesProps {
 
 /** Overlay badges shown on top of card images */
 export function ListingImageBadges({ car, className }: ListingBadgesProps) {
+  const { t } = useI18n();
   return (
-    <div className={`flex flex-wrap gap-1 ${className ?? ''}`}>
-      {car.dealerVerified && car.hasShowroom && (
-        <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-medium text-white">Salon</span>
-      )}
-      {car.isOfficial && (
-        <span className="rounded-full bg-green-600 px-2 py-0.5 text-xs font-medium text-white">Rəsmi</span>
-      )}
-      {car.vinVerified && (
-        <span className="rounded-full bg-gray-800 px-2 py-0.5 text-xs font-medium text-white">VİN</span>
-      )}
-      {car.availableByOrder && (
-        <span className="rounded-full bg-purple-600 px-2 py-0.5 text-xs font-medium text-white">Sifarişlə</span>
-      )}
-    </div>
+    <ListingFeatureBadges
+      car={car}
+      getLabel={listingBadgeLabelResolver(t)}
+      requireVerifiedDealerForShowroom
+      className={className}
+    />
   );
 }
 
@@ -38,9 +31,12 @@ interface PriceBadgeProps {
 }
 
 const BADGE_VARIANT = {
-  GREAT_DEAL: 'green',  GOOD_PRICE: 'green',
-  FAIR: 'blue',         HIGH_PRICE: 'orange',
-  OVERPRICED: 'red',    INSUFFICIENT_DATA: 'gray',
+  GREAT_DEAL: 'green',
+  GOOD_PRICE: 'green',
+  FAIR: 'blue',
+  HIGH_PRICE: 'orange',
+  OVERPRICED: 'red',
+  INSUFFICIENT_DATA: 'gray',
 } as const;
 
 /** AI price intelligence badge */
@@ -60,21 +56,27 @@ export function PriceBadge({ badge, estimatedFairPrice, showPrice }: PriceBadgeP
 }
 
 interface DetailBadgesProps {
-  car: Pick<Car, 'isOfficial' | 'hasShowroom' | 'vinVerified' | 'availableByOrder' | 'barterPossible' | 'creditAvailable' | 'creditRate' | 'dealerVerified'>;
+  car: Pick<
+    Car,
+    | 'isOfficial'
+    | 'hasShowroom'
+    | 'vinVerified'
+    | 'availableByOrder'
+    | 'barterPossible'
+    | 'creditAvailable'
+    | 'creditRate'
+    | 'dealerVerified'
+  >;
 }
 
 /** Inline badges shown on car detail page header */
 export function ListingDetailBadges({ car }: DetailBadgesProps) {
+  const { t } = useI18n();
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {car.isOfficial && <Badge variant="green">Rəsmi</Badge>}
-      {car.hasShowroom && car.dealerVerified && <Badge variant="blue">Salon</Badge>}
-      {car.vinVerified && <Badge variant="gray">VİN</Badge>}
-      {car.availableByOrder && <Badge variant="primary">Sifarişlə</Badge>}
-      {car.barterPossible && <Badge variant="blue">Barter mümkündür</Badge>}
-      {car.creditAvailable && car.creditRate && (
-        <Badge variant="orange">Kreditdədir · {car.creditRate}%</Badge>
-      )}
-    </div>
+    <ListingFeatureBadges
+      car={car}
+      getLabel={listingBadgeLabelResolver(t)}
+      requireVerifiedDealerForShowroom
+    />
   );
 }

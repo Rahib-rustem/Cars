@@ -4,6 +4,7 @@ import type {
   LoginRequest,
   RegisterRequest,
   OtpSendRequest,
+  OtpSendResponse,
   OtpVerifyRequest,
 } from '@cars/types';
 
@@ -20,7 +21,7 @@ export const authApi = {
 
   /** Step 1 — send OTP to phone (buyer login) */
   sendOtp(data: OtpSendRequest) {
-    return apiClient.post<{ message: string }>('/auth/otp/send', data);
+    return apiClient.post<OtpSendResponse>('/auth/otp/send', data);
   },
 
   /** Step 2 — verify OTP and receive JWT (buyer login) */

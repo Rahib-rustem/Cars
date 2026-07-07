@@ -101,8 +101,13 @@ public class Car {
     private String rejectionReason;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "dealer_id", nullable = false)
+    @JoinColumn(name = "dealer_id")
     private Dealer dealer;
+
+    /** Private seller when listing is not posted via a dealership. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
+    private com.cars.user.User owner;
 
     @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
@@ -118,4 +123,31 @@ public class Car {
 
     @LastModifiedDate
     private LocalDateTime updatedAt;
+
+    public boolean isOwnedBy(Long userId) {
+        if (userId == null) {
+            return false;
+        }
+        if (dealer != null && dealer.getUser().getId().equals(userId)) {
+            return true;
+        }
+        return owner != null && owner.getId().equals(userId);
+    }
+
+    public com.cars.user.User getSellerUser() {
+        if (dealer != null) {
+            return dealer.getUser();
+        }
+        return owner;
+    }
+
+    public String getSellerDisplayName() {
+        if (dealer != null) {
+            return dealer.getCompanyName();
+        }
+        if (owner != null) {
+            return owner.getFirstName() + " " + owner.getLastName();
+        }
+        return null;
+    }
 }

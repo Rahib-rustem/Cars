@@ -5,7 +5,10 @@ import {
   useRejectCarMutation,
 } from '@/services/endpoints/cars/carsApi';
 import type { AdminCar } from '@cars/types';
+import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
+import type { TranslationKey } from '@cars/shared/i18n';
 import { Button, Badge, EmptyState, Card, CardBody, Input } from '@cars/ui/components';
+import { ListingFeatureBadges } from '@cars/ui/listing-badges';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
 import { formatPrice, formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
@@ -14,6 +17,10 @@ import { getTableLabels } from '@/shared/utils/tableLabels';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 
 type ViewMode = 'cards' | 'table';
+
+function badgeLabel(key: ListingBadgeKey): string {
+  return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
+}
 
 export function ModerationView() {
   const table = useServerTable(20);
@@ -152,12 +159,8 @@ export function ModerationView() {
                           <span className="ml-1.5 text-green-600" title={t('dealer.verified')}>✓</span>
                         )}
                       </p>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {car.isOfficial && <Badge variant="green">{t('badge.official')}</Badge>}
-                        {car.hasShowroom && <Badge variant="blue">{t('badge.showroom')}</Badge>}
-                        {car.vinVerified && <Badge variant="gray">{t('badge.vin')}</Badge>}
-                        {car.creditAvailable && <Badge variant="orange">{t('badge.credit')}</Badge>}
-                        {car.barterPossible && <Badge variant="primary">{t('badge.barter')}</Badge>}
+                      <div className="mt-2">
+                        <ListingFeatureBadges car={car} getLabel={badgeLabel} />
                       </div>
                       <p className="mt-2 text-xs text-gray-400">{formatShortDate(car.createdAt)}</p>
                     </div>

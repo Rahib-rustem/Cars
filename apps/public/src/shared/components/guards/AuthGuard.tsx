@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { PageLoader } from '@cars/ui/components';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import type { Role } from '@cars/types';
@@ -10,23 +10,32 @@ interface AuthGuardProps {
   children: React.ReactNode;
   /** Allowed roles — if omitted, any authenticated user passes */
   roles?: Role[];
-  /** Where to redirect unauthenticated users (default: /login) */
+  /** Where to redirect unauthenticated users (default: /login with return URL) */
   redirectTo?: string;
 }
 
 /**
  * Client-side auth guard. Wraps a page/layout to protect it.
- * Usage: wrap the `DashboardView` or a Next.js page component with this.
  */
-export function AuthGuard({ children, roles, redirectTo = '/login' }: AuthGuardProps) {
+export function AuthGuard({ children, roles, redirectTo }: AuthGuardProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, isLoading } = useAuth();
+
+  const loginUrl =
+    redirectTo ??
+    `/login?redirect=${encodeURIComponent(pathname)}`;
 
   useEffect(() => {
     if (isLoading) return;
-    if (!user) { router.replace(redirectTo); return; }
-    if (roles && !roles.includes(user.role)) { router.replace('/'); }
-  }, [isLoading, user, roles, redirectTo, router]);
+    if (!user) {
+      router.replace(loginUrl);
+      return;
+    }
+    if (roles && !roles.includes(user.role)) {
+      router.replace('/');
+    }
+  }, [isLoading, user, roles, loginUrl, router]);
 
   if (isLoading) {
     return <PageLoader />;

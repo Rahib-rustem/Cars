@@ -23,7 +23,9 @@ export async function FeaturedListings() {
           <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Populyar elanlar</h2>
           <p className="mt-1 text-gray-500">Bu həftə ən çox baxılan avtomobillər</p>
         </div>
-        <Link href="/cars"><Button variant="ghost" size="sm">Hamısına bax →</Button></Link>
+        <Button variant="ghost" size="sm" asChild>
+          <Link href="/cars">Hamısına bax →</Link>
+        </Button>
       </div>
 
       {cars.length === 0 ? (

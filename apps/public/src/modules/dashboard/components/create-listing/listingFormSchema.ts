@@ -96,3 +96,9 @@ export function validateStep2(f: ListingFormState): string[] {
   if (!f.location.trim())                  errors.push('location');
   return errors;
 }
+
+export function validateStep3(f: ListingFormState): string[] {
+  const errors: string[] = [];
+  if (f.imageUrls.length === 0) errors.push('photos');
+  return errors;
+}

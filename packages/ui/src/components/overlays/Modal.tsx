@@ -11,11 +11,12 @@ export interface ModalProps {
   title?: ReactNode;
   children: ReactNode;
   className?: string;
+  bodyClassName?: string;
   /** Accessible label when title is omitted */
   ariaLabel?: string;
 }
 
-export function Modal({ open, onClose, title, children, className, ariaLabel }: ModalProps) {
+export function Modal({ open, onClose, title, children, className, bodyClassName, ariaLabel }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,13 +47,14 @@ export function Modal({ open, onClose, title, children, className, ariaLabel }: 
         role="dialog"
         aria-modal="true"
         aria-label={typeof title === 'string' ? title : ariaLabel}
+        onMouseDown={(e) => e.stopPropagation()}
         className={cn(
-          'w-full max-w-md rounded-xl border border-gray-100 bg-white shadow-xl',
+          'flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-xl',
           className,
         )}
       >
         {(title != null || ariaLabel) && (
-          <div className="flex items-start justify-between gap-3 border-b border-gray-100 px-5 py-4">
+          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-gray-100 px-5 py-4">
             {title != null && (
               <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
             )}
@@ -66,7 +68,7 @@ export function Modal({ open, onClose, title, children, className, ariaLabel }: 
             </button>
           </div>
         )}
-        <div className="px-5 py-4">{children}</div>
+        <div className={cn('min-h-0 flex-1 overflow-y-auto px-5 py-4', bodyClassName)}>{children}</div>
       </div>
     </div>,
     document.body,

@@ -5,38 +5,53 @@ import { useRouter } from 'next/navigation';
 import { Button, Alert } from '@/design-system';
 import { useToast } from '@cars/ui/overlays';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useAuth } from '@/shared/contexts/AuthContext';
 import { cn } from '@/design-system';
-import { AsyncStatus, CreateListingStep } from '@cars/types';
+import { AsyncStatus, CreateListingStep, type AuthResponse } from '@cars/types';
 import { dashboardApi } from '../services/dashboardApi';
 import {
   EMPTY_FORM,
   formToRequest,
   validateStep1,
   validateStep2,
+  validateStep3,
   type ListingFormState,
 } from '../components/create-listing/listingFormSchema';
-import { Step1Vehicle }  from '../components/create-listing/Step1Vehicle';
-import { Step2Specs }    from '../components/create-listing/Step2Specs';
-import { Step3Media }    from '../components/create-listing/Step3Media';
-import { Step4Review }   from '../components/create-listing/Step4Review';
+import { Step1Vehicle } from '../components/create-listing/Step1Vehicle';
+import { Step2Specs } from '../components/create-listing/Step2Specs';
+import { Step3Media } from '../components/create-listing/Step3Media';
+import { Step4Review } from '../components/create-listing/Step4Review';
+import { PublishOtpModal } from '../components/create-listing/PublishOtpModal';
+import { uploadPendingMedia } from '@/shared/hooks/useMediaUpload';
 
 const STEP_LABELS = [
-  { step: CreateListingStep.VEHICLE, labelKey: 'car.make' as const },
-  { step: CreateListingStep.SPECS,   labelKey: 'car.price' as const },
-  { step: CreateListingStep.MEDIA,   labelKey: 'action.upload' as const },
-  { step: CreateListingStep.REVIEW,  labelKey: 'action.approve' as const },
+  { step: CreateListingStep.VEHICLE, labelKey: 'listing.create.step.vehicle' as const },
+  { step: CreateListingStep.SPECS, labelKey: 'listing.create.step.specs' as const },
+  { step: CreateListingStep.MEDIA, labelKey: 'listing.create.step.media' as const },
+  { step: CreateListingStep.REVIEW, labelKey: 'listing.create.step.review' as const },
 ];
 
-export function CreateListingView() {
-  const router  = useRouter();
-  const { t }   = useI18n();
-  const toast   = useToast();
+interface CreateListingViewProps {
+  successPath?: string;
+  wideMediaStep?: boolean;
+}
+
+export function CreateListingView({ successPath, wideMediaStep = false }: CreateListingViewProps) {
+  const router = useRouter();
+  const { t } = useI18n();
+  const toast = useToast();
+  const { user, login, isAuthenticated } = useAuth();
 
   const [currentStep, setCurrentStep] = useState<CreateListingStep>(CreateListingStep.VEHICLE);
-  const [form, setForm]               = useState<ListingFormState>(EMPTY_FORM);
+  const [form, setForm] = useState<ListingFormState>(EMPTY_FORM);
   const [fieldErrors, setFieldErrors] = useState<string[]>([]);
   const [submitStatus, setSubmitStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [submitError, setSubmitError] = useState('');
+  const [showOtpGate, setShowOtpGate] = useState(false);
+  const [pendingImages, setPendingImages] = useState<File[]>([]);
+  const [pendingVideo, setPendingVideo] = useState<File | null>(null);
+
+  const isWideStep = wideMediaStep && currentStep === CreateListingStep.MEDIA;
 
   function patch(update: Partial<ListingFormState>) {
     setForm((f) => ({ ...f, ...update }));
@@ -44,10 +59,17 @@ export function CreateListingView() {
 
   function goNext() {
     const errors =
-      currentStep === CreateListingStep.VEHICLE ? validateStep1(form) :
-      currentStep === CreateListingStep.SPECS   ? validateStep2(form) :
-      [];
-    if (errors.length) { setFieldErrors(errors); return; }
+      currentStep === CreateListingStep.VEHICLE
+        ? validateStep1(form)
+        : currentStep === CreateListingStep.SPECS
+          ? validateStep2(form)
+          : currentStep === CreateListingStep.MEDIA
+            ? validateStep3(form)
+            : [];
+    if (errors.length) {
+      setFieldErrors(errors);
+      return;
+    }
     setFieldErrors([]);
     setCurrentStep((s) => (s + 1) as CreateListingStep);
   }
@@ -57,95 +79,155 @@ export function CreateListingView() {
     setCurrentStep((s) => (s - 1) as CreateListingStep);
   }
 
-  async function handleSubmit() {
+  function handlePublishClick() {
+    setSubmitError('');
+    const photoErrors = validateStep3(form);
+    if (photoErrors.length) {
+      setSubmitError(t('listing.media.minPhotosWarning'));
+      return;
+    }
+    if (!isAuthenticated) {
+      setShowOtpGate(true);
+      return;
+    }
+    void publishListing();
+  }
+
+  async function publishListing(authRole?: AuthResponse['role']) {
     setSubmitStatus(AsyncStatus.LOADING);
     setSubmitError('');
+
     try {
-      await dashboardApi.createListing(formToRequest(form));
+      let imageUrls = form.imageUrls.filter((u) => !u.startsWith('blob:'));
+      let videoUrl = form.videoUrl.startsWith('blob:') ? '' : form.videoUrl;
+
+      if (pendingImages.length > 0 || pendingVideo) {
+        const uploaded = await uploadPendingMedia(pendingImages, pendingVideo);
+        imageUrls = [...imageUrls, ...uploaded.imageUrls];
+        if (uploaded.videoUrl) videoUrl = uploaded.videoUrl;
+      }
+
+      if (imageUrls.length === 0) {
+        setSubmitError(t('listing.media.minPhotosWarning'));
+        setSubmitStatus(AsyncStatus.ERROR);
+        return;
+      }
+
+      await dashboardApi.createListing(formToRequest({ ...form, imageUrls, videoUrl }));
       toast.success(t('toast.listing.created'));
       setSubmitStatus(AsyncStatus.SUCCESS);
-      router.push('/dashboard/listings');
+      setShowOtpGate(false);
+
+      const role = authRole ?? user?.role;
+      const destination =
+        successPath ??
+        (role === 'DEALER' || role === 'ADMIN' ? '/dashboard/listings' : '/account');
+      router.push(destination);
     } catch {
       setSubmitError(t('common.error'));
       setSubmitStatus(AsyncStatus.ERROR);
     }
   }
 
+  async function handleOtpVerified(response: AuthResponse) {
+    login(response);
+    await publishListing(response.role);
+  }
+
   return (
-    <div className="mx-auto max-w-2xl space-y-8">
-      <h1 className="text-2xl font-bold text-gray-900">{t('nav.post')}</h1>
+    <>
+      <div className={cn('mx-auto space-y-8', isWideStep ? 'max-w-4xl' : 'max-w-2xl')}>
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">{t('nav.post')}</h1>
+          <p className="mt-1 text-sm text-gray-500">{t('listing.create.subtitle')}</p>
+        </div>
 
-      {/* Step indicator */}
-      <div className="flex items-center gap-0">
-        {STEP_LABELS.map(({ step, labelKey }, idx) => {
-          const done    = currentStep > step;
-          const active  = currentStep === step;
-          return (
-            <div key={step} className="flex flex-1 items-center">
-              <div className="flex flex-col items-center gap-1">
-                <div
-                  className={cn(
-                    'flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold transition-colors',
-                    done   ? 'bg-primary-600 text-white' :
-                    active ? 'bg-primary-100 text-primary-700 ring-2 ring-primary-600' :
-                             'bg-gray-100 text-gray-400'
-                  )}
-                >
-                  {done ? '✓' : step}
+        <div className="flex items-center gap-0">
+          {STEP_LABELS.map(({ step, labelKey }, idx) => {
+            const done = currentStep > step;
+            const active = currentStep === step;
+            return (
+              <div key={step} className="flex flex-1 items-center">
+                <div className="flex flex-col items-center gap-1">
+                  <div
+                    className={cn(
+                      'flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold transition-colors',
+                      done
+                        ? 'bg-primary-600 text-white'
+                        : active
+                          ? 'bg-primary-100 text-primary-700 ring-2 ring-primary-600'
+                          : 'bg-gray-100 text-gray-400',
+                    )}
+                  >
+                    {done ? '✓' : step}
+                  </div>
+                  <span
+                    className={cn(
+                      'hidden text-xs sm:block',
+                      active ? 'font-medium text-primary-700' : 'text-gray-400',
+                    )}
+                  >
+                    {t(labelKey)}
+                  </span>
                 </div>
-                <span className={cn('hidden text-xs sm:block', active ? 'font-medium text-primary-700' : 'text-gray-400')}>
-                  {t(labelKey)}
-                </span>
+                {idx < STEP_LABELS.length - 1 && (
+                  <div className={cn('mx-2 h-0.5 flex-1', done ? 'bg-primary-600' : 'bg-gray-200')} />
+                )}
               </div>
-              {idx < STEP_LABELS.length - 1 && (
-                <div className={cn('h-0.5 flex-1 mx-2', done ? 'bg-primary-600' : 'bg-gray-200')} />
-              )}
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
 
-      {/* Step content */}
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-        {currentStep === CreateListingStep.VEHICLE && (
-          <Step1Vehicle form={form} errors={fieldErrors} onChange={patch} />
-        )}
-        {currentStep === CreateListingStep.SPECS && (
-          <Step2Specs form={form} errors={fieldErrors} onChange={patch} />
-        )}
-        {currentStep === CreateListingStep.MEDIA && (
-          <Step3Media form={form} onChange={patch} />
-        )}
-        {currentStep === CreateListingStep.REVIEW && (
-          <Step4Review form={form} />
-        )}
-      </div>
+        <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          {currentStep === CreateListingStep.VEHICLE && (
+            <Step1Vehicle form={form} errors={fieldErrors} onChange={patch} />
+          )}
+          {currentStep === CreateListingStep.SPECS && (
+            <Step2Specs form={form} errors={fieldErrors} onChange={patch} />
+          )}
+          {currentStep === CreateListingStep.MEDIA && (
+            <Step3Media
+              form={form}
+              errors={fieldErrors}
+              onChange={patch}
+              pendingImages={pendingImages}
+              pendingVideo={pendingVideo}
+              onPendingImagesChange={setPendingImages}
+              onPendingVideoChange={setPendingVideo}
+            />
+          )}
+          {currentStep === CreateListingStep.REVIEW && (
+            <Step4Review form={form} showGuestHint={!isAuthenticated} />
+          )}
+        </div>
 
-      {submitError && <Alert variant="error">{submitError}</Alert>}
+        {submitError && <Alert variant="error">{submitError}</Alert>}
 
-      {/* Navigation */}
-      <div className="flex justify-between gap-4">
-        <Button
-          variant="secondary"
-          onClick={goBack}
-          disabled={currentStep === CreateListingStep.VEHICLE || submitStatus === AsyncStatus.LOADING}
-        >
-          {t('action.back')}
-        </Button>
-
-        {currentStep < CreateListingStep.REVIEW ? (
-          <Button onClick={goNext}>
-            Növbəti →
-          </Button>
-        ) : (
+        <div className="flex justify-between gap-4">
           <Button
-            onClick={handleSubmit}
-            isLoading={submitStatus === AsyncStatus.LOADING}
+            variant="secondary"
+            onClick={goBack}
+            disabled={currentStep === CreateListingStep.VEHICLE || submitStatus === AsyncStatus.LOADING}
           >
-            Elan yayımla
+            {t('action.back')}
           </Button>
-        )}
+
+          {currentStep < CreateListingStep.REVIEW ? (
+            <Button onClick={goNext}>{t('action.next')} →</Button>
+          ) : (
+            <Button onClick={handlePublishClick} isLoading={submitStatus === AsyncStatus.LOADING}>
+              {t('listing.create.publish')}
+            </Button>
+          )}
+        </div>
       </div>
-    </div>
+
+      <PublishOtpModal
+        open={showOtpGate}
+        onClose={() => setShowOtpGate(false)}
+        onVerified={handleOtpVerified}
+        publishing={submitStatus === AsyncStatus.LOADING}
+      />
+    </>
   );
 }
