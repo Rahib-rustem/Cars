@@ -6,9 +6,9 @@ import { carListingSchema, breadcrumbSchema } from '@cars/shared/seo';
 import { getT } from '@cars/shared/i18n';
 import { CarIcon } from '@cars/ui/icons';
 import { ListingDetailBadges, PriceBadge } from '@/design-system';
-import { ListingImage } from '@/shared/components/ListingImage';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { InquiryForm } from '../components/InquiryForm';
+import { CarPhotoGallery } from '../components/CarPhotoGallery';
 import { carsApi } from '../services/carsApi';
 
 const t = getT('az');
@@ -24,6 +24,16 @@ interface CarDetailViewProps {
 export async function CarDetailView({ slug }: CarDetailViewProps) {
   const car = await getCar(slug);
   if (!car) notFound();
+
+  const galleryPhotos = (() => {
+    const images = car.media
+      .filter((m) => m.mediaType === 'IMAGE')
+      .sort((a, b) => a.displayOrder - b.displayOrder)
+      .map((m) => ({ id: m.id, url: m.url }));
+    if (images.length > 0) return images;
+    if (car.primaryImageUrl) return [{ id: 0, url: car.primaryImageUrl }];
+    return [];
+  })();
 
   const specs = [
     { label: t('car.year'),         value: car.year },
@@ -62,36 +72,14 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
 
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-gray-100">
-              {car.primaryImageUrl ? (
-                <ListingImage
-                  src={car.primaryImageUrl}
-                  alt={`${car.year} ${car.make} ${car.model}`}
-                  fill
-                  className="object-cover"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                />
-              ) : (
-                <div className="flex h-full items-center justify-center text-gray-300">
-                  <CarIcon size={96} strokeWidth={0.75} />
-                </div>
-              )}
-            </div>
-
-            {car.media.length > 1 && (
-              <div className="grid grid-cols-5 gap-2">
-                {car.media.slice(0, 5).map((m) => (
-                  <div key={m.id} className="relative aspect-square overflow-hidden rounded-lg bg-gray-100">
-                    <ListingImage
-                      src={m.url}
-                      alt={`${car.make} ${car.model} — ${m.displayOrder + 1}`}
-                      fill
-                      className="object-cover"
-                      sizes="120px"
-                    />
-                  </div>
-                ))}
+            {galleryPhotos.length > 0 ? (
+              <CarPhotoGallery
+                photos={galleryPhotos}
+                alt={`${car.year} ${car.make} ${car.model}`}
+              />
+            ) : (
+              <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-2xl bg-gray-100 text-gray-300">
+                <CarIcon size={96} strokeWidth={0.75} />
               </div>
             )}
 

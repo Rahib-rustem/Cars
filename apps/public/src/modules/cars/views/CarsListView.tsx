@@ -3,14 +3,29 @@ import { apiClient } from '@/shared/libs/api';
 import type { Car, Page } from '@cars/types';
 import { EmptyState, PageLoader } from '@cars/ui/components';
 import { getT } from '@cars/shared/i18n';
+import { PaginationNav } from '@/shared/components/PaginationNav';
 import { CarCard } from '../components/CarCard';
 import { CarFilters } from '../components/CarFilters';
 
 const t = getT('az');
 
-async function CarsList({ searchParams }: { searchParams: Record<string, string> }) {
+function buildCarsPageHref(searchParams: Record<string, string>, page: number) {
   const params = new URLSearchParams();
-  Object.entries(searchParams).forEach(([k, v]) => { if (v) params.set(k, v); });
+  Object.entries(searchParams).forEach(([k, v]) => {
+    if (v && k !== 'page') params.set(k, v);
+  });
+  if (!params.has('size')) params.set('size', '12');
+  if (!params.has('sort')) params.set('sort', 'createdAt,desc');
+  if (page > 0) params.set('page', String(page));
+  const qs = params.toString();
+  return qs ? `/cars?${qs}` : '/cars';
+}
+
+async function CarsList({ searchParams }: { searchParams: Record<string, string> }) {
+  const pageNum = Math.max(0, Number(searchParams.page ?? '0') || 0);
+  const params = new URLSearchParams();
+  Object.entries(searchParams).forEach(([k, v]) => { if (v && k !== 'page') params.set(k, v); });
+  params.set('page', String(pageNum));
   if (!params.has('size')) params.set('size', '12');
   if (!params.has('sort')) params.set('sort', 'createdAt,desc');
 
@@ -24,16 +39,27 @@ async function CarsList({ searchParams }: { searchParams: Record<string, string>
   } catch { /* show empty state below */ }
 
   return (
-    <div>
-      <p className="mb-4 text-sm text-gray-500">
+    <div className="space-y-6">
+      <p className="text-sm text-gray-500">
         {t('car.found.count', { count: String(result.totalElements) })}
       </p>
       {result.empty ? (
         <EmptyState title={t('common.noResults')} />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {result.content.map((car) => <CarCard key={car.id} car={car} />)}
-        </div>
+        <>
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {result.content.map((car) => <CarCard key={car.id} car={car} />)}
+          </div>
+          {result.totalPages > 1 && (
+            <PaginationNav
+              currentPage={result.number}
+              totalPages={result.totalPages}
+              isFirst={result.first}
+              isLast={result.last}
+              hrefForPage={(page) => buildCarsPageHref(searchParams, page)}
+            />
+          )}
+        </>
       )}
     </div>
   );
