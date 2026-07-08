@@ -34,8 +34,8 @@ export const authApi = {
     return apiClient.post<AuthResponse>('/auth/refresh', { token });
   },
 
-  forgotPassword(data: { email: string }) {
-    return apiClient.post<{ message: string }>('/auth/forgot-password', data);
+  forgotPassword(data: { email: string; clientApp?: string }) {
+    return apiClient.post<{ message: string; devResetUrl?: string }>('/auth/forgot-password', data);
   },
 
   validateResetToken(token: string) {

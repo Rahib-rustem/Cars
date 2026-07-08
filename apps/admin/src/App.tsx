@@ -9,8 +9,10 @@ import { getFirstAccessibleAdminPath } from './shared/config/adminNav';
 import { PageLoader } from '@cars/ui/components';
 import { t } from './shared/utils/t';
 
-const LoginView      = lazy(() => import('./modules/auth/views/LoginView').then(m => ({ default: m.LoginView })));
-const RegisterView   = lazy(() => import('./modules/auth/views/RegisterView').then(m => ({ default: m.RegisterView })));
+const LoginView          = lazy(() => import('./modules/auth/views/LoginView').then(m => ({ default: m.LoginView })));
+const RegisterView       = lazy(() => import('./modules/auth/views/RegisterView').then(m => ({ default: m.RegisterView })));
+const ForgotPasswordView = lazy(() => import('./modules/auth/views/ForgotPasswordView').then(m => ({ default: m.ForgotPasswordView })));
+const ResetPasswordView  = lazy(() => import('./modules/auth/views/ResetPasswordView').then(m => ({ default: m.ResetPasswordView })));
 const DashboardView  = lazy(() => import('./modules/dashboard/views/DashboardView').then(m => ({ default: m.DashboardView })));
 const CarsView       = lazy(() => import('./modules/cars/views/CarsView').then(m => ({ default: m.CarsView })));
 const ModerationView = lazy(() => import('./modules/moderation/views/ModerationView').then(m => ({ default: m.ModerationView })));
@@ -44,6 +46,8 @@ function AppRoutes() {
       <Routes>
         <Route path="/login" element={<RedirectIfAuth><LoginView /></RedirectIfAuth>} />
         <Route path="/register" element={<RedirectIfAuth><RegisterView /></RedirectIfAuth>} />
+        <Route path="/forgot-password" element={<RedirectIfAuth><ForgotPasswordView /></RedirectIfAuth>} />
+        <Route path="/reset-password" element={<RedirectIfAuth><ResetPasswordView /></RedirectIfAuth>} />
         <Route
           path="/"
           element={

@@ -1,0 +1,521 @@
+'use client';
+
+import * as React from 'react';
+import { createPortal } from 'react-dom';
+import { cn } from '../../cn';
+import { ArrowLeftIcon, ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, ExpandIcon, XIcon } from '../icons';
+
+export interface ListingPhotoGalleryItem {
+  id: number | string;
+  url: string;
+}
+
+export interface ListingPhotoGalleryLabels {
+  previous: string;
+  next: string;
+  openFullscreen: string;
+  close: string;
+  photoOf: (current: number, total: number) => string;
+  thumbnails: string;
+  scrollLeft: string;
+  scrollRight: string;
+}
+
+export interface GalleryImageRenderProps {
+  src: string;
+  alt: string;
+  className?: string;
+  fill?: boolean;
+  priority?: boolean;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+export interface ListingPhotoGalleryProps {
+  photos: ListingPhotoGalleryItem[];
+  alt: string;
+  labels?: ListingPhotoGalleryLabels;
+  renderImage?: (props: GalleryImageRenderProps) => React.ReactNode;
+  className?: string;
+}
+
+const DEFAULT_LABELS: ListingPhotoGalleryLabels = {
+  previous: 'Previous',
+  next: 'Next',
+  openFullscreen: 'Open fullscreen',
+  close: 'Close',
+  photoOf: (current, total) => `${current} / ${total}`,
+  thumbnails: 'Photo thumbnails',
+  scrollLeft: 'Scroll thumbnails left',
+  scrollRight: 'Scroll thumbnails right',
+};
+
+function DefaultImage({ src, alt, className, loading }: GalleryImageRenderProps) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={alt} className={className} loading={loading} decoding="async" />
+  );
+}
+
+function useAdjacentPreload(photos: ListingPhotoGalleryItem[], index: number) {
+  React.useEffect(() => {
+    if (photos.length <= 1) return;
+    for (const offset of [-1, 1]) {
+      const photo = photos[(index + offset + photos.length) % photos.length];
+      if (!photo) continue;
+      const img = new window.Image();
+      img.src = photo.url;
+    }
+  }, [photos, index]);
+}
+
+function useSwipe(onSwipeLeft: () => void, onSwipeRight: () => void, enabled: boolean) {
+  const startX = React.useRef<number | null>(null);
+
+  return {
+    onTouchStart: (e: React.TouchEvent) => {
+      if (!enabled) return;
+      startX.current = e.touches[0]?.clientX ?? null;
+    },
+    onTouchEnd: (e: React.TouchEvent) => {
+      if (!enabled || startX.current === null) return;
+      const endX = e.changedTouches[0]?.clientX ?? startX.current;
+      const delta = endX - startX.current;
+      if (Math.abs(delta) >= 48) {
+        if (delta < 0) onSwipeLeft();
+        else onSwipeRight();
+      }
+      startX.current = null;
+    },
+  };
+}
+
+function useThumbScroll() {
+  const stripRef = React.useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = React.useState(false);
+  const [canScrollRight, setCanScrollRight] = React.useState(false);
+
+  const update = React.useCallback(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  React.useEffect(() => {
+    update();
+    const el = stripRef.current;
+    if (!el) return;
+    el.addEventListener('scroll', update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => {
+      el.removeEventListener('scroll', update);
+      observer.disconnect();
+    };
+  }, [update]);
+
+  const scrollBy = React.useCallback((delta: number) => {
+    stripRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  }, []);
+
+  return { stripRef, canScrollLeft, canScrollRight, scrollBy, update };
+}
+
+interface ThumbnailStripProps {
+  photos: ListingPhotoGalleryItem[];
+  alt: string;
+  index: number;
+  onSelect: (index: number) => void;
+  labels: ListingPhotoGalleryLabels;
+  renderImage: (props: GalleryImageRenderProps) => React.ReactNode;
+  variant?: 'inline' | 'lightbox';
+}
+
+function ThumbnailStrip({
+  photos,
+  alt,
+  index,
+  onSelect,
+  labels,
+  renderImage,
+  variant = 'inline',
+}: ThumbnailStripProps) {
+  const { stripRef, canScrollLeft, canScrollRight, scrollBy, update } = useThumbScroll();
+  const isLightbox = variant === 'lightbox';
+
+  React.useEffect(() => {
+    update();
+    stripRef.current?.children[index]?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+  }, [index, update, stripRef]);
+
+  if (photos.length <= 1) return null;
+
+  return (
+    <div className={cn('relative', isLightbox ? 'px-10' : 'px-8')}>
+      {canScrollLeft && (
+        <button
+          type="button"
+          aria-label={labels.scrollLeft}
+          onClick={() => scrollBy(-240)}
+          className={cn(
+            'absolute left-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full shadow-sm transition',
+            isLightbox
+              ? 'bg-white/10 text-white hover:bg-white/20'
+              : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50',
+          )}
+        >
+          <ChevronLeftIcon size={16} />
+        </button>
+      )}
+      {canScrollRight && (
+        <button
+          type="button"
+          aria-label={labels.scrollRight}
+          onClick={() => scrollBy(240)}
+          className={cn(
+            'absolute right-0 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full shadow-sm transition',
+            isLightbox
+              ? 'bg-white/10 text-white hover:bg-white/20'
+              : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50',
+          )}
+        >
+          <ChevronRightIcon size={16} />
+        </button>
+      )}
+
+      <div
+        ref={stripRef}
+        role="tablist"
+        aria-label={labels.thumbnails}
+        className={cn(
+          'flex gap-2 overflow-x-auto scroll-smooth pb-1',
+          isLightbox ? '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : '',
+        )}
+      >
+        {photos.map((photo, photoIndex) => {
+          const active = photoIndex === index;
+          return (
+            <button
+              key={photo.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-label={`${alt} ${photoIndex + 1}`}
+              onClick={() => onSelect(photoIndex)}
+              className={cn(
+                'relative h-16 w-16 shrink-0 overflow-hidden rounded-lg sm:h-20 sm:w-20',
+                isLightbox
+                  ? active
+                    ? 'ring-2 ring-white ring-offset-2 ring-offset-black'
+                    : 'opacity-60 hover:opacity-100'
+                  : active
+                    ? 'ring-2 ring-primary-600 ring-offset-2'
+                    : 'opacity-75 hover:opacity-100',
+              )}
+            >
+              {renderImage({
+                src: photo.url,
+                alt: `${alt} thumbnail ${photoIndex + 1}`,
+                className: 'h-full w-full object-cover',
+                loading: 'lazy',
+                sizes: '80px',
+              })}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+interface LightboxProps {
+  open: boolean;
+  onClose: () => void;
+  photos: ListingPhotoGalleryItem[];
+  alt: string;
+  index: number;
+  onIndexChange: (index: number) => void;
+  labels: ListingPhotoGalleryLabels;
+  renderImage: (props: GalleryImageRenderProps) => React.ReactNode;
+}
+
+function GalleryLightbox({
+  open,
+  onClose,
+  photos,
+  alt,
+  index,
+  onIndexChange,
+  labels,
+  renderImage,
+}: LightboxProps) {
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  const showControls = photos.length > 1;
+  const active = photos[index];
+
+  const goPrev = React.useCallback(() => {
+    onIndexChange((index - 1 + photos.length) % photos.length);
+  }, [index, onIndexChange, photos.length]);
+
+  const goNext = React.useCallback(() => {
+    onIndexChange((index + 1) % photos.length);
+  }, [index, onIndexChange, photos.length]);
+
+  const swipe = useSwipe(goNext, goPrev, showControls);
+
+  React.useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = 'hidden';
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') goPrev();
+      if (e.key === 'ArrowRight') goNext();
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+    panelRef.current?.querySelector<HTMLElement>('button[data-lightbox-close]')?.focus();
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [open, onClose, goPrev, goNext]);
+
+  if (!open || !active || typeof document === 'undefined') return null;
+
+  return createPortal(
+    <div
+      ref={panelRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={labels.openFullscreen}
+      className="fixed inset-0 z-[100] flex flex-col bg-black/95"
+      {...swipe}
+    >
+      <div className="flex shrink-0 items-center justify-between px-4 py-3 text-white">
+        <p className="text-sm font-medium tabular-nums" aria-live="polite">
+          {labels.photoOf(index + 1, photos.length)}
+        </p>
+        <button
+          type="button"
+          data-lightbox-close
+          onClick={onClose}
+          aria-label={labels.close}
+          className="rounded-lg p-2 text-white/80 transition hover:bg-white/10 hover:text-white"
+        >
+          <XIcon size={22} />
+        </button>
+      </div>
+
+      <div className="relative min-h-0 flex-1">
+        {renderImage({
+          src: active.url,
+          alt: `${alt} — ${index + 1}`,
+          className: 'mx-auto h-full max-h-[calc(100dvh-11rem)] w-full object-contain px-4',
+          loading: 'eager',
+          priority: true,
+        })}
+
+        {showControls && (
+          <>
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label={labels.previous}
+              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-black/70 sm:left-5"
+            >
+              <ArrowLeftIcon size={22} />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label={labels.next}
+              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition hover:bg-black/70 sm:right-5"
+            >
+              <ArrowRightIcon size={22} />
+            </button>
+          </>
+        )}
+      </div>
+
+      {showControls && (
+        <div className="shrink-0 px-4 pb-4 pt-2">
+          <ThumbnailStrip
+            photos={photos}
+            alt={alt}
+            index={index}
+            onSelect={onIndexChange}
+            labels={labels}
+            renderImage={renderImage}
+            variant="lightbox"
+          />
+        </div>
+      )}
+    </div>,
+    document.body,
+  );
+}
+
+export function ListingPhotoGallery({
+  photos,
+  alt,
+  labels: labelsProp,
+  renderImage = DefaultImage,
+  className,
+}: ListingPhotoGalleryProps) {
+  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const [index, setIndex] = React.useState(0);
+  const [lightboxOpen, setLightboxOpen] = React.useState(false);
+  const [hovered, setHovered] = React.useState(false);
+  const galleryRef = React.useRef<HTMLDivElement>(null);
+
+  const lastIndex = photos.length - 1;
+  const active = photos[index];
+  const showControls = photos.length > 1;
+
+  const goTo = React.useCallback(
+    (next: number) => {
+      if (!photos.length) return;
+      setIndex((next + photos.length) % photos.length);
+    },
+    [photos.length],
+  );
+
+  const goPrev = React.useCallback(() => goTo(index - 1), [goTo, index]);
+  const goNext = React.useCallback(() => goTo(index + 1), [goTo, index]);
+  const swipe = useSwipe(goNext, goPrev, showControls);
+
+  useAdjacentPreload(photos, index);
+
+  React.useEffect(() => {
+    if (index > lastIndex) setIndex(Math.max(0, lastIndex));
+  }, [index, lastIndex]);
+
+  React.useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (lightboxOpen) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const focusedInGallery = galleryRef.current?.contains(document.activeElement);
+      if (!hovered && !focusedInGallery) return;
+      if (e.key === 'ArrowLeft') goPrev();
+      if (e.key === 'ArrowRight') goNext();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [goPrev, goNext, lightboxOpen, hovered]);
+
+  if (!active) return null;
+
+  return (
+    <>
+      <div
+        ref={galleryRef}
+        className={cn('space-y-3', className)}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={alt}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <div
+          className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-gray-950"
+          {...swipe}
+        >
+          {photos.map((photo, photoIndex) => (
+            <div
+              key={photo.id}
+              aria-hidden={photoIndex !== index}
+              className={cn(
+                'absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none',
+                photoIndex === index ? 'opacity-100' : 'pointer-events-none opacity-0',
+              )}
+            >
+              {renderImage({
+                src: photo.url,
+                alt: `${alt} — ${photoIndex + 1}`,
+                fill: true,
+                className: 'absolute inset-0 h-full w-full object-cover',
+                priority: photoIndex === 0,
+                sizes: '(max-width: 1024px) 100vw, 66vw',
+                loading: photoIndex === 0 ? 'eager' : 'lazy',
+              })}
+            </div>
+          ))}
+
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={labels.openFullscreen}
+            className="absolute inset-0 z-[1] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
+          />
+
+          {showControls && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goPrev();
+                }}
+                aria-label={labels.previous}
+                className="absolute left-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition hover:bg-black/60 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+              >
+                <ArrowLeftIcon size={20} />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goNext();
+                }}
+                aria-label={labels.next}
+                className="absolute right-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition hover:bg-black/60 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+              >
+                <ArrowRightIcon size={20} />
+              </button>
+              <span
+                className="pointer-events-none absolute bottom-3 right-3 z-[2] rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm"
+                aria-live="polite"
+              >
+                {labels.photoOf(index + 1, photos.length)}
+              </span>
+            </>
+          )}
+
+          <span className="pointer-events-none absolute bottom-3 left-3 z-[2] hidden rounded-full bg-black/45 p-2 text-white backdrop-blur-sm sm:inline-flex">
+            <ExpandIcon size={16} />
+          </span>
+        </div>
+
+        {showControls && (
+          <ThumbnailStrip
+            photos={photos}
+            alt={alt}
+            index={index}
+            onSelect={setIndex}
+            labels={labels}
+            renderImage={renderImage}
+          />
+        )}
+      </div>
+
+      <GalleryLightbox
+        open={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        photos={photos}
+        alt={alt}
+        index={index}
+        onIndexChange={setIndex}
+        labels={labels}
+        renderImage={renderImage}
+      />
+    </>
+  );
+}

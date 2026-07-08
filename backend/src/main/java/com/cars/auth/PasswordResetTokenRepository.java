@@ -13,10 +13,13 @@ import java.util.Optional;
 public interface PasswordResetTokenRepository extends JpaRepository<PasswordResetToken, Long> {
     Optional<PasswordResetToken> findByTokenAndUsedFalse(String token);
 
+    Optional<PasswordResetToken> findFirstByUser_IdAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(
+            Long userId, LocalDateTime now);
+
     @Query("SELECT COUNT(t) FROM PasswordResetToken t WHERE t.user.id = :userId AND t.createdAt > :since")
     long countRecentByUserId(@Param("userId") Long userId, @Param("since") LocalDateTime since);
 
-    @Modifying(clearAutomatically = true)
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("UPDATE PasswordResetToken t SET t.used = true WHERE t.user.id = :userId AND t.used = false")
     void invalidateUnusedForUser(@Param("userId") Long userId);
 }

@@ -50,3 +50,18 @@ export function getApiErrorMessage(
 
   return fallback;
 }
+
+/** Detect Vite proxy / backend-down errors (often surfaced as opaque 500). */
+export function isBackendUnavailableError(error: unknown): boolean {
+  if (!error || typeof error !== 'object' || !('status' in error)) {
+    return false;
+  }
+  const { status, data } = error as FetchBaseQueryError;
+  if (status === 'FETCH_ERROR' || status === 'PARSING_ERROR') {
+    return true;
+  }
+  if (status === 502 || status === 503 || status === 504) {
+    return true;
+  }
+  return status === 500 && (data === undefined || data === null || data === '');
+}

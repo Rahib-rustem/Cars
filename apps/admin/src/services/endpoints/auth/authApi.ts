@@ -34,6 +34,26 @@ export const authApi = baseApi.injectEndpoints({
       query: () => '/admin/me/permissions',
       providesTags: ['Auth'],
     }),
+    forgotPassword: builder.mutation<{ message: string; devResetUrl?: string }, { email: string }>({
+      query: (body) => ({
+        url: '/auth/forgot-password',
+        method: 'POST',
+        body: { ...body, clientApp: 'admin' },
+      }),
+    }),
+    validateResetToken: builder.query<{ valid: boolean; emailHint?: string }, string>({
+      query: (token) => ({
+        url: '/auth/reset-password/validate',
+        params: { token },
+      }),
+    }),
+    resetPassword: builder.mutation<{ message: string }, { token: string; newPassword: string }>({
+      query: (body) => ({
+        url: '/auth/reset-password',
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
@@ -45,4 +65,7 @@ export const {
   useLazyGetPermissionsQuery,
   useLazyCheckIsAdminQuery,
   useLazyCheckIsSuperAdminQuery,
+  useForgotPasswordMutation,
+  useLazyValidateResetTokenQuery,
+  useResetPasswordMutation,
 } = authApi;

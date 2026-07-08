@@ -8,6 +8,7 @@ com/cars/notification/NotificationCategory.class
 com/cars/admin/dto/VerifyDealerRequest.class
 com/cars/dealer/DealerRepository.class
 com/cars/media/MediaPresignController.class
+com/cars/auth/ForgotPasswordResponse$ForgotPasswordResponseBuilder.class
 com/cars/auth/ChangePasswordRequest.class
 com/cars/notification/WsHandshakeInterceptor.class
 com/cars/admin/AdminService.class
@@ -50,6 +51,7 @@ com/cars/notification/NotificationRepository.class
 com/cars/config/SecurityConfig.class
 com/cars/admin/dto/AdminCreateUserRequest.class
 com/cars/admin/dto/AdminStatsResponse$MonthlyCount.class
+com/cars/auth/ForgotPasswordResponse.class
 com/cars/media/PresignResponse.class
 com/cars/media/CarMediaRepository.class
 com/cars/admin/AdminPermission.class

@@ -9,11 +9,16 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/') },
 };
 
-export default function HomePage() {
+interface PageProps {
+  searchParams: Promise<Record<string, string>>;
+}
+
+export default async function HomePage({ searchParams }: PageProps) {
+  const params = await searchParams;
   return (
     <>
       <JsonLd data={websiteSchema()} />
-      <HomepageView />
+      <HomepageView searchParams={params} />
     </>
   );
 }

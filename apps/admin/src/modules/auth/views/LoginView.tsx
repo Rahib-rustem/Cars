@@ -103,6 +103,14 @@ export function LoginView() {
                 error={errors.password}
                 disabled={isLoading}
               />
+              <p className="-mt-1 text-right text-sm">
+                <Link
+                  to="/forgot-password"
+                  className="font-medium text-primary-600 hover:text-primary-700"
+                >
+                  {t('auth.forgot.password')}
+                </Link>
+              </p>
               {errors.general && <Alert variant="error">{errors.general}</Alert>}
               <Button type="submit" isLoading={isLoading} className="w-full">
                 {t('action.login')}

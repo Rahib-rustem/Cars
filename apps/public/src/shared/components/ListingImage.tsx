@@ -12,15 +12,46 @@ type ListingImageProps = Omit<ImageProps, 'src' | 'alt'> & {
   alt: string;
 };
 
-/** Renders listing photos — plain img for local dev media, Next Image for S3/CDN. */
-export function ListingImage({ src, alt, className, fill, ...props }: ListingImageProps) {
-  if (isLocalDevMedia(src)) {
+/** Renders listing photos — plain img for local dev media or CSS-sized slots; Next Image when fill/size known. */
+export function ListingImage({
+  src,
+  alt,
+  className,
+  fill,
+  width,
+  height,
+  priority,
+  loading,
+  ...props
+}: ListingImageProps) {
+  const useNativeImg =
+    isLocalDevMedia(src) || (!fill && width == null && height == null);
+
+  if (useNativeImg) {
     const imgClass = cn(fill ? 'absolute inset-0 h-full w-full object-cover' : undefined, className);
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt={alt} className={imgClass} />
+      <img
+        src={src}
+        alt={alt}
+        className={imgClass}
+        loading={priority ? 'eager' : loading}
+        decoding="async"
+      />
     );
   }
 
-  return <Image src={src} alt={alt} className={className} fill={fill} {...props} />;
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      className={className}
+      fill={fill}
+      width={width}
+      height={height}
+      priority={priority}
+      loading={loading}
+      {...props}
+    />
+  );
 }

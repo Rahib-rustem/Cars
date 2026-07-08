@@ -52,6 +52,7 @@
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/AuthService.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/ChangePasswordRequest.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/ForgotPasswordRequest.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/ForgotPasswordResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/JwtAuthFilter.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/JwtUtil.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/auth/LoginRequest.java

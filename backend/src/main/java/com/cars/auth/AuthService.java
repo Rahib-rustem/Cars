@@ -37,11 +37,17 @@ public class AuthService {
     @org.springframework.beans.factory.annotation.Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
 
+    @org.springframework.beans.factory.annotation.Value("${app.admin.frontend.url:http://localhost:3001}")
+    private String adminFrontendUrl;
+
     @org.springframework.beans.factory.annotation.Value("${app.password-reset.expiry-hours:1}")
     private int resetExpiryHours;
 
     @org.springframework.beans.factory.annotation.Value("${app.password-reset.max-requests-per-hour:3}")
     private int maxResetRequestsPerHour;
+
+    @org.springframework.beans.factory.annotation.Value("${app.email.enabled:false}")
+    private boolean emailEnabled;
 
     @Transactional
     public AuthResponse register(RegisterRequest request) {
@@ -142,27 +148,62 @@ public class AuthService {
     }
 
     @Transactional
-    public void forgotPassword(String email) {
-        userRepository.findByEmail(email.trim()).ifPresent(user -> {
-            LocalDateTime oneHourAgo = LocalDateTime.now().minusHours(1);
-            if (resetTokenRepository.countRecentByUserId(user.getId(), oneHourAgo) >= maxResetRequestsPerHour) {
-                log.warn("Password reset rate limit exceeded for userId={}", user.getId());
-                return;
-            }
-
-            resetTokenRepository.invalidateUnusedForUser(user.getId());
-
-            String token = UUID.randomUUID().toString();
-            PasswordResetToken resetToken = PasswordResetToken.builder()
-                    .user(user)
-                    .token(token)
-                    .expiresAt(LocalDateTime.now().plusHours(resetExpiryHours))
+    public ForgotPasswordResponse forgotPassword(String email, String clientApp) {
+        Optional<User> userOpt = userRepository.findByEmail(email.trim());
+        if (userOpt.isEmpty()) {
+            return ForgotPasswordResponse.builder()
+                    .message("If an account exists, a reset link has been sent")
                     .build();
-            resetTokenRepository.save(resetToken);
+        }
 
-            String resetUrl = frontendUrl.replaceAll("/$", "") + "/reset-password?token=" + token;
-            emailService.sendPasswordResetEmail(user.getEmail(), resetUrl);
-        });
+        User user = userOpt.get();
+        LocalDateTime oneHourAgo = LocalDateTime.now().minusHours(1);
+        if (emailEnabled && resetTokenRepository.countRecentByUserId(user.getId(), oneHourAgo) >= maxResetRequestsPerHour) {
+            log.warn("Password reset rate limit exceeded for userId={}", user.getId());
+            return ForgotPasswordResponse.builder()
+                    .message("If an account exists, a reset link has been sent")
+                    .build();
+        }
+
+        if (!emailEnabled && resetTokenRepository.countRecentByUserId(user.getId(), oneHourAgo) >= maxResetRequestsPerHour) {
+            log.info("Password reset rate limit reached for userId={} — reusing latest valid dev link", user.getId());
+            return resetTokenRepository.findFirstByUser_IdAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(
+                            user.getId(), LocalDateTime.now())
+                    .map(t -> buildForgotPasswordResponse(buildResetUrl(clientApp, t.getToken())))
+                    .orElseGet(() -> createNewPasswordReset(user, clientApp));
+        }
+
+        return createNewPasswordReset(user, clientApp);
+    }
+
+    private ForgotPasswordResponse createNewPasswordReset(User user, String clientApp) {
+        resetTokenRepository.invalidateUnusedForUser(user.getId());
+
+        String token = UUID.randomUUID().toString();
+        PasswordResetToken resetToken = PasswordResetToken.builder()
+                .user(user)
+                .token(token)
+                .expiresAt(LocalDateTime.now().plusHours(resetExpiryHours))
+                .build();
+        resetTokenRepository.save(resetToken);
+
+        String resetUrl = buildResetUrl(clientApp, token);
+        emailService.sendPasswordResetEmail(user.getEmail(), resetUrl);
+        return buildForgotPasswordResponse(resetUrl);
+    }
+
+    private ForgotPasswordResponse buildForgotPasswordResponse(String resetUrl) {
+        ForgotPasswordResponse.ForgotPasswordResponseBuilder response = ForgotPasswordResponse.builder()
+                .message("If an account exists, a reset link has been sent");
+        if (!emailEnabled) {
+            response.devResetUrl(resetUrl);
+        }
+        return response.build();
+    }
+
+    private String buildResetUrl(String clientApp, String token) {
+        String baseUrl = resolveResetBaseUrl(clientApp);
+        return baseUrl.replaceAll("/$", "") + "/reset-password?token=" + token;
     }
 
     public ResetTokenValidationResponse validateResetToken(String token) {
@@ -206,6 +247,13 @@ public class AuthService {
         int at = email.indexOf('@');
         if (at <= 1) return "***";
         return email.charAt(0) + "***" + email.substring(at);
+    }
+
+    private String resolveResetBaseUrl(String clientApp) {
+        if ("admin".equalsIgnoreCase(clientApp != null ? clientApp.trim() : "")) {
+            return adminFrontendUrl;
+        }
+        return frontendUrl;
     }
 
     @Transactional

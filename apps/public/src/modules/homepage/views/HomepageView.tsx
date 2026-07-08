@@ -1,13 +1,21 @@
-import { HeroSection } from '../components/HeroSection';
-import { WhyUs } from '../components/WhyUs';
-import { FeaturedListings } from '../components/FeaturedListings';
+import { Suspense } from 'react';
+import { PageLoader } from '@cars/ui/components';
+import { CarsListingGrid } from '@/modules/cars/components/CarsListingGrid';
+import { CarFilters } from '@/modules/cars/components/CarFilters';
 
-export function HomepageView() {
+interface HomepageViewProps {
+  searchParams: Record<string, string>;
+}
+
+export function HomepageView({ searchParams }: HomepageViewProps) {
   return (
     <>
-      <HeroSection />
-      <FeaturedListings />
-      <WhyUs />
+      <CarFilters initialParams={searchParams} basePath="/" />
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        <Suspense fallback={<PageLoader />}>
+          <CarsListingGrid searchParams={searchParams} basePath="/" />
+        </Suspense>
+      </div>
     </>
   );
 }
