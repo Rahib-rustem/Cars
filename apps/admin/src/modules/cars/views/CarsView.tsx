@@ -18,6 +18,7 @@ import { BulkActionBar } from '@/shared/components/BulkActionBar';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { CarFormModal } from '@/modules/cars/components/CarFormModal';
+import { getApiErrorMessage } from '@/shared/utils/apiError';
 
 const STATUS_OPTIONS: FilterOption<CarStatus | ''>[] = [
   { value: '', label: t('common.all') },
@@ -123,9 +124,13 @@ export function CarsView() {
   async function handleBulkArchive() {
     const ids = selected.map(Number);
     if (!ids.length) return;
-    await bulkArchive(ids).unwrap();
-    setSelected([]);
-    toast.success(t('toast.cars.archived', { count: String(ids.length) }));
+    try {
+      await bulkArchive(ids).unwrap();
+      setSelected([]);
+      toast.success(t('toast.cars.archived', { count: String(ids.length) }));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
   }
 
   async function handleBulkDelete() {
@@ -139,9 +144,13 @@ export function CarsView() {
       variant: 'danger',
     });
     if (!ok) return;
-    await bulkDelete(ids).unwrap();
-    setSelected([]);
-    toast.success(t('toast.cars.deleted', { count: String(ids.length) }));
+    try {
+      await bulkDelete(ids).unwrap();
+      setSelected([]);
+      toast.success(t('toast.cars.deleted', { count: String(ids.length) }));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
   }
 
   async function handleDelete(car: AdminCar) {
@@ -153,13 +162,21 @@ export function CarsView() {
       variant: 'danger',
     });
     if (!ok) return;
-    await deleteCar(car.id).unwrap();
-    toast.success(t('toast.cars.deleted', { count: '1' }));
+    try {
+      await deleteCar(car.id).unwrap();
+      toast.success(t('toast.cars.deleted', { count: '1' }));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
   }
 
   async function handleArchive(car: AdminCar) {
-    await archiveCar(car.id).unwrap();
-    toast.success(t('toast.cars.archived', { count: '1' }));
+    try {
+      await archiveCar(car.id).unwrap();
+      toast.success(t('toast.cars.archived', { count: '1' }));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
   }
 
   return (

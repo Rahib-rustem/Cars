@@ -1,5 +1,6 @@
 package com.cars.inquiry;
 
+import com.cars.common.ValidationMessages;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -8,16 +9,18 @@ import lombok.Data;
 @Data
 public class InquiryRequest {
 
-    @NotBlank
-    @Size(max = 2000)
+    @NotBlank(message = ValidationMessages.REQUIRED)
+    @Size(max = 2000, message = ValidationMessages.SIZE_MAX)
     private String message;
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
+    @Size(max = 200, message = ValidationMessages.SIZE_MAX)
     private String contactName;
 
-    @Email
-    @NotBlank
+    @Email(message = ValidationMessages.EMAIL)
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String contactEmail;
 
+    @Size(max = 30, message = ValidationMessages.SIZE_MAX)
     private String contactPhone;
 }

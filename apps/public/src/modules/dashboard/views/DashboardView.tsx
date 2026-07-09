@@ -7,6 +7,7 @@ import { Button, Badge, Alert, PageLoader } from '@/design-system';
 import { CarIcon, EyeIcon, ChatBubbleIcon, ClockIcon, PlusIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { formatPrice, formatMileage } from '@cars/shared';
 import { dashboardApi } from '../services/dashboardApi';
 import { StatCard } from '../components/StatCard';
@@ -26,7 +27,7 @@ export function DashboardView() {
   const [recentListings, setListings] = useState<Car[]>([]);
   const [recentInquiries, setInquiries] = useState<(Inquiry & { carTitle: string; carSlug: string })[]>([]);
   const [loading, setLoading]       = useState(true);
-  const [error, setError]           = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     Promise.all([
@@ -39,12 +40,12 @@ export function DashboardView() {
         setListings(listPage.content);
         setInquiries(inqPage.content);
       })
-      .catch(() => setError(true))
+      .catch((err: unknown) => setErrorMessage(getApiErrorMessage(err, t('common.noData'), t)))
       .finally(() => setLoading(false));
-  }, []);
+  }, [t]);
 
   if (loading) return <PageLoader />;
-  if (error || !stats) return <Alert variant="error">{t('common.noData')}</Alert>;
+  if (errorMessage || !stats) return <Alert variant="error">{errorMessage || t('common.noData')}</Alert>;
 
   return (
     <div className="space-y-8">

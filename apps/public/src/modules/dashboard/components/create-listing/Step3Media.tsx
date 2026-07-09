@@ -6,6 +6,7 @@ import { ListingMediaGallery } from '@cars/ui/listing-media';
 import { LISTING_MEDIA, validateImageFile, validateVideoFile } from '@cars/shared/media';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { useMediaUpload } from '@/shared/hooks/useMediaUpload';
 import type { ListingFormState } from './listingFormSchema';
 
@@ -43,7 +44,9 @@ export function Step3Media({
 }: Props) {
   const { t } = useI18n();
   const { isAuthenticated } = useAuth();
-  const { uploading, progress, error, uploadImages, uploadVideo, clearError } = useMediaUpload();
+  const { uploading, progress, error, uploadImages, uploadVideo, clearError } = useMediaUpload(
+    (err) => getApiErrorMessage(err, t('listing.media.uploadFailed'), t),
+  );
 
   const labels = useMemo(
     () => ({
@@ -145,7 +148,9 @@ export function Step3Media({
     }
   }
 
-  const uploadError = error ? t(ERROR_KEYS[error as keyof typeof ERROR_KEYS] ?? 'common.error') : '';
+  const uploadError = error
+    ? (error in ERROR_KEYS ? t(ERROR_KEYS[error as keyof typeof ERROR_KEYS]) : error)
+    : '';
 
   return (
     <div className="space-y-4">

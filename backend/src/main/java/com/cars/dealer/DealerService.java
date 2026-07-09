@@ -1,5 +1,7 @@
 package com.cars.dealer;
 
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.common.SlugService;
 import com.cars.user.User;
 import lombok.RequiredArgsConstructor;
@@ -14,23 +16,19 @@ public class DealerService {
     private final DealerVerificationRepository verificationRepository;
     private final SlugService slugService;
 
-    // ─────────────────────────────────────────────
-    // Profile
-    // ─────────────────────────────────────────────
-
     public Dealer getDealerByUserId(Long userId) {
         return dealerRepository.findByUserId(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Dealer not found for user: " + userId));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "userId", userId));
     }
 
     public Dealer getDealerById(Long id) {
         return dealerRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Dealer not found: " + id));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "id", id));
     }
 
     public Dealer getDealerBySlug(String slug) {
         return dealerRepository.findBySlug(slug)
-                .orElseThrow(() -> new IllegalArgumentException("Dealer not found: " + slug));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "slug", slug));
     }
 
     @Transactional
@@ -50,10 +48,6 @@ public class DealerService {
         return dealerRepository.save(dealer);
     }
 
-    // ─────────────────────────────────────────────
-    // Slug — called after dealer registration
-    // ─────────────────────────────────────────────
-
     @Transactional
     public void generateSlugIfMissing(Long dealerId) {
         Dealer dealer = getDealerById(dealerId);
@@ -63,19 +57,15 @@ public class DealerService {
         }
     }
 
-    // ─────────────────────────────────────────────
-    // Verification request (self-service from dashboard)
-    // ─────────────────────────────────────────────
-
     @Transactional
     public DealerVerificationRequest submitVerificationRequest(Long userId, DealerVerificationSubmitRequest request) {
         Dealer dealer = getDealerByUserId(userId);
 
         if (dealer.isVerified()) {
-            throw new IllegalStateException("Dealer is already verified");
+            throw ApiErrors.conflict(ErrorCode.DEALER_ALREADY_VERIFIED);
         }
         if (verificationRepository.existsByDealerIdAndStatus(dealer.getId(), "PENDING")) {
-            throw new IllegalStateException("A verification request is already pending");
+            throw ApiErrors.conflict(ErrorCode.DEALER_VERIFICATION_PENDING);
         }
 
         DealerVerificationRequest verReq = DealerVerificationRequest.builder()

@@ -15,6 +15,8 @@ import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { PermissionGate } from '@/shared/components/PermissionGate';
+import { getApiErrorMessage } from '@/shared/utils/apiError';
+import { useToast } from '@cars/ui/overlays';
 
 type ViewMode = 'cards' | 'table';
 
@@ -24,6 +26,7 @@ function badgeLabel(key: ListingBadgeKey): string {
 
 export function ModerationView() {
   const table = useServerTable(20);
+  const toast = useToast();
   const { data: page, isLoading, isFetching } = useGetModerationQueueQuery(table.queryParams);
   const [approveCar] = useApproveCarMutation();
   const [rejectCar] = useRejectCarMutation();
@@ -36,6 +39,8 @@ export function ModerationView() {
     setActionLoading(id);
     try {
       await approveCar(id).unwrap();
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
     } finally {
       setActionLoading(null);
     }
@@ -48,6 +53,8 @@ export function ModerationView() {
       await rejectCar({ id: rejectTarget, reason: rejectReason.trim() }).unwrap();
       setRejectTarget(null);
       setRejectReason('');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
     } finally {
       setActionLoading(null);
     }

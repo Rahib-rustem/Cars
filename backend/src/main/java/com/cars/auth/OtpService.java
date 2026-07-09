@@ -1,12 +1,13 @@
 package com.cars.auth;
 
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import software.amazon.awssdk.services.sns.SnsClient;
@@ -62,7 +63,7 @@ public class OtpService {
         LocalDateTime tenMinutesAgo = LocalDateTime.now().minusMinutes(10);
         long recentCount = otpRepository.countRecentByPhone(phone, tenMinutesAgo);
         if (recentCount >= 3) {
-            throw new IllegalStateException("Too many OTP requests. Please wait before trying again.");
+            throw ApiErrors.conflict(ErrorCode.AUTH_OTP_RATE_LIMIT);
         }
 
         String code = generateCode();
@@ -93,16 +94,16 @@ public class OtpService {
     public AuthResponse verifyOtp(String phone, String code) {
         OtpCode otp = otpRepository
                 .findFirstByPhoneAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(phone, LocalDateTime.now())
-                .orElseThrow(() -> new BadCredentialsException("OTP expired or not found"));
+                .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_OTP_EXPIRED));
 
         otp.setAttempts(otp.getAttempts() + 1);
         if (otp.getAttempts() > maxAttempts) {
-            throw new BadCredentialsException("OTP attempt limit exceeded. Please request a new code.");
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_LIMIT_EXCEEDED);
         }
 
         if (!otp.getCode().equals(code)) {
             otpRepository.save(otp);
-            throw new BadCredentialsException("Invalid OTP code");
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_INVALID);
         }
 
         otp.setUsed(true);
@@ -123,7 +124,7 @@ public class OtpService {
                 ));
 
         if (!user.isEnabled()) {
-            throw new BadCredentialsException("Account is disabled");
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_ACCOUNT_DISABLED);
         }
 
         String token = jwtUtil.generateToken(
@@ -170,7 +171,7 @@ public class OtpService {
                     .build());
         } catch (Exception e) {
             log.error("Failed to send SMS to {}: {}", maskPhone(phone), e.getMessage());
-            throw new RuntimeException("SMS göndərilmədi. Bir az sonra cəhd edin.");
+            throw ApiErrors.serviceUnavailable(ErrorCode.SMS_UNAVAILABLE);
         }
     }
 }

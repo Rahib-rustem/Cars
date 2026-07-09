@@ -10,7 +10,7 @@ import { Alert, Button, Input } from '@cars/ui/components';
 import { Modal, useToast } from '@cars/ui/overlays';
 import { CitySelect } from '@cars/ui/searchable-select';
 import { t } from '@/shared/utils/t';
-import { getApiErrorMessage } from '@/shared/utils/apiError';
+import { extractApiErrorBody, getApiErrorMessage, mapValidationErrors } from '@/shared/utils/apiError';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 
 interface FormState {
@@ -63,6 +63,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
   const isEdit = !!dealer;
   const toast = useToast();
   const [form, setForm] = useState<FormState>(dealer ? dealerToForm(dealer) : EMPTY);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [error, setError] = useState<string | null>(null);
   const [createDealer, { isLoading: creating }] = useCreateDealerMutation();
   const [updateDealer, { isLoading: updating }] = useUpdateDealerMutation();
@@ -70,12 +71,14 @@ export function DealerFormModal({ dealer, onClose }: Props) {
 
   useEffect(() => {
     setForm(dealer ? dealerToForm(dealer) : EMPTY);
+    setFieldErrors({});
     setError(null);
   }, [dealer]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setFieldErrors({});
 
     try {
       if (isEdit && dealer) {
@@ -110,7 +113,15 @@ export function DealerFormModal({ dealer, onClose }: Props) {
       }
       onClose();
     } catch (err) {
-      setError(getApiErrorMessage(err, t('common.error'), t));
+      const body = extractApiErrorBody(err);
+      const apiFieldErrors = mapValidationErrors(body, t);
+      if (Object.keys(apiFieldErrors).length > 0) {
+        setFieldErrors(apiFieldErrors as Partial<Record<keyof FormState, string>>);
+        setError(null);
+      } else {
+        setFieldErrors({});
+        setError(getApiErrorMessage(err, t('common.error'), t));
+      }
     }
   }
 
@@ -125,18 +136,19 @@ export function DealerFormModal({ dealer, onClose }: Props) {
         {error && <Alert variant="error">{error}</Alert>}
 
         <div className="grid grid-cols-2 gap-3">
-          <Input label={t('auth.name.first')} value={form.firstName} onChange={(e) => setForm((p) => ({ ...p, firstName: e.target.value }))} required />
-          <Input label={t('auth.name.last')} value={form.lastName} onChange={(e) => setForm((p) => ({ ...p, lastName: e.target.value }))} required />
+          <Input label={t('auth.name.first')} value={form.firstName} error={fieldErrors.firstName} onChange={(e) => setForm((p) => ({ ...p, firstName: e.target.value }))} required />
+          <Input label={t('auth.name.last')} value={form.lastName} error={fieldErrors.lastName} onChange={(e) => setForm((p) => ({ ...p, lastName: e.target.value }))} required />
         </div>
 
-        <Input label={t('dealer.title')} value={form.companyName} onChange={(e) => setForm((p) => ({ ...p, companyName: e.target.value }))} required />
-        <Input label={t('auth.email')} value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} required />
-        <Input label={t('auth.phone')} value={form.phone} onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))} required />
+        <Input label={t('dealer.title')} value={form.companyName} error={fieldErrors.companyName} onChange={(e) => setForm((p) => ({ ...p, companyName: e.target.value }))} required />
+        <Input label={t('auth.email')} value={form.email} error={fieldErrors.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} required />
+        <Input label={t('auth.phone')} value={form.phone} error={fieldErrors.phone} onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))} required />
 
         <Input
           label={isEdit ? t('admin.staff.passwordOptional') : t('auth.password')}
           type="password"
           value={form.password}
+          error={fieldErrors.password}
           onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
           required={!isEdit}
         />

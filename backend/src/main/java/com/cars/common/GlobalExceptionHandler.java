@@ -10,11 +10,12 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -23,78 +24,108 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<ErrorResponse> handleApiException(ApiException ex) {
+        return ResponseEntity.status(ex.getStatus())
+                .body(new ErrorResponse(ex.getStatus().value(), ex.getErrorCode().getCode(), ex.getParams()));
+    }
+
     @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNotFound(EntityNotFoundException ex) {
+    public ResponseEntity<ErrorResponse> handleEntityNotFound(EntityNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(new ErrorResponse(HttpStatus.NOT_FOUND.value(), ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.NOT_FOUND.value(), ErrorCode.RESOURCE_NOT_FOUND.getCode()));
     }
 
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ErrorResponse> handleBadCredentials(BadCredentialsException ex) {
+        ErrorCode code = LegacyErrorMapper.fromMessage(ex.getMessage());
+        if (code == null) {
+            code = ErrorCode.AUTH_INVALID_CREDENTIALS;
+        }
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), code.getCode()));
     }
 
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                .body(new ErrorResponse(HttpStatus.FORBIDDEN.value(), ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.FORBIDDEN.value(), ErrorCode.AUTH_FORBIDDEN.getCode()));
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException ex) {
+        ErrorCode code = LegacyErrorMapper.fromMessage(ex.getMessage());
+        if (code == null) {
+            code = ErrorCode.VALIDATION_FAILED;
+        }
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), code.getCode()));
     }
 
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<ErrorResponse> handleIllegalState(IllegalStateException ex) {
+        ErrorCode code = LegacyErrorMapper.fromMessage(ex.getMessage());
+        Map<String, Object> params = LegacyErrorMapper.paramsForMessage(ex.getMessage());
+        if (code == null) {
+            code = ErrorCode.VALIDATION_FAILED;
+        }
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), code.getCode(), params));
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ErrorResponse> handleResponseStatus(ResponseStatusException ex) {
+        ErrorCode code = LegacyErrorMapper.fromMessage(ex.getReason());
+        HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
+        if (code == null) {
+            code = status == HttpStatus.FORBIDDEN
+                    ? ErrorCode.AUTH_FORBIDDEN
+                    : ErrorCode.VALIDATION_FAILED;
+        }
+        return ResponseEntity.status(status)
+                .body(new ErrorResponse(status.value(), code.getCode()));
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse(
-                        HttpStatus.CONFLICT.value(),
-                        "Cannot delete because related records still exist"
-                ));
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), ErrorCode.DATA_INTEGRITY.getCode()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ValidationErrorResponse> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult().getAllErrors().forEach(error -> {
-            String field = ((FieldError) error).getField();
-            errors.put(field, error.getDefaultMessage());
+            String field = resolveFieldName(error);
+            String code = ValidationMessageMapper.toCode(error.getDefaultMessage(), error.getCode());
+            errors.put(field, code);
         });
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(new ValidationErrorResponse(HttpStatus.BAD_REQUEST.value(), "Validation failed", errors));
+                .body(new ValidationErrorResponse(
+                        HttpStatus.BAD_REQUEST.value(),
+                        ErrorCode.VALIDATION_FAILED.getCode(),
+                        errors
+                ));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleNotReadable(HttpMessageNotReadableException ex) {
         log.warn("Malformed request body: {}", ex.getMessage());
-        String message = "Invalid request body";
-        Throwable cause = ex.getMostSpecificCause();
-        if (cause != null && cause.getMessage() != null && !cause.getMessage().isBlank()) {
-            message = cause.getMessage();
-        }
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), message));
+                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), ErrorCode.REQUEST_BODY_INVALID.getCode()));
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGeneral(Exception ex) {
         log.error("Unhandled exception", ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), "An unexpected error occurred"));
+                .body(new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), ErrorCode.INTERNAL_ERROR.getCode()));
     }
 
-    public record ErrorResponse(int status, String message) {
-        public LocalDateTime timestamp() { return LocalDateTime.now(); }
+    private static String resolveFieldName(ObjectError error) {
+        if (error instanceof FieldError fieldError) {
+            return fieldError.getField();
+        }
+        return error.getObjectName();
     }
-
-    public record ValidationErrorResponse(int status, String message, Map<String, String> errors) {}
 }

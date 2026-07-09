@@ -1,5 +1,6 @@
 package com.cars.auth;
 
+import com.cars.common.ValidationMessages;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -7,10 +8,10 @@ import lombok.Data;
 @Data
 public class LoginRequest {
 
-    @Email
-    @NotBlank
+    @Email(message = ValidationMessages.EMAIL)
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String email;
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String password;
 }

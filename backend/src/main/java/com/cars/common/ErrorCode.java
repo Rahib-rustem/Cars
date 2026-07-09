@@ -1,0 +1,95 @@
+package com.cars.common;
+
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
+@Getter
+@RequiredArgsConstructor
+public enum ErrorCode {
+    // Auth
+    AUTH_INVALID_CREDENTIALS("auth.invalid_credentials"),
+    AUTH_ACCOUNT_DISABLED("auth.account_disabled"),
+    AUTH_UNAUTHORIZED("auth.unauthorized"),
+    AUTH_FORBIDDEN("auth.forbidden"),
+    AUTH_EMAIL_IN_USE("auth.email_in_use"),
+    AUTH_RESET_TOKEN_INVALID("auth.reset_token_invalid"),
+    AUTH_RESET_TOKEN_EXPIRED("auth.reset_token_expired"),
+    AUTH_CURRENT_PASSWORD_INCORRECT("auth.current_password_incorrect"),
+    AUTH_OTP_INVALID("auth.otp_invalid"),
+    AUTH_OTP_EXPIRED("auth.otp_expired"),
+    AUTH_OTP_LIMIT_EXCEEDED("auth.otp_limit_exceeded"),
+    AUTH_OTP_RATE_LIMIT("auth.otp_rate_limit"),
+    AUTH_ADMIN_REGISTER_FORBIDDEN("auth.admin_register_forbidden"),
+    AUTH_ADMIN_BOOTSTRAP_CLOSED("auth.admin_bootstrap_closed"),
+    AUTH_USER_NOT_FOUND("auth.user_not_found"),
+
+    // Resources
+    CAR_NOT_FOUND("car.not_found"),
+    DEALER_NOT_FOUND("dealer.not_found"),
+    USER_NOT_FOUND("user.not_found"),
+    INQUIRY_NOT_FOUND("inquiry.not_found"),
+    MEDIA_NOT_FOUND("media.not_found"),
+    ROLE_NOT_FOUND("role.not_found"),
+    ADMIN_USER_NOT_FOUND("admin_user.not_found"),
+    VERIFICATION_NOT_FOUND("verification.not_found"),
+    RESOURCE_NOT_FOUND("resource.not_found"),
+
+    // Validation / request
+    VALIDATION_FAILED("validation.failed"),
+    VALIDATION_REQUIRED("validation.required"),
+    VALIDATION_EMAIL("validation.email"),
+    VALIDATION_PASSWORD_MIN("validation.password_min"),
+    VALIDATION_PHONE("validation.phone"),
+    VALIDATION_PHOTOS_REQUIRED("validation.photos_required"),
+    VALIDATION_MIN("validation.min"),
+    VALIDATION_MAX("validation.max"),
+    VALIDATION_SIZE_MAX("validation.size_max"),
+    VALIDATION_POSITIVE("validation.positive"),
+    VALIDATION_PATTERN("validation.pattern"),
+    REQUEST_BODY_INVALID("request.body_invalid"),
+    DEALER_ID_REQUIRED("dealer.id_required"),
+    COMPANY_NAME_REQUIRED("dealer.company_name_required"),
+
+    // Listings / media
+    LISTING_NOT_OWNED("listing.not_owned"),
+    MEDIA_UNSUPPORTED_TYPE("media.unsupported_type"),
+    MEDIA_VIDEO_TOO_LARGE("media.video_too_large"),
+    MEDIA_IMAGE_TOO_LARGE("media.image_too_large"),
+    MEDIA_NOT_AUTHORIZED("media.not_authorized"),
+    MEDIA_PATH_FORBIDDEN("media.path_forbidden"),
+    MEDIA_PATH_INVALID("media.path_invalid"),
+
+    // Admin / roles
+    ADMIN_MANAGE_VIA_ADMIN_USERS("admin.manage_via_admin_users"),
+    ADMIN_CANNOT_ASSIGN_ADMIN_ROLE("admin.cannot_assign_admin_role"),
+    ADMIN_ALREADY_EXISTS("admin.already_exists"),
+    SUPER_ADMIN_ROLE_NOT_SEEDED("admin.super_admin_not_seeded"),
+    ROLE_NAME_EXISTS("role.name_exists"),
+    ROLE_CANNOT_RENAME_SUPER("role.cannot_rename_super"),
+    ROLE_CANNOT_MODIFY_SUPER("role.cannot_modify_super"),
+    ROLE_CANNOT_DELETE_SUPER("role.cannot_delete_super"),
+    ROLE_CANNOT_DELETE_ASSIGNED("role.cannot_delete_assigned"),
+    ROLE_REASSIGN_SAME("role.reassign_same"),
+    ROLE_REASSIGN_NOT_FOUND("role.reassign_not_found"),
+    ROLE_CANNOT_ASSIGN_SUPER("role.cannot_assign_super"),
+    ROLE_CANNOT_REASSIGN_SUPER("role.cannot_reassign_super"),
+    STAFF_CANNOT_CHANGE_SUPER("staff.cannot_change_super"),
+    STAFF_CANNOT_DISABLE_SUPER("staff.cannot_disable_super"),
+    STAFF_CANNOT_DELETE_SUPER("staff.cannot_delete_super"),
+    PERMISSION_UNKNOWN("permission.unknown"),
+
+    // Business state
+    VERIFICATION_NOT_PENDING("verification.not_pending"),
+    DEALER_ALREADY_VERIFIED("dealer.already_verified"),
+    DEALER_VERIFICATION_PENDING("dealer.verification_pending"),
+    DATA_INTEGRITY("data.integrity_violation"),
+
+    // Services
+    SMS_UNAVAILABLE("service.sms_unavailable"),
+    EMAIL_UNAVAILABLE("service.email_unavailable"),
+    SERVICE_BACKEND_UNAVAILABLE("service.backend_unavailable"),
+
+    INTERNAL_ERROR("error.internal");
+
+    private final String code;
+}

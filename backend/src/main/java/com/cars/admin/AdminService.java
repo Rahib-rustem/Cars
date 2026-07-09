@@ -2,6 +2,8 @@ package com.cars.admin;
 
 import com.cars.admin.dto.*;
 import com.cars.car.*;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.dealer.*;
 import com.cars.notification.NotificationService;
 import com.cars.user.Role;
@@ -179,7 +181,7 @@ public class AdminService {
     @Transactional
     public AdminDealerResponse createDealer(AdminCreateDealerRequest request) {
         if (userRepository.existsByEmail(request.getEmail().trim().toLowerCase())) {
-            throw new IllegalArgumentException("Email already in use");
+            throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
         }
 
         User user = User.builder()
@@ -217,7 +219,7 @@ public class AdminService {
         if (request.getEmail() != null && !request.getEmail().isBlank()) {
             String email = request.getEmail().trim().toLowerCase();
             if (!email.equals(user.getEmail()) && userRepository.existsByEmail(email)) {
-                throw new IllegalArgumentException("Email already in use");
+                throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
             }
             user.setEmail(email);
         }
@@ -273,7 +275,7 @@ public class AdminService {
     public AdminUserResponse toggleUserEnabled(Long id, boolean enabled) {
         User user = getUserOrThrow(id);
         if (user.getRole() == com.cars.user.Role.ADMIN) {
-            throw new IllegalArgumentException("Admin accounts are managed under Admin Users");
+            throw ApiErrors.badRequest(ErrorCode.ADMIN_MANAGE_VIA_ADMIN_USERS);
         }
         user.setEnabled(enabled);
         return AdminUserResponse.from(userRepository.save(user));
@@ -282,14 +284,10 @@ public class AdminService {
     @Transactional
     public AdminUserResponse createUser(AdminCreateUserRequest request) {
         if (request.getRole() == Role.ADMIN) {
-            throw new IllegalArgumentException("Admin accounts are managed under Admin Users");
+            throw ApiErrors.badRequest(ErrorCode.ADMIN_MANAGE_VIA_ADMIN_USERS);
         }
         if (userRepository.existsByEmail(request.getEmail().trim().toLowerCase())) {
-            throw new IllegalArgumentException("Email already in use");
-        }
-        if (request.getRole() == Role.DEALER
-                && (request.getCompanyName() == null || request.getCompanyName().isBlank())) {
-            throw new IllegalArgumentException("Company name is required for dealers");
+            throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
         }
 
         User user = User.builder()
@@ -317,10 +315,10 @@ public class AdminService {
     public AdminUserResponse updateUser(Long id, AdminUpdateUserRequest request) {
         User user = getUserOrThrow(id);
         if (user.getRole() == Role.ADMIN) {
-            throw new IllegalArgumentException("Admin accounts are managed under Admin Users");
+            throw ApiErrors.badRequest(ErrorCode.ADMIN_MANAGE_VIA_ADMIN_USERS);
         }
         if (request.getRole() == Role.ADMIN) {
-            throw new IllegalArgumentException("Cannot assign admin role here");
+            throw ApiErrors.badRequest(ErrorCode.ADMIN_CANNOT_ASSIGN_ADMIN_ROLE);
         }
 
         if (request.getFirstName() != null && !request.getFirstName().isBlank()) {
@@ -332,7 +330,7 @@ public class AdminService {
         if (request.getEmail() != null && !request.getEmail().isBlank()) {
             String email = request.getEmail().trim().toLowerCase();
             if (!email.equals(user.getEmail()) && userRepository.existsByEmail(email)) {
-                throw new IllegalArgumentException("Email already in use");
+                throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
             }
             user.setEmail(email);
         }
@@ -368,7 +366,7 @@ public class AdminService {
     public void deleteUser(Long id) {
         User user = getUserOrThrow(id);
         if (user.getRole() == Role.ADMIN) {
-            throw new IllegalArgumentException("Admin accounts are managed under Admin Users");
+            throw ApiErrors.badRequest(ErrorCode.ADMIN_MANAGE_VIA_ADMIN_USERS);
         }
         userRepository.delete(user);
     }
@@ -386,7 +384,7 @@ public class AdminService {
     public AdminVerificationRequestResponse approveVerificationRequest(Long id, User admin) {
         DealerVerificationRequest req = getVerificationRequestOrThrow(id);
         if (!"PENDING".equals(req.getStatus())) {
-            throw new IllegalStateException("Request is not pending");
+            throw ApiErrors.conflict(ErrorCode.VERIFICATION_NOT_PENDING);
         }
         req.setStatus("APPROVED");
         req.setReviewedBy(admin);
@@ -405,7 +403,7 @@ public class AdminService {
     ) {
         DealerVerificationRequest req = getVerificationRequestOrThrow(id);
         if (!"PENDING".equals(req.getStatus())) {
-            throw new IllegalStateException("Request is not pending");
+            throw ApiErrors.conflict(ErrorCode.VERIFICATION_NOT_PENDING);
         }
         req.setStatus("REJECTED");
         req.setRejectionReason(reason);
@@ -419,7 +417,7 @@ public class AdminService {
 
     private DealerVerificationRequest getVerificationRequestOrThrow(Long id) {
         return verificationRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Verification request not found: " + id));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.VERIFICATION_NOT_FOUND, "id", id));
     }
 
     // ─────────────────────────────────────────────
@@ -462,17 +460,17 @@ public class AdminService {
 
     private Car getCarOrThrow(Long id) {
         return carRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Car not found: " + id));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
     }
 
     private Dealer getDealerOrThrow(Long id) {
         return dealerRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Dealer not found: " + id));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "id", id));
     }
 
     private User getUserOrThrow(Long id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("User not found: " + id));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND, "id", id));
     }
 
     private AdminDealerResponse mapDealer(Dealer dealer) {

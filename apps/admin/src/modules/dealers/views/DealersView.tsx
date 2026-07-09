@@ -29,6 +29,7 @@ import { getTableLabels } from '@/shared/utils/tableLabels';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { DealerFormModal } from '@/modules/dealers/components/DealerFormModal';
+import { getApiErrorMessage } from '@/shared/utils/apiError';
 
 const FILTER_OPTIONS: FilterOption<DealerVerificationFilter>[] = [
   { value: DVF.ALL, label: t('common.all') },
@@ -111,6 +112,24 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
     [],
   );
 
+  async function handleVerify(d: AdminDealer) {
+    try {
+      await verifyDealer({ id: d.id, tier: 'TIER_2' }).unwrap();
+      toast.success(t('toast.dealers.verified'));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
+  }
+
+  async function handleDisable(id: number) {
+    try {
+      await disableDealer(id).unwrap();
+      toast.success(t('toast.dealers.disabled'));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
+  }
+
   async function handleDelete(d: AdminDealer) {
     const ok = await confirm({
       title: t('action.delete'),
@@ -120,8 +139,12 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
       variant: 'danger',
     });
     if (!ok) return;
-    await deleteDealer(d.id).unwrap();
-    toast.success(t('toast.dealers.deleted'));
+    try {
+      await deleteDealer(d.id).unwrap();
+      toast.success(t('toast.dealers.deleted'));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
   }
 
   return (
@@ -157,14 +180,14 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
             </PermissionGate>
             {!d.verified && (
               <PermissionGate permission="dealers.update">
-                <Button size="sm" onClick={() => verifyDealer({ id: d.id, tier: 'TIER_2' })}>
+                <Button size="sm" onClick={() => handleVerify(d)}>
                   {t('action.verify')}
                 </Button>
               </PermissionGate>
             )}
             {d.enabled && (
               <PermissionGate permission="dealers.update">
-                <Button size="sm" variant="danger" onClick={() => disableDealer(d.id)}>
+                <Button size="sm" variant="danger" onClick={() => handleDisable(d.id)}>
                   {t('action.block')}
                 </Button>
               </PermissionGate>
@@ -183,6 +206,7 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
 
 function VerificationRequestsTab() {
   const table = useServerTable(20);
+  const toast = useToast();
   const { data: page, isLoading, isFetching } = useGetVerificationRequestsQuery({
     status: 'PENDING',
     ...table.queryParams,
@@ -226,6 +250,8 @@ function VerificationRequestsTab() {
     setLoadingId(id);
     try {
       await approve(id).unwrap();
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
     } finally {
       setLoadingId(null);
     }
@@ -238,6 +264,8 @@ function VerificationRequestsTab() {
       await reject({ id: rejectTarget, reason: rejectReason.trim() }).unwrap();
       setRejectTarget(null);
       setRejectReason('');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
     } finally {
       setLoadingId(null);
     }

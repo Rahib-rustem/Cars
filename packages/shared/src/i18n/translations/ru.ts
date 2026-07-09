@@ -1,4 +1,5 @@
 import type { TranslationDictionary } from './az';
+import { errorMessagesRu } from './errorMessages';
 
 const ru: TranslationDictionary = {
   'nav.home':      'Главная',
@@ -33,6 +34,8 @@ const ru: TranslationDictionary = {
   'auth.forgot.submit':    'Отправить ссылку',
   'auth.forgot.success.title': 'Письмо отправлено',
   'auth.forgot.success.desc':  'Ссылка для сброса пароля отправлена на {{email}}. Проверьте папку «Спам».',
+  'auth.dev.resetHint': 'Режим разработки — письмо не отправляется. Используйте ссылку напрямую:',
+  'websocket.max_reconnect': 'Не удалось восстановить соединение для уведомлений',
   'auth.forgot.backToLogin':   '← Вернуться к {{action}}',
   'auth.reset.password':   'Новый пароль',
   'auth.reset.desc':       'Выберите новый пароль для аккаунта.',
@@ -306,6 +309,8 @@ const ru: TranslationDictionary = {
   'toast.dealers.created': 'Салон создан',
   'toast.dealers.updated': 'Салон обновлён',
   'toast.dealers.deleted': 'Салон удалён',
+  'toast.dealers.verified': 'Салон верифицирован',
+  'toast.dealers.disabled': 'Салон заблокирован',
   'toast.users.created':   'Пользователь создан',
   'toast.users.updated':   'Пользователь обновлён',
   'toast.users.deleted':   'Пользователь удалён',
@@ -525,6 +530,8 @@ const ru: TranslationDictionary = {
   'whyus.credit.desc':      'Автомобили, продаваемые в кредит, отображаются с процентными ставками.',
   'whyus.notify.title':     'Мгновенные уведомления',
   'whyus.notify.desc':      'Получайте уведомления сразу, когда на запрос пришёл ответ или объявление одобрено.',
+
+  ...errorMessagesRu,
 };
 
 export default ru;

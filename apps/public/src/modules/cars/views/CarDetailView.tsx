@@ -26,7 +26,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   if (!car) notFound();
 
   const galleryItems: CarPhotoGalleryItem[] = (() => {
-    const images = car.media
+    const images: CarPhotoGalleryItem[] = car.media
       .filter((m) => m.mediaType === 'IMAGE')
       .sort((a, b) => a.displayOrder - b.displayOrder)
       .map((m) => ({ id: m.id, url: m.url, kind: 'image' as const }));

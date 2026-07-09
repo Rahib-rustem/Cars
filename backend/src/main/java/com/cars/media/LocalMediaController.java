@@ -1,5 +1,7 @@
 package com.cars.media;
 
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.user.User;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,12 +37,12 @@ public class LocalMediaController {
     ) throws IOException {
         String key = relativeKey.startsWith("/") ? relativeKey.substring(1) : relativeKey;
         if (!key.startsWith(user.getId() + "/")) {
-            return ResponseEntity.status(403).build();
+            throw ApiErrors.forbidden(ErrorCode.MEDIA_PATH_FORBIDDEN);
         }
         Path target = Paths.get(storagePath).resolve(key).normalize();
         Path root = Paths.get(storagePath).toAbsolutePath().normalize();
         if (!target.toAbsolutePath().normalize().startsWith(root)) {
-            return ResponseEntity.badRequest().build();
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_PATH_INVALID);
         }
         Files.createDirectories(target.getParent());
         Files.write(target, body);

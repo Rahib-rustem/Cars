@@ -1,5 +1,8 @@
 package com.cars.admin.dto;
 
+import com.cars.common.ValidationMessages;
+import com.cars.common.validation.DealerCompanyNameRequired;
+import com.cars.common.validation.HasRoleAndCompanyName;
 import com.cars.user.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -8,28 +11,28 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data
-public class AdminCreateUserRequest {
+@DealerCompanyNameRequired
+public class AdminCreateUserRequest implements HasRoleAndCompanyName {
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String firstName;
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String lastName;
 
-    @Email
-    @NotBlank
+    @Email(message = ValidationMessages.EMAIL)
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String email;
 
-    @NotBlank
-    @Size(min = 8, message = "Password must be at least 8 characters")
+    @NotBlank(message = ValidationMessages.REQUIRED)
+    @Size(min = 8, message = ValidationMessages.PASSWORD_MIN)
     private String password;
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String phone;
 
-    @NotNull
+    @NotNull(message = ValidationMessages.REQUIRED)
     private Role role;
 
-    /** Required when role = DEALER */
     private String companyName;
 }

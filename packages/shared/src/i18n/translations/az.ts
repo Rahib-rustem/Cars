@@ -1,3 +1,5 @@
+import { errorMessagesAz } from './errorMessages';
+
 const az = {
   // ── Navigation ─────────────────────────────────────────────────
   'nav.home':      'Ana səhifə',
@@ -33,6 +35,8 @@ const az = {
   'auth.forgot.submit':    'Sıfırlama linki göndər',
   'auth.forgot.success.title': 'E-poçt göndərildi',
   'auth.forgot.success.desc':  '{{email}} ünvanına şifrə sıfırlama linki göndərildi. Spam qovluğunu da yoxlayın.',
+  'auth.dev.resetHint': 'Dev rejimi — e-poçt göndərilmir. Linki birbaşa istifadə edin:',
+  'websocket.max_reconnect': 'Canlı bildiriş bağlantısı bərpa oluna bilmədi',
   'auth.forgot.backToLogin':   '← {{action}} səhifəsinə qayıt',
   'auth.reset.password':   'Yeni şifrə təyin et',
   'auth.reset.desc':       'Hesabınız üçün yeni şifrə seçin.',
@@ -317,6 +321,8 @@ const az = {
   'toast.dealers.created': 'Salon yaradıldı',
   'toast.dealers.updated': 'Salon yeniləndi',
   'toast.dealers.deleted': 'Salon silindi',
+  'toast.dealers.verified': 'Salon doğrulandı',
+  'toast.dealers.disabled': 'Salon bloklandı',
   'toast.users.created':   'İstifadəçi yaradıldı',
   'toast.users.updated':   'İstifadəçi yeniləndi',
   'toast.users.deleted':   'İstifadəçi silindi',
@@ -542,6 +548,8 @@ const az = {
   'whyus.credit.desc':      'Kredit faizi ilə satılan avtomobillər aydın göstərilir.',
   'whyus.notify.title':     'Anlık Bildirişlər',
   'whyus.notify.desc':      'Sorğunuza cavab gəldikdə, elanınız təsdiqləndikdə dərhal bildiriş alın.',
+
+  ...errorMessagesAz,
 };
 
 export default az;

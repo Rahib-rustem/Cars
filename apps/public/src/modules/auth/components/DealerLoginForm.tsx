@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Input, Alert } from '@cars/ui/components';
 import { EyeIcon, EyeOffIcon } from '@cars/ui/icons';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoginRedirect } from '@/shared/hooks/useLoginRedirect';
@@ -33,12 +34,7 @@ export function DealerLoginForm() {
       setStatus(AsyncStatus.SUCCESS);
       router.push(redirectTo);
     } catch (err: unknown) {
-      const httpStatus = (err as { response?: { status?: number } })?.response?.status;
-      setError(
-        httpStatus === 401
-          ? t('auth.error.invalid.credentials')
-          : t('auth.error.generic')
-      );
+      setError(getApiErrorMessage(err, t('auth.error.generic'), t));
       setStatus(AsyncStatus.ERROR);
     }
   }

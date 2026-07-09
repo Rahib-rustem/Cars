@@ -60,7 +60,7 @@ public class AdminStaffController {
     public ResponseEntity<AdminStaffResponse> assignRole(
             @AuthenticationPrincipal User admin,
             @PathVariable Long id,
-            @RequestBody AssignAdminRoleRequest request
+            @Valid @RequestBody AssignAdminRoleRequest request
     ) {
         return ResponseEntity.ok(adminStaffService.assignRole(admin, id, request));
     }

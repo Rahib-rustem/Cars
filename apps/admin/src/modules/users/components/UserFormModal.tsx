@@ -9,7 +9,7 @@ import type { AdminUser } from '@cars/types';
 import { Alert, Button, Input, Select } from '@cars/ui/components';
 import { Modal, useToast } from '@cars/ui/overlays';
 import { t } from '@/shared/utils/t';
-import { getApiErrorMessage } from '@/shared/utils/apiError';
+import { extractApiErrorBody, getApiErrorMessage, mapValidationErrors } from '@/shared/utils/apiError';
 
 interface FormState {
   firstName: string;
@@ -55,12 +55,14 @@ export function UserFormModal({ user, onClose }: Props) {
   const isEdit = !!user;
   const toast = useToast();
   const [form, setForm] = useState<FormState>(user ? userToForm(user) : EMPTY);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [error, setError] = useState<string | null>(null);
   const [createUser, { isLoading: creating }] = useCreateUserMutation();
   const [updateUser, { isLoading: updating }] = useUpdateUserMutation();
 
   useEffect(() => {
     setForm(user ? userToForm(user) : EMPTY);
+    setFieldErrors({});
     setError(null);
   }, [user]);
 
@@ -72,6 +74,7 @@ export function UserFormModal({ user, onClose }: Props) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setFieldErrors({});
 
     if (!isEdit && form.role === 'DEALER' && !form.companyName.trim()) {
       setError(t('admin.users.companyRequired'));
@@ -106,7 +109,15 @@ export function UserFormModal({ user, onClose }: Props) {
       }
       onClose();
     } catch (err) {
-      setError(getApiErrorMessage(err, t('common.error'), t));
+      const body = extractApiErrorBody(err);
+      const apiFieldErrors = mapValidationErrors(body, t);
+      if (Object.keys(apiFieldErrors).length > 0) {
+        setFieldErrors(apiFieldErrors as Partial<Record<keyof FormState, string>>);
+        setError(null);
+      } else {
+        setFieldErrors({});
+        setError(getApiErrorMessage(err, t('common.error'), t));
+      }
     }
   }
 
@@ -121,17 +132,18 @@ export function UserFormModal({ user, onClose }: Props) {
         {error && <Alert variant="error">{error}</Alert>}
 
         <div className="grid grid-cols-2 gap-3">
-          <Input label={t('auth.name.first')} value={form.firstName} onChange={(e) => setForm((p) => ({ ...p, firstName: e.target.value }))} required />
-          <Input label={t('auth.name.last')} value={form.lastName} onChange={(e) => setForm((p) => ({ ...p, lastName: e.target.value }))} required />
+          <Input label={t('auth.name.first')} value={form.firstName} error={fieldErrors.firstName} onChange={(e) => setForm((p) => ({ ...p, firstName: e.target.value }))} required />
+          <Input label={t('auth.name.last')} value={form.lastName} error={fieldErrors.lastName} onChange={(e) => setForm((p) => ({ ...p, lastName: e.target.value }))} required />
         </div>
 
-        <Input label={t('auth.email')} value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} required />
-        <Input label={t('auth.phone')} value={form.phone} onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))} required />
+        <Input label={t('auth.email')} value={form.email} error={fieldErrors.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} required />
+        <Input label={t('auth.phone')} value={form.phone} error={fieldErrors.phone} onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))} required />
 
         <Input
           label={isEdit ? t('admin.staff.passwordOptional') : t('auth.password')}
           type="password"
           value={form.password}
+          error={fieldErrors.password}
           onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
           required={!isEdit}
         />
@@ -145,7 +157,7 @@ export function UserFormModal({ user, onClose }: Props) {
         />
 
         {!isEdit && form.role === 'DEALER' && (
-          <Input label={t('dealer.title')} value={form.companyName} onChange={(e) => setForm((p) => ({ ...p, companyName: e.target.value }))} required />
+          <Input label={t('dealer.title')} value={form.companyName} error={fieldErrors.companyName} onChange={(e) => setForm((p) => ({ ...p, companyName: e.target.value }))} required />
         )}
 
         {isEdit && (

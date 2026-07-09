@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import {
   LISTING_BADGE_KEYS,
   LISTING_BADGE_LABEL_KEYS,

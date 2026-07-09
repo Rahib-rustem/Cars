@@ -7,6 +7,7 @@ import { CarIcon, PlusIcon, PhoneIcon } from '@cars/ui/icons';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatPrice, formatMileage, formatShortDate } from '@cars/shared';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { accountApi, type AccountSummary } from '../services/accountApi';
 import { ListingActionsMenu } from '@/modules/dashboard/components/ListingActionsMenu';
 import { MyListingsFilter } from '@cars/types';
@@ -36,7 +37,7 @@ export function BuyerAccountView() {
   const [pageNum, setPageNum] = useState(0);
   const [filter, setFilter] = useState<MyListingsFilter>(MyListingsFilter.ALL);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const FILTER_OPTIONS: FilterOption<MyListingsFilter>[] = [
     { value: MyListingsFilter.ALL, label: t('common.all') },
@@ -48,7 +49,7 @@ export function BuyerAccountView() {
 
   const loadListings = useCallback(() => {
     setLoading(true);
-    setError(false);
+    setErrorMessage('');
     const params: Record<string, string> = {
       size: '20',
       page: String(pageNum),
@@ -61,9 +62,9 @@ export function BuyerAccountView() {
         setSummary(s);
         setPage(p);
       })
-      .catch(() => setError(true))
+      .catch((err: unknown) => setErrorMessage(getApiErrorMessage(err, t('common.error'), t)))
       .finally(() => setLoading(false));
-  }, [filter, pageNum]);
+  }, [filter, pageNum, t]);
 
   useEffect(() => {
     setPageNum(0);
@@ -74,7 +75,7 @@ export function BuyerAccountView() {
   }, [loadListings]);
 
   if (loading && !page) return <PageLoader />;
-  if (error && !page) return <Alert variant="error">{t('common.error')}</Alert>;
+  if (errorMessage && !page) return <Alert variant="error">{errorMessage}</Alert>;
 
   return (
     <div className="space-y-8">

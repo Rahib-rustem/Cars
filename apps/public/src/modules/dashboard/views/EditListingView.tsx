@@ -7,6 +7,7 @@ import { useToast } from '@cars/ui/overlays';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { cn } from '@/design-system';
 import { AsyncStatus, CreateListingStep } from '@cars/types';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { apiClient } from '@/shared/libs/api';
 import { dashboardApi } from '../services/dashboardApi';
 import {
@@ -97,8 +98,8 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
       toast.success(t('toast.listing.updated'));
       setSubmitStatus(AsyncStatus.SUCCESS);
       router.push(successPath);
-    } catch {
-      setSubmitError(t('common.error'));
+    } catch (err: unknown) {
+      setSubmitError(getApiErrorMessage(err, t('common.error'), t));
       setSubmitStatus(AsyncStatus.ERROR);
     }
   }

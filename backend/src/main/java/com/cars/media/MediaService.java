@@ -2,10 +2,11 @@ package com.cars.media;
 
 import com.cars.car.Car;
 import com.cars.car.CarRepository;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -79,17 +80,17 @@ public class MediaService {
 
         if (isVideo) {
             if (!ALLOWED_VIDEO_TYPES.contains(contentType)) {
-                throw new IllegalArgumentException("Unsupported video type: " + contentType);
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
             }
             if (request.getFileSize() != null && request.getFileSize() > MAX_VIDEO_BYTES) {
-                throw new IllegalArgumentException("Video exceeds maximum size of 200 MB");
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_VIDEO_TOO_LARGE);
             }
         } else {
             if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
-                throw new IllegalArgumentException("Unsupported content type: " + contentType);
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
             }
             if (request.getFileSize() != null && request.getFileSize() > MAX_IMAGE_BYTES) {
-                throw new IllegalArgumentException("Image exceeds maximum size of 10 MB");
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
             }
         }
 
@@ -130,10 +131,17 @@ public class MediaService {
     @Transactional
     public List<CarMedia> uploadMedia(Long carId, Long userId, List<MultipartFile> files) throws IOException {
         Car car = carRepository.findById(carId)
-                .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Car not found"));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
 
         if (!car.isOwnedBy(userId)) {
-            throw new AccessDeniedException("Not authorized");
+            throw ApiErrors.forbidden(ErrorCode.MEDIA_NOT_AUTHORIZED);
+        }
+
+        if (files == null || files.isEmpty()) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_PHOTOS_REQUIRED);
+        }
+        if (files.size() > 20) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_MAX);
         }
 
         boolean hasPrimary = car.getMedia().stream().anyMatch(CarMedia::isPrimary);
@@ -142,6 +150,7 @@ public class MediaService {
 
         for (int i = 0; i < files.size(); i++) {
             MultipartFile file = files.get(i);
+            validateUploadFile(file);
             String s3Key = buildS3Key(carId, file.getOriginalFilename());
             String url = uploadToS3(file, s3Key);
 
@@ -171,10 +180,10 @@ public class MediaService {
     @Transactional
     public void deleteMedia(Long mediaId, Long userId) {
         CarMedia media = carMediaRepository.findById(mediaId)
-                .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Media not found"));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND, "id", mediaId));
 
         if (!media.getCar().isOwnedBy(userId)) {
-            throw new AccessDeniedException("Not authorized");
+            throw ApiErrors.forbidden(ErrorCode.MEDIA_NOT_AUTHORIZED);
         }
 
         deleteFromS3(media.getS3Key());
@@ -216,6 +225,29 @@ public class MediaService {
                 .bucket(bucketName)
                 .key(s3Key)
                 .build());
+    }
+
+    private void validateUploadFile(MultipartFile file) {
+        if (file == null || file.isEmpty()) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
+        }
+        String contentType = file.getContentType() != null ? file.getContentType() : "";
+        boolean isVideo = contentType.startsWith("video");
+        if (isVideo) {
+            if (!ALLOWED_VIDEO_TYPES.contains(contentType)) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            }
+            if (file.getSize() > MAX_VIDEO_BYTES) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_VIDEO_TOO_LARGE);
+            }
+        } else {
+            if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            }
+            if (file.getSize() > MAX_IMAGE_BYTES) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
+            }
+        }
     }
 
     private String buildS3Key(Long carId, String originalFilename) {

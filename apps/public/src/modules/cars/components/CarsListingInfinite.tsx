@@ -4,6 +4,7 @@ import type { Car, Page } from '@cars/types';
 import { Button } from '@cars/ui';
 import { EmptyState } from '@cars/ui/components';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll';
 import { useCarsInfiniteListing } from '../hooks/useCarsInfiniteListing';
 import { CarCard } from './CarCard';
@@ -34,12 +35,17 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
     cars,
     hasMore,
     status,
+    errorMessage,
     loadMore,
     retry,
     skeletonCount,
     totalElements,
     loadedCount,
-  } = useCarsInfiniteListing({ initialPage, filterParams });
+  } = useCarsInfiniteListing({
+    initialPage,
+    filterParams,
+    getErrorMessage: (err) => getApiErrorMessage(err, t('common.error'), t),
+  });
 
   const isLoading = status === 'loading';
   const isError = status === 'error';
@@ -105,7 +111,7 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
 
         {isError && (
           <div className="flex items-center gap-3">
-            <p className="text-sm text-gray-500">{t('common.error')}</p>
+            <p className="text-sm text-gray-500">{errorMessage || t('common.error')}</p>
             <Button variant="secondary" size="sm" onClick={retry}>
               {t('action.retry')}
             </Button>

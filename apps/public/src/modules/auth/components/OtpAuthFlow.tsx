@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button, Alert } from '@cars/ui/components';
 import { PhoneInput } from '@/design-system';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { authApi } from '../services/authApi';
 import { OtpInput } from './OtpInput';
@@ -41,8 +42,8 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
       }
       setStep(OtpStep.OTP);
       startCountdown(60);
-    } catch {
-      setError(t('auth.error.otp.send'));
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, t('auth.error.otp.send'), t));
     } finally {
       setLoading(false);
     }
@@ -58,8 +59,8 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
     try {
       const res = await authApi.verifyOtp({ phone, code: otp });
       await onSuccess(res.data);
-    } catch {
-      setError(t('auth.error.otp.invalid'));
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, t('auth.error.otp.invalid'), t));
       setOtp('');
     } finally {
       setLoading(false);

@@ -1,4 +1,5 @@
 import type { TranslationDictionary } from './az';
+import { errorMessagesEn } from './errorMessages';
 
 const en: TranslationDictionary = {
   'nav.home':      'Home',
@@ -33,6 +34,8 @@ const en: TranslationDictionary = {
   'auth.forgot.submit':    'Send reset link',
   'auth.forgot.success.title': 'Email sent',
   'auth.forgot.success.desc':  'A password reset link was sent to {{email}}. Check your spam folder too.',
+  'auth.dev.resetHint': 'Dev mode — email is disabled. Use this link directly:',
+  'websocket.max_reconnect': 'Live notification connection could not be restored',
   'auth.forgot.backToLogin':   '← Back to {{action}}',
   'auth.reset.password':   'Set new password',
   'auth.reset.desc':       'Choose a new password for your account.',
@@ -306,6 +309,8 @@ const en: TranslationDictionary = {
   'toast.dealers.created': 'Dealership created',
   'toast.dealers.updated': 'Dealership updated',
   'toast.dealers.deleted': 'Dealership deleted',
+  'toast.dealers.verified': 'Dealership verified',
+  'toast.dealers.disabled': 'Dealership blocked',
   'toast.users.created':   'User created',
   'toast.users.updated':   'User updated',
   'toast.users.deleted':   'User deleted',
@@ -525,6 +530,8 @@ const en: TranslationDictionary = {
   'whyus.credit.desc':      'Cars sold on credit are clearly displayed with interest rates.',
   'whyus.notify.title':     'Instant Notifications',
   'whyus.notify.desc':      'Get notified immediately when your inquiry is answered or listing is approved.',
+
+  ...errorMessagesEn,
 };
 
 export default en;

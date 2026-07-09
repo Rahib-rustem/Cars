@@ -131,7 +131,7 @@ export function useWebSocket({
         reconnectCountRef.current >= maxReconnectAttempts
       ) {
         if (reconnectCountRef.current >= maxReconnectAttempts) {
-          setError('Max reconnect attempts reached');
+          setError('websocket.max_reconnect');
         }
         return;
       }

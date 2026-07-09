@@ -6,6 +6,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { AsyncStatus } from '@cars/types';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import type { Dealer } from '@cars/types';
 
@@ -15,7 +16,7 @@ export function DealerAccountView() {
   const loadCities = useLoadCities();
 
   const [profile, setProfile] = useState<Dealer | null>(null);
-  const [loadError, setLoadError] = useState(false);
+  const [loadError, setLoadError] = useState('');
   const [loading, setLoading] = useState(true);
 
   const [profileStatus, setProfileStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
@@ -42,7 +43,7 @@ export function DealerAccountView() {
           workingHours: d.workingHours ?? '',
         });
       })
-      .catch(() => setLoadError(true))
+      .catch((err: unknown) => setLoadError(getApiErrorMessage(err, t('common.error'), t)))
       .finally(() => setLoading(false));
   }, []);
 
@@ -54,8 +55,8 @@ export function DealerAccountView() {
       const updated = await dashboardApi.updateProfile(form);
       setProfile(updated);
       setProfileStatus(AsyncStatus.SUCCESS);
-    } catch {
-      setProfileError(t('common.error'));
+    } catch (err: unknown) {
+      setProfileError(getApiErrorMessage(err, t('common.error'), t));
       setProfileStatus(AsyncStatus.ERROR);
     }
   }
@@ -70,14 +71,14 @@ export function DealerAccountView() {
       await dashboardApi.changePassword({ currentPassword: pw.current, newPassword: pw.next });
       setPwStatus(AsyncStatus.SUCCESS);
       setPw({ current: '', next: '', confirm: '' });
-    } catch {
-      setPwError(t('common.error'));
+    } catch (err: unknown) {
+      setPwError(getApiErrorMessage(err, t('common.error'), t));
       setPwStatus(AsyncStatus.ERROR);
     }
   }
 
   if (loading) return <PageLoader />;
-  if (loadError) return <Alert variant="error">{t('common.error')}</Alert>;
+  if (loadError) return <Alert variant="error">{loadError}</Alert>;
 
   return (
     <div className="space-y-8">

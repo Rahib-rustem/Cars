@@ -12,7 +12,7 @@ import { Modal, useToast } from '@cars/ui/overlays';
 import { CitySelect } from '@cars/ui/searchable-select';
 import { CONDITION_LABELS, FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import { t } from '@/shared/utils/t';
-import { getApiErrorMessage } from '@/shared/utils/apiError';
+import { extractApiErrorBody, getApiErrorMessage, mapValidationErrors } from '@/shared/utils/apiError';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import type { TranslationKey } from '@cars/shared/i18n';
 
@@ -176,7 +176,16 @@ export function CarFormModal({ car, onClose }: Props) {
       }
       onClose();
     } catch (err) {
-      setError(getApiErrorMessage(err, t('common.error'), t));
+      const body = extractApiErrorBody(err);
+      const apiFieldErrors = mapValidationErrors(body, t);
+      if (Object.keys(apiFieldErrors).length > 0) {
+        const summary = Object.entries(apiFieldErrors)
+          .map(([field, message]) => `${field}: ${message}`)
+          .join(' · ');
+        setError(summary);
+      } else {
+        setError(getApiErrorMessage(err, t('common.error'), t));
+      }
     }
   }
 

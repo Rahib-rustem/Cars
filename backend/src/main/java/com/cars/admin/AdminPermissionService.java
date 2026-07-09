@@ -1,9 +1,10 @@
 package com.cars.admin;
 
 import com.cars.admin.dto.AdminPermissionResponse;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.user.User;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -93,7 +94,7 @@ public class AdminPermissionService {
         if (hasPermissionKey(perms, "statistics.read") || hasPermissionKey(perms, "dashboard.read")) {
             return;
         }
-        throw new AccessDeniedException("dashboard.read or statistics.read required");
+        throw ApiErrors.forbidden();
     }
 
     /** Roles page or inline role creation on admin-users page */
@@ -107,9 +108,7 @@ public class AdminPermissionService {
                 || hasPermissionKey(perms, "admin_users.manage")) {
             return;
         }
-        throw new org.springframework.security.access.AccessDeniedException(
-                "roles.manage or admin_users.manage required"
-        );
+        throw ApiErrors.forbidden();
     }
 
     public void requirePermission(User admin, String permissionKey) {
@@ -120,7 +119,7 @@ public class AdminPermissionService {
         if (hasPermissionKey(perms, permissionKey)) {
             return;
         }
-        throw new AccessDeniedException(permissionKey + " required");
+        throw ApiErrors.forbidden();
     }
 
     /** Checks direct key, wildcard, or legacy *.manage covering CRUD actions. */
@@ -147,10 +146,10 @@ public class AdminPermissionService {
     @Transactional
     public AdminProfile createFirstSuperAdminProfile(User user) {
         if (hasAnyAdmin()) {
-            throw new IllegalStateException("Admin already exists");
+            throw ApiErrors.conflict(ErrorCode.ADMIN_ALREADY_EXISTS);
         }
         AdminRole superAdminRole = adminRoleRepository.findById(SUPER_ADMIN_ROLE_ID)
-                .orElseThrow(() -> new IllegalStateException("Super Admin role not seeded"));
+                .orElseThrow(() -> ApiErrors.conflict(ErrorCode.SUPER_ADMIN_ROLE_NOT_SEEDED));
 
         AdminProfile profile = AdminProfile.builder()
                 .user(user)

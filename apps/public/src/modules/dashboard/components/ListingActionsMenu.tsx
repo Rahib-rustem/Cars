@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/design-system';
 import { DropdownMenu, useConfirm, useToast } from '@cars/ui/overlays';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
 import type { CarStatus } from '@cars/types';
 
@@ -35,8 +36,8 @@ export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
       await dashboardApi.markSold(id);
       toast.success(t('toast.listing.sold'));
       onDone();
-    } catch {
-      toast.error(t('common.error'));
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
     } finally {
       setBusy(false);
     }
@@ -56,8 +57,8 @@ export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
       await dashboardApi.deleteListing(id);
       toast.success(t('toast.listing.deleted'));
       onDone();
-    } catch {
-      toast.error(t('common.error'));
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
     } finally {
       setBusy(false);
     }

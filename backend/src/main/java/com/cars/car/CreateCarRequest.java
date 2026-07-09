@@ -1,5 +1,6 @@
 package com.cars.car;
 
+import com.cars.common.ValidationMessages;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
@@ -8,35 +9,35 @@ import java.math.BigDecimal;
 @Data
 public class CreateCarRequest {
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String make;
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String model;
 
-    @NotNull
-    @Min(1900)
-    @Max(2030)
+    @NotNull(message = ValidationMessages.REQUIRED)
+    @Min(value = 1900, message = ValidationMessages.MIN)
+    @Max(value = 2030, message = ValidationMessages.MAX)
     private Integer year;
 
-    @NotNull
-    @DecimalMin("0.01")
+    @NotNull(message = ValidationMessages.REQUIRED)
+    @DecimalMin(value = "0.01", message = ValidationMessages.MIN)
     private BigDecimal price;
 
-    @NotNull
-    @Min(0)
+    @NotNull(message = ValidationMessages.REQUIRED)
+    @Min(value = 0, message = ValidationMessages.MIN)
     private Integer mileage;
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String color;
 
-    @NotNull
+    @NotNull(message = ValidationMessages.REQUIRED)
     private FuelType fuelType;
 
-    @NotNull
+    @NotNull(message = ValidationMessages.REQUIRED)
     private Transmission transmission;
 
-    @NotNull
+    @NotNull(message = ValidationMessages.REQUIRED)
     private CarCondition condition;
 
     private String bodyType;
@@ -45,25 +46,27 @@ public class CreateCarRequest {
     private Integer doors;
     private Integer seats;
 
-    @Size(max = 4000)
+    @Size(max = 4000, message = ValidationMessages.SIZE_MAX)
     private String description;
 
     private String vin;
     private String location;
     private String country;
 
-    // Listing condition badges
     private Boolean isOfficial;
     private Boolean hasShowroom;
     private Boolean vinVerified;
     private Boolean availableByOrder;
     private Boolean creditAvailable;
-    @DecimalMin("0.0") @DecimalMax("100.0")
-    private java.math.BigDecimal creditRate;
+
+    @DecimalMin(value = "0.0", message = ValidationMessages.MIN)
+    @DecimalMax(value = "100.0", message = ValidationMessages.MAX)
+    private BigDecimal creditRate;
+
     private Boolean barterPossible;
 
-    /** Pre-uploaded S3 URLs — attached as CarMedia rows on create/update */
-    @NotEmpty(message = "At least one photo is required")
-    private java.util.List<@NotBlank String> imageUrls;
+    @NotEmpty(message = ValidationMessages.PHOTOS_REQUIRED)
+    private java.util.List<@NotBlank(message = ValidationMessages.REQUIRED) String> imageUrls;
+
     private String videoUrl;
 }

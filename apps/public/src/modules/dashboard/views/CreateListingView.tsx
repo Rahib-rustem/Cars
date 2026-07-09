@@ -8,6 +8,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { cn } from '@/design-system';
 import { AsyncStatus, CreateListingStep, type AuthResponse } from '@cars/types';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
 import {
   EMPTY_FORM,
@@ -123,8 +124,8 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
         successPath ??
         (role === 'DEALER' || role === 'ADMIN' ? '/dashboard/listings' : '/account');
       router.push(destination);
-    } catch {
-      setSubmitError(t('common.error'));
+    } catch (err: unknown) {
+      setSubmitError(getApiErrorMessage(err, t('common.error'), t));
       setSubmitStatus(AsyncStatus.ERROR);
     }
   }

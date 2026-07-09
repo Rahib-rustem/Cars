@@ -1,6 +1,8 @@
 package com.cars.admin;
 
 import com.cars.admin.dto.*;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.user.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -47,7 +49,7 @@ public class AdminRoleService {
     public AdminRoleResponse createRole(User admin, SaveAdminRoleRequest request) {
         adminPermissionService.requireRolesManage(admin);
         if (roleRepository.existsByName(request.getName())) {
-            throw new IllegalArgumentException("Role name already exists");
+            throw ApiErrors.badRequest(ErrorCode.ROLE_NAME_EXISTS);
         }
         AdminRole role = AdminRole.builder()
                 .name(request.getName())
@@ -61,18 +63,18 @@ public class AdminRoleService {
     public AdminRoleResponse updateRole(User admin, Long id, SaveAdminRoleRequest request) {
         adminPermissionService.requireRolesManage(admin);
         AdminRole role = roleRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Role not found: " + id));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.ROLE_NOT_FOUND, "id", id));
         if (id.equals(SUPER_ADMIN_ROLE_ID) && !role.getName().equals(request.getName())) {
-            throw new IllegalStateException("Cannot rename Super Admin role");
+            throw ApiErrors.conflict(ErrorCode.ROLE_CANNOT_RENAME_SUPER);
         }
         if (!role.getName().equals(request.getName()) && roleRepository.existsByName(request.getName())) {
-            throw new IllegalArgumentException("Role name already exists");
+            throw ApiErrors.badRequest(ErrorCode.ROLE_NAME_EXISTS);
         }
         role.setName(request.getName());
         role.setDescription(request.getDescription());
         if (request.getPermissionIds() != null || request.getPermissions() != null) {
             if (id.equals(SUPER_ADMIN_ROLE_ID)) {
-                throw new IllegalStateException("Cannot modify Super Admin role permissions");
+                throw ApiErrors.conflict(ErrorCode.ROLE_CANNOT_MODIFY_SUPER);
             }
             role.setPermissions(resolvePermissions(request));
         }
@@ -83,10 +85,10 @@ public class AdminRoleService {
     public AdminRoleResponse updateRolePermissions(User admin, Long id, UpdateRolePermissionsRequest request) {
         adminPermissionService.requireRolesManage(admin);
         if (id.equals(SUPER_ADMIN_ROLE_ID)) {
-            throw new IllegalStateException("Cannot modify Super Admin role permissions");
+            throw ApiErrors.conflict(ErrorCode.ROLE_CANNOT_MODIFY_SUPER);
         }
         AdminRole role = roleRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Role not found: " + id));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.ROLE_NOT_FOUND, "id", id));
         role.setPermissions(resolveByIds(request.getPermissionIds()));
         return AdminRoleResponse.from(roleRepository.save(role));
     }
@@ -95,7 +97,7 @@ public class AdminRoleService {
     public void deleteRole(User admin, Long id, Long reassignRoleId) {
         adminPermissionService.requireRolesManage(admin);
         if (id.equals(SUPER_ADMIN_ROLE_ID)) {
-            throw new IllegalStateException("Cannot delete Super Admin role");
+            throw ApiErrors.conflict(ErrorCode.ROLE_CANNOT_DELETE_SUPER);
         }
         List<AdminProfile> assignedProfiles = adminProfileRepository.findAllByRoleIdWithUser(id);
         if (!assignedProfiles.isEmpty()) {
@@ -103,24 +105,26 @@ public class AdminRoleService {
                 String assignees = assignedProfiles.stream()
                         .map(profile -> profile.getUser().getEmail())
                         .collect(Collectors.joining(", "));
-                throw new IllegalStateException(
-                        "Cannot delete role because it is assigned to "
-                                + assignedProfiles.size()
-                                + " admin user(s): "
-                                + assignees
+                throw ApiErrors.of(
+                        ErrorCode.ROLE_CANNOT_DELETE_ASSIGNED,
+                        org.springframework.http.HttpStatus.CONFLICT,
+                        java.util.Map.of(
+                                "count", assignedProfiles.size(),
+                                "users", assignees.isBlank() ? "" : ": " + assignees
+                        )
                 );
             }
             if (reassignRoleId.equals(id)) {
-                throw new IllegalArgumentException("Reassign role must differ from role being deleted");
+                throw ApiErrors.badRequest(ErrorCode.ROLE_REASSIGN_SAME);
             }
             AdminRole targetRole = roleRepository.findById(reassignRoleId)
-                    .orElseThrow(() -> new IllegalArgumentException("Reassign role not found"));
+                    .orElseThrow(() -> ApiErrors.notFound(ErrorCode.ROLE_REASSIGN_NOT_FOUND, "id", reassignRoleId));
             if (targetRole.getId().equals(SUPER_ADMIN_ROLE_ID)) {
-                throw new IllegalArgumentException("Cannot assign Super Admin role");
+                throw ApiErrors.badRequest(ErrorCode.ROLE_CANNOT_ASSIGN_SUPER);
             }
             for (AdminProfile profile : assignedProfiles) {
                 if (profile.isSuperAdmin()) {
-                    throw new IllegalStateException("Cannot reassign Super Admin to another role via delete");
+                    throw ApiErrors.conflict(ErrorCode.ROLE_CANNOT_REASSIGN_SUPER);
                 }
                 profile.setRole(targetRole);
                 adminProfileRepository.save(profile);
@@ -155,7 +159,10 @@ public class AdminRoleService {
         Set<AdminPermission> perms = new HashSet<>();
         for (String key : keys) {
             AdminPermission perm = permissionRepository.findByKey(key)
-                    .orElseThrow(() -> new IllegalArgumentException("Unknown permission: " + key));
+                    .orElseThrow(() -> ApiErrors.of(
+                            ErrorCode.PERMISSION_UNKNOWN,
+                            org.springframework.http.HttpStatus.BAD_REQUEST,
+                            java.util.Map.of("key", key)));
             perms.add(perm);
         }
         return perms;

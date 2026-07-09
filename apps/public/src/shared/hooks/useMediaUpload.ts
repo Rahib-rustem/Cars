@@ -50,7 +50,7 @@ export async function uploadPendingMedia(
   return { imageUrls, videoUrl };
 }
 
-export function useMediaUpload() {
+export function useMediaUpload(resolveError?: (err: unknown) => string) {
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
@@ -78,8 +78,8 @@ export function useMediaUpload() {
         uploaded.push(await uploadFileViaPresign(file, 'IMAGE'));
       }
       return uploaded;
-    } catch {
-      setError('uploadFailed');
+    } catch (err: unknown) {
+      setError(resolveError?.(err) ?? 'uploadFailed');
       return null;
     } finally {
       setUploading(false);
@@ -99,8 +99,8 @@ export function useMediaUpload() {
     try {
       setProgress('1/1');
       return await uploadFileViaPresign(file, 'VIDEO');
-    } catch {
-      setError('uploadFailed');
+    } catch (err: unknown) {
+      setError(resolveError?.(err) ?? 'uploadFailed');
       return null;
     } finally {
       setUploading(false);

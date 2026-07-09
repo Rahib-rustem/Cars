@@ -1,5 +1,7 @@
 package com.cars.notification;
 
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import com.cars.user.Role;
@@ -33,7 +35,7 @@ public class NotificationService {
     public Notification send(Long userId, NotificationType type, NotificationCategory category,
                              String title, String message, String link, Map<String, Object> metadata) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("User not found: " + userId));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND, "id", userId));
 
         Notification notification = Notification.builder()
                 .user(user)

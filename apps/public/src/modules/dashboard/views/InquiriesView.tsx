@@ -6,6 +6,7 @@ import { PageLoader, FilterPills, EmptyState, Alert, Badge, Button } from '@/des
 import { ChatBubbleIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatShortDate } from '@cars/shared';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
 import { InquiryFilter } from '@cars/types';
 import type { Inquiry, Page } from '@cars/types';
@@ -20,7 +21,7 @@ export function InquiriesView() {
   const [filter, setFilter] = useState<InquiryFilter>(InquiryFilter.ALL);
   const [expanded, setExpanded] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const FILTER_OPTIONS: FilterOption<InquiryFilter>[] = [
     { value: InquiryFilter.ALL, label: t('common.all') },
@@ -30,7 +31,7 @@ export function InquiriesView() {
 
   const load = useCallback(() => {
     setLoading(true);
-    setError(false);
+    setErrorMessage('');
     const params: Record<string, string> = {
       size: '20',
       page: String(pageNum),
@@ -39,9 +40,9 @@ export function InquiriesView() {
     if (filter !== InquiryFilter.ALL) params.read = String(filter === InquiryFilter.READ);
     dashboardApi.getMyInquiries(params)
       .then(setPage)
-      .catch(() => setError(true))
+      .catch((err: unknown) => setErrorMessage(getApiErrorMessage(err, t('common.error'), t)))
       .finally(() => setLoading(false));
-  }, [filter, pageNum]);
+  }, [filter, pageNum, t]);
 
   useEffect(() => {
     setPageNum(0);
@@ -79,7 +80,7 @@ export function InquiriesView() {
         onChange={(v) => setFilter(v as InquiryFilter)}
       />
 
-      {error && <Alert variant="error">{t('common.error')}</Alert>}
+      {errorMessage && <Alert variant="error">{errorMessage}</Alert>}
 
       {loading ? (
         <PageLoader />

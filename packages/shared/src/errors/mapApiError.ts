@@ -1,0 +1,214 @@
+/** Backend error codes → i18n keys under `error.*` */
+export const ERROR_I18N_KEYS = {
+  'auth.invalid_credentials': 'error.auth.invalid_credentials',
+  'auth.account_disabled': 'error.auth.account_disabled',
+  'auth.unauthorized': 'error.auth.unauthorized',
+  'auth.forbidden': 'error.auth.forbidden',
+  'auth.email_in_use': 'error.auth.email_in_use',
+  'auth.reset_token_invalid': 'error.auth.reset_token_invalid',
+  'auth.reset_token_expired': 'error.auth.reset_token_expired',
+  'auth.current_password_incorrect': 'error.auth.current_password_incorrect',
+  'auth.otp_invalid': 'error.auth.otp_invalid',
+  'auth.otp_expired': 'error.auth.otp_expired',
+  'auth.otp_limit_exceeded': 'error.auth.otp_limit_exceeded',
+  'auth.otp_rate_limit': 'error.auth.otp_rate_limit',
+  'auth.admin_register_forbidden': 'error.auth.admin_register_forbidden',
+  'auth.admin_bootstrap_closed': 'error.auth.admin_bootstrap_closed',
+  'auth.user_not_found': 'error.auth.user_not_found',
+  'car.not_found': 'error.car.not_found',
+  'dealer.not_found': 'error.dealer.not_found',
+  'user.not_found': 'error.user.not_found',
+  'inquiry.not_found': 'error.inquiry.not_found',
+  'media.not_found': 'error.media.not_found',
+  'role.not_found': 'error.role.not_found',
+  'admin_user.not_found': 'error.admin_user.not_found',
+  'verification.not_found': 'error.verification.not_found',
+  'resource.not_found': 'error.resource.not_found',
+  'validation.failed': 'error.validation.failed',
+  'validation.required': 'error.validation.required',
+  'validation.email': 'error.validation.email',
+  'validation.password_min': 'error.validation.password_min',
+  'validation.phone': 'error.validation.phone',
+  'validation.photos_required': 'error.validation.photos_required',
+  'validation.min': 'error.validation.min',
+  'validation.max': 'error.validation.max',
+  'validation.size_max': 'error.validation.size_max',
+  'validation.positive': 'error.validation.positive',
+  'validation.pattern': 'error.validation.pattern',
+  'request.body_invalid': 'error.request.body_invalid',
+  'dealer.id_required': 'error.dealer.id_required',
+  'dealer.company_name_required': 'error.dealer.company_name_required',
+  'listing.not_owned': 'error.listing.not_owned',
+  'media.unsupported_type': 'error.media.unsupported_type',
+  'media.video_too_large': 'error.media.video_too_large',
+  'media.image_too_large': 'error.media.image_too_large',
+  'media.not_authorized': 'error.media.not_authorized',
+  'media.path_forbidden': 'error.media.path_forbidden',
+  'media.path_invalid': 'error.media.path_invalid',
+  'admin.manage_via_admin_users': 'error.admin.manage_via_admin_users',
+  'admin.cannot_assign_admin_role': 'error.admin.cannot_assign_admin_role',
+  'admin.already_exists': 'error.admin.already_exists',
+  'admin.super_admin_not_seeded': 'error.admin.super_admin_not_seeded',
+  'role.name_exists': 'error.role.name_exists',
+  'role.cannot_rename_super': 'error.role.cannot_rename_super',
+  'role.cannot_modify_super': 'error.role.cannot_modify_super',
+  'role.cannot_delete_super': 'error.role.cannot_delete_super',
+  'role.cannot_delete_assigned': 'error.role.cannot_delete_assigned',
+  'role.reassign_same': 'error.role.reassign_same',
+  'role.reassign_not_found': 'error.role.reassign_not_found',
+  'role.cannot_assign_super': 'error.role.cannot_assign_super',
+  'role.cannot_reassign_super': 'error.role.cannot_reassign_super',
+  'staff.cannot_change_super': 'error.staff.cannot_change_super',
+  'staff.cannot_disable_super': 'error.staff.cannot_disable_super',
+  'staff.cannot_delete_super': 'error.staff.cannot_delete_super',
+  'permission.unknown': 'error.permission.unknown',
+  'verification.not_pending': 'error.verification.not_pending',
+  'dealer.already_verified': 'error.dealer.already_verified',
+  'dealer.verification_pending': 'error.dealer.verification_pending',
+  'data.integrity_violation': 'error.data.integrity_violation',
+  'service.sms_unavailable': 'error.service.sms_unavailable',
+  'service.email_unavailable': 'error.service.email_unavailable',
+  'service.backend_unavailable': 'error.service.backend_unavailable',
+  'error.internal': 'error.internal',
+} as const;
+
+export type ApiErrorCode = keyof typeof ERROR_I18N_KEYS;
+
+export interface ApiErrorBody {
+  status?: number;
+  code?: string;
+  message?: string;
+  params?: Record<string, string | number>;
+  errors?: Record<string, string>;
+  timestamp?: string;
+}
+
+/** Accepts app `t` functions with a narrower key union than plain `string`. */
+export type TranslateFn = (
+  key: string,
+  replacements?: Record<string, string>,
+) => string;
+
+const LEGACY_MESSAGE_KEYS: Record<string, string> = {
+  'Email already in use': 'auth.error.duplicate',
+  'Invalid credentials': 'auth.error.invalid.credentials',
+  'Role name already exists': 'admin.roles.duplicate',
+  'Cannot assign Super Admin role': 'admin.staff.cannotAssignSuperAdmin',
+  'Cannot delete Super Admin': 'admin.staff.cannotDeleteSuperAdmin',
+  'Admin user not found': 'admin.staff.notFound',
+  'Role not found': 'admin.roles.notFound',
+  'roles.manage required': 'admin.roles.accessDenied',
+  'admin_users.manage required': 'admin.staff.accessDenied',
+};
+
+function stringifyParams(params?: Record<string, string | number>): Record<string, string> | undefined {
+  if (!params) return undefined;
+  return Object.fromEntries(
+    Object.entries(params).map(([key, value]) => [key, String(value)]),
+  );
+}
+
+function translateCode(
+  code: string,
+  params: Record<string, string | number> | undefined,
+  t: TranslateFn,
+): string | null {
+  const i18nKey = ERROR_I18N_KEYS[code as ApiErrorCode] ?? `error.${code}`;
+  const translated = t(i18nKey, stringifyParams(params));
+  if (translated !== i18nKey) return translated;
+  return null;
+}
+
+export function mapApiErrorBody(
+  body: ApiErrorBody | null | undefined,
+  fallback: string,
+  t: TranslateFn,
+): string {
+  if (!body) return fallback;
+
+  if (body.errors && Object.keys(body.errors).length > 0) {
+    const [, fieldCode] = Object.entries(body.errors)[0];
+    const fieldMessage = translateCode(fieldCode, undefined, t);
+    if (fieldMessage) return fieldMessage;
+  }
+
+  if (body.code) {
+    const fromCode = translateCode(body.code, body.params, t);
+    if (fromCode) return fromCode;
+  }
+
+  if (body.message) {
+    const assignedMatch = body.message.match(
+      /Cannot delete role because it is assigned to (\d+) admin user\(s\)(?:: (.+))?$/,
+    );
+    if (assignedMatch) {
+      const users = assignedMatch[2] ? ` (${assignedMatch[2]})` : '';
+      return t('admin.roles.cannotDeleteAssigned', {
+        count: assignedMatch[1],
+        users,
+      });
+    }
+
+    const legacyKey = LEGACY_MESSAGE_KEYS[body.message];
+    if (legacyKey) {
+      const translated = t(legacyKey);
+      if (translated !== legacyKey) return translated;
+    }
+  }
+
+  return fallback;
+}
+
+export function extractApiErrorBody(error: unknown): ApiErrorBody | null {
+  if (!error || typeof error !== 'object') return null;
+
+  if ('data' in error && error.data && typeof error.data === 'object') {
+    return error.data as ApiErrorBody;
+  }
+
+  if ('response' in error) {
+    const response = (error as { response?: { data?: unknown } }).response;
+    if (response?.data && typeof response.data === 'object') {
+      return response.data as ApiErrorBody;
+    }
+  }
+
+  return null;
+}
+
+export function getApiErrorMessage<TKey extends string = string>(
+  error: unknown,
+  fallback: string,
+  t: (key: TKey, replacements?: Record<string, string>) => string,
+): string {
+  const translate: TranslateFn = (key, params) => t(key as TKey, params);
+  return mapApiErrorBody(extractApiErrorBody(error), fallback, translate);
+}
+
+export function mapValidationErrors<TKey extends string = string>(
+  body: ApiErrorBody | null | undefined,
+  t: (key: TKey, replacements?: Record<string, string>) => string,
+): Record<string, string> {
+  const translate: TranslateFn = (key, params) => t(key as TKey, params);
+  if (!body?.errors) return {};
+  return Object.fromEntries(
+    Object.entries(body.errors).map(([field, code]) => [
+      field,
+      translateCode(code, undefined, translate) ?? translate('error.validation.failed'),
+    ]),
+  );
+}
+
+export function isBackendUnavailableError(error: unknown): boolean {
+  if (!error || typeof error !== 'object' || !('status' in error)) {
+    return false;
+  }
+  const { status, data } = error as { status?: number | string; data?: unknown };
+  if (status === 'FETCH_ERROR' || status === 'PARSING_ERROR') {
+    return true;
+  }
+  if (status === 502 || status === 503 || status === 504) {
+    return true;
+  }
+  return status === 500 && (data === undefined || data === null || data === '');
+}

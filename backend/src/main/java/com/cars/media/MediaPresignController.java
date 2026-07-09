@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import com.cars.user.User;
 
@@ -18,7 +19,7 @@ public class MediaPresignController {
     @PostMapping("/presign")
     @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
     public ResponseEntity<PresignResponse> presign(
-            @RequestBody PresignRequest request,
+            @Valid @RequestBody PresignRequest request,
             @AuthenticationPrincipal User user
     ) {
         return ResponseEntity.ok(mediaService.createPresignedUpload(user.getId(), request));

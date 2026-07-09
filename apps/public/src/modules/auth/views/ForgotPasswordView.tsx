@@ -3,15 +3,17 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button, Input, Alert, Card, CardBody } from '@/design-system';
+import { getApiErrorMessage, isBackendUnavailableError } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { AsyncStatus } from '@cars/types';
 import { unwrap } from '@cars/api-client';
 import { authApi } from '../services/authApi';
 
 function DevResetLink({ url }: { url: string }) {
+  const { t } = useI18n();
   return (
     <div className="rounded-lg bg-amber-50 px-3 py-3 text-left text-xs text-amber-900">
-      <p className="mb-2 font-medium">Dev mode — email is disabled. Use this link directly:</p>
+      <p className="mb-2 font-medium">{t('auth.dev.resetHint')}</p>
       <a
         href={url}
         className="break-all font-mono text-primary-700 underline hover:text-primary-800"
@@ -39,8 +41,12 @@ export function ForgotPasswordView() {
       const data = await unwrap(authApi.forgotPassword({ email: email.trim() }));
       setDevResetUrl(data.devResetUrl ?? null);
       setStatus(AsyncStatus.SUCCESS);
-    } catch {
-      setError(t('auth.error.generic'));
+    } catch (err: unknown) {
+      setError(
+        isBackendUnavailableError(err)
+          ? t('error.service.backend_unavailable')
+          : getApiErrorMessage(err, t('auth.error.generic'), t),
+      );
       setStatus(AsyncStatus.ERROR);
     }
   }

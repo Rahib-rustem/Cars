@@ -1,5 +1,6 @@
 package com.cars.admin.dto;
 
+import com.cars.common.ValidationMessages;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -8,27 +9,32 @@ import lombok.Data;
 @Data
 public class AdminCreateDealerRequest {
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String firstName;
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String lastName;
 
-    @Email
-    @NotBlank
+    @Email(message = ValidationMessages.EMAIL)
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String email;
 
-    @NotBlank
-    @Size(min = 8, message = "Password must be at least 8 characters")
+    @NotBlank(message = ValidationMessages.REQUIRED)
+    @Size(min = 8, message = ValidationMessages.PASSWORD_MIN)
     private String password;
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String phone;
 
-    @NotBlank
+    @NotBlank(message = ValidationMessages.REQUIRED)
     private String companyName;
 
+    @Size(max = 100, message = ValidationMessages.SIZE_MAX)
     private String city;
+
+    @Size(max = 500, message = ValidationMessages.SIZE_MAX)
     private String website;
+
+    @Size(max = 500, message = ValidationMessages.SIZE_MAX)
     private String address;
 }

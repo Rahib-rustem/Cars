@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button, Input, Alert, Card, CardBody } from '@/design-system';
 import { EyeIcon, EyeOffIcon } from '@cars/ui/icons';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { AsyncStatus } from '@cars/types';
 import { authApi } from '../services/authApi';
@@ -56,8 +57,8 @@ export function ResetPasswordView({ token }: Props) {
     try {
       await authApi.resetPassword({ token, newPassword: password });
       setStatus(AsyncStatus.SUCCESS);
-    } catch {
-      setError(t('auth.error.reset.generic'));
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, t('auth.error.reset.generic'), t));
       setStatus(AsyncStatus.ERROR);
     }
   }

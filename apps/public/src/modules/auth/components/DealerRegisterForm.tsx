@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Button, Input, Alert } from '@cars/ui/components';
 import { EyeIcon, EyeOffIcon } from '@cars/ui/icons';
 import { PhoneInput } from '@/design-system';
+import { extractApiErrorBody, getApiErrorMessage, mapValidationErrors } from '@cars/shared/errors';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { authApi } from '../services/authApi';
@@ -71,12 +72,15 @@ export function DealerRegisterForm() {
       setStatus(AsyncStatus.SUCCESS);
       router.push('/dashboard');
     } catch (err: unknown) {
-      const httpStatus = (err as { response?: { status?: number } })?.response?.status;
-      setErrors({
-        general: httpStatus === 409
-          ? t('auth.error.duplicate')
-          : t('auth.error.register.generic'),
-      });
+      const body = extractApiErrorBody(err);
+      const apiFieldErrors = mapValidationErrors(body, t);
+      if (Object.keys(apiFieldErrors).length > 0) {
+        setErrors(apiFieldErrors as Partial<FormState & { general: string }>);
+      } else {
+        setErrors({
+          general: getApiErrorMessage(err, t('auth.error.register.generic'), t),
+        });
+      }
       setStatus(AsyncStatus.ERROR);
     }
   }

@@ -356,7 +356,7 @@ export function RolesView() {
                 disabled={saving}
               />
               <p className="mt-2 text-xs text-gray-500">
-                {t('admin.roles.selectedCount', { count: form.permissionIds.length })}
+                {t('admin.roles.selectedCount', { count: String(form.permissionIds.length) })}
               </p>
             </div>
 

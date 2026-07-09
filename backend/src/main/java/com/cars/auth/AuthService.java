@@ -1,6 +1,8 @@
 package com.cars.auth;
 
 import com.cars.admin.AdminPermissionService;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerRepository;
 import com.cars.email.EmailService;
@@ -9,12 +11,9 @@ import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
-import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -52,14 +51,11 @@ public class AuthService {
     @Transactional
     public AuthResponse register(RegisterRequest request) {
         if (request.getRole() == Role.ADMIN) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "Admin accounts must be created via /api/auth/admin/register"
-            );
+            throw ApiErrors.forbidden(ErrorCode.AUTH_ADMIN_REGISTER_FORBIDDEN);
         }
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already in use");
+            throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
         }
 
         User user = User.builder()
@@ -90,14 +86,11 @@ public class AuthService {
     @Transactional
     public AuthResponse adminRegister(AdminRegisterRequest request) {
         if (adminPermissionService.hasAnyAdmin()) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "Admin registration is only allowed for the first admin"
-            );
+            throw ApiErrors.forbidden(ErrorCode.AUTH_ADMIN_BOOTSTRAP_CLOSED);
         }
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already in use");
+            throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
         }
 
         User user = User.builder()
@@ -123,14 +116,14 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
+                .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_INVALID_CREDENTIALS));
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new BadCredentialsException("Invalid credentials");
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_INVALID_CREDENTIALS);
         }
 
         if (!user.isEnabled()) {
-            throw new BadCredentialsException("Account is disabled");
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_ACCOUNT_DISABLED);
         }
 
         Long dealerId = dealerRepository.findByUserId(user.getId())
@@ -218,10 +211,10 @@ public class AuthService {
     @Transactional
     public void resetPassword(ResetPasswordRequest request) {
         PasswordResetToken resetToken = findValidResetToken(request.getToken())
-                .orElseThrow(() -> new BadCredentialsException("Invalid or expired reset token"));
+                .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_RESET_TOKEN_INVALID));
 
         if (resetToken.getExpiresAt().isBefore(LocalDateTime.now())) {
-            throw new BadCredentialsException("Reset token has expired");
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_RESET_TOKEN_EXPIRED);
         }
 
         User user = resetToken.getUser();
@@ -259,10 +252,10 @@ public class AuthService {
     @Transactional
     public void changePassword(Long userId, ChangePasswordRequest request) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new BadCredentialsException("User not found"));
+                .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_USER_NOT_FOUND));
 
         if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
-            throw new BadCredentialsException("Current password is incorrect");
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_CURRENT_PASSWORD_INCORRECT);
         }
 
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));

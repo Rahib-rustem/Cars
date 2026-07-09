@@ -13,16 +13,18 @@ type LoadStatus = 'idle' | 'loading' | 'error';
 interface UseCarsInfiniteListingOptions {
   initialPage: Page<Car>;
   filterParams: Record<string, string>;
+  getErrorMessage?: (err: unknown) => string;
 }
 
 export function useCarsInfiniteListing({
   initialPage,
   filterParams,
+  getErrorMessage,
 }: UseCarsInfiniteListingOptions) {
   const [cars, setCars] = useState<Car[]>(initialPage.content);
-  const [page, setPage] = useState(initialPage.number);
   const [hasMore, setHasMore] = useState(!initialPage.last);
   const [status, setStatus] = useState<LoadStatus>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
   const pageRef = useRef(initialPage.number);
   const hasMoreRef = useRef(!initialPage.last);
   const statusRef = useRef<LoadStatus>('idle');
@@ -40,6 +42,7 @@ export function useCarsInfiniteListing({
 
     statusRef.current = 'loading';
     setStatus('loading');
+    setErrorMessage('');
     const nextPage = pageRef.current + 1;
 
     try {
@@ -48,7 +51,6 @@ export function useCarsInfiniteListing({
       const next = res.data;
 
       setCars((prev) => [...prev, ...next.content]);
-      setPage(next.number);
       pageRef.current = next.number;
 
       const stillHasMore = !next.last;
@@ -56,15 +58,17 @@ export function useCarsInfiniteListing({
       hasMoreRef.current = stillHasMore;
       statusRef.current = 'idle';
       setStatus('idle');
-    } catch {
+    } catch (err: unknown) {
       statusRef.current = 'error';
       setStatus('error');
+      setErrorMessage(getErrorMessage?.(err) ?? '');
     }
-  }, [filterParams]);
+  }, [filterParams, getErrorMessage]);
 
   const retry = useCallback(() => {
     statusRef.current = 'idle';
     setStatus('idle');
+    setErrorMessage('');
     void loadMore();
   }, [loadMore]);
 
@@ -72,6 +76,7 @@ export function useCarsInfiniteListing({
     cars,
     hasMore,
     status,
+    errorMessage,
     loadMore,
     retry,
     skeletonCount,

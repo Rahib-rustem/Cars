@@ -1,5 +1,6 @@
 package com.cars.auth;
 
+import com.cars.common.ValidationMessages;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -7,11 +8,12 @@ import lombok.Data;
 
 @Data
 public class OtpVerifyRequest {
-    @NotBlank
-    @Pattern(regexp = "^\\+?[0-9]{7,15}$", message = "Invalid phone number")
+
+    @NotBlank(message = ValidationMessages.REQUIRED)
+    @Pattern(regexp = "^\\+?[0-9]{7,15}$", message = ValidationMessages.PHONE)
     private String phone;
 
-    @NotBlank
-    @Size(min = 6, max = 6)
+    @NotBlank(message = ValidationMessages.REQUIRED)
+    @Size(min = 6, max = 6, message = ValidationMessages.PATTERN)
     private String code;
 }

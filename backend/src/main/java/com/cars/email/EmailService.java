@@ -1,5 +1,7 @@
 package com.cars.email;
 
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -70,7 +72,7 @@ public class EmailService {
             log.info("Password reset email sent to {}", maskEmail(toEmail));
         } catch (Exception e) {
             log.error("Failed to send password reset email to {}: {}", maskEmail(toEmail), e.getMessage());
-            throw new RuntimeException("E-poçt göndərilmədi. Bir az sonra cəhd edin.");
+            throw ApiErrors.serviceUnavailable(ErrorCode.EMAIL_UNAVAILABLE);
         }
     }
 

@@ -1,9 +1,10 @@
 package com.cars.inquiry;
 
 import com.cars.car.CarRepository;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.notification.NotificationService;
 import com.cars.user.User;
-import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,7 +22,7 @@ public class InquiryService {
     @Transactional
     public Inquiry createInquiry(Long carId, InquiryRequest request, User user) {
         var car = carRepository.findById(carId)
-                .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Car not found"));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
 
         Inquiry inquiry = Inquiry.builder()
                 .message(request.getMessage())
@@ -52,7 +53,7 @@ public class InquiryService {
     @Transactional
     public Inquiry markAsRead(Long id) {
         Inquiry inquiry = inquiryRepository.findById(id)
-                .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Inquiry not found"));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.INQUIRY_NOT_FOUND, "id", id));
         inquiry.setRead(true);
         return inquiryRepository.save(inquiry);
     }

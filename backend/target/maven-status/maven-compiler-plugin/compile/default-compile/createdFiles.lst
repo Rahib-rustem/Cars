@@ -20,7 +20,6 @@ com/cars/dealer/DealerPublicService.class
 com/cars/auth/OtpCode$OtpCodeBuilder.class
 com/cars/admin/AdminPermission$AdminPermissionBuilder.class
 com/cars/car/CarStatus.class
-com/cars/common/GlobalExceptionHandler$ValidationErrorResponse.class
 com/cars/auth/LoginRequest.class
 com/cars/notification/NotificationDto.class
 com/cars/account/AccountService.class
@@ -28,6 +27,7 @@ com/cars/car/CarService.class
 com/cars/admin/dto/AdminStatsResponse$AdminStatsResponseBuilder.class
 com/cars/admin/AdminController.class
 com/cars/location/City.class
+com/cars/common/validation/HasRoleAndCompanyName.class
 com/cars/config/LocalMediaConfig.class
 com/cars/email/EmailService.class
 com/cars/notification/NotificationDto$NotificationDtoBuilder.class
@@ -39,6 +39,7 @@ com/cars/media/MediaService.class
 com/cars/notification/NotificationService.class
 com/cars/admin/RequirePermission.class
 com/cars/notification/NotificationController.class
+com/cars/common/ApiException.class
 com/cars/auth/OtpRepository.class
 com/cars/car/Car$CarBuilder.class
 com/cars/dealer/DealerVerificationRequest.class
@@ -46,6 +47,7 @@ com/cars/admin/dto/AdminVerificationRequestResponse.class
 com/cars/admin/dto/AdminStaffResponse$AdminStaffResponseBuilder.class
 com/cars/dealer/DealerTier.class
 com/cars/account/AccountSummaryResponse$AccountSummaryResponseBuilder.class
+com/cars/config/JsonAccessDeniedHandler.class
 com/cars/admin/dto/AdminVerificationRequestResponse$AdminVerificationRequestResponseBuilder.class
 com/cars/notification/NotificationRepository.class
 com/cars/config/SecurityConfig.class
@@ -53,11 +55,15 @@ com/cars/admin/dto/AdminCreateUserRequest.class
 com/cars/admin/dto/AdminStatsResponse$MonthlyCount.class
 com/cars/auth/ForgotPasswordResponse.class
 com/cars/media/PresignResponse.class
+com/cars/common/ApiErrors.class
 com/cars/media/CarMediaRepository.class
+com/cars/config/JsonAuthenticationEntryPoint.class
 com/cars/admin/AdminPermission.class
 com/cars/dashboard/DashboardInquiryResponse.class
+com/cars/common/ErrorCode.class
 com/cars/admin/dto/UpdateRolePermissionsRequest.class
 com/cars/inquiry/Inquiry$InquiryBuilder.class
+com/cars/common/validation/DealerCompanyNameRequired.class
 com/cars/auth/AuthController.class
 com/cars/car/Car.class
 com/cars/auth/OtpCode.class
@@ -87,8 +93,10 @@ com/cars/admin/dto/AdminPermissionResponse$AdminPermissionResponseBuilder.class
 com/cars/admin/dto/AdminDealerResponse$AdminDealerResponseBuilder.class
 com/cars/common/SlugService.class
 com/cars/media/MediaType.class
+com/cars/common/ValidationMessageMapper.class
 com/cars/media/CarMedia$CarMediaBuilder.class
 com/cars/dealer/DealerVerificationRequest$DealerVerificationRequestBuilder.class
+com/cars/common/ErrorResponse.class
 com/cars/notification/NotificationWebSocketHandler.class
 com/cars/dealer/DealerController.class
 com/cars/seo/SeoController.class
@@ -98,6 +106,7 @@ com/cars/auth/AuthResponse.class
 com/cars/auth/ResetPasswordRequest.class
 com/cars/admin/dto/CreateAdminStaffRequest.class
 com/cars/admin/dto/BatchCreatePermissionsRequest.class
+com/cars/common/ErrorResponseWriter.class
 com/cars/dealer/DealerService.class
 com/cars/seo/SeoService.class
 com/cars/auth/OtpVerifyRequest.class
@@ -133,10 +142,10 @@ com/cars/auth/OtpSendResponse$OtpSendResponseBuilder.class
 com/cars/auth/RegisterRequest.class
 com/cars/auth/JwtAuthFilter.class
 com/cars/admin/AdminProfile$AdminProfileBuilder.class
-com/cars/common/GlobalExceptionHandler$ErrorResponse.class
 com/cars/inquiry/InquiryRequest.class
 com/cars/auth/OtpRequest.class
 com/cars/account/AccountController.class
+com/cars/common/LegacyErrorMapper.class
 com/cars/auth/JwtUtil.class
 com/cars/admin/dto/RejectVerificationRequest.class
 com/cars/location/CityRepository.class
@@ -149,6 +158,7 @@ com/cars/car/PriceBadge.class
 com/cars/car/Transmission.class
 com/cars/dealer/dto/DealerPublicResponse$DealerPublicResponseBuilder.class
 com/cars/admin/AdminSpecifications.class
+com/cars/common/ValidationErrorResponse.class
 com/cars/auth/AdminSetupStatusResponse.class
 com/cars/CarsApplication.class
 com/cars/admin/dto/AdminUserResponse.class
@@ -158,6 +168,7 @@ com/cars/admin/dto/AdminUpdateDealerRequest.class
 com/cars/dashboard/DealerStatsResponse.class
 com/cars/common/GlobalExceptionHandler.class
 com/cars/auth/PasswordResetToken$PasswordResetTokenBuilder.class
+com/cars/common/validation/DealerCompanyNameRequiredValidator.class
 com/cars/admin/AdminRole.class
 com/cars/car/CarResponse$MediaItem.class
 com/cars/seo/SitemapResponse$SitemapResponseBuilder.class
@@ -168,6 +179,7 @@ com/cars/auth/PasswordResetToken.class
 com/cars/auth/AdminSetupStatusResponse$AdminSetupStatusResponseBuilder.class
 com/cars/media/CarMedia.class
 com/cars/location/City$CityBuilder.class
+com/cars/common/ValidationMessages.class
 com/cars/dashboard/DashboardService.class
 com/cars/admin/dto/AdminCreateCarRequest.class
 com/cars/admin/AdminPageUtils.class

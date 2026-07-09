@@ -1,6 +1,8 @@
 package com.cars.admin;
 
 import com.cars.admin.dto.*;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
@@ -42,7 +44,7 @@ public class AdminStaffService {
         requireAdminUsersManage(actor);
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already in use");
+            throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
         }
 
         AdminRole role = resolveAssignableRole(request.getRoleId());
@@ -75,10 +77,10 @@ public class AdminStaffService {
 
         if (profile.isSuperAdmin() && request.getRoleId() != null
                 && !request.getRoleId().equals(SUPER_ADMIN_ROLE_ID)) {
-            throw new IllegalStateException("Cannot change Super Admin role");
+            throw ApiErrors.conflict(ErrorCode.STAFF_CANNOT_CHANGE_SUPER);
         }
         if (profile.isSuperAdmin() && Boolean.FALSE.equals(request.getEnabled())) {
-            throw new IllegalStateException("Cannot disable Super Admin");
+            throw ApiErrors.conflict(ErrorCode.STAFF_CANNOT_DISABLE_SUPER);
         }
 
         if (request.getFirstName() != null && !request.getFirstName().isBlank()) {
@@ -90,7 +92,7 @@ public class AdminStaffService {
         if (request.getEmail() != null && !request.getEmail().isBlank()) {
             String email = request.getEmail().trim().toLowerCase();
             if (!email.equals(user.getEmail()) && userRepository.existsByEmail(email)) {
-                throw new IllegalArgumentException("Email already in use");
+                throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
             }
             user.setEmail(email);
         }
@@ -118,7 +120,7 @@ public class AdminStaffService {
         AdminProfile profile = getProfileOrThrow(userId);
 
         if (profile.isSuperAdmin()) {
-            throw new IllegalStateException("Cannot change Super Admin role");
+            throw ApiErrors.conflict(ErrorCode.STAFF_CANNOT_CHANGE_SUPER);
         }
 
         if (request.getRoleId() == null) {
@@ -137,7 +139,7 @@ public class AdminStaffService {
         AdminProfile profile = getProfileOrThrow(userId);
 
         if (profile.isSuperAdmin()) {
-            throw new IllegalStateException("Cannot delete Super Admin");
+            throw ApiErrors.conflict(ErrorCode.STAFF_CANNOT_DELETE_SUPER);
         }
 
         Long targetUserId = profile.getUserId();
@@ -149,14 +151,14 @@ public class AdminStaffService {
 
     private AdminProfile getProfileOrThrow(Long userId) {
         return adminProfileRepository.findByUserIdWithDetails(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Admin user not found"));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.ADMIN_USER_NOT_FOUND, "id", userId));
     }
 
     private AdminRole resolveAssignableRole(Long roleId) {
         AdminRole role = roleRepository.findById(roleId)
-                .orElseThrow(() -> new IllegalArgumentException("Role not found"));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.ROLE_NOT_FOUND, "id", roleId));
         if (role.getId().equals(SUPER_ADMIN_ROLE_ID)) {
-            throw new IllegalArgumentException("Cannot assign Super Admin role");
+            throw ApiErrors.badRequest(ErrorCode.ROLE_CANNOT_ASSIGN_SUPER);
         }
         return role;
     }

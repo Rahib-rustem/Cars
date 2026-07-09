@@ -9,7 +9,7 @@ import { getApiErrorMessage, isBackendUnavailableError } from '@/shared/utils/ap
 function DevResetLink({ url }: { url: string }) {
   return (
     <div className="rounded-lg bg-amber-50 px-3 py-3 text-left text-xs text-amber-900">
-      <p className="mb-2 font-medium">Dev rejimi — e-poçt göndərilmir. Linki birbaşa istifadə edin:</p>
+      <p className="mb-2 font-medium">{t('auth.dev.resetHint')}</p>
       <a
         href={url}
         className="break-all font-mono text-primary-700 underline hover:text-primary-800"
@@ -43,7 +43,7 @@ export function ForgotPasswordView() {
     } catch (err) {
       setError(
         isBackendUnavailableError(err)
-          ? 'Backend hazır deyil. Terminalda backend-in işlədiyini yoxlayın və bir neçə saniyə sonra yenidən cəhd edin.'
+          ? t('error.service.backend_unavailable')
           : getApiErrorMessage(err, t('auth.error.generic'), t),
       );
       setStatus(AsyncStatus.ERROR);

@@ -16,6 +16,7 @@ import { getTableLabels } from '@/shared/utils/tableLabels';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { UserFormModal } from '@/modules/users/components/UserFormModal';
+import { getApiErrorMessage } from '@/shared/utils/apiError';
 
 const ROLE_COLORS: Record<string, 'blue' | 'green' | 'gray'> = {
   BUYER: 'blue',
@@ -37,7 +38,11 @@ export function UsersView() {
   const toast = useToast();
 
   async function toggle(id: number, enabled: boolean) {
-    await (enabled ? disableUser(id) : enableUser(id));
+    try {
+      await (enabled ? disableUser(id) : enableUser(id)).unwrap();
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
   }
 
   async function handleDelete(u: AdminUser) {
@@ -49,8 +54,12 @@ export function UsersView() {
       variant: 'danger',
     });
     if (!ok) return;
-    await deleteUser(u.id).unwrap();
-    toast.success(t('toast.users.deleted'));
+    try {
+      await deleteUser(u.id).unwrap();
+      toast.success(t('toast.users.deleted'));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
   }
 
   const columns = useMemo<DataTableColumn<AdminUser>[]>(

@@ -7,6 +7,7 @@ import { Button, Badge, PageLoader, FilterPills, EmptyState, Alert } from '@/des
 import { CarIcon, PlusIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatPrice, formatMileage, formatShortDate } from '@cars/shared';
+import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
 import { ListingActionsMenu } from '../components/ListingActionsMenu';
 import { MyListingsFilter } from '@cars/types';
@@ -35,7 +36,7 @@ export function MyListingsView() {
   const [pageNum, setPageNum] = useState(0);
   const [filter, setFilter] = useState<MyListingsFilter>(MyListingsFilter.ALL);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const FILTER_OPTIONS: FilterOption<MyListingsFilter>[] = [
     { value: MyListingsFilter.ALL, label: t('common.all') },
@@ -48,7 +49,7 @@ export function MyListingsView() {
 
   const load = useCallback(() => {
     setLoading(true);
-    setError(false);
+    setErrorMessage('');
     const params: Record<string, string> = {
       size: '20',
       page: String(pageNum),
@@ -57,9 +58,9 @@ export function MyListingsView() {
     if (filter) params.status = filter;
     dashboardApi.getMyListings(params)
       .then(setPage)
-      .catch(() => setError(true))
+      .catch((err: unknown) => setErrorMessage(getApiErrorMessage(err, t('common.error'), t)))
       .finally(() => setLoading(false));
-  }, [filter, pageNum]);
+  }, [filter, pageNum, t]);
 
   useEffect(() => {
     setPageNum(0);
@@ -84,7 +85,7 @@ export function MyListingsView() {
         onChange={(v) => setFilter(v as MyListingsFilter)}
       />
 
-      {error && <Alert variant="error">{t('common.error')}</Alert>}
+      {errorMessage && <Alert variant="error">{errorMessage}</Alert>}
 
       {loading ? (
         <PageLoader />

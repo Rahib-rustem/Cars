@@ -1,10 +1,11 @@
 package com.cars.admin;
 
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.user.User;
 import lombok.RequiredArgsConstructor;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -28,13 +29,13 @@ public class PermissionAspect {
         if (adminPermissionService.hasPermissionKey(perms, requirePermission.value())) {
             return;
         }
-        throw new AccessDeniedException(requirePermission.value() + " required");
+        throw ApiErrors.forbidden();
     }
 
     private User currentUser() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth == null || !(auth.getPrincipal() instanceof User user)) {
-            throw new AccessDeniedException("Authentication required");
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
         }
         return user;
     }
