@@ -24,6 +24,7 @@ export function CarCard({ car }: CarCardProps) {
             src={car.primaryImageUrl}
             alt={`${car.make} ${car.model} ${car.year}`}
             fill
+            loading="lazy"
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />

@@ -5,16 +5,18 @@ import { ListingImage } from '@/shared/components/ListingImage';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface CarPhotoGalleryProps {
-  photos: ListingPhotoGalleryItem[];
+  items: ListingPhotoGalleryItem[];
   alt: string;
 }
 
-export function CarPhotoGallery({ photos, alt }: CarPhotoGalleryProps) {
+export function CarPhotoGallery({ items, alt }: CarPhotoGalleryProps) {
   const { t } = useI18n();
+
+  if (items.length === 0) return null;
 
   return (
     <ListingPhotoGallery
-      photos={photos}
+      photos={items}
       alt={alt}
       labels={{
         previous: t('common.previous'),
@@ -29,6 +31,7 @@ export function CarPhotoGallery({ photos, alt }: CarPhotoGalleryProps) {
         thumbnails: t('listing.gallery.thumbnails'),
         scrollLeft: t('listing.gallery.scrollLeft'),
         scrollRight: t('listing.gallery.scrollRight'),
+        video: t('listing.media.previewVideo'),
       }}
       renderImage={({ src, alt: imageAlt, className, fill, priority, sizes, loading }) => (
         <ListingImage

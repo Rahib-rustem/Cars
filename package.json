@@ -22,8 +22,10 @@
     "db:logs": "docker compose logs -f postgres",
     "s3:setup-dev": "bash scripts/setup-s3-dev-bucket.sh",
     "s3:verify": "bash scripts/verify-s3-mode.sh",
-    "import:turbo": "python3 scripts/import-turbo-az.py",
-    "import:turbo:dry": "python3 scripts/import-turbo-az.py --dry-run --limit 3"
+    "import:turbo": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-turbo-az.py \"$@\"' bash",
+    "import:turbo:dry": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-turbo-az.py --dry-run --limit 3 \"$@\"' bash",
+    "import:autowini": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py \"$@\"' bash",
+    "import:autowini:dry": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py --dry-run --limit 3 \"$@\"' bash"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.19.1",

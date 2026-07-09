@@ -39,7 +39,6 @@ export function buildSearchParams(values: CarFilterValues): URLSearchParams {
     const val = values[key]?.trim();
     if (val) params.set(key, val);
   });
-  params.set('page', '0');
   return params;
 }
 

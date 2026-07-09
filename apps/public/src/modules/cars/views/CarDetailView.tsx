@@ -8,7 +8,7 @@ import { CarIcon } from '@cars/ui/icons';
 import { ListingDetailBadges, PriceBadge } from '@/design-system';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { InquiryForm } from '../components/InquiryForm';
-import { CarPhotoGallery } from '../components/CarPhotoGallery';
+import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
 import { carsApi } from '../services/carsApi';
 
 const t = getT('az');
@@ -25,14 +25,29 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const car = await getCar(slug);
   if (!car) notFound();
 
-  const galleryPhotos = (() => {
+  const galleryItems: CarPhotoGalleryItem[] = (() => {
     const images = car.media
       .filter((m) => m.mediaType === 'IMAGE')
       .sort((a, b) => a.displayOrder - b.displayOrder)
-      .map((m) => ({ id: m.id, url: m.url }));
-    if (images.length > 0) return images;
-    if (car.primaryImageUrl) return [{ id: 0, url: car.primaryImageUrl }];
-    return [];
+      .map((m) => ({ id: m.id, url: m.url, kind: 'image' as const }));
+
+    if (images.length === 0 && car.primaryImageUrl) {
+      images.push({ id: 0, url: car.primaryImageUrl, kind: 'image' });
+    }
+
+    const video = car.media.find((m) => m.mediaType === 'VIDEO');
+    if (!video) return images;
+
+    const posterUrl = images[0]?.url ?? car.primaryImageUrl ?? undefined;
+    const insertAt = (car.id * 7) % (images.length + 1);
+    const items = [...images];
+    items.splice(insertAt, 0, {
+      id: video.id,
+      url: video.url,
+      kind: 'video',
+      posterUrl,
+    });
+    return items;
   })();
 
   const specs = [
@@ -72,9 +87,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
 
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
-            {galleryPhotos.length > 0 ? (
+            {galleryItems.length > 0 ? (
               <CarPhotoGallery
-                photos={galleryPhotos}
+                items={galleryItems}
                 alt={`${car.year} ${car.make} ${car.model}`}
               />
             ) : (

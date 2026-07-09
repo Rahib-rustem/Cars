@@ -259,6 +259,7 @@ public class CarService {
 
     private void attachMedia(Car car, java.util.List<String> imageUrls, String videoUrl) {
         if (imageUrls != null && !imageUrls.isEmpty()) {
+            imageUrls = imageUrls.stream().distinct().toList();
             for (int i = 0; i < imageUrls.size(); i++) {
                 String url = imageUrls.get(i);
                 CarMedia media = CarMedia.builder()
@@ -290,6 +291,7 @@ public class CarService {
             return;
         }
         carMediaRepository.deleteByCarId(car.getId());
+        car.getMedia().clear();
         attachMedia(car, imageUrls, videoUrl);
     }
 }

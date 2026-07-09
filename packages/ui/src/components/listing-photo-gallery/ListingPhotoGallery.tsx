@@ -3,11 +3,14 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../../cn';
-import { ArrowLeftIcon, ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, ExpandIcon, XIcon } from '../icons';
+import { ArrowLeftIcon, ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, ExpandIcon, VideoIcon, XIcon } from '../icons';
 
 export interface ListingPhotoGalleryItem {
   id: number | string;
   url: string;
+  kind?: 'image' | 'video';
+  /** Optional poster frame for video thumbnails */
+  posterUrl?: string;
 }
 
 export interface ListingPhotoGalleryLabels {
@@ -19,6 +22,7 @@ export interface ListingPhotoGalleryLabels {
   thumbnails: string;
   scrollLeft: string;
   scrollRight: string;
+  video: string;
 }
 
 export interface GalleryImageRenderProps {
@@ -48,6 +52,7 @@ const DEFAULT_LABELS: ListingPhotoGalleryLabels = {
   thumbnails: 'Photo thumbnails',
   scrollLeft: 'Scroll thumbnails left',
   scrollRight: 'Scroll thumbnails right',
+  video: 'Video',
 };
 
 function DefaultImage({ src, alt, className, loading }: GalleryImageRenderProps) {
@@ -57,16 +62,109 @@ function DefaultImage({ src, alt, className, loading }: GalleryImageRenderProps)
   );
 }
 
+function isVideoItem(item: ListingPhotoGalleryItem) {
+  return item.kind === 'video';
+}
+
 function useAdjacentPreload(photos: ListingPhotoGalleryItem[], index: number) {
   React.useEffect(() => {
     if (photos.length <= 1) return;
     for (const offset of [-1, 1]) {
       const photo = photos[(index + offset + photos.length) % photos.length];
-      if (!photo) continue;
+      if (!photo || isVideoItem(photo)) continue;
       const img = new window.Image();
       img.src = photo.url;
     }
   }, [photos, index]);
+}
+
+interface GalleryMediaProps {
+  item: ListingPhotoGalleryItem;
+  alt: string;
+  active?: boolean;
+  fill?: boolean;
+  className?: string;
+  priority?: boolean;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  renderImage: (props: GalleryImageRenderProps) => React.ReactNode;
+}
+
+function GalleryMedia({
+  item,
+  alt,
+  active = true,
+  fill,
+  className,
+  priority,
+  sizes,
+  loading,
+  renderImage,
+}: GalleryMediaProps) {
+  if (isVideoItem(item)) {
+    if (!active) return null;
+    return (
+      <video
+        key={item.url}
+        src={item.url}
+        poster={item.posterUrl}
+        controls
+        playsInline
+        preload="metadata"
+        className={cn(
+          fill ? 'absolute inset-0 h-full w-full object-contain' : className,
+        )}
+      />
+    );
+  }
+
+  return renderImage({
+    src: item.url,
+    alt,
+    fill,
+    className,
+    priority,
+    sizes,
+    loading,
+  });
+}
+
+interface GalleryThumbnailProps {
+  item: ListingPhotoGalleryItem;
+  alt: string;
+  videoLabel: string;
+  renderImage: (props: GalleryImageRenderProps) => React.ReactNode;
+}
+
+function GalleryThumbnail({ item, alt, videoLabel, renderImage }: GalleryThumbnailProps) {
+  if (isVideoItem(item)) {
+    return (
+      <>
+        {item.posterUrl
+          ? renderImage({
+              src: item.posterUrl,
+              alt: `${alt} ${videoLabel}`,
+              className: 'h-full w-full object-cover',
+              loading: 'lazy',
+              sizes: '80px',
+            })
+          : <div className="h-full w-full bg-gray-800" />}
+        <span className="absolute inset-0 flex items-center justify-center bg-black/35">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-gray-900">
+            <VideoIcon size={16} />
+          </span>
+        </span>
+      </>
+    );
+  }
+
+  return renderImage({
+    src: item.url,
+    alt,
+    className: 'h-full w-full object-cover',
+    loading: 'lazy',
+    sizes: '80px',
+  });
 }
 
 function useSwipe(onSwipeLeft: () => void, onSwipeRight: () => void, enabled: boolean) {
@@ -205,7 +303,11 @@ function ThumbnailStrip({
               type="button"
               role="tab"
               aria-selected={active}
-              aria-label={`${alt} ${photoIndex + 1}`}
+              aria-label={
+                isVideoItem(photo)
+                  ? `${alt} ${labels.video}`
+                  : `${alt} ${photoIndex + 1}`
+              }
               onClick={() => onSelect(photoIndex)}
               className={cn(
                 'relative h-16 w-16 shrink-0 overflow-hidden rounded-lg sm:h-20 sm:w-20',
@@ -218,13 +320,12 @@ function ThumbnailStrip({
                     : 'opacity-75 hover:opacity-100',
               )}
             >
-              {renderImage({
-                src: photo.url,
-                alt: `${alt} thumbnail ${photoIndex + 1}`,
-                className: 'h-full w-full object-cover',
-                loading: 'lazy',
-                sizes: '80px',
-              })}
+              <GalleryThumbnail
+                item={photo}
+                alt={alt}
+                videoLabel={labels.video}
+                renderImage={renderImage}
+              />
             </button>
           );
         })}
@@ -314,13 +415,15 @@ function GalleryLightbox({
       </div>
 
       <div className="relative min-h-0 flex-1">
-        {renderImage({
-          src: active.url,
-          alt: `${alt} — ${index + 1}`,
-          className: 'mx-auto h-full max-h-[calc(100dvh-11rem)] w-full object-contain px-4',
-          loading: 'eager',
-          priority: true,
-        })}
+        <GalleryMedia
+          item={active}
+          alt={`${alt} — ${index + 1}`}
+          active
+          className="mx-auto h-full max-h-[calc(100dvh-11rem)] w-full object-contain px-4"
+          loading="eager"
+          priority
+          renderImage={renderImage}
+        />
 
         {showControls && (
           <>
@@ -437,24 +540,28 @@ export function ListingPhotoGallery({
                 photoIndex === index ? 'opacity-100' : 'pointer-events-none opacity-0',
               )}
             >
-              {renderImage({
-                src: photo.url,
-                alt: `${alt} — ${photoIndex + 1}`,
-                fill: true,
-                className: 'absolute inset-0 h-full w-full object-cover',
-                priority: photoIndex === 0,
-                sizes: '(max-width: 1024px) 100vw, 66vw',
-                loading: photoIndex === 0 ? 'eager' : 'lazy',
-              })}
+              <GalleryMedia
+                item={photo}
+                alt={`${alt} — ${photoIndex + 1}`}
+                active={photoIndex === index}
+                fill
+                className="absolute inset-0 h-full w-full object-cover"
+                priority={photoIndex === 0}
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                loading={photoIndex === 0 ? 'eager' : 'lazy'}
+                renderImage={renderImage}
+              />
             </div>
           ))}
 
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(true)}
-            aria-label={labels.openFullscreen}
-            className="absolute inset-0 z-[1] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
-          />
+          {!isVideoItem(active) && (
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label={labels.openFullscreen}
+              className="absolute inset-0 z-[1] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
+            />
+          )}
 
           {showControls && (
             <>
@@ -490,7 +597,7 @@ export function ListingPhotoGallery({
           )}
 
           <span className="pointer-events-none absolute bottom-3 left-3 z-[2] hidden rounded-full bg-black/45 p-2 text-white backdrop-blur-sm sm:inline-flex">
-            <ExpandIcon size={16} />
+            {isVideoItem(active) ? <VideoIcon size={16} /> : <ExpandIcon size={16} />}
           </span>
         </div>
 
