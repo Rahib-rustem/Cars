@@ -10,6 +10,7 @@ import { AsyncStatus, CreateListingStep } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { apiClient } from '@/shared/libs/api';
 import { dashboardApi } from '../services/dashboardApi';
+import { resolveCatalogIds } from '../services/resolveCatalogIds';
 import {
   formToRequest,
   validateStep1,
@@ -30,7 +31,7 @@ interface Props {
 
 function carToForm(car: Car): ListingFormState {
   return {
-    make: car.make, model: car.model, year: String(car.year),
+    make: car.make, makeId: '', model: car.model, modelId: '', year: String(car.year),
     condition: car.condition, bodyType: car.bodyType ?? '', color: car.color,
     price: String(car.price), mileage: String(car.mileage),
     fuelType: car.fuelType, transmission: car.transmission,
@@ -63,7 +64,11 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
 
   useEffect(() => {
     apiClient.get<Car>(`/cars/${listingId}`)
-      .then((r) => setForm(carToForm(r.data)))
+      .then(async (r) => {
+        const base = carToForm(r.data);
+        const ids = await resolveCatalogIds(base.make, base.model);
+        setForm(ids ? { ...base, makeId: ids.makeId, modelId: ids.modelId } : base);
+      })
       .catch(() => setLoadError(true));
   }, [listingId]);
 

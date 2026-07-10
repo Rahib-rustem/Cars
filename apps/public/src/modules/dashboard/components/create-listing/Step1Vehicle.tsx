@@ -1,18 +1,19 @@
 'use client';
 
-import { useMemo } from 'react';
-import { Input } from '@/design-system';
-import { ColorPicker } from '@cars/ui/color-picker';
+import { useEffect, useMemo, useState } from 'react';
+import type { VehicleMeta } from '@cars/types';
 import { IconSelect } from '@cars/ui/icon-select';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getListingSuggestions } from '@cars/shared/listing-suggestions';
-import { CAR_COLOR_OPTIONS } from '@cars/shared/listing-colors';
-import type { TranslationKey } from '@cars/shared/i18n';
 import type { ListingFormState } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
-import { getBodyTypeOptions, getConditionOptions } from './listingFormIcons';
-
-const CURRENT_YEAR = new Date().getFullYear();
+import { getConditionOptions } from './listingFormIcons';
+import { MakePicker } from './MakePicker';
+import { ModelPickerPanel } from './ModelPickerPanel';
+import { BodyTypeMenu } from './BodyTypeMenu';
+import { ColorMenu } from './ColorMenu';
+import { ModelYearMenu } from './ModelYearMenu';
+import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 
 interface Props {
   form: ListingFormState;
@@ -22,50 +23,73 @@ interface Props {
 
 export function Step1Vehicle({ form, errors, onChange }: Props) {
   const { t } = useI18n();
-  const colorOptions = useMemo(
-    () =>
-      CAR_COLOR_OPTIONS.map((c) => ({
-        id: c.id,
-        hex: c.hex,
-        label: t(c.labelKey as TranslationKey),
-      })),
-    [t],
-  );
+  const [meta, setMeta] = useState<VehicleMeta | null>(null);
+
+  useEffect(() => {
+    vehicleCatalogApi.meta().then((res) => setMeta(res.data)).catch(() => setMeta(null));
+  }, []);
+
   const suggestions = useMemo(
     () => getListingSuggestions({ make: form.make, model: form.model, year: form.year, condition: form.condition }),
     [form.make, form.model, form.year, form.condition],
   );
 
+  const yearOptions = meta?.years ?? [];
+
   return (
     <div className="space-y-6">
+      <MakePicker
+        value={form.make}
+        makeId={form.makeId}
+        onSelect={(make) =>
+          onChange({
+            make: make.name,
+            makeId: make.id,
+            model: '',
+            modelId: '',
+            bodyType: '',
+            year: '',
+            fuelType: '',
+            engineSize: '',
+            horsepower: '',
+            transmission: '',
+          })
+        }
+        error={errors.includes('make') ? t('auth.error.required.first') : undefined}
+      />
+
+      <ModelPickerPanel
+        makeId={form.makeId}
+        makeName={form.make}
+        value={form.model}
+        modelId={form.modelId}
+        onSelect={(model) =>
+          onChange({
+            model: model.name,
+            modelId: model.id,
+            bodyType: '',
+            year: '',
+            fuelType: '',
+            engineSize: '',
+            horsepower: '',
+            transmission: '',
+          })
+        }
+        error={errors.includes('model') ? t('auth.error.required.last') : undefined}
+      />
+
       <div className="grid gap-5 sm:grid-cols-2">
-        <Input
-          label={t('car.make')}
-          placeholder="BMW, Toyota..."
-          value={form.make}
-          onChange={(e) => onChange({ make: e.target.value })}
-          error={errors.includes('make') ? t('auth.error.required.first') : undefined}
-          required
-        />
-        <Input
-          label={t('car.model')}
-          placeholder="X5, Camry..."
-          value={form.model}
-          onChange={(e) => onChange({ model: e.target.value })}
-          error={errors.includes('model') ? t('auth.error.required.last') : undefined}
-          required
-        />
-        <Input
-          label={t('car.year')}
-          type="number"
-          placeholder={String(CURRENT_YEAR)}
-          min={1900}
-          max={CURRENT_YEAR + 1}
+        <ModelYearMenu
+          makeId={form.makeId}
+          modelId={form.modelId}
+          modelName={form.model}
           value={form.year}
-          onChange={(e) => onChange({ year: e.target.value })}
+          condition={form.condition}
+          fallbackYears={yearOptions}
+          onChange={(patch) => onChange(patch)}
           error={errors.includes('year') ? t('car.year') : undefined}
-          required
         />
+
         <IconSelect
           label={t('car.condition')}
           options={getConditionOptions()}
@@ -74,24 +98,24 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
           placeholder={t('action.filter')}
           error={errors.includes('condition') ? t('car.condition') : undefined}
         />
-        <IconSelect
-          label={t('car.body')}
-          options={getBodyTypeOptions()}
-          value={form.bodyType}
-          onChange={(bodyType) => onChange({ bodyType })}
-          placeholder={t('common.all')}
-        />
-        <div className="sm:col-span-2">
-          <ColorPicker
-            label={t('car.color')}
-            options={colorOptions}
-            value={form.color}
-            onChange={(color) => onChange({ color })}
-            placeholder={t('car.color.placeholder')}
-            error={errors.includes('color') ? t('car.color') : undefined}
-          />
-        </div>
       </div>
+
+      <BodyTypeMenu
+        makeId={form.makeId}
+        modelId={form.modelId}
+        modelName={form.model}
+        value={form.bodyType}
+        onChange={(bodyType) => onChange({ bodyType })}
+      />
+
+      {meta && (
+        <ColorMenu
+          colors={meta.colors}
+          value={form.color}
+          onChange={(color) => onChange({ color })}
+          error={errors.includes('color') ? t('car.color') : undefined}
+        />
+      )}
 
       <AiSuggestionsPanel
         suggestions={suggestions}

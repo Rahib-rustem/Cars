@@ -4,7 +4,9 @@ import type { CreateCarRequest, FuelType, Transmission, CarCondition } from '@ca
 export interface ListingFormState {
   // Step 1 — Vehicle
   make:        string;
+  makeId:      string;
   model:       string;
+  modelId:     string;
   year:        string;
   condition:   CarCondition | '';
   bodyType:    string;
@@ -38,7 +40,7 @@ export interface ListingFormState {
 }
 
 export const EMPTY_FORM: ListingFormState = {
-  make: '', model: '', year: '', condition: '', bodyType: '', color: '',
+  make: '', makeId: '', model: '', modelId: '', year: '', condition: '', bodyType: '', color: '',
   price: '', mileage: '', fuelType: '', transmission: '',
   engineSize: '', horsepower: '', doors: '', seats: '',
   vin: '', location: '', description: '',
@@ -78,12 +80,21 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
   };
 }
 
+export function deriveConditionFromYear(year: string, current: CarCondition | ''): CarCondition | '' {
+  const y = Number(year);
+  if (!year || Number.isNaN(y)) return current;
+  const thisYear = new Date().getFullYear();
+  if (y < thisYear) return 'USED';
+  return current || 'NEW';
+}
+
 export function validateStep1(f: ListingFormState): string[] {
   const errors: string[] = [];
   if (!f.make.trim())           errors.push('make');
   if (!f.model.trim())          errors.push('model');
   if (!f.year || isNaN(Number(f.year)) || Number(f.year) < 1900 || Number(f.year) > new Date().getFullYear() + 1) errors.push('year');
   if (!f.condition)             errors.push('condition');
+  if (!f.color.trim())          errors.push('color');
   return errors;
 }
 

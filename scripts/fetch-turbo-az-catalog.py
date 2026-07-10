@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""
+Fetch vehicle catalog (makes, models, colors, categories) from turbo.az public API
+and write a normalized JSON file for Cars.az.
+
+Source: GET https://turbo.az/api/v2/properties?property=make
+
+Usage:
+  python3 scripts/fetch-turbo-az-catalog.py
+  python3 scripts/fetch-turbo-az-catalog.py --output backend/src/main/resources/data/vehicle-catalog.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from typing import Any
+
+TURBO_PROPERTIES_URL = "https://turbo.az/api/v2/properties?property=make"
+DEFAULT_OUTPUT = "backend/src/main/resources/data/vehicle-catalog.json"
+USER_AGENT = "CarsAzCatalogFetcher/1.0 (+local dev; respects turbo.az ToS)"
+
+
+def fetch_catalog() -> dict[str, Any]:
+    req = urllib.request.Request(
+        TURBO_PROPERTIES_URL,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+            "Referer": "https://turbo.az/autos",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def normalize_model(raw: dict[str, Any]) -> dict[str, Any] | None:
+    if raw.get("kind") != "cars":
+        return None
+    return {
+        "id": str(raw["id"]),
+        "name": raw["name"],
+    }
+
+
+def normalize_make(raw: dict[str, Any]) -> dict[str, Any] | None:
+    models: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for group in raw.get("models") or []:
+        for model in group.get("models") or []:
+            normalized = normalize_model(model)
+            if normalized and normalized["id"] not in seen:
+                seen.add(normalized["id"])
+                models.append(normalized)
+    if not models:
+        return None
+    models.sort(key=lambda m: m["name"].lower())
+    return {
+        "id": str(raw["id"]),
+        "name": raw["name"],
+        "logoUrl": raw.get("logo_url"),
+        "adCount": raw.get("ad_count") or 0,
+        "models": models,
+    }
+
+
+def normalize_category(raw: dict[str, Any]) -> dict[str, Any] | None:
+    if raw.get("kind") != "cars":
+        return None
+    return {
+        "id": str(raw["id"]),
+        "name": raw["name"],
+    }
+
+
+def normalize_color(raw: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": str(raw["id"]),
+        "name": raw["name"],
+        "hex": raw.get("hex_code") or "#808080",
+    }
+
+
+def build_catalog(payload: dict[str, Any]) -> dict[str, Any]:
+    makes: list[dict[str, Any]] = []
+    for raw_make in payload.get("makes") or []:
+        normalized = normalize_make(raw_make)
+        if normalized:
+            makes.append(normalized)
+    makes.sort(key=lambda m: m["name"].lower())
+
+    popular_ids = [str(m["id"]) for m in payload.get("makes_popular") or []]
+
+    categories = [
+        c
+        for c in (normalize_category(x) for x in payload.get("categories") or [])
+        if c is not None
+    ]
+
+    colors = [normalize_color(c) for c in payload.get("colors") or []]
+    years = payload.get("reg_years") or []
+    engine_volumes = payload.get("engine_volumes") or []
+
+    fuel_types = []
+    for f in payload.get("fuel_types") or []:
+        fuel_types.append({
+            "id": str(f["id"]),
+            "name": f["name"],
+            "dependentFields": f.get("dependent_fields") or [],
+        })
+
+    return {
+        "version": 1,
+        "source": "cars-catalog",
+        "fetchedAt": datetime.now(timezone.utc).isoformat(),
+        "popularMakeIds": popular_ids,
+        "makes": makes,
+        "categories": categories,
+        "colors": colors,
+        "years": years,
+        "engineVolumes": engine_volumes,
+        "fuelTypes": fuel_types,
+        "transmissions": [
+            {"id": str(t["id"]), "name": t["name"]}
+            for t in payload.get("transmissions") or []
+        ],
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Fetch turbo.az vehicle catalog")
+    parser.add_argument("--output", default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+
+    print(f"Fetching {TURBO_PROPERTIES_URL} ...")
+    try:
+        payload = fetch_catalog()
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
+        print(f"Failed to fetch catalog: {exc}", file=sys.stderr)
+        return 1
+
+    catalog = build_catalog(payload)
+    make_count = len(catalog["makes"])
+    model_count = sum(len(m["models"]) for m in catalog["makes"])
+
+    with open(args.output, "w", encoding="utf-8") as f:
+        json.dump(catalog, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    print(f"Wrote {args.output}")
+    print(f"  makes: {make_count}")
+    print(f"  models (cars only): {model_count}")
+    print(f"  categories: {len(catalog['categories'])}")
+    print(f"  colors: {len(catalog['colors'])}")
+    print(f"  years: {len(catalog['years'])}")
+    print(f"  engineVolumes: {len(catalog.get('engineVolumes') or [])}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

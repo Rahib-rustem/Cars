@@ -1,4 +1,5 @@
 export * from './dashboard';
+export * from './vehicle';
 
 // ─────────────────────────────────────────────
 // UI State Enums

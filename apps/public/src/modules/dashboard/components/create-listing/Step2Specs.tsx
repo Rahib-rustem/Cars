@@ -2,7 +2,6 @@
 
 import { useMemo } from 'react';
 import { Input, Textarea, CitySelect } from '@/design-system';
-import { IconSelect } from '@cars/ui/icon-select';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { getListingSuggestions } from '@cars/shared/listing-suggestions';
@@ -11,7 +10,7 @@ import type { TranslationKey } from '@cars/shared/i18n';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import type { ListingFormState } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
-import { getFuelOptions, getTransmissionOptions } from './listingFormIcons';
+import { EngineSpecCascade } from './EngineSpecCascade';
 
 interface Props {
   form: ListingFormState;
@@ -60,38 +59,16 @@ export function Step2Specs({ form, errors, onChange }: Props) {
           error={errors.includes('mileage') ? t('car.mileage') : undefined}
           required
         />
-        <IconSelect
-          label={t('car.fuel')}
-          options={getFuelOptions()}
-          value={form.fuelType}
-          onChange={(fuelType) => onChange({ fuelType: fuelType as ListingFormState['fuelType'] })}
-          placeholder={t('action.filter')}
-          error={errors.includes('fuelType') ? t('car.fuel') : undefined}
-        />
-        <IconSelect
-          label={t('car.transmission')}
-          options={getTransmissionOptions()}
-          value={form.transmission}
-          onChange={(transmission) => onChange({ transmission: transmission as ListingFormState['transmission'] })}
-          placeholder={t('action.filter')}
-          error={errors.includes('transmission') ? t('car.transmission') : undefined}
-        />
-        <Input
-          label={`${t('car.engine')} (L)`}
-          type="number"
-          placeholder="2.0"
-          step="0.1"
-          min={0}
-          value={form.engineSize}
-          onChange={(e) => onChange({ engineSize: e.target.value })}
-        />
-        <Input
-          label={t('car.hp')}
-          type="number"
-          placeholder="150"
-          min={0}
-          value={form.horsepower}
-          onChange={(e) => onChange({ horsepower: e.target.value })}
+        <EngineSpecCascade
+          makeId={form.makeId}
+          modelId={form.modelId}
+          fuelType={form.fuelType}
+          engineSize={form.engineSize}
+          horsepower={form.horsepower}
+          transmission={form.transmission}
+          onChange={onChange}
+          fuelError={errors.includes('fuelType') ? t('car.fuel') : undefined}
+          transmissionError={errors.includes('transmission') ? t('car.transmission') : undefined}
         />
         <Input
           label={t('car.doors')}
