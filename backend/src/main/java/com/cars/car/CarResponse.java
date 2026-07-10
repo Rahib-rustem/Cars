@@ -55,6 +55,7 @@ public class CarResponse {
     private String dealerName;
     private String dealerSlug;
     private Boolean dealerVerified;
+    private String dealerPhone;
 
     private Long ownerId;
     private String ownerName;
@@ -128,6 +129,7 @@ public class CarResponse {
                 .dealerName(car.getDealer() != null ? car.getDealer().getCompanyName() : null)
                 .dealerSlug(car.getDealer() != null ? car.getDealer().getSlug() : null)
                 .dealerVerified(car.getDealer() != null ? car.getDealer().isVerified() : null)
+                .dealerPhone(car.getDealer() != null ? car.getDealer().getPhone() : null)
                 .ownerId(car.getOwner() != null ? car.getOwner().getId() : null)
                 .ownerName(car.getOwner() != null
                         ? car.getOwner().getFirstName() + " " + car.getOwner().getLastName()

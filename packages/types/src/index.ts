@@ -198,6 +198,7 @@ export interface Car {
   dealerName: string | null;
   dealerSlug: string | null;
   dealerVerified: boolean | null;
+  dealerPhone: string | null;
 
   // Private seller
   ownerId: number | null;
@@ -345,8 +346,8 @@ export interface Inquiry {
 
 export interface CreateInquiryRequest {
   message: string;
-  contactName: string;
-  contactEmail: string;
+  contactName?: string;
+  contactEmail?: string;
   contactPhone?: string;
 }
 

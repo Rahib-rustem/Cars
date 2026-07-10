@@ -21,10 +21,10 @@ public class InquiryController {
     @PostMapping("/cars/{carId}/inquiries")
     public ResponseEntity<Inquiry> createInquiry(
             @PathVariable Long carId,
-            @Valid @RequestBody InquiryRequest request,
+            @Valid @RequestBody SendInquiryRequest request,
             @AuthenticationPrincipal User user
     ) {
-        return ResponseEntity.ok(inquiryService.createInquiry(carId, request, user));
+        return ResponseEntity.ok(inquiryService.createInquiry(carId, request.getMessage(), user));
     }
 
     @GetMapping("/dealer/inquiries")

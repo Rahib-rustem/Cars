@@ -7,7 +7,9 @@ import { getT } from '@cars/shared/i18n';
 import { CarIcon } from '@cars/ui/icons';
 import { ListingDetailBadges, PriceBadge } from '@/design-system';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
-import { InquiryForm } from '../components/InquiryForm';
+import { SellerContactCard } from '../components/SellerContactCard';
+import { ContactSellerSection } from '../components/ContactSellerSection';
+import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
 import { carsApi } from '../services/carsApi';
 
@@ -17,6 +19,16 @@ export async function getCar(slug: string): Promise<Car | null> {
   return carsApi.getBySlug(slug);
 }
 
+function resolveSellerPhone(car: Car): string | null {
+  return car.dealerPhone ?? car.ownerPhone ?? null;
+}
+
+function resolveSellerName(car: Car): string {
+  if (car.dealerName) return car.dealerName;
+  if (car.ownerName) return car.ownerName;
+  return t('car.seller.private');
+}
+
 interface CarDetailViewProps {
   slug: string;
 }
@@ -24,6 +36,9 @@ interface CarDetailViewProps {
 export async function CarDetailView({ slug }: CarDetailViewProps) {
   const car = await getCar(slug);
   if (!car) notFound();
+
+  const sellerName = resolveSellerName(car);
+  const sellerPhone = resolveSellerPhone(car);
 
   const galleryItems: CarPhotoGalleryItem[] = (() => {
     const images: CarPhotoGalleryItem[] = car.media
@@ -74,7 +89,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
       <JsonLd data={[carListingSchema(car), breadcrumbs]} />
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        {/* Breadcrumb nav */}
         <nav className="mb-6 text-sm text-gray-500" aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li><Link href="/" className="hover:text-gray-700">{t('nav.home')}</Link></li>
@@ -118,7 +132,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
             )}
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-4 lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
               <ListingDetailBadges car={car} />
 
@@ -136,35 +150,23 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 />
               </div>
 
-              <div className="mt-4 border-t border-gray-100 pt-4">
-                <p className="text-xs text-gray-500">{t('car.seller')}</p>
-                {car.dealerSlug && car.dealerName ? (
-                  <Link
-                    href={`/dealers/${car.dealerSlug}`}
-                    className="font-medium text-primary-600 hover:underline"
-                  >
-                    {car.dealerName}
-                  </Link>
-                ) : car.dealerName ? (
-                  <p className="font-medium text-gray-900">{car.dealerName}</p>
-                ) : car.ownerName ? (
-                  <p className="font-medium text-gray-900">{car.ownerName}</p>
-                ) : (
-                  <p className="font-medium text-gray-900">{t('car.seller.private')}</p>
-                )}
-                {car.dealerVerified && (
-                  <p className="text-xs text-green-600">{t('common.verified.dealer')}</p>
-                )}
-              </div>
-
               <p className="mt-3 text-xs text-gray-400">
                 {t('car.views.count', { count: String(car.viewCount) })}
               </p>
             </div>
 
-            <InquiryForm listingId={car.id} />
+            <SellerContactCard
+              sellerName={sellerName}
+              sellerPhone={sellerPhone}
+              dealerSlug={car.dealerSlug}
+              dealerVerified={car.dealerVerified}
+            />
+
+            <ContactSellerSection listingId={car.id} />
           </div>
         </div>
+
+        <SimilarListings car={car} />
       </div>
     </>
   );

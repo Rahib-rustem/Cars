@@ -2,30 +2,19 @@ package com.cars.admin;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@ExtendWith(MockitoExtension.class)
 class AdminPermissionServiceTest {
-
-    @Mock
-    private AdminProfileRepository adminProfileRepository;
-    @Mock
-    private AdminRoleRepository adminRoleRepository;
-    @Mock
-    private AdminPermissionRepository permissionRepository;
 
     private AdminPermissionService service;
 
     @BeforeEach
     void setUp() {
-        service = new AdminPermissionService(adminProfileRepository, adminRoleRepository, permissionRepository);
+        service = new AdminPermissionService(null, null, null);
     }
 
     @Test

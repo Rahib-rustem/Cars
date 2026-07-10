@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 @Service
 @RequiredArgsConstructor
@@ -20,15 +21,28 @@ public class InquiryService {
     private final NotificationService notificationService;
 
     @Transactional
-    public Inquiry createInquiry(Long carId, InquiryRequest request, User user) {
+    public Inquiry createInquiry(Long carId, String message, User user) {
+        if (user == null) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
+        if (!StringUtils.hasText(message)) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
+        }
+
         var car = carRepository.findById(carId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
 
+        String contactName = user.getFirstName() + " " + user.getLastName();
+        String contactEmail = StringUtils.hasText(user.getEmail())
+                ? user.getEmail()
+                : user.getPhone() + "@otp.placeholder";
+        String contactPhone = user.getPhone();
+
         Inquiry inquiry = Inquiry.builder()
-                .message(request.getMessage())
-                .contactName(request.getContactName())
-                .contactEmail(request.getContactEmail())
-                .contactPhone(request.getContactPhone())
+                .message(message.trim())
+                .contactName(contactName.trim())
+                .contactEmail(contactEmail.trim())
+                .contactPhone(contactPhone)
                 .car(car)
                 .buyer(user)
                 .build();

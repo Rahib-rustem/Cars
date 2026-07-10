@@ -119,8 +119,8 @@
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/Inquiry.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryController.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryRepository.java
-/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryRequest.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryService.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/SendInquiryRequest.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/location/City.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/location/CityController.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/location/CityRepository.java

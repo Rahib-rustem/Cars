@@ -14,6 +14,7 @@ com/cars/notification/WsHandshakeInterceptor.class
 com/cars/admin/AdminService.class
 com/cars/admin/AdminPermissionRepository.class
 com/cars/car/CreateCarRequest.class
+com/cars/inquiry/SendInquiryRequest.class
 com/cars/admin/AdminRoleRepository.class
 com/cars/admin/AdminProfileRepository.class
 com/cars/dealer/DealerPublicService.class
@@ -142,7 +143,6 @@ com/cars/auth/OtpSendResponse$OtpSendResponseBuilder.class
 com/cars/auth/RegisterRequest.class
 com/cars/auth/JwtAuthFilter.class
 com/cars/admin/AdminProfile$AdminProfileBuilder.class
-com/cars/inquiry/InquiryRequest.class
 com/cars/auth/OtpRequest.class
 com/cars/account/AccountController.class
 com/cars/common/LegacyErrorMapper.class

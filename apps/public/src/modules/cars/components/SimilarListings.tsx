@@ -1,0 +1,72 @@
+import Link from 'next/link';
+import type { Car, Page } from '@cars/types';
+import { getT } from '@cars/shared/i18n';
+import { serverApiGet } from '@/shared/libs/api/server';
+import { CarCard } from './CarCard';
+
+const t = getT('az');
+
+async function fetchCars(query: Record<string, string>): Promise<Car[]> {
+  const params = new URLSearchParams({ size: '8', sort: 'createdAt,desc', ...query });
+  const page = await serverApiGet<Page<Car>>(`/cars?${params.toString()}`, { revalidate: 300 });
+  return page.content;
+}
+
+async function getSimilarCars(car: Car): Promise<Car[]> {
+  const excludeId = car.id;
+  const seen = new Set<number>([excludeId]);
+  const results: Car[] = [];
+
+  const add = (items: Car[]) => {
+    for (const item of items) {
+      if (results.length >= 4) break;
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      results.push(item);
+    }
+  };
+
+  try {
+    if (car.model) {
+      add(await fetchCars({ make: car.make, model: car.model }));
+    }
+    if (results.length < 4) {
+      add(await fetchCars({ make: car.make }));
+    }
+  } catch {
+    return [];
+  }
+
+  return results;
+}
+
+interface SimilarListingsProps {
+  car: Car;
+}
+
+export async function SimilarListings({ car }: SimilarListingsProps) {
+  const cars = await getSimilarCars(car);
+  if (cars.length === 0) return null;
+
+  const viewAllHref = `/cars?make=${encodeURIComponent(car.make)}`;
+
+  return (
+    <section className="mt-12 border-t border-gray-100 pt-10">
+      <div className="mb-6 flex items-end justify-between gap-4">
+        <h2 className="text-xl font-bold text-gray-900">{t('car.similar')}</h2>
+        <Link
+          href={viewAllHref}
+          className="shrink-0 text-sm font-medium text-primary-600 hover:underline"
+        >
+          {t('car.similar.all')}
+        </Link>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {cars.map((item) => (
+          <CarCard key={item.id} car={item} />
+        ))}
+      </div>
+    </section>
+  );
+}
