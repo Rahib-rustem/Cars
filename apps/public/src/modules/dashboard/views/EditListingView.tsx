@@ -18,10 +18,10 @@ import {
   validateStep3,
   type ListingFormState,
 } from '../components/create-listing/listingFormSchema';
-import { Step1Vehicle }  from '../components/create-listing/Step1Vehicle';
-import { Step2Specs }    from '../components/create-listing/Step2Specs';
-import { Step3Media }    from '../components/create-listing/Step3Media';
-import { Step4Review }   from '../components/create-listing/Step4Review';
+import { VehicleProgressiveFlow } from '../components/create-listing/VehicleProgressiveFlow';
+import { SpecsProgressiveFlow } from '../components/create-listing/SpecsProgressiveFlow';
+import { Step3Media } from '../components/create-listing/Step3Media';
+import { Step4Review } from '../components/create-listing/Step4Review';
 import type { Car } from '@cars/types';
 
 interface Props {
@@ -50,17 +50,24 @@ function carToForm(car: Car): ListingFormState {
   };
 }
 
+const STEPS = [
+  CreateListingStep.VEHICLE,
+  CreateListingStep.SPECS,
+  CreateListingStep.MEDIA,
+  CreateListingStep.REVIEW,
+] as const;
+
 export function EditListingView({ listingId, successPath = '/dashboard/listings' }: Props) {
-  const router  = useRouter();
-  const { t }   = useI18n();
-  const toast   = useToast();
+  const router = useRouter();
+  const { t } = useI18n();
+  const toast = useToast();
 
   const [currentStep, setCurrentStep] = useState<CreateListingStep>(CreateListingStep.VEHICLE);
-  const [form, setForm]               = useState<ListingFormState | null>(null);
+  const [form, setForm] = useState<ListingFormState | null>(null);
   const [fieldErrors, setFieldErrors] = useState<string[]>([]);
   const [submitStatus, setSubmitStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [submitError, setSubmitError] = useState('');
-  const [loadError, setLoadError]     = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     apiClient.get<Car>(`/cars/${listingId}`)
@@ -73,7 +80,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
   }, [listingId]);
 
   if (loadError) return <Alert variant="error">{t('common.noData')}</Alert>;
-  if (!form)     return <PageLoader />;
+  if (!form) return <PageLoader />;
 
   function patch(update: Partial<ListingFormState>) {
     setForm((f) => f ? { ...f, ...update } : f);
@@ -82,8 +89,8 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
   function goNext() {
     const errors =
       currentStep === CreateListingStep.VEHICLE ? validateStep1(form!) :
-      currentStep === CreateListingStep.SPECS   ? validateStep2(form!) :
-      currentStep === CreateListingStep.MEDIA   ? validateStep3(form!) :
+      currentStep === CreateListingStep.SPECS ? validateStep2(form!) :
+      currentStep === CreateListingStep.MEDIA ? validateStep3(form!) :
       [];
     if (errors.length) { setFieldErrors(errors); return; }
     setFieldErrors([]);
@@ -109,37 +116,36 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
     }
   }
 
-  const STEPS = [
-    { step: CreateListingStep.VEHICLE, label: t('car.make') },
-    { step: CreateListingStep.SPECS,   label: t('car.price') },
-    { step: CreateListingStep.MEDIA,   label: t('action.upload') },
-    { step: CreateListingStep.REVIEW,  label: t('action.approve') },
+  const stepLabels = [
+    t('car.make'),
+    t('car.price'),
+    t('action.upload'),
+    t('action.approve'),
   ];
 
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <h1 className="text-2xl font-bold text-gray-900">{t('action.edit')} — {form.make} {form.model}</h1>
 
-      {/* Step indicator */}
       <div className="flex items-center gap-0">
-        {STEPS.map(({ step, label }, idx) => {
-          const done   = currentStep > step;
+        {STEPS.map((step, idx) => {
+          const done = currentStep > step;
           const active = currentStep === step;
           return (
             <div key={step} className="flex flex-1 items-center">
               <div className="flex flex-col items-center gap-1">
                 <div className={cn(
                   'flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold transition-colors',
-                  done ? 'bg-primary-600 text-white' : active ? 'bg-primary-100 text-primary-700 ring-2 ring-primary-600' : 'bg-gray-100 text-gray-400'
+                  done ? 'bg-primary-600 text-white' : active ? 'bg-primary-100 text-primary-700 ring-2 ring-primary-600' : 'bg-gray-100 text-gray-400',
                 )}>
                   {done ? '✓' : step}
                 </div>
                 <span className={cn('hidden text-xs sm:block', active ? 'font-medium text-primary-700' : 'text-gray-400')}>
-                  {label}
+                  {stepLabels[idx]}
                 </span>
               </div>
               {idx < STEPS.length - 1 && (
-                <div className={cn('h-0.5 flex-1 mx-2', done ? 'bg-primary-600' : 'bg-gray-200')} />
+                <div className={cn('mx-2 h-0.5 flex-1', done ? 'bg-primary-600' : 'bg-gray-200')} />
               )}
             </div>
           );
@@ -147,9 +153,13 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
       </div>
 
       <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-        {currentStep === CreateListingStep.VEHICLE && <Step1Vehicle form={form} errors={fieldErrors} onChange={patch} />}
-        {currentStep === CreateListingStep.SPECS   && <Step2Specs   form={form} errors={fieldErrors} onChange={patch} />}
-        {currentStep === CreateListingStep.MEDIA   && (
+        {currentStep === CreateListingStep.VEHICLE && (
+          <VehicleProgressiveFlow form={form} errors={fieldErrors} onChange={patch} />
+        )}
+        {currentStep === CreateListingStep.SPECS && (
+          <SpecsProgressiveFlow form={form} errors={fieldErrors} onChange={patch} />
+        )}
+        {currentStep === CreateListingStep.MEDIA && (
           <Step3Media
             form={form}
             errors={fieldErrors}
@@ -160,7 +170,9 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
             onPendingVideoChange={() => {}}
           />
         )}
-        {currentStep === CreateListingStep.REVIEW  && <Step4Review  form={form} />}
+        {currentStep === CreateListingStep.REVIEW && (
+          <Step4Review form={form} />
+        )}
       </div>
 
       {submitError && <Alert variant="error">{submitError}</Alert>}
@@ -170,7 +182,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
           {t('action.back')}
         </Button>
         {currentStep < CreateListingStep.REVIEW ? (
-          <Button onClick={goNext}>Növbəti →</Button>
+          <Button onClick={goNext}>{t('action.next')} →</Button>
         ) : (
           <Button onClick={handleSubmit} isLoading={submitStatus === AsyncStatus.LOADING}>
             {t('action.save')}

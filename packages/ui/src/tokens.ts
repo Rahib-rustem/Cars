@@ -5,16 +5,16 @@
 export const tokens = {
   colors: {
     primary: {
-      50:  '#eff6ff',
-      100: '#dbeafe',
-      200: '#bfdbfe',
-      300: '#93c5fd',
-      400: '#60a5fa',
-      500: '#3b82f6',
-      600: '#1D6FEB',   // brand primary
-      700: '#1d4ed8',
-      800: '#1e40af',
-      900: '#1e3a8a',
+      50:  '#fff7ed',
+      100: '#ffedd5',
+      200: '#fed7aa',
+      300: '#fdba74',
+      400: '#fb923c',
+      500: '#f97316',
+      600: '#ea580c',   // brand primary — warm automotive orange
+      700: '#c2410c',
+      800: '#9a3412',
+      900: '#7c2d12',
     },
     success: {
       50:  '#f0fdf4',
@@ -59,5 +59,6 @@ export const tokens = {
     card:  '0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.05)',
     'card-hover': '0 4px 12px 0 rgb(0 0 0 / 0.12)',
     modal: '0 20px 60px -10px rgb(0 0 0 / 0.25)',
+    glow:  '0 0 0 3px rgb(234 88 12 / 0.25), 0 8px 24px -4px rgb(234 88 12 / 0.35)',
   },
 } as const;

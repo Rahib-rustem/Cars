@@ -14,9 +14,11 @@ interface Props {
   value: string;
   onChange: (bodyType: string) => void;
   error?: string;
+  autoOpen?: boolean;
+  embedded?: boolean;
 }
 
-export function BodyTypeMenu({ makeId, modelId, modelName, value, onChange, error }: Props) {
+export function BodyTypeMenu({ makeId, modelId, modelName, value, onChange, error, autoOpen = false, embedded = false }: Props) {
   const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -39,6 +41,13 @@ export function BodyTypeMenu({ makeId, modelId, modelName, value, onChange, erro
   }, [makeId, modelId, modelName]);
 
   useEffect(() => {
+    if (autoOpen && !disabled) {
+      setOpen(true);
+      void loadCategories();
+    }
+  }, [autoOpen, disabled, loadCategories]);
+
+  useEffect(() => {
     if (open) void loadCategories();
   }, [open, loadCategories]);
 
@@ -53,7 +62,9 @@ export function BodyTypeMenu({ makeId, modelId, modelName, value, onChange, erro
 
   return (
     <div ref={rootRef} className="relative flex flex-col gap-1.5">
-      <label className="text-sm font-medium text-gray-700">{t('car.body')}</label>
+      {!embedded && (
+        <label className="text-sm font-medium text-gray-700">{t('car.body')}</label>
+      )}
 
       <button
         type="button"
@@ -74,7 +85,12 @@ export function BodyTypeMenu({ makeId, modelId, modelName, value, onChange, erro
       {error && <p className="text-xs text-red-600">{error}</p>}
 
       {open && !disabled && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 rounded-xl border border-gray-200 bg-white p-3 shadow-xl">
+        <div
+          className={cn(
+            'rounded-xl border border-gray-200 bg-white p-3 shadow-xl',
+            embedded ? 'relative mt-2' : 'absolute left-0 right-0 top-full z-40 mt-2',
+          )}
+        >
           {loading ? (
             <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>
           ) : options.length === 0 ? (

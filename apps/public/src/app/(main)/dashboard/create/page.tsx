@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function CreateListingPage() {
-  return <CreateListingView wideMediaStep successPath="/dashboard/listings" />;
+  return <CreateListingView successPath="/dashboard/listings" />;
 }

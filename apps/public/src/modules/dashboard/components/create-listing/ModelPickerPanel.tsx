@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import type { VehicleModel } from '@cars/types';
 import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -13,9 +14,10 @@ interface Props {
   modelId: string;
   onSelect: (model: VehicleModel) => void;
   error?: string;
+  embedded?: boolean;
 }
 
-export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, error }: Props) {
+export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, error, embedded = false }: Props) {
   const { t } = useI18n();
   const [query, setQuery] = useState('');
   const [models, setModels] = useState<VehicleModel[]>([]);
@@ -47,12 +49,14 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
   if (!makeId) return null;
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-gray-50/80 p-4">
-      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h3 className="text-sm font-semibold text-gray-900">{t('listing.model.pick')}</h3>
-          <p className="text-xs text-gray-500">{makeName}</p>
-        </div>
+    <div className={cn('rounded-xl border border-gray-200 bg-gray-50/80 p-4', embedded && 'border-0 bg-transparent p-0')}>
+      <div className={cn('mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between', embedded && 'mb-2')}>
+        {!embedded && (
+          <div>
+            <h3 className="text-sm font-semibold text-gray-900">{t('listing.model.pick')}</h3>
+            <p className="text-xs text-gray-500">{makeName}</p>
+          </div>
+        )}
         <input
           type="search"
           value={query}
@@ -73,19 +77,20 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
           {models.map((model) => {
             const active = model.id === modelId || model.name === value;
             return (
-              <button
+              <motion.button
                 key={model.id}
                 type="button"
+                whileTap={{ scale: 0.97 }}
                 onClick={() => onSelect(model)}
                 className={cn(
-                  'rounded-lg border px-3 py-2.5 text-left text-sm font-medium transition-colors',
+                  'rounded-lg border-2 px-3 py-2.5 text-left text-sm font-semibold transition-all',
                   active
-                    ? 'border-primary-600 bg-primary-50 text-primary-800'
-                    : 'border-white bg-white text-gray-800 hover:border-gray-200 hover:bg-white',
+                    ? 'border-primary-500 bg-primary-50 text-primary-800 shadow-glow'
+                    : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40',
                 )}
               >
                 {model.name}
-              </button>
+              </motion.button>
             );
           })}
         </div>

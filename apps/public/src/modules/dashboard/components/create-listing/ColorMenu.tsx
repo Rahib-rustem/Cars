@@ -11,9 +11,11 @@ interface Props {
   value: string;
   onChange: (color: string) => void;
   error?: string;
+  autoOpen?: boolean;
+  embedded?: boolean;
 }
 
-export function ColorMenu({ colors, value, onChange, error }: Props) {
+export function ColorMenu({ colors, value, onChange, error, autoOpen = false, embedded = false }: Props) {
   const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -26,6 +28,10 @@ export function ColorMenu({ colors, value, onChange, error }: Props) {
   const displayLabel = selected?.name ?? value.trim();
 
   useEffect(() => {
+    if (autoOpen) setOpen(true);
+  }, [autoOpen]);
+
+  useEffect(() => {
     if (!open) return;
     const onClick = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
@@ -36,9 +42,11 @@ export function ColorMenu({ colors, value, onChange, error }: Props) {
 
   return (
     <div ref={rootRef} className="relative flex flex-col gap-1.5">
-      <label className="text-sm font-medium text-gray-700">
-        {t('car.color')} <span className="text-red-500">*</span>
-      </label>
+      {!embedded && (
+        <label className="text-sm font-medium text-gray-700">
+          {t('car.color')} <span className="text-red-500">*</span>
+        </label>
+      )}
 
       <button
         type="button"
@@ -63,7 +71,12 @@ export function ColorMenu({ colors, value, onChange, error }: Props) {
       {error && <p className="text-xs text-red-600">{error}</p>}
 
       {open && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
+        <div
+          className={cn(
+            'rounded-xl border border-gray-200 bg-white p-4 shadow-xl',
+            embedded ? 'relative mt-2' : 'absolute left-0 right-0 top-full z-40 mt-2',
+          )}
+        >
           <div className="mb-3 flex gap-2">
             <input
               type="text"

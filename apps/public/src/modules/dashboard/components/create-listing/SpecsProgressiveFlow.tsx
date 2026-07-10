@@ -1,0 +1,232 @@
+'use client';
+
+import { useMemo } from 'react';
+import { Input, Textarea, CitySelect } from '@/design-system';
+import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
+import { useI18n } from '@/shared/contexts/I18nContext';
+import { useLoadCities } from '@/shared/hooks/useLoadCities';
+import { getListingSuggestions } from '@cars/shared/listing-suggestions';
+import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
+import type { TranslationKey } from '@cars/shared/i18n';
+import { ListingBadgePicker } from '@cars/ui/listing-badges';
+import type { ListingFormState } from './listingFormSchema';
+import { AiSuggestionsPanel } from './AiSuggestionsPanel';
+import { EngineSpecCascade } from './EngineSpecCascade';
+import { ProgressiveFlowShell } from './ProgressiveFlowShell';
+import { ConfirmFieldActions } from './ConfirmFieldActions';
+import { useProgressiveFlow } from './useProgressiveFlow';
+import { useAdvanceOnBlur } from './useAutoAdvanceWhenValid';
+import {
+  specsFieldDisplayValue,
+  SPECS_FIELD_ORDER,
+  type SpecsFieldId,
+} from './specsSelectionFlow';
+
+interface Props {
+  form: ListingFormState;
+  errors: string[];
+  onChange: (patch: Partial<ListingFormState>) => void;
+}
+
+function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): string {
+  return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
+}
+
+export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
+  const { t } = useI18n();
+  const loadCities = useLoadCities();
+
+  const flow = useProgressiveFlow(SPECS_FIELD_ORDER, 'price');
+
+  const displayLabels = useMemo(
+    () => ({
+      fuel: form.fuelType ? FUEL_TYPE_LABELS[form.fuelType] : undefined,
+      transmission: form.transmission ? TRANSMISSION_LABELS[form.transmission] : undefined,
+    }),
+    [form.fuelType, form.transmission],
+  );
+
+  const suggestions = useMemo(
+    () => getListingSuggestions({ make: form.make, model: form.model, year: form.year, condition: form.condition }),
+    [form.make, form.model, form.year, form.condition],
+  );
+
+  const fieldLabels: Record<SpecsFieldId, string> = {
+    price: `${t('car.price')} (AZN)`,
+    mileage: `${t('car.mileage')} (km)`,
+    engineSpecs: t('listing.create.step.specs'),
+    location: t('car.location'),
+    description: t('car.description'),
+  };
+
+  const completedItems = SPECS_FIELD_ORDER.flatMap((fieldId) => {
+    if (!flow.confirmedFields.has(fieldId) && !(fieldId === 'description' && flow.skippedFields.has('description'))) {
+      return [];
+    }
+    if (flow.activeField === fieldId) return [];
+    return [{
+      id: fieldId,
+      label: fieldLabels[fieldId],
+      value: specsFieldDisplayValue(fieldId, form, displayLabels) || '—',
+      onEdit: () => flow.beginEdit(fieldId),
+    }];
+  });
+
+  const activeField = flow.activeField as SpecsFieldId | 'complete';
+  const activeIndex = activeField === 'complete'
+    ? SPECS_FIELD_ORDER.length
+    : SPECS_FIELD_ORDER.indexOf(activeField);
+
+  const priceValid = Boolean(form.price && Number(form.price) > 0);
+  const mileageValid = form.mileage !== '' && Number(form.mileage) >= 0;
+  const descriptionValid = Boolean(form.description.trim());
+
+  const priceAdvance = useAdvanceOnBlur(priceValid, flow.finishSelection, activeField === 'price');
+  const mileageAdvance = useAdvanceOnBlur(mileageValid, flow.finishSelection, activeField === 'mileage');
+  const descriptionAdvance = useAdvanceOnBlur(descriptionValid, flow.finishSelection, activeField === 'description');
+
+  function fieldError(field: SpecsFieldId): string | undefined {
+    if (field === 'price' && errors.includes('price')) return t('car.price');
+    if (field === 'mileage' && errors.includes('mileage')) return t('car.mileage');
+    if (field === 'engineSpecs' && errors.includes('fuelType')) return t('car.fuel');
+    if (field === 'engineSpecs' && errors.includes('transmission')) return t('car.transmission');
+    if (field === 'location' && errors.includes('location')) return t('car.location');
+    return undefined;
+  }
+
+  const celebratingValue = flow.celebrating
+    ? specsFieldDisplayValue(flow.celebrating, form, displayLabels) || '—'
+    : undefined;
+
+  return (
+    <div className="space-y-6">
+      <ProgressiveFlowShell
+        completedItems={completedItems}
+        activeKey={activeField}
+        activeLabel={activeField === 'complete' ? '' : fieldLabels[activeField]}
+        stepNumber={activeIndex + 1}
+        totalSteps={SPECS_FIELD_ORDER.length}
+        completeMessage={activeField === 'complete' ? t('listing.specs.complete') : undefined}
+        error={activeField !== 'complete' ? fieldError(activeField) : undefined}
+        celebrating={Boolean(flow.celebrating)}
+        celebratingValue={celebratingValue}
+        lastConfirmedId={flow.lastConfirmed}
+      >
+        {activeField === 'price' && (
+          <Input
+            type="number"
+            placeholder="25000"
+            min={0}
+            value={form.price}
+            onChange={(e) => onChange({ price: e.target.value })}
+            onBlur={priceAdvance.onBlur}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && priceValid) flow.finishSelection();
+            }}
+            autoFocus
+          />
+        )}
+
+        {activeField === 'mileage' && (
+          <Input
+            type="number"
+            placeholder="80000"
+            min={0}
+            value={form.mileage}
+            onChange={(e) => onChange({ mileage: e.target.value })}
+            onBlur={mileageAdvance.onBlur}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && mileageValid) flow.finishSelection();
+            }}
+            autoFocus
+          />
+        )}
+
+        {activeField === 'engineSpecs' && (
+          <EngineSpecCascade
+            makeId={form.makeId}
+            modelId={form.modelId}
+            fuelType={form.fuelType}
+            engineSize={form.engineSize}
+            horsepower={form.horsepower}
+            transmission={form.transmission}
+            onChange={(patch) => {
+              onChange(patch);
+              if (patch.transmission) flow.finishSelection();
+            }}
+          />
+        )}
+
+        {activeField === 'location' && (
+          <CitySelect
+            value={form.location}
+            onChange={(location) => {
+              onChange({ location });
+              if (location.trim()) flow.finishSelection();
+            }}
+            loadCities={loadCities}
+            placeholder={t('admin.dealers.selectCity')}
+            searchPlaceholder={t('action.search')}
+            emptyMessage={t('admin.cars.citiesLoadError')}
+          />
+        )}
+
+        {activeField === 'description' && (
+          <>
+            <Textarea
+              placeholder={t('car.description.placeholder')}
+              rows={5}
+              value={form.description}
+              onChange={(e) => onChange({ description: e.target.value })}
+              onBlur={descriptionAdvance.onBlur}
+              autoFocus
+            />
+            <ConfirmFieldActions onSkip={() => flow.skipField('description')} />
+          </>
+        )}
+      </ProgressiveFlowShell>
+
+      {activeField === 'complete' && (
+        <>
+          <ListingBadgePicker
+            title={t('car.listingBadges')}
+            value={{
+              isOfficial: form.isOfficial,
+              hasShowroom: form.hasShowroom,
+              vinVerified: form.vinVerified,
+              availableByOrder: form.availableByOrder,
+              barterPossible: form.barterPossible,
+              creditAvailable: form.creditAvailable,
+              creditRate: form.creditRate ? Number(form.creditRate) : null,
+            }}
+            onChange={(patch) => {
+              const { creditRate, ...rest } = patch;
+              onChange({
+                ...rest,
+                ...(creditRate !== undefined
+                  ? { creditRate: creditRate != null ? String(creditRate) : '' }
+                  : {}),
+              });
+            }}
+            getLabel={(key) => badgeLabel(key, t)}
+            creditRateLabel={t('car.creditRate.label')}
+          />
+
+          <AiSuggestionsPanel
+            suggestions={suggestions}
+            onApply={(patch) => {
+              const updates: Partial<ListingFormState> = {};
+              if (patch.priceMin != null && patch.priceMax != null) {
+                updates.price = String(Math.round((patch.priceMin + patch.priceMax) / 2));
+              }
+              if (patch.fuelType) updates.fuelType = patch.fuelType;
+              if (patch.transmission) updates.transmission = patch.transmission;
+              if (patch.description) updates.description = patch.description;
+              onChange(updates);
+            }}
+          />
+        </>
+      )}
+    </div>
+  );
+}

@@ -17,6 +17,8 @@ interface Props {
   fallbackYears: number[];
   onChange: (patch: { year: string; condition?: CarCondition | '' }) => void;
   error?: string;
+  autoOpen?: boolean;
+  embedded?: boolean;
 }
 
 export function ModelYearMenu({
@@ -28,6 +30,8 @@ export function ModelYearMenu({
   fallbackYears,
   onChange,
   error,
+  autoOpen = false,
+  embedded = false,
 }: Props) {
   const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -59,6 +63,10 @@ export function ModelYearMenu({
   }, [loadYears]);
 
   useEffect(() => {
+    if (autoOpen && !disabled) setOpen(true);
+  }, [autoOpen, disabled]);
+
+  useEffect(() => {
     if (!open) return;
     const onClick = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
@@ -69,9 +77,11 @@ export function ModelYearMenu({
 
   return (
     <div ref={rootRef} className="relative flex flex-col gap-1.5">
-      <label className="text-sm font-medium text-gray-700">
-        {t('car.year')} <span className="text-red-500">*</span>
-      </label>
+      {!embedded && (
+        <label className="text-sm font-medium text-gray-700">
+          {t('car.year')} <span className="text-red-500">*</span>
+        </label>
+      )}
 
       <button
         type="button"
@@ -92,7 +102,12 @@ export function ModelYearMenu({
       {error && <p className="text-xs text-red-600">{error}</p>}
 
       {open && !disabled && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-56 overflow-y-auto rounded-xl border border-gray-200 bg-white p-2 shadow-xl">
+        <div
+          className={cn(
+            'max-h-56 overflow-y-auto rounded-xl border border-gray-200 bg-white p-2 shadow-xl',
+            embedded ? 'relative mt-2' : 'absolute left-0 right-0 top-full z-40 mt-2',
+          )}
+        >
           {loading ? (
             <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>
           ) : years.length === 0 ? (

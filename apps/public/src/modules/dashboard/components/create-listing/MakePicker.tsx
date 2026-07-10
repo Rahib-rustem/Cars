@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import type { VehicleMake } from '@cars/types';
 import { cn } from '@/design-system';
 import { CarIcon } from '@cars/ui/icons';
@@ -12,9 +13,10 @@ interface Props {
   makeId: string;
   onSelect: (make: VehicleMake) => void;
   error?: string;
+  embedded?: boolean;
 }
 
-export function MakePicker({ value, makeId, onSelect, error }: Props) {
+export function MakePicker({ value, makeId, onSelect, error, embedded = false }: Props) {
   const { t } = useI18n();
   const [query, setQuery] = useState(value);
   const [results, setResults] = useState<VehicleMake[]>([]);
@@ -50,21 +52,30 @@ export function MakePicker({ value, makeId, onSelect, error }: Props) {
   }, [query, open, loadMakes]);
 
   useEffect(() => {
-    if (!open) return;
+    if (embedded) {
+      setOpen(true);
+      void loadMakes('');
+    }
+  }, [embedded, loadMakes]);
+
+  useEffect(() => {
+    if (!open || embedded) return;
     const onClick = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener('mousedown', onClick);
     return () => document.removeEventListener('mousedown', onClick);
-  }, [open]);
+  }, [open, embedded]);
 
   const displayList = query.trim() ? results : (results.length ? results : popular);
 
   return (
     <div ref={rootRef} className="relative flex flex-col gap-1.5">
-      <label className="text-sm font-medium text-gray-700">
-        {t('car.make')} <span className="text-red-500">*</span>
-      </label>
+      {!embedded && (
+        <label className="text-sm font-medium text-gray-700">
+          {t('car.make')} <span className="text-red-500">*</span>
+        </label>
+      )}
 
       <div className="relative">
         <input
@@ -95,7 +106,12 @@ export function MakePicker({ value, makeId, onSelect, error }: Props) {
       {error && <p className="text-xs text-red-600">{error}</p>}
 
       {open && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-xl border border-gray-200 bg-white p-3 shadow-xl">
+        <div
+          className={cn(
+            'max-h-80 overflow-y-auto rounded-xl border border-gray-200 bg-white p-3 shadow-xl',
+            embedded ? 'relative mt-2' : 'absolute left-0 right-0 top-full z-40 mt-2',
+          )}
+        >
           {!query.trim() && popular.length > 0 && (
             <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
               {t('listing.filters.popularMakes')}
@@ -111,19 +127,20 @@ export function MakePicker({ value, makeId, onSelect, error }: Props) {
               {displayList.map((make) => {
                 const active = make.id === makeId;
                 return (
-                  <button
+                  <motion.button
                     key={make.id}
                     type="button"
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => {
                       onSelect(make);
                       setQuery(make.name);
                       setOpen(false);
                     }}
                     className={cn(
-                      'flex items-center gap-2 rounded-lg border px-3 py-2.5 text-left transition-colors',
+                      'flex items-center gap-2 rounded-lg border-2 px-3 py-2.5 text-left transition-all',
                       active
-                        ? 'border-primary-600 bg-primary-50'
-                        : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50',
+                        ? 'border-primary-500 bg-primary-50 shadow-glow'
+                        : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
                     )}
                   >
                     {make.logoUrl ? (
@@ -139,7 +156,7 @@ export function MakePicker({ value, makeId, onSelect, error }: Props) {
                       </span>
                     )}
                     <span className="min-w-0 truncate text-sm font-medium text-gray-900">{make.name}</span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>

@@ -18,8 +18,8 @@ import {
   validateStep3,
   type ListingFormState,
 } from '../components/create-listing/listingFormSchema';
-import { Step1Vehicle } from '../components/create-listing/Step1Vehicle';
-import { Step2Specs } from '../components/create-listing/Step2Specs';
+import { VehicleProgressiveFlow } from '../components/create-listing/VehicleProgressiveFlow';
+import { SpecsProgressiveFlow } from '../components/create-listing/SpecsProgressiveFlow';
 import { Step3Media } from '../components/create-listing/Step3Media';
 import { Step4Review } from '../components/create-listing/Step4Review';
 import { PublishOtpModal } from '../components/create-listing/PublishOtpModal';
@@ -143,20 +143,20 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
           <p className="mt-1 text-sm text-gray-500">{t('listing.create.subtitle')}</p>
         </div>
 
-        <div className="flex items-center gap-0">
+        <div className="flex items-center gap-0 rounded-2xl border-2 border-gray-200 bg-gradient-to-b from-white to-gray-50/80 p-5 shadow-md">
           {STEP_LABELS.map(({ step, labelKey }, idx) => {
             const done = currentStep > step;
             const active = currentStep === step;
             return (
               <div key={step} className="flex flex-1 items-center">
-                <div className="flex flex-col items-center gap-1">
+                <div className="flex flex-col items-center gap-1.5">
                   <div
                     className={cn(
-                      'flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold transition-colors',
+                      'flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold transition-all duration-300',
                       done
-                        ? 'bg-primary-600 text-white'
+                        ? 'bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-md'
                         : active
-                          ? 'bg-primary-100 text-primary-700 ring-2 ring-primary-600'
+                          ? 'bg-primary-100 text-primary-700 ring-2 ring-primary-500 shadow-glow'
                           : 'bg-gray-100 text-gray-400',
                     )}
                   >
@@ -165,26 +165,29 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
                   <span
                     className={cn(
                       'hidden text-xs sm:block',
-                      active ? 'font-medium text-primary-700' : 'text-gray-400',
+                      active ? 'font-bold text-primary-700' : done ? 'font-medium text-gray-600' : 'text-gray-400',
                     )}
                   >
                     {t(labelKey)}
                   </span>
                 </div>
                 {idx < STEP_LABELS.length - 1 && (
-                  <div className={cn('mx-2 h-0.5 flex-1', done ? 'bg-primary-600' : 'bg-gray-200')} />
+                  <div className={cn(
+                    'mx-2 h-1 flex-1 rounded-full transition-colors duration-300',
+                    done ? 'bg-gradient-to-r from-primary-500 to-primary-600' : 'bg-gray-200',
+                  )} />
                 )}
               </div>
             );
           })}
         </div>
 
-        <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border-2 border-gray-200 bg-white p-6 shadow-lg">
           {currentStep === CreateListingStep.VEHICLE && (
-            <Step1Vehicle form={form} errors={fieldErrors} onChange={patch} />
+            <VehicleProgressiveFlow form={form} errors={fieldErrors} onChange={patch} />
           )}
           {currentStep === CreateListingStep.SPECS && (
-            <Step2Specs form={form} errors={fieldErrors} onChange={patch} />
+            <SpecsProgressiveFlow form={form} errors={fieldErrors} onChange={patch} />
           )}
           {currentStep === CreateListingStep.MEDIA && (
             <Step3Media
