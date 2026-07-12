@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "609",
+  "makeName": "Spectre",
+  "fetchedAt": "2026-07-12T16:28:39.374505+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7832",
+      "modelName": "R42",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1996 – 1997",
+          "yearFrom": 1996,
+          "yearTo": 1997,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F18%2F46%2F43b6f8c8-39c3-4689-ad2a-7ac7789b0628%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F18%2F46%2F43b6f8c8-39c3-4689-ad2a-7ac7789b0628%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "45901",
+                  "optionName": "",
+                  "modelId": "7832",
+                  "modelName": "R42",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4601,
+                  "powerHp": 355,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F18%2F46%2F43b6f8c8-39c3-4689-ad2a-7ac7789b0628%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F18%2F46%2F43b6f8c8-39c3-4689-ad2a-7ac7789b0628%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

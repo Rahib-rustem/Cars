@@ -1,0 +1,850 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "595",
+  "makeName": "Renault Samsung",
+  "fetchedAt": "2026-07-12T16:28:17.295192+00:00",
+  "modelCount": 7,
+  "models": [
+    {
+      "modelId": "7786",
+      "modelName": "QM3",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2020",
+          "yearFrom": 2013,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F21%2F17%2F5657a196-dc88-4719-8734-3f4a432dc4f7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F21%2F17%2F5657a196-dc88-4719-8734-3f4a432dc4f7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "70744",
+                  "optionName": "",
+                  "modelId": "7786",
+                  "modelName": "QM3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1461,
+                  "powerHp": 90,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F21%2F17%2F5657a196-dc88-4719-8734-3f4a432dc4f7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F21%2F17%2F5657a196-dc88-4719-8734-3f4a432dc4f7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7787",
+      "modelName": "QM5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2007 – 2016",
+          "yearFrom": 2007,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F573c0c30-10d9-465a-a31f-cb19f23a0eb8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F573c0c30-10d9-465a-a31f-cb19f23a0eb8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "44739",
+                  "optionName": "",
+                  "modelId": "7787",
+                  "modelName": "QM5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2488,
+                  "powerHp": 171,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F573c0c30-10d9-465a-a31f-cb19f23a0eb8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F573c0c30-10d9-465a-a31f-cb19f23a0eb8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7788",
+      "modelName": "QM6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2020",
+          "yearFrom": 2016,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F05%2F6e59fb57-27ca-4c35-90c6-267e8ad95356%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F05%2F6e59fb57-27ca-4c35-90c6-267e8ad95356%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "44740",
+                  "optionName": "",
+                  "modelId": "7788",
+                  "modelName": "QM6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1995,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F05%2F6e59fb57-27ca-4c35-90c6-267e8ad95356%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F05%2F6e59fb57-27ca-4c35-90c6-267e8ad95356%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2020 – 2023",
+          "yearFrom": 2020,
+          "yearTo": 2023,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F47%2F6cdd53b8-b14e-4f32-8c6f-91e9e697cd25%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F47%2F6cdd53b8-b14e-4f32-8c6f-91e9e697cd25%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "77749",
+                  "optionName": "",
+                  "modelId": "7788",
+                  "modelName": "QM6",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1997,
+                  "powerHp": 144,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F47%2F6cdd53b8-b14e-4f32-8c6f-91e9e697cd25%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F47%2F6cdd53b8-b14e-4f32-8c6f-91e9e697cd25%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7789",
+      "modelName": "SM3",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2002 – 2006",
+          "yearFrom": 2002,
+          "yearTo": 2006,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F7876120f-41c3-442d-bcc4-dff249cebc84%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F7876120f-41c3-442d-bcc4-dff249cebc84%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "44718",
+                  "optionName": "",
+                  "modelId": "7789",
+                  "modelName": "SM3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1497,
+                  "powerHp": 100,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F7876120f-41c3-442d-bcc4-dff249cebc84%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F7876120f-41c3-442d-bcc4-dff249cebc84%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2006 – 2009",
+          "yearFrom": 2006,
+          "yearTo": 2009,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F4c8b8320-c467-4a44-934c-810f5f678888%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F4c8b8320-c467-4a44-934c-810f5f678888%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "44719",
+                  "optionName": "",
+                  "modelId": "7789",
+                  "modelName": "SM3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1597,
+                  "powerHp": 107,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F4c8b8320-c467-4a44-934c-810f5f678888%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F4c8b8320-c467-4a44-934c-810f5f678888%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2009 – 2020",
+          "yearFrom": 2009,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F00%2Ff0995d31-8f4c-424a-980f-475860354371%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F00%2Ff0995d31-8f4c-424a-980f-475860354371%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "44723",
+                  "optionName": "",
+                  "modelId": "7789",
+                  "modelName": "SM3",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1598,
+                  "powerHp": 110,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F00%2Ff0995d31-8f4c-424a-980f-475860354371%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F00%2Ff0995d31-8f4c-424a-980f-475860354371%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "9274",
+          "name": "Z.E",
+          "yearsLabel": "2011 – 2017",
+          "yearFrom": 2011,
+          "yearTo": 2017,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F26%2F19%2F25%2F29%2Fbfee95a5-f5b9-470e-be20-3ffb4f51ada7%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F26%2F19%2F25%2F29%2Fbfee95a5-f5b9-470e-be20-3ffb4f51ada7%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "75934",
+                  "optionName": "",
+                  "modelId": "7789",
+                  "modelName": "SM3",
+                  "generationId": "9274",
+                  "generationName": "Z.E",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 95,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F26%2F19%2F25%2F29%2Fbfee95a5-f5b9-470e-be20-3ffb4f51ada7%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F26%2F19%2F25%2F29%2Fbfee95a5-f5b9-470e-be20-3ffb4f51ada7%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "10715",
+          "name": "Z.E. Restaylinq",
+          "yearsLabel": "2017 – 2020",
+          "yearFrom": 2017,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F26%2F19%2F28%2F58%2Ffb38b4f8-de7b-480d-8fdf-01651eba8315%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F26%2F19%2F28%2F58%2Ffb38b4f8-de7b-480d-8fdf-01651eba8315%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "75935",
+                  "optionName": "",
+                  "modelId": "7789",
+                  "modelName": "SM3",
+                  "generationId": "10715",
+                  "generationName": "Z.E. Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 95,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F26%2F19%2F28%2F58%2Ffb38b4f8-de7b-480d-8fdf-01651eba8315%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F26%2F19%2F28%2F58%2Ffb38b4f8-de7b-480d-8fdf-01651eba8315%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7790",
+      "modelName": "SM5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1998 – 2005",
+          "yearFrom": 1998,
+          "yearTo": 2005,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F7559ec9d-e3e0-4c01-87b7-ea4f7f83b3c6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F7559ec9d-e3e0-4c01-87b7-ea4f7f83b3c6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "44727",
+                  "optionName": "",
+                  "modelId": "7790",
+                  "modelName": "SM5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1838,
+                  "powerHp": 132,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F7559ec9d-e3e0-4c01-87b7-ea4f7f83b3c6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F7559ec9d-e3e0-4c01-87b7-ea4f7f83b3c6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2005 – 2010",
+          "yearFrom": 2005,
+          "yearTo": 2010,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F69d763ec-07a1-43d0-bc3b-e9a679da0db3%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F69d763ec-07a1-43d0-bc3b-e9a679da0db3%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "44732",
+                  "optionName": "",
+                  "modelId": "7790",
+                  "modelName": "SM5",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1997,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F13%2F55%2F69d763ec-07a1-43d0-bc3b-e9a679da0db3%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F13%2F55%2F69d763ec-07a1-43d0-bc3b-e9a679da0db3%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "17",
+          "name": "III",
+          "yearsLabel": "2010 – 2012",
+          "yearFrom": 2010,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F49%2Fa90d50e1-5eaa-4a58-aeed-8809c989a712%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F49%2Fa90d50e1-5eaa-4a58-aeed-8809c989a712%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "77750",
+                  "optionName": "",
+                  "modelId": "7790",
+                  "modelName": "SM5",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 140,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F49%2Fa90d50e1-5eaa-4a58-aeed-8809c989a712%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F49%2Fa90d50e1-5eaa-4a58-aeed-8809c989a712%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "281",
+          "name": "III Restaylinq",
+          "yearsLabel": "2012 – 2015",
+          "yearFrom": 2012,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F50%2Ff28c129b-7387-4e40-9ee9-a8f2e949bc9d%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F50%2Ff28c129b-7387-4e40-9ee9-a8f2e949bc9d%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "77756",
+                  "optionName": "",
+                  "modelId": "7790",
+                  "modelName": "SM5",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1618,
+                  "powerHp": 190,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F50%2Ff28c129b-7387-4e40-9ee9-a8f2e949bc9d%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F50%2Ff28c129b-7387-4e40-9ee9-a8f2e949bc9d%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "296",
+          "name": "III Restaylinq 2",
+          "yearsLabel": "2015 – 2019",
+          "yearFrom": 2015,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F51%2Fc38b9d0d-3c33-4665-a35e-ba05d12ec740%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F51%2Fc38b9d0d-3c33-4665-a35e-ba05d12ec740%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "77759",
+                  "optionName": "",
+                  "modelId": "7790",
+                  "modelName": "SM5",
+                  "generationId": "296",
+                  "generationName": "III Restaylinq 2",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1618,
+                  "powerHp": 190,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F51%2Fc38b9d0d-3c33-4665-a35e-ba05d12ec740%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F51%2Fc38b9d0d-3c33-4665-a35e-ba05d12ec740%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8095",
+      "modelName": "SM6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2020",
+          "yearFrom": 2016,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F26%2F19%2F49%2F26%2Fa5739906-9fea-4d3d-a1d9-873a00f2e2c3%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F26%2F19%2F49%2F26%2Fa5739906-9fea-4d3d-a1d9-873a00f2e2c3%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "75936",
+                  "optionName": "",
+                  "modelId": "8095",
+                  "modelName": "SM6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1618,
+                  "powerHp": 190,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F26%2F19%2F49%2F26%2Fa5739906-9fea-4d3d-a1d9-873a00f2e2c3%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F26%2F19%2F49%2F26%2Fa5739906-9fea-4d3d-a1d9-873a00f2e2c3%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2020 – 2023",
+          "yearFrom": 2020,
+          "yearTo": 2023,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F26%2F19%2F53%2F14%2Fb15dfe0f-503d-40f5-b9ea-769df1794acd%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F26%2F19%2F53%2F14%2Fb15dfe0f-503d-40f5-b9ea-769df1794acd%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "75940",
+                  "optionName": "",
+                  "modelId": "8095",
+                  "modelName": "SM6",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1330,
+                  "powerHp": 156,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F26%2F19%2F53%2F14%2Fb15dfe0f-503d-40f5-b9ea-769df1794acd%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F26%2F19%2F53%2F14%2Fb15dfe0f-503d-40f5-b9ea-769df1794acd%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7791",
+      "modelName": "SM7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2004 – 2011",
+          "yearFrom": 2004,
+          "yearTo": 2011,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F04%2F56006292-f12f-4a43-af6d-eb7db5daa2bc%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F04%2F56006292-f12f-4a43-af6d-eb7db5daa2bc%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "44733",
+                  "optionName": "",
+                  "modelId": "7791",
+                  "modelName": "SM7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2349,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F04%2F56006292-f12f-4a43-af6d-eb7db5daa2bc%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F04%2F56006292-f12f-4a43-af6d-eb7db5daa2bc%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2011 – 2014",
+          "yearFrom": 2011,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F52%2F34554536-911e-4506-a347-234adefd47fa%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F52%2F34554536-911e-4506-a347-234adefd47fa%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "77764",
+                  "optionName": "",
+                  "modelId": "7791",
+                  "modelName": "SM7",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2495,
+                  "powerHp": 190,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F52%2F34554536-911e-4506-a347-234adefd47fa%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F52%2F34554536-911e-4506-a347-234adefd47fa%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq",
+          "yearsLabel": "2014 – 2019",
+          "yearFrom": 2014,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F51%2Fab84b977-e7c3-42f7-a261-b9612b9964ce%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F51%2Fab84b977-e7c3-42f7-a261-b9612b9964ce%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "77762",
+                  "optionName": "",
+                  "modelId": "7791",
+                  "modelName": "SM7",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2495,
+                  "powerHp": 190,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F31%2F51%2Fab84b977-e7c3-42f7-a261-b9612b9964ce%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F31%2F51%2Fab84b977-e7c3-42f7-a261-b9612b9964ce%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

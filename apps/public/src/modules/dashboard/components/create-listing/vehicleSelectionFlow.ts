@@ -1,6 +1,19 @@
 import type { ListingFormState } from './listingFormSchema';
 
-export type VehicleFieldId = 'make' | 'model' | 'year' | 'condition' | 'bodyType' | 'color';
+export type VehicleFieldId =
+  | 'make'
+  | 'model'
+  | 'year'
+  | 'condition'
+  | 'bodyType'
+  | 'generation'
+  | 'fuelType'
+  | 'drivetrain'
+  | 'transmission'
+  | 'modification'
+  | 'seats'
+  | 'color'
+  | 'market';
 
 export const VEHICLE_FIELD_ORDER: VehicleFieldId[] = [
   'make',
@@ -8,19 +21,38 @@ export const VEHICLE_FIELD_ORDER: VehicleFieldId[] = [
   'year',
   'condition',
   'bodyType',
+  'generation',
+  'fuelType',
+  'drivetrain',
+  'transmission',
+  'modification',
+  'seats',
   'color',
+  'market',
 ];
+
+const CASCADE_FIELDS: VehicleFieldId[] = [
+  'generation',
+  'fuelType',
+  'drivetrain',
+  'transmission',
+  'modification',
+];
+
+export function vehicleFieldOrder(hasCascade: boolean): VehicleFieldId[] {
+  if (hasCascade) return VEHICLE_FIELD_ORDER;
+  return VEHICLE_FIELD_ORDER.filter((f) => !CASCADE_FIELDS.includes(f));
+}
 
 export function firstIncompleteVehicleField(
   form: ListingFormState,
   skipped: ReadonlySet<VehicleFieldId> = new Set(),
+  hasCascade = true,
 ): VehicleFieldId | 'complete' {
-  if (!form.makeId) return 'make';
-  if (!form.modelId) return 'model';
-  if (!form.year) return 'year';
-  if (!form.condition) return 'condition';
-  if (!form.bodyType && !skipped.has('bodyType')) return 'bodyType';
-  if (!form.color.trim()) return 'color';
+  for (const field of vehicleFieldOrder(hasCascade)) {
+    if (skipped.has(field)) continue;
+    if (!isVehicleFieldComplete(field, form)) return field;
+  }
   return 'complete';
 }
 
@@ -36,8 +68,22 @@ export function isVehicleFieldComplete(field: VehicleFieldId, form: ListingFormS
       return Boolean(form.condition);
     case 'bodyType':
       return Boolean(form.bodyType);
+    case 'generation':
+      return Boolean(form.generationId);
+    case 'fuelType':
+      return Boolean(form.fuelTypeId);
+    case 'drivetrain':
+      return Boolean(form.drivetrainId);
+    case 'transmission':
+      return Boolean(form.transmissionId);
+    case 'modification':
+      return Boolean(form.modificationId);
+    case 'seats':
+      return Boolean(form.seats);
     case 'color':
       return Boolean(form.color.trim());
+    case 'market':
+      return Boolean(form.marketId);
     default:
       return false;
   }
@@ -46,7 +92,13 @@ export function isVehicleFieldComplete(field: VehicleFieldId, form: ListingFormS
 export function vehicleFieldDisplayValue(
   field: VehicleFieldId,
   form: ListingFormState,
-  conditionLabel?: string,
+  labels?: {
+    conditionLabel?: string;
+    fuelTypeName?: string;
+    drivetrainName?: string;
+    transmissionName?: string;
+    modificationLabel?: string;
+  },
 ): string {
   switch (field) {
     case 'make':
@@ -56,11 +108,25 @@ export function vehicleFieldDisplayValue(
     case 'year':
       return form.year;
     case 'condition':
-      return conditionLabel ?? form.condition;
+      return labels?.conditionLabel ?? form.condition;
     case 'bodyType':
       return form.bodyType;
+    case 'generation':
+      return form.generationName || form.generationId;
+    case 'fuelType':
+      return labels?.fuelTypeName || form.fuelType;
+    case 'drivetrain':
+      return labels?.drivetrainName || form.drivetrain;
+    case 'transmission':
+      return labels?.transmissionName || form.transmission;
+    case 'modification':
+      return labels?.modificationLabel || form.modificationId;
+    case 'seats':
+      return form.seats;
     case 'color':
       return form.color;
+    case 'market':
+      return form.marketName || form.marketId;
     default:
       return '';
   }

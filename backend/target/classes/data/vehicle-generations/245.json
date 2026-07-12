@@ -1,0 +1,592 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "245",
+  "makeName": "Tesla",
+  "fetchedAt": "2026-07-12T16:28:50.131245+00:00",
+  "modelCount": 6,
+  "models": [
+    {
+      "modelId": "3752",
+      "modelName": "Cybertruck",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F55%2F3f8257ef-bbcb-4967-a168-220cee661e31%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F55%2F3f8257ef-bbcb-4967-a168-220cee661e31%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "modifications": [
+                {
+                  "id": "11969",
+                  "optionName": "123 kWh RWD",
+                  "modelId": "3752",
+                  "modelName": "Cybertruck",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 315,
+                  "seats": 6,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F55%2F3f8257ef-bbcb-4967-a168-220cee661e31%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F55%2F3f8257ef-bbcb-4967-a168-220cee661e31%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3371",
+      "modelName": "Model 3",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2017 – 2023",
+          "yearFrom": 2017,
+          "yearTo": 2023,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F46%2Ff25b0e2f-857c-45f8-a67a-6f1a70107c3a%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F46%2Ff25b0e2f-857c-45f8-a67a-6f1a70107c3a%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "83579",
+                  "optionName": "54 kWh Standart Range Plus",
+                  "modelId": "3371",
+                  "modelName": "Model 3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 241,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F46%2Ff25b0e2f-857c-45f8-a67a-6f1a70107c3a%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F46%2Ff25b0e2f-857c-45f8-a67a-6f1a70107c3a%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F42%2F03%2Ffbd9cb40-1748-4b7c-bb0a-1c4f82f4e6cd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F42%2F03%2Ffbd9cb40-1748-4b7c-bb0a-1c4f82f4e6cd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "75983",
+                  "optionName": "60 kWh Standart",
+                  "modelId": "3371",
+                  "modelName": "Model 3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 321,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F42%2F03%2Ffbd9cb40-1748-4b7c-bb0a-1c4f82f4e6cd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F42%2F03%2Ffbd9cb40-1748-4b7c-bb0a-1c4f82f4e6cd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2534",
+      "modelName": "Model S",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2012 – 2016",
+          "yearFrom": 2012,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F14%2F16%2F31%2F29%2F339bfe7e-e153-4713-9adb-b14bd972abf8%2F1361_PBPp-BIPP7gx7kRBbQSdiA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F14%2F16%2F31%2F29%2F339bfe7e-e153-4713-9adb-b14bd972abf8%2F1361_PBPp-BIPP7gx7kRBbQSdiA.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+              "modifications": [
+                {
+                  "id": "47466",
+                  "optionName": "60 kWh Standart",
+                  "modelId": "2534",
+                  "modelName": "Model S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 306,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F14%2F16%2F31%2F29%2F339bfe7e-e153-4713-9adb-b14bd972abf8%2F1361_PBPp-BIPP7gx7kRBbQSdiA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F14%2F16%2F31%2F29%2F339bfe7e-e153-4713-9adb-b14bd972abf8%2F1361_PBPp-BIPP7gx7kRBbQSdiA.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2016 – 2021",
+          "yearFrom": 2016,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F47%2F235e441b-7a85-4355-99da-2ee4de82f64f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F47%2F235e441b-7a85-4355-99da-2ee4de82f64f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+              "modifications": [
+                {
+                  "id": "30171",
+                  "optionName": "60 kWh Standart",
+                  "modelId": "2534",
+                  "modelName": "Model S",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 319,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F47%2F235e441b-7a85-4355-99da-2ee4de82f64f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F47%2F235e441b-7a85-4355-99da-2ee4de82f64f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "241",
+          "name": "I Restaylinq 2",
+          "yearsLabel": "2021 – i.z.",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F14%2F16%2F41%2F16%2Fcdf36e0e-7c46-4f11-8ac8-3e3a58b4191a%2F55361_gTCVyChmdr1LhDJ4B3g2hA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F14%2F16%2F41%2F16%2Fcdf36e0e-7c46-4f11-8ac8-3e3a58b4191a%2F55361_gTCVyChmdr1LhDJ4B3g2hA.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+              "modifications": [
+                {
+                  "id": "54769",
+                  "optionName": "100D kWh Long Range",
+                  "modelId": "2534",
+                  "modelName": "Model S",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 562,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F14%2F16%2F41%2F16%2Fcdf36e0e-7c46-4f11-8ac8-3e3a58b4191a%2F55361_gTCVyChmdr1LhDJ4B3g2hA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F14%2F16%2F41%2F16%2Fcdf36e0e-7c46-4f11-8ac8-3e3a58b4191a%2F55361_gTCVyChmdr1LhDJ4B3g2hA.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3370",
+      "modelName": "Model X",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2015 – 2021",
+          "yearFrom": 2015,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F48%2F0d01015e-bb02-4efa-8311-14ccd2a53064%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F48%2F0d01015e-bb02-4efa-8311-14ccd2a53064%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "47479",
+                  "optionName": "75D kWh",
+                  "modelId": "3370",
+                  "modelName": "Model X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 333,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F48%2F0d01015e-bb02-4efa-8311-14ccd2a53064%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F48%2F0d01015e-bb02-4efa-8311-14ccd2a53064%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2021 – i.z.",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F47%2F9ca5139a-67d3-486c-b40f-a1b441b64c0c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F47%2F9ca5139a-67d3-486c-b40f-a1b441b64c0c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "31860",
+                  "optionName": "100D kWh Long Range",
+                  "modelId": "3370",
+                  "modelName": "Model X",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 670,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F47%2F9ca5139a-67d3-486c-b40f-a1b441b64c0c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F47%2F9ca5139a-67d3-486c-b40f-a1b441b64c0c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3751",
+      "modelName": "Model Y",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2025",
+          "yearFrom": 2020,
+          "yearTo": 2025,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F50%2Fa3f6432d-8a15-4f18-b080-6a61b3b4ae22%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F50%2Fa3f6432d-8a15-4f18-b080-6a61b3b4ae22%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "11232",
+                  "optionName": "75D kWh Long Range",
+                  "modelId": "3751",
+                  "modelName": "Model Y",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 451,
+                  "seats": null,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F50%2Fa3f6432d-8a15-4f18-b080-6a61b3b4ae22%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F50%2Fa3f6432d-8a15-4f18-b080-6a61b3b4ae22%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2025 – i.z.",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F03%2F17%2F11%2F16%2F32%2F97a8292e-1a8b-4438-a33e-87b42b7d8ef3%2F37485_Cw_ylYDU6hGPL_XoUQqhGw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F03%2F17%2F11%2F16%2F32%2F97a8292e-1a8b-4438-a33e-87b42b7d8ef3%2F37485_Cw_ylYDU6hGPL_XoUQqhGw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "83638",
+                  "optionName": "75D kWh Long Range",
+                  "modelId": "3751",
+                  "modelName": "Model Y",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 451,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F03%2F17%2F11%2F16%2F32%2F97a8292e-1a8b-4438-a33e-87b42b7d8ef3%2F37485_Cw_ylYDU6hGPL_XoUQqhGw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F03%2F17%2F11%2F16%2F32%2F97a8292e-1a8b-4438-a33e-87b42b7d8ef3%2F37485_Cw_ylYDU6hGPL_XoUQqhGw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3372",
+      "modelName": "Roadster",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2006 – 2010",
+          "yearFrom": 2006,
+          "yearTo": 2010,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F49%2Fb81f91da-15df-48e7-b7fe-0f5c904575d9%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F49%2Fb81f91da-15df-48e7-b7fe-0f5c904575d9%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "25830",
+                  "optionName": "53 kWh 1.5 Standard",
+                  "modelId": "3372",
+                  "modelName": "Roadster",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 292,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F49%2Fb81f91da-15df-48e7-b7fe-0f5c904575d9%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F49%2Fb81f91da-15df-48e7-b7fe-0f5c904575d9%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2010 – 2012",
+          "yearFrom": 2010,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F49%2F2dfb3459-5f49-44b1-9eeb-1c09dde68f76%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F49%2F2dfb3459-5f49-44b1-9eeb-1c09dde68f76%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "20514",
+                  "optionName": "",
+                  "modelId": "3372",
+                  "modelName": "Roadster",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 288,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F49%2F2dfb3459-5f49-44b1-9eeb-1c09dde68f76%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F49%2F2dfb3459-5f49-44b1-9eeb-1c09dde68f76%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4046",
+          "name": "Concept",
+          "yearsLabel": "2021 – 2021",
+          "yearFrom": 2021,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F49%2F62ce22a7-8308-43ea-9c70-01e3355c9d88%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F49%2F62ce22a7-8308-43ea-9c70-01e3355c9d88%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "74",
+              "name": "Tarqa",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/targa-2182f8eec7cdb68388e9275051223e3ad57ebac1095ccafd48b5d5e3a92d641b.png",
+              "modifications": [
+                {
+                  "id": "20517",
+                  "optionName": "",
+                  "modelId": "3372",
+                  "modelName": "Roadster",
+                  "generationId": "4046",
+                  "generationName": "Concept",
+                  "categoryId": "74",
+                  "categoryName": "Tarqa",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/targa-2182f8eec7cdb68388e9275051223e3ad57ebac1095ccafd48b5d5e3a92d641b.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 1341,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F49%2F62ce22a7-8308-43ea-9c70-01e3355c9d88%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F49%2F62ce22a7-8308-43ea-9c70-01e3355c9d88%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

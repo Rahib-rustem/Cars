@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "523",
+  "makeName": "Donkervoort",
+  "fetchedAt": "2026-07-12T16:26:15.920120+00:00",
+  "modelCount": 6,
+  "models": [
+    {
+      "modelId": "7514",
+      "modelName": "D8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2005 – 2007",
+          "yearFrom": 2005,
+          "yearTo": 2007,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2Fc0667fa8-893c-4822-ad93-17c253dccdce%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2Fc0667fa8-893c-4822-ad93-17c253dccdce%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "17996",
+                  "optionName": "",
+                  "modelId": "7514",
+                  "modelName": "D8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1781,
+                  "powerHp": 270,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2Fc0667fa8-893c-4822-ad93-17c253dccdce%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2Fc0667fa8-893c-4822-ad93-17c253dccdce%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7515",
+      "modelName": "D8 Cosworth",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1994 – 1998",
+          "yearFrom": 1994,
+          "yearTo": 1998,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2F5a1941cf-ff2b-44de-b6de-955bb27c92ac%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2F5a1941cf-ff2b-44de-b6de-955bb27c92ac%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "55608",
+                  "optionName": "",
+                  "modelId": "7515",
+                  "modelName": "D8 Cosworth",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1994,
+                  "powerHp": 215,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2F5a1941cf-ff2b-44de-b6de-955bb27c92ac%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2F5a1941cf-ff2b-44de-b6de-955bb27c92ac%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7516",
+      "modelName": "D8 GT",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2007 – 2012",
+          "yearFrom": 2007,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2Fac112e16-5db6-4489-b782-5b723eafe883%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2Fac112e16-5db6-4489-b782-5b723eafe883%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "18041",
+                  "optionName": "",
+                  "modelId": "7516",
+                  "modelName": "D8 GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1781,
+                  "powerHp": 180,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2Fac112e16-5db6-4489-b782-5b723eafe883%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2Fac112e16-5db6-4489-b782-5b723eafe883%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7517",
+      "modelName": "D8 GTO",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2022",
+          "yearFrom": 2013,
+          "yearTo": 2022,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2F364c83ab-a97e-4b7f-871e-429a2d32b15c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2F364c83ab-a97e-4b7f-871e-429a2d32b15c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "55609",
+                  "optionName": "",
+                  "modelId": "7517",
+                  "modelName": "D8 GTO",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2480,
+                  "powerHp": 340,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2F364c83ab-a97e-4b7f-871e-429a2d32b15c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2F364c83ab-a97e-4b7f-871e-429a2d32b15c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7518",
+      "modelName": "D8 Zetec",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1993 – 1998",
+          "yearFrom": 1993,
+          "yearTo": 1998,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2F141a8fcc-7730-4675-afd4-e89aab9ab1e7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2F141a8fcc-7730-4675-afd4-e89aab9ab1e7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "18001",
+                  "optionName": "",
+                  "modelId": "7518",
+                  "modelName": "D8 Zetec",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1796,
+                  "powerHp": 140,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F06%2F141a8fcc-7730-4675-afd4-e89aab9ab1e7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F06%2F141a8fcc-7730-4675-afd4-e89aab9ab1e7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8786",
+      "modelName": "F22",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – i.z.",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F06%2F20%2F18%2F26%2F45%2F27f108e4-ae49-466a-93f6-000a58fed389%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F06%2F20%2F18%2F26%2F45%2F27f108e4-ae49-466a-93f6-000a58fed389%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
+          "categories": [
+            {
+              "id": "74",
+              "name": "Tarqa",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/targa-2182f8eec7cdb68388e9275051223e3ad57ebac1095ccafd48b5d5e3a92d641b.png",
+              "modifications": [
+                {
+                  "id": "81390",
+                  "optionName": "",
+                  "modelId": "8786",
+                  "modelName": "F22",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "74",
+                  "categoryName": "Tarqa",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/targa-2182f8eec7cdb68388e9275051223e3ad57ebac1095ccafd48b5d5e3a92d641b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2480,
+                  "powerHp": 500,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F06%2F20%2F18%2F26%2F45%2F27f108e4-ae49-466a-93f6-000a58fed389%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F06%2F20%2F18%2F26%2F45%2F27f108e4-ae49-466a-93f6-000a58fed389%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

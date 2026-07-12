@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "518",
+  "makeName": "De Tomaso",
+  "fetchedAt": "2026-07-12T16:26:08.380807+00:00",
+  "modelCount": 6,
+  "models": [
+    {
+      "modelId": "7500",
+      "modelName": "Bigua",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2000 – 2002",
+          "yearFrom": 2000,
+          "yearTo": 2002,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F35%2F8e70b7a7-5702-48ca-affb-242d0e0c2b5d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F35%2F8e70b7a7-5702-48ca-affb-242d0e0c2b5d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "63727",
+                  "optionName": "",
+                  "modelId": "7500",
+                  "modelName": "Bigua",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4601,
+                  "powerHp": 324,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F35%2F8e70b7a7-5702-48ca-affb-242d0e0c2b5d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F35%2F8e70b7a7-5702-48ca-affb-242d0e0c2b5d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7501",
+      "modelName": "Guara",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1993 – 2001",
+          "yearFrom": 1993,
+          "yearTo": 2001,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F34%2F5cc08e72-abbe-4c63-a084-cf02943b9629%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F34%2F5cc08e72-abbe-4c63-a084-cf02943b9629%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "63731",
+                  "optionName": "",
+                  "modelId": "7501",
+                  "modelName": "Guara",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3982,
+                  "powerHp": 283,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F34%2F5cc08e72-abbe-4c63-a084-cf02943b9629%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F34%2F5cc08e72-abbe-4c63-a084-cf02943b9629%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "73",
+              "name": "Spidster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/speedster-894ddf58745e1542ef2e50ba485792718b236e7104c09b3475fc8811bc90dc6b.png",
+              "modifications": [
+                {
+                  "id": "63733",
+                  "optionName": "",
+                  "modelId": "7501",
+                  "modelName": "Guara",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "73",
+                  "categoryName": "Spidster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/speedster-894ddf58745e1542ef2e50ba485792718b236e7104c09b3475fc8811bc90dc6b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3982,
+                  "powerHp": 304,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F35%2F7283131c-b017-4070-97f9-58857088872b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F35%2F7283131c-b017-4070-97f9-58857088872b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7502",
+      "modelName": "Longchamp",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1972 – 1989",
+          "yearFrom": 1972,
+          "yearTo": 1989,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F36%2F0282078d-b0c9-40f9-b59e-569f2243b94d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F36%2F0282078d-b0c9-40f9-b59e-569f2243b94d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "63739",
+                  "optionName": "",
+                  "modelId": "7502",
+                  "modelName": "Longchamp",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 5.8,
+                  "engineVolumeCc": 5766,
+                  "powerHp": 330,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F36%2F522f3f51-6c96-47a9-97f9-35f2d0ab7a36%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F36%2F522f3f51-6c96-47a9-97f9-35f2d0ab7a36%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "63740",
+                  "optionName": "",
+                  "modelId": "7502",
+                  "modelName": "Longchamp",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 5.8,
+                  "engineVolumeCc": 5766,
+                  "powerHp": 330,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F36%2F0282078d-b0c9-40f9-b59e-569f2243b94d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F36%2F0282078d-b0c9-40f9-b59e-569f2243b94d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7503",
+      "modelName": "Mangusta",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1996 – 2001",
+          "yearFrom": 1996,
+          "yearTo": 2001,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F35%2F3f4e6078-f2e6-4ca5-acce-4317bf2a2fe7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F35%2F3f4e6078-f2e6-4ca5-acce-4317bf2a2fe7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "74",
+              "name": "Tarqa",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/targa-2182f8eec7cdb68388e9275051223e3ad57ebac1095ccafd48b5d5e3a92d641b.png",
+              "modifications": [
+                {
+                  "id": "63735",
+                  "optionName": "",
+                  "modelId": "7503",
+                  "modelName": "Mangusta",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "74",
+                  "categoryName": "Tarqa",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/targa-2182f8eec7cdb68388e9275051223e3ad57ebac1095ccafd48b5d5e3a92d641b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4601,
+                  "powerHp": 305,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F35%2F3f4e6078-f2e6-4ca5-acce-4317bf2a2fe7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F35%2F3f4e6078-f2e6-4ca5-acce-4317bf2a2fe7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7504",
+      "modelName": "Pantera",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1970 – 1991",
+          "yearFrom": 1970,
+          "yearTo": 1991,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F35%2F5a7ab263-01e0-4b38-8c2b-e4fb71b5854e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F35%2F5a7ab263-01e0-4b38-8c2b-e4fb71b5854e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "63736",
+                  "optionName": "",
+                  "modelId": "7504",
+                  "modelName": "Pantera",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 5.8,
+                  "engineVolumeCc": 5800,
+                  "powerHp": 330,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F35%2F5a7ab263-01e0-4b38-8c2b-e4fb71b5854e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F35%2F5a7ab263-01e0-4b38-8c2b-e4fb71b5854e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7505",
+      "modelName": "Vallelunga",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1964 – 1968",
+          "yearFrom": 1964,
+          "yearTo": 1968,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F36%2Fc4a2c0a0-cc3a-4493-bc2f-ea840c025ab5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F36%2Fc4a2c0a0-cc3a-4493-bc2f-ea840c025ab5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "63737",
+                  "optionName": "",
+                  "modelId": "7505",
+                  "modelName": "Vallelunga",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1599,
+                  "powerHp": 104,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F36%2Fc4a2c0a0-cc3a-4493-bc2f-ea840c025ab5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F36%2Fc4a2c0a0-cc3a-4493-bc2f-ea840c025ab5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

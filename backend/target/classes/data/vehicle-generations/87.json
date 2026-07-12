@@ -1,0 +1,1104 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "87",
+  "makeName": "Lifan",
+  "fetchedAt": "2026-07-12T16:27:23.080727+00:00",
+  "modelCount": 18,
+  "models": [
+    {
+      "modelId": "1297",
+      "modelName": "320",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2009 – 2018",
+          "yearFrom": 2009,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F07%2F15%2F54%2F44%2F24e8ba16-40f2-4a3c-acb0-71856359cb41%2F73429_HSdXqVvyirA1_oAEJoQMWA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F07%2F15%2F54%2F44%2F24e8ba16-40f2-4a3c-acb0-71856359cb41%2F73429_HSdXqVvyirA1_oAEJoQMWA.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "15206",
+                  "optionName": "",
+                  "modelId": "1297",
+                  "modelName": "320",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1342,
+                  "powerHp": 89,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F07%2F15%2F54%2F44%2F24e8ba16-40f2-4a3c-acb0-71856359cb41%2F73429_HSdXqVvyirA1_oAEJoQMWA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F07%2F15%2F54%2F44%2F24e8ba16-40f2-4a3c-acb0-71856359cb41%2F73429_HSdXqVvyirA1_oAEJoQMWA.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3155",
+      "modelName": "330",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2019",
+          "yearFrom": 2014,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F08%2F50%2Ff87c31e5-ccdb-4e0b-b9a7-8dd9c1bfc845%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F08%2F50%2Ff87c31e5-ccdb-4e0b-b9a7-8dd9c1bfc845%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "15207",
+                  "optionName": "",
+                  "modelId": "3155",
+                  "modelName": "330",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1342,
+                  "powerHp": 89,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F08%2F50%2Ff87c31e5-ccdb-4e0b-b9a7-8dd9c1bfc845%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F08%2F50%2Ff87c31e5-ccdb-4e0b-b9a7-8dd9c1bfc845%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "758",
+      "modelName": "520",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2006 – 2012",
+          "yearFrom": 2006,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F08%2F50%2Fabec1409-c324-41d9-ac85-863a751d4573%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F08%2F50%2Fabec1409-c324-41d9-ac85-863a751d4573%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "15208",
+                  "optionName": "",
+                  "modelId": "758",
+                  "modelName": "520",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1342,
+                  "powerHp": 89,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F08%2F50%2Ff8081906-01e3-45e1-b822-34d8e51438cd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F08%2F50%2Ff8081906-01e3-45e1-b822-34d8e51438cd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "64880",
+                  "optionName": "",
+                  "modelId": "758",
+                  "modelName": "520",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1342,
+                  "powerHp": 89,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F08%2F50%2Fabec1409-c324-41d9-ac85-863a751d4573%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F08%2F50%2Fabec1409-c324-41d9-ac85-863a751d4573%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "901",
+      "modelName": "620",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2008 – 2014",
+          "yearFrom": 2008,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F48%2F755e6118-e93e-4493-8130-6923c58a5b3b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F48%2F755e6118-e93e-4493-8130-6923c58a5b3b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26615",
+                  "optionName": "",
+                  "modelId": "901",
+                  "modelName": "620",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 94,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F48%2F755e6118-e93e-4493-8130-6923c58a5b3b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F48%2F755e6118-e93e-4493-8130-6923c58a5b3b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2016 – 2018",
+          "yearFrom": 2016,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F48%2Fda63e9e5-11e4-4020-9b57-3346e28a584d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F48%2Fda63e9e5-11e4-4020-9b57-3346e28a584d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "13820",
+                  "optionName": "",
+                  "modelId": "901",
+                  "modelName": "620",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1498,
+                  "powerHp": 100,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F48%2Fda63e9e5-11e4-4020-9b57-3346e28a584d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F48%2Fda63e9e5-11e4-4020-9b57-3346e28a584d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4476",
+      "modelName": "630",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2016",
+          "yearFrom": 2014,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F49%2F39d541b4-96ef-4dfc-8ac4-51df35622b83%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F49%2F39d541b4-96ef-4dfc-8ac4-51df35622b83%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "31383",
+                  "optionName": "",
+                  "modelId": "4476",
+                  "modelName": "630",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 74,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F49%2F39d541b4-96ef-4dfc-8ac4-51df35622b83%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F49%2F39d541b4-96ef-4dfc-8ac4-51df35622b83%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7034",
+      "modelName": "650 EV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2020",
+          "yearFrom": 2016,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F35%2F14%2F3b3d6050-993d-4fd8-ab23-ca61007035af%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F35%2F14%2F3b3d6050-993d-4fd8-ab23-ca61007035af%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72655",
+                  "optionName": "43.1 kWt EX",
+                  "modelId": "7034",
+                  "modelName": "650 EV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F35%2F14%2F3b3d6050-993d-4fd8-ab23-ca61007035af%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F35%2F14%2F3b3d6050-993d-4fd8-ab23-ca61007035af%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2378",
+      "modelName": "720",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2012 – 2015",
+          "yearFrom": 2012,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F08%2F50%2F6705a073-e7f4-4908-acfc-324e660595fa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F08%2F50%2F6705a073-e7f4-4908-acfc-324e660595fa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "64886",
+                  "optionName": "",
+                  "modelId": "2378",
+                  "modelName": "720",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 128,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F08%2F50%2F6705a073-e7f4-4908-acfc-324e660595fa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F08%2F50%2F6705a073-e7f4-4908-acfc-324e660595fa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7035",
+      "modelName": "Breez (520)",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2007 – 2014",
+          "yearFrom": 2007,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F43%2F08f726ea-bc1e-4db2-9df3-799ea22325d6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F43%2F08f726ea-bc1e-4db2-9df3-799ea22325d6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "16429",
+                  "optionName": "",
+                  "modelId": "7035",
+                  "modelName": "Breez (520)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1342,
+                  "powerHp": 89,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F43%2Fded52754-a7c3-4f9d-8abe-3931e78a6cd8%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F43%2Fded52754-a7c3-4f9d-8abe-3931e78a6cd8%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26609",
+                  "optionName": "",
+                  "modelId": "7035",
+                  "modelName": "Breez (520)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1342,
+                  "powerHp": 89,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F43%2F08f726ea-bc1e-4db2-9df3-799ea22325d6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F43%2F08f726ea-bc1e-4db2-9df3-799ea22325d6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7037",
+      "modelName": "Celliya (530)",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2018",
+          "yearFrom": 2014,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F46%2Fa93f8f37-14bb-45b9-b732-fdc438d27f50%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F46%2Fa93f8f37-14bb-45b9-b732-fdc438d27f50%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26614",
+                  "optionName": "",
+                  "modelId": "7037",
+                  "modelName": "Celliya (530)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1497,
+                  "powerHp": 103,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F46%2Fa93f8f37-14bb-45b9-b732-fdc438d27f50%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F46%2Fa93f8f37-14bb-45b9-b732-fdc438d27f50%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7038",
+      "modelName": "LF6401 Foison",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2010 – 2015",
+          "yearFrom": 2010,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F08%2F50%2Fff5b8578-011a-48ff-90d8-6f03f48da8ce%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F08%2F50%2Fff5b8578-011a-48ff-90d8-6f03f48da8ce%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "modifications": [
+                {
+                  "id": "67960",
+                  "optionName": "",
+                  "modelId": "7038",
+                  "modelName": "LF6401 Foison",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1299,
+                  "powerHp": 93,
+                  "seats": null,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F08%2F50%2Fff5b8578-011a-48ff-90d8-6f03f48da8ce%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F08%2F50%2Fff5b8578-011a-48ff-90d8-6f03f48da8ce%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4478",
+      "modelName": "Lotto",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2018",
+          "yearFrom": 2014,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F30%2F12%2F37%2F32%2Fd5aea9c1-6d5a-4064-a5d9-a6969c4a3556%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F30%2F12%2F37%2F32%2Fd5aea9c1-6d5a-4064-a5d9-a6969c4a3556%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "categories": [
+            {
+              "id": "65",
+              "name": "Kompakt-Van",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/compact_van-2ce04edbc26dd66350749089839c1d03d5cc59e88e610abb146e1689de20f677.png",
+              "modifications": [
+                {
+                  "id": "80660",
+                  "optionName": "",
+                  "modelId": "4478",
+                  "modelName": "Lotto",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/compact_van-2ce04edbc26dd66350749089839c1d03d5cc59e88e610abb146e1689de20f677.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1206,
+                  "powerHp": 84,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F30%2F12%2F37%2F32%2Fd5aea9c1-6d5a-4064-a5d9-a6969c4a3556%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F30%2F12%2F37%2F32%2Fd5aea9c1-6d5a-4064-a5d9-a6969c4a3556%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4481",
+      "modelName": "Maiwei",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2020",
+          "yearFrom": 2016,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F46%2Fb8945d83-dfb3-4d9a-ab81-919416f5d02e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F46%2Fb8945d83-dfb3-4d9a-ab81-919416f5d02e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "10997",
+                  "optionName": "",
+                  "modelId": "4481",
+                  "modelName": "Maiwei",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 109,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F46%2Fb8945d83-dfb3-4d9a-ab81-919416f5d02e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F46%2Fb8945d83-dfb3-4d9a-ab81-919416f5d02e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7039",
+      "modelName": "Murman (820)",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2015 – 2020",
+          "yearFrom": 2015,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F44%2F4475e9a8-c682-4679-ba38-ed3fc882a061%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F44%2F4475e9a8-c682-4679-ba38-ed3fc882a061%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "67037",
+                  "optionName": "",
+                  "modelId": "7039",
+                  "modelName": "Murman (820)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1794,
+                  "powerHp": 128,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F44%2F4475e9a8-c682-4679-ba38-ed3fc882a061%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F44%2F4475e9a8-c682-4679-ba38-ed3fc882a061%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7040",
+      "modelName": "Smily",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (320)",
+          "yearsLabel": "2008 – 2015",
+          "yearFrom": 2008,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F47%2Fb6faac1a-4c0a-446e-bf95-78ec0c36ef18%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F47%2Fb6faac1a-4c0a-446e-bf95-78ec0c36ef18%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "16433",
+                  "optionName": "",
+                  "modelId": "7040",
+                  "modelName": "Smily",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1342,
+                  "powerHp": 89,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F47%2Fb6faac1a-4c0a-446e-bf95-78ec0c36ef18%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F47%2Fb6faac1a-4c0a-446e-bf95-78ec0c36ef18%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (330)",
+          "yearsLabel": "2014 – 2018",
+          "yearFrom": 2014,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F47%2F5682d370-a7e9-4af8-82a8-16c37ce24502%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F47%2F5682d370-a7e9-4af8-82a8-16c37ce24502%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "16435",
+                  "optionName": "",
+                  "modelId": "7040",
+                  "modelName": "Smily",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1342,
+                  "powerHp": 89,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F47%2F5682d370-a7e9-4af8-82a8-16c37ce24502%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F47%2F5682d370-a7e9-4af8-82a8-16c37ce24502%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7041",
+      "modelName": "Solano",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2016 – 2022",
+          "yearFrom": 2016,
+          "yearTo": 2022,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F12%2F13%2F14%2F36%2F57%2F3dc7d010-d7d2-4019-93dc-25193eb40de1%2F7143_FKTQTQpTlnxntB4wRe7cTQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F12%2F13%2F14%2F36%2F57%2F3dc7d010-d7d2-4019-93dc-25193eb40de1%2F7143_FKTQTQpTlnxntB4wRe7cTQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "83054",
+                  "optionName": "1.8 CVT",
+                  "modelId": "7041",
+                  "modelName": "Solano",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1794,
+                  "powerHp": 133,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F12%2F13%2F14%2F36%2F57%2F3dc7d010-d7d2-4019-93dc-25193eb40de1%2F7143_FKTQTQpTlnxntB4wRe7cTQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F12%2F13%2F14%2F36%2F57%2F3dc7d010-d7d2-4019-93dc-25193eb40de1%2F7143_FKTQTQpTlnxntB4wRe7cTQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3157",
+      "modelName": "X50",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2015 – 2019",
+          "yearFrom": 2015,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F49%2F800c7bd9-e83b-4568-bf06-87ac8ca6621f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F49%2F800c7bd9-e83b-4568-bf06-87ac8ca6621f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26623",
+                  "optionName": "",
+                  "modelId": "3157",
+                  "modelName": "X50",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1498,
+                  "powerHp": 103,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F49%2F800c7bd9-e83b-4568-bf06-87ac8ca6621f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F49%2F800c7bd9-e83b-4568-bf06-87ac8ca6621f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1447",
+      "modelName": "X60",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2011 – 2015",
+          "yearFrom": 2011,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F46%2Ff886eda6-ec29-43cf-9ccc-5c47ca51e20b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F46%2Ff886eda6-ec29-43cf-9ccc-5c47ca51e20b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26626",
+                  "optionName": "",
+                  "modelId": "1447",
+                  "modelName": "X60",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1794,
+                  "powerHp": 128,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F46%2Ff886eda6-ec29-43cf-9ccc-5c47ca51e20b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F46%2Ff886eda6-ec29-43cf-9ccc-5c47ca51e20b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2015 – 2016",
+          "yearFrom": 2015,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F46%2F771eb6d7-66f9-4905-87ea-04dc77eafdc9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F46%2F771eb6d7-66f9-4905-87ea-04dc77eafdc9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26627",
+                  "optionName": "",
+                  "modelId": "1447",
+                  "modelName": "X60",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1794,
+                  "powerHp": 128,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F46%2F771eb6d7-66f9-4905-87ea-04dc77eafdc9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F46%2F771eb6d7-66f9-4905-87ea-04dc77eafdc9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "241",
+          "name": "I Restaylinq 2",
+          "yearsLabel": "2016 – 2018",
+          "yearFrom": 2016,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F45%2F94e4a4a6-1662-4ed2-9ffc-9c4f4788ba47%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F45%2F94e4a4a6-1662-4ed2-9ffc-9c4f4788ba47%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26629",
+                  "optionName": "",
+                  "modelId": "1447",
+                  "modelName": "X60",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1794,
+                  "powerHp": 128,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F45%2F94e4a4a6-1662-4ed2-9ffc-9c4f4788ba47%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F45%2F94e4a4a6-1662-4ed2-9ffc-9c4f4788ba47%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4301",
+      "modelName": "X70",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2017 – 2020",
+          "yearFrom": 2017,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F50%2F0f2a2379-55f3-414e-8741-36d733a99868%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F50%2F0f2a2379-55f3-414e-8741-36d733a99868%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26631",
+                  "optionName": "",
+                  "modelId": "4301",
+                  "modelName": "X70",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1988,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F50%2F0f2a2379-55f3-414e-8741-36d733a99868%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F50%2F0f2a2379-55f3-414e-8741-36d733a99868%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

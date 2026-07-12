@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "144",
+  "makeName": "Shineray",
+  "fetchedAt": "2026-07-12T16:28:32.614561+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7181",
+      "modelName": "X30",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – i.z.",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F40%2F31%2F74947d7d-e561-4967-b231-e0bcb2d6455e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F40%2F31%2F74947d7d-e561-4967-b231-e0bcb2d6455e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "modifications": [
+                {
+                  "id": "73567",
+                  "optionName": "1.5 MT Deluxe VI",
+                  "modelId": "7181",
+                  "modelName": "X30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 102,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F40%2F31%2F74947d7d-e561-4967-b231-e0bcb2d6455e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F40%2F31%2F74947d7d-e561-4967-b231-e0bcb2d6455e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

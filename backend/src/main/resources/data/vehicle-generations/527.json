@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "527",
+  "makeName": "Excalibur",
+  "fetchedAt": "2026-07-12T16:26:21.412291+00:00",
+  "modelCount": 2,
+  "models": [
+    {
+      "modelId": "7531",
+      "modelName": "Series IV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1980 – 1985",
+          "yearFrom": 1980,
+          "yearTo": 1985,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F11%2F568b6d7e-b4c7-46e3-b1c3-057c94034767%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F11%2F568b6d7e-b4c7-46e3-b1c3-057c94034767%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "62",
+              "name": "Fayton",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/phaeton-1cf678beaca2d24db0d90ca7adb9f7913f27297844ed7611fb9e0bcdb5cc3a5f.png",
+              "modifications": [
+                {
+                  "id": "68577",
+                  "optionName": "",
+                  "modelId": "7531",
+                  "modelName": "Series IV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "62",
+                  "categoryName": "Fayton",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/phaeton-1cf678beaca2d24db0d90ca7adb9f7913f27297844ed7611fb9e0bcdb5cc3a5f.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5001,
+                  "powerHp": 157,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F11%2Fb43306b6-e685-4b15-8ef0-b7a3961cb2cf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F11%2Fb43306b6-e685-4b15-8ef0-b7a3961cb2cf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            },
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "64540",
+                  "optionName": "",
+                  "modelId": "7531",
+                  "modelName": "Series IV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5001,
+                  "powerHp": 157,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F11%2F568b6d7e-b4c7-46e3-b1c3-057c94034767%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F11%2F568b6d7e-b4c7-46e3-b1c3-057c94034767%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7532",
+      "modelName": "Series V",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1985 – 1997",
+          "yearFrom": 1985,
+          "yearTo": 1997,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F12%2F6732da42-7497-4b0e-ac1f-29afe2a4389d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F12%2F6732da42-7497-4b0e-ac1f-29afe2a4389d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "62",
+              "name": "Fayton",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/phaeton-1cf678beaca2d24db0d90ca7adb9f7913f27297844ed7611fb9e0bcdb5cc3a5f.png",
+              "modifications": [
+                {
+                  "id": "68579",
+                  "optionName": "",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "62",
+                  "categoryName": "Fayton",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/phaeton-1cf678beaca2d24db0d90ca7adb9f7913f27297844ed7611fb9e0bcdb5cc3a5f.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5001,
+                  "powerHp": 157,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F12%2F091a54f5-21c9-4d10-9906-11e521dc8b2e%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F12%2F091a54f5-21c9-4d10-9906-11e521dc8b2e%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "64543",
+                  "optionName": "",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5001,
+                  "powerHp": 157,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F12%2Fb2f0e0e6-8b8c-4e6f-9fd6-c6fdd614cd00%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F12%2Fb2f0e0e6-8b8c-4e6f-9fd6-c6fdd614cd00%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "64544",
+                  "optionName": "",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5001,
+                  "powerHp": 157,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F02%2F12%2F6732da42-7497-4b0e-ac1f-29afe2a4389d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F02%2F12%2F6732da42-7497-4b0e-ac1f-29afe2a4389d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

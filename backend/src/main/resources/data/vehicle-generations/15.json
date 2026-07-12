@@ -1,0 +1,2655 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "15",
+  "makeName": "Infiniti",
+  "fetchedAt": "2026-07-12T16:26:56.599962+00:00",
+  "modelCount": 30,
+  "models": [
+    {
+      "modelId": "2311",
+      "modelName": "EX25",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (J50)",
+          "yearsLabel": "2007 – 2013",
+          "yearFrom": 2007,
+          "yearTo": 2013,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F27%2F73490c33-3ba3-4cf6-a7c1-3ba5b1792925%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F27%2F73490c33-3ba3-4cf6-a7c1-3ba5b1792925%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "82451",
+                  "optionName": "2.5 AT AWD Elite",
+                  "modelId": "2311",
+                  "modelName": "EX25",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2495,
+                  "powerHp": 222,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F27%2F73490c33-3ba3-4cf6-a7c1-3ba5b1792925%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F27%2F73490c33-3ba3-4cf6-a7c1-3ba5b1792925%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "482",
+      "modelName": "FX35",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (S50)",
+          "yearsLabel": "2002 – 2005",
+          "yearFrom": 2002,
+          "yearTo": 2005,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F42%2F79ae1850-a19c-4a49-bffb-e2945000e6f6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F42%2F79ae1850-a19c-4a49-bffb-e2945000e6f6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "72296",
+                  "optionName": "3.5 AT RWD",
+                  "modelId": "482",
+                  "modelName": "FX35",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 280,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F42%2F79ae1850-a19c-4a49-bffb-e2945000e6f6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F42%2F79ae1850-a19c-4a49-bffb-e2945000e6f6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (S50)",
+          "yearsLabel": "2006 – 2009",
+          "yearFrom": 2006,
+          "yearTo": 2009,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "82474",
+                  "optionName": "3.5 AT RWD",
+                  "modelId": "482",
+                  "modelName": "FX35",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 275,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (S51)",
+          "yearsLabel": "2008 – 2011",
+          "yearFrom": 2008,
+          "yearTo": 2011,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "82475",
+                  "optionName": "3.5 AT AWD Elegance",
+                  "modelId": "482",
+                  "modelName": "FX35",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 307,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq (S51)",
+          "yearsLabel": "2012 – 2013",
+          "yearFrom": 2012,
+          "yearTo": 2013,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "72294",
+                  "optionName": "3.5 AT AWD Premium",
+                  "modelId": "482",
+                  "modelName": "FX35",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 307,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1195",
+      "modelName": "G20",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1990 – 1996",
+          "yearFrom": 1990,
+          "yearTo": 1996,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F46%2F12cef7a5-54da-4b58-b173-232924ee355b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F46%2F12cef7a5-54da-4b58-b173-232924ee355b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72314",
+                  "optionName": "2.0 MT",
+                  "modelId": "1195",
+                  "modelName": "G20",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 140,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F46%2F12cef7a5-54da-4b58-b173-232924ee355b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F46%2F12cef7a5-54da-4b58-b173-232924ee355b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "1998 – 2002",
+          "yearFrom": 1998,
+          "yearTo": 2002,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F47%2F6c21b8ba-40f2-4c4d-85af-0a840f849c72%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F47%2F6c21b8ba-40f2-4c4d-85af-0a840f849c72%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72316",
+                  "optionName": "2.0 MT",
+                  "modelId": "1195",
+                  "modelName": "G20",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 140,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F47%2F6c21b8ba-40f2-4c4d-85af-0a840f849c72%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F47%2F6c21b8ba-40f2-4c4d-85af-0a840f849c72%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1239",
+      "modelName": "G25",
+      "generations": [
+        {
+          "id": "232",
+          "name": "IV Restaylinq",
+          "yearsLabel": "2010 – 2014",
+          "yearFrom": 2010,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F47%2Fbbf295d6-ffd1-4471-a3ca-32d64ac8e864%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F47%2Fbbf295d6-ffd1-4471-a3ca-32d64ac8e864%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72317",
+                  "optionName": "2.5 AT Hi-tech (без люка)",
+                  "modelId": "1239",
+                  "modelName": "G25",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2495,
+                  "powerHp": 222,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F47%2Fbbf295d6-ffd1-4471-a3ca-32d64ac8e864%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F47%2Fbbf295d6-ffd1-4471-a3ca-32d64ac8e864%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "406",
+      "modelName": "G35",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III",
+          "yearsLabel": "2002 – 2007",
+          "yearFrom": 2002,
+          "yearTo": 2007,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F48%2F294ed4fc-0bbd-4df7-a8b9-6612ca2b79f9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F48%2F294ed4fc-0bbd-4df7-a8b9-6612ca2b79f9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "72324",
+                  "optionName": "3.5 AT G35",
+                  "modelId": "406",
+                  "modelName": "G35",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 284,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F50%2Ffb10f0fc-06f0-424b-be02-d37424469c7b%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F50%2Ffb10f0fc-06f0-424b-be02-d37424469c7b%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72321",
+                  "optionName": "3.5 MT G35",
+                  "modelId": "406",
+                  "modelName": "G35",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 264,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F48%2F294ed4fc-0bbd-4df7-a8b9-6612ca2b79f9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F48%2F294ed4fc-0bbd-4df7-a8b9-6612ca2b79f9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "18",
+          "name": "IV",
+          "yearsLabel": "2006 – 2009",
+          "yearFrom": 2006,
+          "yearTo": 2009,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F07%2F09%2F13%2F27%2F59%2F41c5a149-ddfc-42c6-ba5a-8a93917b30c8%2F55164_5RG33lMZfFlrkx8Tey56xQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F07%2F09%2F13%2F27%2F59%2F41c5a149-ddfc-42c6-ba5a-8a93917b30c8%2F55164_5RG33lMZfFlrkx8Tey56xQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72329",
+                  "optionName": "3.5 MT G35 Sport",
+                  "modelId": "406",
+                  "modelName": "G35",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 310,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F07%2F09%2F13%2F27%2F59%2F41c5a149-ddfc-42c6-ba5a-8a93917b30c8%2F55164_5RG33lMZfFlrkx8Tey56xQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F07%2F09%2F13%2F27%2F59%2F41c5a149-ddfc-42c6-ba5a-8a93917b30c8%2F55164_5RG33lMZfFlrkx8Tey56xQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "977",
+      "modelName": "G37",
+      "generations": [
+        {
+          "id": "232",
+          "name": "IV Restaylinq",
+          "yearsLabel": "2008 – 2014",
+          "yearFrom": 2008,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F54%2F6bfd4c22-ca92-46c6-abef-3b39257bffdd%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F54%2F6bfd4c22-ca92-46c6-abef-3b39257bffdd%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "72332",
+                  "optionName": "3.7 Hi-Tech",
+                  "modelId": "977",
+                  "modelName": "G37",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 333,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F54%2F23b3443e-15a8-4b19-99f9-5fcd30334d0e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F54%2F23b3443e-15a8-4b19-99f9-5fcd30334d0e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "72333",
+                  "optionName": "3.7 Hi-Tech",
+                  "modelId": "977",
+                  "modelName": "G37",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 333,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F00%2Fc2f942c4-cb25-444c-bccb-964a18b0e3c4%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F00%2Fc2f942c4-cb25-444c-bccb-964a18b0e3c4%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "83294",
+                  "optionName": "3.7 Elite",
+                  "modelId": "977",
+                  "modelName": "G37",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 330,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F54%2F6bfd4c22-ca92-46c6-abef-3b39257bffdd%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F54%2F6bfd4c22-ca92-46c6-abef-3b39257bffdd%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "864",
+      "modelName": "G37S",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2008 – 2014",
+          "yearFrom": 2008,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F54%2F6bfd4c22-ca92-46c6-abef-3b39257bffdd%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F54%2F6bfd4c22-ca92-46c6-abef-3b39257bffdd%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "82796",
+                  "optionName": "3.7 Hi-Tech",
+                  "modelId": "864",
+                  "modelName": "G37S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 333,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F00%2Fc2f942c4-cb25-444c-bccb-964a18b0e3c4%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F00%2Fc2f942c4-cb25-444c-bccb-964a18b0e3c4%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72331",
+                  "optionName": "3.7 Elite",
+                  "modelId": "864",
+                  "modelName": "G37S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 330,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F54%2F6bfd4c22-ca92-46c6-abef-3b39257bffdd%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F54%2F6bfd4c22-ca92-46c6-abef-3b39257bffdd%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "711",
+      "modelName": "I30",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1995 – 1999",
+          "yearFrom": 1995,
+          "yearTo": 1999,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F56%2Fe5e17c21-8f3a-4e0e-9446-faf14ea08bc4%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F56%2Fe5e17c21-8f3a-4e0e-9446-faf14ea08bc4%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72335",
+                  "optionName": "3.0 MT Standart",
+                  "modelId": "711",
+                  "modelName": "I30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2987,
+                  "powerHp": 193,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F56%2Fe5e17c21-8f3a-4e0e-9446-faf14ea08bc4%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F56%2Fe5e17c21-8f3a-4e0e-9446-faf14ea08bc4%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "1999 – 2004",
+          "yearFrom": 1999,
+          "yearTo": 2004,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F57%2Fb8a90639-0591-4296-a8a2-7638973eadee%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F57%2Fb8a90639-0591-4296-a8a2-7638973eadee%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72336",
+                  "optionName": "3.0 AT Luxury",
+                  "modelId": "711",
+                  "modelName": "I30",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2987,
+                  "powerHp": 230,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F57%2Fb8a90639-0591-4296-a8a2-7638973eadee%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F57%2Fb8a90639-0591-4296-a8a2-7638973eadee%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1302",
+      "modelName": "I35",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1999 – 2004",
+          "yearFrom": 1999,
+          "yearTo": 2004,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F58%2F55c753a2-8512-4c95-9777-ef33cbbd5005%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F58%2F55c753a2-8512-4c95-9777-ef33cbbd5005%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72337",
+                  "optionName": "3.5 AT Luxury",
+                  "modelId": "1302",
+                  "modelName": "I35",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 255,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F58%2F55c753a2-8512-4c95-9777-ef33cbbd5005%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F58%2F55c753a2-8512-4c95-9777-ef33cbbd5005%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5995",
+      "modelName": "J30",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1993 – 1997",
+          "yearFrom": 1993,
+          "yearTo": 1997,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F59%2F0577c6b3-dbeb-4517-abf1-66675b6cd719%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F59%2F0577c6b3-dbeb-4517-abf1-66675b6cd719%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72338",
+                  "optionName": "3.0 AT Base",
+                  "modelId": "5995",
+                  "modelName": "J30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2960,
+                  "powerHp": 213,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F32%2F59%2F0577c6b3-dbeb-4517-abf1-66675b6cd719%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F32%2F59%2F0577c6b3-dbeb-4517-abf1-66675b6cd719%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1784",
+      "modelName": "JX35",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2012 – 2014",
+          "yearFrom": 2012,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F01%2Fd2f515e9-05a0-4700-9a45-47b9f7914517%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F01%2Fd2f515e9-05a0-4700-9a45-47b9f7914517%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "72339",
+                  "optionName": "3.5 Elegance",
+                  "modelId": "1784",
+                  "modelName": "JX35",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 262,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F01%2Fd2f515e9-05a0-4700-9a45-47b9f7914517%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F01%2Fd2f515e9-05a0-4700-9a45-47b9f7914517%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3150",
+      "modelName": "M25",
+      "generations": [
+        {
+          "id": "18",
+          "name": "IV",
+          "yearsLabel": "2010 – 2014",
+          "yearFrom": 2010,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F01%2F05a1f45c-2434-4468-b590-1feb23808d02%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F01%2F05a1f45c-2434-4468-b590-1feb23808d02%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72340",
+                  "optionName": "2.5 Elite",
+                  "modelId": "3150",
+                  "modelName": "M25",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2495,
+                  "powerHp": 222,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F01%2F05a1f45c-2434-4468-b590-1feb23808d02%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F01%2F05a1f45c-2434-4468-b590-1feb23808d02%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "411",
+      "modelName": "M35",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III",
+          "yearsLabel": "2004 – 2008",
+          "yearFrom": 2004,
+          "yearTo": 2008,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F02%2F8aa059ec-aa4f-48f0-9d80-bb995e8eee83%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F02%2F8aa059ec-aa4f-48f0-9d80-bb995e8eee83%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72341",
+                  "optionName": "3.5 AT Elite",
+                  "modelId": "411",
+                  "modelName": "M35",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 280,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F02%2F8aa059ec-aa4f-48f0-9d80-bb995e8eee83%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F02%2F8aa059ec-aa4f-48f0-9d80-bb995e8eee83%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "281",
+          "name": "III Restaylinq",
+          "yearsLabel": "2008 – 2010",
+          "yearFrom": 2008,
+          "yearTo": 2010,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F05%2F04c01201-2aa6-4e54-b335-68ab447a11cf%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F05%2F04c01201-2aa6-4e54-b335-68ab447a11cf%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72343",
+                  "optionName": "3.5 AT Elite",
+                  "modelId": "411",
+                  "modelName": "M35",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 307,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F05%2F04c01201-2aa6-4e54-b335-68ab447a11cf%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F05%2F04c01201-2aa6-4e54-b335-68ab447a11cf%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "689",
+      "modelName": "M45",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2002 – 2004",
+          "yearFrom": 2002,
+          "yearTo": 2004,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F07%2F51efb40d-7889-4b49-95fd-f270cf604d00%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F07%2F51efb40d-7889-4b49-95fd-f270cf604d00%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72346",
+                  "optionName": "4.5 AT Sport",
+                  "modelId": "689",
+                  "modelName": "M45",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4494,
+                  "powerHp": 344,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F07%2F51efb40d-7889-4b49-95fd-f270cf604d00%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F07%2F51efb40d-7889-4b49-95fd-f270cf604d00%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2962",
+      "modelName": "Q30",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2015 – 2019",
+          "yearFrom": 2015,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F34%2Fe3bde29e-c96b-4ad2-be16-c3584ee068d3%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F34%2Fe3bde29e-c96b-4ad2-be16-c3584ee068d3%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "42890",
+                  "optionName": "",
+                  "modelId": "2962",
+                  "modelName": "Q30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1595,
+                  "powerHp": 122,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F34%2Fe3bde29e-c96b-4ad2-be16-c3584ee068d3%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F34%2Fe3bde29e-c96b-4ad2-be16-c3584ee068d3%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5999",
+      "modelName": "Q40",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2015",
+          "yearFrom": 2014,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F44%2F25cccc6a-b91e-4058-9dfa-fa58f5143c13%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F44%2F25cccc6a-b91e-4058-9dfa-fa58f5143c13%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "23604",
+                  "optionName": "",
+                  "modelId": "5999",
+                  "modelName": "Q40",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 333,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F44%2F25cccc6a-b91e-4058-9dfa-fa58f5143c13%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F44%2F25cccc6a-b91e-4058-9dfa-fa58f5143c13%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "555",
+      "modelName": "Q45",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1989 – 1993",
+          "yearFrom": 1989,
+          "yearTo": 1993,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F13%2F9b1be0ab-27fe-4014-a714-14fd98ef6f67%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F13%2F9b1be0ab-27fe-4014-a714-14fd98ef6f67%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72351",
+                  "optionName": "4.5 AT Base",
+                  "modelId": "555",
+                  "modelName": "Q45",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4494,
+                  "powerHp": 280,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F13%2F9b1be0ab-27fe-4014-a714-14fd98ef6f67%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F13%2F9b1be0ab-27fe-4014-a714-14fd98ef6f67%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "1993 – 1996",
+          "yearFrom": 1993,
+          "yearTo": 1996,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F15%2F479bdee2-1150-4f4b-9c2d-cc03be6b6c3f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F15%2F479bdee2-1150-4f4b-9c2d-cc03be6b6c3f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72352",
+                  "optionName": "4.5 AT Base",
+                  "modelId": "555",
+                  "modelName": "Q45",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4494,
+                  "powerHp": 280,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F15%2F479bdee2-1150-4f4b-9c2d-cc03be6b6c3f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F15%2F479bdee2-1150-4f4b-9c2d-cc03be6b6c3f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "1996 – 2000",
+          "yearFrom": 1996,
+          "yearTo": 2000,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F16%2F0cbb8411-071b-4b9f-b737-b603ae444dd0%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F16%2F0cbb8411-071b-4b9f-b737-b603ae444dd0%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72353",
+                  "optionName": "4.1 AT Base",
+                  "modelId": "555",
+                  "modelName": "Q45",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.1,
+                  "engineVolumeCc": 4130,
+                  "powerHp": 270,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F16%2F0cbb8411-071b-4b9f-b737-b603ae444dd0%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F16%2F0cbb8411-071b-4b9f-b737-b603ae444dd0%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "17",
+          "name": "III",
+          "yearsLabel": "2001 – 2004",
+          "yearFrom": 2001,
+          "yearTo": 2004,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F17%2F2945461b-0075-45a7-80ba-f288a43d5d21%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F17%2F2945461b-0075-45a7-80ba-f288a43d5d21%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72354",
+                  "optionName": "4.5 AT Luxury",
+                  "modelId": "555",
+                  "modelName": "Q45",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4494,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F17%2F2945461b-0075-45a7-80ba-f288a43d5d21%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F17%2F2945461b-0075-45a7-80ba-f288a43d5d21%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "281",
+          "name": "III Restaylinq",
+          "yearsLabel": "2004 – 2006",
+          "yearFrom": 2004,
+          "yearTo": 2006,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F17%2F764e97ad-1c63-4ee8-b596-5efd5fc2f4f1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F17%2F764e97ad-1c63-4ee8-b596-5efd5fc2f4f1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72355",
+                  "optionName": "4.5 AT Sport",
+                  "modelId": "555",
+                  "modelName": "Q45",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4494,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F33%2F17%2F764e97ad-1c63-4ee8-b596-5efd5fc2f4f1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F33%2F17%2F764e97ad-1c63-4ee8-b596-5efd5fc2f4f1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2724",
+      "modelName": "Q50",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (V37)",
+          "yearsLabel": "2013 – 2017",
+          "yearFrom": 2013,
+          "yearTo": 2017,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F30%2F701ee378-63bc-4623-adbf-6c9faf2ef8b9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F30%2F701ee378-63bc-4623-adbf-6c9faf2ef8b9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "23611",
+                  "optionName": "",
+                  "modelId": "2724",
+                  "modelName": "Q50",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1991,
+                  "powerHp": 211,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F30%2F701ee378-63bc-4623-adbf-6c9faf2ef8b9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F30%2F701ee378-63bc-4623-adbf-6c9faf2ef8b9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (V37)",
+          "yearsLabel": "2017 – 2024",
+          "yearFrom": 2017,
+          "yearTo": 2024,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F23%2Fa3a329f9-dd27-4c4e-a466-6e71a925df5d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F23%2Fa3a329f9-dd27-4c4e-a466-6e71a925df5d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "23630",
+                  "optionName": "",
+                  "modelId": "2724",
+                  "modelName": "Q50",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1991,
+                  "powerHp": 211,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F23%2Fa3a329f9-dd27-4c4e-a466-6e71a925df5d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F23%2Fa3a329f9-dd27-4c4e-a466-6e71a925df5d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2725",
+      "modelName": "Q50S",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq (V37)",
+          "yearsLabel": "2017 – 2021",
+          "yearFrom": 2017,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F23%2Fa3a329f9-dd27-4c4e-a466-6e71a925df5d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F23%2Fa3a329f9-dd27-4c4e-a466-6e71a925df5d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "82590",
+                  "optionName": "",
+                  "modelId": "2725",
+                  "modelName": "Q50S",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1991,
+                  "powerHp": 211,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F23%2Fa3a329f9-dd27-4c4e-a466-6e71a925df5d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F23%2Fa3a329f9-dd27-4c4e-a466-6e71a925df5d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3458",
+      "modelName": "Q60",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2016",
+          "yearFrom": 2013,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F16%2F04%2F0ecc725e-18df-4915-8f6e-0c2090790283%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F16%2F04%2F0ecc725e-18df-4915-8f6e-0c2090790283%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "23640",
+                  "optionName": "",
+                  "modelId": "3458",
+                  "modelName": "Q60",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 333,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F58%2F98c8d275-7e2d-4829-8150-dea275886854%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F58%2F98c8d275-7e2d-4829-8150-dea275886854%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            },
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "23644",
+                  "optionName": "",
+                  "modelId": "3458",
+                  "modelName": "Q60",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 333,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F16%2F04%2F0ecc725e-18df-4915-8f6e-0c2090790283%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F16%2F04%2F0ecc725e-18df-4915-8f6e-0c2090790283%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2016 – 2022",
+          "yearFrom": 2016,
+          "yearTo": 2022,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F50%2F0661bf92-9d66-466a-b8ec-cbeac0a841a5%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F50%2F0661bf92-9d66-466a-b8ec-cbeac0a841a5%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "23650",
+                  "optionName": "",
+                  "modelId": "3458",
+                  "modelName": "Q60",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1991,
+                  "powerHp": 211,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F50%2F0661bf92-9d66-466a-b8ec-cbeac0a841a5%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F50%2F0661bf92-9d66-466a-b8ec-cbeac0a841a5%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2499",
+      "modelName": "Q70",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2014",
+          "yearFrom": 2013,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F55%2Fa7ec9a64-5541-4cd6-89af-97223fee4849%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F55%2Fa7ec9a64-5541-4cd6-89af-97223fee4849%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "23658",
+                  "optionName": "",
+                  "modelId": "2499",
+                  "modelName": "Q70",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2496,
+                  "powerHp": 222,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F55%2Fa7ec9a64-5541-4cd6-89af-97223fee4849%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F55%2Fa7ec9a64-5541-4cd6-89af-97223fee4849%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2014 – 2019",
+          "yearFrom": 2014,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F45%2F3f8fd050-a89e-4ea8-b0b1-2422db1d75d1%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F45%2F3f8fd050-a89e-4ea8-b0b1-2422db1d75d1%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "54185",
+                  "optionName": "",
+                  "modelId": "2499",
+                  "modelName": "Q70",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2496,
+                  "powerHp": 221,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F45%2F3f8fd050-a89e-4ea8-b0b1-2422db1d75d1%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F45%2F3f8fd050-a89e-4ea8-b0b1-2422db1d75d1%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3469",
+      "modelName": "QX30",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2015 – 2019",
+          "yearFrom": 2015,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F38%2Fd20c6598-8843-4a6f-a735-752cedb42bd1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F38%2Fd20c6598-8843-4a6f-a735-752cedb42bd1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "31814",
+                  "optionName": "",
+                  "modelId": "3469",
+                  "modelName": "QX30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1991,
+                  "powerHp": 211,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F38%2Fd20c6598-8843-4a6f-a735-752cedb42bd1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F38%2Fd20c6598-8843-4a6f-a735-752cedb42bd1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "488",
+      "modelName": "QX4",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1996 – 2003",
+          "yearFrom": 1996,
+          "yearTo": 2003,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F42%2Fb0bf66ad-d1b2-4ec2-a376-7f235f7a238e%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F42%2Fb0bf66ad-d1b2-4ec2-a376-7f235f7a238e%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "23674",
+                  "optionName": "",
+                  "modelId": "488",
+                  "modelName": "QX4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.3,
+                  "engineVolumeCc": 3275,
+                  "powerHp": 168,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F42%2Fb0bf66ad-d1b2-4ec2-a376-7f235f7a238e%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F42%2Fb0bf66ad-d1b2-4ec2-a376-7f235f7a238e%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2000 – 2003",
+          "yearFrom": 2000,
+          "yearTo": 2003,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F24%2Fbb84e1d5-c5ee-418e-a0e0-32c018c2a23d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F24%2Fbb84e1d5-c5ee-418e-a0e0-32c018c2a23d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "23677",
+                  "optionName": "",
+                  "modelId": "488",
+                  "modelName": "QX4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.3,
+                  "engineVolumeCc": 3275,
+                  "powerHp": 168,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F24%2Fbb84e1d5-c5ee-418e-a0e0-32c018c2a23d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F24%2Fbb84e1d5-c5ee-418e-a0e0-32c018c2a23d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2726",
+      "modelName": "QX50",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2015",
+          "yearFrom": 2013,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F59%2Fb958bd45-3e67-46b0-9d2c-c0ec659561e7%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F59%2Fb958bd45-3e67-46b0-9d2c-c0ec659561e7%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "23680",
+                  "optionName": "",
+                  "modelId": "2726",
+                  "modelName": "QX50",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2496,
+                  "powerHp": 222,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F59%2Fb958bd45-3e67-46b0-9d2c-c0ec659561e7%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F59%2Fb958bd45-3e67-46b0-9d2c-c0ec659561e7%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2015 – 2017",
+          "yearFrom": 2015,
+          "yearTo": 2017,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F18%2F14%2Feabce5d8-98e2-4003-9f1e-c50429ac12a0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F18%2F14%2Feabce5d8-98e2-4003-9f1e-c50429ac12a0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "23683",
+                  "optionName": "",
+                  "modelId": "2726",
+                  "modelName": "QX50",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2496,
+                  "powerHp": 222,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F18%2F14%2Feabce5d8-98e2-4003-9f1e-c50429ac12a0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F18%2F14%2Feabce5d8-98e2-4003-9f1e-c50429ac12a0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2017 – i.z.",
+          "yearFrom": 2017,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F18%2F06%2F2dece4f2-7101-4835-906b-ff9796573cfd%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F18%2F06%2F2dece4f2-7101-4835-906b-ff9796573cfd%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "23687",
+                  "optionName": "",
+                  "modelId": "2726",
+                  "modelName": "QX50",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1997,
+                  "powerHp": 249,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F18%2F06%2F2dece4f2-7101-4835-906b-ff9796573cfd%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F18%2F06%2F2dece4f2-7101-4835-906b-ff9796573cfd%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4066",
+      "modelName": "QX55",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – i.z.",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F18%2F19%2Fe9a00a33-5a15-4817-be1f-312402622f53%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F18%2F19%2Fe9a00a33-5a15-4817-be1f-312402622f53%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "72",
+              "name": "SUV Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+              "modifications": [
+                {
+                  "id": "54219",
+                  "optionName": "",
+                  "modelId": "4066",
+                  "modelName": "QX55",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1997,
+                  "powerHp": 249,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F18%2F19%2Fe9a00a33-5a15-4817-be1f-312402622f53%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F18%2F19%2Fe9a00a33-5a15-4817-be1f-312402622f53%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "228",
+      "modelName": "QX56",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2004 – 2007",
+          "yearFrom": 2004,
+          "yearTo": 2007,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F49%2Ff8204eca-dec4-451d-be55-6cc354e20fac%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F49%2Ff8204eca-dec4-451d-be55-6cc354e20fac%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "30211",
+                  "optionName": "",
+                  "modelId": "228",
+                  "modelName": "QX56",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5551,
+                  "powerHp": 313,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F49%2Ff8204eca-dec4-451d-be55-6cc354e20fac%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F49%2Ff8204eca-dec4-451d-be55-6cc354e20fac%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2007 – 2010",
+          "yearFrom": 2007,
+          "yearTo": 2010,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F26%2F26%2F3089f3c3-db1f-4a53-9b71-edc6b2a03782%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F26%2F26%2F3089f3c3-db1f-4a53-9b71-edc6b2a03782%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "77065",
+                  "optionName": "",
+                  "modelId": "228",
+                  "modelName": "QX56",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5552,
+                  "powerHp": 325,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F26%2F26%2F3089f3c3-db1f-4a53-9b71-edc6b2a03782%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F26%2F26%2F3089f3c3-db1f-4a53-9b71-edc6b2a03782%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2010 – 2013",
+          "yearFrom": 2010,
+          "yearTo": 2013,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F26%2F27%2F981c57b4-defb-413f-a80c-3b8bd0ee49d4%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F26%2F27%2F981c57b4-defb-413f-a80c-3b8bd0ee49d4%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "77068",
+                  "optionName": "4WD",
+                  "modelId": "228",
+                  "modelName": "QX56",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5552,
+                  "powerHp": 405,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F26%2F27%2F981c57b4-defb-413f-a80c-3b8bd0ee49d4%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F26%2F27%2F981c57b4-defb-413f-a80c-3b8bd0ee49d4%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2512",
+      "modelName": "QX60",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2016",
+          "yearFrom": 2013,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F28%2F42%2F9e011773-66c9-4c5f-b392-6748e30822f2%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F28%2F42%2F9e011773-66c9-4c5f-b392-6748e30822f2%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "54225",
+                  "optionName": "",
+                  "modelId": "2512",
+                  "modelName": "QX60",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 262,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F28%2F42%2F9e011773-66c9-4c5f-b392-6748e30822f2%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F28%2F42%2F9e011773-66c9-4c5f-b392-6748e30822f2%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2016 – 2020",
+          "yearFrom": 2016,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F01%2Fecff6740-ae2a-4695-91ee-ae2706998b77%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F01%2Fecff6740-ae2a-4695-91ee-ae2706998b77%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "10881",
+                  "optionName": "",
+                  "modelId": "2512",
+                  "modelName": "QX60",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 262,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F01%2Fecff6740-ae2a-4695-91ee-ae2706998b77%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F01%2Fecff6740-ae2a-4695-91ee-ae2706998b77%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (L51)",
+          "yearsLabel": "2021 – i.z.",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F18%2F01%2Fc1e9c996-f61a-40f6-964f-67294aef7859%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F18%2F01%2Fc1e9c996-f61a-40f6-964f-67294aef7859%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "79544",
+                  "optionName": "",
+                  "modelId": "2512",
+                  "modelName": "QX60",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1997,
+                  "powerHp": 252,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F18%2F01%2Fc1e9c996-f61a-40f6-964f-67294aef7859%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F18%2F01%2Fc1e9c996-f61a-40f6-964f-67294aef7859%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2177",
+      "modelName": "QX70",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2013 – 2017",
+          "yearFrom": 2013,
+          "yearTo": 2017,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F35%2F7aa70f6e-c723-4449-ade4-587d5b53ee14%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F35%2F7aa70f6e-c723-4449-ade4-587d5b53ee14%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "23691",
+                  "optionName": "",
+                  "modelId": "2177",
+                  "modelName": "QX70",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 333,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F35%2F7aa70f6e-c723-4449-ade4-587d5b53ee14%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F35%2F7aa70f6e-c723-4449-ade4-587d5b53ee14%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2538",
+      "modelName": "QX70S",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2013 – 2019",
+          "yearFrom": 2013,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F10%2F08%2F14%2F20%2F11%2F6db42290-622d-481a-b0bf-33492dd025a9%2F13017_XQnsOqZNTk7pAJTxuXLkPA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F10%2F08%2F14%2F20%2F11%2F6db42290-622d-481a-b0bf-33492dd025a9%2F13017_XQnsOqZNTk7pAJTxuXLkPA.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "82554",
+                  "optionName": "",
+                  "modelId": "2538",
+                  "modelName": "QX70S",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3696,
+                  "powerHp": 333,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F10%2F08%2F14%2F20%2F11%2F6db42290-622d-481a-b0bf-33492dd025a9%2F13017_XQnsOqZNTk7pAJTxuXLkPA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F10%2F08%2F14%2F20%2F11%2F6db42290-622d-481a-b0bf-33492dd025a9%2F13017_XQnsOqZNTk7pAJTxuXLkPA.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2415",
+      "modelName": "QX80",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2014",
+          "yearFrom": 2013,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F35%2F84e4d2ed-1343-4260-a851-c85a3f4a7e68%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F35%2F84e4d2ed-1343-4260-a851-c85a3f4a7e68%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "54237",
+                  "optionName": "",
+                  "modelId": "2415",
+                  "modelName": "QX80",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5552,
+                  "powerHp": 405,
+                  "seats": null,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F35%2F84e4d2ed-1343-4260-a851-c85a3f4a7e68%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F35%2F84e4d2ed-1343-4260-a851-c85a3f4a7e68%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2014 – 2017",
+          "yearFrom": 2014,
+          "yearTo": 2017,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F44%2F30839e7c-9b3b-4764-b517-b2b924aa000f%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F44%2F30839e7c-9b3b-4764-b517-b2b924aa000f%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "23698",
+                  "optionName": "",
+                  "modelId": "2415",
+                  "modelName": "QX80",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5552,
+                  "powerHp": 405,
+                  "seats": null,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F44%2F30839e7c-9b3b-4764-b517-b2b924aa000f%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F44%2F30839e7c-9b3b-4764-b517-b2b924aa000f%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "241",
+          "name": "I Restaylinq 2",
+          "yearsLabel": "2017 – 2020",
+          "yearFrom": 2017,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F53%2Fa794d162-29c0-4237-9f58-89583832eb2f%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F53%2Fa794d162-29c0-4237-9f58-89583832eb2f%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "23702",
+                  "optionName": "",
+                  "modelId": "2415",
+                  "modelName": "QX80",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5552,
+                  "powerHp": 405,
+                  "seats": null,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F17%2F53%2Fa794d162-29c0-4237-9f58-89583832eb2f%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F17%2F53%2Fa794d162-29c0-4237-9f58-89583832eb2f%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "292",
+          "name": "I Restaylinq 3",
+          "yearsLabel": "2020 – 2024",
+          "yearFrom": 2020,
+          "yearTo": 2024,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F26%2F35%2Fa7ce5c7b-1afa-4293-9d77-4ea98332a9d7%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F26%2F35%2Fa7ce5c7b-1afa-4293-9d77-4ea98332a9d7%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "77070",
+                  "optionName": "",
+                  "modelId": "2415",
+                  "modelName": "QX80",
+                  "generationId": "292",
+                  "generationName": "I Restaylinq 3",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5552,
+                  "powerHp": 405,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F26%2F35%2Fa7ce5c7b-1afa-4293-9d77-4ea98332a9d7%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F26%2F35%2Fa7ce5c7b-1afa-4293-9d77-4ea98332a9d7%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2024 – i.z.",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F26%2F35%2F845eae21-d0cd-4f60-a472-b79ea15cf8e6%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F26%2F35%2F845eae21-d0cd-4f60-a472-b79ea15cf8e6%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "77074",
+                  "optionName": "Pure",
+                  "modelId": "2415",
+                  "modelName": "QX80",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3492,
+                  "powerHp": 450,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F17%2F26%2F35%2F845eae21-d0cd-4f60-a472-b79ea15cf8e6%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F17%2F26%2F35%2F845eae21-d0cd-4f60-a472-b79ea15cf8e6%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

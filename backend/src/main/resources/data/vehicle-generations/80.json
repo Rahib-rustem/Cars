@@ -1,0 +1,1517 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "80",
+  "makeName": "Saab",
+  "fetchedAt": "2026-07-12T16:28:24.742641+00:00",
+  "modelCount": 13,
+  "models": [
+    {
+      "modelId": "6966",
+      "modelName": "600",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1980 – 1982",
+          "yearFrom": 1980,
+          "yearTo": 1982,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F27%2Fafd2a9e6-a3c5-407f-8d83-13958f91c10e%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F27%2Fafd2a9e6-a3c5-407f-8d83-13958f91c10e%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "12602",
+                  "optionName": "",
+                  "modelId": "6966",
+                  "modelName": "600",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1301,
+                  "powerHp": 75,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F27%2Fafd2a9e6-a3c5-407f-8d83-13958f91c10e%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F27%2Fafd2a9e6-a3c5-407f-8d83-13958f91c10e%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6967",
+      "modelName": "9-2X",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2004 – 2006",
+          "yearFrom": 2004,
+          "yearTo": 2006,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F29%2Fe9556b58-dfb4-4f3f-a478-d0259ce8d435%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F29%2Fe9556b58-dfb4-4f3f-a478-d0259ce8d435%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "45447",
+                  "optionName": "",
+                  "modelId": "6967",
+                  "modelName": "9-2X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1994,
+                  "powerHp": 227,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F29%2Fe9556b58-dfb4-4f3f-a478-d0259ce8d435%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F29%2Fe9556b58-dfb4-4f3f-a478-d0259ce8d435%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "963",
+      "modelName": "9-3",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1998 – 2003",
+          "yearFrom": 1998,
+          "yearTo": 2003,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F32%2F5521904f-645d-4225-8e6f-6fb58af48ed9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F32%2F5521904f-645d-4225-8e6f-6fb58af48ed9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "69628",
+                  "optionName": "",
+                  "modelId": "963",
+                  "modelName": "9-3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 131,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F32%2Fa08cb72a-0ff4-4a6f-b7f9-c0f21b9bd220%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F32%2Fa08cb72a-0ff4-4a6f-b7f9-c0f21b9bd220%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "12623",
+                  "optionName": "",
+                  "modelId": "963",
+                  "modelName": "9-3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 131,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F32%2F5521904f-645d-4225-8e6f-6fb58af48ed9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F32%2F5521904f-645d-4225-8e6f-6fb58af48ed9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "45227",
+                  "optionName": "",
+                  "modelId": "963",
+                  "modelName": "9-3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 130,
+                  "seats": 5,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F31%2F48a1ae67-a941-4ed6-95d2-743d25004412%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F31%2F48a1ae67-a941-4ed6-95d2-743d25004412%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2002 – 2008",
+          "yearFrom": 2002,
+          "yearTo": 2008,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F30%2Fc2590ba8-8c89-4c7b-99cb-2457660e4555%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F30%2Fc2590ba8-8c89-4c7b-99cb-2457660e4555%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "45183",
+                  "optionName": "",
+                  "modelId": "963",
+                  "modelName": "9-3",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1797,
+                  "powerHp": 122,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F30%2F51a22235-92ee-41c8-9299-21b2038f7ea9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F30%2F51a22235-92ee-41c8-9299-21b2038f7ea9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45244",
+                  "optionName": "",
+                  "modelId": "963",
+                  "modelName": "9-3",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1796,
+                  "powerHp": 122,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F30%2Fc2590ba8-8c89-4c7b-99cb-2457660e4555%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F30%2Fc2590ba8-8c89-4c7b-99cb-2457660e4555%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "45291",
+                  "optionName": "",
+                  "modelId": "963",
+                  "modelName": "9-3",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1797,
+                  "powerHp": 122,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F30%2F6a9f7788-98c1-4b60-bb10-a4839277bd5c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F30%2F6a9f7788-98c1-4b60-bb10-a4839277bd5c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq",
+          "yearsLabel": "2007 – 2014",
+          "yearFrom": 2007,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F29%2Faa311978-bf1c-444c-819f-0c918be16c16%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F29%2Faa311978-bf1c-444c-819f-0c918be16c16%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "45206",
+                  "optionName": "",
+                  "modelId": "963",
+                  "modelName": "9-3",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1797,
+                  "powerHp": 122,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F56%2F17%2Fda017278-4d1e-48ba-8023-4ff954056808%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F56%2F17%2Fda017278-4d1e-48ba-8023-4ff954056808%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45261",
+                  "optionName": "",
+                  "modelId": "963",
+                  "modelName": "9-3",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1796,
+                  "powerHp": 122,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F29%2Faa311978-bf1c-444c-819f-0c918be16c16%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F29%2Faa311978-bf1c-444c-819f-0c918be16c16%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "45312",
+                  "optionName": "",
+                  "modelId": "963",
+                  "modelName": "9-3",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1797,
+                  "powerHp": 122,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F29%2F42fb2c76-6b7d-4ca1-a9ce-1deab40394dc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F29%2F42fb2c76-6b7d-4ca1-a9ce-1deab40394dc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "831",
+      "modelName": "9-5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1997 – 2001",
+          "yearFrom": 1997,
+          "yearTo": 2001,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F32%2F283c1702-460a-44b6-908e-6695ee9e6597%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F32%2F283c1702-460a-44b6-908e-6695ee9e6597%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45335",
+                  "optionName": "",
+                  "modelId": "831",
+                  "modelName": "9-5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F32%2F283c1702-460a-44b6-908e-6695ee9e6597%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F32%2F283c1702-460a-44b6-908e-6695ee9e6597%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "45388",
+                  "optionName": "",
+                  "modelId": "831",
+                  "modelName": "9-5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F33%2Fc8d25c71-9b01-46bd-856e-4583a9ac9f45%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F33%2Fc8d25c71-9b01-46bd-856e-4583a9ac9f45%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2001 – 2005",
+          "yearFrom": 2001,
+          "yearTo": 2005,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F32%2F0bcf479d-6315-408b-98b4-425b9b74fd1b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F32%2F0bcf479d-6315-408b-98b4-425b9b74fd1b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45346",
+                  "optionName": "",
+                  "modelId": "831",
+                  "modelName": "9-5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F32%2F0bcf479d-6315-408b-98b4-425b9b74fd1b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F32%2F0bcf479d-6315-408b-98b4-425b9b74fd1b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "45402",
+                  "optionName": "",
+                  "modelId": "831",
+                  "modelName": "9-5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F32%2F7129b82b-a8be-428e-b63e-3c35870db305%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F32%2F7129b82b-a8be-428e-b63e-3c35870db305%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "241",
+          "name": "I Restaylinq 2",
+          "yearsLabel": "2005 – 2010",
+          "yearFrom": 2005,
+          "yearTo": 2010,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F31%2Fe6e55ac0-d7b0-4640-99f5-d4ffed87a383%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F31%2Fe6e55ac0-d7b0-4640-99f5-d4ffed87a383%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45363",
+                  "optionName": "",
+                  "modelId": "831",
+                  "modelName": "9-5",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F31%2Fe6e55ac0-d7b0-4640-99f5-d4ffed87a383%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F31%2Fe6e55ac0-d7b0-4640-99f5-d4ffed87a383%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "45418",
+                  "optionName": "",
+                  "modelId": "831",
+                  "modelName": "9-5",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F32%2Fe0f22143-a826-48a4-bff8-5b329b74aab5%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F32%2Fe0f22143-a826-48a4-bff8-5b329b74aab5%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2010 – 2012",
+          "yearFrom": 2010,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F30%2F06977911-b2f4-4378-bf78-292152984789%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F30%2F06977911-b2f4-4378-bf78-292152984789%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45377",
+                  "optionName": "",
+                  "modelId": "831",
+                  "modelName": "9-5",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1598,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F30%2F06977911-b2f4-4378-bf78-292152984789%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F30%2F06977911-b2f4-4378-bf78-292152984789%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "45438",
+                  "optionName": "",
+                  "modelId": "831",
+                  "modelName": "9-5",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1598,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F31%2F18f43dde-0487-4fd5-945a-61481cdee15a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F31%2F18f43dde-0487-4fd5-945a-61481cdee15a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6968",
+      "modelName": "9-7X",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2005 – 2009",
+          "yearFrom": 2005,
+          "yearTo": 2009,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F34%2F63dc42a1-3110-4ce1-80e5-daf8f49923c6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F34%2F63dc42a1-3110-4ce1-80e5-daf8f49923c6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "45449",
+                  "optionName": "",
+                  "modelId": "6968",
+                  "modelName": "9-7X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.2,
+                  "engineVolumeCc": 4157,
+                  "powerHp": 279,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F34%2F63dc42a1-3110-4ce1-80e5-daf8f49923c6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F34%2F63dc42a1-3110-4ce1-80e5-daf8f49923c6%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6969",
+      "modelName": "90",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1984 – 1987",
+          "yearFrom": 1984,
+          "yearTo": 1987,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F27%2Ff3e224e3-3f7e-4849-b5f8-a640f912096c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F27%2Ff3e224e3-3f7e-4849-b5f8-a640f912096c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "45047",
+                  "optionName": "",
+                  "modelId": "6969",
+                  "modelName": "90",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 100,
+                  "seats": 5,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F27%2Ff3e224e3-3f7e-4849-b5f8-a640f912096c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F27%2Ff3e224e3-3f7e-4849-b5f8-a640f912096c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "713",
+      "modelName": "900",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1978 – 1994",
+          "yearFrom": 1978,
+          "yearTo": 1994,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F28%2F453d0647-7bd9-4055-a011-40810e8b5411%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F28%2F453d0647-7bd9-4055-a011-40810e8b5411%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "69513",
+                  "optionName": "",
+                  "modelId": "713",
+                  "modelName": "900",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 100,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F28%2F8fdde99c-57d8-4fe6-8544-8477b1dae6b2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F28%2F8fdde99c-57d8-4fe6-8544-8477b1dae6b2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "12604",
+                  "optionName": "",
+                  "modelId": "713",
+                  "modelName": "900",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 100,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F29%2F6ece060e-01a4-41d6-80a9-63d56e56a74a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F29%2F6ece060e-01a4-41d6-80a9-63d56e56a74a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "45068",
+                  "optionName": "",
+                  "modelId": "713",
+                  "modelName": "900",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 126,
+                  "seats": 5,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F28%2Fe7c63a9b-ddf9-471f-9dde-2abd288fc501%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F28%2Fe7c63a9b-ddf9-471f-9dde-2abd288fc501%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45066",
+                  "optionName": "",
+                  "modelId": "713",
+                  "modelName": "900",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 107,
+                  "seats": 5,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F28%2F453d0647-7bd9-4055-a011-40810e8b5411%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F28%2F453d0647-7bd9-4055-a011-40810e8b5411%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "1993 – 1998",
+          "yearFrom": 1993,
+          "yearTo": 1998,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F28%2Fe46910cb-0010-45ec-bcea-c34fb9d4bc84%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F28%2Fe46910cb-0010-45ec-bcea-c34fb9d4bc84%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "69620",
+                  "optionName": "",
+                  "modelId": "713",
+                  "modelName": "900",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 131,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F27%2F92c9d130-9ef4-43bb-8d3e-4e71b5f74255%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F27%2F92c9d130-9ef4-43bb-8d3e-4e71b5f74255%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "12612",
+                  "optionName": "",
+                  "modelId": "713",
+                  "modelName": "900",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 131,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F28%2Fe46910cb-0010-45ec-bcea-c34fb9d4bc84%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F28%2Fe46910cb-0010-45ec-bcea-c34fb9d4bc84%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "45086",
+                  "optionName": "",
+                  "modelId": "713",
+                  "modelName": "900",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 131,
+                  "seats": 5,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F27%2Fbcffcecb-a9da-4b9b-af10-cbc403901960%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F27%2Fbcffcecb-a9da-4b9b-af10-cbc403901960%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "676",
+      "modelName": "9000",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1984 – 1994",
+          "yearFrom": 1984,
+          "yearTo": 1994,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F29%2F0619969f-afd3-41ef-a991-19ac6801237c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F29%2F0619969f-afd3-41ef-a991-19ac6801237c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+              "modifications": [
+                {
+                  "id": "45148",
+                  "optionName": "",
+                  "modelId": "676",
+                  "modelName": "9000",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 126,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F29%2F1d004c5c-61ac-49a7-b3a2-f0a266d15e29%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F29%2F1d004c5c-61ac-49a7-b3a2-f0a266d15e29%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45106",
+                  "optionName": "",
+                  "modelId": "676",
+                  "modelName": "9000",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 128,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F29%2F0619969f-afd3-41ef-a991-19ac6801237c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F29%2F0619969f-afd3-41ef-a991-19ac6801237c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "1991 – 1998",
+          "yearFrom": 1991,
+          "yearTo": 1998,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F29%2Fac7f93ab-aab3-4963-a447-91310a088d75%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F29%2Fac7f93ab-aab3-4963-a447-91310a088d75%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+              "modifications": [
+                {
+                  "id": "45160",
+                  "optionName": "",
+                  "modelId": "676",
+                  "modelName": "9000",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 128,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F29%2Fa3d878dc-2ad6-4618-9642-bc9b6359064d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F29%2Fa3d878dc-2ad6-4618-9642-bc9b6359064d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45131",
+                  "optionName": "",
+                  "modelId": "676",
+                  "modelName": "9000",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 131,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F29%2Fac7f93ab-aab3-4963-a447-91310a088d75%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F29%2Fac7f93ab-aab3-4963-a447-91310a088d75%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6970",
+      "modelName": "93",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1956 – 1960",
+          "yearFrom": 1956,
+          "yearTo": 1960,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F34%2F74d22faf-5491-437d-affc-fb9bdc562c31%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F34%2F74d22faf-5491-437d-affc-fb9bdc562c31%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "45048",
+                  "optionName": "",
+                  "modelId": "6970",
+                  "modelName": "93",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 0.7,
+                  "engineVolumeCc": 748,
+                  "powerHp": 33,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F34%2F74d22faf-5491-437d-affc-fb9bdc562c31%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F34%2F74d22faf-5491-437d-affc-fb9bdc562c31%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6971",
+      "modelName": "95",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1959 – 1978",
+          "yearFrom": 1959,
+          "yearTo": 1978,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F30%2F32d6d113-9a09-4515-95c2-f867a592206e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F30%2F32d6d113-9a09-4515-95c2-f867a592206e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "75",
+              "name": "Universal, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+              "modifications": [
+                {
+                  "id": "45049",
+                  "optionName": "",
+                  "modelId": "6971",
+                  "modelName": "95",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "75",
+                  "categoryName": "Universal, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 0.8,
+                  "engineVolumeCc": 841,
+                  "powerHp": 38,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F30%2F32d6d113-9a09-4515-95c2-f867a592206e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F30%2F32d6d113-9a09-4515-95c2-f867a592206e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6972",
+      "modelName": "96",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1960 – 1980",
+          "yearFrom": 1960,
+          "yearTo": 1980,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F34%2F080e254f-c93b-4031-8085-03a1d2351ee8%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F34%2F080e254f-c93b-4031-8085-03a1d2351ee8%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "45044",
+                  "optionName": "",
+                  "modelId": "6972",
+                  "modelName": "96",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 0.8,
+                  "engineVolumeCc": 841,
+                  "powerHp": 38,
+                  "seats": 5,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F34%2F080e254f-c93b-4031-8085-03a1d2351ee8%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F34%2F080e254f-c93b-4031-8085-03a1d2351ee8%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6973",
+      "modelName": "99",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1967 – 1984",
+          "yearFrom": 1967,
+          "yearTo": 1984,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F34%2F1c8566c2-9a5b-4aca-8ff2-66907d39f3be%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F34%2F1c8566c2-9a5b-4aca-8ff2-66907d39f3be%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "69606",
+                  "optionName": "",
+                  "modelId": "6973",
+                  "modelName": "99",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1985,
+                  "powerHp": 107,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F35%2Ff7342c44-7e55-4fee-8424-d1c11ecb01ab%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F35%2Ff7342c44-7e55-4fee-8424-d1c11ecb01ab%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            },
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "20569",
+                  "optionName": "",
+                  "modelId": "6973",
+                  "modelName": "99",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.9,
+                  "engineVolumeCc": 1855,
+                  "powerHp": 87,
+                  "seats": 5,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F34%2F0a7a1a3f-e251-4e26-9e74-d73605762dbf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F34%2F0a7a1a3f-e251-4e26-9e74-d73605762dbf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "45054",
+                  "optionName": "",
+                  "modelId": "6973",
+                  "modelName": "99",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1709,
+                  "powerHp": 81,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F14%2F34%2F1c8566c2-9a5b-4aca-8ff2-66907d39f3be%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F14%2F34%2F1c8566c2-9a5b-4aca-8ff2-66907d39f3be%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6974",
+      "modelName": "Sonett",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III",
+          "yearsLabel": "1970 – 1974",
+          "yearFrom": 1970,
+          "yearTo": 1974,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F18%2F43%2Ffde16ce0-f6d6-4e3b-92e2-efab797ce082%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F18%2F43%2Ffde16ce0-f6d6-4e3b-92e2-efab797ce082%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "45452",
+                  "optionName": "",
+                  "modelId": "6974",
+                  "modelName": "Sonett",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1498,
+                  "powerHp": 55,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F18%2F43%2Ffde16ce0-f6d6-4e3b-92e2-efab797ce082%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F18%2F43%2Ffde16ce0-f6d6-4e3b-92e2-efab797ce082%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

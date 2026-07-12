@@ -19,6 +19,10 @@ class VehicleCatalogFile {
     private List<Integer> engineVolumes;
     private List<VehicleFuelTypeEntry> fuelTypes;
     private List<VehicleOptionEntry> transmissions;
+    private List<VehicleOptionEntry> gears;
+    private List<VehicleOptionEntry> markets;
+    private List<VehicleOptionEntry> extras;
+    private List<VehicleOptionEntry> seats;
 }
 
 @Data

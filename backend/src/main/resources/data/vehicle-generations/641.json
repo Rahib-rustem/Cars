@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "641",
+  "makeName": "Aixam",
+  "fetchedAt": "2026-07-12T16:25:20.110156+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7951",
+      "modelName": "500",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2000 – 2004",
+          "yearFrom": 2000,
+          "yearTo": 2004,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F05%2F22%2F14%2F08%2F41%2F84f4b979-9787-48d4-a71f-3ae535a10520%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F05%2F22%2F14%2F08%2F41%2F84f4b979-9787-48d4-a71f-3ae535a10520%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "74559",
+                  "optionName": "",
+                  "modelId": "7951",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 0.5,
+                  "engineVolumeCc": 479,
+                  "powerHp": 10,
+                  "seats": 2,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F05%2F22%2F14%2F08%2F41%2F84f4b979-9787-48d4-a71f-3ae535a10520%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F05%2F22%2F14%2F08%2F41%2F84f4b979-9787-48d4-a71f-3ae535a10520%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

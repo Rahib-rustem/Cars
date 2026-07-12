@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "source": "cars-catalog",
-  "fetchedAt": "2026-07-10T07:26:05.606203+00:00",
+  "fetchedAt": "2026-07-12T16:31:26.921153+00:00",
   "popularMakeIds": [
     "4",
     "1",
@@ -21,7 +21,7 @@
       "id": "280",
       "name": "Abarth",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F28%2F04%2Fabffa099-dd57-486e-8757-3b88f47124c9%2Fabarth%4034x.png",
-      "adCount": 6,
+      "adCount": 5,
       "models": [
         {
           "id": "4079",
@@ -761,7 +761,7 @@
       "id": "9",
       "name": "Audi",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F31%2F01%2F39a381ca-8820-4b18-ae84-32664c4d9e22%2Faudi_-%20logo-100x62%4034x.png",
-      "adCount": 269,
+      "adCount": 260,
       "models": [
         {
           "id": "10",
@@ -1249,7 +1249,7 @@
       "id": "419",
       "name": "Avatr",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2023%2F05%2F15%2F17%2F55%2F32%2F5f5dad50-d9bf-4fe5-83c9-15eaa72f50ec%2Fblack.png",
-      "adCount": 26,
+      "adCount": 24,
       "models": [
         {
           "id": "8576",
@@ -1293,7 +1293,7 @@
       "id": "218",
       "name": "Baic",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F31%2F27%2Fd61e7162-c02b-4406-b2ae-596009917052%2Fbaic-seeklogo.com%4034x.png",
-      "adCount": 70,
+      "adCount": 65,
       "models": [
         {
           "id": "7221",
@@ -1613,7 +1613,7 @@
       "id": "226",
       "name": "BAW",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2014%2F11%2F12%2F18%2F05%2F08%2F810%2FBAW_logo.jpg",
-      "adCount": 23,
+      "adCount": 22,
       "models": [
         {
           "id": "8269",
@@ -1653,7 +1653,7 @@
       "id": "19",
       "name": "Bentley",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F32%2F02%2F939d83ef-ea41-4c4f-b57e-50e2e7cfb414%2Fbentley_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%201%20%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F%4034x.png",
-      "adCount": 52,
+      "adCount": 51,
       "models": [
         {
           "id": "2947",
@@ -1745,7 +1745,7 @@
       "id": "387",
       "name": "Bestune",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2022%2F02%2F08%2F14%2F43%2F59%2F5bc81407-77dd-4445-9252-8fcee0de4ac7%2Fbestune-logo-600x1100-show.png",
-      "adCount": 40,
+      "adCount": 43,
       "models": [
         {
           "id": "4226",
@@ -1829,7 +1829,7 @@
       "id": "3",
       "name": "BMW",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F18%2F16%2F49%2F07%2F31cc0b93-8144-4916-8a21-919d963d0525%2F1200px-BMW_logo_%28gray%29.svg%4054x.png",
-      "adCount": 2363,
+      "adCount": 2336,
       "models": [
         {
           "id": "5308",
@@ -3001,7 +3001,7 @@
       "id": "51",
       "name": "BYD",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F36%2F29%2Fa1184698-83b3-4dbb-9d00-f70b95474c24%2Fbyd_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%201%20%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F%4034x.png",
-      "adCount": 475,
+      "adCount": 465,
       "models": [
         {
           "id": "8736",
@@ -3285,7 +3285,7 @@
       "id": "38",
       "name": "Cadillac",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F36%2F47%2Faa2e9fef-1758-4d93-9180-5c1bf8e4ec75%2Fcadillac_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%201%20%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F%4034x.png",
-      "adCount": 29,
+      "adCount": 28,
       "models": [
         {
           "id": "6545",
@@ -3525,7 +3525,7 @@
       "id": "163",
       "name": "Changan",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F41%2F55%2F8c80ff6d-8cdb-4883-8dd4-8ada8892fcc1%2Fchangan_automobile-logo%4034x.png",
-      "adCount": 1439,
+      "adCount": 1401,
       "models": [
         {
           "id": "1856",
@@ -3845,7 +3845,7 @@
       "id": "52",
       "name": "Chery",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F58%2F54%2F53a28e16-7183-4625-a54c-54b32a0669ff%2Fchery-logo%4034x.png",
-      "adCount": 84,
+      "adCount": 89,
       "models": [
         {
           "id": "893",
@@ -4157,7 +4157,7 @@
       "id": "41",
       "name": "Chevrolet",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F18%2F16%2F53%2F06%2F2e705e42-c1df-42d2-bcdb-9abebbf92241%2FGroup%2015%4054x.png",
-      "adCount": 2277,
+      "adCount": 2261,
       "models": [
         {
           "id": "1350",
@@ -4549,7 +4549,7 @@
       "id": "10",
       "name": "Chrysler",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F26%2F34%2F97e82110-5a78-4379-9956-cb3ec5f5680e%2F68856711448e725dfafefe2b78cb3549%4034x.png",
-      "adCount": 16,
+      "adCount": 19,
       "models": [
         {
           "id": "5857",
@@ -5033,7 +5033,7 @@
       "id": "76",
       "name": "Dacia",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F13%2F00%2F35%2Fe99062b9-6066-440b-b90a-a8ae7b9f86ac%2FDacia-Logo%4034x.png",
-      "adCount": 35,
+      "adCount": 31,
       "models": [
         {
           "id": "6941",
@@ -5129,7 +5129,7 @@
       "id": "11",
       "name": "Daewoo",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F13%2F56%2F17%2Fa0aefd74-6dbc-4c0a-8829-6439525ad368%2Fdae_%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%201%20%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F%4034x.png",
-      "adCount": 267,
+      "adCount": 261,
       "models": [
         {
           "id": "79",
@@ -5269,7 +5269,7 @@
       "id": "66",
       "name": "Daihatsu",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F13%2F56%2F58%2Fe3a24337-761a-4a20-87af-f3cc8bc795e2%2Fdaihatsu%20%281%29%4034x.png",
-      "adCount": 1,
+      "adCount": 2,
       "models": [
         {
           "id": "3048",
@@ -5633,7 +5633,7 @@
       "id": "148",
       "name": "Dayun",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2013%2F05%2F22%2F11%2F04%2F17%2F582%2Flogol.jpg",
-      "adCount": 18,
+      "adCount": 15,
       "models": [
         {
           "id": "8456",
@@ -5869,7 +5869,7 @@
       "id": "60",
       "name": "Dodge",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2013%2F06%2F15%2F04%2F02%2F19%2F548%2FDodge17.png",
-      "adCount": 36,
+      "adCount": 35,
       "models": [
         {
           "id": "6802",
@@ -6037,7 +6037,7 @@
       "id": "117",
       "name": "DongFeng",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2013%2F05%2F22%2F11%2F11%2F34%2F520%2Fdongfeng.png",
-      "adCount": 44,
+      "adCount": 40,
       "models": [
         {
           "id": "7090",
@@ -6529,7 +6529,7 @@
       "id": "79",
       "name": "FAW",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2013%2F05%2F22%2F11%2F12%2F00%2F226%2FFAW_Car_logo.png",
-      "adCount": 9,
+      "adCount": 10,
       "models": [
         {
           "id": "6958",
@@ -6913,7 +6913,7 @@
       "id": "37",
       "name": "Fiat",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2013%2F06%2F14%2F20%2F43%2F18%2F389%2FFiat_1.png",
-      "adCount": 168,
+      "adCount": 163,
       "models": [
         {
           "id": "6527",
@@ -7181,7 +7181,7 @@
       "id": "2",
       "name": "Ford",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2013%2F06%2F14%2F20%2F43%2F33%2F434%2FFord.png",
-      "adCount": 2002,
+      "adCount": 2010,
       "models": [
         {
           "id": "1219",
@@ -7677,7 +7677,7 @@
       "id": "49",
       "name": "Foton",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2013%2F05%2F22%2F11%2F14%2F20%2F407%2Ffoton.png",
-      "adCount": 16,
+      "adCount": 15,
       "models": [
         {
           "id": "6708",
@@ -7805,7 +7805,7 @@
       "id": "175",
       "name": "GAC",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2014%2F03%2F27%2F14%2F35%2F10%2F646%2F_.jpg",
-      "adCount": 57,
+      "adCount": 58,
       "models": [
         {
           "id": "8251",
@@ -7989,7 +7989,7 @@
       "id": "21",
       "name": "GAZ",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F13%2F57%2F45%2F9f1ccc12-30e4-4d8c-9898-5083f179e587%2FGAZ%4034x.png",
-      "adCount": 607,
+      "adCount": 624,
       "models": [
         {
           "id": "870",
@@ -8481,7 +8481,7 @@
       "id": "376",
       "name": "Genesis",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F06%2F03%2F12%2F49%2F06%2Fba596860-f4e4-4617-81ba-ad63178cf60c%2FGenesis-Logo.png",
-      "adCount": 12,
+      "adCount": 13,
       "models": [
         {
           "id": "4037",
@@ -8693,7 +8693,7 @@
       "id": "50",
       "name": "GWM (Great Wall Motor)",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2023%2F11%2F01%2F18%2F01%2F46%2F8d53b29b-0d13-49bc-9e39-eb9be10f9723%2Fd9ca38f4a3574d403a3f7f8b1ce8cb60.png",
-      "adCount": 70,
+      "adCount": 75,
       "models": [
         {
           "id": "3140",
@@ -8997,7 +8997,7 @@
       "id": "242",
       "name": "Haval",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F14%2F34%2F42%2F94de5c8f-2145-4f55-812f-843b937065b6%2Fhaval%20%4034x.png",
-      "adCount": 66,
+      "adCount": 60,
       "models": [
         {
           "id": "7292",
@@ -9753,7 +9753,7 @@
       "id": "388",
       "name": "Hongqi",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2022%2F02%2F08%2F14%2F45%2F21%2F189c8a7c-2376-4ae5-87af-879e105efe62%2Fhongqi-logo-2018-800x600.png",
-      "adCount": 14,
+      "adCount": 17,
       "models": [
         {
           "id": "4239",
@@ -9881,7 +9881,7 @@
       "id": "13",
       "name": "Hummer",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F14%2F37%2F45%2Fb33e2913-bf67-44e3-8fde-f08ba15959bf%2Fhummer%4034x.png",
-      "adCount": 13,
+      "adCount": 14,
       "models": [
         {
           "id": "1041",
@@ -9941,7 +9941,7 @@
       "id": "1",
       "name": "Hyundai",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F18%2F16%2F53%2F24%2Fc163753b-fe58-4501-9b34-8b26ad3cf092%2Fhyundai-motor-company-2%20copy%4054x.png",
-      "adCount": 4276,
+      "adCount": 4255,
       "models": [
         {
           "id": "101",
@@ -10301,7 +10301,7 @@
       "id": "64",
       "name": "IJ",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F15%2F53%2F58%2F94fad6c4-7b6a-4bca-bfb5-9242c5415db9%2Fizh.png",
-      "adCount": 14,
+      "adCount": 15,
       "models": [
         {
           "id": "798",
@@ -10369,7 +10369,7 @@
       "id": "15",
       "name": "Infiniti",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F14%2F54%2F21%2F14930d6c-bb2b-4475-99c5-b9b3280a4296%2Finfiniti%4034x.png",
-      "adCount": 99,
+      "adCount": 100,
       "models": [
         {
           "id": "2311",
@@ -10593,7 +10593,7 @@
       "id": "116",
       "name": "Iran Khodro",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F14%2F54%2F52%2F27305997-6eb7-4124-aeeb-7cd5d260438d%2Firan%4034x.png",
-      "adCount": 60,
+      "adCount": 64,
       "models": [
         {
           "id": "7084",
@@ -10661,7 +10661,7 @@
       "id": "74",
       "name": "Isuzu",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F14%2F56%2F48%2F5395b31b-4ae2-4549-be71-6e728163dd20%2Fisuzu%4034x.png",
-      "adCount": 103,
+      "adCount": 104,
       "models": [
         {
           "id": "6916",
@@ -10797,7 +10797,7 @@
       "id": "67",
       "name": "Iveco",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F14%2F57%2F06%2F5d1e3450-de69-443e-8c74-f8fcd170ebed%2Fiveco%4034x.png",
-      "adCount": 30,
+      "adCount": 31,
       "models": [
         {
           "id": "6862",
@@ -10809,7 +10809,7 @@
       "id": "124",
       "name": "JAC",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F27%2F56%2Fb0770ce7-5b78-4b57-81a4-07dc03dae29f%2FNew_Jac_motors_logo%4034x.png",
-      "adCount": 92,
+      "adCount": 82,
       "models": [
         {
           "id": "7110",
@@ -11017,7 +11017,7 @@
       "id": "35",
       "name": "Jaguar",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F14%2F57%2F27%2F2658dcab-e47b-49b8-bfd7-da790add4b2e%2Fjaguar%4034x.png",
-      "adCount": 43,
+      "adCount": 45,
       "models": [
         {
           "id": "8182",
@@ -11121,7 +11121,7 @@
       "id": "36",
       "name": "Jeep",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F14%2F57%2F51%2F42b57558-78e6-4154-b5a7-ecd7ab4ef0e1%2Fjeep%4034x.png",
-      "adCount": 198,
+      "adCount": 207,
       "models": [
         {
           "id": "4637",
@@ -11201,7 +11201,7 @@
       "id": "384",
       "name": "JETOUR",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2022%2F01%2F18%2F11%2F53%2F21%2F2930e0df-1f3d-479a-a2a8-0db55af96369%2F12-1024x209.png",
-      "adCount": 69,
+      "adCount": 68,
       "models": [
         {
           "id": "4786",
@@ -11401,7 +11401,7 @@
       "id": "390",
       "name": "KAIYI",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2022%2F06%2F30%2F15%2F26%2F30%2Fd18c5d18-4467-45a1-aaf4-226f89504a5f%2F%D0%91%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.png",
-      "adCount": 14,
+      "adCount": 13,
       "models": [
         {
           "id": "4339",
@@ -11425,7 +11425,7 @@
       "id": "90",
       "name": "KamAz",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F14%2F58%2F42%2Fc302bd38-6035-425e-9169-f2cd93b657d3%2Fkamaz%4034x.png",
-      "adCount": 218,
+      "adCount": 219,
       "models": [
         {
           "id": "7042",
@@ -11505,7 +11505,7 @@
       "id": "282",
       "name": "Khazar",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F15%2F41%2F16%2F2f564f29-40ad-4f2c-b337-3172755bd5c2%2Fkhazar_logo%4034x.png",
-      "adCount": 143,
+      "adCount": 139,
       "models": [
         {
           "id": "4846",
@@ -11529,7 +11529,7 @@
       "id": "8",
       "name": "Kia",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F18%2F16%2F50%2F49%2F936b5858-fc12-4591-b7b0-5ab6185901f1%2F1280px-KIA_logo3.svg%4054x.png",
-      "adCount": 2925,
+      "adCount": 2860,
       "models": [
         {
           "id": "447",
@@ -11909,7 +11909,7 @@
       "id": "5",
       "name": "LADA (VAZ)",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F18%2F16%2F52%2F52%2F3ff4b2cf-b02a-4635-96be-4aa85d7ef6f4%2FBitmap%4054x.png",
-      "adCount": 4085,
+      "adCount": 4130,
       "models": [
         {
           "id": "244",
@@ -12133,7 +12133,7 @@
       "id": "43",
       "name": "Lamborghini",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F12%2F26%2F08%2F1b16aebe-823c-431a-8f6f-a98726e367f5%2F1200px-Lamborghini_Logo.svg%4034x.png",
-      "adCount": 8,
+      "adCount": 6,
       "models": [
         {
           "id": "6631",
@@ -12365,7 +12365,7 @@
       "id": "20",
       "name": "Land Rover",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F01%2F00%2F7b57925a-946a-4a91-ac70-c330a0e643c2%2Fland-rover%4034x.png",
-      "adCount": 860,
+      "adCount": 881,
       "models": [
         {
           "id": "242",
@@ -12465,7 +12465,7 @@
       "id": "459",
       "name": "Leapmotor",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2023%2F08%2F07%2F11%2F59%2F43%2F6f436db2-60b8-4681-8ce2-2b97280c5d79%2FLeapmotor_logo.png",
-      "adCount": 18,
+      "adCount": 16,
       "models": [
         {
           "id": "4902",
@@ -12505,7 +12505,7 @@
       "id": "14",
       "name": "Lexus",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F01%2F56%2F48798fcf-60de-4917-b3ca-4742c216cab1%2Flexus%4034x.png",
-      "adCount": 398,
+      "adCount": 401,
       "models": [
         {
           "id": "1921",
@@ -12917,7 +12917,7 @@
       "id": "412",
       "name": "Li Auto",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2023%2F04%2F04%2F18%2F02%2F15%2F09c5fdf5-240a-4335-be6b-5dd91532e77f%2FLi_Auto_logo.svg.png",
-      "adCount": 84,
+      "adCount": 88,
       "models": [
         {
           "id": "9132",
@@ -12965,7 +12965,7 @@
       "id": "87",
       "name": "Lifan",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F03%2F01%2F6ed20bae-4e46-4ae3-b47c-6383fbdf1eb2%2Flifan%4034x.png",
-      "adCount": 33,
+      "adCount": 37,
       "models": [
         {
           "id": "1297",
@@ -13069,7 +13069,7 @@
       "id": "46",
       "name": "Lincoln",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F03%2F20%2Ff5925ebe-4b11-4042-a65e-fc642d987714%2Flincoln%4034x.png",
-      "adCount": 20,
+      "adCount": 21,
       "models": [
         {
           "id": "2707",
@@ -13297,7 +13297,7 @@
       "id": "103",
       "name": "LuAz",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F04%2F19%2F735d0d73-cbf0-41a8-b925-616d71691589%2Fluaz%4034x.png",
-      "adCount": 4,
+      "adCount": 3,
       "models": [
         {
           "id": "7065",
@@ -13361,7 +13361,7 @@
       "id": "414",
       "name": "Lynk & Co",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2023%2F04%2F14%2F12%2F47%2F35%2F374c12c0-d614-4ce9-9004-cfec295cb772%2FLynk_%26_Co_2016_logo.svg.png",
-      "adCount": 80,
+      "adCount": 72,
       "models": [
         {
           "id": "4713",
@@ -13505,7 +13505,7 @@
       "id": "423",
       "name": "Maple",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2023%2F07%2F04%2F15%2F31%2F06%2F9d845ae9-8fc4-4b96-a9ef-ad14f48164ff%2FAuto-sales-statistics-China-Maple-logo.jpg",
-      "adCount": 8,
+      "adCount": 10,
       "models": [
         {
           "id": "4841",
@@ -13889,7 +13889,7 @@
       "id": "26",
       "name": "Mazda",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F23%2F14%2Fcf54695d-c410-4921-a30f-7fd1964c345d%2FMazda-Logo%4034x.png",
-      "adCount": 147,
+      "adCount": 149,
       "models": [
         {
           "id": "6301",
@@ -14345,7 +14345,7 @@
       "id": "4",
       "name": "Mercedes",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F18%2F16%2F53%2F52%2Fc0231997-84f3-4e49-8a46-15d634db7502%2Fmercedes-benz-9%4054x.png",
-      "adCount": 6295,
+      "adCount": 6214,
       "models": [
         {
           "id": "5345",
@@ -17321,7 +17321,7 @@
       "id": "47",
       "name": "Mercury",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F23%2F53%2F2dd3b74b-1a88-42e2-8862-1fe712b9123a%2Fmercury%4034x.png",
-      "adCount": 1,
+      "adCount": 2,
       "models": [
         {
           "id": "6682",
@@ -17413,7 +17413,7 @@
       "id": "127",
       "name": "MG",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F24%2F25%2Fa2e1928a-8a0a-4334-95b8-8cc8b1b60e46%2FMG%4034x.png",
-      "adCount": 38,
+      "adCount": 36,
       "models": [
         {
           "id": "1230",
@@ -17621,7 +17621,7 @@
       "id": "31",
       "name": "Mini",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F25%2F35%2Fde414ae2-ee6e-4105-a2a1-6cf93130f06e%2Fmini%4034x.png",
-      "adCount": 46,
+      "adCount": 47,
       "models": [
         {
           "id": "8081",
@@ -17701,7 +17701,7 @@
       "id": "6",
       "name": "Mitsubishi",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F25%2F54%2F195de55c-89a6-474c-b72d-8dfeeb259e89%2Fmitsu%4034x.png",
-      "adCount": 539,
+      "adCount": 535,
       "models": [
         {
           "id": "5667",
@@ -18225,7 +18225,7 @@
       "id": "81",
       "name": "Moskvich",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F26%2F21%2F8f37fc6f-5bda-428f-99ef-06d0f11a0ce7%2Fmoskvich%4034x.png",
-      "adCount": 16,
+      "adCount": 14,
       "models": [
         {
           "id": "6975",
@@ -18457,7 +18457,7 @@
       "id": "7",
       "name": "Nissan",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F28%2F19%2Ff46049f3-6243-4379-82e3-dffe8224c26f%2Fnissan-logo-2013-700x700%4034x.png",
-      "adCount": 1332,
+      "adCount": 1303,
       "models": [
         {
           "id": "5724",
@@ -19173,7 +19173,7 @@
       "id": "29",
       "name": "Opel",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F18%2F16%2F54%2F26%2F86e211e9-0113-49ae-8785-12a96e1c0acc%2Fopel-2%4054x.png",
-      "adCount": 1652,
+      "adCount": 1612,
       "models": [
         {
           "id": "6393",
@@ -19597,7 +19597,7 @@
       "id": "16",
       "name": "Peugeot",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F30%2F18%2F026915fd-6fd9-4efe-9705-d000a8b2e8f6%2FPeugeot_newlogo%4034x.png",
-      "adCount": 64,
+      "adCount": 59,
       "models": [
         {
           "id": "229",
@@ -19969,7 +19969,7 @@
       "id": "396",
       "name": "Polestar",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2022%2F08%2F08%2F11%2F16%2F49%2F5294c059-e0ed-4d88-b18e-96c3e5d55fe9%2Fpng-transparent-polestar-hd-logo.png",
-      "adCount": 7,
+      "adCount": 6,
       "models": [
         {
           "id": "4384",
@@ -19993,7 +19993,7 @@
       "id": "48",
       "name": "Pontiac",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2013%2F06%2F15%2F04%2F07%2F51%2F816%2Fpontiac.png",
-      "adCount": 0,
+      "adCount": 1,
       "models": [
         {
           "id": "6692",
@@ -20109,7 +20109,7 @@
       "id": "32",
       "name": "Porsche",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F56%2F23%2F0df96f44-68e6-425b-9eff-a877b62fb6b1%2FPorsche_logo.png",
-      "adCount": 196,
+      "adCount": 185,
       "models": [
         {
           "id": "6439",
@@ -20761,7 +20761,7 @@
       "id": "272",
       "name": "Ravon",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F31%2F36%2Ff66bd529-7b61-4f0d-88ea-056e29c4c63c%2Fravon%4034x.png",
-      "adCount": 70,
+      "adCount": 67,
       "models": [
         {
           "id": "3269",
@@ -20825,7 +20825,7 @@
       "id": "17",
       "name": "Renault",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F43%2F18%2F7f63f2da-c1ca-4952-8bc2-cad02f17d26a%2Funnamed%20%282%29%4034x.png",
-      "adCount": 285,
+      "adCount": 282,
       "models": [
         {
           "id": "6024",
@@ -21557,7 +21557,7 @@
       "id": "477",
       "name": "ROX (Polar Stone)",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2024%2F03%2F14%2F11%2F46%2F45%2Faecee2ab-c402-4ca0-9532-28dddbf44804%2Flogog.png",
-      "adCount": 46,
+      "adCount": 42,
       "models": [
         {
           "id": "5228",
@@ -21573,7 +21573,7 @@
       "id": "80",
       "name": "Saab",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F32%2F50%2F9fcf4d14-b3d1-476e-adf8-fed464c3d1d1%2Fsaab%4034x.png",
-      "adCount": 0,
+      "adCount": 1,
       "models": [
         {
           "id": "6966",
@@ -21633,7 +21633,7 @@
       "id": "94",
       "name": "Saipa",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F33%2F38%2F3015f5cb-386a-44ce-ac27-bf573a2425a4%2Fsaipa%4034x.png",
-      "adCount": 69,
+      "adCount": 70,
       "models": [
         {
           "id": "1237",
@@ -21801,7 +21801,7 @@
       "id": "59",
       "name": "SEAT",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F34%2F21%2F85518cff-026e-4024-ab03-bd856bc5fb48%2Fseat%4034x.png",
-      "adCount": 37,
+      "adCount": 40,
       "models": [
         {
           "id": "8181",
@@ -21913,7 +21913,7 @@
       "id": "460",
       "name": "Seres Aito",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2023%2F08%2F08%2F00%2F34%2F20%2F1eb135a7-2bf6-4893-95e4-32e73375e2f4%2FAITO_brand_logo.png",
-      "adCount": 21,
+      "adCount": 16,
       "models": [
         {
           "id": "4905",
@@ -22173,7 +22173,7 @@
       "id": "61",
       "name": "Smart",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F37%2F03%2F42ecc23d-40ff-4178-b905-1018669e2afa%2Fsmart%4034x.png",
-      "adCount": 0,
+      "adCount": 2,
       "models": [
         {
           "id": "6820",
@@ -22365,7 +22365,7 @@
       "id": "45",
       "name": "Ssang Yong",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F38%2F08%2Fe1018f27-a3c7-47c3-9ba1-710b8a743bbc%2Fssang%4034x.png",
-      "adCount": 29,
+      "adCount": 30,
       "models": [
         {
           "id": "556",
@@ -22509,7 +22509,7 @@
       "id": "34",
       "name": "Subaru",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F39%2F26%2F39874bfd-d84b-45c3-aeaa-cfb106341e6b%2Fsubaru%4034x.png",
-      "adCount": 55,
+      "adCount": 56,
       "models": [
         {
           "id": "6485",
@@ -22701,7 +22701,7 @@
       "id": "33",
       "name": "Suzuki",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2025%2F09%2F24%2F16%2F09%2F25%2F0299ee0d-8937-4159-a38c-cce11b4c3721%2F4513_SdFmiiX51JZHxZnCDO0xMg.png",
-      "adCount": 62,
+      "adCount": 66,
       "models": [
         {
           "id": "6450",
@@ -23149,7 +23149,7 @@
       "id": "245",
       "name": "Tesla",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F40%2F56%2Fa9d7c447-7482-4358-b0e4-368b6c310b76%2Ftesla%4034x.png",
-      "adCount": 109,
+      "adCount": 111,
       "models": [
         {
           "id": "3752",
@@ -23229,7 +23229,7 @@
       "id": "39",
       "name": "Tofas",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F41%2F13%2Fdef079cf-d227-4f91-a44a-ee8df729e3a0%2Ftofas%4034x.png",
-      "adCount": 142,
+      "adCount": 143,
       "models": [
         {
           "id": "412",
@@ -23273,7 +23273,7 @@
       "id": "23",
       "name": "Toyota",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F18%2F16%2F54%2F44%2F9d109024-d1c6-436c-a735-865be0b23edc%2Ftoyota%20copy%203%4054x.png",
-      "adCount": 2965,
+      "adCount": 2929,
       "models": [
         {
           "id": "6104",
@@ -24173,7 +24173,7 @@
       "id": "233",
       "name": "Triumph",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2015%2F02%2F09%2F16%2F45%2F36%2F399%2Ftriumph_motorcycle_logo_vector.jpg",
-      "adCount": 3,
+      "adCount": 2,
       "models": [
         {
           "id": "7271",
@@ -24289,7 +24289,7 @@
       "id": "53",
       "name": "UAZ",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F42%2F23%2F73a82eeb-b059-46d3-acc4-7e7a8263e368%2Fuaz%4034x.png",
-      "adCount": 49,
+      "adCount": 50,
       "models": [
         {
           "id": "1021",
@@ -24605,7 +24605,7 @@
       "id": "24",
       "name": "Volkswagen",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F44%2F12%2F40358e7e-aa9b-4ba4-8f72-89fb072904b9%2Fvolks%4034x.png",
-      "adCount": 684,
+      "adCount": 658,
       "models": [
         {
           "id": "6228",
@@ -24985,7 +24985,7 @@
       "id": "25",
       "name": "Volvo",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F44%2F30%2F13e6c6dc-4c21-4340-a3e8-5007bd93c5bf%2FVolvo_Logo%4034x.png",
-      "adCount": 88,
+      "adCount": 86,
       "models": [
         {
           "id": "6265",
@@ -25285,7 +25285,7 @@
       "id": "417",
       "name": "Voyah",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2023%2F05%2F08%2F13%2F15%2F03%2F276260fd-e687-4460-a782-b7fe0aef383c%2FVoyah-Logo-2.webp",
-      "adCount": 57,
+      "adCount": 54,
       "models": [
         {
           "id": "8260",
@@ -25437,7 +25437,7 @@
       "id": "404",
       "name": "Wuling",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2022%2F10%2F31%2F16%2F08%2F47%2Fe5d62fab-75d8-4d59-9d67-04f262dd326a%2Fwuling-logo.png",
-      "adCount": 9,
+      "adCount": 10,
       "models": [
         {
           "id": "4455",
@@ -25601,7 +25601,7 @@
       "id": "421",
       "name": "XPeng",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2023%2F06%2F12%2F16%2F21%2F56%2Fa396f37b-a2d2-461f-90b3-c58a82d34902%2Fxpeng-logo-2021-2700x1100.png",
-      "adCount": 14,
+      "adCount": 16,
       "models": [
         {
           "id": "4814",
@@ -25721,7 +25721,7 @@
       "id": "57",
       "name": "ZAZ",
       "logoUrl": "https://turbo.azstatic.com/uploads/makelogo/2021%2F05%2F17%2F16%2F45%2F36%2Fead913fb-bab0-4b29-a481-4a3ae9154def%2Fzaz%4034x.png",
-      "adCount": 15,
+      "adCount": 14,
       "models": [
         {
           "id": "6787",
@@ -26480,6 +26480,150 @@
     {
       "id": "1",
       "name": "Mexaniki (MT)"
+    }
+  ],
+  "gears": [
+    {
+      "id": "1",
+      "name": "Arxa"
+    },
+    {
+      "id": "3",
+      "name": "Tam"
+    },
+    {
+      "id": "2",
+      "name": "Ön"
+    }
+  ],
+  "markets": [
+    {
+      "id": "1",
+      "name": "Amerika"
+    },
+    {
+      "id": "2",
+      "name": "Avropa"
+    },
+    {
+      "id": "9",
+      "name": "Digər"
+    },
+    {
+      "id": "6",
+      "name": "Dubay"
+    },
+    {
+      "id": "5",
+      "name": "Koreya"
+    },
+    {
+      "id": "8",
+      "name": "Rusiya"
+    },
+    {
+      "id": "7",
+      "name": "Rəsmi diler"
+    },
+    {
+      "id": "4",
+      "name": "Yaponiya"
+    },
+    {
+      "id": "42",
+      "name": "Çin"
+    }
+  ],
+  "extras": [
+    {
+      "id": "18",
+      "name": "360º kamera"
+    },
+    {
+      "id": "5",
+      "name": "ABS"
+    },
+    {
+      "id": "15",
+      "name": "Arxa görüntü kamerası"
+    },
+    {
+      "id": "13",
+      "name": "Dəri salon"
+    },
+    {
+      "id": "11",
+      "name": "Kondisioner"
+    },
+    {
+      "id": "14",
+      "name": "Ksenon lampalar"
+    },
+    {
+      "id": "7",
+      "name": "Lyuk"
+    },
+    {
+      "id": "9",
+      "name": "Mərkəzi qapanma"
+    },
+    {
+      "id": "12",
+      "name": "Oturacaqların isidilməsi"
+    },
+    {
+      "id": "17",
+      "name": "Oturacaqların ventilyasiyası"
+    },
+    {
+      "id": "10",
+      "name": "Park radarı"
+    },
+    {
+      "id": "16",
+      "name": "Yan pərdələr"
+    },
+    {
+      "id": "8",
+      "name": "Yağış sensoru"
+    },
+    {
+      "id": "4",
+      "name": "Yüngül lehimli disklər"
+    }
+  ],
+  "seats": [
+    {
+      "id": "1",
+      "name": "1"
+    },
+    {
+      "id": "2",
+      "name": "2"
+    },
+    {
+      "id": "3",
+      "name": "3"
+    },
+    {
+      "id": "4",
+      "name": "4"
+    },
+    {
+      "id": "5",
+      "name": "5"
+    },
+    {
+      "id": "6",
+      "name": "6"
+    },
+    {
+      "id": "7",
+      "name": "7"
+    },
+    {
+      "id": "8",
+      "name": "8+"
     }
   ]
 }

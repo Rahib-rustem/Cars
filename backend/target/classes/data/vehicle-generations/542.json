@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "542",
+  "makeName": "Horch",
+  "fetchedAt": "2026-07-12T16:26:50.123780+00:00",
+  "modelCount": 2,
+  "models": [
+    {
+      "modelId": "7584",
+      "modelName": "830",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1933 – 1940",
+          "yearFrom": 1933,
+          "yearTo": 1940,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F30%2F54e49364-e16d-4d0d-9329-3891ed0b14c2%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F30%2F54e49364-e16d-4d0d-9329-3891ed0b14c2%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "52037",
+                  "optionName": "",
+                  "modelId": "7584",
+                  "modelName": "830",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3004,
+                  "powerHp": 70,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F30%2Ffdcf633f-2b79-48ca-9399-55b6dfaea06e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F30%2Ffdcf633f-2b79-48ca-9399-55b6dfaea06e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "22387",
+                  "optionName": "",
+                  "modelId": "7584",
+                  "modelName": "830",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3004,
+                  "powerHp": 70,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F30%2F54e49364-e16d-4d0d-9329-3891ed0b14c2%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F30%2F54e49364-e16d-4d0d-9329-3891ed0b14c2%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7585",
+      "modelName": "853",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1935 – 1939",
+          "yearFrom": 1935,
+          "yearTo": 1939,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F31%2F25195847-b0bf-4c7a-97a2-e8d887029e00%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F31%2F25195847-b0bf-4c7a-97a2-e8d887029e00%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "22395",
+                  "optionName": "",
+                  "modelId": "7585",
+                  "modelName": "853",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4944,
+                  "powerHp": 100,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F31%2Fcc733781-97ee-448c-81d2-f18288385536%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F31%2Fcc733781-97ee-448c-81d2-f18288385536%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            },
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "22401",
+                  "optionName": "",
+                  "modelId": "7585",
+                  "modelName": "853",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4944,
+                  "powerHp": 100,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F31%2F25195847-b0bf-4c7a-97a2-e8d887029e00%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F31%2F25195847-b0bf-4c7a-97a2-e8d887029e00%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "22402",
+                  "optionName": "",
+                  "modelId": "7585",
+                  "modelName": "853",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4944,
+                  "powerHp": 100,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F31%2F588a84aa-07b5-4b72-bdfe-d780f9b046de%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F31%2F588a84aa-07b5-4b72-bdfe-d780f9b046de%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

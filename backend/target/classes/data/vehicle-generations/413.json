@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "413",
+  "makeName": "Togg",
+  "fetchedAt": "2026-07-12T16:28:53.881952+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "4710",
+      "modelName": "T10X",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F21%2F30%2Fd4d3af37-6f8b-42bc-ae1b-67c1565c66cf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F21%2F30%2Fd4d3af37-6f8b-42bc-ae1b-67c1565c66cf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "70761",
+                  "optionName": "Standard Range",
+                  "modelId": "4710",
+                  "modelName": "T10X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 210,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F21%2F30%2Fd4d3af37-6f8b-42bc-ae1b-67c1565c66cf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F21%2F30%2Fd4d3af37-6f8b-42bc-ae1b-67c1565c66cf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

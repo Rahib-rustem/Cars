@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "396",
+  "makeName": "Polestar",
+  "fetchedAt": "2026-07-12T16:28:03.845637+00:00",
+  "modelCount": 4,
+  "models": [
+    {
+      "modelId": "4384",
+      "modelName": "1",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2017 – i.z.",
+          "yearFrom": 2017,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F11%2F05%2F7f753848-194e-4d2f-ac7c-8058b3ba91b7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F11%2F05%2F7f753848-194e-4d2f-ac7c-8058b3ba91b7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "42904",
+                  "optionName": "Twincharged PHEV",
+                  "modelId": "4384",
+                  "modelName": "1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1969,
+                  "powerHp": 305,
+                  "seats": null,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F11%2F05%2F7f753848-194e-4d2f-ac7c-8058b3ba91b7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F11%2F05%2F7f753848-194e-4d2f-ac7c-8058b3ba91b7%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4385",
+      "modelName": "2",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – i.z.",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F11%2F05%2Fc4d4fe21-1cec-4e47-b024-ce942a874185%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F11%2F05%2Fc4d4fe21-1cec-4e47-b024-ce942a874185%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+              "modifications": [
+                {
+                  "id": "14252",
+                  "optionName": "",
+                  "modelId": "4385",
+                  "modelName": "2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 402,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F11%2F05%2Fc4d4fe21-1cec-4e47-b024-ce942a874185%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F11%2F05%2Fc4d4fe21-1cec-4e47-b024-ce942a874185%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F38%2F51%2Fc1df3683-69c5-4f1d-9536-86161693657a%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F38%2F51%2Fc1df3683-69c5-4f1d-9536-86161693657a%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+              "modifications": [
+                {
+                  "id": "73303",
+                  "optionName": "69 kWh Standard Range Single Motor",
+                  "modelId": "4385",
+                  "modelName": "2",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 272,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F38%2F51%2Fc1df3683-69c5-4f1d-9536-86161693657a%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F38%2F51%2Fc1df3683-69c5-4f1d-9536-86161693657a%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7354",
+      "modelName": "3",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – i.z.",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F11%2F06%2Fd905b40d-c8e8-4f12-8903-7fbcbc177fbd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F11%2F06%2Fd905b40d-c8e8-4f12-8903-7fbcbc177fbd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "72",
+              "name": "SUV Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+              "modifications": [
+                {
+                  "id": "53448",
+                  "optionName": "",
+                  "modelId": "7354",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 490,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F11%2F06%2Fd905b40d-c8e8-4f12-8903-7fbcbc177fbd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F11%2F06%2Fd905b40d-c8e8-4f12-8903-7fbcbc177fbd%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7355",
+      "modelName": "4",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F22%2F14%2F143bf4b7-4e16-450d-bb18-de6cb4c78d51%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F22%2F14%2F143bf4b7-4e16-450d-bb18-de6cb4c78d51%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "72",
+              "name": "SUV Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+              "modifications": [
+                {
+                  "id": "70827",
+                  "optionName": "",
+                  "modelId": "7355",
+                  "modelName": "4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 272,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F22%2F14%2F143bf4b7-4e16-450d-bb18-de6cb4c78d51%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F22%2F14%2F143bf4b7-4e16-450d-bb18-de6cb4c78d51%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

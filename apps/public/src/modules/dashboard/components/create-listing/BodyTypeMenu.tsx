@@ -12,13 +12,14 @@ interface Props {
   modelId: string;
   modelName: string;
   value: string;
-  onChange: (bodyType: string) => void;
+  categories?: VehicleOption[];
+  onChange: (bodyType: string, categoryId?: string) => void;
   error?: string;
   autoOpen?: boolean;
   embedded?: boolean;
 }
 
-export function BodyTypeMenu({ makeId, modelId, modelName, value, onChange, error, autoOpen = false, embedded = false }: Props) {
+export function BodyTypeMenu({ makeId, modelId, modelName, value, categories, onChange, error, autoOpen = false, embedded = false }: Props) {
   const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -28,6 +29,10 @@ export function BodyTypeMenu({ makeId, modelId, modelName, value, onChange, erro
   const disabled = !makeId || !modelId;
 
   const loadCategories = useCallback(async () => {
+    if (categories && categories.length > 0) {
+      setOptions(categories);
+      return;
+    }
     if (!makeId || !modelId) return;
     setLoading(true);
     try {
@@ -38,7 +43,7 @@ export function BodyTypeMenu({ makeId, modelId, modelName, value, onChange, erro
     } finally {
       setLoading(false);
     }
-  }, [makeId, modelId, modelName]);
+  }, [categories, makeId, modelId, modelName]);
 
   useEffect(() => {
     if (autoOpen && !disabled) {
@@ -104,7 +109,7 @@ export function BodyTypeMenu({ makeId, modelId, modelName, value, onChange, erro
                     key={opt.id}
                     type="button"
                     onClick={() => {
-                      onChange(opt.name);
+                      onChange(opt.name, opt.id);
                       setOpen(false);
                     }}
                     className={cn(

@@ -69,6 +69,14 @@ public class Car {
     private Integer doors;
     private Integer seats;
 
+    private String generationId;
+    private String modificationId;
+    private String drivetrain;
+    private String marketId;
+
+    @Column(length = 2000)
+    private String extras;
+
     @Column(length = 4000)
     private String description;
 

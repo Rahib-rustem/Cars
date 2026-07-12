@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "701",
+  "makeName": "Oting",
+  "fetchedAt": "2026-07-12T16:27:56.314366+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "8327",
+      "modelName": "Palasso",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – i.z.",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F11%2F01%2F19%2F19%2F24%2F62ba7808-1a89-411b-a682-6767fa7b7f1b%2F82570_03Jwy_e00fC2mfxpGD9upA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F11%2F01%2F19%2F19%2F24%2F62ba7808-1a89-411b-a682-6767fa7b7f1b%2F82570_03Jwy_e00fC2mfxpGD9upA.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "80318",
+                  "optionName": "",
+                  "modelId": "8327",
+                  "modelName": "Palasso",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1997,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F11%2F01%2F19%2F19%2F24%2F62ba7808-1a89-411b-a682-6767fa7b7f1b%2F82570_03Jwy_e00fC2mfxpGD9upA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F11%2F01%2F19%2F19%2F24%2F62ba7808-1a89-411b-a682-6767fa7b7f1b%2F82570_03Jwy_e00fC2mfxpGD9upA.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

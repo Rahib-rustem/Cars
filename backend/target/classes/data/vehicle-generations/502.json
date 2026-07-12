@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "502",
+  "makeName": "Byvin",
+  "fetchedAt": "2026-07-12T16:25:49.404568+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7466",
+      "modelName": "BD132J (CoCo)",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2011 – 2016",
+          "yearFrom": 2011,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F55%2F51%2F3c123a7e-3ada-4e8a-903e-541f5cecdb4f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F55%2F51%2F3c123a7e-3ada-4e8a-903e-541f5cecdb4f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "65494",
+                  "optionName": "",
+                  "modelId": "7466",
+                  "modelName": "BD132J (CoCo)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 2,
+                  "seats": 2,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F55%2F51%2F3c123a7e-3ada-4e8a-903e-541f5cecdb4f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F55%2F51%2F3c123a7e-3ada-4e8a-903e-541f5cecdb4f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

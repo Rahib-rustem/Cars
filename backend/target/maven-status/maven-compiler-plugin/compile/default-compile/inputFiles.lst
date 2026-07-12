@@ -158,12 +158,17 @@
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/VehicleCatalogController.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/VehicleCatalogFile.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/VehicleCatalogService.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/VehicleGenerationsFile.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/VehicleModelSpecsFile.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/VehicleProfileFilter.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleColorResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleFuelTypeResponse.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleGenerationResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleMakeResponse.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleMakesGroupedResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleMetaResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleModelProfileResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleModelResponse.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleModificationResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleOptionResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/vehicle/dto/VehicleVariantResponse.java

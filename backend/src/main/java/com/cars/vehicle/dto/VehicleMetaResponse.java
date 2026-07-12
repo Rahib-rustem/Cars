@@ -14,6 +14,10 @@ public class VehicleMetaResponse {
     private List<Integer> engineVolumes;
     private List<VehicleFuelTypeResponse> fuelTypes;
     private List<VehicleOptionResponse> transmissions;
+    private List<VehicleOptionResponse> gears;
+    private List<VehicleOptionResponse> markets;
+    private List<VehicleOptionResponse> extras;
+    private List<VehicleOptionResponse> seats;
     private String source;
     private String fetchedAt;
 }

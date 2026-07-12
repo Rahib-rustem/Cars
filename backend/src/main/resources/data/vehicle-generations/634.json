@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "634",
+  "makeName": "ZIS",
+  "fetchedAt": "2026-07-12T16:29:21.043523+00:00",
+  "modelCount": 2,
+  "models": [
+    {
+      "modelId": "7916",
+      "modelName": "101",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1936 – 1941",
+          "yearFrom": 1936,
+          "yearTo": 1941,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F25%2F88334cb0-2a07-436a-bf14-9d97035c1769%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F25%2F88334cb0-2a07-436a-bf14-9d97035c1769%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "66",
+              "name": "Limuzin",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+              "modifications": [
+                {
+                  "id": "8545",
+                  "optionName": "",
+                  "modelId": "7916",
+                  "modelName": "101",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 5.8,
+                  "engineVolumeCc": 5750,
+                  "powerHp": 110,
+                  "seats": 7,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F25%2F88334cb0-2a07-436a-bf14-9d97035c1769%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F25%2F88334cb0-2a07-436a-bf14-9d97035c1769%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7917",
+      "modelName": "110",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1945 – 1958",
+          "yearFrom": 1945,
+          "yearTo": 1958,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F25%2Ff67f7d5b-a870-45fe-98a2-f020fd270c94%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F25%2Ff67f7d5b-a870-45fe-98a2-f020fd270c94%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "66",
+              "name": "Limuzin",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+              "modifications": [
+                {
+                  "id": "8547",
+                  "optionName": "",
+                  "modelId": "7917",
+                  "modelName": "110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6005,
+                  "powerHp": 140,
+                  "seats": 7,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F25%2Ff67f7d5b-a870-45fe-98a2-f020fd270c94%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F25%2Ff67f7d5b-a870-45fe-98a2-f020fd270c94%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

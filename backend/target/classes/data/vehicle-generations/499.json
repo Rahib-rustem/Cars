@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "499",
+  "makeName": "Bremach",
+  "fetchedAt": "2026-07-12T16:25:44.174933+00:00",
+  "modelCount": 2,
+  "models": [
+    {
+      "modelId": "7459",
+      "modelName": "Brio",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2021",
+          "yearFrom": 2021,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F54%2F2fafc33d-925d-4187-aae8-b616a2c4cb80%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F54%2F2fafc33d-925d-4187-aae8-b616a2c4cb80%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "modifications": [
+                {
+                  "id": "60360",
+                  "optionName": "",
+                  "modelId": "7459",
+                  "modelName": "Brio",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2693,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F54%2F2fafc33d-925d-4187-aae8-b616a2c4cb80%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F54%2F2fafc33d-925d-4187-aae8-b616a2c4cb80%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7460",
+      "modelName": "Taos",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2021",
+          "yearFrom": 2021,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F54%2F67080dc8-af48-47d8-982e-21615271407b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F54%2F67080dc8-af48-47d8-982e-21615271407b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "56929",
+                  "optionName": "",
+                  "modelId": "7460",
+                  "modelName": "Taos",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2693,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F54%2F67080dc8-af48-47d8-982e-21615271407b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F54%2F67080dc8-af48-47d8-982e-21615271407b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

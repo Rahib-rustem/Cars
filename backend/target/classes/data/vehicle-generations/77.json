@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "77",
+  "makeName": "Willys",
+  "fetchedAt": "2026-07-12T16:29:10.480416+00:00",
+  "modelCount": 4,
+  "models": [
+    {
+      "modelId": "6947",
+      "modelName": "CJ",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (CJ3)",
+          "yearsLabel": "1949 – 1968",
+          "yearFrom": 1949,
+          "yearTo": 1968,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F09%2Fc29f411a-1bea-4ca4-8965-4ae41d89e31c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F09%2Fc29f411a-1bea-4ca4-8965-4ae41d89e31c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "69",
+              "name": "Offroader / SUV, açıq",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_open-8d02915ba595bb55c9b69f8a3506302b608d7f161a9cd1ad26f0e2476237539b.png",
+              "modifications": [
+                {
+                  "id": "56957",
+                  "optionName": "",
+                  "modelId": "6947",
+                  "modelName": "CJ",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "69",
+                  "categoryName": "Offroader / SUV, açıq",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_open-8d02915ba595bb55c9b69f8a3506302b608d7f161a9cd1ad26f0e2476237539b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2199,
+                  "powerHp": 60,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F09%2Fc29f411a-1bea-4ca4-8965-4ae41d89e31c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F09%2Fc29f411a-1bea-4ca4-8965-4ae41d89e31c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6948",
+      "modelName": "Jeepster",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1948 – 1951",
+          "yearFrom": 1948,
+          "yearTo": 1951,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F09%2F1ed5d206-bc3c-4227-be37-a6a31ac772ec%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F09%2F1ed5d206-bc3c-4227-be37-a6a31ac772ec%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "62",
+              "name": "Fayton",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/phaeton-1cf678beaca2d24db0d90ca7adb9f7913f27297844ed7611fb9e0bcdb5cc3a5f.png",
+              "modifications": [
+                {
+                  "id": "18459",
+                  "optionName": "",
+                  "modelId": "6948",
+                  "modelName": "Jeepster",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "62",
+                  "categoryName": "Fayton",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/phaeton-1cf678beaca2d24db0d90ca7adb9f7913f27297844ed7611fb9e0bcdb5cc3a5f.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2199,
+                  "powerHp": 61,
+                  "seats": 4,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F09%2Fea189096-8350-455f-808c-71c29061e6d8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F09%2Fea189096-8350-455f-808c-71c29061e6d8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "56959",
+                  "optionName": "",
+                  "modelId": "6948",
+                  "modelName": "Jeepster",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2199,
+                  "powerHp": 61,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F09%2F1ed5d206-bc3c-4227-be37-a6a31ac772ec%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F09%2F1ed5d206-bc3c-4227-be37-a6a31ac772ec%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6949",
+      "modelName": "Knight Model 20",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1920 – 1923",
+          "yearFrom": 1920,
+          "yearTo": 1923,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F10%2F1b195fd2-e9c6-4d89-980a-dd2c6b93894c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F10%2F1b195fd2-e9c6-4d89-980a-dd2c6b93894c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "56963",
+                  "optionName": "",
+                  "modelId": "6949",
+                  "modelName": "Knight Model 20",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3046,
+                  "powerHp": 48,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F10%2F1b195fd2-e9c6-4d89-980a-dd2c6b93894c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F10%2F1b195fd2-e9c6-4d89-980a-dd2c6b93894c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "634",
+      "modelName": "MB",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1941 – 1945",
+          "yearFrom": 1941,
+          "yearTo": 1945,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F10%2Fbd794cf0-8e01-41e8-896a-2b0308884abf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F10%2Fbd794cf0-8e01-41e8-896a-2b0308884abf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "69",
+              "name": "Offroader / SUV, açıq",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_open-8d02915ba595bb55c9b69f8a3506302b608d7f161a9cd1ad26f0e2476237539b.png",
+              "modifications": [
+                {
+                  "id": "7697",
+                  "optionName": "",
+                  "modelId": "634",
+                  "modelName": "MB",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "69",
+                  "categoryName": "Offroader / SUV, açıq",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_open-8d02915ba595bb55c9b69f8a3506302b608d7f161a9cd1ad26f0e2476237539b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2199,
+                  "powerHp": 60,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F10%2Fbd794cf0-8e01-41e8-896a-2b0308884abf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F10%2Fbd794cf0-8e01-41e8-896a-2b0308884abf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

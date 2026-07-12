@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "267",
+  "makeName": "AMC",
+  "fetchedAt": "2026-07-12T16:25:23.665407+00:00",
+  "modelCount": 4,
+  "models": [
+    {
+      "modelId": "7313",
+      "modelName": "Eagle",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1979 – 1987",
+          "yearFrom": 1979,
+          "yearTo": 1987,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F41%2Fdebf0779-5733-44ab-8111-0cb4a6c5f15e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F41%2Fdebf0779-5733-44ab-8111-0cb4a6c5f15e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "70522",
+                  "optionName": "",
+                  "modelId": "7313",
+                  "modelName": "Eagle",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2465,
+                  "powerHp": 105,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F41%2F7ea7da6f-d661-4909-827c-3efdf3cfc902%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F41%2F7ea7da6f-d661-4909-827c-3efdf3cfc902%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "57772",
+                  "optionName": "",
+                  "modelId": "7313",
+                  "modelName": "Eagle",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2471,
+                  "powerHp": 85,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F41%2Fdebf0779-5733-44ab-8111-0cb4a6c5f15e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F41%2Fdebf0779-5733-44ab-8111-0cb4a6c5f15e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "57776",
+                  "optionName": "",
+                  "modelId": "7313",
+                  "modelName": "Eagle",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2471,
+                  "powerHp": 85,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F41%2F327fc443-064b-4c1a-8e20-3eeb6d42ea1d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F41%2F327fc443-064b-4c1a-8e20-3eeb6d42ea1d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8263",
+      "modelName": "Gremlin",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1970 – 1978",
+          "yearFrom": 1970,
+          "yearTo": 1978,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F10%2F08%2F13%2F22%2F26%2Fee825f27-ff79-4cf2-9d3b-f54e9d296221%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F10%2F08%2F13%2F22%2F26%2Fee825f27-ff79-4cf2-9d3b-f54e9d296221%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "79562",
+                  "optionName": "",
+                  "modelId": "8263",
+                  "modelName": "Gremlin",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.3,
+                  "engineVolumeCc": 3258,
+                  "powerHp": 130,
+                  "seats": 4,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F10%2F08%2F13%2F22%2F26%2Fee825f27-ff79-4cf2-9d3b-f54e9d296221%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F10%2F08%2F13%2F22%2F26%2Fee825f27-ff79-4cf2-9d3b-f54e9d296221%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7314",
+      "modelName": "Hornet",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1970 – 1977",
+          "yearFrom": 1970,
+          "yearTo": 1977,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F41%2Fa0724273-5cd9-445c-89f6-4310c4f52917%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F41%2Fa0724273-5cd9-445c-89f6-4310c4f52917%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "98",
+                  "optionName": "",
+                  "modelId": "7314",
+                  "modelName": "Hornet",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.9,
+                  "engineVolumeCc": 5896,
+                  "powerHp": 285,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F41%2Ffccd239c-97c1-4507-bab8-c3bd0ba5fcf0%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F41%2Ffccd239c-97c1-4507-bab8-c3bd0ba5fcf0%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "57787",
+                  "optionName": "",
+                  "modelId": "7314",
+                  "modelName": "Hornet",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.9,
+                  "engineVolumeCc": 5896,
+                  "powerHp": 285,
+                  "seats": 5,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F41%2Fa0724273-5cd9-445c-89f6-4310c4f52917%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F41%2Fa0724273-5cd9-445c-89f6-4310c4f52917%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "57788",
+                  "optionName": "",
+                  "modelId": "7314",
+                  "modelName": "Hornet",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.9,
+                  "engineVolumeCc": 5896,
+                  "powerHp": 285,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F41%2F05e6c900-c7f8-4358-93d6-5cd054df57ed%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F41%2F05e6c900-c7f8-4358-93d6-5cd054df57ed%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2920",
+      "modelName": "Matador",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1974 – 1978",
+          "yearFrom": 1974,
+          "yearTo": 1978,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F04%2F10%2F43%2F01%2Fe2da8161-127f-4d19-98fa-ce98e855ee60%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F04%2F10%2F43%2F01%2Fe2da8161-127f-4d19-98fa-ce98e855ee60%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "80699",
+                  "optionName": "",
+                  "modelId": "2920",
+                  "modelName": "Matador",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3801,
+                  "powerHp": 101,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F04%2F10%2F43%2F01%2Fe2da8161-127f-4d19-98fa-ce98e855ee60%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F04%2F10%2F43%2F01%2Fe2da8161-127f-4d19-98fa-ce98e855ee60%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

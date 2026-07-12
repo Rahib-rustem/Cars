@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "461",
+  "makeName": "Hycan",
+  "fetchedAt": "2026-07-12T16:26:52.947208+00:00",
+  "modelCount": 5,
+  "models": [
+    {
+      "modelId": "4907",
+      "modelName": "007",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – i.z.",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F10%2F13%2F43%2F38%2F67c3c00e-d234-4146-9018-80f2ea42f37c%2F710_n_84bQNwZvpGSEPPCvJ-ng.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F10%2F13%2F43%2F38%2F67c3c00e-d234-4146-9018-80f2ea42f37c%2F710_n_84bQNwZvpGSEPPCvJ-ng.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "80752",
+                  "optionName": "",
+                  "modelId": "4907",
+                  "modelName": "007",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F10%2F13%2F43%2F38%2F67c3c00e-d234-4146-9018-80f2ea42f37c%2F710_n_84bQNwZvpGSEPPCvJ-ng.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F10%2F13%2F43%2F38%2F67c3c00e-d234-4146-9018-80f2ea42f37c%2F710_n_84bQNwZvpGSEPPCvJ-ng.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7931",
+      "modelName": "A06",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – i.z.",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F00%2F00%2F33%2Fd51af954-40ce-4266-8532-9674b1429958%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F00%2F00%2F33%2Fd51af954-40ce-4266-8532-9674b1429958%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "79063",
+                  "optionName": "",
+                  "modelId": "7931",
+                  "modelName": "A06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 184,
+                  "seats": null,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F00%2F00%2F33%2Fd51af954-40ce-4266-8532-9674b1429958%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F00%2F00%2F33%2Fd51af954-40ce-4266-8532-9674b1429958%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7932",
+      "modelName": "A06 Plus",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – i.z.",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F00%2F18%2F38%2F04e4f533-b1dd-4ce0-b8a6-c50f4b229dcd%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F00%2F18%2F38%2F04e4f533-b1dd-4ce0-b8a6-c50f4b229dcd%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "79066",
+                  "optionName": "",
+                  "modelId": "7932",
+                  "modelName": "A06 Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 214,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F00%2F18%2F38%2F04e4f533-b1dd-4ce0-b8a6-c50f4b229dcd%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F00%2F18%2F38%2F04e4f533-b1dd-4ce0-b8a6-c50f4b229dcd%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7933",
+      "modelName": "V09",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F00%2F21%2F17%2Ff506abeb-2419-4416-aea8-12bb897f7de1%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F00%2F21%2F17%2Ff506abeb-2419-4416-aea8-12bb897f7de1%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "modifications": [
+                {
+                  "id": "79068",
+                  "optionName": "",
+                  "modelId": "7933",
+                  "modelName": "V09",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 275,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F00%2F21%2F17%2Ff506abeb-2419-4416-aea8-12bb897f7de1%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F00%2F21%2F17%2Ff506abeb-2419-4416-aea8-12bb897f7de1%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4908",
+      "modelName": "Z03",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – i.z.",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F10%2F13%2F11%2F56%2Fbb7ccb6c-f8bb-41a5-a558-eab22bacb3eb%2F1957_PTAk9XsjQ8he6mTnwxv8JQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F10%2F13%2F11%2F56%2Fbb7ccb6c-f8bb-41a5-a558-eab22bacb3eb%2F1957_PTAk9XsjQ8he6mTnwxv8JQ.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "80749",
+                  "optionName": "",
+                  "modelId": "4908",
+                  "modelName": "Z03",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F10%2F13%2F11%2F56%2Fbb7ccb6c-f8bb-41a5-a558-eab22bacb3eb%2F1957_PTAk9XsjQ8he6mTnwxv8JQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F10%2F13%2F11%2F56%2Fbb7ccb6c-f8bb-41a5-a558-eab22bacb3eb%2F1957_PTAk9XsjQ8he6mTnwxv8JQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

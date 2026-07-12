@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "262",
+  "makeName": "ARO",
+  "fetchedAt": "2026-07-12T16:25:26.503114+00:00",
+  "modelCount": 2,
+  "models": [
+    {
+      "modelId": "2856",
+      "modelName": "10",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1984 – 2006",
+          "yearFrom": 1984,
+          "yearTo": 2006,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F46%2Fc52eac58-0451-4f03-a1ee-127a9e923328%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F46%2Fc52eac58-0451-4f03-a1ee-127a9e923328%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "68",
+              "name": "Offroader / SUV, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_3_doors-e7bd6baca8308ad611ba8ce1d5c61be614f2b23a2e641e9d5d10a63db5a9c191.png",
+              "modifications": [
+                {
+                  "id": "4949",
+                  "optionName": "",
+                  "modelId": "2856",
+                  "modelName": "10",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "68",
+                  "categoryName": "Offroader / SUV, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_3_doors-e7bd6baca8308ad611ba8ce1d5c61be614f2b23a2e641e9d5d10a63db5a9c191.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1397,
+                  "powerHp": 58,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F46%2Fc52eac58-0451-4f03-a1ee-127a9e923328%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F46%2Fc52eac58-0451-4f03-a1ee-127a9e923328%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            },
+            {
+              "id": "69",
+              "name": "Offroader / SUV, açıq",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_open-8d02915ba595bb55c9b69f8a3506302b608d7f161a9cd1ad26f0e2476237539b.png",
+              "modifications": [
+                {
+                  "id": "4948",
+                  "optionName": "",
+                  "modelId": "2856",
+                  "modelName": "10",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "69",
+                  "categoryName": "Offroader / SUV, açıq",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_open-8d02915ba595bb55c9b69f8a3506302b608d7f161a9cd1ad26f0e2476237539b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1239,
+                  "powerHp": 54,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F47%2Fd0a477d4-7c08-42aa-abc0-8a86cc615b7e%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F47%2Fd0a477d4-7c08-42aa-abc0-8a86cc615b7e%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2855",
+      "modelName": "24",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1972 – 2006",
+          "yearFrom": 1972,
+          "yearTo": 2006,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F47%2Faf8a3b83-d35f-4ae3-bcda-85f681f84e0e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F47%2Faf8a3b83-d35f-4ae3-bcda-85f681f84e0e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "68",
+              "name": "Offroader / SUV, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_3_doors-e7bd6baca8308ad611ba8ce1d5c61be614f2b23a2e641e9d5d10a63db5a9c191.png",
+              "modifications": [
+                {
+                  "id": "4971",
+                  "optionName": "",
+                  "modelId": "2855",
+                  "modelName": "24",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "68",
+                  "categoryName": "Offroader / SUV, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_3_doors-e7bd6baca8308ad611ba8ce1d5c61be614f2b23a2e641e9d5d10a63db5a9c191.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2513,
+                  "powerHp": 80,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F47%2Fe3ebe634-38f8-409c-a130-6505669516b3%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F47%2Fe3ebe634-38f8-409c-a130-6505669516b3%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "4963",
+                  "optionName": "",
+                  "modelId": "2855",
+                  "modelName": "24",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 100,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F47%2Faf8a3b83-d35f-4ae3-bcda-85f681f84e0e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F47%2Faf8a3b83-d35f-4ae3-bcda-85f681f84e0e%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

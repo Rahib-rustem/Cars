@@ -1,3 +1,9 @@
+export interface VehicleMakesGrouped {
+  popular: VehicleMake[];
+  other: VehicleMake[];
+  totalCount: number;
+}
+
 export interface VehicleMake {
   id: string;
   name: string;
@@ -35,8 +41,45 @@ export interface VehicleMeta {
   engineVolumes?: number[];
   fuelTypes: VehicleFuelType[];
   transmissions: VehicleOption[];
+  gears?: VehicleOption[];
+  markets?: VehicleOption[];
+  extras?: VehicleOption[];
+  seats?: VehicleOption[];
   source: string;
   fetchedAt: string;
+}
+
+export interface VehicleGeneration {
+  id: string;
+  name: string;
+  yearsLabel: string;
+  yearFrom?: number | null;
+  yearTo?: number | null;
+  photoUrl?: string | null;
+  thumbnailUrl?: string | null;
+}
+
+export interface VehicleModification {
+  id: string;
+  label: string;
+  optionName?: string | null;
+  generationId?: string | null;
+  generationName?: string | null;
+  categoryId?: string | null;
+  categoryName?: string | null;
+  fuelTypeId?: string | null;
+  fuelTypeName?: string | null;
+  fuelType?: string | null;
+  gearId?: string | null;
+  gearName?: string | null;
+  transmissionId?: string | null;
+  transmissionName?: string | null;
+  transmission?: string | null;
+  engineCapacityLiters?: number | null;
+  engineVolumeCc?: number | null;
+  powerHp?: number | null;
+  seats?: number | null;
+  doors?: number | null;
 }
 
 export interface VehicleModelProfile {
@@ -45,7 +88,12 @@ export interface VehicleModelProfile {
   years: number[];
   seats?: number[];
   doors?: number[];
+  generations?: VehicleGeneration[];
   categories: VehicleOption[];
+  fuelTypes?: VehicleFuelType[];
+  gears?: VehicleOption[];
+  transmissions?: VehicleOption[];
+  modifications?: VehicleModification[];
   variants: VehicleVariant[];
 }
 
@@ -59,4 +107,15 @@ export interface VehicleVariant {
   turboTransmissionId?: string | null;
   turboTransmissionName?: string | null;
   transmission?: string | null;
+}
+
+export interface VehicleProfileParams {
+  modelName?: string;
+  year?: number;
+  generationId?: string;
+  categoryId?: string;
+  categoryName?: string;
+  fuelTypeId?: string;
+  gearId?: string;
+  transmissionId?: string;
 }

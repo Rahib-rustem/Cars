@@ -113,8 +113,25 @@ def build_catalog(payload: dict[str, Any]) -> dict[str, Any]:
             "dependentFields": f.get("dependent_fields") or [],
         })
 
+    gears = [
+        {"id": str(g["id"]), "name": g["name"]}
+        for g in payload.get("gears") or []
+    ]
+    markets = [
+        {"id": str(m["id"]), "name": m["name"]}
+        for m in payload.get("markets") or []
+    ]
+    extras = [
+        {"id": str(e["id"]), "name": e["name"]}
+        for e in payload.get("extras") or []
+    ]
+    seats = [
+        {"id": str(s["id"]), "name": s["name"]}
+        for s in payload.get("seats_number") or []
+    ]
+
     return {
-        "version": 1,
+        "version": 2,
         "source": "cars-catalog",
         "fetchedAt": datetime.now(timezone.utc).isoformat(),
         "popularMakeIds": popular_ids,
@@ -128,6 +145,10 @@ def build_catalog(payload: dict[str, Any]) -> dict[str, Any]:
             {"id": str(t["id"]), "name": t["name"]}
             for t in payload.get("transmissions") or []
         ],
+        "gears": gears,
+        "markets": markets,
+        "extras": extras,
+        "seats": seats,
     }
 
 
@@ -158,6 +179,10 @@ def main() -> int:
     print(f"  colors: {len(catalog['colors'])}")
     print(f"  years: {len(catalog['years'])}")
     print(f"  engineVolumes: {len(catalog.get('engineVolumes') or [])}")
+    print(f"  gears: {len(catalog.get('gears') or [])}")
+    print(f"  markets: {len(catalog.get('markets') or [])}")
+    print(f"  extras: {len(catalog.get('extras') or [])}")
+    print(f"  seats: {len(catalog.get('seats') or [])}")
     return 0
 
 

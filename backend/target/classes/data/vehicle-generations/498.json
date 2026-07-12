@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "498",
+  "makeName": "Borgward",
+  "fetchedAt": "2026-07-12T16:25:43.505690+00:00",
+  "modelCount": 2,
+  "models": [
+    {
+      "modelId": "7457",
+      "modelName": "2000",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1939 – 1942",
+          "yearFrom": 1939,
+          "yearTo": 1942,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F53%2F5bdbab98-2022-415a-af99-b76671adad1d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F53%2F5bdbab98-2022-415a-af99-b76671adad1d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "60358",
+                  "optionName": "",
+                  "modelId": "7457",
+                  "modelName": "2000",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1963,
+                  "powerHp": 52,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F53%2F5bdbab98-2022-415a-af99-b76671adad1d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F53%2F5bdbab98-2022-415a-af99-b76671adad1d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7458",
+      "modelName": "Hansa 1100",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1934 – 1939",
+          "yearFrom": 1934,
+          "yearTo": 1939,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F53%2F55bd9c15-1212-45f8-bb91-54df1b0bc117%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F53%2F55bd9c15-1212-45f8-bb91-54df1b0bc117%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "60357",
+                  "optionName": "",
+                  "modelId": "7458",
+                  "modelName": "Hansa 1100",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.1,
+                  "engineVolumeCc": 1093,
+                  "powerHp": 56,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F53%2F55bd9c15-1212-45f8-bb91-54df1b0bc117%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F53%2F55bd9c15-1212-45f8-bb91-54df1b0bc117%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

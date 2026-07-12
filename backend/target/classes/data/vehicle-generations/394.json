@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "394",
+  "makeName": "Oltcit",
+  "fetchedAt": "2026-07-12T16:27:52.980015+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "4355",
+      "modelName": "Club 11 R",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1981 – 1991",
+          "yearFrom": 1981,
+          "yearTo": 1991,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F06%2F10%2F32%2F52%2F8ffb1341-9523-451c-b254-0f672b652933%2F21137_ExJie1l8ROX9H0czUSokVA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F06%2F10%2F32%2F52%2F8ffb1341-9523-451c-b254-0f672b652933%2F21137_ExJie1l8ROX9H0czUSokVA.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "modifications": [
+                {
+                  "id": "80721",
+                  "optionName": "",
+                  "modelId": "4355",
+                  "modelName": "Club 11 R",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.1,
+                  "engineVolumeCc": 1129,
+                  "powerHp": 57,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F06%2F10%2F32%2F52%2F8ffb1341-9523-451c-b254-0f672b652933%2F21137_ExJie1l8ROX9H0czUSokVA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F06%2F10%2F32%2F52%2F8ffb1341-9523-451c-b254-0f672b652933%2F21137_ExJie1l8ROX9H0czUSokVA.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

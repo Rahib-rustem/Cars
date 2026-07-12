@@ -80,7 +80,7 @@ export function listingFieldDisplayValue(
   },
 ): string {
   if (isVehicleField(field)) {
-    return vehicleFieldDisplayValue(field, form, labels.condition);
+    return vehicleFieldDisplayValue(field, form, { conditionLabel: labels.condition });
   }
   switch (field) {
     case 'price':

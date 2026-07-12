@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "58",
+  "makeName": "Gonow",
+  "fetchedAt": "2026-07-12T16:26:36.635190+00:00",
+  "modelCount": 6,
+  "models": [
+    {
+      "modelId": "3132",
+      "modelName": "Alter",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2007 – i.z.",
+          "yearFrom": 2007,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F23%2F16%2F36%2F23%2F6fa8af9c-297b-4d97-9b5e-6bc5eae4d896%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F23%2F16%2F36%2F23%2F6fa8af9c-297b-4d97-9b5e-6bc5eae4d896%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "modifications": [
+                {
+                  "id": "80600",
+                  "optionName": "",
+                  "modelId": "3132",
+                  "modelName": "Alter",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2237,
+                  "powerHp": 102,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F23%2F16%2F36%2F23%2F6fa8af9c-297b-4d97-9b5e-6bc5eae4d896%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F23%2F16%2F36%2F23%2F6fa8af9c-297b-4d97-9b5e-6bc5eae4d896%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3133",
+      "modelName": "Aoosed G5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2010 – 2012",
+          "yearFrom": 2010,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F23%2F17%2F14%2F38%2F5ade0a41-7016-4f5d-84e0-0076195b8c4d%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F23%2F17%2F14%2F38%2F5ade0a41-7016-4f5d-84e0-0076195b8c4d%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "80604",
+                  "optionName": "",
+                  "modelId": "3133",
+                  "modelName": "Aoosed G5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1997,
+                  "powerHp": 122,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F23%2F17%2F14%2F38%2F5ade0a41-7016-4f5d-84e0-0076195b8c4d%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F23%2F17%2F14%2F38%2F5ade0a41-7016-4f5d-84e0-0076195b8c4d%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3134",
+      "modelName": "GX6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2015 – 2016",
+          "yearFrom": 2015,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F23%2F17%2F51%2F58%2F6c60cdab-d1bd-4e7f-aa13-e84ead5b2bab%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F23%2F17%2F51%2F58%2F6c60cdab-d1bd-4e7f-aa13-e84ead5b2bab%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "80611",
+                  "optionName": "",
+                  "modelId": "3134",
+                  "modelName": "GX6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2378,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F23%2F17%2F51%2F58%2F6c60cdab-d1bd-4e7f-aa13-e84ead5b2bab%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F23%2F17%2F51%2F58%2F6c60cdab-d1bd-4e7f-aa13-e84ead5b2bab%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3135",
+      "modelName": "Jetstar/GS50",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2004 – i.z.",
+          "yearFrom": 2004,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F24%2F10%2F40%2F55%2F5a1430d4-bd4e-44a5-b359-4011b1eb5097%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F24%2F10%2F40%2F55%2F5a1430d4-bd4e-44a5-b359-4011b1eb5097%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "80613",
+                  "optionName": "",
+                  "modelId": "3135",
+                  "modelName": "Jetstar/GS50",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2237,
+                  "powerHp": 102,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F24%2F10%2F40%2F55%2F5a1430d4-bd4e-44a5-b359-4011b1eb5097%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F24%2F10%2F40%2F55%2F5a1430d4-bd4e-44a5-b359-4011b1eb5097%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3136",
+      "modelName": "Troy",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2008 – 2012",
+          "yearFrom": 2008,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F05%2Fdf5ccbe1-39eb-4810-8a2d-08e9ce79fbe2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F05%2Fdf5ccbe1-39eb-4810-8a2d-08e9ce79fbe2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "modifications": [
+                {
+                  "id": "20925",
+                  "optionName": "",
+                  "modelId": "3136",
+                  "modelName": "Troy",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 75,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F05%2Fdf5ccbe1-39eb-4810-8a2d-08e9ce79fbe2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F05%2Fdf5ccbe1-39eb-4810-8a2d-08e9ce79fbe2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3293",
+      "modelName": "Victor",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2005 – 2012",
+          "yearFrom": 2005,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F24%2F11%2F33%2F11%2Fcaf1acca-1e37-4588-a7f2-09374387e529%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F24%2F11%2F33%2F11%2Fcaf1acca-1e37-4588-a7f2-09374387e529%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "80616",
+                  "optionName": "",
+                  "modelId": "3293",
+                  "modelName": "Victor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2498,
+                  "powerHp": 70,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F24%2F11%2F33%2F11%2Fcaf1acca-1e37-4588-a7f2-09374387e529%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F24%2F11%2F33%2F11%2Fcaf1acca-1e37-4588-a7f2-09374387e529%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -27,9 +27,12 @@
     "import:autowini": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py \"$@\"' bash",
     "import:autowini:dry": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py --dry-run --limit 3 \"$@\"' bash",
     "catalog:fetch": "python3 scripts/fetch-turbo-az-catalog.py",
+    "catalog:fetch:generations": "python3 scripts/fetch-turbo-az-autocatalog.py --resume",
+    "catalog:fetch:generations:popular": "python3 scripts/fetch-turbo-az-autocatalog.py --popular-only",
     "catalog:fetch:specs": "python3 scripts/fetch-turbo-az-model-specs.py --popular-only --skip-empty --merge",
+    "catalog:coverage": "python3 scripts/catalog-coverage-report.py",
     "catalog:enrich": "python3 scripts/enrich-model-specs.py --popular-only",
-    "catalog:fetch:all": "npm run catalog:fetch && npm run catalog:fetch:specs && npm run catalog:enrich"
+    "catalog:fetch:all": "npm run catalog:fetch && npm run catalog:fetch:generations && npm run catalog:fetch:specs"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.19.1",

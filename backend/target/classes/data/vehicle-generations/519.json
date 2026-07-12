@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "519",
+  "makeName": "DeLorean",
+  "fetchedAt": "2026-07-12T16:26:09.692439+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7506",
+      "modelName": "DMC-12",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1981 – 1982",
+          "yearFrom": 1981,
+          "yearTo": 1982,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F32%2F7339eef3-e49d-438a-8bb8-1a9c4e9b8f54%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F32%2F7339eef3-e49d-438a-8bb8-1a9c4e9b8f54%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "63759",
+                  "optionName": "",
+                  "modelId": "7506",
+                  "modelName": "DMC-12",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2849,
+                  "powerHp": 132,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F32%2F7339eef3-e49d-438a-8bb8-1a9c4e9b8f54%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F32%2F7339eef3-e49d-438a-8bb8-1a9c4e9b8f54%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

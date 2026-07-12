@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "852",
+  "makeName": "Cowin",
+  "fetchedAt": "2026-07-12T16:26:01.073422+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "8778",
+      "modelName": "Showjet",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2022",
+          "yearFrom": 2020,
+          "yearTo": 2022,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F06%2F19%2F13%2F06%2F33%2F3f1bf438-f00e-44df-851c-62e9337f56fb%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F06%2F19%2F13%2F06%2F33%2F3f1bf438-f00e-44df-851c-62e9337f56fb%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "81337",
+                  "optionName": "",
+                  "modelId": "8778",
+                  "modelName": "Showjet",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 77,
+                  "powerHp": 116,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F06%2F19%2F13%2F06%2F33%2F3f1bf438-f00e-44df-851c-62e9337f56fb%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F06%2F19%2F13%2F06%2F33%2F3f1bf438-f00e-44df-851c-62e9337f56fb%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

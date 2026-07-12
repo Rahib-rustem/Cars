@@ -28,6 +28,11 @@ public class CarResponse {
     private Integer horsepower;
     private Integer doors;
     private Integer seats;
+    private String generationId;
+    private String modificationId;
+    private String drivetrain;
+    private String marketId;
+    private java.util.List<String> extras;
     private String description;
     private String vin;
     private String location;
@@ -109,6 +114,11 @@ public class CarResponse {
                 .horsepower(car.getHorsepower())
                 .doors(car.getDoors())
                 .seats(car.getSeats())
+                .generationId(car.getGenerationId())
+                .modificationId(car.getModificationId())
+                .drivetrain(car.getDrivetrain())
+                .marketId(car.getMarketId())
+                .extras(deserializeExtras(car.getExtras()))
                 .description(car.getDescription())
                 .vin(car.getVin())
                 .location(car.getLocation())
@@ -139,5 +149,15 @@ public class CarResponse {
                 .media(mediaItems)
                 .createdAt(car.getCreatedAt())
                 .build();
+    }
+
+    private static java.util.List<String> deserializeExtras(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return java.util.List.of();
+        }
+        return java.util.Arrays.stream(raw.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toList();
     }
 }

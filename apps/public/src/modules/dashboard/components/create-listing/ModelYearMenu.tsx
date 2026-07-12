@@ -48,7 +48,7 @@ export function ModelYearMenu({
     }
     setLoading(true);
     try {
-      const res = await vehicleCatalogApi.modelProfile(makeId, modelId, modelName);
+      const res = await vehicleCatalogApi.modelProfile(makeId, modelId, { modelName });
       const modelYears = res.data.years?.length ? res.data.years : fallbackYears;
       setYears([...modelYears].sort((a, b) => b - a));
     } catch {

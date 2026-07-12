@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "511",
+  "makeName": "Coggiola",
+  "fetchedAt": "2026-07-12T16:25:59.649534+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7480",
+      "modelName": "T Rex",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2000 – 2016",
+          "yearFrom": 2000,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F59%2F27%2F72161e4f-018e-45d0-bc5d-5eee0a126c6b%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F59%2F27%2F72161e4f-018e-45d0-bc5d-5eee0a126c6b%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "63045",
+                  "optionName": "",
+                  "modelId": "7480",
+                  "modelName": "T Rex",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 6.5,
+                  "engineVolumeCc": 6489,
+                  "powerHp": 195,
+                  "seats": 6,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F59%2F27%2F72161e4f-018e-45d0-bc5d-5eee0a126c6b%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F59%2F27%2F72161e4f-018e-45d0-bc5d-5eee0a126c6b%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "513",
+  "makeName": "DKW",
+  "fetchedAt": "2026-07-12T16:26:12.837415+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7482",
+      "modelName": "3=6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (F91)",
+          "yearsLabel": "1953 – 1955",
+          "yearFrom": 1953,
+          "yearTo": 1955,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F36%2F27155646-eb02-48f7-823a-6b2fbd530d9c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F36%2F27155646-eb02-48f7-823a-6b2fbd530d9c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "51085",
+                  "optionName": "",
+                  "modelId": "7482",
+                  "modelName": "3=6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 0.9,
+                  "engineVolumeCc": 896,
+                  "powerHp": 34,
+                  "seats": 5,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F00%2F36%2F27155646-eb02-48f7-823a-6b2fbd530d9c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F00%2F36%2F27155646-eb02-48f7-823a-6b2fbd530d9c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

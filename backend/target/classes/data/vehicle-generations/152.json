@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "152",
+  "makeName": "Piaggio",
+  "fetchedAt": "2026-07-12T16:28:02.398758+00:00",
+  "modelCount": 2,
+  "models": [
+    {
+      "modelId": "4274",
+      "modelName": "Porter",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1992 – 1997",
+          "yearFrom": 1992,
+          "yearTo": 1997,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F41%2F17fd6c30-735b-4f41-a09b-3faf52f2b8ab%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F41%2F17fd6c30-735b-4f41-a09b-3faf52f2b8ab%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "14",
+              "name": "Furqon",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+              "modifications": [
+                {
+                  "id": "42656",
+                  "optionName": "",
+                  "modelId": "4274",
+                  "modelName": "Porter",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "14",
+                  "categoryName": "Furqon",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.0,
+                  "engineVolumeCc": 1000,
+                  "powerHp": 45,
+                  "seats": 2,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F41%2F17fd6c30-735b-4f41-a09b-3faf52f2b8ab%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F41%2F17fd6c30-735b-4f41-a09b-3faf52f2b8ab%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "67",
+              "name": "Mikrovan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+              "modifications": [
+                {
+                  "id": "62672",
+                  "optionName": "",
+                  "modelId": "4274",
+                  "modelName": "Porter",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "67",
+                  "categoryName": "Mikrovan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.0,
+                  "engineVolumeCc": 1000,
+                  "powerHp": 45,
+                  "seats": 6,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F41%2F31c57d6a-3f66-44d1-9c22-7b3e18624113%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F41%2F31c57d6a-3f66-44d1-9c22-7b3e18624113%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "1998 – 2009",
+          "yearFrom": 1998,
+          "yearTo": 2009,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2F548c29cc-a028-4d05-829a-2d4b7b3fb310%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2F548c29cc-a028-4d05-829a-2d4b7b3fb310%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "14",
+              "name": "Furqon",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+              "modifications": [
+                {
+                  "id": "42664",
+                  "optionName": "",
+                  "modelId": "4274",
+                  "modelName": "Porter",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "14",
+                  "categoryName": "Furqon",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.0,
+                  "engineVolumeCc": 1000,
+                  "powerHp": 45,
+                  "seats": 2,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2F548c29cc-a028-4d05-829a-2d4b7b3fb310%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2F548c29cc-a028-4d05-829a-2d4b7b3fb310%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "67",
+              "name": "Mikrovan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+              "modifications": [
+                {
+                  "id": "63660",
+                  "optionName": "",
+                  "modelId": "4274",
+                  "modelName": "Porter",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "67",
+                  "categoryName": "Mikrovan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.0,
+                  "engineVolumeCc": 1000,
+                  "powerHp": 45,
+                  "seats": 6,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F41%2F72263bf9-f7ad-463c-b218-8de77635e388%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F41%2F72263bf9-f7ad-463c-b218-8de77635e388%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2009 – 2015",
+          "yearFrom": 2009,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fab9cfff4-33ee-4a1f-b590-fb261dbe4966%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fab9cfff4-33ee-4a1f-b590-fb261dbe4966%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "14",
+              "name": "Furqon",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+              "modifications": [
+                {
+                  "id": "42672",
+                  "optionName": "",
+                  "modelId": "4274",
+                  "modelName": "Porter",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "14",
+                  "categoryName": "Furqon",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 65,
+                  "seats": 2,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fab9cfff4-33ee-4a1f-b590-fb261dbe4966%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fab9cfff4-33ee-4a1f-b590-fb261dbe4966%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "67",
+              "name": "Mikrovan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+              "modifications": [
+                {
+                  "id": "64454",
+                  "optionName": "",
+                  "modelId": "4274",
+                  "modelName": "Porter",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "67",
+                  "categoryName": "Mikrovan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 65,
+                  "seats": 4,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fae08aa09-eb25-4fdb-95a3-2cd0366d640b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fae08aa09-eb25-4fdb-95a3-2cd0366d640b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq",
+          "yearsLabel": "2015 – i.z.",
+          "yearFrom": 2015,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fa11b6d2a-7e8f-48d7-819c-437fe67b9e8d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fa11b6d2a-7e8f-48d7-819c-437fe67b9e8d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "14",
+              "name": "Furqon",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+              "modifications": [
+                {
+                  "id": "168",
+                  "optionName": "",
+                  "modelId": "4274",
+                  "modelName": "Porter",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "14",
+                  "categoryName": "Furqon",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 82,
+                  "seats": 2,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fa11b6d2a-7e8f-48d7-819c-437fe67b9e8d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fa11b6d2a-7e8f-48d7-819c-437fe67b9e8d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "67",
+              "name": "Mikrovan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+              "modifications": [
+                {
+                  "id": "21144",
+                  "optionName": "",
+                  "modelId": "4274",
+                  "modelName": "Porter",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "67",
+                  "categoryName": "Mikrovan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 82,
+                  "seats": 4,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2F1ed6d3dc-7d4f-4a4d-88aa-454cae92ee56%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2F1ed6d3dc-7d4f-4a4d-88aa-454cae92ee56%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7184",
+      "modelName": "Vespa 400",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1957 – 1961",
+          "yearFrom": 1957,
+          "yearTo": 1961,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F38%2F51%2Ff36436a8-bbaf-4e03-bcc8-83b051bb044c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F38%2F51%2Ff36436a8-bbaf-4e03-bcc8-83b051bb044c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "73301",
+                  "optionName": "0.4 MT3 Vespa 400",
+                  "modelId": "7184",
+                  "modelName": "Vespa 400",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 0.4,
+                  "engineVolumeCc": 393,
+                  "powerHp": 13,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F38%2F51%2Ff36436a8-bbaf-4e03-bcc8-83b051bb044c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F38%2F51%2Ff36436a8-bbaf-4e03-bcc8-83b051bb044c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "494",
+  "makeName": "Bedford",
+  "fetchedAt": "2026-07-12T16:25:38.544321+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7452",
+      "modelName": "CF",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1969 – 1984",
+          "yearFrom": 1969,
+          "yearTo": 1984,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F24%2F45%2Fcc60ce27-9cfd-48c3-8680-80bdf6a4944b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F24%2F45%2Fcc60ce27-9cfd-48c3-8680-80bdf6a4944b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "modifications": [
+                {
+                  "id": "71093",
+                  "optionName": "1.8 MT 106 WB",
+                  "modelId": "7452",
+                  "modelName": "CF",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1759,
+                  "powerHp": 67,
+                  "seats": 12,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F24%2F45%2Fcc60ce27-9cfd-48c3-8680-80bdf6a4944b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F24%2F45%2Fcc60ce27-9cfd-48c3-8680-80bdf6a4944b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "1984 – 1988",
+          "yearFrom": 1984,
+          "yearTo": 1988,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F24%2F44%2Ffcd2ddfd-c592-4f42-a05e-c6a40484a2e5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F24%2F44%2Ffcd2ddfd-c592-4f42-a05e-c6a40484a2e5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "modifications": [
+                {
+                  "id": "71097",
+                  "optionName": "1.8 MT LWB",
+                  "modelId": "7452",
+                  "modelName": "CF",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1759,
+                  "powerHp": 67,
+                  "seats": 12,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F24%2F44%2Ffcd2ddfd-c592-4f42-a05e-c6a40484a2e5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F24%2F44%2Ffcd2ddfd-c592-4f42-a05e-c6a40484a2e5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

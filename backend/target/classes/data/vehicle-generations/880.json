@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "880",
+  "makeName": "Vanderhall",
+  "fetchedAt": "2026-07-12T16:28:58.382603+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "9327",
+      "modelName": "Venice",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2017 – i.z.",
+          "yearFrom": 2017,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F01%2F13%2F28%2F43%2Fc186653a-d385-4136-a660-f1754811e324%2F73075_qQh7qgydiLgurqxouQbHrA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F01%2F13%2F28%2F43%2Fc186653a-d385-4136-a660-f1754811e324%2F73075_qQh7qgydiLgurqxouQbHrA.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "83708",
+                  "optionName": "",
+                  "modelId": "9327",
+                  "modelName": "Venice",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 194,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F01%2F13%2F28%2F43%2Fc186653a-d385-4136-a660-f1754811e324%2F73075_qQh7qgydiLgurqxouQbHrA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F01%2F13%2F28%2F43%2Fc186653a-d385-4136-a660-f1754811e324%2F73075_qQh7qgydiLgurqxouQbHrA.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

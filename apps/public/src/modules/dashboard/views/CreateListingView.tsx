@@ -19,6 +19,7 @@ import {
   type ListingFormState,
 } from '../components/create-listing/listingFormSchema';
 import { VehicleProgressiveFlow } from '../components/create-listing/VehicleProgressiveFlow';
+import { useVehicleCascadeProfile } from '../components/create-listing/useVehicleCascadeProfile';
 import { SpecsProgressiveFlow } from '../components/create-listing/SpecsProgressiveFlow';
 import { Step3Media } from '../components/create-listing/Step3Media';
 import { Step4Review } from '../components/create-listing/Step4Review';
@@ -53,6 +54,8 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
   const [pendingVideo, setPendingVideo] = useState<File | null>(null);
 
   const isWideStep = wideMediaStep && currentStep === CreateListingStep.MEDIA;
+  const { profile } = useVehicleCascadeProfile(form);
+  const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
 
   function patch(update: Partial<ListingFormState>) {
     setForm((f) => ({ ...f, ...update }));
@@ -61,9 +64,9 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
   function goNext() {
     const errors =
       currentStep === CreateListingStep.VEHICLE
-        ? validateStep1(form)
+        ? validateStep1(form, hasCascade)
         : currentStep === CreateListingStep.SPECS
-          ? validateStep2(form)
+          ? validateStep2(form, hasCascade)
           : currentStep === CreateListingStep.MEDIA
             ? validateStep3(form)
             : [];

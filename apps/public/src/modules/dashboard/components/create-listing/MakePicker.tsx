@@ -16,11 +16,66 @@ interface Props {
   embedded?: boolean;
 }
 
+function MakeGrid({
+  makes,
+  makeId,
+  onSelect,
+  setQuery,
+  setOpen,
+}: {
+  makes: VehicleMake[];
+  makeId: string;
+  onSelect: (make: VehicleMake) => void;
+  setQuery: (name: string) => void;
+  setOpen: (open: boolean) => void;
+}) {
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      {makes.map((make) => {
+        const active = make.id === makeId;
+        return (
+          <motion.button
+            key={make.id}
+            type="button"
+            whileTap={{ scale: 0.97 }}
+            onClick={() => {
+              onSelect(make);
+              setQuery(make.name);
+              setOpen(false);
+            }}
+            className={cn(
+              'flex items-center gap-2 rounded-lg border-2 px-3 py-2.5 text-left transition-all',
+              active
+                ? 'border-primary-500 bg-primary-50 shadow-glow'
+                : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
+            )}
+          >
+            {make.logoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={make.logoUrl}
+                alt=""
+                className="h-7 w-7 shrink-0 rounded object-contain"
+              />
+            ) : (
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-gray-100 text-gray-400">
+                <CarIcon size={14} />
+              </span>
+            )}
+            <span className="min-w-0 truncate text-sm font-medium text-gray-900">{make.name}</span>
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function MakePicker({ value, makeId, onSelect, error, embedded = false }: Props) {
   const { t } = useI18n();
   const [query, setQuery] = useState(value);
   const [results, setResults] = useState<VehicleMake[]>([]);
   const [popular, setPopular] = useState<VehicleMake[]>([]);
+  const [other, setOther] = useState<VehicleMake[]>([]);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -30,13 +85,21 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
   }, [value]);
 
   useEffect(() => {
-    vehicleCatalogApi.popularMakes().then((res) => setPopular(res.data)).catch(() => setPopular([]));
+    vehicleCatalogApi.groupedMakes()
+      .then((res) => {
+        setPopular(res.data.popular);
+        setOther(res.data.other);
+      })
+      .catch(() => {
+        setPopular([]);
+        setOther([]);
+      });
   }, []);
 
   const loadMakes = useCallback(async (q: string) => {
     setLoading(true);
     try {
-      const res = await vehicleCatalogApi.searchMakes(q, 24);
+      const res = await vehicleCatalogApi.searchMakes(q, 100);
       setResults(res.data);
     } catch {
       setResults([]);
@@ -47,6 +110,7 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
 
   useEffect(() => {
     if (!open) return;
+    if (!query.trim()) return;
     const timer = setTimeout(() => void loadMakes(query), 200);
     return () => clearTimeout(timer);
   }, [query, open, loadMakes]);
@@ -54,9 +118,8 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
   useEffect(() => {
     if (embedded) {
       setOpen(true);
-      void loadMakes('');
     }
-  }, [embedded, loadMakes]);
+  }, [embedded]);
 
   useEffect(() => {
     if (!open || embedded) return;
@@ -67,7 +130,9 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
     return () => document.removeEventListener('mousedown', onClick);
   }, [open, embedded]);
 
-  const displayList = query.trim() ? results : (results.length ? results : popular);
+  const isSearching = Boolean(query.trim());
+  const searchList = isSearching ? results : [];
+  const hasBrowseData = popular.length > 0 || other.length > 0;
 
   return (
     <div ref={rootRef} className="relative flex flex-col gap-1.5">
@@ -87,7 +152,7 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
           }}
           onFocus={() => {
             setOpen(true);
-            void loadMakes(query);
+            if (query.trim()) void loadMakes(query);
           }}
           placeholder={t('listing.make.search')}
           className={cn(
@@ -108,57 +173,54 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
       {open && (
         <div
           className={cn(
-            'max-h-80 overflow-y-auto rounded-xl border border-gray-200 bg-white p-3 shadow-xl',
+            'max-h-96 overflow-y-auto rounded-xl border border-gray-200 bg-white p-3 shadow-xl',
             embedded ? 'relative mt-2' : 'absolute left-0 right-0 top-full z-40 mt-2',
           )}
         >
-          {!query.trim() && popular.length > 0 && (
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
-              {t('listing.filters.popularMakes')}
-            </p>
-          )}
-
-          {loading && displayList.length === 0 ? (
+          {loading && isSearching && searchList.length === 0 ? (
             <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>
-          ) : displayList.length === 0 ? (
+          ) : isSearching && searchList.length === 0 ? (
             <p className="py-6 text-center text-sm text-gray-400">{t('common.noResults')}</p>
+          ) : isSearching ? (
+            <MakeGrid
+              makes={searchList}
+              makeId={makeId}
+              onSelect={onSelect}
+              setQuery={setQuery}
+              setOpen={setOpen}
+            />
+          ) : !hasBrowseData ? (
+            <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>
           ) : (
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {displayList.map((make) => {
-                const active = make.id === makeId;
-                return (
-                  <motion.button
-                    key={make.id}
-                    type="button"
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => {
-                      onSelect(make);
-                      setQuery(make.name);
-                      setOpen(false);
-                    }}
-                    className={cn(
-                      'flex items-center gap-2 rounded-lg border-2 px-3 py-2.5 text-left transition-all',
-                      active
-                        ? 'border-primary-500 bg-primary-50 shadow-glow'
-                        : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
-                    )}
-                  >
-                    {make.logoUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={make.logoUrl}
-                        alt=""
-                        className="h-7 w-7 shrink-0 rounded object-contain"
-                      />
-                    ) : (
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-gray-100 text-gray-400">
-                        <CarIcon size={14} />
-                      </span>
-                    )}
-                    <span className="min-w-0 truncate text-sm font-medium text-gray-900">{make.name}</span>
-                  </motion.button>
-                );
-              })}
+            <div className="space-y-4">
+              {popular.length > 0 && (
+                <section>
+                  <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                    {t('listing.filters.popularMakes')}
+                  </p>
+                  <MakeGrid
+                    makes={popular}
+                    makeId={makeId}
+                    onSelect={onSelect}
+                    setQuery={setQuery}
+                    setOpen={setOpen}
+                  />
+                </section>
+              )}
+              {other.length > 0 && (
+                <section>
+                  <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
+                    {t('listing.filters.allMakes')}
+                  </p>
+                  <MakeGrid
+                    makes={other}
+                    makeId={makeId}
+                    onSelect={onSelect}
+                    setQuery={setQuery}
+                    setOpen={setOpen}
+                  />
+                </section>
+              )}
             </div>
           )}
         </div>

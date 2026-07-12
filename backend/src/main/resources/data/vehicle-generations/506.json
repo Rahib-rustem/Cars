@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "506",
+  "makeName": "Chana",
+  "fetchedAt": "2026-07-12T16:25:53.626212+00:00",
+  "modelCount": 2,
+  "models": [
+    {
+      "modelId": "7473",
+      "modelName": "Benni",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2006 – 2011",
+          "yearFrom": 2006,
+          "yearTo": 2011,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F56%2F54%2F8eaf1e32-39a8-4fd8-bc71-5612dd64c138%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F56%2F54%2F8eaf1e32-39a8-4fd8-bc71-5612dd64c138%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "14338",
+                  "optionName": "",
+                  "modelId": "7473",
+                  "modelName": "Benni",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1301,
+                  "powerHp": 86,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F56%2F54%2F8eaf1e32-39a8-4fd8-bc71-5612dd64c138%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F56%2F54%2F8eaf1e32-39a8-4fd8-bc71-5612dd64c138%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9065",
+      "modelName": "Taurustar",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2010 – 2015",
+          "yearFrom": 2010,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F12%2F26%2F17%2F24%2F15%2F6e1cfed5-58cc-4bc5-bed2-2cf24cc0102c%2F40353_Vix7HH7QORUdcK7A25Vd4A.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F12%2F26%2F17%2F24%2F15%2F6e1cfed5-58cc-4bc5-bed2-2cf24cc0102c%2F40353_Vix7HH7QORUdcK7A25Vd4A.jpg",
+          "categories": [
+            {
+              "id": "67",
+              "name": "Mikrovan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+              "modifications": [
+                {
+                  "id": "83143",
+                  "optionName": "",
+                  "modelId": "9065",
+                  "modelName": "Taurustar",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "67",
+                  "categoryName": "Mikrovan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1189,
+                  "powerHp": 98,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F12%2F26%2F17%2F24%2F15%2F6e1cfed5-58cc-4bc5-bed2-2cf24cc0102c%2F40353_Vix7HH7QORUdcK7A25Vd4A.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F12%2F26%2F17%2F24%2F15%2F6e1cfed5-58cc-4bc5-bed2-2cf24cc0102c%2F40353_Vix7HH7QORUdcK7A25Vd4A.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

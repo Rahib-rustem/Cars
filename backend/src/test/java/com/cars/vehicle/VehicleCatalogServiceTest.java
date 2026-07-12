@@ -1,5 +1,6 @@
 package com.cars.vehicle;
 
+import com.cars.vehicle.dto.VehicleMakeResponse;
 import com.cars.vehicle.dto.VehicleModelResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +8,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -66,17 +68,18 @@ class VehicleCatalogServiceTest {
     }
 
     @Test
-    void variantsForModel_returnsFilteredOptionsForSportage() {
+    void modelProfile_returnsSportageCascadeData() {
         var makes = vehicleCatalogService.searchMakes("Kia", 1, false);
         String makeId = makes.getFirst().getId();
         var models = vehicleCatalogService.modelsForMake(makeId, "Sportage", 1);
         String modelId = models.getFirst().getId();
 
-        var variants = vehicleCatalogService.variantsForModel(makeId, modelId);
-        assertFalse(variants.isEmpty());
-        assertTrue(variants.stream().anyMatch(v -> "GASOLINE".equals(v.getFuelType())));
-        assertTrue(variants.stream().anyMatch(v -> v.getEngineVolume() != null && v.getPower() != null));
-        assertTrue(variants.stream().anyMatch(v -> v.getTransmission() != null));
+        var profile = vehicleCatalogService.modelProfile(makeId, modelId, "Sportage");
+        assertFalse(profile.getGenerations().isEmpty());
+        assertFalse(profile.getModifications().isEmpty());
+        assertTrue(profile.getModifications().stream().anyMatch(m -> m.getFuelTypeName() != null));
+        assertTrue(profile.getModifications().stream().anyMatch(m -> m.getPowerHp() != null));
+        assertTrue(profile.getVariants().isEmpty());
     }
 
     @Test
@@ -85,16 +88,34 @@ class VehicleCatalogServiceTest {
         assertFalse(profile.getYears().isEmpty());
         assertTrue(profile.getYears().contains(2001));
         assertTrue(profile.getYears().contains(2006));
-        assertTrue(profile.getVariants().stream().anyMatch(v -> "GASOLINE".equals(v.getFuelType())));
-        assertTrue(profile.getVariants().stream().anyMatch(v -> Integer.valueOf(3497).equals(v.getEngineVolume())));
+        assertFalse(profile.getGenerations().isEmpty());
+        assertTrue(profile.getGenerations().stream().anyMatch(g -> g.getName().contains("Restaylinq")));
     }
 
     @Test
-    void variantsForModel_usesStoredSpecsForBmw116() {
-        var variants = vehicleCatalogService.variantsForModel("3", "23");
-        assertFalse(variants.isEmpty());
-        assertTrue(variants.stream().anyMatch(v -> "GASOLINE".equals(v.getFuelType())));
-        assertTrue(variants.stream().anyMatch(v -> Integer.valueOf(1600).equals(v.getEngineVolume())));
+    void meta_includesGearsMarketsAndExtras() {
+        var meta = vehicleCatalogService.meta();
+        assertFalse(meta.getGears().isEmpty());
+        assertFalse(meta.getMarkets().isEmpty());
+        assertFalse(meta.getExtras().isEmpty());
+        assertFalse(meta.getSeats().isEmpty());
+    }
+
+    @Test
+    void modelProfile_cascadeFiltersTerracanByYear() {
+        var filter = VehicleProfileFilter.builder().year(2004).build();
+        var profile = vehicleCatalogService.modelProfile("1", "111", filter);
+        assertEquals(2, profile.getGenerations().size());
+    }
+
+    @Test
+    void modelProfile_returnsBmw116CascadeData() {
+        var profile = vehicleCatalogService.modelProfile("3", "23", "116");
+        assertFalse(profile.getGenerations().isEmpty());
+        assertFalse(profile.getModifications().isEmpty());
+        assertTrue(profile.getModifications().stream().anyMatch(m -> "GASOLINE".equals(m.getFuelType())));
+        assertTrue(profile.getModifications().stream().anyMatch(m -> m.getEngineVolumeCc() != null));
+        assertTrue(profile.getVariants().isEmpty());
     }
 
     @Test
@@ -102,6 +123,17 @@ class VehicleCatalogServiceTest {
         var categories = vehicleCatalogService.categoriesForModel("3", "23", "116");
         assertFalse(categories.isEmpty());
         assertTrue(categories.stream().anyMatch(c -> c.getName().contains("Hetçbek")));
+    }
+
+    @Test
+    void groupedMakes_returnsPopularAndAllOthers() {
+        var grouped = vehicleCatalogService.groupedMakes();
+        assertFalse(grouped.getPopular().isEmpty());
+        assertFalse(grouped.getOther().isEmpty());
+        assertEquals(grouped.getPopular().size() + grouped.getOther().size(), grouped.getTotalCount());
+        assertTrue(grouped.getTotalCount() >= 100);
+        assertTrue(grouped.getPopular().stream().allMatch(VehicleMakeResponse::isPopular));
+        assertTrue(grouped.getOther().stream().noneMatch(VehicleMakeResponse::isPopular));
     }
 
     @Test

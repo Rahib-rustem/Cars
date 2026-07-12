@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "85",
+  "makeName": "ZIL",
+  "fetchedAt": "2026-07-12T16:29:20.342181+00:00",
+  "modelCount": 4,
+  "models": [
+    {
+      "modelId": "7028",
+      "modelName": "111",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1959 – 1967",
+          "yearFrom": 1959,
+          "yearTo": 1967,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F24%2Fe6858d92-f328-4251-90e5-25fd5bad788e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F24%2Fe6858d92-f328-4251-90e5-25fd5bad788e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "2302",
+                  "optionName": "",
+                  "modelId": "7028",
+                  "modelName": "111",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 200,
+                  "seats": 7,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F24%2Fe6858d92-f328-4251-90e5-25fd5bad788e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F24%2Fe6858d92-f328-4251-90e5-25fd5bad788e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4550",
+      "modelName": "114",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1967 – 1978",
+          "yearFrom": 1967,
+          "yearTo": 1978,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F24%2Fee5b8a8a-eabb-418c-bda1-6f80320e9b01%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F24%2Fee5b8a8a-eabb-418c-bda1-6f80320e9b01%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "66",
+              "name": "Limuzin",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+              "modifications": [
+                {
+                  "id": "8544",
+                  "optionName": "",
+                  "modelId": "4550",
+                  "modelName": "114",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 7.0,
+                  "engineVolumeCc": 6960,
+                  "powerHp": 303,
+                  "seats": 7,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F24%2Fee5b8a8a-eabb-418c-bda1-6f80320e9b01%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F24%2Fee5b8a8a-eabb-418c-bda1-6f80320e9b01%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4551",
+      "modelName": "117",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1971 – 1978",
+          "yearFrom": 1971,
+          "yearTo": 1978,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F24%2F900af45d-e833-49e7-9af4-d4288da03ef1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F24%2F900af45d-e833-49e7-9af4-d4288da03ef1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "19038",
+                  "optionName": "",
+                  "modelId": "4551",
+                  "modelName": "117",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 7.0,
+                  "engineVolumeCc": 6960,
+                  "powerHp": 303,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F24%2F900af45d-e833-49e7-9af4-d4288da03ef1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F24%2F900af45d-e833-49e7-9af4-d4288da03ef1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7029",
+      "modelName": "4104",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1978 – 2002",
+          "yearFrom": 1978,
+          "yearTo": 2002,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F20%2F56%2Fdff57b78-705d-4fb5-9abc-0250c4219a90%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F20%2F56%2Fdff57b78-705d-4fb5-9abc-0250c4219a90%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "66",
+              "name": "Limuzin",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+              "modifications": [
+                {
+                  "id": "38909",
+                  "optionName": "41047",
+                  "modelId": "7029",
+                  "modelName": "4104",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 7.7,
+                  "engineVolumeCc": 7680,
+                  "powerHp": 315,
+                  "seats": 7,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F20%2F56%2Fdff57b78-705d-4fb5-9abc-0250c4219a90%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F20%2F56%2Fdff57b78-705d-4fb5-9abc-0250c4219a90%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

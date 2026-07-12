@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "593",
+  "makeName": "Reliant",
+  "fetchedAt": "2026-07-12T16:28:14.769835+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7784",
+      "modelName": "Scimitar",
+      "generations": [
+        {
+          "id": "10708",
+          "name": "GT (SE4)",
+          "yearsLabel": "1964 – 1967",
+          "yearFrom": 1964,
+          "yearTo": 1967,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F04%2F89fe1d5f-e8d5-4063-b7ce-f8c00add1150%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F04%2F89fe1d5f-e8d5-4063-b7ce-f8c00add1150%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "43584",
+                  "optionName": "",
+                  "modelId": "7784",
+                  "modelName": "Scimitar",
+                  "generationId": "10708",
+                  "generationName": "GT",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2495,
+                  "powerHp": 137,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F04%2F89fe1d5f-e8d5-4063-b7ce-f8c00add1150%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F04%2F89fe1d5f-e8d5-4063-b7ce-f8c00add1150%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "10710",
+          "name": "GTE (SE5)",
+          "yearsLabel": "1968 – 1971",
+          "yearFrom": 1968,
+          "yearTo": 1971,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F04%2Ffc049533-b54c-4b22-8993-abc7fb1ac84a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F04%2Ffc049533-b54c-4b22-8993-abc7fb1ac84a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "75",
+              "name": "Universal, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+              "modifications": [
+                {
+                  "id": "43859",
+                  "optionName": "",
+                  "modelId": "7784",
+                  "modelName": "Scimitar",
+                  "generationId": "10710",
+                  "generationName": "GTE",
+                  "categoryId": "75",
+                  "categoryName": "Universal, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2994,
+                  "powerHp": 128,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F04%2Ffc049533-b54c-4b22-8993-abc7fb1ac84a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F04%2Ffc049533-b54c-4b22-8993-abc7fb1ac84a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "10710",
+          "name": "GTE (SE5A)",
+          "yearsLabel": "1972 – 1975",
+          "yearFrom": 1972,
+          "yearTo": 1975,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F04%2Fc69c5c42-7849-4d27-9429-70143beef2b0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F04%2Fc69c5c42-7849-4d27-9429-70143beef2b0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "75",
+              "name": "Universal, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+              "modifications": [
+                {
+                  "id": "43861",
+                  "optionName": "",
+                  "modelId": "7784",
+                  "modelName": "Scimitar",
+                  "generationId": "10710",
+                  "generationName": "GTE",
+                  "categoryId": "75",
+                  "categoryName": "Universal, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2994,
+                  "powerHp": 133,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F04%2Fc69c5c42-7849-4d27-9429-70143beef2b0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F04%2Fc69c5c42-7849-4d27-9429-70143beef2b0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "10710",
+          "name": "GTE (SA6)",
+          "yearsLabel": "1976 – 1980",
+          "yearFrom": 1976,
+          "yearTo": 1980,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F03%2F7dc53ea8-9df7-49ec-9641-547524a2660d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F03%2F7dc53ea8-9df7-49ec-9641-547524a2660d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "75",
+              "name": "Universal, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+              "modifications": [
+                {
+                  "id": "43857",
+                  "optionName": "",
+                  "modelId": "7784",
+                  "modelName": "Scimitar",
+                  "generationId": "10710",
+                  "generationName": "GTE",
+                  "categoryId": "75",
+                  "categoryName": "Universal, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2994,
+                  "powerHp": 135,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F03%2F7dc53ea8-9df7-49ec-9641-547524a2660d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F03%2F7dc53ea8-9df7-49ec-9641-547524a2660d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "10709",
+          "name": "GTC /GTE (SA6B (SE8)",
+          "yearsLabel": "1980 – 1986",
+          "yearFrom": 1980,
+          "yearTo": 1986,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F02%2Ff8fe3bd8-168c-48ac-886d-46164102b0b9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F02%2Ff8fe3bd8-168c-48ac-886d-46164102b0b9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "1289",
+                  "optionName": "",
+                  "modelId": "7784",
+                  "modelName": "Scimitar",
+                  "generationId": "10709",
+                  "generationName": "GTC /GTE (SA6B",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2792,
+                  "powerHp": 130,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F02%2Ff8fe3bd8-168c-48ac-886d-46164102b0b9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F02%2Ff8fe3bd8-168c-48ac-886d-46164102b0b9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            },
+            {
+              "id": "75",
+              "name": "Universal, 3 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+              "modifications": [
+                {
+                  "id": "53485",
+                  "optionName": "",
+                  "modelId": "7784",
+                  "modelName": "Scimitar",
+                  "generationId": "10709",
+                  "generationName": "GTC /GTE (SA6B",
+                  "categoryId": "75",
+                  "categoryName": "Universal, 3 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_3_doors-7a70860affaacf86027e4bc7c17b952b0b721037643ccba11514ffc5cf48971d.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2792,
+                  "powerHp": 130,
+                  "seats": 4,
+                  "doors": 3,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F03%2F90514fd5-9451-4e4b-a058-005fbe38d82c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F03%2F90514fd5-9451-4e4b-a058-005fbe38d82c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7244",
+          "name": "SS1",
+          "yearsLabel": "1984 – 1990",
+          "yearFrom": 1984,
+          "yearTo": 1990,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F02%2Fe7151f7b-1369-4b7d-a8a6-78cf770cadaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F02%2Fe7151f7b-1369-4b7d-a8a6-78cf770cadaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "43865",
+                  "optionName": "",
+                  "modelId": "7784",
+                  "modelName": "Scimitar",
+                  "generationId": "7244",
+                  "generationName": "SS1",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1296,
+                  "powerHp": 69,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F02%2Fe7151f7b-1369-4b7d-a8a6-78cf770cadaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F02%2Fe7151f7b-1369-4b7d-a8a6-78cf770cadaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7245",
+          "name": "SST",
+          "yearsLabel": "1990 – 1992",
+          "yearFrom": 1990,
+          "yearTo": 1992,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F01%2F45134177-42be-4777-9bdc-0f38758b8563%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F01%2F45134177-42be-4777-9bdc-0f38758b8563%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "43869",
+                  "optionName": "",
+                  "modelId": "7784",
+                  "modelName": "Scimitar",
+                  "generationId": "7245",
+                  "generationName": "SST",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1392,
+                  "powerHp": 75,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F01%2F45134177-42be-4777-9bdc-0f38758b8563%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F01%2F45134177-42be-4777-9bdc-0f38758b8563%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7246",
+          "name": "Sabre",
+          "yearsLabel": "1992 – 1995",
+          "yearFrom": 1992,
+          "yearTo": 1995,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F01%2F61a164ce-5314-49bc-b857-7b68e481e7aa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F01%2F61a164ce-5314-49bc-b857-7b68e481e7aa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "modifications": [
+                {
+                  "id": "43863",
+                  "optionName": "",
+                  "modelId": "7784",
+                  "modelName": "Scimitar",
+                  "generationId": "7246",
+                  "generationName": "Sabre",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1392,
+                  "powerHp": 75,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F12%2F01%2F61a164ce-5314-49bc-b857-7b68e481e7aa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F12%2F01%2F61a164ce-5314-49bc-b857-7b68e481e7aa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

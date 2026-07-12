@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "486",
+  "makeName": "Auburn",
+  "fetchedAt": "2026-07-12T16:25:28.635917+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7431",
+      "modelName": "Speedster",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1935 – 1937",
+          "yearFrom": 1935,
+          "yearTo": 1937,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F22%2F27%2F75c316ad-56ce-4364-8ba4-1a43a9ecfb42%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F22%2F27%2F75c316ad-56ce-4364-8ba4-1a43a9ecfb42%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "73",
+              "name": "Spidster",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/speedster-894ddf58745e1542ef2e50ba485792718b236e7104c09b3475fc8811bc90dc6b.png",
+              "modifications": [
+                {
+                  "id": "37702",
+                  "optionName": "",
+                  "modelId": "7431",
+                  "modelName": "Speedster",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "73",
+                  "categoryName": "Spidster",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/speedster-894ddf58745e1542ef2e50ba485792718b236e7104c09b3475fc8811bc90dc6b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4600,
+                  "powerHp": 150,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F22%2F27%2F75c316ad-56ce-4364-8ba4-1a43a9ecfb42%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F22%2F27%2F75c316ad-56ce-4364-8ba4-1a43a9ecfb42%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

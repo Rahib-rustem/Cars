@@ -1,0 +1,3958 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "14",
+  "makeName": "Lexus",
+  "fetchedAt": "2026-07-12T16:27:21.186367+00:00",
+  "modelCount": 42,
+  "models": [
+    {
+      "modelId": "1921",
+      "modelName": "CT 200h",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2010 – 2014",
+          "yearFrom": 2010,
+          "yearTo": 2014,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F24%2F95bee4c9-ccff-45a2-881a-f6c9b125efd9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F24%2F95bee4c9-ccff-45a2-881a-f6c9b125efd9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "16422",
+                  "optionName": "CT200h",
+                  "modelId": "1921",
+                  "modelName": "CT 200h",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1798,
+                  "powerHp": 99,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F24%2F95bee4c9-ccff-45a2-881a-f6c9b125efd9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F24%2F95bee4c9-ccff-45a2-881a-f6c9b125efd9%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2014 – 2018",
+          "yearFrom": 2014,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F15%2F7815441d-25a7-4f81-b961-3538bd5f8fcd%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F15%2F7815441d-25a7-4f81-b961-3538bd5f8fcd%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "16423",
+                  "optionName": "CT200h",
+                  "modelId": "1921",
+                  "modelName": "CT 200h",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1798,
+                  "powerHp": 99,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F15%2F7815441d-25a7-4f81-b961-3538bd5f8fcd%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F15%2F7815441d-25a7-4f81-b961-3538bd5f8fcd%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "241",
+          "name": "I Restaylinq 2",
+          "yearsLabel": "2017 – 2022",
+          "yearFrom": 2017,
+          "yearTo": 2022,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F22%2F7e99757a-4116-423b-ac49-2af6a05bf412%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F22%2F7e99757a-4116-423b-ac49-2af6a05bf412%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "modifications": [
+                {
+                  "id": "16424",
+                  "optionName": "CT200h",
+                  "modelId": "1921",
+                  "modelName": "CT 200h",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1798,
+                  "powerHp": 98,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F22%2F7e99757a-4116-423b-ac49-2af6a05bf412%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F22%2F7e99757a-4116-423b-ac49-2af6a05bf412%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3217",
+      "modelName": "ES 200",
+      "generations": [
+        {
+          "id": "21",
+          "name": "VI Restaylinq (XV60)",
+          "yearsLabel": "2015 – 2018",
+          "yearFrom": 2015,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F37%2F55e5cb35-8079-4eda-8706-9d1253bd89b1%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F37%2F55e5cb35-8079-4eda-8706-9d1253bd89b1%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26275",
+                  "optionName": "ES200",
+                  "modelId": "3217",
+                  "modelName": "ES 200",
+                  "generationId": "21",
+                  "generationName": "VI Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F37%2F55e5cb35-8079-4eda-8706-9d1253bd89b1%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F37%2F55e5cb35-8079-4eda-8706-9d1253bd89b1%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "22",
+          "name": "VII (XV70, AXZH10)",
+          "yearsLabel": "2018 – 2021",
+          "yearFrom": 2018,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F22%2Fa277c915-62a8-42b3-b2a8-0e5944f918f3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F22%2Fa277c915-62a8-42b3-b2a8-0e5944f918f3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26281",
+                  "optionName": "ES200",
+                  "modelId": "3217",
+                  "modelName": "ES 200",
+                  "generationId": "22",
+                  "generationName": "VII",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F22%2Fa277c915-62a8-42b3-b2a8-0e5944f918f3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F22%2Fa277c915-62a8-42b3-b2a8-0e5944f918f3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "23",
+          "name": "VII Restaylinq",
+          "yearsLabel": "2021 – 2024",
+          "yearFrom": 2021,
+          "yearTo": 2024,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F33%2F99a0f8a5-18fe-4dcd-8fb9-b46dcc3a17f4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F33%2F99a0f8a5-18fe-4dcd-8fb9-b46dcc3a17f4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "72601",
+                  "optionName": "2.0 AT Comfort",
+                  "modelId": "3217",
+                  "modelName": "ES 200",
+                  "generationId": "23",
+                  "generationName": "VII Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F33%2F99a0f8a5-18fe-4dcd-8fb9-b46dcc3a17f4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F33%2F99a0f8a5-18fe-4dcd-8fb9-b46dcc3a17f4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1800",
+      "modelName": "ES 250",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (V20)",
+          "yearsLabel": "1989 – 1991",
+          "yearFrom": 1989,
+          "yearTo": 1991,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F14%2F3adc73c6-b5ac-4060-a0e4-a2e53a129c75%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F14%2F3adc73c6-b5ac-4060-a0e4-a2e53a129c75%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26251",
+                  "optionName": "ES250",
+                  "modelId": "1800",
+                  "modelName": "ES 250",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2496,
+                  "powerHp": 156,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F14%2F3adc73c6-b5ac-4060-a0e4-a2e53a129c75%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F14%2F3adc73c6-b5ac-4060-a0e4-a2e53a129c75%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (XV10)",
+          "yearsLabel": "1991 – 1994",
+          "yearFrom": 1991,
+          "yearTo": 1994,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F45%2Fec809503-1756-44d5-a039-66c24880c360%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F45%2Fec809503-1756-44d5-a039-66c24880c360%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26252",
+                  "optionName": "ES250",
+                  "modelId": "1800",
+                  "modelName": "ES 250",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2496,
+                  "powerHp": 172,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F45%2Fec809503-1756-44d5-a039-66c24880c360%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F45%2Fec809503-1756-44d5-a039-66c24880c360%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq (XV10)",
+          "yearsLabel": "1994 – 1996",
+          "yearFrom": 1994,
+          "yearTo": 1996,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F07%2Fb9d2c9aa-8875-45fa-a4d8-4ea21252acde%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F07%2Fb9d2c9aa-8875-45fa-a4d8-4ea21252acde%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26257",
+                  "optionName": "ES250",
+                  "modelId": "1800",
+                  "modelName": "ES 250",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2496,
+                  "powerHp": 172,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F07%2Fb9d2c9aa-8875-45fa-a4d8-4ea21252acde%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F07%2Fb9d2c9aa-8875-45fa-a4d8-4ea21252acde%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "20",
+          "name": "VI (XV60)",
+          "yearsLabel": "2012 – 2015",
+          "yearFrom": 2012,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F19%2F10fe4f7c-6543-4a94-919b-5bdad507c5d8%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F19%2F10fe4f7c-6543-4a94-919b-5bdad507c5d8%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26270",
+                  "optionName": "ES250",
+                  "modelId": "1800",
+                  "modelName": "ES 250",
+                  "generationId": "20",
+                  "generationName": "VI",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2494,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F19%2F10fe4f7c-6543-4a94-919b-5bdad507c5d8%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F19%2F10fe4f7c-6543-4a94-919b-5bdad507c5d8%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "443",
+      "modelName": "ES 300",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III (XV20)",
+          "yearsLabel": "1996 – 2001",
+          "yearFrom": 1996,
+          "yearTo": 2001,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F23%2F025452dc-8089-4490-8609-42122d77cbc5%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F23%2F025452dc-8089-4490-8609-42122d77cbc5%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26260",
+                  "optionName": "ES300",
+                  "modelId": "443",
+                  "modelName": "ES 300",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2993,
+                  "powerHp": 200,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F23%2F025452dc-8089-4490-8609-42122d77cbc5%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F23%2F025452dc-8089-4490-8609-42122d77cbc5%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "281",
+          "name": "III Restaylinq (XV20)",
+          "yearsLabel": "1999 – 2001",
+          "yearFrom": 1999,
+          "yearTo": 2001,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F04%2F5d8e23e9-a903-4f9d-820f-6a0122d330e6%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F04%2F5d8e23e9-a903-4f9d-820f-6a0122d330e6%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26263",
+                  "optionName": "ES300",
+                  "modelId": "443",
+                  "modelName": "ES 300",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 220,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F04%2F5d8e23e9-a903-4f9d-820f-6a0122d330e6%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F04%2F5d8e23e9-a903-4f9d-820f-6a0122d330e6%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "18",
+          "name": "IV (XV30)",
+          "yearsLabel": "2001 – 2003",
+          "yearFrom": 2001,
+          "yearTo": 2003,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F39%2Fbded008a-d368-48fc-968b-4462695b7618%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F39%2Fbded008a-d368-48fc-968b-4462695b7618%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26264",
+                  "optionName": "ES300",
+                  "modelId": "443",
+                  "modelName": "ES 300",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 214,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F39%2Fbded008a-d368-48fc-968b-4462695b7618%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F39%2Fbded008a-d368-48fc-968b-4462695b7618%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "232",
+          "name": "IV Restaylinq (XV30)",
+          "yearsLabel": "2003 – 2006",
+          "yearFrom": 2003,
+          "yearTo": 2006,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F01%2Fc188b0a7-145c-4896-8c37-511a1ca54e3a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F01%2Fc188b0a7-145c-4896-8c37-511a1ca54e3a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "30238",
+                  "optionName": "ES300",
+                  "modelId": "443",
+                  "modelName": "ES 300",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 210,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F01%2Fc188b0a7-145c-4896-8c37-511a1ca54e3a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F01%2Fc188b0a7-145c-4896-8c37-511a1ca54e3a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3920",
+      "modelName": "ES 300h",
+      "generations": [
+        {
+          "id": "894",
+          "name": "VII Restaylinq 2",
+          "yearsLabel": "2024 – i.z.",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F01%2F16%2F12%2F40%2F04%2F7fdc831b-564f-4b17-af51-78448382cc8c%2F80817_p-rn0Tp0jIsWCd72sBhuRg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F01%2F16%2F12%2F40%2F04%2F7fdc831b-564f-4b17-af51-78448382cc8c%2F80817_p-rn0Tp0jIsWCd72sBhuRg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "83314",
+                  "optionName": "Hibrid 2.5",
+                  "modelId": "3920",
+                  "modelName": "ES 300h",
+                  "generationId": "894",
+                  "generationName": "VII Restaylinq 2",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2487,
+                  "powerHp": 215,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F01%2F16%2F12%2F40%2F04%2F7fdc831b-564f-4b17-af51-78448382cc8c%2F80817_p-rn0Tp0jIsWCd72sBhuRg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F01%2F16%2F12%2F40%2F04%2F7fdc831b-564f-4b17-af51-78448382cc8c%2F80817_p-rn0Tp0jIsWCd72sBhuRg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "471",
+      "modelName": "ES 350",
+      "generations": [
+        {
+          "id": "19",
+          "name": "V (XV40)",
+          "yearsLabel": "2006 – 2009",
+          "yearFrom": 2006,
+          "yearTo": 2009,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F12%2Fb040710b-dfb5-472c-8621-527462a34997%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F12%2Fb040710b-dfb5-472c-8621-527462a34997%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "48504",
+                  "optionName": "ES350",
+                  "modelId": "471",
+                  "modelName": "ES 350",
+                  "generationId": "19",
+                  "generationName": "V",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3456,
+                  "powerHp": 268,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F12%2Fb040710b-dfb5-472c-8621-527462a34997%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F12%2Fb040710b-dfb5-472c-8621-527462a34997%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "234",
+          "name": "V Restaylinq (XV40)",
+          "yearsLabel": "2009 – 2012",
+          "yearFrom": 2009,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F23%2Ffd277728-2f07-4ff9-968e-79628c826a3c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F23%2Ffd277728-2f07-4ff9-968e-79628c826a3c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26268",
+                  "optionName": "ES350",
+                  "modelId": "471",
+                  "modelName": "ES 350",
+                  "generationId": "234",
+                  "generationName": "V Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3456,
+                  "powerHp": 277,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F23%2Ffd277728-2f07-4ff9-968e-79628c826a3c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F23%2Ffd277728-2f07-4ff9-968e-79628c826a3c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1456",
+      "modelName": "GS 250",
+      "generations": [
+        {
+          "id": "18",
+          "name": "IV (L10)",
+          "yearsLabel": "2011 – 2015",
+          "yearFrom": 2011,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F10%2Ffa207985-15d1-4cbc-8deb-d53630edd99a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F10%2Ffa207985-15d1-4cbc-8deb-d53630edd99a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26320",
+                  "optionName": "GS250",
+                  "modelId": "1456",
+                  "modelName": "GS 250",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 208,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F10%2Ffa207985-15d1-4cbc-8deb-d53630edd99a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F10%2Ffa207985-15d1-4cbc-8deb-d53630edd99a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "127",
+      "modelName": "GS 300",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (S140)",
+          "yearsLabel": "1991 – 1997",
+          "yearFrom": 1991,
+          "yearTo": 1997,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F39%2Ff900a916-3f73-4fd8-8a9d-b19a6aee5e67%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F39%2Ff900a916-3f73-4fd8-8a9d-b19a6aee5e67%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26288",
+                  "optionName": "GS300",
+                  "modelId": "127",
+                  "modelName": "GS 300",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2997,
+                  "powerHp": 212,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F39%2Ff900a916-3f73-4fd8-8a9d-b19a6aee5e67%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F39%2Ff900a916-3f73-4fd8-8a9d-b19a6aee5e67%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (S160)",
+          "yearsLabel": "1997 – 2000",
+          "yearFrom": 1997,
+          "yearTo": 2000,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F24%2Fe78865aa-aa7f-4f37-8adb-d4763696a537%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F24%2Fe78865aa-aa7f-4f37-8adb-d4763696a537%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26272",
+                  "optionName": "GS300",
+                  "modelId": "127",
+                  "modelName": "GS 300",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2997,
+                  "powerHp": 222,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F24%2Fe78865aa-aa7f-4f37-8adb-d4763696a537%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F24%2Fe78865aa-aa7f-4f37-8adb-d4763696a537%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq (S160)",
+          "yearsLabel": "2000 – 2004",
+          "yearFrom": 2000,
+          "yearTo": 2004,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F54%2Fc0cf01f5-ac7c-4ea8-a992-d9ea930e08a6%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F54%2Fc0cf01f5-ac7c-4ea8-a992-d9ea930e08a6%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26293",
+                  "optionName": "GS300",
+                  "modelId": "127",
+                  "modelName": "GS 300",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2997,
+                  "powerHp": 219,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F54%2Fc0cf01f5-ac7c-4ea8-a992-d9ea930e08a6%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F54%2Fc0cf01f5-ac7c-4ea8-a992-d9ea930e08a6%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "17",
+          "name": "III (S190)",
+          "yearsLabel": "2004 – 2007",
+          "yearFrom": 2004,
+          "yearTo": 2007,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F11%2F50979083-97c8-44ce-b504-e98474bb36c7%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F11%2F50979083-97c8-44ce-b504-e98474bb36c7%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26298",
+                  "optionName": "GS300",
+                  "modelId": "127",
+                  "modelName": "GS 300",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 231,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F11%2F50979083-97c8-44ce-b504-e98474bb36c7%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F11%2F50979083-97c8-44ce-b504-e98474bb36c7%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "281",
+          "name": "III Restaylinq (S190)",
+          "yearsLabel": "2007 – 2011",
+          "yearFrom": 2007,
+          "yearTo": 2011,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F32%2Fd0716f67-44cf-48ff-965d-9480bf8485a0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F32%2Fd0716f67-44cf-48ff-965d-9480bf8485a0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "48506",
+                  "optionName": "GS300",
+                  "modelId": "127",
+                  "modelName": "GS 300",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 249,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F32%2Fd0716f67-44cf-48ff-965d-9480bf8485a0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F32%2Fd0716f67-44cf-48ff-965d-9480bf8485a0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "232",
+          "name": "IV Restaylinq (L10)",
+          "yearsLabel": "2015 – 2020",
+          "yearFrom": 2015,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F44%2F15ab23fd-bfc2-4264-814d-992c0aedddd1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F44%2F15ab23fd-bfc2-4264-814d-992c0aedddd1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "82953",
+                  "optionName": "GS300",
+                  "modelId": "127",
+                  "modelName": "GS 300",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F44%2F15ab23fd-bfc2-4264-814d-992c0aedddd1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F44%2F15ab23fd-bfc2-4264-814d-992c0aedddd1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5952",
+      "modelName": "GX 400",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II (J150)",
+          "yearsLabel": "2009 – 2013",
+          "yearFrom": 2009,
+          "yearTo": 2013,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F01%2F13%2F25%2F49%2F580ea9fe-5fac-4d1e-8544-40b03b0f4aee%2F79450_QqOYbMr8klvSVCMFYIdcVA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F01%2F13%2F25%2F49%2F580ea9fe-5fac-4d1e-8544-40b03b0f4aee%2F79450_QqOYbMr8klvSVCMFYIdcVA.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26335",
+                  "optionName": "GX400",
+                  "modelId": "5952",
+                  "modelName": "GX 400",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3956,
+                  "powerHp": 270,
+                  "seats": null,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F01%2F13%2F25%2F49%2F580ea9fe-5fac-4d1e-8544-40b03b0f4aee%2F79450_QqOYbMr8klvSVCMFYIdcVA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F01%2F13%2F25%2F49%2F580ea9fe-5fac-4d1e-8544-40b03b0f4aee%2F79450_QqOYbMr8klvSVCMFYIdcVA.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq (J150)",
+          "yearsLabel": "2013 – 2019",
+          "yearFrom": 2013,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F52%2F29042629-b381-4e93-b062-687fa4290c40%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F52%2F29042629-b381-4e93-b062-687fa4290c40%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26336",
+                  "optionName": "GX400",
+                  "modelId": "5952",
+                  "modelName": "GX 400",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3956,
+                  "powerHp": 270,
+                  "seats": null,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F52%2F29042629-b381-4e93-b062-687fa4290c40%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F52%2F29042629-b381-4e93-b062-687fa4290c40%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "948",
+      "modelName": "GX 460",
+      "generations": [
+        {
+          "id": "449",
+          "name": "II Restaylinq 2 (J150)",
+          "yearsLabel": "2019 – 2023",
+          "yearFrom": 2019,
+          "yearTo": 2023,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F01%2F15%2F05%2F07%2F3f5edaa4-1e62-48ac-ae3f-532b9f07708b%2F40108_zgGW7j9bdeGUhZNhEzOBnw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F01%2F15%2F05%2F07%2F3f5edaa4-1e62-48ac-ae3f-532b9f07708b%2F40108_zgGW7j9bdeGUhZNhEzOBnw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26340",
+                  "optionName": "GX460",
+                  "modelId": "948",
+                  "modelName": "GX 460",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4608,
+                  "powerHp": 296,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F05%2F01%2F15%2F05%2F07%2F3f5edaa4-1e62-48ac-ae3f-532b9f07708b%2F40108_zgGW7j9bdeGUhZNhEzOBnw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F05%2F01%2F15%2F05%2F07%2F3f5edaa4-1e62-48ac-ae3f-532b9f07708b%2F40108_zgGW7j9bdeGUhZNhEzOBnw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "129",
+      "modelName": "GX 470",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (J120)",
+          "yearsLabel": "2002 – 2009",
+          "yearFrom": 2002,
+          "yearTo": 2009,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F24%2F1eb5f87b-34fb-40a1-aaf6-6fa76e461565%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F24%2F1eb5f87b-34fb-40a1-aaf6-6fa76e461565%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26333",
+                  "optionName": "GX470",
+                  "modelId": "129",
+                  "modelName": "GX 470",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4664,
+                  "powerHp": 235,
+                  "seats": null,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F24%2F1eb5f87b-34fb-40a1-aaf6-6fa76e461565%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F24%2F1eb5f87b-34fb-40a1-aaf6-6fa76e461565%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5953",
+      "modelName": "GX 550",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III (J250)",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F39%2F8a479f98-a9ef-48ac-98f1-f9ce8951221d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F39%2F8a479f98-a9ef-48ac-98f1-f9ce8951221d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "72606",
+                  "optionName": "3.5 AT",
+                  "modelId": "5953",
+                  "modelName": "GX 550",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.4,
+                  "engineVolumeCc": 3444,
+                  "powerHp": 349,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F39%2F8a479f98-a9ef-48ac-98f1-f9ce8951221d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F39%2F8a479f98-a9ef-48ac-98f1-f9ce8951221d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1711",
+      "modelName": "HS 250h",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (F10)",
+          "yearsLabel": "2009 – 2012",
+          "yearFrom": 2009,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F52%2Fb8095aa5-f240-429f-8c5a-94abd633193b%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F52%2Fb8095aa5-f240-429f-8c5a-94abd633193b%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26341",
+                  "optionName": "HS250h",
+                  "modelId": "1711",
+                  "modelName": "HS 250h",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2362,
+                  "powerHp": 147,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F52%2Fb8095aa5-f240-429f-8c5a-94abd633193b%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F52%2Fb8095aa5-f240-429f-8c5a-94abd633193b%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (F10)",
+          "yearsLabel": "2013 – 2018",
+          "yearFrom": 2013,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F51%2F045a4c63-5b01-44ec-8ffc-fb6a3325cac8%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F51%2F045a4c63-5b01-44ec-8ffc-fb6a3325cac8%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26342",
+                  "optionName": "HS250h",
+                  "modelId": "1711",
+                  "modelName": "HS 250h",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2362,
+                  "powerHp": 147,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F51%2F045a4c63-5b01-44ec-8ffc-fb6a3325cac8%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F51%2F045a4c63-5b01-44ec-8ffc-fb6a3325cac8%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "130",
+      "modelName": "IS 200",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (XE10)",
+          "yearsLabel": "1998 – 2005",
+          "yearFrom": 1998,
+          "yearTo": 2005,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F44%2Fcd27a13e-bab5-4ece-928b-f68d46e38d3e%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F44%2Fcd27a13e-bab5-4ece-928b-f68d46e38d3e%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "48508",
+                  "optionName": "IS200",
+                  "modelId": "130",
+                  "modelName": "IS 200",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1988,
+                  "powerHp": 155,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F44%2Fcd27a13e-bab5-4ece-928b-f68d46e38d3e%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F44%2Fcd27a13e-bab5-4ece-928b-f68d46e38d3e%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (XE10/XU10)",
+          "yearsLabel": "2000 – 2003",
+          "yearFrom": 2000,
+          "yearTo": 2003,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F45%2F9b092b55-4fd9-4df9-8608-526754bc9a17%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F45%2F9b092b55-4fd9-4df9-8608-526754bc9a17%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26343",
+                  "optionName": "IS200",
+                  "modelId": "130",
+                  "modelName": "IS 200",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1988,
+                  "powerHp": 155,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F45%2F9b092b55-4fd9-4df9-8608-526754bc9a17%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F45%2F9b092b55-4fd9-4df9-8608-526754bc9a17%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5955",
+      "modelName": "IS 200t",
+      "generations": [
+        {
+          "id": "281",
+          "name": "III Restaylinq (XE30)",
+          "yearsLabel": "2016 – 2020",
+          "yearFrom": 2016,
+          "yearTo": 2020,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F33%2Fa47bc1c3-ccc8-4c8a-a265-c1ffe2890ef7%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F33%2Fa47bc1c3-ccc8-4c8a-a265-c1ffe2890ef7%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26402",
+                  "optionName": "IS200t",
+                  "modelId": "5955",
+                  "modelName": "IS 200t",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F33%2Fa47bc1c3-ccc8-4c8a-a265-c1ffe2890ef7%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F33%2Fa47bc1c3-ccc8-4c8a-a265-c1ffe2890ef7%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "296",
+          "name": "III Restaylinq 2 (XE30)",
+          "yearsLabel": "2020 – i.z.",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F15%2F865086b5-c574-487d-b9b0-a0a4c8ad5ee3%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F15%2F865086b5-c574-487d-b9b0-a0a4c8ad5ee3%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "30057",
+                  "optionName": "IS200t",
+                  "modelId": "5955",
+                  "modelName": "IS 200t",
+                  "generationId": "296",
+                  "generationName": "III Restaylinq 2",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 244,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F15%2F865086b5-c574-487d-b9b0-a0a4c8ad5ee3%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F15%2F865086b5-c574-487d-b9b0-a0a4c8ad5ee3%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "480",
+      "modelName": "IS 250",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II (XE20)",
+          "yearsLabel": "2005 – 2008",
+          "yearFrom": 2005,
+          "yearTo": 2008,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F27%2F231dfd73-e3cf-48dd-8141-830517caeddf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F27%2F231dfd73-e3cf-48dd-8141-830517caeddf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26356",
+                  "optionName": "IS250",
+                  "modelId": "480",
+                  "modelName": "IS 250",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2499,
+                  "powerHp": 205,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F27%2F231dfd73-e3cf-48dd-8141-830517caeddf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F27%2F231dfd73-e3cf-48dd-8141-830517caeddf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq (XE20)",
+          "yearsLabel": "2008 – 2010",
+          "yearFrom": 2008,
+          "yearTo": 2010,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F42%2F33bfc2a3-8a51-46bf-8089-fd1dfbe638b6%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F42%2F33bfc2a3-8a51-46bf-8089-fd1dfbe638b6%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26363",
+                  "optionName": "IS250",
+                  "modelId": "480",
+                  "modelName": "IS 250",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2499,
+                  "powerHp": 205,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F21%2F42%2F33bfc2a3-8a51-46bf-8089-fd1dfbe638b6%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F21%2F42%2F33bfc2a3-8a51-46bf-8089-fd1dfbe638b6%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "449",
+          "name": "II Restaylinq 2 (XE20)",
+          "yearsLabel": "2010 – 2013",
+          "yearFrom": 2010,
+          "yearTo": 2013,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F43%2F21601efe-c815-41a9-8ac8-5759bd3c1867%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F43%2F21601efe-c815-41a9-8ac8-5759bd3c1867%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26384",
+                  "optionName": "IS250",
+                  "modelId": "480",
+                  "modelName": "IS 250",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2499,
+                  "powerHp": 205,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F43%2F21601efe-c815-41a9-8ac8-5759bd3c1867%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F43%2F21601efe-c815-41a9-8ac8-5759bd3c1867%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5957",
+      "modelName": "IS 250C",
+      "generations": [
+        {
+          "id": "46",
+          "name": "II Restaylinq (XE20)",
+          "yearsLabel": "2008 – 2010",
+          "yearFrom": 2008,
+          "yearTo": 2010,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F07%2F02%2F17%2F25%2F12%2F931706e2-c904-4ab0-81bd-3e2c4bd3614d%2F16437_V0Gz1aVBz046st9Z2ywPzg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F07%2F02%2F17%2F25%2F12%2F931706e2-c904-4ab0-81bd-3e2c4bd3614d%2F16437_V0Gz1aVBz046st9Z2ywPzg.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "26367",
+                  "optionName": "IS250C",
+                  "modelId": "5957",
+                  "modelName": "IS 250C",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2499,
+                  "powerHp": 205,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F07%2F02%2F17%2F25%2F12%2F931706e2-c904-4ab0-81bd-3e2c4bd3614d%2F16437_V0Gz1aVBz046st9Z2ywPzg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F07%2F02%2F17%2F25%2F12%2F931706e2-c904-4ab0-81bd-3e2c4bd3614d%2F16437_V0Gz1aVBz046st9Z2ywPzg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "449",
+          "name": "II Restaylinq 2 (XE20)",
+          "yearsLabel": "2010 – 2013",
+          "yearFrom": 2010,
+          "yearTo": 2013,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F07%2F02%2F17%2F31%2F26%2Fa7cb9431-fa00-4cb8-b132-0b5c8eb22691%2F77780_Wy1n5Viq3peiwkcz4u-LcQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F07%2F02%2F17%2F31%2F26%2Fa7cb9431-fa00-4cb8-b132-0b5c8eb22691%2F77780_Wy1n5Viq3peiwkcz4u-LcQ.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "26385",
+                  "optionName": "IS250C",
+                  "modelId": "5957",
+                  "modelName": "IS 250C",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2499,
+                  "powerHp": 205,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F07%2F02%2F17%2F31%2F26%2Fa7cb9431-fa00-4cb8-b132-0b5c8eb22691%2F77780_Wy1n5Viq3peiwkcz4u-LcQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F07%2F02%2F17%2F31%2F26%2Fa7cb9431-fa00-4cb8-b132-0b5c8eb22691%2F77780_Wy1n5Viq3peiwkcz4u-LcQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "131",
+      "modelName": "IS 300",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (XE10)",
+          "yearsLabel": "1998 – 2005",
+          "yearFrom": 1998,
+          "yearTo": 2005,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F20%2F11%2Fb5d6d33d-90d9-46a6-8b0a-d265f5d5db0b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F20%2F11%2Fb5d6d33d-90d9-46a6-8b0a-d265f5d5db0b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "34546",
+                  "optionName": "",
+                  "modelId": "131",
+                  "modelName": "IS 300",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2997,
+                  "powerHp": 210,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F20%2F11%2Fb5d6d33d-90d9-46a6-8b0a-d265f5d5db0b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F20%2F11%2Fb5d6d33d-90d9-46a6-8b0a-d265f5d5db0b%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (XE10/XU10)",
+          "yearsLabel": "2000 – 2003",
+          "yearFrom": 2000,
+          "yearTo": 2003,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F25%2Fa2afa8e8-2274-4dfa-9d00-492badc5b0f9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F25%2Fa2afa8e8-2274-4dfa-9d00-492badc5b0f9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+              "modifications": [
+                {
+                  "id": "26347",
+                  "optionName": "IS300",
+                  "modelId": "131",
+                  "modelName": "IS 300",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/estate_5_doors-71f617726bca6fd6f066a4d09030f510d432d937405bed2c7bd02fe4893929e9.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2997,
+                  "powerHp": 215,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F25%2Fa2afa8e8-2274-4dfa-9d00-492badc5b0f9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F25%2Fa2afa8e8-2274-4dfa-9d00-492badc5b0f9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "17",
+          "name": "III",
+          "yearsLabel": "2013 – 2016",
+          "yearFrom": 2013,
+          "yearTo": 2016,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F07%2F02%2F17%2F36%2F24%2Fd75c793e-2528-44e4-b8df-a7a29eed4c9a%2F97134_YpPDKO-2BdV874--9ea5DA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F07%2F02%2F17%2F36%2F24%2Fd75c793e-2528-44e4-b8df-a7a29eed4c9a%2F97134_YpPDKO-2BdV874--9ea5DA.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "82836",
+                  "optionName": "",
+                  "modelId": "131",
+                  "modelName": "IS 300",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F07%2F02%2F17%2F36%2F24%2Fd75c793e-2528-44e4-b8df-a7a29eed4c9a%2F97134_YpPDKO-2BdV874--9ea5DA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F07%2F02%2F17%2F36%2F24%2Fd75c793e-2528-44e4-b8df-a7a29eed4c9a%2F97134_YpPDKO-2BdV874--9ea5DA.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "629",
+          "name": "III Restaylinq 3 (XE30)",
+          "yearsLabel": "2025 – i.z.",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F10%2F14%2F21%2F05%2F14%2F045e78cb-14a9-410e-b9b5-4a4a4e50abd9%2F13017_XQnsOqZNTk7pAJTxuXLkPA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F10%2F14%2F21%2F05%2F14%2F045e78cb-14a9-410e-b9b5-4a4a4e50abd9%2F13017_XQnsOqZNTk7pAJTxuXLkPA.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "82683",
+                  "optionName": "IS 300",
+                  "modelId": "131",
+                  "modelName": "IS 300",
+                  "generationId": "629",
+                  "generationName": "III Restaylinq 3",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F10%2F14%2F21%2F05%2F14%2F045e78cb-14a9-410e-b9b5-4a4a4e50abd9%2F13017_XQnsOqZNTk7pAJTxuXLkPA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F10%2F14%2F21%2F05%2F14%2F045e78cb-14a9-410e-b9b5-4a4a4e50abd9%2F13017_XQnsOqZNTk7pAJTxuXLkPA.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5062",
+      "modelName": "LBX",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F42%2F92dcb447-b2a8-42d6-9abe-8355cf436e1d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F42%2F92dcb447-b2a8-42d6-9abe-8355cf436e1d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "79841",
+                  "optionName": "",
+                  "modelId": "5062",
+                  "modelName": "LBX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1618,
+                  "powerHp": 304,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F42%2F92dcb447-b2a8-42d6-9abe-8355cf436e1d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F42%2F92dcb447-b2a8-42d6-9abe-8355cf436e1d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4028",
+      "modelName": "LC 500",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2017 – i.z.",
+          "yearFrom": 2017,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F04%2F31949c7a-23c8-4896-885e-21a1a1d30a75%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F04%2F31949c7a-23c8-4896-885e-21a1a1d30a75%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "32044",
+                  "optionName": "LC500",
+                  "modelId": "4028",
+                  "modelName": "LC 500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 4969,
+                  "powerHp": 464,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F04%2F31949c7a-23c8-4896-885e-21a1a1d30a75%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F04%2F31949c7a-23c8-4896-885e-21a1a1d30a75%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5963",
+      "modelName": "LC 500 Conve",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2017 – i.z.",
+          "yearFrom": 2017,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F20%2F40%2Fec1a41f9-d6a3-4812-b37d-d0de93b7b8ac%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F20%2F40%2Fec1a41f9-d6a3-4812-b37d-d0de93b7b8ac%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "30246",
+                  "optionName": "LC500 Convertible",
+                  "modelId": "5963",
+                  "modelName": "LC 500 Conve",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 4969,
+                  "powerHp": 464,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F20%2F40%2Fec1a41f9-d6a3-4812-b37d-d0de93b7b8ac%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F20%2F40%2Fec1a41f9-d6a3-4812-b37d-d0de93b7b8ac%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5967",
+      "modelName": "LM 350",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – i.z.",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F49%2F4bb5471b-cd82-4ac0-8a29-48399694bfc4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F49%2F4bb5471b-cd82-4ac0-8a29-48399694bfc4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "modifications": [
+                {
+                  "id": "72611",
+                  "optionName": "3.5 AT",
+                  "modelId": "5967",
+                  "modelName": "LM 350",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3456,
+                  "powerHp": 274,
+                  "seats": 4,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F49%2F4bb5471b-cd82-4ac0-8a29-48399694bfc4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F49%2F4bb5471b-cd82-4ac0-8a29-48399694bfc4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5969",
+      "modelName": "LM 500h",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F48%2Fab47de4e-6d10-4945-b390-5784380a4165%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F48%2Fab47de4e-6d10-4945-b390-5784380a4165%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "modifications": [
+                {
+                  "id": "72614",
+                  "optionName": "2.4h AT",
+                  "modelId": "5969",
+                  "modelName": "LM 500h",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2393,
+                  "powerHp": 270,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F48%2Fab47de4e-6d10-4945-b390-5784380a4165%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F48%2Fab47de4e-6d10-4945-b390-5784380a4165%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3444",
+      "modelName": "LS 350",
+      "generations": [
+        {
+          "id": "19",
+          "name": "V (XF50)",
+          "yearsLabel": "2017 – 2021",
+          "yearFrom": 2017,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F52%2F57aac710-d8b6-4dc1-957c-640fbc7632bc%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F52%2F57aac710-d8b6-4dc1-957c-640fbc7632bc%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "31374",
+                  "optionName": "LS350",
+                  "modelId": "3444",
+                  "modelName": "LS 350",
+                  "generationId": "19",
+                  "generationName": "V",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.4,
+                  "engineVolumeCc": 3444,
+                  "powerHp": 417,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F52%2F57aac710-d8b6-4dc1-957c-640fbc7632bc%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F52%2F57aac710-d8b6-4dc1-957c-640fbc7632bc%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "539",
+      "modelName": "LS 400",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (XF10)",
+          "yearsLabel": "1989 – 1992",
+          "yearFrom": 1989,
+          "yearTo": 1992,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F44%2F2bd8b947-006d-4478-b7bb-e77590e75e3a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F44%2F2bd8b947-006d-4478-b7bb-e77590e75e3a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26416",
+                  "optionName": "LS400",
+                  "modelId": "539",
+                  "modelName": "LS 400",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3968,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F44%2F2bd8b947-006d-4478-b7bb-e77590e75e3a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F44%2F2bd8b947-006d-4478-b7bb-e77590e75e3a%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (XF10)",
+          "yearsLabel": "1992 – 1994",
+          "yearFrom": 1992,
+          "yearTo": 1994,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F35%2Fdfad770a-58b5-49bd-8c7f-90b0d221bc9c%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F35%2Fdfad770a-58b5-49bd-8c7f-90b0d221bc9c%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26418",
+                  "optionName": "LS400",
+                  "modelId": "539",
+                  "modelName": "LS 400",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3968,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F35%2Fdfad770a-58b5-49bd-8c7f-90b0d221bc9c%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F35%2Fdfad770a-58b5-49bd-8c7f-90b0d221bc9c%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (XF20)",
+          "yearsLabel": "1994 – 1997",
+          "yearFrom": 1994,
+          "yearTo": 1997,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F54%2F253ba046-e8ba-4265-8caa-2b3930b28514%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F54%2F253ba046-e8ba-4265-8caa-2b3930b28514%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26420",
+                  "optionName": "LS400",
+                  "modelId": "539",
+                  "modelName": "LS 400",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3968,
+                  "powerHp": 260,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F54%2F253ba046-e8ba-4265-8caa-2b3930b28514%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F54%2F253ba046-e8ba-4265-8caa-2b3930b28514%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq (XF20)",
+          "yearsLabel": "1997 – 2000",
+          "yearFrom": 1997,
+          "yearTo": 2000,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F45%2F4a42395b-a6d6-4c33-a8b4-18c0ef1e6c91%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F45%2F4a42395b-a6d6-4c33-a8b4-18c0ef1e6c91%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26425",
+                  "optionName": "LS400",
+                  "modelId": "539",
+                  "modelName": "LS 400",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3968,
+                  "powerHp": 284,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F45%2F4a42395b-a6d6-4c33-a8b4-18c0ef1e6c91%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F45%2F4a42395b-a6d6-4c33-a8b4-18c0ef1e6c91%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "133",
+      "modelName": "LS 430",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III (XF30)",
+          "yearsLabel": "2000 – 2003",
+          "yearFrom": 2000,
+          "yearTo": 2003,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F30%2Fdb4cf609-685a-4a06-97d7-6c2f172a43dd%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F30%2Fdb4cf609-685a-4a06-97d7-6c2f172a43dd%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "48505",
+                  "optionName": "LS430",
+                  "modelId": "133",
+                  "modelName": "LS 430",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.3,
+                  "engineVolumeCc": 4292,
+                  "powerHp": 276,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F30%2Fdb4cf609-685a-4a06-97d7-6c2f172a43dd%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F30%2Fdb4cf609-685a-4a06-97d7-6c2f172a43dd%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "281",
+          "name": "III Restaylinq (XF30)",
+          "yearsLabel": "2003 – 2006",
+          "yearFrom": 2003,
+          "yearTo": 2006,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F59%2Fd60ae156-608e-4e78-bb24-da439e8cfea1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F59%2Fd60ae156-608e-4e78-bb24-da439e8cfea1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26429",
+                  "optionName": "LS430",
+                  "modelId": "133",
+                  "modelName": "LS 430",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.3,
+                  "engineVolumeCc": 4292,
+                  "powerHp": 276,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F59%2Fd60ae156-608e-4e78-bb24-da439e8cfea1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F59%2Fd60ae156-608e-4e78-bb24-da439e8cfea1%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "598",
+      "modelName": "LS 460",
+      "generations": [
+        {
+          "id": "18",
+          "name": "IV (XF40)",
+          "yearsLabel": "2006 – 2009",
+          "yearFrom": 2006,
+          "yearTo": 2009,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F29%2F797e545f-1792-40db-b5b4-1842b32849f8%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F29%2F797e545f-1792-40db-b5b4-1842b32849f8%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26433",
+                  "optionName": "LS460",
+                  "modelId": "598",
+                  "modelName": "LS 460",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4608,
+                  "powerHp": 357,
+                  "seats": 4,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F29%2F797e545f-1792-40db-b5b4-1842b32849f8%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F29%2F797e545f-1792-40db-b5b4-1842b32849f8%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "232",
+          "name": "IV Restaylinq (XF40)",
+          "yearsLabel": "2009 – 2012",
+          "yearFrom": 2009,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F26%2Fe66a240f-2468-4f20-96d5-5b2ad3608c3f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F26%2Fe66a240f-2468-4f20-96d5-5b2ad3608c3f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26439",
+                  "optionName": "LS460",
+                  "modelId": "598",
+                  "modelName": "LS 460",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4608,
+                  "powerHp": 357,
+                  "seats": 4,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F26%2Fe66a240f-2468-4f20-96d5-5b2ad3608c3f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F26%2Fe66a240f-2468-4f20-96d5-5b2ad3608c3f%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "622",
+          "name": "IV Restaylinq 2 (XF40)",
+          "yearsLabel": "2012 – 2017",
+          "yearFrom": 2012,
+          "yearTo": 2017,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F25%2Fe37a8a6a-9b8a-4516-bfee-f74d25308f49%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F25%2Fe37a8a6a-9b8a-4516-bfee-f74d25308f49%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26459",
+                  "optionName": "LS460",
+                  "modelId": "598",
+                  "modelName": "LS 460",
+                  "generationId": "622",
+                  "generationName": "IV Restaylinq 2",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4608,
+                  "powerHp": 357,
+                  "seats": 4,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F25%2Fe37a8a6a-9b8a-4516-bfee-f74d25308f49%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F25%2Fe37a8a6a-9b8a-4516-bfee-f74d25308f49%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3394",
+      "modelName": "LS 500",
+      "generations": [
+        {
+          "id": "234",
+          "name": "V Restaylinq (XF50)",
+          "yearsLabel": "2020 – i.z.",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F45%2F5af10afe-3caf-4986-879e-6f647638ce27%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F45%2F5af10afe-3caf-4986-879e-6f647638ce27%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "modifications": [
+                {
+                  "id": "26476",
+                  "optionName": "LS500",
+                  "modelId": "3394",
+                  "modelName": "LS 500",
+                  "generationId": "234",
+                  "generationName": "V Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.4,
+                  "engineVolumeCc": 3444,
+                  "powerHp": 422,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F45%2F5af10afe-3caf-4986-879e-6f647638ce27%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F45%2F5af10afe-3caf-4986-879e-6f647638ce27%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "825",
+      "modelName": "LX 450",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (J80)",
+          "yearsLabel": "1995 – 1997",
+          "yearFrom": 1995,
+          "yearTo": 1997,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F01%2F942073d5-e6a9-4c61-a803-bd303348c215%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F01%2F942073d5-e6a9-4c61-a803-bd303348c215%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26480",
+                  "optionName": "LX450",
+                  "modelId": "825",
+                  "modelName": "LX 450",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4476,
+                  "powerHp": 212,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F01%2F942073d5-e6a9-4c61-a803-bd303348c215%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F01%2F942073d5-e6a9-4c61-a803-bd303348c215%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "134",
+      "modelName": "LX 470",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II (J100)",
+          "yearsLabel": "1998 – 2002",
+          "yearFrom": 1998,
+          "yearTo": 2002,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F59%2Fd4a4ba35-c5d7-4f1f-9b6b-b20f58f21ea5%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F59%2Fd4a4ba35-c5d7-4f1f-9b6b-b20f58f21ea5%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "10988",
+                  "optionName": "LX470",
+                  "modelId": "134",
+                  "modelName": "LX 470",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4664,
+                  "powerHp": 230,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F59%2Fd4a4ba35-c5d7-4f1f-9b6b-b20f58f21ea5%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F59%2Fd4a4ba35-c5d7-4f1f-9b6b-b20f58f21ea5%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq (J100)",
+          "yearsLabel": "2002 – 2005",
+          "yearFrom": 2002,
+          "yearTo": 2005,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F56%2F439743c6-1f1b-4d27-8788-44629e7045f0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F56%2F439743c6-1f1b-4d27-8788-44629e7045f0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "10989",
+                  "optionName": "LX470",
+                  "modelId": "134",
+                  "modelName": "LX 470",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4664,
+                  "powerHp": 234,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F56%2F439743c6-1f1b-4d27-8788-44629e7045f0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F56%2F439743c6-1f1b-4d27-8788-44629e7045f0%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "449",
+          "name": "II Restaylinq 2 (J100)",
+          "yearsLabel": "2005 – 2007",
+          "yearFrom": 2005,
+          "yearTo": 2007,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F33%2F71aa4688-bd94-4d69-9311-5ea94b5861c9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F33%2F71aa4688-bd94-4d69-9311-5ea94b5861c9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "10990",
+                  "optionName": "LX470",
+                  "modelId": "134",
+                  "modelName": "LX 470",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4664,
+                  "powerHp": 234,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F33%2F71aa4688-bd94-4d69-9311-5ea94b5861c9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F33%2F71aa4688-bd94-4d69-9311-5ea94b5861c9%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "674",
+      "modelName": "LX 570",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III (J200)",
+          "yearsLabel": "2007 – 2012",
+          "yearFrom": 2007,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F34%2Fd86a9a15-b9d9-44b5-9b4d-da8936645e27%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F34%2Fd86a9a15-b9d9-44b5-9b4d-da8936645e27%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "67029",
+                  "optionName": "LX570",
+                  "modelId": "674",
+                  "modelName": "LX 570",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.7,
+                  "engineVolumeCc": 5663,
+                  "powerHp": 367,
+                  "seats": 8,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F34%2Fd86a9a15-b9d9-44b5-9b4d-da8936645e27%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F34%2Fd86a9a15-b9d9-44b5-9b4d-da8936645e27%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "296",
+          "name": "III Restaylinq 2 (J200)",
+          "yearsLabel": "2015 – 2021",
+          "yearFrom": 2015,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F31%2Fb27f3388-9da7-4e34-a42a-4c950b3e8ef1%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F31%2Fb27f3388-9da7-4e34-a42a-4c950b3e8ef1%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "67031",
+                  "optionName": "LX570",
+                  "modelId": "674",
+                  "modelName": "LX 570",
+                  "generationId": "296",
+                  "generationName": "III Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.7,
+                  "engineVolumeCc": 5663,
+                  "powerHp": 367,
+                  "seats": 8,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F00%2F31%2Fb27f3388-9da7-4e34-a42a-4c950b3e8ef1%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F00%2F31%2Fb27f3388-9da7-4e34-a42a-4c950b3e8ef1%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4245",
+      "modelName": "LX 600",
+      "generations": [
+        {
+          "id": "18",
+          "name": "IV (J300)",
+          "yearsLabel": "2021 – i.z.",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F00%2F3f5988a5-6dfa-43ed-b743-dff35dff0b39%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F00%2F3f5988a5-6dfa-43ed-b743-dff35dff0b39%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26479",
+                  "optionName": "LX600",
+                  "modelId": "4245",
+                  "modelName": "LX 600",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3445,
+                  "powerHp": 415,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F00%2F3f5988a5-6dfa-43ed-b743-dff35dff0b39%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F00%2F3f5988a5-6dfa-43ed-b743-dff35dff0b39%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2434",
+      "modelName": "NX 200",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (Z10)",
+          "yearsLabel": "2014 – 2017",
+          "yearFrom": 2014,
+          "yearTo": 2017,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F37%2Fe089db5c-b4a9-40ef-91a4-fa6d50294a2d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F37%2Fe089db5c-b4a9-40ef-91a4-fa6d50294a2d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26485",
+                  "optionName": "NX200",
+                  "modelId": "2434",
+                  "modelName": "NX 200",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1986,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F37%2Fe089db5c-b4a9-40ef-91a4-fa6d50294a2d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F37%2Fe089db5c-b4a9-40ef-91a4-fa6d50294a2d%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (Z10)",
+          "yearsLabel": "2017 – 2021",
+          "yearFrom": 2017,
+          "yearTo": 2021,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F48%2Fbf2c900c-2f2a-4dbb-bdb1-aac94c782bda%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F48%2Fbf2c900c-2f2a-4dbb-bdb1-aac94c782bda%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26497",
+                  "optionName": "NX200",
+                  "modelId": "2434",
+                  "modelName": "NX 200",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1986,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F48%2Fbf2c900c-2f2a-4dbb-bdb1-aac94c782bda%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F48%2Fbf2c900c-2f2a-4dbb-bdb1-aac94c782bda%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (AZ20)",
+          "yearsLabel": "2021 – i.z.",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F07%2Fe96632c8-0ff5-4277-a0e5-023af1fbb7db%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F07%2Fe96632c8-0ff5-4277-a0e5-023af1fbb7db%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26504",
+                  "optionName": "NX200",
+                  "modelId": "2434",
+                  "modelName": "NX 200",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1986,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F07%2Fe96632c8-0ff5-4277-a0e5-023af1fbb7db%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F07%2Fe96632c8-0ff5-4277-a0e5-023af1fbb7db%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3473",
+      "modelName": "RC 200t",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (C10)",
+          "yearsLabel": "2014 – 2018",
+          "yearFrom": 2014,
+          "yearTo": 2018,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F09%2F83b402d4-6fb4-469e-a282-0ec383450a8f%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F09%2F83b402d4-6fb4-469e-a282-0ec383450a8f%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "26511",
+                  "optionName": "RC200t",
+                  "modelId": "3473",
+                  "modelName": "RC 200t",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 245,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F09%2F83b402d4-6fb4-469e-a282-0ec383450a8f%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F09%2F83b402d4-6fb4-469e-a282-0ec383450a8f%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5977",
+      "modelName": "RC 300",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2018 – i.z.",
+          "yearFrom": 2018,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F20%2F35%2F163932b4-f836-466f-86b9-10df940d6238%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F20%2F35%2F163932b4-f836-466f-86b9-10df940d6238%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "48532",
+                  "optionName": "RC300",
+                  "modelId": "5977",
+                  "modelName": "RC 300",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 245,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F20%2F35%2F163932b4-f836-466f-86b9-10df940d6238%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F20%2F35%2F163932b4-f836-466f-86b9-10df940d6238%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2402",
+      "modelName": "RX 270",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III (AL10)",
+          "yearsLabel": "2008 – 2012",
+          "yearFrom": 2008,
+          "yearTo": 2012,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F20%2F44%2Fa670d5e7-141e-46fa-ba6d-dd767fc0478b%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F20%2F44%2Fa670d5e7-141e-46fa-ba6d-dd767fc0478b%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26546",
+                  "optionName": "RX270",
+                  "modelId": "2402",
+                  "modelName": "RX 270",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2672,
+                  "powerHp": 188,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F20%2F44%2Fa670d5e7-141e-46fa-ba6d-dd767fc0478b%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F20%2F44%2Fa670d5e7-141e-46fa-ba6d-dd767fc0478b%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "281",
+          "name": "III Restaylinq (AL10)",
+          "yearsLabel": "2012 – 2015",
+          "yearFrom": 2012,
+          "yearTo": 2015,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F03%2F45%2Fe8371062-bccf-474f-8ad7-71d443e0214d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F03%2F45%2Fe8371062-bccf-474f-8ad7-71d443e0214d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26554",
+                  "optionName": "RX270",
+                  "modelId": "2402",
+                  "modelName": "RX 270",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2672,
+                  "powerHp": 188,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F15%2F03%2F45%2Fe8371062-bccf-474f-8ad7-71d443e0214d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F15%2F03%2F45%2Fe8371062-bccf-474f-8ad7-71d443e0214d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "135",
+      "modelName": "RX 300",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (XU10)",
+          "yearsLabel": "1997 – 2003",
+          "yearFrom": 1997,
+          "yearTo": 2003,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F12%2F0766c3a9-4361-4354-8299-5822b31eb725%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F12%2F0766c3a9-4361-4354-8299-5822b31eb725%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26530",
+                  "optionName": "RX300",
+                  "modelId": "135",
+                  "modelName": "RX 300",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2994,
+                  "powerHp": 201,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F12%2F0766c3a9-4361-4354-8299-5822b31eb725%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F12%2F0766c3a9-4361-4354-8299-5822b31eb725%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (XE10/XU10)",
+          "yearsLabel": "2000 – 2003",
+          "yearFrom": 2000,
+          "yearTo": 2003,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F04%2F29%2F12%2F29%2F33%2F7dcefb77-a475-4d55-b26b-2cb59f51a90b%2F6876_hM2CoDtSLJc0W1Z_Xs9UIQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F04%2F29%2F12%2F29%2F33%2F7dcefb77-a475-4d55-b26b-2cb59f51a90b%2F6876_hM2CoDtSLJc0W1Z_Xs9UIQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26533",
+                  "optionName": "RX300",
+                  "modelId": "135",
+                  "modelName": "RX 300",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2994,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F04%2F29%2F12%2F29%2F33%2F7dcefb77-a475-4d55-b26b-2cb59f51a90b%2F6876_hM2CoDtSLJc0W1Z_Xs9UIQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F04%2F29%2F12%2F29%2F33%2F7dcefb77-a475-4d55-b26b-2cb59f51a90b%2F6876_hM2CoDtSLJc0W1Z_Xs9UIQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (XU30)",
+          "yearsLabel": "2003 – 2006",
+          "yearFrom": 2003,
+          "yearTo": 2006,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F45%2F6d00a187-4dbf-4473-9bb0-769c610b311e%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F45%2F6d00a187-4dbf-4473-9bb0-769c610b311e%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "30248",
+                  "optionName": "",
+                  "modelId": "135",
+                  "modelName": "RX 300",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F45%2F6d00a187-4dbf-4473-9bb0-769c610b311e%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F45%2F6d00a187-4dbf-4473-9bb0-769c610b311e%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "18",
+          "name": "IV (AL20)",
+          "yearsLabel": "2015 – 2019",
+          "yearFrom": 2015,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F04%2F20c85923-774c-4005-b842-b680ba248be3%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F04%2F20c85923-774c-4005-b842-b680ba248be3%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26563",
+                  "optionName": "RX300",
+                  "modelId": "135",
+                  "modelName": "RX 300",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F04%2F20c85923-774c-4005-b842-b680ba248be3%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F04%2F20c85923-774c-4005-b842-b680ba248be3%2F8826_JNlEcsMy2qZE8nbgGS7okg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "232",
+          "name": "IV Restaylinq (AL20)",
+          "yearsLabel": "2019 – 2022",
+          "yearFrom": 2019,
+          "yearTo": 2022,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F58%2Fb52dd61b-ea83-428a-b74d-491a18cc04bf%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F58%2Fb52dd61b-ea83-428a-b74d-491a18cc04bf%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26569",
+                  "optionName": "RX300",
+                  "modelId": "135",
+                  "modelName": "RX 300",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F58%2Fb52dd61b-ea83-428a-b74d-491a18cc04bf%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F58%2Fb52dd61b-ea83-428a-b74d-491a18cc04bf%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "444",
+      "modelName": "RX 350",
+      "generations": [
+        {
+          "id": "46",
+          "name": "II Restaylinq (XU30)",
+          "yearsLabel": "2003 – 2008",
+          "yearFrom": 2003,
+          "yearTo": 2008,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F55%2Fee8e7856-0e7e-4c84-b737-564b8a6f3951%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F55%2Fee8e7856-0e7e-4c84-b737-564b8a6f3951%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26545",
+                  "optionName": "RX350",
+                  "modelId": "444",
+                  "modelName": "RX 350",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3456,
+                  "powerHp": 276,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F22%2F55%2Fee8e7856-0e7e-4c84-b737-564b8a6f3951%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F22%2F55%2Fee8e7856-0e7e-4c84-b737-564b8a6f3951%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "19",
+          "name": "V",
+          "yearsLabel": "2022 – i.z.",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F52%2F03c1cc59-4636-4990-a4a4-f2aece730d16%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F52%2F03c1cc59-4636-4990-a4a4-f2aece730d16%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "72631",
+                  "optionName": "2.4 AT Comfort",
+                  "modelId": "444",
+                  "modelName": "RX 350",
+                  "generationId": "19",
+                  "generationName": "V",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2393,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F52%2F03c1cc59-4636-4990-a4a4-f2aece730d16%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F52%2F03c1cc59-4636-4990-a4a4-f2aece730d16%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5981",
+      "modelName": "RX 350L",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2017 – 2019",
+          "yearFrom": 2017,
+          "yearTo": 2019,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F58%2Fcba79970-711a-4349-a889-4adfaafb28a4%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F58%2Fcba79970-711a-4349-a889-4adfaafb28a4%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "72634",
+                  "optionName": "3.5 AT",
+                  "modelId": "5981",
+                  "modelName": "RX 350L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3456,
+                  "powerHp": 290,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F58%2Fcba79970-711a-4349-a889-4adfaafb28a4%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F58%2Fcba79970-711a-4349-a889-4adfaafb28a4%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2019 – 2022",
+          "yearFrom": 2019,
+          "yearTo": 2022,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F04%2F29%2F13%2F46%2F17%2Fdb9db02b-7840-48fd-82bc-df1bf338de0a%2F41861_rZ7pkkWSNM-JXva96KPYuQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F04%2F29%2F13%2F46%2F17%2Fdb9db02b-7840-48fd-82bc-df1bf338de0a%2F41861_rZ7pkkWSNM-JXva96KPYuQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "72637",
+                  "optionName": "3.5 AT",
+                  "modelId": "5981",
+                  "modelName": "RX 350L",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3456,
+                  "powerHp": 290,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F04%2F29%2F13%2F46%2F17%2Fdb9db02b-7840-48fd-82bc-df1bf338de0a%2F41861_rZ7pkkWSNM-JXva96KPYuQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F04%2F29%2F13%2F46%2F17%2Fdb9db02b-7840-48fd-82bc-df1bf338de0a%2F41861_rZ7pkkWSNM-JXva96KPYuQ.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1360",
+      "modelName": "SC 300",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (Z30)",
+          "yearsLabel": "1991 – 2000",
+          "yearFrom": 1991,
+          "yearTo": 2000,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F11%2Fffa6e1e3-15d2-4258-96f1-77d6c7e94cb2%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F11%2Fffa6e1e3-15d2-4258-96f1-77d6c7e94cb2%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "26573",
+                  "optionName": "SC300",
+                  "modelId": "1360",
+                  "modelName": "SC 300",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2997,
+                  "powerHp": 225,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F11%2Fffa6e1e3-15d2-4258-96f1-77d6c7e94cb2%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F11%2Fffa6e1e3-15d2-4258-96f1-77d6c7e94cb2%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (Z30)",
+          "yearsLabel": "1997 – 2001",
+          "yearFrom": 1997,
+          "yearTo": 2001,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F09%2F07b23aaf-91ac-40a3-8da8-2b59f7af0a2c%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F09%2F07b23aaf-91ac-40a3-8da8-2b59f7af0a2c%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "modifications": [
+                {
+                  "id": "26587",
+                  "optionName": "SC300",
+                  "modelId": "1360",
+                  "modelName": "SC 300",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2997,
+                  "powerHp": 225,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F09%2F07b23aaf-91ac-40a3-8da8-2b59f7af0a2c%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F09%2F07b23aaf-91ac-40a3-8da8-2b59f7af0a2c%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2156",
+      "modelName": "SC 430",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II (Z40)",
+          "yearsLabel": "2001 – 2005",
+          "yearFrom": 2001,
+          "yearTo": 2005,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F18%2Fcf090dcc-b9e7-4df2-9884-015fba500462%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F18%2Fcf090dcc-b9e7-4df2-9884-015fba500462%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "26589",
+                  "optionName": "SC430",
+                  "modelId": "2156",
+                  "modelName": "SC 430",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.3,
+                  "engineVolumeCc": 4292,
+                  "powerHp": 276,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F18%2Fcf090dcc-b9e7-4df2-9884-015fba500462%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F18%2Fcf090dcc-b9e7-4df2-9884-015fba500462%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq",
+          "yearsLabel": "2005 – 2010",
+          "yearFrom": 2005,
+          "yearTo": 2010,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F13%2F0ee94c3c-635f-4d3d-909d-a83985d9a3d9%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F13%2F0ee94c3c-635f-4d3d-909d-a83985d9a3d9%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "26594",
+                  "optionName": "SC430",
+                  "modelId": "2156",
+                  "modelName": "SC 430",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.3,
+                  "engineVolumeCc": 4292,
+                  "powerHp": 280,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F18%2F23%2F13%2F0ee94c3c-635f-4d3d-909d-a83985d9a3d9%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F18%2F23%2F13%2F0ee94c3c-635f-4d3d-909d-a83985d9a3d9%2F55668_ASe5Pn8yjwyoZyRuXD5ECg.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3587",
+      "modelName": "UX 200",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2018 – i.z.",
+          "yearFrom": 2018,
+          "yearTo": 2026,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F52%2F7bdf25f0-2b86-40d4-81ba-fb330a256bbb%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F52%2F7bdf25f0-2b86-40d4-81ba-fb330a256bbb%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "modifications": [
+                {
+                  "id": "26597",
+                  "optionName": "UX200",
+                  "modelId": "3587",
+                  "modelName": "UX 200",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1987,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F25%2F17%2F54%2F52%2F7bdf25f0-2b86-40d4-81ba-fb330a256bbb%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F25%2F17%2F54%2F52%2F7bdf25f0-2b86-40d4-81ba-fb330a256bbb%2F92066_XgATJk5sMJZjDtQF5wxplw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "492",
+  "makeName": "Baltijas Dzips",
+  "fetchedAt": "2026-07-12T16:25:35.903619+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7450",
+      "modelName": "BD-1322",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1998 – 2001",
+          "yearFrom": 1998,
+          "yearTo": 2001,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "71",
+              "name": "Pikap, tək kabin",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_single_cab-e1003efbbc680e34d9a05463c9fe542053d1c360f742e8f3543b5ab00ef82e65.png",
+              "modifications": [
+                {
+                  "id": "59691",
+                  "optionName": "",
+                  "modelId": "7450",
+                  "modelName": "BD-1322",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "71",
+                  "categoryName": "Pikap, tək kabin",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_single_cab-e1003efbbc680e34d9a05463c9fe542053d1c360f742e8f3543b5ab00ef82e65.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2440,
+                  "powerHp": 105,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

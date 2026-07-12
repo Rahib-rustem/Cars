@@ -46,6 +46,12 @@ public class CreateCarRequest {
     private Integer doors;
     private Integer seats;
 
+    private String generationId;
+    private String modificationId;
+    private String drivetrain;
+    private String marketId;
+    private java.util.List<String> extras;
+
     @Size(max = 4000, message = ValidationMessages.SIZE_MAX)
     private String description;
 

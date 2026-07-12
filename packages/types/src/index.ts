@@ -167,6 +167,11 @@ export interface Car {
   condition: CarCondition;
   status: CarStatus;
   bodyType: string | null;
+  generationId: string | null;
+  modificationId: string | null;
+  drivetrain: string | null;
+  marketId: string | null;
+  extras: string[] | null;
   engineSize: number | null;
   horsepower: number | null;
   doors: number | null;
@@ -226,6 +231,11 @@ export interface CreateCarRequest {
   horsepower?: number;
   doors?: number;
   seats?: number;
+  generationId?: string;
+  modificationId?: string;
+  drivetrain?: string;
+  marketId?: string;
+  extras?: string[];
   description?: string;
   vin?: string;
   location?: string;

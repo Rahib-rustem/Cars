@@ -1,0 +1,68 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import type { VehicleModelProfile } from '@cars/types';
+import type { ListingFormState } from './listingFormSchema';
+import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
+
+function buildProfileParams(form: ListingFormState, upTo: 'year' | 'generation' | 'body' | 'fuel' | 'gear' | 'transmission') {
+  const params: Parameters<typeof vehicleCatalogApi.modelProfile>[2] = {
+    modelName: form.model,
+  };
+  if (form.year) params.year = Number(form.year);
+  if (upTo === 'year') return params;
+  if (form.generationId) params.generationId = form.generationId;
+  if (upTo === 'generation') return params;
+  if (form.bodyTypeId) params.categoryId = form.bodyTypeId;
+  else if (form.bodyType) params.categoryName = form.bodyType;
+  if (upTo === 'body') return params;
+  if (form.fuelTypeId) params.fuelTypeId = form.fuelTypeId;
+  if (upTo === 'fuel') return params;
+  if (form.drivetrainId) params.gearId = form.drivetrainId;
+  if (upTo === 'gear') return params;
+  if (form.transmissionId) params.transmissionId = form.transmissionId;
+  return params;
+}
+
+export function useVehicleCascadeProfile(form: ListingFormState) {
+  const [profile, setProfile] = useState<VehicleModelProfile | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!form.makeId || !form.modelId) {
+      setProfile(null);
+      return;
+    }
+
+    let cancelled = false;
+    setLoading(true);
+    vehicleCatalogApi
+      .modelProfile(form.makeId, form.modelId, buildProfileParams(form, 'transmission'))
+      .then((res) => {
+        if (!cancelled) setProfile(res.data);
+      })
+      .catch(() => {
+        if (!cancelled) setProfile(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    form.makeId,
+    form.modelId,
+    form.model,
+    form.year,
+    form.generationId,
+    form.bodyType,
+    form.bodyTypeId,
+    form.fuelTypeId,
+    form.drivetrainId,
+    form.transmissionId,
+  ]);
+
+  return { profile, loading, buildProfileParams };
+}

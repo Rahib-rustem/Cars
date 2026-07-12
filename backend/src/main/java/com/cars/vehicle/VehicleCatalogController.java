@@ -1,5 +1,6 @@
 package com.cars.vehicle;
 
+import com.cars.vehicle.dto.VehicleMakesGroupedResponse;
 import com.cars.vehicle.dto.VehicleMakeResponse;
 import com.cars.vehicle.dto.VehicleMetaResponse;
 import com.cars.vehicle.dto.VehicleModelProfileResponse;
@@ -37,6 +38,11 @@ public class VehicleCatalogController {
         return ResponseEntity.ok(vehicleCatalogService.popularMakes());
     }
 
+    @GetMapping("/makes/grouped")
+    public ResponseEntity<VehicleMakesGroupedResponse> groupedMakes() {
+        return ResponseEntity.ok(vehicleCatalogService.groupedMakes());
+    }
+
     @GetMapping("/makes/{makeId}/models")
     public ResponseEntity<List<VehicleModelResponse>> modelsForMake(
             @PathVariable String makeId,
@@ -59,9 +65,26 @@ public class VehicleCatalogController {
     public ResponseEntity<VehicleModelProfileResponse> modelProfile(
             @PathVariable String makeId,
             @PathVariable String modelId,
-            @RequestParam(required = false) String modelName
+            @RequestParam(required = false) String modelName,
+            @RequestParam(required = false) Integer year,
+            @RequestParam(required = false) String generationId,
+            @RequestParam(required = false) String categoryId,
+            @RequestParam(required = false) String categoryName,
+            @RequestParam(required = false) String fuelTypeId,
+            @RequestParam(required = false) String gearId,
+            @RequestParam(required = false) String transmissionId
     ) {
-        return ResponseEntity.ok(vehicleCatalogService.modelProfile(makeId, modelId, modelName));
+        VehicleProfileFilter filter = VehicleProfileFilter.builder()
+                .modelName(modelName)
+                .year(year)
+                .generationId(generationId)
+                .categoryId(categoryId)
+                .categoryName(categoryName)
+                .fuelTypeId(fuelTypeId)
+                .gearId(gearId)
+                .transmissionId(transmissionId)
+                .build();
+        return ResponseEntity.ok(vehicleCatalogService.modelProfile(makeId, modelId, filter));
     }
 
     @GetMapping("/makes/{makeId}/models/{modelId}/variants")

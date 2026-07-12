@@ -1,0 +1,75 @@
+package com.cars.vehicle;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Data;
+
+import java.util.List;
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+class VehicleGenerationsFile {
+    private int version;
+    private String source;
+    private String makeId;
+    private String makeName;
+    private String fetchedAt;
+    private int modelCount;
+    private List<VehicleModelGenerationsEntry> models;
+}
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+class VehicleModelGenerationsEntry {
+    private String modelId;
+    private String modelName;
+    private List<VehicleGenerationEntry> generations;
+}
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+class VehicleGenerationEntry {
+    private String id;
+    private String name;
+    private String yearsLabel;
+    private Integer yearFrom;
+    private Integer yearTo;
+    private String photoUrl;
+    private String thumbnailUrl;
+    private List<VehicleGenerationCategoryEntry> categories;
+}
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+class VehicleGenerationCategoryEntry {
+    private String id;
+    private String name;
+    private String icon;
+    private List<VehicleModificationEntry> modifications;
+}
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+class VehicleModificationEntry {
+    private String id;
+    private String optionName;
+    private String modelId;
+    private String modelName;
+    private String generationId;
+    private String generationName;
+    private String categoryId;
+    private String categoryName;
+    private String categoryIcon;
+    private String fuelTypeId;
+    private String fuelTypeName;
+    private String gearId;
+    private String gearName;
+    private String transmissionId;
+    private String transmissionName;
+    private Double engineCapacityLiters;
+    private Integer engineVolumeCc;
+    private Integer powerHp;
+    private Integer seats;
+    private Integer doors;
+    private String photoUrl;
+    private String thumbnailUrl;
+}

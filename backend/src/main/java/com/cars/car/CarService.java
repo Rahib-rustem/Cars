@@ -117,6 +117,11 @@ public class CarService {
                 .horsepower(request.getHorsepower())
                 .doors(request.getDoors())
                 .seats(request.getSeats())
+                .generationId(request.getGenerationId())
+                .modificationId(request.getModificationId())
+                .drivetrain(request.getDrivetrain())
+                .marketId(request.getMarketId())
+                .extras(serializeExtras(request.getExtras()))
                 .description(request.getDescription())
                 .vin(request.getVin())
                 .location(request.getLocation())
@@ -178,6 +183,11 @@ public class CarService {
         car.setHorsepower(request.getHorsepower());
         car.setDoors(request.getDoors());
         car.setSeats(request.getSeats());
+        car.setGenerationId(request.getGenerationId());
+        car.setModificationId(request.getModificationId());
+        car.setDrivetrain(request.getDrivetrain());
+        car.setMarketId(request.getMarketId());
+        car.setExtras(serializeExtras(request.getExtras()));
         car.setDescription(request.getDescription());
         car.setVin(request.getVin());
         car.setLocation(request.getLocation());
@@ -292,5 +302,12 @@ public class CarService {
         carMediaRepository.deleteByCarId(car.getId());
         car.getMedia().clear();
         attachMedia(car, imageUrls, videoUrl);
+    }
+
+    private static String serializeExtras(java.util.List<String> extras) {
+        if (extras == null || extras.isEmpty()) {
+            return null;
+        }
+        return String.join(",", extras);
     }
 }

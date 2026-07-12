@@ -134,7 +134,14 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
     year: t('car.year'),
     condition: t('car.condition'),
     bodyType: t('car.body'),
+    generation: t('listing.create.generation'),
+    fuelType: t('car.fuel'),
+    drivetrain: t('listing.create.drivetrain'),
+    transmission: t('car.transmission'),
+    modification: t('listing.create.modification'),
+    seats: t('listing.create.seats'),
     color: t('car.color'),
+    market: t('listing.create.market'),
   };
 
   return (
@@ -143,7 +150,7 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
         {VEHICLE_FIELD_ORDER.map((fieldId, index) => {
           const completed = isVehicleFieldComplete(fieldId, form);
           const active = activeField === fieldId;
-          const displayValue = vehicleFieldDisplayValue(fieldId, form, conditionLabel);
+          const displayValue = vehicleFieldDisplayValue(fieldId, form, { conditionLabel });
 
           return (
             <ProgressiveSelectionStep

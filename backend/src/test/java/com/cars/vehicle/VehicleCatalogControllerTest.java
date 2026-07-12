@@ -33,11 +33,21 @@ class VehicleCatalogControllerTest {
     }
 
     @Test
-    void variantsForModel_returnsEngineAndPower() throws Exception {
-        mockMvc.perform(get("/api/vehicle/makes/8/models/121/variants"))
+    void profile_returnsSportageCascadeModifications() throws Exception {
+        mockMvc.perform(get("/api/vehicle/makes/8/models/121/profile").param("modelName", "Sportage"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].fuelType").exists())
-                .andExpect(jsonPath("$[0].power").exists())
-                .andExpect(jsonPath("$[0].transmission").exists());
+                .andExpect(jsonPath("$.generations.length()").value(org.hamcrest.Matchers.greaterThan(0)))
+                .andExpect(jsonPath("$.modifications.length()").value(org.hamcrest.Matchers.greaterThan(0)))
+                .andExpect(jsonPath("$.modifications[0].fuelTypeName").exists())
+                .andExpect(jsonPath("$.modifications[0].powerHp").exists());
+    }
+
+    @Test
+    void meta_returnsGearsMarketsAndExtras() throws Exception {
+        mockMvc.perform(get("/api/vehicle/meta"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.gears.length()").value(org.hamcrest.Matchers.greaterThan(0)))
+                .andExpect(jsonPath("$.markets.length()").value(org.hamcrest.Matchers.greaterThan(0)))
+                .andExpect(jsonPath("$.extras.length()").value(org.hamcrest.Matchers.greaterThan(0)));
     }
 }

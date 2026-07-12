@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "source": "cars-catalog",
+  "makeId": "540",
+  "makeName": "Hispano-Suiza",
+  "fetchedAt": "2026-07-12T16:26:45.621072+00:00",
+  "modelCount": 1,
+  "models": [
+    {
+      "modelId": "7568",
+      "modelName": "K6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1934 – 1937",
+          "yearFrom": 1934,
+          "yearTo": 1937,
+          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F22%2Ffdfc9a53-cbc4-43e1-a7a2-02fc4e191043%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F22%2Ffdfc9a53-cbc4-43e1-a7a2-02fc4e191043%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "modifications": [
+                {
+                  "id": "29472",
+                  "optionName": "",
+                  "modelId": "7568",
+                  "modelName": "K6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 5.2,
+                  "engineVolumeCc": 5184,
+                  "powerHp": 125,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F06%2F22%2Ffdfc9a53-cbc4-43e1-a7a2-02fc4e191043%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F06%2F22%2Ffdfc9a53-cbc4-43e1-a7a2-02fc4e191043%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

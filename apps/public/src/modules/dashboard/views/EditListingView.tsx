@@ -12,6 +12,7 @@ import { apiClient } from '@/shared/libs/api';
 import { dashboardApi } from '../services/dashboardApi';
 import { resolveCatalogIds } from '../services/resolveCatalogIds';
 import {
+  EMPTY_FORM,
   formToRequest,
   validateStep1,
   validateStep2,
@@ -19,6 +20,7 @@ import {
   type ListingFormState,
 } from '../components/create-listing/listingFormSchema';
 import { VehicleProgressiveFlow } from '../components/create-listing/VehicleProgressiveFlow';
+import { useVehicleCascadeProfile } from '../components/create-listing/useVehicleCascadeProfile';
 import { SpecsProgressiveFlow } from '../components/create-listing/SpecsProgressiveFlow';
 import { Step3Media } from '../components/create-listing/Step3Media';
 import { Step4Review } from '../components/create-listing/Step4Review';
@@ -32,7 +34,12 @@ interface Props {
 function carToForm(car: Car): ListingFormState {
   return {
     make: car.make, makeId: '', model: car.model, modelId: '', year: String(car.year),
-    condition: car.condition, bodyType: car.bodyType ?? '', color: car.color,
+    condition: car.condition, bodyType: car.bodyType ?? '', bodyTypeId: '',
+    generationId: car.generationId ?? '', generationName: '',
+    fuelTypeId: '', drivetrainId: '', drivetrain: car.drivetrain ?? '',
+    transmissionId: '', modificationId: car.modificationId ?? '',
+    marketId: car.marketId ?? '', marketName: '', extras: car.extras ?? [],
+    color: car.color,
     price: String(car.price), mileage: String(car.mileage),
     fuelType: car.fuelType, transmission: car.transmission,
     engineSize: car.engineSize ? String(car.engineSize / 1000) : '',
@@ -79,6 +86,9 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
       .catch(() => setLoadError(true));
   }, [listingId]);
 
+  const { profile } = useVehicleCascadeProfile(form ?? EMPTY_FORM);
+  const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
+
   if (loadError) return <Alert variant="error">{t('common.noData')}</Alert>;
   if (!form) return <PageLoader />;
 
@@ -88,8 +98,8 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
 
   function goNext() {
     const errors =
-      currentStep === CreateListingStep.VEHICLE ? validateStep1(form!) :
-      currentStep === CreateListingStep.SPECS ? validateStep2(form!) :
+      currentStep === CreateListingStep.VEHICLE ? validateStep1(form!, hasCascade) :
+      currentStep === CreateListingStep.SPECS ? validateStep2(form!, hasCascade) :
       currentStep === CreateListingStep.MEDIA ? validateStep3(form!) :
       [];
     if (errors.length) { setFieldErrors(errors); return; }
