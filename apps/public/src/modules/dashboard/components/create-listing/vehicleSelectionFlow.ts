@@ -89,6 +89,35 @@ export function isVehicleFieldComplete(field: VehicleFieldId, form: ListingFormS
   }
 }
 
+const VEHICLE_FIELD_EMPTY: Record<VehicleFieldId, Partial<ListingFormState>> = {
+  make: { make: '', makeId: '' },
+  model: { model: '', modelId: '' },
+  year: { year: '' },
+  bodyType: { bodyType: '', bodyTypeId: '' },
+  generation: { generationId: '', generationName: '' },
+  fuelType: { fuelTypeId: '', fuelType: '' },
+  drivetrain: { drivetrainId: '', drivetrain: '' },
+  transmission: { transmissionId: '', transmission: '' },
+  modification: { modificationId: '', engineSize: '', horsepower: '', doors: '' },
+  seats: { seats: '' },
+  color: { color: '' },
+  market: { marketId: '', marketName: '' },
+  extras: { extras: [] },
+};
+
+export function clearVehicleFieldsFrom(
+  field: VehicleFieldId,
+  hasCascade: boolean,
+): Partial<ListingFormState> {
+  const order = vehicleFieldOrder(hasCascade);
+  const idx = order.indexOf(field);
+  let patch: Partial<ListingFormState> = {};
+  for (let i = idx; i < order.length; i++) {
+    patch = { ...patch, ...VEHICLE_FIELD_EMPTY[order[i]] };
+  }
+  return patch;
+}
+
 export function vehicleFieldDisplayValue(
   field: VehicleFieldId,
   form: ListingFormState,

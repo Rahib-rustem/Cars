@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Input, Textarea, CitySelect } from '@/design-system';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -13,11 +13,12 @@ import type { ListingFormState } from './listingFormSchema';
 import { deriveConditionFromMileage } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { EngineSpecCascade } from './EngineSpecCascade';
-import { ProgressiveFlowShell } from './ProgressiveFlowShell';
+import { StackedFlowShell, type StackedFlowRow } from './StackedFlowShell';
 import { ConfirmFieldActions } from './ConfirmFieldActions';
 import { useProgressiveFlow } from './useProgressiveFlow';
 import { useAdvanceOnBlur } from './useAutoAdvanceWhenValid';
 import {
+  clearSpecsFieldsFrom,
   specsFieldDisplayValue,
   SPECS_FIELD_ORDER,
   type SpecsFieldId,
@@ -65,23 +66,12 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
     description: t('car.description'),
   };
 
-  const completedItems = SPECS_FIELD_ORDER.flatMap((fieldId) => {
-    if (!flow.confirmedFields.has(fieldId) && !(fieldId === 'description' && flow.skippedFields.has('description'))) {
-      return [];
-    }
-    if (flow.activeField === fieldId) return [];
-    return [{
-      id: fieldId,
-      label: fieldLabels[fieldId],
-      value: specsFieldDisplayValue(fieldId, form, displayLabels) || '—',
-      onEdit: () => flow.beginEdit(fieldId),
-    }];
-  });
-
   const activeField = flow.activeField as SpecsFieldId | 'complete';
-  const activeIndex = activeField === 'complete'
-    ? SPECS_FIELD_ORDER.length
-    : SPECS_FIELD_ORDER.indexOf(activeField);
+
+  const handleEditField = useCallback((field: SpecsFieldId) => {
+    onChange(clearSpecsFieldsFrom(field));
+    flow.beginEdit(field);
+  }, [flow, onChange]);
 
   const priceValid = Boolean(form.price && Number(form.price) > 0);
   const mileageValid = form.mileage !== '' && Number(form.mileage) >= 0;
@@ -100,25 +90,10 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
     return undefined;
   }
 
-  const celebratingValue = flow.celebrating
-    ? specsFieldDisplayValue(flow.celebrating, form, displayLabels) || '—'
-    : undefined;
-
-  return (
-    <div className="space-y-6">
-      <ProgressiveFlowShell
-        completedItems={completedItems}
-        activeKey={activeField}
-        activeLabel={activeField === 'complete' ? '' : fieldLabels[activeField]}
-        stepNumber={activeIndex + 1}
-        totalSteps={SPECS_FIELD_ORDER.length}
-        completeMessage={activeField === 'complete' ? t('listing.specs.complete') : undefined}
-        error={activeField !== 'complete' ? fieldError(activeField) : undefined}
-        celebrating={Boolean(flow.celebrating)}
-        celebratingValue={celebratingValue}
-        lastConfirmedId={flow.lastConfirmed}
-      >
-        {activeField === 'price' && (
+  function renderFieldContent(fieldId: SpecsFieldId) {
+    switch (fieldId) {
+      case 'price':
+        return (
           <Input
             type="number"
             placeholder="25000"
@@ -131,9 +106,9 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
             }}
             autoFocus
           />
-        )}
-
-        {activeField === 'mileage' && (
+        );
+      case 'mileage':
+        return (
           <Input
             type="number"
             placeholder="80000"
@@ -146,9 +121,9 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
             }}
             autoFocus
           />
-        )}
-
-        {activeField === 'engineSpecs' && (
+        );
+      case 'engineSpecs':
+        return (
           <EngineSpecCascade
             makeId={form.makeId}
             modelId={form.modelId}
@@ -161,9 +136,9 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
               if (patch.transmission) flow.finishSelection();
             }}
           />
-        )}
-
-        {activeField === 'location' && (
+        );
+      case 'location':
+        return (
           <CitySelect
             value={form.location}
             onChange={(location) => {
@@ -175,9 +150,9 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
             searchPlaceholder={t('action.search')}
             emptyMessage={t('admin.cars.citiesLoadError')}
           />
-        )}
-
-        {activeField === 'description' && (
+        );
+      case 'description':
+        return (
           <>
             <Textarea
               placeholder={t('car.description.placeholder')}
@@ -189,8 +164,41 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
             />
             <ConfirmFieldActions onConfirm={() => flow.finishSelection()} />
           </>
-        )}
-      </ProgressiveFlowShell>
+        );
+      default:
+        return null;
+    }
+  }
+
+  const rows: StackedFlowRow[] = useMemo(() => {
+    const result: StackedFlowRow[] = [];
+    for (const fieldId of SPECS_FIELD_ORDER) {
+      const confirmed = flow.confirmedFields.has(fieldId)
+        || (fieldId === 'description' && flow.skippedFields.has('description'));
+      const active = activeField === fieldId;
+      if (!confirmed && !active) break;
+
+      result.push({
+        id: fieldId,
+        label: fieldLabels[fieldId],
+        value: confirmed
+          ? specsFieldDisplayValue(fieldId, form, displayLabels) || '—'
+          : undefined,
+        isActive: active,
+        onClear: confirmed ? () => handleEditField(fieldId) : undefined,
+        children: active ? renderFieldContent(fieldId) : undefined,
+      });
+    }
+    return result;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [flow.confirmedFields, flow.skippedFields, activeField, form, displayLabels, fieldLabels, handleEditField]);
+
+  return (
+    <div className="space-y-6">
+      <StackedFlowShell
+        rows={rows}
+        error={activeField !== 'complete' ? fieldError(activeField) : undefined}
+      />
 
       {activeField === 'complete' && (
         <>

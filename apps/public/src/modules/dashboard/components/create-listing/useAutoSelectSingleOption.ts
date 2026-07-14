@@ -9,7 +9,6 @@ import { isVehicleFieldComplete } from './vehicleSelectionFlow';
 
 interface Params {
   activeField: VehicleFieldId | 'complete';
-  celebrating: boolean;
   form: ListingFormState;
   profile: VehicleModelProfile | null;
   hasCascade: boolean;
@@ -19,14 +18,13 @@ interface Params {
 /** When a step has exactly one option, pre-select it (turbo.az default) without advancing. */
 export function useAutoSelectSingleOption({
   activeField,
-  celebrating,
   form,
   profile,
   hasCascade,
   onChange,
 }: Params) {
   useEffect(() => {
-    if (activeField === 'complete' || celebrating) return;
+    if (activeField === 'complete') return;
 
     switch (activeField) {
       case 'bodyType': {
@@ -151,7 +149,6 @@ export function useAutoSelectSingleOption({
     }
   }, [
     activeField,
-    celebrating,
     form,
     profile,
     hasCascade,

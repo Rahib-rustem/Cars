@@ -38,6 +38,23 @@ export function firstIncompleteSpecsField(
   return 'complete';
 }
 
+const SPECS_FIELD_EMPTY: Record<SpecsFieldId, Partial<ListingFormState>> = {
+  price: { price: '' },
+  mileage: { mileage: '' },
+  engineSpecs: { fuelType: '', transmission: '', engineSize: '', horsepower: '' },
+  location: { location: '' },
+  description: { description: '' },
+};
+
+export function clearSpecsFieldsFrom(field: SpecsFieldId): Partial<ListingFormState> {
+  const idx = SPECS_FIELD_ORDER.indexOf(field);
+  let patch: Partial<ListingFormState> = {};
+  for (let i = idx; i < SPECS_FIELD_ORDER.length; i++) {
+    patch = { ...patch, ...SPECS_FIELD_EMPTY[SPECS_FIELD_ORDER[i]] };
+  }
+  return patch;
+}
+
 export function specsFieldDisplayValue(
   field: SpecsFieldId,
   form: ListingFormState,

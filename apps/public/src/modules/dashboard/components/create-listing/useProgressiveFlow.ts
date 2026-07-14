@@ -1,6 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-
-const CELEBRATE_MS = 420;
+import { useEffect, useState } from 'react';
 
 export function useProgressiveFlow<TField extends string>(
   fieldOrder: readonly TField[],
@@ -10,13 +8,6 @@ export function useProgressiveFlow<TField extends string>(
   const [confirmedFields, setConfirmedFields] = useState<Set<TField>>(new Set());
   const [skippedFields, setSkippedFields] = useState<Set<TField>>(new Set());
   const [editingField, setEditingField] = useState<TField | null>(null);
-  const [celebrating, setCelebrating] = useState<TField | null>(null);
-  const [lastConfirmed, setLastConfirmed] = useState<TField | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-  }, []);
 
   function resolveNext(confirmed: Set<TField>, skipped: Set<TField>): TField | 'complete' {
     for (const field of fieldOrder) {
@@ -27,48 +18,21 @@ export function useProgressiveFlow<TField extends string>(
   }
 
   useEffect(() => {
-    if (editingField || celebrating) return;
+    if (editingField) return;
     setActiveField(resolveNext(confirmedFields, skippedFields));
-  }, [confirmedFields, skippedFields, editingField, celebrating, fieldOrder]);
-
-  function confirmField(field: TField) {
-    setConfirmedFields((prev) => new Set(prev).add(field));
-    setLastConfirmed(field);
-    setCelebrating(null);
-  }
+  }, [confirmedFields, skippedFields, editingField, fieldOrder]);
 
   function finishSelection() {
-    if (activeField === 'complete' || celebrating) return;
+    if (activeField === 'complete') return;
     const field = activeField;
     setEditingField(null);
-    setCelebrating(field);
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => confirmField(field), CELEBRATE_MS);
+    setConfirmedFields((prev) => new Set(prev).add(field));
   }
 
   function beginEdit(field: TField) {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setCelebrating(null);
+    const idx = fieldOrder.indexOf(field);
     setEditingField(field);
     setActiveField(field);
-    setSkippedFields((prev) => {
-      const next = new Set(prev);
-      next.delete(field);
-      return next;
-    });
-  }
-
-  function skipField(field: TField) {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setCelebrating(null);
-    setEditingField(null);
-    setSkippedFields((prev) => new Set(prev).add(field));
-  }
-
-  function resetFrom(field: TField) {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setCelebrating(null);
-    const idx = fieldOrder.indexOf(field);
     setConfirmedFields((prev) => {
       const next = new Set<TField>();
       for (const f of prev) {
@@ -83,26 +47,28 @@ export function useProgressiveFlow<TField extends string>(
       }
       return next;
     });
-    setActiveField(field);
+  }
+
+  function skipField(field: TField) {
     setEditingField(null);
+    setSkippedFields((prev) => new Set(prev).add(field));
+  }
+
+  function resetFrom(field: TField) {
+    beginEdit(field);
   }
 
   function resetAll() {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setCelebrating(null);
     setConfirmedFields(new Set());
     setSkippedFields(new Set());
     setActiveField(initialField);
     setEditingField(null);
-    setLastConfirmed(null);
   }
 
   return {
     activeField,
     confirmedFields,
     skippedFields,
-    celebrating,
-    lastConfirmed,
     beginEdit,
     finishSelection,
     skipField,

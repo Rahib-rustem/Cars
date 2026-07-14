@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FuelType, Transmission, VehicleMeta, VehicleModelProfile } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getListingSuggestions } from '@cars/shared/listing-suggestions';
@@ -12,7 +12,7 @@ import { ModelPickerPanel } from './ModelPickerPanel';
 import { BodyTypeMenu } from './BodyTypeMenu';
 import { ColorMenu } from './ColorMenu';
 import { ModelYearMenu } from './ModelYearMenu';
-import { ProgressiveFlowShell } from './ProgressiveFlowShell';
+import { StackedFlowShell, type StackedFlowRow } from './StackedFlowShell';
 import { ConfirmFieldActions } from './ConfirmFieldActions';
 import { useProgressiveFlow } from './useProgressiveFlow';
 import { GenerationPicker } from './GenerationPicker';
@@ -21,6 +21,7 @@ import { ExtrasPicker } from './ExtrasPicker';
 import { ModificationPicker } from './ModificationPicker';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import {
+  clearVehicleFieldsFrom,
   vehicleFieldDisplayValue,
   vehicleFieldOrder,
   type VehicleFieldId,
@@ -64,7 +65,6 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
 
   useAutoSelectSingleOption({
     activeField: flow.activeField as VehicleFieldId | 'complete',
-    celebrating: Boolean(flow.celebrating),
     form,
     profile,
     hasCascade,
@@ -113,20 +113,12 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
     extras: t('listing.create.extras'),
   };
 
-  const completedItems = fieldOrder.flatMap((fieldId) => {
-    if (!flow.confirmedFields.has(fieldId) && !flow.skippedFields.has(fieldId)) return [];
-    if (flow.activeField === fieldId) return [];
-    return [{
-      id: fieldId,
-      label: fieldLabels[fieldId],
-      value: vehicleFieldDisplayValue(fieldId, form, displayLabels) || '—',
-      onEdit: () => flow.beginEdit(fieldId),
-    }];
-  });
+  const activeField = flow.activeField as VehicleFieldId | 'complete';
 
-  const activeIndex = flow.activeField === 'complete'
-    ? fieldOrder.length
-    : fieldOrder.indexOf(flow.activeField as VehicleFieldId);
+  const handleEditField = useCallback((field: VehicleFieldId) => {
+    onChange(clearVehicleFieldsFrom(field, hasCascade));
+    flow.beginEdit(field);
+  }, [flow, hasCascade, onChange]);
 
   function fieldError(field: VehicleFieldId): string | undefined {
     if (field === 'make' && errors.includes('make')) return t('auth.error.required.first');
@@ -161,35 +153,21 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
       modelId: model.id,
       year: '',
       ...resetVehicleCascadeFields(),
+      color: '',
+      marketId: '',
+      marketName: '',
+      extras: [],
     });
     flow.resetFrom('model');
     flow.finishSelection();
   }
 
-  const activeField = flow.activeField as VehicleFieldId | 'complete';
-  const celebratingValue = flow.celebrating
-    ? vehicleFieldDisplayValue(flow.celebrating, form, displayLabels) || '—'
-    : undefined;
-
-  return (
-    <div className="space-y-6">
-      <ProgressiveFlowShell
-        completedItems={completedItems}
-        activeKey={activeField}
-        activeLabel={activeField === 'complete' ? '' : fieldLabels[activeField]}
-        stepNumber={activeIndex + 1}
-        totalSteps={fieldOrder.length}
-        completeMessage={activeField === 'complete' ? t('listing.vehicle.complete') : undefined}
-        error={activeField !== 'complete' ? fieldError(activeField) : undefined}
-        celebrating={Boolean(flow.celebrating)}
-        celebratingValue={celebratingValue}
-        lastConfirmedId={flow.lastConfirmed}
-      >
-        {activeField === 'make' && (
-          <MakePicker value={form.make} makeId={form.makeId} onSelect={handleMakeSelect} embedded />
-        )}
-
-        {activeField === 'model' && form.makeId && (
+  function renderFieldContent(fieldId: VehicleFieldId) {
+    switch (fieldId) {
+      case 'make':
+        return <MakePicker value={form.make} makeId={form.makeId} onSelect={handleMakeSelect} embedded />;
+      case 'model':
+        return form.makeId ? (
           <ModelPickerPanel
             makeId={form.makeId}
             makeName={form.make}
@@ -198,9 +176,9 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
             onSelect={handleModelSelect}
             embedded
           />
-        )}
-
-        {activeField === 'year' && (
+        ) : null;
+      case 'year':
+        return (
           <ModelYearMenu
             makeId={form.makeId}
             modelId={form.modelId}
@@ -214,9 +192,9 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
             autoOpen
             embedded
           />
-        )}
-
-        {activeField === 'bodyType' && (
+        );
+      case 'bodyType':
+        return (
           <BodyTypeMenu
             makeId={form.makeId}
             modelId={form.modelId}
@@ -242,9 +220,9 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               flow.finishSelection();
             }}
           />
-        )}
-
-        {activeField === 'generation' && hasCascade && (
+        );
+      case 'generation':
+        return hasCascade ? (
           <GenerationPicker
             generations={profile?.generations ?? []}
             value={form.generationId}
@@ -266,9 +244,9 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               flow.finishSelection();
             }}
           />
-        )}
-
-        {activeField === 'fuelType' && (
+        ) : null;
+      case 'fuelType':
+        return (
           <ChipPicker
             options={profile?.fuelTypes ?? meta?.fuelTypes ?? []}
             value={form.fuelTypeId}
@@ -287,9 +265,9 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               flow.finishSelection();
             }}
           />
-        )}
-
-        {activeField === 'drivetrain' && (
+        );
+      case 'drivetrain':
+        return (
           <ChipPicker
             options={profile?.gears ?? meta?.gears ?? []}
             value={form.drivetrainId}
@@ -304,9 +282,9 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               flow.finishSelection();
             }}
           />
-        )}
-
-        {activeField === 'transmission' && (
+        );
+      case 'transmission':
+        return (
           <ChipPicker
             options={profile?.transmissions ?? meta?.transmissions ?? []}
             value={form.transmissionId}
@@ -321,9 +299,9 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               flow.finishSelection();
             }}
           />
-        )}
-
-        {activeField === 'modification' && (
+        );
+      case 'modification':
+        return (
           <ModificationPicker
             modifications={profile?.modifications ?? []}
             value={form.modificationId}
@@ -344,9 +322,9 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               flow.finishSelection();
             }}
           />
-        )}
-
-        {activeField === 'seats' && (
+        );
+      case 'seats':
+        return (
           <div className="flex flex-wrap gap-2">
             {(profile?.seats?.length ? profile.seats : [2, 4, 5, 6, 7, 8]).map((n) => (
               <button
@@ -366,9 +344,9 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               </button>
             ))}
           </div>
-        )}
-
-        {activeField === 'color' && meta && (
+        );
+      case 'color':
+        return meta ? (
           <ColorMenu
             colors={meta.colors}
             value={form.color}
@@ -376,30 +354,73 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
             autoOpen
             embedded
           />
-        )}
-
-        {activeField === 'market' && meta && (
+        ) : null;
+      case 'market':
+        return (
           <ChipPicker
-            options={meta.markets ?? []}
+            options={meta?.markets ?? []}
             value={form.marketId}
             onChange={(opt) => {
               onChange({ marketId: opt.id, marketName: opt.name });
               flow.finishSelection();
             }}
           />
-        )}
-
-        {activeField === 'extras' && meta && (
+        );
+      case 'extras':
+        return (
           <>
             <ExtrasPicker
-              options={meta.extras ?? []}
+              options={meta?.extras ?? []}
               value={form.extras}
               onChange={(extras) => onChange({ extras })}
             />
             <ConfirmFieldActions onConfirm={() => flow.finishSelection()} />
           </>
-        )}
-      </ProgressiveFlowShell>
+        );
+      default:
+        return null;
+    }
+  }
+
+  const rows: StackedFlowRow[] = useMemo(() => {
+    const result: StackedFlowRow[] = [];
+    for (const fieldId of fieldOrder) {
+      const confirmed = flow.confirmedFields.has(fieldId);
+      const active = activeField === fieldId;
+      if (!confirmed && !active) break;
+
+      result.push({
+        id: fieldId,
+        label: fieldLabels[fieldId],
+        value: confirmed
+          ? vehicleFieldDisplayValue(fieldId, form, displayLabels) || '—'
+          : undefined,
+        isActive: active,
+        onClear: confirmed ? () => handleEditField(fieldId) : undefined,
+        children: active ? renderFieldContent(fieldId) : undefined,
+      });
+    }
+    return result;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    fieldOrder,
+    flow.confirmedFields,
+    activeField,
+    form,
+    displayLabels,
+    fieldLabels,
+    handleEditField,
+    hasCascade,
+    profile,
+    meta,
+  ]);
+
+  return (
+    <div className="space-y-6">
+      <StackedFlowShell
+        rows={rows}
+        error={activeField !== 'complete' ? fieldError(activeField) : undefined}
+      />
 
       {activeField === 'complete' && (
         <AiSuggestionsPanel
