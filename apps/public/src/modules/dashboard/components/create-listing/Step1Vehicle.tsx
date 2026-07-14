@@ -3,12 +3,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { LayoutGroup, motion } from 'framer-motion';
 import type { VehicleMeta } from '@cars/types';
-import { IconSelect } from '@cars/ui/icon-select';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getListingSuggestions } from '@cars/shared/listing-suggestions';
 import type { ListingFormState } from './listingFormSchema';
+import { deriveConditionFromMileage } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
-import { getConditionOptions } from './listingFormIcons';
 import { MakePicker } from './MakePicker';
 import { ModelPickerPanel } from './ModelPickerPanel';
 import { BodyTypeMenu } from './BodyTypeMenu';
@@ -47,12 +46,14 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
   }, [form, editingField, skippedFields]);
 
   const suggestions = useMemo(
-    () => getListingSuggestions({ make: form.make, model: form.model, year: form.year, condition: form.condition }),
-    [form.make, form.model, form.year, form.condition],
+    () => getListingSuggestions({
+      make: form.make,
+      model: form.model,
+      year: form.year,
+      condition: deriveConditionFromMileage(form.mileage),
+    }),
+    [form.make, form.model, form.year, form.mileage],
   );
-
-  const conditionOptions = getConditionOptions();
-  const conditionLabel = conditionOptions.find((o) => o.value === form.condition)?.label;
 
   const yearOptions = meta?.years ?? [];
 
@@ -103,13 +104,8 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
     finishSelection();
   }
 
-  function handleYearChange(patch: { year: string; condition?: ListingFormState['condition'] }) {
+  function handleYearChange(patch: { year: string }) {
     onChange(patch);
-    finishSelection();
-  }
-
-  function handleConditionChange(condition: ListingFormState['condition']) {
-    onChange({ condition });
     finishSelection();
   }
 
@@ -127,7 +123,6 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
     make: t('car.make'),
     model: t('car.model'),
     year: t('car.year'),
-    condition: t('car.condition'),
     bodyType: t('car.body'),
     generation: t('listing.create.generation'),
     fuelType: t('car.fuel'),
@@ -137,6 +132,7 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
     seats: t('listing.create.seats'),
     color: t('car.color'),
     market: t('listing.create.market'),
+    extras: t('listing.create.extras'),
   };
 
   return (
@@ -145,7 +141,7 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
         {VEHICLE_FIELD_ORDER.map((fieldId, index) => {
           const completed = isVehicleFieldComplete(fieldId, form);
           const active = activeField === fieldId;
-          const displayValue = vehicleFieldDisplayValue(fieldId, form, { conditionLabel });
+          const displayValue = vehicleFieldDisplayValue(fieldId, form);
 
           return (
             <ProgressiveSelectionStep
@@ -160,7 +156,6 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
                 (fieldId === 'make' && errors.includes('make') && t('auth.error.required.first'))
                 || (fieldId === 'model' && errors.includes('model') && t('auth.error.required.last'))
                 || (fieldId === 'year' && errors.includes('year') && t('car.year'))
-                || (fieldId === 'condition' && errors.includes('condition') && t('car.condition'))
                 || (fieldId === 'color' && errors.includes('color') && t('car.color'))
                 || undefined
               }
@@ -191,20 +186,10 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
                   modelId={form.modelId}
                   modelName={form.model}
                   value={form.year}
-                  condition={form.condition}
                   fallbackYears={yearOptions}
                   onChange={handleYearChange}
                   autoOpen
                   embedded
-                />
-              )}
-
-              {fieldId === 'condition' && (
-                <IconSelect
-                  options={conditionOptions}
-                  value={form.condition}
-                  onChange={(condition) => handleConditionChange(condition as ListingFormState['condition'])}
-                  placeholder={t('action.filter')}
                 />
               )}
 

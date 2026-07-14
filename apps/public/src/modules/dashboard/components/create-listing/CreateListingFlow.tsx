@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { LayoutGroup, motion } from 'framer-motion';
 import type { VehicleMeta } from '@cars/types';
 import { Input, Textarea, CitySelect } from '@/design-system';
-import { IconSelect } from '@cars/ui/icon-select';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
@@ -13,8 +12,8 @@ import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/lis
 import type { TranslationKey } from '@cars/shared/i18n';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import type { ListingFormState } from './listingFormSchema';
+import { deriveConditionFromMileage } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
-import { getConditionOptions } from './listingFormIcons';
 import { MakePicker } from './MakePicker';
 import { ModelPickerPanel } from './ModelPickerPanel';
 import { BodyTypeMenu } from './BodyTypeMenu';
@@ -74,23 +73,25 @@ export function CreateListingFlow({
   }, [form, editingField, skippedFields]);
 
   const suggestions = useMemo(
-    () => getListingSuggestions({ make: form.make, model: form.model, year: form.year, condition: form.condition }),
-    [form.make, form.model, form.year, form.condition],
+    () => getListingSuggestions({
+      make: form.make,
+      model: form.model,
+      year: form.year,
+      condition: deriveConditionFromMileage(form.mileage),
+    }),
+    [form.make, form.model, form.year, form.mileage],
   );
 
-  const conditionOptions = getConditionOptions();
-  const conditionLabel = conditionOptions.find((o) => o.value === form.condition)?.label;
   const yearOptions = meta?.years ?? [];
 
   const displayLabels = useMemo(
     () => ({
-      condition: conditionLabel,
       fuel: form.fuelType ? FUEL_TYPE_LABELS[form.fuelType] : undefined,
       transmission: form.transmission ? TRANSMISSION_LABELS[form.transmission] : undefined,
       photoCount: t('listing.review.photoCount', { count: String(form.imageUrls.length) }),
       hasVideo: t('listing.media.video'),
     }),
-    [conditionLabel, form.fuelType, form.transmission, form.imageUrls.length, t],
+    [form.fuelType, form.transmission, form.imageUrls.length, t],
   );
 
   function beginEdit(field: ListingFieldId) {
@@ -161,17 +162,11 @@ export function CreateListingFlow({
     if (location.trim()) finishSelection();
   }
 
-  function skipField(field: ListingFieldId) {
-    setSkippedFields((prev) => new Set(prev).add(field));
-    finishSelection();
-  }
-
   function fieldError(field: ListingFieldId): string | undefined {
     const map: Partial<Record<ListingFieldId, string>> = {
       make: errors.includes('make') ? t('auth.error.required.first') : undefined,
       model: errors.includes('model') ? t('auth.error.required.last') : undefined,
       year: errors.includes('year') ? t('car.year') : undefined,
-      condition: errors.includes('condition') ? t('car.condition') : undefined,
       color: errors.includes('color') ? t('car.color') : undefined,
       price: errors.includes('price') ? t('car.price') : undefined,
       mileage: errors.includes('mileage') ? t('car.mileage') : undefined,
@@ -186,7 +181,6 @@ export function CreateListingFlow({
     make: t('car.make'),
     model: t('car.model'),
     year: t('car.year'),
-    condition: t('car.condition'),
     bodyType: t('car.body'),
     generation: t('listing.create.generation'),
     fuelType: t('car.fuel'),
@@ -196,6 +190,7 @@ export function CreateListingFlow({
     seats: t('listing.create.seats'),
     color: t('car.color'),
     market: t('listing.create.market'),
+    extras: t('listing.create.extras'),
     price: `${t('car.price')} (AZN)`,
     mileage: `${t('car.mileage')} (km)`,
     engineSpecs: t('listing.create.step.specs'),
@@ -246,23 +241,10 @@ export function CreateListingFlow({
                   modelId={form.modelId}
                   modelName={form.model}
                   value={form.year}
-                  condition={form.condition}
                   fallbackYears={yearOptions}
                   onChange={(patch) => { onChange(patch); finishSelection(); }}
                   autoOpen
                   embedded
-                />
-              )}
-
-              {fieldId === 'condition' && (
-                <IconSelect
-                  options={conditionOptions}
-                  value={form.condition}
-                  onChange={(condition) => {
-                    onChange({ condition: condition as ListingFormState['condition'] });
-                    finishSelection();
-                  }}
-                  placeholder={t('action.filter')}
                 />
               )}
 
