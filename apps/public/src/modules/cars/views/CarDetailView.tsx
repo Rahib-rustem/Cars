@@ -11,6 +11,7 @@ import { SellerContactCard } from '../components/SellerContactCard';
 import { ContactSellerSection } from '../components/ContactSellerSection';
 import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
+import { ListingDetailActions } from '../components/ListingDetailActions';
 import { carsApi } from '../services/carsApi';
 
 const t = getT('az');
@@ -140,6 +141,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 {car.make} {car.model}
               </h1>
               <p className="text-gray-500">{car.year} · {car.location ?? ''}</p>
+
+              <ListingDetailActions
+                carId={car.id}
+                slug={car.slug ?? String(car.id)}
+                title={`${car.year} ${car.make} ${car.model}`}
+              />
 
               <div className="mt-4">
                 <p className="text-3xl font-bold text-primary-600">{formatPrice(car.price)}</p>

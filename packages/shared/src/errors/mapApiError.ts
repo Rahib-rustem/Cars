@@ -19,6 +19,8 @@ export const ERROR_I18N_KEYS = {
   'dealer.not_found': 'error.dealer.not_found',
   'user.not_found': 'error.user.not_found',
   'inquiry.not_found': 'error.inquiry.not_found',
+  'favorite.not_found': 'error.favorite.not_found',
+  'favorite.limit_reached': 'error.favorite.limit_reached',
   'media.not_found': 'error.media.not_found',
   'role.not_found': 'error.role.not_found',
   'admin_user.not_found': 'error.admin_user.not_found',

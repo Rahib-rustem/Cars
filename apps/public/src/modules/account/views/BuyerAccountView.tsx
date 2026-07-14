@@ -10,6 +10,7 @@ import { formatPrice, formatMileage, formatShortDate } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { accountApi, type AccountSummary } from '../services/accountApi';
 import { ListingActionsMenu } from '@/modules/dashboard/components/ListingActionsMenu';
+import { AccountTabs } from '../components/AccountTabs';
 import { MyListingsFilter } from '@cars/types';
 import type { Car, Page } from '@cars/types';
 import type { FilterOption } from '@cars/ui/components';
@@ -88,6 +89,8 @@ export function BuyerAccountView() {
           <Button leftIcon={<PlusIcon size={16} />}>{t('nav.post')}</Button>
         </Link>
       </div>
+
+      <AccountTabs />
 
       {summary && (
         <div className="grid gap-4 sm:grid-cols-3">

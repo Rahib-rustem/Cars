@@ -13,7 +13,8 @@ export type VehicleFieldId =
   | 'modification'
   | 'seats'
   | 'color'
-  | 'market';
+  | 'market'
+  | 'extras';
 
 export const VEHICLE_FIELD_ORDER: VehicleFieldId[] = [
   'make',
@@ -29,6 +30,7 @@ export const VEHICLE_FIELD_ORDER: VehicleFieldId[] = [
   'seats',
   'color',
   'market',
+  'extras',
 ];
 
 const CASCADE_FIELDS: VehicleFieldId[] = [
@@ -84,6 +86,8 @@ export function isVehicleFieldComplete(field: VehicleFieldId, form: ListingFormS
       return Boolean(form.color.trim());
     case 'market':
       return Boolean(form.marketId);
+    case 'extras':
+      return form.extras.length > 0;
     default:
       return false;
   }
@@ -98,6 +102,7 @@ export function vehicleFieldDisplayValue(
     drivetrainName?: string;
     transmissionName?: string;
     modificationLabel?: string;
+    extrasLabel?: string;
   },
 ): string {
   switch (field) {
@@ -127,6 +132,8 @@ export function vehicleFieldDisplayValue(
       return form.color;
     case 'market':
       return form.marketName || form.marketId;
+    case 'extras':
+      return labels?.extrasLabel ?? (form.extras.length > 0 ? String(form.extras.length) : '');
     default:
       return '';
   }

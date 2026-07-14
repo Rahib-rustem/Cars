@@ -8,7 +8,9 @@ import com.cars.vehicle.dto.VehicleMakesGroupedResponse;
 import com.cars.vehicle.dto.VehicleMetaResponse;
 import com.cars.vehicle.dto.VehicleModificationResponse;
 import com.cars.vehicle.dto.VehicleModelProfileResponse;
+import com.cars.vehicle.dto.VehicleModelGroupResponse;
 import com.cars.vehicle.dto.VehicleModelResponse;
+import com.cars.vehicle.dto.VehiclePickerModelResponse;
 import com.cars.vehicle.dto.VehicleOptionResponse;
 import com.cars.vehicle.dto.VehicleVariantResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -47,6 +49,9 @@ public class VehicleCatalogService {
     private final ObjectMapper objectMapper;
     private final TurboAzCategoryClient turboAzCategoryClient;
     private final TurboAzVariantClient turboAzVariantClient;
+    private final TurboAzPropertiesClient turboAzPropertiesClient;
+    private final TurboAzMakeModelsClient turboAzMakeModelsClient;
+    private final VehiclePickerSuggestions vehiclePickerSuggestions;
 
     @Getter
     private VehicleCatalogFile catalog;
@@ -54,26 +59,40 @@ public class VehicleCatalogService {
     private Map<String, VehicleMakeEntry> makesById = Map.of();
     private Map<String, VehicleModelSpecEntry> modelSpecsByKey = Map.of();
     private Set<String> popularMakeIds = Set.of();
-    private final Map<String, VehicleGenerationsFile> generationsByMakeId = new ConcurrentHashMap<>();
 
     @PostConstruct
     void loadCatalog() throws IOException {
+        catalog = loadCatalogFromClasspath();
+        applyCatalogIndexes();
+
+        VehicleCatalogFile live = turboAzPropertiesClient.fetchCatalog();
+        if (live != null && live.getMakes() != null && !live.getMakes().isEmpty()) {
+            catalog = live;
+            applyCatalogIndexes();
+        }
+
+        log.info(
+                "Vehicle catalog ready: {} makes, {} model specs, source={}",
+                makesById.size(),
+                modelSpecsByKey.size(),
+                catalog.getSource()
+        );
+    }
+
+    private VehicleCatalogFile loadCatalogFromClasspath() throws IOException {
         ClassPathResource resource = new ClassPathResource("data/vehicle-catalog.json");
         try (InputStream in = resource.getInputStream()) {
-            catalog = objectMapper.readValue(in, VehicleCatalogFile.class);
+            return objectMapper.readValue(in, VehicleCatalogFile.class);
         }
+    }
+
+    private void applyCatalogIndexes() {
         makesById = catalog.getMakes().stream()
                 .collect(Collectors.toUnmodifiableMap(VehicleMakeEntry::getId, m -> m));
         popularMakeIds = catalog.getPopularMakeIds() == null
                 ? Set.of()
                 : new HashSet<>(catalog.getPopularMakeIds());
         modelSpecsByKey = loadModelSpecs();
-        log.info(
-                "Loaded vehicle catalog: {} makes, {} pre-fetched model specs, source={}",
-                makesById.size(),
-                modelSpecsByKey.size(),
-                catalog.getSource()
-        );
     }
 
     private Map<String, VehicleModelSpecEntry> loadModelSpecs() {
@@ -150,13 +169,211 @@ public class VehicleCatalogService {
                 .filter(m -> q.isEmpty() || m.getName().toLowerCase(Locale.ROOT).contains(q))
                 .sorted(Comparator.comparing(VehicleModelEntry::getName, String.CASE_INSENSITIVE_ORDER))
                 .limit(max)
-                .map(m -> VehicleModelResponse.builder().id(m.getId()).name(m.getName()).build())
+                .map(this::toModelResponse)
                 .toList();
+    }
+
+    public List<VehiclePickerModelResponse> pickerModelsForMake(String makeId, String query) {
+        VehicleMakeEntry make = makesById.get(makeId);
+        if (make == null) {
+            return List.of();
+        }
+        String q = normalizeQuery(query);
+        Set<String> suggestedNames = vehiclePickerSuggestions.suggestedNames(makeId);
+        Map<String, String> groupIdByName = groupIdByName(make);
+
+        List<VehiclePickerModelResponse> items = new ArrayList<>();
+        List<TurboAzMakeModelsClient.PickerModelRef> fromTurbo = turboAzMakeModelsClient.fetchPickerModels(makeId);
+        if (!fromTurbo.isEmpty()) {
+            for (TurboAzMakeModelsClient.PickerModelRef ref : fromTurbo) {
+                items.add(toPickerModel(ref, groupIdByName, suggestedNames));
+            }
+        } else {
+            items.addAll(pickerModelsFromCatalog(make, groupIdByName, suggestedNames));
+        }
+
+        if (suggestedNames.isEmpty()) {
+            assignDefaultSuggestions(items);
+        }
+
+        return items.stream()
+                .filter(item -> q.isEmpty() || normalizeLabel(item.getName()).contains(q))
+                .toList();
+    }
+
+    private static Map<String, String> groupIdByName(VehicleMakeEntry make) {
+        Map<String, String> byName = new LinkedHashMap<>();
+        if (make.getModelGroups() == null) {
+            return byName;
+        }
+        for (VehicleModelGroupEntry group : make.getModelGroups()) {
+            if (StringUtils.hasText(group.getName()) && StringUtils.hasText(group.getId())) {
+                byName.putIfAbsent(group.getName(), group.getId());
+            }
+        }
+        return byName;
+    }
+
+    private VehiclePickerModelResponse toPickerModel(
+            TurboAzMakeModelsClient.PickerModelRef ref,
+            Map<String, String> groupIdByName,
+            Set<String> suggestedNames
+    ) {
+        if (!StringUtils.hasText(ref.id())) {
+            String groupId = groupIdByName.get(ref.text());
+            return VehiclePickerModelResponse.builder()
+                    .id(groupId != null ? groupPickerId(groupId) : slugPickerId(ref.text()))
+                    .name(ref.text())
+                    .series(true)
+                    .suggested(isSuggested(ref.text(), suggestedNames, true))
+                    .build();
+        }
+        return VehiclePickerModelResponse.builder()
+                .id(ref.id())
+                .name(ref.text())
+                .series(false)
+                .suggested(isSuggested(ref.text(), suggestedNames, false))
+                .build();
+    }
+
+    private List<VehiclePickerModelResponse> pickerModelsFromCatalog(
+            VehicleMakeEntry make,
+            Map<String, String> groupIdByName,
+            Set<String> suggestedNames
+    ) {
+        List<VehiclePickerModelResponse> items = new ArrayList<>();
+        if (make.getModelGroups() != null) {
+            for (VehicleModelGroupEntry group : make.getModelGroups()) {
+                if (!StringUtils.hasText(group.getName()) || !StringUtils.hasText(group.getId())) {
+                    for (VehicleModelEntry model : group.getModels()) {
+                        items.add(VehiclePickerModelResponse.builder()
+                                .id(model.getId())
+                                .name(model.getName())
+                                .series(false)
+                                .suggested(isSuggested(model.getName(), suggestedNames, false))
+                                .build());
+                    }
+                    continue;
+                }
+                items.add(VehiclePickerModelResponse.builder()
+                        .id(groupPickerId(group.getId()))
+                        .name(group.getName())
+                        .series(true)
+                        .suggested(isSuggested(group.getName(), suggestedNames, true))
+                        .build());
+            }
+        }
+        return items;
+    }
+
+    private static boolean isSuggested(String name, Set<String> suggestedNames, boolean series) {
+        if (!suggestedNames.isEmpty()) {
+            return suggestedNames.contains(name);
+        }
+        return false;
+    }
+
+    private static void assignDefaultSuggestions(List<VehiclePickerModelResponse> items) {
+        int assigned = 0;
+        for (VehiclePickerModelResponse item : items) {
+            if (assigned >= 20) {
+                break;
+            }
+            if (item.isSeries()) {
+                item.setSuggested(true);
+                assigned++;
+            }
+        }
+    }
+
+    public static String groupPickerId(String groupId) {
+        return "group-" + groupId;
+    }
+
+    public static boolean isGroupPickerId(String modelId) {
+        return StringUtils.hasText(modelId) && modelId.startsWith("group-");
+    }
+
+    public static String groupIdFromPickerId(String modelId) {
+        return modelId.substring("group-".length());
+    }
+
+    private static String slugPickerId(String name) {
+        return "group-name-" + name.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-");
+    }
+
+    public List<VehicleModelGroupResponse> modelGroupsForMake(String makeId, String query) {
+        VehicleMakeEntry make = makesById.get(makeId);
+        if (make == null) {
+            return List.of();
+        }
+        String q = normalizeQuery(query);
+
+        List<VehicleModelGroupEntry> groups = make.getModelGroups();
+        if (groups == null || groups.isEmpty()) {
+            List<VehicleModelResponse> flat = make.getModels().stream()
+                    .filter(m -> q.isEmpty() || m.getName().toLowerCase(Locale.ROOT).contains(q))
+                    .map(this::toModelResponse)
+                    .toList();
+            if (flat.isEmpty()) {
+                return List.of();
+            }
+            return List.of(VehicleModelGroupResponse.builder()
+                    .id(null)
+                    .name(null)
+                    .models(flat)
+                    .build());
+        }
+
+        List<VehicleModelGroupResponse> results = new ArrayList<>();
+        for (VehicleModelGroupEntry group : groups) {
+            boolean groupMatches = groupNameMatchesQuery(group.getName(), q);
+            List<VehicleModelResponse> models = (group.getModels() == null ? List.<VehicleModelEntry>of() : group.getModels())
+                    .stream()
+                    .filter(m -> groupMatches || modelNameMatchesQuery(m.getName(), q))
+                    .map(this::toModelResponse)
+                    .toList();
+            if (models.isEmpty()) {
+                continue;
+            }
+            results.add(VehicleModelGroupResponse.builder()
+                    .id(group.getId())
+                    .name(group.getName())
+                    .models(models)
+                    .build());
+        }
+        return results;
+    }
+
+    private static boolean groupNameMatchesQuery(String groupName, String q) {
+        if (q.isEmpty() || !StringUtils.hasText(groupName)) {
+            return false;
+        }
+        return normalizeLabel(groupName).contains(q);
+    }
+
+    private static boolean modelNameMatchesQuery(String modelName, String q) {
+        if (q.isEmpty()) {
+            return true;
+        }
+        return StringUtils.hasText(modelName) && normalizeLabel(modelName).contains(q);
+    }
+
+    private static String normalizeLabel(String value) {
+        return value.trim().toLowerCase(Locale.ROOT).replace('-', ' ').replaceAll("\\s+", " ");
+    }
+
+    private VehicleModelResponse toModelResponse(VehicleModelEntry entry) {
+        return VehicleModelResponse.builder().id(entry.getId()).name(entry.getName()).build();
     }
 
     public VehicleModelProfileResponse modelProfile(String makeId, String modelId, VehicleProfileFilter filter) {
         if (!StringUtils.hasText(makeId) || !StringUtils.hasText(modelId)) {
             return emptyProfile(makeId, modelId);
+        }
+
+        if (isGroupPickerId(modelId)) {
+            return buildGroupProfile(makeId, modelId, filter);
         }
 
         VehicleModelGenerationsEntry generationsEntry = findModelGenerations(makeId, modelId);
@@ -187,7 +404,12 @@ public class VehicleCatalogService {
             VehicleProfileFilter filter
     ) {
         VehicleProfileFilter f = filter != null ? filter : VehicleProfileFilter.builder().build();
-        List<VehicleModificationEntry> allMods = collectModifications(modelEntry.getGenerations());
+        List<VehicleModificationEntry> allMods = supplementModificationsFromSpecs(
+                makeId,
+                modelId,
+                collectModifications(modelEntry.getGenerations()),
+                modelEntry.getGenerations()
+        );
 
         List<Integer> years = computeYears(modelEntry.getGenerations());
         List<VehicleGenerationEntry> generationPool = filterGenerationsByYear(
@@ -291,6 +513,204 @@ public class VehicleCatalogService {
                 .build();
     }
 
+    private VehicleModelProfileResponse buildGroupProfile(
+            String makeId,
+            String groupModelId,
+            VehicleProfileFilter filter
+    ) {
+        VehicleModelGroupEntry group = resolveGroup(makeId, groupModelId, filter);
+        if (group == null) {
+            return emptyProfile(makeId, groupModelId);
+        }
+
+        Map<String, VehicleGenerationEntry> generationsById = new LinkedHashMap<>();
+        for (VehicleModelEntry model : group.getModels()) {
+            VehicleModelGenerationsEntry entry = findModelGenerations(makeId, model.getId());
+            if (entry == null || entry.getGenerations() == null) {
+                continue;
+            }
+            mergeGenerationsById(generationsById, entry.getGenerations());
+        }
+
+        if (generationsById.isEmpty()) {
+            for (VehicleModelEntry model : group.getModels()) {
+                VehicleModelProfileResponse legacy = buildLegacyProfile(makeId, model.getId(), model.getName());
+                if (!legacy.getYears().isEmpty() || !legacy.getCategories().isEmpty()) {
+                    return VehicleModelProfileResponse.builder()
+                            .makeId(makeId)
+                            .modelId(groupModelId)
+                            .years(legacy.getYears())
+                            .seats(legacy.getSeats())
+                            .doors(legacy.getDoors())
+                            .categories(legacy.getCategories())
+                            .variants(legacy.getVariants())
+                            .generations(List.of())
+                            .fuelTypes(List.of())
+                            .gears(List.of())
+                            .transmissions(List.of())
+                            .modifications(List.of())
+                            .build();
+                }
+            }
+            return emptyProfile(makeId, groupModelId);
+        }
+
+        VehicleModelGenerationsEntry synthetic = new VehicleModelGenerationsEntry();
+        synthetic.setModelId(groupModelId);
+        synthetic.setGenerations(new ArrayList<>(generationsById.values()));
+        return buildCascadeProfile(makeId, groupModelId, synthetic, filter);
+    }
+
+    private static void mergeGenerationsById(
+            Map<String, VehicleGenerationEntry> generationsById,
+            List<VehicleGenerationEntry> fromModel
+    ) {
+        for (VehicleGenerationEntry generation : fromModel) {
+            if (!StringUtils.hasText(generation.getId())) {
+                continue;
+            }
+            VehicleGenerationEntry existing = generationsById.get(generation.getId());
+            if (existing == null) {
+                generationsById.put(generation.getId(), copyGeneration(generation));
+            } else {
+                mergeGenerationCategories(existing, generation);
+            }
+        }
+    }
+
+    private static VehicleGenerationEntry copyGeneration(VehicleGenerationEntry source) {
+        VehicleGenerationEntry copy = new VehicleGenerationEntry();
+        copy.setId(source.getId());
+        copy.setName(source.getName());
+        copy.setYearsLabel(source.getYearsLabel());
+        copy.setYearFrom(source.getYearFrom());
+        copy.setYearTo(source.getYearTo());
+        copy.setPhotoUrl(source.getPhotoUrl());
+        copy.setThumbnailUrl(source.getThumbnailUrl());
+        if (source.getCategories() == null) {
+            return copy;
+        }
+        List<VehicleGenerationCategoryEntry> categories = new ArrayList<>();
+        for (VehicleGenerationCategoryEntry category : source.getCategories()) {
+            categories.add(copyCategory(category));
+        }
+        copy.setCategories(categories);
+        return copy;
+    }
+
+    private static VehicleGenerationCategoryEntry copyCategory(VehicleGenerationCategoryEntry source) {
+        VehicleGenerationCategoryEntry copy = new VehicleGenerationCategoryEntry();
+        copy.setId(source.getId());
+        copy.setName(source.getName());
+        copy.setIcon(source.getIcon());
+        if (source.getModifications() != null) {
+            copy.setModifications(new ArrayList<>(source.getModifications()));
+        }
+        return copy;
+    }
+
+    private static void mergeGenerationCategories(
+            VehicleGenerationEntry target,
+            VehicleGenerationEntry source
+    ) {
+        if (source.getCategories() == null || source.getCategories().isEmpty()) {
+            return;
+        }
+        if (target.getCategories() == null) {
+            target.setCategories(new ArrayList<>());
+        }
+        Map<String, VehicleGenerationCategoryEntry> byId = new LinkedHashMap<>();
+        for (VehicleGenerationCategoryEntry category : target.getCategories()) {
+            if (StringUtils.hasText(category.getId())) {
+                byId.put(category.getId(), category);
+            }
+        }
+        for (VehicleGenerationCategoryEntry category : source.getCategories()) {
+            if (!StringUtils.hasText(category.getId())) {
+                target.getCategories().add(copyCategory(category));
+                continue;
+            }
+            VehicleGenerationCategoryEntry existing = byId.get(category.getId());
+            if (existing == null) {
+                VehicleGenerationCategoryEntry copy = copyCategory(category);
+                target.getCategories().add(copy);
+                byId.put(category.getId(), copy);
+            } else {
+                mergeCategoryModifications(existing, category);
+            }
+        }
+        if (!StringUtils.hasText(target.getPhotoUrl()) && StringUtils.hasText(source.getPhotoUrl())) {
+            target.setPhotoUrl(source.getPhotoUrl());
+            target.setThumbnailUrl(source.getThumbnailUrl());
+        }
+    }
+
+    private static void mergeCategoryModifications(
+            VehicleGenerationCategoryEntry target,
+            VehicleGenerationCategoryEntry source
+    ) {
+        if (source.getModifications() == null || source.getModifications().isEmpty()) {
+            return;
+        }
+        if (target.getModifications() == null) {
+            target.setModifications(new ArrayList<>());
+        }
+        Set<String> seen = target.getModifications().stream()
+                .map(VehicleModificationEntry::getId)
+                .filter(StringUtils::hasText)
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+        for (VehicleModificationEntry modification : source.getModifications()) {
+            if (!StringUtils.hasText(modification.getId()) || !seen.contains(modification.getId())) {
+                target.getModifications().add(modification);
+                if (StringUtils.hasText(modification.getId())) {
+                    seen.add(modification.getId());
+                }
+            }
+        }
+    }
+
+    private VehicleModelGroupEntry resolveGroup(
+            String makeId,
+            String groupModelId,
+            VehicleProfileFilter filter
+    ) {
+        String raw = groupIdFromPickerId(groupModelId);
+        VehicleModelGroupEntry group = findGroup(makeId, raw);
+        if (group != null) {
+            return group;
+        }
+        if (raw.startsWith("name-") && filter != null && StringUtils.hasText(filter.getModelName())) {
+            return findGroupByName(makeId, filter.getModelName());
+        }
+        if (filter != null && StringUtils.hasText(filter.getModelName())) {
+            return findGroupByName(makeId, filter.getModelName());
+        }
+        return null;
+    }
+
+    private VehicleModelGroupEntry findGroupByName(String makeId, String groupName) {
+        VehicleMakeEntry make = makesById.get(makeId);
+        if (make == null || make.getModelGroups() == null) {
+            return null;
+        }
+        String normalized = normalizeLabel(groupName);
+        return make.getModelGroups().stream()
+                .filter(g -> StringUtils.hasText(g.getName()) && normalizeLabel(g.getName()).equals(normalized))
+                .findFirst()
+                .orElse(null);
+    }
+
+    private VehicleModelGroupEntry findGroup(String makeId, String groupId) {
+        VehicleMakeEntry make = makesById.get(makeId);
+        if (make == null || make.getModelGroups() == null) {
+            return null;
+        }
+        return make.getModelGroups().stream()
+                .filter(group -> groupId.equals(group.getId()))
+                .findFirst()
+                .orElse(null);
+    }
+
     private VehicleModelGenerationsEntry findModelGenerations(String makeId, String modelId) {
         VehicleGenerationsFile file = loadGenerationsForMake(makeId);
         if (file == null || file.getModels() == null) {
@@ -303,18 +723,16 @@ public class VehicleCatalogService {
     }
 
     private VehicleGenerationsFile loadGenerationsForMake(String makeId) {
-        return generationsByMakeId.computeIfAbsent(makeId, id -> {
-            ClassPathResource resource = new ClassPathResource("data/vehicle-generations/" + id + ".json");
-            if (!resource.exists()) {
-                return null;
-            }
-            try (InputStream in = resource.getInputStream()) {
-                return objectMapper.readValue(in, VehicleGenerationsFile.class);
-            } catch (IOException ex) {
-                log.warn("Failed to load vehicle-generations/{}.json: {}", id, ex.getMessage());
-                return null;
-            }
-        });
+        ClassPathResource resource = new ClassPathResource("data/vehicle-generations/" + makeId + ".json");
+        if (!resource.exists()) {
+            return null;
+        }
+        try (InputStream in = resource.getInputStream()) {
+            return objectMapper.readValue(in, VehicleGenerationsFile.class);
+        } catch (IOException ex) {
+            log.warn("Failed to load vehicle-generations/{}.json: {}", makeId, ex.getMessage());
+            return null;
+        }
     }
 
     private static List<VehicleModificationEntry> collectModifications(List<VehicleGenerationEntry> generations) {
@@ -331,6 +749,125 @@ public class VehicleCatalogService {
             }
         }
         return mods;
+    }
+
+    /**
+     * Autocatalog shards may only include the default fuel per category.
+     * Merge listing-derived variants from vehicle-model-specs when fuel/trans combos are missing.
+     */
+    private List<VehicleModificationEntry> supplementModificationsFromSpecs(
+            String makeId,
+            String modelId,
+            List<VehicleModificationEntry> existing,
+            List<VehicleGenerationEntry> generations
+    ) {
+        VehicleModelSpecEntry spec = modelSpecsByKey.get(specKey(makeId, modelId));
+        if (spec == null || spec.getVariants() == null || spec.getVariants().isEmpty()) {
+            return existing;
+        }
+
+        Set<String> existingKeys = existing.stream()
+                .map(VehicleCatalogService::modificationVariantKey)
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+
+        List<VehicleModificationEntry> enriched = new ArrayList<>(existing);
+        VehicleGenerationCategoryEntry templateCategory = findTemplateCategory(generations);
+        if (templateCategory == null) {
+            return existing;
+        }
+
+        for (VehicleGenerationEntry generation : generations) {
+            for (VehicleVariantEntry variant : spec.getVariants()) {
+                if (!StringUtils.hasText(variant.getTurboFuelTypeId())
+                        || !StringUtils.hasText(variant.getTurboTransmissionId())) {
+                    continue;
+                }
+                VehicleModificationEntry synthetic = toSyntheticModification(
+                        makeId,
+                        modelId,
+                        spec.getModelName(),
+                        generation,
+                        templateCategory,
+                        variant
+                );
+                String key = modificationVariantKey(synthetic);
+                if (!existingKeys.contains(key)) {
+                    existingKeys.add(key);
+                    enriched.add(synthetic);
+                }
+            }
+        }
+        return enriched;
+    }
+
+    private static VehicleGenerationCategoryEntry findTemplateCategory(List<VehicleGenerationEntry> generations) {
+        for (VehicleGenerationEntry generation : generations) {
+            if (generation.getCategories() == null) {
+                continue;
+            }
+            for (VehicleGenerationCategoryEntry category : generation.getCategories()) {
+                if (category.getModifications() != null && !category.getModifications().isEmpty()) {
+                    return category;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static VehicleModificationEntry toSyntheticModification(
+            String makeId,
+            String modelId,
+            String modelName,
+            VehicleGenerationEntry generation,
+            VehicleGenerationCategoryEntry category,
+            VehicleVariantEntry variant
+    ) {
+        VehicleModificationEntry template = category.getModifications().getFirst();
+        Double liters = variant.getEngineVolume() != null
+                ? variant.getEngineVolume() / 1000.0
+                : null;
+
+        String syntheticId = "spec:"
+                + generation.getId() + ":"
+                + variant.getTurboFuelTypeId() + ":"
+                + Objects.toString(variant.getEngineVolume(), "0") + ":"
+                + Objects.toString(variant.getPower(), "0") + ":"
+                + variant.getTurboTransmissionId();
+
+        VehicleModificationEntry entry = new VehicleModificationEntry();
+        entry.setId(syntheticId);
+        entry.setOptionName("");
+        entry.setModelId(modelId);
+        entry.setModelName(modelName != null ? modelName : template.getModelName());
+        entry.setGenerationId(generation.getId());
+        entry.setGenerationName(generation.getName());
+        entry.setCategoryId(category.getId() != null ? category.getId() : template.getCategoryId());
+        entry.setCategoryName(category.getName() != null ? category.getName() : template.getCategoryName());
+        entry.setCategoryIcon(template.getCategoryIcon());
+        entry.setFuelTypeId(variant.getTurboFuelTypeId());
+        entry.setFuelTypeName(variant.getTurboFuelTypeName());
+        entry.setTransmissionId(variant.getTurboTransmissionId());
+        entry.setTransmissionName(variant.getTurboTransmissionName());
+        entry.setGearId(template.getGearId());
+        entry.setGearName(template.getGearName());
+        entry.setEngineCapacityLiters(liters);
+        entry.setEngineVolumeCc(variant.getEngineVolume());
+        entry.setPowerHp(variant.getPower());
+        entry.setSeats(template.getSeats());
+        entry.setDoors(template.getDoors());
+        entry.setPhotoUrl(template.getPhotoUrl());
+        entry.setThumbnailUrl(template.getThumbnailUrl());
+        return entry;
+    }
+
+    private static String modificationVariantKey(VehicleModificationEntry mod) {
+        int cc = mod.getEngineVolumeCc() != null ? mod.getEngineVolumeCc() : 0;
+        int roundedCc = cc > 0 ? Math.round(cc / 100f) * 100 : 0;
+        return Objects.toString(mod.getGenerationId(), "")
+                + ":" + Objects.toString(mod.getFuelTypeId(), "")
+                + ":" + roundedCc
+                + ":" + Objects.toString(mod.getPowerHp(), "")
+                + ":" + Objects.toString(mod.getTransmissionId(), "");
     }
 
     private static List<Integer> computeYears(List<VehicleGenerationEntry> generations) {
@@ -804,6 +1341,9 @@ public class VehicleCatalogService {
     }
 
     private static String normalizeQuery(String query) {
-        return query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        if (query == null) {
+            return "";
+        }
+        return query.trim().toLowerCase(Locale.ROOT).replace('-', ' ').replaceAll("\\s+", " ");
     }
 }

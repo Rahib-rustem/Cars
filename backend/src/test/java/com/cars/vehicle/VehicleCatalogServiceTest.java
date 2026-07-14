@@ -109,6 +109,16 @@ class VehicleCatalogServiceTest {
     }
 
     @Test
+    void modelProfile_terracanIncludesDieselFuelType() {
+        var filter = VehicleProfileFilter.builder().year(2004).generationId("44").build();
+        var profile = vehicleCatalogService.modelProfile("1", "111", filter);
+        assertTrue(
+                profile.getFuelTypes().stream().anyMatch(f -> "Dizel".equalsIgnoreCase(f.getName())),
+                "Terracan should include Dizel from specs supplement or generation data"
+        );
+    }
+
+    @Test
     void modelProfile_returnsBmw116CascadeData() {
         var profile = vehicleCatalogService.modelProfile("3", "23", "116");
         assertFalse(profile.getGenerations().isEmpty());
@@ -123,6 +133,67 @@ class VehicleCatalogServiceTest {
         var categories = vehicleCatalogService.categoriesForModel("3", "23", "116");
         assertFalse(categories.isEmpty());
         assertTrue(categories.stream().anyMatch(c -> c.getName().contains("Hetçbek")));
+    }
+
+    @Test
+    void pickerModelsForMake_includesEClassAsDirectSeries() {
+        List<com.cars.vehicle.dto.VehiclePickerModelResponse> models =
+                vehicleCatalogService.pickerModelsForMake("4", "");
+        assertFalse(models.isEmpty());
+        var eClass = models.stream()
+                .filter(m -> "E-Class".equalsIgnoreCase(m.getName()))
+                .findFirst();
+        assertTrue(eClass.isPresent());
+        assertTrue(eClass.get().isSeries());
+        assertEquals("group-7", eClass.get().getId());
+        assertTrue(eClass.get().isSuggested());
+    }
+
+    @Test
+    void modelProfile_groupCClass2019_includesAllBodyTypes() {
+        var profile = vehicleCatalogService.modelProfile(
+                "4",
+                "group-6",
+                com.cars.vehicle.VehicleProfileFilter.builder()
+                        .modelName("C-Class")
+                        .year(2019)
+                        .build()
+        );
+        assertFalse(profile.getCategories().isEmpty());
+        var names = profile.getCategories().stream()
+                .map(com.cars.vehicle.dto.VehicleOptionResponse::getName)
+                .map(String::toLowerCase)
+                .collect(java.util.stream.Collectors.toSet());
+        assertTrue(names.stream().anyMatch(n -> n.contains("sedan")), "missing Sedan: " + names);
+        assertTrue(names.stream().anyMatch(n -> n.contains("kupe")), "missing Kupe: " + names);
+        assertTrue(names.stream().anyMatch(n -> n.contains("kabriolet")), "missing Kabriolet: " + names);
+        assertTrue(names.stream().anyMatch(n -> n.contains("universal")), "missing Universal: " + names);
+    }
+
+    @Test
+    void modelProfile_groupEClass_returnsYears() {
+        var profile = vehicleCatalogService.modelProfile("4", "group-7", "E-Class");
+        assertFalse(profile.getYears().isEmpty());
+    }
+
+    @Test
+    void modelGroupsForMake_searchFindsEClassGroup() {
+        List<com.cars.vehicle.dto.VehicleModelGroupResponse> groups =
+                vehicleCatalogService.modelGroupsForMake("4", "E-Class");
+        assertFalse(groups.isEmpty());
+        assertTrue(groups.stream().anyMatch(g -> "E-Class".equalsIgnoreCase(g.getName())));
+        assertTrue(groups.stream().flatMap(g -> g.getModels().stream())
+                .anyMatch(m -> "E 200".equalsIgnoreCase(m.getName())));
+    }
+
+    @Test
+    void modelGroupsForMake_returnsMercedesCClassGroup() {
+        List<com.cars.vehicle.dto.VehicleModelGroupResponse> groups =
+                vehicleCatalogService.modelGroupsForMake("4", "c 180");
+        assertFalse(groups.isEmpty());
+        assertTrue(groups.stream().anyMatch(g -> "C-Class".equalsIgnoreCase(g.getName())));
+        assertTrue(groups.stream().flatMap(g -> g.getModels().stream())
+                .anyMatch(m -> "C 180".equalsIgnoreCase(m.getName())));
     }
 
     @Test

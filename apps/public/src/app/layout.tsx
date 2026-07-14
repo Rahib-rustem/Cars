@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/shared/contexts/AuthContext';
+import { FavoritesProvider } from '@/shared/contexts/FavoritesContext';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { OverlaysProvider } from '@/shared/components/OverlaysProvider';
 import { getSiteUrl, SITE_NAME } from '@cars/shared/seo';
@@ -40,7 +41,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <I18nProvider>
           <OverlaysProvider>
             <AuthProvider>
-              {children}
+              <FavoritesProvider>
+                {children}
+              </FavoritesProvider>
             </AuthProvider>
           </OverlaysProvider>
         </I18nProvider>

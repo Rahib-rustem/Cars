@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import type { Car } from '@cars/types';
 import { Badge } from '@/design-system';
@@ -5,12 +7,14 @@ import { CarIcon } from '@cars/ui/icons';
 import { formatPrice, formatMileage, FUEL_TYPE_LABELS } from '@cars/shared';
 import { ListingImageBadges, PriceBadge } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
+import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
 
 interface CarCardProps {
   car: Car;
+  onFavoriteChange?: (favorited: boolean) => void;
 }
 
-export function CarCard({ car }: CarCardProps) {
+export function CarCard({ car, onFavoriteChange }: CarCardProps) {
   const href = car.slug ? `/cars/${car.slug}` : `/cars/${car.id}`;
 
   return (
@@ -36,6 +40,10 @@ export function CarCard({ car }: CarCardProps) {
 
         <div className="absolute left-2 top-2">
           <ListingImageBadges car={car} />
+        </div>
+
+        <div className="absolute right-2 top-2 z-10">
+          <FavoriteButton carId={car.id} size="sm" onChanged={onFavoriteChange} />
         </div>
 
         {car.priceBadge && car.priceBadge !== 'INSUFFICIENT_DATA' && (

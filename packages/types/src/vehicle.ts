@@ -17,6 +17,17 @@ export interface VehicleModel {
   name: string;
 }
 
+export interface VehiclePickerModel extends VehicleModel {
+  series: boolean;
+  suggested: boolean;
+}
+
+export interface VehicleModelGroup {
+  id: string | null;
+  name: string | null;
+  models: VehicleModel[];
+}
+
 export interface VehicleColor {
   id: string;
   name: string;

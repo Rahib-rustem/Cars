@@ -225,6 +225,7 @@ const ru: TranslationDictionary = {
   'listing.make.search':              'Поиск марки...',
   'listing.model.pick':               'Выберите модель',
   'listing.model.search':             'Поиск модели...',
+  'listing.model.allModels':          'Все модели',
   'listing.year.select':              'Выберите год',
   'listing.body.select':              'Выберите тип кузова',
   'listing.body.selectModelFirst':    'Сначала выберите марку и модель',
@@ -265,6 +266,7 @@ const ru: TranslationDictionary = {
   'listing.create.modification':    'Модификация',
   'listing.create.seats':           'Количество мест',
   'listing.create.market':          'Рынок',
+  'listing.create.extras':          'Оборудование',
   'listing.create.reviewHint':      'Проверьте данные и нажмите «Опубликовать». Объявление станет активным после модерации.',
   'listing.create.publish':         'Опубликовать',
   'listing.review.photoCount':      '{{count}} фото',
@@ -379,6 +381,28 @@ const ru: TranslationDictionary = {
   'account.passwordSaved':  'Пароль изменён',
   'account.noListings.title': 'Объявлений пока нет',
   'account.noListings.desc':  'Разместите первое объявление — это займёт несколько минут.',
+
+  'favorites.title':    'Избранное',
+  'favorites.subtitle': 'Сохранённые объявления',
+  'favorites.subtitleLocal': 'Объявления, сохранённые на этом устройстве',
+  'favorites.guestHint': 'Войдите, чтобы синхронизировать избранное на всех устройствах.',
+  'favorites.synced': '{{count}} объявл. перенесено в аккаунт',
+  'favorites.add':      'Добавить в избранное',
+  'favorites.remove':   'Удалить из избранного',
+  'favorites.added':    'Добавлено в избранное',
+  'favorites.removed':  'Удалено из избранного',
+  'favorites.empty.title': 'Нет избранных объявлений',
+  'favorites.empty.desc':  'Сохраняйте понравившиеся объявления кнопкой с сердцем.',
+
+  'share.listing': 'Поделиться',
+  'share.copied':  'Ссылка скопирована',
+  'share.failed':  'Не удалось поделиться',
+
+  'error.favorite.not_found':     'Избранное не найдено',
+  'error.favorite.limit_reached': 'Достигнут лимит избранного (макс. 50)',
+
+  'nav.menu': 'Меню',
+
   'dash.verify':    'Запросить верификацию',
 
   'admin.login.subtitle':     'Панель администратора',

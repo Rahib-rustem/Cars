@@ -10,6 +10,7 @@ const az = {
   'nav.logout':    'Çıxış',
   'nav.dashboard': 'Kabinet',
   'nav.search':    'Axtar',
+  'nav.menu':      'Menyu',
 
   // ── Auth — general ────────────────────────────────────────────
   'auth.buyer':  'Alıcı',
@@ -235,6 +236,7 @@ const az = {
   'listing.make.search':              'Marka axtar...',
   'listing.model.pick':               'Model seçin',
   'listing.model.search':             'Model axtar...',
+  'listing.model.allModels':          'Bütün modellər',
   'listing.year.select':              'İli seçin',
   'listing.body.select':              'Kuzov növünü seçin',
   'listing.body.selectModelFirst':    'Əvvəlcə marka və model seçin',
@@ -275,6 +277,7 @@ const az = {
   'listing.create.modification':    'Modifikasiya',
   'listing.create.seats':           'Yerlərin sayı',
   'listing.create.market':          'Bazar',
+  'listing.create.extras':          'Avadanlıq',
   'listing.create.reviewHint':      'Məlumatları yoxlayın və "Elan yayımla" düyməsini basın. Elanınız moderasiyadan keçdikdən sonra aktiv olacaq.',
   'listing.create.publish':         'Elan yayımla',
   'listing.review.photoCount':      '{{count}} şəkil',
@@ -392,6 +395,26 @@ const az = {
   'account.passwordSaved':  'Şifrə dəyişdirildi',
   'account.noListings.title': 'Hələ elan yoxdur',
   'account.noListings.desc':  'İlk elanınızı yerləşdirin — bir neçə dəqiqə çəkir.',
+
+  'favorites.title':    'Sevimlilər',
+  'favorites.subtitle': 'Saxladığınız elanlar',
+  'favorites.subtitleLocal': 'Bu cihazda saxlanılan elanlar',
+  'favorites.guestHint': 'Daxil olun ki, sevimlilər bütün cihazlarınızda sinxron olsun.',
+  'favorites.synced': '{{count}} sevimli hesabınıza köçürüldü',
+  'favorites.add':      'Sevimlilərə əlavə et',
+  'favorites.remove':   'Sevimlilərdən sil',
+  'favorites.added':    'Sevimlilərə əlavə edildi',
+  'favorites.removed':  'Sevimlilərdən silindi',
+  'favorites.empty.title': 'Sevimli elan yoxdur',
+  'favorites.empty.desc':  'Bəyəndiyiniz elanları ürək işarəsi ilə saxlayın.',
+
+  'share.listing': 'Paylaş',
+  'share.copied':  'Link kopyalandı',
+  'share.failed':  'Paylaşım alınmadı',
+
+  'error.favorite.not_found':     'Sevimli tapılmadı',
+  'error.favorite.limit_reached': 'Sevimlilər limitinə çatdınız (maks. 50)',
+
   'dash.verify':    'Doğrulama tələb et',
 
   // ── Admin ─────────────────────────────────────────────────────

@@ -41,6 +41,15 @@ class VehicleMakeEntry {
     private String logoUrl;
     private int adCount;
     private List<VehicleModelEntry> models;
+    private List<VehicleModelGroupEntry> modelGroups;
+}
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+class VehicleModelGroupEntry {
+    private String id;
+    private String name;
+    private List<VehicleModelEntry> models;
 }
 
 @Data

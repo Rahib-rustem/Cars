@@ -81,7 +81,7 @@ Per generation:
 **Script:** `scripts/fetch-turbo-az-model-specs.py`  
 **Output:** `vehicle-model-specs.json`
 
-Used when autocatalog has **no** generation tree for a model. Currently fetched for **popular makes only** (~1,029 models).
+Used when autocatalog has **no** generation tree for a model. Fetched for **all makes** where turbo.az has active listings (`npm run catalog:fetch:specs`).
 
 ---
 
@@ -146,7 +146,7 @@ The model exists in the properties list but autocatalog has **no generation/modi
 
 ### 4.4 Legacy specs scope
 
-`vehicle-model-specs.json` covers **popular makes only** (not all 5,761 models). Autocatalog is the primary source; specs are a secondary fallback for listing-derived variants.
+`vehicle-model-specs.json` covers **all makes** with active turbo.az listings (models with zero ads are skipped). Autocatalog is the primary source; specs are a secondary fallback for listing-derived variants.
 
 ---
 
@@ -299,28 +299,40 @@ turbo.az shows **Populyar markalar** (12) and **all other makes** separately.
 ## 9. Fetch Pipeline & Commands
 
 ```bash
-# Full pipeline (catalog + all generations + popular specs)
+# Full pipeline (catalog + all generations + all-makes specs)
 npm run catalog:fetch:all
 
 # Individual steps
-npm run catalog:fetch                    # vehicle-catalog.json
-npm run catalog:fetch:generations        # all makes, resume from checkpoint
+npm run catalog:fetch                      # vehicle-catalog.json (364 makes, instant)
+npm run catalog:fetch:generations          # all 364 makes, resume from checkpoint
 npm run catalog:fetch:generations:popular  # 12 popular makes only (dev)
-npm run catalog:fetch:specs              # legacy specs, popular makes
+npm run catalog:fetch:specs                # legacy specs, all makes with ads
+npm run catalog:fetch:specs:popular        # legacy specs, popular makes only
 
-# Coverage summary
-npm run catalog:coverage
+# Quality gates
+npm run catalog:validate:generations       # shard vs specs fuel-type cross-check
+npm run catalog:coverage                   # coverage summary
 ```
 
 ### Autocatalog fetch options
 
 ```bash
-python3 scripts/fetch-turbo-az-autocatalog.py --resume          # continue checkpoint
+python3 scripts/fetch-turbo-az-autocatalog.py --resume            # continue checkpoint
 python3 scripts/fetch-turbo-az-autocatalog.py --make-id 1       # single make
-python3 scripts/fetch-turbo-az-autocatalog.py --delay 0.35      # rate limit
+python3 scripts/fetch-turbo-az-autocatalog.py --delay 0.4         # seconds between makes
+python3 scripts/fetch-turbo-az-autocatalog.py --discover-delay 0.08  # seconds between discovery requests
 ```
 
-**Scale:** ~364 HTTP requests (one per make), ~3–4 minutes with 0.35s delay. Checkpoint: `vehicle-generations/.checkpoint.json`.
+**Scale (without discovery):** ~364 HTTP requests (one per make), ~3–4 minutes with 0.35s delay.
+
+**Scale (with discovery — default):** Each model/generation pair requires ~49 turbo.az requests (`fuel_type` + `fuel_type × transmission` combos) to capture all fuel/transmission variants. Full 364-make refetch typically takes **24–72 hours**. Monitor progress:
+
+```bash
+tail -f /tmp/catalog-fetch-full.log
+cat backend/src/main/resources/data/vehicle-generations/.checkpoint.json | python3 -c "import json,sys; print(len(json.load(sys.stdin)['completedMakeIds']), '/ 364 makes')"
+```
+
+Checkpoint: `vehicle-generations/.checkpoint.json`. To force full re-fetch after script changes: `rm vehicle-generations/.checkpoint.json`.
 
 After fetch: **restart backend** so `VehicleCatalogService` reloads JSON.
 

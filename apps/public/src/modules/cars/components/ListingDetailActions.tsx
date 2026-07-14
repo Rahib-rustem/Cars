@@ -1,0 +1,19 @@
+'use client';
+
+import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
+import { ShareListingButton } from './ShareListingButton';
+
+interface ListingDetailActionsProps {
+  carId: number;
+  slug: string;
+  title: string;
+}
+
+export function ListingDetailActions({ carId, slug, title }: ListingDetailActionsProps) {
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-2">
+      <FavoriteButton carId={carId} />
+      <ShareListingButton title={title} slug={slug} />
+    </div>
+  );
+}

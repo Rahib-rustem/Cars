@@ -17,6 +17,7 @@ import { ConfirmFieldActions } from './ConfirmFieldActions';
 import { useProgressiveFlow } from './useProgressiveFlow';
 import { GenerationPicker } from './GenerationPicker';
 import { ChipPicker } from './ChipPicker';
+import { ExtrasPicker } from './ExtrasPicker';
 import { ModificationPicker } from './ModificationPicker';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import {
@@ -73,14 +74,19 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
     const gear = profile?.gears?.find((g) => g.id === form.drivetrainId);
     const trans = profile?.transmissions?.find((tr) => tr.id === form.transmissionId);
     const mod = profile?.modifications?.find((m) => m.id === form.modificationId);
+    const extrasLabel = meta?.extras
+      ?.filter((e) => form.extras.includes(e.id))
+      .map((e) => e.name)
+      .join(', ');
     return {
       conditionLabel,
       fuelTypeName: fuel?.name,
       drivetrainName: gear?.name,
       transmissionName: trans?.name,
       modificationLabel: mod?.label,
+      extrasLabel,
     };
-  }, [profile, form.fuelTypeId, form.drivetrainId, form.transmissionId, form.modificationId, conditionLabel]);
+  }, [profile, meta, form.fuelTypeId, form.drivetrainId, form.transmissionId, form.modificationId, form.extras, conditionLabel]);
 
   const suggestions = useMemo(
     () => getListingSuggestions({ make: form.make, model: form.model, year: form.year, condition: form.condition }),
@@ -101,6 +107,7 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
     seats: t('listing.create.seats'),
     color: t('car.color'),
     market: t('listing.create.market'),
+    extras: t('listing.create.extras'),
   };
 
   const completedItems = fieldOrder.flatMap((fieldId) => {
@@ -402,6 +409,20 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               }}
             />
             <ConfirmFieldActions onSkip={() => flow.skipField('market')} />
+          </>
+        )}
+
+        {activeField === 'extras' && meta && (
+          <>
+            <ExtrasPicker
+              options={meta.extras ?? []}
+              value={form.extras}
+              onChange={(extras) => onChange({ extras })}
+            />
+            <ConfirmFieldActions
+              onConfirm={() => flow.finishSelection()}
+              onSkip={() => flow.skipField('extras')}
+            />
           </>
         )}
       </ProgressiveFlowShell>

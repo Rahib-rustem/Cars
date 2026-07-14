@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import type { VehicleModel } from '@cars/types';
+import type { VehicleModel, VehiclePickerModel } from '@cars/types';
 import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -20,14 +20,15 @@ interface Props {
 export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, error, embedded = false }: Props) {
   const { t } = useI18n();
   const [query, setQuery] = useState('');
-  const [models, setModels] = useState<VehicleModel[]>([]);
+  const [models, setModels] = useState<VehiclePickerModel[]>([]);
   const [loading, setLoading] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const loadModels = useCallback(async (q: string) => {
     if (!makeId) return;
     setLoading(true);
     try {
-      const res = await vehicleCatalogApi.modelsForMake(makeId, q, 80);
+      const res = await vehicleCatalogApi.pickerModelsForMake(makeId, q);
       setModels(res.data);
     } catch {
       setModels([]);
@@ -38,6 +39,7 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
 
   useEffect(() => {
     setQuery('');
+    setShowAll(false);
     void loadModels('');
   }, [makeId, loadModels]);
 
@@ -45,6 +47,16 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
     const timer = setTimeout(() => void loadModels(query), 200);
     return () => clearTimeout(timer);
   }, [query, loadModels]);
+
+  const visibleModels = useMemo(() => {
+    if (query.trim() || showAll) {
+      return models;
+    }
+    const suggested = models.filter((model) => model.suggested);
+    return suggested.length > 0 ? suggested : models.slice(0, 20);
+  }, [models, query, showAll]);
+
+  const hasMoreModels = !query.trim() && models.length > visibleModels.length;
 
   if (!makeId) return null;
 
@@ -68,31 +80,45 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
 
       {error && <p className="mb-2 text-xs text-red-600">{error}</p>}
 
-      {loading && models.length === 0 ? (
+      {loading && visibleModels.length === 0 ? (
         <p className="py-8 text-center text-sm text-gray-400">{t('common.loading')}</p>
-      ) : models.length === 0 ? (
+      ) : visibleModels.length === 0 ? (
         <p className="py-8 text-center text-sm text-gray-400">{t('common.noResults')}</p>
       ) : (
-        <div className="grid max-h-64 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3 md:grid-cols-4">
-          {models.map((model) => {
-            const active = model.id === modelId || model.name === value;
-            return (
-              <motion.button
-                key={model.id}
+        <div className="max-h-[28rem] space-y-3 overflow-y-auto pr-1">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {visibleModels.map((model) => {
+              const active = model.id === modelId || model.name === value;
+              return (
+                <motion.button
+                  key={model.id}
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => onSelect(model)}
+                  className={cn(
+                    'rounded-lg border-2 px-3 py-2.5 text-left text-sm font-semibold transition-all',
+                    active
+                      ? 'border-primary-500 bg-primary-50 text-primary-800 shadow-glow'
+                      : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40',
+                  )}
+                >
+                  {model.name}
+                </motion.button>
+              );
+            })}
+          </div>
+
+          {hasMoreModels && !showAll && (
+            <div className="flex justify-end pt-1">
+              <button
                 type="button"
-                whileTap={{ scale: 0.97 }}
-                onClick={() => onSelect(model)}
-                className={cn(
-                  'rounded-lg border-2 px-3 py-2.5 text-left text-sm font-semibold transition-all',
-                  active
-                    ? 'border-primary-500 bg-primary-50 text-primary-800 shadow-glow'
-                    : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40',
-                )}
+                onClick={() => setShowAll(true)}
+                className="text-sm font-medium text-primary-600 hover:text-primary-700"
               >
-                {model.name}
-              </motion.button>
-            );
-          })}
+                {t('listing.model.allModels')}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -1,0 +1,45 @@
+{
+  "description": "Known-good catalog scenarios — shard + API must include requiredCategories",
+  "cases": [
+    {
+      "label": "Mercedes C-Class 2019 body types",
+      "makeId": "4",
+      "groupId": "6",
+      "modelName": "C-Class",
+      "year": 2019,
+      "requiredCategories": ["Sedan", "Kupe", "Kabriolet", "Universal, 5 qapı"]
+    },
+    {
+      "label": "Mercedes E-Class 2020",
+      "makeId": "4",
+      "groupId": "7",
+      "modelName": "E-Class",
+      "year": 2020,
+      "requiredCategories": ["Sedan"]
+    },
+    {
+      "label": "BMW 3-series 2019",
+      "makeId": "3",
+      "groupId": "2",
+      "modelName": "3-series",
+      "year": 2019,
+      "requiredCategories": ["Sedan"]
+    },
+    {
+      "label": "Hyundai Sonata 2018",
+      "makeId": "1",
+      "modelId": "99",
+      "modelName": "Sonata",
+      "year": 2018,
+      "requiredCategories": ["Sedan"]
+    },
+    {
+      "label": "Toyota Camry 2019",
+      "makeId": "23",
+      "modelId": "273",
+      "modelName": "Camry",
+      "year": 2019,
+      "requiredCategories": ["Sedan"]
+    }
+  ]
+}

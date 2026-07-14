@@ -47,24 +47,47 @@ def normalize_model(raw: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def normalize_model_group(raw_group: dict[str, Any]) -> dict[str, Any] | None:
+    group_info = raw_group.get("group") or {}
+    group_id = group_info.get("id")
+    group_models: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for model in raw_group.get("models") or []:
+        normalized = normalize_model(model)
+        if normalized and normalized["id"] not in seen:
+            seen.add(normalized["id"])
+            group_models.append(normalized)
+    if not group_models:
+        return None
+    return {
+        "id": str(group_id) if group_id is not None else None,
+        "name": group_info.get("name"),
+        "models": group_models,
+    }
+
+
 def normalize_make(raw: dict[str, Any]) -> dict[str, Any] | None:
     models: list[dict[str, Any]] = []
+    model_groups: list[dict[str, Any]] = []
     seen: set[str] = set()
-    for group in raw.get("models") or []:
-        for model in group.get("models") or []:
-            normalized = normalize_model(model)
-            if normalized and normalized["id"] not in seen:
-                seen.add(normalized["id"])
-                models.append(normalized)
+    for raw_group in raw.get("models") or []:
+        normalized_group = normalize_model_group(raw_group)
+        if not normalized_group:
+            continue
+        model_groups.append(normalized_group)
+        for model in normalized_group["models"]:
+            if model["id"] not in seen:
+                seen.add(model["id"])
+                models.append(model)
     if not models:
         return None
-    models.sort(key=lambda m: m["name"].lower())
     return {
         "id": str(raw["id"]),
         "name": raw["name"],
         "logoUrl": raw.get("logo_url"),
         "adCount": raw.get("ad_count") or 0,
         "models": models,
+        "modelGroups": model_groups,
     }
 
 
@@ -131,7 +154,7 @@ def build_catalog(payload: dict[str, Any]) -> dict[str, Any]:
     ]
 
     return {
-        "version": 2,
+        "version": 3,
         "source": "cars-catalog",
         "fetchedAt": datetime.now(timezone.utc).isoformat(),
         "popularMakeIds": popular_ids,

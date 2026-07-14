@@ -10,6 +10,7 @@ const en: TranslationDictionary = {
   'nav.logout':    'Logout',
   'nav.dashboard': 'Dashboard',
   'nav.search':    'Search',
+  'nav.menu':      'Menu',
 
   'auth.buyer':  'Buyer',
   'auth.dealer': 'Dealer / Showroom',
@@ -225,6 +226,7 @@ const en: TranslationDictionary = {
   'listing.make.search':              'Search make...',
   'listing.model.pick':               'Choose model',
   'listing.model.search':             'Search model...',
+  'listing.model.allModels':          'All models',
   'listing.year.select':              'Select year',
   'listing.body.select':              'Select body type',
   'listing.body.selectModelFirst':    'Select make and model first',
@@ -265,6 +267,7 @@ const en: TranslationDictionary = {
   'listing.create.modification':    'Modification',
   'listing.create.seats':           'Seats',
   'listing.create.market':          'Market',
+  'listing.create.extras':          'Equipment',
   'listing.create.reviewHint':      'Review your details and click "Publish listing". Your listing goes live after moderation.',
   'listing.create.publish':         'Publish listing',
   'listing.review.photoCount':      '{{count}} photos',
@@ -379,6 +382,26 @@ const en: TranslationDictionary = {
   'account.passwordSaved':  'Password changed',
   'account.noListings.title': 'No listings yet',
   'account.noListings.desc':  'Post your first listing — it only takes a few minutes.',
+
+  'favorites.title':    'Favorites',
+  'favorites.subtitle': 'Saved listings',
+  'favorites.subtitleLocal': 'Listings saved on this device',
+  'favorites.guestHint': 'Sign in to sync favorites across all your devices.',
+  'favorites.synced': '{{count}} favorite(s) moved to your account',
+  'favorites.add':      'Add to favorites',
+  'favorites.remove':   'Remove from favorites',
+  'favorites.added':    'Added to favorites',
+  'favorites.removed':  'Removed from favorites',
+  'favorites.empty.title': 'No favorites yet',
+  'favorites.empty.desc':  'Save listings you like with the heart button.',
+
+  'share.listing': 'Share',
+  'share.copied':  'Link copied',
+  'share.failed':  'Could not share',
+
+  'error.favorite.not_found':     'Favorite not found',
+  'error.favorite.limit_reached': 'Favorites limit reached (max 50)',
+
   'dash.verify':    'Request verification',
 
   'admin.login.subtitle':     'Admin Panel',

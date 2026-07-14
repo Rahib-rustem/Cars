@@ -4,7 +4,9 @@ import com.cars.vehicle.dto.VehicleMakesGroupedResponse;
 import com.cars.vehicle.dto.VehicleMakeResponse;
 import com.cars.vehicle.dto.VehicleMetaResponse;
 import com.cars.vehicle.dto.VehicleModelProfileResponse;
+import com.cars.vehicle.dto.VehicleModelGroupResponse;
 import com.cars.vehicle.dto.VehicleModelResponse;
+import com.cars.vehicle.dto.VehiclePickerModelResponse;
 import com.cars.vehicle.dto.VehicleOptionResponse;
 import com.cars.vehicle.dto.VehicleVariantResponse;
 import lombok.RequiredArgsConstructor;
@@ -50,6 +52,22 @@ public class VehicleCatalogController {
             @RequestParam(required = false) Integer limit
     ) {
         return ResponseEntity.ok(vehicleCatalogService.modelsForMake(makeId, q, limit));
+    }
+
+    @GetMapping("/makes/{makeId}/picker-models")
+    public ResponseEntity<List<VehiclePickerModelResponse>> pickerModelsForMake(
+            @PathVariable String makeId,
+            @RequestParam(required = false) String q
+    ) {
+        return ResponseEntity.ok(vehicleCatalogService.pickerModelsForMake(makeId, q));
+    }
+
+    @GetMapping("/makes/{makeId}/model-groups")
+    public ResponseEntity<List<VehicleModelGroupResponse>> modelGroupsForMake(
+            @PathVariable String makeId,
+            @RequestParam(required = false) String q
+    ) {
+        return ResponseEntity.ok(vehicleCatalogService.modelGroupsForMake(makeId, q));
     }
 
     @GetMapping("/makes/{makeId}/models/{modelId}/categories")

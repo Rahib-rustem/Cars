@@ -1,0 +1,60 @@
+'use client';
+
+import { useState } from 'react';
+import { Button } from '@/design-system';
+import { ShareIcon } from '@cars/ui/icons';
+import { useToast } from '@cars/ui/overlays';
+import { absoluteUrl } from '@cars/shared/seo';
+import { useI18n } from '@/shared/contexts/I18nContext';
+
+interface ShareListingButtonProps {
+  title: string;
+  slug: string;
+  className?: string;
+}
+
+export function ShareListingButton({ title, slug, className }: ShareListingButtonProps) {
+  const { t } = useI18n();
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+
+  const url = absoluteUrl(`/cars/${slug}`);
+
+  async function handleShare() {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share({ title, url });
+        return;
+      }
+
+      await navigator.clipboard.writeText(url);
+      toast.success(t('share.copied'));
+    } catch (err: unknown) {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      try {
+        await navigator.clipboard.writeText(url);
+        toast.success(t('share.copied'));
+      } catch {
+        toast.error(t('share.failed'));
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Button
+      type="button"
+      variant="secondary"
+      size="sm"
+      leftIcon={<ShareIcon size={16} />}
+      onClick={handleShare}
+      disabled={busy}
+      className={className}
+    >
+      {t('share.listing')}
+    </Button>
+  );
+}

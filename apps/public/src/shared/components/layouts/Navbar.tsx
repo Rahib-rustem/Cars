@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button } from '@/design-system';
-import { MenuIcon, XIcon, LogoutIcon } from '@cars/ui/icons';
+import { MenuIcon, XIcon, LogoutIcon, HeartIcon } from '@cars/ui/icons';
 
 function accountHref(role: string | undefined): string {
   if (role === 'DEALER' || role === 'ADMIN') return '/dashboard';
@@ -32,6 +32,9 @@ export function Navbar() {
           </Link>
           <Link href="/dealers" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
             {t('nav.dealers')}
+          </Link>
+          <Link href="/account/favorites" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+            {t('favorites.title')}
           </Link>
         </nav>
 
@@ -78,6 +81,10 @@ export function Navbar() {
             </Link>
             <Link href="/dealers" className="py-2 text-sm font-medium text-gray-700" onClick={() => setMenuOpen(false)}>
               {t('nav.dealers')}
+            </Link>
+            <Link href="/account/favorites" className="flex items-center gap-2 py-2 text-sm font-medium text-gray-700" onClick={() => setMenuOpen(false)}>
+              <HeartIcon size={16} />
+              {t('favorites.title')}
             </Link>
             {user && (
               <Link href={homeLink} className="py-2 text-sm font-medium text-gray-700" onClick={() => setMenuOpen(false)}>

@@ -1,4 +1,4 @@
-import type { VehicleMake, VehicleMakesGrouped, VehicleMeta, VehicleModel, VehicleModelProfile, VehicleOption, VehicleProfileParams, VehicleVariant } from '@cars/types';
+import type { VehicleMake, VehicleMakesGrouped, VehicleMeta, VehicleModel, VehicleModelGroup, VehicleModelProfile, VehicleOption, VehiclePickerModel, VehicleProfileParams, VehicleVariant } from '@cars/types';
 import { apiClient } from '@/shared/libs/api';
 
 export const vehicleCatalogApi = {
@@ -24,17 +24,37 @@ export const vehicleCatalogApi = {
     return apiClient.get<VehicleModel[]>(`/vehicle/makes/${makeId}/models?${params}`);
   },
 
+  pickerModelsForMake(makeId: string, q?: string) {
+    const params = new URLSearchParams();
+    if (q?.trim()) params.set('q', q.trim());
+    const query = params.toString();
+    return apiClient.get<VehiclePickerModel[]>(
+      `/vehicle/makes/${makeId}/picker-models${query ? `?${query}` : ''}`,
+    );
+  },
+
+  modelGroupsForMake(makeId: string, q?: string) {
+    const params = new URLSearchParams();
+    if (q?.trim()) params.set('q', q.trim());
+    const query = params.toString();
+    return apiClient.get<VehicleModelGroup[]>(
+      `/vehicle/makes/${makeId}/model-groups${query ? `?${query}` : ''}`,
+    );
+  },
+
   categoriesForModel(makeId: string, modelId: string, modelName?: string) {
     const params = new URLSearchParams();
     if (modelName?.trim()) params.set('modelName', modelName.trim());
+    const encodedModelId = encodeURIComponent(modelId);
     return apiClient.get<VehicleOption[]>(
-      `/vehicle/makes/${makeId}/models/${modelId}/categories?${params}`,
+      `/vehicle/makes/${makeId}/models/${encodedModelId}/categories?${params}`,
     );
   },
 
   variantsForModel(makeId: string, modelId: string) {
+    const encodedModelId = encodeURIComponent(modelId);
     return apiClient.get<VehicleVariant[]>(
-      `/vehicle/makes/${makeId}/models/${modelId}/variants`,
+      `/vehicle/makes/${makeId}/models/${encodedModelId}/variants`,
     );
   },
 
@@ -49,8 +69,9 @@ export const vehicleCatalogApi = {
     if (params.gearId) qs.set('gearId', params.gearId);
     if (params.transmissionId) qs.set('transmissionId', params.transmissionId);
     const query = qs.toString();
+    const encodedModelId = encodeURIComponent(modelId);
     return apiClient.get<VehicleModelProfile>(
-      `/vehicle/makes/${makeId}/models/${modelId}/profile${query ? `?${query}` : ''}`,
+      `/vehicle/makes/${makeId}/models/${encodedModelId}/profile${query ? `?${query}` : ''}`,
     );
   },
 
