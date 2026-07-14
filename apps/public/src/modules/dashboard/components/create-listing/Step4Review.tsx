@@ -8,6 +8,7 @@ import { formatPrice } from '@cars/shared';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@cars/shared';
 import { cn } from '@/design-system';
 import type { ListingFormState } from './listingFormSchema';
+import { deriveConditionFromMileage } from './listingFormSchema';
 
 interface Props {
   form: ListingFormState;
@@ -27,7 +28,7 @@ export function Step4Review({ form, showGuestHint }: Props) {
     { label: `${t('car.mileage')} (km)`, value: form.mileage },
     { label: t('car.fuel'), value: form.fuelType ? FUEL_TYPE_LABELS[form.fuelType] : '' },
     { label: t('car.transmission'), value: form.transmission ? TRANSMISSION_LABELS[form.transmission] : '' },
-    { label: t('car.condition'), value: form.condition ? CONDITION_LABELS[form.condition] : '' },
+    { label: t('car.condition'), value: CONDITION_LABELS[deriveConditionFromMileage(form.mileage)] },
     { label: t('car.color'), value: form.color },
     { label: t('car.location'), value: form.location },
     { label: t('car.engine'), value: form.engineSize ? `${form.engineSize}L` : undefined },

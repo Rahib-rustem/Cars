@@ -1,11 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { VehicleOption } from '@cars/types';
 import { cn } from '@/design-system';
-import { CarIcon, ChevronDownIcon, CheckIcon } from '@cars/ui/icons';
+import { CarIcon, CheckIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
+import { bodyCategoryIconUrl } from './bodyCategoryIcons';
 
 interface Props {
   makeId: string;
@@ -15,14 +16,22 @@ interface Props {
   categories?: VehicleOption[];
   onChange: (bodyType: string, categoryId?: string) => void;
   error?: string;
+  /** @deprecated Grid is always shown inline (turbo.az style). */
   autoOpen?: boolean;
+  /** @deprecated Grid is always shown inline (turbo.az style). */
   embedded?: boolean;
 }
 
-export function BodyTypeMenu({ makeId, modelId, modelName, value, categories, onChange, error, autoOpen = false, embedded = false }: Props) {
+export function BodyTypeMenu({
+  makeId,
+  modelId,
+  modelName,
+  value,
+  categories,
+  onChange,
+  error,
+}: Props) {
   const { t } = useI18n();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
   const [options, setOptions] = useState<VehicleOption[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -46,87 +55,67 @@ export function BodyTypeMenu({ makeId, modelId, modelName, value, categories, on
   }, [categories, makeId, modelId, modelName]);
 
   useEffect(() => {
-    if (autoOpen && !disabled) {
-      setOpen(true);
-      void loadCategories();
-    }
-  }, [autoOpen, disabled, loadCategories]);
+    if (!disabled) void loadCategories();
+  }, [disabled, loadCategories]);
 
-  useEffect(() => {
-    if (open) void loadCategories();
-  }, [open, loadCategories]);
+  if (disabled) {
+    return <p className="text-sm text-gray-400">{t('listing.body.selectModelFirst')}</p>;
+  }
 
-  useEffect(() => {
-    if (!open) return;
-    const onClick = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
-  }, [open]);
+  if (loading) {
+    return <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>;
+  }
+
+  if (options.length === 0) {
+    return <p className="py-6 text-center text-sm text-gray-400">{t('common.noResults')}</p>;
+  }
 
   return (
-    <div ref={rootRef} className="relative flex flex-col gap-1.5">
-      {!embedded && (
-        <label className="text-sm font-medium text-gray-700">{t('car.body')}</label>
-      )}
-
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={() => !disabled && setOpen((v) => !v)}
-        className={cn(
-          'flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-white px-4 text-left text-sm',
-          disabled && 'cursor-not-allowed bg-gray-50 text-gray-400',
-          error ? 'border-red-400' : 'border-gray-200',
-        )}
-      >
-        <span className={cn('truncate', value ? 'text-gray-900' : 'text-gray-400')}>
-          {value || (disabled ? t('listing.body.selectModelFirst') : t('listing.body.select'))}
-        </span>
-        <ChevronDownIcon size={16} className={cn('shrink-0 text-gray-400', open && 'rotate-180')} />
-      </button>
-
+    <div className="flex flex-col gap-1.5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {options.map((opt) => {
+          const selected = value === opt.name;
+          const icon = bodyCategoryIconUrl(opt.id, opt.iconUrl);
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => onChange(opt.name, opt.id)}
+              className={cn(
+                'group flex flex-col items-center gap-2 rounded-2xl border bg-white px-3 py-4 text-center transition-all',
+                selected
+                  ? 'border-primary-500 bg-primary-50/60 ring-2 ring-primary-200'
+                  : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50',
+              )}
+            >
+              <span
+                className={cn(
+                  'flex h-14 w-full items-center justify-center',
+                  selected ? 'opacity-100' : 'opacity-80 group-hover:opacity-100',
+                )}
+              >
+                {icon ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={icon} alt="" className="h-10 w-auto max-w-full object-contain" />
+                ) : (
+                  <CarIcon size={32} className={selected ? 'text-primary-600' : 'text-gray-400'} />
+                )}
+              </span>
+              <span className="flex items-center gap-1.5">
+                {selected && (
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary-500 text-white">
+                    <CheckIcon className="h-2.5 w-2.5" />
+                  </span>
+                )}
+                <span className={cn('text-sm font-medium leading-tight', selected ? 'text-primary-800' : 'text-gray-800')}>
+                  {opt.name}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
       {error && <p className="text-xs text-red-600">{error}</p>}
-
-      {open && !disabled && (
-        <div
-          className={cn(
-            'rounded-xl border border-gray-200 bg-white p-3 shadow-xl',
-            embedded ? 'relative mt-2' : 'absolute left-0 right-0 top-full z-40 mt-2',
-          )}
-        >
-          {loading ? (
-            <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>
-          ) : options.length === 0 ? (
-            <p className="py-6 text-center text-sm text-gray-400">{t('common.noResults')}</p>
-          ) : (
-            <div className="grid max-h-56 grid-cols-1 gap-1 overflow-y-auto sm:grid-cols-2">
-              {options.map((opt) => {
-                const active = value === opt.name;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => {
-                      onChange(opt.name, opt.id);
-                      setOpen(false);
-                    }}
-                    className={cn(
-                      'flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition-colors',
-                      active ? 'bg-primary-50 text-primary-800' : 'hover:bg-gray-50',
-                    )}
-                  >
-                    <CarIcon size={16} className={active ? 'text-primary-600' : 'text-gray-400'} />
-                    <span className="flex-1">{opt.name}</span>
-                    {active && <CheckIcon size={14} className="text-primary-600" />}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }

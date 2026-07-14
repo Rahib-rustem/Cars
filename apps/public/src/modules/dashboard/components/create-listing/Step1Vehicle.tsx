@@ -123,11 +123,6 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
     finishSelection();
   }
 
-  function skipBodyType() {
-    setSkippedFields((prev) => new Set(prev).add('bodyType'));
-    finishSelection();
-  }
-
   const fieldLabels: Record<VehicleFieldId, string> = {
     make: t('car.make'),
     model: t('car.model'),
@@ -214,24 +209,13 @@ export function Step1Vehicle({ form, errors, onChange }: Props) {
               )}
 
               {fieldId === 'bodyType' && (
-                <div className="space-y-2">
-                  <BodyTypeMenu
-                    makeId={form.makeId}
-                    modelId={form.modelId}
-                    modelName={form.model}
-                    value={form.bodyType}
-                    onChange={handleBodyTypeChange}
-                    autoOpen
-                    embedded
-                  />
-                  <button
-                    type="button"
-                    onClick={skipBodyType}
-                    className="text-xs font-medium text-gray-500 underline-offset-2 hover:text-primary-600 hover:underline"
-                  >
-                    {t('listing.body.skip')}
-                  </button>
-                </div>
+                <BodyTypeMenu
+                  makeId={form.makeId}
+                  modelId={form.modelId}
+                  modelName={form.model}
+                  value={form.bodyType}
+                  onChange={handleBodyTypeChange}
+                />
               )}
 
               {fieldId === 'color' && meta && (

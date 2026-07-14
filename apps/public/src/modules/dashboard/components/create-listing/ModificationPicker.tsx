@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import type { VehicleModification } from '@cars/types';
 import { cn } from '@/design-system';
-import { ChevronDownIcon } from '@cars/ui/icons';
+import { CheckIcon } from '@cars/ui/icons';
 
 interface Props {
   modifications: VehicleModification[];
@@ -11,61 +10,56 @@ interface Props {
   onChange: (modification: VehicleModification) => void;
 }
 
+function modificationSubtitle(mod: VehicleModification): string | null {
+  const parts = [mod.fuelTypeName, mod.transmissionName, mod.gearName].filter(Boolean);
+  return parts.length > 0 ? parts.join(' · ') : null;
+}
+
 export function ModificationPicker({ modifications, value, onChange }: Props) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const onClick = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
-  }, [open]);
-
   if (modifications.length === 0) {
     return <p className="text-sm text-gray-500">—</p>;
   }
 
-  const selected = modifications.find((m) => m.id === value);
-
   return (
-    <div ref={rootRef} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className={cn(
-          'flex h-11 w-full items-center justify-between rounded-xl border bg-white px-4 text-left text-sm',
-          'border-gray-200',
-        )}
-      >
-        <span className={cn('truncate', selected ? 'text-gray-900' : 'text-gray-400')}>
-          {selected?.label || '—'}
-        </span>
-        <ChevronDownIcon className="h-4 w-4 shrink-0 text-gray-400" />
-      </button>
-
-      {open && (
-        <div className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-xl border border-gray-200 bg-white py-1 shadow-lg">
-          {modifications.map((mod) => (
-            <button
-              key={mod.id}
-              type="button"
-              onClick={() => {
-                onChange(mod);
-                setOpen(false);
-              }}
-              className={cn(
-                'block w-full px-4 py-2.5 text-left text-sm hover:bg-gray-50',
-                value === mod.id && 'bg-primary-50 text-primary-700',
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {modifications.map((mod) => {
+        const selected = value === mod.id;
+        const subtitle = modificationSubtitle(mod);
+        return (
+          <button
+            key={mod.id}
+            type="button"
+            onClick={() => onChange(mod)}
+            className={cn(
+              'group flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white px-3 py-4 text-center transition-all',
+              selected
+                ? 'border-primary-500 bg-primary-50/60 ring-2 ring-primary-200'
+                : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50',
+            )}
+          >
+            <span className="flex items-center gap-1.5">
+              {selected && (
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary-500 text-white">
+                  <CheckIcon className="h-2.5 w-2.5" />
+                </span>
               )}
-            >
-              {mod.label}
-            </button>
-          ))}
-        </div>
-      )}
+              <span className={cn('text-sm font-semibold leading-tight', selected ? 'text-primary-800' : 'text-gray-900')}>
+                {mod.label}
+              </span>
+            </span>
+            {subtitle && (
+              <span className={cn('text-xs leading-tight', selected ? 'text-primary-700/80' : 'text-gray-500')}>
+                {subtitle}
+              </span>
+            )}
+            {mod.optionName && mod.optionName !== mod.label && (
+              <span className={cn('text-xs leading-tight', selected ? 'text-primary-700/70' : 'text-gray-400')}>
+                {mod.optionName}
+              </span>
+            )}
+          </button>
+        );
+      })}
     </div>
   );
 }

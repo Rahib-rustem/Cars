@@ -4,7 +4,6 @@ export type VehicleFieldId =
   | 'make'
   | 'model'
   | 'year'
-  | 'condition'
   | 'bodyType'
   | 'generation'
   | 'fuelType'
@@ -20,7 +19,6 @@ export const VEHICLE_FIELD_ORDER: VehicleFieldId[] = [
   'make',
   'model',
   'year',
-  'condition',
   'bodyType',
   'generation',
   'fuelType',
@@ -66,8 +64,6 @@ export function isVehicleFieldComplete(field: VehicleFieldId, form: ListingFormS
       return Boolean(form.modelId);
     case 'year':
       return Boolean(form.year);
-    case 'condition':
-      return Boolean(form.condition);
     case 'bodyType':
       return Boolean(form.bodyType);
     case 'generation':
@@ -97,7 +93,6 @@ export function vehicleFieldDisplayValue(
   field: VehicleFieldId,
   form: ListingFormState,
   labels?: {
-    conditionLabel?: string;
     fuelTypeName?: string;
     drivetrainName?: string;
     transmissionName?: string;
@@ -112,8 +107,6 @@ export function vehicleFieldDisplayValue(
       return form.model;
     case 'year':
       return form.year;
-    case 'condition':
-      return labels?.conditionLabel ?? form.condition;
     case 'bodyType':
       return form.bodyType;
     case 'generation':

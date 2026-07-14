@@ -37,6 +37,7 @@ export interface VehicleColor {
 export interface VehicleOption {
   id: string;
   name: string;
+  iconUrl?: string | null;
 }
 
 export interface VehicleFuelType {

@@ -267,24 +267,13 @@ export function CreateListingFlow({
               )}
 
               {fieldId === 'bodyType' && (
-                <div className="space-y-2">
-                  <BodyTypeMenu
-                    makeId={form.makeId}
-                    modelId={form.modelId}
-                    modelName={form.model}
-                    value={form.bodyType}
-                    onChange={(bodyType) => { onChange({ bodyType }); finishSelection(); }}
-                    autoOpen
-                    embedded
-                  />
-                  <button
-                    type="button"
-                    onClick={() => skipField('bodyType')}
-                    className="text-xs font-medium text-gray-500 underline-offset-2 hover:text-primary-600 hover:underline"
-                  >
-                    {t('listing.body.skip')}
-                  </button>
-                </div>
+                <BodyTypeMenu
+                  makeId={form.makeId}
+                  modelId={form.modelId}
+                  modelName={form.model}
+                  value={form.bodyType}
+                  onChange={(bodyType) => { onChange({ bodyType }); finishSelection(); }}
+                />
               )}
 
               {fieldId === 'color' && meta && (
@@ -348,24 +337,15 @@ export function CreateListingFlow({
                     value={form.description}
                     onChange={(e) => onChange({ description: e.target.value })}
                   />
-                  <div className="flex gap-3">
-                    {form.description.trim() && (
-                      <button
-                        type="button"
-                        onClick={finishSelection}
-                        className="text-xs font-medium text-primary-600 hover:underline"
-                      >
-                        {t('action.continue')}
-                      </button>
-                    )}
+                  {form.description.trim() && (
                     <button
                       type="button"
-                      onClick={() => skipField('description')}
-                      className="text-xs font-medium text-gray-500 underline-offset-2 hover:text-primary-600 hover:underline"
+                      onClick={finishSelection}
+                      className="text-xs font-medium text-primary-600 hover:underline"
                     >
-                      {t('listing.body.skip')}
+                      {t('action.continue')}
                     </button>
-                  </div>
+                  )}
                 </div>
               )}
 

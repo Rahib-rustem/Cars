@@ -62,6 +62,12 @@ export const EMPTY_FORM: ListingFormState = {
   imageUrls: [], videoUrl: '',
 };
 
+export function deriveConditionFromMileage(mileage: string): CarCondition {
+  const km = Number(mileage);
+  if (mileage === '' || Number.isNaN(km)) return 'USED';
+  return km === 0 ? 'NEW' : 'USED';
+}
+
 export function formToRequest(f: ListingFormState): CreateCarRequest {
   return {
     make:         f.make,
@@ -72,7 +78,7 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     color:        f.color,
     fuelType:     f.fuelType as FuelType,
     transmission: f.transmission as Transmission,
-    condition:    f.condition as CarCondition,
+    condition:    deriveConditionFromMileage(f.mileage),
     bodyType:     f.bodyType   || undefined,
     engineSize:   f.engineSize ? Number(f.engineSize) * 1000 : undefined,
     horsepower:   f.horsepower ? Number(f.horsepower) : undefined,
@@ -111,7 +117,6 @@ export function validateStep1(f: ListingFormState, hasCascade = true): string[] 
   if (!f.make.trim())           errors.push('make');
   if (!f.model.trim())          errors.push('model');
   if (!f.year || isNaN(Number(f.year)) || Number(f.year) < 1900 || Number(f.year) > new Date().getFullYear() + 1) errors.push('year');
-  if (!f.condition)             errors.push('condition');
   if (hasCascade) {
     if (!f.fuelType && !f.fuelTypeId)       errors.push('fuelType');
     if (!f.transmission && !f.transmissionId) errors.push('transmission');

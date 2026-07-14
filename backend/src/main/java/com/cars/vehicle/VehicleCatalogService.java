@@ -989,10 +989,19 @@ public class VehicleCatalogService {
             if (!StringUtils.hasText(id)) {
                 continue;
             }
-            byId.putIfAbsent(id, VehicleOptionResponse.builder()
-                    .id(id)
-                    .name(mod.getCategoryName())
-                    .build());
+            byId.compute(id, (key, existing) -> {
+                if (existing == null) {
+                    return VehicleOptionResponse.builder()
+                            .id(id)
+                            .name(mod.getCategoryName())
+                            .iconUrl(mod.getCategoryIcon())
+                            .build();
+                }
+                if (!StringUtils.hasText(existing.getIconUrl()) && StringUtils.hasText(mod.getCategoryIcon())) {
+                    existing.setIconUrl(mod.getCategoryIcon());
+                }
+                return existing;
+            });
         }
         return new ArrayList<>(byId.values());
     }

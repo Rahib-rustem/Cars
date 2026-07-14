@@ -5,7 +5,7 @@ import type { FuelType, Transmission, VehicleMeta, VehicleModelProfile } from '@
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getListingSuggestions } from '@cars/shared/listing-suggestions';
 import type { ListingFormState } from './listingFormSchema';
-import { resetVehicleCascadeFields } from './listingFormSchema';
+import { deriveConditionFromMileage, resetVehicleCascadeFields } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { MakePicker } from './MakePicker';
 import { ModelPickerPanel } from './ModelPickerPanel';
@@ -23,11 +23,9 @@ import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import {
   vehicleFieldDisplayValue,
   vehicleFieldOrder,
-  VEHICLE_FIELD_ORDER,
   type VehicleFieldId,
 } from './vehicleSelectionFlow';
-import { getConditionOptions } from './listingFormIcons';
-import { IconSelect } from '@cars/ui/icon-select';
+import { useAutoSelectSingleOption } from './useAutoSelectSingleOption';
 import { mapTurboFuelName, mapTurboTransmissionName } from './turboCatalogMappers';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 
@@ -42,7 +40,6 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [baseProfile, setBaseProfile] = useState<VehicleModelProfile | null>(null);
 
-  const flow = useProgressiveFlow(VEHICLE_FIELD_ORDER, 'make');
   const { profile: cascadeProfile } = useVehicleCascadeProfile(form);
 
   useEffect(() => {
@@ -62,10 +59,17 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
 
   const profile = cascadeProfile ?? baseProfile;
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
-  const fieldOrder = vehicleFieldOrder(hasCascade);
+  const fieldOrder = useMemo(() => vehicleFieldOrder(hasCascade), [hasCascade]);
+  const flow = useProgressiveFlow(fieldOrder, 'make');
 
-  const conditionOptions = getConditionOptions();
-  const conditionLabel = conditionOptions.find((o) => o.value === form.condition)?.label;
+  useAutoSelectSingleOption({
+    activeField: flow.activeField as VehicleFieldId | 'complete',
+    celebrating: Boolean(flow.celebrating),
+    form,
+    profile,
+    hasCascade,
+    onChange,
+  });
 
   const yearOptions = profile?.years?.length ? profile.years : (meta?.years ?? []);
 
@@ -79,25 +83,24 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
       .map((e) => e.name)
       .join(', ');
     return {
-      conditionLabel,
       fuelTypeName: fuel?.name,
       drivetrainName: gear?.name,
       transmissionName: trans?.name,
       modificationLabel: mod?.label,
       extrasLabel,
     };
-  }, [profile, meta, form.fuelTypeId, form.drivetrainId, form.transmissionId, form.modificationId, form.extras, conditionLabel]);
+  }, [profile, meta, form.fuelTypeId, form.drivetrainId, form.transmissionId, form.modificationId, form.extras]);
 
+  const inferredCondition = deriveConditionFromMileage(form.mileage);
   const suggestions = useMemo(
-    () => getListingSuggestions({ make: form.make, model: form.model, year: form.year, condition: form.condition }),
-    [form.make, form.model, form.year, form.condition],
+    () => getListingSuggestions({ make: form.make, model: form.model, year: form.year, condition: inferredCondition }),
+    [form.make, form.model, form.year, inferredCondition],
   );
 
   const fieldLabels: Record<VehicleFieldId, string> = {
     make: t('car.make'),
     model: t('car.model'),
     year: t('car.year'),
-    condition: t('car.condition'),
     bodyType: t('car.body'),
     generation: t('listing.create.generation'),
     fuelType: t('car.fuel'),
@@ -129,7 +132,6 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
     if (field === 'make' && errors.includes('make')) return t('auth.error.required.first');
     if (field === 'model' && errors.includes('model')) return t('auth.error.required.last');
     if (field === 'year' && errors.includes('year')) return t('car.year');
-    if (field === 'condition' && errors.includes('condition')) return t('car.condition');
     if (field === 'fuelType' && errors.includes('fuelType')) return t('car.fuel');
     if (field === 'transmission' && errors.includes('transmission')) return t('car.transmission');
     if (field === 'color' && errors.includes('color')) return t('car.color');
@@ -143,7 +145,6 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
       model: '',
       modelId: '',
       year: '',
-      condition: '',
       color: '',
       marketId: '',
       marketName: '',
@@ -205,7 +206,6 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
             modelId={form.modelId}
             modelName={form.model}
             value={form.year}
-            condition={form.condition}
             fallbackYears={yearOptions}
             onChange={(patch) => {
               onChange({ ...patch, ...resetVehicleCascadeFields() });
@@ -216,49 +216,32 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
           />
         )}
 
-        {activeField === 'condition' && (
-          <IconSelect
-            options={conditionOptions}
-            value={form.condition}
-            onChange={(condition) => {
-              onChange({ condition: condition as ListingFormState['condition'] });
+        {activeField === 'bodyType' && (
+          <BodyTypeMenu
+            makeId={form.makeId}
+            modelId={form.modelId}
+            modelName={form.model}
+            value={form.bodyType}
+            categories={hasCascade ? profile?.categories : undefined}
+            onChange={(bodyType, categoryId) => {
+              onChange({
+                bodyType,
+                bodyTypeId: categoryId || '',
+                generationId: '',
+                generationName: '',
+                fuelTypeId: '',
+                drivetrainId: '',
+                drivetrain: '',
+                transmissionId: '',
+                modificationId: '',
+                fuelType: '',
+                transmission: '',
+                engineSize: '',
+                horsepower: '',
+              });
               flow.finishSelection();
             }}
-            placeholder={t('action.filter')}
           />
-        )}
-
-        {activeField === 'bodyType' && (
-          <>
-            <BodyTypeMenu
-              makeId={form.makeId}
-              modelId={form.modelId}
-              modelName={form.model}
-              value={form.bodyType}
-              categories={hasCascade ? profile?.categories : undefined}
-              onChange={(bodyType, categoryId) => {
-                onChange({
-                  bodyType,
-                  bodyTypeId: categoryId || '',
-                  generationId: '',
-                  generationName: '',
-                  fuelTypeId: '',
-                  drivetrainId: '',
-                  drivetrain: '',
-                  transmissionId: '',
-                  modificationId: '',
-                  fuelType: '',
-                  transmission: '',
-                  engineSize: '',
-                  horsepower: '',
-                });
-                flow.finishSelection();
-              }}
-              autoOpen
-              embedded
-            />
-            <ConfirmFieldActions onSkip={() => flow.skipField('bodyType')} />
-          </>
         )}
 
         {activeField === 'generation' && hasCascade && (
@@ -364,28 +347,25 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
         )}
 
         {activeField === 'seats' && (
-          <>
-            <div className="flex flex-wrap gap-2">
-              {(profile?.seats?.length ? profile.seats : [2, 4, 5, 6, 7, 8]).map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  onClick={() => {
-                    onChange({ seats: String(n) });
-                    flow.finishSelection();
-                  }}
-                  className={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-medium ${
-                    form.seats === String(n)
-                      ? 'border-primary-500 bg-primary-500 text-white'
-                      : 'border-gray-200 bg-white text-gray-800'
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-            <ConfirmFieldActions onSkip={() => flow.skipField('seats')} />
-          </>
+          <div className="flex flex-wrap gap-2">
+            {(profile?.seats?.length ? profile.seats : [2, 4, 5, 6, 7, 8]).map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => {
+                  onChange({ seats: String(n) });
+                  flow.finishSelection();
+                }}
+                className={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-medium ${
+                  form.seats === String(n)
+                    ? 'border-primary-500 bg-primary-500 text-white'
+                    : 'border-gray-200 bg-white text-gray-800'
+                }`}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
         )}
 
         {activeField === 'color' && meta && (
@@ -399,17 +379,14 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
         )}
 
         {activeField === 'market' && meta && (
-          <>
-            <ChipPicker
-              options={meta.markets ?? []}
-              value={form.marketId}
-              onChange={(opt) => {
-                onChange({ marketId: opt.id, marketName: opt.name });
-                flow.finishSelection();
-              }}
-            />
-            <ConfirmFieldActions onSkip={() => flow.skipField('market')} />
-          </>
+          <ChipPicker
+            options={meta.markets ?? []}
+            value={form.marketId}
+            onChange={(opt) => {
+              onChange({ marketId: opt.id, marketName: opt.name });
+              flow.finishSelection();
+            }}
+          />
         )}
 
         {activeField === 'extras' && meta && (
@@ -419,10 +396,7 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               value={form.extras}
               onChange={(extras) => onChange({ extras })}
             />
-            <ConfirmFieldActions
-              onConfirm={() => flow.finishSelection()}
-              onSkip={() => flow.skipField('extras')}
-            />
+            <ConfirmFieldActions onConfirm={() => flow.finishSelection()} />
           </>
         )}
       </ProgressiveFlowShell>

@@ -10,6 +10,7 @@ import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/lis
 import type { TranslationKey } from '@cars/shared/i18n';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import type { ListingFormState } from './listingFormSchema';
+import { deriveConditionFromMileage } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { EngineSpecCascade } from './EngineSpecCascade';
 import { ProgressiveFlowShell } from './ProgressiveFlowShell';
@@ -47,8 +48,13 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
   );
 
   const suggestions = useMemo(
-    () => getListingSuggestions({ make: form.make, model: form.model, year: form.year, condition: form.condition }),
-    [form.make, form.model, form.year, form.condition],
+    () => getListingSuggestions({
+      make: form.make,
+      model: form.model,
+      year: form.year,
+      condition: deriveConditionFromMileage(form.mileage),
+    }),
+    [form.make, form.model, form.year, form.mileage],
   );
 
   const fieldLabels: Record<SpecsFieldId, string> = {
@@ -181,7 +187,7 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
               onBlur={descriptionAdvance.onBlur}
               autoFocus
             />
-            <ConfirmFieldActions onSkip={() => flow.skipField('description')} />
+            <ConfirmFieldActions onConfirm={() => flow.finishSelection()} />
           </>
         )}
       </ProgressiveFlowShell>

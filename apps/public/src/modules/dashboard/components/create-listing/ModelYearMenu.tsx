@@ -5,17 +5,14 @@ import { cn } from '@/design-system';
 import { CalendarIcon, ChevronDownIcon, CheckIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
-import { deriveConditionFromYear } from './listingFormSchema';
-import type { CarCondition } from '@cars/types';
 
 interface Props {
   makeId: string;
   modelId: string;
   modelName: string;
   value: string;
-  condition: CarCondition | '';
   fallbackYears: number[];
-  onChange: (patch: { year: string; condition?: CarCondition | '' }) => void;
+  onChange: (patch: { year: string }) => void;
   error?: string;
   autoOpen?: boolean;
   embedded?: boolean;
@@ -26,7 +23,6 @@ export function ModelYearMenu({
   modelId,
   modelName,
   value,
-  condition,
   fallbackYears,
   onChange,
   error,
@@ -83,10 +79,7 @@ export function ModelYearMenu({
         key={key}
         type="button"
         onClick={() => {
-          onChange({
-            year: key,
-            condition: deriveConditionFromYear(key, condition),
-          });
+          onChange({ year: key });
           if (!embedded) setOpen(false);
         }}
         className={cn(
