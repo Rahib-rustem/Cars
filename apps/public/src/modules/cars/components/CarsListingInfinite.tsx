@@ -15,20 +15,6 @@ interface CarsListingInfiniteProps {
   filterParams: Record<string, string>;
 }
 
-function LoadingDots() {
-  return (
-    <span className="inline-flex items-center gap-1" aria-hidden>
-      {[0, 150, 300].map((delay) => (
-        <span
-          key={delay}
-          className="h-1 w-1 rounded-full bg-primary-400 motion-safe:animate-pulse"
-          style={{ animationDelay: `${delay}ms` }}
-        />
-      ))}
-    </span>
-  );
-}
-
 export function CarsListingInfinite({ initialPage, filterParams }: CarsListingInfiniteProps) {
   const { t } = useI18n();
   const {
@@ -84,13 +70,14 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
           </div>
         ))}
 
-        {Array.from({ length: skeletonCount }, (_, i) => (
-          <CarCardSkeleton
-            key={`skeleton-${i}`}
-            className="min-w-0 motion-safe:animate-fadeIn"
-            style={{ animationDelay: `${i * 45}ms`, contain: 'layout' }}
-          />
-        ))}
+        {isLoading &&
+          Array.from({ length: skeletonCount }, (_, i) => (
+            <CarCardSkeleton
+              key={`skeleton-${i}`}
+              className="min-w-0 motion-safe:animate-fadeIn"
+              style={{ animationDelay: `${i * 45}ms`, contain: 'layout' }}
+            />
+          ))}
       </div>
 
       {hasMore && (
@@ -102,13 +89,6 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
       )}
 
       <div className="flex h-12 items-center justify-center">
-        {isLoading && (
-          <p className="flex items-center gap-2 text-xs text-gray-400" aria-live="polite">
-            <LoadingDots />
-            {t('common.loading')}
-          </p>
-        )}
-
         {isError && (
           <div className="flex items-center gap-3">
             <p className="text-sm text-gray-500">{errorMessage || t('common.error')}</p>

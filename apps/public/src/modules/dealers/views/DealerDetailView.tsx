@@ -6,7 +6,8 @@ import { dealerSchema, breadcrumbSchema } from '@cars/shared/seo';
 import { getT } from '@cars/shared/i18n';
 import { BuildingIcon } from '@cars/ui/icons';
 import type { DealerPublic } from '@cars/types';
-import { Badge, PageLoader } from '@/design-system';
+import { Badge } from '@/design-system';
+import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkeleton';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { dealersApi } from '../services/dealersApi';
 import { DealerContactCard } from '../components/DealerContactCard';
@@ -102,7 +103,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
           </aside>
           <main className="lg:col-span-2">
             <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('dealer.listings')}</h2>
-            <Suspense fallback={<PageLoader />}>
+            <Suspense fallback={<CarsListingSkeleton count={6} />}>
               <DealerListingGrid dealerId={dealer.id} page={page} />
             </Suspense>
           </main>

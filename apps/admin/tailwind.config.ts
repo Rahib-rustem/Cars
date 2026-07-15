@@ -17,6 +17,15 @@ const config: Config = {
       fontFamily: tokens.fontFamily,
       borderRadius: tokens.borderRadius,
       boxShadow: tokens.boxShadow,
+      keyframes: {
+        shimmer: {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(100%)' },
+        },
+      },
+      animation: {
+        shimmer: 'shimmer 1.4s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

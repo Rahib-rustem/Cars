@@ -62,7 +62,8 @@ public class CarSpecification {
                 predicates.add(cb.equal(root.get("condition"), condition));
             }
             if (StringUtils.hasText(bodyType)) {
-                predicates.add(cb.equal(cb.lower(root.get("bodyType")), bodyType.toLowerCase()));
+                // Listings store category names like "Hetçbek, 5 qapı"; filter may pass base type "Hetçbek"
+                predicates.add(cb.like(cb.lower(root.get("bodyType")), bodyType.toLowerCase() + "%"));
             }
             if (StringUtils.hasText(location)) {
                 predicates.add(cb.like(cb.lower(root.get("location")), "%" + location.toLowerCase() + "%"));

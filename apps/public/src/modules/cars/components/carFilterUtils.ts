@@ -1,19 +1,41 @@
 export type CarFilterValues = Record<string, string>;
 
-export const POPULAR_MAKES = [
+export const BODY_TYPE_OPTIONS = [
+  { value: 'Sedan', labelKey: 'listing.filters.bodySedan' },
+  { value: 'Hetçbek', labelKey: 'listing.filters.bodyHatchback' },
+  { value: 'Universal', labelKey: 'listing.filters.bodyWagon' },
+  { value: 'Kupe', labelKey: 'listing.filters.bodyCoupe' },
+  { value: 'Kabriolet', labelKey: 'listing.filters.bodyCabrio' },
+  { value: 'Offroader / SUV', labelKey: 'listing.filters.bodySuv' },
+  { value: 'Pikap', labelKey: 'listing.filters.bodyPickup' },
+  { value: 'Minivan', labelKey: 'listing.filters.bodyMinivan' },
+  { value: 'Mikroavtobus', labelKey: 'listing.filters.bodyMicrobus' },
+  { value: 'Furqon', labelKey: 'listing.filters.bodyVan' },
+] as const;
+
+export const SORT_OPTIONS = [
+  { value: 'createdAt,desc', labelKey: 'listing.filters.sortNewest' },
+  { value: 'price,asc', labelKey: 'listing.filters.sortPriceAsc' },
+  { value: 'price,desc', labelKey: 'listing.filters.sortPriceDesc' },
+  { value: 'year,desc', labelKey: 'listing.filters.sortYearDesc' },
+  { value: 'mileage,asc', labelKey: 'listing.filters.sortMileageAsc' },
+] as const;
+
+export const POPULAR_CITIES = ['Bakı', 'Gəncə', 'Sumqayıt', 'Mingəçevir', 'Şirvan', 'Naxçıvan'] as const;
+
+/** Fallback popular makes if catalog API is unavailable */
+export const POPULAR_MAKES_FALLBACK = [
+  'Mercedes',
   'BMW',
-  'Mercedes-Benz',
   'Toyota',
   'Hyundai',
   'Kia',
   'Chevrolet',
   'Volkswagen',
   'Lexus',
+  'Audi',
+  'Ford',
 ] as const;
-
-export const PRICE_PRESETS = [20000, 40000, 60000, 100000, 150000] as const;
-export const YEAR_PRESETS = [2024, 2020, 2018, 2015, 2010] as const;
-export const POPULAR_CITIES = ['Bakı', 'Gəncə', 'Sumqayıt', 'Mingəçevir', 'Şirvan'] as const;
 
 const FILTER_KEYS = [
   'make',
@@ -26,11 +48,16 @@ const FILTER_KEYS = [
   'fuelType',
   'transmission',
   'condition',
+  'bodyType',
   'location',
+  'sort',
 ] as const;
 
+/** Keys that count toward "active filters" badge (exclude sort) */
+const ACTIVE_FILTER_KEYS = FILTER_KEYS.filter((k) => k !== 'sort');
+
 export function countActiveFilters(values: CarFilterValues): number {
-  return FILTER_KEYS.filter((key) => Boolean(values[key]?.trim())).length;
+  return ACTIVE_FILTER_KEYS.filter((key) => Boolean(values[key]?.trim())).length;
 }
 
 export function buildSearchParams(values: CarFilterValues): URLSearchParams {
@@ -64,10 +91,12 @@ export function getActiveFilterChips(
     fuel: string;
     transmission: string;
     condition: string;
+    body: string;
     location: string;
     fuelLabels: Record<string, string>;
     transmissionLabels: Record<string, string>;
     conditionLabels: Record<string, string>;
+    bodyLabels: Record<string, string>;
   },
 ): ActiveFilterChip[] {
   const chips: ActiveFilterChip[] = [];
@@ -106,6 +135,12 @@ export function getActiveFilterChips(
     chips.push({
       key: 'condition',
       label: `${labels.condition}: ${labels.conditionLabels[values.condition] ?? values.condition}`,
+    });
+  }
+  if (values.bodyType) {
+    chips.push({
+      key: 'bodyType',
+      label: `${labels.body}: ${labels.bodyLabels[values.bodyType] ?? values.bodyType}`,
     });
   }
   if (values.location) {
