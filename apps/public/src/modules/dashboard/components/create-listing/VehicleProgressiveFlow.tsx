@@ -189,7 +189,6 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
               onChange({ ...patch, ...resetVehicleCascadeFields() });
               flow.finishSelection();
             }}
-            autoOpen
             embedded
           />
         );
@@ -351,7 +350,6 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
             colors={meta.colors}
             value={form.color}
             onChange={(color) => { onChange({ color }); flow.finishSelection(); }}
-            autoOpen
             embedded
           />
         ) : null;

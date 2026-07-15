@@ -10,6 +10,14 @@ export const SPECS_FIELD_ORDER: SpecsFieldId[] = [
   'description',
 ];
 
+/** Engine specs come from vehicle cascade — skip duplicate step when catalog has generations. */
+export function specsFieldOrder(hasCascade: boolean): SpecsFieldId[] {
+  if (hasCascade) {
+    return SPECS_FIELD_ORDER.filter((field) => field !== 'engineSpecs');
+  }
+  return SPECS_FIELD_ORDER;
+}
+
 export function isSpecsFieldComplete(field: SpecsFieldId, form: ListingFormState): boolean {
   switch (field) {
     case 'price':

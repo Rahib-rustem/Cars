@@ -1,17 +1,23 @@
 'use client';
 
 import { useCallback } from 'react';
-import { fetchCities } from '@cars/shared/cities';
+import type { City } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { apiClient } from '@/shared/libs/api';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api';
-
-/** Stable loader for CitySelect — backed by GET /api/cities */
+/** Stable loader for city pickers — backed by GET /api/cities via apiClient. */
 export function useLoadCities() {
   const { locale } = useI18n();
 
   return useCallback(
-    (search: string) => fetchCities(API_URL, search, { locale }),
+    async (search: string) => {
+      const trimmed = search.trim();
+      const res = await apiClient.get<City[]>('/cities', {
+        params: trimmed ? { search: trimmed } : undefined,
+        headers: { 'Accept-Language': locale },
+      });
+      return res.data;
+    },
     [locale],
   );
 }

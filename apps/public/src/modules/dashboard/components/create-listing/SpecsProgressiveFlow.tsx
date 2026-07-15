@@ -1,10 +1,10 @@
 'use client';
 
-import { useCallback, useMemo } from 'react';
-import { Input, Textarea, CitySelect } from '@/design-system';
+import { useCallback, useEffect, useMemo } from 'react';
+import { Input, Textarea } from '@/design-system';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { useLoadCities } from '@/shared/hooks/useLoadCities';
+import { CityGridPicker } from './CityGridPicker';
 import { getListingSuggestions } from '@cars/shared/listing-suggestions';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
@@ -16,11 +16,13 @@ import { EngineSpecCascade } from './EngineSpecCascade';
 import { StackedFlowShell, type StackedFlowRow } from './StackedFlowShell';
 import { ConfirmFieldActions } from './ConfirmFieldActions';
 import { useProgressiveFlow } from './useProgressiveFlow';
+import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { useAdvanceOnBlur } from './useAutoAdvanceWhenValid';
 import {
   clearSpecsFieldsFrom,
+  isSpecsFieldComplete,
   specsFieldDisplayValue,
-  SPECS_FIELD_ORDER,
+  specsFieldOrder,
   type SpecsFieldId,
 } from './specsSelectionFlow';
 
@@ -36,9 +38,10 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
 
 export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
   const { t } = useI18n();
-  const loadCities = useLoadCities();
-
-  const flow = useProgressiveFlow(SPECS_FIELD_ORDER, 'price');
+  const { profile } = useVehicleCascadeProfile(form);
+  const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
+  const fieldOrder = useMemo(() => specsFieldOrder(hasCascade), [hasCascade]);
+  const flow = useProgressiveFlow(fieldOrder, 'price');
 
   const displayLabels = useMemo(
     () => ({
@@ -75,11 +78,16 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
 
   const priceValid = Boolean(form.price && Number(form.price) > 0);
   const mileageValid = form.mileage !== '' && Number(form.mileage) >= 0;
-  const descriptionValid = Boolean(form.description.trim());
 
   const priceAdvance = useAdvanceOnBlur(priceValid, flow.finishSelection, activeField === 'price');
   const mileageAdvance = useAdvanceOnBlur(mileageValid, flow.finishSelection, activeField === 'mileage');
-  const descriptionAdvance = useAdvanceOnBlur(descriptionValid, flow.finishSelection, activeField === 'description');
+
+  useEffect(() => {
+    if (activeField !== 'engineSpecs' && activeField !== 'location') return;
+    if (isSpecsFieldComplete(activeField, form)) {
+      flow.finishSelection();
+    }
+  }, [activeField, form, flow]);
 
   function fieldError(field: SpecsFieldId): string | undefined {
     if (field === 'price' && errors.includes('price')) return t('car.price');
@@ -88,6 +96,14 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
     if (field === 'engineSpecs' && errors.includes('transmission')) return t('car.transmission');
     if (field === 'location' && errors.includes('location')) return t('car.location');
     return undefined;
+  }
+
+  function handleEngineSpecsChange(patch: Partial<ListingFormState>) {
+    const next = { ...form, ...patch };
+    onChange(patch);
+    if (isSpecsFieldComplete('engineSpecs', next)) {
+      flow.finishSelection();
+    }
   }
 
   function renderFieldContent(fieldId: SpecsFieldId) {
@@ -131,24 +147,18 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
             engineSize={form.engineSize}
             horsepower={form.horsepower}
             transmission={form.transmission}
-            onChange={(patch) => {
-              onChange(patch);
-              if (patch.transmission) flow.finishSelection();
-            }}
+            onChange={handleEngineSpecsChange}
           />
         );
       case 'location':
         return (
-          <CitySelect
+          <CityGridPicker
             value={form.location}
             onChange={(location) => {
               onChange({ location });
               if (location.trim()) flow.finishSelection();
             }}
-            loadCities={loadCities}
-            placeholder={t('admin.dealers.selectCity')}
-            searchPlaceholder={t('action.search')}
-            emptyMessage={t('admin.cars.citiesLoadError')}
+            error={fieldError('location')}
           />
         );
       case 'description':
@@ -159,7 +169,6 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
               rows={5}
               value={form.description}
               onChange={(e) => onChange({ description: e.target.value })}
-              onBlur={descriptionAdvance.onBlur}
               autoFocus
             />
             <ConfirmFieldActions onConfirm={() => flow.finishSelection()} />
@@ -172,9 +181,8 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
 
   const rows: StackedFlowRow[] = useMemo(() => {
     const result: StackedFlowRow[] = [];
-    for (const fieldId of SPECS_FIELD_ORDER) {
-      const confirmed = flow.confirmedFields.has(fieldId)
-        || (fieldId === 'description' && flow.skippedFields.has('description'));
+    for (const fieldId of fieldOrder) {
+      const confirmed = flow.confirmedFields.has(fieldId);
       const active = activeField === fieldId;
       if (!confirmed && !active) break;
 
@@ -191,7 +199,7 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
     }
     return result;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flow.confirmedFields, flow.skippedFields, activeField, form, displayLabels, fieldLabels, handleEditField]);
+  }, [fieldOrder, flow.confirmedFields, activeField, form, displayLabels, fieldLabels, handleEditField]);
 
   return (
     <div className="space-y-6">

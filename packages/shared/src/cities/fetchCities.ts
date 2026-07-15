@@ -15,7 +15,8 @@ export async function fetchCities(
   if (search.trim()) params.set('search', search.trim());
 
   const base = apiBaseUrl.replace(/\/$/, '');
-  const url = `${base}/cities${params.toString() ? `?${params.toString()}` : ''}`;
+  const apiRoot = base.endsWith('/api') ? base : `${base}/api`;
+  const url = `${apiRoot}/cities${params.toString() ? `?${params.toString()}` : ''}`;
 
   const response = await fetch(url, {
     headers: {

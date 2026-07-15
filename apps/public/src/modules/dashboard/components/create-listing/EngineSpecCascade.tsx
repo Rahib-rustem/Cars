@@ -1,14 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FuelType, Transmission, VehicleVariant } from '@cars/types';
 import { cn, Input } from '@/design-system';
-import { IconSelect } from '@cars/ui/icon-select';
-import { ChevronDownIcon, CheckIcon, FuelIcon, GearIcon } from '@cars/ui/icons';
+import { CheckIcon } from '@cars/ui/icons';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 import { getFuelOptions, getTransmissionOptions } from './listingFormIcons';
+import { ChipPicker } from './ChipPicker';
 import type { ListingFormState } from './listingFormSchema';
 
 type SpecPatch = Partial<Pick<ListingFormState, 'fuelType' | 'engineSize' | 'horsepower' | 'transmission'>>;
@@ -50,113 +50,80 @@ function engineVolumesMatch(selectedCc: number | null, variantCc: number | null)
 
 function matchesVariant(
   v: VehicleVariant,
-  fuelType: string,
+  fuel: string,
   engineCc: number | null,
   power: number | null,
 ) {
-  if (fuelType && v.fuelType !== fuelType) return false;
+  if (fuel && v.fuelType !== fuel) return false;
   if (engineCc != null && v.engineVolume != null && !engineVolumesMatch(engineCc, v.engineVolume)) return false;
   if (power != null && v.power !== power) return false;
   return true;
 }
 
-function SpecDropdownMenu({
-  label,
-  required,
-  value,
-  placeholder,
-  disabled,
-  loading,
-  options,
-  onSelect,
-  error,
-  icon = 'fuel',
-}: {
+function SpecSection({ label, required, error, children }: {
   label: string;
   required?: boolean;
-  value: string;
-  placeholder: string;
-  disabled?: boolean;
-  loading?: boolean;
-  options: MenuOption[];
-  onSelect: (key: string) => void;
   error?: string;
-  icon?: 'fuel' | 'gear';
+  children: React.ReactNode;
 }) {
-  const { t } = useI18n();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-  const Icon = icon === 'gear' ? GearIcon : FuelIcon;
+  return (
+    <div className="space-y-2">
+      <p className="text-sm font-medium text-gray-700">
+        {label} {required && <span className="text-red-500">*</span>}
+      </p>
+      {children}
+      {error && <p className="text-xs text-red-600">{error}</p>}
+    </div>
+  );
+}
 
-  useEffect(() => {
-    if (!open) return;
-    const onClick = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
-  }, [open]);
-
-  const selected = options.find((o) => o.key === value);
+function SpecOptionGrid({
+  options,
+  value,
+  onSelect,
+  columns = 2,
+}: {
+  options: MenuOption[];
+  value: string;
+  onSelect: (key: string) => void;
+  columns?: 2 | 3;
+}) {
+  if (options.length === 0) {
+    return <p className="text-sm text-gray-500">—</p>;
+  }
 
   return (
-    <div ref={rootRef} className="relative flex flex-col gap-1.5">
-      <label className="text-sm font-medium text-gray-700">
-        {label} {required && <span className="text-red-500">*</span>}
-      </label>
-
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={() => !disabled && setOpen((v) => !v)}
-        className={cn(
-          'flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-white px-4 text-left text-sm',
-          disabled && 'cursor-not-allowed bg-gray-50 text-gray-400',
-          error ? 'border-red-400' : 'border-gray-200',
-        )}
-      >
-        <span className={cn('truncate', selected ? 'text-gray-900' : 'text-gray-400')}>
-          {selected?.label || placeholder}
-        </span>
-        <ChevronDownIcon size={16} className={cn('shrink-0 text-gray-400', open && 'rotate-180')} />
-      </button>
-
-      {error && <p className="text-xs text-red-600">{error}</p>}
-
-      {open && !disabled && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-56 overflow-y-auto rounded-xl border border-gray-200 bg-white p-2 shadow-xl">
-          {loading ? (
-            <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>
-          ) : options.length === 0 ? (
-            <p className="py-6 text-center text-sm text-gray-400">{t('common.noResults')}</p>
-          ) : (
-            options.map((opt) => {
-              const active = value === opt.key;
-              return (
-                <button
-                  key={opt.key}
-                  type="button"
-                  onClick={() => {
-                    onSelect(opt.key);
-                    setOpen(false);
-                  }}
-                  className={cn(
-                    'flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition-colors',
-                    active ? 'bg-primary-50 text-primary-800' : 'hover:bg-gray-50',
-                  )}
-                >
-                  <Icon size={16} className={active ? 'text-primary-600' : 'text-gray-400'} />
-                  <span className="flex-1">
-                    <span className="block">{opt.label}</span>
-                    {opt.sublabel && <span className="block text-xs text-gray-400">{opt.sublabel}</span>}
-                  </span>
-                  {active && <CheckIcon size={14} className="text-primary-600" />}
-                </button>
-              );
-            })
-          )}
-        </div>
-      )}
+    <div className={cn('grid gap-3', columns === 3 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2')}>
+      {options.map((opt) => {
+        const selected = value === opt.key;
+        return (
+          <button
+            key={opt.key}
+            type="button"
+            onClick={() => onSelect(opt.key)}
+            className={cn(
+              'flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl border bg-white px-3 py-3 text-center transition-all',
+              selected
+                ? 'border-primary-500 bg-primary-50/60 ring-2 ring-primary-200'
+                : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50',
+            )}
+          >
+            <span className="flex items-center gap-1.5">
+              {selected && (
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary-500 text-white">
+                  <CheckIcon className="h-2.5 w-2.5" />
+                </span>
+              )}
+              <span className={cn('text-sm font-semibold leading-tight', selected ? 'text-primary-800' : 'text-gray-900')}>
+                {opt.label}
+              </span>
+            </span>
+            {opt.sublabel && (
+              <span className={cn('text-xs', selected ? 'text-primary-700/80' : 'text-gray-500')}>{opt.sublabel}</span>
+            )}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -267,17 +234,29 @@ export function EngineSpecCascade({
   const needsHp = hpOptions.length > 0;
   const needsTransmission = transmissionOptions.length > 0;
 
+  const legacyFuelOptions = useMemo(
+    () => getFuelOptions().map((o) => ({ id: o.value, name: o.label })),
+    [],
+  );
+  const legacyTransmissionOptions = useMemo(
+    () => getTransmissionOptions().map((o) => ({ id: o.value, name: o.label })),
+    [],
+  );
+
+  if (loading) {
+    return <p className="text-sm text-gray-400">{t('common.loading')}</p>;
+  }
+
   if (!smartMode) {
     return (
-      <>
-        <IconSelect
-          label={t('car.fuel')}
-          options={getFuelOptions()}
-          value={fuelType}
-          onChange={(next) => onChange({ fuelType: next as FuelType })}
-          placeholder={disabled ? t('listing.spec.selectModelFirst') : t('action.filter')}
-          error={fuelError}
-        />
+      <div className="space-y-4">
+        <SpecSection label={t('car.fuel')} required error={fuelError}>
+          <ChipPicker
+            options={legacyFuelOptions}
+            value={fuelType}
+            onChange={(opt) => onChange({ fuelType: opt.id as FuelType })}
+          />
+        </SpecSection>
         <Input
           label={`${t('car.engine')} (L)`}
           type="number"
@@ -295,89 +274,70 @@ export function EngineSpecCascade({
           value={horsepower}
           onChange={(e) => onChange({ horsepower: e.target.value })}
         />
-        <IconSelect
-          label={t('car.transmission')}
-          options={getTransmissionOptions()}
-          value={transmission}
-          onChange={(next) => onChange({ transmission: next as Transmission })}
-          placeholder={t('action.filter')}
-          error={transmissionError}
-        />
-      </>
+        <SpecSection label={t('car.transmission')} required error={transmissionError}>
+          <ChipPicker
+            options={legacyTransmissionOptions}
+            value={transmission}
+            onChange={(opt) => onChange({ transmission: opt.id as Transmission })}
+          />
+        </SpecSection>
+      </div>
     );
   }
 
   return (
-    <>
-      <SpecDropdownMenu
-        label={t('car.fuel')}
-        required
-        value={fuelType}
-        placeholder={disabled ? t('listing.spec.selectModelFirst') : t('listing.spec.selectFuel')}
-        disabled={disabled || loading}
-        loading={loading}
-        options={fuelOptions}
-        onSelect={(key) => onChange({
-          fuelType: key as FuelType,
-          engineSize: '',
-          horsepower: '',
-          transmission: '',
-        })}
-        error={fuelError}
-      />
+    <div className="space-y-4">
+      <SpecSection label={t('car.fuel')} required error={fuelError}>
+        <ChipPicker
+          options={fuelOptions.map((o) => ({ id: o.key, name: o.label }))}
+          value={fuelType}
+          onChange={(opt) => onChange({
+            fuelType: opt.id as FuelType,
+            engineSize: '',
+            horsepower: '',
+            transmission: '',
+          })}
+        />
+      </SpecSection>
 
-      <SpecDropdownMenu
-        label={`${t('car.engine')} (L)`}
-        value={engineValue}
-        placeholder={
-          !fuelType
-            ? t('listing.spec.selectFuelFirst')
-            : !needsEngine
-              ? t('listing.spec.noEngineData')
-              : t('listing.spec.selectEngine')
-        }
-        disabled={!fuelType || !needsEngine}
-        options={engineOptions}
-        onSelect={(key) => onChange({
-          engineSize: ccToLiters(Number(key)),
-          horsepower: '',
-          transmission: '',
-        })}
-      />
+      {needsEngine && (
+        <SpecSection label={`${t('car.engine')} (L)`}>
+          <SpecOptionGrid
+            options={engineOptions}
+            value={engineValue}
+            onSelect={(key) => onChange({
+              engineSize: ccToLiters(Number(key)),
+              horsepower: '',
+              transmission: '',
+            })}
+          />
+        </SpecSection>
+      )}
 
-      <SpecDropdownMenu
-        label={t('car.hp')}
-        value={horsepower}
-        placeholder={
-          needsEngine && !engineValue
-            ? t('listing.spec.selectEngineFirst')
-            : t('listing.spec.selectHp')
-        }
-        disabled={!fuelType || (needsEngine && !engineValue) || !needsHp}
-        options={hpOptions}
-        onSelect={(key) => onChange({ horsepower: key, transmission: '' })}
-      />
+      {needsHp && (
+        <SpecSection label={t('car.hp')}>
+          <SpecOptionGrid
+            options={hpOptions}
+            value={horsepower}
+            onSelect={(key) => onChange({ horsepower: key, transmission: '' })}
+            columns={3}
+          />
+        </SpecSection>
+      )}
 
-      <SpecDropdownMenu
-        label={t('car.transmission')}
-        required
-        value={transmission}
-        placeholder={
-          needsHp && !horsepower
-            ? t('listing.spec.selectHpFirst')
-            : t('listing.spec.selectTransmission')
-        }
-        disabled={
-          !fuelType
-          || (needsEngine && !engineValue)
-          || (needsHp && !horsepower)
-          || !needsTransmission
-        }
-        options={transmissionOptions}
-        onSelect={(key) => onChange({ transmission: key as Transmission })}
-        error={transmissionError}
-        icon="gear"
-      />
-    </>
+      {needsTransmission && (
+        <SpecSection label={t('car.transmission')} required error={transmissionError}>
+          <ChipPicker
+            options={transmissionOptions.map((o) => ({ id: o.key, name: o.label }))}
+            value={transmission}
+            onChange={(opt) => onChange({ transmission: opt.id as Transmission })}
+          />
+        </SpecSection>
+      )}
+
+      {disabled && (
+        <p className="text-sm text-gray-400">{t('listing.spec.selectModelFirst')}</p>
+      )}
+    </div>
   );
 }

@@ -20,6 +20,18 @@ interface Props {
   error?: string;
 }
 
+const ROW_TRANSITION = {
+  duration: 0.48,
+  ease: [0.25, 0.1, 0.25, 1] as const,
+};
+
+const LAYOUT_TRANSITION = {
+  layout: {
+    duration: 0.52,
+    ease: [0.25, 0.1, 0.25, 1] as const,
+  },
+};
+
 export function StackedFlowShell({ rows, error }: Props) {
   const { t } = useI18n();
 
@@ -30,13 +42,13 @@ export function StackedFlowShell({ rows, error }: Props) {
           <motion.div
             key={row.id}
             layout
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
+            exit={{ opacity: 0 }}
+            transition={{ ...ROW_TRANSITION, ...LAYOUT_TRANSITION }}
             className={cn(
-              'overflow-hidden rounded-xl border bg-white',
-              row.isActive ? 'border-primary-300 shadow-sm' : 'border-gray-200',
+              'rounded-xl border bg-white',
+              row.isActive ? 'overflow-visible border-primary-300 shadow-sm' : 'overflow-hidden border-gray-200',
             )}
           >
             {row.isActive ? (
