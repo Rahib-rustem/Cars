@@ -195,129 +195,163 @@ export function ContentLocaleEditor({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
         <Badge color={page.status === 'PUBLISHED' ? 'green' : 'orange'}>
           {page.status === 'PUBLISHED' ? t('admin.content.statusPublished') : t('admin.content.statusDraft')}
         </Badge>
-        <span className="text-xs text-gray-400">
+        <span className="text-sm text-gray-500">
           {t('admin.content.updated')}: {formatShortDate(page.updatedAt)}
         </span>
         <a
           href={publicUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-medium text-primary-600 hover:underline"
+          className="ml-auto text-sm font-medium text-primary-600 hover:underline"
         >
           {t('admin.content.preview')} →
         </a>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block space-y-1">
-          <span className="text-xs font-medium text-gray-500">SEO title</span>
+      <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+        <header className="border-b border-gray-100 bg-gray-50 px-4 py-3">
+          <h2 className="text-sm font-semibold text-gray-900">{t('admin.content.panelPageHeader')}</h2>
+          <p className="mt-0.5 text-xs text-gray-500">{t('admin.content.panelPageHeaderHint')}</p>
+        </header>
+        <div className="grid gap-4 p-4 sm:grid-cols-2">
           <Input
-            value={content.meta.title}
-            onChange={(e) => setContent({ ...content, meta: { ...content.meta, title: e.target.value } })}
-            disabled={!canManage}
-          />
-        </label>
-        <label className="block space-y-1">
-          <span className="text-xs font-medium text-gray-500">SEO description</span>
-          <Input
-            value={content.meta.description}
-            onChange={(e) => setContent({ ...content, meta: { ...content.meta, description: e.target.value } })}
-            disabled={!canManage}
-          />
-        </label>
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block space-y-1">
-          <span className="text-xs font-medium text-gray-500">{t('admin.content.heroTitle')}</span>
-          <Input
+            label={t('admin.content.heroTitle')}
+            hint={t('admin.content.heroTitleHint')}
             value={content.hero.title}
             onChange={(e) => setContent({ ...content, hero: { ...content.hero, title: e.target.value } })}
             disabled={!canManage}
           />
-        </label>
-        <label className="block space-y-1">
-          <span className="text-xs font-medium text-gray-500">{t('admin.content.heroSubtitle')}</span>
           <Input
+            label={t('admin.content.heroSubtitle')}
+            hint={t('admin.content.heroSubtitleHint')}
             value={content.hero.subtitle ?? ''}
             onChange={(e) => setContent({ ...content, hero: { ...content.hero, subtitle: e.target.value } })}
             disabled={!canManage}
           />
-        </label>
-      </div>
+          {'lastUpdated' in content.hero && (
+            <div className="sm:col-span-2">
+              <Input
+                label={t('admin.content.lastUpdated')}
+                hint={t('admin.content.lastUpdatedHint')}
+                value={content.hero.lastUpdated ?? ''}
+                onChange={(e) => setContent({ ...content, hero: { ...content.hero, lastUpdated: e.target.value } })}
+                disabled={!canManage}
+              />
+            </div>
+          )}
+        </div>
+      </section>
 
-      {'lastUpdated' in content.hero && (
-        <label className="block space-y-1">
-          <span className="text-xs font-medium text-gray-500">{t('admin.content.lastUpdated')}</span>
+      <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+        <header className="border-b border-gray-100 bg-gray-50 px-4 py-3">
+          <h2 className="text-sm font-semibold text-gray-900">{t('admin.content.panelSeo')}</h2>
+          <p className="mt-0.5 text-xs text-gray-500">{t('admin.content.panelSeoHint')}</p>
+        </header>
+        <div className="grid gap-4 p-4 sm:grid-cols-2">
           <Input
-            value={content.hero.lastUpdated ?? ''}
-            onChange={(e) => setContent({ ...content, hero: { ...content.hero, lastUpdated: e.target.value } })}
+            label={t('admin.content.seoTitle')}
+            hint={t('admin.content.seoTitleHint')}
+            value={content.meta.title}
+            onChange={(e) => setContent({ ...content, meta: { ...content.meta, title: e.target.value } })}
             disabled={!canManage}
           />
-        </label>
-      )}
-
-      <div className={!canManage ? 'pointer-events-none opacity-75' : undefined}>
-        <ContentBodyEditor content={content} onChange={setContent} />
-      </div>
-
-      <label className="block space-y-1">
-        <span className="text-xs font-medium text-gray-500">{t('admin.content.revisionNote')}</span>
-        <Input
-          value={revisionNote}
-          onChange={(e) => setRevisionNote(e.target.value)}
-          disabled={!canManage}
-        />
-      </label>
-
-      <PermissionGate permission="content.manage">
-        <div className="flex flex-wrap gap-2 border-t border-gray-100 pt-4">
-          {page.status === 'PUBLISHED' && (
-            <Button variant="secondary" onClick={handleUnpublish} disabled={unpublishing}>
-              {t('admin.content.unpublish')}
-            </Button>
-          )}
-          <Button variant="secondary" onClick={handleSave} disabled={saving}>
-            {t('admin.content.saveDraft')}
-          </Button>
-          <Button onClick={handlePublish} disabled={publishing || saving}>
-            {t('admin.content.publish')}
-          </Button>
-          <Button variant="ghost" onClick={handleDelete} disabled={deleting} className="text-red-600">
-            <TrashIcon size={14} className="mr-1" />
-            {t('admin.content.deleteLocale', named)}
-          </Button>
+          <Input
+            label={t('admin.content.seoDescription')}
+            hint={t('admin.content.seoDescriptionHint')}
+            value={content.meta.description}
+            onChange={(e) => setContent({ ...content, meta: { ...content.meta, description: e.target.value } })}
+            disabled={!canManage}
+          />
         </div>
-      </PermissionGate>
+      </section>
+
+      <section className="space-y-3">
+        <div>
+          <h2 className="text-sm font-semibold text-gray-900">{t('admin.content.panelBody')}</h2>
+          <p className="mt-0.5 text-xs text-gray-500">{t('admin.content.panelBodyHint')}</p>
+        </div>
+        <div className={!canManage ? 'pointer-events-none opacity-75' : undefined}>
+          <ContentBodyEditor content={content} onChange={setContent} />
+        </div>
+      </section>
+
+      <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+        <header className="border-b border-gray-100 bg-gray-50 px-4 py-3">
+          <h2 className="text-sm font-semibold text-gray-900">{t('admin.content.panelPublish')}</h2>
+          <p className="mt-0.5 text-xs text-gray-500">{t('admin.content.panelPublishHint')}</p>
+        </header>
+        <div className="space-y-4 p-4">
+          <Input
+            label={t('admin.content.revisionNote')}
+            hint={t('admin.content.revisionNoteHint')}
+            value={revisionNote}
+            onChange={(e) => setRevisionNote(e.target.value)}
+            disabled={!canManage}
+            placeholder={t('admin.content.revisionNotePlaceholder')}
+          />
+
+          <PermissionGate permission="content.manage">
+            <div className="flex flex-wrap gap-2 border-t border-gray-100 pt-4">
+              <Button onClick={handlePublish} disabled={publishing || saving}>
+                {t('admin.content.publish')}
+              </Button>
+              <Button variant="secondary" onClick={handleSave} disabled={saving}>
+                {t('admin.content.saveDraft')}
+              </Button>
+              {page.status === 'PUBLISHED' && (
+                <Button variant="secondary" onClick={handleUnpublish} disabled={unpublishing}>
+                  {t('admin.content.unpublish')}
+                </Button>
+              )}
+              <Button variant="ghost" onClick={handleDelete} disabled={deleting} className="ml-auto text-red-600">
+                <TrashIcon size={14} className="mr-1" />
+                {t('admin.content.deleteLocale', named)}
+              </Button>
+            </div>
+          </PermissionGate>
+        </div>
+      </section>
 
       {page.id > 0 && (
-        <div className="rounded-lg border border-gray-100 p-4">
-          <h3 className="text-sm font-semibold text-gray-900">{t('admin.content.revisions')}</h3>
-          {revisionsLoading ? (
-            <PageLoader text={t('admin.loading')} className="py-4" />
-          ) : (
-            <ul className="mt-3 space-y-2 max-h-48 overflow-y-auto">
-              {(revisions ?? []).map((rev) => (
-                <li key={rev.id} className="flex items-center justify-between rounded border border-gray-50 px-3 py-2 text-xs">
-                  <div>
-                    <span className="font-medium">#{rev.id}</span>
-                    <span className="ml-2 text-gray-500">{formatShortDate(rev.createdAt)}</span>
-                    {rev.revisionNote && <span className="ml-2 text-gray-600">— {rev.revisionNote}</span>}
-                  </div>
-                  <PermissionGate permission="content.manage">
-                    <Button size="sm" variant="ghost" disabled={restoring} onClick={() => handleRestore(rev.id)}>
-                      {t('admin.content.restore')}
-                    </Button>
-                  </PermissionGate>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+          <header className="border-b border-gray-100 bg-gray-50 px-4 py-3">
+            <h2 className="text-sm font-semibold text-gray-900">{t('admin.content.revisions')}</h2>
+            <p className="mt-0.5 text-xs text-gray-500">{t('admin.content.revisionsHint')}</p>
+          </header>
+          <div className="p-4">
+            {revisionsLoading ? (
+              <PageLoader text={t('admin.loading')} className="py-4" />
+            ) : (revisions ?? []).length === 0 ? (
+              <p className="text-center text-xs text-gray-500 py-4">{t('admin.content.revisionsEmpty')}</p>
+            ) : (
+              <ul className="max-h-56 space-y-2 overflow-y-auto">
+                {(revisions ?? []).map((rev) => (
+                  <li
+                    key={rev.id}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-gray-100 px-3 py-2.5 text-sm"
+                  >
+                    <div className="min-w-0">
+                      <span className="font-medium text-gray-800">#{rev.id}</span>
+                      <span className="ml-2 text-gray-500">{formatShortDate(rev.createdAt)}</span>
+                      {rev.revisionNote && (
+                        <p className="mt-0.5 truncate text-xs text-gray-600">{rev.revisionNote}</p>
+                      )}
+                    </div>
+                    <PermissionGate permission="content.manage">
+                      <Button size="sm" variant="ghost" disabled={restoring} onClick={() => handleRestore(rev.id)}>
+                        {t('admin.content.restore')}
+                      </Button>
+                    </PermissionGate>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
       )}
     </div>
   );
