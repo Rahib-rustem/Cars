@@ -1,0 +1,86 @@
+{
+  "type": "faq",
+  "meta": {
+    "title": "Tez-tez verilən suallar — Cars.az",
+    "description": "Cars.az haqqında ən çox verilən suallar: hesab, elan yerləşdirmə, salon doğrulaması, ödənişlər və təhlükəsizlik."
+  },
+  "hero": {
+    "title": "Tez-tez verilən suallar",
+    "subtitle": "Axtardığınız cavabı tapa bilmirsinizsə, bizimlə əlaqə saxlayın."
+  },
+  "categories": [
+    {
+      "id": "buyers",
+      "title": "Alıcılar üçün",
+      "items": [
+        {
+          "id": "search",
+          "question": "Avtomobil axtarışı pulsuzdur?",
+          "answer": "Bəli. Bütün elanlara baxmaq, filtrləmək və salon profillərinə baxmaq tamamilə pulsuzdur. AI təbii dil axtarışı gündə 20 sorğu ilə məhdudlaşdırılıb."
+        },
+        {
+          "id": "favorites",
+          "question": "Seçilmiş elanları necə saxlayım?",
+          "answer": "Telefon nömrənizlə daxil olduqdan sonra elan kartındakı ürək ikonuna klikləyin. Maksimum 50 elan saxlaya bilərsiniz."
+        },
+        {
+          "id": "inquiry",
+          "question": "Satıcıya necə mesaj göndərə bilərəm?",
+          "answer": "Elan səhifəsində «Satıcıya yaz» düyməsini istifadə edin. Gündə 5 sorğu göndərə bilərsiniz. Satıcı panelində cavab görünəcək."
+        },
+        {
+          "id": "otp",
+          "question": "Niyə SMS kod tələb olunur?",
+          "answer": "OTP (birdəfəlik kod) real istifadəçiləri təsdiqləyir, spam və saxta sorğuların qarşısını alır. Nömrəniz üçüncü tərəflərlə paylaşılmır."
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "title": "Satıcılar və dilerlər",
+      "items": [
+        {
+          "id": "post-free",
+          "question": "Elan yerləşdirmək pulsuzdur?",
+          "answer": "Bəli, hazırkı mərhələdə bütün əsas funksiyalar pulsuzdur. Spamın qarşısını almaq üçün aktiv elan və gündəlik yerləşdirmə limitləri tətbiq olunur."
+        },
+        {
+          "id": "limits",
+          "question": "Neçə elan yerləşdirə bilərəm?",
+          "answer": "Adi diler: 5 aktiv elan, gündə 3 yeni elan. Doğrulanmış salon: 50 aktiv elan, gündə 10 yeni elan. Limitlər hesab tipinizə görə avtomatik tətbiq olunur."
+        },
+        {
+          "id": "verification",
+          "question": "Salon doğrulaması necə işləyir?",
+          "answer": "Kabinet → Parametrlər bölməsindən müraciət edin. Biznes sənədləri, VÖEN və salon şəkilləri təqdim edin. Admin komandası yoxladıqdan sonra «Salon» nişanı verilir."
+        },
+        {
+          "id": "moderation",
+          "question": "Elanım niyə rədd olundu?",
+          "answer": "Səbəb adətən keyfiyyətsiz şəkillər, yanlış məlumat və ya qadağan olunmuş məzmundur. Kabinetdə rədd səbəbini görə və düzəldib yenidən göndərə bilərsiniz."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Hesab və məxfilik",
+      "items": [
+        {
+          "id": "one-phone",
+          "question": "Bir telefon nömrəsi ilə neçə hesab açıla bilər?",
+          "answer": "Hər telefon nömrəsi yalnız bir alıcı hesabına bağlana bilər. Bu, etibarlılıq və təhlükəsizlik üçündür."
+        },
+        {
+          "id": "delete",
+          "question": "Hesabımı silmək mümkündür?",
+          "answer": "Bəli. Dəstək komandasına support@cars.az ünvanına yazın. Aktiv elanlarınız və şəxsi məlumatlarınız məxfilik siyasətinə uyğun silinəcək."
+        },
+        {
+          "id": "data",
+          "question": "Hansı məlumatlarım toplanır?",
+          "answer": "Telefon, e-poçt (dilerlər üçün), elan məlumatları və platformadan istifadə statistikası. Ətraflı məlumat üçün Məxfilik Siyasətinə baxın."
+        }
+      ]
+    }
+  ]
+}

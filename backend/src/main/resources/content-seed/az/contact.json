@@ -1,0 +1,64 @@
+{
+  "type": "contact",
+  "meta": {
+    "title": "Əlaqə — Cars.az",
+    "description": "Cars.az dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası, salon doğrulaması və ümumi suallar."
+  },
+  "hero": {
+    "title": "Bizimlə əlaqə",
+    "subtitle": "Komandamız iş günləri ərzində suallarınıza cavab verməyə hazırdır."
+  },
+  "channels": [
+    {
+      "id": "email",
+      "label": "E-poçt",
+      "value": "support@cars.az",
+      "href": "mailto:support@cars.az",
+      "hint": "Ümumi suallar və texniki dəstək"
+    },
+    {
+      "id": "dealers",
+      "label": "Salon dəstəyi",
+      "value": "dealers@cars.az",
+      "href": "mailto:dealers@cars.az",
+      "hint": "Doğrulama və diler hesabları"
+    },
+    {
+      "id": "abuse",
+      "label": "Pozuntu bildirişi",
+      "value": "abuse@cars.az",
+      "href": "mailto:abuse@cars.az?subject=Elan%20pozuntusu",
+      "hint": "Şübhəli elan və ya dolandırıcılıq"
+    },
+    {
+      "id": "hours",
+      "label": "İş saatları",
+      "value": "B.e – Cümə, 09:00 – 18:00",
+      "hint": "Azərbaycan vaxtı (UTC+4)"
+    }
+  ],
+  "topicsTitle": "Tez-tez müraciət olunan mövzular",
+  "topics": [
+    {
+      "label": "Tez-tez verilən suallar",
+      "href": "/help/popular_questions"
+    },
+    {
+      "label": "Qaydalar",
+      "href": "/pages/rules"
+    },
+    {
+      "label": "Alıcı təhlükəsizliyi",
+      "href": "/help/safety"
+    },
+    {
+      "label": "Salon doğrulaması",
+      "href": "/help/dealers"
+    },
+    {
+      "label": "Məxfilik siyasəti",
+      "href": "/pages/privacy"
+    }
+  ],
+  "responseNote": "Mesajlarınıza adətən 1–2 iş günü ərzində cavab verilir. Təcili təhlükəsizlik hallarında mövzu sətirində «Təcili» qeyd edin."
+}

@@ -35,6 +35,15 @@ public enum ErrorCode {
     ADMIN_USER_NOT_FOUND("admin_user.not_found"),
     VERIFICATION_NOT_FOUND("verification.not_found"),
     RESOURCE_NOT_FOUND("resource.not_found"),
+    CONTENT_PAGE_NOT_FOUND("content.page_not_found"),
+    CONTENT_PAGE_INVALID("content.page_invalid"),
+    CONTENT_PAGE_ALREADY_EXISTS("content.page_already_exists"),
+    CONTENT_STATUS_INVALID("content.status_invalid"),
+    CONTENT_LOCALE_INVALID("content.locale_invalid"),
+    CONTENT_INVALID_JSON("content.invalid_json"),
+    CONTENT_REVISION_NOT_FOUND("content.revision_not_found"),
+    CONTENT_REVISION_MISMATCH("content.revision_mismatch"),
+    SETTING_NOT_FOUND("setting.not_found"),
 
     // Validation / request
     VALIDATION_FAILED("validation.failed"),

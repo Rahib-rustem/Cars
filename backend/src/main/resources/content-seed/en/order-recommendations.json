@@ -1,0 +1,51 @@
+{
+  "type": "legal",
+  "meta": {
+    "title": "Remote & pre-order buying tips — Cars.az",
+    "description": "Buyer tips for cars not in stock, imported, or ordered remotely."
+  },
+  "hero": {
+    "title": "Remote & pre-order buying tips",
+    "subtitle": "Take extra care when you cannot inspect the car in person first."
+  },
+  "sections": [
+    {
+      "id": "intro",
+      "title": "When this applies",
+      "variant": "group",
+      "paragraphs": [
+        "These tips apply to cars not in stock, ordered for import, or purchased from another city. Cars.az helps you connect; contract and payment are directly between buyer and seller."
+      ]
+    },
+    {
+      "id": "seller",
+      "title": "1. Verify the seller",
+      "variant": "section",
+      "paragraphs": [
+        "1.1. Check verified salon or Salon / Official badges.",
+        "1.2. Verify the company tax ID and registration yourself.",
+        "1.3. Ask in writing what the price includes (customs, delivery, registration)."
+      ]
+    },
+    {
+      "id": "contract",
+      "title": "2. Contract",
+      "variant": "section",
+      "paragraphs": [
+        "2.1. Sign a written contract before any advance payment.",
+        "2.2. Delivery time, configuration, color, and refund terms must be in the contract.",
+        "2.3. Pay only to the seller's official bank details."
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "3. On delivery",
+      "variant": "section",
+      "paragraphs": [
+        "3.1. Check VIN, configuration, color, and documents when you take delivery.",
+        "3.2. Record any mismatch on the handover document before signing.",
+        "3.3. Test drive or independent inspection when possible."
+      ]
+    }
+  ]
+}

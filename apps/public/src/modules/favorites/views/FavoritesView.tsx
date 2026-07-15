@@ -92,7 +92,7 @@ export function FavoritesView() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
+    <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">{t('favorites.title')}</h1>
         <p className="mt-1 text-sm text-gray-500">

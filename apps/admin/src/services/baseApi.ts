@@ -4,6 +4,6 @@ import { baseQueryWithUnauthorizedRedirect } from '@/services/interceptors/withU
 export const baseApi = createApi({
   reducerPath: 'adminApi',
   baseQuery: baseQueryWithUnauthorizedRedirect,
-  tagTypes: ['Cars', 'ModerationQueue', 'Dealers', 'Users', 'Statistics', 'Auth', 'Notifications', 'Roles', 'Permissions', 'VerificationRequests', 'AdminStaff'],
+  tagTypes: ['Cars', 'ModerationQueue', 'Dealers', 'Users', 'Statistics', 'Auth', 'Notifications', 'Roles', 'Permissions', 'VerificationRequests', 'AdminStaff', 'ContentPages', 'ContentRevisions', 'PlatformSettings'],
   endpoints: () => ({}),
 });

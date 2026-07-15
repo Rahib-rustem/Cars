@@ -1,0 +1,122 @@
+{
+  "type": "legal",
+  "meta": {
+    "title": "Qaydalar — Cars.az",
+    "description": "Cars.az-da elan yerləşdirmə, media, qiymət və moderasiya qaydaları."
+  },
+  "hero": {
+    "title": "Qaydalar",
+    "subtitle": "Keyfiyyətli elanlar bütün istifadəçilər üçün ədalətli bazar yaradır.",
+    "lastUpdated": "2026-07-15"
+  },
+  "sections": [
+    {
+      "id": "general-rules",
+      "title": "Ümumi prinsiplər",
+      "variant": "group",
+      "paragraphs": [
+        "Cars.az-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın rəddinə, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun."
+      ]
+    },
+    {
+      "id": "placement",
+      "title": "1. Elan yerləşdirmə və limitlər",
+      "variant": "section",
+      "paragraphs": [
+        "1.1. Hazırkı mərhələdə əsas funksiyalar pulsuzdur; spamın qarşısını almaq üçün limitlər tətbiq olunur.",
+        "1.2. Adi diler: 5 aktiv elan, gündə 3 yeni elan, 30 gün müddət.",
+        "1.3. Doğrulanmış salon: 50 aktiv elan, gündə 10 yeni elan, 90 gün müddət.",
+        "1.4. Eyni avtomobil üçün eyni vaxtda bir neçə aktiv elan saxlanıla bilməz.",
+        "1.5. Satılmış və ya artıq mövcud olmayan avtomobil üçün aktiv elan saxlanılmamalıdır.",
+        "1.6. Bir elanda göstərilən avtomobil məlumatını sonradan tamamilə başqa avtomobilə dəyişmək qadağandır — yeni elan yaradın."
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "2. Şəkillər",
+      "variant": "section",
+      "paragraphs": [
+        "2.1. Minimum 1 şəkil mütləqdir; tövsiyə olunan 3 rakurs: ön, arxa və salon (qəzalı avtomobillər istisna olmaqla).",
+        "2.2. Maksimum: adi diler — 10 şəkil, doğrulanmış salon — 20 şəkil.",
+        "2.3. Şəkillər real avtomobilinizə aid olmalıdır; keyfiyyətli, fokuslanmış və kifayət qədər işıqlı olmalıdır.",
+        "2.4. Qadağandır: skrinşot, çərçivəli şəkil, su nişanı, başqa saytdan kopya, AI ilə yaradılmış və ya redaktə olunmuş şəkil.",
+        "2.5. Dövlət nömrə nişanını və şəxsləri gizlətmək üçün stiker/smiley istifadəsi qadağandır.",
+        "2.6. Şəkildə reklam, əlaqə nömrəsi və ya başqa platforma loqosu olmamalıdır.",
+        "2.7. Qəza və ya ciddi qüsur varsa, bunu elanda açıq şəkildə qeyd edin."
+      ]
+    },
+    {
+      "id": "video",
+      "title": "3. Video",
+      "variant": "section",
+      "paragraphs": [
+        "3.1. Video tövsiyə olunur: adi diler — 1, doğrulanmış salon — 2 video.",
+        "3.2. Video real avtomobili göstərməlidir; reklam overlay və kənar platforma loqotipləri qadağandır."
+      ]
+    },
+    {
+      "id": "price",
+      "title": "4. Qiymət və kredit",
+      "variant": "section",
+      "paragraphs": [
+        "4.1. Qiymət sahəsində avtomobilin tam satış qiyməti göstərilməlidir.",
+        "4.2. Kreditlə satış varsa, faiz dərəcəsini və şərtləri təsvirdə aydın yazın; ilkin ödənişi qiymət sahəsinə yazmaq olmaz.",
+        "4.3. AI qiymət nişanı bazar müqayisəsidir — satıcı qiyməti qəsdən manipulyasiya etməməlidir."
+      ]
+    },
+    {
+      "id": "description",
+      "title": "5. Təsvir və məlumat dəqiqliyi",
+      "variant": "section",
+      "paragraphs": [
+        "5.1. Marka, model, il, yürüş, yanacaq, ötürücü və digər göstəricilər düzgün olmalıdır.",
+        "5.2. Təsvirdə təhqiredici ifadə, reklam və birbaşa əlaqə nömrəsi olmamalıdır.",
+        "5.3. Formada seçilmiş məlumat ilə təsvir bir-birinə zidd olmamalıdır."
+      ]
+    },
+    {
+      "id": "moderation",
+      "title": "6. Moderasiya",
+      "variant": "section",
+      "paragraphs": [
+        "6.1. Bütün elanlar avtomatik və əl ilə yoxlanır.",
+        "6.2. Rədd səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.",
+        "6.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər."
+      ]
+    },
+    {
+      "id": "restrictions",
+      "title": "7. Hesab məhdudiyyətləri",
+      "variant": "section",
+      "paragraphs": [
+        "7.1. Moderatora qarşı hörmətsizlik, saxta qiymət, oğurlanmış şəkil və ya sistemli qayda pozuntusu hesabın bloklanmasına səbəb ola bilər.",
+        "7.2. Blok qərarı support@cars.az vasitəsilə apellyasiya edilə bilər."
+      ]
+    },
+    {
+      "id": "dealers",
+      "title": "8. Dilerlər və salonlar",
+      "variant": "section",
+      "paragraphs": [
+        "8.1. Ticarət fəaliyyəti aşkar olunan hesablar diler limitlərinə keçirilir.",
+        "8.2. Doğrulanmış salon üçün VÖEN, ünvan, salon şəkilləri və biznes sənədləri tələb olunur.",
+        "8.3. «Rəsmi» nişanı yalnız təsdiqlənmiş brend autorizasiyası ilə verilir.",
+        "8.4. Salon şəkilləri yalnız həmin salonun elanlarında istifadə oluna bilər."
+      ]
+    },
+    {
+      "id": "support",
+      "title": "9. Dəstək",
+      "variant": "section",
+      "paragraphs": [
+        "9.1. Texniki və moderasiya sualları: support@cars.az (iş günləri, 09:00–18:00, UTC+4).",
+        "9.2. Diler doğulaması: dealers@cars.az",
+        "9.3. Müraciətdə elan ID-sini və ya qeydiyyat e-poçtunu qeyd edin."
+      ]
+    }
+  ],
+  "footnotes": [
+    "Qayda pozuntusu aşkar edilərsə, elan istifadəçiyə xəbərdarlıq edilmədən də silinə bilər.",
+    "Cars.az qaydaları vaxtaşırı yenilənir; cari versiya həmişə bu səhifədədir."
+  ]
+}

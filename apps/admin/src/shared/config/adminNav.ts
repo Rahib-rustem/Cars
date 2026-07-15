@@ -10,6 +10,7 @@ import {
   UserIcon,
 } from '@cars/ui/icons';
 import { hasPermissionKey } from '@/shared/utils/hasPermissionKey';
+import { isContentAdminPath } from './contentNav';
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement> & { size?: number }>;
 
@@ -38,7 +39,9 @@ export function getFirstAccessibleAdminPath(
 ): string {
   if (isSuperAdmin) return '/dashboard';
   const match = ADMIN_NAV_ITEMS.find((item) => hasPermissionKey(permissions, item.permission));
-  return match?.to ?? '/dashboard';
+  if (match) return match.to;
+  if (hasPermissionKey(permissions, 'content.read')) return '/content/faq';
+  return '/dashboard';
 }
 
 export function canAccessAdminPath(
@@ -47,6 +50,12 @@ export function canAccessAdminPath(
   isSuperAdmin: boolean,
 ): boolean {
   if (isSuperAdmin) return true;
+  if (isContentAdminPath(path)) {
+    if (path === '/content/settings' || path.startsWith('/content/settings')) {
+      return hasPermissionKey(permissions, 'settings.manage');
+    }
+    return hasPermissionKey(permissions, 'content.read');
+  }
   const item = ADMIN_NAV_ITEMS.find((nav) => nav.to === path);
   if (!item) return true;
   return hasPermissionKey(permissions, item.permission);

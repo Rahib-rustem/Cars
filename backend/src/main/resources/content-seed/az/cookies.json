@@ -1,0 +1,54 @@
+{
+  "type": "legal",
+  "meta": {
+    "title": "Kukilər siyasəti — Cars.az",
+    "description": "Cars.az saytında istifadə olunan kukilər, məqsədləri və idarəetmə üsulları."
+  },
+  "hero": {
+    "title": "Kukilər siyasəti",
+    "subtitle": "Saytda hansı kukilərdən istifadə edirik və niyə.",
+    "lastUpdated": "2026-07-01"
+  },
+  "sections": [
+    {
+      "id": "what",
+      "title": "1. Kuki nədir?",
+      "paragraphs": [
+        "Kukilər brauzerinizdə saxlanılan kiçik mətn fayllarıdır. Saytın düzgün işləməsi, dil seçiminizin yadda saxlanması və təhlükəsizlik üçün istifadə olunur."
+      ]
+    },
+    {
+      "id": "essential",
+      "title": "2. Zəruri kukilər",
+      "paragraphs": [
+        "Bu kukilər olmadan platforma düzgün işləyə bilməz:"
+      ],
+      "bullets": [
+        "Autentifikasiya sessiyası (daxil olmuş istifadəçilər)",
+        "Dil seçimi (az / en / ru)",
+        "Təhlükəsizlik və CSRF qorunması"
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "3. Analitika",
+      "paragraphs": [
+        "Aqreqat istifadə statistikası platformanı təkmilləşdirmək üçün toplana bilər. Şəxsi reklam profilləri yaratmaq məqsədilə məlumat satılmır."
+      ]
+    },
+    {
+      "id": "manage",
+      "title": "4. Kukiləri idarə etmək",
+      "paragraphs": [
+        "Brauzer parametrlərindən kukiləri silə və ya bloklaya bilərsiniz. Zəruri kukiləri söndürmək bəzi funksiyaların (məsələn, daxil olma) işləməməsinə səbəb ola bilər."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "5. Əlaqə",
+      "paragraphs": [
+        "Suallar: support@cars.az"
+      ]
+    }
+  ]
+}

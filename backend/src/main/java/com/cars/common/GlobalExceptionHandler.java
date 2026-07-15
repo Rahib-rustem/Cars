@@ -88,8 +88,21 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
+        String msg = ex.getMostSpecificCause() != null
+                ? ex.getMostSpecificCause().getMessage()
+                : ex.getMessage();
+        String lower = msg != null ? msg.toLowerCase() : "";
+        ErrorCode code = ErrorCode.DATA_INTEGRITY;
+        if (lower.contains("uq_content_pages_page_locale")
+                || lower.contains("content_pages_page_id_locale")
+                || (lower.contains("content_pages") && lower.contains("unique"))) {
+            code = ErrorCode.CONTENT_PAGE_ALREADY_EXISTS;
+        } else if (lower.contains("chk_content_pages_status")) {
+            code = ErrorCode.CONTENT_STATUS_INVALID;
+        }
+        log.warn("Data integrity violation mapped to {}: {}", code.getCode(), msg);
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), ErrorCode.DATA_INTEGRITY.getCode()));
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), code.getCode()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

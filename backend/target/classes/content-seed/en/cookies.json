@@ -1,0 +1,54 @@
+{
+  "type": "legal",
+  "meta": {
+    "title": "Cookie Policy — Cars.az",
+    "description": "Cookies used on Cars.az, their purpose, and how to manage them."
+  },
+  "hero": {
+    "title": "Cookie Policy",
+    "subtitle": "What cookies we use and why.",
+    "lastUpdated": "2026-07-01"
+  },
+  "sections": [
+    {
+      "id": "what",
+      "title": "1. What are cookies?",
+      "paragraphs": [
+        "Small text files stored in your browser to run the site, remember language, and support security."
+      ]
+    },
+    {
+      "id": "essential",
+      "title": "2. Essential cookies",
+      "paragraphs": [
+        "Required for the platform:"
+      ],
+      "bullets": [
+        "Authentication session",
+        "Language preference (az / en / ru)",
+        "Security and CSRF protection"
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "3. Analytics",
+      "paragraphs": [
+        "Aggregate usage stats may be collected to improve the product. We do not sell data for ad profiling."
+      ]
+    },
+    {
+      "id": "manage",
+      "title": "4. Managing cookies",
+      "paragraphs": [
+        "You can block or delete cookies in browser settings. Disabling essential cookies may break sign-in and other features."
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "5. Contact",
+      "paragraphs": [
+        "Questions: support@cars.az"
+      ]
+    }
+  ]
+}

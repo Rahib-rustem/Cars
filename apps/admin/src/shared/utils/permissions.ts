@@ -18,6 +18,8 @@ export const SIDEBAR_PERMISSIONS = [
   'dashboard.read',
   ...crudPermissions,
   'statistics.read',
+  'content.read',
+  'content.manage',
   ...SUPER_ADMIN_PERMISSIONS,
 ] as const;
 

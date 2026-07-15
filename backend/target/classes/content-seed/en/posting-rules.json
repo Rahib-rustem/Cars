@@ -1,0 +1,122 @@
+{
+  "type": "legal",
+  "meta": {
+    "title": "Rules — Cars.az",
+    "description": "Posting, media, pricing, and moderation rules on Cars.az."
+  },
+  "hero": {
+    "title": "Rules",
+    "subtitle": "Quality listings create a fair marketplace for everyone.",
+    "lastUpdated": "2026-07-15"
+  },
+  "sections": [
+    {
+      "id": "general-rules",
+      "title": "General principles",
+      "variant": "group",
+      "paragraphs": [
+        "On Cars.az every listing — free or paid add-ons — must meet the same quality standards. Violations may lead to rejection, removal, or account restrictions. Read this page before posting."
+      ]
+    },
+    {
+      "id": "placement",
+      "title": "1. Posting and limits",
+      "variant": "section",
+      "paragraphs": [
+        "1.1. Core features are free at launch; limits prevent spam.",
+        "1.2. Regular dealer: 5 active listings, 3 new per day, 30-day duration.",
+        "1.3. Verified salon: 50 active listings, 10 new per day, 90-day duration.",
+        "1.4. Multiple active listings for the same car are not allowed.",
+        "1.5. Sold or unavailable cars must not remain active.",
+        "1.6. Replacing listing content with a completely different car is prohibited — create a new listing."
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "2. Photos",
+      "variant": "section",
+      "paragraphs": [
+        "2.1. Minimum 1 photo required; 3 angles recommended: front, rear, and interior (except damaged cars).",
+        "2.2. Maximum: regular dealer — 10 photos; verified salon — 20.",
+        "2.3. Photos must be of your real car; clear, focused, and well lit.",
+        "2.4. Prohibited: screenshots, frames, watermarks, copies from other sites, AI-generated or heavily edited images.",
+        "2.5. Stickers or emojis hiding license plates or people are prohibited.",
+        "2.6. No ads, phone numbers, or other platform logos in photos.",
+        "2.7. Disclose accidents or serious defects clearly in the listing."
+      ]
+    },
+    {
+      "id": "video",
+      "title": "3. Video",
+      "variant": "section",
+      "paragraphs": [
+        "3.1. Video recommended: regular dealer — 1; verified salon — 2.",
+        "3.2. Video must show the real car; no ad overlays or third-party logos."
+      ]
+    },
+    {
+      "id": "price",
+      "title": "4. Price and credit",
+      "variant": "section",
+      "paragraphs": [
+        "4.1. The price field must show the full sale price.",
+        "4.2. If sold on credit, state terms in the description; do not put down payment in the price field.",
+        "4.3. AI price badge is market guidance — sellers must not manipulate pricing."
+      ]
+    },
+    {
+      "id": "description",
+      "title": "5. Description and accuracy",
+      "variant": "section",
+      "paragraphs": [
+        "5.1. Make, model, year, mileage, fuel, transmission, and other fields must be correct.",
+        "5.2. No offensive language, ads, or direct contact numbers in the description.",
+        "5.3. Description must match the form fields."
+      ]
+    },
+    {
+      "id": "moderation",
+      "title": "6. Moderation",
+      "variant": "section",
+      "paragraphs": [
+        "6.1. All listings pass automated and manual review.",
+        "6.2. Rejection reasons appear in the dashboard; you may fix and resubmit.",
+        "6.3. Repeat violations may lead to restrictions or account closure."
+      ]
+    },
+    {
+      "id": "restrictions",
+      "title": "7. Account restrictions",
+      "variant": "section",
+      "paragraphs": [
+        "7.1. Disrespect toward moderators, fake pricing, stolen photos, or systematic violations may lead to blocking.",
+        "7.2. Appeals: support@cars.az"
+      ]
+    },
+    {
+      "id": "dealers",
+      "title": "8. Dealers and salons",
+      "variant": "section",
+      "paragraphs": [
+        "8.1. Commercial activity may move accounts to dealer limits.",
+        "8.2. Verified salon requires tax ID, address, showroom photos, and business documents.",
+        "8.3. \"Official\" badge only with approved brand authorization.",
+        "8.4. Showroom photos may only be used for that salon's listings."
+      ]
+    },
+    {
+      "id": "support",
+      "title": "9. Support",
+      "variant": "section",
+      "paragraphs": [
+        "9.1. Technical and moderation: support@cars.az (business days, 09:00–18:00 UTC+4).",
+        "9.2. Dealer verification: dealers@cars.az",
+        "9.3. Include listing ID or registration email in your message."
+      ]
+    }
+  ],
+  "footnotes": [
+    "Listings may be removed without prior notice if rules are violated.",
+    "Cars.az rules are updated periodically; the current version is always on this page."
+  ]
+}

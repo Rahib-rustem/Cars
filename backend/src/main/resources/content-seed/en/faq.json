@@ -1,0 +1,86 @@
+{
+  "type": "faq",
+  "meta": {
+    "title": "FAQ — Cars.az",
+    "description": "Frequently asked questions about accounts, listings, dealer verification, payments, and safety on Cars.az."
+  },
+  "hero": {
+    "title": "Frequently asked questions",
+    "subtitle": "Can't find an answer? Contact us."
+  },
+  "categories": [
+    {
+      "id": "buyers",
+      "title": "For buyers",
+      "items": [
+        {
+          "id": "search",
+          "question": "Is browsing free?",
+          "answer": "Yes. Browsing and filtering are free. AI natural-language search is limited to 20 queries per day."
+        },
+        {
+          "id": "favorites",
+          "question": "How do I save listings?",
+          "answer": "Sign in with your phone number and tap the heart icon. You can save up to 50 listings."
+        },
+        {
+          "id": "inquiry",
+          "question": "How do I contact a seller?",
+          "answer": "Use \"Contact seller\" on the listing page. You can send up to 5 inquiries per day."
+        },
+        {
+          "id": "otp",
+          "question": "Why is SMS OTP required?",
+          "answer": "OTP verifies real users and reduces spam. Your number is not shared with third parties."
+        }
+      ]
+    },
+    {
+      "id": "sellers",
+      "title": "For sellers & dealers",
+      "items": [
+        {
+          "id": "post-free",
+          "question": "Is posting free?",
+          "answer": "Yes at launch. Limits on active listings and daily posts prevent spam."
+        },
+        {
+          "id": "limits",
+          "question": "How many listings can I post?",
+          "answer": "Regular dealer: 5 active, 3 per day. Verified salon: 50 active, 10 per day."
+        },
+        {
+          "id": "verification",
+          "question": "How does salon verification work?",
+          "answer": "Apply from Dashboard → Settings. Submit business documents and showroom photos. After review you receive the Salon badge."
+        },
+        {
+          "id": "moderation",
+          "question": "Why was my listing rejected?",
+          "answer": "Usually due to poor photos, inaccurate data, or prohibited content. Check the reason in your dashboard and resubmit."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Account & privacy",
+      "items": [
+        {
+          "id": "one-phone",
+          "question": "How many accounts per phone?",
+          "answer": "One buyer account per phone number for security and trust."
+        },
+        {
+          "id": "delete",
+          "question": "Can I delete my account?",
+          "answer": "Yes. Email support@cars.az. Data is removed per our Privacy Policy."
+        },
+        {
+          "id": "data",
+          "question": "What data do you collect?",
+          "answer": "Phone, email (dealers), listing content, and usage stats. See Privacy Policy for details."
+        }
+      ]
+    }
+  ]
+}

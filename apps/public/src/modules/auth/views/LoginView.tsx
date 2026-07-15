@@ -68,8 +68,10 @@ export function LoginView() {
 
         <p className="mt-4 text-center text-xs text-gray-400">
           {t('auth.terms.agree')}{' '}
-          <Link href="/terms" className="hover:underline">{t('auth.terms.link')}</Link>
+          <Link href="/pages/terms-and-conditions" className="hover:underline">{t('auth.terms.link')}</Link>
           {t('auth.terms.suffix') && <>{' '}{t('auth.terms.suffix')}</>}
+          {' · '}
+          <Link href="/pages/privacy" className="hover:underline">{t('footer.privacy')}</Link>
         </p>
       </div>
     </div>

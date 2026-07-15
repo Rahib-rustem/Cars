@@ -21,6 +21,8 @@ const UsersView      = lazy(() => import('./modules/users/views/UsersView').then
 const StatisticsView = lazy(() => import('./modules/statistics/views/StatisticsView').then(m => ({ default: m.StatisticsView })));
 const RolesView        = lazy(() => import('./modules/roles/views/RolesView').then(m => ({ default: m.RolesView })));
 const AdminUsersView   = lazy(() => import('./modules/admin-users/views/AdminUsersView').then(m => ({ default: m.AdminUsersView })));
+const ContentPageManageView = lazy(() => import('./modules/content/views/ContentPageManageView').then(m => ({ default: m.ContentPageManageView })));
+const PlatformSettingsView = lazy(() => import('./modules/content/views/PlatformSettingsView').then(m => ({ default: m.PlatformSettingsView })));
 
 function RedirectIfAuth({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading, isSuperAdmin } = useAuth();
@@ -71,6 +73,9 @@ function AppRoutes() {
           <Route path="users"      element={<ProtectedRoute requiredPermission="users.read"><UsersView /></ProtectedRoute>} />
           <Route path="admin-users" element={<ProtectedRoute requiredPermission="admin_users.manage"><AdminUsersView /></ProtectedRoute>} />
           <Route path="statistics" element={<ProtectedRoute requiredPermission="statistics.read"><StatisticsView /></ProtectedRoute>} />
+          <Route path="content" element={<Navigate to="/content/faq" replace />} />
+          <Route path="content/settings" element={<ProtectedRoute requiredPermission="settings.manage"><PlatformSettingsView /></ProtectedRoute>} />
+          <Route path="content/:pageId" element={<ProtectedRoute requiredPermission="content.read"><ContentPageManageView /></ProtectedRoute>} />
           <Route path="roles" element={<ProtectedRoute requiredPermission="roles.manage"><RolesView /></ProtectedRoute>} />
         </Route>
       </Routes>

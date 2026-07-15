@@ -13,7 +13,8 @@
     "./media": "./src/media/index.ts",
     "./listing-colors": "./src/listing-colors/index.ts",
     "./listing-suggestions": "./src/listing-suggestions/index.ts",
-    "./errors": "./src/errors/index.ts"
+    "./errors": "./src/errors/index.ts",
+    "./info": "./src/info/index.ts"
   },
   "devDependencies": {
     "@cars/types": "*"

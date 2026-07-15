@@ -55,11 +55,15 @@ export function Step3Media({
         t('listing.media.photoCount', { count: String(count), max: String(max) }),
       video: t('listing.media.video'),
       videoHint: t('listing.media.videoHint'),
+      videoUploaded: t('listing.media.videoUploaded'),
       uploadPhotos: t('listing.media.uploadPhotos'),
       uploadVideo: t('listing.media.uploadVideo'),
       formats: t('listing.media.formats'),
       videoFormats: t('listing.media.videoFormats'),
       primaryBadge: t('listing.media.primaryBadge'),
+      primaryHint: t('listing.media.primaryHint'),
+      reorderHint: t('listing.media.reorderHint'),
+      addMore: t('listing.media.addMore'),
       setPrimary: t('listing.media.setPrimary'),
       remove: t('listing.media.remove'),
       noPhotos: t('listing.media.noPhotos'),
@@ -68,6 +72,30 @@ export function Step3Media({
       uploading: t('listing.media.uploading'),
       previewPhoto: t('listing.media.previewPhoto'),
       previewVideo: t('listing.media.previewVideo'),
+      photoAngles: [
+        { id: 'front', label: t('listing.media.angle.front'), required: true },
+        { id: 'rear', label: t('listing.media.angle.rear'), required: true },
+        { id: 'interior', label: t('listing.media.angle.interior'), required: true },
+      ],
+      photoSlots: {
+        photosTitle: t('listing.media.photosTitle'),
+        prohibitedLabel: t('listing.media.prohibitedLabel'),
+        prohibitedText: t('listing.media.prohibitedText'),
+        addPhoto: t('listing.media.addPhoto'),
+        photoLimits: (min: number, max: number) =>
+          t('listing.media.photoLimits', { min: String(min), max: String(max) }),
+        primaryBadge: t('listing.media.primaryBadge'),
+        remove: t('listing.media.remove'),
+      },
+      videoSlot: {
+        videoTitle: t('listing.media.video'),
+        videoOptional: t('listing.media.guide.videoOptional'),
+        videoProhibited: t('listing.media.videoProhibited'),
+        addVideo: t('listing.media.addVideo'),
+        videoLimits: t('listing.media.videoLimits'),
+        videoUploaded: t('listing.media.videoUploaded'),
+        remove: t('listing.media.remove'),
+      },
     }),
     [t],
   );
@@ -162,6 +190,7 @@ export function Step3Media({
         imageUrls={form.imageUrls}
         videoUrl={form.videoUrl}
         maxImages={LISTING_MEDIA.maxImages}
+        minImages={3}
         uploading={uploading}
         uploadProgress={progress ? `${t('listing.media.uploading')} (${progress})` : undefined}
         error={uploadError}
@@ -170,8 +199,6 @@ export function Step3Media({
         onUploadImages={handleUploadImages}
         onUploadVideo={handleUploadVideo}
       />
-
-      <p className="text-xs text-gray-400">{t('listing.media.primaryHint')}</p>
 
       {form.imageUrls.length === 0 && (
         <Alert variant="warning">{t('listing.media.minPhotosWarning')}</Alert>
