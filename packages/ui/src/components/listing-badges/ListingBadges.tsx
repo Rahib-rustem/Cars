@@ -157,6 +157,76 @@ export function ListingFeatureBadges({
   );
 }
 
+/** Card overlay icons — turbo.az style (circles on photo, tooltip = full label). */
+const CARD_ICON_KEYS = [
+  'barterPossible',
+  'creditAvailable',
+  'hasShowroom',
+  'availableByOrder',
+  'isOfficial',
+] as const satisfies readonly ListingBadgeKey[];
+
+const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
+  barterPossible: 'bg-emerald-500 text-white shadow-sm',
+  creditAvailable: 'bg-amber-400 text-white shadow-sm',
+  hasShowroom: 'bg-sky-600 text-white shadow-sm',
+  availableByOrder: 'bg-violet-600 text-white shadow-sm',
+  isOfficial: 'bg-emerald-700 text-white shadow-sm',
+};
+
+export interface ListingCardFeatureIconsProps {
+  car: ListingBadgeValues;
+  getLabel: (key: ListingBadgeKey) => string;
+  requireVerifiedDealerForShowroom?: boolean;
+  className?: string;
+}
+
+export function ListingCardFeatureIcons({
+  car,
+  getLabel,
+  requireVerifiedDealerForShowroom = true,
+  className,
+}: ListingCardFeatureIconsProps) {
+  const icons = CARD_ICON_KEYS.filter((key) => {
+    if (!car[key]) return false;
+    if (key === 'hasShowroom' && requireVerifiedDealerForShowroom && !car.dealerVerified) {
+      return false;
+    }
+    return true;
+  });
+
+  if (icons.length === 0) return null;
+
+  return (
+    <div className={cn('flex items-center gap-1.5', className)}>
+      {icons.map((key) => {
+        const Icon = BADGE_ICON_COMPONENTS[key];
+        const label =
+          key === 'creditAvailable'
+            ? formatCreditLabel(getLabel(key), car.creditRate)
+            : getLabel(key);
+        return (
+          <span
+            key={key}
+            title={label}
+            aria-label={label}
+            className={cn(
+              'inline-flex h-6 w-6 items-center justify-center rounded-full',
+              CARD_ICON_SURFACE[key],
+            )}
+          >
+            {key === 'creditAvailable' ? (
+              <span className="text-[10px] font-bold leading-none">%</span>
+            ) : (
+              <Icon size={12} strokeWidth={2.5} />
+            )}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Map i18n translation keys to labels for picker/display. */
 export function listingBadgeLabelResolver<T extends string>(
   translate: (key: T) => string,

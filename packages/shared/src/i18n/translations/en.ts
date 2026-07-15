@@ -8,9 +8,12 @@ const en: TranslationDictionary = {
   'nav.post':      'Post a Car',
   'nav.login':     'Login',
   'nav.logout':    'Logout',
-  'nav.dashboard': 'Dashboard',
+  'nav.dashboard': 'Cabinet',
   'nav.search':    'Search',
   'nav.menu':      'Menu',
+  'nav.userMenu':  'Account menu',
+  'nav.phoneLabel': 'Mobile number',
+  'nav.phoneMissing': 'No phone number',
 
   'auth.buyer':  'Buyer',
   'auth.dealer': 'Dealer / Showroom',

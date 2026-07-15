@@ -126,7 +126,7 @@ export function FavoritesView() {
         />
       ) : (
         <>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {displayPage.content.map((car) => (
               <CarCard
                 key={car.id}

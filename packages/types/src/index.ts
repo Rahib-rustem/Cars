@@ -90,6 +90,7 @@ export interface AuthResponse {
   email: string;
   firstName: string;
   lastName: string;
+  phone?: string | null;
   role: Role;
   dealerId: number | null;
   /** Present for ADMIN role */

@@ -14,6 +14,7 @@ public class AuthResponse {
     private String email;
     private String firstName;
     private String lastName;
+    private String phone;
     private Role role;
     private Long dealerId;
     /** Populated for ADMIN users only */

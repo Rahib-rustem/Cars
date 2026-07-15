@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
@@ -5,6 +6,7 @@ import { AuthProvider } from '@/shared/contexts/AuthContext';
 import { FavoritesProvider } from '@/shared/contexts/FavoritesContext';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { OverlaysProvider } from '@/shared/components/OverlaysProvider';
+import { AUTH_HINT_COOKIE } from '@/shared/auth/constants';
 import { getSiteUrl, SITE_NAME } from '@cars/shared/seo';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
@@ -34,13 +36,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies();
+  const initialAuthHint = cookieStore.has(AUTH_HINT_COOKIE);
+
   return (
     <html lang="az" className={inter.variable} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col font-sans" suppressHydrationWarning>
         <I18nProvider>
           <OverlaysProvider>
-            <AuthProvider>
+            <AuthProvider initialAuthHint={initialAuthHint}>
               <FavoritesProvider>
                 {children}
               </FavoritesProvider>

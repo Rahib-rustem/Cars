@@ -11,6 +11,9 @@ const az = {
   'nav.dashboard': 'Kabinet',
   'nav.search':    'Axtar',
   'nav.menu':      'Menyu',
+  'nav.userMenu':  'Hesab menyusu',
+  'nav.phoneLabel': 'Mobil nömrə',
+  'nav.phoneMissing': 'Nömrə yoxdur',
 
   // ── Auth — general ────────────────────────────────────────────
   'auth.buyer':  'Alıcı',

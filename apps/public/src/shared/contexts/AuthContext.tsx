@@ -1,14 +1,26 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useLayoutEffect,
+  useCallback,
+} from 'react';
 import type { AuthResponse, Role } from '@cars/types';
 import { storage } from '@cars/shared';
+import {
+  AUTH_HINT_COOKIE,
+  AUTH_TOKEN_KEY,
+  AUTH_USER_KEY,
+} from '@/shared/auth/constants';
 
 interface AuthUser {
   id: number;
   email: string;
   firstName: string;
   lastName: string;
+  phone: string | null;
   role: Role;
   dealerId: number | null;
   token: string;
@@ -16,48 +28,130 @@ interface AuthUser {
 
 interface AuthContextValue {
   user: AuthUser | null;
+  /** False until local session has been read (useLayoutEffect) */
   isLoading: boolean;
   isAuthenticated: boolean;
+  /** True when a logged-in session is expected (cookie and/or user) — avoids avatar flash */
+  authHint: boolean;
   login: (response: AuthResponse) => void;
   logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const TOKEN_KEY = 'auth_token';
-const USER_KEY  = 'auth_user';
+function setAuthHintCookie(on: boolean) {
+  if (typeof document === 'undefined') return;
+  if (on) {
+    document.cookie = `${AUTH_HINT_COOKIE}=1; path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax`;
+  } else {
+    document.cookie = `${AUTH_HINT_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+  }
+}
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+function phoneFromEmail(email: string | undefined): string | null {
+  if (!email?.endsWith('@otp.placeholder')) return null;
+  const local = email.slice(0, -'@otp.placeholder'.length);
+  return local || null;
+}
+
+function normalizeStoredUser(raw: unknown, token: string): AuthUser | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const u = raw as Partial<AuthUser> & { id?: number };
+  if (u.id == null || !u.email || !u.role || !token) return null;
+  return {
+    id: u.id,
+    email: u.email,
+    firstName: u.firstName ?? '',
+    lastName: u.lastName ?? '',
+    phone: u.phone ?? phoneFromEmail(u.email),
+    role: u.role,
+    dealerId: u.dealerId ?? null,
+    token,
+  };
+}
+
+function toAuthUser(response: AuthResponse): AuthUser {
+  return {
+    id: response.userId,
+    email: response.email,
+    firstName: response.firstName,
+    lastName: response.lastName,
+    phone: response.phone ?? phoneFromEmail(response.email),
+    role: response.role,
+    dealerId: response.dealerId,
+    token: response.token,
+  };
+}
+
+function readStoredUser(): AuthUser | null {
+  const stored = storage.get(AUTH_USER_KEY);
+  const token = storage.get(AUTH_TOKEN_KEY);
+  if (!stored || !token) return null;
+  try {
+    return normalizeStoredUser(JSON.parse(stored), token);
+  } catch {
+    storage.remove(AUTH_USER_KEY);
+    storage.remove(AUTH_TOKEN_KEY);
+    return null;
+  }
+}
+
+export function AuthProvider({
+  children,
+  initialAuthHint = false,
+}: {
+  children: React.ReactNode;
+  /** From server cookie — keeps avatar visible on first paint */
+  initialAuthHint?: boolean;
+}) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [authHint, setAuthHint] = useState(initialAuthHint);
 
-  useEffect(() => {
-    const stored = storage.get(USER_KEY);
-    const token  = storage.get(TOKEN_KEY);
-    if (stored && token) {
-      try { setUser({ ...JSON.parse(stored), token }); }
-      catch { storage.remove(USER_KEY); storage.remove(TOKEN_KEY); }
+  // Restore session before browser paint → no avatar flash
+  useLayoutEffect(() => {
+    const restored = readStoredUser();
+    if (restored) {
+      setUser(restored);
+      setAuthHint(true);
+      setAuthHintCookie(true);
+    } else {
+      setUser(null);
+      setAuthHint(false);
+      setAuthHintCookie(false);
     }
     setIsLoading(false);
   }, []);
 
   const login = useCallback((response: AuthResponse) => {
-    const authUser: AuthUser = {
-      id: response.userId, email: response.email,
-      firstName: response.firstName, lastName: response.lastName,
-      role: response.role, dealerId: response.dealerId, token: response.token,
-    };
-    storage.set(TOKEN_KEY, response.token);
-    storage.set(USER_KEY, JSON.stringify(authUser));
+    const authUser = toAuthUser(response);
+    storage.set(AUTH_TOKEN_KEY, response.token);
+    storage.set(AUTH_USER_KEY, JSON.stringify(authUser));
+    setAuthHintCookie(true);
+    setAuthHint(true);
     setUser(authUser);
+    setIsLoading(false);
   }, []);
 
   const logout = useCallback(() => {
-    storage.remove(TOKEN_KEY); storage.remove(USER_KEY); setUser(null);
+    storage.remove(AUTH_TOKEN_KEY);
+    storage.remove(AUTH_USER_KEY);
+    setAuthHintCookie(false);
+    setAuthHint(false);
+    setUser(null);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, isAuthenticated: !!user, login, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        isLoading,
+        isAuthenticated: !!user,
+        authHint: authHint || !!user,
+        login,
+        logout,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

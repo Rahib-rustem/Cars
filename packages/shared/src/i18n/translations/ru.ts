@@ -469,6 +469,9 @@ const ru: TranslationDictionary = {
   'error.favorite.limit_reached': 'Достигнут лимит избранного (макс. 50)',
 
   'nav.menu': 'Меню',
+  'nav.userMenu': 'Меню аккаунта',
+  'nav.phoneLabel': 'Мобильный номер',
+  'nav.phoneMissing': 'Номер не указан',
 
   'dash.verify':    'Запросить верификацию',
 

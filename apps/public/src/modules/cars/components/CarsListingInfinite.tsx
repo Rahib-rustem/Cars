@@ -47,8 +47,8 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
   }
 
   return (
-    <div className="space-y-5">
-      <div className="flex min-h-6 items-center justify-between gap-4">
+    <div className="space-y-3">
+      <div className="flex min-h-5 items-center justify-between gap-4">
         <p className="text-sm text-gray-500 tabular-nums">
           {t('car.found.count', { count: String(totalElements) })}
         </p>
@@ -63,9 +63,9 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
         )}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {cars.map((car) => (
-          <div key={car.id} className="min-w-0" style={{ contain: 'layout' }}>
+          <div key={car.id} className="min-w-0 h-full" style={{ contain: 'layout' }}>
             <CarCard car={car} />
           </div>
         ))}
@@ -74,7 +74,7 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
           Array.from({ length: skeletonCount }, (_, i) => (
             <CarCardSkeleton
               key={`skeleton-${i}`}
-              className="min-w-0 motion-safe:animate-fadeIn"
+              className="min-w-0 h-full motion-safe:animate-fadeIn"
               style={{ animationDelay: `${i * 45}ms`, contain: 'layout' }}
             />
           ))}

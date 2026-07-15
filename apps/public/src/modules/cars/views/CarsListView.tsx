@@ -14,8 +14,8 @@ export function CarsListView({ searchParams }: CarsListViewProps) {
   return (
     <>
       <CarFilters initialParams={searchParams} basePath="/cars" />
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        <h1 className="mb-6 text-2xl font-bold text-gray-900">{t('car.title')}</h1>
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
+        <h1 className="mb-3 text-xl font-bold text-gray-900">{t('car.title')}</h1>
         <Suspense fallback={<CarsListingSkeleton />}>
           <CarsListingGrid searchParams={searchParams} />
         </Suspense>

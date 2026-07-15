@@ -2,20 +2,34 @@
 
 import type { Car } from '@cars/types';
 import { Badge } from '@cars/ui';
-import { ListingFeatureBadges, listingBadgeLabelResolver } from '@cars/ui/listing-badges';
+import {
+  ListingFeatureBadges,
+  ListingCardFeatureIcons,
+  listingBadgeLabelResolver,
+} from '@cars/ui/listing-badges';
 import { PRICE_BADGE_CONFIG } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface ListingBadgesProps {
-  car: Pick<Car, 'isOfficial' | 'hasShowroom' | 'vinVerified' | 'availableByOrder' | 'dealerVerified'>;
+  car: Pick<
+    Car,
+    | 'isOfficial'
+    | 'hasShowroom'
+    | 'vinVerified'
+    | 'availableByOrder'
+    | 'barterPossible'
+    | 'creditAvailable'
+    | 'creditRate'
+    | 'dealerVerified'
+  >;
   className?: string;
 }
 
-/** Overlay badges shown on top of card images */
+/** Turbo-style icon badges on listing card photos (barter, credit, salon, order). */
 export function ListingImageBadges({ car, className }: ListingBadgesProps) {
   const { t } = useI18n();
   return (
-    <ListingFeatureBadges
+    <ListingCardFeatureIcons
       car={car}
       getLabel={listingBadgeLabelResolver(t)}
       requireVerifiedDealerForShowroom

@@ -6,7 +6,7 @@ import { Button } from '@/design-system';
 
 async function getFeaturedCars(): Promise<Car[]> {
   try {
-    const res = await apiClient.get<Page<Car>>('/cars?size=6&sort=viewCount,desc');
+    const res = await apiClient.get<Page<Car>>('/cars?size=8&sort=viewCount,desc');
     return res.data.content;
   } catch {
     return [];
@@ -33,7 +33,7 @@ export async function FeaturedListings() {
           <p className="text-gray-400">Hələ elan yoxdur</p>
         </div>
       ) : (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {cars.map((car) => <CarCard key={car.id} car={car} />)}
         </div>
       )}
