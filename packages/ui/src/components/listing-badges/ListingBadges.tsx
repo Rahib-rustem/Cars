@@ -2,8 +2,10 @@
 
 import {
   LISTING_BADGE_KEYS,
+  LISTING_BADGE_PICKER_KEYS,
   LISTING_BADGE_LABEL_KEYS,
   LISTING_BADGE_VARIANTS,
+  isSalonBadgeActive,
   type ListingBadgeKey,
   type ListingBadgeValues,
 } from '@cars/shared/listing-badges';
@@ -57,7 +59,7 @@ export function ListingBadgePicker({
         <p className={cn('font-medium text-gray-700', compact ? 'text-xs' : 'text-sm')}>{title}</p>
       )}
       <div className={cn('grid gap-2', compact ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}>
-        {LISTING_BADGE_KEYS.map((key) => {
+        {LISTING_BADGE_PICKER_KEYS.map((key) => {
           const checked = Boolean(value[key]);
           const Icon = BADGE_ICON_COMPONENTS[key];
           const iconSize = compact ? 14 : 18;
@@ -126,11 +128,12 @@ export function ListingFeatureBadges({
   className,
 }: ListingFeatureBadgesProps) {
   const visible = LISTING_BADGE_KEYS.filter((key) => {
-    if (!car[key]) return false;
-    if (key === 'hasShowroom' && requireVerifiedDealerForShowroom && !car.dealerVerified) {
-      return false;
+    if (key === 'hasShowroom') {
+      return requireVerifiedDealerForShowroom
+        ? isSalonBadgeActive(car)
+        : Boolean(car.hasShowroom) || isSalonBadgeActive(car);
     }
-    return true;
+    return Boolean(car[key]);
   });
 
   if (visible.length === 0) return null;
@@ -188,11 +191,12 @@ export function ListingCardFeatureIcons({
   className,
 }: ListingCardFeatureIconsProps) {
   const icons = CARD_ICON_KEYS.filter((key) => {
-    if (!car[key]) return false;
-    if (key === 'hasShowroom' && requireVerifiedDealerForShowroom && !car.dealerVerified) {
-      return false;
+    if (key === 'hasShowroom') {
+      return requireVerifiedDealerForShowroom
+        ? isSalonBadgeActive(car)
+        : Boolean(car.hasShowroom) || isSalonBadgeActive(car);
     }
-    return true;
+    return Boolean(car[key]);
   });
 
   if (icons.length === 0) return null;

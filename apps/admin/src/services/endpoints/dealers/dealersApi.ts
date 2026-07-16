@@ -1,5 +1,12 @@
 import { baseApi } from '@/services/baseApi';
-import type { AdminDealer, DealerVerificationRequestDto, Page, DealerTier } from '@cars/types';
+import type {
+  AdminDealer,
+  AdminSalonReview,
+  DealerSalon,
+  DealerVerificationRequestDto,
+  Page,
+  DealerTier,
+} from '@cars/types';
 
 export interface DealersQueryParams {
   verified?: boolean;
@@ -56,7 +63,29 @@ export const dealersApi = baseApi.injectEndpoints({
         method: 'PATCH',
         body: { reason },
       }),
-      invalidatesTags: ['VerificationRequests'],
+      invalidatesTags: ['VerificationRequests', 'SalonReviews'],
+    }),
+    getSalonReviews: builder.query<Page<AdminSalonReview>, { page?: number; size?: number } | void>({
+      query: (params) => ({
+        url: '/admin/salon-reviews',
+        params: params ?? {},
+      }),
+      providesTags: ['SalonReviews'],
+    }),
+    approveSalonReview: builder.mutation<DealerSalon, number>({
+      query: (dealerId) => ({
+        url: `/admin/salon-reviews/${dealerId}/approve`,
+        method: 'PATCH',
+      }),
+      invalidatesTags: ['Dealers', 'SalonReviews', 'VerificationRequests', 'Statistics'],
+    }),
+    rejectSalonReview: builder.mutation<DealerSalon, { dealerId: number; reason: string }>({
+      query: ({ dealerId, reason }) => ({
+        url: `/admin/salon-reviews/${dealerId}/reject`,
+        method: 'PATCH',
+        body: { reason },
+      }),
+      invalidatesTags: ['SalonReviews', 'VerificationRequests'],
     }),
     getDealer: builder.query<AdminDealer, number>({
       query: (id) => `/admin/dealers/${id}`,
@@ -113,4 +142,7 @@ export const {
   useGetVerificationRequestsQuery,
   useApproveVerificationRequestMutation,
   useRejectVerificationRequestMutation,
+  useGetSalonReviewsQuery,
+  useApproveSalonReviewMutation,
+  useRejectSalonReviewMutation,
 } = dealersApi;

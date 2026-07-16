@@ -4,11 +4,11 @@ import {
   useVerifyDealerMutation,
   useDisableDealerMutation,
   useDeleteDealerMutation,
-  useGetVerificationRequestsQuery,
-  useApproveVerificationRequestMutation,
-  useRejectVerificationRequestMutation,
+  useGetSalonReviewsQuery,
+  useApproveSalonReviewMutation,
+  useRejectSalonReviewMutation,
 } from '@/services/endpoints/dealers/dealersApi';
-import type { AdminDealer, DealerVerificationFilter, DealerVerificationRequestDto } from '@cars/types';
+import type { AdminDealer, AdminSalonReview, DealerVerificationFilter } from '@cars/types';
 import { DealerVerificationFilter as DVF } from '@cars/types';
 import {
   Button,
@@ -93,14 +93,16 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
         key: 'verified',
         label: t('car.status'),
         sortable: true,
-        render: (d) =>
-          d.verified ? (
-            <Badge variant="green">
-              {t('admin.dealers.verified')} · {d.tier}
+        render: (d) => (
+          <div className="flex flex-wrap gap-1">
+            <Badge variant={d.salonStatus === 'ACTIVE' ? 'green' : d.verified ? 'blue' : 'orange'}>
+              {t(`admin.salon.status.${d.salonStatus ?? (d.verified ? 'READY' : 'NONE')}`)}
             </Badge>
-          ) : (
-            <Badge variant="orange">{t('status.pending')}</Badge>
-          ),
+            {d.profileChangeStatus === 'PENDING' && (
+              <Badge variant="orange">{t('admin.salon.profilePending')}</Badge>
+            )}
+          </div>
+        ),
       },
       {
         key: 'createdAt',
@@ -204,20 +206,17 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
   );
 }
 
-function VerificationRequestsTab() {
+function SalonReviewsTab() {
   const table = useServerTable(20);
   const toast = useToast();
-  const { data: page, isLoading, isFetching } = useGetVerificationRequestsQuery({
-    status: 'PENDING',
-    ...table.queryParams,
-  });
-  const [approve] = useApproveVerificationRequestMutation();
-  const [reject] = useRejectVerificationRequestMutation();
+  const { data: page, isLoading, isFetching } = useGetSalonReviewsQuery(table.queryParams);
+  const [approve] = useApproveSalonReviewMutation();
+  const [reject] = useRejectSalonReviewMutation();
   const [rejectTarget, setRejectTarget] = useState<number | null>(null);
   const [rejectReason, setRejectReason] = useState('');
   const [loadingId, setLoadingId] = useState<number | null>(null);
 
-  const columns = useMemo<DataTableColumn<DealerVerificationRequestDto>[]>(
+  const columns = useMemo<DataTableColumn<AdminSalonReview>[]>(
     () => [
       {
         key: 'companyName',
@@ -229,27 +228,39 @@ function VerificationRequestsTab() {
           </div>
         ),
       },
-      { key: 'businessRegNo', label: t('admin.verification.regNo') },
-      { key: 'taxId', label: t('admin.verification.taxId') },
       {
-        key: 'showroomAddress',
-        label: t('admin.verification.address'),
-        render: (r) => r.showroomAddress ?? '—',
+        key: 'kind',
+        label: t('admin.salon.kind'),
+        render: (r) => (
+          <Badge variant={r.kind === 'FIRST_SUBMIT' ? 'blue' : 'orange'}>
+            {t(`admin.salon.kind.${r.kind}`)}
+          </Badge>
+        ),
       },
       {
-        key: 'createdAt',
+        key: 'pending',
+        label: t('admin.verification.address'),
+        render: (r) => r.pending?.address ?? r.published?.address ?? '—',
+      },
+      {
+        key: 'taxId',
+        label: t('admin.verification.taxId'),
+        render: (r) => r.pending?.taxId ?? '—',
+      },
+      {
+        key: 'updatedAt',
         label: t('admin.users.registered'),
-        sortable: true,
-        render: (r) => formatShortDate(r.createdAt),
+        render: (r) => (r.updatedAt ? formatShortDate(r.updatedAt) : '—'),
       },
     ],
     [],
   );
 
-  async function handleApprove(id: number) {
-    setLoadingId(id);
+  async function handleApprove(dealerId: number) {
+    setLoadingId(dealerId);
     try {
-      await approve(id).unwrap();
+      await approve(dealerId).unwrap();
+      toast.success(t('toast.dealers.verified'));
     } catch (err) {
       toast.error(getApiErrorMessage(err, t('common.error'), t));
     } finally {
@@ -261,7 +272,7 @@ function VerificationRequestsTab() {
     if (!rejectTarget || !rejectReason.trim()) return;
     setLoadingId(rejectTarget);
     try {
-      await reject({ id: rejectTarget, reason: rejectReason.trim() }).unwrap();
+      await reject({ dealerId: rejectTarget, reason: rejectReason.trim() }).unwrap();
       setRejectTarget(null);
       setRejectReason('');
     } catch (err) {
@@ -279,23 +290,27 @@ function VerificationRequestsTab() {
         labels={getTableLabels()}
         loading={isLoading || isFetching}
         emptyIcon="📋"
-        storageKey="admin-verification"
+        storageKey="admin-salon-reviews"
         serverSide
         searchable={false}
         pagination={table.paginationProps(page)}
-        rowKey="id"
+        rowKey="dealerId"
         actions={(r) => (
           <PermissionGate permission="dealers.update">
             <div className="flex gap-2">
               <Button
                 size="sm"
                 variant="secondary"
-                onClick={() => { setRejectTarget(r.id); setRejectReason(''); }}
-                isLoading={loadingId === r.id}
+                onClick={() => { setRejectTarget(r.dealerId); setRejectReason(''); }}
+                isLoading={loadingId === r.dealerId}
               >
                 {t('action.reject')}
               </Button>
-              <Button size="sm" onClick={() => handleApprove(r.id)} isLoading={loadingId === r.id}>
+              <Button
+                size="sm"
+                onClick={() => handleApprove(r.dealerId)}
+                isLoading={loadingId === r.dealerId}
+              >
                 {t('action.approve')}
               </Button>
             </div>
@@ -349,7 +364,7 @@ export function DealersView() {
       <Tabs
         tabs={[
           { key: 'dealers', label: t('admin.dealers.tab.all') },
-          { key: 'verification', label: t('admin.dealers.tab.verification') },
+          { key: 'verification', label: t('admin.dealers.tab.salonReviews') },
         ]}
         active={tab}
         onChange={setTab}
@@ -358,7 +373,7 @@ export function DealersView() {
       {tab === 'dealers' ? (
         <DealersTab onEdit={setEditing} />
       ) : (
-        <VerificationRequestsTab />
+        <SalonReviewsTab />
       )}
 
       {creating && <DealerFormModal onClose={() => setCreating(false)} />}

@@ -127,7 +127,9 @@ public class CarService {
                 .location(request.getLocation())
                 .country(request.getCountry())
                 .isOfficial(Boolean.TRUE.equals(request.getIsOfficial()))
-                .hasShowroom(Boolean.TRUE.equals(request.getHasShowroom()))
+                // Verified salons always get Salon badge on new listings
+                .hasShowroom(Boolean.TRUE.equals(request.getHasShowroom())
+                        || (dealer != null && dealer.isSalonActive()))
                 .vinVerified(Boolean.TRUE.equals(request.getVinVerified()))
                 .availableByOrder(Boolean.TRUE.equals(request.getAvailableByOrder()))
                 .creditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()))

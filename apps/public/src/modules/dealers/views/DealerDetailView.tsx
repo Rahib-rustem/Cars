@@ -51,7 +51,21 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
     <>
       <JsonLd data={[dealerSchema(dealer), breadcrumbs]} />
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <div className="relative mb-6 h-48 w-full bg-gradient-to-br from-gray-200 to-gray-300 sm:h-64">
+        {dealer.coverPhotoUrl ? (
+          <Image
+            src={dealer.coverPhotoUrl}
+            alt=""
+            fill
+            className="object-cover"
+            sizes="100vw"
+            priority
+          />
+        ) : null}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <nav className="mb-6 text-sm text-gray-500" aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li><Link href="/" className="hover:text-gray-700">{t('nav.home')}</Link></li>
@@ -62,30 +76,32 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
           </ol>
         </nav>
 
-        <div className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-start">
-          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gray-100">
+        <div className="mb-8 flex flex-col gap-6 sm:-mt-16 sm:flex-row sm:items-end">
+          <div className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-white shadow-md">
             {dealer.logoUrl ? (
               <Image
                 src={dealer.logoUrl}
                 alt={dealer.companyName}
                 fill
                 className="object-cover"
-                sizes="80px"
+                sizes="96px"
                 priority
               />
             ) : (
-              <BuildingIcon size={36} className="text-gray-300" />
+              <BuildingIcon size={40} className="text-gray-300" />
             )}
           </div>
-          <div className="flex-1">
+          <div className="flex-1 pb-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold text-gray-900">{dealer.companyName}</h1>
+              <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">{dealer.companyName}</h1>
               {dealer.verified && (
                 <Badge variant="green">{t('dealer.verified')}</Badge>
               )}
             </div>
             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
-              {dealer.city && <span>{dealer.city}</span>}
+              {(dealer.address || dealer.city) && (
+                <span>{[dealer.address, dealer.city].filter(Boolean).join(', ')}</span>
+              )}
               {sinceYear && (
                 <span>{t('dealer.since', { year: String(sinceYear) })}</span>
               )}
@@ -97,7 +113,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
           </div>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-8 pb-10 lg:grid-cols-3">
           <aside className="lg:col-span-1">
             <DealerContactCard dealer={dealer} />
           </aside>

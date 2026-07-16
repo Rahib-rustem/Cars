@@ -2,6 +2,8 @@ package com.cars.dealer;
 
 import com.cars.car.CarRepository;
 import com.cars.car.CarStatus;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.dealer.dto.DealerPublicResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -15,22 +17,34 @@ public class DealerPublicService {
 
     private final DealerRepository dealerRepository;
     private final CarRepository carRepository;
-    private final DealerService dealerService;
 
     @Transactional(readOnly = true)
-    public Page<DealerPublicResponse> getPublicDealers(Pageable pageable) {
-        return dealerRepository.findAll(pageable)
+    public Page<DealerPublicResponse> getPublicDealers(String search, Pageable pageable) {
+        String q = search != null ? search.trim() : null;
+        return dealerRepository.findActivePublic(q, pageable)
                 .map(dealer -> toPublicResponse(dealer, false));
     }
 
     @Transactional(readOnly = true)
     public DealerPublicResponse getPublicById(Long id) {
-        return toPublicResponse(dealerService.getDealerById(id), true);
+        Dealer dealer = dealerRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "id", id));
+        requireActive(dealer);
+        return toPublicResponse(dealer, true);
     }
 
     @Transactional(readOnly = true)
     public DealerPublicResponse getPublicBySlug(String slug) {
-        return toPublicResponse(dealerService.getDealerBySlug(slug), true);
+        Dealer dealer = dealerRepository.findBySlug(slug)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "slug", slug));
+        requireActive(dealer);
+        return toPublicResponse(dealer, true);
+    }
+
+    private void requireActive(Dealer dealer) {
+        if (!dealer.isSalonActive()) {
+            throw ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "id", dealer.getId());
+        }
     }
 
     private DealerPublicResponse toPublicResponse(Dealer dealer, boolean includeContactEmail) {
@@ -50,7 +64,7 @@ public class DealerPublicService {
                 .whatsapp(dealer.getWhatsapp())
                 .workingHours(dealer.getWorkingHours())
                 .slug(dealer.getSlug())
-                .verified(dealer.isVerified())
+                .verified(dealer.isSalonActive())
                 .tier(dealer.getTier())
                 .offersFinancing(Boolean.TRUE.equals(dealer.getOffersFinancing()))
                 .offersTradeIn(Boolean.TRUE.equals(dealer.getOffersTradeIn()))

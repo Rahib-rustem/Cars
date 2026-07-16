@@ -1,0 +1,44 @@
+---
+description: FORBIDDEN — raw HTML interactive controls; must use design system Button/Input/etc.
+alwaysApply: true
+---
+
+# No raw HTML interactive UI (hard ban)
+
+These rules override convenience. Violating them is a **bug**, not a style preference.
+
+## Forbidden in `apps/public` and `apps/admin`
+
+Never ship user-facing interactive UI as raw HTML:
+
+| Forbidden | Required instead |
+|-----------|------------------|
+| `<button>` | `Button` from `@/design-system` (public) or `@cars/ui/components` (admin) |
+| `<input>` (text/number/email/password/checkbox/radio) | `Input` / `Checkbox` / design-system controls |
+| `<textarea>` | `Textarea` |
+| `<select>` | `Select` / `SearchableSelect` / `CitySelect` |
+| `<table>` for data lists | `DataTable` + `useServerTable` |
+| Unstyled clickable `<div onClick>` / `<span onClick>` as buttons | `Button` |
+| `window.confirm` / `alert` / `prompt` | `@cars/ui/overlays` (`useConfirm`, `Modal`, toast) |
+
+## Hardcoded UI copy — also forbidden
+
+Never put user-visible strings in JSX/TS as literals. Always `t('…')` with keys in **az + en + ru**.
+
+## Native file input — only exception
+
+`<input type="file">` is allowed **only** when:
+
+1. It is **visually hidden** (`className="sr-only"` or equivalent + not shown as the control), and  
+2. The user activates it via a design-system **`Button`** (`onClick` → `inputRef.current?.click()`), and  
+3. Remove/cancel actions around the upload use **`Button`**, not raw `<button>`.
+
+Prefer existing media components (`PhotoUploadSlots`, listing media gallery) when uploading listing photos.
+
+## Before finishing any UI change
+
+- [ ] Grep the diff for `<button`, `<input`, `<select`, `<textarea`, `<table` — none remain as visible controls
+- [ ] All new strings have az/en/ru keys
+- [ ] Interactive pieces import from design system / `@cars/ui/*`
+
+If a primitive is missing from the design system, **add it to `packages/ui`** — do not invent one-off raw HTML in a feature view.

@@ -3,6 +3,7 @@ package com.cars.auth;
 import com.cars.admin.AdminPermissionService;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import com.cars.common.SlugService;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerRepository;
 import com.cars.email.EmailService;
@@ -32,6 +33,7 @@ public class AuthService {
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
+    private final SlugService slugService;
 
     @org.springframework.beans.factory.annotation.Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
@@ -75,6 +77,8 @@ public class AuthService {
                     .companyName(request.getCompanyName())
                     .user(user)
                     .build();
+            dealer = dealerRepository.save(dealer);
+            dealer.setSlug(slugService.generateDealerSlug(dealer.getCompanyName(), dealer.getId()));
             dealer = dealerRepository.save(dealer);
             dealerId = dealer.getId();
         }

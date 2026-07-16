@@ -32,6 +32,8 @@ public class AdminService {
     private final CarRepository carRepository;
     private final CarService carService;
     private final DealerRepository dealerRepository;
+    private final DealerService dealerService;
+    private final DealerSalonService dealerSalonService;
     private final UserRepository userRepository;
     private final DealerVerificationRepository verificationRepository;
     private final NotificationService notificationService;
@@ -159,12 +161,11 @@ public class AdminService {
     @Transactional
     public AdminDealerResponse verifyDealer(Long id, VerifyDealerRequest request, User admin) {
         Dealer dealer = getDealerOrThrow(id);
-        dealer.setVerified(true);
-        dealer.setTier(request.getTier());
-        dealer.setVerifiedAt(LocalDateTime.now());
-        dealer.setVerifiedBy(admin);
-        Dealer saved = dealerRepository.save(dealer);
-        notificationService.dealerVerified(dealer.getUser().getId(), dealer.getCompanyName());
+        // One-click admin verify → READY (dealer activates) unless already ACTIVE
+        boolean activate = dealer.getSalonStatus() == SalonStatus.ACTIVE;
+        dealerSalonService.adminMarkReady(dealer, admin, request.getTier(), activate);
+        Dealer saved = getDealerOrThrow(id);
+        notificationService.dealerVerified(saved.getUser().getId(), saved.getCompanyName());
         return mapDealer(saved);
     }
 
@@ -172,6 +173,10 @@ public class AdminService {
     public AdminDealerResponse disableDealer(Long id) {
         Dealer dealer = getDealerOrThrow(id);
         dealer.setVerified(false);
+        if (dealer.getSalonStatus() == SalonStatus.ACTIVE) {
+            dealer.setSalonStatus(SalonStatus.READY);
+            carRepository.clearShowroomForDealer(dealer.getId());
+        }
         User user = dealer.getUser();
         user.setEnabled(false);
         userRepository.save(user);
@@ -386,15 +391,25 @@ public class AdminService {
         if (!"PENDING".equals(req.getStatus())) {
             throw ApiErrors.conflict(ErrorCode.VERIFICATION_NOT_PENDING);
         }
-        req.setStatus("APPROVED");
-        req.setReviewedBy(admin);
-        req.setReviewedAt(LocalDateTime.now());
-        verificationRepository.save(req);
-
-        VerifyDealerRequest verifyReq = new VerifyDealerRequest();
-        verifyReq.setTier(DealerTier.TIER_2);
-        verifyDealer(req.getDealer().getId(), verifyReq, admin);
-        return AdminVerificationRequestResponse.from(req);
+        Long dealerId = req.getDealer().getId();
+        // Bridge legacy verification-only rows into salon moderation state
+        Dealer dealer = getDealerOrThrow(dealerId);
+        if (dealer.getSalonStatus() != SalonStatus.PENDING_REVIEW
+                && dealer.getProfileChangeStatus() != ProfileChangeStatus.PENDING) {
+            if (dealer.getPendingProfile() == null) {
+                SalonProfileData pending = com.cars.dealer.dto.DealerSalonResponse.publishedFrom(dealer);
+                pending.setAddress(req.getShowroomAddress());
+                pending.setBusinessRegNo(req.getBusinessRegNo());
+                pending.setTaxId(req.getTaxId());
+                pending.setDocuments(req.getDocuments());
+                dealer.setPendingProfile(pending);
+            }
+            dealer.setSalonStatus(SalonStatus.PENDING_REVIEW);
+            dealerRepository.save(dealer);
+        }
+        dealerSalonService.approve(dealerId, admin);
+        DealerVerificationRequest refreshed = getVerificationRequestOrThrow(id);
+        return AdminVerificationRequestResponse.from(refreshed);
     }
 
     @Transactional
@@ -405,14 +420,31 @@ public class AdminService {
         if (!"PENDING".equals(req.getStatus())) {
             throw ApiErrors.conflict(ErrorCode.VERIFICATION_NOT_PENDING);
         }
-        req.setStatus("REJECTED");
-        req.setRejectionReason(reason);
-        req.setReviewedBy(admin);
-        req.setReviewedAt(LocalDateTime.now());
-        DealerVerificationRequest saved = verificationRepository.save(req);
-        notificationService.dealerVerificationRejected(
-                req.getDealer().getUser().getId(), reason);
-        return AdminVerificationRequestResponse.from(saved);
+        Long dealerId = req.getDealer().getId();
+        Dealer dealer = getDealerOrThrow(dealerId);
+        if (dealer.getSalonStatus() != SalonStatus.PENDING_REVIEW
+                && dealer.getProfileChangeStatus() != ProfileChangeStatus.PENDING) {
+            dealer.setSalonStatus(SalonStatus.PENDING_REVIEW);
+            dealerRepository.save(dealer);
+        }
+        dealerSalonService.reject(dealerId, reason, admin);
+        DealerVerificationRequest refreshed = getVerificationRequestOrThrow(id);
+        return AdminVerificationRequestResponse.from(refreshed);
+    }
+
+    public Page<com.cars.dealer.dto.AdminSalonReviewResponse> getSalonReviews(Pageable pageable) {
+        return dealerSalonService.findPendingReviews(pageable)
+                .map(com.cars.dealer.dto.AdminSalonReviewResponse::from);
+    }
+
+    @Transactional
+    public com.cars.dealer.dto.DealerSalonResponse approveSalonReview(Long dealerId, User admin) {
+        return dealerSalonService.approve(dealerId, admin);
+    }
+
+    @Transactional
+    public com.cars.dealer.dto.DealerSalonResponse rejectSalonReview(Long dealerId, String reason, User admin) {
+        return dealerSalonService.reject(dealerId, reason, admin);
     }
 
     private DealerVerificationRequest getVerificationRequestOrThrow(Long id) {

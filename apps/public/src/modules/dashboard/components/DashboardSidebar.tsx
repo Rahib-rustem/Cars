@@ -6,7 +6,7 @@ import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import {
-  BarChartIcon, CarIcon, ChatBubbleIcon, UserIcon, PlusIcon,
+  BarChartIcon, CarIcon, ChatBubbleIcon, UserIcon, PlusIcon, BadgeCheckIcon,
 } from '@cars/ui/icons';
 import type { ComponentType, SVGProps } from 'react';
 
@@ -20,10 +20,11 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { href: '/dashboard',            labelKey: 'dash.overview',   Icon: BarChartIcon,   exact: true },
-  { href: '/dashboard/listings',   labelKey: 'dash.listings',   Icon: CarIcon },
-  { href: '/dashboard/inquiries',  labelKey: 'dash.inquiries',  Icon: ChatBubbleIcon },
-  { href: '/account',              labelKey: 'dash.account',    Icon: UserIcon },
+  { href: '/dashboard',              labelKey: 'dash.overview',  Icon: BarChartIcon,   exact: true },
+  { href: '/dashboard/listings',     labelKey: 'dash.listings',  Icon: CarIcon },
+  { href: '/dashboard/inquiries',    labelKey: 'dash.inquiries', Icon: ChatBubbleIcon },
+  { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon },
+  { href: '/account',                labelKey: 'dash.account',   Icon: UserIcon },
 ];
 
 interface DashboardSidebarProps {

@@ -15,6 +15,7 @@ public class DealerService {
     private final DealerRepository dealerRepository;
     private final DealerVerificationRepository verificationRepository;
     private final SlugService slugService;
+    private final DealerSalonService dealerSalonService;
 
     public Dealer getDealerByUserId(Long userId) {
         return dealerRepository.findByUserId(userId)
@@ -33,19 +34,21 @@ public class DealerService {
 
     @Transactional
     public Dealer updateProfile(Long userId, DealerProfileUpdateRequest request) {
-        Dealer dealer = getDealerByUserId(userId);
-        dealer.setDescription(request.getDescription());
-        dealer.setWebsite(request.getWebsite());
-        dealer.setAddress(request.getAddress());
-        dealer.setCity(request.getCity());
-        dealer.setPhone(request.getPhone());
-        dealer.setWhatsapp(request.getWhatsapp());
-        dealer.setWorkingHours(request.getWorkingHours());
-        dealer.setOffersFinancing(request.getOffersFinancing());
-        dealer.setOffersTradeIn(request.getOffersTradeIn());
-        dealer.setOffersWarranty(request.getOffersWarranty());
-        dealer.setOffersTestDrive(request.getOffersTestDrive());
-        return dealerRepository.save(dealer);
+        // Public-facing fields go through salon moderation (draft / pending change)
+        com.cars.dealer.dto.SalonProfileRequest salonReq = new com.cars.dealer.dto.SalonProfileRequest();
+        salonReq.setDescription(request.getDescription());
+        salonReq.setWebsite(request.getWebsite());
+        salonReq.setAddress(request.getAddress());
+        salonReq.setCity(request.getCity());
+        salonReq.setPhone(request.getPhone());
+        salonReq.setWhatsapp(request.getWhatsapp());
+        salonReq.setWorkingHours(request.getWorkingHours());
+        salonReq.setOffersFinancing(request.getOffersFinancing());
+        salonReq.setOffersTradeIn(request.getOffersTradeIn());
+        salonReq.setOffersWarranty(request.getOffersWarranty());
+        salonReq.setOffersTestDrive(request.getOffersTestDrive());
+        dealerSalonService.saveDraft(userId, salonReq);
+        return getDealerByUserId(userId);
     }
 
     @Transactional
@@ -68,6 +71,13 @@ public class DealerService {
             throw ApiErrors.conflict(ErrorCode.DEALER_VERIFICATION_PENDING);
         }
 
+        // Keep profile address in sync when dealer applies for Salon
+        if (dealer.getAddress() == null || dealer.getAddress().isBlank()) {
+            dealer.setAddress(request.getShowroomAddress());
+            dealerRepository.save(dealer);
+        }
+        generateSlugIfMissing(dealer.getId());
+
         DealerVerificationRequest verReq = DealerVerificationRequest.builder()
                 .dealer(dealer)
                 .showroomAddress(request.getShowroomAddress())
@@ -82,7 +92,7 @@ public class DealerService {
     public DealerVerificationRequest getVerificationStatus(Long userId) {
         Dealer dealer = getDealerByUserId(userId);
         return verificationRepository
-                .findFirstByDealerIdAndStatusOrderByCreatedAtDesc(dealer.getId(), "PENDING")
+                .findFirstByDealerIdOrderByCreatedAtDesc(dealer.getId())
                 .orElse(null);
     }
 }

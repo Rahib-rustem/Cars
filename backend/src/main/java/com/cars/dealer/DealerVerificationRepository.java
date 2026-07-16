@@ -14,5 +14,7 @@ public interface DealerVerificationRepository extends JpaRepository<DealerVerifi
 
     Optional<DealerVerificationRequest> findFirstByDealerIdAndStatusOrderByCreatedAtDesc(Long dealerId, String status);
 
+    Optional<DealerVerificationRequest> findFirstByDealerIdOrderByCreatedAtDesc(Long dealerId);
+
     boolean existsByDealerIdAndStatus(Long dealerId, String status);
 }

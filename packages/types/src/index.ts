@@ -51,6 +51,10 @@ export type PriceBadge = 'GREAT_DEAL' | 'GOOD_PRICE' | 'FAIR' | 'HIGH_PRICE' | '
 
 export type DealerTier = 'TIER_1' | 'TIER_2';
 
+export type SalonStatus = 'NONE' | 'DRAFT' | 'PENDING_REVIEW' | 'READY' | 'ACTIVE';
+
+export type ProfileChangeStatus = 'NONE' | 'PENDING' | 'REJECTED';
+
 export type NotificationType = 'INFO' | 'SUCCESS' | 'WARNING' | 'ERROR';
 
 export type NotificationCategory =
@@ -341,6 +345,70 @@ export interface DealerVerificationRequest {
   documents?: string[];
 }
 
+export interface DealerVerificationStatus {
+  id?: number;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED' | string;
+  showroomAddress?: string | null;
+  businessRegNo?: string | null;
+  taxId?: string | null;
+  documents?: string[] | null;
+  rejectionReason?: string | null;
+  createdAt?: string | null;
+  reviewedAt?: string | null;
+  dealerVerified: boolean;
+}
+
+export interface SalonProfileData {
+  companyName?: string | null;
+  description?: string | null;
+  logoUrl?: string | null;
+  coverPhotoUrl?: string | null;
+  website?: string | null;
+  address?: string | null;
+  city?: string | null;
+  phone?: string | null;
+  whatsapp?: string | null;
+  workingHours?: string | null;
+  offersFinancing?: boolean | null;
+  offersTradeIn?: boolean | null;
+  offersWarranty?: boolean | null;
+  offersTestDrive?: boolean | null;
+  businessRegNo?: string | null;
+  taxId?: string | null;
+  documents?: string[] | null;
+}
+
+export interface DealerSalon {
+  dealerId: number;
+  salonStatus: SalonStatus;
+  profileChangeStatus: ProfileChangeStatus;
+  profileRejectReason?: string | null;
+  verified: boolean;
+  tier: DealerTier;
+  slug?: string | null;
+  published: SalonProfileData;
+  pending?: SalonProfileData | null;
+  canActivate: boolean;
+  canDeactivate: boolean;
+  canSubmit: boolean;
+  canEdit: boolean;
+}
+
+export type AdminSalonReviewKind = 'FIRST_SUBMIT' | 'PROFILE_CHANGE';
+
+export interface AdminSalonReview {
+  dealerId: number;
+  companyName: string;
+  email?: string | null;
+  phone?: string | null;
+  kind: AdminSalonReviewKind;
+  salonStatus: SalonStatus;
+  profileChangeStatus: ProfileChangeStatus;
+  published: SalonProfileData;
+  pending?: SalonProfileData | null;
+  updatedAt?: string | null;
+}
+
 // ─────────────────────────────────────────────
 // Inquiry
 // ─────────────────────────────────────────────
@@ -451,6 +519,8 @@ export interface AdminDealer {
   slug: string | null;
   verified: boolean;
   tier: DealerTier;
+  salonStatus?: SalonStatus;
+  profileChangeStatus?: ProfileChangeStatus;
   activeCarsCount: number;
   totalCarsCount: number;
   verifiedAt: string | null;

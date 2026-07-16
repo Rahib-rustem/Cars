@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '../../cn';
-import { CameraIcon, StarIcon, TrashIcon, XIcon } from '../icons';
+import { CameraIcon, StarIcon, TrashIcon } from '../icons';
 import { CarAngleArt, type PhotoAngleGuideItem } from './ListingMediaGuide';
 
 const SLOT_SIZE = 'h-[108px] w-[108px]';

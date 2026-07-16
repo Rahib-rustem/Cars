@@ -93,6 +93,13 @@ public enum ErrorCode {
     VERIFICATION_NOT_PENDING("verification.not_pending"),
     DEALER_ALREADY_VERIFIED("dealer.already_verified"),
     DEALER_VERIFICATION_PENDING("dealer.verification_pending"),
+    SALON_NOT_READY("salon.not_ready"),
+    SALON_NOT_ACTIVE("salon.not_active"),
+    SALON_ALREADY_ACTIVE("salon.already_active"),
+    SALON_PENDING_REVIEW("salon.pending_review"),
+    SALON_PROFILE_PENDING("salon.profile_pending"),
+    SALON_NO_PENDING("salon.no_pending"),
+    SALON_ADDRESS_REQUIRED("salon.address_required"),
     DATA_INTEGRITY("data.integrity_violation"),
 
     // Services

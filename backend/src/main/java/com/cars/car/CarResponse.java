@@ -138,7 +138,7 @@ public class CarResponse {
                 .dealerId(car.getDealer() != null ? car.getDealer().getId() : null)
                 .dealerName(car.getDealer() != null ? car.getDealer().getCompanyName() : null)
                 .dealerSlug(car.getDealer() != null ? car.getDealer().getSlug() : null)
-                .dealerVerified(car.getDealer() != null ? car.getDealer().isVerified() : null)
+                .dealerVerified(car.getDealer() != null ? car.getDealer().isSalonActive() : null)
                 .dealerPhone(car.getDealer() != null ? car.getDealer().getPhone() : null)
                 .ownerId(car.getOwner() != null ? car.getOwner().getId() : null)
                 .ownerName(car.getOwner() != null

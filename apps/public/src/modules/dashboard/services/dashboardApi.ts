@@ -2,6 +2,8 @@ import { apiClient } from '@/shared/libs/api';
 import type {
   Car, Page, Inquiry, Dealer,
   DealerProfileUpdate, CreateCarRequest,
+  DealerVerificationRequest, DealerVerificationStatus,
+  DealerSalon, SalonProfileData,
 } from '@cars/types';
 import type { DealerStats } from '@cars/types';
 
@@ -54,7 +56,37 @@ export const dashboardApi = {
     return apiClient.post('/dashboard/change-password', data).then(() => undefined);
   },
 
-  requestVerification(data: { showroomAddress: string; businessRegNo?: string }): Promise<void> {
-    return apiClient.post('/dashboard/verification-request', data).then(() => undefined);
+  requestVerification(data: DealerVerificationRequest): Promise<DealerVerificationStatus> {
+    return apiClient
+      .post<DealerVerificationStatus>('/dealers/me/verify', data)
+      .then((r) => r.data);
+  },
+
+  getVerificationStatus(): Promise<DealerVerificationStatus | null> {
+    return apiClient
+      .get<DealerVerificationStatus>('/dealers/me/verify/status', {
+        validateStatus: (status) => status === 200 || status === 204,
+      })
+      .then((r) => (r.status === 204 || !r.data ? null : r.data));
+  },
+
+  getSalon(): Promise<DealerSalon> {
+    return apiClient.get<DealerSalon>('/dealers/me/salon').then((r) => r.data);
+  },
+
+  saveSalonDraft(data: SalonProfileData): Promise<DealerSalon> {
+    return apiClient.put<DealerSalon>('/dealers/me/salon', data).then((r) => r.data);
+  },
+
+  submitSalon(data: SalonProfileData): Promise<DealerSalon> {
+    return apiClient.post<DealerSalon>('/dealers/me/salon/submit', data).then((r) => r.data);
+  },
+
+  activateSalon(): Promise<DealerSalon> {
+    return apiClient.post<DealerSalon>('/dealers/me/salon/activate').then((r) => r.data);
+  },
+
+  deactivateSalon(): Promise<DealerSalon> {
+    return apiClient.post<DealerSalon>('/dealers/me/salon/deactivate').then((r) => r.data);
   },
 };

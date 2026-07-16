@@ -2,6 +2,8 @@ package com.cars.admin.dto;
 
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerTier;
+import com.cars.dealer.ProfileChangeStatus;
+import com.cars.dealer.SalonStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -29,6 +31,8 @@ public class AdminDealerResponse {
     private String slug;
     private boolean verified;
     private DealerTier tier;
+    private SalonStatus salonStatus;
+    private ProfileChangeStatus profileChangeStatus;
     private Long activeCarsCount;
     private Long totalCarsCount;
     private LocalDateTime verifiedAt;
@@ -52,6 +56,8 @@ public class AdminDealerResponse {
                 .slug(dealer.getSlug())
                 .verified(dealer.isVerified())
                 .tier(dealer.getTier())
+                .salonStatus(dealer.getSalonStatus())
+                .profileChangeStatus(dealer.getProfileChangeStatus())
                 .activeCarsCount(activeCars)
                 .totalCarsCount(totalCars)
                 .verifiedAt(dealer.getVerifiedAt())

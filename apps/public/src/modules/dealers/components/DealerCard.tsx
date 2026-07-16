@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { DealerPublic } from '@cars/types';
 import { Badge, Card, CardBody } from '@/design-system';
-import { BuildingIcon } from '@cars/ui/icons';
+import { BuildingIcon, PhoneIcon } from '@cars/ui/icons';
 import { getT } from '@cars/shared/i18n';
 
 const t = getT('az');
@@ -16,10 +16,19 @@ export function DealerCard({ dealer }: Props) {
 
   return (
     <Link href={href} className="group block">
-      <Card className="h-full transition-shadow hover:shadow-card-hover">
-        <CardBody className="flex flex-col gap-4 p-5">
-          <div className="flex items-start gap-4">
-            <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-100">
+      <Card className="h-full overflow-hidden transition-shadow hover:shadow-card-hover">
+        <div className="relative h-28 bg-gradient-to-br from-gray-100 to-gray-200">
+          {dealer.coverPhotoUrl ? (
+            <Image
+              src={dealer.coverPhotoUrl}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(max-width: 640px) 100vw, 25vw"
+            />
+          ) : null}
+          <div className="absolute -bottom-7 left-4">
+            <div className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border-2 border-white bg-white shadow-sm">
               {dealer.logoUrl ? (
                 <Image
                   src={dealer.logoUrl}
@@ -32,19 +41,23 @@ export function DealerCard({ dealer }: Props) {
                 <BuildingIcon size={28} className="text-gray-300" />
               )}
             </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="truncate font-semibold text-gray-900 group-hover:text-primary-600">
-                  {dealer.companyName}
-                </h2>
-                {dealer.verified && (
-                  <Badge variant="green">{t('dealer.verified')}</Badge>
-                )}
-              </div>
-              {dealer.city && (
-                <p className="mt-0.5 text-sm text-gray-500">{dealer.city}</p>
+          </div>
+        </div>
+        <CardBody className="flex flex-col gap-3 px-5 pb-5 pt-10">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="truncate font-semibold text-gray-900 group-hover:text-primary-600">
+                {dealer.companyName}
+              </h2>
+              {dealer.verified && (
+                <Badge variant="green">{t('dealer.verified')}</Badge>
               )}
             </div>
+            {(dealer.address || dealer.city) && (
+              <p className="mt-1 line-clamp-2 text-sm text-gray-500">
+                {[dealer.address, dealer.city].filter(Boolean).join(', ')}
+              </p>
+            )}
           </div>
 
           {dealer.description && (
@@ -55,7 +68,12 @@ export function DealerCard({ dealer }: Props) {
             <span className="text-gray-500">
               {t('dealer.active.listings', { count: String(dealer.activeListingCount) })}
             </span>
-            <span className="font-medium text-primary-600">{t('dealer.view.listings')} →</span>
+            {dealer.phone && (
+              <span className="inline-flex items-center gap-1 text-gray-400">
+                <PhoneIcon size={14} />
+                <span className="text-xs">{t('dealer.show.contact')}</span>
+              </span>
+            )}
           </div>
         </CardBody>
       </Card>
@@ -66,14 +84,12 @@ export function DealerCard({ dealer }: Props) {
 /** Skeleton placeholder for SSR loading state */
 export function DealerCardSkeleton() {
   return (
-    <Card className="h-full animate-pulse">
-      <CardBody className="flex flex-col gap-4 p-5">
-        <div className="flex items-start gap-4">
-          <div className="h-14 w-14 rounded-xl bg-gray-200" />
-          <div className="flex-1 space-y-2">
-            <div className="h-4 w-3/4 rounded bg-gray-200" />
-            <div className="h-3 w-1/2 rounded bg-gray-100" />
-          </div>
+    <Card className="h-full animate-pulse overflow-hidden">
+      <div className="h-28 bg-gray-200" />
+      <CardBody className="flex flex-col gap-3 px-5 pb-5 pt-10">
+        <div className="space-y-2">
+          <div className="h-4 w-3/4 rounded bg-gray-200" />
+          <div className="h-3 w-1/2 rounded bg-gray-100" />
         </div>
         <div className="h-3 w-full rounded bg-gray-100" />
         <div className="h-3 w-2/3 rounded bg-gray-100" />

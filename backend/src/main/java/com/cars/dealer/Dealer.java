@@ -4,6 +4,8 @@ import com.cars.car.Car;
 import com.cars.user.User;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -61,6 +63,23 @@ public class Dealer {
     @Builder.Default
     private DealerTier tier = DealerTier.TIER_1;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "salon_status", nullable = false)
+    @Builder.Default
+    private SalonStatus salonStatus = SalonStatus.NONE;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "pending_profile", columnDefinition = "jsonb")
+    private SalonProfileData pendingProfile;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "profile_change_status", nullable = false)
+    @Builder.Default
+    private ProfileChangeStatus profileChangeStatus = ProfileChangeStatus.NONE;
+
+    @Column(name = "profile_reject_reason", columnDefinition = "TEXT")
+    private String profileRejectReason;
+
     private LocalDateTime verifiedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -81,4 +100,9 @@ public class Dealer {
 
     @LastModifiedDate
     private LocalDateTime updatedAt;
+
+    /** Public catalog + Salon badge only when ACTIVE. */
+    public boolean isSalonActive() {
+        return salonStatus == SalonStatus.ACTIVE;
+    }
 }

@@ -23,6 +23,7 @@ com/cars/vehicle/dto/VehicleMakesGroupedResponse.class
 com/cars/content/ContentSeedRunner.class
 com/cars/auth/LoginRequest.class
 com/cars/vehicle/VehicleCatalogController.class
+com/cars/dealer/SalonProfileData$SalonProfileDataBuilder.class
 com/cars/notification/NotificationDto.class
 com/cars/favorite/FavoriteStatusResponse$FavoriteStatusResponseBuilder.class
 com/cars/admin/dto/AdminStatsResponse$AdminStatsResponseBuilder.class
@@ -41,6 +42,7 @@ com/cars/favorite/FavoriteRepository.class
 com/cars/dealer/DealerVerificationRequest.class
 com/cars/admin/dto/AdminVerificationRequestResponse.class
 com/cars/admin/dto/AdminStaffResponse$AdminStaffResponseBuilder.class
+com/cars/dealer/dto/SalonProfileRequest.class
 com/cars/dealer/DealerTier.class
 com/cars/account/AccountSummaryResponse$AccountSummaryResponseBuilder.class
 com/cars/config/JsonAccessDeniedHandler.class
@@ -124,10 +126,12 @@ com/cars/auth/OtpRequest.class
 com/cars/auth/JwtUtil.class
 com/cars/admin/dto/RejectVerificationRequest.class
 com/cars/media/MediaController.class
+com/cars/dealer/dto/DealerSalonResponse$DealerSalonResponseBuilder.class
 com/cars/seo/SitemapResponse.class
 com/cars/content/ContentPage.class
 com/cars/favorite/FavoriteService.class
 com/cars/common/ValidationErrorResponse.class
+com/cars/dealer/SalonProfileData.class
 com/cars/admin/AdminPermissionController.class
 com/cars/dashboard/DashboardInquiryResponse$DashboardInquiryResponseBuilder.class
 com/cars/vehicle/dto/VehicleColorResponse.class
@@ -150,6 +154,8 @@ com/cars/car/CarResponse.class
 com/cars/car/CarRepository.class
 com/cars/admin/PermissionAspect.class
 com/cars/vehicle/dto/VehicleFuelTypeResponse.class
+com/cars/dealer/SalonStatus.class
+com/cars/dealer/dto/AdminSalonReviewResponse$AdminSalonReviewResponseBuilder.class
 com/cars/vehicle/VehicleProfileFilter.class
 com/cars/vehicle/VehicleModelGenerationsEntry.class
 com/cars/vehicle/TurboAzVariantClient$CacheEntry.class
@@ -163,11 +169,13 @@ com/cars/dealer/DealerPublicService.class
 com/cars/admin/AdminPermission$AdminPermissionBuilder.class
 com/cars/car/CarStatus.class
 com/cars/vehicle/TurboAzVariantClient$CategoryRef.class
+com/cars/dealer/dto/DealerSalonResponse.class
 com/cars/vehicle/dto/VehicleGenerationResponse$VehicleGenerationResponseBuilder.class
 com/cars/content/dto/ContentPageResponse$ContentPageResponseBuilder.class
 com/cars/account/AccountService.class
 com/cars/car/CarService.class
 com/cars/vehicle/TurboAzVariantClient$ModelProfile.class
+com/cars/dealer/DealerSalonService.class
 com/cars/common/validation/HasRoleAndCompanyName.class
 com/cars/vehicle/TurboAzPropertiesClient.class
 com/cars/admin/dto/AdminCreateDealerRequest.class
@@ -187,6 +195,7 @@ com/cars/config/SecurityConfig.class
 com/cars/vehicle/TurboAzMakeModelsClient$PickerModelRef.class
 com/cars/vehicle/VehicleModelEntry.class
 com/cars/auth/ForgotPasswordResponse.class
+com/cars/dealer/dto/AdminSalonReviewResponse.class
 com/cars/common/ApiErrors.class
 com/cars/vehicle/VehiclePickerSuggestionsFile.class
 com/cars/config/JsonAuthenticationEntryPoint.class
@@ -216,6 +225,7 @@ com/cars/admin/dto/AdminPermissionResponse$AdminPermissionResponseBuilder.class
 com/cars/common/SlugService.class
 com/cars/content/ContentPageRepository.class
 com/cars/media/CarMedia$CarMediaBuilder.class
+com/cars/dealer/dto/DealerVerificationStatusResponse.class
 com/cars/dealer/DealerVerificationRequest$DealerVerificationRequestBuilder.class
 com/cars/common/ErrorResponse.class
 com/cars/notification/NotificationWebSocketHandler.class
@@ -229,6 +239,7 @@ com/cars/admin/dto/BatchCreatePermissionsRequest.class
 com/cars/common/ErrorResponseWriter.class
 com/cars/dealer/DealerService.class
 com/cars/auth/OtpVerifyRequest.class
+com/cars/dealer/ProfileChangeStatus.class
 com/cars/location/CityService.class
 com/cars/admin/AdminStaffService.class
 com/cars/content/ContentPageRevision$ContentPageRevisionBuilder.class
@@ -243,6 +254,7 @@ com/cars/car/FuelType.class
 com/cars/config/WebSocketConfig.class
 com/cars/media/PresignResponse$PresignResponseBuilder.class
 com/cars/vehicle/TurboAzPropertiesClient$CacheEntry.class
+com/cars/dealer/dto/AdminSalonReviewResponse$ReviewKind.class
 com/cars/inquiry/Inquiry.class
 com/cars/content/ContentPage$ContentPageBuilder.class
 com/cars/auth/OtpSendResponse.class
@@ -268,6 +280,7 @@ com/cars/vehicle/VehicleModelSpecsFile.class
 com/cars/auth/AdminSetupStatusResponse.class
 com/cars/CarsApplication.class
 com/cars/admin/dto/AdminUserResponse.class
+com/cars/dealer/dto/DealerVerificationStatusResponse$DealerVerificationStatusResponseBuilder.class
 com/cars/admin/dto/AdminUpdateDealerRequest.class
 com/cars/dashboard/DealerStatsResponse.class
 com/cars/common/GlobalExceptionHandler.class
@@ -283,6 +296,7 @@ com/cars/media/CarMedia.class
 com/cars/location/City$CityBuilder.class
 com/cars/common/ValidationMessages.class
 com/cars/admin/AdminPageUtils.class
+com/cars/dealer/dto/RejectSalonRequest.class
 com/cars/vehicle/dto/VehicleVariantResponse.class
 com/cars/content/dto/ContentPageRevisionResponse$ContentPageRevisionResponseBuilder.class
 com/cars/vehicle/dto/VehicleOptionResponse$VehicleOptionResponseBuilder.class

@@ -26,7 +26,34 @@ public interface DealerRepository extends JpaRepository<Dealer, Long>, JpaSpecif
 
     Page<Dealer> findByTier(DealerTier tier, Pageable pageable);
 
+    Page<Dealer> findBySalonStatus(SalonStatus salonStatus, Pageable pageable);
+
     long countByVerified(boolean verified);
+
+    long countBySalonStatus(SalonStatus salonStatus);
+
+    @Query("""
+            SELECT d FROM Dealer d
+            WHERE d.salonStatus = com.cars.dealer.SalonStatus.PENDING_REVIEW
+               OR d.profileChangeStatus = com.cars.dealer.ProfileChangeStatus.PENDING
+            ORDER BY d.updatedAt ASC
+            """)
+    Page<Dealer> findPendingSalonReviews(Pageable pageable);
+
+    @Query("""
+            SELECT d FROM Dealer d
+            WHERE d.salonStatus = com.cars.dealer.SalonStatus.ACTIVE
+              AND (
+                :search IS NULL OR :search = ''
+                OR LOWER(d.companyName) LIKE LOWER(CONCAT('%', :search, '%'))
+                OR LOWER(COALESCE(d.city, '')) LIKE LOWER(CONCAT('%', :search, '%'))
+                OR LOWER(COALESCE(d.address, '')) LIKE LOWER(CONCAT('%', :search, '%'))
+              )
+            """)
+    Page<Dealer> findActivePublic(
+            @Param("search") String search,
+            Pageable pageable
+    );
 
     // Statistics
     @Query(value = """
@@ -38,6 +65,10 @@ public interface DealerRepository extends JpaRepository<Dealer, Long>, JpaSpecif
             """, nativeQuery = true)
     List<Object[]> findMonthlyDealerCounts(@Param("months") int months);
 
-    @Query("SELECT d.slug, d.id, COALESCE(d.updatedAt, d.createdAt) FROM Dealer d")
+    @Query("""
+            SELECT d.slug, d.id, COALESCE(d.updatedAt, d.createdAt)
+            FROM Dealer d
+            WHERE d.salonStatus = com.cars.dealer.SalonStatus.ACTIVE
+            """)
     List<Object[]> findSitemapEntries();
 }

@@ -70,6 +70,24 @@ export function DealerContactCard({ dealer }: Props) {
           </div>
         )}
 
+        {dealer.whatsapp && (
+          <div className="flex items-center gap-3 text-sm">
+            <PhoneIcon size={16} className="shrink-0 text-gray-400" />
+            {revealed ? (
+              <a
+                href={`https://wa.me/${dealer.whatsapp.replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-600 hover:underline"
+              >
+                {t('dealer.whatsapp')}: {dealer.whatsapp}
+              </a>
+            ) : (
+              <span className="text-gray-700">{t('dealer.whatsapp.hidden')}</span>
+            )}
+          </div>
+        )}
+
         {dealer.address && (
           <p className="text-sm text-gray-600">
             <span className="font-medium text-gray-700">{t('dealer.location')}: </span>
@@ -81,7 +99,7 @@ export function DealerContactCard({ dealer }: Props) {
           <p className="text-sm text-gray-600">{dealer.workingHours}</p>
         )}
 
-        {!revealed && (dealer.phone || dealer.contactEmail) && (
+        {!revealed && (dealer.phone || dealer.contactEmail || dealer.whatsapp) && (
           <Button variant="secondary" size="sm" onClick={() => setRevealed(true)}>
             {t('dealer.show.contact')}
           </Button>

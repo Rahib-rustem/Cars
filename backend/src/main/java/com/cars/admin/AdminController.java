@@ -260,6 +260,33 @@ public class AdminController {
         return ResponseEntity.ok(adminService.rejectVerificationRequest(id, request.getReason(), admin));
     }
 
+    @GetMapping("/salon-reviews")
+    @RequirePermission("dealers.read")
+    public ResponseEntity<Page<com.cars.dealer.dto.AdminSalonReviewResponse>> getSalonReviews(
+            @PageableDefault(size = 20) Pageable pageable
+    ) {
+        return ResponseEntity.ok(adminService.getSalonReviews(pageable));
+    }
+
+    @PatchMapping("/salon-reviews/{dealerId}/approve")
+    @RequirePermission("dealers.update")
+    public ResponseEntity<com.cars.dealer.dto.DealerSalonResponse> approveSalonReview(
+            @PathVariable Long dealerId,
+            @AuthenticationPrincipal User admin
+    ) {
+        return ResponseEntity.ok(adminService.approveSalonReview(dealerId, admin));
+    }
+
+    @PatchMapping("/salon-reviews/{dealerId}/reject")
+    @RequirePermission("dealers.update")
+    public ResponseEntity<com.cars.dealer.dto.DealerSalonResponse> rejectSalonReview(
+            @PathVariable Long dealerId,
+            @Valid @RequestBody com.cars.dealer.dto.RejectSalonRequest request,
+            @AuthenticationPrincipal User admin
+    ) {
+        return ResponseEntity.ok(adminService.rejectSalonReview(dealerId, request.getReason(), admin));
+    }
+
     // ─────────────────────────────────────────────
     // STATISTICS
     // ─────────────────────────────────────────────

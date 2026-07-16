@@ -18,6 +18,20 @@ export const LISTING_BADGE_KEYS: ListingBadgeKey[] = [
   'creditAvailable',
 ];
 
+/** Keys dealers can toggle on a listing — Salon comes from verification, not a checkbox. */
+export const LISTING_BADGE_PICKER_KEYS: ListingBadgeKey[] = [
+  'isOfficial',
+  'vinVerified',
+  'availableByOrder',
+  'barterPossible',
+  'creditAvailable',
+];
+
+/** Salon badge — only for admin-verified dealers. */
+export function isSalonBadgeActive(car: ListingBadgeValues): boolean {
+  return car.dealerVerified === true;
+}
+
 export interface ListingBadgeValues {
   isOfficial?: boolean;
   hasShowroom?: boolean;
@@ -50,9 +64,7 @@ export const LISTING_BADGE_VARIANTS: Record<ListingBadgeKey, ListingBadgeVariant
 
 export function activeListingBadgeKeys(car: ListingBadgeValues): ListingBadgeKey[] {
   return LISTING_BADGE_KEYS.filter((key) => {
-    if (key === 'hasShowroom' && car.hasShowroom && car.dealerVerified === false) {
-      return false;
-    }
+    if (key === 'hasShowroom') return isSalonBadgeActive(car);
     return Boolean(car[key]);
   });
 }

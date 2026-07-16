@@ -53,9 +53,9 @@ throw new Error('Car not found');
 // Backend: use meaningful exception keys or DTO messages consumed by frontend i18n
 ```
 
-## UI & design system — mandatory
+## UI & design system — mandatory (non-negotiable)
 
-**No raw HTML form controls or unstyled elements** for interactive UI (buttons, inputs, selects, tables, badges, cards).
+**Never use raw HTML for interactive UI.** If you catch yourself writing `<button>`, `<input>`, `<select>`, `<textarea>`, or a data `<table>`, stop and use the design system. See also `.cursor/rules/no-raw-html-ui.mdc`.
 
 | App | Import from |
 |-----|-------------|
@@ -65,12 +65,29 @@ throw new Error('Car not found');
 | **Overlays** (Modal, Toast, Confirm, Dropdown) | `@cars/ui/overlays` (client-only) |
 | **Icons** | `@cars/ui/icons` |
 
+```tsx
+// ❌ FORBIDDEN
+<button onClick={...}>Sil</button>
+<input type="text" />
+<select>...</select>
+
+// ✅ REQUIRED
+<Button variant="ghost" size="icon" aria-label={t('action.delete')} onClick={...}>
+  <XIcon size={16} />
+</Button>
+<Input label={t('...')} value={...} onChange={...} />
+<Select ... />
+```
+
+**File upload exception:** hidden `<input type="file">` only, opened via design-system `Button` — never a visible native file control or raw `<button>` for remove/upload.
+
 Rules:
 - Lists/admin data → **`DataTable`** + `useServerTable` + `getTableLabels()` — not raw `<table>`
 - Dates/prices → `@cars/shared` formatters (`formatPrice`, `formatShortDate`, `formatDateTime`)
 - Loading → `PageLoader` / `Skeleton`; empty → `EmptyState`
 - Next.js: never export client components (hooks) from `@cars/ui/components` barrel — use separate entry points (`@cars/ui/data-table`) so RSC pages stay valid
 - New interactive components in `@cars/ui` must include `"use client"` and a dedicated export path if used from Next.js
+- Missing primitive → add to `packages/ui`, do not invent raw HTML in feature views
 
 ## Frontend module structure
 

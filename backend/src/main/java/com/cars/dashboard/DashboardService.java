@@ -22,6 +22,7 @@ public class DashboardService {
     private final CarRepository carRepository;
     private final CarService carService;
     private final DealerService dealerService;
+    private final DealerSalonService dealerSalonService;
     private final InquiryRepository inquiryRepository;
     private final AuthService authService;
 
@@ -71,6 +72,12 @@ public class DashboardService {
 
     @Transactional
     public DealerVerificationRequest requestVerification(Long userId, DealerVerificationSubmitRequest request) {
-        return dealerService.submitVerificationRequest(userId, request);
+        com.cars.dealer.dto.SalonProfileRequest salonReq = new com.cars.dealer.dto.SalonProfileRequest();
+        salonReq.setAddress(request.getShowroomAddress());
+        salonReq.setBusinessRegNo(request.getBusinessRegNo());
+        salonReq.setTaxId(request.getTaxId());
+        salonReq.setDocuments(request.getDocuments());
+        dealerSalonService.submit(userId, salonReq);
+        return dealerService.getVerificationStatus(userId);
     }
 }
