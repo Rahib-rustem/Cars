@@ -16,6 +16,11 @@ type SpecPatch = Partial<Pick<ListingFormState, 'fuelType' | 'engineSize' | 'hor
 interface Props {
   makeId: string;
   modelId: string;
+  modelName?: string;
+  year?: string;
+  generationId?: string;
+  bodyTypeId?: string;
+  bodyType?: string;
   fuelType: ListingFormState['fuelType'];
   engineSize: string;
   horsepower: string;
@@ -131,6 +136,11 @@ function SpecOptionGrid({
 export function EngineSpecCascade({
   makeId,
   modelId,
+  modelName,
+  year,
+  generationId,
+  bodyTypeId,
+  bodyType,
   fuelType,
   engineSize,
   horsepower,
@@ -152,14 +162,21 @@ export function EngineSpecCascade({
     }
     setLoading(true);
     try {
-      const res = await vehicleCatalogApi.modelProfile(makeId, modelId);
+      const yearNum = year ? Number(year) : NaN;
+      const res = await vehicleCatalogApi.modelProfile(makeId, modelId, {
+        modelName,
+        year: Number.isFinite(yearNum) ? yearNum : undefined,
+        generationId: generationId || undefined,
+        categoryId: bodyTypeId || undefined,
+        categoryName: bodyTypeId ? undefined : bodyType || undefined,
+      });
       setVariants(res.data.variants.filter((v) => v.fuelType));
     } catch {
       setVariants([]);
     } finally {
       setLoading(false);
     }
-  }, [makeId, modelId]);
+  }, [makeId, modelId, modelName, year, generationId, bodyTypeId, bodyType]);
 
   useEffect(() => {
     void loadVariants();

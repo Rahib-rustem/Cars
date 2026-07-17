@@ -1,15 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button, Alert, PageLoader } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { cn } from '@/design-system';
-import { AsyncStatus, CreateListingStep } from '@cars/types';
+import { AsyncStatus } from '@cars/types';
+import type { Car, VehicleMeta } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { apiClient } from '@/shared/libs/api';
 import { dashboardApi } from '../services/dashboardApi';
-import { resolveCatalogIds } from '../services/resolveCatalogIds';
+import { hydrateListingCatalog } from '../services/hydrateListingCatalog';
+import { vehicleCatalogApi } from '../services/vehicleCatalogApi';
 import {
   EMPTY_FORM,
   formToRequest,
@@ -18,12 +20,10 @@ import {
   validateStep3,
   type ListingFormState,
 } from '../components/create-listing/listingFormSchema';
-import { VehicleProgressiveFlow } from '../components/create-listing/VehicleProgressiveFlow';
 import { useVehicleCascadeProfile } from '../components/create-listing/useVehicleCascadeProfile';
-import { SpecsProgressiveFlow } from '../components/create-listing/SpecsProgressiveFlow';
+import { Step2Specs } from '../components/create-listing/Step2Specs';
 import { Step3Media } from '../components/create-listing/Step3Media';
-import { Step4Review } from '../components/create-listing/Step4Review';
-import type { Car } from '@cars/types';
+import { ColorMenu } from '../components/create-listing/ColorMenu';
 
 interface Props {
   listingId: number;
@@ -32,54 +32,72 @@ interface Props {
 
 function carToForm(car: Car): ListingFormState {
   return {
-    make: car.make, makeId: '', model: car.model, modelId: '', year: String(car.year),
-    condition: car.condition, bodyType: car.bodyType ?? '', bodyTypeId: '',
-    generationId: car.generationId ?? '', generationName: '',
-    fuelTypeId: '', drivetrainId: '', drivetrain: car.drivetrain ?? '',
-    transmissionId: '', modificationId: car.modificationId ?? '',
-    marketId: car.marketId ?? '', marketName: '', extras: car.extras ?? [],
+    make: car.make,
+    makeId: '',
+    model: car.model,
+    modelId: '',
+    year: String(car.year),
+    condition: car.condition,
+    bodyType: car.bodyType ?? '',
+    bodyTypeId: '',
+    generationId: car.generationId ?? '',
+    generationName: '',
+    fuelTypeId: '',
+    drivetrainId: '',
+    drivetrain: car.drivetrain ?? '',
+    transmissionId: '',
+    modificationId: car.modificationId ?? '',
+    marketId: car.marketId ?? '',
+    marketName: '',
+    extras: car.extras ?? [],
     color: car.color,
-    price: String(car.price), mileage: String(car.mileage),
-    fuelType: car.fuelType, transmission: car.transmission,
+    price: String(car.price),
+    mileage: String(car.mileage),
+    fuelType: car.fuelType,
+    transmission: car.transmission,
     engineSize: car.engineSize ? String(car.engineSize / 1000) : '',
     horsepower: car.horsepower ? String(car.horsepower) : '',
     doors: car.doors ? String(car.doors) : '',
     seats: car.seats ? String(car.seats) : '',
-    vin: car.vin ?? '', location: car.location ?? '',
+    vin: car.vin ?? '',
+    location: car.location ?? '',
     description: car.description ?? '',
-    isOfficial: car.isOfficial, hasShowroom: car.hasShowroom,
-    vinVerified: car.vinVerified, availableByOrder: car.availableByOrder,
-    creditAvailable: car.creditAvailable, creditRate: car.creditRate ? String(car.creditRate) : '',
+    isOfficial: car.isOfficial,
+    hasShowroom: car.hasShowroom,
+    vinVerified: car.vinVerified,
+    availableByOrder: car.availableByOrder,
+    creditAvailable: car.creditAvailable,
+    creditRate: car.creditRate ? String(car.creditRate) : '',
     barterPossible: car.barterPossible,
     imageUrls: car.media.filter((m) => m.mediaType === 'IMAGE').map((m) => m.url),
     videoUrl: car.media.find((m) => m.mediaType === 'VIDEO')?.url ?? '',
   };
 }
 
-const STEPS = [
-  CreateListingStep.VEHICLE,
-  CreateListingStep.SPECS,
-  CreateListingStep.MEDIA,
-  CreateListingStep.REVIEW,
-] as const;
-
 export function EditListingView({ listingId, successPath = '/dashboard/listings' }: Props) {
   const router = useRouter();
   const { t } = useI18n();
 
-  const [currentStep, setCurrentStep] = useState<CreateListingStep>(CreateListingStep.VEHICLE);
   const [form, setForm] = useState<ListingFormState | null>(null);
+  const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [fieldErrors, setFieldErrors] = useState<string[]>([]);
   const [submitStatus, setSubmitStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [submitError, setSubmitError] = useState('');
   const [loadError, setLoadError] = useState(false);
+  const [pendingImages, setPendingImages] = useState<File[]>([]);
+  const [pendingVideo, setPendingVideo] = useState<File | null>(null);
 
   useEffect(() => {
-    apiClient.get<Car>(`/cars/${listingId}`)
+    vehicleCatalogApi.meta().then((res) => setMeta(res.data)).catch(() => setMeta(null));
+  }, []);
+
+  useEffect(() => {
+    apiClient
+      .get<Car>(`/cars/${listingId}`)
       .then(async (r) => {
         const base = carToForm(r.data);
-        const ids = await resolveCatalogIds(base.make, base.model);
-        setForm(ids ? { ...base, makeId: ids.makeId, modelId: ids.modelId } : base);
+        const hydrated = await hydrateListingCatalog(base);
+        setForm(hydrated);
       })
       .catch(() => setLoadError(true));
   }, [listingId]);
@@ -91,31 +109,27 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
   if (!form) return <PageLoader />;
 
   function patch(update: Partial<ListingFormState>) {
-    setForm((f) => f ? { ...f, ...update } : f);
-  }
-
-  function goNext() {
-    const errors =
-      currentStep === CreateListingStep.VEHICLE ? validateStep1(form!, hasCascade) :
-      currentStep === CreateListingStep.SPECS ? validateStep2(form!, hasCascade) :
-      currentStep === CreateListingStep.MEDIA ? validateStep3(form!) :
-      [];
-    if (errors.length) { setFieldErrors(errors); return; }
-    setFieldErrors([]);
-    setCurrentStep((s) => (s + 1) as CreateListingStep);
-  }
-
-  function goBack() {
-    setFieldErrors([]);
-    setCurrentStep((s) => (s - 1) as CreateListingStep);
+    setForm((f) => (f ? { ...f, ...update } : f));
   }
 
   async function handleSubmit() {
+    if (!form) return;
+    const current = form;
+    const errors = [
+      ...validateStep1(current, hasCascade),
+      ...validateStep2(current, hasCascade),
+      ...validateStep3(current),
+    ];
+    if (errors.length) {
+      setFieldErrors(errors);
+      setSubmitError(t('common.error'));
+      return;
+    }
+    setFieldErrors([]);
     setSubmitStatus(AsyncStatus.LOADING);
     setSubmitError('');
     try {
-      await dashboardApi.updateListing(listingId, formToRequest(form!));
-      // Resubmit goes to moderation — seller gets header notification via WebSocket
+      await dashboardApi.updateListing(listingId, formToRequest(current));
       setSubmitStatus(AsyncStatus.SUCCESS);
       router.push(successPath);
     } catch (err: unknown) {
@@ -124,78 +138,115 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
     }
   }
 
-  const stepLabels = [
-    t('car.make'),
-    t('car.price'),
-    t('action.upload'),
-    t('action.approve'),
-  ];
-
   return (
-    <div className="mx-auto max-w-2xl space-y-8">
-      <h1 className="text-2xl font-bold text-gray-900">{t('action.edit')} — {form.make} {form.model}</h1>
+    <div className="mx-auto max-w-2xl space-y-6">
+      <div>
+        <nav className="mb-3 text-sm text-gray-500" aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li>
+              <Link href={successPath} className="hover:text-primary-600 hover:underline">
+                {t('account.myListings')}
+              </Link>
+            </li>
+            <li aria-hidden className="text-gray-300">
+              /
+            </li>
+            <li className="font-medium text-gray-700">{t('action.edit')}</li>
+          </ol>
+        </nav>
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+          {t('action.edit')} — {form.make} {form.model}
+        </h1>
+        <p className="mt-1 text-sm text-gray-500">{t('listing.edit.subtitle')}</p>
+      </div>
 
-      <div className="flex items-center gap-0">
-        {STEPS.map((step, idx) => {
-          const done = currentStep > step;
-          const active = currentStep === step;
-          return (
-            <div key={step} className="flex flex-1 items-center">
-              <div className="flex flex-col items-center gap-1">
-                <div className={cn(
-                  'flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold transition-colors',
-                  done ? 'bg-primary-600 text-white' : active ? 'bg-primary-100 text-primary-700 ring-2 ring-primary-600' : 'bg-gray-100 text-gray-400',
-                )}>
-                  {done ? '✓' : step}
-                </div>
-                <span className={cn('hidden text-xs sm:block', active ? 'font-medium text-primary-700' : 'text-gray-400')}>
-                  {stepLabels[idx]}
-                </span>
-              </div>
-              {idx < STEPS.length - 1 && (
-                <div className={cn('mx-2 h-0.5 flex-1', done ? 'bg-primary-600' : 'bg-gray-200')} />
-              )}
+      {/* Vehicle identity — read-only summary */}
+      <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 className="text-sm font-semibold text-gray-900">{t('listing.create.step.vehicle')}</h2>
+        <p className="mt-0.5 text-xs text-gray-500">{t('listing.edit.vehicleLocked')}</p>
+        <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div>
+            <dt className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+              {t('car.make')}
+            </dt>
+            <dd className="mt-0.5 text-sm font-medium text-gray-900">{form.make}</dd>
+          </div>
+          <div>
+            <dt className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+              {t('car.model')}
+            </dt>
+            <dd className="mt-0.5 text-sm font-medium text-gray-900">{form.model}</dd>
+          </div>
+          <div>
+            <dt className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+              {t('car.year')}
+            </dt>
+            <dd className="mt-0.5 text-sm font-medium text-gray-900">{form.year}</dd>
+          </div>
+          {form.bodyType && (
+            <div>
+              <dt className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                {t('car.body')}
+              </dt>
+              <dd className="mt-0.5 text-sm font-medium text-gray-900">{form.bodyType}</dd>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-        {currentStep === CreateListingStep.VEHICLE && (
-          <VehicleProgressiveFlow form={form} errors={fieldErrors} onChange={patch} />
-        )}
-        {currentStep === CreateListingStep.SPECS && (
-          <SpecsProgressiveFlow form={form} errors={fieldErrors} onChange={patch} />
-        )}
-        {currentStep === CreateListingStep.MEDIA && (
-          <Step3Media
-            form={form}
-            errors={fieldErrors}
-            onChange={patch}
-            pendingImages={[]}
-            pendingVideo={null}
-            onPendingImagesChange={() => {}}
-            onPendingVideoChange={() => {}}
+          )}
+          {form.generationName && (
+            <div>
+              <dt className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                {t('listing.create.generation')}
+              </dt>
+              <dd className="mt-0.5 text-sm font-medium text-gray-900">{form.generationName}</dd>
+            </div>
+          )}
+        </dl>
+        <div className="mt-4 max-w-xs">
+          <ColorMenu
+            colors={meta?.colors ?? []}
+            value={form.color}
+            onChange={(color) => patch({ color })}
+            error={fieldErrors.includes('color') ? t('car.color') : undefined}
           />
-        )}
-        {currentStep === CreateListingStep.REVIEW && (
-          <Step4Review form={form} />
-        )}
-      </div>
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 className="mb-4 text-sm font-semibold text-gray-900">{t('listing.create.step.specs')}</h2>
+        <Step2Specs
+          form={form}
+          errors={fieldErrors}
+          onChange={patch}
+          meta={meta}
+          hideSuggestions
+        />
+      </section>
+
+      <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 className="mb-4 text-sm font-semibold text-gray-900">{t('listing.create.step.media')}</h2>
+        <Step3Media
+          form={form}
+          errors={fieldErrors}
+          onChange={patch}
+          pendingImages={pendingImages}
+          pendingVideo={pendingVideo}
+          onPendingImagesChange={setPendingImages}
+          onPendingVideoChange={setPendingVideo}
+        />
+      </section>
 
       {submitError && <Alert variant="error">{submitError}</Alert>}
 
-      <div className="flex justify-between gap-4">
-        <Button variant="secondary" onClick={goBack} disabled={currentStep === CreateListingStep.VEHICLE}>
-          {t('action.back')}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
+        <Button type="button" variant="secondary" onClick={() => router.push(successPath)}>
+          {t('action.cancel')}
         </Button>
-        {currentStep < CreateListingStep.REVIEW ? (
-          <Button onClick={goNext}>{t('action.next')} →</Button>
-        ) : (
-          <Button onClick={handleSubmit} isLoading={submitStatus === AsyncStatus.LOADING}>
-            {t('action.save')}
-          </Button>
-        )}
+        <Button
+          type="button"
+          onClick={() => void handleSubmit()}
+          isLoading={submitStatus === AsyncStatus.LOADING}
+        >
+          {t('action.save')}
+        </Button>
       </div>
     </div>
   );

@@ -52,8 +52,11 @@ public class CarController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CarResponse> getCar(@PathVariable Long id) {
-        return ResponseEntity.ok(carService.getCarById(id));
+    public ResponseEntity<CarResponse> getCar(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(carService.getCarById(id, user));
     }
 
     @PostMapping

@@ -3,6 +3,7 @@
 import { useMemo, useEffect } from 'react';
 import { Input, CitySelect } from '@/design-system';
 import { RichTextEditor } from '@cars/ui/rich-text-editor';
+import type { VehicleMeta } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { getListingSuggestions } from '@cars/shared/listing-suggestions';
@@ -12,23 +13,30 @@ import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 import type { ListingFormState } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
+import { CascadeSpecFields } from './CascadeSpecFields';
 import { EngineSpecCascade } from './EngineSpecCascade';
 import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
+import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 
 interface Props {
   form: ListingFormState;
   errors: string[];
   onChange: (patch: Partial<ListingFormState>) => void;
+  meta?: VehicleMeta | null;
+  /** Hide AI price/spec suggestions (edit page keeps saved values). */
+  hideSuggestions?: boolean;
 }
 
 function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): string {
   return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
 }
 
-export function Step2Specs({ form, errors, onChange }: Props) {
+export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestions = false }: Props) {
   const { t } = useI18n();
   const salonActive = useSalonActive();
   const loadCities = useLoadCities();
+  const { profile, loading: profileLoading } = useVehicleCascadeProfile(form);
+  const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
   const suggestions = useMemo(
     () =>
       getListingSuggestions({
@@ -69,35 +77,56 @@ export function Step2Specs({ form, errors, onChange }: Props) {
           error={errors.includes('mileage') ? t('car.mileage') : undefined}
           required
         />
-        <EngineSpecCascade
-          makeId={form.makeId}
-          modelId={form.modelId}
-          fuelType={form.fuelType}
-          engineSize={form.engineSize}
-          horsepower={form.horsepower}
-          transmission={form.transmission}
-          onChange={onChange}
-          fuelError={errors.includes('fuelType') ? t('car.fuel') : undefined}
-          transmissionError={errors.includes('transmission') ? t('car.transmission') : undefined}
-        />
-        <Input
-          label={t('car.doors')}
-          type="number"
-          placeholder="4"
-          min={2}
-          max={6}
-          value={form.doors}
-          onChange={(e) => onChange({ doors: e.target.value })}
-        />
-        <Input
-          label={t('car.seats')}
-          type="number"
-          placeholder="5"
-          min={1}
-          max={9}
-          value={form.seats}
-          onChange={(e) => onChange({ seats: e.target.value })}
-        />
+
+        {profileLoading && form.makeId ? (
+          <p className="sm:col-span-2 text-sm text-gray-400">{t('common.loading')}</p>
+        ) : hasCascade && profile ? (
+          <CascadeSpecFields
+            form={form}
+            profile={profile}
+            meta={meta}
+            errors={errors}
+            onChange={onChange}
+          />
+        ) : (
+          <>
+            <EngineSpecCascade
+              makeId={form.makeId}
+              modelId={form.modelId}
+              modelName={form.model}
+              year={form.year}
+              generationId={form.generationId}
+              bodyTypeId={form.bodyTypeId}
+              bodyType={form.bodyType}
+              fuelType={form.fuelType}
+              engineSize={form.engineSize}
+              horsepower={form.horsepower}
+              transmission={form.transmission}
+              onChange={onChange}
+              fuelError={errors.includes('fuelType') ? t('car.fuel') : undefined}
+              transmissionError={errors.includes('transmission') ? t('car.transmission') : undefined}
+            />
+            <Input
+              label={t('car.doors')}
+              type="number"
+              placeholder="4"
+              min={2}
+              max={6}
+              value={form.doors}
+              onChange={(e) => onChange({ doors: e.target.value })}
+            />
+            <Input
+              label={t('car.seats')}
+              type="number"
+              placeholder="5"
+              min={1}
+              max={9}
+              value={form.seats}
+              onChange={(e) => onChange({ seats: e.target.value })}
+            />
+          </>
+        )}
+
         <Input
           label={t('car.vin')}
           placeholder="1HGBH41JXMN109186"
@@ -128,19 +157,21 @@ export function Step2Specs({ form, errors, onChange }: Props) {
         minHeight={120}
       />
 
-      <AiSuggestionsPanel
-        suggestions={suggestions}
-        onApply={(patch) => {
-          const updates: Partial<ListingFormState> = {};
-          if (patch.priceMin != null && patch.priceMax != null) {
-            updates.price = String(Math.round((patch.priceMin + patch.priceMax) / 2));
-          }
-          if (patch.fuelType) updates.fuelType = patch.fuelType;
-          if (patch.transmission) updates.transmission = patch.transmission;
-          if (patch.description) updates.description = patch.description;
-          onChange(updates);
-        }}
-      />
+      {!hideSuggestions && (
+        <AiSuggestionsPanel
+          suggestions={suggestions}
+          onApply={(patch) => {
+            const updates: Partial<ListingFormState> = {};
+            if (patch.priceMin != null && patch.priceMax != null) {
+              updates.price = String(Math.round((patch.priceMin + patch.priceMax) / 2));
+            }
+            if (patch.fuelType) updates.fuelType = patch.fuelType;
+            if (patch.transmission) updates.transmission = patch.transmission;
+            if (patch.description) updates.description = patch.description;
+            onChange(updates);
+          }}
+        />
+      )}
 
       <ListingBadgePicker
         title={t('car.listingBadges')}

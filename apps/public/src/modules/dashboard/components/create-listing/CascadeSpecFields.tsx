@@ -1,0 +1,160 @@
+'use client';
+
+import type { FuelType, Transmission, VehicleMeta, VehicleModelProfile } from '@cars/types';
+import { useI18n } from '@/shared/contexts/I18nContext';
+import { ChipPicker } from './ChipPicker';
+import { ExtrasPicker } from './ExtrasPicker';
+import { ModificationPicker } from './ModificationPicker';
+import { mapTurboFuelName, mapTurboTransmissionName } from './turboCatalogMappers';
+import type { ListingFormState } from './listingFormSchema';
+
+interface Props {
+  form: ListingFormState;
+  profile: VehicleModelProfile;
+  meta: VehicleMeta | null;
+  errors: string[];
+  onChange: (patch: Partial<ListingFormState>) => void;
+}
+
+/** Same catalog-backed pickers used during create (year/generation scoped). */
+export function CascadeSpecFields({ form, profile, meta, errors, onChange }: Props) {
+  const { t } = useI18n();
+  const seats = profile.seats?.length ? profile.seats : [2, 4, 5, 6, 7, 8];
+  const extras = meta?.extras ?? [];
+
+  return (
+    <div className="space-y-5 sm:col-span-2">
+      {(profile.fuelTypes?.length ?? 0) > 0 && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-gray-700">
+            {t('car.fuel')} <span className="text-red-500">*</span>
+          </p>
+          <ChipPicker
+            options={profile.fuelTypes ?? []}
+            value={form.fuelTypeId}
+            onChange={(opt) => {
+              onChange({
+                fuelTypeId: opt.id,
+                fuelType: mapTurboFuelName(opt.name) as FuelType | '',
+                drivetrainId: '',
+                drivetrain: '',
+                transmissionId: '',
+                modificationId: '',
+                transmission: '',
+                engineSize: '',
+                horsepower: '',
+              });
+            }}
+          />
+          {errors.includes('fuelType') && (
+            <p className="text-xs text-red-600">{t('car.fuel')}</p>
+          )}
+        </div>
+      )}
+
+      {(profile.gears?.length ?? 0) > 0 && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-gray-700">{t('listing.create.drivetrain')}</p>
+          <ChipPicker
+            options={profile.gears ?? []}
+            value={form.drivetrainId}
+            onChange={(opt) => {
+              onChange({
+                drivetrainId: opt.id,
+                drivetrain: opt.name,
+                transmissionId: '',
+                modificationId: '',
+                transmission: '',
+                engineSize: '',
+                horsepower: '',
+              });
+            }}
+          />
+        </div>
+      )}
+
+      {(profile.transmissions?.length ?? 0) > 0 && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-gray-700">
+            {t('car.transmission')} <span className="text-red-500">*</span>
+          </p>
+          <ChipPicker
+            options={profile.transmissions ?? []}
+            value={form.transmissionId}
+            onChange={(opt) => {
+              onChange({
+                transmissionId: opt.id,
+                transmission: mapTurboTransmissionName(opt.name) as Transmission | '',
+                modificationId: '',
+                engineSize: '',
+                horsepower: '',
+              });
+            }}
+          />
+          {errors.includes('transmission') && (
+            <p className="text-xs text-red-600">{t('car.transmission')}</p>
+          )}
+        </div>
+      )}
+
+      {(profile.modifications?.length ?? 0) > 0 && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-gray-700">{t('listing.create.modification')}</p>
+          <ModificationPicker
+            modifications={profile.modifications ?? []}
+            value={form.modificationId}
+            onChange={(mod) => {
+              onChange({
+                modificationId: mod.id,
+                fuelTypeId: mod.fuelTypeId || form.fuelTypeId,
+                fuelType: (mod.fuelType as FuelType) || form.fuelType,
+                drivetrainId: mod.gearId || form.drivetrainId,
+                drivetrain: mod.gearName || form.drivetrain,
+                transmissionId: mod.transmissionId || form.transmissionId,
+                transmission: (mod.transmission as Transmission) || form.transmission,
+                engineSize:
+                  mod.engineCapacityLiters != null
+                    ? String(mod.engineCapacityLiters)
+                    : form.engineSize,
+                horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
+                seats: mod.seats != null ? String(mod.seats) : form.seats,
+                doors: mod.doors != null ? String(mod.doors) : form.doors,
+              });
+            }}
+          />
+        </div>
+      )}
+
+      <div className="space-y-2">
+        <p className="text-sm font-medium text-gray-700">{t('listing.create.seats')}</p>
+        <div className="flex flex-wrap gap-2">
+          {seats.map((n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => onChange({ seats: String(n) })}
+              className={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-medium ${
+                form.seats === String(n)
+                  ? 'border-primary-500 bg-primary-500 text-white'
+                  : 'border-gray-200 bg-white text-gray-800'
+              }`}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {extras.length > 0 && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-gray-700">{t('listing.create.extras')}</p>
+          <ExtrasPicker
+            options={extras}
+            value={form.extras}
+            onChange={(next) => onChange({ extras: next })}
+          />
+        </div>
+      )}
+    </div>
+  );
+}

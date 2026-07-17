@@ -152,10 +152,10 @@ export function BuyerAccountView() {
             }
           />
         ) : (
-          <div className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-card">
+          <div className="rounded-xl border border-gray-100 bg-white shadow-card">
             <ul className="divide-y divide-gray-50">
               {page.content.map((car) => (
-                <li key={car.id} className="flex flex-wrap items-start gap-4 p-4">
+                <li key={car.id} className="relative flex flex-wrap items-start gap-4 p-4">
                   <Link
                     href={`/cars/${car.slug}`}
                     className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100"
@@ -188,7 +188,7 @@ export function BuyerAccountView() {
                     {car.status === 'REJECTED' && car.rejectionReason && (
                       <p className="mt-1 text-xs text-red-500">{car.rejectionReason}</p>
                     )}
-                    <div className="mt-2">
+                  <div className="mt-2 relative z-20">
                       <ListingActionsMenu
                         id={car.id}
                         status={car.status}

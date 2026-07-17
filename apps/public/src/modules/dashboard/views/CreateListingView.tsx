@@ -209,6 +209,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
 
         <div className="flex justify-between gap-4">
           <Button
+            type="button"
             variant="secondary"
             onClick={goBack}
             disabled={currentStep === CreateListingStep.VEHICLE || submitStatus === AsyncStatus.LOADING}
@@ -217,9 +218,11 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
           </Button>
 
           {currentStep < CreateListingStep.REVIEW ? (
-            <Button onClick={goNext}>{t('action.next')} →</Button>
+            <Button type="button" onClick={goNext}>
+              {t('action.next')} →
+            </Button>
           ) : (
-            <Button onClick={handlePublishClick} isLoading={submitStatus === AsyncStatus.LOADING}>
+            <Button type="button" onClick={handlePublishClick} isLoading={submitStatus === AsyncStatus.LOADING}>
               {t('listing.create.publish')}
             </Button>
           )}

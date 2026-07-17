@@ -61,10 +61,25 @@ public class CarService {
 
     @Transactional
     public CarResponse getCarById(Long id) {
+        return getCarById(id, null);
+    }
+
+    /**
+     * Public catalogue lookup. Owners and admins may load non-public statuses (e.g. edit form)
+     * without incrementing view count.
+     */
+    @Transactional
+    public CarResponse getCarById(Long id, User viewer) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
-        requirePubliclyVisible(car);
-        carRepository.incrementViewCount(id);
+        boolean privileged = viewer != null
+                && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
+        if (!isPubliclyVisible(car.getStatus()) && !privileged) {
+            throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
+        }
+        if (isPubliclyVisible(car.getStatus()) && !privileged) {
+            carRepository.incrementViewCount(id);
+        }
         return CarResponse.from(car);
     }
 
@@ -338,10 +353,13 @@ public class CarService {
 
     /** Public catalogue detail — only live (or sold) listings. */
     private static void requirePubliclyVisible(Car car) {
-        CarStatus status = car.getStatus();
-        if (status != CarStatus.ACTIVE && status != CarStatus.SOLD) {
+        if (!isPubliclyVisible(car.getStatus())) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", car.getId());
         }
+    }
+
+    private static boolean isPubliclyVisible(CarStatus status) {
+        return status == CarStatus.ACTIVE || status == CarStatus.SOLD;
     }
 
     private static String serializeExtras(java.util.List<String> extras) {

@@ -356,6 +356,8 @@ const az = {
   'listing.filters.maxMileagePreset': '≤ {{km}} km',
 
   'listing.create.subtitle':        'Addım-addım form — məlumatları doldurun, media yükləyin, yoxlayın.',
+  'listing.edit.subtitle':          'Bütün sahələr bir səhifədə — lazım olanı dəyişib yadda saxlayın.',
+  'listing.edit.vehicleLocked':     'Marka, model və il dəyişdirilə bilməz. Yeni elan yaradın.',
   'listing.create.step.vehicle':    'Avtomobil',
   'listing.create.step.specs':      'Xüsusiyyətlər',
   'listing.create.step.media':      'Media',

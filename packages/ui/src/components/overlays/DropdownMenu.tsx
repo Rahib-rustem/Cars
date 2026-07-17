@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '../../cn';
 import { ChevronDownIcon } from '../icons';
 
@@ -25,6 +26,12 @@ export interface DropdownMenuProps {
   header?: ReactNode;
 }
 
+interface MenuCoords {
+  top: number;
+  left: number;
+  minWidth: number;
+}
+
 export function DropdownMenu({
   trigger,
   items,
@@ -35,13 +42,58 @@ export function DropdownMenu({
   header,
 }: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const [coords, setCoords] = useState<MenuCoords | null>(null);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (!open || !triggerRef.current) {
+      setCoords(null);
+      return;
+    }
+
+    function place() {
+      const triggerEl = triggerRef.current;
+      if (!triggerEl) return;
+
+      const rect = triggerEl.getBoundingClientRect();
+      const menuEl = menuRef.current;
+      const menuWidth = menuEl?.offsetWidth ?? Math.max(rect.width, 208);
+      const menuHeight = menuEl?.offsetHeight ?? 0;
+      const gap = 8;
+      const pad = 8;
+
+      const estimatedHeight = menuHeight || 44 * items.length + (header ? 48 : 0) + 12;
+      const spaceBelow = window.innerHeight - rect.bottom - pad;
+      const openUp = spaceBelow < estimatedHeight && rect.top > spaceBelow;
+      const top = openUp
+        ? Math.max(pad, rect.top - estimatedHeight - gap)
+        : rect.bottom + gap;
+
+      let left = align === 'right' ? rect.right - menuWidth : rect.left;
+      left = Math.min(Math.max(pad, left), window.innerWidth - menuWidth - pad);
+
+      setCoords({ top, left, minWidth: Math.max(rect.width, 208) });
+    }
+
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    return () => {
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
+    };
+  }, [open, align, items.length, header]);
 
   useEffect(() => {
+    if (!open) return;
+
     function onDocClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
+      const target = e.target as Node;
+      if (triggerRef.current?.contains(target) || menuRef.current?.contains(target)) {
+        return;
       }
+      setOpen(false);
     }
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') setOpen(false);
@@ -52,10 +104,51 @@ export function DropdownMenu({
       document.removeEventListener('mousedown', onDocClick);
       document.removeEventListener('keydown', onKey);
     };
-  }, []);
+  }, [open]);
+
+  const menu =
+    open &&
+    typeof document !== 'undefined' &&
+    createPortal(
+      <div
+        ref={menuRef}
+        role="menu"
+        style={{
+          position: 'fixed',
+          top: coords?.top ?? 0,
+          left: coords?.left ?? 0,
+          minWidth: coords?.minWidth ?? 208,
+          visibility: coords ? 'visible' : 'hidden',
+        }}
+        className="z-[80] rounded-xl border border-gray-200 bg-white py-1.5 shadow-lg"
+      >
+        {header && <div className="border-b border-gray-100 px-3.5 py-2.5">{header}</div>}
+        {items.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            role="menuitem"
+            disabled={item.disabled}
+            className={cn(
+              'block w-full px-3.5 py-2.5 text-left text-sm font-medium transition-colors disabled:opacity-50',
+              item.variant === 'danger'
+                ? 'text-red-600 hover:bg-red-50'
+                : 'text-gray-700 hover:bg-gray-50',
+            )}
+            onClick={() => {
+              setOpen(false);
+              item.onClick();
+            }}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>,
+      document.body,
+    );
 
   return (
-    <div ref={ref} className={cn('relative inline-block', className)}>
+    <div ref={triggerRef} className={cn('relative inline-block', className)}>
       <button
         type="button"
         className="inline-flex items-center gap-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
@@ -72,37 +165,7 @@ export function DropdownMenu({
           />
         )}
       </button>
-      {open && (
-        <div
-          role="menu"
-          className={cn(
-            'absolute z-[60] mt-2 min-w-[13rem] rounded-xl border border-gray-200 bg-white py-1.5 shadow-lg',
-            align === 'right' ? 'right-0' : 'left-0',
-          )}
-        >
-          {header && <div className="border-b border-gray-100 px-3.5 py-2.5">{header}</div>}
-          {items.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              role="menuitem"
-              disabled={item.disabled}
-              className={cn(
-                'block w-full px-3.5 py-2.5 text-left text-sm font-medium transition-colors disabled:opacity-50',
-                item.variant === 'danger'
-                  ? 'text-red-600 hover:bg-red-50'
-                  : 'text-gray-700 hover:bg-gray-50',
-              )}
-              onClick={() => {
-                setOpen(false);
-                item.onClick();
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      )}
+      {menu}
     </div>
   );
 }

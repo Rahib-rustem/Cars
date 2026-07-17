@@ -116,11 +116,7 @@ export function ContactSellerSection({
   }
 
   if (isOwnListing) {
-    return (
-      <div className="rounded-2xl border border-amber-100 bg-amber-50/80 p-5 shadow-card">
-        <p className="text-sm text-amber-900">{t('inquiry.ownListing')}</p>
-      </div>
-    );
+    return null;
   }
 
   if (loadingThread && isAuthenticated) {

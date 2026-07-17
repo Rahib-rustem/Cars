@@ -346,6 +346,8 @@ const en: TranslationDictionary = {
   'listing.filters.maxMileagePreset': '≤ {{km}} km',
 
   'listing.create.subtitle':        'Step-by-step form — fill in details, upload media, review.',
+  'listing.edit.subtitle':          'All fields on one page — change what you need and save.',
+  'listing.edit.vehicleLocked':     'Make, model and year cannot be changed. Create a new listing instead.',
   'listing.create.step.vehicle':    'Vehicle',
   'listing.create.step.specs':      'Specs',
   'listing.create.step.media':      'Media',

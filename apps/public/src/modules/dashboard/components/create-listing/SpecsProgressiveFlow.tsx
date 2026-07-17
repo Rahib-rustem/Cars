@@ -153,6 +153,11 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
           <EngineSpecCascade
             makeId={form.makeId}
             modelId={form.modelId}
+            modelName={form.model}
+            year={form.year}
+            generationId={form.generationId}
+            bodyTypeId={form.bodyTypeId}
+            bodyType={form.bodyType}
             fuelType={form.fuelType}
             engineSize={form.engineSize}
             horsepower={form.horsepower}
