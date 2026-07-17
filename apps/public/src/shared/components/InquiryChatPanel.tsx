@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button, PageLoader } from '@/design-system';
-import { ArrowLeftIcon, PhoneIcon } from '@cars/ui/icons';
+import { ArrowLeftIcon, BadgeCheckIcon, PhoneIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { InquiryChatThread } from './InquiryChatThread';
 import { InquiryChatComposer } from './InquiryChatComposer';
@@ -88,19 +88,27 @@ export function InquiryChatPanel({
           )}
           <div className="min-w-0 flex-1">
             <p className="text-xs text-gray-500">{counterpartRole}</p>
-            {dealerSlug ? (
-              <Link
-                href={`/dealers/${dealerSlug}`}
-                className="block truncate text-base font-semibold text-primary-600 hover:underline"
-              >
-                {counterpartName}
-              </Link>
-            ) : (
-              <h2 className="truncate text-base font-semibold text-gray-900">{counterpartName}</h2>
-            )}
-            {dealerVerified && (
-              <p className="text-xs text-green-600">{t('common.verified.dealer')}</p>
-            )}
+            <div className="flex min-w-0 items-center gap-1.5">
+              {dealerSlug ? (
+                <Link
+                  href={`/dealers/${dealerSlug}`}
+                  className="truncate text-base font-semibold text-primary-600 hover:underline"
+                >
+                  {counterpartName}
+                </Link>
+              ) : (
+                <h2 className="truncate text-base font-semibold text-gray-900">{counterpartName}</h2>
+              )}
+              {dealerVerified && (
+                <span
+                  className="inline-flex shrink-0 text-emerald-600"
+                  title={t('dealer.verified')}
+                  aria-label={t('dealer.verified')}
+                >
+                  <BadgeCheckIcon size={16} />
+                </span>
+              )}
+            </div>
             {listingHref && listingLabel && (
               <Link
                 href={listingHref}

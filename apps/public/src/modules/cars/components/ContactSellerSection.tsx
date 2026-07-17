@@ -16,6 +16,8 @@ interface Props {
   sellerPhone?: string | null;
   dealerSlug?: string | null;
   dealerVerified?: boolean | null;
+  dealerId?: number | null;
+  ownerId?: number | null;
 }
 
 export function ContactSellerSection({
@@ -24,9 +26,11 @@ export function ContactSellerSection({
   sellerPhone,
   dealerSlug,
   dealerVerified,
+  dealerId,
+  ownerId,
 }: Props) {
   const { t } = useI18n();
-  const { isAuthenticated, login } = useAuth();
+  const { user, isAuthenticated, login } = useAuth();
   const [draft, setDraft] = useState('');
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
@@ -35,8 +39,13 @@ export function ContactSellerSection({
   const [thread, setThread] = useState<Inquiry | null>(null);
   const [loadingThread, setLoadingThread] = useState(false);
 
+  const isOwnListing =
+    Boolean(user) &&
+    ((dealerId != null && user?.dealerId != null && user.dealerId === dealerId) ||
+      (ownerId != null && user?.id === ownerId));
+
   const loadThread = useCallback(async () => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || isOwnListing) {
       setThread(null);
       return;
     }
@@ -51,7 +60,7 @@ export function ContactSellerSection({
     } finally {
       setLoadingThread(false);
     }
-  }, [isAuthenticated, listingId]);
+  }, [isAuthenticated, isOwnListing, listingId]);
 
   useEffect(() => {
     void loadThread();
@@ -106,6 +115,14 @@ export function ContactSellerSection({
     await sendMessage(pendingMessage || draft);
   }
 
+  if (isOwnListing) {
+    return (
+      <div className="rounded-2xl border border-amber-100 bg-amber-50/80 p-5 shadow-card">
+        <p className="text-sm text-amber-900">{t('inquiry.ownListing')}</p>
+      </div>
+    );
+  }
+
   if (loadingThread && isAuthenticated) {
     return (
       <div className="flex h-[24rem] max-h-[60vh] items-center justify-center rounded-2xl border border-gray-100 bg-white p-10 shadow-card">
@@ -119,7 +136,7 @@ export function ContactSellerSection({
       <InquiryChatPanel
         viewer="BUYER"
         counterpartName={name}
-        counterpartRole={t('car.seller')}
+        counterpartRole={dealerSlug ? t('inquiry.role.salon') : t('car.seller')}
         messages={messages}
         draft={draft}
         onDraftChange={setDraft}

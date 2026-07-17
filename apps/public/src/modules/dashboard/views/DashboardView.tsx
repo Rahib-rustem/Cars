@@ -10,7 +10,9 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { formatPrice, formatMileage } from '@cars/shared';
 import { dashboardApi } from '../services/dashboardApi';
+import { useSalonCompanyName } from '../hooks/useSalonCompanyName';
 import { StatCard } from '../components/StatCard';
+import { ListingImage } from '@/shared/components/ListingImage';
 import type { Car, Inquiry } from '@cars/types';
 import type { DealerStats } from '@cars/types';
 
@@ -22,6 +24,9 @@ const STATUS_COLOR = {
 export function DashboardView() {
   const { t }    = useI18n();
   const { user } = useAuth();
+  const companyName = useSalonCompanyName();
+  const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
+  const displayName = companyName || personName;
 
   const [stats, setStats]           = useState<DealerStats | null>(null);
   const [recentListings, setListings] = useState<Car[]>([]);
@@ -56,7 +61,7 @@ export function DashboardView() {
             {t('dash.overview')}
           </h1>
           <p className="mt-0.5 text-sm text-gray-500">
-            {user?.firstName} {user?.lastName}
+            {displayName}
           </p>
         </div>
         <Link href="/dashboard/create">
@@ -123,23 +128,45 @@ export function DashboardView() {
             <div className="py-10 text-center text-sm text-gray-400">{t('common.noResults')}</div>
           ) : (
             <ul className="divide-y divide-gray-50">
-              {recentInquiries.map((inq) => (
-                <li key={inq.id} className={`flex items-start gap-4 px-4 py-3 ${!inq.read ? 'bg-blue-50/40' : ''}`}>
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-600">
-                    <ChatBubbleIcon size={15} />
+              {recentInquiries.map((inq) => {
+                const initials =
+                  inq.contactName.trim().slice(0, 2).toUpperCase() || '?';
+                return (
+                <li key={inq.id} className={`flex items-start gap-3 px-4 py-3 ${!inq.read ? 'bg-blue-50/40' : ''}`}>
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-200 text-xs font-semibold text-gray-600">
+                    {initials}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-gray-900">{inq.contactName}</p>
                     <p className="truncate text-xs text-gray-500">{inq.message.slice(0, 80)}…</p>
-                    <Link href={`/cars/${inq.carSlug}`} className="text-xs text-primary-600 hover:underline">
-                      {inq.carTitle}
+                    <Link
+                      href={`/cars/${inq.carSlug}`}
+                      className="mt-1 inline-flex max-w-full items-center gap-1.5 text-xs text-primary-600 hover:underline"
+                    >
+                      <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded bg-gray-100 ring-1 ring-gray-200">
+                        {inq.carImageUrl ? (
+                          <ListingImage
+                            src={inq.carImageUrl}
+                            alt={inq.carTitle ?? ''}
+                            fill
+                            className="object-cover"
+                            sizes="24px"
+                          />
+                        ) : (
+                          <span className="flex h-full w-full items-center justify-center text-gray-400">
+                            <CarIcon size={12} />
+                          </span>
+                        )}
+                      </span>
+                      <span className="truncate">{inq.carTitle}</span>
                     </Link>
                   </div>
                   {!inq.read && (
                     <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary-500" />
                   )}
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </div>

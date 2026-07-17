@@ -37,11 +37,23 @@ public class FrontendRevalidateService {
     private String revalidateSecret;
 
     public void revalidatePage(String pageId) {
-        if (revalidateSecret == null || revalidateSecret.isBlank()) {
-            return;
-        }
         String path = PAGE_PATHS.get(pageId);
         if (path == null) {
+            return;
+        }
+        revalidatePath(path);
+    }
+
+    public void revalidateCarListing(String slug) {
+        if (slug == null || slug.isBlank()) {
+            return;
+        }
+        revalidatePath("/cars/" + slug);
+        revalidatePath("/cars");
+    }
+
+    public void revalidatePath(String path) {
+        if (revalidateSecret == null || revalidateSecret.isBlank() || path == null || path.isBlank()) {
             return;
         }
         try {
@@ -51,7 +63,7 @@ public class FrontendRevalidateService {
             REST.postForEntity(url, new HttpEntity<>("{}", headers), Map.class);
             log.info("Triggered frontend revalidate for {}", path);
         } catch (Exception e) {
-            log.warn("Frontend revalidate failed for {}: {}", pageId, e.getMessage());
+            log.warn("Frontend revalidate failed for {}: {}", path, e.getMessage());
         }
     }
 }

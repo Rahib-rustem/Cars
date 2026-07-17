@@ -110,6 +110,7 @@ com/cars/admin/AdminRole$AdminRoleBuilder.class
 com/cars/dealer/Dealer.class
 com/cars/dealer/DealerVerificationRepository.class
 com/cars/inquiry/InquiryMessageResponse$InquiryMessageResponseBuilder.class
+com/cars/inquiry/InquiryResponse$CarMeta.class
 com/cars/vehicle/VehicleModificationEntry.class
 com/cars/content/PlatformSetting.class
 com/cars/notification/NotificationType.class

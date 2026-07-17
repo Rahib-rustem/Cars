@@ -20,6 +20,7 @@ export const ERROR_I18N_KEYS = {
   'user.not_found': 'error.user.not_found',
   'inquiry.not_found': 'error.inquiry.not_found',
   'inquiry.awaiting_reply': 'error.inquiry.awaiting_reply',
+  'inquiry.own_listing': 'error.inquiry.own_listing',
   'favorite.not_found': 'error.favorite.not_found',
   'favorite.limit_reached': 'error.favorite.limit_reached',
   'media.not_found': 'error.media.not_found',

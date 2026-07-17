@@ -9,6 +9,7 @@ import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
 import { HeartIcon, LogoutIcon, MenuIcon, UserIcon, XIcon } from '@cars/ui/icons';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
+import { useSalonCompanyName } from '@/modules/dashboard/hooks/useSalonCompanyName';
 
 function accountHref(role: string | undefined): string {
   if (role === 'DEALER' || role === 'ADMIN') return '/dashboard';
@@ -66,10 +67,20 @@ export function Navbar() {
   const { user, authHint, logout } = useAuth();
   const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
-  // Cookie/hint → avatar; otherwise Login immediately (never gate on isLoading — that causes flash)
   const showAccount = !!user || authHint;
   const cabinetHref = user ? accountHref(user.role) : '/account';
+  const isDealer = user?.role === 'DEALER' || user?.role === 'ADMIN';
+  const companyName = useSalonCompanyName(Boolean(isDealer));
   const phoneDisplay = formatPhoneDisplay(user?.phone);
+  const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
+
+  const menuLabel = isDealer ? t('nav.accountSalon') : t('nav.phoneLabel');
+  const menuTitle = isDealer
+    ? companyName || personName || user?.email || t('nav.accountNameMissing')
+    : phoneDisplay || personName || t('nav.phoneMissing');
+  const menuTitleClass = isDealer
+    ? 'mt-0.5 truncate text-sm font-semibold text-gray-900'
+    : 'mt-0.5 truncate text-sm font-semibold tabular-nums text-gray-900';
 
   return (
     <header className="border-b border-gray-200 bg-white">
@@ -113,10 +124,10 @@ export function Navbar() {
                 header={
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
-                      {t('nav.phoneLabel')}
+                      {menuLabel}
                     </p>
-                    <p className="mt-0.5 truncate text-sm font-semibold tabular-nums text-gray-900">
-                      {phoneDisplay ?? t('nav.phoneMissing')}
+                    <p className={menuTitleClass} title={menuTitle}>
+                      {menuTitle}
                     </p>
                   </div>
                 }
@@ -199,11 +210,14 @@ export function Navbar() {
             {showAccount ? (
               user ? (
                 <>
-                  {phoneDisplay && (
-                    <p className="px-2 py-1.5 text-xs tabular-nums text-gray-500">
-                      {phoneDisplay}
-                    </p>
-                  )}
+                  <p className="px-2 py-1.5 text-xs text-gray-500">
+                    <span className="block uppercase tracking-wide text-gray-400">{menuLabel}</span>
+                    <span
+                      className={`mt-0.5 block truncate font-medium text-gray-800 ${isDealer ? '' : 'tabular-nums'}`}
+                    >
+                      {menuTitle}
+                    </span>
+                  </p>
                   <Link
                     href={cabinetHref}
                     className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"

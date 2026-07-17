@@ -34,6 +34,9 @@ public class InquiryService {
         String text = requireBody(body);
         Car car = carRepository.findById(carId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
+        if (car.isOwnedBy(buyer.getId())) {
+            throw ApiErrors.forbidden(ErrorCode.INQUIRY_OWN_LISTING);
+        }
 
         Inquiry existing = inquiryRepository.findByCarIdAndBuyerId(carId, buyer.getId()).orElse(null);
         Inquiry thread;

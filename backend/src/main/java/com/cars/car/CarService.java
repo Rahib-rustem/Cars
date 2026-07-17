@@ -54,6 +54,7 @@ public class CarService {
     public CarResponse getCarBySlug(String slug) {
         Car car = carRepository.findBySlug(slug)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "slug", slug));
+        requirePubliclyVisible(car);
         carRepository.incrementViewCount(car.getId());
         return CarResponse.from(car);
     }
@@ -62,6 +63,7 @@ public class CarService {
     public CarResponse getCarById(Long id) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
+        requirePubliclyVisible(car);
         carRepository.incrementViewCount(id);
         return CarResponse.from(car);
     }
@@ -332,6 +334,14 @@ public class CarService {
         carMediaRepository.deleteByCarId(car.getId());
         car.getMedia().clear();
         attachMedia(car, imageUrls, videoUrl);
+    }
+
+    /** Public catalogue detail — only live (or sold) listings. */
+    private static void requirePubliclyVisible(Car car) {
+        CarStatus status = car.getStatus();
+        if (status != CarStatus.ACTIVE && status != CarStatus.SOLD) {
+            throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", car.getId());
+        }
     }
 
     private static String serializeExtras(java.util.List<String> extras) {

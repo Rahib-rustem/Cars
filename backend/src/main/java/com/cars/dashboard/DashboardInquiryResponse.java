@@ -24,6 +24,7 @@ public class DashboardInquiryResponse {
     private Long carId;
     private String carTitle;
     private String carSlug;
+    private String carImageUrl;
     private LocalDateTime createdAt;
     private LocalDateTime lastMessageAt;
     private List<InquiryMessageResponse> messages;
@@ -42,6 +43,7 @@ public class DashboardInquiryResponse {
                 .carId(src.getCarId())
                 .carTitle(src.getCarTitle())
                 .carSlug(src.getCarSlug())
+                .carImageUrl(src.getCarImageUrl())
                 .createdAt(src.getCreatedAt())
                 .lastMessageAt(src.getLastMessageAt())
                 .messages(List.of())

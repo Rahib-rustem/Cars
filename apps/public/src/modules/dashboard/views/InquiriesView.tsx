@@ -8,17 +8,18 @@ import {
   Alert,
   Button,
 } from '@/design-system';
-import { ChatBubbleIcon } from '@cars/ui/icons';
+import { ChatBubbleIcon, CarIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatTime } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { InquiryChatPanel } from '@/shared/components/InquiryChatPanel';
+import { ListingImage } from '@/shared/components/ListingImage';
 import { dashboardApi } from '../services/dashboardApi';
 import { AsyncStatus, InquiryFilter } from '@cars/types';
 import type { Inquiry, Page } from '@cars/types';
 import type { FilterOption } from '@cars/ui/components';
 
-type RichInquiry = Inquiry & { carTitle: string; carSlug: string };
+type RichInquiry = Inquiry & { carTitle: string; carSlug: string; carImageUrl?: string | null };
 
 export function InquiriesView() {
   const { t, locale } = useI18n();
@@ -215,7 +216,26 @@ export function InquiriesView() {
                             {formatTime(inq.lastMessageAt ?? inq.createdAt, localeTag)}
                           </time>
                         </div>
-                        <p className="mt-0.5 truncate text-[13px] text-gray-500">{inq.carTitle}</p>
+                        <div className="mt-0.5 flex min-w-0 items-center gap-2">
+                          <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-md bg-gray-100 ring-1 ring-gray-200">
+                            {inq.carImageUrl ? (
+                              <ListingImage
+                                src={inq.carImageUrl}
+                                alt={inq.carTitle}
+                                fill
+                                className="object-cover"
+                                sizes="32px"
+                              />
+                            ) : (
+                              <span className="flex h-full w-full items-center justify-center text-gray-400">
+                                <CarIcon size={14} />
+                              </span>
+                            )}
+                          </span>
+                          <p className="min-w-0 flex-1 truncate text-[13px] font-medium text-gray-700">
+                            {inq.carTitle}
+                          </p>
+                        </div>
                         <p className="mt-0.5 truncate text-[13px] text-gray-500">{inq.message}</p>
                       </div>
                     </button>

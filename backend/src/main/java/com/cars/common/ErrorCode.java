@@ -30,6 +30,8 @@ public enum ErrorCode {
     INQUIRY_NOT_FOUND("inquiry.not_found"),
     /** Cannot send until the other party replies */
     INQUIRY_AWAITING_REPLY("inquiry.awaiting_reply"),
+    /** Seller cannot inquire on their own listing */
+    INQUIRY_OWN_LISTING("inquiry.own_listing"),
     FAVORITE_NOT_FOUND("favorite.not_found"),
     FAVORITES_LIMIT_REACHED("favorite.limit_reached"),
     MEDIA_NOT_FOUND("media.not_found"),

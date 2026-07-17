@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
+import { useSalonCompanyName } from '../hooks/useSalonCompanyName';
 import {
   BarChartIcon, CarIcon, ChatBubbleIcon, UserIcon, PlusIcon, BadgeCheckIcon,
 } from '@cars/ui/icons';
@@ -24,7 +25,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard/listings',     labelKey: 'dash.listings',  Icon: CarIcon },
   { href: '/dashboard/inquiries',    labelKey: 'dash.inquiries', Icon: ChatBubbleIcon },
   { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon },
-  { href: '/account',                labelKey: 'dash.account',   Icon: UserIcon },
+  { href: '/dashboard/account',      labelKey: 'dash.account',   Icon: UserIcon },
 ];
 
 interface DashboardSidebarProps {
@@ -36,13 +37,16 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { t }    = useI18n();
   const { user } = useAuth();
+  const companyName = useSalonCompanyName();
+  const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
+  const displayName = companyName || personName || t('dealer.title');
 
   return (
     <>
       <div className="mb-6 rounded-xl border border-gray-100 bg-white p-4 shadow-card">
         <p className="text-xs text-gray-500">{t('dealer.title')}</p>
-        <p className="mt-0.5 truncate font-semibold text-gray-900">
-          {user?.firstName} {user?.lastName}
+        <p className="mt-0.5 truncate font-semibold text-gray-900" title={displayName}>
+          {displayName}
         </p>
       </div>
 

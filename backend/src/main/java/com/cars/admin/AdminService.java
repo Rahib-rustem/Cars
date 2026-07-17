@@ -4,6 +4,7 @@ import com.cars.admin.dto.*;
 import com.cars.car.*;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import com.cars.content.FrontendRevalidateService;
 import com.cars.dealer.*;
 import com.cars.dealer.dto.DealerSalonResponse;
 import com.cars.notification.NotificationService;
@@ -39,6 +40,7 @@ public class AdminService {
     private final DealerVerificationRepository verificationRepository;
     private final NotificationService notificationService;
     private final PasswordEncoder passwordEncoder;
+    private final FrontendRevalidateService frontendRevalidateService;
 
     // ─────────────────────────────────────────────
     // CARS
@@ -100,13 +102,17 @@ public class AdminService {
     public AdminCarResponse archiveCar(Long id) {
         Car car = getCarOrThrow(id);
         car.setStatus(CarStatus.ARCHIVED);
-        return AdminCarResponse.from(carRepository.save(car));
+        AdminCarResponse response = AdminCarResponse.from(carRepository.save(car));
+        frontendRevalidateService.revalidateCarListing(car.getSlug());
+        return response;
     }
 
     @Transactional
     public void deleteCar(Long id) {
         Car car = getCarOrThrow(id);
+        String slug = car.getSlug();
         carRepository.delete(car);
+        frontendRevalidateService.revalidateCarListing(slug);
     }
 
     @Transactional
@@ -117,6 +123,7 @@ public class AdminService {
             if (car != null) {
                 car.setStatus(CarStatus.ARCHIVED);
                 carRepository.save(car);
+                frontendRevalidateService.revalidateCarListing(car.getSlug());
                 count++;
             }
         }
@@ -127,8 +134,11 @@ public class AdminService {
     public BulkActionResponse bulkDeleteCars(List<Long> ids) {
         int count = 0;
         for (Long id : ids) {
-            if (carRepository.existsById(id)) {
-                carRepository.deleteById(id);
+            Car car = carRepository.findById(id).orElse(null);
+            if (car != null) {
+                String slug = car.getSlug();
+                carRepository.delete(car);
+                frontendRevalidateService.revalidateCarListing(slug);
                 count++;
             }
         }

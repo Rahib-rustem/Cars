@@ -435,6 +435,7 @@ export interface Inquiry {
   carId: number;
   carTitle?: string;
   carSlug?: string;
+  carImageUrl?: string | null;
   buyerId?: number | null;
   createdAt: string;
   lastMessageAt?: string | null;

@@ -168,6 +168,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               sellerPhone={sellerPhone}
               dealerSlug={car.dealerSlug}
               dealerVerified={car.dealerVerified}
+              dealerId={car.dealerId}
+              ownerId={car.ownerId}
             />
           </div>
         </div>
