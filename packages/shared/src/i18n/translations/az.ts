@@ -323,6 +323,12 @@ const az = {
   'listing.filters.modelPlaceholder': 'Model yazın və ya seçin',
   'listing.filters.selectMakeFirst':  'Əvvəlcə marka seçin',
   'listing.filters.anyCity':          'Bütün şəhərlər',
+  'listing.filters.availability':     'Mövcudluq',
+  'listing.filters.availabilityAll':  'Hamısı',
+  'listing.filters.availabilityInStock': 'Satışdadır',
+  'listing.filters.availabilityByOrder': 'Sifarişlə',
+  'listing.filters.credit':           'Kredit',
+  'listing.filters.barter':           'Barter',
   'listing.filters.bodySedan':        'Sedan',
   'listing.filters.bodyHatchback':    'Hetçbek',
   'listing.filters.bodyWagon':        'Universal',
@@ -916,6 +922,8 @@ const az = {
   'time.minutesAgo':  '{{count}} dəq əvvəl',
   'time.hoursAgo':    '{{count}} saat əvvəl',
   'time.daysAgo':     '{{count}} gün əvvəl',
+  'time.todayAt':     'bugün {{time}}',
+  'time.yesterdayAt': 'dünən {{time}}',
 
   // ── Why us section ────────────────────────────────────────────
   'whyus.section.title':    'Niyə Cars.az?',

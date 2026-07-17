@@ -6,6 +6,8 @@ import { CarIcon } from '@cars/ui/icons';
 import {
   formatPrice,
   formatMileage,
+  formatListingCardTime,
+  formatShortDate,
   FUEL_TYPE_LABELS,
   TRANSMISSION_LABELS,
 } from '@cars/shared';
@@ -20,10 +22,9 @@ interface CarCardProps {
 }
 
 export function CarCard({ car, onFavoriteChange }: CarCardProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const href = car.slug ? `/cars/${car.slug}` : `/cars/${car.id}`;
   const title = `${car.make} ${car.model}`;
-  const dealerName = car.dealerName?.trim() || null;
   const location = car.location?.trim() || null;
 
   // turbo.az style: one compact specs line
@@ -36,28 +37,44 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
     .filter(Boolean)
     .join(', ');
 
-  const footer = [location, dealerName].filter(Boolean).join(' · ');
+  // turbo.az: "Bakı, bugün 11:02" or for order listings "Sifarişlə, bugün 11:02"
+  const localeTag = locale === 'en' ? 'en-GB' : locale === 'ru' ? 'ru-RU' : 'az-AZ';
+  const when = car.createdAt
+    ? formatListingCardTime(
+        car.createdAt,
+        {
+          todayAt: (time) => t('time.todayAt', { time }),
+          yesterdayAt: (time) => t('time.yesterdayAt', { time }),
+          fallback: (iso) => formatShortDate(iso, localeTag),
+        },
+        localeTag,
+      )
+    : null;
+  const place = car.availableByOrder ? t('badge.order') : location;
+  const footer = [place, when].filter(Boolean).join(', ');
 
   return (
     <Link
       href={href}
       className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm"
     >
-      <div className="relative aspect-[3/2] shrink-0 overflow-hidden bg-gray-100">
-        {car.primaryImageUrl ? (
-          <ListingImage
-            src={car.primaryImageUrl}
-            alt={`${title} ${car.year}`}
-            fill
-            loading="lazy"
-            className="object-cover"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center text-gray-300">
-            <CarIcon size={40} strokeWidth={1} />
-          </div>
-        )}
+      <div className="relative aspect-[3/2] shrink-0 bg-gray-100">
+        <div className="absolute inset-0 overflow-hidden rounded-t-lg">
+          {car.primaryImageUrl ? (
+            <ListingImage
+              src={car.primaryImageUrl}
+              alt={`${title} ${car.year}`}
+              fill
+              loading="lazy"
+              className="object-cover"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-gray-300">
+              <CarIcon size={40} strokeWidth={1} />
+            </div>
+          )}
+        </div>
 
         <div className="absolute left-2 top-2 z-[1]">
           <ListingImageBadges car={car} />

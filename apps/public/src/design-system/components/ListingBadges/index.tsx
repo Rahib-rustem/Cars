@@ -25,7 +25,7 @@ interface ListingBadgesProps {
   className?: string;
 }
 
-/** Turbo-style icon badges on listing card photos (barter, credit, salon, order). */
+/** Turbo-style badges on listing card photos — Salon/Sifarişlə as text, others as icons + tooltip. */
 export function ListingImageBadges({ car, className }: ListingBadgesProps) {
   const { t } = useI18n();
   return (

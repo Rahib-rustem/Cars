@@ -272,6 +272,10 @@ export interface CarFilterParams {
   condition?: CarCondition;
   bodyType?: string;
   location?: string;
+  /** turbo.az: Hamısı (omit) / Satışdadır (false) / Sifarişlə (true) */
+  availableByOrder?: boolean;
+  creditAvailable?: boolean;
+  barterPossible?: boolean;
   page?: number;
   size?: number;
   sort?: string;

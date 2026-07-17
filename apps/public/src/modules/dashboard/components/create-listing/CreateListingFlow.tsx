@@ -22,6 +22,7 @@ import { ModelYearMenu } from './ModelYearMenu';
 import { ProgressiveSelectionStep } from './ProgressiveSelectionStep';
 import { EngineSpecCascade } from './EngineSpecCascade';
 import { Step3Media } from './Step3Media';
+import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
 import {
   firstIncompleteListingField,
   isListingFieldComplete,
@@ -57,6 +58,7 @@ export function CreateListingFlow({
   showGuestHint,
 }: Props) {
   const { t } = useI18n();
+  const salonActive = useSalonActive();
   const loadCities = useLoadCities();
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [activeField, setActiveField] = useState<ListingFieldId | 'complete'>('make');
@@ -66,6 +68,12 @@ export function CreateListingFlow({
   useEffect(() => {
     vehicleCatalogApi.meta().then((res) => setMeta(res.data)).catch(() => setMeta(null));
   }, []);
+
+  useEffect(() => {
+    if (!salonActive && form.availableByOrder) {
+      onChange({ availableByOrder: false });
+    }
+  }, [salonActive, form.availableByOrder, onChange]);
 
   useEffect(() => {
     if (editingField) return;
@@ -385,6 +393,7 @@ export function CreateListingFlow({
             }}
             getLabel={(key) => badgeLabel(key, t)}
             creditRateLabel={t('car.creditRate.label')}
+            hiddenKeys={salonActive ? [] : ['availableByOrder']}
           />
 
           <AiSuggestionsPanel

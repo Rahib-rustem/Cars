@@ -40,6 +40,8 @@ export interface ListingBadgePickerProps {
   disabled?: boolean;
   className?: string;
   compact?: boolean;
+  /** Keys hidden from the picker (e.g. Sifarişlə unless salon is active). */
+  hiddenKeys?: readonly ListingBadgeKey[];
 }
 
 /** Toggle listing feature badges (with icons) — used in create/edit forms. */
@@ -52,14 +54,17 @@ export function ListingBadgePicker({
   disabled,
   className,
   compact,
+  hiddenKeys = [],
 }: ListingBadgePickerProps) {
+  const visibleKeys = LISTING_BADGE_PICKER_KEYS.filter((key) => !hiddenKeys.includes(key));
+
   return (
     <div className={cn(compact ? 'space-y-2' : 'space-y-3', className)}>
       {title && (
         <p className={cn('font-medium text-gray-700', compact ? 'text-xs' : 'text-sm')}>{title}</p>
       )}
       <div className={cn('grid gap-2', compact ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}>
-        {LISTING_BADGE_PICKER_KEYS.map((key) => {
+        {visibleKeys.map((key) => {
           const checked = Boolean(value[key]);
           const Icon = BADGE_ICON_COMPONENTS[key];
           const iconSize = compact ? 14 : 18;
@@ -116,8 +121,24 @@ export interface ListingFeatureBadgesProps {
 }
 
 function formatCreditLabel(base: string, rate: number | null | undefined): string {
-  if (rate == null || Number.isNaN(rate)) return base;
-  return `${base} · ${rate}%`;
+  // turbo.az card/detail titles are "Kreditdədir" without rate; rate stays a form field only
+  void rate;
+  return base;
+}
+
+function isBadgeActive(
+  car: ListingBadgeValues,
+  key: ListingBadgeKey,
+  requireVerifiedDealerForShowroom: boolean,
+): boolean {
+  if (key === 'hasShowroom') {
+    // turbo.az: “Sifarişlə” and “Salon” labels never appear together
+    if (car.availableByOrder) return false;
+    return requireVerifiedDealerForShowroom
+      ? isSalonBadgeActive(car)
+      : Boolean(car.hasShowroom) || isSalonBadgeActive(car);
+  }
+  return Boolean(car[key]);
 }
 
 /** Read-only badge chips with icons — used on listing cards and detail pages. */
@@ -127,14 +148,9 @@ export function ListingFeatureBadges({
   requireVerifiedDealerForShowroom = true,
   className,
 }: ListingFeatureBadgesProps) {
-  const visible = LISTING_BADGE_KEYS.filter((key) => {
-    if (key === 'hasShowroom') {
-      return requireVerifiedDealerForShowroom
-        ? isSalonBadgeActive(car)
-        : Boolean(car.hasShowroom) || isSalonBadgeActive(car);
-    }
-    return Boolean(car[key]);
-  });
+  const visible = LISTING_BADGE_KEYS.filter((key) =>
+    isBadgeActive(car, key, requireVerifiedDealerForShowroom),
+  );
 
   if (visible.length === 0) return null;
 
@@ -147,11 +163,7 @@ export function ListingFeatureBadges({
             ? formatCreditLabel(getLabel(key), car.creditRate)
             : getLabel(key);
         return (
-          <Badge
-            key={key}
-            variant={LISTING_BADGE_VARIANTS[key]}
-            icon={<Icon size={18} />}
-          >
+          <Badge key={key} variant={LISTING_BADGE_VARIANTS[key]} icon={<Icon size={18} />}>
             {label}
           </Badge>
         );
@@ -160,23 +172,21 @@ export function ListingFeatureBadges({
   );
 }
 
-/** Card overlay icons — turbo.az style (circles on photo, tooltip = full label). */
-const CARD_ICON_KEYS = [
-  'barterPossible',
-  'creditAvailable',
-  'hasShowroom',
-  'availableByOrder',
-  'isOfficial',
-  'vinVerified',
-] as const satisfies readonly ListingBadgeKey[];
+/** Icon-only markers on cards — Salon / Sifarişlə are text for clarity. */
+const CARD_ICON_KEYS = ['barterPossible', 'creditAvailable', 'isOfficial', 'vinVerified'] as const satisfies readonly ListingBadgeKey[];
+
+const CARD_TEXT_KEYS = ['hasShowroom', 'availableByOrder'] as const satisfies readonly ListingBadgeKey[];
 
 const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
-  barterPossible: 'bg-emerald-500 text-white shadow-sm',
-  creditAvailable: 'bg-amber-400 text-white shadow-sm',
-  hasShowroom: 'bg-emerald-600 text-white shadow-sm',
-  availableByOrder: 'bg-violet-600 text-white shadow-sm',
-  isOfficial: 'bg-emerald-700 text-white shadow-sm',
-  vinVerified: 'bg-slate-700 text-white shadow-sm',
+  barterPossible: 'bg-emerald-500 text-white',
+  creditAvailable: 'bg-amber-500 text-white',
+  isOfficial: 'bg-emerald-700 text-white',
+  vinVerified: 'bg-slate-700 text-white',
+};
+
+const CARD_TEXT_SURFACE: Record<(typeof CARD_TEXT_KEYS)[number], string> = {
+  hasShowroom: 'bg-emerald-600 text-white',
+  availableByOrder: 'bg-violet-600 text-white',
 };
 
 export interface ListingCardFeatureIconsProps {
@@ -186,26 +196,59 @@ export interface ListingCardFeatureIconsProps {
   className?: string;
 }
 
+/** Accessible hover/focus tooltip — neutral surface, clear type, no native title. */
+function BadgeTooltip({ label }: { label: string }) {
+  return (
+    <span
+      role="tooltip"
+      className={cn(
+        'pointer-events-none absolute left-1/2 top-full z-50 mt-1.5 -translate-x-1/2',
+        'whitespace-nowrap rounded-md bg-slate-900 px-2 py-1',
+        'text-[11px] font-medium leading-none text-white shadow-lg',
+        'opacity-0 transition-opacity duration-150 group-hover/badge:opacity-100',
+        // caret
+        'after:absolute after:bottom-full after:left-1/2 after:-translate-x-1/2',
+        'after:border-4 after:border-transparent after:border-b-slate-900',
+      )}
+    >
+      {label}
+    </span>
+  );
+}
+
 export function ListingCardFeatureIcons({
   car,
   getLabel,
   requireVerifiedDealerForShowroom = true,
   className,
 }: ListingCardFeatureIconsProps) {
-  const icons = CARD_ICON_KEYS.filter((key) => {
-    if (key === 'hasShowroom') {
-      return requireVerifiedDealerForShowroom
-        ? isSalonBadgeActive(car)
-        : Boolean(car.hasShowroom) || isSalonBadgeActive(car);
-    }
-    return Boolean(car[key]);
-  });
+  const textBadges = CARD_TEXT_KEYS.filter((key) =>
+    isBadgeActive(car, key, requireVerifiedDealerForShowroom),
+  );
+  const iconBadges = CARD_ICON_KEYS.filter((key) =>
+    isBadgeActive(car, key, requireVerifiedDealerForShowroom),
+  );
 
-  if (icons.length === 0) return null;
+  if (textBadges.length === 0 && iconBadges.length === 0) return null;
 
   return (
-    <div className={cn('flex items-center gap-1.5', className)}>
-      {icons.map((key) => {
+    <div className={cn('flex max-w-full flex-wrap items-center gap-1', className)}>
+      {textBadges.map((key) => {
+        const label = getLabel(key);
+        return (
+          <span
+            key={key}
+            className={cn(
+              'inline-flex h-6 items-center rounded-md px-1.5 text-[10px] font-semibold leading-none tracking-wide',
+              CARD_TEXT_SURFACE[key],
+            )}
+          >
+            {label}
+          </span>
+        );
+      })}
+
+      {iconBadges.map((key) => {
         const Icon = BADGE_ICON_COMPONENTS[key];
         const label =
           key === 'creditAvailable'
@@ -214,10 +257,9 @@ export function ListingCardFeatureIcons({
         return (
           <span
             key={key}
-            title={label}
             aria-label={label}
             className={cn(
-              'group/badge relative inline-flex h-6 w-6 items-center justify-center rounded-full',
+              'group/badge relative inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
               CARD_ICON_SURFACE[key],
             )}
           >
@@ -232,12 +274,7 @@ export function ListingCardFeatureIcons({
             ) : (
               <Icon size={12} strokeWidth={2.5} aria-hidden />
             )}
-            <span
-              role="tooltip"
-              className="pointer-events-none absolute left-1/2 top-[calc(100%+4px)] z-30 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-md transition-opacity group-hover/badge:opacity-100"
-            >
-              {label}
-            </span>
+            <BadgeTooltip label={label} />
           </span>
         );
       })}

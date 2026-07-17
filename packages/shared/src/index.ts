@@ -19,6 +19,7 @@ export {
   formatDateTime,
   formatShortDate,
   formatTime,
+  formatListingCardTime,
   formatRelativeTimeWithLabels,
 } from './datetime';
 

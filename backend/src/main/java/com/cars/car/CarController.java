@@ -34,11 +34,15 @@ public class CarController {
             @RequestParam(required = false) CarCondition condition,
             @RequestParam(required = false) String bodyType,
             @RequestParam(required = false) String location,
+            @RequestParam(required = false) Boolean availableByOrder,
+            @RequestParam(required = false) Boolean creditAvailable,
+            @RequestParam(required = false) Boolean barterPossible,
             @PageableDefault(size = 12, sort = "createdAt") Pageable pageable
     ) {
         return ResponseEntity.ok(carService.getCars(
                 make, model, yearMin, yearMax, priceMin, priceMax, mileageMax,
-                fuelType, transmission, condition, bodyType, location, pageable
+                fuelType, transmission, condition, bodyType, location,
+                availableByOrder, creditAvailable, barterPossible, pageable
         ));
     }
 

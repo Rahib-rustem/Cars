@@ -10,6 +10,7 @@ import { ChevronDownIcon, FilterIcon, SearchIcon, XIcon } from '@cars/ui/icons';
 import { vehicleCatalogApi } from '@/modules/dashboard/services/vehicleCatalogApi';
 import { FilterSuggestInput } from './FilterSuggestInput';
 import {
+  AVAILABILITY_OPTIONS,
   BODY_TYPE_OPTIONS,
   POPULAR_CITIES,
   POPULAR_MAKES_FALLBACK,
@@ -161,11 +162,31 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
     condition: t('car.condition'),
     body: t('car.body'),
     location: t('car.location'),
+    availabilityInStock: t('listing.filters.availabilityInStock'),
+    availabilityByOrder: t('listing.filters.availabilityByOrder'),
+    credit: t('listing.filters.credit'),
+    barter: t('listing.filters.barter'),
     fuelLabels: FUEL_TYPE_LABELS,
     transmissionLabels: TRANSMISSION_LABELS,
     conditionLabels: CONDITION_LABELS,
     bodyLabels,
   });
+
+  const setAvailability = (value: string) => {
+    const next: CarFilterValues = { ...values };
+    if (!value) delete next.availableByOrder;
+    else next.availableByOrder = value;
+    setValues(next);
+    apply(next);
+  };
+
+  const toggleBoolFilter = (key: 'creditAvailable' | 'barterPossible') => {
+    const next: CarFilterValues = { ...values };
+    if (next[key] === 'true') delete next[key];
+    else next[key] = 'true';
+    setValues(next);
+    apply(next);
+  };
 
   const advancedActiveCount = countActiveFilters({
     mileageMax: values.mileageMax ?? '',
@@ -278,6 +299,56 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
                 <Button type="submit" size="md" leftIcon={<SearchIcon size={16} />}>
                   {t('action.search')}
                 </Button>
+              </div>
+            </div>
+
+            {/* turbo.az: Hamısı / Satışdadır / Sifarişlə + Kredit / Barter */}
+            <div className="mt-2.5 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-2.5">
+              <div className="flex flex-wrap gap-1.5">
+                {AVAILABILITY_OPTIONS.map((opt) => {
+                  const active = (values.availableByOrder ?? '') === opt.value;
+                  return (
+                    <button
+                      key={opt.labelKey}
+                      type="button"
+                      onClick={() => setAvailability(opt.value)}
+                      className={cn(
+                        'rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition',
+                        active
+                          ? 'border-primary-600 bg-primary-600 text-white'
+                          : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400 hover:bg-gray-50',
+                      )}
+                    >
+                      {t(opt.labelKey as Parameters<typeof t>[0])}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => toggleBoolFilter('creditAvailable')}
+                  className={cn(
+                    'rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition',
+                    values.creditAvailable === 'true'
+                      ? 'border-amber-500 bg-amber-500 text-white'
+                      : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400 hover:bg-gray-50',
+                  )}
+                >
+                  {t('listing.filters.credit')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleBoolFilter('barterPossible')}
+                  className={cn(
+                    'rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition',
+                    values.barterPossible === 'true'
+                      ? 'border-emerald-500 bg-emerald-500 text-white'
+                      : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400 hover:bg-gray-50',
+                  )}
+                >
+                  {t('listing.filters.barter')}
+                </button>
               </div>
             </div>
 
@@ -518,6 +589,64 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
               value={values.yearMax ?? ''}
               onChange={(e) => set('yearMax', e.target.value)}
             />
+          </div>
+          <div>
+            <p className="mb-2 text-xs font-semibold text-gray-800">{t('listing.filters.availability')}</p>
+            <OptionPills
+              value={values.availableByOrder ?? ''}
+              onChange={(v) => {
+                setValues((prev) => {
+                  const next = { ...prev };
+                  if (!v) delete next.availableByOrder;
+                  else next.availableByOrder = v;
+                  return next;
+                });
+              }}
+              options={AVAILABILITY_OPTIONS.map((o) => ({
+                value: o.value,
+                label: t(o.labelKey as Parameters<typeof t>[0]),
+              }))}
+            />
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() =>
+                setValues((prev) => {
+                  const next = { ...prev };
+                  if (next.creditAvailable === 'true') delete next.creditAvailable;
+                  else next.creditAvailable = 'true';
+                  return next;
+                })
+              }
+              className={cn(
+                'rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition',
+                values.creditAvailable === 'true'
+                  ? 'border-amber-500 bg-amber-500 text-white'
+                  : 'border-gray-300 bg-white text-gray-700',
+              )}
+            >
+              {t('listing.filters.credit')}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setValues((prev) => {
+                  const next = { ...prev };
+                  if (next.barterPossible === 'true') delete next.barterPossible;
+                  else next.barterPossible = 'true';
+                  return next;
+                })
+              }
+              className={cn(
+                'rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition',
+                values.barterPossible === 'true'
+                  ? 'border-emerald-500 bg-emerald-500 text-white'
+                  : 'border-gray-300 bg-white text-gray-700',
+              )}
+            >
+              {t('listing.filters.barter')}
+            </button>
           </div>
           <div>
             <p className="mb-2 text-xs font-semibold text-gray-800">{t('car.body')}</p>

@@ -21,6 +21,13 @@ export const SORT_OPTIONS = [
   { value: 'mileage,asc', labelKey: 'listing.filters.sortMileageAsc' },
 ] as const;
 
+/** turbo.az: Hamısı / Satışdadır / Sifarişlə — URL uses availableByOrder=true|false */
+export const AVAILABILITY_OPTIONS = [
+  { value: '', labelKey: 'listing.filters.availabilityAll' },
+  { value: 'false', labelKey: 'listing.filters.availabilityInStock' },
+  { value: 'true', labelKey: 'listing.filters.availabilityByOrder' },
+] as const;
+
 export const POPULAR_CITIES = ['Bakı', 'Gəncə', 'Sumqayıt', 'Mingəçevir', 'Şirvan', 'Naxçıvan'] as const;
 
 /** Fallback popular makes if catalog API is unavailable */
@@ -50,6 +57,9 @@ const FILTER_KEYS = [
   'condition',
   'bodyType',
   'location',
+  'availableByOrder',
+  'creditAvailable',
+  'barterPossible',
   'sort',
 ] as const;
 
@@ -93,6 +103,10 @@ export function getActiveFilterChips(
     condition: string;
     body: string;
     location: string;
+    availabilityInStock: string;
+    availabilityByOrder: string;
+    credit: string;
+    barter: string;
     fuelLabels: Record<string, string>;
     transmissionLabels: Record<string, string>;
     conditionLabels: Record<string, string>;
@@ -145,6 +159,17 @@ export function getActiveFilterChips(
   }
   if (values.location) {
     chips.push({ key: 'location', label: `${labels.location}: ${values.location}` });
+  }
+  if (values.availableByOrder === 'true') {
+    chips.push({ key: 'availableByOrder', label: labels.availabilityByOrder });
+  } else if (values.availableByOrder === 'false') {
+    chips.push({ key: 'availableByOrder', label: labels.availabilityInStock });
+  }
+  if (values.creditAvailable === 'true') {
+    chips.push({ key: 'creditAvailable', label: labels.credit });
+  }
+  if (values.barterPossible === 'true') {
+    chips.push({ key: 'barterPossible', label: labels.barter });
   }
 
   return chips;

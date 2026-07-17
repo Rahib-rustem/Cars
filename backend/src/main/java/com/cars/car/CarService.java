@@ -38,11 +38,14 @@ public class CarService {
             String make, String model, Integer yearMin, Integer yearMax,
             BigDecimal priceMin, BigDecimal priceMax, Integer mileageMax,
             FuelType fuelType, Transmission transmission, CarCondition condition,
-            String bodyType, String location, Pageable pageable
+            String bodyType, String location,
+            Boolean availableByOrder, Boolean creditAvailable, Boolean barterPossible,
+            Pageable pageable
     ) {
         Specification<Car> spec = CarSpecification.filter(
                 make, model, yearMin, yearMax, priceMin, priceMax, mileageMax,
-                fuelType, transmission, condition, bodyType, location, CarStatus.ACTIVE
+                fuelType, transmission, condition, bodyType, location,
+                availableByOrder, creditAvailable, barterPossible, CarStatus.ACTIVE
         );
         return carRepository.findAll(spec, pageable).map(CarResponse::from);
     }
@@ -102,6 +105,14 @@ public class CarService {
     }
 
     private CarResponse saveNewCar(CreateCarRequest request, Dealer dealer, User owner) {
+        boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
+        if (byOrder && (dealer == null || !dealer.isSalonActive())) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_REQUIRES_SALON);
+        }
+        // turbo.az: Salon and Sifarişlə are mutually exclusive labels
+        boolean salonBadge = !byOrder && (Boolean.TRUE.equals(request.getHasShowroom())
+                || (dealer != null && dealer.isSalonActive()));
+
         Car car = Car.builder()
                 .make(request.getMake())
                 .model(request.getModel())
@@ -127,11 +138,9 @@ public class CarService {
                 .location(request.getLocation())
                 .country(request.getCountry())
                 .isOfficial(Boolean.TRUE.equals(request.getIsOfficial()))
-                // Verified salons always get Salon badge on new listings
-                .hasShowroom(Boolean.TRUE.equals(request.getHasShowroom())
-                        || (dealer != null && dealer.isSalonActive()))
+                .hasShowroom(salonBadge)
                 .vinVerified(Boolean.TRUE.equals(request.getVinVerified()))
-                .availableByOrder(Boolean.TRUE.equals(request.getAvailableByOrder()))
+                .availableByOrder(byOrder)
                 .creditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()))
                 .creditRate(request.getCreditRate())
                 .barterPossible(Boolean.TRUE.equals(request.getBarterPossible()))
@@ -170,6 +179,11 @@ public class CarService {
 
     private CarResponse applyCarUpdate(Car car, CreateCarRequest request) {
         CarStatus previousStatus = car.getStatus();
+        boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
+        Dealer dealer = car.getDealer();
+        if (byOrder && (dealer == null || !dealer.isSalonActive())) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_REQUIRES_SALON);
+        }
 
         car.setMake(request.getMake());
         car.setModel(request.getModel());
@@ -195,9 +209,10 @@ public class CarService {
         car.setLocation(request.getLocation());
         car.setCountry(request.getCountry());
         car.setIsOfficial(Boolean.TRUE.equals(request.getIsOfficial()));
-        car.setHasShowroom(Boolean.TRUE.equals(request.getHasShowroom()));
+        // turbo.az: Salon label never coexists with Sifarişlə
+        car.setHasShowroom(!byOrder && Boolean.TRUE.equals(request.getHasShowroom()));
         car.setVinVerified(Boolean.TRUE.equals(request.getVinVerified()));
-        car.setAvailableByOrder(Boolean.TRUE.equals(request.getAvailableByOrder()));
+        car.setAvailableByOrder(byOrder);
         car.setCreditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()));
         car.setCreditRate(request.getCreditRate());
         car.setBarterPossible(Boolean.TRUE.equals(request.getBarterPossible()));

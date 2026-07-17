@@ -23,6 +23,9 @@ public class CarSpecification {
             CarCondition condition,
             String bodyType,
             String location,
+            Boolean availableByOrder,
+            Boolean creditAvailable,
+            Boolean barterPossible,
             CarStatus status
     ) {
         return (root, query, cb) -> {
@@ -67,6 +70,16 @@ public class CarSpecification {
             }
             if (StringUtils.hasText(location)) {
                 predicates.add(cb.like(cb.lower(root.get("location")), "%" + location.toLowerCase() + "%"));
+            }
+            // turbo.az: Hamısı / Satışdadır / Sifarişlə
+            if (availableByOrder != null) {
+                predicates.add(cb.equal(root.get("availableByOrder"), availableByOrder));
+            }
+            if (Boolean.TRUE.equals(creditAvailable)) {
+                predicates.add(cb.isTrue(root.get("creditAvailable")));
+            }
+            if (Boolean.TRUE.equals(barterPossible)) {
+                predicates.add(cb.isTrue(root.get("barterPossible")));
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));

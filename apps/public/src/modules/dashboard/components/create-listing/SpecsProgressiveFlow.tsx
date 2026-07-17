@@ -18,6 +18,7 @@ import { ConfirmFieldActions } from './ConfirmFieldActions';
 import { useProgressiveFlow } from './useProgressiveFlow';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { useAdvanceOnBlur } from './useAutoAdvanceWhenValid';
+import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
 import {
   clearSpecsFieldsFrom,
   isSpecsFieldComplete,
@@ -38,10 +39,17 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
 
 export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
   const { t } = useI18n();
+  const salonActive = useSalonActive();
   const { profile } = useVehicleCascadeProfile(form);
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
   const fieldOrder = useMemo(() => specsFieldOrder(hasCascade), [hasCascade]);
   const flow = useProgressiveFlow(fieldOrder, 'price');
+
+  useEffect(() => {
+    if (!salonActive && form.availableByOrder) {
+      onChange({ availableByOrder: false });
+    }
+  }, [salonActive, form.availableByOrder, onChange]);
 
   const displayLabels = useMemo(
     () => ({
@@ -232,6 +240,7 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
             }}
             getLabel={(key) => badgeLabel(key, t)}
             creditRateLabel={t('car.creditRate.label')}
+            hiddenKeys={salonActive ? [] : ['availableByOrder']}
           />
 
           <AiSuggestionsPanel

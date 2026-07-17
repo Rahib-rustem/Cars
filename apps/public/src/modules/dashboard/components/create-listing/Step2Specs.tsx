@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
 import { Input, Textarea, CitySelect } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
@@ -11,6 +11,7 @@ import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import type { ListingFormState } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { EngineSpecCascade } from './EngineSpecCascade';
+import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
 
 interface Props {
   form: ListingFormState;
@@ -24,6 +25,7 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
 
 export function Step2Specs({ form, errors, onChange }: Props) {
   const { t } = useI18n();
+  const salonActive = useSalonActive();
   const loadCities = useLoadCities();
   const suggestions = useMemo(
     () =>
@@ -35,6 +37,12 @@ export function Step2Specs({ form, errors, onChange }: Props) {
       }),
     [form.make, form.model, form.year, form.condition],
   );
+
+  useEffect(() => {
+    if (!salonActive && form.availableByOrder) {
+      onChange({ availableByOrder: false });
+    }
+  }, [salonActive, form.availableByOrder, onChange]);
 
   return (
     <div className="space-y-6">
@@ -153,6 +161,7 @@ export function Step2Specs({ form, errors, onChange }: Props) {
         }}
         getLabel={(key) => badgeLabel(key, t)}
         creditRateLabel={t('car.creditRate.label')}
+        hiddenKeys={salonActive ? [] : ['availableByOrder']}
       />
     </div>
   );
