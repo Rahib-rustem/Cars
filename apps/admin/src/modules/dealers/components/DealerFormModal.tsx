@@ -124,6 +124,7 @@ const uploadLabels = {
   uploading: () => t('fileUpload.uploading'),
   remove: () => t('action.delete'),
   maxReached: () => t('fileUpload.maxReached'),
+  invalidUrl: () => t('fileUpload.invalidUrl'),
 };
 
 interface Props {
@@ -243,6 +244,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
     uploading: uploadLabels.uploading(),
     remove: uploadLabels.remove(),
     maxReached: uploadLabels.maxReached(),
+    invalidUrl: uploadLabels.invalidUrl(),
   };
 
   return (

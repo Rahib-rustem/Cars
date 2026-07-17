@@ -598,6 +598,7 @@ const en: TranslationDictionary = {
   'fileUpload.addUrl': 'Add link',
   'fileUpload.uploading': 'Uploading…',
   'fileUpload.maxReached': 'Maximum number of files reached',
+  'fileUpload.invalidUrl': 'Enter a valid image URL',
   'admin.dealers.city':       'City',
   'admin.dealers.selectCity': 'Select city',
   'admin.cars.citiesLoadError': 'Could not load cities. Restart the backend.',

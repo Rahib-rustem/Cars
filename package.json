@@ -24,6 +24,7 @@
     "s3:verify": "bash scripts/verify-s3-mode.sh",
     "import:turbo": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-turbo-az.py \"$@\"' bash",
     "import:turbo:dry": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-turbo-az.py --dry-run --limit 3 \"$@\"' bash",
+    "seed:salons": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/seed-real-turbo-salons.py \"$@\"' bash",
     "import:autowini": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py \"$@\"' bash",
     "import:autowini:dry": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py --dry-run --limit 3 \"$@\"' bash",
     "catalog:fetch": "python3 scripts/fetch-turbo-az-catalog.py",

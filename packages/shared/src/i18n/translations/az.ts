@@ -612,6 +612,7 @@ const az = {
   'fileUpload.addUrl': 'Linki əlavə et',
   'fileUpload.uploading': 'Yüklənir…',
   'fileUpload.maxReached': 'Maksimum fayl sayına çatıldı',
+  'fileUpload.invalidUrl': 'Düzgün şəkil linki daxil edin',
   'admin.dealers.city':       'Şəhər',
   'admin.dealers.selectCity': 'Şəhər seçin',
   'admin.cars.citiesLoadError': 'Şəhərlər yüklənmədi. Backend-i yenidən başladın.',

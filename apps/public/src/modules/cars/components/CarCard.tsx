@@ -67,16 +67,6 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
           <FavoriteButton carId={car.id} size="sm" onChanged={onFavoriteChange} />
         </div>
 
-        {car.vinVerified && (
-          <span
-            title={t('badge.vin')}
-            aria-label={t('badge.vin')}
-            className="absolute bottom-2 left-2 z-[1] rounded bg-black/55 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white"
-          >
-            VIN
-          </span>
-        )}
-
         {car.priceBadge && car.priceBadge !== 'INSUFFICIENT_DATA' && (
           <div className="absolute bottom-2 right-2 z-[1] origin-bottom-right scale-90">
             <PriceBadge badge={car.priceBadge} />

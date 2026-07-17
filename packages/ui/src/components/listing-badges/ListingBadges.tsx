@@ -167,6 +167,7 @@ const CARD_ICON_KEYS = [
   'hasShowroom',
   'availableByOrder',
   'isOfficial',
+  'vinVerified',
 ] as const satisfies readonly ListingBadgeKey[];
 
 const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
@@ -175,6 +176,7 @@ const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
   hasShowroom: 'bg-emerald-600 text-white shadow-sm',
   availableByOrder: 'bg-violet-600 text-white shadow-sm',
   isOfficial: 'bg-emerald-700 text-white shadow-sm',
+  vinVerified: 'bg-slate-700 text-white shadow-sm',
 };
 
 export interface ListingCardFeatureIconsProps {
@@ -215,15 +217,27 @@ export function ListingCardFeatureIcons({
             title={label}
             aria-label={label}
             className={cn(
-              'inline-flex h-6 w-6 items-center justify-center rounded-full',
+              'group/badge relative inline-flex h-6 w-6 items-center justify-center rounded-full',
               CARD_ICON_SURFACE[key],
             )}
           >
             {key === 'creditAvailable' ? (
-              <span className="text-[10px] font-bold leading-none">%</span>
+              <span className="text-[10px] font-bold leading-none" aria-hidden>
+                %
+              </span>
+            ) : key === 'vinVerified' ? (
+              <span className="text-[8px] font-bold leading-none tracking-tight" aria-hidden>
+                VIN
+              </span>
             ) : (
-              <Icon size={12} strokeWidth={2.5} />
+              <Icon size={12} strokeWidth={2.5} aria-hidden />
             )}
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute left-1/2 top-[calc(100%+4px)] z-30 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-md transition-opacity group-hover/badge:opacity-100"
+            >
+              {label}
+            </span>
           </span>
         );
       })}

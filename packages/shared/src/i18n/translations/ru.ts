@@ -599,6 +599,7 @@ const ru: TranslationDictionary = {
   'fileUpload.addUrl': 'Добавить ссылку',
   'fileUpload.uploading': 'Загрузка…',
   'fileUpload.maxReached': 'Достигнут лимит файлов',
+  'fileUpload.invalidUrl': 'Введите корректную ссылку на изображение',
   'admin.dealers.city':       'Город',
   'admin.dealers.selectCity': 'Выберите город',
   'admin.cars.citiesLoadError': 'Не удалось загрузить города. Перезапустите backend.',

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { urlToImageFile } from '@cars/shared/media';
 import { cn } from '../../cn';
 import { LinkIcon, UploadIcon, XIcon } from '../icons';
 
@@ -15,6 +16,7 @@ export interface FileUploadLabels {
   uploading: string;
   remove: string;
   maxReached?: string;
+  invalidUrl?: string;
 }
 
 export interface FileUploadProps {
@@ -23,7 +25,10 @@ export interface FileUploadProps {
   onChange: (value: string | string[]) => void;
   /** Upload local file → returns our public URL */
   onUploadFile: (file: File) => Promise<string>;
-  /** Import remote URL → backend fetches & stores → returns our public URL */
+  /**
+   * Server-side import fallback when the browser cannot fetch the remote URL (CORS).
+   * Prefer client fetch → File → onUploadFile when possible.
+   */
   onImportUrl: (url: string) => Promise<string>;
   multiple?: boolean;
   maxFiles?: number;
@@ -34,6 +39,8 @@ export interface FileUploadProps {
   className?: string;
   onError?: (message: string) => void;
 }
+
+type PendingPreview = { id: string; src: string };
 
 function asList(value: string | string[]): string[] {
   if (Array.isArray(value)) return value.filter(Boolean);
@@ -55,15 +62,20 @@ export function FileUpload({
   onError,
 }: FileUploadProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const urlsRef = React.useRef<string[]>([]);
   const [dragging, setDragging] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [urlDraft, setUrlDraft] = React.useState('');
   const [showUrl, setShowUrl] = React.useState(false);
+  /** Local-only previews while a remote URL is being uploaded as a File */
+  const [pending, setPending] = React.useState<PendingPreview[]>([]);
 
   const urls = asList(value);
-  const atMax = urls.length >= maxFiles;
+  urlsRef.current = urls;
+  const displayUrls = [...urls, ...pending.map((p) => p.src)];
+  const atMax = displayUrls.length >= maxFiles;
   const canAdd = !disabled && !busy && !atMax;
-  const hasFiles = urls.length > 0;
+  const hasFiles = displayUrls.length > 0;
 
   function commit(next: string[]) {
     if (multiple) onChange(next.slice(0, maxFiles));
@@ -75,7 +87,7 @@ export function FileUpload({
       if (atMax && labels.maxReached) onError?.(labels.maxReached);
       return;
     }
-    const list = Array.from(files).slice(0, maxFiles - urls.length);
+    const list = Array.from(files).slice(0, maxFiles - displayUrls.length);
     if (!list.length) return;
 
     setBusy(true);
@@ -84,7 +96,7 @@ export function FileUpload({
       for (const file of list) {
         uploaded.push(await onUploadFile(file));
       }
-      commit([...urls, ...uploaded]);
+      commit([...urlsRef.current, ...uploaded]);
     } catch (err) {
       onError?.(err instanceof Error ? err.message : 'upload failed');
     } finally {
@@ -93,17 +105,45 @@ export function FileUpload({
     }
   }
 
-  async function handleImportUrl(e: React.FormEvent) {
+  /**
+   * Paste URL → show preview immediately (local pending) → upload as a normal File
+   * via onUploadFile (presign/S3). Falls back to onImportUrl on CORS failures.
+   * Uses a nested-form-free UI so parent forms never reload the page.
+   */
+  async function handleAddUrl(e: React.MouseEvent | React.KeyboardEvent) {
     e.preventDefault();
+    e.stopPropagation();
     const raw = urlDraft.trim();
     if (!raw || !canAdd) return;
-    setBusy(true);
+
     try {
-      const publicUrl = await onImportUrl(raw);
-      commit([...urls, publicUrl]);
-      setUrlDraft('');
-      setShowUrl(false);
+      const parsed = new URL(raw);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        throw new Error('invalid');
+      }
+    } catch {
+      onError?.(labels.invalidUrl ?? 'Invalid URL');
+      return;
+    }
+
+    const previewId = `pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    setBusy(true);
+    setPending((prev) => [...prev, { id: previewId, src: raw }]);
+    setUrlDraft('');
+    setShowUrl(false);
+
+    try {
+      let publicUrl: string;
+      try {
+        const file = await urlToImageFile(raw);
+        publicUrl = await onUploadFile(file);
+      } catch {
+        publicUrl = await onImportUrl(raw);
+      }
+      setPending((prev) => prev.filter((p) => p.id !== previewId));
+      commit([...urlsRef.current, publicUrl]);
     } catch (err) {
+      setPending((prev) => prev.filter((p) => p.id !== previewId));
       onError?.(err instanceof Error ? err.message : 'import failed');
     } finally {
       setBusy(false);
@@ -111,14 +151,18 @@ export function FileUpload({
   }
 
   function removeAt(index: number) {
-    commit(urls.filter((_, i) => i !== index));
+    if (index < urls.length) {
+      commit(urls.filter((_, i) => i !== index));
+      return;
+    }
+    const pendingIndex = index - urls.length;
+    setPending((prev) => prev.filter((_, i) => i !== pendingIndex));
   }
 
   const openPicker = () => {
     if (canAdd) inputRef.current?.click();
   };
 
-  /** Compact single-line dropzone — used for empty and add-more states */
   const addZone = (
     <div
       role="button"
@@ -198,7 +242,7 @@ export function FileUpload({
             (variant === 'default' || variant === 'compact') && 'grid-cols-3 sm:grid-cols-4',
           )}
         >
-          {urls.map((url, index) => (
+          {displayUrls.map((url, index) => (
             <div
               key={`${url}-${index}`}
               className={cn(
@@ -206,6 +250,7 @@ export function FileUpload({
                 variant === 'avatar' && 'aspect-square',
                 variant === 'cover' && 'aspect-[16/10]',
                 (variant === 'default' || variant === 'compact') && 'aspect-[4/3]',
+                index >= urls.length && 'ring-1 ring-primary-300',
               )}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -246,23 +291,29 @@ export function FileUpload({
               {labels.orPasteUrl}
             </button>
           ) : (
-            <form onSubmit={handleImportUrl} className="flex gap-1.5">
+            <div className="flex gap-1.5">
               <input
                 type="url"
                 value={urlDraft}
                 onChange={(e) => setUrlDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    void handleAddUrl(e);
+                  }
+                }}
                 placeholder={labels.urlPlaceholder}
                 disabled={busy}
                 className="h-8 flex-1 rounded-md border border-gray-200 bg-white px-2 text-xs text-gray-900 outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500/20"
               />
               <button
-                type="submit"
+                type="button"
                 disabled={busy || !urlDraft.trim()}
+                onClick={(e) => void handleAddUrl(e)}
                 className="inline-flex h-8 shrink-0 items-center justify-center rounded-md bg-primary-600 px-2.5 text-xs font-medium text-white transition hover:bg-primary-700 disabled:opacity-50"
               >
                 {labels.addUrl}
               </button>
-            </form>
+            </div>
           )}
         </div>
       )}

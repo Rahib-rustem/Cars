@@ -467,6 +467,7 @@ export function SalonVerificationView() {
                       uploading: t('fileUpload.uploading'),
                       remove: t('action.delete'),
                       maxReached: t('fileUpload.maxReached'),
+                      invalidUrl: t('fileUpload.invalidUrl'),
                     }}
                     onError={(msg) => setActionError(msg)}
                   />
@@ -496,6 +497,7 @@ export function SalonVerificationView() {
                       uploading: t('fileUpload.uploading'),
                       remove: t('action.delete'),
                       maxReached: t('fileUpload.maxReached'),
+                      invalidUrl: t('fileUpload.invalidUrl'),
                     }}
                     onError={(msg) => setActionError(msg)}
                   />

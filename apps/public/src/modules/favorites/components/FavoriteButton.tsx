@@ -58,6 +58,7 @@ export function FavoriteButton({ carId, size = 'md', className, onChanged }: Fav
       onClick={handleClick}
       disabled={busy}
       aria-label={favorited ? t('favorites.remove') : t('favorites.add')}
+      title={favorited ? t('favorites.remove') : t('favorites.add')}
       aria-pressed={favorited}
       className={cn(
         'inline-flex items-center justify-center rounded-full border bg-white/90 shadow-sm backdrop-blur-sm transition-colors',
