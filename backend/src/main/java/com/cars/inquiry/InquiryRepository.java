@@ -5,6 +5,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface InquiryRepository extends JpaRepository<Inquiry, Long> {
     Page<Inquiry> findByCarDealerId(Long dealerId, Pageable pageable);
@@ -12,4 +14,8 @@ public interface InquiryRepository extends JpaRepository<Inquiry, Long> {
     Page<Inquiry> findByCarDealerIdAndRead(Long dealerId, boolean read, Pageable pageable);
     long countByCarDealerIdAndReadFalse(Long dealerId);
     long countByCarDealerIdAndCreatedAtAfter(Long dealerId, java.time.LocalDateTime after);
+
+    Optional<Inquiry> findByCarIdAndBuyerId(Long carId, Long buyerId);
+
+    Optional<Inquiry> findFirstByCarIdAndBuyerIdOrderByCreatedAtDesc(Long carId, Long buyerId);
 }

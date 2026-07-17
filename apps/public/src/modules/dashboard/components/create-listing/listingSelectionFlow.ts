@@ -1,3 +1,4 @@
+import { plainTextFromHtml, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import type { ListingFormState } from './listingFormSchema';
 import {
   firstIncompleteVehicleField,
@@ -40,7 +41,7 @@ export function isListingFieldComplete(field: ListingFieldId, form: ListingFormS
     case 'location':
       return Boolean(form.location.trim());
     case 'description':
-      return Boolean(form.description.trim());
+      return !isEmptyHtml(form.description);
     case 'media':
       return form.imageUrls.length > 0;
     default:
@@ -98,10 +99,10 @@ export function listingFieldDisplayValue(
     }
     case 'location':
       return form.location;
-    case 'description':
-      return form.description.length > 60
-        ? `${form.description.slice(0, 60)}…`
-        : form.description;
+    case 'description': {
+      const text = plainTextFromHtml(form.description);
+      return text.length > 60 ? `${text.slice(0, 60)}…` : text;
+    }
     case 'media': {
       const count = labels.photoCount ?? `${form.imageUrls.length}`;
       return form.videoUrl ? `${count} · ${labels.hasVideo ?? 'Video'}` : count;

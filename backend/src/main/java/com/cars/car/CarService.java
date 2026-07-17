@@ -90,7 +90,8 @@ public class CarService {
                     .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND, "id", request.getUserId()));
         }
 
-        return saveNewCar(request, dealer, owner);
+        // Admin-created listings are published immediately (no moderation queue).
+        return saveNewCar(request, dealer, owner, CarStatus.ACTIVE, false);
     }
 
     @Transactional
@@ -99,12 +100,22 @@ public class CarService {
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND, "id", userId));
         Dealer dealer = dealerRepository.findByUserId(userId).orElse(null);
         if (dealer != null) {
-            return saveNewCar(request, dealer, null);
+            return saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true);
         }
-        return saveNewCar(request, null, user);
+        return saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true);
     }
 
     private CarResponse saveNewCar(CreateCarRequest request, Dealer dealer, User owner) {
+        return saveNewCar(request, dealer, owner, CarStatus.PENDING_REVIEW, true);
+    }
+
+    private CarResponse saveNewCar(
+            CreateCarRequest request,
+            Dealer dealer,
+            User owner,
+            CarStatus status,
+            boolean notifyReview
+    ) {
         boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
         if (byOrder && (dealer == null || !dealer.isSalonActive())) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_REQUIRES_SALON);
@@ -146,7 +157,7 @@ public class CarService {
                 .barterPossible(Boolean.TRUE.equals(request.getBarterPossible()))
                 .dealer(dealer)
                 .owner(owner)
-                .status(CarStatus.PENDING_REVIEW)
+                .status(status)
                 .build();
 
         // Save first to get the ID, then generate the slug with it
@@ -154,7 +165,9 @@ public class CarService {
         car.setSlug(slugService.generateCarSlug(car.getMake(), car.getModel(), car.getYear(), car.getId()));
         car = carRepository.save(car);
         attachMedia(car, request.getImageUrls(), request.getVideoUrl());
-        notificationService.listingSubmittedForReview(car);
+        if (notifyReview) {
+            notificationService.listingSubmittedForReview(car);
+        }
         return CarResponse.from(car);
     }
 

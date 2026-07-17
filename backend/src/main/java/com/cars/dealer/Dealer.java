@@ -2,6 +2,7 @@ package com.cars.dealer;
 
 import com.cars.car.Car;
 import com.cars.user.User;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -95,14 +96,17 @@ public class Dealer {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "verified_by")
+    @JsonIgnore
     private User verifiedBy;
 
     @OneToOne
     @JoinColumn(name = "user_id", nullable = false, unique = true)
+    @JsonIgnore
     private User user;
 
     @OneToMany(mappedBy = "dealer", cascade = CascadeType.ALL)
     @Builder.Default
+    @JsonIgnore
     private List<Car> cars = new ArrayList<>();
 
     @CreatedDate

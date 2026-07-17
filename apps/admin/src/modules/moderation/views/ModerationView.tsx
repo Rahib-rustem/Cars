@@ -10,7 +10,7 @@ import type { TranslationKey } from '@cars/shared/i18n';
 import { Button, Badge, EmptyState, Card, CardBody, Input } from '@cars/ui/components';
 import { ListingFeatureBadges } from '@cars/ui/listing-badges';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
-import { CheckIcon, XCircleIcon } from '@cars/ui/icons';
+import { CheckIcon, EyeIcon, XCircleIcon } from '@cars/ui/icons';
 import { formatPrice, formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
@@ -19,11 +19,20 @@ import { PermissionGate } from '@/shared/components/PermissionGate';
 import { IconAction } from '@/shared/components/IconAction';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { Modal, useToast } from '@cars/ui/overlays';
+import { CarDetailModal } from '@/modules/cars/components/CarDetailModal';
+import { CarFormModal } from '@/modules/cars/components/CarFormModal';
 
 type ViewMode = 'cards' | 'table';
 
 function badgeLabel(key: ListingBadgeKey): string {
   return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
+}
+
+function sellerLabel(car: AdminCar): string {
+  if (car.dealerName) {
+    return car.dealerVerified ? `${car.dealerName} ✓` : car.dealerName;
+  }
+  return car.ownerName || t('car.seller.private');
 }
 
 export function ModerationView() {
@@ -36,11 +45,14 @@ export function ModerationView() {
   const [actionLoading, setActionLoading] = useState<number | null>(null);
   const [rejectTarget, setRejectTarget] = useState<number | null>(null);
   const [rejectReason, setRejectReason] = useState('');
+  const [viewingId, setViewingId] = useState<number | null>(null);
+  const [editing, setEditing] = useState<AdminCar | null>(null);
 
   async function approve(id: number) {
     setActionLoading(id);
     try {
       await approveCar(id).unwrap();
+      toast.success(t('toast.mod.approved'));
     } catch (err) {
       toast.error(getApiErrorMessage(err, t('common.error'), t));
     } finally {
@@ -53,6 +65,7 @@ export function ModerationView() {
     setActionLoading(rejectTarget);
     try {
       await rejectCar({ id: rejectTarget, reason: rejectReason.trim() }).unwrap();
+      toast.success(t('toast.mod.rejected'));
       setRejectTarget(null);
       setRejectReason('');
     } catch (err) {
@@ -76,7 +89,12 @@ export function ModerationView() {
         sortable: true,
         render: (car) => formatPrice(car.price),
       },
-      { key: 'dealerName', label: t('dealer.title'), sortable: true },
+      {
+        key: 'dealerName',
+        label: t('car.seller'),
+        sortable: true,
+        render: (car) => sellerLabel(car),
+      },
       {
         key: 'createdAt',
         label: t('admin.users.registered'),
@@ -133,9 +151,13 @@ export function ModerationView() {
           onSortChange={table.setSort}
           pagination={table.paginationProps(page)}
           rowKey="id"
+          onRowClick={(car) => setViewingId(car.id)}
           actions={(car) => (
-            <PermissionGate permission="moderation.update">
-              <div className="flex flex-nowrap items-center gap-1">
+            <div className="flex flex-nowrap items-center gap-1">
+              <IconAction title={t('action.view')} onClick={() => setViewingId(car.id)}>
+                <EyeIcon size={16} />
+              </IconAction>
+              <PermissionGate permission="moderation.update">
                 <IconAction
                   title={t('action.reject')}
                   onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}
@@ -151,8 +173,8 @@ export function ModerationView() {
                 >
                   <CheckIcon size={16} />
                 </IconAction>
-              </div>
-            </PermissionGate>
+              </PermissionGate>
+            </div>
           )}
         />
       ) : loading ? null : empty ? (
@@ -164,26 +186,42 @@ export function ModerationView() {
               <Card key={car.id}>
                 <CardBody>
                   <div className="flex items-start justify-between gap-4">
-                    <div className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      className="min-w-0 flex-1 text-left"
+                      onClick={() => setViewingId(car.id)}
+                    >
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-semibold text-gray-900">
-                          {car.make} {car.model} {car.year}
-                        </h3>
-                        <Badge variant="blue">{formatPrice(car.price)}</Badge>
-                      </div>
-                      <p className="mt-0.5 text-sm text-gray-500">
-                        {car.dealerName}
-                        {car.dealerVerified && (
-                          <span className="ml-1.5 text-green-600" title={t('dealer.verified')}>✓</span>
+                        {car.primaryImageUrl && (
+                          <img
+                            src={car.primaryImageUrl}
+                            alt=""
+                            className="h-14 w-20 shrink-0 rounded-lg object-cover"
+                          />
                         )}
+                        <div>
+                          <h3 className="font-semibold text-gray-900">
+                            {car.make} {car.model} {car.year}
+                          </h3>
+                          <Badge variant="blue">{formatPrice(car.price)}</Badge>
+                        </div>
+                      </div>
+                      <p className="mt-1 text-sm text-gray-500">
+                        {sellerLabel(car)}
+                        <span className="ml-2 text-xs text-gray-400">
+                          · {car.dealerId ? t('admin.cars.seller.salon') : t('admin.cars.seller.private')}
+                        </span>
                       </p>
                       <div className="mt-2">
-                        <ListingFeatureBadges car={car} getLabel={badgeLabel} />
+                        <ListingFeatureBadges car={car} getLabel={badgeLabel} requireVerifiedDealerForShowroom={false} />
                       </div>
                       <p className="mt-2 text-xs text-gray-400">{formatShortDate(car.createdAt)}</p>
-                    </div>
-                    <PermissionGate permission="moderation.update">
-                      <div className="flex shrink-0 items-center gap-1">
+                    </button>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <IconAction title={t('action.view')} onClick={() => setViewingId(car.id)}>
+                        <EyeIcon size={16} />
+                      </IconAction>
+                      <PermissionGate permission="moderation.update">
                         <IconAction
                           title={t('action.reject')}
                           onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}
@@ -199,8 +237,8 @@ export function ModerationView() {
                         >
                           <CheckIcon size={16} />
                         </IconAction>
-                      </div>
-                    </PermissionGate>
+                      </PermissionGate>
+                    </div>
                   </div>
                 </CardBody>
               </Card>
@@ -259,6 +297,18 @@ export function ModerationView() {
           </div>
         </div>
       </Modal>
+
+      {viewingId != null && (
+        <CarDetailModal
+          carId={viewingId}
+          onClose={() => setViewingId(null)}
+          onEdit={(car) => {
+            setViewingId(null);
+            setEditing(car);
+          }}
+        />
+      )}
+      {editing && <CarFormModal car={editing} onClose={() => setEditing(null)} />}
     </div>
   );
 }

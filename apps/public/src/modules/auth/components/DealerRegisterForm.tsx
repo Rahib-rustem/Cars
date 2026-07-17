@@ -143,7 +143,7 @@ export function DealerRegisterForm() {
 
       <p className="text-center text-sm text-gray-500">
         {t('auth.has.account')}{' '}
-        <a href="/login" className="font-medium text-primary-600 hover:underline">
+        <a href="/login?tab=dealer" className="font-medium text-primary-600 hover:underline">
           {t('action.login')}
         </a>
       </p>

@@ -1,3 +1,4 @@
+com/cars/inquiry/InquirySender.class
 com/cars/auth/OtpService.class
 com/cars/admin/dto/RejectCarRequest.class
 com/cars/vehicle/VehicleGenerationEntry.class
@@ -8,6 +9,7 @@ com/cars/inquiry/InquiryRepository.class
 com/cars/admin/AdminRoleService.class
 com/cars/notification/NotificationCategory.class
 com/cars/admin/dto/VerifyDealerRequest.class
+com/cars/dealer/dto/DealerProfileResponse.class
 com/cars/content/ContentController.class
 com/cars/dealer/DealerRepository.class
 com/cars/media/MediaPresignController.class
@@ -23,6 +25,7 @@ com/cars/vehicle/dto/VehicleMakesGroupedResponse.class
 com/cars/content/ContentSeedRunner.class
 com/cars/auth/LoginRequest.class
 com/cars/vehicle/VehicleCatalogController.class
+com/cars/inquiry/InquiryResponse$InquiryResponseBuilder.class
 com/cars/dealer/SalonProfileData$SalonProfileDataBuilder.class
 com/cars/notification/NotificationDto.class
 com/cars/favorite/FavoriteStatusResponse$FavoriteStatusResponseBuilder.class
@@ -41,6 +44,7 @@ com/cars/common/ApiException.class
 com/cars/favorite/FavoriteRepository.class
 com/cars/dealer/DealerVerificationRequest.class
 com/cars/admin/dto/AdminVerificationRequestResponse.class
+com/cars/inquiry/InquiryMessage.class
 com/cars/admin/dto/AdminStaffResponse$AdminStaffResponseBuilder.class
 com/cars/dealer/dto/SalonProfileRequest.class
 com/cars/dealer/DealerTier.class
@@ -101,9 +105,11 @@ com/cars/vehicle/TurboAzMakeModelsClient$CacheEntry.class
 com/cars/auth/AuthService.class
 com/cars/seo/SitemapEntryDto$SitemapEntryDtoBuilder.class
 com/cars/car/CarSpecification.class
+com/cars/inquiry/InquiryMessageRepository.class
 com/cars/admin/AdminRole$AdminRoleBuilder.class
 com/cars/dealer/Dealer.class
 com/cars/dealer/DealerVerificationRepository.class
+com/cars/inquiry/InquiryMessageResponse$InquiryMessageResponseBuilder.class
 com/cars/vehicle/VehicleModificationEntry.class
 com/cars/content/PlatformSetting.class
 com/cars/notification/NotificationType.class
@@ -158,6 +164,7 @@ com/cars/dealer/SalonStatus.class
 com/cars/dealer/dto/AdminSalonReviewResponse$AdminSalonReviewResponseBuilder.class
 com/cars/vehicle/VehicleProfileFilter.class
 com/cars/vehicle/VehicleModelGenerationsEntry.class
+com/cars/inquiry/InquiryMessageResponse.class
 com/cars/vehicle/TurboAzVariantClient$CacheEntry.class
 com/cars/favorite/Favorite$FavoriteBuilder.class
 com/cars/admin/AdminPermissionRepository.class
@@ -171,6 +178,7 @@ com/cars/car/CarStatus.class
 com/cars/vehicle/TurboAzVariantClient$CategoryRef.class
 com/cars/dealer/dto/DealerSalonResponse.class
 com/cars/vehicle/dto/VehicleGenerationResponse$VehicleGenerationResponseBuilder.class
+com/cars/admin/dto/AdminCarResponse$MediaItem$MediaItemBuilder.class
 com/cars/content/dto/ContentPageResponse$ContentPageResponseBuilder.class
 com/cars/account/AccountService.class
 com/cars/car/CarService.class
@@ -187,7 +195,9 @@ com/cars/notification/NotificationController.class
 com/cars/auth/OtpRepository.class
 com/cars/car/Car$CarBuilder.class
 com/cars/content/dto/UpdatePlatformSettingRequest.class
+com/cars/dealer/dto/DealerProfileResponse$DealerProfileResponseBuilder.class
 com/cars/vehicle/TurboAzTransmissionMapper.class
+com/cars/inquiry/InquiryResponse.class
 com/cars/vehicle/dto/VehicleMakeResponse.class
 com/cars/admin/dto/AdminVerificationRequestResponse$AdminVerificationRequestResponseBuilder.class
 com/cars/notification/NotificationRepository.class
@@ -296,9 +306,11 @@ com/cars/config/JpaConfig.class
 com/cars/media/CarMedia.class
 com/cars/location/City$CityBuilder.class
 com/cars/common/ValidationMessages.class
+com/cars/admin/dto/AdminCarResponse$MediaItem.class
 com/cars/admin/AdminPageUtils.class
 com/cars/dealer/dto/RejectSalonRequest.class
 com/cars/vehicle/dto/VehicleVariantResponse.class
+com/cars/inquiry/InquiryMessage$InquiryMessageBuilder.class
 com/cars/content/dto/ContentPageRevisionResponse$ContentPageRevisionResponseBuilder.class
 com/cars/vehicle/dto/VehicleOptionResponse$VehicleOptionResponseBuilder.class
 com/cars/media/LocalMediaController.class

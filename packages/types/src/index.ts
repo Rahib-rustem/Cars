@@ -62,10 +62,13 @@ export type NotificationCategory =
   | 'CAR_REJECTED'
   | 'CAR_SOLD'
   | 'INQUIRY_RECEIVED'
+  | 'INQUIRY_REPLIED'
   | 'DEALER_VERIFIED'
+  | 'DEALER_VERIFICATION_REJECTED'
   | 'DEALER_DISABLED'
   | 'SYSTEM'
-  | 'MODERATION';
+  | 'MODERATION'
+  | 'LISTING_SUBMITTED';
 
 export type MediaType = 'IMAGE' | 'VIDEO';
 
@@ -427,16 +430,28 @@ export interface Inquiry {
   contactEmail: string;
   contactPhone: string | null;
   read: boolean;
+  canSend?: boolean;
+  awaitingYourReply?: boolean;
   carId: number;
-  buyerId: number | null;
+  carTitle?: string;
+  carSlug?: string;
+  buyerId?: number | null;
+  createdAt: string;
+  lastMessageAt?: string | null;
+  messages?: InquiryMessage[];
+}
+
+export type InquirySender = 'BUYER' | 'SELLER';
+
+export interface InquiryMessage {
+  id: number;
+  sender: InquirySender;
+  body: string;
   createdAt: string;
 }
 
 export interface CreateInquiryRequest {
   message: string;
-  contactName?: string;
-  contactEmail?: string;
-  contactPhone?: string;
 }
 
 // ─────────────────────────────────────────────
@@ -471,14 +486,25 @@ export interface AdminCar {
   transmission: Transmission;
   condition: CarCondition;
   bodyType: string | null;
+  engineSize: number | null;
+  horsepower: number | null;
+  doors: number | null;
+  seats: number | null;
+  generationId: string | null;
+  modificationId: string | null;
+  drivetrain: string | null;
+  marketId: string | null;
+  extras: string[] | null;
   description: string | null;
   status: CarStatus;
   slug: string | null;
   vin: string | null;
   location: string | null;
+  country: string | null;
   viewCount: number;
   rejectionReason: string | null;
   priceBadge: PriceBadge | null;
+  estimatedFairPrice: number | null;
   isOfficial: boolean;
   hasShowroom: boolean;
   vinVerified: boolean;
@@ -488,13 +514,16 @@ export interface AdminCar {
   barterPossible: boolean;
   dealerId: number | null;
   dealerName: string | null;
+  dealerSlug: string | null;
   dealerEmail: string | null;
+  dealerPhone: string | null;
   dealerVerified: boolean | null;
   ownerId: number | null;
   ownerName: string | null;
   ownerEmail: string | null;
   ownerPhone: string | null;
   primaryImageUrl: string | null;
+  media: CarMediaItem[] | null;
   createdAt: string;
   updatedAt: string;
 }

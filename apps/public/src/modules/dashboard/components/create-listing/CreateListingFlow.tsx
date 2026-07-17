@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { LayoutGroup, motion } from 'framer-motion';
 import type { VehicleMeta } from '@cars/types';
-import { Input, Textarea, CitySelect } from '@/design-system';
+import { Input, CitySelect } from '@/design-system';
+import { RichTextEditor, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
@@ -11,6 +12,7 @@ import { getListingSuggestions } from '@cars/shared/listing-suggestions';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
+import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 import type { ListingFormState } from './listingFormSchema';
 import { deriveConditionFromMileage } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
@@ -321,13 +323,14 @@ export function CreateListingFlow({
 
               {fieldId === 'description' && (
                 <div className="space-y-2">
-                  <Textarea
+                  <RichTextEditor
                     placeholder={t('car.description.placeholder')}
-                    rows={4}
                     value={form.description}
-                    onChange={(e) => onChange({ description: e.target.value })}
+                    onChange={(description) => onChange({ description })}
+                    labels={getRichTextEditorLabels(t)}
+                    minHeight={120}
                   />
-                  {form.description.trim() && (
+                  {!isEmptyHtml(form.description) && (
                     <button
                       type="button"
                       onClick={finishSelection}

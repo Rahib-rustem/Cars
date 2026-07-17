@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Alert } from '@/design-system';
-import { useToast } from '@cars/ui/overlays';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { cn } from '@/design-system';
@@ -41,7 +40,6 @@ interface CreateListingViewProps {
 export function CreateListingView({ successPath, wideMediaStep = false }: CreateListingViewProps) {
   const router = useRouter();
   const { t } = useI18n();
-  const toast = useToast();
   const { user, login, isAuthenticated } = useAuth();
 
   const [currentStep, setCurrentStep] = useState<CreateListingStep>(CreateListingStep.VEHICLE);
@@ -118,7 +116,6 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
       }
 
       await dashboardApi.createListing(formToRequest({ ...form, imageUrls, videoUrl }));
-      toast.success(t('toast.listing.created'));
       setSubmitStatus(AsyncStatus.SUCCESS);
       setShowOtpGate(false);
 

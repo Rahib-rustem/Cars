@@ -1,0 +1,79 @@
+'use client';
+
+import { useState } from 'react';
+import { Button, cn } from '@/design-system';
+import { BellIcon } from '@cars/ui/icons';
+import { useI18n } from '@/shared/contexts/I18nContext';
+import { useNotifications } from '@/shared/contexts/NotificationsContext';
+import { NotificationDropdown } from './NotificationDropdown';
+
+export function NotificationBell() {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const {
+    items,
+    unreadCount,
+    loading,
+    isConnected,
+    isConnecting,
+    loadList,
+    markAsRead,
+    markAllAsRead,
+    removeLocal,
+  } = useNotifications();
+
+  const handleToggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next) void loadList();
+  };
+
+  const badgeLabel = unreadCount > 99 ? '99+' : String(unreadCount);
+
+  return (
+    <div className="relative">
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={handleToggle}
+        aria-label={t('nav.notifications')}
+        aria-expanded={open}
+        className="relative text-gray-600"
+      >
+        <BellIcon size={18} />
+        {unreadCount > 0 && (
+          <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+            {badgeLabel}
+          </span>
+        )}
+        <span
+          className={cn(
+            'absolute bottom-0.5 right-0.5 h-2 w-2 rounded-full ring-2 ring-white',
+            isConnected
+              ? 'bg-green-500'
+              : isConnecting
+                ? 'animate-pulse bg-blue-400'
+                : 'bg-gray-300',
+          )}
+          title={isConnected ? t('notifications.ws.connected') : t('notifications.ws.offline')}
+        />
+      </Button>
+
+      {open && (
+        <NotificationDropdown
+          notifications={items}
+          unreadCount={unreadCount}
+          loading={loading}
+          onMarkAsRead={(id) => {
+            void markAsRead(id);
+          }}
+          onMarkAllAsRead={() => {
+            void markAllAsRead();
+          }}
+          onDelete={removeLocal}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </div>
+  );
+}

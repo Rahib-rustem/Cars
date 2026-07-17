@@ -13,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.util.Map;
 import java.util.UUID;
@@ -68,7 +69,7 @@ public class NotificationService {
         send(userId, NotificationType.ERROR, NotificationCategory.CAR_REJECTED,
                 "Elanınız rədd edildi",
                 "\"" + carTitle + "\" rədd edildi. Səbəb: " + reason,
-                "/dashboard/listings",
+                sellerListingsLink(userId),
                 Map.of("carId", carId, "reason", reason));
     }
 
@@ -77,6 +78,15 @@ public class NotificationService {
                 "Yeni sorğu",
                 "\"" + carTitle + "\" elanınıza yeni sorğu var.",
                 "/dashboard/inquiries",
+                Map.of("inquiryId", inquiryId));
+    }
+
+    public void inquiryReplied(Long buyerUserId, Long inquiryId, String carTitle, String carSlug) {
+        String link = StringUtils.hasText(carSlug) ? "/cars/" + carSlug : "/";
+        send(buyerUserId, NotificationType.INFO, NotificationCategory.INQUIRY_REPLIED,
+                "Sorğunuza cavab",
+                "\"" + carTitle + "\" elanı üçün satıcı cavab yazıb.",
+                link,
                 Map.of("inquiryId", inquiryId));
     }
 
@@ -94,6 +104,21 @@ public class NotificationService {
                 "Səbəb: " + reason,
                 "/dashboard",
                 Map.of("reason", reason));
+    }
+
+    /** Notify seller that their listing was sent for moderation (next-step guidance). */
+    public void listingSubmittedForSeller(Car car) {
+        User seller = car.getSellerUser();
+        if (seller == null) {
+            return;
+        }
+        String carTitle = car.getYear() + " " + car.getMake() + " " + car.getModel();
+        String link = car.getDealer() != null ? "/dashboard/listings" : "/account";
+        send(seller.getId(), NotificationType.INFO, NotificationCategory.LISTING_SUBMITTED,
+                "Elan moderasiya üçün göndərildi",
+                "\"" + carTitle + "\" yoxlanılır. Təsdiqlənəndə və ya ləğv ediləndə bildiriş alacaqsınız.",
+                link,
+                Map.of("carId", car.getId()));
     }
 
     /** Notify all admins who can moderate when a listing enters the review queue. */
@@ -120,6 +145,15 @@ public class NotificationService {
                     "/moderation",
                     metadata);
         }
+
+        listingSubmittedForSeller(car);
+    }
+
+    private String sellerListingsLink(Long userId) {
+        return userRepository.findById(userId)
+                .filter(u -> u.getRole() == Role.DEALER)
+                .map(u -> "/dashboard/listings")
+                .orElse("/account");
     }
 
     private boolean canModerate(User admin) {

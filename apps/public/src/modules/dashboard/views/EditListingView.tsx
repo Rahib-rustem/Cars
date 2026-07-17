@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Alert, PageLoader } from '@/design-system';
-import { useToast } from '@cars/ui/overlays';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { cn } from '@/design-system';
 import { AsyncStatus, CreateListingStep } from '@cars/types';
@@ -67,7 +66,6 @@ const STEPS = [
 export function EditListingView({ listingId, successPath = '/dashboard/listings' }: Props) {
   const router = useRouter();
   const { t } = useI18n();
-  const toast = useToast();
 
   const [currentStep, setCurrentStep] = useState<CreateListingStep>(CreateListingStep.VEHICLE);
   const [form, setForm] = useState<ListingFormState | null>(null);
@@ -117,7 +115,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
     setSubmitError('');
     try {
       await dashboardApi.updateListing(listingId, formToRequest(form!));
-      toast.success(t('toast.listing.updated'));
+      // Resubmit goes to moderation — seller gets header notification via WebSocket
       setSubmitStatus(AsyncStatus.SUCCESS);
       router.push(successPath);
     } catch (err: unknown) {

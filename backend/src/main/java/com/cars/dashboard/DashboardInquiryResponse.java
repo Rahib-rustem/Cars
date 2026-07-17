@@ -1,10 +1,14 @@
 package com.cars.dashboard;
 
 import com.cars.inquiry.Inquiry;
+import com.cars.inquiry.InquiryMessageResponse;
+import com.cars.inquiry.InquiryResponse;
+import com.cars.inquiry.InquirySender;
 import lombok.Builder;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Builder
@@ -15,24 +19,32 @@ public class DashboardInquiryResponse {
     private String contactEmail;
     private String contactPhone;
     private boolean read;
+    private boolean canSend;
+    private boolean awaitingYourReply;
     private Long carId;
     private String carTitle;
     private String carSlug;
     private LocalDateTime createdAt;
+    private LocalDateTime lastMessageAt;
+    private List<InquiryMessageResponse> messages;
 
     public static DashboardInquiryResponse from(Inquiry inquiry) {
-        var car = inquiry.getCar();
+        InquiryResponse src = InquiryResponse.preview(inquiry, InquirySender.SELLER);
         return DashboardInquiryResponse.builder()
-                .id(inquiry.getId())
-                .message(inquiry.getMessage())
-                .contactName(inquiry.getContactName())
-                .contactEmail(inquiry.getContactEmail())
-                .contactPhone(inquiry.getContactPhone())
-                .read(inquiry.isRead())
-                .carId(car.getId())
-                .carTitle(car.getMake() + " " + car.getModel() + " " + car.getYear())
-                .carSlug(car.getSlug())
-                .createdAt(inquiry.getCreatedAt())
+                .id(src.getId())
+                .message(src.getMessage())
+                .contactName(src.getContactName())
+                .contactEmail(src.getContactEmail())
+                .contactPhone(src.getContactPhone())
+                .read(src.isRead())
+                .canSend(src.isCanSend())
+                .awaitingYourReply(src.isAwaitingYourReply())
+                .carId(src.getCarId())
+                .carTitle(src.getCarTitle())
+                .carSlug(src.getCarSlug())
+                .createdAt(src.getCreatedAt())
+                .lastMessageAt(src.getLastMessageAt())
+                .messages(List.of())
                 .build();
     }
 }

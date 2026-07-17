@@ -31,7 +31,14 @@ export function createApiClient(config: ApiClientConfig): AxiosInstance {
     (res) => res,
     (error) => {
       if (error.response?.status === 401) {
-        config.onUnauthorized?.();
+        // Credential / OTP failures return 401 — that is not session expiry.
+        // Hard-redirecting would reload /login and wipe in-form errors.
+        const url = String(error.config?.url ?? '');
+        const isAuthAttempt =
+          /\/auth\/(login|register|otp\/|forgot-password|reset-password)/.test(url);
+        if (!isAuthAttempt) {
+          config.onUnauthorized?.();
+        }
       }
       return Promise.reject(error);
     }

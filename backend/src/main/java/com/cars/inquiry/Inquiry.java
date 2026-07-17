@@ -8,6 +8,8 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "inquiries")
@@ -23,6 +25,7 @@ public class Inquiry {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    /** Last message preview for list UIs. */
     @Column(nullable = false, length = 2000)
     private String message;
 
@@ -34,9 +37,17 @@ public class Inquiry {
 
     private String contactPhone;
 
+    /** Unread for the seller (last message from buyer). */
     @Column(nullable = false)
     @Builder.Default
     private boolean read = false;
+
+    @Column(name = "last_message_at")
+    private LocalDateTime lastMessageAt;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "last_sender", length = 16)
+    private InquirySender lastSender;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id", nullable = false)
@@ -45,6 +56,11 @@ public class Inquiry {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "buyer_id")
     private User buyer;
+
+    @OneToMany(mappedBy = "inquiry", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("createdAt ASC, id ASC")
+    @Builder.Default
+    private List<InquiryMessage> messages = new ArrayList<>();
 
     @CreatedDate
     @Column(updatable = false)

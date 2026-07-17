@@ -82,7 +82,7 @@ export function ForgotPasswordView() {
                     </p>
                   )
                 )}
-                <Link href="/login" className="block text-sm font-medium text-primary-600 hover:underline">
+                <Link href="/login?tab=dealer" className="block text-sm font-medium text-primary-600 hover:underline">
                   {t('auth.forgot.backToLogin', { action: t('action.login') })}
                 </Link>
               </div>
@@ -103,7 +103,7 @@ export function ForgotPasswordView() {
                 <Button type="submit" isLoading={status === AsyncStatus.LOADING} className="w-full">
                   {t('auth.forgot.submit')}
                 </Button>
-                <Link href="/login" className="text-center text-sm text-gray-500 hover:text-gray-700">
+                <Link href="/login?tab=dealer" className="text-center text-sm text-gray-500 hover:text-gray-700">
                   {t('auth.forgot.backToLogin', { action: t('action.login') })}
                 </Link>
               </form>

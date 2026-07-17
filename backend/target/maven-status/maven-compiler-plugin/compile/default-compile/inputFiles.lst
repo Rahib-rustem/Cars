@@ -140,6 +140,7 @@
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/dealer/SalonProfileData.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/dealer/SalonStatus.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/dealer/dto/AdminSalonReviewResponse.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/dealer/dto/DealerProfileResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/dealer/dto/DealerPublicResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/dealer/dto/DealerSalonResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/dealer/dto/DealerVerificationStatusResponse.java
@@ -153,7 +154,12 @@
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/favorite/FavoriteStatusResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/Inquiry.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryController.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryMessage.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryMessageRepository.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryMessageResponse.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryRepository.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryResponse.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquirySender.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/InquiryService.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/inquiry/SendInquiryRequest.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/location/City.java

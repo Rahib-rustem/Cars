@@ -8,6 +8,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
 import { HeartIcon, LogoutIcon, MenuIcon, UserIcon, XIcon } from '@cars/ui/icons';
+import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
 
 function accountHref(role: string | undefined): string {
   if (role === 'DEALER' || role === 'ADMIN') return '/dashboard';
@@ -84,6 +85,8 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          {user && <NotificationBell />}
+
           <Button
             variant="ghost"
             size="icon"

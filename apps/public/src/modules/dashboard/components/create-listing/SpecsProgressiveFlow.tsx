@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo } from 'react';
-import { Input, Textarea } from '@/design-system';
+import { Input } from '@/design-system';
+import { RichTextEditor } from '@cars/ui/rich-text-editor';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { CityGridPicker } from './CityGridPicker';
@@ -9,6 +10,7 @@ import { getListingSuggestions } from '@cars/shared/listing-suggestions';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
+import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 import type { ListingFormState } from './listingFormSchema';
 import { deriveConditionFromMileage } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
@@ -172,12 +174,12 @@ export function SpecsProgressiveFlow({ form, errors, onChange }: Props) {
       case 'description':
         return (
           <>
-            <Textarea
+            <RichTextEditor
               placeholder={t('car.description.placeholder')}
-              rows={5}
               value={form.description}
-              onChange={(e) => onChange({ description: e.target.value })}
-              autoFocus
+              onChange={(description) => onChange({ description })}
+              labels={getRichTextEditorLabels(t)}
+              minHeight={140}
             />
             <ConfirmFieldActions onConfirm={() => flow.finishSelection()} />
           </>

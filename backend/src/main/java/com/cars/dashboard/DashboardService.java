@@ -4,6 +4,7 @@ import com.cars.auth.ChangePasswordRequest;
 import com.cars.auth.AuthService;
 import com.cars.car.*;
 import com.cars.dealer.*;
+import com.cars.dealer.dto.DealerProfileResponse;
 import com.cars.inquiry.Inquiry;
 import com.cars.inquiry.InquiryRepository;
 import com.cars.user.User;
@@ -50,6 +51,7 @@ public class DashboardService {
         return carService.getDealerCars(dealer.getId(), status, pageable);
     }
 
+    @Transactional(readOnly = true)
     public Page<DashboardInquiryResponse> getMyInquiries(Long userId, Boolean read, Pageable pageable) {
         Dealer dealer = dealerService.getDealerByUserId(userId);
         Page<Inquiry> page = read == null
@@ -58,12 +60,12 @@ public class DashboardService {
         return page.map(DashboardInquiryResponse::from);
     }
 
-    public Dealer getProfile(Long userId) {
-        return dealerService.getDealerByUserId(userId);
+    public DealerProfileResponse getProfile(Long userId) {
+        return DealerProfileResponse.from(dealerService.getDealerByUserId(userId));
     }
 
-    public Dealer updateProfile(Long userId, DealerProfileUpdateRequest request) {
-        return dealerService.updateProfile(userId, request);
+    public DealerProfileResponse updateProfile(Long userId, DealerProfileUpdateRequest request) {
+        return DealerProfileResponse.from(dealerService.updateProfile(userId, request));
     }
 
     public void changePassword(Long userId, ChangePasswordRequest request) {

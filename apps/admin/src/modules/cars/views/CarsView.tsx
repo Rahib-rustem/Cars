@@ -9,7 +9,7 @@ import {
 import type { AdminCar, CarStatus } from '@cars/types';
 import { Badge, Button, FilterPills, type FilterOption } from '@cars/ui/components';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
-import { EditIcon, EyeOffIcon, TrashIcon } from '@cars/ui/icons';
+import { EditIcon, EyeIcon, EyeOffIcon, TrashIcon } from '@cars/ui/icons';
 import { useConfirm, useToast } from '@cars/ui/overlays';
 import { formatPrice } from '@cars/shared';
 import { t } from '@/shared/utils/t';
@@ -20,6 +20,7 @@ import { PermissionGate } from '@/shared/components/PermissionGate';
 import { IconAction } from '@/shared/components/IconAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { CarFormModal } from '@/modules/cars/components/CarFormModal';
+import { CarDetailModal } from '@/modules/cars/components/CarDetailModal';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 
 const STATUS_OPTIONS: FilterOption<CarStatus | ''>[] = [
@@ -47,6 +48,13 @@ const STATUS_LABELS: Record<CarStatus, string> = {
   ARCHIVED: t('status.archived'),
 };
 
+function sellerLabel(car: AdminCar): string {
+  if (car.dealerName) {
+    return car.dealerVerified ? `${car.dealerName} ✓` : car.dealerName;
+  }
+  return car.ownerName || t('car.seller.private');
+}
+
 export function CarsView() {
   const { hasPermission } = usePermissions();
   const canUpdate = hasPermission('cars.update');
@@ -56,6 +64,7 @@ export function CarsView() {
   const [selected, setSelected] = useState<Array<string | number>>([]);
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<AdminCar | null>(null);
+  const [viewingId, setViewingId] = useState<number | null>(null);
   const table = useServerTable(20);
   const [bulkArchive, { isLoading: archiving }] = useBulkArchiveCarsMutation();
   const [bulkDelete, { isLoading: deleting }] = useBulkDeleteCarsMutation();
@@ -84,11 +93,20 @@ export function CarsView() {
         label: t('car.make'),
         sortable: true,
         render: (car) => (
-          <div>
-            <p className="font-medium text-gray-900">
-              {car.make} {car.model} {car.year}
-            </p>
-            <p className="text-xs text-gray-400">{car.location ?? '—'}</p>
+          <div className="flex items-center gap-3">
+            {car.primaryImageUrl && (
+              <img
+                src={car.primaryImageUrl}
+                alt=""
+                className="h-10 w-14 shrink-0 rounded object-cover"
+              />
+            )}
+            <div>
+              <p className="font-medium text-gray-900">
+                {car.make} {car.model} {car.year}
+              </p>
+              <p className="text-xs text-gray-400">{car.location ?? '—'}</p>
+            </div>
           </div>
         ),
       },
@@ -101,8 +119,16 @@ export function CarsView() {
       },
       {
         key: 'dealerName',
-        label: t('dealer.title'),
+        label: t('car.seller'),
         sortable: true,
+        render: (car) => (
+          <div>
+            <p className="text-sm text-gray-900">{sellerLabel(car)}</p>
+            <p className="text-xs text-gray-400">
+              {car.dealerId ? t('admin.cars.seller.salon') : t('admin.cars.seller.private')}
+            </p>
+          </div>
+        ),
       },
       {
         key: 'status',
@@ -214,11 +240,12 @@ export function CarsView() {
         onSortChange={table.setSort}
         pagination={table.paginationProps(page)}
         rowKey="id"
-        onRowClick={(car) => {
-          if (canUpdate) setEditing(car);
-        }}
+        onRowClick={(car) => setViewingId(car.id)}
         actions={(car) => (
           <div className="flex flex-nowrap items-center gap-1">
+            <IconAction title={t('action.view')} onClick={() => setViewingId(car.id)}>
+              <EyeIcon size={16} />
+            </IconAction>
             <PermissionGate permission="cars.update">
               <IconAction title={t('action.edit')} onClick={() => setEditing(car)}>
                 <EditIcon size={16} />
@@ -255,7 +282,22 @@ export function CarsView() {
       />
 
       {creating && <CarFormModal onClose={() => setCreating(false)} />}
-      {editing && <CarFormModal car={editing} onClose={() => setEditing(null)} />}
+      {editing && (
+        <CarFormModal
+          car={editing}
+          onClose={() => setEditing(null)}
+        />
+      )}
+      {viewingId != null && (
+        <CarDetailModal
+          carId={viewingId}
+          onClose={() => setViewingId(null)}
+          onEdit={(car) => {
+            setViewingId(null);
+            setEditing(car);
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -28,6 +28,8 @@ public enum ErrorCode {
     DEALER_NOT_FOUND("dealer.not_found"),
     USER_NOT_FOUND("user.not_found"),
     INQUIRY_NOT_FOUND("inquiry.not_found"),
+    /** Cannot send until the other party replies */
+    INQUIRY_AWAITING_REPLY("inquiry.awaiting_reply"),
     FAVORITE_NOT_FOUND("favorite.not_found"),
     FAVORITES_LIMIT_REACHED("favorite.limit_reached"),
     MEDIA_NOT_FOUND("media.not_found"),

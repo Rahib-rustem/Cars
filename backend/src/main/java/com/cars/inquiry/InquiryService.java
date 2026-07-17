@@ -1,5 +1,6 @@
 package com.cars.inquiry;
 
+import com.cars.car.Car;
 import com.cars.car.CarRepository;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
@@ -12,48 +13,84 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 public class InquiryService {
 
     private final InquiryRepository inquiryRepository;
+    private final InquiryMessageRepository inquiryMessageRepository;
     private final CarRepository carRepository;
     private final NotificationService notificationService;
 
     @Transactional
-    public Inquiry createInquiry(Long carId, String message, User user) {
+    public Inquiry postAsBuyer(Long carId, String body, User buyer) {
+        if (buyer == null) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
+        String text = requireBody(body);
+        Car car = carRepository.findById(carId)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
+
+        Inquiry existing = inquiryRepository.findByCarIdAndBuyerId(carId, buyer.getId()).orElse(null);
+        Inquiry thread;
+        if (existing == null) {
+            thread = createThread(car, buyer, text);
+        } else {
+            appendMessage(existing, InquirySender.BUYER, text);
+            thread = existing;
+        }
+        return reloadWithMessages(thread.getId());
+    }
+
+    @Transactional
+    public Inquiry postMessage(Long inquiryId, String body, User user) {
         if (user == null) {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
         }
-        if (!StringUtils.hasText(message)) {
-            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
-        }
+        String text = requireBody(body);
+        Inquiry thread = inquiryRepository.findById(inquiryId)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.INQUIRY_NOT_FOUND, "id", inquiryId));
 
-        var car = carRepository.findById(carId)
+        InquirySender role = resolveSenderRole(thread, user);
+        appendMessage(thread, role, text);
+        return reloadWithMessages(thread.getId());
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Inquiry> getThreadForBuyer(Long carId, User buyer) {
+        if (buyer == null) {
+            return Optional.empty();
+        }
+        carRepository.findById(carId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
+        return inquiryRepository.findByCarIdAndBuyerId(carId, buyer.getId())
+                .map(inq -> reloadWithMessages(inq.getId()));
+    }
 
-        String contactName = user.getFirstName() + " " + user.getLastName();
-        String contactEmail = StringUtils.hasText(user.getEmail())
-                ? user.getEmail()
-                : user.getPhone() + "@otp.placeholder";
-        String contactPhone = user.getPhone();
-
-        Inquiry inquiry = Inquiry.builder()
-                .message(message.trim())
-                .contactName(contactName.trim())
-                .contactEmail(contactEmail.trim())
-                .contactPhone(contactPhone)
-                .car(car)
-                .buyer(user)
-                .build();
-
-        Inquiry saved = inquiryRepository.save(inquiry);
-        User seller = car.getSellerUser();
-        if (seller != null) {
-            notificationService.inquiryReceived(seller.getId(), saved.getId(),
-                    car.getMake() + " " + car.getModel());
+    @Transactional(readOnly = true)
+    public Inquiry getThreadForParticipant(Long inquiryId, User user) {
+        if (user == null) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
         }
-        return saved;
+        Inquiry thread = reloadWithMessages(inquiryId);
+        resolveSenderRole(thread, user); // auth check
+        return thread;
+    }
+
+    @Transactional
+    public Inquiry markAsRead(Long id, User user) {
+        Inquiry inquiry = inquiryRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.INQUIRY_NOT_FOUND, "id", id));
+        if (user == null || inquiry.getCar() == null || !inquiry.getCar().isOwnedBy(user.getId())) {
+            throw ApiErrors.forbidden(ErrorCode.AUTH_FORBIDDEN);
+        }
+        inquiry.setRead(true);
+        inquiryRepository.save(inquiry);
+        return reloadWithMessages(inquiry.getId());
     }
 
     public Page<Inquiry> getDealerInquiries(Long dealerId, Pageable pageable) {
@@ -64,15 +101,131 @@ public class InquiryService {
         return inquiryRepository.findByBuyerId(buyerId, pageable);
     }
 
-    @Transactional
-    public Inquiry markAsRead(Long id) {
-        Inquiry inquiry = inquiryRepository.findById(id)
-                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.INQUIRY_NOT_FOUND, "id", id));
-        inquiry.setRead(true);
-        return inquiryRepository.save(inquiry);
-    }
-
     public long countUnread(Long dealerId) {
         return inquiryRepository.countByCarDealerIdAndReadFalse(dealerId);
+    }
+
+    private Inquiry createThread(Car car, User buyer, String firstBody) {
+        LocalDateTime now = LocalDateTime.now();
+        Inquiry inquiry = Inquiry.builder()
+                .message(firstBody)
+                .contactName(buildContactName(buyer))
+                .contactEmail(contactEmail(buyer))
+                .contactPhone(buyer.getPhone())
+                .car(car)
+                .buyer(buyer)
+                .read(false)
+                .lastMessageAt(now)
+                .lastSender(InquirySender.BUYER)
+                .build();
+
+        Inquiry saved = inquiryRepository.save(inquiry);
+        InquiryMessage msg = InquiryMessage.builder()
+                .inquiry(saved)
+                .sender(InquirySender.BUYER)
+                .body(firstBody)
+                .build();
+        inquiryMessageRepository.save(msg);
+        saved.getMessages().add(msg);
+
+        notifySeller(car, saved.getId());
+        return saved;
+    }
+
+    private void appendMessage(Inquiry thread, InquirySender sender, String text) {
+        LocalDateTime now = LocalDateTime.now();
+        InquiryMessage msg = InquiryMessage.builder()
+                .inquiry(thread)
+                .sender(sender)
+                .body(text)
+                .build();
+        inquiryMessageRepository.save(msg);
+
+        thread.setMessage(text);
+        thread.setLastMessageAt(now);
+        thread.setLastSender(sender);
+        // Seller unread when buyer writes; clear when seller writes
+        thread.setRead(sender == InquirySender.SELLER);
+        inquiryRepository.save(thread);
+
+        var car = thread.getCar();
+        if (sender == InquirySender.BUYER) {
+            notifySeller(car, thread.getId());
+        } else if (thread.getBuyer() != null && car != null) {
+            notificationService.inquiryReplied(
+                    thread.getBuyer().getId(),
+                    thread.getId(),
+                    car.getMake() + " " + car.getModel(),
+                    car.getSlug());
+        }
+    }
+
+    private void notifySeller(Car car, Long inquiryId) {
+        if (car == null) return;
+        User seller = car.getSellerUser();
+        if (seller != null) {
+            notificationService.inquiryReceived(
+                    seller.getId(),
+                    inquiryId,
+                    car.getMake() + " " + car.getModel());
+        }
+    }
+
+    private Inquiry reloadWithMessages(Long id) {
+        Inquiry inquiry = inquiryRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.INQUIRY_NOT_FOUND, "id", id));
+        List<InquiryMessage> messages = inquiryMessageRepository
+                .findByInquiryIdOrderByCreatedAtAscIdAsc(id);
+        inquiry.getMessages().clear();
+        inquiry.getMessages().addAll(messages);
+        return inquiry;
+    }
+
+    private InquirySender resolveSenderRole(Inquiry thread, User user) {
+        if (thread.getBuyer() != null && thread.getBuyer().getId().equals(user.getId())) {
+            return InquirySender.BUYER;
+        }
+        if (thread.getCar() != null && thread.getCar().isOwnedBy(user.getId())) {
+            return InquirySender.SELLER;
+        }
+        throw ApiErrors.forbidden(ErrorCode.AUTH_FORBIDDEN);
+    }
+
+    private static String requireBody(String body) {
+        if (!StringUtils.hasText(body)) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
+        }
+        return body.trim();
+    }
+
+    private static String contactEmail(User user) {
+        if (StringUtils.hasText(user.getEmail())) {
+            return user.getEmail().trim();
+        }
+        if (StringUtils.hasText(user.getPhone())) {
+            return user.getPhone().trim() + "@otp.placeholder";
+        }
+        return "unknown@otp.placeholder";
+    }
+
+    private static String buildContactName(User user) {
+        StringBuilder name = new StringBuilder();
+        if (StringUtils.hasText(user.getFirstName())) {
+            name.append(user.getFirstName().trim());
+        }
+        if (StringUtils.hasText(user.getLastName())) {
+            if (!name.isEmpty()) name.append(' ');
+            name.append(user.getLastName().trim());
+        }
+        if (!name.isEmpty()) {
+            return name.toString();
+        }
+        if (StringUtils.hasText(user.getPhone())) {
+            return user.getPhone().trim();
+        }
+        if (StringUtils.hasText(user.getEmail())) {
+            return user.getEmail().trim();
+        }
+        return "Buyer";
     }
 }

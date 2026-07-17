@@ -3,10 +3,10 @@ package com.cars.dashboard;
 import com.cars.auth.ChangePasswordRequest;
 import com.cars.car.CarResponse;
 import com.cars.car.CarStatus;
-import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerProfileUpdateRequest;
 import com.cars.dealer.DealerVerificationRequest;
 import com.cars.dealer.DealerVerificationSubmitRequest;
+import com.cars.dealer.dto.DealerProfileResponse;
 import com.cars.user.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -44,18 +44,18 @@ public class DashboardController {
     public ResponseEntity<Page<DashboardInquiryResponse>> inquiries(
             @AuthenticationPrincipal User user,
             @RequestParam(required = false) Boolean read,
-            @PageableDefault(size = 20, sort = "createdAt") Pageable pageable
+            @PageableDefault(size = 20, sort = "lastMessageAt") Pageable pageable
     ) {
         return ResponseEntity.ok(dashboardService.getMyInquiries(user.getId(), read, pageable));
     }
 
     @GetMapping("/profile")
-    public ResponseEntity<Dealer> profile(@AuthenticationPrincipal User user) {
+    public ResponseEntity<DealerProfileResponse> profile(@AuthenticationPrincipal User user) {
         return ResponseEntity.ok(dashboardService.getProfile(user.getId()));
     }
 
     @PutMapping("/profile")
-    public ResponseEntity<Dealer> updateProfile(
+    public ResponseEntity<DealerProfileResponse> updateProfile(
             @AuthenticationPrincipal User user,
             @Valid @RequestBody DealerProfileUpdateRequest request
     ) {

@@ -6,8 +6,8 @@ import { carListingSchema, breadcrumbSchema } from '@cars/shared/seo';
 import { getT } from '@cars/shared/i18n';
 import { CarIcon } from '@cars/ui/icons';
 import { ListingDetailBadges, PriceBadge } from '@/design-system';
+import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
-import { SellerContactCard } from '../components/SellerContactCard';
 import { ContactSellerSection } from '../components/ContactSellerSection';
 import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
@@ -125,10 +125,10 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </dl>
             </div>
 
-            {car.description && (
+            {!isEmptyHtml(car.description ?? '') && (
               <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
                 <h2 className="mb-3 font-semibold text-gray-900">{t('car.description')}</h2>
-                <p className="whitespace-pre-wrap text-sm text-gray-700">{car.description}</p>
+                <RichTextViewer html={car.description!} />
               </div>
             )}
           </div>
@@ -162,14 +162,13 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </p>
             </div>
 
-            <SellerContactCard
+            <ContactSellerSection
+              listingId={car.id}
               sellerName={sellerName}
               sellerPhone={sellerPhone}
               dealerSlug={car.dealerSlug}
               dealerVerified={car.dealerVerified}
             />
-
-            <ContactSellerSection listingId={car.id} />
           </div>
         </div>
 

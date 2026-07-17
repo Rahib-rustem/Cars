@@ -5,6 +5,7 @@ import './globals.css';
 import { AuthProvider } from '@/shared/contexts/AuthContext';
 import { FavoritesProvider } from '@/shared/contexts/FavoritesContext';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
+import { NotificationsProvider } from '@/shared/contexts/NotificationsContext';
 import { OverlaysProvider } from '@/shared/components/OverlaysProvider';
 import { AUTH_HINT_COOKIE } from '@/shared/auth/constants';
 import { getSiteUrl, SITE_NAME } from '@cars/shared/seo';
@@ -46,9 +47,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <I18nProvider>
           <OverlaysProvider>
             <AuthProvider initialAuthHint={initialAuthHint}>
-              <FavoritesProvider>
-                {children}
-              </FavoritesProvider>
+              <NotificationsProvider>
+                <FavoritesProvider>
+                  {children}
+                </FavoritesProvider>
+              </NotificationsProvider>
             </AuthProvider>
           </OverlaysProvider>
         </I18nProvider>

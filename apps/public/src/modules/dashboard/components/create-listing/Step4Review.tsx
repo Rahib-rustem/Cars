@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Badge, Alert } from '@/design-system';
 import { CarIcon, ImageIcon, VideoIcon } from '@cars/ui/icons';
+import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatPrice } from '@cars/shared';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@cars/shared';
@@ -165,10 +166,10 @@ export function Step4Review({ form, showGuestHint }: Props) {
         ))}
       </dl>
 
-      {form.description && (
+      {!isEmptyHtml(form.description) && (
         <div>
           <p className="mb-1 text-sm font-medium text-gray-700">{t('car.description')}</p>
-          <p className="whitespace-pre-wrap text-sm text-gray-600">{form.description}</p>
+          <RichTextViewer html={form.description} className="text-gray-600" />
         </div>
       )}
     </div>

@@ -1,43 +1,92 @@
 'use client';
 
-import { useState } from 'react';
-import { Button, Textarea, Alert } from '@/design-system';
+import { useCallback, useEffect, useState } from 'react';
+import { PageLoader } from '@/design-system';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { apiClient } from '@/shared/libs/api';
-import { AsyncStatus, type AuthResponse } from '@cars/types';
+import { AsyncStatus, type AuthResponse, type Inquiry } from '@cars/types';
+import { InquiryChatPanel } from '@/shared/components/InquiryChatPanel';
 import { InquiryOtpModal } from './InquiryOtpModal';
 
 interface Props {
   listingId: number;
+  sellerName?: string;
+  sellerPhone?: string | null;
+  dealerSlug?: string | null;
+  dealerVerified?: boolean | null;
 }
 
-export function ContactSellerSection({ listingId }: Props) {
+export function ContactSellerSection({
+  listingId,
+  sellerName,
+  sellerPhone,
+  dealerSlug,
+  dealerVerified,
+}: Props) {
   const { t } = useI18n();
   const { isAuthenticated, login } = useAuth();
-  const [message, setMessage] = useState('');
+  const [draft, setDraft] = useState('');
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
   const [showOtpModal, setShowOtpModal] = useState(false);
   const [pendingMessage, setPendingMessage] = useState('');
+  const [thread, setThread] = useState<Inquiry | null>(null);
+  const [loadingThread, setLoadingThread] = useState(false);
+
+  const loadThread = useCallback(async () => {
+    if (!isAuthenticated) {
+      setThread(null);
+      return;
+    }
+    setLoadingThread(true);
+    try {
+      const res = await apiClient.get<Inquiry>(`/cars/${listingId}/inquiries/mine`, {
+        validateStatus: (s) => s === 200 || s === 204,
+      });
+      setThread(res.status === 204 || !res.data ? null : res.data);
+    } catch {
+      setThread(null);
+    } finally {
+      setLoadingThread(false);
+    }
+  }, [isAuthenticated, listingId]);
+
+  useEffect(() => {
+    void loadThread();
+  }, [loadThread]);
+
+  const messages = thread?.messages ?? [];
+  const name = sellerName?.trim() || t('inquiry.role.seller');
 
   async function sendMessage(text: string) {
     setStatus(AsyncStatus.LOADING);
     setError('');
     try {
-      await apiClient.post(`/cars/${listingId}/inquiries`, { message: text.trim() });
-      setMessage('');
+      let res;
+      if (thread?.id) {
+        res = await apiClient.post<Inquiry>(`/inquiries/${thread.id}/messages`, {
+          message: text.trim(),
+        });
+      } else {
+        res = await apiClient.post<Inquiry>(`/cars/${listingId}/inquiries`, {
+          message: text.trim(),
+        });
+      }
+      setDraft('');
       setPendingMessage('');
+      setThread(res.data);
       setStatus(AsyncStatus.SUCCESS);
     } catch (err: unknown) {
       setError(getApiErrorMessage(err, t('common.error'), t));
       setStatus(AsyncStatus.ERROR);
+      void loadThread();
     }
   }
 
-  function handleSendClick() {
-    const text = message.trim();
+  function handleSend() {
+    const text = draft.trim();
     if (!text) {
       setError(t('inquiry.messageRequired'));
       return;
@@ -54,45 +103,35 @@ export function ContactSellerSection({ listingId }: Props) {
   async function handleOtpVerified(response: AuthResponse) {
     login(response);
     setShowOtpModal(false);
-    await sendMessage(pendingMessage || message);
+    await sendMessage(pendingMessage || draft);
   }
 
-  if (status === AsyncStatus.SUCCESS) {
+  if (loadingThread && isAuthenticated) {
     return (
-      <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
-        <Alert variant="success">
-          <p className="font-medium">{t('inquiry.success.title')}</p>
-        </Alert>
+      <div className="flex h-[24rem] max-h-[60vh] items-center justify-center rounded-2xl border border-gray-100 bg-white p-10 shadow-card">
+        <PageLoader />
       </div>
     );
   }
 
   return (
     <>
-      <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
-        <h2 className="mb-1 font-semibold text-gray-900">{t('inquiry.messageSeller')}</h2>
-        <p className="mb-4 text-sm text-gray-500">{t('inquiry.messageHint')}</p>
-
-        <div className="flex flex-col gap-4">
-          <Textarea
-            label={t('inquiry.message')}
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            rows={3}
-            disabled={status === AsyncStatus.LOADING}
-          />
-
-          {error && <Alert variant="error">{error}</Alert>}
-
-          <Button
-            onClick={handleSendClick}
-            isLoading={status === AsyncStatus.LOADING}
-            disabled={status === AsyncStatus.LOADING}
-          >
-            {t('inquiry.send')}
-          </Button>
-        </div>
-      </div>
+      <InquiryChatPanel
+        viewer="BUYER"
+        counterpartName={name}
+        counterpartRole={t('car.seller')}
+        messages={messages}
+        draft={draft}
+        onDraftChange={setDraft}
+        onSend={handleSend}
+        sending={status === AsyncStatus.LOADING}
+        error={error || undefined}
+        phone={sellerPhone}
+        dealerSlug={dealerSlug}
+        dealerVerified={dealerVerified}
+        emptyHint={t('inquiry.startHint')}
+        variant="card"
+      />
 
       <InquiryOtpModal
         open={showOtpModal}

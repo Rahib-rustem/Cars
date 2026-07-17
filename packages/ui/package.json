@@ -17,6 +17,7 @@
     "./listing-media": "./src/components/listing-media/index.ts",
     "./listing-photo-gallery": "./src/components/listing-photo-gallery/index.ts",
     "./file-upload": "./src/components/file-upload/index.ts",
+    "./rich-text-editor": "./src/components/rich-text-editor/index.ts",
     "./overlays": "./src/components/overlays/index.ts",
     "./icons": "./src/components/icons/index.tsx"
   },
@@ -26,8 +27,19 @@
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
-    "clsx": "^2.1.1",
     "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "tailwind-merge": "^2.6.0"
+  },
+  "dependencies": {
+    "@tiptap/extension-color": "^2.11.5",
+    "@tiptap/extension-link": "^2.11.5",
+    "@tiptap/extension-placeholder": "^2.11.5",
+    "@tiptap/extension-text-style": "^2.11.5",
+    "@tiptap/extension-underline": "^2.11.5",
+    "@tiptap/pm": "^2.11.5",
+    "@tiptap/react": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "dompurify": "^3.4.12"
   }
 }

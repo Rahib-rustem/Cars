@@ -1,13 +1,15 @@
 'use client';
 
 import { useMemo, useEffect } from 'react';
-import { Input, Textarea, CitySelect } from '@/design-system';
+import { Input, CitySelect } from '@/design-system';
+import { RichTextEditor } from '@cars/ui/rich-text-editor';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { getListingSuggestions } from '@cars/shared/listing-suggestions';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
+import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 import type { ListingFormState } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { EngineSpecCascade } from './EngineSpecCascade';
@@ -117,12 +119,13 @@ export function Step2Specs({ form, errors, onChange }: Props) {
         </div>
       </div>
 
-      <Textarea
+      <RichTextEditor
         label={t('car.description')}
         placeholder={t('car.description.placeholder')}
-        rows={4}
         value={form.description}
-        onChange={(e) => onChange({ description: e.target.value })}
+        onChange={(description) => onChange({ description })}
+        labels={getRichTextEditorLabels(t)}
+        minHeight={120}
       />
 
       <AiSuggestionsPanel

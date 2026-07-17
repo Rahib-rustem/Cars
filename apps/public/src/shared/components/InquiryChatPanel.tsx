@@ -1,0 +1,162 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { Button, PageLoader } from '@/design-system';
+import { ArrowLeftIcon, PhoneIcon } from '@cars/ui/icons';
+import { useI18n } from '@/shared/contexts/I18nContext';
+import { InquiryChatThread } from './InquiryChatThread';
+import { InquiryChatComposer } from './InquiryChatComposer';
+import type { InquiryMessage, InquirySender } from '@cars/types';
+import { cn } from '@/design-system/utils/cn';
+
+function obfuscatePhone(phone: string): string {
+  if (phone.length <= 6) return '••••••';
+  return `${phone.slice(0, 4)}${'•'.repeat(Math.max(phone.length - 7, 3))}${phone.slice(-3)}`;
+}
+
+export interface InquiryChatPanelProps {
+  viewer: InquirySender;
+  counterpartName: string;
+  counterpartRole: string;
+  listingHref?: string;
+  listingLabel?: string;
+  messages: InquiryMessage[];
+  draft: string;
+  onDraftChange: (value: string) => void;
+  onSend: () => void;
+  sending?: boolean;
+  error?: string;
+  loading?: boolean;
+  phone?: string | null;
+  email?: string | null;
+  dealerSlug?: string | null;
+  dealerVerified?: boolean | null;
+  unread?: boolean;
+  onBack?: () => void;
+  emptyHint?: string;
+  className?: string;
+  variant?: 'page' | 'card';
+}
+
+export function InquiryChatPanel({
+  viewer,
+  counterpartName,
+  counterpartRole,
+  listingHref,
+  listingLabel,
+  messages,
+  draft,
+  onDraftChange,
+  onSend,
+  sending,
+  error,
+  loading,
+  phone,
+  dealerSlug,
+  dealerVerified,
+  onBack,
+  emptyHint,
+  className = '',
+  variant = 'card',
+}: InquiryChatPanelProps) {
+  const { t } = useI18n();
+  const [phoneRevealed, setPhoneRevealed] = useState(false);
+
+  return (
+    <div
+      className={cn(
+        'flex flex-col overflow-hidden border border-gray-100 bg-white shadow-card',
+        variant === 'card' && 'h-[24rem] max-h-[60vh] rounded-2xl',
+        variant === 'page' && 'h-full max-h-full min-h-0 rounded-none border-0 shadow-none',
+        className,
+      )}
+    >
+      <header className="shrink-0 space-y-3 border-b border-gray-100 px-4 py-3">
+        <div className="flex items-start gap-3">
+          {onBack && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={onBack}
+              aria-label={t('inquiry.backToList')}
+              className="mt-0.5 shrink-0 lg:hidden"
+            >
+              <ArrowLeftIcon size={18} />
+            </Button>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="text-xs text-gray-500">{counterpartRole}</p>
+            {dealerSlug ? (
+              <Link
+                href={`/dealers/${dealerSlug}`}
+                className="block truncate text-base font-semibold text-primary-600 hover:underline"
+              >
+                {counterpartName}
+              </Link>
+            ) : (
+              <h2 className="truncate text-base font-semibold text-gray-900">{counterpartName}</h2>
+            )}
+            {dealerVerified && (
+              <p className="text-xs text-green-600">{t('common.verified.dealer')}</p>
+            )}
+            {listingHref && listingLabel && (
+              <Link
+                href={listingHref}
+                className="mt-0.5 inline-block truncate text-xs text-gray-500 hover:text-primary-600 hover:underline"
+              >
+                {listingLabel}
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {phone && (
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-gray-800">
+              <PhoneIcon size={16} className="shrink-0 text-primary-600" />
+              <span className="font-medium tabular-nums">
+                {phoneRevealed ? phone : obfuscatePhone(phone)}
+              </span>
+            </div>
+            {phoneRevealed ? (
+              <Button size="sm" asChild>
+                <a href={`tel:${phone}`}>{t('car.contact.call')}</a>
+              </Button>
+            ) : (
+              <Button size="sm" variant="secondary" onClick={() => setPhoneRevealed(true)}>
+                {t('car.contact.showPhone')}
+              </Button>
+            )}
+          </div>
+        )}
+      </header>
+
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-gray-50/60">
+        <div data-chat-scroll className="absolute inset-0 overflow-y-auto overscroll-contain">
+          {loading ? (
+            <div className="flex h-full items-center justify-center">
+              <PageLoader />
+            </div>
+          ) : messages.length === 0 && emptyHint ? (
+            <div className="flex h-full flex-col items-center justify-center gap-1 px-6 py-10 text-center">
+              <p className="text-sm font-medium text-gray-800">{t('inquiry.startTitle')}</p>
+              <p className="max-w-sm text-sm text-gray-500">{emptyHint}</p>
+            </div>
+          ) : (
+            <InquiryChatThread messages={messages} viewer={viewer} />
+          )}
+        </div>
+      </div>
+
+      <InquiryChatComposer
+        value={draft}
+        onChange={onDraftChange}
+        onSend={onSend}
+        sending={sending}
+        error={error}
+      />
+    </div>
+  );
+}

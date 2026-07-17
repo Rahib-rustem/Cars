@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { LoginView } from '@/modules/auth/views/LoginView';
 import { getT } from '@cars/shared/i18n';
+import { PageLoader } from '@cars/ui/components';
 
 const t = getT('az');
 
@@ -11,5 +13,9 @@ export const metadata: Metadata = {
 };
 
 export default function LoginPage() {
-  return <LoginView />;
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <LoginView />
+    </Suspense>
+  );
 }

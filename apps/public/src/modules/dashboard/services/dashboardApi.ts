@@ -43,6 +43,17 @@ export const dashboardApi = {
     return apiClient.patch(`/inquiries/${id}/read`).then(() => undefined);
   },
 
+  getInquiryThread(id: number): Promise<Inquiry & { carTitle: string; carSlug: string }> {
+    return apiClient.get(`/inquiries/${id}`).then((r) => r.data);
+  },
+
+  postInquiryMessage(
+    id: number,
+    message: string,
+  ): Promise<Inquiry & { carTitle: string; carSlug: string }> {
+    return apiClient.post(`/inquiries/${id}/messages`, { message }).then((r) => r.data);
+  },
+
   // ── Dealer profile ───────────────────────────────────────────
   getMyProfile(): Promise<Dealer> {
     return apiClient.get<Dealer>('/dashboard/profile').then((r) => r.data);

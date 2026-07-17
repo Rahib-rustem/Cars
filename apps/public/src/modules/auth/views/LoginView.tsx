@@ -1,16 +1,42 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Tabs } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { BuyerLoginForm } from '../components/BuyerLoginForm';
 import { DealerLoginForm } from '../components/DealerLoginForm';
 import { LoginTab } from '@cars/types';
 
+function tabFromParam(value: string | null): LoginTab {
+  if (value === 'dealer' || value === LoginTab.DEALER) return LoginTab.DEALER;
+  return LoginTab.BUYER;
+}
+
+function paramFromTab(tab: LoginTab): string {
+  return tab === LoginTab.DEALER ? 'dealer' : 'buyer';
+}
+
 export function LoginView() {
   const { t } = useI18n();
-  const [tab, setTab] = useState<LoginTab>(LoginTab.BUYER);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const tab = useMemo(
+    () => tabFromParam(searchParams.get('tab')),
+    [searchParams],
+  );
+
+  const setTab = useCallback(
+    (next: LoginTab) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set('tab', paramFromTab(next));
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
 
   const LOGIN_TABS = [
     { key: LoginTab.BUYER,  label: t('auth.buyer') },

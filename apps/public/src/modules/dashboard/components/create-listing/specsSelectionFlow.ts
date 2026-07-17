@@ -1,3 +1,4 @@
+import { plainTextFromHtml, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import type { ListingFormState } from './listingFormSchema';
 
 export type SpecsFieldId = 'price' | 'mileage' | 'engineSpecs' | 'location' | 'description';
@@ -29,7 +30,7 @@ export function isSpecsFieldComplete(field: SpecsFieldId, form: ListingFormState
     case 'location':
       return Boolean(form.location.trim());
     case 'description':
-      return Boolean(form.description.trim());
+      return !isEmptyHtml(form.description);
     default:
       return false;
   }
@@ -84,10 +85,10 @@ export function specsFieldDisplayValue(
     }
     case 'location':
       return form.location;
-    case 'description':
-      return form.description.length > 48
-        ? `${form.description.slice(0, 48)}…`
-        : form.description;
+    case 'description': {
+      const text = plainTextFromHtml(form.description);
+      return text.length > 48 ? `${text.slice(0, 48)}…` : text;
+    }
     default:
       return '';
   }
