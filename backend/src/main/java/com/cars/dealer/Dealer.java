@@ -46,13 +46,24 @@ public class Dealer {
     private boolean verified = false;
 
     private String coverPhotoUrl;
+
+    /** Ordered cover photos for public header carousel. First mirrors coverPhotoUrl. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "cover_photo_urls", columnDefinition = "jsonb")
+    @Builder.Default
+    private List<String> coverPhotoUrls = new ArrayList<>();
+
     private String whatsapp;
     @Column(columnDefinition = "TEXT")
     private String workingHours;
 
+    @Builder.Default
     private Boolean offersFinancing = false;
-    private Boolean offersTradeIn   = false;
-    private Boolean offersWarranty  = false;
+    @Builder.Default
+    private Boolean offersTradeIn = false;
+    @Builder.Default
+    private Boolean offersWarranty = false;
+    @Builder.Default
     private Boolean offersTestDrive = false;
 
     @Column(unique = true)

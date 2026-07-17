@@ -65,10 +65,13 @@ public enum ErrorCode {
     LISTING_NOT_OWNED("listing.not_owned"),
     MEDIA_UNSUPPORTED_TYPE("media.unsupported_type"),
     MEDIA_VIDEO_TOO_LARGE("media.video_too_large"),
-    MEDIA_IMAGE_TOO_LARGE("media.image_too_large"),
-    MEDIA_NOT_AUTHORIZED("media.not_authorized"),
-    MEDIA_PATH_FORBIDDEN("media.path_forbidden"),
-    MEDIA_PATH_INVALID("media.path_invalid"),
+  MEDIA_IMAGE_TOO_LARGE("media.image_too_large"),
+  MEDIA_NOT_AUTHORIZED("media.not_authorized"),
+  MEDIA_PATH_FORBIDDEN("media.path_forbidden"),
+  MEDIA_PATH_INVALID("media.path_invalid"),
+  MEDIA_URL_INVALID("media.url_invalid"),
+  MEDIA_URL_FETCH_FAILED("media.url_fetch_failed"),
+  MEDIA_URL_FORBIDDEN_HOST("media.url_forbidden_host"),
 
     // Admin / roles
     ADMIN_MANAGE_VIA_ADMIN_USERS("admin.manage_via_admin_users"),
@@ -100,6 +103,9 @@ public enum ErrorCode {
     SALON_PROFILE_PENDING("salon.profile_pending"),
     SALON_NO_PENDING("salon.no_pending"),
     SALON_ADDRESS_REQUIRED("salon.address_required"),
+    SALON_LOGO_REQUIRED("salon.logo_required"),
+    SALON_COVER_REQUIRED("salon.cover_required"),
+    SALON_DESCRIPTION_REQUIRED("salon.description_required"),
     DATA_INTEGRITY("data.integrity_violation"),
 
     // Services

@@ -3,7 +3,9 @@ package com.cars.admin.dto;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerTier;
 import com.cars.dealer.ProfileChangeStatus;
+import com.cars.dealer.SalonProfileData;
 import com.cars.dealer.SalonStatus;
+import com.cars.dealer.dto.DealerSalonResponse;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,11 +30,15 @@ public class AdminDealerResponse {
     private String address;
     private boolean enabled;
     private String logoUrl;
+    private String coverPhotoUrl;
+    private String description;
     private String slug;
     private boolean verified;
     private DealerTier tier;
     private SalonStatus salonStatus;
     private ProfileChangeStatus profileChangeStatus;
+    private SalonProfileData pendingProfile;
+    private SalonProfileData publishedProfile;
     private Long activeCarsCount;
     private Long totalCarsCount;
     private LocalDateTime verifiedAt;
@@ -53,11 +59,15 @@ public class AdminDealerResponse {
                 .address(dealer.getAddress())
                 .enabled(dealer.getUser().isEnabled())
                 .logoUrl(dealer.getLogoUrl())
+                .coverPhotoUrl(dealer.getCoverPhotoUrl())
+                .description(dealer.getDescription())
                 .slug(dealer.getSlug())
                 .verified(dealer.isVerified())
                 .tier(dealer.getTier())
                 .salonStatus(dealer.getSalonStatus())
                 .profileChangeStatus(dealer.getProfileChangeStatus())
+                .pendingProfile(normalizeProfileCovers(dealer.getPendingProfile()))
+                .publishedProfile(DealerSalonResponse.publishedFrom(dealer))
                 .activeCarsCount(activeCars)
                 .totalCarsCount(totalCars)
                 .verifiedAt(dealer.getVerifiedAt())
@@ -66,5 +76,15 @@ public class AdminDealerResponse {
                         : null)
                 .createdAt(dealer.getCreatedAt())
                 .build();
+    }
+
+    private static SalonProfileData normalizeProfileCovers(SalonProfileData profile) {
+        if (profile == null) {
+            return null;
+        }
+        var covers = DealerSalonResponse.resolveCoverUrls(profile.getCoverPhotoUrls(), profile.getCoverPhotoUrl());
+        profile.setCoverPhotoUrls(covers);
+        profile.setCoverPhotoUrl(covers.isEmpty() ? null : covers.get(0));
+        return profile;
     }
 }

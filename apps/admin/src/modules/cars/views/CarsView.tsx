@@ -9,6 +9,7 @@ import {
 import type { AdminCar, CarStatus } from '@cars/types';
 import { Badge, Button, FilterPills, type FilterOption } from '@cars/ui/components';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { EditIcon, EyeOffIcon, TrashIcon } from '@cars/ui/icons';
 import { useConfirm, useToast } from '@cars/ui/overlays';
 import { formatPrice } from '@cars/shared';
 import { t } from '@/shared/utils/t';
@@ -16,6 +17,7 @@ import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { BulkActionBar } from '@/shared/components/BulkActionBar';
 import { PermissionGate } from '@/shared/components/PermissionGate';
+import { IconAction } from '@/shared/components/IconAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { CarFormModal } from '@/modules/cars/components/CarFormModal';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
@@ -216,21 +218,21 @@ export function CarsView() {
           if (canUpdate) setEditing(car);
         }}
         actions={(car) => (
-          <div className="flex gap-2">
+          <div className="flex flex-nowrap items-center gap-1">
             <PermissionGate permission="cars.update">
-              <Button size="sm" variant="secondary" onClick={() => setEditing(car)}>
-                {t('action.edit')}
-              </Button>
+              <IconAction title={t('action.edit')} onClick={() => setEditing(car)}>
+                <EditIcon size={16} />
+              </IconAction>
             </PermissionGate>
             <PermissionGate permission="cars.update">
-              <Button size="sm" variant="secondary" onClick={() => handleArchive(car)}>
-                {t('admin.cars.bulk.archive')}
-              </Button>
+              <IconAction title={t('admin.cars.bulk.archive')} onClick={() => handleArchive(car)}>
+                <EyeOffIcon size={16} />
+              </IconAction>
             </PermissionGate>
             <PermissionGate permission="cars.delete">
-              <Button size="sm" variant="danger" onClick={() => handleDelete(car)}>
-                {t('action.delete')}
-              </Button>
+              <IconAction title={t('action.delete')} variant="danger" onClick={() => handleDelete(car)}>
+                <TrashIcon size={16} />
+              </IconAction>
             </PermissionGate>
           </div>
         )}

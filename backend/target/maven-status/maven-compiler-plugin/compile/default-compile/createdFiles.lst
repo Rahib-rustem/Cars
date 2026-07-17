@@ -247,6 +247,7 @@ com/cars/admin/AdminRoleController.class
 com/cars/admin/AdminStaffController.class
 com/cars/dashboard/DashboardController.class
 com/cars/content/dto/ContentSitemapEntry.class
+com/cars/media/ImportUrlRequest.class
 com/cars/vehicle/TurboAzCategoryClient.class
 com/cars/auth/ResetTokenValidationResponse$ResetTokenValidationResponseBuilder.class
 com/cars/dealer/DealerProfileUpdateRequest.class

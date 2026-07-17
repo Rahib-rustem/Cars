@@ -49,8 +49,18 @@ public class AdminSalonReviewResponse {
                 .salonStatus(dealer.getSalonStatus())
                 .profileChangeStatus(dealer.getProfileChangeStatus())
                 .published(DealerSalonResponse.publishedFrom(dealer))
-                .pending(dealer.getPendingProfile())
+                .pending(normalizeProfileCovers(dealer.getPendingProfile()))
                 .updatedAt(dealer.getUpdatedAt())
                 .build();
+    }
+
+    private static SalonProfileData normalizeProfileCovers(SalonProfileData profile) {
+        if (profile == null) {
+            return null;
+        }
+        var covers = DealerSalonResponse.resolveCoverUrls(profile.getCoverPhotoUrls(), profile.getCoverPhotoUrl());
+        profile.setCoverPhotoUrls(covers);
+        profile.setCoverPhotoUrl(covers.isEmpty() ? null : covers.get(0));
+        return profile;
     }
 }

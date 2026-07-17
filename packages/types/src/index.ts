@@ -287,6 +287,8 @@ export interface Dealer {
   description: string | null;
   logoUrl: string | null;
   coverPhotoUrl: string | null;
+  /** Ordered cover photos for header carousel */
+  coverPhotoUrls?: string[] | null;
   website: string | null;
   address: string | null;
   city: string | null;
@@ -363,6 +365,7 @@ export interface SalonProfileData {
   description?: string | null;
   logoUrl?: string | null;
   coverPhotoUrl?: string | null;
+  coverPhotoUrls?: string[] | null;
   website?: string | null;
   address?: string | null;
   city?: string | null;
@@ -516,11 +519,15 @@ export interface AdminDealer {
   address: string | null;
   enabled: boolean;
   logoUrl: string | null;
+  coverPhotoUrl?: string | null;
+  description?: string | null;
   slug: string | null;
   verified: boolean;
   tier: DealerTier;
   salonStatus?: SalonStatus;
   profileChangeStatus?: ProfileChangeStatus;
+  pendingProfile?: SalonProfileData | null;
+  publishedProfile?: SalonProfileData | null;
   activeCarsCount: number;
   totalCarsCount: number;
   verifiedAt: string | null;

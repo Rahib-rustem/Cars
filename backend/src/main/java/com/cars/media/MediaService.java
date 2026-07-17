@@ -3,6 +3,7 @@ package com.cars.media;
 import com.cars.car.Car;
 import com.cars.car.CarRepository;
 import com.cars.common.ApiErrors;
+import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,10 @@ import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
 
 import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -126,6 +131,146 @@ public class MediaService {
                 .uploadUrl(uploadUrl)
                 .publicUrl(publicUrl)
                 .build();
+    }
+
+    /**
+     * Download a remote image and store it in S3 / local storage.
+     * Never persist the source URL — always re-host the bytes.
+     */
+    public PresignResponse importFromUrl(Long userId, String rawUrl) {
+        URI uri = parsePublicHttpUrl(rawUrl);
+        assertHostAllowed(uri);
+
+        byte[] bytes;
+        String contentType;
+        try {
+            HttpClient client = HttpClient.newBuilder()
+                    .connectTimeout(Duration.ofSeconds(10))
+                    .followRedirects(HttpClient.Redirect.NORMAL)
+                    .build();
+            HttpRequest httpRequest = HttpRequest.newBuilder(uri)
+                    .timeout(Duration.ofSeconds(25))
+                    .header("User-Agent", "Cars.az-MediaImport/1.0")
+                    .GET()
+                    .build();
+            HttpResponse<byte[]> response = client.send(httpRequest, HttpResponse.BodyHandlers.ofByteArray());
+            if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
+            }
+            bytes = response.body();
+            contentType = response.headers().firstValue("Content-Type")
+                    .map(v -> v.split(";")[0].trim().toLowerCase())
+                    .orElse("");
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
+        }
+
+        if (bytes == null || bytes.length == 0) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
+        }
+        if (bytes.length > MAX_IMAGE_BYTES) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
+        }
+
+        // Sniff from magic bytes when header is missing/wrong
+        if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
+            contentType = sniffImageContentType(bytes);
+        }
+        if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+
+        String ext = extensionFromFilename(null, contentType);
+        String storageKey = String.format("%d/photos/%s%s", userId, UUID.randomUUID(), ext);
+
+        try {
+            if (!awsEnabled) {
+                Path target = Paths.get(localStoragePath).resolve(storageKey).normalize();
+                Files.createDirectories(target.getParent());
+                Files.write(target, bytes);
+                String publicUrl = localPublicUrl + "/" + storageKey;
+                return PresignResponse.builder()
+                        .uploadUrl(publicUrl)
+                        .publicUrl(publicUrl)
+                        .build();
+            }
+
+            String s3Key = "uploads/" + storageKey;
+            PutObjectRequest put = PutObjectRequest.builder()
+                    .bucket(bucketName)
+                    .key(s3Key)
+                    .contentType(contentType)
+                    .contentLength((long) bytes.length)
+                    .build();
+            s3Client.putObject(put, RequestBody.fromBytes(bytes));
+            String publicUrl = publicUrlForKey(s3Key);
+            return PresignResponse.builder()
+                    .uploadUrl(publicUrl)
+                    .publicUrl(publicUrl)
+                    .build();
+        } catch (IOException e) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
+        }
+    }
+
+    private URI parsePublicHttpUrl(String rawUrl) {
+        if (rawUrl == null || rawUrl.isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+        try {
+            URI uri = URI.create(rawUrl.trim());
+            String scheme = uri.getScheme() != null ? uri.getScheme().toLowerCase() : "";
+            if (!scheme.equals("http") && !scheme.equals("https")) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+            }
+            if (uri.getHost() == null || uri.getHost().isBlank()) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+            }
+            return uri;
+        } catch (IllegalArgumentException e) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+    }
+
+    private void assertHostAllowed(URI uri) {
+        String host = uri.getHost().toLowerCase();
+        if (host.equals("localhost")
+                || host.equals("127.0.0.1")
+                || host.equals("0.0.0.0")
+                || host.equals("::1")
+                || host.endsWith(".local")
+                || host.endsWith(".internal")
+                || host.equals("metadata.google.internal")
+                || host.startsWith("169.254.")
+                || host.startsWith("10.")
+                || host.startsWith("192.168.")
+                || host.matches("172\\.(1[6-9]|2[0-9]|3[0-1])\\..*")) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
+        }
+    }
+
+    private String sniffImageContentType(byte[] bytes) {
+        if (bytes.length >= 3
+                && (bytes[0] & 0xFF) == 0xFF
+                && (bytes[1] & 0xFF) == 0xD8
+                && (bytes[2] & 0xFF) == 0xFF) {
+            return "image/jpeg";
+        }
+        if (bytes.length >= 8
+                && bytes[0] == (byte) 0x89
+                && bytes[1] == 0x50
+                && bytes[2] == 0x4E
+                && bytes[3] == 0x47) {
+            return "image/png";
+        }
+        if (bytes.length >= 12
+                && bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F'
+                && bytes[8] == 'W' && bytes[9] == 'E' && bytes[10] == 'B' && bytes[11] == 'P') {
+            return "image/webp";
+        }
+        return "";
     }
 
     @Transactional

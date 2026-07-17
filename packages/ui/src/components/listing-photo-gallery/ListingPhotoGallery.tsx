@@ -254,7 +254,7 @@ function ThumbnailStrip({
   if (photos.length <= 1) return null;
 
   return (
-    <div className={cn('relative', isLightbox ? 'px-10' : 'px-8')}>
+    <div className={cn('relative', isLightbox ? 'px-11' : 'px-9')}>
       {canScrollLeft && (
         <button
           type="button"
@@ -286,13 +286,14 @@ function ThumbnailStrip({
         </button>
       )}
 
+      {/* Selection uses a colored frame (padding), not ring-offset — never clipped by overflow-x */}
       <div
         ref={stripRef}
         role="tablist"
         aria-label={labels.thumbnails}
         className={cn(
-          'flex gap-2 overflow-x-auto scroll-smooth pb-1',
-          isLightbox ? '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : '',
+          'flex gap-2 overflow-x-auto scroll-smooth py-0.5',
+          isLightbox ? '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : '[scrollbar-width:thin]',
         )}
       >
         {photos.map((photo, photoIndex) => {
@@ -310,22 +311,27 @@ function ThumbnailStrip({
               }
               onClick={() => onSelect(photoIndex)}
               className={cn(
-                'relative h-16 w-16 shrink-0 overflow-hidden rounded-lg sm:h-20 sm:w-20',
+                'shrink-0 rounded-lg p-[3px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset',
                 isLightbox
-                  ? active
-                    ? 'ring-2 ring-white ring-offset-2 ring-offset-black'
-                    : 'opacity-60 hover:opacity-100'
-                  : active
-                    ? 'ring-2 ring-primary-600 ring-offset-2'
-                    : 'opacity-75 hover:opacity-100',
+                  ? 'focus-visible:ring-white'
+                  : 'focus-visible:ring-primary-500',
+                active
+                  ? isLightbox
+                    ? 'bg-white'
+                    : 'bg-primary-600'
+                  : isLightbox
+                    ? 'bg-transparent opacity-55 hover:opacity-100'
+                    : 'bg-gray-200 opacity-80 hover:opacity-100',
               )}
             >
-              <GalleryThumbnail
-                item={photo}
-                alt={alt}
-                videoLabel={labels.video}
-                renderImage={renderImage}
-              />
+              <span className="relative block h-14 w-14 overflow-hidden rounded-[5px] sm:h-16 sm:w-16">
+                <GalleryThumbnail
+                  item={photo}
+                  alt={alt}
+                  videoLabel={labels.video}
+                  renderImage={renderImage}
+                />
+              </span>
             </button>
           );
         })}
@@ -527,78 +533,78 @@ export function ListingPhotoGallery({
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        <div
-          className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-gray-950"
-          {...swipe}
-        >
-          {photos.map((photo, photoIndex) => (
-            <div
-              key={photo.id}
-              aria-hidden={photoIndex !== index}
-              className={cn(
-                'absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none',
-                photoIndex === index ? 'opacity-100' : 'pointer-events-none opacity-0',
-              )}
-            >
-              <GalleryMedia
-                item={photo}
-                alt={`${alt} — ${photoIndex + 1}`}
-                active={photoIndex === index}
-                fill
-                className="absolute inset-0 h-full w-full object-cover"
-                priority={photoIndex === 0}
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                loading={photoIndex === 0 ? 'eager' : 'lazy'}
-                renderImage={renderImage}
+        <div className="group relative" {...swipe}>
+          {/* Media clipped here; focus rings use inset so they are never cut off */}
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gray-950">
+            {photos.map((photo, photoIndex) => (
+              <div
+                key={photo.id}
+                aria-hidden={photoIndex !== index}
+                className={cn(
+                  'absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none',
+                  photoIndex === index ? 'opacity-100' : 'pointer-events-none opacity-0',
+                )}
+              >
+                <GalleryMedia
+                  item={photo}
+                  alt={`${alt} — ${photoIndex + 1}`}
+                  active={photoIndex === index}
+                  fill
+                  className="absolute inset-0 h-full w-full object-cover"
+                  priority={photoIndex === 0}
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  loading={photoIndex === 0 ? 'eager' : 'lazy'}
+                  renderImage={renderImage}
+                />
+              </div>
+            ))}
+
+            {!isVideoItem(active) && (
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={labels.openFullscreen}
+                className="absolute inset-0 z-[1] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/90"
               />
-            </div>
-          ))}
+            )}
 
-          {!isVideoItem(active) && (
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              aria-label={labels.openFullscreen}
-              className="absolute inset-0 z-[1] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
-            />
-          )}
+            {showControls && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goPrev();
+                  }}
+                  aria-label={labels.previous}
+                  className="absolute left-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                >
+                  <ArrowLeftIcon size={20} />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goNext();
+                  }}
+                  aria-label={labels.next}
+                  className="absolute right-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                >
+                  <ArrowRightIcon size={20} />
+                </button>
+                <span
+                  className="pointer-events-none absolute bottom-3 right-3 z-[2] rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm"
+                  aria-live="polite"
+                >
+                  {labels.photoOf(index + 1, photos.length)}
+                </span>
+              </>
+            )}
 
-          {showControls && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  goPrev();
-                }}
-                aria-label={labels.previous}
-                className="absolute left-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition hover:bg-black/60 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
-              >
-                <ArrowLeftIcon size={20} />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  goNext();
-                }}
-                aria-label={labels.next}
-                className="absolute right-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition hover:bg-black/60 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
-              >
-                <ArrowRightIcon size={20} />
-              </button>
-              <span
-                className="pointer-events-none absolute bottom-3 right-3 z-[2] rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm"
-                aria-live="polite"
-              >
-                {labels.photoOf(index + 1, photos.length)}
-              </span>
-            </>
-          )}
-
-          <span className="pointer-events-none absolute bottom-3 left-3 z-[2] hidden rounded-full bg-black/45 p-2 text-white backdrop-blur-sm sm:inline-flex">
-            {isVideoItem(active) ? <VideoIcon size={16} /> : <ExpandIcon size={16} />}
-          </span>
+            <span className="pointer-events-none absolute bottom-3 left-3 z-[2] hidden rounded-full bg-black/45 p-2 text-white backdrop-blur-sm sm:inline-flex">
+              {isVideoItem(active) ? <VideoIcon size={16} /> : <ExpandIcon size={16} />}
+            </span>
+          </div>
         </div>
 
         {showControls && (

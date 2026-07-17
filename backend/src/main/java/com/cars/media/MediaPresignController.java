@@ -24,4 +24,14 @@ public class MediaPresignController {
     ) {
         return ResponseEntity.ok(mediaService.createPresignedUpload(user.getId(), request));
     }
+
+    /** Fetch remote image bytes and store in our storage (never save the source URL). */
+    @PostMapping("/import-url")
+    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
+    public ResponseEntity<PresignResponse> importUrl(
+            @Valid @RequestBody ImportUrlRequest request,
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(mediaService.importFromUrl(user.getId(), request.getUrl()));
+    }
 }

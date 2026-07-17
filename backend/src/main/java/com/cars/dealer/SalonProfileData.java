@@ -18,7 +18,10 @@ public class SalonProfileData {
     private String companyName;
     private String description;
     private String logoUrl;
+    /** Primary cover — first of coverPhotoUrls when present. */
     private String coverPhotoUrl;
+    @Builder.Default
+    private List<String> coverPhotoUrls = new ArrayList<>();
     private String website;
     private String address;
     private String city;

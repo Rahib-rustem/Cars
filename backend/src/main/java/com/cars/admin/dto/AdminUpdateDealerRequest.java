@@ -5,6 +5,8 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 public class AdminUpdateDealerRequest {
 
@@ -36,4 +38,35 @@ public class AdminUpdateDealerRequest {
 
     @Size(max = 500, message = ValidationMessages.SIZE_MAX)
     private String address;
+
+    @Size(max = 4000, message = ValidationMessages.SIZE_MAX)
+    private String description;
+
+    @Size(max = 1000, message = ValidationMessages.SIZE_MAX)
+    private String logoUrl;
+
+    @Size(max = 1000, message = ValidationMessages.SIZE_MAX)
+    private String coverPhotoUrl;
+
+    private List<@Size(max = 1000, message = ValidationMessages.SIZE_MAX) String> coverPhotoUrls;
+
+    @Size(max = 30, message = ValidationMessages.SIZE_MAX)
+    private String salonPhone;
+
+    @Size(max = 30, message = ValidationMessages.SIZE_MAX)
+    private String whatsapp;
+
+    @Size(max = 2000, message = ValidationMessages.SIZE_MAX)
+    private String workingHours;
+
+    private Boolean offersFinancing;
+    private Boolean offersTradeIn;
+    private Boolean offersWarranty;
+    private Boolean offersTestDrive;
+
+    @Size(max = 50, message = ValidationMessages.SIZE_MAX)
+    private String taxId;
+
+    @Size(max = 100, message = ValidationMessages.SIZE_MAX)
+    private String businessRegNo;
 }

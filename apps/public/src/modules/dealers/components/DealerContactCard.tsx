@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { DealerPublic } from '@cars/types';
-import { Button, Badge, Card, CardBody } from '@/design-system';
+import { Button, Card, CardBody } from '@/design-system';
 import { PhoneIcon, MailIcon, GlobeIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
@@ -26,90 +26,99 @@ export function DealerContactCard({ dealer }: Props) {
   const { t } = useI18n();
   const [revealed, setRevealed] = useState(false);
 
-  const services = [
-    dealer.offersFinancing && t('dealer.finance'),
-    dealer.offersTradeIn   && t('dealer.tradeIn'),
-    dealer.offersWarranty  && t('dealer.warranty'),
-    dealer.offersTestDrive && t('dealer.testDrive'),
-  ].filter(Boolean) as string[];
+  const hasContact = Boolean(dealer.phone || dealer.contactEmail || dealer.whatsapp);
 
   return (
-    <Card>
-      <CardBody className="space-y-4">
-        <h2 className="font-semibold text-gray-900">{t('dealer.contact')}</h2>
+    <Card className="overflow-hidden border-gray-200 shadow-sm">
+      <div className="border-b border-gray-100 bg-white px-5 py-3.5">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+          {t('dealer.contact')}
+        </h2>
+      </div>
+      <CardBody className="space-y-4 bg-white">
+        {hasContact && !revealed && (
+          <Button className="w-full" size="md" onClick={() => setRevealed(true)}>
+            <span className="inline-flex items-center gap-2">
+              <PhoneIcon size={16} />
+              {t('dealer.show.phone')}
+            </span>
+          </Button>
+        )}
 
         {dealer.phone && (
-          <div className="flex items-center gap-3 text-sm">
-            <PhoneIcon size={16} className="shrink-0 text-gray-400" />
-            <span className="text-gray-700">
-              {revealed ? dealer.phone : obfuscatePhone(dealer.phone)}
-            </span>
-          </div>
-        )}
-
-        {dealer.contactEmail && (
-          <div className="flex items-center gap-3 text-sm">
-            <MailIcon size={16} className="shrink-0 text-gray-400" />
-            <span className="break-all text-gray-700">
-              {revealed ? dealer.contactEmail : obfuscateEmail(dealer.contactEmail)}
-            </span>
-          </div>
-        )}
-
-        {dealer.website && (
-          <div className="flex items-center gap-3 text-sm">
-            <GlobeIcon size={16} className="shrink-0 text-gray-400" />
-            <a
-              href={dealer.website.startsWith('http') ? dealer.website : `https://${dealer.website}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="truncate text-primary-600 hover:underline"
-            >
-              {dealer.website}
-            </a>
+          <div className="flex items-start gap-3 text-sm">
+            <PhoneIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                {t('dash.salon.form.phone')}
+              </p>
+              {revealed ? (
+                <a
+                  href={`tel:${dealer.phone}`}
+                  className="mt-0.5 block text-base font-semibold text-gray-900 hover:text-primary-600"
+                >
+                  {dealer.phone}
+                </a>
+              ) : (
+                <p className="mt-0.5 font-medium text-gray-500">{obfuscatePhone(dealer.phone)}</p>
+              )}
+            </div>
           </div>
         )}
 
         {dealer.whatsapp && (
-          <div className="flex items-center gap-3 text-sm">
-            <PhoneIcon size={16} className="shrink-0 text-gray-400" />
-            {revealed ? (
-              <a
-                href={`https://wa.me/${dealer.whatsapp.replace(/\D/g, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary-600 hover:underline"
-              >
-                {t('dealer.whatsapp')}: {dealer.whatsapp}
-              </a>
-            ) : (
-              <span className="text-gray-700">{t('dealer.whatsapp.hidden')}</span>
-            )}
+          <div className="flex items-start gap-3 text-sm">
+            <PhoneIcon size={18} className="mt-0.5 shrink-0 text-gray-400" />
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                {t('dealer.whatsapp')}
+              </p>
+              {revealed ? (
+                <a
+                  href={`https://wa.me/${dealer.whatsapp.replace(/\D/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 font-medium text-primary-600 hover:underline"
+                >
+                  {dealer.whatsapp}
+                </a>
+              ) : (
+                <p className="mt-0.5 font-medium text-gray-500">{t('dealer.whatsapp.hidden')}</p>
+              )}
+            </div>
           </div>
         )}
 
-        {dealer.address && (
-          <p className="text-sm text-gray-600">
-            <span className="font-medium text-gray-700">{t('dealer.location')}: </span>
-            {dealer.address}{dealer.city ? `, ${dealer.city}` : ''}
-          </p>
+        {dealer.contactEmail && (
+          <div className="flex items-start gap-3 text-sm">
+            <MailIcon size={18} className="mt-0.5 shrink-0 text-gray-400" />
+            <div className="min-w-0">
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                {t('auth.email')}
+              </p>
+              <p className="mt-0.5 break-all font-medium text-gray-800">
+                {revealed ? dealer.contactEmail : obfuscateEmail(dealer.contactEmail)}
+              </p>
+            </div>
+          </div>
         )}
 
-        {dealer.workingHours && (
-          <p className="text-sm text-gray-600">{dealer.workingHours}</p>
-        )}
-
-        {!revealed && (dealer.phone || dealer.contactEmail || dealer.whatsapp) && (
-          <Button variant="secondary" size="sm" onClick={() => setRevealed(true)}>
-            {t('dealer.show.contact')}
-          </Button>
-        )}
-
-        {services.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 border-t border-gray-50 pt-3">
-            {services.map((label) => (
-              <Badge key={label} variant="blue">{label}</Badge>
-            ))}
+        {dealer.website && (
+          <div className="flex items-start gap-3 text-sm">
+            <GlobeIcon size={18} className="mt-0.5 shrink-0 text-gray-400" />
+            <div className="min-w-0">
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                {t('dealer.website')}
+              </p>
+              <a
+                href={dealer.website.startsWith('http') ? dealer.website : `https://${dealer.website}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-0.5 block truncate font-medium text-primary-600 hover:underline"
+              >
+                {dealer.website}
+              </a>
+            </div>
           </div>
         )}
       </CardBody>

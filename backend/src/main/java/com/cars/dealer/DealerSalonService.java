@@ -4,6 +4,7 @@ import com.cars.car.CarRepository;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.common.SlugService;
+import com.cars.dealer.dto.AdminSalonReviewResponse;
 import com.cars.dealer.dto.DealerSalonResponse;
 import com.cars.dealer.dto.SalonProfileRequest;
 import com.cars.notification.NotificationService;
@@ -30,7 +31,7 @@ public class DealerSalonService {
 
     @Transactional(readOnly = true)
     public DealerSalonResponse getSalon(Long userId) {
-        return DealerSalonResponse.from(requireDealer(userId));
+        return toSalonResponse(requireDealer(userId));
     }
 
     @Transactional
@@ -53,7 +54,7 @@ public class DealerSalonService {
             }
         }
 
-        return DealerSalonResponse.from(dealerRepository.save(dealer));
+        return toSalonResponse(dealerRepository.save(dealer));
     }
 
     @Transactional
@@ -62,7 +63,7 @@ public class DealerSalonService {
         assertCanEdit(dealer);
 
         SalonProfileData pending = mergeRequest(dealer.getPendingProfile(), request, dealer);
-        requireAddress(pending);
+        requireCompleteProfile(pending);
         dealer.setPendingProfile(pending);
 
         SalonStatus status = dealer.getSalonStatus() != null ? dealer.getSalonStatus() : SalonStatus.NONE;
@@ -81,7 +82,7 @@ public class DealerSalonService {
             throw ApiErrors.conflict(ErrorCode.SALON_PENDING_REVIEW);
         }
 
-        return DealerSalonResponse.from(dealerRepository.save(dealer));
+        return toSalonResponse(dealerRepository.save(dealer));
     }
 
     @Transactional
@@ -93,13 +94,15 @@ public class DealerSalonService {
         if (dealer.getProfileChangeStatus() == ProfileChangeStatus.PENDING) {
             throw ApiErrors.conflict(ErrorCode.SALON_PROFILE_PENDING);
         }
+        requireCompleteProfile(DealerSalonResponse.publishedFrom(dealer));
 
         dealer.setSalonStatus(SalonStatus.ACTIVE);
         dealer.setVerified(true);
         ensureSlug(dealer);
-        Dealer saved = dealerRepository.save(dealer);
+        // flush before bulk car update — markShowroom clears the persistence context
+        Dealer saved = dealerRepository.saveAndFlush(dealer);
         carRepository.markShowroomForDealer(saved.getId());
-        return DealerSalonResponse.from(saved);
+        return toSalonResponse(saved);
     }
 
     @Transactional
@@ -110,14 +113,88 @@ public class DealerSalonService {
         }
 
         dealer.setSalonStatus(SalonStatus.READY);
-        Dealer saved = dealerRepository.save(dealer);
+        Dealer saved = dealerRepository.saveAndFlush(dealer);
         carRepository.clearShowroomForDealer(saved.getId());
-        return DealerSalonResponse.from(saved);
+        return toSalonResponse(saved);
     }
 
     @Transactional(readOnly = true)
     public Page<Dealer> findPendingReviews(Pageable pageable) {
         return dealerRepository.findPendingSalonReviews(pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<AdminSalonReviewResponse> findPendingReviewResponses(Pageable pageable) {
+        return findPendingReviews(pageable).map(this::toReviewResponse);
+    }
+
+    private DealerSalonResponse toSalonResponse(Dealer dealer) {
+        DealerSalonResponse response = DealerSalonResponse.from(dealer);
+        applyVerificationFields(response.getPublished(), dealer.getId());
+        hydrateMissingDocsAndIds(response.getPending(), response.getPublished());
+        return response;
+    }
+
+    private AdminSalonReviewResponse toReviewResponse(Dealer dealer) {
+        AdminSalonReviewResponse response = AdminSalonReviewResponse.from(dealer);
+        applyVerificationFields(response.getPublished(), dealer.getId());
+        // Pending edits that omitted documents must not look like a delete in the admin diff
+        hydrateMissingDocsAndIds(response.getPending(), response.getPublished());
+        // Ensure multi-cover lists are visible in admin even if only coverPhotoUrl was stored
+        if (response.getPending() != null) {
+            var covers = DealerSalonResponse.resolveCoverUrls(
+                    response.getPending().getCoverPhotoUrls(),
+                    response.getPending().getCoverPhotoUrl());
+            response.getPending().setCoverPhotoUrls(covers);
+            response.getPending().setCoverPhotoUrl(covers.isEmpty() ? null : covers.get(0));
+        }
+        return response;
+    }
+
+    /** taxId / regNo / documents live on verification rows, not dealer columns. */
+    private void applyVerificationFields(SalonProfileData profile, Long dealerId) {
+        if (profile == null || dealerId == null) {
+            return;
+        }
+        latestVerification(dealerId).ifPresent(ver -> {
+            if (isBlank(profile.getTaxId())) {
+                profile.setTaxId(ver.getTaxId());
+            }
+            if (isBlank(profile.getBusinessRegNo())) {
+                profile.setBusinessRegNo(ver.getBusinessRegNo());
+            }
+            if (profile.getDocuments() == null || profile.getDocuments().isEmpty()) {
+                if (ver.getDocuments() != null && !ver.getDocuments().isEmpty()) {
+                    profile.setDocuments(new ArrayList<>(ver.getDocuments()));
+                }
+            }
+        });
+    }
+
+    private void hydrateMissingDocsAndIds(SalonProfileData pending, SalonProfileData published) {
+        if (pending == null || published == null) {
+            return;
+        }
+        if ((pending.getDocuments() == null || pending.getDocuments().isEmpty())
+                && published.getDocuments() != null && !published.getDocuments().isEmpty()) {
+            pending.setDocuments(new ArrayList<>(published.getDocuments()));
+        }
+        if (isBlank(pending.getTaxId()) && !isBlank(published.getTaxId())) {
+            pending.setTaxId(published.getTaxId());
+        }
+        if (isBlank(pending.getBusinessRegNo()) && !isBlank(published.getBusinessRegNo())) {
+            pending.setBusinessRegNo(published.getBusinessRegNo());
+        }
+    }
+
+    private java.util.Optional<DealerVerificationRequest> latestVerification(Long dealerId) {
+        return verificationRepository
+                .findFirstByDealerIdAndStatusOrderByCreatedAtDesc(dealerId, "APPROVED")
+                .or(() -> verificationRepository.findFirstByDealerIdOrderByCreatedAtDesc(dealerId));
+    }
+
+    private static boolean isBlank(String value) {
+        return value == null || value.isBlank();
     }
 
     @Transactional
@@ -126,6 +203,10 @@ public class DealerSalonService {
         SalonStatus status = dealer.getSalonStatus();
 
         if (status == SalonStatus.PENDING_REVIEW) {
+            requireCompleteProfile(dealer.getPendingProfile() != null
+                    ? dealer.getPendingProfile()
+                    : DealerSalonResponse.publishedFrom(dealer));
+            preservePendingDocsFromPublished(dealer);
             applyPendingToPublished(dealer);
             dealer.setSalonStatus(SalonStatus.READY);
             dealer.setVerified(true);
@@ -139,21 +220,22 @@ public class DealerSalonService {
             markVerificationApproved(dealer, admin);
             Dealer saved = dealerRepository.save(dealer);
             notificationService.dealerVerified(saved.getUser().getId(), saved.getCompanyName());
-            return DealerSalonResponse.from(saved);
+            return toSalonResponse(saved);
         }
 
         if (dealer.getProfileChangeStatus() == ProfileChangeStatus.PENDING) {
+            preservePendingDocsFromPublished(dealer);
             applyPendingToPublished(dealer);
             dealer.setPendingProfile(null);
             dealer.setProfileChangeStatus(ProfileChangeStatus.NONE);
             dealer.setProfileRejectReason(null);
             ensureSlug(dealer);
-            Dealer saved = dealerRepository.save(dealer);
+            Dealer saved = dealerRepository.saveAndFlush(dealer);
             if (saved.getSalonStatus() == SalonStatus.ACTIVE) {
                 carRepository.markShowroomForDealer(saved.getId());
             }
             notificationService.dealerVerified(saved.getUser().getId(), saved.getCompanyName());
-            return DealerSalonResponse.from(saved);
+            return toSalonResponse(saved);
         }
 
         throw ApiErrors.conflict(ErrorCode.SALON_NO_PENDING);
@@ -171,7 +253,7 @@ public class DealerSalonService {
             markVerificationRejected(dealer, reason, admin);
             Dealer saved = dealerRepository.save(dealer);
             notificationService.dealerVerificationRejected(saved.getUser().getId(), reason);
-            return DealerSalonResponse.from(saved);
+            return toSalonResponse(saved);
         }
 
         if (dealer.getProfileChangeStatus() == ProfileChangeStatus.PENDING) {
@@ -179,7 +261,7 @@ public class DealerSalonService {
             dealer.setProfileRejectReason(reason);
             Dealer saved = dealerRepository.save(dealer);
             notificationService.dealerVerificationRejected(saved.getUser().getId(), reason);
-            return DealerSalonResponse.from(saved);
+            return toSalonResponse(saved);
         }
 
         throw ApiErrors.conflict(ErrorCode.SALON_NO_PENDING);
@@ -198,7 +280,7 @@ public class DealerSalonService {
         ensureSlug(dealer);
         if (activateImmediately) {
             dealer.setSalonStatus(SalonStatus.ACTIVE);
-            dealerRepository.save(dealer);
+            dealerRepository.saveAndFlush(dealer);
             carRepository.markShowroomForDealer(dealer.getId());
         } else {
             dealer.setSalonStatus(SalonStatus.READY);
@@ -222,7 +304,11 @@ public class DealerSalonService {
         }
         if (p.getDescription() != null) dealer.setDescription(blankToNull(p.getDescription()));
         if (p.getLogoUrl() != null) dealer.setLogoUrl(blankToNull(p.getLogoUrl()));
-        if (p.getCoverPhotoUrl() != null) dealer.setCoverPhotoUrl(blankToNull(p.getCoverPhotoUrl()));
+        List<String> covers = DealerSalonResponse.resolveCoverUrls(p.getCoverPhotoUrls(), p.getCoverPhotoUrl());
+        if (p.getCoverPhotoUrls() != null || p.getCoverPhotoUrl() != null) {
+            dealer.setCoverPhotoUrls(covers);
+            dealer.setCoverPhotoUrl(covers.isEmpty() ? null : covers.get(0));
+        }
         if (p.getWebsite() != null) dealer.setWebsite(blankToNull(p.getWebsite()));
         if (p.getAddress() != null) dealer.setAddress(blankToNull(p.getAddress()));
         if (p.getCity() != null) dealer.setCity(blankToNull(p.getCity()));
@@ -233,15 +319,55 @@ public class DealerSalonService {
         if (p.getOffersTradeIn() != null) dealer.setOffersTradeIn(p.getOffersTradeIn());
         if (p.getOffersWarranty() != null) dealer.setOffersWarranty(p.getOffersWarranty());
         if (p.getOffersTestDrive() != null) dealer.setOffersTestDrive(p.getOffersTestDrive());
+
+        // Keep VOEN / reg no / docs on the latest verification row (no dealer columns for these)
+        latestVerification(dealer.getId()).ifPresent(ver -> {
+            boolean dirty = false;
+            if (p.getTaxId() != null) {
+                ver.setTaxId(blankToNull(p.getTaxId()));
+                dirty = true;
+            }
+            if (p.getBusinessRegNo() != null) {
+                ver.setBusinessRegNo(blankToNull(p.getBusinessRegNo()));
+                dirty = true;
+            }
+            // Never wipe gallery with an accidental empty pending list
+            if (p.getDocuments() != null && !p.getDocuments().isEmpty()) {
+                ver.setDocuments(new ArrayList<>(p.getDocuments()));
+                dirty = true;
+            }
+            if (dirty) {
+                verificationRepository.save(ver);
+            }
+        });
+    }
+
+    /** Before approving a profile change, keep existing gallery if pending omitted it. */
+    private void preservePendingDocsFromPublished(Dealer dealer) {
+        SalonProfileData published = DealerSalonResponse.publishedFrom(dealer);
+        applyVerificationFields(published, dealer.getId());
+        hydrateMissingDocsAndIds(dealer.getPendingProfile(), published);
     }
 
     private SalonProfileData mergeRequest(SalonProfileData existing, SalonProfileRequest request, Dealer dealer) {
         SalonProfileData base = existing != null ? existing : DealerSalonResponse.publishedFrom(dealer);
+        applyVerificationFields(base, dealer.getId());
+
+        List<String> covers;
+        if (request.getCoverPhotoUrls() != null) {
+            covers = DealerSalonResponse.resolveCoverUrls(request.getCoverPhotoUrls(), null);
+        } else if (request.getCoverPhotoUrl() != null) {
+            covers = DealerSalonResponse.resolveCoverUrls(null, request.getCoverPhotoUrl());
+        } else {
+            covers = DealerSalonResponse.resolveCoverUrls(base.getCoverPhotoUrls(), base.getCoverPhotoUrl());
+        }
+
         SalonProfileData.SalonProfileDataBuilder b = SalonProfileData.builder()
                 .companyName(coalesce(request.getCompanyName(), base.getCompanyName(), dealer.getCompanyName()))
                 .description(coalesce(request.getDescription(), base.getDescription()))
                 .logoUrl(coalesce(request.getLogoUrl(), base.getLogoUrl()))
-                .coverPhotoUrl(coalesce(request.getCoverPhotoUrl(), base.getCoverPhotoUrl()))
+                .coverPhotoUrl(covers.isEmpty() ? null : covers.get(0))
+                .coverPhotoUrls(new ArrayList<>(covers))
                 .website(coalesce(request.getWebsite(), base.getWebsite()))
                 .address(coalesce(request.getAddress(), base.getAddress()))
                 .city(coalesce(request.getCity(), base.getCity()))
@@ -263,15 +389,31 @@ public class DealerSalonService {
                 .businessRegNo(coalesce(request.getBusinessRegNo(), base.getBusinessRegNo()))
                 .taxId(coalesce(request.getTaxId(), base.getTaxId()));
 
-        List<String> docs = request.getDocuments() != null
-                ? new ArrayList<>(request.getDocuments())
-                : (base.getDocuments() != null ? new ArrayList<>(base.getDocuments()) : new ArrayList<>());
+        List<String> docs;
+        if (request.getDocuments() != null && !request.getDocuments().isEmpty()) {
+            docs = new ArrayList<>(request.getDocuments());
+        } else if (base.getDocuments() != null && !base.getDocuments().isEmpty()) {
+            // Keep prior verification docs when client omits/empties by accident
+            docs = new ArrayList<>(base.getDocuments());
+        } else {
+            docs = new ArrayList<>();
+        }
         b.documents(docs);
         return b.build();
     }
 
     private void ensureVerificationRequest(Dealer dealer, SalonProfileData pending) {
-        if (verificationRepository.existsByDealerIdAndStatus(dealer.getId(), "PENDING")) {
+        var existingPending = verificationRepository
+                .findFirstByDealerIdAndStatusOrderByCreatedAtDesc(dealer.getId(), "PENDING");
+        if (existingPending.isPresent()) {
+            DealerVerificationRequest ver = existingPending.get();
+            if (pending.getAddress() != null) ver.setShowroomAddress(pending.getAddress());
+            if (pending.getBusinessRegNo() != null) ver.setBusinessRegNo(pending.getBusinessRegNo());
+            if (pending.getTaxId() != null) ver.setTaxId(pending.getTaxId());
+            if (pending.getDocuments() != null && !pending.getDocuments().isEmpty()) {
+                ver.setDocuments(new ArrayList<>(pending.getDocuments()));
+            }
+            verificationRepository.save(ver);
             return;
         }
         DealerVerificationRequest verReq = DealerVerificationRequest.builder()
@@ -279,7 +421,7 @@ public class DealerSalonService {
                 .showroomAddress(pending.getAddress())
                 .businessRegNo(pending.getBusinessRegNo())
                 .taxId(pending.getTaxId())
-                .documents(pending.getDocuments())
+                .documents(pending.getDocuments() != null ? new ArrayList<>(pending.getDocuments()) : new ArrayList<>())
                 .build();
         verificationRepository.save(verReq);
     }
@@ -322,9 +464,21 @@ public class DealerSalonService {
         }
     }
 
-    private void requireAddress(SalonProfileData pending) {
-        if (pending.getAddress() == null || pending.getAddress().isBlank()) {
+    private void requireCompleteProfile(SalonProfileData profile) {
+        if (profile == null) {
             throw ApiErrors.badRequest(ErrorCode.SALON_ADDRESS_REQUIRED);
+        }
+        if (profile.getAddress() == null || profile.getAddress().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_ADDRESS_REQUIRED);
+        }
+        if (profile.getLogoUrl() == null || profile.getLogoUrl().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_LOGO_REQUIRED);
+        }
+        if (profile.getCoverPhotoUrl() == null || profile.getCoverPhotoUrl().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_COVER_REQUIRED);
+        }
+        if (profile.getDescription() == null || profile.getDescription().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_DESCRIPTION_REQUIRED);
         }
     }
 

@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { DealerPublic } from '@cars/types';
-import { Badge, Card, CardBody } from '@/design-system';
-import { BuildingIcon, PhoneIcon } from '@cars/ui/icons';
+import { Card, CardBody } from '@/design-system';
+import { BadgeCheckIcon, BuildingIcon, PhoneIcon } from '@cars/ui/icons';
 import { getT } from '@cars/shared/i18n';
+import { ListingImage } from '@/shared/components/ListingImage';
 
 const t = getT('az');
 
@@ -17,25 +17,26 @@ export function DealerCard({ dealer }: Props) {
   return (
     <Link href={href} className="group block">
       <Card className="h-full overflow-hidden transition-shadow hover:shadow-card-hover">
-        <div className="relative h-28 bg-gradient-to-br from-gray-100 to-gray-200">
+        <div className="relative h-32 bg-gradient-to-br from-slate-100 to-slate-200">
           {dealer.coverPhotoUrl ? (
-            <Image
+            <ListingImage
               src={dealer.coverPhotoUrl}
               alt=""
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               sizes="(max-width: 640px) 100vw, 25vw"
             />
           ) : null}
-          <div className="absolute -bottom-7 left-4">
-            <div className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border-2 border-white bg-white shadow-sm">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+          <div className="absolute -bottom-8 left-4">
+            <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border-2 border-white bg-white shadow-md">
               {dealer.logoUrl ? (
-                <Image
+                <ListingImage
                   src={dealer.logoUrl}
                   alt={dealer.companyName}
                   fill
-                  className="object-cover"
-                  sizes="56px"
+                  className="object-contain p-1.5"
+                  sizes="64px"
                 />
               ) : (
                 <BuildingIcon size={28} className="text-gray-300" />
@@ -43,14 +44,20 @@ export function DealerCard({ dealer }: Props) {
             </div>
           </div>
         </div>
-        <CardBody className="flex flex-col gap-3 px-5 pb-5 pt-10">
+        <CardBody className="flex flex-col gap-3 px-5 pb-5 pt-11">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="truncate font-semibold text-gray-900 group-hover:text-primary-600">
                 {dealer.companyName}
               </h2>
               {dealer.verified && (
-                <Badge variant="green">{t('dealer.verified')}</Badge>
+                <span
+                  className="inline-flex shrink-0 text-emerald-600"
+                  title={t('dealer.verified')}
+                  aria-label={t('dealer.verified')}
+                >
+                  <BadgeCheckIcon size={20} />
+                </span>
               )}
             </div>
             {(dealer.address || dealer.city) && (
@@ -85,8 +92,8 @@ export function DealerCard({ dealer }: Props) {
 export function DealerCardSkeleton() {
   return (
     <Card className="h-full animate-pulse overflow-hidden">
-      <div className="h-28 bg-gray-200" />
-      <CardBody className="flex flex-col gap-3 px-5 pb-5 pt-10">
+      <div className="h-32 bg-gray-200" />
+      <CardBody className="flex flex-col gap-3 px-5 pb-5 pt-11">
         <div className="space-y-2">
           <div className="h-4 w-3/4 rounded bg-gray-200" />
           <div className="h-3 w-1/2 rounded bg-gray-100" />

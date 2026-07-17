@@ -5,11 +5,14 @@ import com.cars.car.CarStatus;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.dealer.dto.DealerPublicResponse;
+import com.cars.dealer.dto.DealerSalonResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -47,15 +50,18 @@ public class DealerPublicService {
         }
     }
 
-    private DealerPublicResponse toPublicResponse(Dealer dealer, boolean includeContactEmail) {
+    private DealerPublicResponse toPublicResponse(Dealer dealer, boolean detail) {
         long activeCount = carRepository.countByDealerIdAndStatus(dealer.getId(), CarStatus.ACTIVE);
+        List<String> covers = DealerSalonResponse.resolveCoverUrls(
+                dealer.getCoverPhotoUrls(), dealer.getCoverPhotoUrl());
 
         return DealerPublicResponse.builder()
                 .id(dealer.getId())
                 .companyName(dealer.getCompanyName())
                 .description(dealer.getDescription())
                 .logoUrl(dealer.getLogoUrl())
-                .coverPhotoUrl(dealer.getCoverPhotoUrl())
+                .coverPhotoUrl(covers.isEmpty() ? null : covers.get(0))
+                .coverPhotoUrls(covers)
                 .website(dealer.getWebsite())
                 .address(dealer.getAddress())
                 .city(dealer.getCity())
@@ -72,7 +78,7 @@ public class DealerPublicService {
                 .offersTestDrive(Boolean.TRUE.equals(dealer.getOffersTestDrive()))
                 .createdAt(dealer.getCreatedAt())
                 .activeListingCount(activeCount)
-                .contactEmail(includeContactEmail && dealer.getUser() != null
+                .contactEmail(detail && dealer.getUser() != null
                         ? dealer.getUser().getEmail()
                         : null)
                 .build();

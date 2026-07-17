@@ -129,11 +129,25 @@ export interface AdminUpdateDealerPayload {
   city?: string;
   website?: string;
   address?: string;
+  description?: string;
+  logoUrl?: string;
+  coverPhotoUrl?: string;
+  coverPhotoUrls?: string[];
+  salonPhone?: string;
+  whatsapp?: string;
+  workingHours?: string;
+  offersFinancing?: boolean;
+  offersTradeIn?: boolean;
+  offersWarranty?: boolean;
+  offersTestDrive?: boolean;
+  taxId?: string;
+  businessRegNo?: string;
 }
 
 export const {
   useGetDealersQuery,
   useGetDealerQuery,
+  useLazyGetDealerQuery,
   useVerifyDealerMutation,
   useDisableDealerMutation,
   useCreateDealerMutation,

@@ -172,7 +172,7 @@ const CARD_ICON_KEYS = [
 const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
   barterPossible: 'bg-emerald-500 text-white shadow-sm',
   creditAvailable: 'bg-amber-400 text-white shadow-sm',
-  hasShowroom: 'bg-sky-600 text-white shadow-sm',
+  hasShowroom: 'bg-emerald-600 text-white shadow-sm',
   availableByOrder: 'bg-violet-600 text-white shadow-sm',
   isOfficial: 'bg-emerald-700 text-white shadow-sm',
 };

@@ -5,6 +5,7 @@ import com.cars.car.*;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.dealer.*;
+import com.cars.dealer.dto.DealerSalonResponse;
 import com.cars.notification.NotificationService;
 import com.cars.user.Role;
 import com.cars.user.User;
@@ -172,15 +173,19 @@ public class AdminService {
     @Transactional
     public AdminDealerResponse disableDealer(Long id) {
         Dealer dealer = getDealerOrThrow(id);
+        boolean wasActive = dealer.getSalonStatus() == SalonStatus.ACTIVE;
         dealer.setVerified(false);
-        if (dealer.getSalonStatus() == SalonStatus.ACTIVE) {
+        if (wasActive) {
             dealer.setSalonStatus(SalonStatus.READY);
-            carRepository.clearShowroomForDealer(dealer.getId());
         }
         User user = dealer.getUser();
         user.setEnabled(false);
         userRepository.save(user);
-        return mapDealer(dealerRepository.save(dealer));
+        Dealer saved = dealerRepository.saveAndFlush(dealer);
+        if (wasActive) {
+            carRepository.clearShowroomForDealer(saved.getId());
+        }
+        return mapDealer(saved);
     }
 
     @Transactional
@@ -248,6 +253,67 @@ public class AdminService {
         }
         if (request.getAddress() != null) {
             dealer.setAddress(blankToNull(request.getAddress()));
+        }
+        if (request.getDescription() != null) {
+            dealer.setDescription(blankToNull(request.getDescription()));
+        }
+        if (request.getLogoUrl() != null) {
+            dealer.setLogoUrl(blankToNull(request.getLogoUrl()));
+        }
+        if (request.getCoverPhotoUrls() != null || request.getCoverPhotoUrl() != null) {
+            var covers = DealerSalonResponse.resolveCoverUrls(
+                    request.getCoverPhotoUrls(), request.getCoverPhotoUrl());
+            dealer.setCoverPhotoUrls(covers);
+            dealer.setCoverPhotoUrl(covers.isEmpty() ? null : covers.get(0));
+            // Keep pending review payload in sync so admin review/edit shows the same covers
+            if (dealer.getPendingProfile() != null) {
+                dealer.getPendingProfile().setCoverPhotoUrls(new java.util.ArrayList<>(covers));
+                dealer.getPendingProfile().setCoverPhotoUrl(covers.isEmpty() ? null : covers.get(0));
+            }
+        }
+        if (request.getSalonPhone() != null) {
+            dealer.setPhone(blankToNull(request.getSalonPhone()));
+        }
+        if (request.getWhatsapp() != null) {
+            dealer.setWhatsapp(blankToNull(request.getWhatsapp()));
+        }
+        if (request.getWorkingHours() != null) {
+            dealer.setWorkingHours(blankToNull(request.getWorkingHours()));
+        }
+        if (request.getOffersFinancing() != null) {
+            dealer.setOffersFinancing(request.getOffersFinancing());
+        }
+        if (request.getOffersTradeIn() != null) {
+            dealer.setOffersTradeIn(request.getOffersTradeIn());
+        }
+        if (request.getOffersWarranty() != null) {
+            dealer.setOffersWarranty(request.getOffersWarranty());
+        }
+        if (request.getOffersTestDrive() != null) {
+            dealer.setOffersTestDrive(request.getOffersTestDrive());
+        }
+        if (request.getTaxId() != null || request.getBusinessRegNo() != null) {
+            verificationRepository.findFirstByDealerIdOrderByCreatedAtDesc(dealer.getId())
+                    .ifPresentOrElse(ver -> {
+                        if (request.getTaxId() != null) {
+                            ver.setTaxId(blankToNull(request.getTaxId()));
+                        }
+                        if (request.getBusinessRegNo() != null) {
+                            ver.setBusinessRegNo(blankToNull(request.getBusinessRegNo()));
+                        }
+                        verificationRepository.save(ver);
+                    }, () -> {
+                        if ((request.getTaxId() != null && !request.getTaxId().isBlank())
+                                || (request.getBusinessRegNo() != null && !request.getBusinessRegNo().isBlank())) {
+                            DealerVerificationRequest ver = DealerVerificationRequest.builder()
+                                    .dealer(dealer)
+                                    .taxId(blankToNull(request.getTaxId()))
+                                    .businessRegNo(blankToNull(request.getBusinessRegNo()))
+                                    .status("APPROVED")
+                                    .build();
+                            verificationRepository.save(ver);
+                        }
+                    });
         }
 
         userRepository.save(user);
@@ -433,8 +499,7 @@ public class AdminService {
     }
 
     public Page<com.cars.dealer.dto.AdminSalonReviewResponse> getSalonReviews(Pageable pageable) {
-        return dealerSalonService.findPendingReviews(pageable)
-                .map(com.cars.dealer.dto.AdminSalonReviewResponse::from);
+        return dealerSalonService.findPendingReviewResponses(pageable);
     }
 
     @Transactional
@@ -508,7 +573,19 @@ public class AdminService {
     private AdminDealerResponse mapDealer(Dealer dealer) {
         long activeCars = carRepository.countByDealerIdAndStatus(dealer.getId(), CarStatus.ACTIVE);
         long totalCars = carRepository.countByDealerId(dealer.getId());
-        return AdminDealerResponse.from(dealer, activeCars, totalCars);
+        AdminDealerResponse response = AdminDealerResponse.from(dealer, activeCars, totalCars);
+        SalonProfileData published = response.getPublishedProfile();
+        if (published != null) {
+            verificationRepository.findFirstByDealerIdOrderByCreatedAtDesc(dealer.getId()).ifPresent(ver -> {
+                if (published.getTaxId() == null || published.getTaxId().isBlank()) {
+                    published.setTaxId(ver.getTaxId());
+                }
+                if (published.getBusinessRegNo() == null || published.getBusinessRegNo().isBlank()) {
+                    published.setBusinessRegNo(ver.getBusinessRegNo());
+                }
+            });
+        }
+        return response;
     }
 
     private List<AdminStatsResponse.MonthlyCount> toMonthlyCounts(List<Object[]> rows) {

@@ -49,12 +49,12 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     long countByDealerIdAndStatus(Long dealerId, CarStatus status);
 
     /** After Salon activation — mark all dealer listings as showroom. */
-    @Modifying(clearAutomatically = true)
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("UPDATE Car c SET c.hasShowroom = true WHERE c.dealer.id = :dealerId AND c.hasShowroom = false")
     int markShowroomForDealer(@Param("dealerId") Long dealerId);
 
     /** After Salon deactivation — remove showroom flag from listings. */
-    @Modifying(clearAutomatically = true)
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("UPDATE Car c SET c.hasShowroom = false WHERE c.dealer.id = :dealerId AND c.hasShowroom = true")
     int clearShowroomForDealer(@Param("dealerId") Long dealerId);
 

@@ -55,7 +55,7 @@ export const LISTING_BADGE_LABEL_KEYS: Record<ListingBadgeKey, string> = {
 
 export const LISTING_BADGE_VARIANTS: Record<ListingBadgeKey, ListingBadgeVariant> = {
   isOfficial: 'green',
-  hasShowroom: 'blue',
+  hasShowroom: 'green',
   vinVerified: 'gray',
   availableByOrder: 'primary',
   barterPossible: 'blue',

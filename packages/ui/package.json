@@ -16,6 +16,7 @@
     "./icon-select": "./src/components/icon-select/index.ts",
     "./listing-media": "./src/components/listing-media/index.ts",
     "./listing-photo-gallery": "./src/components/listing-photo-gallery/index.ts",
+    "./file-upload": "./src/components/file-upload/index.ts",
     "./overlays": "./src/components/overlays/index.ts",
     "./icons": "./src/components/icons/index.tsx"
   },

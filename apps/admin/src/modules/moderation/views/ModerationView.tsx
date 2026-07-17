@@ -10,13 +10,15 @@ import type { TranslationKey } from '@cars/shared/i18n';
 import { Button, Badge, EmptyState, Card, CardBody, Input } from '@cars/ui/components';
 import { ListingFeatureBadges } from '@cars/ui/listing-badges';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { CheckIcon, XCircleIcon } from '@cars/ui/icons';
 import { formatPrice, formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { PermissionGate } from '@/shared/components/PermissionGate';
+import { IconAction } from '@/shared/components/IconAction';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-import { useToast } from '@cars/ui/overlays';
+import { Modal, useToast } from '@cars/ui/overlays';
 
 type ViewMode = 'cards' | 'table';
 
@@ -133,13 +135,22 @@ export function ModerationView() {
           rowKey="id"
           actions={(car) => (
             <PermissionGate permission="moderation.update">
-              <div className="flex gap-2">
-                <Button size="sm" variant="secondary" onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}>
-                  {t('action.reject')}
-                </Button>
-                <Button size="sm" onClick={() => approve(car.id)} isLoading={actionLoading === car.id}>
-                  {t('action.approve')}
-                </Button>
+              <div className="flex flex-nowrap items-center gap-1">
+                <IconAction
+                  title={t('action.reject')}
+                  onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}
+                  isLoading={actionLoading === car.id}
+                >
+                  <XCircleIcon size={16} />
+                </IconAction>
+                <IconAction
+                  title={t('action.approve')}
+                  variant="primary"
+                  onClick={() => approve(car.id)}
+                  isLoading={actionLoading === car.id}
+                >
+                  <CheckIcon size={16} />
+                </IconAction>
               </div>
             </PermissionGate>
           )}
@@ -172,18 +183,22 @@ export function ModerationView() {
                       <p className="mt-2 text-xs text-gray-400">{formatShortDate(car.createdAt)}</p>
                     </div>
                     <PermissionGate permission="moderation.update">
-                      <div className="flex shrink-0 gap-2">
-                        <Button
-                          size="sm"
-                          variant="secondary"
+                      <div className="flex shrink-0 items-center gap-1">
+                        <IconAction
+                          title={t('action.reject')}
                           onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}
                           isLoading={actionLoading === car.id}
                         >
-                          {t('action.reject')}
-                        </Button>
-                        <Button size="sm" onClick={() => approve(car.id)} isLoading={actionLoading === car.id}>
-                          {t('action.approve')}
-                        </Button>
+                          <XCircleIcon size={16} />
+                        </IconAction>
+                        <IconAction
+                          title={t('action.approve')}
+                          variant="primary"
+                          onClick={() => approve(car.id)}
+                          isLoading={actionLoading === car.id}
+                        >
+                          <CheckIcon size={16} />
+                        </IconAction>
                       </div>
                     </PermissionGate>
                   </div>
@@ -217,34 +232,33 @@ export function ModerationView() {
         </>
       )}
 
-      {rejectTarget !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <Card className="w-full max-w-md">
-            <CardBody className="space-y-4">
-              <h2 className="text-lg font-semibold text-gray-900">{t('admin.mod.reject.reason')}</h2>
-              <Input
-                label={t('admin.mod.reject.reason')}
-                value={rejectReason}
-                onChange={(e) => setRejectReason(e.target.value)}
-                placeholder={t('admin.mod.reject.placeholder')}
-                autoFocus
-              />
-              <div className="flex justify-end gap-2">
-                <Button variant="secondary" onClick={() => setRejectTarget(null)}>
-                  {t('action.cancel')}
-                </Button>
-                <Button
-                  onClick={confirmReject}
-                  disabled={!rejectReason.trim()}
-                  isLoading={actionLoading === rejectTarget}
-                >
-                  {t('action.reject')}
-                </Button>
-              </div>
-            </CardBody>
-          </Card>
+      <Modal
+        open={rejectTarget !== null}
+        onClose={() => setRejectTarget(null)}
+        title={t('admin.mod.reject.reason')}
+      >
+        <div className="space-y-4">
+          <Input
+            label={t('admin.mod.reject.reason')}
+            value={rejectReason}
+            onChange={(e) => setRejectReason(e.target.value)}
+            placeholder={t('admin.mod.reject.placeholder')}
+            autoFocus
+          />
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setRejectTarget(null)}>
+              {t('action.cancel')}
+            </Button>
+            <Button
+              onClick={confirmReject}
+              disabled={!rejectReason.trim()}
+              isLoading={actionLoading === rejectTarget}
+            >
+              {t('action.reject')}
+            </Button>
+          </div>
         </div>
-      )}
+      </Modal>
     </div>
   );
 }

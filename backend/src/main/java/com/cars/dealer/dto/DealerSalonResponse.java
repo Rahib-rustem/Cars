@@ -10,6 +10,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -38,6 +41,8 @@ public class DealerSalonResponse {
 
         boolean pendingReview = status == SalonStatus.PENDING_REVIEW
                 || changeStatus == ProfileChangeStatus.PENDING;
+        SalonProfileData published = publishedFrom(dealer);
+        boolean profileComplete = isProfileComplete(published);
 
         return DealerSalonResponse.builder()
                 .dealerId(dealer.getId())
@@ -47,9 +52,9 @@ public class DealerSalonResponse {
                 .verified(dealer.isVerified())
                 .tier(dealer.getTier())
                 .slug(dealer.getSlug())
-                .published(publishedFrom(dealer))
-                .pending(dealer.getPendingProfile())
-                .canActivate(status == SalonStatus.READY)
+                .published(published)
+                .pending(normalizePendingCovers(dealer.getPendingProfile()))
+                .canActivate(status == SalonStatus.READY && profileComplete && changeStatus != ProfileChangeStatus.PENDING)
                 .canDeactivate(status == SalonStatus.ACTIVE)
                 .canSubmit(!pendingReview && (status == SalonStatus.NONE
                         || status == SalonStatus.DRAFT
@@ -60,12 +65,24 @@ public class DealerSalonResponse {
                 .build();
     }
 
+    private static SalonProfileData normalizePendingCovers(SalonProfileData pending) {
+        if (pending == null) {
+            return null;
+        }
+        List<String> covers = resolveCoverUrls(pending.getCoverPhotoUrls(), pending.getCoverPhotoUrl());
+        pending.setCoverPhotoUrls(covers);
+        pending.setCoverPhotoUrl(covers.isEmpty() ? null : covers.get(0));
+        return pending;
+    }
+
     public static SalonProfileData publishedFrom(Dealer dealer) {
+        List<String> covers = resolveCoverUrls(dealer.getCoverPhotoUrls(), dealer.getCoverPhotoUrl());
         return SalonProfileData.builder()
                 .companyName(dealer.getCompanyName())
                 .description(dealer.getDescription())
                 .logoUrl(dealer.getLogoUrl())
-                .coverPhotoUrl(dealer.getCoverPhotoUrl())
+                .coverPhotoUrl(covers.isEmpty() ? null : covers.get(0))
+                .coverPhotoUrls(covers)
                 .website(dealer.getWebsite())
                 .address(dealer.getAddress())
                 .city(dealer.getCity())
@@ -77,5 +94,41 @@ public class DealerSalonResponse {
                 .offersWarranty(Boolean.TRUE.equals(dealer.getOffersWarranty()))
                 .offersTestDrive(Boolean.TRUE.equals(dealer.getOffersTestDrive()))
                 .build();
+    }
+
+    public static boolean isProfileComplete(SalonProfileData profile) {
+        if (profile == null) return false;
+        return hasText(profile.getAddress())
+                && hasText(profile.getLogoUrl())
+                && hasCover(profile)
+                && hasText(profile.getDescription());
+    }
+
+    public static List<String> resolveCoverUrls(List<String> urls, String primary) {
+        List<String> out = new ArrayList<>();
+        if (urls != null) {
+            for (String url : urls) {
+                if (url != null && !url.isBlank() && !out.contains(url.trim())) {
+                    out.add(url.trim());
+                }
+            }
+        }
+        if (out.isEmpty() && primary != null && !primary.isBlank()) {
+            out.add(primary.trim());
+        }
+        return out;
+    }
+
+    private static boolean hasCover(SalonProfileData profile) {
+        if (profile.getCoverPhotoUrls() != null) {
+            for (String url : profile.getCoverPhotoUrls()) {
+                if (url != null && !url.isBlank()) return true;
+            }
+        }
+        return hasText(profile.getCoverPhotoUrl());
+    }
+
+    private static boolean hasText(String value) {
+        return value != null && !value.isBlank();
     }
 }

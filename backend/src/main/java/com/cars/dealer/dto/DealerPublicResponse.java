@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Builder
@@ -18,6 +19,8 @@ public class DealerPublicResponse {
     private String description;
     private String logoUrl;
     private String coverPhotoUrl;
+    /** Ordered cover photos for header carousel (detail + list may include). */
+    private List<String> coverPhotoUrls;
     private String website;
     private String address;
     private String city;
@@ -36,4 +39,6 @@ public class DealerPublicResponse {
     private long activeListingCount;
     /** Included on detail endpoints only */
     private String contactEmail;
+    /** Showroom / verification photos — detail only */
+    private List<String> documents;
 }

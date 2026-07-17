@@ -28,6 +28,14 @@ export async function uploadFileViaPresign(file: File, mediaType: 'IMAGE' | 'VID
   return data.publicUrl;
 }
 
+/** Backend downloads the remote file and stores it in our S3/local storage. */
+export async function importMediaFromUrl(sourceUrl: string): Promise<string> {
+  const { data } = await apiClient.post<PresignedResponse>('/media/import-url', {
+    url: sourceUrl,
+  });
+  return data.publicUrl;
+}
+
 /** Upload guest-selected files after OTP login. */
 export async function uploadPendingMedia(
   images: File[],

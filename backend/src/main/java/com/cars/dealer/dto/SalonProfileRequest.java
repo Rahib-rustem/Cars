@@ -21,6 +21,8 @@ public class SalonProfileRequest {
     @Size(max = 1000, message = ValidationMessages.SIZE_MAX)
     private String coverPhotoUrl;
 
+    private List<@Size(max = 1000, message = ValidationMessages.SIZE_MAX) String> coverPhotoUrls;
+
     @Size(max = 500, message = ValidationMessages.SIZE_MAX)
     private String website;
 

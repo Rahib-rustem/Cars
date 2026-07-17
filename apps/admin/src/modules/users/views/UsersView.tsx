@@ -8,12 +8,14 @@ import {
 import type { AdminUser } from '@cars/types';
 import { Button, Badge } from '@cars/ui/components';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { BanIcon, EditIcon, TrashIcon, UnlockIcon } from '@cars/ui/icons';
 import { useConfirm, useToast } from '@cars/ui/overlays';
 import { formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { PermissionGate } from '@/shared/components/PermissionGate';
+import { IconAction } from '@/shared/components/IconAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { UserFormModal } from '@/modules/users/components/UserFormModal';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
@@ -134,25 +136,25 @@ export function UsersView() {
           if (canUpdate) setEditing(u);
         }}
         actions={(u) => (
-          <div className="flex gap-2">
+          <div className="flex flex-nowrap items-center gap-1">
             <PermissionGate permission="users.update">
-              <Button size="sm" variant="secondary" onClick={() => setEditing(u)}>
-                {t('action.edit')}
-              </Button>
+              <IconAction title={t('action.edit')} onClick={() => setEditing(u)}>
+                <EditIcon size={16} />
+              </IconAction>
             </PermissionGate>
             <PermissionGate permission="users.update">
-              <Button
-                size="sm"
-                variant={u.enabled ? 'danger' : 'secondary'}
+              <IconAction
+                title={u.enabled ? t('action.block') : t('action.enable')}
+                variant={u.enabled ? 'danger' : 'ghost'}
                 onClick={() => toggle(u.id, u.enabled)}
               >
-                {u.enabled ? t('action.block') : t('action.enable')}
-              </Button>
+                {u.enabled ? <BanIcon size={16} /> : <UnlockIcon size={16} />}
+              </IconAction>
             </PermissionGate>
             <PermissionGate permission="users.delete">
-              <Button size="sm" variant="danger" onClick={() => handleDelete(u)}>
-                {t('action.delete')}
-              </Button>
+              <IconAction title={t('action.delete')} variant="danger" onClick={() => handleDelete(u)}>
+                <TrashIcon size={16} />
+              </IconAction>
             </PermissionGate>
           </div>
         )}

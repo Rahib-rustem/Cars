@@ -163,6 +163,7 @@
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/location/CityService.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/media/CarMedia.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/media/CarMediaRepository.java
+/Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/media/ImportUrlRequest.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/media/LocalMediaController.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/media/MediaController.java
 /Users/rahib/Desktop/generals/cars/backend/src/main/java/com/cars/media/MediaPresignController.java
