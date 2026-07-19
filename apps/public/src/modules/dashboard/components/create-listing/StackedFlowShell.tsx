@@ -21,13 +21,13 @@ interface Props {
 }
 
 const ROW_TRANSITION = {
-  duration: 0.48,
+  duration: 0.55,
   ease: [0.25, 0.1, 0.25, 1] as const,
 };
 
 const LAYOUT_TRANSITION = {
   layout: {
-    duration: 0.52,
+    duration: 0.6,
     ease: [0.25, 0.1, 0.25, 1] as const,
   },
 };

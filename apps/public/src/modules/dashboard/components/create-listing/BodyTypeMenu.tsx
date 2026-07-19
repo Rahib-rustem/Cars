@@ -13,6 +13,8 @@ interface Props {
   modelId: string;
   modelName: string;
   value: string;
+  /** Category id — preferred for selected state matching. */
+  valueId?: string;
   categories?: VehicleOption[];
   onChange: (bodyType: string, categoryId?: string) => void;
   error?: string;
@@ -27,6 +29,7 @@ export function BodyTypeMenu({
   modelId,
   modelName,
   value,
+  valueId,
   categories,
   onChange,
   error,
@@ -74,7 +77,7 @@ export function BodyTypeMenu({
     <div className="flex flex-col gap-1.5">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {options.map((opt) => {
-          const selected = value === opt.name;
+          const selected = Boolean(valueId && valueId === opt.id) || value === opt.name;
           const icon = bodyCategoryIconUrl(opt.id, opt.iconUrl);
           return (
             <button
@@ -82,7 +85,7 @@ export function BodyTypeMenu({
               type="button"
               onClick={() => onChange(opt.name, opt.id)}
               className={cn(
-                'group flex flex-col items-center gap-2 rounded-2xl border bg-white px-3 py-4 text-center transition-all',
+                'group flex flex-col items-center gap-2 rounded-2xl border bg-white px-3 py-4 text-center transition-all duration-300 ease-out',
                 selected
                   ? 'border-primary-500 bg-primary-50/60 ring-2 ring-primary-200'
                   : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50',

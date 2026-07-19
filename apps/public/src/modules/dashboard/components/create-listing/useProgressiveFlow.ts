@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function useProgressiveFlow<TField extends string>(
   fieldOrder: readonly TField[],
@@ -8,6 +8,8 @@ export function useProgressiveFlow<TField extends string>(
   const [confirmedFields, setConfirmedFields] = useState<Set<TField>>(new Set());
   const [skippedFields, setSkippedFields] = useState<Set<TField>>(new Set());
   const [editingField, setEditingField] = useState<TField | null>(null);
+  const activeFieldRef = useRef(activeField);
+  activeFieldRef.current = activeField;
 
   function resolveNext(confirmed: Set<TField>, skipped: Set<TField>): TField | 'complete' {
     for (const field of fieldOrder) {
@@ -22,14 +24,17 @@ export function useProgressiveFlow<TField extends string>(
     setActiveField(resolveNext(confirmedFields, skippedFields));
   }, [confirmedFields, skippedFields, editingField, fieldOrder]);
 
-  function finishSelection() {
-    if (activeField === 'complete') return;
-    const field = activeField;
+  const finishSelection = useCallback(() => {
+    const field = activeFieldRef.current;
+    if (field === 'complete') return;
     setEditingField(null);
-    setConfirmedFields((prev) => new Set(prev).add(field));
-  }
+    setConfirmedFields((prev) => {
+      if (prev.has(field)) return prev;
+      return new Set(prev).add(field);
+    });
+  }, []);
 
-  function beginEdit(field: TField) {
+  const beginEdit = useCallback((field: TField) => {
     const idx = fieldOrder.indexOf(field);
     setEditingField(field);
     setActiveField(field);
@@ -47,23 +52,23 @@ export function useProgressiveFlow<TField extends string>(
       }
       return next;
     });
-  }
+  }, [fieldOrder]);
 
-  function skipField(field: TField) {
+  const skipField = useCallback((field: TField) => {
     setEditingField(null);
     setSkippedFields((prev) => new Set(prev).add(field));
-  }
+  }, []);
 
-  function resetFrom(field: TField) {
+  const resetFrom = useCallback((field: TField) => {
     beginEdit(field);
-  }
+  }, [beginEdit]);
 
-  function resetAll() {
+  const resetAll = useCallback(() => {
     setConfirmedFields(new Set());
     setSkippedFields(new Set());
     setActiveField(initialField);
     setEditingField(null);
-  }
+  }, [initialField]);
 
   return {
     activeField,

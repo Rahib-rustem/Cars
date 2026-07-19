@@ -31,7 +31,7 @@ export function ModificationPicker({ modifications, value, onChange }: Props) {
             type="button"
             onClick={() => onChange(mod)}
             className={cn(
-              'group flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white px-3 py-4 text-center transition-all',
+              'group flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white px-3 py-4 text-center transition-all duration-300 ease-out',
               selected
                 ? 'border-primary-500 bg-primary-50/60 ring-2 ring-primary-200'
                 : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50',

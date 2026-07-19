@@ -1,7 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { FuelType, Transmission, VehicleMeta, VehicleModelProfile } from '@cars/types';
+import type {
+  FuelType,
+  Transmission,
+  VehicleMeta,
+  VehicleModelProfile,
+  VehicleOption,
+} from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getListingSuggestions } from '@cars/shared/listing-suggestions';
 import type { ListingFormState } from './listingFormSchema';
@@ -40,6 +46,7 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
   const { t } = useI18n();
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [baseProfile, setBaseProfile] = useState<VehicleModelProfile | null>(null);
+  const [fetchedBodyCategories, setFetchedBodyCategories] = useState<VehicleOption[]>([]);
 
   const { profile: cascadeProfile } = useVehicleCascadeProfile(form);
 
@@ -63,15 +70,49 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
   const fieldOrder = useMemo(() => vehicleFieldOrder(hasCascade), [hasCascade]);
   const flow = useProgressiveFlow(fieldOrder, 'make');
 
+  const yearOptions = useMemo(
+    () => (profile?.years?.length ? profile.years : (meta?.years ?? [])),
+    [profile?.years, meta?.years],
+  );
+
+  const bodyCategories = useMemo(() => {
+    if (hasCascade && profile?.categories?.length) return profile.categories;
+    return fetchedBodyCategories;
+  }, [hasCascade, profile?.categories, fetchedBodyCategories]);
+
+  useEffect(() => {
+    if (!form.makeId || !form.modelId) {
+      setFetchedBodyCategories([]);
+      return;
+    }
+    if (hasCascade && profile?.categories?.length) {
+      setFetchedBodyCategories([]);
+      return;
+    }
+    let cancelled = false;
+    vehicleCatalogApi
+      .categoriesForModel(form.makeId, form.modelId, form.model)
+      .then((res) => {
+        if (!cancelled) setFetchedBodyCategories(res.data);
+      })
+      .catch(() => {
+        if (!cancelled) setFetchedBodyCategories([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [form.makeId, form.modelId, form.model, hasCascade, profile?.categories?.length]);
+
   useAutoSelectSingleOption({
     activeField: flow.activeField as VehicleFieldId | 'complete',
     form,
     profile,
+    meta,
+    yearOptions,
     hasCascade,
     onChange,
+    finishSelection: flow.finishSelection,
   });
-
-  const yearOptions = profile?.years?.length ? profile.years : (meta?.years ?? []);
 
   const displayLabels = useMemo(() => {
     const fuel = profile?.fuelTypes?.find((f) => f.id === form.fuelTypeId);
@@ -199,7 +240,8 @@ export function VehicleProgressiveFlow({ form, errors, onChange }: Props) {
             modelId={form.modelId}
             modelName={form.model}
             value={form.bodyType}
-            categories={hasCascade ? profile?.categories : undefined}
+            valueId={form.bodyTypeId}
+            categories={bodyCategories.length > 0 ? bodyCategories : undefined}
             onChange={(bodyType, categoryId) => {
               onChange({
                 bodyType,
