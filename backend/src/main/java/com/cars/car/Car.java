@@ -108,6 +108,21 @@ public class Car {
     private String slug;
     private String rejectionReason;
 
+    @Column(length = 20)
+    private String moderationDecision;
+
+    @Column(length = 40)
+    private String moderationProvider;
+
+    @Column(precision = 4, scale = 3)
+    private java.math.BigDecimal moderationConfidence;
+
+    private LocalDateTime moderationCheckedAt;
+
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private String moderationRawJson;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "dealer_id")
     private Dealer dealer;

@@ -1,5 +1,6 @@
 package com.cars.car;
 
+import com.cars.ai.ListingModerationService;
 import com.cars.common.SlugService;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerRepository;
@@ -32,6 +33,7 @@ public class CarService {
     private final MediaService mediaService;
     private final SlugService slugService;
     private final NotificationService notificationService;
+    private final ListingModerationService listingModerationService;
 
     @Transactional(readOnly = true)
     public Page<CarResponse> getCars(
@@ -182,8 +184,14 @@ public class CarService {
         car.setSlug(slugService.generateCarSlug(car.getMake(), car.getModel(), car.getYear(), car.getId()));
         car = carRepository.save(car);
         attachMedia(car, request.getImageUrls(), request.getVideoUrl());
+        // Reload with media for moderation
+        car = carRepository.findById(car.getId()).orElse(car);
         if (notifyReview) {
-            notificationService.listingSubmittedForReview(car);
+            car = listingModerationService.moderateAfterSubmit(car);
+            if (car.getStatus() == CarStatus.PENDING_REVIEW) {
+                notificationService.listingSubmittedForReview(car);
+                notificationService.listingSubmittedForSeller(car);
+            }
         }
         return CarResponse.from(car);
     }
@@ -251,8 +259,12 @@ public class CarService {
 
         car = carRepository.save(car);
         replaceMedia(car, request.getImageUrls(), request.getVideoUrl());
-        if (previousStatus != CarStatus.PENDING_REVIEW) {
+        car = carRepository.findById(car.getId()).orElse(car);
+        car = listingModerationService.moderateAfterSubmit(car);
+        if (car.getStatus() == CarStatus.PENDING_REVIEW
+                && previousStatus != CarStatus.PENDING_REVIEW) {
             notificationService.listingSubmittedForReview(car);
+            notificationService.listingSubmittedForSeller(car);
         }
         return CarResponse.from(car);
     }

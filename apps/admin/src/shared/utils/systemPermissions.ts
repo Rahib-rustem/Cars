@@ -130,6 +130,7 @@ const MODULE_DISPLAY_ORDER = [
   'users',
   'moderation',
   'statistics',
+  'ai',
   'admin_users',
   'roles',
   'settings',

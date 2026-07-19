@@ -5,6 +5,7 @@ import {
   useDisableUserMutation,
   useDeleteUserMutation,
 } from '@/services/endpoints/users/usersApi';
+import { useUpdateListingTrustMutation } from '@/services/endpoints/ai/aiApi';
 import type { AdminUser } from '@cars/types';
 import { Button, Badge } from '@cars/ui/components';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
@@ -36,8 +37,10 @@ export function UsersView() {
   const [enableUser] = useEnableUserMutation();
   const [disableUser] = useDisableUserMutation();
   const [deleteUser] = useDeleteUserMutation();
+  const [updateTrust] = useUpdateListingTrustMutation();
   const confirm = useConfirm();
   const toast = useToast();
+  const canManageAi = hasPermission('ai.manage');
 
   async function toggle(id: number, enabled: boolean) {
     try {
@@ -99,6 +102,15 @@ export function UsersView() {
           ),
       },
       {
+        key: 'listingTrust',
+        label: t('admin.users.trust'),
+        render: (u) => (
+          <Badge variant={u.listingTrust === 'TRUSTED' ? 'green' : 'gray'}>
+            {u.listingTrust ?? 'UNTRUSTED'}
+          </Badge>
+        ),
+      },
+      {
         key: 'createdAt',
         label: t('admin.users.registered'),
         sortable: true,
@@ -107,6 +119,16 @@ export function UsersView() {
     ],
     [],
   );
+
+  async function toggleTrust(u: AdminUser) {
+    const next = u.listingTrust === 'TRUSTED' ? 'UNTRUSTED' : 'TRUSTED';
+    try {
+      await updateTrust({ userId: u.id, listingTrust: next }).unwrap();
+      toast.success(t('admin.users.trustUpdated'));
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    }
+  }
 
   return (
     <div className="space-y-5">
@@ -151,6 +173,18 @@ export function UsersView() {
                 {u.enabled ? <BanIcon size={16} /> : <UnlockIcon size={16} />}
               </IconAction>
             </PermissionGate>
+            {canManageAi && (
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                onClick={() => void toggleTrust(u)}
+              >
+                {u.listingTrust === 'TRUSTED'
+                  ? t('admin.users.markUntrusted')
+                  : t('admin.users.markTrusted')}
+              </Button>
+            )}
             <PermissionGate permission="users.delete">
               <IconAction title={t('action.delete')} variant="danger" onClick={() => handleDelete(u)}>
                 <TrashIcon size={16} />

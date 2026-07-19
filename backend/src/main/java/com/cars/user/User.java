@@ -60,6 +60,16 @@ public class User {
     @Builder.Default
     private Boolean disabled = false;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "listing_trust", nullable = false, length = 20)
+    @Builder.Default
+    private ListingTrust listingTrust = ListingTrust.UNTRUSTED;
+
+    private LocalDateTime listingTrustUpdatedAt;
+
+    @Column(name = "listing_trust_updated_by")
+    private Long listingTrustUpdatedBy;
+
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, optional = true)
     private Dealer dealer;
 

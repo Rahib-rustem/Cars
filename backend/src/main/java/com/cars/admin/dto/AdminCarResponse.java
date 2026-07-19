@@ -46,6 +46,10 @@ public class AdminCarResponse {
     private String country;
     private Integer viewCount;
     private String rejectionReason;
+    private String moderationDecision;
+    private String moderationProvider;
+    private BigDecimal moderationConfidence;
+    private LocalDateTime moderationCheckedAt;
     private PriceBadge priceBadge;
     private BigDecimal estimatedFairPrice;
 
@@ -135,6 +139,10 @@ public class AdminCarResponse {
                 .country(car.getCountry())
                 .viewCount(car.getViewCount())
                 .rejectionReason(car.getRejectionReason())
+                .moderationDecision(car.getModerationDecision())
+                .moderationProvider(car.getModerationProvider())
+                .moderationConfidence(car.getModerationConfidence())
+                .moderationCheckedAt(car.getModerationCheckedAt())
                 .priceBadge(car.getPriceBadge())
                 .estimatedFairPrice(car.getEstimatedFairPrice())
                 .isOfficial(car.getIsOfficial())

@@ -7,6 +7,7 @@ import {
   UsersIcon,
   TrendingUpIcon,
   SettingsIcon,
+  ShieldIcon,
   UserIcon,
 } from '@cars/ui/icons';
 import { hasPermissionKey } from '@/shared/utils/hasPermissionKey';
@@ -30,6 +31,7 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { to: '/users', labelKey: 'admin.users.title', Icon: UsersIcon, permission: 'users.read' },
   { to: '/admin-users', labelKey: 'admin.staff.title', Icon: UserIcon, permission: 'admin_users.manage' },
   { to: '/statistics', labelKey: 'admin.stats.title', Icon: TrendingUpIcon, permission: 'statistics.read' },
+  { to: '/ai', labelKey: 'admin.ai.title', Icon: ShieldIcon, permission: 'ai.read' },
   { to: '/roles', labelKey: 'admin.roles.title', Icon: SettingsIcon, permission: 'roles.manage' },
 ];
 

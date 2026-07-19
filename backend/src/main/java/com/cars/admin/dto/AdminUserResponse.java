@@ -1,5 +1,6 @@
 package com.cars.admin.dto;
 
+import com.cars.user.ListingTrust;
 import com.cars.user.Role;
 import com.cars.user.User;
 import lombok.AllArgsConstructor;
@@ -23,6 +24,8 @@ public class AdminUserResponse {
     private boolean enabled;
     private Boolean phoneVerified;
     private Boolean emailVerified;
+    private ListingTrust listingTrust;
+    private LocalDateTime listingTrustUpdatedAt;
     private Long dealerId;
     private LocalDateTime createdAt;
 
@@ -37,6 +40,8 @@ public class AdminUserResponse {
                 .enabled(user.isEnabled())
                 .phoneVerified(user.getPhoneVerified())
                 .emailVerified(user.getEmailVerified())
+                .listingTrust(user.getListingTrust() != null ? user.getListingTrust() : ListingTrust.UNTRUSTED)
+                .listingTrustUpdatedAt(user.getListingTrustUpdatedAt())
                 .dealerId(user.getDealer() != null ? user.getDealer().getId() : null)
                 .createdAt(user.getCreatedAt())
                 .build();

@@ -504,6 +504,10 @@ export interface AdminCar {
   country: string | null;
   viewCount: number;
   rejectionReason: string | null;
+  moderationDecision?: string | null;
+  moderationProvider?: string | null;
+  moderationConfidence?: number | null;
+  moderationCheckedAt?: string | null;
   priceBadge: PriceBadge | null;
   estimatedFairPrice: number | null;
   isOfficial: boolean;
@@ -569,6 +573,8 @@ export interface AdminDealer {
   createdAt: string;
 }
 
+export type ListingTrust = 'UNTRUSTED' | 'TRUSTED';
+
 export interface AdminUser {
   id: number;
   firstName: string;
@@ -579,6 +585,8 @@ export interface AdminUser {
   enabled: boolean;
   phoneVerified: boolean;
   emailVerified: boolean;
+  listingTrust?: ListingTrust;
+  listingTrustUpdatedAt?: string | null;
   dealerId: number | null;
   createdAt: string;
 }

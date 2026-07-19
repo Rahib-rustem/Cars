@@ -28,8 +28,13 @@ import {
 import { t } from '@/shared/utils/t';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-import { Input } from '@cars/ui/components';
 import { useState } from 'react';
+import {
+  DEFAULT_REJECT_PRESET,
+  RejectReasonFields,
+  resolveRejectReason,
+  type RejectPresetId,
+} from '@/modules/moderation/components/RejectReasonFields';
 
 const STATUS_COLORS: Record<CarStatus, 'orange' | 'green' | 'red' | 'blue' | 'gray'> = {
   PENDING_REVIEW: 'orange',
@@ -76,9 +81,11 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
   const [archiveCar, { isLoading: archiving }] = useArchiveCarMutation();
   const [deleteCar, { isLoading: deleting }] = useDeleteCarMutation();
   const [rejectOpen, setRejectOpen] = useState(false);
-  const [rejectReason, setRejectReason] = useState('');
+  const [rejectPreset, setRejectPreset] = useState<RejectPresetId>(DEFAULT_REJECT_PRESET);
+  const [customRejectReason, setCustomRejectReason] = useState('');
 
   const busy = approving || rejecting || archiving || deleting;
+  const resolvedRejectReason = resolveRejectReason(rejectPreset, customRejectReason);
 
   async function handleApprove() {
     try {
@@ -90,13 +97,20 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
     }
   }
 
+  function openReject() {
+    setRejectPreset(DEFAULT_REJECT_PRESET);
+    setCustomRejectReason('');
+    setRejectOpen(true);
+  }
+
   async function handleReject() {
-    if (!rejectReason.trim()) return;
+    if (!resolvedRejectReason) return;
     try {
-      await rejectCar({ id: carId, reason: rejectReason.trim() }).unwrap();
+      await rejectCar({ id: carId, reason: resolvedRejectReason }).unwrap();
       toast.success(t('toast.mod.rejected'));
       setRejectOpen(false);
-      setRejectReason('');
+      setRejectPreset(DEFAULT_REJECT_PRESET);
+      setCustomRejectReason('');
       refetch();
     } catch (err) {
       toast.error(getApiErrorMessage(err, t('common.error'), t));
@@ -292,7 +306,7 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
                     type="button"
                     variant="secondary"
                     size="sm"
-                    onClick={() => { setRejectOpen(true); setRejectReason(''); }}
+                    onClick={openReject}
                     disabled={busy}
                   >
                     {t('action.reject')}
@@ -325,18 +339,18 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
         title={t('admin.mod.reject.reason')}
       >
         <div className="space-y-4">
-          <Input
-            label={t('admin.mod.reject.reason')}
-            value={rejectReason}
-            onChange={(e) => setRejectReason(e.target.value)}
-            placeholder={t('admin.mod.reject.placeholder')}
+          <RejectReasonFields
+            presetId={rejectPreset}
+            customReason={customRejectReason}
+            onPresetChange={setRejectPreset}
+            onCustomChange={setCustomRejectReason}
             autoFocus
           />
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setRejectOpen(false)}>
               {t('action.cancel')}
             </Button>
-            <Button onClick={handleReject} disabled={!rejectReason.trim()} isLoading={rejecting}>
+            <Button onClick={handleReject} disabled={!resolvedRejectReason} isLoading={rejecting}>
               {t('action.reject')}
             </Button>
           </div>

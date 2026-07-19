@@ -20,6 +20,8 @@ export const SIDEBAR_PERMISSIONS = [
   'statistics.read',
   'content.read',
   'content.manage',
+  'ai.read',
+  'ai.manage',
   ...SUPER_ADMIN_PERMISSIONS,
 ] as const;
 

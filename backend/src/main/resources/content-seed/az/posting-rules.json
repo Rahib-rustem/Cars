@@ -36,8 +36,8 @@
       "title": "2. Şəkillər",
       "variant": "section",
       "paragraphs": [
-        "2.1. Minimum 1 şəkil mütləqdir; tövsiyə olunan 3 rakurs: ön, arxa və salon (qəzalı avtomobillər istisna olmaqla).",
-        "2.2. Maksimum: adi diler — 10 şəkil, doğrulanmış salon — 20 şəkil.",
+        "2.1. Minimum 3 şəkil mütləqdir: ön, arxa və salon (qəzalı avtomobillər üçün salon şəkli məcburi deyil, lakin ümumi minimum 3 qalır).",
+        "2.2. Maksimum: fərdi/adi satıcı — 21 şəkil, doğrulanmış salon — 48 şəkil.",
         "2.3. Şəkillər real avtomobilinizə aid olmalıdır; keyfiyyətli, fokuslanmış və kifayət qədər işıqlı olmalıdır.",
         "2.4. Qadağandır: skrinşot, çərçivəli şəkil, su nişanı, başqa saytdan kopya, AI ilə yaradılmış və ya redaktə olunmuş şəkil.",
         "2.5. Dövlət nömrə nişanını və şəxsləri gizlətmək üçün stiker/smiley istifadəsi qadağandır.",
@@ -51,7 +51,8 @@
       "variant": "section",
       "paragraphs": [
         "3.1. Video tövsiyə olunur: adi diler — 1, doğrulanmış salon — 2 video.",
-        "3.2. Video real avtomobili göstərməlidir; reklam overlay və kənar platforma loqotipləri qadağandır."
+        "3.2. Video real avtomobili göstərməlidir; reklam overlay və kənar platforma loqotipləri qadağandır.",
+        "3.3. Pornoqrafik, seksual və ya digər yetkin məzmunlu video qadağandır."
       ]
     },
     {
@@ -75,43 +76,54 @@
       ]
     },
     {
-      "id": "moderation",
-      "title": "6. Moderasiya",
+      "id": "prohibited-content",
+      "title": "6. Qadağan olunmuş kontent",
       "variant": "section",
       "paragraphs": [
-        "6.1. Bütün elanlar avtomatik və əl ilə yoxlanır.",
-        "6.2. Rədd səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.",
-        "6.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər."
+        "6.1. Pornoqrafik, seksual, NSFW şəkil, video və mətn qadağandır.",
+        "6.2. Nifrət, ayrı-seçkilik, təhdid və təhqiramiz material qadağandır.",
+        "6.3. Saxta sənəd, oğurluq şübhəli elan, fırıldaq və spam qadağandır.",
+        "6.4. Bu qaydaların pozulması elanın avtomatik və ya əl ilə ləğvinə səbəb olur; istifadəçiyə «Tələblərə uyğun olmayan kontent paylaşımı» mesajı göstərilə bilər."
+      ]
+    },
+    {
+      "id": "moderation",
+      "title": "7. Moderasiya",
+      "variant": "section",
+      "paragraphs": [
+        "7.1. Bütün elanlar avtomatik və əl ilə yoxlanır.",
+        "7.2. Rədd səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.",
+        "7.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər."
       ]
     },
     {
       "id": "restrictions",
-      "title": "7. Hesab məhdudiyyətləri",
+      "title": "8. Hesab məhdudiyyətləri",
       "variant": "section",
       "paragraphs": [
-        "7.1. Moderatora qarşı hörmətsizlik, saxta qiymət, oğurlanmış şəkil və ya sistemli qayda pozuntusu hesabın bloklanmasına səbəb ola bilər.",
-        "7.2. Blok qərarı support@cars.az vasitəsilə apellyasiya edilə bilər."
+        "8.1. Moderatora qarşı hörmətsizlik, saxta qiymət, oğurlanmış şəkil və ya sistemli qayda pozuntusu hesabın bloklanmasına səbəb ola bilər.",
+        "8.2. Blok qərarı support@cars.az vasitəsilə apellyasiya edilə bilər."
       ]
     },
     {
       "id": "dealers",
-      "title": "8. Dilerlər və salonlar",
+      "title": "9. Dilerlər və salonlar",
       "variant": "section",
       "paragraphs": [
-        "8.1. Ticarət fəaliyyəti aşkar olunan hesablar diler limitlərinə keçirilir.",
-        "8.2. Doğrulanmış salon üçün VÖEN, ünvan, salon şəkilləri və biznes sənədləri tələb olunur.",
-        "8.3. «Rəsmi» nişanı yalnız təsdiqlənmiş brend autorizasiyası ilə verilir.",
-        "8.4. Salon şəkilləri yalnız həmin salonun elanlarında istifadə oluna bilər."
+        "9.1. Ticarət fəaliyyəti aşkar olunan hesablar diler limitlərinə keçirilir.",
+        "9.2. Doğrulanmış salon üçün VÖEN, ünvan, salon şəkilləri və biznes sənədləri tələb olunur.",
+        "9.3. «Rəsmi» nişanı yalnız təsdiqlənmiş brend autorizasiyası ilə verilir.",
+        "9.4. Salon şəkilləri yalnız həmin salonun elanlarında istifadə oluna bilər."
       ]
     },
     {
       "id": "support",
-      "title": "9. Dəstək",
+      "title": "10. Dəstək",
       "variant": "section",
       "paragraphs": [
-        "9.1. Texniki və moderasiya sualları: support@cars.az (iş günləri, 09:00–18:00, UTC+4).",
-        "9.2. Diler doğulaması: dealers@cars.az",
-        "9.3. Müraciətdə elan ID-sini və ya qeydiyyat e-poçtunu qeyd edin."
+        "10.1. Texniki və moderasiya sualları: support@cars.az (iş günləri, 09:00–18:00, UTC+4).",
+        "10.2. Diler doğulaması: dealers@cars.az",
+        "10.3. Müraciətdə elan ID-sini və ya qeydiyyat e-poçtunu qeyd edin."
       ]
     }
   ],

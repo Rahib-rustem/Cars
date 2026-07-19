@@ -1,6 +1,10 @@
 package com.cars.admin;
 
 import com.cars.admin.dto.*;
+import com.cars.ai.AiModerationEvent;
+import com.cars.ai.AiModerationEventRepository;
+import com.cars.ai.ModerationDecision;
+import com.cars.ai.ModerationStage;
 import com.cars.car.*;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
@@ -41,6 +45,7 @@ public class AdminService {
     private final NotificationService notificationService;
     private final PasswordEncoder passwordEncoder;
     private final FrontendRevalidateService frontendRevalidateService;
+    private final AiModerationEventRepository aiModerationEventRepository;
 
     // ─────────────────────────────────────────────
     // CARS
@@ -75,7 +80,14 @@ public class AdminService {
         car.setStatus(CarStatus.ACTIVE);
         car.setRejectionReason(null);
         Car saved = carRepository.save(car);
-        // Notify the seller (dealer account or private owner)
+        aiModerationEventRepository.save(AiModerationEvent.builder()
+                .carId(saved.getId())
+                .userId(saved.getSellerUser() != null ? saved.getSellerUser().getId() : null)
+                .stage(ModerationStage.ADMIN)
+                .decision(ModerationDecision.APPROVE)
+                .provider("admin")
+                .message("Admin approved listing")
+                .build());
         User seller = car.getSellerUser();
         if (seller != null) {
             notificationService.carApproved(seller.getId(), car.getId(),
@@ -90,6 +102,14 @@ public class AdminService {
         car.setStatus(CarStatus.REJECTED);
         car.setRejectionReason(reason);
         Car saved = carRepository.save(car);
+        aiModerationEventRepository.save(AiModerationEvent.builder()
+                .carId(saved.getId())
+                .userId(saved.getSellerUser() != null ? saved.getSellerUser().getId() : null)
+                .stage(ModerationStage.ADMIN)
+                .decision(ModerationDecision.REJECT)
+                .provider("admin")
+                .message(reason)
+                .build());
         User seller = car.getSellerUser();
         if (seller != null) {
             notificationService.carRejected(seller.getId(), car.getId(),

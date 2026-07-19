@@ -7,7 +7,7 @@ import {
 import type { AdminCar } from '@cars/types';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
-import { Button, Badge, EmptyState, Card, CardBody, Input } from '@cars/ui/components';
+import { Button, Badge, EmptyState, Card, CardBody } from '@cars/ui/components';
 import { ListingFeatureBadges } from '@cars/ui/listing-badges';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
 import { CheckIcon, EyeIcon, XCircleIcon } from '@cars/ui/icons';
@@ -21,6 +21,12 @@ import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { Modal, useToast } from '@cars/ui/overlays';
 import { CarDetailModal } from '@/modules/cars/components/CarDetailModal';
 import { CarFormModal } from '@/modules/cars/components/CarFormModal';
+import {
+  DEFAULT_REJECT_PRESET,
+  RejectReasonFields,
+  resolveRejectReason,
+  type RejectPresetId,
+} from '@/modules/moderation/components/RejectReasonFields';
 
 type ViewMode = 'cards' | 'table';
 
@@ -44,9 +50,16 @@ export function ModerationView() {
   const [viewMode, setViewMode] = useState<ViewMode>('cards');
   const [actionLoading, setActionLoading] = useState<number | null>(null);
   const [rejectTarget, setRejectTarget] = useState<number | null>(null);
-  const [rejectReason, setRejectReason] = useState('');
+  const [rejectPreset, setRejectPreset] = useState<RejectPresetId>(DEFAULT_REJECT_PRESET);
+  const [customRejectReason, setCustomRejectReason] = useState('');
   const [viewingId, setViewingId] = useState<number | null>(null);
   const [editing, setEditing] = useState<AdminCar | null>(null);
+
+  function openReject(id: number) {
+    setRejectTarget(id);
+    setRejectPreset(DEFAULT_REJECT_PRESET);
+    setCustomRejectReason('');
+  }
 
   async function approve(id: number) {
     setActionLoading(id);
@@ -61,13 +74,15 @@ export function ModerationView() {
   }
 
   async function confirmReject() {
-    if (!rejectTarget || !rejectReason.trim()) return;
+    const reason = resolveRejectReason(rejectPreset, customRejectReason);
+    if (!rejectTarget || !reason) return;
     setActionLoading(rejectTarget);
     try {
-      await rejectCar({ id: rejectTarget, reason: rejectReason.trim() }).unwrap();
+      await rejectCar({ id: rejectTarget, reason }).unwrap();
       toast.success(t('toast.mod.rejected'));
       setRejectTarget(null);
-      setRejectReason('');
+      setRejectPreset(DEFAULT_REJECT_PRESET);
+      setCustomRejectReason('');
     } catch (err) {
       toast.error(getApiErrorMessage(err, t('common.error'), t));
     } finally {
@@ -94,6 +109,22 @@ export function ModerationView() {
         label: t('car.seller'),
         sortable: true,
         render: (car) => sellerLabel(car),
+      },
+      {
+        key: 'moderationDecision',
+        label: t('admin.mod.aiDecision'),
+        render: (car) => car.moderationDecision ?? '—',
+      },
+      {
+        key: 'moderationProvider',
+        label: t('admin.mod.aiProvider'),
+        render: (car) => car.moderationProvider ?? '—',
+      },
+      {
+        key: 'moderationConfidence',
+        label: t('admin.mod.aiConfidence'),
+        render: (car) =>
+          car.moderationConfidence != null ? String(car.moderationConfidence) : '—',
       },
       {
         key: 'createdAt',
@@ -160,7 +191,7 @@ export function ModerationView() {
               <PermissionGate permission="moderation.update">
                 <IconAction
                   title={t('action.reject')}
-                  onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}
+                  onClick={() => openReject(car.id)}
                   isLoading={actionLoading === car.id}
                 >
                   <XCircleIcon size={16} />
@@ -215,6 +246,18 @@ export function ModerationView() {
                       <div className="mt-2">
                         <ListingFeatureBadges car={car} getLabel={badgeLabel} requireVerifiedDealerForShowroom={false} />
                       </div>
+                      {(car.moderationDecision || car.moderationProvider) && (
+                        <p className="mt-2 text-xs text-gray-500">
+                          {t('admin.mod.aiDecision')}: {car.moderationDecision ?? '—'}
+                          {car.moderationProvider ? ` · ${car.moderationProvider}` : ''}
+                          {car.moderationConfidence != null
+                            ? ` · ${t('admin.mod.aiConfidence')}: ${car.moderationConfidence}`
+                            : ''}
+                        </p>
+                      )}
+                      {car.rejectionReason && (
+                        <p className="mt-1 text-xs text-red-600">{car.rejectionReason}</p>
+                      )}
                       <p className="mt-2 text-xs text-gray-400">{formatShortDate(car.createdAt)}</p>
                     </button>
                     <div className="flex shrink-0 items-center gap-1">
@@ -224,7 +267,7 @@ export function ModerationView() {
                       <PermissionGate permission="moderation.update">
                         <IconAction
                           title={t('action.reject')}
-                          onClick={() => { setRejectTarget(car.id); setRejectReason(''); }}
+                          onClick={() => openReject(car.id)}
                           isLoading={actionLoading === car.id}
                         >
                           <XCircleIcon size={16} />
@@ -276,11 +319,11 @@ export function ModerationView() {
         title={t('admin.mod.reject.reason')}
       >
         <div className="space-y-4">
-          <Input
-            label={t('admin.mod.reject.reason')}
-            value={rejectReason}
-            onChange={(e) => setRejectReason(e.target.value)}
-            placeholder={t('admin.mod.reject.placeholder')}
+          <RejectReasonFields
+            presetId={rejectPreset}
+            customReason={customRejectReason}
+            onPresetChange={setRejectPreset}
+            onCustomChange={setCustomRejectReason}
             autoFocus
           />
           <div className="flex justify-end gap-2">
@@ -289,7 +332,7 @@ export function ModerationView() {
             </Button>
             <Button
               onClick={confirmReject}
-              disabled={!rejectReason.trim()}
+              disabled={!resolveRejectReason(rejectPreset, customRejectReason)}
               isLoading={actionLoading === rejectTarget}
             >
               {t('action.reject')}

@@ -36,8 +36,8 @@
       "title": "2. Photos",
       "variant": "section",
       "paragraphs": [
-        "2.1. Minimum 1 photo required; 3 angles recommended: front, rear, and interior (except damaged cars).",
-        "2.2. Maximum: regular dealer — 10 photos; verified salon — 20.",
+        "2.1. At least 3 photos are required: front, rear, and interior (interior optional for damaged cars, but the overall minimum remains 3).",
+        "2.2. Maximum: private/regular seller — 21 photos; verified salon — 48.",
         "2.3. Photos must be of your real car; clear, focused, and well lit.",
         "2.4. Prohibited: screenshots, frames, watermarks, copies from other sites, AI-generated or heavily edited images.",
         "2.5. Stickers or emojis hiding license plates or people are prohibited.",
@@ -51,9 +51,11 @@
       "variant": "section",
       "paragraphs": [
         "3.1. Video recommended: regular dealer — 1; verified salon — 2.",
-        "3.2. Video must show the real car; no ad overlays or third-party logos."
+        "3.2. Video must show the real car; no ad overlays or third-party logos.",
+        "3.3. Pornographic, sexual, or other adult content in video is prohibited."
       ]
     },
+
     {
       "id": "price",
       "title": "4. Price and credit",
@@ -75,43 +77,54 @@
       ]
     },
     {
-      "id": "moderation",
-      "title": "6. Moderation",
+      "id": "prohibited-content",
+      "title": "6. Prohibited content",
       "variant": "section",
       "paragraphs": [
-        "6.1. All listings pass automated and manual review.",
-        "6.2. Rejection reasons appear in the dashboard; you may fix and resubmit.",
-        "6.3. Repeat violations may lead to restrictions or account closure."
+        "6.1. Pornographic, sexual, or NSFW images, videos, and text are prohibited.",
+        "6.2. Hate, discrimination, threats, and abusive material are prohibited.",
+        "6.3. Fake documents, suspected stolen vehicles, scams, and spam are prohibited.",
+        "6.4. Violations lead to automatic or manual rejection; users may see: «Tələblərə uyğun olmayan kontent paylaşımı»."
+      ]
+    },
+    {
+      "id": "moderation",
+      "title": "7. Moderation",
+      "variant": "section",
+      "paragraphs": [
+        "7.1. All listings pass automated and manual review.",
+        "7.2. Rejection reasons appear in the dashboard; you may fix and resubmit.",
+        "7.3. Repeat violations may lead to restrictions or account closure."
       ]
     },
     {
       "id": "restrictions",
-      "title": "7. Account restrictions",
+      "title": "8. Account restrictions",
       "variant": "section",
       "paragraphs": [
-        "7.1. Disrespect toward moderators, fake pricing, stolen photos, or systematic violations may lead to blocking.",
-        "7.2. Appeals: support@cars.az"
+        "8.1. Disrespect toward moderators, fake pricing, stolen photos, or systematic violations may lead to blocking.",
+        "8.2. Appeals: support@cars.az"
       ]
     },
     {
       "id": "dealers",
-      "title": "8. Dealers and salons",
+      "title": "9. Dealers and salons",
       "variant": "section",
       "paragraphs": [
-        "8.1. Commercial activity may move accounts to dealer limits.",
-        "8.2. Verified salon requires tax ID, address, showroom photos, and business documents.",
-        "8.3. \"Official\" badge only with approved brand authorization.",
-        "8.4. Showroom photos may only be used for that salon's listings."
+        "9.1. Commercial activity may move accounts to dealer limits.",
+        "9.2. Verified salon requires tax ID, address, showroom photos, and business documents.",
+        "9.3. \"Official\" badge only with approved brand authorization.",
+        "9.4. Showroom photos may only be used for that salon's listings."
       ]
     },
     {
       "id": "support",
-      "title": "9. Support",
+      "title": "10. Support",
       "variant": "section",
       "paragraphs": [
-        "9.1. Technical and moderation: support@cars.az (business days, 09:00–18:00 UTC+4).",
-        "9.2. Dealer verification: dealers@cars.az",
-        "9.3. Include listing ID or registration email in your message."
+        "10.1. Technical and moderation: support@cars.az (business days, 09:00–18:00 UTC+4).",
+        "10.2. Dealer verification: dealers@cars.az",
+        "10.3. Include listing ID or registration email in your message."
       ]
     }
   ],
