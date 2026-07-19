@@ -2,11 +2,10 @@ import { Suspense } from 'react';
 import { dealersApi } from '../services/dealersApi';
 import { DealerCard, DealerCardSkeleton } from '../components/DealerCard';
 import { Button, EmptyState, Input, Select } from '@/design-system';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 import { PaginationNav } from '@/shared/components/PaginationNav';
 import type { Page, DealerPublic } from '@cars/types';
 
-const t = getT('az');
 
 function buildSort(sortKey: string): string {
   switch (sortKey) {
@@ -40,6 +39,8 @@ async function DealersGrid({
   search: string;
   sort: string;
 }) {
+  const t = await getServerT();
+
   let result: Page<DealerPublic> = {
     content: [], totalElements: 0, totalPages: 0, number: 0,
     size: 12, first: true, last: true, empty: true,
@@ -101,7 +102,9 @@ interface Props {
   searchParams: Record<string, string>;
 }
 
-export function DealersListView({ searchParams }: Props) {
+export async function DealersListView({ searchParams }: Props) {
+  const t = await getServerT();
+
   const page = Number(searchParams.page ?? '0') || 0;
   const search = (searchParams.search ?? '').trim();
   const sort = searchParams.sort ?? 'name_asc';

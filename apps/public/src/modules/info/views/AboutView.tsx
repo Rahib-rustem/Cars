@@ -1,14 +1,15 @@
 'use client';
 
 import Link from 'next/link';
+import type { InfoPageContent } from '@cars/shared/info';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useInfoPageContent } from '../hooks/useInfoPageContent';
 import { WhyUs } from '@/modules/homepage/components/WhyUs';
 import { StaticPageShell } from '../components/StaticPageShell';
 
-export function AboutView() {
+export function AboutView({ initialContent }: { initialContent?: InfoPageContent }) {
   const { t } = useI18n();
-  const content = useInfoPageContent('about');
+  const content = useInfoPageContent('about', initialContent);
   if (content.type !== 'about') return null;
 
   return (

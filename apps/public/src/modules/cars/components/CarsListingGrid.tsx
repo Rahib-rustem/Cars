@@ -1,11 +1,10 @@
 import { apiClient } from '@/shared/libs/api';
 import type { Car, Page } from '@cars/types';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 import { EmptyState } from '@cars/ui/components';
 import { buildCarsApiQuery, listingFilterKey } from './carsListingUtils';
 import { CarsListingInfinite } from './CarsListingInfinite';
 
-const t = getT('az');
 
 const EMPTY_PAGE: Page<Car> = {
   content: [],
@@ -25,6 +24,8 @@ interface CarsListingGridProps {
 export async function CarsListingGrid({
   searchParams,
 }: CarsListingGridProps) {
+  const t = await getServerT();
+
   const filterParams = Object.fromEntries(
     Object.entries(searchParams).filter(([k, v]) => Boolean(v) && k !== 'page'),
   );

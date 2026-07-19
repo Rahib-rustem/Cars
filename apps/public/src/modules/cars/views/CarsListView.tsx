@@ -1,16 +1,17 @@
 import { Suspense } from 'react';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 import { CarsListingGrid } from '../components/CarsListingGrid';
 import { CarsListingSkeleton } from '../components/CarsListingSkeleton';
 import { CarFilters } from '../components/CarFilters';
 
-const t = getT('az');
 
 interface CarsListViewProps {
   searchParams: Record<string, string>;
 }
 
-export function CarsListView({ searchParams }: CarsListViewProps) {
+export async function CarsListView({ searchParams }: CarsListViewProps) {
+  const t = await getServerT();
+
   return (
     <>
       <CarFilters initialParams={searchParams} basePath="/cars" />

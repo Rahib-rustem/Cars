@@ -44,27 +44,39 @@ export function ContactSellerSection({
     ((dealerId != null && user?.dealerId != null && user.dealerId === dealerId) ||
       (ownerId != null && user?.id === ownerId));
 
-  const loadThread = useCallback(async () => {
+  const loadThread = useCallback(async (silent = false) => {
     if (!isAuthenticated || isOwnListing) {
       setThread(null);
       return;
     }
-    setLoadingThread(true);
+    if (!silent) setLoadingThread(true);
     try {
       const res = await apiClient.get<Inquiry>(`/cars/${listingId}/inquiries/mine`, {
         validateStatus: (s) => s === 200 || s === 204,
       });
       setThread(res.status === 204 || !res.data ? null : res.data);
     } catch {
-      setThread(null);
+      if (!silent) setThread(null);
     } finally {
-      setLoadingThread(false);
+      if (!silent) setLoadingThread(false);
     }
   }, [isAuthenticated, isOwnListing, listingId]);
 
   useEffect(() => {
-    void loadThread();
-  }, [loadThread]);
+    void loadThread(false);
+    if (!isAuthenticated || isOwnListing) return;
+    const poll = window.setInterval(() => {
+      void loadThread(true);
+    }, 12_000);
+    const onFocus = () => {
+      void loadThread(true);
+    };
+    window.addEventListener('focus', onFocus);
+    return () => {
+      window.clearInterval(poll);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [loadThread, isAuthenticated, isOwnListing]);
 
   const messages = thread?.messages ?? [];
   const name = sellerName?.trim() || t('inquiry.role.seller');

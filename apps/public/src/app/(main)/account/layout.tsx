@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 
-const t = getT('az');
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT();
+  return {
   title: t('account.title'),
   robots: { index: false, follow: false },
 };
+}
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
   return (

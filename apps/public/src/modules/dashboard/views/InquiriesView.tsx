@@ -42,30 +42,37 @@ export function InquiriesView() {
     { value: InquiryFilter.READ, label: t('inquiry.read') },
   ];
 
-  const load = useCallback(() => {
-    setLoading(true);
-    setErrorMessage('');
-    const params: Record<string, string> = {
-      size: '30',
-      page: String(pageNum),
-      sort: 'lastMessageAt,desc',
-    };
-    if (filter !== InquiryFilter.ALL) params.read = String(filter === InquiryFilter.READ);
-    dashboardApi
-      .getMyInquiries(params)
-      .then((data) => {
-        setPage(data);
-        setSelectedId((prev) => {
-          if (prev && data.content.some((i) => i.id === prev)) return prev;
-          if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
-            return data.content[0]?.id ?? null;
-          }
-          return null;
+  const load = useCallback(
+    (silent = false) => {
+      if (!silent) setLoading(true);
+      setErrorMessage('');
+      const params: Record<string, string> = {
+        size: '30',
+        page: String(pageNum),
+        sort: 'lastMessageAt,desc',
+      };
+      if (filter !== InquiryFilter.ALL) params.read = String(filter === InquiryFilter.READ);
+      dashboardApi
+        .getMyInquiries(params)
+        .then((data) => {
+          setPage(data);
+          setSelectedId((prev) => {
+            if (prev && data.content.some((i) => i.id === prev)) return prev;
+            if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
+              return data.content[0]?.id ?? null;
+            }
+            return silent ? prev : null;
+          });
+        })
+        .catch((err: unknown) => {
+          if (!silent) setErrorMessage(getApiErrorMessage(err, t('common.error'), t));
+        })
+        .finally(() => {
+          if (!silent) setLoading(false);
         });
-      })
-      .catch((err: unknown) => setErrorMessage(getApiErrorMessage(err, t('common.error'), t)))
-      .finally(() => setLoading(false));
-  }, [filter, pageNum, t]);
+    },
+    [filter, pageNum, t],
+  );
 
   useEffect(() => {
     setPageNum(0);
@@ -73,6 +80,16 @@ export function InquiriesView() {
 
   useEffect(() => {
     load();
+  }, [load]);
+
+  useEffect(() => {
+    const poll = window.setInterval(() => load(true), 12_000);
+    const onFocus = () => load(true);
+    window.addEventListener('focus', onFocus);
+    return () => {
+      window.clearInterval(poll);
+      window.removeEventListener('focus', onFocus);
+    };
   }, [load]);
 
   const selectedPreview = page?.content.find((i) => i.id === selectedId) ?? null;
@@ -85,34 +102,44 @@ export function InquiriesView() {
     setSendError('');
     setDraft('');
     setSendStatus(AsyncStatus.IDLE);
-    dashboardApi
-      .getInquiryThread(selectedId)
-      .then(async (full) => {
-        if (cancelled) return;
-        setThreads((prev) => ({ ...prev, [selectedId]: full }));
-        const preview = page?.content.find((i) => i.id === selectedId);
-        if (preview && !preview.read) {
-          await dashboardApi.markInquiryRead(selectedId).catch(() => null);
+
+    const fetchThread = (silent = false) => {
+      if (!silent) setLoadingThread(true);
+      dashboardApi
+        .getInquiryThread(selectedId)
+        .then(async (full) => {
           if (cancelled) return;
-          setPage((prev) => {
-            if (!prev) return prev;
-            return {
-              ...prev,
-              content: prev.content.map((i) =>
-                i.id === selectedId ? { ...i, read: true } : i,
-              ),
-            };
-          });
-        }
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) setErrorMessage(getApiErrorMessage(err, t('common.error'), t));
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingThread(false);
-      });
+          setThreads((prev) => ({ ...prev, [selectedId]: full }));
+          const preview = page?.content.find((i) => i.id === selectedId);
+          if (preview && !preview.read) {
+            await dashboardApi.markInquiryRead(selectedId).catch(() => null);
+            if (cancelled) return;
+            setPage((prev) => {
+              if (!prev) return prev;
+              return {
+                ...prev,
+                content: prev.content.map((i) =>
+                  i.id === selectedId ? { ...i, read: true } : i,
+                ),
+              };
+            });
+          }
+        })
+        .catch((err: unknown) => {
+          if (!cancelled && !silent) {
+            setErrorMessage(getApiErrorMessage(err, t('common.error'), t));
+          }
+        })
+        .finally(() => {
+          if (!cancelled && !silent) setLoadingThread(false);
+        });
+    };
+
+    fetchThread(false);
+    const poll = window.setInterval(() => fetchThread(true), 12_000);
     return () => {
       cancelled = true;
+      window.clearInterval(poll);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId]);
@@ -190,11 +217,12 @@ export function InquiriesView() {
                   inq.contactName.trim().slice(0, 2).toUpperCase() || '?';
                 return (
                   <li key={inq.id} className="border-b border-gray-100">
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
                       onClick={() => setSelectedId(inq.id)}
-                      className={`flex w-full items-center gap-3 px-3 py-3 text-left transition-colors ${
-                        active ? 'bg-gray-100' : 'hover:bg-gray-50'
+                      className={`flex h-auto w-full items-center gap-3 rounded-none px-3 py-3 text-left ${
+                        active ? 'bg-gray-100 hover:bg-gray-100' : ''
                       }`}
                     >
                       <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-semibold text-gray-600">
@@ -238,7 +266,7 @@ export function InquiriesView() {
                         </div>
                         <p className="mt-0.5 truncate text-[13px] text-gray-500">{inq.message}</p>
                       </div>
-                    </button>
+                    </Button>
                   </li>
                 );
               })}

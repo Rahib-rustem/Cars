@@ -45,12 +45,13 @@ public class InquiryResponse {
         InquiryMessage last = msgs.isEmpty() ? null : msgs.get(msgs.size() - 1);
         boolean awaitingYourReply = last != null && last.getSender() != viewerRole;
 
+        ContactMeta contact = contactMeta(inquiry, viewerRole);
         return InquiryResponse.builder()
                 .id(inquiry.getId())
                 .message(inquiry.getMessage())
-                .contactName(inquiry.getContactName())
-                .contactEmail(inquiry.getContactEmail())
-                .contactPhone(inquiry.getContactPhone())
+                .contactName(contact.name())
+                .contactEmail(contact.email())
+                .contactPhone(contact.phone())
                 .read(inquiry.isRead())
                 .canSend(true)
                 .awaitingYourReply(awaitingYourReply)
@@ -67,14 +68,15 @@ public class InquiryResponse {
     /** Preview without loading full history (messages empty). */
     public static InquiryResponse preview(Inquiry inquiry, InquirySender viewerRole) {
         CarMeta carMeta = carMeta(inquiry.getCar());
+        ContactMeta contact = contactMeta(inquiry, viewerRole);
         InquirySender last = inquiry.getLastSender();
         boolean awaitingYourReply = last != null && last != viewerRole;
         return InquiryResponse.builder()
                 .id(inquiry.getId())
                 .message(inquiry.getMessage())
-                .contactName(inquiry.getContactName())
-                .contactEmail(inquiry.getContactEmail())
-                .contactPhone(inquiry.getContactPhone())
+                .contactName(contact.name())
+                .contactEmail(contact.email())
+                .contactPhone(contact.phone())
                 .read(inquiry.isRead())
                 .canSend(true)
                 .awaitingYourReply(awaitingYourReply)
@@ -86,6 +88,35 @@ public class InquiryResponse {
                 .lastMessageAt(inquiry.getLastMessageAt())
                 .messages(List.of())
                 .build();
+    }
+
+    /** Seller sees buyer contact; buyer sees listing seller. */
+    private static ContactMeta contactMeta(Inquiry inquiry, InquirySender viewerRole) {
+        if (viewerRole == InquirySender.BUYER) {
+            Car car = inquiry.getCar();
+            String sellerName = car != null ? car.getSellerDisplayName() : null;
+            String phone = null;
+            String email = null;
+            if (car != null && car.getDealer() != null) {
+                phone = car.getDealer().getPhone();
+                if (car.getDealer().getUser() != null) {
+                    email = car.getDealer().getUser().getEmail();
+                }
+            } else if (car != null && car.getOwner() != null) {
+                phone = car.getOwner().getPhone();
+                email = car.getOwner().getEmail();
+            }
+            return new ContactMeta(
+                    sellerName != null && !sellerName.isBlank() ? sellerName : "",
+                    email != null ? email : "",
+                    phone
+            );
+        }
+        return new ContactMeta(
+                inquiry.getContactName(),
+                inquiry.getContactEmail(),
+                inquiry.getContactPhone()
+        );
     }
 
     private static CarMeta carMeta(Car car) {
@@ -112,4 +143,6 @@ public class InquiryResponse {
     }
 
     private record CarMeta(Long id, String title, String slug, String imageUrl) {}
+
+    private record ContactMeta(String name, String email, String phone) {}
 }

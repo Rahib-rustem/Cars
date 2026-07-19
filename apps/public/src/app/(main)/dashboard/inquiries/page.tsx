@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { InquiriesView } from '@/modules/dashboard/views/InquiriesView';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 
-const t = getT('az');
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT();
+  return {
   title: t('dash.inquiries'),
   robots: { index: false, follow: false },
 };
+}
 
 export default function InquiriesPage() {
   return <InquiriesView />;

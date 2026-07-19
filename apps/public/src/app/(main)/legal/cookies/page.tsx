@@ -1,8 +1,12 @@
 import { LegalPageView } from '@/modules/info/views/LegalPageView';
 import { infoPageMetadata } from '@/modules/info/lib/metadata';
+import { loadInfoPage } from '@/modules/info/lib/loadInfoPage';
 
-export async function generateMetadata() { return infoPageMetadata('cookies'); }
+export async function generateMetadata() {
+  return infoPageMetadata('cookies');
+}
 
-export default function CookiesPage() {
-  return <LegalPageView pageId="cookies" />;
+export default async function Page() {
+  const { content } = await loadInfoPage('cookies');
+  return <LegalPageView pageId="cookies" initialContent={content} />;
 }

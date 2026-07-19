@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import type { Car, Page } from '@cars/types';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 import { serverApiGet } from '@/shared/libs/api/server';
 import { CarCard } from './CarCard';
 
-const t = getT('az');
 
 async function fetchCars(query: Record<string, string>): Promise<Car[]> {
   const params = new URLSearchParams({ size: '8', sort: 'createdAt,desc', ...query });
@@ -45,6 +44,8 @@ interface SimilarListingsProps {
 }
 
 export async function SimilarListings({ car }: SimilarListingsProps) {
+  const t = await getServerT();
+
   const cars = await getSimilarCars(car);
   if (cars.length === 0) return null;
 

@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { LoginView } from '@/modules/auth/views/LoginView';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 import { AuthCardSkeleton } from '@cars/ui/components';
 
-const t = getT('az');
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT();
+  return {
   title: t('auth.login'),
   description: 'Cars.az hesabınıza daxil olun',
   robots: { index: false, follow: false },
 };
+}
 
 export default function LoginPage() {
   return (

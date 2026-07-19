@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Car } from '@cars/types';
 import { formatPrice, formatMileage, FUEL_TYPE_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@cars/shared';
 import { carListingSchema, breadcrumbSchema } from '@cars/shared/seo';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 import { CarIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, PriceBadge, cn } from '@/design-system';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
@@ -15,7 +15,6 @@ import { ListingDetailActions } from '../components/ListingDetailActions';
 import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
 import { carsApi } from '../services/carsApi';
 
-const t = getT('az');
 
 export async function getCar(slug: string): Promise<Car | null> {
   return carsApi.getBySlug(slug);
@@ -25,22 +24,18 @@ function resolveSellerPhone(car: Car): string | null {
   return car.dealerPhone ?? car.ownerPhone ?? null;
 }
 
-function resolveSellerName(car: Car): string {
-  if (car.dealerName) return car.dealerName;
-  if (car.ownerName) return car.ownerName;
-  return t('car.seller.private');
-}
-
 interface CarDetailViewProps {
   slug: string;
 }
 
 export async function CarDetailView({ slug }: CarDetailViewProps) {
+  const t = await getServerT();
+
   const car = await getCar(slug);
   if (!car) notFound();
 
   const isSold = car.status === 'SOLD';
-  const sellerName = resolveSellerName(car);
+  const sellerName = car.dealerName || car.ownerName || t('car.seller.private');
   const sellerPhone = resolveSellerPhone(car);
 
   const galleryItems: CarPhotoGalleryItem[] = (() => {

@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
 import { DealersListView } from '@/modules/dealers/views/DealersListView';
 import { absoluteUrl } from '@cars/shared/seo';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 
-const t = getT('az');
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT();
+  return {
   title: t('dealers.page.title'),
   description: t('dealers.page.desc'),
   alternates: { canonical: absoluteUrl('/dealers') },
   robots: { index: true, follow: true },
 };
+}
 
 interface PageProps {
   searchParams: Promise<Record<string, string>>;

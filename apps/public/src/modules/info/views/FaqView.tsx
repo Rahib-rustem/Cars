@@ -1,11 +1,12 @@
 'use client';
 
+import type { InfoPageContent } from '@cars/shared/info';
 import { useInfoPageContent } from '../hooks/useInfoPageContent';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { StaticPageShell } from '../components/StaticPageShell';
 
-export function FaqView() {
-  const content = useInfoPageContent('faq');
+export function FaqView({ initialContent }: { initialContent?: InfoPageContent }) {
+  const content = useInfoPageContent('faq', initialContent);
   if (content.type !== 'faq') return null;
 
   return (

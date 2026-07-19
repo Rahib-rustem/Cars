@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { EditListingView } from '@/modules/dashboard/views/EditListingView';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 
-const t = getT('az');
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT();
+  return {
   title: t('action.edit'),
   robots: { index: false, follow: false },
 };
+}
 
 interface Props {
   params: Promise<{ id: string }>;

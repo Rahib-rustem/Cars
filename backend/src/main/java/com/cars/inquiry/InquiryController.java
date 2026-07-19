@@ -83,10 +83,10 @@ public class InquiryController {
     }
 
     @GetMapping("/buyer/inquiries")
-    @PreAuthorize("hasRole('BUYER')")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Page<InquiryResponse>> getBuyerInquiries(
             @AuthenticationPrincipal User user,
-            @PageableDefault(size = 20) Pageable pageable
+            @PageableDefault(size = 20, sort = "lastMessageAt") Pageable pageable
     ) {
         return ResponseEntity.ok(
                 inquiryService.getBuyerInquiries(user.getId(), pageable)

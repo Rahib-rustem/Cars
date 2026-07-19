@@ -2,16 +2,17 @@ import Link from 'next/link';
 import type { DealerPublic } from '@cars/types';
 import { Card, CardBody, Skeleton } from '@/design-system';
 import { BadgeCheckIcon, BuildingIcon, PhoneIcon } from '@cars/ui/icons';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 import { ListingImage } from '@/shared/components/ListingImage';
 
-const t = getT('az');
 
 interface Props {
   dealer: DealerPublic;
 }
 
-export function DealerCard({ dealer }: Props) {
+export async function DealerCard({ dealer }: Props) {
+  const t = await getServerT();
+
   const href = dealer.slug ? `/dealers/${dealer.slug}` : `/dealers/${dealer.id}`;
 
   return (

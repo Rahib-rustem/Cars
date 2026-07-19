@@ -1,8 +1,12 @@
 import { LegalPageView } from '@/modules/info/views/LegalPageView';
 import { infoPageMetadata } from '@/modules/info/lib/metadata';
+import { loadInfoPage } from '@/modules/info/lib/loadInfoPage';
 
-export async function generateMetadata() { return infoPageMetadata('privacy'); }
+export async function generateMetadata() {
+  return infoPageMetadata('privacy');
+}
 
-export default function PrivacyPage() {
-  return <LegalPageView pageId="privacy" />;
+export default async function Page() {
+  const { content } = await loadInfoPage('privacy');
+  return <LegalPageView pageId="privacy" initialContent={content} />;
 }

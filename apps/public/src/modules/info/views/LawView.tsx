@@ -1,10 +1,11 @@
 'use client';
 
+import type { InfoPageContent } from '@cars/shared/info';
 import { useInfoPageContent } from '../hooks/useInfoPageContent';
 import { StaticPageShell } from '../components/StaticPageShell';
 
-export function LawView() {
-  const content = useInfoPageContent('law');
+export function LawView({ initialContent }: { initialContent?: InfoPageContent }) {
+  const content = useInfoPageContent('law', initialContent);
   if (content.type !== 'law') return null;
 
   return (

@@ -2,7 +2,7 @@
 
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useInfoPageContent } from '../hooks/useInfoPageContent';
-import type { InfoPageId } from '@cars/shared/info';
+import type { InfoPageContent, InfoPageId } from '@cars/shared/info';
 import { LegalDocument } from '../components/LegalDocument';
 import { StaticPageShell } from '../components/StaticPageShell';
 
@@ -11,11 +11,12 @@ interface LegalPageViewProps {
     InfoPageId,
     'terms' | 'privacy' | 'cookies' | 'safety' | 'posting-rules' | 'dealers-help' | 'order-recommendations'
   >;
+  initialContent?: InfoPageContent;
 }
 
-export function LegalPageView({ pageId }: LegalPageViewProps) {
+export function LegalPageView({ pageId, initialContent }: LegalPageViewProps) {
   const { t } = useI18n();
-  const content = useInfoPageContent(pageId);
+  const content = useInfoPageContent(pageId, initialContent);
   if (content.type !== 'legal') return null;
 
   return (

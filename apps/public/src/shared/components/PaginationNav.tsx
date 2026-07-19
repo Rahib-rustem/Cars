@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 
-const t = getT('az');
 
 interface Props {
   /** Current page index (0-based) */
@@ -13,7 +12,9 @@ interface Props {
   hrefForPage: (page: number) => string;
 }
 
-export function PaginationNav({ currentPage, totalPages, isFirst, isLast, hrefForPage }: Props) {
+export async function PaginationNav({ currentPage, totalPages, isFirst, isLast, hrefForPage }: Props) {
+  const t = await getServerT();
+
   if (totalPages <= 1) return null;
 
   return (

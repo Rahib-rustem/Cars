@@ -1,8 +1,12 @@
 import { LegalPageView } from '@/modules/info/views/LegalPageView';
 import { infoPageMetadata } from '@/modules/info/lib/metadata';
+import { loadInfoPage } from '@/modules/info/lib/loadInfoPage';
 
-export async function generateMetadata() { return infoPageMetadata('dealers-help'); }
+export async function generateMetadata() {
+  return infoPageMetadata('dealers-help');
+}
 
-export default function DealersHelpPage() {
-  return <LegalPageView pageId="dealers-help" />;
+export default async function Page() {
+  const { content } = await loadInfoPage('dealers-help');
+  return <LegalPageView pageId="dealers-help" initialContent={content} />;
 }

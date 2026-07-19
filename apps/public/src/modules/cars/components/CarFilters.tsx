@@ -56,16 +56,17 @@ function SegmentedControl({
       {options.map((opt, i) => {
         const active = value === opt.value;
         return (
-          <button
+          <Button
             key={opt.value || 'all'}
             type="button"
+            variant={active ? 'primary' : 'ghost'}
             onClick={() => onChange(opt.value)}
             className={cn(
-              'relative flex h-10 flex-1 items-center justify-center whitespace-nowrap font-semibold transition-colors',
+              'relative h-10 flex-1 rounded-none font-semibold shadow-none',
               size === 'md' ? 'px-2.5 text-xs' : 'px-2 text-[11px]',
               i > 0 && 'border-l border-gray-300',
               active
-                ? 'bg-primary-600 text-white'
+                ? 'bg-primary-600 text-white hover:bg-primary-700'
                 : 'bg-white text-gray-700 hover:bg-gray-50',
             )}
           >
@@ -80,7 +81,7 @@ function SegmentedControl({
                 {opt.badge}
               </span>
             )}
-          </button>
+          </Button>
         );
       })}
     </div>
@@ -98,18 +99,17 @@ function FilterToggle({
   children: React.ReactNode;
 }) {
   return (
-    <button
+    <Button
       type="button"
+      variant={active ? 'primary' : 'secondary'}
       onClick={onClick}
       className={cn(
-        'h-10 shrink-0 rounded-lg border px-3.5 text-xs font-semibold transition',
-        active
-          ? 'border-primary-600 bg-primary-600 text-white'
-          : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400 hover:bg-gray-50',
+        'h-10 shrink-0 px-3.5 text-xs font-semibold',
+        active ? 'border-primary-600' : 'border-gray-300',
       )}
     >
       {children}
-    </button>
+    </Button>
   );
 }
 

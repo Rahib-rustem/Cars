@@ -100,6 +100,7 @@ public class InquiryService {
         return inquiryRepository.findByCarDealerId(dealerId, pageable);
     }
 
+    @Transactional(readOnly = true)
     public Page<Inquiry> getBuyerInquiries(Long buyerId, Pageable pageable) {
         return inquiryRepository.findByBuyerId(buyerId, pageable);
     }

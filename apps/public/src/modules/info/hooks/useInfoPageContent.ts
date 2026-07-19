@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getInfoPageContent } from '@cars/shared/info';
 import type { InfoPageContent, InfoPageId } from '@cars/shared/info';
@@ -12,12 +12,15 @@ interface ContentPageApiResponse {
 }
 
 /**
- * Live CMS content: static fallback, then API (no-store), refetch on focus + interval.
+ * Live CMS content: SSR/static initial, then API refresh on focus + interval.
  */
-export function useInfoPageContent(pageId: InfoPageId): InfoPageContent {
+export function useInfoPageContent(
+  pageId: InfoPageId,
+  initialContent?: InfoPageContent,
+): InfoPageContent {
   const { locale } = useI18n();
-  const staticContent = useMemo(() => getInfoPageContent(locale, pageId), [locale, pageId]);
-  const [content, setContent] = useState(staticContent);
+  const fallback = initialContent ?? getInfoPageContent(locale, pageId);
+  const [content, setContent] = useState(fallback);
 
   const fetchLive = useCallback(async () => {
     try {
@@ -29,12 +32,12 @@ export function useInfoPageContent(pageId: InfoPageId): InfoPageContent {
       const data = (await res.json()) as ContentPageApiResponse;
       if (data?.content) setContent(data.content);
     } catch {
-      // keep static fallback
+      // keep current content
     }
   }, [pageId, locale]);
 
   useEffect(() => {
-    setContent(staticContent);
+    setContent(initialContent ?? getInfoPageContent(locale, pageId));
     fetchLive();
     const interval = setInterval(fetchLive, 60_000);
     const onFocus = () => fetchLive();
@@ -43,7 +46,7 @@ export function useInfoPageContent(pageId: InfoPageId): InfoPageContent {
       clearInterval(interval);
       window.removeEventListener('focus', onFocus);
     };
-  }, [staticContent, fetchLive]);
+  }, [initialContent, locale, pageId, fetchLive]);
 
   return content;
 }

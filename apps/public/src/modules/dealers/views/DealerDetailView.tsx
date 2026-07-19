@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { dealerSchema, breadcrumbSchema } from '@cars/shared/seo';
-import { getT } from '@cars/shared/i18n';
+import { getServerT } from '@/shared/i18n/getServerT';
 import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon } from '@cars/ui/icons';
 import type { DealerPublic } from '@cars/types';
 import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkeleton';
@@ -13,7 +13,6 @@ import { DealerContactCard } from '../components/DealerContactCard';
 import { DealerCoverSlider } from '../components/DealerCoverSlider';
 import { DealerListingGrid } from '../components/DealerListingGrid';
 
-const t = getT('az');
 
 export async function getDealer(slug: string): Promise<DealerPublic | null> {
   try {
@@ -41,6 +40,8 @@ interface Props {
 }
 
 export async function DealerDetailView({ slug, searchParams }: Props) {
+  const t = await getServerT();
+
   const dealer = await getDealer(slug);
   if (!dealer) notFound();
 

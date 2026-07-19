@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import type { InfoPageContent } from '@cars/shared/info';
 import { useInfoPageContent } from '../hooks/useInfoPageContent';
 import { StaticPageShell } from '../components/StaticPageShell';
 
-export function ContactView() {
-  const content = useInfoPageContent('contact');
+export function ContactView({ initialContent }: { initialContent?: InfoPageContent }) {
+  const content = useInfoPageContent('contact', initialContent);
   if (content.type !== 'contact') return null;
 
   return (
