@@ -5,13 +5,14 @@ import { formatPrice, formatMileage, FUEL_TYPE_LABELS, TRANSMISSION_LABELS, COND
 import { carListingSchema, breadcrumbSchema } from '@cars/shared/seo';
 import { getT } from '@cars/shared/i18n';
 import { CarIcon } from '@cars/ui/icons';
-import { ListingDetailBadges, PriceBadge } from '@/design-system';
+import { Badge, ListingDetailBadges, PriceBadge, cn } from '@/design-system';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { ContactSellerSection } from '../components/ContactSellerSection';
 import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
 import { ListingDetailActions } from '../components/ListingDetailActions';
+import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
 import { carsApi } from '../services/carsApi';
 
 const t = getT('az');
@@ -38,6 +39,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const car = await getCar(slug);
   if (!car) notFound();
 
+  const isSold = car.status === 'SOLD';
   const sellerName = resolveSellerName(car);
   const sellerPhone = resolveSellerPhone(car);
 
@@ -100,16 +102,33 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
           </ol>
         </nav>
 
+        {isSold && (
+          <SoldListingBanner
+            title={t('car.sold.banner')}
+            hint={t('car.sold.hint')}
+            className="mb-6"
+          />
+        )}
+
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
             {galleryItems.length > 0 ? (
-              <CarPhotoGallery
-                items={galleryItems}
-                alt={`${car.year} ${car.make} ${car.model}`}
-              />
+              <div className={cn('relative', isSold && '[&_img]:grayscale [&_video]:grayscale')}>
+                <CarPhotoGallery
+                  items={galleryItems}
+                  alt={`${car.year} ${car.make} ${car.model}`}
+                />
+                {isSold && (
+                  <SoldListingStamp
+                    stamp={t('car.sold.stamp')}
+                    className="inset-x-0 bottom-auto top-0 aspect-[16/10] h-auto"
+                  />
+                )}
+              </div>
             ) : (
               <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-2xl bg-gray-100 text-gray-300">
                 <CarIcon size={96} strokeWidth={0.75} />
+                {isSold && <SoldListingStamp stamp={t('car.sold.stamp')} />}
               </div>
             )}
 
@@ -135,7 +154,14 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
 
           <div className="space-y-4 lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
-              <ListingDetailBadges car={car} />
+              <div className="flex flex-wrap items-center gap-2">
+                {isSold && (
+                  <Badge variant="gray" className="border-slate-300 bg-slate-900 text-white">
+                    {t('status.sold')}
+                  </Badge>
+                )}
+                <ListingDetailBadges car={car} />
+              </div>
 
               <h1 className="mt-3 text-2xl font-bold text-gray-900">
                 {car.make} {car.model}
@@ -149,12 +175,23 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               />
 
               <div className="mt-4">
-                <p className="text-3xl font-bold text-primary-600">{formatPrice(car.price)}</p>
-                <PriceBadge
-                  badge={car.priceBadge}
-                  estimatedFairPrice={car.estimatedFairPrice}
-                  showPrice
-                />
+                <p
+                  className={cn(
+                    'text-3xl font-bold',
+                    isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
+                  )}
+                >
+                  {formatPrice(car.price)}
+                </p>
+                {isSold ? (
+                  <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
+                ) : (
+                  <PriceBadge
+                    badge={car.priceBadge}
+                    estimatedFairPrice={car.estimatedFairPrice}
+                    showPrice
+                  />
+                )}
               </div>
 
               <p className="mt-3 text-xs text-gray-400">
@@ -162,15 +199,22 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </p>
             </div>
 
-            <ContactSellerSection
-              listingId={car.id}
-              sellerName={sellerName}
-              sellerPhone={sellerPhone}
-              dealerSlug={car.dealerSlug}
-              dealerVerified={car.dealerVerified}
-              dealerId={car.dealerId}
-              ownerId={car.ownerId}
-            />
+            {isSold ? (
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
+                <p className="font-semibold text-slate-900">{t('status.sold')}</p>
+                <p className="mt-1">{t('car.sold.hint')}</p>
+              </div>
+            ) : (
+              <ContactSellerSection
+                listingId={car.id}
+                sellerName={sellerName}
+                sellerPhone={sellerPhone}
+                dealerSlug={car.dealerSlug}
+                dealerVerified={car.dealerVerified}
+                dealerId={car.dealerId}
+                ownerId={car.ownerId}
+              />
+            )}
           </div>
         </div>
 

@@ -7,7 +7,7 @@ import {
   Input,
   Textarea,
   Alert,
-  PageLoader,
+  AccountFormSkeleton,
   PhoneInput,
   CitySelect,
 } from '@/design-system';
@@ -111,7 +111,7 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
     }
   }
 
-  if (loading) return <PageLoader />;
+  if (loading) return <AccountFormSkeleton />;
   if (loadError) return <Alert variant="error">{loadError}</Alert>;
 
   const companyName = profile?.companyName?.trim() || t('dealer.title');

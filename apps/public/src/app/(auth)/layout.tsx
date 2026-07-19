@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { PageLoader } from '@cars/ui/components';
+import { AuthCardSkeleton } from '@cars/ui/components';
 
 /**
  * Auth layout — no Navbar/Footer.
@@ -21,10 +21,22 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     router.replace(dest);
   }, [isLoading, user, router]);
 
-  if (isLoading) return <PageLoader />;
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+        <AuthCardSkeleton />
+      </div>
+    );
+  }
 
-  // While redirecting, render nothing instead of flashing the form
-  if (user) return <PageLoader />;
+  // While redirecting, keep auth-shaped skeleton instead of flashing the form
+  if (user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+        <AuthCardSkeleton />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">

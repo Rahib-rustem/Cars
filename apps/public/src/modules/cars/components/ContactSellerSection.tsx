@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { PageLoader } from '@/design-system';
+import { ChatPanelSkeleton } from '@/design-system';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -120,11 +120,7 @@ export function ContactSellerSection({
   }
 
   if (loadingThread && isAuthenticated) {
-    return (
-      <div className="flex h-[24rem] max-h-[60vh] items-center justify-center rounded-2xl border border-gray-100 bg-white p-10 shadow-card">
-        <PageLoader />
-      </div>
-    );
+    return <ChatPanelSkeleton className="rounded-2xl" />;
   }
 
   return (
@@ -142,7 +138,7 @@ export function ContactSellerSection({
         phone={sellerPhone}
         dealerSlug={dealerSlug}
         dealerVerified={dealerVerified}
-        emptyHint={t('inquiry.startHint')}
+        emptyHint={dealerSlug || dealerId != null ? t('inquiry.startHint.salon') : t('inquiry.startHint')}
         variant="card"
       />
 

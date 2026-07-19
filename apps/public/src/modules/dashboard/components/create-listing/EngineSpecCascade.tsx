@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FuelType, Transmission, VehicleVariant } from '@cars/types';
-import { cn, Input } from '@/design-system';
+import { cn, Input, SpecFieldsSkeleton } from '@/design-system';
 import { CheckIcon } from '@cars/ui/icons';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -261,7 +261,7 @@ export function EngineSpecCascade({
   );
 
   if (loading) {
-    return <p className="text-sm text-gray-400">{t('common.loading')}</p>;
+    return <SpecFieldsSkeleton />;
   }
 
   if (!smartMode) {

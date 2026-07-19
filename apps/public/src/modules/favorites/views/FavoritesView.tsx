@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Button, PageLoader, EmptyState, Alert } from '@/design-system';
+import { Button, PageSkeleton, EmptyState, Alert } from '@/design-system';
+import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkeleton';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useFavorites } from '@/shared/contexts/FavoritesContext';
@@ -81,7 +82,7 @@ export function FavoritesView() {
   const displayPage = mode === 'local' ? localPage : page;
   const isEmpty = !displayPage || displayPage.empty;
 
-  if (!loaded && !displayPage) return <PageLoader />;
+  if (!loaded && !displayPage) return <PageSkeleton />;
   if (errorMessage && !displayPage && localCars.length === 0) {
     return <Alert variant="error">{errorMessage}</Alert>;
   }
@@ -112,7 +113,7 @@ export function FavoritesView() {
       )}
 
       {loading ? (
-        <PageLoader />
+        <CarsListingSkeleton count={8} />
       ) : isEmpty ? (
         <EmptyState
           icon="❤️"

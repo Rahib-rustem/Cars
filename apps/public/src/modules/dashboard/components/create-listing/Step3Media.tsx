@@ -86,6 +86,7 @@ export function Step3Media({
           t('listing.media.photoLimits', { min: String(min), max: String(max) }),
         primaryBadge: t('listing.media.primaryBadge'),
         remove: t('listing.media.remove'),
+        openFullscreen: t('listing.gallery.openFullscreen'),
       },
       videoSlot: {
         videoTitle: t('listing.media.video'),
@@ -95,6 +96,18 @@ export function Step3Media({
         videoLimits: t('listing.media.videoLimits'),
         videoUploaded: t('listing.media.videoUploaded'),
         remove: t('listing.media.remove'),
+        openFullscreen: t('listing.gallery.openFullscreen'),
+      },
+      lightbox: {
+        openFullscreen: t('listing.gallery.openFullscreen'),
+        close: t('listing.gallery.close'),
+        previous: t('common.previous'),
+        next: t('common.next'),
+        photoOf: (current: number, total: number) =>
+          t('listing.gallery.photoOf', {
+            current: String(current),
+            total: String(total),
+          }),
       },
     }),
     [t],

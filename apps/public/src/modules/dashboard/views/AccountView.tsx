@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { BuyerAccountView } from '@/modules/account/views/BuyerAccountView';
-import { PageLoader } from '@/design-system';
 
 export function AccountView() {
   const router = useRouter();
@@ -17,7 +16,8 @@ export function AccountView() {
     }
   }, [isLoading, user, router]);
 
-  if (isLoading) return <PageLoader />;
-  if (user?.role === 'BUYER') return <BuyerAccountView />;
-  return <PageLoader />;
+  // Auth loading UI is handled by AuthGuard fallback — avoid a second skeleton.
+  if (isLoading || !user) return null;
+  if (user.role === 'BUYER') return <BuyerAccountView />;
+  return null;
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Button, Badge, PageLoader, FilterPills, EmptyState, Alert, Card, CardBody } from '@/design-system';
+import { Button, Badge, FilterPills, EmptyState, Alert, Card, CardBody, ListingRowsSkeleton, BuyerAccountSkeleton, Skeleton } from '@/design-system';
 import { CarIcon, PlusIcon, PhoneIcon } from '@cars/ui/icons';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -75,7 +75,7 @@ export function BuyerAccountView() {
     loadListings();
   }, [loadListings]);
 
-  if (loading && !page) return <PageLoader />;
+  if (loading && !page) return <BuyerAccountSkeleton />;
   if (errorMessage && !page) return <Alert variant="error">{errorMessage}</Alert>;
 
   return (
@@ -92,7 +92,7 @@ export function BuyerAccountView() {
 
       <AccountTabs />
 
-      {summary && (
+      {summary ? (
         <div className="grid gap-4 sm:grid-cols-3">
           <Card>
             <CardBody className="py-4">
@@ -112,6 +112,17 @@ export function BuyerAccountView() {
               <p className="text-2xl font-bold text-orange-600">{summary.pendingListings}</p>
             </CardBody>
           </Card>
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-3" aria-busy="true">
+          {Array.from({ length: 3 }, (_, i) => (
+            <Card key={i}>
+              <CardBody className="py-4">
+                <Skeleton className="h-3 w-20" />
+                <Skeleton className="mt-2 h-8 w-12" />
+              </CardBody>
+            </Card>
+          ))}
         </div>
       )}
 
@@ -139,7 +150,7 @@ export function BuyerAccountView() {
         />
 
         {loading ? (
-          <PageLoader />
+          <ListingRowsSkeleton rows={5} />
         ) : !page || page.empty ? (
           <EmptyState
             icon="🚗"

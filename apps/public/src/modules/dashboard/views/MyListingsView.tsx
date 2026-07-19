@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Button, Badge, PageLoader, FilterPills, EmptyState, Alert } from '@/design-system';
+import { Button, Badge, FilterPills, EmptyState, Alert, ListingRowsSkeleton } from '@/design-system';
 import { CarIcon, PlusIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatPrice, formatMileage, formatShortDate } from '@cars/shared';
@@ -88,7 +88,7 @@ export function MyListingsView() {
       {errorMessage && <Alert variant="error">{errorMessage}</Alert>}
 
       {loading ? (
-        <PageLoader />
+        <ListingRowsSkeleton rows={6} />
       ) : !page || page.empty ? (
         <EmptyState
           icon="🚗"

@@ -12,7 +12,7 @@ import {
   isContentAdminPath,
 } from '@/shared/config/contentNav';
 import type { ContentNavGroup } from '@/shared/config/contentNav';
-import { PageLoader } from '@cars/ui/components';
+import { Skeleton, SkeletonText } from '@cars/ui/components';
 import { ChevronDownIcon, ChevronRightIcon, GlobeIcon } from '@cars/ui/icons';
 
 interface SidebarNavProps {
@@ -50,7 +50,16 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
   }, []);
 
   if (loading && !isSuperAdmin) {
-    return <PageLoader className="py-8" />;
+    return (
+      <div className="space-y-2 px-3 py-4" aria-busy="true">
+        {Array.from({ length: 7 }, (_, i) => (
+          <div key={i} className="flex items-center gap-3 px-3 py-2.5">
+            <Skeleton className="h-5 w-5 rounded-md" />
+            <SkeletonText className="h-3.5 w-28" />
+          </div>
+        ))}
+      </div>
+    );
   }
 
   return (

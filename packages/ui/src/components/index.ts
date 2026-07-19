@@ -10,6 +10,21 @@ export { Alert, type AlertProps } from './Alert';
 export { PageLoader } from './PageLoader';
 export { FilterPills, type FilterOption } from './FilterPills';
 export { EmptyState } from './EmptyState';
-export { Skeleton } from './Skeleton';
+export { Skeleton, SkeletonText, SkeletonCircle } from './Skeleton';
+export {
+  PageSkeleton,
+  ListingRowsSkeleton,
+  FilterBarSkeleton,
+  DashboardSkeleton,
+  FormPageSkeleton,
+  AccountFormSkeleton,
+  BuyerAccountSkeleton,
+  InquiriesLayoutSkeleton,
+  ChatPanelSkeleton,
+  ChipGridSkeleton,
+  SpecFieldsSkeleton,
+  SalonVerificationSkeleton,
+  AuthCardSkeleton,
+} from './skeletons';
 // Client-only components (DataTable, Checkbox) live in @cars/ui/data-table
 // so Next.js server components can import this barrel safely.

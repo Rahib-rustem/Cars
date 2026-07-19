@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { cn } from '@/design-system';
+import { cn, ChipGridSkeleton } from '@/design-system';
 import { CalendarIcon, ChevronDownIcon, CheckIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -105,7 +105,7 @@ export function ModelYearMenu({
   };
 
   const yearList = loading ? (
-    <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>
+    <ChipGridSkeleton count={12} className="grid-cols-4 sm:grid-cols-5 md:grid-cols-6" />
   ) : years.length === 0 ? (
     <p className="py-6 text-center text-sm text-gray-400">{t('common.noResults')}</p>
   ) : embedded ? (

@@ -13,7 +13,7 @@ import {
   useSaveContentPageMutation,
   useUnpublishContentPageMutation,
 } from '@/services/endpoints/content/contentApi';
-import { Button, Input, Badge, PageLoader } from '@cars/ui/components';
+import { Button, Input, Badge, FormPageSkeleton, Skeleton } from '@cars/ui/components';
 import { useConfirm, useToast } from '@cars/ui/overlays';
 import { ContentBodyEditor } from './ContentBodyEditor';
 import { TrashIcon } from '@cars/ui/icons';
@@ -171,7 +171,7 @@ export function ContentLocaleEditor({
   }
 
   if (ensuring) {
-    return <PageLoader text={t('admin.content.provisioning')} />;
+    return <FormPageSkeleton sections={1} />;
   }
 
   if (!page) {
@@ -324,7 +324,11 @@ export function ContentLocaleEditor({
           </header>
           <div className="p-4">
             {revisionsLoading ? (
-              <PageLoader text={t('admin.loading')} className="py-4" />
+              <div className="space-y-2 py-2" aria-busy="true">
+                {Array.from({ length: 4 }, (_, i) => (
+                  <Skeleton key={i} className="h-10 w-full rounded-lg" />
+                ))}
+              </div>
             ) : (revisions ?? []).length === 0 ? (
               <p className="text-center text-xs text-gray-500 py-4">{t('admin.content.revisionsEmpty')}</p>
             ) : (

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useEffect } from 'react';
-import { Input, CitySelect } from '@/design-system';
+import { Input, CitySelect, SpecFieldsSkeleton } from '@/design-system';
 import { RichTextEditor } from '@cars/ui/rich-text-editor';
 import type { VehicleMeta } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -79,7 +79,7 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
         />
 
         {profileLoading && form.makeId ? (
-          <p className="sm:col-span-2 text-sm text-gray-400">{t('common.loading')}</p>
+          <SpecFieldsSkeleton />
         ) : hasCascade && profile ? (
           <CascadeSpecFields
             form={form}

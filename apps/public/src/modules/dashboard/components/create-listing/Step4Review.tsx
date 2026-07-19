@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import { Badge, Alert } from '@/design-system';
-import { CarIcon, ImageIcon, VideoIcon } from '@cars/ui/icons';
+import { VideoIcon } from '@cars/ui/icons';
+import { MediaPreviewLightbox } from '@cars/ui/listing-media';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatPrice } from '@cars/shared';
@@ -16,12 +17,20 @@ interface Props {
   showGuestHint?: boolean;
 }
 
+const THUMB = 'h-[72px] w-[72px]';
+
 export function Step4Review({ form, showGuestHint }: Props) {
   const { t } = useI18n();
-  const [previewMode, setPreviewMode] = useState<'photo' | 'video'>(form.videoUrl ? 'video' : 'photo');
-  const [previewIndex, setPreviewIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const activePhoto = form.imageUrls[previewIndex] ?? form.imageUrls[0];
+  const lightboxItems = useMemo(
+    () => [
+      ...form.imageUrls.map((url) => ({ type: 'image' as const, url })),
+      ...(form.videoUrl ? [{ type: 'video' as const, url: form.videoUrl }] : []),
+    ],
+    [form.imageUrls, form.videoUrl],
+  );
 
   const specs: { label: string; value: string | number | undefined }[] = [
     { label: t('car.year'), value: form.year },
@@ -50,6 +59,11 @@ export function Step4Review({ form, showGuestHint }: Props) {
     [form, t],
   );
 
+  function openAt(index: number) {
+    setLightboxIndex(index);
+    setLightboxOpen(true);
+  }
+
   return (
     <div className="space-y-6">
       {showGuestHint && (
@@ -59,82 +73,56 @@ export function Step4Review({ form, showGuestHint }: Props) {
         {t('listing.create.reviewHint')}
       </div>
 
-      {/* Gallery preview */}
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-sm">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-          <div className="flex gap-1">
-            <button
-              type="button"
-              onClick={() => setPreviewMode('photo')}
-              className={cn(
-                'rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
-                previewMode === 'photo' ? 'bg-white/15 text-white' : 'text-white/60 hover:text-white',
-              )}
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <ImageIcon size={14} />
-                {t('listing.media.previewPhoto')}
-              </span>
-            </button>
+      {lightboxItems.length > 0 && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-gray-700">
+            {t('listing.review.photoCount', { count: String(form.imageUrls.length) })}
+            {form.videoUrl ? ` · ${t('listing.media.previewVideo')}` : ''}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {form.imageUrls.map((url, index) => (
+              <button
+                key={url}
+                type="button"
+                onClick={() => openAt(index)}
+                aria-label={t('listing.gallery.openFullscreen')}
+                className={cn(
+                  THUMB,
+                  'relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-100',
+                )}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={url} alt="" className="h-full w-full object-cover" />
+                {index === 0 && (
+                  <span className="absolute left-1 top-1 rounded bg-primary-600 px-1 py-0.5 text-[8px] font-bold text-white">
+                    {t('listing.media.primaryBadge')}
+                  </span>
+                )}
+              </button>
+            ))}
             {form.videoUrl && (
               <button
                 type="button"
-                onClick={() => setPreviewMode('video')}
+                onClick={() => openAt(form.imageUrls.length)}
+                aria-label={t('listing.gallery.openFullscreen')}
                 className={cn(
-                  'rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
-                  previewMode === 'video' ? 'bg-white/15 text-white' : 'text-white/60 hover:text-white',
+                  THUMB,
+                  'relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-900',
                 )}
               >
-                <span className="inline-flex items-center gap-1.5">
-                  <VideoIcon size={14} />
-                  {t('listing.media.previewVideo')}
-                </span>
+                <video
+                  src={form.videoUrl}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                  <VideoIcon size={20} className="text-white" />
+                </div>
               </button>
             )}
           </div>
-          <span className="text-xs text-white/50">
-            {t('listing.review.photoCount', { count: String(form.imageUrls.length) })}
-          </span>
-        </div>
-
-        <div className="relative aspect-[16/10] bg-gray-900">
-          {previewMode === 'video' && form.videoUrl ? (
-            <video src={form.videoUrl} controls playsInline className="h-full w-full object-contain" />
-          ) : activePhoto ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={activePhoto} alt="" className="h-full w-full object-contain" />
-          ) : (
-            <div className="flex h-full items-center justify-center text-gray-600">
-              <CarIcon size={64} strokeWidth={0.75} />
-            </div>
-          )}
-        </div>
-      </div>
-
-      {form.imageUrls.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {form.imageUrls.map((url, index) => (
-            <button
-              key={url}
-              type="button"
-              onClick={() => {
-                setPreviewIndex(index);
-                setPreviewMode('photo');
-              }}
-              className={cn(
-                'relative shrink-0 overflow-hidden rounded-lg border-2',
-                previewIndex === index && previewMode === 'photo' ? 'border-primary-600' : 'border-transparent',
-              )}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={url} alt="" className="h-16 w-16 object-cover" />
-              {index === 0 && (
-                <span className="absolute left-0.5 top-0.5 rounded bg-primary-600 px-1 py-0.5 text-[8px] font-bold text-white">
-                  {t('listing.media.primaryBadge')}
-                </span>
-              )}
-            </button>
-          ))}
         </div>
       )}
 
@@ -172,6 +160,25 @@ export function Step4Review({ form, showGuestHint }: Props) {
           <RichTextViewer html={form.description} className="text-gray-600" />
         </div>
       )}
+
+      <MediaPreviewLightbox
+        open={lightboxOpen && lightboxItems.length > 0}
+        items={lightboxItems}
+        index={Math.min(lightboxIndex, Math.max(0, lightboxItems.length - 1))}
+        onIndexChange={setLightboxIndex}
+        onClose={() => setLightboxOpen(false)}
+        labels={{
+          openFullscreen: t('listing.gallery.openFullscreen'),
+          close: t('listing.gallery.close'),
+          previous: t('common.previous'),
+          next: t('common.next'),
+          photoOf: (current, total) =>
+            t('listing.gallery.photoOf', {
+              current: String(current),
+              total: String(total),
+            }),
+        }}
+      />
     </div>
   );
 }

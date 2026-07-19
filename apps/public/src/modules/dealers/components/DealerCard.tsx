@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { DealerPublic } from '@cars/types';
-import { Card, CardBody } from '@/design-system';
+import { Card, CardBody, Skeleton } from '@/design-system';
 import { BadgeCheckIcon, BuildingIcon, PhoneIcon } from '@cars/ui/icons';
 import { getT } from '@cars/shared/i18n';
 import { ListingImage } from '@/shared/components/ListingImage';
@@ -88,18 +88,25 @@ export function DealerCard({ dealer }: Props) {
   );
 }
 
-/** Skeleton placeholder for SSR loading state */
+/** Skeleton placeholder matching DealerCard proportions. */
 export function DealerCardSkeleton() {
   return (
-    <Card className="h-full animate-pulse overflow-hidden">
-      <div className="h-32 bg-gray-200" />
+    <Card className="h-full overflow-hidden" aria-hidden>
+      <div className="relative h-32">
+        <Skeleton className="absolute inset-0 rounded-none" />
+        <Skeleton className="absolute -bottom-8 left-4 h-16 w-16 rounded-xl border-2 border-white" />
+      </div>
       <CardBody className="flex flex-col gap-3 px-5 pb-5 pt-11">
         <div className="space-y-2">
-          <div className="h-4 w-3/4 rounded bg-gray-200" />
-          <div className="h-3 w-1/2 rounded bg-gray-100" />
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-3 w-1/2" />
         </div>
-        <div className="h-3 w-full rounded bg-gray-100" />
-        <div className="h-3 w-2/3 rounded bg-gray-100" />
+        <Skeleton className="h-3 w-full" />
+        <Skeleton className="h-3 w-2/3" />
+        <div className="mt-auto flex items-center justify-between border-t border-gray-50 pt-3">
+          <Skeleton className="h-3.5 w-28" />
+          <Skeleton className="h-3 w-20" />
+        </div>
       </CardBody>
     </Card>
   );

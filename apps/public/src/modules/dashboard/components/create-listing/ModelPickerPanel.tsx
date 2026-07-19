@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { VehicleModel, VehiclePickerModel } from '@cars/types';
-import { cn } from '@/design-system';
+import { cn, ChipGridSkeleton } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 
@@ -81,7 +81,7 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
       {error && <p className="mb-2 text-xs text-red-600">{error}</p>}
 
       {loading && visibleModels.length === 0 ? (
-        <p className="py-8 text-center text-sm text-gray-400">{t('common.loading')}</p>
+        <ChipGridSkeleton count={9} className="grid-cols-2 sm:grid-cols-3" />
       ) : visibleModels.length === 0 ? (
         <p className="py-8 text-center text-sm text-gray-400">{t('common.noResults')}</p>
       ) : (

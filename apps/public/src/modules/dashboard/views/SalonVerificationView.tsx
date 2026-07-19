@@ -7,7 +7,7 @@ import {
   Card,
   CardBody,
   Input,
-  PageLoader,
+  SalonVerificationSkeleton,
   Textarea,
   Badge,
 } from '@/design-system';
@@ -222,7 +222,7 @@ export function SalonVerificationView() {
     }
   }
 
-  if (loading) return <PageLoader />;
+  if (loading) return <SalonVerificationSkeleton />;
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">

@@ -1,5 +1,5 @@
 import { useGetStatsQuery } from '@/services/endpoints/statistics/statisticsApi';
-import { Card, CardBody, PageLoader, Alert } from '@cars/ui/components';
+import { Card, CardBody, DashboardSkeleton, Alert } from '@cars/ui/components';
 import { t } from '@/shared/utils/t';
 import {
   LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
@@ -11,7 +11,7 @@ const FUEL_COLORS = ['#1D6FEB', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6', '#06
 export function StatisticsView() {
   const { data: stats, isLoading, isError } = useGetStatsQuery();
 
-  if (isLoading) return <PageLoader text={t('admin.loading')} />;
+  if (isLoading) return <DashboardSkeleton />;
   if (isError || !stats) return <Alert variant="error">{t('common.noData')}</Alert>;
 
   const fuelData = Object.entries(stats.fuelTypeDistribution).map(([name, value]) => ({ name, value }));

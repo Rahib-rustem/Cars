@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import {
-  PageLoader,
   FilterPills,
   EmptyState,
   Alert,
   Button,
+  InquiriesLayoutSkeleton,
 } from '@/design-system';
 import { ChatBubbleIcon, CarIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -170,7 +170,7 @@ export function InquiriesView() {
       {errorMessage && <Alert variant="error">{errorMessage}</Alert>}
 
       {loading ? (
-        <PageLoader />
+        <InquiriesLayoutSkeleton />
       ) : !page || page.empty ? (
         <EmptyState icon="💬" title={t('common.noResults')} description={t('inquiry.inbox.empty')} />
       ) : (

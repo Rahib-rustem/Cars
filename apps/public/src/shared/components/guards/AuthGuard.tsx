@@ -1,23 +1,25 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { PageLoader } from '@cars/ui/components';
+import { PageSkeleton } from '@cars/ui/components';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import type { Role } from '@cars/types';
 
 interface AuthGuardProps {
-  children: React.ReactNode;
+  children: ReactNode;
   /** Allowed roles — if omitted, any authenticated user passes */
   roles?: Role[];
   /** Where to redirect unauthenticated users (default: /login with return URL) */
   redirectTo?: string;
+  /** Loading placeholder — defaults to generic PageSkeleton */
+  fallback?: ReactNode;
 }
 
 /**
  * Client-side auth guard. Wraps a page/layout to protect it.
  */
-export function AuthGuard({ children, roles, redirectTo }: AuthGuardProps) {
+export function AuthGuard({ children, roles, redirectTo, fallback }: AuthGuardProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { user, isLoading } = useAuth();
@@ -38,7 +40,7 @@ export function AuthGuard({ children, roles, redirectTo }: AuthGuardProps) {
   }, [isLoading, user, roles, loginUrl, router]);
 
   if (isLoading) {
-    return <PageLoader />;
+    return <>{fallback ?? <PageSkeleton />}</>;
   }
 
   if (!user) return null;

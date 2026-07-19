@@ -2,9 +2,12 @@
 
 import * as React from 'react';
 import { cn } from '../../cn';
-import { ImageIcon, VideoIcon } from '../icons';
 import { PhotoUploadSlots, type PhotoUploadSlotsLabels } from './PhotoUploadSlots';
 import { VideoUploadSlot, type VideoUploadSlotLabels } from './VideoUploadSlot';
+import {
+  MediaPreviewLightbox,
+  type MediaPreviewLightboxLabels,
+} from './MediaPreviewLightbox';
 import type { PhotoAngleGuideItem } from './ListingMediaGuide';
 
 export interface ListingMediaGalleryLabels {
@@ -32,6 +35,7 @@ export interface ListingMediaGalleryLabels {
   photoSlots: PhotoUploadSlotsLabels;
   videoSlot: VideoUploadSlotLabels;
   photoAngles: PhotoAngleGuideItem[];
+  lightbox: MediaPreviewLightboxLabels;
 }
 
 export interface ListingMediaGalleryProps {
@@ -65,13 +69,16 @@ export function ListingMediaGallery({
 }: ListingMediaGalleryProps) {
   const photoInputRef = React.useRef<HTMLInputElement>(null);
   const videoInputRef = React.useRef<HTMLInputElement>(null);
-  const [previewIndex, setPreviewIndex] = React.useState(0);
+  const [lightboxOpen, setLightboxOpen] = React.useState(false);
+  const [lightboxIndex, setLightboxIndex] = React.useState(0);
 
-  React.useEffect(() => {
-    if (previewIndex >= imageUrls.length) {
-      setPreviewIndex(Math.max(0, imageUrls.length - 1));
-    }
-  }, [imageUrls.length, previewIndex]);
+  const lightboxItems = React.useMemo(
+    () => [
+      ...imageUrls.map((url) => ({ type: 'image' as const, url })),
+      ...(videoUrl ? [{ type: 'video' as const, url: videoUrl }] : []),
+    ],
+    [imageUrls, videoUrl],
+  );
 
   function removeImage(url: string) {
     onChange({ imageUrls: imageUrls.filter((u) => u !== url) });
@@ -83,10 +90,17 @@ export function ListingMediaGallery({
     const [item] = next.splice(index, 1);
     next.unshift(item);
     onChange({ imageUrls: next });
-    setPreviewIndex(0);
   }
 
-  const activePhoto = imageUrls[previewIndex] ?? imageUrls[0];
+  function openPhotoPreview(index: number) {
+    setLightboxIndex(index);
+    setLightboxOpen(true);
+  }
+
+  function openVideoPreview() {
+    setLightboxIndex(imageUrls.length);
+    setLightboxOpen(true);
+  }
 
   return (
     <div className={cn('space-y-8', className)}>
@@ -100,6 +114,7 @@ export function ListingMediaGallery({
         onUploadClick={() => photoInputRef.current?.click()}
         onRemove={removeImage}
         onSetPrimary={setPrimary}
+        onPreview={openPhotoPreview}
       />
       <input
         ref={photoInputRef}
@@ -113,49 +128,13 @@ export function ListingMediaGallery({
         }}
       />
 
-      {imageUrls.length > 0 && (
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-sm">
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80">
-              <ImageIcon size={14} />
-              {labels.previewPhoto}
-            </span>
-            <span className="text-xs text-white/50">
-              {labels.photoCount(imageUrls.length, maxImages)}
-            </span>
-          </div>
-          <div className="relative aspect-[16/10] bg-gray-900">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={activePhoto} alt="" className="h-full w-full object-contain" />
-          </div>
-          {imageUrls.length > 1 && (
-            <div className="flex gap-1.5 overflow-x-auto border-t border-white/10 p-2">
-              {imageUrls.map((url, index) => (
-                <button
-                  key={url}
-                  type="button"
-                  onClick={() => setPreviewIndex(index)}
-                  className={cn(
-                    'h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2',
-                    previewIndex === index ? 'border-primary-500' : 'border-transparent opacity-70',
-                  )}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={url} alt="" className="h-full w-full object-cover" />
-                </button>
-              ))}
-            </div>
-          )}
-          <p className="border-t border-white/10 px-4 py-2 text-xs text-white/40">{labels.reorderHint}</p>
-        </div>
-      )}
-
       <VideoUploadSlot
         videoUrl={videoUrl}
         uploading={uploading}
         labels={labels.videoSlot}
         onUploadClick={() => videoInputRef.current?.click()}
         onRemove={() => onChange({ videoUrl: '' })}
+        onPreview={videoUrl ? openVideoPreview : undefined}
       />
       <input
         ref={videoInputRef}
@@ -168,18 +147,6 @@ export function ListingMediaGallery({
         }}
       />
 
-      {videoUrl && (
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-sm">
-          <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2 text-xs font-medium text-white/80">
-            <VideoIcon size={14} />
-            {labels.previewVideo}
-          </div>
-          <div className="aspect-video bg-gray-900">
-            <video src={videoUrl} controls playsInline className="h-full w-full object-contain" />
-          </div>
-        </div>
-      )}
-
       {uploading && (
         <div className="flex items-center gap-2 text-sm text-gray-500">
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-600 border-t-transparent" />
@@ -190,6 +157,15 @@ export function ListingMediaGallery({
       {error && (
         <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
       )}
+
+      <MediaPreviewLightbox
+        open={lightboxOpen && lightboxItems.length > 0}
+        items={lightboxItems}
+        index={Math.min(lightboxIndex, Math.max(0, lightboxItems.length - 1))}
+        onIndexChange={setLightboxIndex}
+        onClose={() => setLightboxOpen(false)}
+        labels={labels.lightbox}
+      />
     </div>
   );
 }

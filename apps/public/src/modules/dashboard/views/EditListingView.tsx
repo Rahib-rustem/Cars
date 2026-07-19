@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Button, Alert, PageLoader } from '@/design-system';
+import { Button, Alert, FormPageSkeleton } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { AsyncStatus } from '@cars/types';
 import type { Car, VehicleMeta } from '@cars/types';
@@ -106,7 +106,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
 
   if (loadError) return <Alert variant="error">{t('common.noData')}</Alert>;
-  if (!form) return <PageLoader />;
+  if (!form) return <FormPageSkeleton />;
 
   function patch(update: Partial<ListingFormState>) {
     setForm((f) => (f ? { ...f, ...update } : f));

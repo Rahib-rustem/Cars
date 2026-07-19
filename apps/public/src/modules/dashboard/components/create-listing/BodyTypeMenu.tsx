@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { VehicleOption } from '@cars/types';
-import { cn } from '@/design-system';
+import { cn, ChipGridSkeleton } from '@/design-system';
 import { CarIcon, CheckIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -63,7 +63,7 @@ export function BodyTypeMenu({
   }
 
   if (loading) {
-    return <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>;
+    return <ChipGridSkeleton count={6} className="grid-cols-2 sm:grid-cols-3" />;
   }
 
   if (options.length === 0) {

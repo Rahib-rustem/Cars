@@ -12,6 +12,7 @@ export interface VideoUploadSlotLabels {
   videoLimits: string;
   videoUploaded: string;
   remove: string;
+  openFullscreen: string;
 }
 
 interface Props {
@@ -20,6 +21,7 @@ interface Props {
   labels: VideoUploadSlotLabels;
   onUploadClick: () => void;
   onRemove: () => void;
+  onPreview?: () => void;
   className?: string;
 }
 
@@ -31,6 +33,7 @@ export function VideoUploadSlot({
   labels,
   onUploadClick,
   onRemove,
+  onPreview,
   className,
 }: Props) {
   return (
@@ -49,15 +52,25 @@ export function VideoUploadSlot({
       <div className="flex flex-wrap gap-2.5">
         {videoUrl ? (
           <div className={cn(SLOT_SIZE, 'group relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-900')}>
-            <video src={videoUrl} className="h-full w-full object-cover" muted playsInline />
-            <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-              <VideoIcon size={24} className="text-white" />
-            </div>
+            <button
+              type="button"
+              onClick={onPreview}
+              aria-label={labels.openFullscreen}
+              className="absolute inset-0 z-0"
+            >
+              <video src={videoUrl} className="h-full w-full object-cover" muted playsInline preload="metadata" />
+              <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                <VideoIcon size={24} className="text-white" />
+              </div>
+            </button>
             <button
               type="button"
               title={labels.remove}
-              onClick={onRemove}
-              className="absolute right-1.5 top-1.5 rounded bg-black/60 p-1 text-white opacity-0 transition-opacity hover:bg-red-600 group-hover:opacity-100"
+              onClick={(e) => {
+                e.stopPropagation();
+                onRemove();
+              }}
+              className="absolute right-1.5 top-1.5 z-[1] rounded bg-black/60 p-1 text-white opacity-0 transition-opacity hover:bg-red-600 group-hover:opacity-100"
             >
               <XIcon size={14} />
             </button>

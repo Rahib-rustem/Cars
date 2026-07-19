@@ -166,6 +166,10 @@ const en: TranslationDictionary = {
   'status.sold':     'Sold',
   'status.rejected': 'Rejected',
   'status.archived': 'Archived',
+
+  'car.sold.banner': 'This listing is no longer active',
+  'car.sold.hint':   'This car is no longer for sale. The listing is kept in the archive.',
+  'car.sold.stamp':  'Sold',
   'status.inactive': 'Inactive',
 
   'action.search':      'Search',
@@ -465,7 +469,8 @@ const en: TranslationDictionary = {
   'inquiry.composer.lockedHint': 'It is the other party\'s turn',
   'inquiry.emptyChat':     'No messages yet',
   'inquiry.startTitle':    'Start the conversation',
-  'inquiry.startHint':     'Ask your questions — you can continue after the salon replies.',
+  'inquiry.startHint':     'Ask your questions — you can continue after the seller replies.',
+  'inquiry.startHint.salon': 'Ask your questions — you can continue after the salon replies.',
   'inquiry.ownListing':    'This is your listing — you cannot message yourself.',
   'inquiry.composer.placeholder': 'Type your message…',
   'inquiry.composer.hint': 'Enter to send · Shift+Enter for a new line',

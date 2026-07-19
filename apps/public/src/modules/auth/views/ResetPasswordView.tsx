@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Button, Input, Alert, Card, CardBody } from '@/design-system';
+import { Button, Input, Alert, Card, CardBody, AuthCardSkeleton } from '@/design-system';
 import { EyeIcon, EyeOffIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -66,7 +66,7 @@ export function ResetPasswordView({ token }: Props) {
   if (tokenValid === null) {
     return (
       <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4 py-12">
-        <p className="text-sm text-gray-500">{t('common.loading')}</p>
+        <AuthCardSkeleton />
       </div>
     );
   }

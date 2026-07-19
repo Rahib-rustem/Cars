@@ -15,6 +15,7 @@ export interface PhotoUploadSlotsLabels {
   photoLimits: (min: number, max: number) => string;
   primaryBadge: string;
   remove: string;
+  openFullscreen: string;
 }
 
 interface Props {
@@ -27,6 +28,7 @@ interface Props {
   onUploadClick: () => void;
   onRemove: (url: string) => void;
   onSetPrimary?: (index: number) => void;
+  onPreview?: (index: number) => void;
   className?: string;
 }
 
@@ -53,6 +55,7 @@ function PhotoSlot({
   labels,
   onRemove,
   onSetPrimary,
+  onPreview,
 }: {
   url: string;
   index: number;
@@ -60,23 +63,34 @@ function PhotoSlot({
   labels: PhotoUploadSlotsLabels;
   onRemove: (url: string) => void;
   onSetPrimary?: (index: number) => void;
+  onPreview?: (index: number) => void;
 }) {
   return (
     <div className={cn(SLOT_SIZE, 'group relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-100')}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt="" className="h-full w-full object-cover" />
+      <button
+        type="button"
+        onClick={() => onPreview?.(index)}
+        className="absolute inset-0 z-0"
+        aria-label={labels.openFullscreen}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={url} alt="" className="h-full w-full object-cover" />
+      </button>
       {isPrimary && (
-        <span className="absolute left-1.5 top-1.5 rounded bg-primary-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
+        <span className="pointer-events-none absolute left-1.5 top-1.5 z-[1] rounded bg-primary-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
           {labels.primaryBadge}
         </span>
       )}
-      <div className="absolute inset-0 flex items-start justify-end gap-0.5 bg-black/0 p-1 opacity-0 transition-opacity group-hover:bg-black/25 group-hover:opacity-100">
+      <div className="absolute inset-0 z-[1] flex items-start justify-end gap-0.5 bg-black/0 p-1 opacity-0 transition-opacity group-hover:bg-black/25 group-hover:opacity-100 pointer-events-none">
         {!isPrimary && onSetPrimary && (
           <button
             type="button"
             title={labels.primaryBadge}
-            onClick={() => onSetPrimary(index)}
-            className="rounded bg-black/50 p-1 text-white hover:bg-black/70"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSetPrimary(index);
+            }}
+            className="pointer-events-auto rounded bg-black/50 p-1 text-white hover:bg-black/70"
           >
             <StarIcon size={12} />
           </button>
@@ -84,8 +98,11 @@ function PhotoSlot({
         <button
           type="button"
           title={labels.remove}
-          onClick={() => onRemove(url)}
-          className="rounded bg-black/50 p-1 text-white hover:bg-red-600"
+          onClick={(e) => {
+            e.stopPropagation();
+            onRemove(url);
+          }}
+          className="pointer-events-auto rounded bg-black/50 p-1 text-white hover:bg-red-600"
         >
           <TrashIcon size={12} />
         </button>
@@ -104,6 +121,7 @@ export function PhotoUploadSlots({
   onUploadClick,
   onRemove,
   onSetPrimary,
+  onPreview,
   className,
 }: Props) {
   const requiredSlots = guideAngles.slice(0, 3);
@@ -136,6 +154,7 @@ export function PhotoUploadSlots({
                 labels={labels}
                 onRemove={onRemove}
                 onSetPrimary={onSetPrimary}
+                onPreview={onPreview}
               />
             );
           }
@@ -153,6 +172,7 @@ export function PhotoUploadSlots({
               labels={labels}
               onRemove={onRemove}
               onSetPrimary={onSetPrimary}
+              onPreview={onPreview}
             />
           );
         })}

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { VehicleMake } from '@cars/types';
-import { cn } from '@/design-system';
+import { cn, ChipGridSkeleton } from '@/design-system';
 import { CarIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -81,7 +81,7 @@ function MakeBrowseContent({
   const isSearching = Boolean(query.trim());
 
   if (loading && isSearching && results.length === 0) {
-    return <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>;
+    return <ChipGridSkeleton count={12} />;
   }
   if (isSearching && results.length === 0) {
     return <p className="py-6 text-center text-sm text-gray-400">{t('common.noResults')}</p>;
@@ -90,7 +90,7 @@ function MakeBrowseContent({
     return <MakeGrid makes={results} makeId={makeId} onSelect={onSelect} />;
   }
   if (popular.length === 0 && other.length === 0) {
-    return <p className="py-6 text-center text-sm text-gray-400">{t('common.loading')}</p>;
+    return <ChipGridSkeleton count={18} />;
   }
 
   return (

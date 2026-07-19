@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Notification } from '@cars/types';
-import { Button } from '@/design-system';
+import { Button, Skeleton } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { NotificationItem } from './NotificationItem';
 
@@ -73,7 +73,17 @@ export function NotificationDropdown({
 
       <div className="flex-1 overflow-y-auto">
         {loading ? (
-          <p className="px-4 py-8 text-center text-sm text-gray-500">{t('common.loading')}</p>
+          <div className="space-y-3 px-4 py-4" aria-busy="true">
+            {Array.from({ length: 5 }, (_, i) => (
+              <div key={i} className="flex gap-3">
+                <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <Skeleton className="h-3.5 w-[80%]" />
+                  <Skeleton className="h-3 w-[55%]" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : notifications.length === 0 ? (
           <p className="px-4 py-10 text-center text-sm text-gray-500">{t('notifications.empty')}</p>
         ) : (

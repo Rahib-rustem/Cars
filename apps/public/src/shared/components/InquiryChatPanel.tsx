@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Button, PageLoader } from '@/design-system';
+import { Button, Skeleton } from '@/design-system';
 import { ArrowLeftIcon, BadgeCheckIcon, PhoneIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { InquiryChatThread } from './InquiryChatThread';
@@ -67,12 +67,12 @@ export function InquiryChatPanel({
     <div
       className={cn(
         'flex flex-col overflow-hidden border border-gray-100 bg-white shadow-card',
-        variant === 'card' && 'h-[24rem] max-h-[60vh] rounded-2xl',
+        variant === 'card' && 'h-[18rem] max-h-[50vh] rounded-2xl',
         variant === 'page' && 'h-full max-h-full min-h-0 rounded-none border-0 shadow-none',
         className,
       )}
     >
-      <header className="shrink-0 space-y-3 border-b border-gray-100 px-4 py-3">
+      <header className="shrink-0 space-y-2 border-b border-gray-100 px-3 py-2.5">
         <div className="flex items-start gap-3">
           {onBack && (
             <Button
@@ -144,13 +144,16 @@ export function InquiryChatPanel({
       <div className="relative min-h-0 flex-1 overflow-hidden bg-gray-50/60">
         <div data-chat-scroll className="absolute inset-0 overflow-y-auto overscroll-contain">
           {loading ? (
-            <div className="flex h-full items-center justify-center">
-              <PageLoader />
+            <div className="flex h-full flex-col gap-3 p-4" aria-busy="true">
+              <Skeleton className="h-10 w-[72%] self-start rounded-2xl" />
+              <Skeleton className="h-10 w-[58%] self-end rounded-2xl" />
+              <Skeleton className="h-14 w-[66%] self-start rounded-2xl" />
+              <Skeleton className="h-10 w-[50%] self-end rounded-2xl" />
             </div>
           ) : messages.length === 0 && emptyHint ? (
-            <div className="flex h-full flex-col items-center justify-center gap-1 px-6 py-10 text-center">
+            <div className="flex flex-col items-center gap-0.5 px-4 py-5 text-center">
               <p className="text-sm font-medium text-gray-800">{t('inquiry.startTitle')}</p>
-              <p className="max-w-sm text-sm text-gray-500">{emptyHint}</p>
+              <p className="max-w-xs text-xs leading-snug text-gray-500">{emptyHint}</p>
             </div>
           ) : (
             <InquiryChatThread messages={messages} viewer={viewer} />

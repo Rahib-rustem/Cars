@@ -158,6 +158,10 @@ const ru: TranslationDictionary = {
   'status.sold':     'Продано',
   'status.rejected': 'Отклонено',
   'status.archived': 'В архиве',
+
+  'car.sold.banner': 'Это объявление неактуально',
+  'car.sold.hint':   'Автомобиль больше не продаётся. Объявление сохранено в архиве.',
+  'car.sold.stamp':  'Продано',
   'status.inactive': 'Неактивен',
 
   'action.search':      'Поиск',
@@ -457,7 +461,8 @@ const ru: TranslationDictionary = {
   'inquiry.composer.lockedHint': 'Сейчас ход собеседника',
   'inquiry.emptyChat':     'Пока нет сообщений',
   'inquiry.startTitle':    'Начните переписку',
-  'inquiry.startHint':     'Задайте вопросы — после ответа салона можно продолжить.',
+  'inquiry.startHint':     'Задайте вопросы — после ответа продавца можно продолжить.',
+  'inquiry.startHint.salon': 'Задайте вопросы — после ответа салона можно продолжить.',
   'inquiry.ownListing':    'Это ваше объявление — нельзя писать самому себе.',
   'inquiry.composer.placeholder': 'Введите сообщение…',
   'inquiry.composer.hint': 'Enter — отправить · Shift+Enter — новая строка',

@@ -177,6 +177,10 @@ const az = {
   'status.archived': 'Arxivdə',
   'status.inactive': 'Deaktiv',
 
+  'car.sold.banner': 'Bu elan aktual deyil',
+  'car.sold.hint':   'Avtomobil artıq satışda deyil. Elan arxivdə saxlanılır.',
+  'car.sold.stamp':  'Satılıb',
+
   // ── Actions ───────────────────────────────────────────────────
   'action.search':      'Axtar',
   'action.filter':      'Filtr',
@@ -477,7 +481,8 @@ const az = {
   'inquiry.composer.lockedHint': 'Növbə qarşı tərəfdədir',
   'inquiry.emptyChat':     'Hələ mesaj yoxdur',
   'inquiry.startTitle':    'Söhbətə başlayın',
-  'inquiry.startHint':     'Suallarınızı yazın — salon cavab verəndən sonra yazışma davam edəcək.',
+  'inquiry.startHint':     'Suallarınızı yazın — satıcı cavab verəndən sonra yazışma davam edəcək.',
+  'inquiry.startHint.salon': 'Suallarınızı yazın — salon cavab verəndən sonra yazışma davam edəcək.',
   'inquiry.ownListing':    'Bu sizin elanınızdır — özünüzə mesaj yaza bilməzsiniz.',
   'inquiry.composer.placeholder': 'Mesajınızı yazın…',
   'inquiry.composer.hint': 'Enter — göndər · Shift+Enter — yeni sətir',

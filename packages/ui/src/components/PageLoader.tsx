@@ -1,18 +1,35 @@
-import { Spinner } from './Spinner';
 import { cn } from '../cn';
+import { AuthCardSkeleton, PageSkeleton } from './skeletons';
 
 interface PageLoaderProps {
-  /** Message shown below the spinner */
+  /** @deprecated Ignored — content uses skeleton UI instead of spinner text. */
   text?: string;
   className?: string;
 }
 
-/** Full-area centered loading state. Use instead of inline <Spinner> divs. */
-export function PageLoader({ text, className }: PageLoaderProps) {
-  return (
-    <div className={cn('flex flex-col items-center justify-center gap-3 py-24', className)}>
-      <Spinner size={32} />
-      {text && <p className="text-sm text-gray-400">{text}</p>}
-    </div>
-  );
+/**
+ * Full-area loading placeholder.
+ * Renders a professional page skeleton (no spinner).
+ */
+export function PageLoader({ className }: PageLoaderProps) {
+  const fullScreen =
+    Boolean(className?.includes('h-screen')) ||
+    Boolean(className?.includes('min-h-screen'));
+
+  if (fullScreen) {
+    return (
+      <div
+        className={cn(
+          'flex items-start justify-center overflow-y-auto bg-gray-50 px-4 py-10',
+          className,
+        )}
+        aria-busy="true"
+        aria-live="polite"
+      >
+        <AuthCardSkeleton className="my-auto" />
+      </div>
+    );
+  }
+
+  return <PageSkeleton className={cn('px-4', className)} />;
 }

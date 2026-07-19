@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { City } from '@cars/types';
-import { cn, Spinner } from '@/design-system';
+import { cn, ChipGridSkeleton } from '@/design-system';
 import { CheckIcon, LocationIcon, SearchIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
@@ -92,10 +92,7 @@ export function CityGridPicker({ value, onChange, error }: Props) {
       </div>
 
       {loading && (
-        <div className="flex items-center justify-center gap-2 py-8 text-sm text-gray-500">
-          <Spinner className="h-4 w-4" />
-          <span>{t('common.loading')}</span>
-        </div>
+        <ChipGridSkeleton count={12} className="grid-cols-2 sm:grid-cols-3" />
       )}
 
       {!loading && loadError && (

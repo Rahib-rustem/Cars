@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Button, Badge, Alert, PageLoader } from '@/design-system';
+import { Button, Badge, Alert, DashboardSkeleton } from '@/design-system';
 import { CarIcon, EyeIcon, ChatBubbleIcon, ClockIcon, PlusIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -49,7 +49,7 @@ export function DashboardView() {
       .finally(() => setLoading(false));
   }, [t]);
 
-  if (loading) return <PageLoader />;
+  if (loading) return <DashboardSkeleton />;
   if (errorMessage || !stats) return <Alert variant="error">{errorMessage || t('common.noData')}</Alert>;
 
   return (
