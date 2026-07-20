@@ -83,8 +83,8 @@ export const termsAz: LegalPageContent = {
       title: '6. Əlaqə',
       variant: 'section',
       paragraphs: [
-        '6.1. Razılaşma ilə bağlı suallar: support@avtoline.az',
-        '6.2. Məxfilik məsələləri: support@avtoline.az (mövzu: Məxfilik)',
+        '6.1. Razılaşma ilə bağlı suallar: support.avtoline@gmail.com',
+        '6.2. Məxfilik məsələləri: support.avtoline@gmail.com (mövzu: Məxfilik)',
       ],
     },
   ],
@@ -109,7 +109,7 @@ export const privacyAz: LegalPageContent = {
       paragraphs: [
         '1.1. Bu Məxfilik Siyasəti Avtoline İstifadəçi Razılaşmasının tərkib hissəsidir.',
         '1.2. Siyasət şəxsi məlumatların hansı hallarda tolandığını, nə üçün istifadə olunduğunu və necə qorunduğunu izah edir.',
-        '1.3. Məlumatların silinməsini və ya düzəlişini support@avtoline.az ünvanına yazaraq tələb edə bilərsiniz.',
+        '1.3. Məlumatların silinməsini və ya düzəlişini support.avtoline@gmail.com ünvanına yazaraq tələb edə bilərsiniz.',
       ],
     },
     {
@@ -257,7 +257,7 @@ export const postingRulesAz: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '7.1. Moderatora qarşı hörmətsizlik, saxta qiymət, oğurlanmış şəkil və ya sistemli qayda pozuntusu hesabın bloklanmasına səbəb ola bilər.',
-        '7.2. Blok qərarı support@avtoline.az vasitəsilə apellyasiya edilə bilər.',
+        '7.2. Blok qərarı support.avtoline@gmail.com vasitəsilə apellyasiya edilə bilər.',
       ],
     },
     {
@@ -276,7 +276,7 @@ export const postingRulesAz: LegalPageContent = {
       title: '9. Dəstək',
       variant: 'section',
       paragraphs: [
-        '9.1. Texniki və moderasiya sualları: support@avtoline.az (iş günləri, 09:00–18:00, UTC+4).',
+        '9.1. Texniki və moderasiya sualları: support.avtoline@gmail.com (iş günləri, 09:00–18:00, UTC+4).',
         '9.2. Diler doğulaması: dealers@avtoline.az',
         '9.3. Müraciətdə elan ID-sini və ya qeydiyyat e-poçtunu qeyd edin.',
       ],

@@ -56,8 +56,8 @@ const az: InfoPageContentMap = {
       {
         id: 'email',
         label: 'E-poçt',
-        value: 'support@avtoline.az',
-        href: 'mailto:support@avtoline.az',
+        value: 'support.avtoline@gmail.com',
+        href: 'mailto:support.avtoline@gmail.com',
         hint: 'Ümumi suallar və texniki dəstək',
       },
       {
@@ -178,7 +178,7 @@ const az: InfoPageContentMap = {
             id: 'delete',
             question: 'Hesabımı silmək mümkündür?',
             answer:
-              'Bəli. Dəstək komandasına support@avtoline.az ünvanına yazın. Aktiv elanlarınız və şəxsi məlumatlarınız məxfilik siyasətinə uyğun silinəcək.',
+              'Bəli. Dəstək komandasına support.avtoline@gmail.com ünvanına yazın. Aktiv elanlarınız və şəxsi məlumatlarınız məxfilik siyasətinə uyğun silinəcək.',
           },
           {
             id: 'data',
@@ -241,7 +241,7 @@ const az: InfoPageContentMap = {
       {
         id: 'contact',
         title: '5. Əlaqə',
-        paragraphs: ['Suallar: support@avtoline.az'],
+        paragraphs: ['Suallar: support.avtoline@gmail.com'],
       },
     ],
   },

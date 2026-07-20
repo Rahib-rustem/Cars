@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { AvtolineLogo } from '@cars/ui/brand';
+import { SITE_SUPPORT_EMAIL } from '@cars/shared/seo';
 
 interface FooterLink {
   href: string;
@@ -17,7 +19,6 @@ interface FooterLink {
     | 'footer.cookies'
     | 'footer.safety'
     | 'footer.dealersHelp'
-    | 'nav.cars'
     | 'nav.dealers';
 }
 
@@ -26,7 +27,6 @@ const FOOTER_GROUPS: { titleKey: 'footer.company' | 'footer.legal' | 'footer.hel
   {
     titleKey: null,
     links: [
-      { href: '/cars', labelKey: 'nav.cars' },
       { href: '/dealers', labelKey: 'nav.dealers' },
     ],
   },
@@ -67,14 +67,14 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-1">
-              <span className="text-xl font-bold text-primary-600">Avtoline</span>
+            <Link href="/" className="inline-flex items-center" aria-label="Avtoline">
+              <AvtolineLogo />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-gray-500">{t('footer.tagline')}</p>
             <p className="mt-4 text-sm text-gray-600">
               {t('footer.support')}:{' '}
-              <a href="mailto:support@avtoline.az" className="font-medium hover:text-primary-600">
-                support@avtoline.az
+              <a href={`mailto:${SITE_SUPPORT_EMAIL}`} className="font-medium hover:text-primary-600">
+                {SITE_SUPPORT_EMAIL}
               </a>
             </p>
           </div>

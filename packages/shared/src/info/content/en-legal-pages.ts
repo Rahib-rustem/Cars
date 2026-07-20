@@ -77,8 +77,8 @@ export const termsEn: LegalPageContent = {
       title: '6. Contact',
       variant: 'section',
       paragraphs: [
-        '6.1. Agreement questions: support@avtoline.az',
-        '6.2. Privacy matters: support@avtoline.az (subject: Privacy)',
+        '6.1. Agreement questions: support.avtoline@gmail.com',
+        '6.2. Privacy matters: support.avtoline@gmail.com (subject: Privacy)',
       ],
     },
   ],
@@ -103,7 +103,7 @@ export const privacyEn: LegalPageContent = {
       paragraphs: [
         '1.1. This Privacy Policy is part of the Avtoline Terms of Use.',
         '1.2. It explains when personal data is collected, why it is used, and how it is protected.',
-        '1.3. Request deletion or correction by emailing support@avtoline.az.',
+        '1.3. Request deletion or correction by emailing support.avtoline@gmail.com.',
       ],
     },
     {
@@ -251,7 +251,7 @@ export const postingRulesEn: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '7.1. Disrespect toward moderators, fake pricing, stolen photos, or systematic violations may lead to blocking.',
-        '7.2. Appeals: support@avtoline.az',
+        '7.2. Appeals: support.avtoline@gmail.com',
       ],
     },
     {
@@ -270,7 +270,7 @@ export const postingRulesEn: LegalPageContent = {
       title: '9. Support',
       variant: 'section',
       paragraphs: [
-        '9.1. Technical and moderation: support@avtoline.az (business days, 09:00–18:00 UTC+4).',
+        '9.1. Technical and moderation: support.avtoline@gmail.com (business days, 09:00–18:00 UTC+4).',
         '9.2. Dealer verification: dealers@avtoline.az',
         '9.3. Include listing ID or registration email in your message.',
       ],

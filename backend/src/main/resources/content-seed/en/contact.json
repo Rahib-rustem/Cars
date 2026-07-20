@@ -12,8 +12,8 @@
     {
       "id": "email",
       "label": "Email",
-      "value": "support@avtoline.az",
-      "href": "mailto:support@avtoline.az",
+      "value": "support.avtoline@gmail.com",
+      "href": "mailto:support.avtoline@gmail.com",
       "hint": "General and technical support"
     },
     {

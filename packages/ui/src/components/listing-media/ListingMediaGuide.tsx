@@ -59,12 +59,12 @@ const ANGLE_ICONS: Record<string, React.ComponentType<{ size?: number; className
   rearSeats: CarRearSeatsIcon,
 };
 
-/** Proprietary listing photo-angle icons from the design-system set. */
+/** Proprietary listing photo-angle illustrations for empty media slots. */
 export function CarAngleArt({ angleId, className }: { angleId: string; className?: string }) {
   const Icon = ANGLE_ICONS[angleId] ?? CarFrontIcon;
   return (
-    <span className={cn('inline-flex w-full items-center justify-center text-sky-600', className)}>
-      <Icon size={48} className="max-h-full max-w-full" />
+    <span className={cn('inline-flex w-full items-center justify-center', className)}>
+      <Icon size={52} className="max-h-full max-w-full" />
     </span>
   );
 }
@@ -119,24 +119,24 @@ export function ListingMediaPhotoGuide({
           {labels.photoMinRequired}
         </p>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {photoAngles.map((angle) => (
             <div
               key={angle.id}
               className={cn(
-                'flex flex-col items-center rounded-xl border bg-white px-2 py-3 text-center',
+                'flex flex-col items-center rounded-2xl border bg-white px-3 py-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]',
                 angle.required
-                  ? 'border-sky-200 ring-1 ring-sky-100'
+                  ? 'border-gray-200'
                   : 'border-gray-100',
               )}
             >
               <CarAngleArt angleId={angle.id} />
-              <p className="mt-2 text-xs font-medium text-gray-800">{angle.label}</p>
+              <p className="mt-2 text-sm font-medium text-gray-700">{angle.label}</p>
               <span
                 className={cn(
-                  'mt-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+                  'mt-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
                   angle.required
-                    ? 'bg-sky-100 text-sky-800'
+                    ? 'bg-primary-50 text-primary-700'
                     : 'bg-gray-100 text-gray-500',
                 )}
               >

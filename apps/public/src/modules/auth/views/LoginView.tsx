@@ -8,6 +8,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { BuyerLoginForm } from '../components/BuyerLoginForm';
 import { DealerLoginForm } from '../components/DealerLoginForm';
 import { LoginTab } from '@cars/types';
+import { AvtolineLogo } from '@cars/ui/brand';
 
 function tabFromParam(value: string | null): LoginTab {
   if (value === 'dealer' || value === LoginTab.DEALER) return LoginTab.DEALER;
@@ -48,8 +49,7 @@ export function LoginView() {
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bold text-gray-900">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white text-sm font-bold">C</span>
-            Avtoline
+            <AvtolineLogo size="lg" />
           </Link>
           <p className="mt-2 text-sm text-gray-500">{t('auth.login.title')}</p>
         </div>

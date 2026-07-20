@@ -3,6 +3,7 @@ export {
   SITE_NAME,
   SITE_LOCALE,
   SITE_LANGUAGE,
+  SITE_SUPPORT_EMAIL,
   absoluteUrl,
 } from './site';
 

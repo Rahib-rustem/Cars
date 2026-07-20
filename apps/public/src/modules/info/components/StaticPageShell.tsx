@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@cars/ui';
+import { SITE_SUPPORT_EMAIL } from '@cars/shared/seo';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface StaticPageShellProps {
@@ -30,8 +31,8 @@ export function StaticPageShell({
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
           <p className="text-sm text-gray-500">
             {t('footer.support')}:{' '}
-            <a href="mailto:support@avtoline.az" className="font-medium text-gray-700 hover:text-primary-600">
-              support@avtoline.az
+            <a href={`mailto:${SITE_SUPPORT_EMAIL}`} className="font-medium text-gray-700 hover:text-primary-600">
+              {SITE_SUPPORT_EMAIL}
             </a>
           </p>
           <h1 className="mt-4 text-2xl font-bold text-gray-900 sm:text-[1.75rem]">{title}</h1>

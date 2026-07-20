@@ -8,6 +8,7 @@ import { Button, Input, Card, CardBody, Alert } from '@cars/ui/components';
 import { AsyncStatus } from '@cars/types';
 import { t } from '@/shared/utils/t';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
+import { AvtolineLogo } from '/ui/brand';
 
 export function ResetPasswordView() {
   const navigate = useNavigate();
@@ -92,8 +93,8 @@ export function ResetPasswordView() {
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="flex items-center justify-center gap-1">
-            <span className="text-3xl font-bold text-primary-600">Avtoline</span>
+          <div className="flex items-center justify-center">
+            <AvtolineLogo size="lg" />
           </div>
           <p className="mt-1 text-sm text-gray-500">{t('auth.reset.password')}</p>
           {emailHint && <p className="mt-1 text-xs text-gray-400">{emailHint}</p>}

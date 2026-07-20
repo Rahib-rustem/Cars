@@ -9,6 +9,7 @@ import { AsyncStatus } from '@cars/types';
 import { t } from '@/shared/utils/t';
 import { getFirstAccessibleAdminPath, canAccessAdminPath } from '@/shared/config/adminNav';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
+import { AvtolineLogo } from '@cars/ui/brand';
 
 interface FormState {
   email: string;
@@ -75,8 +76,8 @@ export function LoginView() {
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="flex items-center justify-center gap-1">
-            <span className="text-3xl font-bold text-primary-600">Avtoline</span>
+          <div className="flex items-center justify-center">
+            <AvtolineLogo size="lg" />
           </div>
           <p className="mt-1 text-sm text-gray-500">{t('admin.login.subtitle')}</p>
         </div>

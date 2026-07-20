@@ -36,7 +36,7 @@ const ru: InfoPageContentMap = {
     },
     hero: { title: 'Связаться с нами', subtitle: 'Команда отвечает в рабочие дни.' },
     channels: [
-      { id: 'email', label: 'Email', value: 'support@avtoline.az', href: 'mailto:support@avtoline.az', hint: 'Общая и техническая поддержка' },
+      { id: 'email', label: 'Email', value: 'support.avtoline@gmail.com', href: 'mailto:support.avtoline@gmail.com', hint: 'Общая и техническая поддержка' },
       { id: 'dealers', label: 'Поддержка дилеров', value: 'dealers@avtoline.az', href: 'mailto:dealers@avtoline.az', hint: 'Верификация и аккаунты дилеров' },
       { id: 'abuse', label: 'Сообщить о нарушении', value: 'abuse@avtoline.az', href: 'mailto:abuse@avtoline.az?subject=Жалоба', hint: 'Подозрительное объявление или мошенничество' },
       { id: 'hours', label: 'Часы работы', value: 'Пн – Пт, 09:00 – 18:00', hint: 'Время Азербайджана (UTC+4)' },
@@ -85,7 +85,7 @@ const ru: InfoPageContentMap = {
         title: 'Аккаунт и конфиденциальность',
         items: [
           { id: 'one-phone', question: 'Сколько аккаунтов на один телефон?', answer: 'Один аккаунт покупателя на номер — для безопасности и доверия.' },
-          { id: 'delete', question: 'Можно удалить аккаунт?', answer: 'Да. Напишите на support@avtoline.az. Данные удаляются согласно политике конфиденциальности.' },
+          { id: 'delete', question: 'Можно удалить аккаунт?', answer: 'Да. Напишите на support.avtoline@gmail.com. Данные удаляются согласно политике конфиденциальности.' },
           { id: 'data', question: 'Какие данные собираются?', answer: 'Телефон, email (дилеры), контент объявлений и статистика. Подробнее — в политике конфиденциальности.' },
         ],
       },
@@ -105,7 +105,7 @@ const ru: InfoPageContentMap = {
       { id: 'essential', title: '2. Обязательные cookies', paragraphs: ['Необходимы для работы:'], bullets: ['Сессия авторизации', 'Выбор языка (az / en / ru)', 'Безопасность и CSRF'] },
       { id: 'analytics', title: '3. Аналитика', paragraphs: ['Агрегированная статистика для улучшения продукта. Данные не продаются для рекламных профилей.'] },
       { id: 'manage', title: '4. Управление', paragraphs: ['Можно удалить или заблокировать cookies в браузере. Отключение обязательных cookies может нарушить вход.'] },
-      { id: 'contact', title: '5. Контакты', paragraphs: ['Вопросы: support@avtoline.az'] },
+      { id: 'contact', title: '5. Контакты', paragraphs: ['Вопросы: support.avtoline@gmail.com'] },
     ],
   },
 

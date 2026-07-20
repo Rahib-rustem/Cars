@@ -8,6 +8,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
 import { HeartIcon, LogoutIcon, MenuIcon, UserIcon, XIcon } from '@cars/ui/icons';
+import { AvtolineLogo } from '@cars/ui/brand';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
 import { useSalonCompanyName } from '@/modules/dashboard/hooks/useSalonCompanyName';
 
@@ -85,12 +86,11 @@ export function Navbar() {
   return (
     <header className="border-b border-gray-200 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="mr-2 flex shrink-0 items-center gap-0.5">
-          <span className="text-xl font-bold text-primary-600">Avtoline</span>
+        <Link href="/" className="mr-2 flex shrink-0 items-center" aria-label="Avtoline">
+          <AvtolineLogo />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          <NavLinkItem href="/cars">{t('nav.cars')}</NavLinkItem>
           <NavLinkItem href="/dealers">{t('nav.dealers')}</NavLinkItem>
         </nav>
 
@@ -177,13 +177,6 @@ export function Navbar() {
       {menuOpen && (
         <nav className="border-t border-gray-100 bg-white px-4 py-3 md:hidden">
           <div className="flex flex-col gap-1">
-            <Link
-              href="/cars"
-              className="rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t('nav.cars')}
-            </Link>
             <Link
               href="/dealers"
               className="rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"

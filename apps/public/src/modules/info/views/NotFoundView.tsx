@@ -9,7 +9,6 @@ export function NotFoundView() {
 
   const links = [
     { href: '/', label: t('nav.home') },
-    { href: '/cars', label: t('nav.cars') },
     { href: '/help/popular_questions', label: t('footer.faq') },
     { href: '/contact', label: t('footer.contact') },
   ];

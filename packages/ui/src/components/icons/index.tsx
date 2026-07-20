@@ -76,17 +76,24 @@ export const GearIcon        = icon(<><circle cx="12" cy="12" r="3"/><path d="M1
 export const CalendarIcon    = icon(<><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></>);
 
 /**
- * Listing photo-angle icons — proprietary stroke+fill marks for media slots.
- * viewBox 48×32 keeps proportions readable at ~40–48px slot size.
+ * Listing photo-angle guides — flat illustrations (Avtoline), not line icons.
+ * Soft slate body + accent lights so empty upload slots read clearly.
  */
-function carAngleIcon(children: React.ReactNode) {
-  return function CarAngleIcon({ size = 44, width, height, className, ...props }: IconProps) {
+function carAngleIcon(
+  children: React.ReactNode,
+  opts: { viewBox?: string; ratio?: number; defaultSize?: number } = {},
+) {
+  const viewBox = opts.viewBox ?? '0 0 64 48';
+  const [, , vbW, vbH] = viewBox.split(/\s+/).map(Number);
+  const ratio = opts.ratio ?? vbH / vbW;
+  const defaultSize = opts.defaultSize ?? 56;
+  return function CarAngleIcon({ size = defaultSize, width, height, className, ...props }: IconProps) {
     const w = width ?? size;
-    const h = height ?? Math.round(Number(w) * (32 / 48));
+    const h = height ?? Math.round(Number(w) * ratio);
     return (
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 48 32"
+        viewBox={viewBox}
         width={w}
         height={h}
         fill="none"
@@ -100,100 +107,78 @@ function carAngleIcon(children: React.ReactNode) {
   };
 }
 
-/** Front view — windshield, grille, headlights, wheels */
+/** Front view — soft hatch silhouette, amber headlights */
 export const CarFrontIcon = carAngleIcon(
   <>
+    <ellipse cx="32" cy="42" rx="22" ry="2.2" fill="#c5cdd8" opacity="0.55" />
     <path
-      d="M10 20c1.2-4.5 5.5-7.5 10.2-9.2L24 8l3.8 2.8C32.5 12.5 36.8 15.5 38 20v3.5c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V20Z"
-      fill="currentColor"
-      fillOpacity="0.1"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinejoin="round"
+      d="M14 30c1.5-7 8.2-12.5 15.8-14.8L32 12l2.2 3.2C41.8 17.5 48.5 23 50 30v5.5c0 1.4-1.1 2.5-2.5 2.5H16.5c-1.4 0-2.5-1.1-2.5-2.5V30Z"
+      fill="#b8c4d4"
     />
     <path
-      d="M16.5 11.2 24 9l7.5 2.2L34 17H14l2.5-5.8Z"
-      fill="currentColor"
-      fillOpacity="0.18"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinejoin="round"
+      d="M20.5 17.8 32 14.2l11.5 3.6 2.8 8.4H17.7l2.8-8.4Z"
+      fill="#9aabc0"
     />
-    <path d="M15 17.5h18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.45" />
-    <rect x="8.5" y="17.5" width="7" height="4" rx="1.2" fill="currentColor" fillOpacity="0.55" stroke="currentColor" strokeWidth="1.4" />
-    <rect x="32.5" y="17.5" width="7" height="4" rx="1.2" fill="currentColor" fillOpacity="0.55" stroke="currentColor" strokeWidth="1.4" />
-    <rect x="18.5" y="18" width="11" height="3.2" rx="0.8" stroke="currentColor" strokeWidth="1.4" fill="currentColor" fillOpacity="0.12" />
-    <path d="M20 19h8M20 20.2h8" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-    <path d="M12 23.5h24" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" opacity="0.5" />
-    <circle cx="14.5" cy="26.5" r="3.4" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.75" />
-    <circle cx="33.5" cy="26.5" r="3.4" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.75" />
-    <circle cx="14.5" cy="26.5" r="1.15" fill="currentColor" />
-    <circle cx="33.5" cy="26.5" r="1.15" fill="currentColor" />
+    <path d="M18 28.5h28" stroke="#8a9bb0" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
+    <rect x="12.5" y="26.5" width="9" height="5" rx="1.6" fill="#f5c518" />
+    <rect x="42.5" y="26.5" width="9" height="5" rx="1.6" fill="#f5c518" />
+    <rect x="25" y="27.2" width="14" height="3.6" rx="1" fill="#7f91a8" />
+    <path d="M27 28.2h10M27 29.5h10" stroke="#e8eef5" strokeWidth="0.9" strokeLinecap="round" opacity="0.8" />
+    <path d="M16.5 36h31" stroke="#8a9bb0" strokeWidth="2" strokeLinecap="round" />
+    <ellipse cx="20" cy="38.5" rx="5.2" ry="5" fill="#6b7c90" />
+    <ellipse cx="44" cy="38.5" rx="5.2" ry="5" fill="#6b7c90" />
+    <ellipse cx="20" cy="38.5" rx="2.1" ry="2" fill="#dfe6ee" />
+    <ellipse cx="44" cy="38.5" rx="2.1" ry="2" fill="#dfe6ee" />
   </>,
 );
 
-/** Rear view — rear glass, taillights, bumper, wheels */
+/** Rear view — soft hatch silhouette, coral taillights */
 export const CarRearIcon = carAngleIcon(
   <>
+    <ellipse cx="32" cy="42" rx="22" ry="2.2" fill="#c5cdd8" opacity="0.55" />
     <path
-      d="M10 19.5c1-4 5-7 9.5-8.5L24 8.5l4.5 2.5C33 12.5 37 15.5 38 19.5v4c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2v-4Z"
-      fill="currentColor"
-      fillOpacity="0.1"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinejoin="round"
+      d="M14 29.5c1.2-6.5 8-12 15.5-14.2L32 12.5l2.5 2.8C42 17.5 48.8 23 50 29.5v6c0 1.4-1.1 2.5-2.5 2.5H16.5c-1.4 0-2.5-1.1-2.5-2.5v-6Z"
+      fill="#b8c4d4"
     />
     <path
-      d="M16 11.5 24 9.5l8 2L34.5 17h-21L16 11.5Z"
-      fill="currentColor"
-      fillOpacity="0.2"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinejoin="round"
+      d="M20 17.5 32 14.5l12 3 2.8 8.5H17.2L20 17.5Z"
+      fill="#9aabc0"
     />
-    <rect x="9" y="17" width="8.5" height="3.6" rx="1" fill="currentColor" fillOpacity="0.6" stroke="currentColor" strokeWidth="1.4" />
-    <rect x="30.5" y="17" width="8.5" height="3.6" rx="1" fill="currentColor" fillOpacity="0.6" stroke="currentColor" strokeWidth="1.4" />
-    <rect x="19.5" y="17.5" width="9" height="2.6" rx="0.7" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1.3" />
-    <path d="M12 22.5h24" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" opacity="0.5" />
-    <rect x="20" y="21.2" width="8" height="2.4" rx="0.6" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.2" />
-    <circle cx="14.5" cy="26.5" r="3.4" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.75" />
-    <circle cx="33.5" cy="26.5" r="3.4" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.75" />
-    <circle cx="14.5" cy="26.5" r="1.15" fill="currentColor" />
-    <circle cx="33.5" cy="26.5" r="1.15" fill="currentColor" />
+    <rect x="12" y="25.5" width="11" height="4.8" rx="1.4" fill="#ef6b6b" />
+    <rect x="41" y="25.5" width="11" height="4.8" rx="1.4" fill="#ef6b6b" />
+    <rect x="26.5" y="26.2" width="11" height="3.2" rx="0.9" fill="#7f91a8" />
+    <path d="M16.5 35.5h31" stroke="#8a9bb0" strokeWidth="2" strokeLinecap="round" />
+    <rect x="27" y="34" width="10" height="2.8" rx="0.7" fill="#8a9bb0" />
+    <ellipse cx="20" cy="38.5" rx="5.2" ry="5" fill="#6b7c90" />
+    <ellipse cx="44" cy="38.5" rx="5.2" ry="5" fill="#6b7c90" />
+    <ellipse cx="20" cy="38.5" rx="2.1" ry="2" fill="#dfe6ee" />
+    <ellipse cx="44" cy="38.5" rx="2.1" ry="2" fill="#dfe6ee" />
   </>,
 );
 
-/** Cabin / dashboard — windshield + steering wheel */
+/** Dashboard / cabin — wheel left, instrument panel */
 export const CarInteriorIcon = carAngleIcon(
   <>
     <path
-      d="M6 24V14.5c0-2.2 1.4-4.2 3.5-5L24 5l14.5 4.5c2.1.8 3.5 2.8 3.5 5V24"
-      stroke="currentColor"
-      strokeWidth="1.75"
+      d="M8 40V22.5c0-2.8 1.6-5.3 4.1-6.4L32 9l19.9 7.1c2.5 1.1 4.1 3.6 4.1 6.4V40"
+      stroke="#8a9bb0"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
-      d="M11 13.5 24 8.5l13 5v6.5H11v-6.5Z"
-      fill="currentColor"
-      fillOpacity="0.12"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinejoin="round"
+      d="M14 21.5 32 14.5l18 7v9.5H14v-9.5Z"
+      fill="#c5d0de"
     />
     <path
-      d="M8 22c2.5-3.5 8-5.5 16-5.5s13.5 2 16 5.5"
-      fill="currentColor"
-      fillOpacity="0.1"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinejoin="round"
+      d="M10 36c3-4.5 10-7 22-7s19 2.5 22 7"
+      fill="#b8c4d4"
     />
-    <rect x="13" y="17.2" width="9" height="3.2" rx="0.8" fill="currentColor" fillOpacity="0.35" stroke="currentColor" strokeWidth="1.2" />
-    <rect x="26" y="17.2" width="9" height="3.2" rx="0.8" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1.2" />
-    <circle cx="20" cy="24.5" r="5.2" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="1.85" />
-    <circle cx="20" cy="24.5" r="1.6" fill="currentColor" />
-    <path d="M20 19.8v2.2M20 27v1.6M15.2 24.5h2.2M22.6 24.5h2.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    <rect x="16" y="26" width="14" height="4.5" rx="1.1" fill="#7f91a8" />
+    <rect x="34" y="26" width="14" height="4.5" rx="1.1" fill="#9aabc0" />
+    <circle cx="24" cy="37" r="7.5" fill="none" stroke="#5f7084" strokeWidth="2.2" />
+    <circle cx="24" cy="37" r="2.2" fill="#5f7084" />
+    <path d="M24 30.8v2.4M24 41v2M17.8 37h2.4M28 37h2.4" stroke="#5f7084" strokeWidth="1.6" strokeLinecap="round" />
   </>,
 );
 
@@ -222,6 +207,7 @@ export const CarSideIcon = carAngleIcon(
     <circle cx="14" cy="24.5" r="1.2" fill="currentColor" />
     <circle cx="36" cy="24.5" r="1.2" fill="currentColor" />
   </>,
+  { viewBox: '0 0 48 32', defaultSize: 44 },
 );
 
 /** Rear seats */
@@ -242,6 +228,7 @@ export const CarRearSeatsIcon = carAngleIcon(
     <rect x="27" y="10.5" width="11" height="9" rx="2" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="1.5" />
     <path d="M14 25.5h20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
   </>,
+  { viewBox: '0 0 48 32', defaultSize: 44 },
 );
 
 // ── Contact ─────────────────────────────────────────────────────────────────

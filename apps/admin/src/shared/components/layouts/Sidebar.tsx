@@ -14,6 +14,7 @@ import {
 import type { ContentNavGroup } from '@/shared/config/contentNav';
 import { Skeleton, SkeletonText } from '@cars/ui/components';
 import { ChevronDownIcon, ChevronRightIcon, GlobeIcon } from '@cars/ui/icons';
+import { AvtolineLogo } from '@cars/ui/brand';
 
 interface SidebarNavProps {
   onNavigate?: () => void;
@@ -172,8 +173,8 @@ interface SidebarProps {
 export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
   const header = (
     <div className="flex h-16 shrink-0 items-center gap-2 border-b border-gray-100 px-5">
-      <span className="text-lg font-bold text-primary-600">Avtoline</span>
-      <span className="ml-1 rounded bg-primary-50 px-1.5 py-0.5 text-xs font-medium text-primary-600">Admin</span>
+      <AvtolineLogo size="sm" />
+      <span className="rounded bg-primary-50 px-1.5 py-0.5 text-xs font-medium text-primary-600">Admin</span>
     </div>
   );
 

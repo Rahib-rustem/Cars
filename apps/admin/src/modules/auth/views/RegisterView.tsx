@@ -12,6 +12,7 @@ import { t } from '@/shared/utils/t';
 import { useAuth } from '@/shared/hooks/usePermissions';
 import { getFirstAccessibleAdminPath } from '@/shared/config/adminNav';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
+import { AvtolineLogo } from '/ui/brand';
 
 interface FormState {
   firstName: string;
@@ -115,8 +116,8 @@ export function RegisterView() {
     <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="flex items-center justify-center gap-1">
-            <span className="text-3xl font-bold text-primary-600">Avtoline</span>
+          <div className="flex items-center justify-center">
+            <AvtolineLogo size="lg" />
           </div>
           <h1 className="mt-3 text-xl font-bold text-gray-900">{t('admin.register.title')}</h1>
           <p className="mt-1 text-sm text-gray-500">{t('admin.register.description')}</p>

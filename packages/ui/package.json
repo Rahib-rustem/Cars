@@ -19,7 +19,8 @@
     "./file-upload": "./src/components/file-upload/index.ts",
     "./rich-text-editor": "./src/components/rich-text-editor/index.ts",
     "./overlays": "./src/components/overlays/index.ts",
-    "./icons": "./src/components/icons/index.tsx"
+    "./icons": "./src/components/icons/index.tsx",
+    "./brand": "./src/components/brand/AvtolineLogo.tsx"
   },
   "peerDependencies": {
     "react": "^18.3.1",

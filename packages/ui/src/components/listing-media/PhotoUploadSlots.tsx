@@ -5,7 +5,7 @@ import { cn } from '../../cn';
 import { CameraIcon, StarIcon, TrashIcon } from '../icons';
 import { CarAngleArt, type PhotoAngleGuideItem } from './ListingMediaGuide';
 
-const SLOT_SIZE = 'h-[108px] w-[108px]';
+const SLOT_SIZE = 'h-[120px] w-[120px]';
 
 export interface PhotoUploadSlotsLabels {
   photosTitle: string;
@@ -37,13 +37,13 @@ function GhostSlot({ angle }: { angle: PhotoAngleGuideItem }) {
     <div
       className={cn(
         SLOT_SIZE,
-        'flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-[#f8f9fc] px-2',
+        'flex shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-gray-200/90 bg-white px-2 shadow-[0_1px_2px_rgba(15,23,42,0.04)]',
       )}
     >
-      <div className="flex h-14 w-full items-center justify-center text-sky-600">
+      <div className="flex h-[58px] w-full items-center justify-center">
         <CarAngleArt angleId={angle.id} />
       </div>
-      <span className="text-center text-[11px] leading-tight text-gray-500">{angle.label}</span>
+      <span className="text-center text-[11px] font-medium leading-tight text-gray-600">{angle.label}</span>
     </div>
   );
 }

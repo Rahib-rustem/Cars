@@ -39,7 +39,7 @@ const en: InfoPageContentMap = {
       subtitle: 'Our team is ready to help on business days.',
     },
     channels: [
-      { id: 'email', label: 'Email', value: 'support@avtoline.az', href: 'mailto:support@avtoline.az', hint: 'General and technical support' },
+      { id: 'email', label: 'Email', value: 'support.avtoline@gmail.com', href: 'mailto:support.avtoline@gmail.com', hint: 'General and technical support' },
       { id: 'dealers', label: 'Dealer support', value: 'dealers@avtoline.az', href: 'mailto:dealers@avtoline.az', hint: 'Verification and dealer accounts' },
       { id: 'abuse', label: 'Report abuse', value: 'abuse@avtoline.az', href: 'mailto:abuse@avtoline.az?subject=Listing%20report', hint: 'Suspicious listing or fraud' },
       { id: 'hours', label: 'Business hours', value: 'Mon – Fri, 09:00 – 18:00', hint: 'Azerbaijan time (UTC+4)' },
@@ -88,7 +88,7 @@ const en: InfoPageContentMap = {
         title: 'Account & privacy',
         items: [
           { id: 'one-phone', question: 'How many accounts per phone?', answer: 'One buyer account per phone number for security and trust.' },
-          { id: 'delete', question: 'Can I delete my account?', answer: 'Yes. Email support@avtoline.az. Data is removed per our Privacy Policy.' },
+          { id: 'delete', question: 'Can I delete my account?', answer: 'Yes. Email support.avtoline@gmail.com. Data is removed per our Privacy Policy.' },
           { id: 'data', question: 'What data do you collect?', answer: 'Phone, email (dealers), listing content, and usage stats. See Privacy Policy for details.' },
         ],
       },
@@ -108,7 +108,7 @@ const en: InfoPageContentMap = {
       { id: 'essential', title: '2. Essential cookies', paragraphs: ['Required for the platform:'], bullets: ['Authentication session', 'Language preference (az / en / ru)', 'Security and CSRF protection'] },
       { id: 'analytics', title: '3. Analytics', paragraphs: ['Aggregate usage stats may be collected to improve the product. We do not sell data for ad profiling.'] },
       { id: 'manage', title: '4. Managing cookies', paragraphs: ['You can block or delete cookies in browser settings. Disabling essential cookies may break sign-in and other features.'] },
-      { id: 'contact', title: '5. Contact', paragraphs: ['Questions: support@avtoline.az'] },
+      { id: 'contact', title: '5. Contact', paragraphs: ['Questions: support.avtoline@gmail.com'] },
     ],
   },
 

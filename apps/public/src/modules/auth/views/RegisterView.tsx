@@ -5,6 +5,7 @@ import { BadgeCheckIcon, SparkleIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { DealerRegisterForm } from '../components/DealerRegisterForm';
 import type { TranslationKey } from '@cars/shared/i18n';
+import { AvtolineLogo } from '@cars/ui/brand';
 
 interface Benefit {
   iconKey: 'ai' | 'badge' | 'price' | 'labels';
@@ -33,8 +34,7 @@ export function RegisterView() {
         <aside className="hidden w-80 shrink-0 lg:block">
           <div className="sticky top-24">
             <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bold text-gray-900">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white text-sm font-bold">C</span>
-              Avtoline
+              <AvtolineLogo size="lg" />
             </Link>
             <h2 className="mt-6 text-xl font-bold text-gray-900">{t('register.dealer.title')}</h2>
             <p className="mt-2 text-sm text-gray-500">{t('register.dealer.desc')}</p>
