@@ -261,6 +261,7 @@ const en: TranslationDictionary = {
   'listing.media.angle.left':       'Left side',
   'listing.media.angle.right':      'Right side',
   'listing.media.angle.rearSeats':  'Rear seats',
+  'listing.card.video':             'Video',
 
   'listing.gallery.openFullscreen': 'View fullscreen',
   'listing.gallery.close':          'Close',

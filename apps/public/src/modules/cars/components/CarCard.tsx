@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 import type { Car } from '@cars/types';
-import { CarIcon } from '@cars/ui/icons';
+import { CarIcon, VideoIcon } from '@cars/ui/icons';
 import {
   formatPrice,
   formatMileage,
@@ -15,10 +16,22 @@ import { ListingImageBadges, PriceBadge } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { CarCardHoverVideo } from './CarCardHoverVideo';
 
 interface CarCardProps {
   car: Car;
   onFavoriteChange?: (favorited: boolean) => void;
+}
+
+function listingVideoUrl(car: Car): string | null {
+  const fromMedia = car.media?.find((m) => m.mediaType === 'VIDEO')?.url;
+  return fromMedia?.trim() || null;
+}
+
+function listingImageUrl(car: Car): string | null {
+  if (car.primaryImageUrl?.trim()) return car.primaryImageUrl;
+  const image = car.media?.find((m) => m.mediaType === 'IMAGE')?.url;
+  return image?.trim() || null;
 }
 
 export function CarCard({ car, onFavoriteChange }: CarCardProps) {
@@ -26,8 +39,10 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
   const href = car.slug ? `/cars/${car.slug}` : `/cars/${car.id}`;
   const title = `${car.make} ${car.model}`;
   const location = car.location?.trim() || null;
+  const videoUrl = listingVideoUrl(car);
+  const imageUrl = listingImageUrl(car);
+  const [hoverPreview, setHoverPreview] = useState(false);
 
-  // marketplace style: one compact specs line
   const specs = [
     String(car.year),
     formatMileage(car.mileage),
@@ -37,7 +52,6 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
     .filter(Boolean)
     .join(', ');
 
-  // "Bakı, bugün 11:02" or for order listings "Sifarişlə, bugün 11:02"
   const localeTag = locale === 'en' ? 'en-GB' : locale === 'ru' ? 'ru-RU' : 'az-AZ';
   const when = car.createdAt
     ? formatListingCardTime(
@@ -57,12 +71,18 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
     <Link
       href={href}
       className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm"
+      onMouseEnter={() => {
+        if (videoUrl && window.matchMedia('(hover: hover)').matches) {
+          setHoverPreview(true);
+        }
+      }}
+      onMouseLeave={() => setHoverPreview(false)}
     >
       <div className="relative aspect-[3/2] shrink-0 bg-gray-100">
         <div className="absolute inset-0 overflow-hidden rounded-t-lg">
-          {car.primaryImageUrl ? (
+          {imageUrl ? (
             <ListingImage
-              src={car.primaryImageUrl}
+              src={imageUrl}
               alt={`${title} ${car.year}`}
               fill
               loading="lazy"
@@ -74,11 +94,21 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
               <CarIcon size={40} strokeWidth={1} />
             </div>
           )}
+          {videoUrl ? <CarCardHoverVideo src={videoUrl} active={hoverPreview} /> : null}
         </div>
 
         <div className="absolute left-2 top-2 z-[1]">
           <ListingImageBadges car={car} />
         </div>
+
+        {videoUrl ? (
+          <div className="absolute bottom-2 left-2 z-[1]">
+            <span className="inline-flex items-center gap-1 rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-[2px]">
+              <VideoIcon size={11} />
+              {t('listing.card.video')}
+            </span>
+          </div>
+        ) : null}
 
         <div className="absolute right-2 top-2 z-10">
           <FavoriteButton carId={car.id} size="sm" onChanged={onFavoriteChange} />

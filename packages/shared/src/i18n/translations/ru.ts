@@ -253,6 +253,7 @@ const ru: TranslationDictionary = {
   'listing.media.angle.left':       'Левый бок',
   'listing.media.angle.right':      'Правый бок',
   'listing.media.angle.rearSeats':  'Задние сиденья',
+  'listing.card.video':             'Видео',
 
   'listing.gallery.openFullscreen': 'Открыть на весь экран',
   'listing.gallery.close':          'Закрыть',

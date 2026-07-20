@@ -82,10 +82,15 @@ public class CarResponse {
 
     public static CarResponse from(Car car) {
         String primaryImage = car.getMedia().stream()
+                .filter(m -> m.getMediaType() == MediaType.IMAGE)
                 .filter(CarMedia::isPrimary)
                 .map(CarMedia::getUrl)
                 .findFirst()
-                .orElse(car.getMedia().isEmpty() ? null : car.getMedia().get(0).getUrl());
+                .orElseGet(() -> car.getMedia().stream()
+                        .filter(m -> m.getMediaType() == MediaType.IMAGE)
+                        .map(CarMedia::getUrl)
+                        .findFirst()
+                        .orElse(null));
 
         List<MediaItem> mediaItems = car.getMedia().stream()
                 .map(m -> MediaItem.builder()

@@ -271,6 +271,7 @@ const az = {
   'listing.media.angle.left':       'Sol tərəf',
   'listing.media.angle.right':      'Sağ tərəf',
   'listing.media.angle.rearSeats':  'Arxa oturacaqlar',
+  'listing.card.video':             'Video',
 
   'listing.gallery.openFullscreen': 'Tam ekran bax',
   'listing.gallery.close':          'Bağla',
