@@ -355,6 +355,7 @@ const ru: TranslationDictionary = {
   'listing.create.modification':    'Модификация',
   'listing.create.seats':           'Количество мест',
   'listing.create.market':          'Рынок',
+  'listing.create.clearSelection':  'Сбросить выбор',
   'listing.create.extras':          'Оборудование',
   'listing.create.reviewHint':      'Проверьте данные и нажмите «Опубликовать». Объявление станет активным после модерации.',
   'listing.create.publish':         'Опубликовать',

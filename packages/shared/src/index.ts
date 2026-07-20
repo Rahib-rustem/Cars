@@ -15,6 +15,18 @@ export function formatMileage(km: number): string {
   return new Intl.NumberFormat('az-AZ').format(km) + ' km';
 }
 
+/** Digits only → "10 000" (thin space groups for AZ readability). */
+export function formatGroupedDigits(value: string | number): string {
+  const digits = String(value ?? '').replace(/\D/g, '');
+  if (!digits) return '';
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+}
+
+/** Strip grouping from a formatted number input. */
+export function parseGroupedDigits(value: string): string {
+  return value.replace(/\D/g, '');
+}
+
 export {
   formatDateTime,
   formatShortDate,

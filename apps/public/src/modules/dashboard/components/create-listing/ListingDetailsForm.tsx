@@ -8,11 +8,12 @@ import type {
   VehicleModelProfile,
   VehicleOption,
 } from '@cars/types';
-import { Input } from '@/design-system';
+import { cn, Input } from '@/design-system';
 import { RichTextEditor } from '@cars/ui/rich-text-editor';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
+import { formatGroupedDigits, parseGroupedDigits } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
@@ -53,6 +54,7 @@ type SectionId =
   | 'engineSpecs'
   | 'color'
   | 'market'
+  | 'extras'
   | 'price'
   | 'mileage'
   | 'location';
@@ -62,12 +64,16 @@ function sectionDomId(id: SectionId): string {
 }
 
 /** Smooth scroll to section — never past an unselected one (caller picks first incomplete). */
-function scrollToSection(id: SectionId, delayMs = 140) {
+function scrollToSection(
+  id: SectionId,
+  delayMs = 140,
+  block: ScrollLogicalPosition = 'start',
+) {
   window.requestAnimationFrame(() => {
     window.setTimeout(() => {
       document.getElementById(sectionDomId(id))?.scrollIntoView({
         behavior: 'smooth',
-        block: 'start',
+        block,
       });
     }, delayMs);
   });
@@ -125,6 +131,7 @@ const SCROLLABLE_INCOMPLETE = new Set<SectionId>([
   'engineSpecs',
   'color',
   'market',
+  'extras',
 ]);
 
 function FormSection({
@@ -132,19 +139,50 @@ function FormSection({
   label,
   error,
   children,
+  selectedLabel,
+  onClearSelected,
+  clearLabel,
 }: {
   id: SectionId;
   label: string;
   error?: string;
   children: ReactNode;
+  /** When set, picker collapses to a compact selected chip. */
+  selectedLabel?: string;
+  onClearSelected?: () => void;
+  clearLabel?: string;
 }) {
+  const collapsed = Boolean(selectedLabel && onClearSelected);
+
   return (
     <section
       id={sectionDomId(id)}
       className="scroll-mt-24 space-y-3 border-b border-gray-100 pb-6 last:border-b-0 last:pb-0"
     >
       <h3 className="text-sm font-semibold text-gray-900">{label}</h3>
-      {children}
+      {collapsed ? (
+        <button
+          type="button"
+          onClick={onClearSelected}
+          aria-label={clearLabel}
+          title={clearLabel}
+          className={cn(
+            'inline-flex max-w-full items-center gap-2 rounded-xl border-2 border-primary-500 bg-primary-50',
+            'px-3.5 py-2.5 text-left text-sm font-semibold text-primary-800 shadow-sm',
+            'transition-colors hover:border-primary-600 hover:bg-primary-100',
+          )}
+        >
+          <span className="min-w-0 truncate">{selectedLabel}</span>
+          <span
+            aria-hidden
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-500 text-xs font-bold leading-none text-white"
+          >
+            ×
+          </span>
+        </button>
+      ) : (
+        children
+      )}
       {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
     </section>
   );
@@ -224,7 +262,6 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
   useAutoSelectSingleOption({
     form,
     profile,
-    meta,
     yearOptions,
     hasCascade,
     onChange,
@@ -256,11 +293,14 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
 
   const showColorBlock = vehicleCoreReady;
   const hasMarkets = (meta?.markets?.length ?? 0) > 0;
+  const hasExtras = (meta?.extras?.length ?? 0) > 0;
   const showListingSpecs = Boolean(form.color.trim())
     && (!hasMarkets || Boolean(form.marketId));
 
   const prevErrorsKeyRef = useRef('');
   const prevIncompleteRef = useRef<SectionId | null>(null);
+  const prevMarketIdRef = useRef(form.marketId);
+  const prevColorForExtrasRef = useRef(form.color.trim());
 
   const firstIncomplete = useMemo(
     () => resolveFirstIncompleteSection(form, hasCascade, hasMods, hasMarkets),
@@ -297,8 +337,36 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
     if (prevIncompleteRef.current === firstIncomplete) return;
     prevIncompleteRef.current = firstIncomplete;
     if (!SCROLLABLE_INCOMPLETE.has(firstIncomplete)) return;
-    scrollToSection(firstIncomplete);
+    // Center cascade chips so auto-select is visible; start for denser pickers.
+    const isCascadeStep =
+      firstIncomplete === 'generation'
+      || firstIncomplete === 'fuelType'
+      || firstIncomplete === 'drivetrain'
+      || firstIncomplete === 'transmission'
+      || firstIncomplete === 'modification';
+    // Longer delay on cascade so the just-selected chip is visible before moving on.
+    scrollToSection(firstIncomplete, isCascadeStep ? 420 : 160, isCascadeStep ? 'center' : 'start');
   }, [firstIncomplete]);
+
+  // After Bazar (or color when no markets) — scroll Avadanlıq into view.
+  useEffect(() => {
+    const marketJustSelected = !prevMarketIdRef.current && Boolean(form.marketId);
+    prevMarketIdRef.current = form.marketId;
+
+    const colorJustSelected = !prevColorForExtrasRef.current && Boolean(form.color.trim());
+    prevColorForExtrasRef.current = form.color.trim();
+
+    if (!hasExtras) return;
+
+    if (marketJustSelected) {
+      scrollToSection('extras', 220, 'center');
+      return;
+    }
+
+    if (colorJustSelected && !hasMarkets) {
+      scrollToSection('extras', 220, 'center');
+    }
+  }, [form.marketId, form.color, hasMarkets, hasExtras]);
 
   function err(key: string): string | undefined {
     if (!errors.includes(key)) return undefined;
@@ -316,7 +384,31 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
 
   return (
     <div className="space-y-6">
-      <FormSection id="make" label={t('car.make')} error={err('make')}>
+      <FormSection
+        id="make"
+        label={t('car.make')}
+        error={err('make')}
+        selectedLabel={form.makeId && form.make ? form.make : undefined}
+        clearLabel={t('listing.create.clearSelection')}
+        onClearSelected={
+          form.makeId
+            ? () => {
+                onChange({
+                  make: '',
+                  makeId: '',
+                  model: '',
+                  modelId: '',
+                  year: '',
+                  color: '',
+                  marketId: '',
+                  marketName: '',
+                  extras: [],
+                  ...resetVehicleCascadeFields(),
+                });
+              }
+            : undefined
+        }
+      >
         <MakePicker
           value={form.make}
           makeId={form.makeId}
@@ -339,7 +431,29 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
       </FormSection>
 
       {showModel && (
-        <FormSection id="model" label={t('car.model')} error={err('model')}>
+        <FormSection
+          id="model"
+          label={t('car.model')}
+          error={err('model')}
+          selectedLabel={form.modelId && form.model ? form.model : undefined}
+          clearLabel={t('listing.create.clearSelection')}
+          onClearSelected={
+            form.modelId
+              ? () => {
+                  onChange({
+                    model: '',
+                    modelId: '',
+                    year: '',
+                    color: '',
+                    marketId: '',
+                    marketName: '',
+                    extras: [],
+                    ...resetVehicleCascadeFields(),
+                  });
+                }
+              : undefined
+          }
+        >
           <ModelPickerPanel
             makeId={form.makeId}
             makeName={form.make}
@@ -363,7 +477,27 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
       )}
 
       {showYear && (
-        <FormSection id="year" label={t('car.year')} error={err('year')}>
+        <FormSection
+          id="year"
+          label={t('car.year')}
+          error={err('year')}
+          selectedLabel={form.year || undefined}
+          clearLabel={t('listing.create.clearSelection')}
+          onClearSelected={
+            form.year
+              ? () => {
+                  onChange({
+                    year: '',
+                    color: '',
+                    marketId: '',
+                    marketName: '',
+                    extras: [],
+                    ...resetVehicleCascadeFields(),
+                  });
+                }
+              : undefined
+          }
+        >
           <ModelYearMenu
             makeId={form.makeId}
             modelId={form.modelId}
@@ -592,15 +726,14 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
 
           {Boolean(form.color.trim())
             && (!hasMarkets || Boolean(form.marketId))
-            && (meta?.extras?.length ?? 0) > 0 && (
-            <section className="space-y-3 border-b border-gray-100 pb-6">
-              <h3 className="text-sm font-semibold text-gray-900">{t('listing.create.extras')}</h3>
+            && hasExtras && (
+            <FormSection id="extras" label={t('listing.create.extras')}>
               <ExtrasPicker
                 options={meta?.extras ?? []}
                 value={form.extras}
                 onChange={(extras) => onChange({ extras })}
               />
-            </section>
+            </FormSection>
           )}
         </>
       )}
@@ -609,21 +742,21 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
         <>
           <FormSection id="price" label={`${t('car.price')} (AZN)`} error={err('price')}>
             <Input
-              type="number"
-              placeholder="25000"
-              min={0}
-              value={form.price}
-              onChange={(e) => onChange({ price: e.target.value })}
+              type="text"
+              inputMode="numeric"
+              placeholder={formatGroupedDigits('25000')}
+              value={formatGroupedDigits(form.price)}
+              onChange={(e) => onChange({ price: parseGroupedDigits(e.target.value) })}
             />
           </FormSection>
 
           <FormSection id="mileage" label={`${t('car.mileage')} (km)`} error={err('mileage')}>
             <Input
-              type="number"
-              placeholder="80000"
-              min={0}
-              value={form.mileage}
-              onChange={(e) => onChange({ mileage: e.target.value })}
+              type="text"
+              inputMode="numeric"
+              placeholder={formatGroupedDigits('80000')}
+              value={formatGroupedDigits(form.mileage)}
+              onChange={(e) => onChange({ mileage: parseGroupedDigits(e.target.value) })}
             />
           </FormSection>
 

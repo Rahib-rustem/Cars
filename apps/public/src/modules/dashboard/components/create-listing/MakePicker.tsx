@@ -25,7 +25,7 @@ function MakeGrid({
   onSelect: (make: VehicleMake) => void;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       {makes.map((make) => {
         const active = make.id === makeId;
         return (
@@ -36,7 +36,7 @@ function MakeGrid({
             className={cn(
               'flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 text-left transition-colors',
               active
-                ? 'border-primary-500 bg-primary-50 shadow-sm'
+                ? 'border-primary-500 bg-primary-50'
                 : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
             )}
           >
@@ -205,10 +205,10 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
 
   if (embedded) {
     return (
-      <div className="flex flex-col gap-3">
+      <div className="flex w-full flex-col gap-3">
         {searchInput}
         {error && <p className="text-xs text-red-600">{error}</p>}
-        <div className="max-h-[min(420px,50vh)] overflow-y-auto pr-1">{browse}</div>
+        <div className="max-h-[min(560px,65vh)] w-full overflow-y-auto pr-1">{browse}</div>
       </div>
     );
   }

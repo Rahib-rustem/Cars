@@ -41,71 +41,133 @@ interface Props {
 }
 
 export function CarAngleArt({ angleId, className }: { angleId: string; className?: string }) {
-  const common = cn('h-10 w-full', className ?? 'text-gray-400');
+  const common = cn('h-11 w-full text-sky-600', className);
 
   if (angleId === 'front') {
     return (
-      <svg viewBox="0 0 80 40" className={common} aria-hidden>
-        <rect x="14" y="14" width="52" height="18" rx="6" fill="currentColor" opacity="0.15" />
-        <rect x="22" y="10" width="36" height="10" rx="4" fill="currentColor" opacity="0.35" />
-        <circle cx="22" cy="32" r="5" fill="currentColor" opacity="0.5" />
-        <circle cx="58" cy="32" r="5" fill="currentColor" opacity="0.5" />
-        <rect x="30" y="14" width="8" height="6" rx="1" fill="currentColor" opacity="0.55" />
-        <rect x="42" y="14" width="8" height="6" rx="1" fill="currentColor" opacity="0.55" />
+      <svg viewBox="0 0 96 56" fill="none" className={common} aria-hidden>
+        <path
+          d="M20 36c0-2 1.5-4 4-5l6-8c1.5-2 4-3.5 6.5-3.5h23c2.5 0 5 1.5 6.5 3.5l6 8c2.5 1 4 3 4 5v6c0 2-1.5 3.5-3.5 3.5H23.5C21.5 45.5 20 44 20 42v-6Z"
+          fill="currentColor"
+          opacity="0.12"
+        />
+        <path
+          d="M28 24.5h40c1.2 0 2.3.7 2.9 1.8l4.2 7.2c.3.5.1 1.2-.4 1.5-.3.2-.7.2-1 .1l-5.2-1.5H27.5l-5.2 1.5c-.5.1-1 0-1.3-.4-.3-.4-.3-1 0-1.4l4.2-7.2c.6-1.1 1.7-1.8 2.9-1.8Z"
+          fill="currentColor"
+          opacity="0.22"
+        />
+        <path
+          d="M30 25.5h36l3.5 6.5H26.5L30 25.5Z"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+          opacity="0.85"
+        />
+        <rect x="33" y="27" width="12" height="4.5" rx="1" fill="currentColor" opacity="0.55" />
+        <rect x="51" y="27" width="12" height="4.5" rx="1" fill="currentColor" opacity="0.55" />
+        <path d="M24 34.5h48" stroke="currentColor" strokeWidth="1.4" opacity="0.45" />
+        <circle cx="30" cy="40" r="5" fill="currentColor" opacity="0.2" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="66" cy="40" r="5" fill="currentColor" opacity="0.2" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="30" cy="40" r="2" fill="currentColor" opacity="0.55" />
+        <circle cx="66" cy="40" r="2" fill="currentColor" opacity="0.55" />
+        <path d="M42 36.5h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
       </svg>
     );
   }
 
   if (angleId === 'rear') {
     return (
-      <svg viewBox="0 0 80 40" className={common} aria-hidden>
-        <rect x="14" y="14" width="52" height="18" rx="6" fill="currentColor" opacity="0.15" />
-        <rect x="22" y="20" width="36" height="10" rx="4" fill="currentColor" opacity="0.35" />
-        <circle cx="22" cy="32" r="5" fill="currentColor" opacity="0.5" />
-        <circle cx="58" cy="32" r="5" fill="currentColor" opacity="0.5" />
-        <rect x="34" y="16" width="12" height="4" rx="1" fill="currentColor" opacity="0.55" />
+      <svg viewBox="0 0 96 56" fill="none" className={common} aria-hidden>
+        <path
+          d="M22 30c0-2 1.2-3.5 3-4.2l5-7.3c1.4-2 3.8-3.2 6.3-3.2h24c2.5 0 4.9 1.2 6.3 3.2l5 7.3c1.8.7 3 2.2 3 4.2v8.5c0 1.9-1.5 3.5-3.4 3.5H25.4C23.5 42 22 40.4 22 38.5V30Z"
+          fill="currentColor"
+          opacity="0.12"
+        />
+        <path
+          d="M30 23h36c1.1 0 2.1.6 2.6 1.6l3.8 7.4H23.6l3.8-7.4c.5-1 1.5-1.6 2.6-1.6Z"
+          fill="currentColor"
+          opacity="0.2"
+        />
+        <path
+          d="M30 23.5h36l3.5 7H26.5l3.5-7Z"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+          opacity="0.85"
+        />
+        <rect x="28" y="26" width="10" height="3.5" rx="1" fill="currentColor" opacity="0.55" />
+        <rect x="58" y="26" width="10" height="3.5" rx="1" fill="currentColor" opacity="0.55" />
+        <rect x="40" y="27" width="16" height="3" rx="1" fill="currentColor" opacity="0.35" />
+        <path d="M24 33h48" stroke="currentColor" strokeWidth="1.4" opacity="0.4" />
+        <circle cx="31" cy="39.5" r="5" fill="currentColor" opacity="0.2" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="65" cy="39.5" r="5" fill="currentColor" opacity="0.2" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="31" cy="39.5" r="2" fill="currentColor" opacity="0.55" />
+        <circle cx="65" cy="39.5" r="2" fill="currentColor" opacity="0.55" />
       </svg>
     );
   }
 
   if (angleId === 'interior') {
     return (
-      <svg viewBox="0 0 80 40" className={common} aria-hidden>
-        <rect x="10" y="8" width="60" height="26" rx="5" fill="currentColor" opacity="0.12" />
-        <circle cx="40" cy="22" r="10" fill="none" stroke="currentColor" strokeWidth="2.5" opacity="0.55" />
-        <circle cx="40" cy="22" r="3" fill="currentColor" opacity="0.55" />
-        <rect x="14" y="12" width="16" height="8" rx="2" fill="currentColor" opacity="0.25" />
-        <rect x="50" y="12" width="16" height="8" rx="2" fill="currentColor" opacity="0.25" />
-        <rect x="24" y="30" width="32" height="3" rx="1" fill="currentColor" opacity="0.35" />
+      <svg viewBox="0 0 96 56" fill="none" className={common} aria-hidden>
+        <path
+          d="M16 18c0-2.2 1.8-4 4-4h56c2.2 0 4 1.8 4 4v22c0 2.2-1.8 4-4 4H20c-2.2 0-4-1.8-4-4V18Z"
+          fill="currentColor"
+          opacity="0.1"
+        />
+        <path
+          d="M20 16.5h56c1.4 0 2.5 1.1 2.5 2.5v6.5H17.5V19c0-1.4 1.1-2.5 2.5-2.5Z"
+          fill="currentColor"
+          opacity="0.18"
+        />
+        <rect x="22" y="19" width="18" height="5" rx="1.5" fill="currentColor" opacity="0.35" />
+        <rect x="56" y="19" width="18" height="5" rx="1.5" fill="currentColor" opacity="0.35" />
+        <circle cx="48" cy="33" r="9" stroke="currentColor" strokeWidth="2" opacity="0.75" />
+        <circle cx="48" cy="33" r="5.5" stroke="currentColor" strokeWidth="1.4" opacity="0.4" />
+        <circle cx="48" cy="33" r="2" fill="currentColor" opacity="0.7" />
+        <path d="M48 24v3.5M48 38.5V42M39 33h3.5M53.5 33H57" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" opacity="0.55" />
+        <path d="M24 42h48" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.35" />
+        <rect x="28" y="36" width="10" height="4" rx="1" fill="currentColor" opacity="0.25" />
+        <rect x="58" y="36" width="10" height="4" rx="1" fill="currentColor" opacity="0.25" />
       </svg>
     );
   }
 
   if (angleId === 'left' || angleId === 'right') {
     return (
-      <svg viewBox="0 0 80 40" className={common} aria-hidden>
-        <rect x="18" y="16" width="44" height="14" rx="5" fill="currentColor" opacity="0.2" />
-        <rect x="26" y="10" width="28" height="10" rx="4" fill="currentColor" opacity="0.35" />
-        <circle cx="24" cy="30" r="5" fill="currentColor" opacity="0.5" />
-        <circle cx="56" cy="30" r="5" fill="currentColor" opacity="0.5" />
+      <svg viewBox="0 0 96 56" fill="none" className={common} aria-hidden>
+        <path
+          d="M18 34c1-6 6-10 12-12l8-6c2-1.5 4.5-2.2 7-2.2h20c3 0 5.5 1.2 7.5 3.2l6 6.5c4 1.5 7.5 5 8.5 10.5v5c0 2-1.5 3.5-3.5 3.5H21.5C19.5 42.5 18 41 18 39v-5Z"
+          fill="currentColor"
+          opacity="0.14"
+        />
+        <path
+          d="M28 18.5h28c2 0 3.8.9 5 2.4l5 6.1H24l4-6.5c1.1-1.4 2.8-2 5-2Z"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+          opacity="0.8"
+        />
+        <circle cx="30" cy="38" r="5" fill="currentColor" opacity="0.2" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="68" cy="38" r="5" fill="currentColor" opacity="0.2" stroke="currentColor" strokeWidth="1.5" />
       </svg>
     );
   }
 
   if (angleId === 'rearSeats') {
     return (
-      <svg viewBox="0 0 80 40" className={common} aria-hidden>
-        <rect x="12" y="10" width="56" height="22" rx="5" fill="currentColor" opacity="0.15" />
-        <rect x="18" y="14" width="18" height="12" rx="2" fill="currentColor" opacity="0.4" />
-        <rect x="44" y="14" width="18" height="12" rx="2" fill="currentColor" opacity="0.4" />
-        <rect x="30" y="26" width="20" height="4" rx="1" fill="currentColor" opacity="0.35" />
+      <svg viewBox="0 0 96 56" fill="none" className={common} aria-hidden>
+        <rect x="14" y="14" width="68" height="28" rx="6" fill="currentColor" opacity="0.1" />
+        <rect x="20" y="18" width="22" height="14" rx="3" fill="currentColor" opacity="0.35" />
+        <rect x="54" y="18" width="22" height="14" rx="3" fill="currentColor" opacity="0.35" />
+        <rect x="36" y="34" width="24" height="4" rx="1.5" fill="currentColor" opacity="0.4" />
       </svg>
     );
   }
 
   return (
-    <svg viewBox="0 0 80 40" className={common} aria-hidden>
-      <rect x="20" y="14" width="40" height="14" rx="5" fill="currentColor" opacity="0.25" />
+    <svg viewBox="0 0 96 56" fill="none" className={common} aria-hidden>
+      <rect x="24" y="18" width="48" height="20" rx="6" fill="currentColor" opacity="0.25" />
     </svg>
   );
 }

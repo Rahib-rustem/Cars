@@ -118,13 +118,13 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
 
   return (
     <>
-      <div className={cn('mx-auto space-y-8', wideMediaStep && detailsReady ? 'max-w-4xl' : 'max-w-2xl')}>
+      <div className={cn('mx-auto w-full space-y-8', wideMediaStep ? 'max-w-5xl' : 'max-w-4xl')}>
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{t('nav.post')}</h1>
           <p className="mt-1 text-sm text-gray-500">{t('listing.create.subtitle')}</p>
         </div>
 
-        <div className="rounded-2xl border-2 border-gray-200 bg-white p-6 shadow-lg">
+        <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
           <ListingDetailsForm form={form} errors={[]} onChange={patch} />
         </div>
 

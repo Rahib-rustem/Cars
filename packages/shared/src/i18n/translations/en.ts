@@ -363,6 +363,7 @@ const en: TranslationDictionary = {
   'listing.create.modification':    'Modification',
   'listing.create.seats':           'Seats',
   'listing.create.market':          'Market',
+  'listing.create.clearSelection':  'Clear selection',
   'listing.create.extras':          'Equipment',
   'listing.create.reviewHint':      'Review your details and click "Publish listing". Your listing goes live after moderation.',
   'listing.create.publish':         'Publish listing',

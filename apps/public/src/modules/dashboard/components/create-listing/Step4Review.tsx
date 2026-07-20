@@ -6,8 +6,7 @@ import { VideoIcon } from '@cars/ui/icons';
 import { MediaPreviewLightbox } from '@cars/ui/listing-media';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { formatPrice } from '@cars/shared';
-import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@cars/shared';
+import { formatMileage, formatPrice, FUEL_TYPE_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@cars/shared';
 import { cn } from '@/design-system';
 import type { ListingFormState } from './listingFormSchema';
 import { deriveConditionFromMileage } from './listingFormSchema';
@@ -35,7 +34,7 @@ export function Step4Review({ form, showGuestHint }: Props) {
   const specs: { label: string; value: string | number | undefined }[] = [
     { label: t('car.year'), value: form.year },
     { label: t('car.price'), value: form.price ? formatPrice(Number(form.price)) : '' },
-    { label: `${t('car.mileage')} (km)`, value: form.mileage },
+    { label: `${t('car.mileage')} (km)`, value: form.mileage !== '' ? formatMileage(Number(form.mileage)) : '' },
     { label: t('car.fuel'), value: form.fuelType ? FUEL_TYPE_LABELS[form.fuelType] : '' },
     { label: t('car.transmission'), value: form.transmission ? TRANSMISSION_LABELS[form.transmission] : '' },
     { label: t('car.condition'), value: CONDITION_LABELS[deriveConditionFromMileage(form.mileage)] },

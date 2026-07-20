@@ -373,6 +373,7 @@ const az = {
   'listing.create.modification':    'Modifikasiya',
   'listing.create.seats':           'Yerlərin sayı',
   'listing.create.market':          'Bazar',
+  'listing.create.clearSelection':  'Seçimi ləğv et',
   'listing.create.extras':          'Avadanlıq',
   'listing.create.reviewHint':      'Məlumatları yoxlayın və "Elan yayımla" düyməsini basın. Elanınız moderasiyadan keçdikdən sonra aktiv olacaq.',
   'listing.create.publish':         'Elan yayımla',
