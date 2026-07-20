@@ -28,6 +28,12 @@ export const AVAILABILITY_OPTIONS = [
   { value: 'true', labelKey: 'listing.filters.availabilityByOrder' },
 ] as const;
 
+export const SELLER_TYPE_OPTIONS = [
+  { value: '', labelKey: 'listing.filters.sellerAll' },
+  { value: 'dealer', labelKey: 'listing.filters.sellerDealers' },
+  { value: 'private', labelKey: 'listing.filters.sellerPrivate' },
+] as const;
+
 export const POPULAR_CITIES = ['Bakı', 'Gəncə', 'Sumqayıt', 'Mingəçevir', 'Şirvan', 'Naxçıvan'] as const;
 
 /** Fallback popular makes if catalog API is unavailable */
@@ -51,6 +57,7 @@ const FILTER_KEYS = [
   'yearMax',
   'priceMin',
   'priceMax',
+  'mileageMin',
   'mileageMax',
   'fuelType',
   'transmission',
@@ -60,6 +67,16 @@ const FILTER_KEYS = [
   'availableByOrder',
   'creditAvailable',
   'barterPossible',
+  'color',
+  'drivetrain',
+  'engineSizeMin',
+  'engineSizeMax',
+  'horsepowerMin',
+  'horsepowerMax',
+  'seats',
+  'marketId',
+  'sellerType',
+  'extras',
   'sort',
 ] as const;
 
@@ -74,7 +91,14 @@ export function buildSearchParams(values: CarFilterValues): URLSearchParams {
   const params = new URLSearchParams();
   FILTER_KEYS.forEach((key) => {
     const val = values[key]?.trim();
-    if (val) params.set(key, val);
+    if (!val) return;
+    if (key === 'extras') {
+      val.split(',').map((s) => s.trim()).filter(Boolean).forEach((extra) => {
+        params.append('extras', extra);
+      });
+      return;
+    }
+    params.set(key, val);
   });
   return params;
 }
@@ -107,6 +131,15 @@ export function getActiveFilterChips(
     availabilityByOrder: string;
     credit: string;
     barter: string;
+    color: string;
+    drivetrain: string;
+    engine: string;
+    power: string;
+    seats: string;
+    market: string;
+    sellerDealers: string;
+    sellerPrivate: string;
+    extras: string;
     fuelLabels: Record<string, string>;
     transmissionLabels: Record<string, string>;
     conditionLabels: Record<string, string>;
@@ -127,11 +160,10 @@ export function getActiveFilterChips(
     const to = values.priceMax ? `${Number(values.priceMax).toLocaleString('az-AZ')}` : '…';
     chips.push({ key: 'price', label: `${labels.price}: ${from}–${to} ₼` });
   }
-  if (values.mileageMax) {
-    chips.push({
-      key: 'mileageMax',
-      label: `${labels.mileage}: ≤ ${Number(values.mileageMax).toLocaleString('az-AZ')} km`,
-    });
+  if (values.mileageMin || values.mileageMax) {
+    const from = values.mileageMin ? Number(values.mileageMin).toLocaleString('az-AZ') : '…';
+    const to = values.mileageMax ? Number(values.mileageMax).toLocaleString('az-AZ') : '…';
+    chips.push({ key: 'mileage', label: `${labels.mileage}: ${from}–${to} km` });
   }
   if (values.fuelType) {
     chips.push({
@@ -171,6 +203,27 @@ export function getActiveFilterChips(
   if (values.barterPossible === 'true') {
     chips.push({ key: 'barterPossible', label: labels.barter });
   }
+  if (values.color) chips.push({ key: 'color', label: `${labels.color}: ${values.color}` });
+  if (values.drivetrain) chips.push({ key: 'drivetrain', label: `${labels.drivetrain}: ${values.drivetrain}` });
+  if (values.engineSizeMin || values.engineSizeMax) {
+    chips.push({
+      key: 'engine',
+      label: `${labels.engine}: ${values.engineSizeMin || '…'}–${values.engineSizeMax || '…'}`,
+    });
+  }
+  if (values.horsepowerMin || values.horsepowerMax) {
+    chips.push({
+      key: 'power',
+      label: `${labels.power}: ${values.horsepowerMin || '…'}–${values.horsepowerMax || '…'}`,
+    });
+  }
+  if (values.seats) chips.push({ key: 'seats', label: `${labels.seats}: ${values.seats}` });
+  if (values.marketId) chips.push({ key: 'marketId', label: labels.market });
+  if (values.sellerType === 'dealer') chips.push({ key: 'sellerType', label: labels.sellerDealers });
+  if (values.sellerType === 'private') chips.push({ key: 'sellerType', label: labels.sellerPrivate });
+  if (values.extras) {
+    chips.push({ key: 'extras', label: `${labels.extras}: ${values.extras.split(',').length}` });
+  }
 
   return chips;
 }
@@ -183,8 +236,72 @@ export function removeFilterGroup(values: CarFilterValues, chipKey: string): Car
   } else if (chipKey === 'price') {
     delete next.priceMin;
     delete next.priceMax;
+  } else if (chipKey === 'mileage') {
+    delete next.mileageMin;
+    delete next.mileageMax;
+  } else if (chipKey === 'engine') {
+    delete next.engineSizeMin;
+    delete next.engineSizeMax;
+  } else if (chipKey === 'power') {
+    delete next.horsepowerMin;
+    delete next.horsepowerMax;
   } else {
     delete next[chipKey];
   }
   return next;
+}
+
+export function parseExtrasParam(raw: string | undefined): string[] {
+  if (!raw?.trim()) return [];
+  return raw.split(',').map((s) => s.trim()).filter(Boolean);
+}
+
+export function toggleExtraValue(current: string | undefined, extra: string): string {
+  const set = new Set(parseExtrasParam(current));
+  if (set.has(extra)) set.delete(extra);
+  else set.add(extra);
+  return [...set].join(',');
+}
+
+/** Normalize Next.js searchParams (string | string[]) into flat filter values. */
+export function normalizeFilterParams(
+  raw: Record<string, string | string[] | undefined>,
+): CarFilterValues {
+  const out: CarFilterValues = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (value == null) continue;
+    if (Array.isArray(value)) {
+      const parts = value.map((v) => String(v).trim()).filter(Boolean);
+      if (!parts.length) continue;
+      out[key] = key === 'extras' ? parts.join(',') : parts[parts.length - 1];
+    } else {
+      const s = String(value).trim();
+      if (s) out[key] = s;
+    }
+  }
+  return out;
+}
+
+export const ADVANCED_FILTER_KEYS = [
+  'bodyType',
+  'mileageMin',
+  'mileageMax',
+  'fuelType',
+  'transmission',
+  'color',
+  'drivetrain',
+  'engineSizeMin',
+  'engineSizeMax',
+  'horsepowerMin',
+  'horsepowerMax',
+  'seats',
+  'marketId',
+  'sellerType',
+  'extras',
+] as const;
+
+export function countAdvancedFilters(values: CarFilterValues): number {
+  let count = ADVANCED_FILTER_KEYS.filter((key) => Boolean(values[key]?.trim())).length;
+  if (values.sort && values.sort !== 'createdAt,desc') count += 1;
+  return count;
 }

@@ -17,6 +17,7 @@ public class CarSpecification {
             Integer yearMax,
             BigDecimal priceMin,
             BigDecimal priceMax,
+            Integer mileageMin,
             Integer mileageMax,
             FuelType fuelType,
             Transmission transmission,
@@ -26,6 +27,16 @@ public class CarSpecification {
             Boolean availableByOrder,
             Boolean creditAvailable,
             Boolean barterPossible,
+            String color,
+            String drivetrain,
+            Integer engineSizeMin,
+            Integer engineSizeMax,
+            Integer horsepowerMin,
+            Integer horsepowerMax,
+            Integer seats,
+            String marketId,
+            String sellerType,
+            List<String> extras,
             CarStatus status
     ) {
         return (root, query, cb) -> {
@@ -52,6 +63,9 @@ public class CarSpecification {
             if (priceMax != null) {
                 predicates.add(cb.lessThanOrEqualTo(root.get("price"), priceMax));
             }
+            if (mileageMin != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("mileage"), mileageMin));
+            }
             if (mileageMax != null) {
                 predicates.add(cb.lessThanOrEqualTo(root.get("mileage"), mileageMax));
             }
@@ -71,7 +85,6 @@ public class CarSpecification {
             if (StringUtils.hasText(location)) {
                 predicates.add(cb.like(cb.lower(root.get("location")), "%" + location.toLowerCase() + "%"));
             }
-            // Hamısı / Satışdadır / Sifarişlə
             if (availableByOrder != null) {
                 predicates.add(cb.equal(root.get("availableByOrder"), availableByOrder));
             }
@@ -80,6 +93,44 @@ public class CarSpecification {
             }
             if (Boolean.TRUE.equals(barterPossible)) {
                 predicates.add(cb.isTrue(root.get("barterPossible")));
+            }
+            if (StringUtils.hasText(color)) {
+                predicates.add(cb.like(cb.lower(root.get("color")), "%" + color.toLowerCase() + "%"));
+            }
+            if (StringUtils.hasText(drivetrain)) {
+                predicates.add(cb.like(cb.lower(root.get("drivetrain")), "%" + drivetrain.toLowerCase() + "%"));
+            }
+            if (engineSizeMin != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("engineSize"), engineSizeMin));
+            }
+            if (engineSizeMax != null) {
+                predicates.add(cb.lessThanOrEqualTo(root.get("engineSize"), engineSizeMax));
+            }
+            if (horsepowerMin != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("horsepower"), horsepowerMin));
+            }
+            if (horsepowerMax != null) {
+                predicates.add(cb.lessThanOrEqualTo(root.get("horsepower"), horsepowerMax));
+            }
+            if (seats != null) {
+                predicates.add(cb.equal(root.get("seats"), seats));
+            }
+            if (StringUtils.hasText(marketId)) {
+                predicates.add(cb.equal(root.get("marketId"), marketId));
+            }
+            if (StringUtils.hasText(sellerType)) {
+                if ("dealer".equalsIgnoreCase(sellerType)) {
+                    predicates.add(cb.isNotNull(root.get("dealer")));
+                } else if ("private".equalsIgnoreCase(sellerType)) {
+                    predicates.add(cb.isNull(root.get("dealer")));
+                }
+            }
+            if (extras != null) {
+                for (String extra : extras) {
+                    if (!StringUtils.hasText(extra)) continue;
+                    String needle = extra.trim().toLowerCase();
+                    predicates.add(cb.like(cb.lower(root.get("extras")), "%" + needle + "%"));
+                }
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));

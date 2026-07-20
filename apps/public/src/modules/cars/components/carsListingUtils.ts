@@ -4,7 +4,15 @@ export const DEFAULT_LISTING_SORT = 'createdAt,desc';
 export function buildCarsApiQuery(searchParams: Record<string, string>, page: number): string {
   const params = new URLSearchParams();
   Object.entries(searchParams).forEach(([k, v]) => {
-    if (v && k !== 'page') params.set(k, v);
+    if (!v || k === 'page') return;
+    if (k === 'extras') {
+      v.split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .forEach((extra) => params.append('extras', extra));
+      return;
+    }
+    params.set(k, v);
   });
   params.set('page', String(page));
   if (!params.has('size')) params.set('size', String(DEFAULT_LISTING_PAGE_SIZE));
@@ -15,7 +23,15 @@ export function buildCarsApiQuery(searchParams: Record<string, string>, page: nu
 export function listingFilterKey(searchParams: Record<string, string>): string {
   const params = new URLSearchParams();
   Object.entries(searchParams).forEach(([k, v]) => {
-    if (v && k !== 'page') params.set(k, v);
+    if (!v || k === 'page') return;
+    if (k === 'extras') {
+      v.split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .forEach((extra) => params.append('extras', extra));
+      return;
+    }
+    params.set(k, v);
   });
   return params.toString();
 }

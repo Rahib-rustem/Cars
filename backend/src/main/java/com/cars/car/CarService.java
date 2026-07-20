@@ -38,16 +38,26 @@ public class CarService {
     @Transactional(readOnly = true)
     public Page<CarResponse> getCars(
             String make, String model, Integer yearMin, Integer yearMax,
-            BigDecimal priceMin, BigDecimal priceMax, Integer mileageMax,
+            BigDecimal priceMin, BigDecimal priceMax,
+            Integer mileageMin, Integer mileageMax,
             FuelType fuelType, Transmission transmission, CarCondition condition,
             String bodyType, String location,
             Boolean availableByOrder, Boolean creditAvailable, Boolean barterPossible,
+            String color, String drivetrain,
+            Integer engineSizeMin, Integer engineSizeMax,
+            Integer horsepowerMin, Integer horsepowerMax,
+            Integer seats, String marketId, String sellerType,
+            java.util.List<String> extras,
             Pageable pageable
     ) {
         Specification<Car> spec = CarSpecification.filter(
-                make, model, yearMin, yearMax, priceMin, priceMax, mileageMax,
+                make, model, yearMin, yearMax, priceMin, priceMax,
+                mileageMin, mileageMax,
                 fuelType, transmission, condition, bodyType, location,
-                availableByOrder, creditAvailable, barterPossible, CarStatus.ACTIVE
+                availableByOrder, creditAvailable, barterPossible,
+                color, drivetrain, engineSizeMin, engineSizeMax,
+                horsepowerMin, horsepowerMax, seats, marketId, sellerType, extras,
+                CarStatus.ACTIVE
         );
         return carRepository.findAll(spec, pageable).map(CarResponse::from);
     }

@@ -12,6 +12,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/cars")
@@ -28,6 +29,7 @@ public class CarController {
             @RequestParam(required = false) Integer yearMax,
             @RequestParam(required = false) BigDecimal priceMin,
             @RequestParam(required = false) BigDecimal priceMax,
+            @RequestParam(required = false) Integer mileageMin,
             @RequestParam(required = false) Integer mileageMax,
             @RequestParam(required = false) FuelType fuelType,
             @RequestParam(required = false) Transmission transmission,
@@ -37,12 +39,26 @@ public class CarController {
             @RequestParam(required = false) Boolean availableByOrder,
             @RequestParam(required = false) Boolean creditAvailable,
             @RequestParam(required = false) Boolean barterPossible,
+            @RequestParam(required = false) String color,
+            @RequestParam(required = false) String drivetrain,
+            @RequestParam(required = false) Integer engineSizeMin,
+            @RequestParam(required = false) Integer engineSizeMax,
+            @RequestParam(required = false) Integer horsepowerMin,
+            @RequestParam(required = false) Integer horsepowerMax,
+            @RequestParam(required = false) Integer seats,
+            @RequestParam(required = false) String marketId,
+            @RequestParam(required = false) String sellerType,
+            @RequestParam(required = false) List<String> extras,
             @PageableDefault(size = 12, sort = "createdAt") Pageable pageable
     ) {
         return ResponseEntity.ok(carService.getCars(
-                make, model, yearMin, yearMax, priceMin, priceMax, mileageMax,
+                make, model, yearMin, yearMax, priceMin, priceMax,
+                mileageMin, mileageMax,
                 fuelType, transmission, condition, bodyType, location,
-                availableByOrder, creditAvailable, barterPossible, pageable
+                availableByOrder, creditAvailable, barterPossible,
+                color, drivetrain, engineSizeMin, engineSizeMax,
+                horsepowerMin, horsepowerMax, seats, marketId, sellerType, extras,
+                pageable
         ));
     }
 

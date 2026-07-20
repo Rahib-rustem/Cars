@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 interface PageProps {
-  searchParams: Promise<Record<string, string>>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export default async function HomePage({ searchParams }: PageProps) {
