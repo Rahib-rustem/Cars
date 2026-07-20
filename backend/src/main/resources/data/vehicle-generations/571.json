@@ -16,13 +16,13 @@
           "yearsLabel": "2009 – 2015",
           "yearFrom": 2009,
           "yearTo": 2015,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2F7a976011-5393-4a87-abad-43cd173faeb2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2F7a976011-5393-4a87-abad-43cd173faeb2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/8da03508e91faa6bfe34.jpg",
+          "thumbnailUrl": "catalog/thumbs/4272d985d0381c187bad.jpg",
           "categories": [
             {
               "id": "3",
               "name": "Kupe",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
               "modifications": [
                 {
                   "id": "35590",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "3",
                   "categoryName": "Kupe",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -45,8 +45,8 @@
                   "powerHp": 21,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2F7a976011-5393-4a87-abad-43cd173faeb2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2F7a976011-5393-4a87-abad-43cd173faeb2%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/8da03508e91faa6bfe34.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4272d985d0381c187bad.jpg"
                 }
               ]
             }
@@ -64,13 +64,13 @@
           "yearsLabel": "2008 – 2010",
           "yearFrom": 2008,
           "yearTo": 2010,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2Fefe6048b-5b32-44cf-9d9e-564cfc718033%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2Fefe6048b-5b32-44cf-9d9e-564cfc718033%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/87a1d6308f2af03de91f.jpg",
+          "thumbnailUrl": "catalog/thumbs/ec02b4072dcd62d15a85.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "9741",
@@ -81,7 +81,7 @@
                   "generationName": "I",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -93,8 +93,8 @@
                   "powerHp": 21,
                   "seats": 4,
                   "doors": 3,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2Fefe6048b-5b32-44cf-9d9e-564cfc718033%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2Fefe6048b-5b32-44cf-9d9e-564cfc718033%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/87a1d6308f2af03de91f.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ec02b4072dcd62d15a85.jpg"
                 }
               ]
             }
@@ -106,13 +106,13 @@
           "yearsLabel": "2010 – 2014",
           "yearFrom": 2010,
           "yearTo": 2014,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2F1301f811-00a6-49cf-adbf-0f4196fa5588%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2F1301f811-00a6-49cf-adbf-0f4196fa5588%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/9cb6580a7246cc455027.jpg",
+          "thumbnailUrl": "catalog/thumbs/2fed1751f2d097765555.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "9780",
@@ -123,7 +123,7 @@
                   "generationName": "I Restaylinq",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -135,8 +135,8 @@
                   "powerHp": 21,
                   "seats": 4,
                   "doors": 3,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2F1301f811-00a6-49cf-adbf-0f4196fa5588%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2F1301f811-00a6-49cf-adbf-0f4196fa5588%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/9cb6580a7246cc455027.jpg",
+                  "thumbnailUrl": "catalog/thumbs/2fed1751f2d097765555.jpg"
                 }
               ]
             }
@@ -148,13 +148,13 @@
           "yearsLabel": "2014 – 2016",
           "yearFrom": 2014,
           "yearTo": 2016,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2Fad0266b4-93ae-4e81-bca3-e7f423c22700%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2Fad0266b4-93ae-4e81-bca3-e7f423c22700%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "photoUrl": "catalog/photos/63914182a457fe4e5c52.jpg",
+          "thumbnailUrl": "catalog/thumbs/451f0fd12211085b6cd9.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "9783",
@@ -165,7 +165,7 @@
                   "generationName": "II",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -177,8 +177,8 @@
                   "powerHp": 21,
                   "seats": 4,
                   "doors": 3,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2Fad0266b4-93ae-4e81-bca3-e7f423c22700%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2Fad0266b4-93ae-4e81-bca3-e7f423c22700%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                  "photoUrl": "catalog/photos/63914182a457fe4e5c52.jpg",
+                  "thumbnailUrl": "catalog/thumbs/451f0fd12211085b6cd9.jpg"
                 }
               ]
             }
@@ -190,13 +190,13 @@
           "yearsLabel": "2016 – 2019",
           "yearFrom": 2016,
           "yearTo": 2019,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2F4f40b6f3-db55-4997-9586-2813e06a72a8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2F4f40b6f3-db55-4997-9586-2813e06a72a8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/e4a0c1c4545b8e5150c0.jpg",
+          "thumbnailUrl": "catalog/thumbs/662cebae422214d33e3c.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "9785",
@@ -207,7 +207,7 @@
                   "generationName": "II Restaylinq",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -219,8 +219,8 @@
                   "powerHp": 21,
                   "seats": 4,
                   "doors": 3,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2F4f40b6f3-db55-4997-9586-2813e06a72a8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2F4f40b6f3-db55-4997-9586-2813e06a72a8%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/e4a0c1c4545b8e5150c0.jpg",
+                  "thumbnailUrl": "catalog/thumbs/662cebae422214d33e3c.jpg"
                 }
               ]
             }
@@ -232,13 +232,13 @@
           "yearsLabel": "2019 – i.z.",
           "yearFrom": 2019,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2F6341c737-7370-4c24-81d6-0c175ae9435f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2F6341c737-7370-4c24-81d6-0c175ae9435f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/36ecab8749e0ae487067.jpg",
+          "thumbnailUrl": "catalog/thumbs/67f52c48ad5edcb20d34.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "9788",
@@ -249,7 +249,7 @@
                   "generationName": "II Restaylinq 2",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -261,8 +261,8 @@
                   "powerHp": 21,
                   "seats": 4,
                   "doors": 3,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2F6341c737-7370-4c24-81d6-0c175ae9435f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2F6341c737-7370-4c24-81d6-0c175ae9435f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/36ecab8749e0ae487067.jpg",
+                  "thumbnailUrl": "catalog/thumbs/67f52c48ad5edcb20d34.jpg"
                 }
               ]
             }
@@ -280,13 +280,13 @@
           "yearsLabel": "2009 – 2015",
           "yearFrom": 2009,
           "yearTo": 2015,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2Fb6718641-8f83-4f35-b183-57c98362fe09%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2Fb6718641-8f83-4f35-b183-57c98362fe09%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/9bdf29d50f20caadce11.jpg",
+          "thumbnailUrl": "catalog/thumbs/c8c907fde266a3797704.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "9792",
@@ -297,7 +297,7 @@
                   "generationName": "I",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -309,8 +309,8 @@
                   "powerHp": 21,
                   "seats": 4,
                   "doors": 3,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2Fb6718641-8f83-4f35-b183-57c98362fe09%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2Fb6718641-8f83-4f35-b183-57c98362fe09%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/9bdf29d50f20caadce11.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c8c907fde266a3797704.jpg"
                 }
               ]
             }
@@ -328,13 +328,13 @@
           "yearsLabel": "2000 – 2007",
           "yearFrom": 2000,
           "yearTo": 2007,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2F3ea96989-1e13-4c42-8d38-4302571e954a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2F3ea96989-1e13-4c42-8d38-4302571e954a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "photoUrl": "catalog/photos/c70c52998773e7035632.jpg",
+          "thumbnailUrl": "catalog/thumbs/86209dadce51182bffb5.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "9794",
@@ -345,7 +345,7 @@
                   "generationName": "MC1",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -357,8 +357,8 @@
                   "powerHp": 21,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2F3ea96989-1e13-4c42-8d38-4302571e954a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2F3ea96989-1e13-4c42-8d38-4302571e954a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                  "photoUrl": "catalog/photos/c70c52998773e7035632.jpg",
+                  "thumbnailUrl": "catalog/thumbs/86209dadce51182bffb5.jpg"
                 }
               ]
             }
@@ -370,13 +370,13 @@
           "yearsLabel": "2004 – 2009",
           "yearFrom": 2004,
           "yearTo": 2009,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2F97a3dceb-3d6e-4ea2-ab11-fefe09ba5d59%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2F97a3dceb-3d6e-4ea2-ab11-fefe09ba5d59%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/08c771f7720397d9f10e.jpg",
+          "thumbnailUrl": "catalog/thumbs/cee6c1841bacfa3661e8.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "33618",
@@ -387,7 +387,7 @@
                   "generationName": "MC2",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -399,8 +399,8 @@
                   "powerHp": 21,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F20%2F97a3dceb-3d6e-4ea2-ab11-fefe09ba5d59%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F20%2F97a3dceb-3d6e-4ea2-ab11-fefe09ba5d59%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/08c771f7720397d9f10e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/cee6c1841bacfa3661e8.jpg"
                 }
               ]
             }
@@ -418,13 +418,13 @@
           "yearsLabel": "1999 – 2003",
           "yearFrom": 1999,
           "yearTo": 2003,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2F9d801f2a-5a4c-4d8f-88d3-ff56dd5377f1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2F9d801f2a-5a4c-4d8f-88d3-ff56dd5377f1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "photoUrl": "catalog/photos/406144549e4d3778ed50.jpg",
+          "thumbnailUrl": "catalog/thumbs/fc399a97865a0ee6a671.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "9795",
@@ -435,7 +435,7 @@
                   "generationName": "I",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -447,8 +447,8 @@
                   "powerHp": 21,
                   "seats": 2,
                   "doors": 3,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2F9d801f2a-5a4c-4d8f-88d3-ff56dd5377f1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2F9d801f2a-5a4c-4d8f-88d3-ff56dd5377f1%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                  "photoUrl": "catalog/photos/406144549e4d3778ed50.jpg",
+                  "thumbnailUrl": "catalog/thumbs/fc399a97865a0ee6a671.jpg"
                 }
               ]
             }

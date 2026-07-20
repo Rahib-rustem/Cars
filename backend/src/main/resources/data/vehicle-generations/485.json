@@ -16,13 +16,13 @@
           "yearsLabel": "1996 – 2002",
           "yearFrom": 1996,
           "yearTo": 2002,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F46%2Fbd7ae203-6646-4bf9-ad19-587480842f2a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F46%2Fbd7ae203-6646-4bf9-ad19-587480842f2a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/d4eb816f873ff68782e2.jpg",
+          "thumbnailUrl": "catalog/thumbs/9c138da4f87d2a687c74.jpg",
           "categories": [
             {
               "id": "8",
               "name": "Rodster",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "icon": "catalog/icons/d255e5595afb8d5a03be.png",
               "modifications": [
                 {
                   "id": "57797",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "8",
                   "categoryName": "Rodster",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "categoryIcon": "catalog/icons/d255e5595afb8d5a03be.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 300,
                   "seats": 2,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F53%2F46%2Fbd7ae203-6646-4bf9-ad19-587480842f2a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F53%2F46%2Fbd7ae203-6646-4bf9-ad19-587480842f2a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/d4eb816f873ff68782e2.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9c138da4f87d2a687c74.jpg"
                 }
               ]
             }

@@ -16,13 +16,13 @@
           "yearsLabel": "2025 – i.z.",
           "yearFrom": 2025,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F04%2F16%2F15%2F45%2F35%2Fa5108fe0-627c-4a95-a3e5-e40241619ba2%2F27314_nl5hK4zSmPDP2ykAjfmWfg.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F04%2F16%2F15%2F45%2F35%2Fa5108fe0-627c-4a95-a3e5-e40241619ba2%2F27314_nl5hK4zSmPDP2ykAjfmWfg.jpg",
+          "photoUrl": "catalog/photos/d7cf661221494bb8a6db.jpg",
+          "thumbnailUrl": "catalog/thumbs/2375a230ac0d1c620fdc.jpg",
           "categories": [
             {
               "id": "28",
               "name": "Liftbek",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+              "icon": "catalog/icons/b04bc2ac97bbc2175aff.png",
               "modifications": [
                 {
                   "id": "80838",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "28",
                   "categoryName": "Liftbek",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
                   "fuelTypeId": "4",
                   "fuelTypeName": "Elektro",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 343,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F04%2F16%2F15%2F45%2F35%2Fa5108fe0-627c-4a95-a3e5-e40241619ba2%2F27314_nl5hK4zSmPDP2ykAjfmWfg.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F04%2F16%2F15%2F45%2F35%2Fa5108fe0-627c-4a95-a3e5-e40241619ba2%2F27314_nl5hK4zSmPDP2ykAjfmWfg.jpg"
+                  "photoUrl": "catalog/photos/d7cf661221494bb8a6db.jpg",
+                  "thumbnailUrl": "catalog/thumbs/2375a230ac0d1c620fdc.jpg"
                 },
                 {
                   "id": "80840",
@@ -57,7 +57,7 @@
                   "generationName": "I",
                   "categoryId": "28",
                   "categoryName": "Liftbek",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
                   "fuelTypeId": "6",
                   "fuelTypeName": "Plug-in Hibrid",
                   "gearId": "1",
@@ -69,8 +69,8 @@
                   "powerHp": 314,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F04%2F16%2F15%2F45%2F35%2Fa5108fe0-627c-4a95-a3e5-e40241619ba2%2F27314_nl5hK4zSmPDP2ykAjfmWfg.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F04%2F16%2F15%2F45%2F35%2Fa5108fe0-627c-4a95-a3e5-e40241619ba2%2F27314_nl5hK4zSmPDP2ykAjfmWfg.jpg"
+                  "photoUrl": "catalog/photos/d7cf661221494bb8a6db.jpg",
+                  "thumbnailUrl": "catalog/thumbs/2375a230ac0d1c620fdc.jpg"
                 }
               ]
             }
@@ -88,13 +88,13 @@
           "yearsLabel": "2024 – i.z.",
           "yearFrom": 2024,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F03%2F12%2F30%2F30%2F671aaf88-4e37-46b0-9a4b-9ba0d6126cf3%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F03%2F12%2F30%2F30%2F671aaf88-4e37-46b0-9a4b-9ba0d6126cf3%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+          "photoUrl": "catalog/photos/fd0a78f769d7b243188c.jpg",
+          "thumbnailUrl": "catalog/thumbs/b88843382c2e9d79f69b.jpg",
           "categories": [
             {
               "id": "21",
               "name": "Offroader / SUV, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
                   "id": "74904",
@@ -105,7 +105,7 @@
                   "generationName": "I",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "4",
                   "fuelTypeName": "Elektro",
                   "gearId": "1",
@@ -117,8 +117,8 @@
                   "powerHp": 343,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F03%2F12%2F30%2F30%2F671aaf88-4e37-46b0-9a4b-9ba0d6126cf3%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F03%2F12%2F30%2F30%2F671aaf88-4e37-46b0-9a4b-9ba0d6126cf3%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg"
+                  "photoUrl": "catalog/photos/fd0a78f769d7b243188c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/b88843382c2e9d79f69b.jpg"
                 },
                 {
                   "id": "74902",
@@ -129,7 +129,7 @@
                   "generationName": "I",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "6",
                   "fuelTypeName": "Plug-in Hibrid",
                   "gearId": "1",
@@ -141,8 +141,8 @@
                   "powerHp": 314,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F03%2F12%2F30%2F30%2F671aaf88-4e37-46b0-9a4b-9ba0d6126cf3%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F03%2F12%2F30%2F30%2F671aaf88-4e37-46b0-9a4b-9ba0d6126cf3%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg"
+                  "photoUrl": "catalog/photos/fd0a78f769d7b243188c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/b88843382c2e9d79f69b.jpg"
                 }
               ]
             }
@@ -160,13 +160,13 @@
           "yearsLabel": "2021 – i.z.",
           "yearFrom": 2021,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F21%2F44%2Fc3965c00-1b7d-4839-82d7-7a5391fb1155%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F21%2F44%2Fc3965c00-1b7d-4839-82d7-7a5391fb1155%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/7d12569edeb02406aa2c.jpg",
+          "thumbnailUrl": "catalog/thumbs/7f67219f5286209ec433.jpg",
           "categories": [
             {
               "id": "72",
               "name": "SUV Kupe",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+              "icon": "catalog/icons/754adaf0e2c7a8d10b69.png",
               "modifications": [
                 {
                   "id": "70781",
@@ -177,7 +177,7 @@
                   "generationName": "I",
                   "categoryId": "72",
                   "categoryName": "SUV Kupe",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+                  "categoryIcon": "catalog/icons/754adaf0e2c7a8d10b69.png",
                   "fuelTypeId": "4",
                   "fuelTypeName": "Elektro",
                   "gearId": "1",
@@ -189,8 +189,8 @@
                   "powerHp": 313,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F21%2F44%2Fc3965c00-1b7d-4839-82d7-7a5391fb1155%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F21%2F44%2Fc3965c00-1b7d-4839-82d7-7a5391fb1155%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/7d12569edeb02406aa2c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7f67219f5286209ec433.jpg"
                 }
               ]
             }
@@ -202,13 +202,13 @@
           "yearsLabel": "2024 – i.z.",
           "yearFrom": 2024,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F05%2F30%2F12%2F17%2F47%2F95e76d48-82c3-49f2-92e0-efa47fd1462c%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F05%2F30%2F12%2F17%2F47%2F95e76d48-82c3-49f2-92e0-efa47fd1462c%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
+          "photoUrl": "catalog/photos/35df949b2b3aff9c9a9e.jpg",
+          "thumbnailUrl": "catalog/thumbs/72f91fb6e43d8083a1e7.jpg",
           "categories": [
             {
               "id": "72",
               "name": "SUV Kupe",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+              "icon": "catalog/icons/754adaf0e2c7a8d10b69.png",
               "modifications": [
                 {
                   "id": "81040",
@@ -219,7 +219,7 @@
                   "generationName": "I Restaylinq",
                   "categoryId": "72",
                   "categoryName": "SUV Kupe",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+                  "categoryIcon": "catalog/icons/754adaf0e2c7a8d10b69.png",
                   "fuelTypeId": "4",
                   "fuelTypeName": "Elektro",
                   "gearId": "1",
@@ -231,8 +231,8 @@
                   "powerHp": 322,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F05%2F30%2F12%2F17%2F47%2F95e76d48-82c3-49f2-92e0-efa47fd1462c%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F05%2F30%2F12%2F17%2F47%2F95e76d48-82c3-49f2-92e0-efa47fd1462c%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg"
+                  "photoUrl": "catalog/photos/35df949b2b3aff9c9a9e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/72f91fb6e43d8083a1e7.jpg"
                 },
                 {
                   "id": "81042",
@@ -243,7 +243,7 @@
                   "generationName": "I Restaylinq",
                   "categoryId": "72",
                   "categoryName": "SUV Kupe",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+                  "categoryIcon": "catalog/icons/754adaf0e2c7a8d10b69.png",
                   "fuelTypeId": "6",
                   "fuelTypeName": "Plug-in Hibrid",
                   "gearId": "1",
@@ -255,8 +255,8 @@
                   "powerHp": 314,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F05%2F30%2F12%2F17%2F47%2F95e76d48-82c3-49f2-92e0-efa47fd1462c%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F05%2F30%2F12%2F17%2F47%2F95e76d48-82c3-49f2-92e0-efa47fd1462c%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg"
+                  "photoUrl": "catalog/photos/35df949b2b3aff9c9a9e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/72f91fb6e43d8083a1e7.jpg"
                 }
               ]
             }
@@ -274,13 +274,13 @@
           "yearsLabel": "2023 – i.z.",
           "yearFrom": 2023,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F23%2F39%2F6d3675ed-b7c9-4954-a97e-faf5c063d1aa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F23%2F39%2F6d3675ed-b7c9-4954-a97e-faf5c063d1aa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/49ec6c50d7326254478d.jpg",
+          "thumbnailUrl": "catalog/thumbs/1621f7c318c1f89a44c8.jpg",
           "categories": [
             {
               "id": "28",
               "name": "Liftbek",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+              "icon": "catalog/icons/b04bc2ac97bbc2175aff.png",
               "modifications": [
                 {
                   "id": "70975",
@@ -291,7 +291,7 @@
                   "generationName": "I",
                   "categoryId": "28",
                   "categoryName": "Liftbek",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
                   "fuelTypeId": "4",
                   "fuelTypeName": "Elektro",
                   "gearId": "1",
@@ -303,8 +303,8 @@
                   "powerHp": 313,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F23%2F39%2F6d3675ed-b7c9-4954-a97e-faf5c063d1aa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F23%2F39%2F6d3675ed-b7c9-4954-a97e-faf5c063d1aa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/49ec6c50d7326254478d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1621f7c318c1f89a44c8.jpg"
                 },
                 {
                   "id": "81000",
@@ -315,7 +315,7 @@
                   "generationName": "I",
                   "categoryId": "28",
                   "categoryName": "Liftbek",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
                   "fuelTypeId": "6",
                   "fuelTypeName": "Plug-in Hibrid",
                   "gearId": "1",
@@ -327,8 +327,8 @@
                   "powerHp": 314,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F23%2F39%2F6d3675ed-b7c9-4954-a97e-faf5c063d1aa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F23%2F39%2F6d3675ed-b7c9-4954-a97e-faf5c063d1aa%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/49ec6c50d7326254478d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1621f7c318c1f89a44c8.jpg"
                 }
               ]
             }

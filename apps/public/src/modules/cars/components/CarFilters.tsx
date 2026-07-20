@@ -31,7 +31,7 @@ interface CarFiltersProps {
   basePath?: '/' | '/cars';
 }
 
-/** turbo.az-style connected segment group */
+/** marketplace-style connected segment group */
 function SegmentedControl({
   options,
   value,
@@ -88,7 +88,7 @@ function SegmentedControl({
   );
 }
 
-/** Same-height toggle as turbo Kredit / Barter chips */
+/** Same-height toggle chip (Kredit / Barter style) */
 function FilterToggle({
   active,
   onClick,
@@ -117,7 +117,7 @@ function FieldLabel({ children }: { children: React.ReactNode }) {
   return <p className="mb-1.5 text-sm font-medium text-gray-700">{children}</p>;
 }
 
-/** Dual min/max inputs sharing one label — turbo price/year pattern */
+/** Dual min/max inputs sharing one label (price / year) */
 function RangeInputs({
   label,
   fromPlaceholder,

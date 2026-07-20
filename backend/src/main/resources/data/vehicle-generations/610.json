@@ -16,13 +16,13 @@
           "yearsLabel": "2006 – 2008",
           "yearFrom": 2006,
           "yearTo": 2008,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F22%2F7a3d3984-9af4-4ef1-b105-93193c50603d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F22%2F7a3d3984-9af4-4ef1-b105-93193c50603d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/81205f32f6c3502bd139.jpg",
+          "thumbnailUrl": "catalog/thumbs/fecc4232ec77ab7b0769.jpg",
           "categories": [
             {
               "id": "3",
               "name": "Kupe",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
               "modifications": [
                 {
                   "id": "45896",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "3",
                   "categoryName": "Kupe",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,15 +45,15 @@
                   "powerHp": 500,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F22%2F7a3d3984-9af4-4ef1-b105-93193c50603d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F22%2F7a3d3984-9af4-4ef1-b105-93193c50603d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/81205f32f6c3502bd139.jpg",
+                  "thumbnailUrl": "catalog/thumbs/fecc4232ec77ab7b0769.jpg"
                 }
               ]
             },
             {
               "id": "8",
               "name": "Rodster",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "icon": "catalog/icons/d255e5595afb8d5a03be.png",
               "modifications": [
                 {
                   "id": "45902",
@@ -64,7 +64,7 @@
                   "generationName": "I",
                   "categoryId": "8",
                   "categoryName": "Rodster",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "categoryIcon": "catalog/icons/d255e5595afb8d5a03be.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -76,8 +76,8 @@
                   "powerHp": 500,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F22%2F3bc7a41e-755f-4caa-ac34-b719cfb3e62b%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F22%2F3bc7a41e-755f-4caa-ac34-b719cfb3e62b%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/becdc6eea6e1fe9d5d66.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8e807ddf324802146d2e.jpg"
                 }
               ]
             }
@@ -95,13 +95,13 @@
           "yearsLabel": "2001 – i.z.",
           "yearFrom": 2001,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F22%2F66a9b702-b750-48a5-b570-cafae3c179f8%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F22%2F66a9b702-b750-48a5-b570-cafae3c179f8%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/7cd735eba04ae5eef249.jpg",
+          "thumbnailUrl": "catalog/thumbs/63f96423d271d34de68e.jpg",
           "categories": [
             {
               "id": "3",
               "name": "Kupe",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
               "modifications": [
                 {
                   "id": "45903",
@@ -112,7 +112,7 @@
                   "generationName": "I",
                   "categoryId": "3",
                   "categoryName": "Kupe",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -124,15 +124,15 @@
                   "powerHp": 400,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F22%2F66a9b702-b750-48a5-b570-cafae3c179f8%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F22%2F66a9b702-b750-48a5-b570-cafae3c179f8%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/7cd735eba04ae5eef249.jpg",
+                  "thumbnailUrl": "catalog/thumbs/63f96423d271d34de68e.jpg"
                 }
               ]
             },
             {
               "id": "8",
               "name": "Rodster",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+              "icon": "catalog/icons/d255e5595afb8d5a03be.png",
               "modifications": [
                 {
                   "id": "45905",
@@ -143,7 +143,7 @@
                   "generationName": "I",
                   "categoryId": "8",
                   "categoryName": "Rodster",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
+                  "categoryIcon": "catalog/icons/d255e5595afb8d5a03be.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -155,8 +155,8 @@
                   "powerHp": 400,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F22%2F49df26fd-9596-44d0-b5a1-8357766abe9e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F22%2F49df26fd-9596-44d0-b5a1-8357766abe9e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                  "photoUrl": "catalog/photos/dbdd79122b4a42083ea0.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d05bbe88affd7292d9d0.jpg"
                 }
               ]
             }

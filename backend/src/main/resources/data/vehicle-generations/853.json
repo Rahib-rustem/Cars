@@ -16,13 +16,13 @@
           "yearsLabel": "1973 – 1995",
           "yearFrom": 1973,
           "yearTo": 1995,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F06%2F21%2F16%2F41%2F30%2Feb7aea5a-4212-4bfe-ae05-b92f46dec3be%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F06%2F21%2F16%2F41%2F30%2Feb7aea5a-4212-4bfe-ae05-b92f46dec3be%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
+          "photoUrl": "catalog/photos/b64e8f7167766596de79.jpg",
+          "thumbnailUrl": "catalog/thumbs/ba8863de8ec84501b52a.jpg",
           "categories": [
             {
               "id": "70",
               "name": "Pikap, bir yarım kabin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup-18ce5d79039583aaa881940d65eb744f0e5ba60a72214ee24a600495af00df1c.png",
+              "icon": "catalog/icons/91cf70e4fce4b6ee024e.png",
               "modifications": [
                 {
                   "id": "81429",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "70",
                   "categoryName": "Pikap, bir yarım kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup-18ce5d79039583aaa881940d65eb744f0e5ba60a72214ee24a600495af00df1c.png",
+                  "categoryIcon": "catalog/icons/91cf70e4fce4b6ee024e.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 50,
                   "seats": 3,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F06%2F21%2F16%2F41%2F30%2Feb7aea5a-4212-4bfe-ae05-b92f46dec3be%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F06%2F21%2F16%2F41%2F30%2Feb7aea5a-4212-4bfe-ae05-b92f46dec3be%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg"
+                  "photoUrl": "catalog/photos/b64e8f7167766596de79.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ba8863de8ec84501b52a.jpg"
                 }
               ]
             }

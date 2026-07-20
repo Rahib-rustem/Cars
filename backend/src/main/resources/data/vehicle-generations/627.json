@@ -16,13 +16,13 @@
           "yearsLabel": "1936 – 1941",
           "yearFrom": 1936,
           "yearTo": 1941,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F04%2Faca0ce4a-ea10-477a-9b08-15f2a6f3e421%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F04%2Faca0ce4a-ea10-477a-9b08-15f2a6f3e421%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/70de1f36e250075efad6.jpg",
+          "thumbnailUrl": "catalog/thumbs/c02223e0a7ff28f15f6a.jpg",
           "categories": [
             {
               "id": "11",
               "name": "Kabriolet",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "icon": "catalog/icons/6c7e96177c4f8ce99287.png",
               "modifications": [
                 {
                   "id": "56881",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "11",
                   "categoryName": "Kabriolet",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "categoryIcon": "catalog/icons/6c7e96177c4f8ce99287.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 62,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F04%2Faca0ce4a-ea10-477a-9b08-15f2a6f3e421%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F04%2Faca0ce4a-ea10-477a-9b08-15f2a6f3e421%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/70de1f36e250075efad6.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c02223e0a7ff28f15f6a.jpg"
                 }
               ]
             }
@@ -64,13 +64,13 @@
           "yearsLabel": "1936 – 1938",
           "yearFrom": 1936,
           "yearTo": 1938,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F05%2F5127e62d-2752-4714-8c2d-b801208811d4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F05%2F5127e62d-2752-4714-8c2d-b801208811d4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/056eb7571126b4b35aa0.jpg",
+          "thumbnailUrl": "catalog/thumbs/823b25ce3ecabb310c57.jpg",
           "categories": [
             {
               "id": "11",
               "name": "Kabriolet",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "icon": "catalog/icons/6c7e96177c4f8ce99287.png",
               "modifications": [
                 {
                   "id": "56196",
@@ -81,7 +81,7 @@
                   "generationName": "I",
                   "categoryId": "11",
                   "categoryName": "Kabriolet",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "categoryIcon": "catalog/icons/6c7e96177c4f8ce99287.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -93,15 +93,15 @@
                   "powerHp": 55,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F04%2F8c7f84ca-571c-4f2a-9fd5-38af697f7582%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F04%2F8c7f84ca-571c-4f2a-9fd5-38af697f7582%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/1ce559f39e4cecb2f107.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d4f2b1e4a579be9514ea.jpg"
                 }
               ]
             },
             {
               "id": "1",
               "name": "Sedan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
               "modifications": [
                 {
                   "id": "56361",
@@ -112,7 +112,7 @@
                   "generationName": "I",
                   "categoryId": "1",
                   "categoryName": "Sedan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -124,8 +124,8 @@
                   "powerHp": 55,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F05%2F5127e62d-2752-4714-8c2d-b801208811d4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F05%2F5127e62d-2752-4714-8c2d-b801208811d4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/056eb7571126b4b35aa0.jpg",
+                  "thumbnailUrl": "catalog/thumbs/823b25ce3ecabb310c57.jpg"
                 }
               ]
             }

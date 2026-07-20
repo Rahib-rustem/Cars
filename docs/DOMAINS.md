@@ -1,0 +1,61 @@
+# Avtoline domains & environments
+
+Brand domain: **avtoline.az** (purchased). Local development stays on `localhost`; production uses HTTPS hostnames below.
+
+## Topology
+
+| Host / path | App |
+|-------------|-----|
+| `https://avtoline.az` | Public Next.js (`apps/public`) |
+| `https://avtoline.az/api/*` | Spring Boot API (`backend`) via reverse proxy → `/api/*` |
+| `https://admin.avtoline.az` | Admin Vite SPA (`apps/admin`) |
+| `https://www.avtoline.az` | Optional redirect → apex |
+
+Local equivalents (unchanged):
+
+| Local | App |
+|-------|-----|
+| `http://localhost:3000` | Public |
+| `http://localhost:8080/api` | API |
+| `http://localhost:3001` or Vite `:5173` | Admin |
+
+## Required production env
+
+See [`.env.production.example`](../.env.production.example). Critical vars:
+
+```bash
+FRONTEND_URL=https://avtoline.az
+ADMIN_FRONTEND_URL=https://admin.avtoline.az
+BACKEND_PUBLIC_URL=https://avtoline.az
+CORS_ORIGINS=https://avtoline.az,https://www.avtoline.az,https://admin.avtoline.az
+
+NEXT_PUBLIC_SITE_URL=https://avtoline.az
+NEXT_PUBLIC_API_URL=https://avtoline.az/api
+VITE_API_URL=https://avtoline.az/api
+
+EMAIL_FROM=noreply@avtoline.az
+```
+
+`VITE_*` is compile-time — rebuild admin after changing `VITE_API_URL`.
+
+## Reverse proxy sketch
+
+Terminate TLS at the load balancer / nginx, then:
+
+- `/api` → backend `:8080` (preserve path; Spring serves under `/api`)
+- `/` → Next.js
+- `admin.avtoline.az` → admin static assets (`dist/`)
+
+WebSocket (notifications): allow the same origins as `CORS_ORIGINS`.
+
+## DNS checklist
+
+1. Apex `A`/`ALIAS` → load balancer / hosting  
+2. `admin` `CNAME` → same LB or admin host  
+3. Optional `www` → redirect  
+4. SES: verify `avtoline.az` (and `noreply@avtoline.az`)  
+5. S3 CORS: allow `https://avtoline.az` and `https://admin.avtoline.az`
+
+## What stays localhost
+
+Daily `npm run dev` / `.env.development.example` — no Avtoline hostnames required until you deploy.

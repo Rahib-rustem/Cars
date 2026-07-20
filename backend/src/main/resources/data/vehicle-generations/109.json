@@ -16,13 +16,13 @@
           "yearsLabel": "2006 – 2009",
           "yearFrom": 2006,
           "yearTo": 2009,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F39%2F9627dbb2-e60a-4017-8fa8-db35da1db916%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F39%2F9627dbb2-e60a-4017-8fa8-db35da1db916%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/03dc214f4e59145cde41.jpg",
+          "thumbnailUrl": "catalog/thumbs/c3acc866aabdd0926dcb.jpg",
           "categories": [
             {
               "id": "6",
               "name": "Pikap, ikiqat kabin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "icon": "catalog/icons/b651205e15ffa7f7de31.png",
               "modifications": [
                 {
                   "id": "32387",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "6",
                   "categoryName": "Pikap, ikiqat kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 114,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F39%2F9627dbb2-e60a-4017-8fa8-db35da1db916%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F39%2F9627dbb2-e60a-4017-8fa8-db35da1db916%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/03dc214f4e59145cde41.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c3acc866aabdd0926dcb.jpg"
                 }
               ]
             }
@@ -64,13 +64,13 @@
           "yearsLabel": "2023 – i.z.",
           "yearFrom": 2023,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F19%2F11%2F21%2F05%2F2b654e84-daca-4a3d-ae91-37d278958817%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F19%2F11%2F21%2F05%2F2b654e84-daca-4a3d-ae91-37d278958817%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
+          "photoUrl": "catalog/photos/2431cbcc73082639d8d5.jpg",
+          "thumbnailUrl": "catalog/thumbs/0c7527230aa7b9b1bea5.jpg",
           "categories": [
             {
               "id": "2",
               "name": "Hetçbek, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "icon": "catalog/icons/92dcf5ec383e39f87c84.png",
               "modifications": [
                 {
                   "id": "78563",
@@ -81,7 +81,7 @@
                   "generationName": "I",
                   "categoryId": "2",
                   "categoryName": "Hetçbek, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "categoryIcon": "catalog/icons/92dcf5ec383e39f87c84.png",
                   "fuelTypeId": "4",
                   "fuelTypeName": "Elektro",
                   "gearId": "2",
@@ -93,8 +93,8 @@
                   "powerHp": 48,
                   "seats": 4,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F19%2F11%2F21%2F05%2F2b654e84-daca-4a3d-ae91-37d278958817%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F19%2F11%2F21%2F05%2F2b654e84-daca-4a3d-ae91-37d278958817%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg"
+                  "photoUrl": "catalog/photos/2431cbcc73082639d8d5.jpg",
+                  "thumbnailUrl": "catalog/thumbs/0c7527230aa7b9b1bea5.jpg"
                 }
               ]
             }
@@ -112,13 +112,13 @@
           "yearsLabel": "2024 – i.z.",
           "yearFrom": 2024,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F18%2F43%2F40%2Ff87e57e4-f19a-463f-a883-227a58d2e9a6%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F18%2F43%2F40%2Ff87e57e4-f19a-463f-a883-227a58d2e9a6%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
+          "photoUrl": "catalog/photos/5db897d5ff077eb51aaa.jpg",
+          "thumbnailUrl": "catalog/thumbs/8ee8969f4f1de245a654.jpg",
           "categories": [
             {
               "id": "6",
               "name": "Pikap, ikiqat kabin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "icon": "catalog/icons/b651205e15ffa7f7de31.png",
               "modifications": [
                 {
                   "id": "79075",
@@ -129,7 +129,7 @@
                   "generationName": "I",
                   "categoryId": "6",
                   "categoryName": "Pikap, ikiqat kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
                   "fuelTypeId": "2",
                   "fuelTypeName": "Dizel",
                   "gearId": "2",
@@ -141,8 +141,8 @@
                   "powerHp": 175,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F18%2F43%2F40%2Ff87e57e4-f19a-463f-a883-227a58d2e9a6%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F18%2F43%2F40%2Ff87e57e4-f19a-463f-a883-227a58d2e9a6%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg"
+                  "photoUrl": "catalog/photos/5db897d5ff077eb51aaa.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8ee8969f4f1de245a654.jpg"
                 }
               ]
             }
@@ -160,13 +160,13 @@
           "yearsLabel": "2025 – i.z.",
           "yearFrom": 2025,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F05%2F02%2F11%2F28%2F02%2F1a3ca949-b981-46ba-bf76-d2d1e512fd06%2F90941_pEdzVXN_qIkjJHk8mVJfRA.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F05%2F02%2F11%2F28%2F02%2F1a3ca949-b981-46ba-bf76-d2d1e512fd06%2F90941_pEdzVXN_qIkjJHk8mVJfRA.jpg",
+          "photoUrl": "catalog/photos/4c9a30c9c3c64aa8b70d.jpg",
+          "thumbnailUrl": "catalog/thumbs/af6936972881355afe29.jpg",
           "categories": [
             {
               "id": "6",
               "name": "Pikap, ikiqat kabin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "icon": "catalog/icons/b651205e15ffa7f7de31.png",
               "modifications": [
                 {
                   "id": "80915",
@@ -177,7 +177,7 @@
                   "generationName": "I",
                   "categoryId": "6",
                   "categoryName": "Pikap, ikiqat kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "3",
@@ -189,8 +189,8 @@
                   "powerHp": 245,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F05%2F02%2F11%2F28%2F02%2F1a3ca949-b981-46ba-bf76-d2d1e512fd06%2F90941_pEdzVXN_qIkjJHk8mVJfRA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F05%2F02%2F11%2F28%2F02%2F1a3ca949-b981-46ba-bf76-d2d1e512fd06%2F90941_pEdzVXN_qIkjJHk8mVJfRA.jpg"
+                  "photoUrl": "catalog/photos/4c9a30c9c3c64aa8b70d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/af6936972881355afe29.jpg"
                 }
               ]
             }
@@ -208,13 +208,13 @@
           "yearsLabel": "2023 – i.z.",
           "yearFrom": 2023,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F17%2F47%2F50%2F095bbeae-1627-4762-a3e1-e1f539670474%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F17%2F47%2F50%2F095bbeae-1627-4762-a3e1-e1f539670474%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+          "photoUrl": "catalog/photos/b8aaa58efd4f03d309e7.jpg",
+          "thumbnailUrl": "catalog/thumbs/434db54e0f0ab3b8cf5e.jpg",
           "categories": [
             {
               "id": "6",
               "name": "Pikap, ikiqat kabin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "icon": "catalog/icons/b651205e15ffa7f7de31.png",
               "modifications": [
                 {
                   "id": "79070",
@@ -225,7 +225,7 @@
                   "generationName": "I",
                   "categoryId": "6",
                   "categoryName": "Pikap, ikiqat kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -237,8 +237,8 @@
                   "powerHp": 177,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F13%2F17%2F47%2F50%2F095bbeae-1627-4762-a3e1-e1f539670474%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F13%2F17%2F47%2F50%2F095bbeae-1627-4762-a3e1-e1f539670474%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg"
+                  "photoUrl": "catalog/photos/b8aaa58efd4f03d309e7.jpg",
+                  "thumbnailUrl": "catalog/thumbs/434db54e0f0ab3b8cf5e.jpg"
                 }
               ]
             }

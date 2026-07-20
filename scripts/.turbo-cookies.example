@@ -1,0 +1,9 @@
+# turbo.az cookies for fetch-turbo-az-autocatalog.py — DO NOT COMMIT
+# Paste only these (from DevTools → Application → Cookies → turbo.az):
+#   cf_clearance=...
+#   _turboaz_session=...
+#
+# One cookie per line, name=value
+
+cf_clearance=PASTE_HERE
+_turboaz_session=PASTE_HERE

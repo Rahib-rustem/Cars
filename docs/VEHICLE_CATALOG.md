@@ -1,6 +1,6 @@
 # Vehicle Catalog — Architecture, Data & Operations
 
-> Internal smart catalog for listing creation. Mirrors turbo.az selection logic; **turbo.az is never shown in the UI** (source label: `cars-catalog`).
+> Internal smart catalog for Avtoline listing creation. Progressive cascade is owned by Avtoline (`cars-catalog`). Temporary import scripts may still name an external marketplace; those scripts are deleted after the import phase.
 
 ---
 
@@ -9,7 +9,7 @@
 1. [Overview](#1-overview)
 2. [Data Sources](#2-data-sources)
 3. [What We Have (Complete)](#3-what-we-have-complete)
-4. [What We Cannot Get from turbo.az](#4-what-we-cannot-get-from-turboaz)
+4. [Known Catalog Gaps](#4-known-catalog-gaps)
 5. [On-Disk Data Layout](#5-on-disk-data-layout)
 6. [REST API](#6-rest-api)
 7. [Smart Cascade Flow](#7-smart-cascade-flow)
@@ -23,7 +23,7 @@
 
 ## 1. Overview
 
-The vehicle catalog powers the **progressive listing form** (create/edit listing). Each step only shows options valid for prior selections — same logic as turbo.az elan creation, with Cars.az design.
+The vehicle catalog powers the **progressive listing form** (create/edit listing). Each step only shows options valid for prior selections.
 
 ```
 Marka → Model → İl → Vəziyyət → Ban növü → Nəsil → Mühərrik → Ötürücü → Sürətlər qutusu → Modifikasiya → Yer sayı → Rəng → Bazar
@@ -31,27 +31,24 @@ Marka → Model → İl → Vəziyyət → Ban növü → Nəsil → Mühərrik 
 
 | Layer | Responsibility |
 |-------|----------------|
-| **Python fetch scripts** | Pull from turbo.az, normalize, write JSON under `backend/src/main/resources/data/` |
+| **Import scripts** (temporary) | Pull external catalog data, normalize, write JSON under `backend/src/main/resources/data/` |
 | **VehicleCatalogService** | Load JSON at startup, server-side cascade filtering |
+| **Optional live sync** | `ExternalCatalog*` clients — off by default (`VEHICLE_CATALOG_LIVE_SYNC=false`) |
 | **Frontend progressive flow** | `VehicleProgressiveFlow`, pickers, `useVehicleCascadeProfile` |
 
 ---
 
 ## 2. Data Sources
 
-### Source A — Properties API (catalog metadata)
+### Source A — Catalog metadata (makes, models, meta)
 
-```
-GET https://turbo.az/api/v2/properties?property=make
-```
-
-**Script:** `scripts/fetch-turbo-az-catalog.py`  
+**Script:** `scripts/fetch-turbo-az-catalog.py` *(temporary import name)*  
 **Output:** `vehicle-catalog.json`
 
 | Field | Description |
 |-------|-------------|
 | `makes[]` | All car makes + nested `models[]` |
-| `popularMakeIds[]` | turbo.az “Populyar markalar” (12 IDs) |
+| `popularMakeIds[]` | Popular makes (12 IDs) |
 | `categories` | Body types (Sedan, SUV, …) |
 | `colors`, `fuel_types`, `transmissions` | Global option lists |
 | `gears` | Drivetrain: Arxa / Tam / Ön |
@@ -59,15 +56,9 @@ GET https://turbo.az/api/v2/properties?property=make
 | `extras` | Equipment: ABS, kamera, dəri salon, … |
 | `seats_number`, `engine_volumes`, `years` | Reference lists |
 
-### Source B — Autocatalog SSR (generations & modifications) — **primary for smart cascade**
+### Source B — Generations & modifications — **primary for smart cascade**
 
-```
-GET https://turbo.az/autocatalog?make={makeId}&model={anyModelId}
-```
-
-HTML embeds `window.catalogGenerations = [...]`. **One request per make** returns all models’ generation trees for that make.
-
-**Script:** `scripts/fetch-turbo-az-autocatalog.py`  
+**Script:** `scripts/fetch-turbo-az-autocatalog.py` *(temporary import name)*  
 **Output:** `vehicle-generations/{makeId}.json` (per-make shards)
 
 Per generation:
@@ -78,10 +69,27 @@ Per generation:
 
 ### Source C — Listing aggregation (legacy fallback)
 
-**Script:** `scripts/fetch-turbo-az-model-specs.py`  
+**Script:** `scripts/fetch-turbo-az-model-specs.py` *(temporary import name)*  
 **Output:** `vehicle-model-specs.json`
 
-Used when autocatalog has **no** generation tree for a model. Fetched for **all makes** where turbo.az has active listings (`npm run catalog:fetch:specs`).
+Used when generation shards have **no** tree for a model. Fetched for makes with active listings (`npm run catalog:fetch:specs`).
+
+Runtime code talks only to **classpath JSON** or optional `VEHICLE_CATALOG_EXTERNAL_BASE_URL` — never hardcodes a competitor brand name.
+
+### Catalog media (photos / icons)
+
+External CDN URLs in generation shards are migrated to local Avtoline storage:
+
+```bash
+npm run catalog:migrate-media:icons   # body silhouettes → apps/public/public/body-categories/
+npm run catalog:migrate-media         # download + rewrite shards (--resume)
+npm run catalog:migrate-media:dry     # preview
+```
+
+- Files (local migrate staging): `backend/data/uploads/catalog/{photos|thumbs|icons|logos}/…`
+- **Production / AWS dev:** `npm run catalog:upload-s3` → `s3://{bucket}/uploads/catalog/…` then `npm run catalog:upload-s3:delete-local`
+- JSON keys stay relative `catalog/photos/{hash}.jpg` — API expands to S3 when `AWS_ENABLED=true`
+- Optional override: `CATALOG_MEDIA_PUBLIC_BASE_URL`
 
 ---
 
@@ -108,13 +116,13 @@ Used when autocatalog has **no** generation tree for a model. Fetched for **all 
 
 ---
 
-## 4. What We Cannot Get from turbo.az
+## 4. Known Catalog Gaps
 
-These gaps are **at the source**, not fetch failures.
+These gaps are **at the source data**, not fetch failures.
 
 ### 4.1 Makes with no autocatalog data (6)
 
-turbo.az autocatalog returns **empty** `catalogGenerations` for entire brands:
+Empty `catalogGenerations` for entire brands:
 
 | Make ID | Brand |
 |--------:|-------|
@@ -129,15 +137,15 @@ turbo.az autocatalog returns **empty** `catalogGenerations` for entire brands:
 
 ### 4.2 Models without generation tree (~1,106)
 
-The model exists in the properties list but autocatalog has **no generation/modification tree** (often old, rare, or low-listing-volume models).
+The model exists in the properties list but has **no generation/modification tree** (often old, rare, or low-listing-volume models).
 
 **UI behaviour:** Same legacy fallback as §4.1.
 
-### 4.3 Fields never provided by autocatalog
+### 4.3 Fields never provided by generation data
 
 | Field | Source | Notes |
 |-------|--------|-------|
-| **Condition** (Yeni/Sürülmüş) | User / derived from year | Not in turbo.az catalog |
+| **Condition** (Yeni/Sürülmüş) | User / derived from year | Not in catalog tree |
 | **Color** | `vehicle-catalog.json` colors | Global list, not per-modification |
 | **Market** | `markets` in catalog | User selection; not tied to modification |
 | **Extras** | `extras` in catalog | Stored on listing; picker UI planned |
@@ -146,7 +154,7 @@ The model exists in the properties list but autocatalog has **no generation/modi
 
 ### 4.4 Legacy specs scope
 
-`vehicle-model-specs.json` covers **all makes** with active turbo.az listings (models with zero ads are skipped). Autocatalog is the primary source; specs are a secondary fallback for listing-derived variants.
+`vehicle-model-specs.json` covers makes with active listings (models with zero ads are skipped). Generation shards are primary; specs are a secondary fallback.
 
 ---
 
@@ -285,7 +293,7 @@ When `profile.generations.length === 0` → `hasCascade = false` → skip cascad
 
 ## 8. Makes UI — Popular vs All
 
-turbo.az shows **Populyar markalar** (12) and **all other makes** separately.
+UI shows **Populyar markalar** (12) and **all other makes** separately.
 
 | API | Use |
 |-----|-----|
@@ -325,7 +333,7 @@ python3 scripts/fetch-turbo-az-autocatalog.py --discover-delay 0.08  # seconds b
 
 **Scale (without discovery):** ~364 HTTP requests (one per make), ~3–4 minutes with 0.35s delay.
 
-**Scale (with discovery — default):** Each model/generation pair requires ~49 turbo.az requests (`fuel_type` + `fuel_type × transmission` combos) to capture all fuel/transmission variants. Full 364-make refetch typically takes **24–72 hours**. Monitor progress:
+**Scale (with discovery — default):** Each model/generation pair needs many requests (`fuel_type` + `fuel_type × transmission` combos). Full 364-make refetch typically takes **24–72 hours**. Monitor progress:
 
 ```bash
 tail -f /tmp/catalog-fetch-full.log
@@ -357,9 +365,9 @@ Prints makes/models/generations/modifications counts, empty makes, and legacy sp
 | Model has generations | Full 13-step vehicle flow | `vehicle-generations/{makeId}.json` |
 | Model has specs only | Short vehicle flow + manual fuel/trans | `vehicle-model-specs.json` |
 | No structured data | Short flow + manual entry | User input |
-| Live listing scrape | Last resort at runtime | `TurboAzVariantClient` (network) |
+| Live listing scrape | Last resort at runtime | `ExternalCatalogVariantClient` (opt-in) |
 
-Priority: **autocatalog → stored specs → live listings**.
+Priority: **generation shards → stored specs → optional live external sync**.
 
 ---
 
@@ -367,20 +375,21 @@ Priority: **autocatalog → stored specs → live listings**.
 
 | Risk | Mitigation |
 |------|------------|
-| turbo.az HTML structure change | Parser fails per make; logged in fetch script; re-run with `--make-id` |
+| External HTML/API structure change | Parser fails per make; logged in fetch script; re-run with `--make-id` |
 | Rate limit / 403 | User-Agent, delay, retry; run overnight batch |
 | Large JSON (~100MB+ total) | Per-make shards; lazy load in service by `makeId` |
 | Stale backend after data update | `mvn clean compile` + restart; DTO changes need clean build |
-| Legal / ToS | Internal cache only; never attribute turbo.az in UI |
+| Branding | Never attribute external marketplace in UI; app code uses Avtoline / `external-catalog` naming |
 
 ### Key source files
 
 | Area | Path |
 |------|------|
-| Fetch — catalog | `scripts/fetch-turbo-az-catalog.py` |
-| Fetch — generations | `scripts/fetch-turbo-az-autocatalog.py` |
-| Fetch — legacy specs | `scripts/fetch-turbo-az-model-specs.py` |
+| Fetch — catalog | `scripts/fetch-turbo-az-catalog.py` *(temporary)* |
+| Fetch — generations | `scripts/fetch-turbo-az-autocatalog.py` *(temporary)* |
+| Fetch — legacy specs | `scripts/fetch-turbo-az-model-specs.py` *(temporary)* |
 | Backend service | `backend/.../VehicleCatalogService.java` |
+| External clients | `backend/.../ExternalCatalog*.java` |
 | API controller | `backend/.../VehicleCatalogController.java` |
 | Frontend flow | `apps/public/.../VehicleProgressiveFlow.tsx` |
 | Make picker | `apps/public/.../MakePicker.tsx` |

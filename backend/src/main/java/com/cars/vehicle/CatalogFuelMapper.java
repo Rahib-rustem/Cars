@@ -5,15 +5,15 @@ import com.cars.car.FuelType;
 import java.util.Locale;
 import java.util.Optional;
 
-final class TurboAzFuelMapper {
+final class CatalogFuelMapper {
 
-    private TurboAzFuelMapper() {}
+    private CatalogFuelMapper() {}
 
-    static Optional<FuelType> toPlatformFuelType(String turboName) {
-        if (turboName == null || turboName.isBlank()) {
+    static Optional<FuelType> toPlatformFuelType(String sourceName) {
+        if (sourceName == null || sourceName.isBlank()) {
             return Optional.empty();
         }
-        String normalized = turboName.trim().toLowerCase(Locale.ROOT);
+        String normalized = sourceName.trim().toLowerCase(Locale.ROOT);
         return switch (normalized) {
             case "benzin" -> Optional.of(FuelType.GASOLINE);
             case "dizel" -> Optional.of(FuelType.DIESEL);

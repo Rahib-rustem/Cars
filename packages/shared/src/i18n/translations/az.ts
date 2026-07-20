@@ -242,7 +242,7 @@ const az = {
   'listing.media.videoType':        'Yalnız MP4 və MOV qəbul edilir',
   'listing.media.uploadFailed':     'Yükləmə uğursuz oldu. Yenidən cəhd edin.',
   'listing.media.guide.photoTitle':       'Şəkil təlimatı',
-  'listing.media.guide.photoSubtitle':    'Turbo.az standartına uyğun professional elan üçün bu tövsiyələrə əməl edin',
+  'listing.media.guide.photoSubtitle':    'Professional elan üçün bu tövsiyələrə əməl edin',
   'listing.media.guide.photoMinRequired': 'Minimum 3 şəkil mütləqdir: ön görünüş, arxa görünüş və salonun ön paneli',
   'listing.media.guide.angleRequired':    'Mütləq',
   'listing.media.guide.angleRecommended': 'Tövsiyə',
@@ -956,7 +956,7 @@ const az = {
   'admin.content.channelLabel': 'Kanal adı',
   'admin.content.channelLabelHint': 'məs. Email, Telefon',
   'admin.content.channelValue': 'Göstərilən dəyər',
-  'admin.content.channelValueHint': 'məs. support@cars.az',
+  'admin.content.channelValueHint': 'məs. support@avtoline.az',
   'admin.content.channelHref': 'Link (href)',
   'admin.content.channelHrefHint': 'məs. mailto:… və ya tel:… — boş buraxıla bilər',
   'admin.content.channelN': 'Kanal {{n}}',
@@ -1106,7 +1106,7 @@ const az = {
   'time.yesterdayAt': 'dünən {{time}}',
 
   // ── Why us section ────────────────────────────────────────────
-  'whyus.section.title':    'Niyə Cars.az?',
+  'whyus.section.title':    'Niyə Avtoline?',
   'whyus.section.subtitle': 'Sıradan elan saytından fərqli olaraq...',
   'whyus.ai.title':         'AI Qiymət Analizi',
   'whyus.ai.desc':          'Hər elan üçün AI bazarı analiz edir və sizə ədalətli qiymət haqqında məlumat verir.',
@@ -1138,7 +1138,7 @@ const az = {
   'footer.law':           'Faydalı qanunlar',
   'footer.orderTips':     'Uzaqdan alış',
   'footer.support':       'Dəstək',
-  'footer.copyright':     '© {{year}} Cars.az. Bütün hüquqlar qorunur.',
+  'footer.copyright':     '© {{year}} Avtoline. Bütün hüquqlar qorunur.',
 
   'page.toc':             'Mündəricat',
   'page.lastUpdated':     'Son yenilənmə',

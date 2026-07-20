@@ -67,7 +67,7 @@ public enum ErrorCode {
 
     // Listings / media
     LISTING_NOT_OWNED("listing.not_owned"),
-    /** turbo.az: “Sifarişlə” only for active verified salons / importers */
+    /** “Sifarişlə” only for active verified salons / importers */
     LISTING_ORDER_REQUIRES_SALON("listing.order_requires_salon"),
     MEDIA_UNSUPPORTED_TYPE("media.unsupported_type"),
     MEDIA_VIDEO_TOO_LARGE("media.video_too_large"),

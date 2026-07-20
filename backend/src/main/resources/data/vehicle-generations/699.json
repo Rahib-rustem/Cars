@@ -16,13 +16,13 @@
           "yearsLabel": "2022 – 2024",
           "yearFrom": 2022,
           "yearTo": 2024,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F10%2F31%2F17%2F38%2F04%2F1c1677c7-1c74-4d7f-a40b-123c45b75052%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F10%2F31%2F17%2F38%2F04%2F1c1677c7-1c74-4d7f-a40b-123c45b75052%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+          "photoUrl": "catalog/photos/f54fecfd4752289f5783.jpg",
+          "thumbnailUrl": "catalog/thumbs/acf1fcaf4854041ff9a8.jpg",
           "categories": [
             {
               "id": "3",
               "name": "Kupe",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
               "modifications": [
                 {
                   "id": "80242",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "3",
                   "categoryName": "Kupe",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
                   "fuelTypeId": "39",
                   "fuelTypeName": "Hidrogen",
                   "gearId": "3",
@@ -45,8 +45,8 @@
                   "powerHp": 2038,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F10%2F31%2F17%2F38%2F04%2F1c1677c7-1c74-4d7f-a40b-123c45b75052%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F10%2F31%2F17%2F38%2F04%2F1c1677c7-1c74-4d7f-a40b-123c45b75052%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg"
+                  "photoUrl": "catalog/photos/f54fecfd4752289f5783.jpg",
+                  "thumbnailUrl": "catalog/thumbs/acf1fcaf4854041ff9a8.jpg"
                 }
               ]
             }

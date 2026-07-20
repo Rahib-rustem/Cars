@@ -55,8 +55,7 @@ export function ForgotPasswordView() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <div className="flex items-center justify-center gap-1">
-            <span className="text-3xl font-bold text-primary-600">Cars</span>
-            <span className="text-3xl font-bold text-gray-900">.az</span>
+            <span className="text-3xl font-bold text-primary-600">Avtoline</span>
           </div>
           <p className="mt-1 text-sm text-gray-500">{t('auth.forgot.password')}</p>
         </div>

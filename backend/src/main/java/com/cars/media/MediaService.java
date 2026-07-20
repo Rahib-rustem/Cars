@@ -150,7 +150,7 @@ public class MediaService {
                     .build();
             HttpRequest httpRequest = HttpRequest.newBuilder(uri)
                     .timeout(Duration.ofSeconds(25))
-                    .header("User-Agent", "Cars.az-MediaImport/1.0")
+                    .header("User-Agent", "Avtoline-MediaImport/1.0")
                     .GET()
                     .build();
             HttpResponse<byte[]> response = client.send(httpRequest, HttpResponse.BodyHandlers.ofByteArray());

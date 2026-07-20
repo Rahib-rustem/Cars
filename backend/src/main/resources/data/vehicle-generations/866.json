@@ -16,13 +16,13 @@
           "yearsLabel": "2021 – 2025",
           "yearFrom": 2021,
           "yearTo": 2025,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F37%2F59%2F498e32dc-46ea-46ec-9df1-9a13cab72d4d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F37%2F59%2F498e32dc-46ea-46ec-9df1-9a13cab72d4d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/969cdad13ee4c831cbab.jpg",
+          "thumbnailUrl": "catalog/thumbs/67dd975af2cde0eb4ca1.jpg",
           "categories": [
             {
               "id": "21",
               "name": "Offroader / SUV, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
                   "id": "73190",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -45,8 +45,8 @@
                   "powerHp": 147,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F37%2F59%2F498e32dc-46ea-46ec-9df1-9a13cab72d4d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F37%2F59%2F498e32dc-46ea-46ec-9df1-9a13cab72d4d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/969cdad13ee4c831cbab.jpg",
+                  "thumbnailUrl": "catalog/thumbs/67dd975af2cde0eb4ca1.jpg"
                 }
               ]
             }
@@ -58,13 +58,13 @@
           "yearsLabel": "2024 – i.z.",
           "yearFrom": 2024,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F11%2F17%2F11%2F42%2F13%2Fb5a1a527-f743-4e24-b4fb-9739ddb37bc7%2F45645_dyw7opSZHJPqy_8Lj9Y5zA.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F11%2F17%2F11%2F42%2F13%2Fb5a1a527-f743-4e24-b4fb-9739ddb37bc7%2F45645_dyw7opSZHJPqy_8Lj9Y5zA.jpg",
+          "photoUrl": "catalog/photos/d554c00e593f4622b62b.jpg",
+          "thumbnailUrl": "catalog/thumbs/d1f5279b4ebdcbd3c04c.jpg",
           "categories": [
             {
               "id": "21",
               "name": "Offroader / SUV, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
                   "id": "82955",
@@ -75,7 +75,7 @@
                   "generationName": "I Restaylinq",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -87,8 +87,8 @@
                   "powerHp": 147,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F11%2F17%2F11%2F42%2F13%2Fb5a1a527-f743-4e24-b4fb-9739ddb37bc7%2F45645_dyw7opSZHJPqy_8Lj9Y5zA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F11%2F17%2F11%2F42%2F13%2Fb5a1a527-f743-4e24-b4fb-9739ddb37bc7%2F45645_dyw7opSZHJPqy_8Lj9Y5zA.jpg"
+                  "photoUrl": "catalog/photos/d554c00e593f4622b62b.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d1f5279b4ebdcbd3c04c.jpg"
                 }
               ]
             }
@@ -106,13 +106,13 @@
           "yearsLabel": "2025 – i.z.",
           "yearFrom": 2025,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F03%2F12%2F16%2F59%2F12%2F15f4e1ef-e90d-483c-b820-30ccca71381c%2F40043_jZjo_CLQV-3IaqIOSP1JUw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F03%2F12%2F16%2F59%2F12%2F15f4e1ef-e90d-483c-b820-30ccca71381c%2F40043_jZjo_CLQV-3IaqIOSP1JUw.jpg",
+          "photoUrl": "catalog/photos/e7347e890847adfa4aaa.jpg",
+          "thumbnailUrl": "catalog/thumbs/39a90eb0d4b75c0c3884.jpg",
           "categories": [
             {
               "id": "21",
               "name": "Offroader / SUV, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
                   "id": "82958",
@@ -123,7 +123,7 @@
                   "generationName": "I",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -135,8 +135,8 @@
                   "powerHp": 150,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F03%2F12%2F16%2F59%2F12%2F15f4e1ef-e90d-483c-b820-30ccca71381c%2F40043_jZjo_CLQV-3IaqIOSP1JUw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F03%2F12%2F16%2F59%2F12%2F15f4e1ef-e90d-483c-b820-30ccca71381c%2F40043_jZjo_CLQV-3IaqIOSP1JUw.jpg"
+                  "photoUrl": "catalog/photos/e7347e890847adfa4aaa.jpg",
+                  "thumbnailUrl": "catalog/thumbs/39a90eb0d4b75c0c3884.jpg"
                 }
               ]
             }
@@ -154,13 +154,13 @@
           "yearsLabel": "2024 – i.z.",
           "yearFrom": 2024,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F11%2F01%2F19%2F05%2F02%2Fc63c3a52-7de3-4804-86ca-c4cd0dff2a5c%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F11%2F01%2F19%2F05%2F02%2Fc63c3a52-7de3-4804-86ca-c4cd0dff2a5c%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "photoUrl": "catalog/photos/fdb4c410603158c30c1d.jpg",
+          "thumbnailUrl": "catalog/thumbs/1eb98c5d8db42b342bbf.jpg",
           "categories": [
             {
               "id": "72",
               "name": "SUV Kupe",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+              "icon": "catalog/icons/754adaf0e2c7a8d10b69.png",
               "modifications": [
                 {
                   "id": "80314",
@@ -171,7 +171,7 @@
                   "generationName": "I",
                   "categoryId": "72",
                   "categoryName": "SUV Kupe",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_coupe-8562ceb06d8dab35c3846e54da03eb057f58f32a06663d926d5051430c44056d.png",
+                  "categoryIcon": "catalog/icons/754adaf0e2c7a8d10b69.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -183,8 +183,8 @@
                   "powerHp": 261,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F11%2F01%2F19%2F05%2F02%2Fc63c3a52-7de3-4804-86ca-c4cd0dff2a5c%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F11%2F01%2F19%2F05%2F02%2Fc63c3a52-7de3-4804-86ca-c4cd0dff2a5c%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg"
+                  "photoUrl": "catalog/photos/fdb4c410603158c30c1d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1eb98c5d8db42b342bbf.jpg"
                 }
               ]
             }
@@ -202,13 +202,13 @@
           "yearsLabel": "2024 – i.z.",
           "yearFrom": 2024,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F25%2F18%2F35%2F35%2Fcd8ba007-15b6-4e99-af98-ff16567a6ffc%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F25%2F18%2F35%2F35%2Fcd8ba007-15b6-4e99-af98-ff16567a6ffc%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+          "photoUrl": "catalog/photos/5b4149be6883cb0ab581.jpg",
+          "thumbnailUrl": "catalog/thumbs/e64770258c35286ad441.jpg",
           "categories": [
             {
               "id": "21",
               "name": "Offroader / SUV, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
                   "id": "75873",
@@ -219,7 +219,7 @@
                   "generationName": "I",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "4",
                   "fuelTypeName": "Elektro",
                   "gearId": "2",
@@ -231,8 +231,8 @@
                   "powerHp": 204,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F25%2F18%2F35%2F35%2Fcd8ba007-15b6-4e99-af98-ff16567a6ffc%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F25%2F18%2F35%2F35%2Fcd8ba007-15b6-4e99-af98-ff16567a6ffc%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg"
+                  "photoUrl": "catalog/photos/5b4149be6883cb0ab581.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e64770258c35286ad441.jpg"
                 }
               ]
             }
@@ -250,13 +250,13 @@
           "yearsLabel": "2023 – i.z.",
           "yearFrom": 2023,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F37%2F54%2F075c9af5-568d-4eac-9784-6cacfccd0d05%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F37%2F54%2F075c9af5-568d-4eac-9784-6cacfccd0d05%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "photoUrl": "catalog/photos/58e6e98efdbe0cd276c8.jpg",
+          "thumbnailUrl": "catalog/thumbs/9e8b577e06dc065684a8.jpg",
           "categories": [
             {
               "id": "1",
               "name": "Sedan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
               "modifications": [
                 {
                   "id": "73192",
@@ -267,7 +267,7 @@
                   "generationName": "I",
                   "categoryId": "1",
                   "categoryName": "Sedan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -279,8 +279,8 @@
                   "powerHp": 113,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F37%2F54%2F075c9af5-568d-4eac-9784-6cacfccd0d05%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F37%2F54%2F075c9af5-568d-4eac-9784-6cacfccd0d05%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                  "photoUrl": "catalog/photos/58e6e98efdbe0cd276c8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9e8b577e06dc065684a8.jpg"
                 }
               ]
             }

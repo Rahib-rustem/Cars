@@ -33,7 +33,7 @@ import { CityGridPicker } from './CityGridPicker';
 import { EngineSpecCascade } from './EngineSpecCascade';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { useAutoSelectSingleOption } from './useAutoSelectSingleOption';
-import { mapTurboFuelName, mapTurboTransmissionName } from './turboCatalogMappers';
+import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
 
 interface Props {
   form: ListingFormState;
@@ -217,7 +217,7 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
   return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
 }
 
-/** Turbo.az-style single-page vehicle + specs form (no stacked field steps). */
+/** Single-page vehicle + specs form (no stacked field steps). */
 export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChange }: Props) {
   const { t } = useI18n();
   const salonActive = useSalonActive();
@@ -625,7 +625,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
             onChange={(opt) =>
               onChange({
                 fuelTypeId: opt.id,
-                fuelType: mapTurboFuelName(opt.name),
+                fuelType: mapCatalogFuelName(opt.name),
                 drivetrainId: '',
                 drivetrain: '',
                 transmissionId: '',
@@ -667,7 +667,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
             onChange={(opt) =>
               onChange({
                 transmissionId: opt.id,
-                transmission: mapTurboTransmissionName(opt.name),
+                transmission: mapCatalogTransmissionName(opt.name),
                 modificationId: '',
                 engineSize: '',
                 horsepower: '',

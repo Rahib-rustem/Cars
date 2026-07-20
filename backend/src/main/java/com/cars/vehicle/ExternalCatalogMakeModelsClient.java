@@ -19,33 +19,37 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Fetches turbo.az listing-form model picker items ({@code GET /api/v2/makes/{id}/models}).
+ * Fetches listing-form model picker items from the external catalog ({@code GET /api/v2/makes/{id}/models}).
  * Series names (E-Class, C-Class) have no model id; standalone models have numeric ids.
  */
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class TurboAzMakeModelsClient {
+public class ExternalCatalogMakeModelsClient {
 
     private static final Duration CACHE_TTL = Duration.ofHours(6);
 
     private final ObjectMapper objectMapper;
+    private final ExternalCatalogEndpoints endpoints;
 
     private final Map<String, CacheEntry> cache = new ConcurrentHashMap<>();
 
     public List<PickerModelRef> fetchPickerModels(String makeId) {
+        if (!endpoints.isConfigured()) {
+            return List.of();
+        }
         CacheEntry cached = cache.get(makeId);
         if (cached != null && !cached.isExpired()) {
             return cached.models();
         }
         try {
-            String url = "https://turbo.az/api/v2/makes/" + makeId + "/models";
+            String url = endpoints.makeModelsUrl(makeId);
             JsonNode root = fetchJson(url);
             List<PickerModelRef> models = parseResults(root.path("results"));
             cache.put(makeId, new CacheEntry(models, Instant.now().plus(CACHE_TTL)));
             return models;
         } catch (Exception ex) {
-            log.warn("turbo.az make models API unavailable for make {}: {}", makeId, ex.getMessage());
+            log.warn("external catalog make models API unavailable for make {}: {}", makeId, ex.getMessage());
             return cached != null ? cached.models() : List.of();
         }
     }
@@ -72,13 +76,13 @@ public class TurboAzMakeModelsClient {
                 .timeout(Duration.ofSeconds(45))
                 .header("User-Agent", "Mozilla/5.0 (compatible; CarsAzCatalog/1.0)")
                 .header("Accept", "application/json")
-                .header("Referer", "https://turbo.az/autos/new")
+                .header("Referer", endpoints.newListingReferer())
                 .GET()
                 .build();
         HttpResponse<String> response = HttpClient.newHttpClient()
                 .send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() >= 400) {
-            throw new IllegalStateException("turbo.az HTTP " + response.statusCode());
+            throw new IllegalStateException("external catalog HTTP " + response.statusCode());
         }
         return objectMapper.readTree(response.body());
     }

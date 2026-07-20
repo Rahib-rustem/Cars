@@ -18,9 +18,9 @@ interface Props {
   categories?: VehicleOption[];
   onChange: (bodyType: string, categoryId?: string) => void;
   error?: string;
-  /** @deprecated Grid is always shown inline (turbo.az style). */
+  /** @deprecated Grid is always shown inline (marketplace style). */
   autoOpen?: boolean;
-  /** @deprecated Grid is always shown inline (turbo.az style). */
+  /** @deprecated Grid is always shown inline (marketplace style). */
   embedded?: boolean;
 }
 

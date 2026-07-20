@@ -16,13 +16,13 @@
           "yearsLabel": "2024 – i.z.",
           "yearFrom": 2024,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F19%2F32%2F50%2F48742545-1df0-4d07-ac7f-f169f40d8fd1%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F19%2F32%2F50%2F48742545-1df0-4d07-ac7f-f169f40d8fd1%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
+          "photoUrl": "catalog/photos/c7a24f4f1b5e87ce696a.jpg",
+          "thumbnailUrl": "catalog/thumbs/8e7c8751c9a4a28fc122.jpg",
           "categories": [
             {
               "id": "6",
               "name": "Pikap, ikiqat kabin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "icon": "catalog/icons/b651205e15ffa7f7de31.png",
               "modifications": [
                 {
                   "id": "78395",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "6",
                   "categoryName": "Pikap, ikiqat kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
                   "fuelTypeId": "2",
                   "fuelTypeName": "Dizel",
                   "gearId": "3",
@@ -45,8 +45,8 @@
                   "powerHp": 128,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F29%2F19%2F32%2F50%2F48742545-1df0-4d07-ac7f-f169f40d8fd1%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F29%2F19%2F32%2F50%2F48742545-1df0-4d07-ac7f-f169f40d8fd1%2F64677_XEKjwmAveF1J7d42VxCbsw.jpg"
+                  "photoUrl": "catalog/photos/c7a24f4f1b5e87ce696a.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8e7c8751c9a4a28fc122.jpg"
                 }
               ]
             }
@@ -58,13 +58,13 @@
           "yearsLabel": "2025 – i.z.",
           "yearFrom": 2025,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F12%2F19%2F17%2F47%2F56%2F99bfe175-50ab-4e5c-b2d3-60e1395e6306%2F47086_LKJZxgxhj4ubTR8XYXlZug.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F12%2F19%2F17%2F47%2F56%2F99bfe175-50ab-4e5c-b2d3-60e1395e6306%2F47086_LKJZxgxhj4ubTR8XYXlZug.jpg",
+          "photoUrl": "catalog/photos/7e8bc9e8134c503a5760.jpg",
+          "thumbnailUrl": "catalog/thumbs/f4e19628e8c8684acbd0.jpg",
           "categories": [
             {
               "id": "6",
               "name": "Pikap, ikiqat kabin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "icon": "catalog/icons/b651205e15ffa7f7de31.png",
               "modifications": [
                 {
                   "id": "83095",
@@ -75,7 +75,7 @@
                   "generationName": "I Restaylinq",
                   "categoryId": "6",
                   "categoryName": "Pikap, ikiqat kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
                   "fuelTypeId": "2",
                   "fuelTypeName": "Dizel",
                   "gearId": "3",
@@ -87,8 +87,8 @@
                   "powerHp": 2,
                   "seats": 4,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F12%2F19%2F17%2F47%2F56%2F99bfe175-50ab-4e5c-b2d3-60e1395e6306%2F47086_LKJZxgxhj4ubTR8XYXlZug.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F12%2F19%2F17%2F47%2F56%2F99bfe175-50ab-4e5c-b2d3-60e1395e6306%2F47086_LKJZxgxhj4ubTR8XYXlZug.jpg"
+                  "photoUrl": "catalog/photos/7e8bc9e8134c503a5760.jpg",
+                  "thumbnailUrl": "catalog/thumbs/f4e19628e8c8684acbd0.jpg"
                 }
               ]
             }

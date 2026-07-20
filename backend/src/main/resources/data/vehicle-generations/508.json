@@ -16,13 +16,13 @@
           "yearsLabel": "2007 – 2014",
           "yearFrom": 2007,
           "yearTo": 2014,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F12%2F29%2F18%2F39%2F17%2F80441202-a72f-4ffc-b14f-6572de856277%2F47017_uPHo0zGabxWig6BROs6VCg.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F12%2F29%2F18%2F39%2F17%2F80441202-a72f-4ffc-b14f-6572de856277%2F47017_uPHo0zGabxWig6BROs6VCg.jpg",
+          "photoUrl": "catalog/photos/b5e290733bc095635de6.jpg",
+          "thumbnailUrl": "catalog/thumbs/df444d437ec401a271c2.jpg",
           "categories": [
             {
               "id": "5",
               "name": "Minivan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
                   "id": "83180",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "5",
                   "categoryName": "Minivan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 48,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F12%2F29%2F18%2F39%2F17%2F80441202-a72f-4ffc-b14f-6572de856277%2F47017_uPHo0zGabxWig6BROs6VCg.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F12%2F29%2F18%2F39%2F17%2F80441202-a72f-4ffc-b14f-6572de856277%2F47017_uPHo0zGabxWig6BROs6VCg.jpg"
+                  "photoUrl": "catalog/photos/b5e290733bc095635de6.jpg",
+                  "thumbnailUrl": "catalog/thumbs/df444d437ec401a271c2.jpg"
                 }
               ]
             }
@@ -64,13 +64,13 @@
           "yearsLabel": "2003 – 2016",
           "yearFrom": 2003,
           "yearTo": 2016,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F57%2F47%2Ffe731a04-6498-4b13-a769-23623c07b584%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F57%2F47%2Ffe731a04-6498-4b13-a769-23623c07b584%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/21a32b0bb832f1d2785e.jpg",
+          "thumbnailUrl": "catalog/thumbs/1a24d416adc0111948b2.jpg",
           "categories": [
             {
               "id": "2",
               "name": "Hetçbek, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+              "icon": "catalog/icons/92dcf5ec383e39f87c84.png",
               "modifications": [
                 {
                   "id": "14366",
@@ -81,7 +81,7 @@
                   "generationName": "I",
                   "categoryId": "2",
                   "categoryName": "Hetçbek, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_5_doors-d3274986c9bf24a0574522ec25a1426da0e0b17f6725ebefef5d7dc1405c87cf.png",
+                  "categoryIcon": "catalog/icons/92dcf5ec383e39f87c84.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -93,8 +93,8 @@
                   "powerHp": 65,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F57%2F47%2Ffe731a04-6498-4b13-a769-23623c07b584%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F57%2F47%2Ffe731a04-6498-4b13-a769-23623c07b584%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/21a32b0bb832f1d2785e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1a24d416adc0111948b2.jpg"
                 }
               ]
             }

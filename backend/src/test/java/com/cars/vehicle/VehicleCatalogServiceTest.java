@@ -19,7 +19,7 @@ class VehicleCatalogServiceTest {
     private VehicleCatalogService vehicleCatalogService;
 
     @Test
-    void loadsCatalogFromTurboAz() {
+    void loadsCatalogFromClasspath() {
         assertFalse(vehicleCatalogService.getCatalog().getMakes().isEmpty());
         assertTrue(vehicleCatalogService.getCatalog().getMakes().size() >= 100);
     }

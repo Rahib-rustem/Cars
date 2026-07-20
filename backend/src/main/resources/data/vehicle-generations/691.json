@@ -16,13 +16,13 @@
           "yearsLabel": "2024 – 2025",
           "yearFrom": 2024,
           "yearTo": 2025,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F09%2F23%2F17%2F28%2F42%2Fb02a1729-461d-4a6d-b8cd-f2319ec44990%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F09%2F23%2F17%2F28%2F42%2Fb02a1729-461d-4a6d-b8cd-f2319ec44990%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+          "photoUrl": "catalog/photos/cf7b6efa499fbad0df58.jpg",
+          "thumbnailUrl": "catalog/thumbs/ec9d503bf51899bef885.jpg",
           "categories": [
             {
               "id": "21",
               "name": "Offroader / SUV, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
                   "id": "79160",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "4",
                   "fuelTypeName": "Elektro",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 272,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F09%2F23%2F17%2F28%2F42%2Fb02a1729-461d-4a6d-b8cd-f2319ec44990%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F09%2F23%2F17%2F28%2F42%2Fb02a1729-461d-4a6d-b8cd-f2319ec44990%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg"
+                  "photoUrl": "catalog/photos/cf7b6efa499fbad0df58.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ec9d503bf51899bef885.jpg"
                 }
               ]
             }

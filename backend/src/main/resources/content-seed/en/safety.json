@@ -1,7 +1,7 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Buyer Safety — Cars.az",
+    "title": "Buyer Safety — Avtoline",
     "description": "Tips for safe car buying: meetings, payments, documents, and scam warning signs."
   },
   "hero": {
@@ -13,7 +13,7 @@
       "id": "basics",
       "title": "1. Basics",
       "paragraphs": [
-        "Cars.az helps you connect; transactions are between buyer and seller."
+        "Avtoline helps you connect; transactions are between buyer and seller."
       ],
       "bullets": [
         "Inspect the car in person",
@@ -77,7 +77,7 @@
       "id": "report",
       "title": "6. Report abuse",
       "paragraphs": [
-        "For suspicious listings, email abuse@cars.az with the listing URL and a short description. We review reports as quickly as possible."
+        "For suspicious listings, email abuse@avtoline.az with the listing URL and a short description. We review reports as quickly as possible."
       ]
     }
   ]

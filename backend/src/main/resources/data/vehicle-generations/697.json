@@ -16,13 +16,13 @@
           "yearsLabel": "2015 – 2023",
           "yearFrom": 2015,
           "yearTo": 2023,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F10%2F18%2F19%2F35%2F42%2F0aae4660-b995-44b3-b849-9613648d23d0%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F10%2F18%2F19%2F35%2F42%2F0aae4660-b995-44b3-b849-9613648d23d0%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+          "photoUrl": "catalog/photos/092c4d436322515a63f6.jpg",
+          "thumbnailUrl": "catalog/thumbs/a3bf487860c56689344e.jpg",
           "categories": [
             {
               "id": "5",
               "name": "Minivan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
                   "id": "80004",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "5",
                   "categoryName": "Minivan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -45,8 +45,8 @@
                   "powerHp": 109,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F10%2F18%2F19%2F35%2F42%2F0aae4660-b995-44b3-b849-9613648d23d0%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F10%2F18%2F19%2F35%2F42%2F0aae4660-b995-44b3-b849-9613648d23d0%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg"
+                  "photoUrl": "catalog/photos/092c4d436322515a63f6.jpg",
+                  "thumbnailUrl": "catalog/thumbs/a3bf487860c56689344e.jpg"
                 }
               ]
             }

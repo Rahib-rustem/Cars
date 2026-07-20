@@ -1,94 +1,141 @@
 {
   "completedMakeIds": [
     "1",
-    "10",
-    "103",
-    "106",
-    "109",
-    "11",
-    "116",
-    "117",
-    "12",
-    "124",
-    "126",
-    "127",
-    "13",
-    "134",
-    "135",
-    "14",
-    "141",
-    "144",
-    "148",
-    "15",
-    "152",
-    "157",
-    "16",
-    "163",
-    "168",
-    "17",
-    "171",
-    "175",
-    "18",
-    "180",
-    "19",
     "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
     "20",
     "21",
-    "217",
-    "218",
     "22",
-    "226",
     "23",
-    "231",
-    "233",
-    "236",
-    "238",
     "24",
-    "242",
-    "245",
-    "246",
     "25",
-    "251",
-    "252",
-    "255",
     "26",
-    "262",
-    "267",
     "27",
-    "270",
-    "271",
-    "272",
-    "279",
     "28",
-    "280",
-    "282",
-    "288",
     "29",
-    "3",
     "30",
     "31",
     "32",
-    "322",
-    "326",
-    "327",
     "33",
-    "334",
     "34",
     "35",
     "36",
     "37",
-    "376",
     "38",
+    "39",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "64",
+    "65",
+    "66",
+    "67",
+    "69",
+    "72",
+    "74",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "84",
+    "85",
+    "86",
+    "87",
+    "90",
+    "92",
+    "93",
+    "94",
+    "98",
+    "103",
+    "106",
+    "109",
+    "116",
+    "117",
+    "124",
+    "126",
+    "127",
+    "134",
+    "135",
+    "141",
+    "144",
+    "148",
+    "152",
+    "157",
+    "163",
+    "168",
+    "171",
+    "175",
+    "180",
+    "217",
+    "218",
+    "226",
+    "231",
+    "233",
+    "236",
+    "238",
+    "242",
+    "245",
+    "246",
+    "251",
+    "252",
+    "255",
+    "262",
+    "267",
+    "270",
+    "271",
+    "272",
+    "279",
+    "280",
+    "282",
+    "288",
+    "322",
+    "326",
+    "327",
+    "334",
+    "376",
     "383",
     "384",
     "387",
     "388",
-    "39",
     "390",
     "394",
     "396",
     "399",
-    "4",
     "401",
     "402",
     "403",
@@ -96,7 +143,6 @@
     "405",
     "408",
     "409",
-    "41",
     "410",
     "412",
     "413",
@@ -104,21 +150,15 @@
     "415",
     "417",
     "419",
-    "42",
     "421",
     "423",
     "424",
     "425",
-    "43",
-    "44",
-    "45",
     "459",
-    "46",
     "460",
     "461",
     "467",
     "469",
-    "47",
     "470",
     "471",
     "473",
@@ -127,7 +167,6 @@
     "477",
     "478",
     "479",
-    "48",
     "480",
     "481",
     "482",
@@ -138,7 +177,6 @@
     "487",
     "488",
     "489",
-    "49",
     "490",
     "491",
     "492",
@@ -149,8 +187,6 @@
     "497",
     "498",
     "499",
-    "5",
-    "50",
     "500",
     "501",
     "502",
@@ -161,7 +197,6 @@
     "507",
     "508",
     "509",
-    "51",
     "510",
     "511",
     "512",
@@ -172,7 +207,6 @@
     "517",
     "518",
     "519",
-    "52",
     "520",
     "521",
     "522",
@@ -183,7 +217,6 @@
     "527",
     "528",
     "529",
-    "53",
     "530",
     "531",
     "532",
@@ -224,7 +257,6 @@
     "567",
     "568",
     "569",
-    "57",
     "570",
     "571",
     "572",
@@ -233,8 +265,8 @@
     "575",
     "576",
     "577",
+    "578",
     "579",
-    "58",
     "580",
     "581",
     "582",
@@ -245,7 +277,6 @@
     "587",
     "588",
     "589",
-    "59",
     "590",
     "591",
     "592",
@@ -256,8 +287,6 @@
     "597",
     "598",
     "599",
-    "6",
-    "60",
     "600",
     "601",
     "602",
@@ -268,7 +297,6 @@
     "607",
     "608",
     "609",
-    "61",
     "610",
     "611",
     "612",
@@ -279,7 +307,6 @@
     "617",
     "618",
     "619",
-    "62",
     "620",
     "621",
     "622",
@@ -292,6 +319,7 @@
     "629",
     "630",
     "631",
+    "632",
     "633",
     "634",
     "635",
@@ -299,11 +327,7 @@
     "637",
     "638",
     "639",
-    "64",
     "641",
-    "65",
-    "66",
-    "67",
     "677",
     "678",
     "679",
@@ -315,7 +339,6 @@
     "686",
     "687",
     "688",
-    "69",
     "691",
     "692",
     "693",
@@ -325,39 +348,2958 @@
     "697",
     "698",
     "699",
-    "7",
     "700",
     "701",
     "702",
     "703",
-    "72",
-    "74",
-    "76",
-    "77",
-    "78",
-    "79",
-    "8",
-    "80",
-    "81",
-    "82",
-    "84",
-    "85",
     "852",
     "853",
-    "86",
+    "858",
+    "861",
     "864",
     "866",
     "867",
-    "87",
+    "869",
     "871",
     "875",
     "880",
-    "9",
-    "90",
-    "92",
-    "93",
-    "94",
-    "98"
+    "884"
   ],
-  "updatedAt": "2026-07-20T06:44:00.941258+00:00"
+  "makes": {
+    "1": {
+      "makeId": "1",
+      "makeName": "Hyundai",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 81,
+      "updatedAt": "2026-07-13T12:32:34.385376+00:00"
+    },
+    "2": {
+      "makeId": "2",
+      "makeName": "Ford",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 104,
+      "updatedAt": "2026-07-15T06:03:25.583490+00:00"
+    },
+    "3": {
+      "makeId": "3",
+      "makeName": "BMW",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 83,
+      "updatedAt": "2026-07-20T08:53:03.060581+00:00"
+    },
+    "4": {
+      "makeId": "4",
+      "makeName": "Mercedes",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 189,
+      "updatedAt": "2026-07-13T09:39:32.997147+00:00"
+    },
+    "5": {
+      "makeId": "5",
+      "makeName": "LADA (VAZ)",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 47,
+      "updatedAt": "2026-07-14T12:53:40.726277+00:00"
+    },
+    "6": {
+      "makeId": "6",
+      "makeName": "Mitsubishi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 93,
+      "updatedAt": "2026-07-12T16:27:46.369715+00:00"
+    },
+    "7": {
+      "makeId": "7",
+      "makeName": "Nissan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 133,
+      "updatedAt": "2026-07-15T17:27:57.716888+00:00"
+    },
+    "8": {
+      "makeId": "8",
+      "makeName": "Kia",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 70,
+      "updatedAt": "2026-07-14T10:13:59.109229+00:00"
+    },
+    "9": {
+      "makeId": "9",
+      "makeName": "Audi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 82,
+      "updatedAt": "2026-07-16T06:53:01.340693+00:00"
+    },
+    "10": {
+      "makeId": "10",
+      "makeName": "Chrysler",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 36,
+      "updatedAt": "2026-07-17T20:19:49.249844+00:00"
+    },
+    "11": {
+      "makeId": "11",
+      "makeName": "Daewoo",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 33,
+      "updatedAt": "2026-07-19T19:43:56.545003+00:00"
+    },
+    "12": {
+      "makeId": "12",
+      "makeName": "Honda",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 99,
+      "updatedAt": "2026-07-12T16:26:48.587611+00:00"
+    },
+    "13": {
+      "makeId": "13",
+      "makeName": "Hummer",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:26:52.221223+00:00"
+    },
+    "14": {
+      "makeId": "14",
+      "makeName": "Lexus",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 42,
+      "updatedAt": "2026-07-12T16:27:21.186367+00:00"
+    },
+    "15": {
+      "makeId": "15",
+      "makeName": "Infiniti",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 30,
+      "updatedAt": "2026-07-12T16:26:56.599962+00:00"
+    },
+    "16": {
+      "makeId": "16",
+      "makeName": "Peugeot",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 61,
+      "updatedAt": "2026-07-12T16:28:01.208697+00:00"
+    },
+    "17": {
+      "makeId": "17",
+      "makeName": "Renault",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 78,
+      "updatedAt": "2026-07-12T16:28:16.639609+00:00"
+    },
+    "18": {
+      "makeId": "18",
+      "makeName": "Rolls-Royce",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 17,
+      "updatedAt": "2026-07-12T16:28:21.917837+00:00"
+    },
+    "19": {
+      "makeId": "19",
+      "makeName": "Bentley",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 18,
+      "updatedAt": "2026-07-17T11:33:51.306716+00:00"
+    },
+    "20": {
+      "makeId": "20",
+      "makeName": "Land Rover",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 11,
+      "updatedAt": "2026-07-15T17:49:12.439487+00:00"
+    },
+    "21": {
+      "makeId": "21",
+      "makeName": "GAZ",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 29,
+      "updatedAt": "2026-07-12T16:26:32.272764+00:00"
+    },
+    "22": {
+      "makeId": "22",
+      "makeName": "Skoda",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 23,
+      "updatedAt": "2026-07-12T16:28:34.799207+00:00"
+    },
+    "23": {
+      "makeId": "23",
+      "makeName": "Toyota",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 199,
+      "updatedAt": "2026-07-14T07:34:46.329819+00:00"
+    },
+    "24": {
+      "makeId": "24",
+      "makeName": "Volkswagen",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 86,
+      "updatedAt": "2026-07-12T16:29:04.080988+00:00"
+    },
+    "25": {
+      "makeId": "25",
+      "makeName": "Volvo",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 64,
+      "updatedAt": "2026-07-12T16:29:04.986488+00:00"
+    },
+    "26": {
+      "makeId": "26",
+      "makeName": "Mazda",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 89,
+      "updatedAt": "2026-07-12T16:27:38.615483+00:00"
+    },
+    "27": {
+      "makeId": "27",
+      "makeName": "Citroen",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 53,
+      "updatedAt": "2026-07-19T19:02:11.238536+00:00"
+    },
+    "28": {
+      "makeId": "28",
+      "makeName": "Acura",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 20,
+      "updatedAt": "2026-07-15T18:27:31.427961+00:00"
+    },
+    "29": {
+      "makeId": "29",
+      "makeName": "Opel",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 50,
+      "updatedAt": "2026-07-15T07:18:04.924306+00:00"
+    },
+    "30": {
+      "makeId": "30",
+      "makeName": "Alfa Romeo",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 38,
+      "updatedAt": "2026-07-15T19:11:44.063149+00:00"
+    },
+    "31": {
+      "makeId": "31",
+      "makeName": "Mini",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 15,
+      "updatedAt": "2026-07-12T16:27:45.024871+00:00"
+    },
+    "32": {
+      "makeId": "32",
+      "makeName": "Porsche",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 39,
+      "updatedAt": "2026-07-12T16:28:05.795800+00:00"
+    },
+    "33": {
+      "makeId": "33",
+      "makeName": "Suzuki",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 53,
+      "updatedAt": "2026-07-12T16:28:45.471019+00:00"
+    },
+    "34": {
+      "makeId": "34",
+      "makeName": "Subaru",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 46,
+      "updatedAt": "2026-07-12T16:28:44.429242+00:00"
+    },
+    "35": {
+      "makeId": "35",
+      "makeName": "Jaguar",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 20,
+      "updatedAt": "2026-07-12T16:27:03.843575+00:00"
+    },
+    "36": {
+      "makeId": "36",
+      "makeName": "Jeep",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 14,
+      "updatedAt": "2026-07-12T16:27:04.718714+00:00"
+    },
+    "37": {
+      "makeId": "37",
+      "makeName": "Fiat",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 57,
+      "updatedAt": "2026-07-12T16:26:25.310787+00:00"
+    },
+    "38": {
+      "makeId": "38",
+      "makeName": "Cadillac",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 35,
+      "updatedAt": "2026-07-17T18:26:46.720616+00:00"
+    },
+    "39": {
+      "makeId": "39",
+      "makeName": "Tofas",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:28:53.207486+00:00"
+    },
+    "41": {
+      "makeId": "41",
+      "makeName": "Chevrolet",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 94,
+      "updatedAt": "2026-07-14T17:55:19.202178+00:00"
+    },
+    "42": {
+      "makeId": "42",
+      "makeName": "Ferrari",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 60,
+      "updatedAt": "2026-07-12T16:26:24.331979+00:00"
+    },
+    "43": {
+      "makeId": "43",
+      "makeName": "Lamborghini",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 26,
+      "updatedAt": "2026-07-12T16:27:17.726495+00:00"
+    },
+    "44": {
+      "makeId": "44",
+      "makeName": "Maserati",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 26,
+      "updatedAt": "2026-07-12T16:27:36.586408+00:00"
+    },
+    "45": {
+      "makeId": "45",
+      "makeName": "Ssang Yong",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 20,
+      "updatedAt": "2026-07-12T16:28:40.817927+00:00"
+    },
+    "46": {
+      "makeId": "46",
+      "makeName": "Lincoln",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 21,
+      "updatedAt": "2026-07-12T16:27:24.543597+00:00"
+    },
+    "47": {
+      "makeId": "47",
+      "makeName": "Mercury",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 17,
+      "updatedAt": "2026-07-12T16:27:41.441373+00:00"
+    },
+    "48": {
+      "makeId": "48",
+      "makeName": "Pontiac",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 27,
+      "updatedAt": "2026-07-12T16:28:04.739419+00:00"
+    },
+    "49": {
+      "makeId": "49",
+      "makeName": "Foton",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 9,
+      "updatedAt": "2026-07-12T16:26:28.119488+00:00"
+    },
+    "50": {
+      "makeId": "50",
+      "makeName": "GWM (Great Wall Motor)",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 38,
+      "updatedAt": "2026-07-12T16:26:38.706505+00:00"
+    },
+    "51": {
+      "makeId": "51",
+      "makeName": "BYD",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 48,
+      "updatedAt": "2026-07-17T14:46:56.284846+00:00"
+    },
+    "52": {
+      "makeId": "52",
+      "makeName": "Chery",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 60,
+      "updatedAt": "2026-07-17T19:41:28.312000+00:00"
+    },
+    "53": {
+      "makeId": "53",
+      "makeName": "UAZ",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 14,
+      "updatedAt": "2026-07-12T16:28:57.189074+00:00"
+    },
+    "57": {
+      "makeId": "57",
+      "makeName": "ZAZ",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 15,
+      "updatedAt": "2026-07-12T16:29:17.315128+00:00"
+    },
+    "58": {
+      "makeId": "58",
+      "makeName": "Gonow",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:26:36.635190+00:00"
+    },
+    "59": {
+      "makeId": "59",
+      "makeName": "SEAT",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 22,
+      "updatedAt": "2026-07-12T16:28:28.786996+00:00"
+    },
+    "60": {
+      "makeId": "60",
+      "makeName": "Dodge",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 40,
+      "updatedAt": "2026-07-12T16:26:13.819167+00:00"
+    },
+    "61": {
+      "makeId": "61",
+      "makeName": "Smart",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:28:36.181787+00:00"
+    },
+    "62": {
+      "makeId": "62",
+      "makeName": "BMW Alpina",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 20,
+      "updatedAt": "2026-07-17T13:22:01.093874+00:00"
+    },
+    "64": {
+      "makeId": "64",
+      "makeName": "IJ",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:26:54.965642+00:00"
+    },
+    "65": {
+      "makeId": "65",
+      "makeName": "Hafei",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:26:39.334695+00:00"
+    },
+    "66": {
+      "makeId": "66",
+      "makeName": "Daihatsu",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 60,
+      "updatedAt": "2026-07-12T16:26:05.054534+00:00"
+    },
+    "67": {
+      "makeId": "67",
+      "makeName": "Iveco",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:27:01.561182+00:00"
+    },
+    "69": {
+      "makeId": "69",
+      "makeName": "Lancia",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 27,
+      "updatedAt": "2026-07-12T16:27:18.336482+00:00"
+    },
+    "72": {
+      "makeId": "72",
+      "makeName": "Geely",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 63,
+      "updatedAt": "2026-07-12T16:26:33.213304+00:00"
+    },
+    "74": {
+      "makeId": "74",
+      "makeName": "Isuzu",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 31,
+      "updatedAt": "2026-07-12T16:27:00.949152+00:00"
+    },
+    "76": {
+      "makeId": "76",
+      "makeName": "Dacia",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 17,
+      "updatedAt": "2026-07-19T19:21:24.630817+00:00"
+    },
+    "77": {
+      "makeId": "77",
+      "makeName": "Willys",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:29:10.480416+00:00"
+    },
+    "78": {
+      "makeId": "78",
+      "makeName": "Rover",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 18,
+      "updatedAt": "2026-07-12T16:28:23.380939+00:00"
+    },
+    "79": {
+      "makeId": "79",
+      "makeName": "FAW",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 21,
+      "updatedAt": "2026-07-12T16:26:23.551481+00:00"
+    },
+    "80": {
+      "makeId": "80",
+      "makeName": "Saab",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 13,
+      "updatedAt": "2026-07-12T16:28:24.742641+00:00"
+    },
+    "81": {
+      "makeId": "81",
+      "makeName": "Moskvich",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 28,
+      "updatedAt": "2026-07-12T16:27:49.061614+00:00"
+    },
+    "82": {
+      "makeId": "82",
+      "makeName": "GMC",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 18,
+      "updatedAt": "2026-07-12T16:26:36.022325+00:00"
+    },
+    "84": {
+      "makeId": "84",
+      "makeName": "Buick",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 44,
+      "updatedAt": "2026-07-17T14:21:14.167514+00:00"
+    },
+    "85": {
+      "makeId": "85",
+      "makeName": "ZIL",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:29:20.342181+00:00"
+    },
+    "86": {
+      "makeId": "86",
+      "makeName": "Aston Martin",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 26,
+      "updatedAt": "2026-07-16T04:39:35.215040+00:00"
+    },
+    "87": {
+      "makeId": "87",
+      "makeName": "Lifan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 18,
+      "updatedAt": "2026-07-12T16:27:23.080727+00:00"
+    },
+    "90": {
+      "makeId": "90",
+      "makeName": "KamAz",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:12.073497+00:00"
+    },
+    "92": {
+      "makeId": "92",
+      "makeName": "Brilliance",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 16,
+      "updatedAt": "2026-07-17T13:31:32.317801+00:00"
+    },
+    "93": {
+      "makeId": "93",
+      "makeName": "Saturn",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 14,
+      "updatedAt": "2026-07-12T16:28:27.225080+00:00"
+    },
+    "94": {
+      "makeId": "94",
+      "makeName": "Saipa",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:28:25.383225+00:00"
+    },
+    "98": {
+      "makeId": "98",
+      "makeName": "Tatra",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 7,
+      "updatedAt": "2026-07-12T16:28:48.806631+00:00"
+    },
+    "103": {
+      "makeId": "103",
+      "makeName": "LuAz",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:28.471435+00:00"
+    },
+    "106": {
+      "makeId": "106",
+      "makeName": "Oldsmobile",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 19,
+      "updatedAt": "2026-07-12T16:27:52.316630+00:00"
+    },
+    "109": {
+      "makeId": "109",
+      "makeName": "JMC",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:27:09.990046+00:00"
+    },
+    "116": {
+      "makeId": "116",
+      "makeName": "Iran Khodro",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 10,
+      "updatedAt": "2026-07-12T16:26:59.421947+00:00"
+    },
+    "117": {
+      "makeId": "117",
+      "makeName": "DongFeng",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 35,
+      "updatedAt": "2026-07-12T16:26:14.580421+00:00"
+    },
+    "124": {
+      "makeId": "124",
+      "makeName": "JAC",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 38,
+      "updatedAt": "2026-07-12T16:27:02.363951+00:00"
+    },
+    "126": {
+      "makeId": "126",
+      "makeName": "Plymouth",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 18,
+      "updatedAt": "2026-07-12T16:28:03.220767+00:00"
+    },
+    "127": {
+      "makeId": "127",
+      "makeName": "MG",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 40,
+      "updatedAt": "2026-07-12T16:27:42.915545+00:00"
+    },
+    "134": {
+      "makeId": "134",
+      "makeName": "Asia",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-15T19:27:32.903334+00:00"
+    },
+    "135": {
+      "makeId": "135",
+      "makeName": "Proton",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 16,
+      "updatedAt": "2026-07-12T16:28:07.196739+00:00"
+    },
+    "141": {
+      "makeId": "141",
+      "makeName": "KTM",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:16.579412+00:00"
+    },
+    "144": {
+      "makeId": "144",
+      "makeName": "Shineray",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:32.614561+00:00"
+    },
+    "148": {
+      "makeId": "148",
+      "makeName": "Dayun",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:26:07.697341+00:00"
+    },
+    "152": {
+      "makeId": "152",
+      "makeName": "Piaggio",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:02.398758+00:00"
+    },
+    "157": {
+      "makeId": "157",
+      "makeName": "Xin Kai",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:29:12.899717+00:00"
+    },
+    "163": {
+      "makeId": "163",
+      "makeName": "Changan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 53,
+      "updatedAt": "2026-07-15T08:04:12.725214+00:00"
+    },
+    "168": {
+      "makeId": "168",
+      "makeName": "Jinbei",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:09.333957+00:00"
+    },
+    "171": {
+      "makeId": "171",
+      "makeName": "Roewe",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 25,
+      "updatedAt": "2026-07-12T16:28:21.060236+00:00"
+    },
+    "175": {
+      "makeId": "175",
+      "makeName": "GAC",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 32,
+      "updatedAt": "2026-07-12T16:26:31.489877+00:00"
+    },
+    "180": {
+      "makeId": "180",
+      "makeName": "Dadi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-19T19:22:39.577314+00:00"
+    },
+    "217": {
+      "makeId": "217",
+      "makeName": "ZX Auto",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:29:22.399228+00:00"
+    },
+    "218": {
+      "makeId": "218",
+      "makeName": "Baic",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 55,
+      "updatedAt": "2026-07-16T15:03:37.208396+00:00"
+    },
+    "226": {
+      "makeId": "226",
+      "makeName": "BAW",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-17T11:18:28.873517+00:00"
+    },
+    "231": {
+      "makeId": "231",
+      "makeName": "Tata",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 11,
+      "updatedAt": "2026-07-12T16:28:48.178291+00:00"
+    },
+    "233": {
+      "makeId": "233",
+      "makeName": "Triumph",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 9,
+      "updatedAt": "2026-07-12T16:28:55.851621+00:00"
+    },
+    "236": {
+      "makeId": "236",
+      "makeName": "Trabant",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:28:54.560498+00:00"
+    },
+    "238": {
+      "makeId": "238",
+      "makeName": "Lotus",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 17,
+      "updatedAt": "2026-07-12T16:27:27.303411+00:00"
+    },
+    "242": {
+      "makeId": "242",
+      "makeName": "Haval",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 24,
+      "updatedAt": "2026-07-12T16:26:41.565034+00:00"
+    },
+    "245": {
+      "makeId": "245",
+      "makeName": "Tesla",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:28:50.131245+00:00"
+    },
+    "246": {
+      "makeId": "246",
+      "makeName": "Paykan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:59.418735+00:00"
+    },
+    "251": {
+      "makeId": "251",
+      "makeName": "Scion",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:28:27.919005+00:00"
+    },
+    "252": {
+      "makeId": "252",
+      "makeName": "Mercedes-Maybach",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 11,
+      "updatedAt": "2026-07-12T16:27:40.680001+00:00"
+    },
+    "255": {
+      "makeId": "255",
+      "makeName": "Tazzari",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:49.428181+00:00"
+    },
+    "262": {
+      "makeId": "262",
+      "makeName": "ARO",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-15T19:26:08.132990+00:00"
+    },
+    "267": {
+      "makeId": "267",
+      "makeName": "AMC",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-15T19:20:02.274002+00:00"
+    },
+    "270": {
+      "makeId": "270",
+      "makeName": "Datsun",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 14,
+      "updatedAt": "2026-07-12T16:26:07.087345+00:00"
+    },
+    "271": {
+      "makeId": "271",
+      "makeName": "Packard",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:27:57.291421+00:00"
+    },
+    "272": {
+      "makeId": "272",
+      "makeName": "Ravon",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:28:13.534272+00:00"
+    },
+    "279": {
+      "makeId": "279",
+      "makeName": "Derways",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:26:10.961866+00:00"
+    },
+    "280": {
+      "makeId": "280",
+      "makeName": "Abarth",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-15T17:52:16.221393+00:00"
+    },
+    "282": {
+      "makeId": "282",
+      "makeName": "Khazar",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:14.715412+00:00"
+    },
+    "288": {
+      "makeId": "288",
+      "makeName": "Shuanghuan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:33.235486+00:00"
+    },
+    "322": {
+      "makeId": "322",
+      "makeName": "SMZ",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:36.783734+00:00"
+    },
+    "326": {
+      "makeId": "326",
+      "makeName": "McLaren",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 13,
+      "updatedAt": "2026-07-12T16:27:39.374002+00:00"
+    },
+    "327": {
+      "makeId": "327",
+      "makeName": "Bajaj",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-17T11:11:12.049814+00:00"
+    },
+    "334": {
+      "makeId": "334",
+      "makeName": "Talbot",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 7,
+      "updatedAt": "2026-07-12T16:28:47.470300+00:00"
+    },
+    "376": {
+      "makeId": "376",
+      "makeName": "Genesis",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 7,
+      "updatedAt": "2026-07-12T16:26:33.890793+00:00"
+    },
+    "383": {
+      "makeId": "383",
+      "makeName": "Haima",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 15,
+      "updatedAt": "2026-07-12T16:26:40.083541+00:00"
+    },
+    "384": {
+      "makeId": "384",
+      "makeName": "JETOUR",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 13,
+      "updatedAt": "2026-07-12T16:27:06.058266+00:00"
+    },
+    "387": {
+      "makeId": "387",
+      "makeName": "Bestune",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 11,
+      "updatedAt": "2026-07-17T11:39:34.593868+00:00"
+    },
+    "388": {
+      "makeId": "388",
+      "makeName": "Hongqi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 15,
+      "updatedAt": "2026-07-12T16:26:49.267057+00:00"
+    },
+    "390": {
+      "makeId": "390",
+      "makeName": "KAIYI",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:27:11.401775+00:00"
+    },
+    "394": {
+      "makeId": "394",
+      "makeName": "Oltcit",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:52.980015+00:00"
+    },
+    "396": {
+      "makeId": "396",
+      "makeName": "Polestar",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:28:03.845637+00:00"
+    },
+    "399": {
+      "makeId": "399",
+      "makeName": "Skywell",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:35.431982+00:00"
+    },
+    "401": {
+      "makeId": "401",
+      "makeName": "FSO",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:26:29.476082+00:00"
+    },
+    "402": {
+      "makeId": "402",
+      "makeName": "Soueast",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 13,
+      "updatedAt": "2026-07-12T16:28:38.758344+00:00"
+    },
+    "403": {
+      "makeId": "403",
+      "makeName": "ZEEKR",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 9,
+      "updatedAt": "2026-07-12T16:29:17.885369+00:00"
+    },
+    "404": {
+      "makeId": "404",
+      "makeName": "Wuling",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 23,
+      "updatedAt": "2026-07-12T16:29:11.060049+00:00"
+    },
+    "405": {
+      "makeId": "405",
+      "makeName": "DFSK",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 7,
+      "updatedAt": "2026-07-12T16:26:12.299708+00:00"
+    },
+    "408": {
+      "makeId": "408",
+      "makeName": "Bugatti",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 11,
+      "updatedAt": "2026-07-17T13:39:17.342219+00:00"
+    },
+    "409": {
+      "makeId": "409",
+      "makeName": "Neta",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 7,
+      "updatedAt": "2026-07-12T16:27:50.386952+00:00"
+    },
+    "410": {
+      "makeId": "410",
+      "makeName": "VGV",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:29:01.856827+00:00"
+    },
+    "412": {
+      "makeId": "412",
+      "makeName": "Li Auto",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:27:21.893301+00:00"
+    },
+    "413": {
+      "makeId": "413",
+      "makeName": "Togg",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:53.881952+00:00"
+    },
+    "414": {
+      "makeId": "414",
+      "makeName": "Lynk & Co",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 9,
+      "updatedAt": "2026-07-12T16:27:30.419143+00:00"
+    },
+    "415": {
+      "makeId": "415",
+      "makeName": "Nio",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 10,
+      "updatedAt": "2026-07-12T16:27:51.027739+00:00"
+    },
+    "417": {
+      "makeId": "417",
+      "makeName": "Voyah",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:29:06.168886+00:00"
+    },
+    "419": {
+      "makeId": "419",
+      "makeName": "Avatr",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-16T07:05:46.829700+00:00"
+    },
+    "421": {
+      "makeId": "421",
+      "makeName": "XPeng",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 10,
+      "updatedAt": "2026-07-12T16:29:13.576133+00:00"
+    },
+    "423": {
+      "makeId": "423",
+      "makeName": "Maple",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:27:33.036864+00:00"
+    },
+    "424": {
+      "makeId": "424",
+      "makeName": "IM",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:26:55.729017+00:00"
+    },
+    "425": {
+      "makeId": "425",
+      "makeName": "Zotye",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 9,
+      "updatedAt": "2026-07-12T16:29:21.708741+00:00"
+    },
+    "459": {
+      "makeId": "459",
+      "makeName": "Leapmotor",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:27:19.593131+00:00"
+    },
+    "460": {
+      "makeId": "460",
+      "makeName": "Seres Aito",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:28:30.119287+00:00"
+    },
+    "461": {
+      "makeId": "461",
+      "makeName": "Hycan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:26:52.947208+00:00"
+    },
+    "467": {
+      "makeId": "467",
+      "makeName": "Radar",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:11.792168+00:00"
+    },
+    "469": {
+      "makeId": "469",
+      "makeName": "HiPhi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:26:45.021184+00:00"
+    },
+    "470": {
+      "makeId": "470",
+      "makeName": "Jetta",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:06.765565+00:00"
+    },
+    "471": {
+      "makeId": "471",
+      "makeName": "Denza",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:26:10.381039+00:00"
+    },
+    "473": {
+      "makeId": "473",
+      "makeName": "KG Mobility",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:27:14.064519+00:00"
+    },
+    "474": {
+      "makeId": "474",
+      "makeName": "Cupra",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-19T19:07:38.806179+00:00"
+    },
+    "476": {
+      "makeId": "476",
+      "makeName": "Seres",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:29.398939+00:00"
+    },
+    "477": {
+      "makeId": "477",
+      "makeName": "ROX (Polar Stone)",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:24.006565+00:00"
+    },
+    "478": {
+      "makeId": "478",
+      "makeName": "Forthing",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 11,
+      "updatedAt": "2026-07-12T16:26:27.435093+00:00"
+    },
+    "479": {
+      "makeId": "479",
+      "makeName": "AC Cars",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 14,
+      "updatedAt": "2026-07-15T18:04:21.972813+00:00"
+    },
+    "480": {
+      "makeId": "480",
+      "makeName": "Adler",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 11,
+      "updatedAt": "2026-07-15T18:33:19.812776+00:00"
+    },
+    "481": {
+      "makeId": "481",
+      "makeName": "Aiways",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-15T18:34:10.935533+00:00"
+    },
+    "482": {
+      "makeId": "482",
+      "makeName": "Alpine",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-15T19:16:38.582371+00:00"
+    },
+    "483": {
+      "makeId": "483",
+      "makeName": "Apal",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-15T19:20:31.063028+00:00"
+    },
+    "484": {
+      "makeId": "484",
+      "makeName": "Arcfox",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 9,
+      "updatedAt": "2026-07-15T19:24:40.583072+00:00"
+    },
+    "485": {
+      "makeId": "485",
+      "makeName": "Ariel",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-15T19:25:09.355126+00:00"
+    },
+    "486": {
+      "makeId": "486",
+      "makeName": "Auburn",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-16T04:40:03.868283+00:00"
+    },
+    "487": {
+      "makeId": "487",
+      "makeName": "Aurus",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-16T06:55:09.357224+00:00"
+    },
+    "488": {
+      "makeId": "488",
+      "makeName": "Austin",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 9,
+      "updatedAt": "2026-07-16T06:59:53.008098+00:00"
+    },
+    "489": {
+      "makeId": "489",
+      "makeName": "Austin Healey",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-16T07:03:04.437803+00:00"
+    },
+    "490": {
+      "makeId": "490",
+      "makeName": "Autobianchi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-16T07:03:31.161208+00:00"
+    },
+    "491": {
+      "makeId": "491",
+      "makeName": "Avtokam",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-16T07:06:12.113739+00:00"
+    },
+    "492": {
+      "makeId": "492",
+      "makeName": "Baltijas Dzips",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-17T11:11:38.001225+00:00"
+    },
+    "493": {
+      "makeId": "493",
+      "makeName": "Barkas",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-17T11:16:04.786843+00:00"
+    },
+    "494": {
+      "makeId": "494",
+      "makeName": "Bedford",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-17T11:19:18.315034+00:00"
+    },
+    "495": {
+      "makeId": "495",
+      "makeName": "Bertone",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-17T11:34:38.246676+00:00"
+    },
+    "496": {
+      "makeId": "496",
+      "makeName": "Bilenkin",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-17T11:39:58.925434+00:00"
+    },
+    "497": {
+      "makeId": "497",
+      "makeName": "Bitter",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-17T11:40:45.903160+00:00"
+    },
+    "498": {
+      "makeId": "498",
+      "makeName": "Borgward",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-17T13:22:47.110146+00:00"
+    },
+    "499": {
+      "makeId": "499",
+      "makeName": "Bremach",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-17T13:23:34.828446+00:00"
+    },
+    "500": {
+      "makeId": "500",
+      "makeName": "Bristol",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-17T13:33:28.866181+00:00"
+    },
+    "501": {
+      "makeId": "501",
+      "makeName": "Bufori",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-17T13:34:17.025117+00:00"
+    },
+    "502": {
+      "makeId": "502",
+      "makeName": "Byvin",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-17T14:47:21.342627+00:00"
+    },
+    "503": {
+      "makeId": "503",
+      "makeName": "Callaway",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-17T18:27:11.973728+00:00"
+    },
+    "504": {
+      "makeId": "504",
+      "makeName": "Carbodies",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-17T18:27:37.435734+00:00"
+    },
+    "505": {
+      "makeId": "505",
+      "makeName": "Caterham",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-17T18:28:48.326600+00:00"
+    },
+    "506": {
+      "makeId": "506",
+      "makeName": "Chana",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-17T18:29:37.163977+00:00"
+    },
+    "507": {
+      "makeId": "507",
+      "makeName": "ChangFeng",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-17T18:30:25.611944+00:00"
+    },
+    "508": {
+      "makeId": "508",
+      "makeName": "Changhe",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-17T18:31:14.650597+00:00"
+    },
+    "509": {
+      "makeId": "509",
+      "makeName": "Ciimo",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-17T20:21:01.620626+00:00"
+    },
+    "510": {
+      "makeId": "510",
+      "makeName": "Cizeta",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-19T19:02:37.096848+00:00"
+    },
+    "511": {
+      "makeId": "511",
+      "makeName": "Coggiola",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-19T19:03:01.847029+00:00"
+    },
+    "512": {
+      "makeId": "512",
+      "makeName": "Cord",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-19T19:03:27.314828+00:00"
+    },
+    "513": {
+      "makeId": "513",
+      "makeName": "DKW",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:12.837415+00:00"
+    },
+    "514": {
+      "makeId": "514",
+      "makeName": "DS",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:26:16.627556+00:00"
+    },
+    "515": {
+      "makeId": "515",
+      "makeName": "DW Hower",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:17.394534+00:00"
+    },
+    "516": {
+      "makeId": "516",
+      "makeName": "Daimler",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:26:05.686628+00:00"
+    },
+    "517": {
+      "makeId": "517",
+      "makeName": "Dallara",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:06.296641+00:00"
+    },
+    "518": {
+      "makeId": "518",
+      "makeName": "De Tomaso",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:26:08.380807+00:00"
+    },
+    "519": {
+      "makeId": "519",
+      "makeName": "DeLorean",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:09.692439+00:00"
+    },
+    "520": {
+      "makeId": "520",
+      "makeName": "DeSoto",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:26:11.602063+00:00"
+    },
+    "521": {
+      "makeId": "521",
+      "makeName": "Delage",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:09.024285+00:00"
+    },
+    "522": {
+      "makeId": "522",
+      "makeName": "Doninvest",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:26:15.297254+00:00"
+    },
+    "523": {
+      "makeId": "523",
+      "makeName": "Donkervoort",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 6,
+      "updatedAt": "2026-07-12T16:26:15.920120+00:00"
+    },
+    "524": {
+      "makeId": "524",
+      "makeName": "Eagle",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:26:18.083906+00:00"
+    },
+    "525": {
+      "makeId": "525",
+      "makeName": "Eagle Cars",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:18.755309+00:00"
+    },
+    "526": {
+      "makeId": "526",
+      "makeName": "Evolute",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:26:20.148081+00:00"
+    },
+    "527": {
+      "makeId": "527",
+      "makeName": "Excalibur",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:26:21.412291+00:00"
+    },
+    "528": {
+      "makeId": "528",
+      "makeName": "Exeed",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:26:22.149973+00:00"
+    },
+    "529": {
+      "makeId": "529",
+      "makeName": "Faraday",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:22.815666+00:00"
+    },
+    "530": {
+      "makeId": "530",
+      "makeName": "Fisker",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:26:25.990500+00:00"
+    },
+    "531": {
+      "makeId": "531",
+      "makeName": "Flanker",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:26.674223+00:00"
+    },
+    "532": {
+      "makeId": "532",
+      "makeName": "Fuqi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:30.657687+00:00"
+    },
+    "533": {
+      "makeId": "533",
+      "makeName": "GP",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:37.903038+00:00"
+    },
+    "534": {
+      "makeId": "534",
+      "makeName": "Geo",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:26:34.575242+00:00"
+    },
+    "535": {
+      "makeId": "535",
+      "makeName": "Gordon",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:37.240149+00:00"
+    },
+    "536": {
+      "makeId": "536",
+      "makeName": "Hanomag",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:26:40.757198+00:00"
+    },
+    "537": {
+      "makeId": "537",
+      "makeName": "Hawtai",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:26:42.246960+00:00"
+    },
+    "538": {
+      "makeId": "538",
+      "makeName": "Heinkel",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:43.572651+00:00"
+    },
+    "539": {
+      "makeId": "539",
+      "makeName": "Hindustan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:26:44.228011+00:00"
+    },
+    "540": {
+      "makeId": "540",
+      "makeName": "Hispano-Suiza",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:45.621072+00:00"
+    },
+    "541": {
+      "makeId": "541",
+      "makeName": "Holden",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 14,
+      "updatedAt": "2026-07-12T16:26:47.034013+00:00"
+    },
+    "542": {
+      "makeId": "542",
+      "makeName": "Horch",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:26:50.123780+00:00"
+    },
+    "543": {
+      "makeId": "543",
+      "makeName": "HuangHai",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:26:50.847463+00:00"
+    },
+    "544": {
+      "makeId": "544",
+      "makeName": "Hudson",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:26:51.491216+00:00"
+    },
+    "545": {
+      "makeId": "545",
+      "makeName": "Innocenti",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:26:57.268744+00:00"
+    },
+    "546": {
+      "makeId": "546",
+      "makeName": "International",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:57.988289+00:00"
+    },
+    "547": {
+      "makeId": "547",
+      "makeName": "Invicta",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:58.734801+00:00"
+    },
+    "548": {
+      "makeId": "548",
+      "makeName": "Isdera",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:00.127469+00:00"
+    },
+    "549": {
+      "makeId": "549",
+      "makeName": "JAECOO",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:03.016887+00:00"
+    },
+    "550": {
+      "makeId": "550",
+      "makeName": "Jensen",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:27:05.333575+00:00"
+    },
+    "551": {
+      "makeId": "551",
+      "makeName": "Kanonir",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:12.693566+00:00"
+    },
+    "552": {
+      "makeId": "552",
+      "makeName": "Koenigsegg",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:27:15.316709+00:00"
+    },
+    "553": {
+      "makeId": "553",
+      "makeName": "Kombat",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:15.996835+00:00"
+    },
+    "554": {
+      "makeId": "554",
+      "makeName": "Kuayue",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:17.119401+00:00"
+    },
+    "555": {
+      "makeId": "555",
+      "makeName": "LTI",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:27.892067+00:00"
+    },
+    "556": {
+      "makeId": "556",
+      "makeName": "Landwind",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 9,
+      "updatedAt": "2026-07-12T16:27:18.899568+00:00"
+    },
+    "557": {
+      "makeId": "557",
+      "makeName": "Liebao Motor",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:22.501980+00:00"
+    },
+    "558": {
+      "makeId": "558",
+      "makeName": "Ligier",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:23.739811+00:00"
+    },
+    "559": {
+      "makeId": "559",
+      "makeName": "Livan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:25.791119+00:00"
+    },
+    "560": {
+      "makeId": "560",
+      "makeName": "Logem",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:26.473390+00:00"
+    },
+    "561": {
+      "makeId": "561",
+      "makeName": "Lucid",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:27:29.141079+00:00"
+    },
+    "562": {
+      "makeId": "562",
+      "makeName": "Luxgen",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:27:29.803374+00:00"
+    },
+    "563": {
+      "makeId": "563",
+      "makeName": "Mahindra",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 14,
+      "updatedAt": "2026-07-12T16:27:32.370034+00:00"
+    },
+    "564": {
+      "makeId": "564",
+      "makeName": "Marcos",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:33.767519+00:00"
+    },
+    "565": {
+      "makeId": "565",
+      "makeName": "Marlin",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:27:34.421673+00:00"
+    },
+    "566": {
+      "makeId": "566",
+      "makeName": "Marussia",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:35.104551+00:00"
+    },
+    "567": {
+      "makeId": "567",
+      "makeName": "Maruti",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 10,
+      "updatedAt": "2026-07-12T16:27:35.849291+00:00"
+    },
+    "568": {
+      "makeId": "568",
+      "makeName": "Maxus",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 16,
+      "updatedAt": "2026-07-12T16:27:37.246427+00:00"
+    },
+    "569": {
+      "makeId": "569",
+      "makeName": "Mega",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:39.957007+00:00"
+    },
+    "570": {
+      "makeId": "570",
+      "makeName": "Metrocab",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:27:42.121754+00:00"
+    },
+    "571": {
+      "makeId": "571",
+      "makeName": "Microcar",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:27:43.560960+00:00"
+    },
+    "572": {
+      "makeId": "572",
+      "makeName": "Minelli",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:44.215083+00:00"
+    },
+    "573": {
+      "makeId": "573",
+      "makeName": "Mitsuoka",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 17,
+      "updatedAt": "2026-07-12T16:27:47.110981+00:00"
+    },
+    "574": {
+      "makeId": "574",
+      "makeName": "Morgan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 11,
+      "updatedAt": "2026-07-12T16:27:47.701008+00:00"
+    },
+    "575": {
+      "makeId": "575",
+      "makeName": "Morris",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:27:48.341510+00:00"
+    },
+    "576": {
+      "makeId": "576",
+      "makeName": "Nash",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:49.723009+00:00"
+    },
+    "577": {
+      "makeId": "577",
+      "makeName": "Noble",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:27:51.581765+00:00"
+    },
+    "578": {
+      "makeId": "578",
+      "makeName": "OMODA JAECOO",
+      "status": "empty_on_turbo",
+      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "modelCount": 0,
+      "updatedAt": "2026-07-20T08:47:52.940855+00:00"
+    },
+    "579": {
+      "makeId": "579",
+      "makeName": "Osca",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:55.006762+00:00"
+    },
+    "580": {
+      "makeId": "580",
+      "makeName": "Oshan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 10,
+      "updatedAt": "2026-07-12T16:27:55.697816+00:00"
+    },
+    "581": {
+      "makeId": "581",
+      "makeName": "PGO",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:01.844713+00:00"
+    },
+    "582": {
+      "makeId": "582",
+      "makeName": "PUCH",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:07.947805+00:00"
+    },
+    "583": {
+      "makeId": "583",
+      "makeName": "Pagani",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:27:58.056951+00:00"
+    },
+    "584": {
+      "makeId": "584",
+      "makeName": "Panoz",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:27:58.734235+00:00"
+    },
+    "585": {
+      "makeId": "585",
+      "makeName": "Perodua",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 11,
+      "updatedAt": "2026-07-12T16:28:00.054072+00:00"
+    },
+    "586": {
+      "makeId": "586",
+      "makeName": "Premier",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:06.457936+00:00"
+    },
+    "587": {
+      "makeId": "587",
+      "makeName": "Puma",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:08.723405+00:00"
+    },
+    "588": {
+      "makeId": "588",
+      "makeName": "Qingling",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:09.932083+00:00"
+    },
+    "589": {
+      "makeId": "589",
+      "makeName": "Qoros",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:28:10.544702+00:00"
+    },
+    "590": {
+      "makeId": "590",
+      "makeName": "Qvale",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:11.170655+00:00"
+    },
+    "591": {
+      "makeId": "591",
+      "makeName": "RAM",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:28:12.358278+00:00"
+    },
+    "592": {
+      "makeId": "592",
+      "makeName": "Rambler",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:12.986512+00:00"
+    },
+    "593": {
+      "makeId": "593",
+      "makeName": "Reliant",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:14.769835+00:00"
+    },
+    "594": {
+      "makeId": "594",
+      "makeName": "Renaissance",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:15.434478+00:00"
+    },
+    "595": {
+      "makeId": "595",
+      "makeName": "Renault Samsung",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 7,
+      "updatedAt": "2026-07-12T16:28:17.295192+00:00"
+    },
+    "596": {
+      "makeId": "596",
+      "makeName": "Rezvani",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:28:17.952913+00:00"
+    },
+    "597": {
+      "makeId": "597",
+      "makeName": "Rimac",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:28:18.576352+00:00"
+    },
+    "598": {
+      "makeId": "598",
+      "makeName": "Rinspeed",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:19.206720+00:00"
+    },
+    "599": {
+      "makeId": "599",
+      "makeName": "Rising Auto",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:28:19.886050+00:00"
+    },
+    "600": {
+      "makeId": "600",
+      "makeName": "Rivian",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:20.471672+00:00"
+    },
+    "601": {
+      "makeId": "601",
+      "makeName": "Ronart",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:22.593811+00:00"
+    },
+    "602": {
+      "makeId": "602",
+      "makeName": "SSC",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:28:41.480874+00:00"
+    },
+    "603": {
+      "makeId": "603",
+      "makeName": "SWM",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-12T16:28:46.172905+00:00"
+    },
+    "604": {
+      "makeId": "604",
+      "makeName": "Saleen",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:26.003575+00:00"
+    },
+    "605": {
+      "makeId": "605",
+      "makeName": "Santana",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:26.610931+00:00"
+    },
+    "606": {
+      "makeId": "606",
+      "makeName": "Shanghai Maple",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 7,
+      "updatedAt": "2026-07-12T16:28:31.367361+00:00"
+    },
+    "607": {
+      "makeId": "607",
+      "makeName": "Simca",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:33.885952+00:00"
+    },
+    "608": {
+      "makeId": "608",
+      "makeName": "Sollers",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:28:38.071695+00:00"
+    },
+    "609": {
+      "makeId": "609",
+      "makeName": "Spectre",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:39.374505+00:00"
+    },
+    "610": {
+      "makeId": "610",
+      "makeName": "Spyker",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:40.057301+00:00"
+    },
+    "611": {
+      "makeId": "611",
+      "makeName": "Steyr",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:42.751004+00:00"
+    },
+    "612": {
+      "makeId": "612",
+      "makeName": "Studebaker",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:43.366179+00:00"
+    },
+    "613": {
+      "makeId": "613",
+      "makeName": "TVR",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 14,
+      "updatedAt": "2026-07-12T16:28:56.464198+00:00"
+    },
+    "614": {
+      "makeId": "614",
+      "makeName": "TagAZ",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 7,
+      "updatedAt": "2026-07-12T16:28:46.804452+00:00"
+    },
+    "615": {
+      "makeId": "615",
+      "makeName": "Th!nk",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:50.746676+00:00"
+    },
+    "616": {
+      "makeId": "616",
+      "makeName": "Tianma",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:51.911910+00:00"
+    },
+    "617": {
+      "makeId": "617",
+      "makeName": "Tianye",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:52.522570+00:00"
+    },
+    "618": {
+      "makeId": "618",
+      "makeName": "Tramontana",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:55.246312+00:00"
+    },
+    "619": {
+      "makeId": "619",
+      "makeName": "Ultima",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:57.739347+00:00"
+    },
+    "620": {
+      "makeId": "620",
+      "makeName": "Vauxhall",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 24,
+      "updatedAt": "2026-07-12T16:28:59.259518+00:00"
+    },
+    "621": {
+      "makeId": "621",
+      "makeName": "Vector",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:59.941456+00:00"
+    },
+    "622": {
+      "makeId": "622",
+      "makeName": "Venturi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:29:00.611334+00:00"
+    },
+    "623": {
+      "makeId": "623",
+      "makeName": "Venucia",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:29:01.288576+00:00"
+    },
+    "624": {
+      "makeId": "624",
+      "makeName": "Vinfast",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:29:02.464256+00:00"
+    },
+    "625": {
+      "makeId": "625",
+      "makeName": "Vortex",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:29:05.606896+00:00"
+    },
+    "626": {
+      "makeId": "626",
+      "makeName": "W Motors",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:29:06.777189+00:00"
+    },
+    "627": {
+      "makeId": "627",
+      "makeName": "Wanderer",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:29:07.385745+00:00"
+    },
+    "628": {
+      "makeId": "628",
+      "makeName": "Wartburg",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:29:07.994257+00:00"
+    },
+    "629": {
+      "makeId": "629",
+      "makeName": "Weltmeister",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 3,
+      "updatedAt": "2026-07-12T16:29:08.613719+00:00"
+    },
+    "630": {
+      "makeId": "630",
+      "makeName": "Westfield",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:29:09.226227+00:00"
+    },
+    "631": {
+      "makeId": "631",
+      "makeName": "Wiesmann",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:29:09.823387+00:00"
+    },
+    "632": {
+      "makeId": "632",
+      "makeName": "Yangwang",
+      "status": "empty_on_turbo",
+      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "modelCount": 0,
+      "updatedAt": "2026-07-20T08:47:52.941463+00:00"
+    },
+    "633": {
+      "makeId": "633",
+      "makeName": "Yulon",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:29:15.978527+00:00"
+    },
+    "634": {
+      "makeId": "634",
+      "makeName": "ZIS",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:29:21.043523+00:00"
+    },
+    "635": {
+      "makeId": "635",
+      "makeName": "Zastava",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 4,
+      "updatedAt": "2026-07-12T16:29:16.588625+00:00"
+    },
+    "636": {
+      "makeId": "636",
+      "makeName": "Zenos",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:29:18.509316+00:00"
+    },
+    "637": {
+      "makeId": "637",
+      "makeName": "Zenvo",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:29:19.136003+00:00"
+    },
+    "638": {
+      "makeId": "638",
+      "makeName": "Zibar",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:29:19.751152+00:00"
+    },
+    "639": {
+      "makeId": "639",
+      "makeName": "AM General",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-15T19:17:07.123739+00:00"
+    },
+    "641": {
+      "makeId": "641",
+      "makeName": "Aixam",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-15T18:34:36.136328+00:00"
+    },
+    "677": {
+      "makeId": "677",
+      "makeName": "M-Hero",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:27:31.039695+00:00"
+    },
+    "678": {
+      "makeId": "678",
+      "makeName": "iCar",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:26:54.229537+00:00"
+    },
+    "679": {
+      "makeId": "679",
+      "makeName": "Baojun",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 8,
+      "updatedAt": "2026-07-17T11:15:38.260208+00:00"
+    },
+    "680": {
+      "makeId": "680",
+      "makeName": "Xiaomi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:29:12.286975+00:00"
+    },
+    "682": {
+      "makeId": "682",
+      "makeName": "JMEV",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:10.644383+00:00"
+    },
+    "683": {
+      "makeId": "683",
+      "makeName": "Kawei",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:27:13.377967+00:00"
+    },
+    "684": {
+      "makeId": "684",
+      "makeName": "Solaris",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 2,
+      "updatedAt": "2026-07-12T16:28:37.394520+00:00"
+    },
+    "685": {
+      "makeId": "685",
+      "makeName": "Thairung",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:51.356633+00:00"
+    },
+    "686": {
+      "makeId": "686",
+      "makeName": "Xcite",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:29:11.597734+00:00"
+    },
+    "687": {
+      "makeId": "687",
+      "makeName": "Ambertruck",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-15T19:18:06.675943+00:00"
+    },
+    "688": {
+      "makeId": "688",
+      "makeName": "Hoann",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:46.279586+00:00"
+    },
+    "691": {
+      "makeId": "691",
+      "makeName": "Jidu",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:07.972462+00:00"
+    },
+    "692": {
+      "makeId": "692",
+      "makeName": "Franklin",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:28.836408+00:00"
+    },
+    "693": {
+      "makeId": "693",
+      "makeName": "Young",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:29:15.376182+00:00"
+    },
+    "694": {
+      "makeId": "694",
+      "makeName": "LEVC",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:20.199445+00:00"
+    },
+    "695": {
+      "makeId": "695",
+      "makeName": "Rayton Fissore",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:14.149224+00:00"
+    },
+    "696": {
+      "makeId": "696",
+      "makeName": "Stelato",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:42.085127+00:00"
+    },
+    "697": {
+      "makeId": "697",
+      "makeName": "Yema",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:29:14.789535+00:00"
+    },
+    "698": {
+      "makeId": "698",
+      "makeName": "GMA",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:35.245659+00:00"
+    },
+    "699": {
+      "makeId": "699",
+      "makeName": "Hyperion",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:53.622118+00:00"
+    },
+    "700": {
+      "makeId": "700",
+      "makeName": "Jiangnan",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:07.373394+00:00"
+    },
+    "701": {
+      "makeId": "701",
+      "makeName": "Oting",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:56.314366+00:00"
+    },
+    "702": {
+      "makeId": "702",
+      "makeName": "Punk",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:09.327376+00:00"
+    },
+    "703": {
+      "makeId": "703",
+      "makeName": "Lingxi",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:25.155879+00:00"
+    },
+    "852": {
+      "makeId": "852",
+      "makeName": "Cowin",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-19T19:03:52.703802+00:00"
+    },
+    "853": {
+      "makeId": "853",
+      "makeName": "FSR",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:30.057100+00:00"
+    },
+    "858": {
+      "makeId": "858",
+      "makeName": "Evolution",
+      "status": "empty_on_turbo",
+      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "modelCount": 0,
+      "updatedAt": "2026-07-20T08:47:52.941665+00:00"
+    },
+    "861": {
+      "makeId": "861",
+      "makeName": "Shandong",
+      "status": "empty_on_turbo",
+      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "modelCount": 0,
+      "updatedAt": "2026-07-20T08:47:52.941806+00:00"
+    },
+    "864": {
+      "makeId": "864",
+      "makeName": "JIM",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:08.655255+00:00"
+    },
+    "866": {
+      "makeId": "866",
+      "makeName": "OMODA",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 5,
+      "updatedAt": "2026-07-12T16:27:53.720791+00:00"
+    },
+    "867": {
+      "makeId": "867",
+      "makeName": "Maextro",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:27:31.644282+00:00"
+    },
+    "869": {
+      "makeId": "869",
+      "makeName": "Shelby",
+      "status": "empty_on_turbo",
+      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "modelCount": 0,
+      "updatedAt": "2026-07-20T08:47:52.941969+00:00"
+    },
+    "871": {
+      "makeId": "871",
+      "makeName": "Eonyx",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:19.420116+00:00"
+    },
+    "875": {
+      "makeId": "875",
+      "makeName": "Hedmos",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:26:42.905427+00:00"
+    },
+    "880": {
+      "makeId": "880",
+      "makeName": "Vanderhall",
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 1,
+      "updatedAt": "2026-07-12T16:28:58.382603+00:00"
+    },
+    "884": {
+      "makeId": "884",
+      "makeName": "Cengo",
+      "status": "empty_on_turbo",
+      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "modelCount": 0,
+      "updatedAt": "2026-07-20T08:47:52.942034+00:00"
+    }
+  },
+  "summary": {
+    "ok": 358,
+    "empty_on_turbo": 6,
+    "skipped_rate_limit": 0,
+    "failed": 0,
+    "in_progress": 0,
+    "completedMakeIds": 364,
+    "remaining": 0,
+    "remainingMakeIds": [],
+    "remainingMakeIdsTruncated": 0,
+    "failedMakeIds": [],
+    "rateLimitedMakeIds": [],
+    "emptyMakeIds": [
+      "578",
+      "632",
+      "858",
+      "861",
+      "869",
+      "884"
+    ]
+  },
+  "updatedAt": "2026-07-20T10:43:46.173609+00:00",
+  "note": "Per-make status in makes{}. skipped_rate_limit / empty_on_turbo / ok are in completedMakeIds (resume skips). failed stays out of completedMakeIds so --resume retries. Re-run rate-limited with --force-refetch --make-id <id>."
 }

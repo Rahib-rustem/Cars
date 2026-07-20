@@ -1,8 +1,8 @@
 {
   "type": "faq",
   "meta": {
-    "title": "FAQ — Cars.az",
-    "description": "Frequently asked questions about accounts, listings, dealer verification, payments, and safety on Cars.az."
+    "title": "FAQ — Avtoline",
+    "description": "Frequently asked questions about accounts, listings, dealer verification, payments, and safety on Avtoline."
   },
   "hero": {
     "title": "Frequently asked questions",
@@ -73,7 +73,7 @@
         {
           "id": "delete",
           "question": "Can I delete my account?",
-          "answer": "Yes. Email support@cars.az. Data is removed per our Privacy Policy."
+          "answer": "Yes. Email support@avtoline.az. Data is removed per our Privacy Policy."
         },
         {
           "id": "data",

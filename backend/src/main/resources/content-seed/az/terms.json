@@ -1,8 +1,8 @@
 {
   "type": "legal",
   "meta": {
-    "title": "İstifadəçi razılaşması — Cars.az",
-    "description": "Cars.az platformasından istifadə şərtləri, hüquq və öhdəliklər."
+    "title": "İstifadəçi razılaşması — Avtoline",
+    "description": "Avtoline platformasından istifadə şərtləri, hüquq və öhdəliklər."
   },
   "hero": {
     "title": "İstifadəçi razılaşması",
@@ -15,9 +15,9 @@
       "title": "1. Ümumi müddəalar",
       "variant": "section",
       "paragraphs": [
-        "1.1. Bu sənəd Cars.az («Platforma») xidmətlərindən istifadə qaydalarını müəyyən edir.",
+        "1.1. Bu sənəd Avtoline («Platforma») xidmətlərindən istifadə qaydalarını müəyyən edir.",
         "1.2. Aşağıdakı terminlər bu razılaşmada istifadə olunur:",
-        "1.2.1. Platforma — cars.az veb saytı, mobil interfeyslər və əlaqəli proqram təminatı.",
+        "1.2.1. Platforma — avtoline.az veb saytı, mobil interfeyslər və əlaqəli proqram təminatı.",
         "1.2.2. Operator — Platformanın idarə edilməsini həyata keçirən hüquqi şəxs.",
         "1.2.3. İstifadəçi — Platformaya daxil olan və ya elanlara baxan hər bir şəxs.",
         "1.2.4. Satıcı — avtomobil elanı yerləşdirən fərdi şəxs və ya diler.",
@@ -75,8 +75,8 @@
       "title": "6. Əlaqə",
       "variant": "section",
       "paragraphs": [
-        "6.1. Razılaşma ilə bağlı suallar: support@cars.az",
-        "6.2. Məxfilik məsələləri: support@cars.az (mövzu: Məxfilik)"
+        "6.1. Razılaşma ilə bağlı suallar: support@avtoline.az",
+        "6.2. Məxfilik məsələləri: support@avtoline.az (mövzu: Məxfilik)"
       ]
     }
   ]

@@ -16,13 +16,13 @@
           "yearsLabel": "1941 – 1944",
           "yearFrom": 1941,
           "yearTo": 1944,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F33%2F7258ff45-6c81-4bc3-8c78-7484f5994330%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F33%2F7258ff45-6c81-4bc3-8c78-7484f5994330%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/0450df4644b2cc254419.jpg",
+          "thumbnailUrl": "catalog/thumbs/7fb42e1612a4167a3aeb.jpg",
           "categories": [
             {
               "id": "69",
               "name": "Offroader / SUV, açıq",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_open-8d02915ba595bb55c9b69f8a3506302b608d7f161a9cd1ad26f0e2476237539b.png",
+              "icon": "catalog/icons/26b012529b6871772ac4.png",
               "modifications": [
                 {
                   "id": "1932",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "69",
                   "categoryName": "Offroader / SUV, açıq",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_open-8d02915ba595bb55c9b69f8a3506302b608d7f161a9cd1ad26f0e2476237539b.png",
+                  "categoryIcon": "catalog/icons/26b012529b6871772ac4.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "3",
@@ -45,8 +45,8 @@
                   "powerHp": 85,
                   "seats": 6,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F17%2F33%2F7258ff45-6c81-4bc3-8c78-7484f5994330%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F17%2F33%2F7258ff45-6c81-4bc3-8c78-7484f5994330%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/0450df4644b2cc254419.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7fb42e1612a4167a3aeb.jpg"
                 }
               ]
             }

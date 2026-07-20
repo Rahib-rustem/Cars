@@ -1,9 +1,9 @@
 ---
-description: Cars.az monorepo architecture — structure, i18n, UI, AWS, and code quality standards
+description: Avtoline monorepo architecture — structure, i18n, UI, AWS, and code quality standards
 alwaysApply: true
 ---
 
-# Cars.az Platform Standards
+# Avtoline Platform Standards
 
 Follow these conventions on every change. Do not break the agreed structure.
 
@@ -27,7 +27,8 @@ backend/             Spring Boot API (Java)
 | **Production** (`SPRING_PROFILES_ACTIVE=prod`) | RDS | S3, SES, SNS |
 
 - Default profile: `dev` (`spring.profiles.default=dev`)
-- Env templates: `.env.development.example` (daily), `.env.aws-dev.example` (AWS test), `.env.example` (full reference)
+- Env templates: `.env.development.example` (daily localhost), `.env.aws-dev.example` (AWS test), `.env.example` (full reference), `.env.production.example` (`avtoline.az`)
+- Production hosts: `avtoline.az` (public), `avtoline.az/api` (API proxy), `admin.avtoline.az` (admin) — see `docs/DOMAINS.md`
 - All secrets and service URLs via **environment variables** / Spring profiles — never hardcode localhost in prod paths
 - Media upload flow stays S3-compatible; local dev uses `/api/media/local/` + `/media/files/` when `AWS_ENABLED=false`
 - Email: `EMAIL_ENABLED=false` logs reset links; SES when enabled in prod

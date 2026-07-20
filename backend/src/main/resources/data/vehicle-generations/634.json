@@ -16,13 +16,13 @@
           "yearsLabel": "1936 – 1941",
           "yearFrom": 1936,
           "yearTo": 1941,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F25%2F88334cb0-2a07-436a-bf14-9d97035c1769%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F25%2F88334cb0-2a07-436a-bf14-9d97035c1769%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/cb55cbbafee1becd7eb7.jpg",
+          "thumbnailUrl": "catalog/thumbs/0c844b7789741bfc7687.jpg",
           "categories": [
             {
               "id": "66",
               "name": "Limuzin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+              "icon": "catalog/icons/dcddf592b858e0a0162b.png",
               "modifications": [
                 {
                   "id": "8545",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "66",
                   "categoryName": "Limuzin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+                  "categoryIcon": "catalog/icons/dcddf592b858e0a0162b.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 110,
                   "seats": 7,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F25%2F88334cb0-2a07-436a-bf14-9d97035c1769%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F25%2F88334cb0-2a07-436a-bf14-9d97035c1769%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/cb55cbbafee1becd7eb7.jpg",
+                  "thumbnailUrl": "catalog/thumbs/0c844b7789741bfc7687.jpg"
                 }
               ]
             }
@@ -64,13 +64,13 @@
           "yearsLabel": "1945 – 1958",
           "yearFrom": 1945,
           "yearTo": 1958,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F25%2Ff67f7d5b-a870-45fe-98a2-f020fd270c94%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F25%2Ff67f7d5b-a870-45fe-98a2-f020fd270c94%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/a3eb78291a80c9b3e6ab.jpg",
+          "thumbnailUrl": "catalog/thumbs/dfa3cec10795cc4bef7d.jpg",
           "categories": [
             {
               "id": "66",
               "name": "Limuzin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+              "icon": "catalog/icons/dcddf592b858e0a0162b.png",
               "modifications": [
                 {
                   "id": "8547",
@@ -81,7 +81,7 @@
                   "generationName": "I",
                   "categoryId": "66",
                   "categoryName": "Limuzin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/limousine-a1016ef3b717120e6835273579410a3d0d31791860723d05f3f7594c0666ee12.png",
+                  "categoryIcon": "catalog/icons/dcddf592b858e0a0162b.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -93,8 +93,8 @@
                   "powerHp": 140,
                   "seats": 7,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F19%2F25%2Ff67f7d5b-a870-45fe-98a2-f020fd270c94%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F19%2F25%2Ff67f7d5b-a870-45fe-98a2-f020fd270c94%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/a3eb78291a80c9b3e6ab.jpg",
+                  "thumbnailUrl": "catalog/thumbs/dfa3cec10795cc4bef7d.jpg"
                 }
               ]
             }

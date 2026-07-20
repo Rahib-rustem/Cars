@@ -16,13 +16,13 @@
           "yearsLabel": "1998 – 2001",
           "yearFrom": 1998,
           "yearTo": 2001,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2F7cedcdc7-d678-448e-b4d3-dca26e6c57d5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2F7cedcdc7-d678-448e-b4d3-dca26e6c57d5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "photoUrl": "catalog/photos/1c44eabb087fa0458e5a.jpg",
+          "thumbnailUrl": "catalog/thumbs/f4e09ef1c48c06dd5e38.jpg",
           "categories": [
             {
               "id": "73",
               "name": "Spidster",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/speedster-894ddf58745e1542ef2e50ba485792718b236e7104c09b3475fc8811bc90dc6b.png",
+              "icon": "catalog/icons/bd905eb2bbfd541b6d77.png",
               "modifications": [
                 {
                   "id": "35591",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "73",
                   "categoryName": "Spidster",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/speedster-894ddf58745e1542ef2e50ba485792718b236e7104c09b3475fc8811bc90dc6b.png",
+                  "categoryIcon": "catalog/icons/bd905eb2bbfd541b6d77.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 115,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F04%2F21%2F7cedcdc7-d678-448e-b4d3-dca26e6c57d5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F04%2F21%2F7cedcdc7-d678-448e-b4d3-dca26e6c57d5%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                  "photoUrl": "catalog/photos/1c44eabb087fa0458e5a.jpg",
+                  "thumbnailUrl": "catalog/thumbs/f4e09ef1c48c06dd5e38.jpg"
                 }
               ]
             }

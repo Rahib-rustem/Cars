@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * Hard listing requirements aligned with turbo.az-style posting rules (Cars.az).
+ * Hard listing requirements aligned with Avtoline posting rules (Avtoline).
  */
 @Component
 public class ListingRuleChecker {

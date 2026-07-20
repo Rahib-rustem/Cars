@@ -1,8 +1,8 @@
 {
   "type": "faq",
   "meta": {
-    "title": "Tez-tez verilən suallar — Cars.az",
-    "description": "Cars.az haqqında ən çox verilən suallar: hesab, elan yerləşdirmə, salon doğrulaması, ödənişlər və təhlükəsizlik."
+    "title": "Tez-tez verilən suallar — Avtoline",
+    "description": "Avtoline haqqında ən çox verilən suallar: hesab, elan yerləşdirmə, salon doğrulaması, ödənişlər və təhlükəsizlik."
   },
   "hero": {
     "title": "Tez-tez verilən suallar",
@@ -73,7 +73,7 @@
         {
           "id": "delete",
           "question": "Hesabımı silmək mümkündür?",
-          "answer": "Bəli. Dəstək komandasına support@cars.az ünvanına yazın. Aktiv elanlarınız və şəxsi məlumatlarınız məxfilik siyasətinə uyğun silinəcək."
+          "answer": "Bəli. Dəstək komandasına support@avtoline.az ünvanına yazın. Aktiv elanlarınız və şəxsi məlumatlarınız məxfilik siyasətinə uyğun silinəcək."
         },
         {
           "id": "data",

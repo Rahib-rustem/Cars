@@ -16,13 +16,13 @@
           "yearsLabel": "1998 – 2001",
           "yearFrom": 1998,
           "yearTo": 2001,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/7a85bd0df2c7abe18fb5.jpg",
+          "thumbnailUrl": "catalog/thumbs/a2de05c793387e093f74.jpg",
           "categories": [
             {
               "id": "71",
               "name": "Pikap, tək kabin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_single_cab-e1003efbbc680e34d9a05463c9fe542053d1c360f742e8f3543b5ab00ef82e65.png",
+              "icon": "catalog/icons/2c813f61bde35b40883a.png",
               "modifications": [
                 {
                   "id": "59691",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "71",
                   "categoryName": "Pikap, tək kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_single_cab-e1003efbbc680e34d9a05463c9fe542053d1c360f742e8f3543b5ab00ef82e65.png",
+                  "categoryIcon": "catalog/icons/2c813f61bde35b40883a.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "3",
@@ -45,8 +45,8 @@
                   "powerHp": 105,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/7a85bd0df2c7abe18fb5.jpg",
+                  "thumbnailUrl": "catalog/thumbs/a2de05c793387e093f74.jpg"
                 },
                 {
                   "id": "9457",
@@ -57,7 +57,7 @@
                   "generationName": "I",
                   "categoryId": "71",
                   "categoryName": "Pikap, tək kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_single_cab-e1003efbbc680e34d9a05463c9fe542053d1c360f742e8f3543b5ab00ef82e65.png",
+                  "categoryIcon": "catalog/icons/2c813f61bde35b40883a.png",
                   "fuelTypeId": "2",
                   "fuelTypeName": "Dizel",
                   "gearId": "3",
@@ -69,8 +69,8 @@
                   "powerHp": 109,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F08%2Fe8ac3b1b-935a-4d22-92bc-4c66b9c8352a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/7a85bd0df2c7abe18fb5.jpg",
+                  "thumbnailUrl": "catalog/thumbs/a2de05c793387e093f74.jpg"
                 }
               ]
             }

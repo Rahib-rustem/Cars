@@ -21,7 +21,7 @@ interface FooterLink {
     | 'nav.dealers';
 }
 
-/** Info səhifələri — struktur elan-portal praktikasına uyğun, məzmun Cars.az-a məxsus */
+/** Info səhifələri — struktur elan-portal praktikasına uyğun, məzmun Avtoline-a məxsus */
 const FOOTER_GROUPS: { titleKey: 'footer.company' | 'footer.legal' | 'footer.help' | null; links: FooterLink[] }[] = [
   {
     titleKey: null,
@@ -68,14 +68,13 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-1">
-              <span className="text-xl font-bold text-primary-600">Cars</span>
-              <span className="text-xl font-bold text-gray-900">.az</span>
+              <span className="text-xl font-bold text-primary-600">Avtoline</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm text-gray-500">{t('footer.tagline')}</p>
             <p className="mt-4 text-sm text-gray-600">
               {t('footer.support')}:{' '}
-              <a href="mailto:support@cars.az" className="font-medium hover:text-primary-600">
-                support@cars.az
+              <a href="mailto:support@avtoline.az" className="font-medium hover:text-primary-600">
+                support@avtoline.az
               </a>
             </p>
           </div>

@@ -201,7 +201,7 @@ public class GeminiModerationClient {
 
     private static String buildPrompt(Car car) {
         return """
-                You are a car marketplace listing moderator for Azerbaijan (cars.az), rules similar to turbo.az.
+                You are a car marketplace listing moderator for Azerbaijan (avtoline.az), following Avtoline marketplace rules.
                 Decide if this listing may be published. Respond ONLY with JSON:
                 {
                   "decision": "APPROVE" | "REJECT" | "REVIEW",

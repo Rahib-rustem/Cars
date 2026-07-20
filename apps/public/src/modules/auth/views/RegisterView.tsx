@@ -34,7 +34,7 @@ export function RegisterView() {
           <div className="sticky top-24">
             <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bold text-gray-900">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white text-sm font-bold">C</span>
-              Cars.az
+              Avtoline
             </Link>
             <h2 className="mt-6 text-xl font-bold text-gray-900">{t('register.dealer.title')}</h2>
             <p className="mt-2 text-sm text-gray-500">{t('register.dealer.desc')}</p>

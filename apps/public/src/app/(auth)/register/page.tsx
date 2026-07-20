@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerT();
   return {
   title: t('auth.register'),
-  description: 'Cars.az-da diler kimi qeydiyyatdan keçin',
+  description: 'Avtoline-da diler kimi qeydiyyatdan keçin',
   robots: { index: false, follow: false },
 };
 }

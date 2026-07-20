@@ -24,8 +24,8 @@ export function formatTime(iso: string, locale = 'az-AZ'): string {
 }
 
 /**
- * turbo.az card datetime: "bugün 11:02" / "dünən 18:26" / "15.07.2026".
- * Time uses 24h local clock to match turbo.az.
+ * Listing card datetime: "bugün 11:02" / "dünən 18:26" / "15.07.2026".
+ * Time uses 24h local clock for local listings.
  */
 export function formatListingCardTime(
   iso: string,

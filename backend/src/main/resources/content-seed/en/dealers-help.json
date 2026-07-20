@@ -1,7 +1,7 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Dealer Guide — Cars.az",
+    "title": "Dealer Guide — Avtoline",
     "description": "Dealer registration, salon verification, badges, limits, and profile tips."
   },
   "hero": {
@@ -65,7 +65,7 @@
       "id": "support",
       "title": "6. Support",
       "paragraphs": [
-        "Dealer questions: dealers@cars.az"
+        "Dealer questions: dealers@avtoline.az"
       ]
     }
   ]

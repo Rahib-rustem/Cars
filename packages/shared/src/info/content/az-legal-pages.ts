@@ -1,16 +1,16 @@
 import type { LawPageContent, LegalPageContent } from '../types';
 
 /**
- * Cars.az hüquqi məzmunu.
+ * Avtoline hüquqi məzmunu.
  * Struktur: klassik elan portalı praktikası (nömrələnmiş bölmələr, qaydalar səhifəsi).
- * Mətn və qaydalar yalnız Cars.az platforması üçündür — başqa saytların surəti deyil.
+ * Mətn və qaydalar yalnız Avtoline platforması üçündür — başqa saytların surəti deyil.
  */
 
 export const termsAz: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'İstifadəçi razılaşması — Cars.az',
-    description: 'Cars.az platformasından istifadə şərtləri, hüquq və öhdəliklər.',
+    title: 'İstifadəçi razılaşması — Avtoline',
+    description: 'Avtoline platformasından istifadə şərtləri, hüquq və öhdəliklər.',
   },
   hero: {
     title: 'İstifadəçi razılaşması',
@@ -23,9 +23,9 @@ export const termsAz: LegalPageContent = {
       title: '1. Ümumi müddəalar',
       variant: 'section',
       paragraphs: [
-        '1.1. Bu sənəd Cars.az («Platforma») xidmətlərindən istifadə qaydalarını müəyyən edir.',
+        '1.1. Bu sənəd Avtoline («Platforma») xidmətlərindən istifadə qaydalarını müəyyən edir.',
         '1.2. Aşağıdakı terminlər bu razılaşmada istifadə olunur:',
-        '1.2.1. Platforma — cars.az veb saytı, mobil interfeyslər və əlaqəli proqram təminatı.',
+        '1.2.1. Platforma — avtoline.az veb saytı, mobil interfeyslər və əlaqəli proqram təminatı.',
         '1.2.2. Operator — Platformanın idarə edilməsini həyata keçirən hüquqi şəxs.',
         '1.2.3. İstifadəçi — Platformaya daxil olan və ya elanlara baxan hər bir şəxs.',
         '1.2.4. Satıcı — avtomobil elanı yerləşdirən fərdi şəxs və ya diler.',
@@ -83,8 +83,8 @@ export const termsAz: LegalPageContent = {
       title: '6. Əlaqə',
       variant: 'section',
       paragraphs: [
-        '6.1. Razılaşma ilə bağlı suallar: support@cars.az',
-        '6.2. Məxfilik məsələləri: support@cars.az (mövzu: Məxfilik)',
+        '6.1. Razılaşma ilə bağlı suallar: support@avtoline.az',
+        '6.2. Məxfilik məsələləri: support@avtoline.az (mövzu: Məxfilik)',
       ],
     },
   ],
@@ -93,8 +93,8 @@ export const termsAz: LegalPageContent = {
 export const privacyAz: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Məxfilik siyasəti — Cars.az',
-    description: 'Cars.az-da şəxsi məlumatların toplanması, saxlanması və hüquqlarınız.',
+    title: 'Məxfilik siyasəti — Avtoline',
+    description: 'Avtoline-da şəxsi məlumatların toplanması, saxlanması və hüquqlarınız.',
   },
   hero: {
     title: 'Məxfilik siyasəti',
@@ -107,9 +107,9 @@ export const privacyAz: LegalPageContent = {
       title: '1. Ümumi müddəalar',
       variant: 'section',
       paragraphs: [
-        '1.1. Bu Məxfilik Siyasəti Cars.az İstifadəçi Razılaşmasının tərkib hissəsidir.',
+        '1.1. Bu Məxfilik Siyasəti Avtoline İstifadəçi Razılaşmasının tərkib hissəsidir.',
         '1.2. Siyasət şəxsi məlumatların hansı hallarda tolandığını, nə üçün istifadə olunduğunu və necə qorunduğunu izah edir.',
-        '1.3. Məlumatların silinməsini və ya düzəlişini support@cars.az ünvanına yazaraq tələb edə bilərsiniz.',
+        '1.3. Məlumatların silinməsini və ya düzəlişini support@avtoline.az ünvanına yazaraq tələb edə bilərsiniz.',
       ],
     },
     {
@@ -168,8 +168,8 @@ export const privacyAz: LegalPageContent = {
 export const postingRulesAz: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Qaydalar — Cars.az',
-    description: 'Cars.az-da elan yerləşdirmə, media, qiymət və moderasiya qaydaları.',
+    title: 'Qaydalar — Avtoline',
+    description: 'Avtoline-da elan yerləşdirmə, media, qiymət və moderasiya qaydaları.',
   },
   hero: {
     title: 'Qaydalar',
@@ -182,7 +182,7 @@ export const postingRulesAz: LegalPageContent = {
       title: 'Ümumi prinsiplər',
       variant: 'group',
       paragraphs: [
-        'Cars.az-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın rəddinə, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun.',
+        'Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın rəddinə, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun.',
       ],
     },
     {
@@ -257,7 +257,7 @@ export const postingRulesAz: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '7.1. Moderatora qarşı hörmətsizlik, saxta qiymət, oğurlanmış şəkil və ya sistemli qayda pozuntusu hesabın bloklanmasına səbəb ola bilər.',
-        '7.2. Blok qərarı support@cars.az vasitəsilə apellyasiya edilə bilər.',
+        '7.2. Blok qərarı support@avtoline.az vasitəsilə apellyasiya edilə bilər.',
       ],
     },
     {
@@ -276,22 +276,22 @@ export const postingRulesAz: LegalPageContent = {
       title: '9. Dəstək',
       variant: 'section',
       paragraphs: [
-        '9.1. Texniki və moderasiya sualları: support@cars.az (iş günləri, 09:00–18:00, UTC+4).',
-        '9.2. Diler doğulaması: dealers@cars.az',
+        '9.1. Texniki və moderasiya sualları: support@avtoline.az (iş günləri, 09:00–18:00, UTC+4).',
+        '9.2. Diler doğulaması: dealers@avtoline.az',
         '9.3. Müraciətdə elan ID-sini və ya qeydiyyat e-poçtunu qeyd edin.',
       ],
     },
   ],
   footnotes: [
     'Qayda pozuntusu aşkar edilərsə, elan istifadəçiyə xəbərdarlıq edilmədən də silinə bilər.',
-    'Cars.az qaydaları vaxtaşırı yenilənir; cari versiya həmişə bu səhifədədir.',
+    'Avtoline qaydaları vaxtaşırı yenilənir; cari versiya həmişə bu səhifədədir.',
   ],
 };
 
 export const lawAz: LawPageContent = {
   type: 'law',
   meta: {
-    title: 'Faydalı qanunvericilik — Cars.az',
+    title: 'Faydalı qanunvericilik — Avtoline',
     description: 'Avtomobil alğı-satqısı və yol hərəkəti ilə bağlı rəsmi qanunvericiliyə keçidlər.',
   },
   hero: {
@@ -318,7 +318,7 @@ export const lawAz: LawPageContent = {
 export const orderRecommendationsAz: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Uzaqdan və sifarişlə alış tövsiyələri — Cars.az',
+    title: 'Uzaqdan və sifarişlə alış tövsiyələri — Avtoline',
     description: 'Stokda olmayan, idxal və ya sifarişlə satılan avtomobillər üçün alıcı tövsiyələri.',
   },
   hero: {
@@ -331,7 +331,7 @@ export const orderRecommendationsAz: LegalPageContent = {
       title: 'Nə vaxt tətbiq olunur',
       variant: 'group',
       paragraphs: [
-        'Bu tövsiyələr stokda olmayan, sifarişlə gətirilən və ya başqa şəhərdən alınan avtomobillər üçündür. Cars.az əlaqə qurmağa kömək edir; müqavilə və ödəniş birbaşa alıcı ilə satıcı arasındadır.',
+        'Bu tövsiyələr stokda olmayan, sifarişlə gətirilən və ya başqa şəhərdən alınan avtomobillər üçündür. Avtoline əlaqə qurmağa kömək edir; müqavilə və ödəniş birbaşa alıcı ilə satıcı arasındadır.',
       ],
     },
     {

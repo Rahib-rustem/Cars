@@ -3,8 +3,8 @@ import type { LawPageContent, LegalPageContent } from '../types';
 export const termsEn: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Terms of Use — Cars.az',
-    description: 'Terms, rights, and obligations for using the Cars.az platform.',
+    title: 'Terms of Use — Avtoline',
+    description: 'Terms, rights, and obligations for using the Avtoline platform.',
   },
   hero: {
     title: 'Terms of Use',
@@ -17,9 +17,9 @@ export const termsEn: LegalPageContent = {
       title: '1. General provisions',
       variant: 'section',
       paragraphs: [
-        '1.1. This document sets the rules for using Cars.az (the "Platform").',
+        '1.1. This document sets the rules for using Avtoline (the "Platform").',
         '1.2. The following terms apply in this agreement:',
-        '1.2.1. Platform — the cars.az website, mobile interfaces, and related software.',
+        '1.2.1. Platform — the avtoline.az website, mobile interfaces, and related software.',
         '1.2.2. Operator — the legal entity that operates the Platform.',
         '1.2.3. User — anyone who signs in or browses listings on the Platform.',
         '1.2.4. Seller — a private individual or dealer who posts a listing.',
@@ -77,8 +77,8 @@ export const termsEn: LegalPageContent = {
       title: '6. Contact',
       variant: 'section',
       paragraphs: [
-        '6.1. Agreement questions: support@cars.az',
-        '6.2. Privacy matters: support@cars.az (subject: Privacy)',
+        '6.1. Agreement questions: support@avtoline.az',
+        '6.2. Privacy matters: support@avtoline.az (subject: Privacy)',
       ],
     },
   ],
@@ -87,8 +87,8 @@ export const termsEn: LegalPageContent = {
 export const privacyEn: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Privacy Policy — Cars.az',
-    description: 'How Cars.az collects, stores, and protects personal data.',
+    title: 'Privacy Policy — Avtoline',
+    description: 'How Avtoline collects, stores, and protects personal data.',
   },
   hero: {
     title: 'Privacy Policy',
@@ -101,9 +101,9 @@ export const privacyEn: LegalPageContent = {
       title: '1. General provisions',
       variant: 'section',
       paragraphs: [
-        '1.1. This Privacy Policy is part of the Cars.az Terms of Use.',
+        '1.1. This Privacy Policy is part of the Avtoline Terms of Use.',
         '1.2. It explains when personal data is collected, why it is used, and how it is protected.',
-        '1.3. Request deletion or correction by emailing support@cars.az.',
+        '1.3. Request deletion or correction by emailing support@avtoline.az.',
       ],
     },
     {
@@ -162,8 +162,8 @@ export const privacyEn: LegalPageContent = {
 export const postingRulesEn: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Rules — Cars.az',
-    description: 'Posting, media, pricing, and moderation rules on Cars.az.',
+    title: 'Rules — Avtoline',
+    description: 'Posting, media, pricing, and moderation rules on Avtoline.',
   },
   hero: {
     title: 'Rules',
@@ -176,7 +176,7 @@ export const postingRulesEn: LegalPageContent = {
       title: 'General principles',
       variant: 'group',
       paragraphs: [
-        'On Cars.az every listing — free or paid add-ons — must meet the same quality standards. Violations may lead to rejection, removal, or account restrictions. Read this page before posting.',
+        'On Avtoline every listing — free or paid add-ons — must meet the same quality standards. Violations may lead to rejection, removal, or account restrictions. Read this page before posting.',
       ],
     },
     {
@@ -251,7 +251,7 @@ export const postingRulesEn: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '7.1. Disrespect toward moderators, fake pricing, stolen photos, or systematic violations may lead to blocking.',
-        '7.2. Appeals: support@cars.az',
+        '7.2. Appeals: support@avtoline.az',
       ],
     },
     {
@@ -270,22 +270,22 @@ export const postingRulesEn: LegalPageContent = {
       title: '9. Support',
       variant: 'section',
       paragraphs: [
-        '9.1. Technical and moderation: support@cars.az (business days, 09:00–18:00 UTC+4).',
-        '9.2. Dealer verification: dealers@cars.az',
+        '9.1. Technical and moderation: support@avtoline.az (business days, 09:00–18:00 UTC+4).',
+        '9.2. Dealer verification: dealers@avtoline.az',
         '9.3. Include listing ID or registration email in your message.',
       ],
     },
   ],
   footnotes: [
     'Listings may be removed without prior notice if rules are violated.',
-    'Cars.az rules are updated periodically; the current version is always on this page.',
+    'Avtoline rules are updated periodically; the current version is always on this page.',
   ],
 };
 
 export const lawEn: LawPageContent = {
   type: 'law',
   meta: {
-    title: 'Useful legislation — Cars.az',
+    title: 'Useful legislation — Avtoline',
     description: 'Official links to traffic and related legislation in Azerbaijan.',
   },
   hero: {
@@ -306,7 +306,7 @@ export const lawEn: LawPageContent = {
 export const orderRecommendationsEn: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Remote & pre-order buying tips — Cars.az',
+    title: 'Remote & pre-order buying tips — Avtoline',
     description: 'Buyer tips for cars not in stock, imported, or ordered remotely.',
   },
   hero: {
@@ -319,7 +319,7 @@ export const orderRecommendationsEn: LegalPageContent = {
       title: 'When this applies',
       variant: 'group',
       paragraphs: [
-        'These tips apply to cars not in stock, ordered for import, or purchased from another city. Cars.az helps you connect; contract and payment are directly between buyer and seller.',
+        'These tips apply to cars not in stock, ordered for import, or purchased from another city. Avtoline helps you connect; contract and payment are directly between buyer and seller.',
       ],
     },
     {

@@ -28,8 +28,8 @@ export const LISTING_BADGE_PICKER_KEYS: ListingBadgeKey[] = [
 ];
 
 /** Salon badge — only for admin-verified dealers, and never with “Sifarişlə”.
- *  turbo.az: order listings show “Sifarişlə” instead of “Salon” (mutually exclusive labels).
- *  Credit/barter remain allowed with order — verified on turbo.az sifarişlə feed.
+ *  order listings show “Sifarişlə” instead of “Salon” (mutually exclusive labels).
+ *  Credit/barter remain allowed with order — Avtoline order-listing rule.
  */
 export function isSalonBadgeActive(car: ListingBadgeValues): boolean {
   if (car.availableByOrder) return false;

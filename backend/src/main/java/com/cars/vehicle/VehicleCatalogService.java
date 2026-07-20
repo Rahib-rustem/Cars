@@ -18,6 +18,7 @@ import jakarta.annotation.PostConstruct;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -47,11 +48,31 @@ public class VehicleCatalogService {
     private static final int DEFAULT_MODEL_LIMIT = 60;
 
     private final ObjectMapper objectMapper;
-    private final TurboAzCategoryClient turboAzCategoryClient;
-    private final TurboAzVariantClient turboAzVariantClient;
-    private final TurboAzPropertiesClient turboAzPropertiesClient;
-    private final TurboAzMakeModelsClient turboAzMakeModelsClient;
+    private final ExternalCatalogCategoryClient externalCatalogCategoryClient;
+    private final ExternalCatalogVariantClient externalCatalogVariantClient;
+    private final ExternalCatalogPropertiesClient externalCatalogPropertiesClient;
+    private final ExternalCatalogMakeModelsClient externalCatalogMakeModelsClient;
     private final VehiclePickerSuggestions vehiclePickerSuggestions;
+
+    /** Fallback when AWS is off: {@code catalog/photos/…} → /media/files/catalog/photos/… */
+    @Value("${app.media.local.public-url:http://localhost:8080/media/files}")
+    private String mediaPublicUrl;
+
+    @Value("${app.aws.enabled:false}")
+    private boolean awsEnabled;
+
+    @Value("${app.aws.s3.bucket-name:}")
+    private String s3BucketName;
+
+    @Value("${app.aws.region:}")
+    private String awsRegion;
+
+    /**
+     * Optional CDN/base override for catalog assets.
+     * Empty + AWS on → {@code https://{bucket}.s3.{region}.amazonaws.com/uploads}
+     */
+    @Value("${app.media.catalog.public-base-url:}")
+    private String catalogPublicBaseUrl;
 
     @Getter
     private VehicleCatalogFile catalog;
@@ -65,7 +86,7 @@ public class VehicleCatalogService {
         catalog = loadCatalogFromClasspath();
         applyCatalogIndexes();
 
-        VehicleCatalogFile live = turboAzPropertiesClient.fetchCatalog();
+        VehicleCatalogFile live = externalCatalogPropertiesClient.fetchCatalog();
         if (live != null && live.getMakes() != null && !live.getMakes().isEmpty()) {
             catalog = live;
             applyCatalogIndexes();
@@ -183,9 +204,9 @@ public class VehicleCatalogService {
         Map<String, String> groupIdByName = groupIdByName(make);
 
         List<VehiclePickerModelResponse> items = new ArrayList<>();
-        List<TurboAzMakeModelsClient.PickerModelRef> fromTurbo = turboAzMakeModelsClient.fetchPickerModels(makeId);
-        if (!fromTurbo.isEmpty()) {
-            for (TurboAzMakeModelsClient.PickerModelRef ref : fromTurbo) {
+        List<ExternalCatalogMakeModelsClient.PickerModelRef> fromExternal = externalCatalogMakeModelsClient.fetchPickerModels(makeId);
+        if (!fromExternal.isEmpty()) {
+            for (ExternalCatalogMakeModelsClient.PickerModelRef ref : fromExternal) {
                 items.add(toPickerModel(ref, groupIdByName, suggestedNames));
             }
         } else {
@@ -215,7 +236,7 @@ public class VehicleCatalogService {
     }
 
     private VehiclePickerModelResponse toPickerModel(
-            TurboAzMakeModelsClient.PickerModelRef ref,
+            ExternalCatalogMakeModelsClient.PickerModelRef ref,
             Map<String, String> groupIdByName,
             Set<String> suggestedNames
     ) {
@@ -494,7 +515,7 @@ public class VehicleCatalogService {
                     .build();
         }
 
-        TurboAzVariantClient.ModelProfile live = turboAzVariantClient.fetchModelProfile(makeId, modelId);
+        ExternalCatalogVariantClient.ModelProfile live = externalCatalogVariantClient.fetchModelProfile(makeId, modelId);
         List<VehicleOptionResponse> categories = mapLiveCategories(live.categories(), makeId, modelId, modelName);
 
         return VehicleModelProfileResponse.builder()
@@ -778,8 +799,8 @@ public class VehicleCatalogService {
 
         for (VehicleGenerationEntry generation : generations) {
             for (VehicleVariantEntry variant : spec.getVariants()) {
-                if (!StringUtils.hasText(variant.getTurboFuelTypeId())
-                        || !StringUtils.hasText(variant.getTurboTransmissionId())) {
+                if (!StringUtils.hasText(variant.getSourceFuelTypeId())
+                        || !StringUtils.hasText(variant.getSourceTransmissionId())) {
                     continue;
                 }
                 VehicleModificationEntry synthetic = toSyntheticModification(
@@ -829,10 +850,10 @@ public class VehicleCatalogService {
 
         String syntheticId = "spec:"
                 + generation.getId() + ":"
-                + variant.getTurboFuelTypeId() + ":"
+                + variant.getSourceFuelTypeId() + ":"
                 + Objects.toString(variant.getEngineVolume(), "0") + ":"
                 + Objects.toString(variant.getPower(), "0") + ":"
-                + variant.getTurboTransmissionId();
+                + variant.getSourceTransmissionId();
 
         VehicleModificationEntry entry = new VehicleModificationEntry();
         entry.setId(syntheticId);
@@ -844,10 +865,10 @@ public class VehicleCatalogService {
         entry.setCategoryId(category.getId() != null ? category.getId() : template.getCategoryId());
         entry.setCategoryName(category.getName() != null ? category.getName() : template.getCategoryName());
         entry.setCategoryIcon(template.getCategoryIcon());
-        entry.setFuelTypeId(variant.getTurboFuelTypeId());
-        entry.setFuelTypeName(variant.getTurboFuelTypeName());
-        entry.setTransmissionId(variant.getTurboTransmissionId());
-        entry.setTransmissionName(variant.getTurboTransmissionName());
+        entry.setFuelTypeId(variant.getSourceFuelTypeId());
+        entry.setFuelTypeName(variant.getSourceFuelTypeName());
+        entry.setTransmissionId(variant.getSourceTransmissionId());
+        entry.setTransmissionName(variant.getSourceTransmissionName());
         entry.setGearId(template.getGearId());
         entry.setGearName(template.getGearName());
         entry.setEngineCapacityLiters(liters);
@@ -994,11 +1015,11 @@ public class VehicleCatalogService {
                     return VehicleOptionResponse.builder()
                             .id(id)
                             .name(mod.getCategoryName())
-                            .iconUrl(mod.getCategoryIcon())
+                            .iconUrl(resolveCatalogMediaUrl(mod.getCategoryIcon()))
                             .build();
                 }
                 if (!StringUtils.hasText(existing.getIconUrl()) && StringUtils.hasText(mod.getCategoryIcon())) {
-                    existing.setIconUrl(mod.getCategoryIcon());
+                    existing.setIconUrl(resolveCatalogMediaUrl(mod.getCategoryIcon()));
                 }
                 return existing;
             });
@@ -1059,9 +1080,49 @@ public class VehicleCatalogService {
                 .yearsLabel(entry.getYearsLabel())
                 .yearFrom(entry.getYearFrom())
                 .yearTo(entry.getYearTo())
-                .photoUrl(entry.getPhotoUrl())
-                .thumbnailUrl(entry.getThumbnailUrl())
+                .photoUrl(resolveCatalogMediaUrl(entry.getPhotoUrl()))
+                .thumbnailUrl(resolveCatalogMediaUrl(entry.getThumbnailUrl()))
                 .build();
+    }
+
+    /**
+     * Relative keys ({@code catalog/photos/…}) become absolute URLs.
+     * With AWS: {@code https://{bucket}.s3.{region}.amazonaws.com/uploads/catalog/…}
+     * Without AWS: {@code {MEDIA_LOCAL_PUBLIC_URL}/catalog/…}
+     */
+    private String resolveCatalogMediaUrl(String url) {
+        if (!StringUtils.hasText(url)) {
+            return url;
+        }
+        String trimmed = url.trim();
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("//")) {
+            return trimmed;
+        }
+        String base = catalogMediaPublicBase();
+        if (trimmed.startsWith("/")) {
+            if (trimmed.startsWith("/media/files")) {
+                String origin = base.contains("/media/files")
+                        ? base.substring(0, base.indexOf("/media/files"))
+                        : base.replaceAll("/uploads$", "");
+                return origin + trimmed;
+            }
+            return base + trimmed;
+        }
+        return base + "/" + trimmed;
+    }
+
+    private String catalogMediaPublicBase() {
+        if (StringUtils.hasText(catalogPublicBaseUrl)) {
+            return catalogPublicBaseUrl.replaceAll("/$", "");
+        }
+        if (awsEnabled && StringUtils.hasText(s3BucketName) && StringUtils.hasText(awsRegion)) {
+            return String.format(
+                    "https://%s.s3.%s.amazonaws.com/uploads",
+                    s3BucketName.trim(),
+                    awsRegion.trim()
+            );
+        }
+        return mediaPublicUrl == null ? "" : mediaPublicUrl.replaceAll("/$", "");
     }
 
     private VehicleModificationResponse toModificationResponse(VehicleModificationEntry entry) {
@@ -1090,14 +1151,14 @@ public class VehicleCatalogService {
                 .categoryName(entry.getCategoryName())
                 .fuelTypeId(entry.getFuelTypeId())
                 .fuelTypeName(entry.getFuelTypeName())
-                .fuelType(TurboAzFuelMapper.toPlatformFuelType(entry.getFuelTypeName())
+                .fuelType(CatalogFuelMapper.toPlatformFuelType(entry.getFuelTypeName())
                         .map(Enum::name)
                         .orElse(null))
                 .gearId(entry.getGearId())
                 .gearName(entry.getGearName())
                 .transmissionId(entry.getTransmissionId())
                 .transmissionName(entry.getTransmissionName())
-                .transmission(TurboAzTransmissionMapper.toPlatformTransmission(entry.getTransmissionName())
+                .transmission(CatalogTransmissionMapper.toPlatformTransmission(entry.getTransmissionName())
                         .map(Enum::name)
                         .orElse(null))
                 .engineCapacityLiters(entry.getEngineCapacityLiters())
@@ -1116,7 +1177,7 @@ public class VehicleCatalogService {
     }
 
     private List<VehicleOptionResponse> mapLiveCategories(
-            List<TurboAzVariantClient.CategoryRef> fromLive,
+            List<ExternalCatalogVariantClient.CategoryRef> fromLive,
             String makeId,
             String modelId,
             String modelName
@@ -1126,18 +1187,18 @@ public class VehicleCatalogService {
                     .map(c -> VehicleOptionResponse.builder().id(c.id()).name(c.name()).build())
                     .toList();
         }
-        return categoriesFromTurboOrHeuristic(makeId, modelId, modelName);
+        return categoriesFromExternalOrHeuristic(makeId, modelId, modelName);
     }
 
-    private List<VehicleOptionResponse> categoriesFromTurboOrHeuristic(
+    private List<VehicleOptionResponse> categoriesFromExternalOrHeuristic(
             String makeId,
             String modelId,
             String modelName
     ) {
-        Set<TurboAzCategoryClient.CategoryRef> fromTurbo =
-                turboAzCategoryClient.fetchCategoriesForModel(makeId, modelId);
-        if (fromTurbo.isEmpty()) {
-            fromTurbo = turboAzCategoryClient.heuristicCategories(modelName);
+        Set<ExternalCatalogCategoryClient.CategoryRef> fromExternal =
+                externalCatalogCategoryClient.fetchCategoriesForModel(makeId, modelId);
+        if (fromExternal.isEmpty()) {
+            fromExternal = externalCatalogCategoryClient.heuristicCategories(modelName);
         }
 
         Map<String, VehicleOptionEntry> catalogByName = catalog.getCategories().stream()
@@ -1148,7 +1209,7 @@ public class VehicleCatalogService {
                 ));
 
         List<VehicleOptionResponse> results = new ArrayList<>();
-        for (TurboAzCategoryClient.CategoryRef ref : fromTurbo) {
+        for (ExternalCatalogCategoryClient.CategoryRef ref : fromExternal) {
             VehicleOptionEntry match = catalogByName.get(ref.name().toLowerCase(Locale.ROOT));
             if (match != null) {
                 results.add(VehicleOptionResponse.builder().id(match.getId()).name(match.getName()).build());
@@ -1166,20 +1227,20 @@ public class VehicleCatalogService {
         return results;
     }
 
-    private List<VehicleVariantResponse> mapLiveVariants(List<TurboAzVariantClient.VariantRef> refs) {
+    private List<VehicleVariantResponse> mapLiveVariants(List<ExternalCatalogVariantClient.VariantRef> refs) {
         return refs.stream()
                 .map(ref -> VehicleVariantResponse.builder()
-                        .turboFuelTypeId(ref.turboFuelTypeId())
-                        .turboFuelTypeName(ref.turboFuelTypeName())
-                        .fuelType(TurboAzFuelMapper.toPlatformFuelType(ref.turboFuelTypeName())
+                        .sourceFuelTypeId(ref.sourceFuelTypeId())
+                        .sourceFuelTypeName(ref.sourceFuelTypeName())
+                        .fuelType(CatalogFuelMapper.toPlatformFuelType(ref.sourceFuelTypeName())
                                 .map(Enum::name)
                                 .orElse(null))
                         .engineVolume(ref.engineVolume())
                         .power(ref.power())
                         .batteryCapacity(ref.batteryCapacity())
-                        .turboTransmissionId(ref.turboTransmissionId())
-                        .turboTransmissionName(ref.turboTransmissionName())
-                        .transmission(TurboAzTransmissionMapper.toPlatformTransmission(ref.turboTransmissionName())
+                        .sourceTransmissionId(ref.sourceTransmissionId())
+                        .sourceTransmissionName(ref.sourceTransmissionName())
+                        .transmission(CatalogTransmissionMapper.toPlatformTransmission(ref.sourceTransmissionName())
                                 .map(Enum::name)
                                 .orElse(null))
                         .build())
@@ -1256,14 +1317,14 @@ public class VehicleCatalogService {
 
     private VehicleVariantResponse toVariantResponse(VehicleVariantEntry entry) {
         return VehicleVariantResponse.builder()
-                .turboFuelTypeId(entry.getTurboFuelTypeId())
-                .turboFuelTypeName(entry.getTurboFuelTypeName())
+                .sourceFuelTypeId(entry.getSourceFuelTypeId())
+                .sourceFuelTypeName(entry.getSourceFuelTypeName())
                 .fuelType(entry.getFuelType())
                 .engineVolume(entry.getEngineVolume())
                 .power(entry.getPower())
                 .batteryCapacity(entry.getBatteryCapacity())
-                .turboTransmissionId(entry.getTurboTransmissionId())
-                .turboTransmissionName(entry.getTurboTransmissionName())
+                .sourceTransmissionId(entry.getSourceTransmissionId())
+                .sourceTransmissionName(entry.getSourceTransmissionName())
                 .transmission(entry.getTransmission())
                 .build();
     }
@@ -1321,7 +1382,7 @@ public class VehicleCatalogService {
         return VehicleMakeResponse.builder()
                 .id(make.getId())
                 .name(make.getName())
-                .logoUrl(make.getLogoUrl())
+                .logoUrl(resolveCatalogMediaUrl(make.getLogoUrl()))
                 .modelCount(make.getModels().size())
                 .popular(popularMakeIds.contains(make.getId()))
                 .build();

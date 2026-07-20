@@ -16,13 +16,13 @@
           "yearsLabel": "1930 – 1934",
           "yearFrom": 1930,
           "yearTo": 1934,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F10%2F01%2F16%2F51%2F33%2Fc05bc4bb-bd93-44d2-a1c7-e45f61917462%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F10%2F01%2F16%2F51%2F33%2Fc05bc4bb-bd93-44d2-a1c7-e45f61917462%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+          "photoUrl": "catalog/photos/afc5b297fae109c1d95c.jpg",
+          "thumbnailUrl": "catalog/thumbs/de0f35b49b67739a52a4.jpg",
           "categories": [
             {
               "id": "1",
               "name": "Sedan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
               "modifications": [
                 {
                   "id": "79406",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "1",
                   "categoryName": "Sedan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 100,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F10%2F01%2F16%2F51%2F33%2Fc05bc4bb-bd93-44d2-a1c7-e45f61917462%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F10%2F01%2F16%2F51%2F33%2Fc05bc4bb-bd93-44d2-a1c7-e45f61917462%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg"
+                  "photoUrl": "catalog/photos/afc5b297fae109c1d95c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/de0f35b49b67739a52a4.jpg"
                 }
               ]
             }

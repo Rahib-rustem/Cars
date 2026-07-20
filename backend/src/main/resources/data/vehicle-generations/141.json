@@ -16,13 +16,13 @@
           "yearsLabel": "2007 – i.z.",
           "yearFrom": 2007,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F19%2F14%2F17%2F47%2Fa1082938-3a11-4b83-957b-7af205921cb1%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F19%2F14%2F17%2F47%2Fa1082938-3a11-4b83-957b-7af205921cb1%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+          "photoUrl": "catalog/photos/3061109494c91a3ae73e.jpg",
+          "thumbnailUrl": "catalog/thumbs/47782814def2852283fd.jpg",
           "categories": [
             {
               "id": "3",
               "name": "Kupe",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
               "modifications": [
                 {
                   "id": "75524",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "3",
                   "categoryName": "Kupe",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/coupe-dae29e0023321a849f92e70fb2a14d476faf9b7f758494f7dcf03cf77cfe8bb7.png",
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,15 +45,15 @@
                   "powerHp": 500,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F07%2F19%2F14%2F17%2F47%2Fa1082938-3a11-4b83-957b-7af205921cb1%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F07%2F19%2F14%2F17%2F47%2Fa1082938-3a11-4b83-957b-7af205921cb1%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg"
+                  "photoUrl": "catalog/photos/3061109494c91a3ae73e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/47782814def2852283fd.jpg"
                 }
               ]
             },
             {
               "id": "73",
               "name": "Spidster",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/speedster-894ddf58745e1542ef2e50ba485792718b236e7104c09b3475fc8811bc90dc6b.png",
+              "icon": "catalog/icons/bd905eb2bbfd541b6d77.png",
               "modifications": [
                 {
                   "id": "64733",
@@ -64,7 +64,7 @@
                   "generationName": "I",
                   "categoryId": "73",
                   "categoryName": "Spidster",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/speedster-894ddf58745e1542ef2e50ba485792718b236e7104c09b3475fc8811bc90dc6b.png",
+                  "categoryIcon": "catalog/icons/bd905eb2bbfd541b6d77.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -76,8 +76,8 @@
                   "powerHp": 240,
                   "seats": 2,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F46%2Fae9f0034-ed96-4c75-b14b-b33728060f5d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F46%2Fae9f0034-ed96-4c75-b14b-b33728060f5d%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                  "photoUrl": "catalog/photos/52656f8d3d9fbe25d6c7.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ad05338224e5b38b40a1.jpg"
                 }
               ]
             }

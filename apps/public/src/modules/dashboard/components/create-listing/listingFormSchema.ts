@@ -154,7 +154,7 @@ export function validateStep2(f: ListingFormState): string[] {
   return errors;
 }
 
-/** Combined vehicle + specs validation for the turbo-style details page. */
+/** Combined vehicle + specs validation for the single-page details form. */
 export function validateDetails(
   f: ListingFormState,
   hasCascade = true,

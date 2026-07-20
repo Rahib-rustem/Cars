@@ -3,8 +3,8 @@ import type { LawPageContent, LegalPageContent } from '../types';
 export const termsRu: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Условия использования — Cars.az',
-    description: 'Условия, права и обязанности при использовании платформы Cars.az.',
+    title: 'Условия использования — Avtoline',
+    description: 'Условия, права и обязанности при использовании платформы Avtoline.',
   },
   hero: {
     title: 'Условия использования',
@@ -17,9 +17,9 @@ export const termsRu: LegalPageContent = {
       title: '1. Общие положения',
       variant: 'section',
       paragraphs: [
-        '1.1. Настоящий документ определяет правила использования Cars.az («Платформа»).',
+        '1.1. Настоящий документ определяет правила использования Avtoline («Платформа»).',
         '1.2. В соглашении используются следующие термины:',
-        '1.2.1. Платформа — сайт cars.az, мобильные интерфейсы и связанное ПО.',
+        '1.2.1. Платформа — сайт avtoline.az, мобильные интерфейсы и связанное ПО.',
         '1.2.2. Оператор — юридическое лицо, управляющее Платформой.',
         '1.2.3. Пользователь — любой, кто входит в систему или просматривает объявления.',
         '1.2.4. Продавец — физическое лицо или дилер, размещающий объявление.',
@@ -77,8 +77,8 @@ export const termsRu: LegalPageContent = {
       title: '6. Контакты',
       variant: 'section',
       paragraphs: [
-        '6.1. По соглашению: support@cars.az',
-        '6.2. По конфиденциальности: support@cars.az (тема: Конфиденциальность)',
+        '6.1. По соглашению: support@avtoline.az',
+        '6.2. По конфиденциальности: support@avtoline.az (тема: Конфиденциальность)',
       ],
     },
   ],
@@ -87,8 +87,8 @@ export const termsRu: LegalPageContent = {
 export const privacyRu: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Политика конфиденциальности — Cars.az',
-    description: 'Как Cars.az собирает, хранит и защищает персональные данные.',
+    title: 'Политика конфиденциальности — Avtoline',
+    description: 'Как Avtoline собирает, хранит и защищает персональные данные.',
   },
   hero: {
     title: 'Политика конфиденциальности',
@@ -101,9 +101,9 @@ export const privacyRu: LegalPageContent = {
       title: '1. Общие положения',
       variant: 'section',
       paragraphs: [
-        '1.1. Настоящая Политика — часть Условий использования Cars.az.',
+        '1.1. Настоящая Политика — часть Условий использования Avtoline.',
         '1.2. Описывает, когда собираются данные, зачем используются и как защищаются.',
-        '1.3. Запрос на удаление или исправление: support@cars.az.',
+        '1.3. Запрос на удаление или исправление: support@avtoline.az.',
       ],
     },
     {
@@ -162,8 +162,8 @@ export const privacyRu: LegalPageContent = {
 export const postingRulesRu: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Правила — Cars.az',
-    description: 'Правила публикации, медиа, цены и модерации на Cars.az.',
+    title: 'Правила — Avtoline',
+    description: 'Правила публикации, медиа, цены и модерации на Avtoline.',
   },
   hero: {
     title: 'Правила',
@@ -176,7 +176,7 @@ export const postingRulesRu: LegalPageContent = {
       title: 'Общие принципы',
       variant: 'group',
       paragraphs: [
-        'На Cars.az каждое объявление — бесплатное или с платными опциями — должно соответствовать одним стандартам. Нарушения ведут к отклонению, удалению или ограничению аккаунта. Прочитайте перед публикацией.',
+        'На Avtoline каждое объявление — бесплатное или с платными опциями — должно соответствовать одним стандартам. Нарушения ведут к отклонению, удалению или ограничению аккаунта. Прочитайте перед публикацией.',
       ],
     },
     {
@@ -251,7 +251,7 @@ export const postingRulesRu: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '7.1. Неуважение к модераторам, ложная цена, чужие фото — блокировка.',
-        '7.2. Апелляция: support@cars.az',
+        '7.2. Апелляция: support@avtoline.az',
       ],
     },
     {
@@ -270,22 +270,22 @@ export const postingRulesRu: LegalPageContent = {
       title: '9. Поддержка',
       variant: 'section',
       paragraphs: [
-        '9.1. Техподдержка и модерация: support@cars.az (будни, 09:00–18:00 UTC+4).',
-        '9.2. Верификация дилеров: dealers@cars.az',
+        '9.1. Техподдержка и модерация: support@avtoline.az (будни, 09:00–18:00 UTC+4).',
+        '9.2. Верификация дилеров: dealers@avtoline.az',
         '9.3. Укажите ID объявления или email регистрации.',
       ],
     },
   ],
   footnotes: [
     'При нарушении правил объявление может быть удалено без предупреждения.',
-    'Правила Cars.az обновляются; актуальная версия на этой странице.',
+    'Правила Avtoline обновляются; актуальная версия на этой странице.',
   ],
 };
 
 export const lawRu: LawPageContent = {
   type: 'law',
   meta: {
-    title: 'Полезное законодательство — Cars.az',
+    title: 'Полезное законодательство — Avtoline',
     description: 'Ссылки на официальное законодательство Азербайджана о дорожном движении.',
   },
   hero: {
@@ -306,7 +306,7 @@ export const lawRu: LawPageContent = {
 export const orderRecommendationsRu: LegalPageContent = {
   type: 'legal',
   meta: {
-    title: 'Советы при удалённой покупке — Cars.az',
+    title: 'Советы при удалённой покупке — Avtoline',
     description: 'Советы при покупке авто не из наличия, под заказ или из другого города.',
   },
   hero: {
@@ -319,7 +319,7 @@ export const orderRecommendationsRu: LegalPageContent = {
       title: 'Когда применяется',
       variant: 'group',
       paragraphs: [
-        'Для авто не из наличия, под заказ или из другого города. Cars.az помогает связаться; договор и оплата — между покупателем и продавцом.',
+        'Для авто не из наличия, под заказ или из другого города. Avtoline помогает связаться; договор и оплата — между покупателем и продавцом.',
       ],
     },
     {

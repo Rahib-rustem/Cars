@@ -1,6 +1,6 @@
 /** Central site configuration for SEO — single source of truth */
 
-const DEFAULT_SITE_URL = 'https://cars.az';
+const DEFAULT_SITE_URL = 'https://avtoline.az';
 
 /** Public site origin (no trailing slash). Override via NEXT_PUBLIC_SITE_URL */
 export function getSiteUrl(): string {
@@ -11,7 +11,7 @@ export function getSiteUrl(): string {
   return (fromEnv ?? DEFAULT_SITE_URL).replace(/\/$/, '');
 }
 
-export const SITE_NAME = 'Cars.az';
+export const SITE_NAME = 'Avtoline';
 export const SITE_LOCALE = 'az_AZ';
 export const SITE_LANGUAGE = 'az';
 

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import { useAuth } from '@/shared/contexts/AuthContext';
 
-/** turbo.az: Sifarişlə is only for active verified salons. */
+/** Sifarişlə is only for active verified salons. */
 export function useSalonActive(): boolean {
   const { user, isAuthenticated } = useAuth();
   const [active, setActive] = useState(false);

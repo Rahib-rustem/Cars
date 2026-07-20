@@ -16,13 +16,13 @@
           "yearsLabel": "1992 – 1997",
           "yearFrom": 1992,
           "yearTo": 1997,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F41%2F17fd6c30-735b-4f41-a09b-3faf52f2b8ab%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F41%2F17fd6c30-735b-4f41-a09b-3faf52f2b8ab%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/dbcc0a56175a1d2de19d.jpg",
+          "thumbnailUrl": "catalog/thumbs/e7ca23959efe79d429d6.jpg",
           "categories": [
             {
               "id": "14",
               "name": "Furqon",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+              "icon": "catalog/icons/56b3a0c1722f93ad2f0c.png",
               "modifications": [
                 {
                   "id": "42656",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "14",
                   "categoryName": "Furqon",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+                  "categoryIcon": "catalog/icons/56b3a0c1722f93ad2f0c.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,15 +45,15 @@
                   "powerHp": 45,
                   "seats": 2,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F41%2F17fd6c30-735b-4f41-a09b-3faf52f2b8ab%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F41%2F17fd6c30-735b-4f41-a09b-3faf52f2b8ab%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/dbcc0a56175a1d2de19d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e7ca23959efe79d429d6.jpg"
                 }
               ]
             },
             {
               "id": "67",
               "name": "Mikrovan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+              "icon": "catalog/icons/88db3683772d5e254eec.png",
               "modifications": [
                 {
                   "id": "62672",
@@ -64,7 +64,7 @@
                   "generationName": "I",
                   "categoryId": "67",
                   "categoryName": "Mikrovan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+                  "categoryIcon": "catalog/icons/88db3683772d5e254eec.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -76,8 +76,8 @@
                   "powerHp": 45,
                   "seats": 6,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F41%2F31c57d6a-3f66-44d1-9c22-7b3e18624113%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F41%2F31c57d6a-3f66-44d1-9c22-7b3e18624113%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/bf39122310524c959d82.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1878035ec8d7f6e3f88b.jpg"
                 }
               ]
             }
@@ -89,13 +89,13 @@
           "yearsLabel": "1998 – 2009",
           "yearFrom": 1998,
           "yearTo": 2009,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2F548c29cc-a028-4d05-829a-2d4b7b3fb310%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2F548c29cc-a028-4d05-829a-2d4b7b3fb310%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/97e4cb52f87fc4b82f1d.jpg",
+          "thumbnailUrl": "catalog/thumbs/a2daba6d5556d893f55c.jpg",
           "categories": [
             {
               "id": "14",
               "name": "Furqon",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+              "icon": "catalog/icons/56b3a0c1722f93ad2f0c.png",
               "modifications": [
                 {
                   "id": "42664",
@@ -106,7 +106,7 @@
                   "generationName": "I Restaylinq",
                   "categoryId": "14",
                   "categoryName": "Furqon",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+                  "categoryIcon": "catalog/icons/56b3a0c1722f93ad2f0c.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -118,15 +118,15 @@
                   "powerHp": 45,
                   "seats": 2,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2F548c29cc-a028-4d05-829a-2d4b7b3fb310%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2F548c29cc-a028-4d05-829a-2d4b7b3fb310%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/97e4cb52f87fc4b82f1d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/a2daba6d5556d893f55c.jpg"
                 }
               ]
             },
             {
               "id": "67",
               "name": "Mikrovan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+              "icon": "catalog/icons/88db3683772d5e254eec.png",
               "modifications": [
                 {
                   "id": "63660",
@@ -137,7 +137,7 @@
                   "generationName": "I Restaylinq",
                   "categoryId": "67",
                   "categoryName": "Mikrovan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+                  "categoryIcon": "catalog/icons/88db3683772d5e254eec.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -149,8 +149,8 @@
                   "powerHp": 45,
                   "seats": 6,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F41%2F72263bf9-f7ad-463c-b218-8de77635e388%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F41%2F72263bf9-f7ad-463c-b218-8de77635e388%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/ae847718df630b4522a7.jpg",
+                  "thumbnailUrl": "catalog/thumbs/777c556ec78f4978919f.jpg"
                 }
               ]
             }
@@ -162,13 +162,13 @@
           "yearsLabel": "2009 – 2015",
           "yearFrom": 2009,
           "yearTo": 2015,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fab9cfff4-33ee-4a1f-b590-fb261dbe4966%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fab9cfff4-33ee-4a1f-b590-fb261dbe4966%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/333ac7ec87b9dc047b04.jpg",
+          "thumbnailUrl": "catalog/thumbs/bc4ecbe2eace03c66324.jpg",
           "categories": [
             {
               "id": "14",
               "name": "Furqon",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+              "icon": "catalog/icons/56b3a0c1722f93ad2f0c.png",
               "modifications": [
                 {
                   "id": "42672",
@@ -179,7 +179,7 @@
                   "generationName": "II",
                   "categoryId": "14",
                   "categoryName": "Furqon",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+                  "categoryIcon": "catalog/icons/56b3a0c1722f93ad2f0c.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -191,15 +191,15 @@
                   "powerHp": 65,
                   "seats": 2,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fab9cfff4-33ee-4a1f-b590-fb261dbe4966%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fab9cfff4-33ee-4a1f-b590-fb261dbe4966%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/333ac7ec87b9dc047b04.jpg",
+                  "thumbnailUrl": "catalog/thumbs/bc4ecbe2eace03c66324.jpg"
                 }
               ]
             },
             {
               "id": "67",
               "name": "Mikrovan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+              "icon": "catalog/icons/88db3683772d5e254eec.png",
               "modifications": [
                 {
                   "id": "64454",
@@ -210,7 +210,7 @@
                   "generationName": "II",
                   "categoryId": "67",
                   "categoryName": "Mikrovan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+                  "categoryIcon": "catalog/icons/88db3683772d5e254eec.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -222,8 +222,8 @@
                   "powerHp": 65,
                   "seats": 4,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fae08aa09-eb25-4fdb-95a3-2cd0366d640b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fae08aa09-eb25-4fdb-95a3-2cd0366d640b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/48bd1a8c6c6973ec7575.jpg",
+                  "thumbnailUrl": "catalog/thumbs/207009d7772252c2c358.jpg"
                 }
               ]
             }
@@ -235,13 +235,13 @@
           "yearsLabel": "2015 – i.z.",
           "yearFrom": 2015,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fa11b6d2a-7e8f-48d7-819c-437fe67b9e8d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fa11b6d2a-7e8f-48d7-819c-437fe67b9e8d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/b4806bb20f159b28f941.jpg",
+          "thumbnailUrl": "catalog/thumbs/53e101b2ad8c503a8dc0.jpg",
           "categories": [
             {
               "id": "14",
               "name": "Furqon",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+              "icon": "catalog/icons/56b3a0c1722f93ad2f0c.png",
               "modifications": [
                 {
                   "id": "168",
@@ -252,7 +252,7 @@
                   "generationName": "II Restaylinq",
                   "categoryId": "14",
                   "categoryName": "Furqon",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
+                  "categoryIcon": "catalog/icons/56b3a0c1722f93ad2f0c.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -264,15 +264,15 @@
                   "powerHp": 82,
                   "seats": 2,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2Fa11b6d2a-7e8f-48d7-819c-437fe67b9e8d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2Fa11b6d2a-7e8f-48d7-819c-437fe67b9e8d%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/b4806bb20f159b28f941.jpg",
+                  "thumbnailUrl": "catalog/thumbs/53e101b2ad8c503a8dc0.jpg"
                 }
               ]
             },
             {
               "id": "67",
               "name": "Mikrovan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+              "icon": "catalog/icons/88db3683772d5e254eec.png",
               "modifications": [
                 {
                   "id": "21144",
@@ -283,7 +283,7 @@
                   "generationName": "II Restaylinq",
                   "categoryId": "67",
                   "categoryName": "Mikrovan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/microvan-717669731b242ebc884a62cd997bf1c06b87567bac01b9a6757ba5b7db335e3b.png",
+                  "categoryIcon": "catalog/icons/88db3683772d5e254eec.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -295,8 +295,8 @@
                   "powerHp": 82,
                   "seats": 4,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F10%2F40%2F1ed6d3dc-7d4f-4a4d-88aa-454cae92ee56%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F10%2F40%2F1ed6d3dc-7d4f-4a4d-88aa-454cae92ee56%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/9c1ef9395c981a20a54c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/cfb7b7409d08731be293.jpg"
                 }
               ]
             }
@@ -314,13 +314,13 @@
           "yearsLabel": "1957 – 1961",
           "yearFrom": 1957,
           "yearTo": 1961,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F38%2F51%2Ff36436a8-bbaf-4e03-bcc8-83b051bb044c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F38%2F51%2Ff36436a8-bbaf-4e03-bcc8-83b051bb044c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/a93c2418f1a21713a885.jpg",
+          "thumbnailUrl": "catalog/thumbs/afa58eb7e8fa121a83a6.jpg",
           "categories": [
             {
               "id": "11",
               "name": "Kabriolet",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+              "icon": "catalog/icons/6c7e96177c4f8ce99287.png",
               "modifications": [
                 {
                   "id": "73301",
@@ -331,7 +331,7 @@
                   "generationName": "I",
                   "categoryId": "11",
                   "categoryName": "Kabriolet",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+                  "categoryIcon": "catalog/icons/6c7e96177c4f8ce99287.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -343,8 +343,8 @@
                   "powerHp": 13,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F38%2F51%2Ff36436a8-bbaf-4e03-bcc8-83b051bb044c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F38%2F51%2Ff36436a8-bbaf-4e03-bcc8-83b051bb044c%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/a93c2418f1a21713a885.jpg",
+                  "thumbnailUrl": "catalog/thumbs/afa58eb7e8fa121a83a6.jpg"
                 }
               ]
             }

@@ -139,7 +139,7 @@ public class CarService {
         if (byOrder && (dealer == null || !dealer.isSalonActive())) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_REQUIRES_SALON);
         }
-        // turbo.az: Salon and Sifarişlə are mutually exclusive labels
+        // Salon and Sifarişlə are mutually exclusive labels
         boolean salonBadge = !byOrder && (Boolean.TRUE.equals(request.getHasShowroom())
                 || (dealer != null && dealer.isSalonActive()));
 
@@ -247,7 +247,7 @@ public class CarService {
         car.setLocation(request.getLocation());
         car.setCountry(request.getCountry());
         car.setIsOfficial(Boolean.TRUE.equals(request.getIsOfficial()));
-        // turbo.az: Salon label never coexists with Sifarişlə
+        // Salon label never coexists with Sifarişlə
         car.setHasShowroom(!byOrder && Boolean.TRUE.equals(request.getHasShowroom()));
         car.setVinVerified(Boolean.TRUE.equals(request.getVinVerified()));
         car.setAvailableByOrder(byOrder);

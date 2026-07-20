@@ -16,13 +16,13 @@
           "yearsLabel": "2016 – i.z.",
           "yearFrom": 2016,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F07%2Fa436a854-3df8-4a96-a8fa-abb25fc2557c%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F07%2Fa436a854-3df8-4a96-a8fa-abb25fc2557c%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/0ac9b5161cf00de77475.jpg",
+          "thumbnailUrl": "catalog/thumbs/977cc4a14e570070a008.jpg",
           "categories": [
             {
               "id": "64",
               "name": "Hetçbek, 4 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_4_doors-cdd97f21a3b61511cf3739fcc7a8ac2fbbf9223dfde883eacdab41698a040c02.png",
+              "icon": "catalog/icons/488e66880cc6da82dbfa.png",
               "modifications": [
                 {
                   "id": "7081",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "64",
                   "categoryName": "Hetçbek, 4 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_4_doors-cdd97f21a3b61511cf3739fcc7a8ac2fbbf9223dfde883eacdab41698a040c02.png",
+                  "categoryIcon": "catalog/icons/488e66880cc6da82dbfa.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 13,
                   "seats": 4,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F11%2F54%2F07%2Fa436a854-3df8-4a96-a8fa-abb25fc2557c%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F11%2F54%2F07%2Fa436a854-3df8-4a96-a8fa-abb25fc2557c%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/0ac9b5161cf00de77475.jpg",
+                  "thumbnailUrl": "catalog/thumbs/977cc4a14e570070a008.jpg"
                 }
               ]
             }

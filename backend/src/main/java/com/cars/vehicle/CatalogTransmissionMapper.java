@@ -5,15 +5,15 @@ import com.cars.car.Transmission;
 import java.util.Locale;
 import java.util.Optional;
 
-final class TurboAzTransmissionMapper {
+final class CatalogTransmissionMapper {
 
-    private TurboAzTransmissionMapper() {}
+    private CatalogTransmissionMapper() {}
 
-    static Optional<Transmission> toPlatformTransmission(String turboName) {
-        if (turboName == null || turboName.isBlank()) {
+    static Optional<Transmission> toPlatformTransmission(String sourceName) {
+        if (sourceName == null || sourceName.isBlank()) {
             return Optional.empty();
         }
-        String normalized = turboName.trim().toLowerCase(Locale.ROOT);
+        String normalized = sourceName.trim().toLowerCase(Locale.ROOT);
         if (normalized.contains("mexaniki") || normalized.contains("(mt)")) {
             return Optional.of(Transmission.MANUAL);
         }

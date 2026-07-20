@@ -1,6 +1,7 @@
 import type { FuelType, Transmission } from '@cars/types';
 
-export function mapTurboFuelName(name: string): FuelType | '' {
+/** Map catalog fuel label (AZ) to platform FuelType. */
+export function mapCatalogFuelName(name: string): FuelType | '' {
   const n = name.trim().toLowerCase();
   if (!n) return '';
   if (n.includes('benzin')) return 'GASOLINE';
@@ -13,7 +14,8 @@ export function mapTurboFuelName(name: string): FuelType | '' {
   return '';
 }
 
-export function mapTurboTransmissionName(name: string): Transmission | '' {
+/** Map catalog transmission label (AZ) to platform Transmission. */
+export function mapCatalogTransmissionName(name: string): Transmission | '' {
   const n = name.trim().toLowerCase();
   if (!n) return '';
   if (n.includes('mexaniki') || n.includes('(mt)')) return 'MANUAL';

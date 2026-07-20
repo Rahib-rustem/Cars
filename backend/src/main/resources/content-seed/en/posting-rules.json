@@ -1,8 +1,8 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Rules — Cars.az",
-    "description": "Posting, media, pricing, and moderation rules on Cars.az."
+    "title": "Rules — Avtoline",
+    "description": "Posting, media, pricing, and moderation rules on Avtoline."
   },
   "hero": {
     "title": "Rules",
@@ -15,7 +15,7 @@
       "title": "General principles",
       "variant": "group",
       "paragraphs": [
-        "On Cars.az every listing — free or paid add-ons — must meet the same quality standards. Violations may lead to rejection, removal, or account restrictions. Read this page before posting."
+        "On Avtoline every listing — free or paid add-ons — must meet the same quality standards. Violations may lead to rejection, removal, or account restrictions. Read this page before posting."
       ]
     },
     {
@@ -103,7 +103,7 @@
       "variant": "section",
       "paragraphs": [
         "8.1. Disrespect toward moderators, fake pricing, stolen photos, or systematic violations may lead to blocking.",
-        "8.2. Appeals: support@cars.az"
+        "8.2. Appeals: support@avtoline.az"
       ]
     },
     {
@@ -122,14 +122,14 @@
       "title": "10. Support",
       "variant": "section",
       "paragraphs": [
-        "10.1. Technical and moderation: support@cars.az (business days, 09:00–18:00 UTC+4).",
-        "10.2. Dealer verification: dealers@cars.az",
+        "10.1. Technical and moderation: support@avtoline.az (business days, 09:00–18:00 UTC+4).",
+        "10.2. Dealer verification: dealers@avtoline.az",
         "10.3. Include listing ID or registration email in your message."
       ]
     }
   ],
   "footnotes": [
     "Listings may be removed without prior notice if rules are violated.",
-    "Cars.az rules are updated periodically; the current version is always on this page."
+    "Avtoline rules are updated periodically; the current version is always on this page."
   ]
 }

@@ -121,7 +121,7 @@ export interface ListingFeatureBadgesProps {
 }
 
 function formatCreditLabel(base: string, rate: number | null | undefined): string {
-  // turbo.az card/detail titles are "Kreditdədir" without rate; rate stays a form field only
+  // Card/detail titles are "Kreditdədir" without rate; rate stays a form field only
   void rate;
   return base;
 }
@@ -132,7 +132,7 @@ function isBadgeActive(
   requireVerifiedDealerForShowroom: boolean,
 ): boolean {
   if (key === 'hasShowroom') {
-    // turbo.az: “Sifarişlə” and “Salon” labels never appear together
+    // “Sifarişlə” and “Salon” labels never appear together
     if (car.availableByOrder) return false;
     return requireVerifiedDealerForShowroom
       ? isSalonBadgeActive(car)

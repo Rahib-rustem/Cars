@@ -1,8 +1,8 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Kukilər siyasəti — Cars.az",
-    "description": "Cars.az saytında istifadə olunan kukilər, məqsədləri və idarəetmə üsulları."
+    "title": "Kukilər siyasəti — Avtoline",
+    "description": "Avtoline saytında istifadə olunan kukilər, məqsədləri və idarəetmə üsulları."
   },
   "hero": {
     "title": "Kukilər siyasəti",
@@ -47,7 +47,7 @@
       "id": "contact",
       "title": "5. Əlaqə",
       "paragraphs": [
-        "Suallar: support@cars.az"
+        "Suallar: support@avtoline.az"
       ]
     }
   ]

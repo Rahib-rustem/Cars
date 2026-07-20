@@ -71,7 +71,7 @@ public class CarSpecification {
             if (StringUtils.hasText(location)) {
                 predicates.add(cb.like(cb.lower(root.get("location")), "%" + location.toLowerCase() + "%"));
             }
-            // turbo.az: Hamısı / Satışdadır / Sifarişlə
+            // Hamısı / Satışdadır / Sifarişlə
             if (availableByOrder != null) {
                 predicates.add(cb.equal(root.get("availableByOrder"), availableByOrder));
             }

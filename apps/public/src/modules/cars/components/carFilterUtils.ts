@@ -21,7 +21,7 @@ export const SORT_OPTIONS = [
   { value: 'mileage,asc', labelKey: 'listing.filters.sortMileageAsc' },
 ] as const;
 
-/** turbo.az: Hamısı / Satışdadır / Sifarişlə — URL uses availableByOrder=true|false */
+/** Hamısı / Satışdadır / Sifarişlə — URL uses availableByOrder=true|false */
 export const AVAILABILITY_OPTIONS = [
   { value: '', labelKey: 'listing.filters.availabilityAll' },
   { value: 'false', labelKey: 'listing.filters.availabilityInStock' },

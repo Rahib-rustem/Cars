@@ -16,13 +16,13 @@
           "yearsLabel": "1991 – 2001",
           "yearFrom": 1991,
           "yearTo": 2001,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F39%2F7b449171-f008-430f-9188-fdf10679bf7a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F39%2F7b449171-f008-430f-9188-fdf10679bf7a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/aaf96934fb3438f38965.jpg",
+          "thumbnailUrl": "catalog/thumbs/d1afdb6f16eb16c97ec6.jpg",
           "categories": [
             {
               "id": "5",
               "name": "Minivan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
                   "id": "68304",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "5",
                   "categoryName": "Minivan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 103,
                   "seats": 8,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F39%2F7b449171-f008-430f-9188-fdf10679bf7a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F39%2F7b449171-f008-430f-9188-fdf10679bf7a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/aaf96934fb3438f38965.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d1afdb6f16eb16c97ec6.jpg"
                 }
               ]
             }
@@ -58,13 +58,13 @@
           "yearsLabel": "1999 – 2006",
           "yearFrom": 1999,
           "yearTo": 2006,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F39%2F23dbcd1e-e8b4-4675-afb0-ee7977a75b9a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F39%2F23dbcd1e-e8b4-4675-afb0-ee7977a75b9a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/ef4db0d0b835a9444738.jpg",
+          "thumbnailUrl": "catalog/thumbs/fedc7ce223c8e02bc5dc.jpg",
           "categories": [
             {
               "id": "5",
               "name": "Minivan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
                   "id": "68307",
@@ -75,7 +75,7 @@
                   "generationName": "II",
                   "categoryId": "5",
                   "categoryName": "Minivan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -87,8 +87,8 @@
                   "powerHp": 103,
                   "seats": 8,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F39%2F23dbcd1e-e8b4-4675-afb0-ee7977a75b9a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F39%2F23dbcd1e-e8b4-4675-afb0-ee7977a75b9a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/ef4db0d0b835a9444738.jpg",
+                  "thumbnailUrl": "catalog/thumbs/fedc7ce223c8e02bc5dc.jpg"
                 }
               ]
             }
@@ -100,13 +100,13 @@
           "yearsLabel": "2001 – 2006",
           "yearFrom": 2001,
           "yearTo": 2006,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F38%2F2844943a-7398-4c51-8460-5b7175d8d535%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F38%2F2844943a-7398-4c51-8460-5b7175d8d535%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/38512985df22909eac94.jpg",
+          "thumbnailUrl": "catalog/thumbs/15e3a489aa2abf02fee0.jpg",
           "categories": [
             {
               "id": "5",
               "name": "Minivan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
                   "id": "68310",
@@ -117,7 +117,7 @@
                   "generationName": "III",
                   "categoryId": "5",
                   "categoryName": "Minivan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -129,8 +129,8 @@
                   "powerHp": 103,
                   "seats": 8,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F38%2F2844943a-7398-4c51-8460-5b7175d8d535%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F38%2F2844943a-7398-4c51-8460-5b7175d8d535%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/38512985df22909eac94.jpg",
+                  "thumbnailUrl": "catalog/thumbs/15e3a489aa2abf02fee0.jpg"
                 }
               ]
             }
@@ -142,13 +142,13 @@
           "yearsLabel": "2002 – 2013",
           "yearFrom": 2002,
           "yearTo": 2013,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F38%2Fe9d77518-8962-426b-97da-7f31b3c53acf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F38%2Fe9d77518-8962-426b-97da-7f31b3c53acf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "photoUrl": "catalog/photos/0d489be7073dcd60eeb3.jpg",
+          "thumbnailUrl": "catalog/thumbs/176bcaf49f317e8494b8.jpg",
           "categories": [
             {
               "id": "5",
               "name": "Minivan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
                   "id": "68314",
@@ -159,7 +159,7 @@
                   "generationName": "IV",
                   "categoryId": "5",
                   "categoryName": "Minivan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -171,8 +171,8 @@
                   "powerHp": 103,
                   "seats": 8,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F38%2Fe9d77518-8962-426b-97da-7f31b3c53acf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F38%2Fe9d77518-8962-426b-97da-7f31b3c53acf%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg"
+                  "photoUrl": "catalog/photos/0d489be7073dcd60eeb3.jpg",
+                  "thumbnailUrl": "catalog/thumbs/176bcaf49f317e8494b8.jpg"
                 }
               ]
             }
@@ -184,13 +184,13 @@
           "yearsLabel": "2006 – i.z.",
           "yearFrom": 2006,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F37%2Fcd0ea039-4bc2-4fb2-8b27-cb0b946c09eb%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F37%2Fcd0ea039-4bc2-4fb2-8b27-cb0b946c09eb%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/4d1f1534fddbe498dadd.jpg",
+          "thumbnailUrl": "catalog/thumbs/19859481652688e97ef8.jpg",
           "categories": [
             {
               "id": "5",
               "name": "Minivan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
                   "id": "68317",
@@ -201,7 +201,7 @@
                   "generationName": "V",
                   "categoryId": "5",
                   "categoryName": "Minivan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -213,8 +213,8 @@
                   "powerHp": 103,
                   "seats": 8,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F37%2Fcd0ea039-4bc2-4fb2-8b27-cb0b946c09eb%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F37%2Fcd0ea039-4bc2-4fb2-8b27-cb0b946c09eb%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg"
+                  "photoUrl": "catalog/photos/4d1f1534fddbe498dadd.jpg",
+                  "thumbnailUrl": "catalog/thumbs/19859481652688e97ef8.jpg"
                 }
               ]
             }
@@ -226,13 +226,13 @@
           "yearsLabel": "2008 – i.z.",
           "yearFrom": 2008,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F37%2Fc0cc3ba5-2b6e-4f2a-9176-bfc9f75f03fd%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F37%2Fc0cc3ba5-2b6e-4f2a-9176-bfc9f75f03fd%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/1a7bd051a2c5188c6ebe.jpg",
+          "thumbnailUrl": "catalog/thumbs/d2424ef6a85b223316f6.jpg",
           "categories": [
             {
               "id": "5",
               "name": "Minivan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
                   "id": "68321",
@@ -243,7 +243,7 @@
                   "generationName": "VI",
                   "categoryId": "5",
                   "categoryName": "Minivan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -255,8 +255,8 @@
                   "powerHp": 103,
                   "seats": 8,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F07%2F37%2Fc0cc3ba5-2b6e-4f2a-9176-bfc9f75f03fd%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F07%2F37%2Fc0cc3ba5-2b6e-4f2a-9176-bfc9f75f03fd%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/1a7bd051a2c5188c6ebe.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d2424ef6a85b223316f6.jpg"
                 }
               ]
             }
@@ -274,13 +274,13 @@
           "yearsLabel": "2013 – i.z.",
           "yearFrom": 2013,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F00%2F8b1562c4-55eb-40e8-98e2-16d0ffb6e153%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F00%2F8b1562c4-55eb-40e8-98e2-16d0ffb6e153%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/5d8f78b56b123d2c1798.jpg",
+          "thumbnailUrl": "catalog/thumbs/6bc3f08db442a6796136.jpg",
           "categories": [
             {
               "id": "5",
               "name": "Minivan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
                   "id": "72501",
@@ -291,7 +291,7 @@
                   "generationName": "I",
                   "categoryId": "5",
                   "categoryName": "Minivan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/minivan-16cb636136cf1e4f19d1e0d5825bc0786f04df88171b613221ad617156bb39ee.png",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -303,8 +303,8 @@
                   "powerHp": 86,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F04%2F24%2F12%2F34%2F00%2F8b1562c4-55eb-40e8-98e2-16d0ffb6e153%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F04%2F24%2F12%2F34%2F00%2F8b1562c4-55eb-40e8-98e2-16d0ffb6e153%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg"
+                  "photoUrl": "catalog/photos/5d8f78b56b123d2c1798.jpg",
+                  "thumbnailUrl": "catalog/thumbs/6bc3f08db442a6796136.jpg"
                 }
               ]
             }
@@ -322,13 +322,13 @@
           "yearsLabel": "2011 – 2014",
           "yearFrom": 2011,
           "yearTo": 2014,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F31%2F13%2F48%2F30%2F74df2949-8bd8-4309-9716-8b36db86c75b%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F31%2F13%2F48%2F30%2F74df2949-8bd8-4309-9716-8b36db86c75b%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
+          "photoUrl": "catalog/photos/e27a4ae0ad43bce3d615.jpg",
+          "thumbnailUrl": "catalog/thumbs/a5b7bcb65c954588155d.jpg",
           "categories": [
             {
               "id": "21",
               "name": "Offroader / SUV, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
                   "id": "80668",
@@ -339,7 +339,7 @@
                   "generationName": "I",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -351,8 +351,8 @@
                   "powerHp": 122,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F01%2F31%2F13%2F48%2F30%2F74df2949-8bd8-4309-9716-8b36db86c75b%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F01%2F31%2F13%2F48%2F30%2F74df2949-8bd8-4309-9716-8b36db86c75b%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg"
+                  "photoUrl": "catalog/photos/e27a4ae0ad43bce3d615.jpg",
+                  "thumbnailUrl": "catalog/thumbs/a5b7bcb65c954588155d.jpg"
                 }
               ]
             }

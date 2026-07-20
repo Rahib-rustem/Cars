@@ -1,6 +1,6 @@
 import type { VehicleGeneration, VehicleModelProfile, VehicleModification } from '@cars/types';
 import type { ListingFormState } from '../components/create-listing/listingFormSchema';
-import { mapTurboFuelName, mapTurboTransmissionName } from '../components/create-listing/turboCatalogMappers';
+import { mapCatalogFuelName, mapCatalogTransmissionName } from '../components/create-listing/catalogMappers';
 import { resolveCatalogIds } from './resolveCatalogIds';
 import { vehicleCatalogApi } from './vehicleCatalogApi';
 
@@ -30,13 +30,13 @@ function scoreModification(mod: VehicleModification, form: ListingFormState): nu
   if (form.modificationId && mod.id === form.modificationId) return 1000;
 
   const formFuel = form.fuelType;
-  const modFuel = (mod.fuelType as typeof formFuel) || mapTurboFuelName(mod.fuelTypeName ?? '');
+  const modFuel = (mod.fuelType as typeof formFuel) || mapCatalogFuelName(mod.fuelTypeName ?? '');
   if (formFuel && modFuel && formFuel === modFuel) score += 20;
   if (form.fuelTypeId && mod.fuelTypeId === form.fuelTypeId) score += 25;
 
   const formTrans = form.transmission;
   const modTrans =
-    (mod.transmission as typeof formTrans) || mapTurboTransmissionName(mod.transmissionName ?? '');
+    (mod.transmission as typeof formTrans) || mapCatalogTransmissionName(mod.transmissionName ?? '');
   if (formTrans && modTrans && formTrans === modTrans) score += 20;
   if (form.transmissionId && mod.transmissionId === form.transmissionId) score += 25;
 
@@ -88,11 +88,11 @@ function matchFromProfile(form: ListingFormState, profile: VehicleModelProfile):
   if (profile.fuelTypes?.length) {
     const fuel =
       profile.fuelTypes.find((f) => form.fuelTypeId && f.id === form.fuelTypeId) ??
-      profile.fuelTypes.find((f) => mapTurboFuelName(f.name) === form.fuelType) ??
+      profile.fuelTypes.find((f) => mapCatalogFuelName(f.name) === form.fuelType) ??
       profile.fuelTypes.find((f) => norm(f.name) === norm(form.fuelType));
     if (fuel) {
       patch.fuelTypeId = fuel.id;
-      const mapped = mapTurboFuelName(fuel.name);
+      const mapped = mapCatalogFuelName(fuel.name);
       if (mapped) patch.fuelType = mapped;
     }
   }
@@ -110,11 +110,11 @@ function matchFromProfile(form: ListingFormState, profile: VehicleModelProfile):
   if (profile.transmissions?.length) {
     const trans =
       profile.transmissions.find((tr) => form.transmissionId && tr.id === form.transmissionId) ??
-      profile.transmissions.find((tr) => mapTurboTransmissionName(tr.name) === form.transmission) ??
+      profile.transmissions.find((tr) => mapCatalogTransmissionName(tr.name) === form.transmission) ??
       profile.transmissions.find((tr) => norm(tr.name) === norm(form.transmission));
     if (trans) {
       patch.transmissionId = trans.id;
-      const mapped = mapTurboTransmissionName(trans.name);
+      const mapped = mapCatalogTransmissionName(trans.name);
       if (mapped) patch.transmission = mapped;
     }
   }

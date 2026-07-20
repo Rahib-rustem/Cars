@@ -16,13 +16,13 @@
           "yearsLabel": "1981 – 1991",
           "yearFrom": 1981,
           "yearTo": 1991,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F06%2F10%2F32%2F52%2F8ffb1341-9523-451c-b254-0f672b652933%2F21137_ExJie1l8ROX9H0czUSokVA.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F06%2F10%2F32%2F52%2F8ffb1341-9523-451c-b254-0f672b652933%2F21137_ExJie1l8ROX9H0czUSokVA.jpg",
+          "photoUrl": "catalog/photos/2345e16e237c5be32ea1.jpg",
+          "thumbnailUrl": "catalog/thumbs/cab779d6c94a4f6014d3.jpg",
           "categories": [
             {
               "id": "63",
               "name": "Hetçbek, 3 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
                   "id": "80721",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/hatchback_3_doors-0c13add8a2477242cbc428bfdc43d366d280dcced15ade02659cf1396b40caf4.png",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "2",
@@ -45,8 +45,8 @@
                   "powerHp": 57,
                   "seats": 5,
                   "doors": 3,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F06%2F10%2F32%2F52%2F8ffb1341-9523-451c-b254-0f672b652933%2F21137_ExJie1l8ROX9H0czUSokVA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F06%2F10%2F32%2F52%2F8ffb1341-9523-451c-b254-0f672b652933%2F21137_ExJie1l8ROX9H0czUSokVA.jpg"
+                  "photoUrl": "catalog/photos/2345e16e237c5be32ea1.jpg",
+                  "thumbnailUrl": "catalog/thumbs/cab779d6c94a4f6014d3.jpg"
                 }
               ]
             }

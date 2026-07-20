@@ -1,7 +1,7 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Руководство дилера — Cars.az",
+    "title": "Руководство дилера — Avtoline",
     "description": "Регистрация, верификация салона, значки и лимиты."
   },
   "hero": {
@@ -65,7 +65,7 @@
       "id": "support",
       "title": "6. Поддержка",
       "paragraphs": [
-        "Дилеры: dealers@cars.az"
+        "Дилеры: dealers@avtoline.az"
       ]
     }
   ]

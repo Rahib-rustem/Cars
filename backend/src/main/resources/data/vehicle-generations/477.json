@@ -16,13 +16,13 @@
           "yearsLabel": "2023 – i.z.",
           "yearFrom": 2023,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F12%2F20%2F58%2F20%2F7cd84013-2383-4c4b-8408-c11970a7ff88%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F12%2F20%2F58%2F20%2F7cd84013-2383-4c4b-8408-c11970a7ff88%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+          "photoUrl": "catalog/photos/d83d87014d7ec6faf7be.jpg",
+          "thumbnailUrl": "catalog/thumbs/c53bec3c4663eab60c62.jpg",
           "categories": [
             {
               "id": "21",
               "name": "Offroader / SUV, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
                   "id": "79052",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "6",
                   "fuelTypeName": "Plug-in Hibrid",
                   "gearId": "3",
@@ -45,8 +45,8 @@
                   "powerHp": 476,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2024%2F08%2F12%2F20%2F58%2F20%2F7cd84013-2383-4c4b-8408-c11970a7ff88%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2024%2F08%2F12%2F20%2F58%2F20%2F7cd84013-2383-4c4b-8408-c11970a7ff88%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg"
+                  "photoUrl": "catalog/photos/d83d87014d7ec6faf7be.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c53bec3c4663eab60c62.jpg"
                 }
               ]
             }
@@ -64,13 +64,13 @@
           "yearsLabel": "2025 – i.z.",
           "yearFrom": 2025,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F02%2F24%2F15%2F48%2F19%2Faf09cc05-5927-470f-9125-708787c2c600%2F14637_5AKErVNto1KAOVbsgvq5og.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F02%2F24%2F15%2F48%2F19%2Faf09cc05-5927-470f-9125-708787c2c600%2F14637_5AKErVNto1KAOVbsgvq5og.jpg",
+          "photoUrl": "catalog/photos/6e4a83804611e1da722b.jpg",
+          "thumbnailUrl": "catalog/thumbs/5641e2e41b5fa074554b.jpg",
           "categories": [
             {
               "id": "21",
               "name": "Offroader / SUV, 5 qapı",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
                   "id": "83602",
@@ -81,7 +81,7 @@
                   "generationName": "I",
                   "categoryId": "21",
                   "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
                   "fuelTypeId": "6",
                   "fuelTypeName": "Plug-in Hibrid",
                   "gearId": "3",
@@ -93,8 +93,8 @@
                   "powerHp": 475,
                   "seats": 6,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2026%2F02%2F24%2F15%2F48%2F19%2Faf09cc05-5927-470f-9125-708787c2c600%2F14637_5AKErVNto1KAOVbsgvq5og.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2026%2F02%2F24%2F15%2F48%2F19%2Faf09cc05-5927-470f-9125-708787c2c600%2F14637_5AKErVNto1KAOVbsgvq5og.jpg"
+                  "photoUrl": "catalog/photos/6e4a83804611e1da722b.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5641e2e41b5fa074554b.jpg"
                 }
               ]
             }

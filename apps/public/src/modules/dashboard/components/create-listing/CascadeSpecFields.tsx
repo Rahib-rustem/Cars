@@ -5,7 +5,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { ChipPicker } from './ChipPicker';
 import { ExtrasPicker } from './ExtrasPicker';
 import { ModificationPicker } from './ModificationPicker';
-import { mapTurboFuelName, mapTurboTransmissionName } from './turboCatalogMappers';
+import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
 import type { ListingFormState } from './listingFormSchema';
 
 interface Props {
@@ -35,7 +35,7 @@ export function CascadeSpecFields({ form, profile, meta, errors, onChange }: Pro
             onChange={(opt) => {
               onChange({
                 fuelTypeId: opt.id,
-                fuelType: mapTurboFuelName(opt.name) as FuelType | '',
+                fuelType: mapCatalogFuelName(opt.name) as FuelType | '',
                 drivetrainId: '',
                 drivetrain: '',
                 transmissionId: '',
@@ -84,7 +84,7 @@ export function CascadeSpecFields({ form, profile, meta, errors, onChange }: Pro
             onChange={(opt) => {
               onChange({
                 transmissionId: opt.id,
-                transmission: mapTurboTransmissionName(opt.name) as Transmission | '',
+                transmission: mapCatalogTransmissionName(opt.name) as Transmission | '',
                 modificationId: '',
                 engineSize: '',
                 horsepower: '',

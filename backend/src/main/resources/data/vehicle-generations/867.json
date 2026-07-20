@@ -16,13 +16,13 @@
           "yearsLabel": "2025 – i.z.",
           "yearFrom": 2025,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F11%2F24%2F11%2F10%2F19%2Fdfb0e768-c432-4310-99c8-cb806771510c%2F95285_uGk_42iU7dnqa8kLcw0WOg.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F11%2F24%2F11%2F10%2F19%2Fdfb0e768-c432-4310-99c8-cb806771510c%2F95285_uGk_42iU7dnqa8kLcw0WOg.jpg",
+          "photoUrl": "catalog/photos/641b87ae9e0eac1a2c8c.jpg",
+          "thumbnailUrl": "catalog/thumbs/15402b4a95fafd0ec3fe.jpg",
           "categories": [
             {
               "id": "1",
               "name": "Sedan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
               "modifications": [
                 {
                   "id": "83005",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "1",
                   "categoryName": "Sedan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
                   "fuelTypeId": "4",
                   "fuelTypeName": "Elektro",
                   "gearId": "3",
@@ -45,8 +45,8 @@
                   "powerHp": 523,
                   "seats": 4,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F11%2F24%2F11%2F10%2F19%2Fdfb0e768-c432-4310-99c8-cb806771510c%2F95285_uGk_42iU7dnqa8kLcw0WOg.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F11%2F24%2F11%2F10%2F19%2Fdfb0e768-c432-4310-99c8-cb806771510c%2F95285_uGk_42iU7dnqa8kLcw0WOg.jpg"
+                  "photoUrl": "catalog/photos/641b87ae9e0eac1a2c8c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/15402b4a95fafd0ec3fe.jpg"
                 }
               ]
             }

@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerT();
   return {
   title: t('auth.login'),
-  description: 'Cars.az hesabınıza daxil olun',
+  description: 'Avtoline hesabınıza daxil olun',
   robots: { index: false, follow: false },
 };
 }

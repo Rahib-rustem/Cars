@@ -1,7 +1,7 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Alıcı təhlükəsizliyi — Cars.az",
+    "title": "Alıcı təhlükəsizliyi — Avtoline",
     "description": "Avtomobil alarkən təhlükəsiz qalmaq üçün tövsiyələr: görüş, ödəniş, sənədlər və dolandırıcılıq siqnalları."
   },
   "hero": {
@@ -13,7 +13,7 @@
       "id": "basics",
       "title": "1. Əsas prinsiplər",
       "paragraphs": [
-        "Cars.az alıcı və satıcı arasında əlaqə qurmağa kömək edir, lakin əməliyyatın tərəfi deyil. Ödəniş və rəsmiləşdirmə birbaşa sizin və satıcının məsuliyyətindədir."
+        "Avtoline alıcı və satıcı arasında əlaqə qurmağa kömək edir, lakin əməliyyatın tərəfi deyil. Ödəniş və rəsmiləşdirmə birbaşa sizin və satıcının məsuliyyətindədir."
       ],
       "bullets": [
         "Avtomobili mütləq şəxsən yoxlayın",
@@ -77,7 +77,7 @@
       "id": "report",
       "title": "6. Pozuntu bildirin",
       "paragraphs": [
-        "Şübhəli elan görsəniz, elan linkini və qısa təsvirini abuse@cars.az ünvanına göndərin. Komandamız mümkün qədər tez araşdırır."
+        "Şübhəli elan görsəniz, elan linkini və qısa təsvirini abuse@avtoline.az ünvanına göndərin. Komandamız mümkün qədər tez araşdırır."
       ]
     }
   ]

@@ -5,9 +5,9 @@ const az: InfoPageContentMap = {
   about: {
     type: 'about',
     meta: {
-      title: 'Haqqımızda — Cars.az',
+      title: 'Haqqımızda — Avtoline',
       description:
-        'Cars.az Azərbaycanın müasir avtomobil elan platformasıdır. AI qiymət analizi, doğrulanmış salonlar, video elanlar və şəffaf alış-satış təcrübəsi.',
+        'Avtoline Azərbaycanın müasir avtomobil elan platformasıdır. AI qiymət analizi, doğrulanmış salonlar, video elanlar və şəffaf alış-satış təcrübəsi.',
     },
     hero: {
       title: 'Haqqımızda',
@@ -17,7 +17,7 @@ const az: InfoPageContentMap = {
     mission: {
       title: 'Missiyamız',
       paragraphs: [
-        'Cars.az Azərbaycan bazarında alıcı və satıcıları bir platformada birləşdirir. Məqsədimiz — etibarlı məlumat, keyfiyyətli elanlar və real salonların doğrulanması ilə avtomobil bazarında standartı yüksəltməkdir.',
+        'Avtoline Azərbaycan bazarında alıcı və satıcıları bir platformada birləşdirir. Məqsədimiz — etibarlı məlumat, keyfiyyətli elanlar və real salonların doğrulanması ilə avtomobil bazarında standartı yüksəltməkdir.',
         'Platformamız həm fərdi satıcılar, həm də rəsmi salonlar üçün nəzərdə tutulub. AI dəstəyi, VIN yoxlaması, video elanlar və ağıllı axtarış ilə hər istifadəçi özünə uyğun avtomobili daha tez tapır.',
       ],
     },
@@ -44,9 +44,9 @@ const az: InfoPageContentMap = {
   contact: {
     type: 'contact',
     meta: {
-      title: 'Əlaqə — Cars.az',
+      title: 'Əlaqə — Avtoline',
       description:
-        'Cars.az dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası, salon doğrulaması və ümumi suallar.',
+        'Avtoline dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası, salon doğrulaması və ümumi suallar.',
     },
     hero: {
       title: 'Bizimlə əlaqə',
@@ -56,22 +56,22 @@ const az: InfoPageContentMap = {
       {
         id: 'email',
         label: 'E-poçt',
-        value: 'support@cars.az',
-        href: 'mailto:support@cars.az',
+        value: 'support@avtoline.az',
+        href: 'mailto:support@avtoline.az',
         hint: 'Ümumi suallar və texniki dəstək',
       },
       {
         id: 'dealers',
         label: 'Salon dəstəyi',
-        value: 'dealers@cars.az',
-        href: 'mailto:dealers@cars.az',
+        value: 'dealers@avtoline.az',
+        href: 'mailto:dealers@avtoline.az',
         hint: 'Doğrulama və diler hesabları',
       },
       {
         id: 'abuse',
         label: 'Pozuntu bildirişi',
-        value: 'abuse@cars.az',
-        href: 'mailto:abuse@cars.az?subject=Elan%20pozuntusu',
+        value: 'abuse@avtoline.az',
+        href: 'mailto:abuse@avtoline.az?subject=Elan%20pozuntusu',
         hint: 'Şübhəli elan və ya dolandırıcılıq',
       },
       {
@@ -96,9 +96,9 @@ const az: InfoPageContentMap = {
   faq: {
     type: 'faq',
     meta: {
-      title: 'Tez-tez verilən suallar — Cars.az',
+      title: 'Tez-tez verilən suallar — Avtoline',
       description:
-        'Cars.az haqqında ən çox verilən suallar: hesab, elan yerləşdirmə, salon doğrulaması, ödənişlər və təhlükəsizlik.',
+        'Avtoline haqqında ən çox verilən suallar: hesab, elan yerləşdirmə, salon doğrulaması, ödənişlər və təhlükəsizlik.',
     },
     hero: {
       title: 'Tez-tez verilən suallar',
@@ -178,7 +178,7 @@ const az: InfoPageContentMap = {
             id: 'delete',
             question: 'Hesabımı silmək mümkündür?',
             answer:
-              'Bəli. Dəstək komandasına support@cars.az ünvanına yazın. Aktiv elanlarınız və şəxsi məlumatlarınız məxfilik siyasətinə uyğun silinəcək.',
+              'Bəli. Dəstək komandasına support@avtoline.az ünvanına yazın. Aktiv elanlarınız və şəxsi məlumatlarınız məxfilik siyasətinə uyğun silinəcək.',
           },
           {
             id: 'data',
@@ -198,8 +198,8 @@ const az: InfoPageContentMap = {
   cookies: {
     type: 'legal',
     meta: {
-      title: 'Kukilər siyasəti — Cars.az',
-      description: 'Cars.az saytında istifadə olunan kukilər, məqsədləri və idarəetmə üsulları.',
+      title: 'Kukilər siyasəti — Avtoline',
+      description: 'Avtoline saytında istifadə olunan kukilər, məqsədləri və idarəetmə üsulları.',
     },
     hero: {
       title: 'Kukilər siyasəti',
@@ -241,7 +241,7 @@ const az: InfoPageContentMap = {
       {
         id: 'contact',
         title: '5. Əlaqə',
-        paragraphs: ['Suallar: support@cars.az'],
+        paragraphs: ['Suallar: support@avtoline.az'],
       },
     ],
   },
@@ -249,7 +249,7 @@ const az: InfoPageContentMap = {
   safety: {
     type: 'legal',
     meta: {
-      title: 'Alıcı təhlükəsizliyi — Cars.az',
+      title: 'Alıcı təhlükəsizliyi — Avtoline',
       description:
         'Avtomobil alarkən təhlükəsiz qalmaq üçün tövsiyələr: görüş, ödəniş, sənədlər və dolandırıcılıq siqnalları.',
     },
@@ -262,7 +262,7 @@ const az: InfoPageContentMap = {
         id: 'basics',
         title: '1. Əsas prinsiplər',
         paragraphs: [
-          'Cars.az alıcı və satıcı arasında əlaqə qurmağa kömək edir, lakin əməliyyatın tərəfi deyil. Ödəniş və rəsmiləşdirmə birbaşa sizin və satıcının məsuliyyətindədir.',
+          'Avtoline alıcı və satıcı arasında əlaqə qurmağa kömək edir, lakin əməliyyatın tərəfi deyil. Ödəniş və rəsmiləşdirmə birbaşa sizin və satıcının məsuliyyətindədir.',
         ],
         bullets: [
           'Avtomobili mütləq şəxsən yoxlayın',
@@ -318,7 +318,7 @@ const az: InfoPageContentMap = {
         id: 'report',
         title: '6. Pozuntu bildirin',
         paragraphs: [
-          'Şübhəli elan görsəniz, elan linkini və qısa təsvirini abuse@cars.az ünvanına göndərin. Komandamız mümkün qədər tez araşdırır.',
+          'Şübhəli elan görsəniz, elan linkini və qısa təsvirini abuse@avtoline.az ünvanına göndərin. Komandamız mümkün qədər tez araşdırır.',
         ],
       },
     ],
@@ -329,7 +329,7 @@ const az: InfoPageContentMap = {
   'dealers-help': {
     type: 'legal',
     meta: {
-      title: 'Diler və salon bələdçisi — Cars.az',
+      title: 'Diler və salon bələdçisi — Avtoline',
       description:
         'Diler qeydiyyatı, salon doğrulaması, nişanlar, limitlər və profil optimallaşdırması.',
     },
@@ -387,7 +387,7 @@ const az: InfoPageContentMap = {
       {
         id: 'support',
         title: '6. Dəstək',
-        paragraphs: ['Diler sualları üçün: dealers@cars.az'],
+        paragraphs: ['Diler sualları üçün: dealers@avtoline.az'],
       },
     ],
   },

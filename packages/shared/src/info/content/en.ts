@@ -5,9 +5,9 @@ const en: InfoPageContentMap = {
   about: {
     type: 'about',
     meta: {
-      title: 'About — Cars.az',
+      title: 'About — Avtoline',
       description:
-        'Cars.az is Azerbaijan\'s modern car marketplace. AI price insights, verified dealers, video listings, and transparent buying.',
+        'Avtoline is Azerbaijan\'s modern car marketplace. AI price insights, verified dealers, video listings, and transparent buying.',
     },
     hero: {
       title: 'About us',
@@ -16,7 +16,7 @@ const en: InfoPageContentMap = {
     mission: {
       title: 'Our mission',
       paragraphs: [
-        'Cars.az connects buyers and sellers across Azerbaijan. We raise marketplace standards through trusted data, quality listings, and verified showrooms.',
+        'Avtoline connects buyers and sellers across Azerbaijan. We raise marketplace standards through trusted data, quality listings, and verified showrooms.',
         'The platform serves private sellers and official dealers alike — with AI tools, VIN checks, video listings, and smart search.',
       ],
     },
@@ -31,17 +31,17 @@ const en: InfoPageContentMap = {
   contact: {
     type: 'contact',
     meta: {
-      title: 'Contact — Cars.az',
-      description: 'Reach the Cars.az support team for technical issues, moderation, dealer verification, and general questions.',
+      title: 'Contact — Avtoline',
+      description: 'Reach the Avtoline support team for technical issues, moderation, dealer verification, and general questions.',
     },
     hero: {
       title: 'Contact us',
       subtitle: 'Our team is ready to help on business days.',
     },
     channels: [
-      { id: 'email', label: 'Email', value: 'support@cars.az', href: 'mailto:support@cars.az', hint: 'General and technical support' },
-      { id: 'dealers', label: 'Dealer support', value: 'dealers@cars.az', href: 'mailto:dealers@cars.az', hint: 'Verification and dealer accounts' },
-      { id: 'abuse', label: 'Report abuse', value: 'abuse@cars.az', href: 'mailto:abuse@cars.az?subject=Listing%20report', hint: 'Suspicious listing or fraud' },
+      { id: 'email', label: 'Email', value: 'support@avtoline.az', href: 'mailto:support@avtoline.az', hint: 'General and technical support' },
+      { id: 'dealers', label: 'Dealer support', value: 'dealers@avtoline.az', href: 'mailto:dealers@avtoline.az', hint: 'Verification and dealer accounts' },
+      { id: 'abuse', label: 'Report abuse', value: 'abuse@avtoline.az', href: 'mailto:abuse@avtoline.az?subject=Listing%20report', hint: 'Suspicious listing or fraud' },
       { id: 'hours', label: 'Business hours', value: 'Mon – Fri, 09:00 – 18:00', hint: 'Azerbaijan time (UTC+4)' },
     ],
     topicsTitle: 'Popular topics',
@@ -58,8 +58,8 @@ const en: InfoPageContentMap = {
   faq: {
     type: 'faq',
     meta: {
-      title: 'FAQ — Cars.az',
-      description: 'Frequently asked questions about accounts, listings, dealer verification, payments, and safety on Cars.az.',
+      title: 'FAQ — Avtoline',
+      description: 'Frequently asked questions about accounts, listings, dealer verification, payments, and safety on Avtoline.',
     },
     hero: { title: 'Frequently asked questions', subtitle: 'Can\'t find an answer? Contact us.' },
     categories: [
@@ -88,7 +88,7 @@ const en: InfoPageContentMap = {
         title: 'Account & privacy',
         items: [
           { id: 'one-phone', question: 'How many accounts per phone?', answer: 'One buyer account per phone number for security and trust.' },
-          { id: 'delete', question: 'Can I delete my account?', answer: 'Yes. Email support@cars.az. Data is removed per our Privacy Policy.' },
+          { id: 'delete', question: 'Can I delete my account?', answer: 'Yes. Email support@avtoline.az. Data is removed per our Privacy Policy.' },
           { id: 'data', question: 'What data do you collect?', answer: 'Phone, email (dealers), listing content, and usage stats. See Privacy Policy for details.' },
         ],
       },
@@ -101,28 +101,28 @@ const en: InfoPageContentMap = {
 
   cookies: {
     type: 'legal',
-    meta: { title: 'Cookie Policy — Cars.az', description: 'Cookies used on Cars.az, their purpose, and how to manage them.' },
+    meta: { title: 'Cookie Policy — Avtoline', description: 'Cookies used on Avtoline, their purpose, and how to manage them.' },
     hero: { title: 'Cookie Policy', subtitle: 'What cookies we use and why.', lastUpdated: '2026-07-01' },
     sections: [
       { id: 'what', title: '1. What are cookies?', paragraphs: ['Small text files stored in your browser to run the site, remember language, and support security.'] },
       { id: 'essential', title: '2. Essential cookies', paragraphs: ['Required for the platform:'], bullets: ['Authentication session', 'Language preference (az / en / ru)', 'Security and CSRF protection'] },
       { id: 'analytics', title: '3. Analytics', paragraphs: ['Aggregate usage stats may be collected to improve the product. We do not sell data for ad profiling.'] },
       { id: 'manage', title: '4. Managing cookies', paragraphs: ['You can block or delete cookies in browser settings. Disabling essential cookies may break sign-in and other features.'] },
-      { id: 'contact', title: '5. Contact', paragraphs: ['Questions: support@cars.az'] },
+      { id: 'contact', title: '5. Contact', paragraphs: ['Questions: support@avtoline.az'] },
     ],
   },
 
   safety: {
     type: 'legal',
-    meta: { title: 'Buyer Safety — Cars.az', description: 'Tips for safe car buying: meetings, payments, documents, and scam warning signs.' },
+    meta: { title: 'Buyer Safety — Avtoline', description: 'Tips for safe car buying: meetings, payments, documents, and scam warning signs.' },
     hero: { title: 'Buyer safety', subtitle: 'Practical tips for in-person and local purchases.' },
     sections: [
-      { id: 'basics', title: '1. Basics', paragraphs: ['Cars.az helps you connect; transactions are between buyer and seller.'], bullets: ['Inspect the car in person', 'Compare market price (see AI price badge)', 'Be wary of unusually low prices'] },
+      { id: 'basics', title: '1. Basics', paragraphs: ['Avtoline helps you connect; transactions are between buyer and seller.'], bullets: ['Inspect the car in person', 'Compare market price (see AI price badge)', 'Be wary of unusually low prices'] },
       { id: 'meeting', title: '2. Meeting safely', paragraphs: ['When meeting a seller:'], bullets: ['Meet in daylight, public places', 'Don\'t go alone if possible', 'Verify address and seller identity', 'Valid license for test drives'] },
       { id: 'payment', title: '3. Payments', paragraphs: ['To avoid fraud:'], bullets: ['Never pay before seeing the car and documents', 'Avoid unknown transfer requests or "reservation" fees', 'Request official sale contract and invoice', 'Verify identity for cash payments'] },
       { id: 'documents', title: '4. Documents', paragraphs: ['Before buying check:'], bullets: ['Registration certificate — VIN match', 'Ownership matches seller', 'Liens, damage, or legal issues', 'VIN history when available'] },
       { id: 'scams', title: '5. Scam signals', paragraphs: ['Watch for:'], bullets: ['Urgent payment or deposit demands', 'Low-quality or copied photos', 'Seller avoids meeting', 'Price far below market without explanation'] },
-      { id: 'report', title: '6. Report abuse', paragraphs: ['For suspicious listings, email abuse@cars.az with the listing URL and a short description. We review reports as quickly as possible.'] },
+      { id: 'report', title: '6. Report abuse', paragraphs: ['For suspicious listings, email abuse@avtoline.az with the listing URL and a short description. We review reports as quickly as possible.'] },
     ],
   },
 
@@ -130,7 +130,7 @@ const en: InfoPageContentMap = {
 
   'dealers-help': {
     type: 'legal',
-    meta: { title: 'Dealer Guide — Cars.az', description: 'Dealer registration, salon verification, badges, limits, and profile tips.' },
+    meta: { title: 'Dealer Guide — Avtoline', description: 'Dealer registration, salon verification, badges, limits, and profile tips.' },
     hero: { title: 'Dealer & salon guide', subtitle: 'Register, get verified, and reach more buyers.' },
     sections: [
       { id: 'tiers', title: '1. Dealer tiers', paragraphs: ['Two main tiers:'], bullets: ['Regular dealer — instant signup, 5 active listings, basic profile', 'Verified salon — document review, Salon badge, 50 listings, full profile & analytics'] },
@@ -138,7 +138,7 @@ const en: InfoPageContentMap = {
       { id: 'verification', title: '3. Verification', paragraphs: ['Dashboard → Settings → Apply for verification:'], bullets: ['Tax ID and business registration', 'Showroom address and city', '1–5 showroom photos (min 800px wide)', 'Business license (PDF or image)', 'Optional: brand authorization for Official badge'] },
       { id: 'badges', title: '4. Badges', paragraphs: ['Badges on profile and listings:'], bullets: ['Salon — verified business', 'Official — brand authorization approved', 'On credit — per listing with interest rate', 'Phone verified — OTP confirmed number'] },
       { id: 'profile', title: '5. Profile optimization', paragraphs: ['Verified salons can add cover photo, logo, services, map, and hours. Complete profiles build trust.'] },
-      { id: 'support', title: '6. Support', paragraphs: ['Dealer questions: dealers@cars.az'] },
+      { id: 'support', title: '6. Support', paragraphs: ['Dealer questions: dealers@avtoline.az'] },
     ],
   },
 

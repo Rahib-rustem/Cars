@@ -1,8 +1,8 @@
 {
   "type": "contact",
   "meta": {
-    "title": "Əlaqə — Cars.az",
-    "description": "Cars.az dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası, salon doğrulaması və ümumi suallar."
+    "title": "Əlaqə — Avtoline",
+    "description": "Avtoline dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası, salon doğrulaması və ümumi suallar."
   },
   "hero": {
     "title": "Bizimlə əlaqə",
@@ -12,22 +12,22 @@
     {
       "id": "email",
       "label": "E-poçt",
-      "value": "support@cars.az",
-      "href": "mailto:support@cars.az",
+      "value": "support@avtoline.az",
+      "href": "mailto:support@avtoline.az",
       "hint": "Ümumi suallar və texniki dəstək"
     },
     {
       "id": "dealers",
       "label": "Salon dəstəyi",
-      "value": "dealers@cars.az",
-      "href": "mailto:dealers@cars.az",
+      "value": "dealers@avtoline.az",
+      "href": "mailto:dealers@avtoline.az",
       "hint": "Doğrulama və diler hesabları"
     },
     {
       "id": "abuse",
       "label": "Pozuntu bildirişi",
-      "value": "abuse@cars.az",
-      "href": "mailto:abuse@cars.az?subject=Elan%20pozuntusu",
+      "value": "abuse@avtoline.az",
+      "href": "mailto:abuse@avtoline.az?subject=Elan%20pozuntusu",
       "hint": "Şübhəli elan və ya dolandırıcılıq"
     },
     {

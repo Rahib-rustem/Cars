@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import threading
@@ -36,6 +37,13 @@ DEFAULT_SPECS = Path("backend/src/main/resources/data/vehicle-model-specs.json")
 DEFAULT_OUTPUT_DIR = Path("backend/src/main/resources/data/vehicle-generations")
 CHECKPOINT_FILE = Path("backend/src/main/resources/data/vehicle-generations/.checkpoint.json")
 
+# Make fetch outcomes recorded in checkpoint + shard JSON.
+STATUS_OK = "ok"
+STATUS_EMPTY = "empty_on_turbo"
+STATUS_RATE_LIMIT = "skipped_rate_limit"
+STATUS_FAILED = "failed"
+STATUS_IN_PROGRESS = "in_progress"
+
 # Popular makes in turbo.az UI order — Mercedes first for data quality checks.
 POPULAR_MAKE_ORDER = ["4", "1", "23", "8", "3", "5", "41", "2", "29", "163", "7", "20"]
 
@@ -52,14 +60,74 @@ MAKE_MODEL_PREFIXES: dict[str, list[str]] = {
 }
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/150.0.0.0 Safari/537.36"
 )
 AUTOCATALOG_URL = "https://turbo.az/autocatalog?make={make_id}&model={model_id}"
+
+# Set from --cookie-file / TURBO_COOKIE / TURBO_COOKIE_FILE in main().
+REQUEST_HEADERS: dict[str, str] = {
+    "User-Agent": USER_AGENT,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "az-AZ,az;q=0.9,en-US;q=0.8,en;q=0.7,ru;q=0.6",
+    "Referer": "https://turbo.az/autocatalog",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin",
+}
 
 
 def load_catalog(path: Path) -> dict[str, Any]:
     with path.open(encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_cookie_header(cookie_file: Path | None = None) -> str | None:
+    """
+    Load Cookie header for Cloudflare / session bypass.
+    Priority: TURBO_COOKIE env → --cookie-file / TURBO_COOKIE_FILE.
+    File may be a raw Cookie header line, or name=value lines (one per cookie).
+    """
+    env_cookie = (os.environ.get("TURBO_COOKIE") or "").strip()
+    if env_cookie:
+        return env_cookie
+
+    path_str = os.environ.get("TURBO_COOKIE_FILE")
+    path = cookie_file or (Path(path_str) if path_str else None)
+    if path is None or not path.exists():
+        return None
+
+    raw = path.read_text(encoding="utf-8").strip()
+    if not raw:
+        return None
+    # Single-line Cookie header
+    if "\n" not in raw and "=" in raw and ":" not in raw.split("=", 1)[0]:
+        return " ".join(raw.split())
+    # Multi-line name=value (DevTools export style) or "Cookie: ..."
+    parts: list[str] = []
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.lower().startswith("cookie:"):
+            line = line.split(":", 1)[1].strip()
+        # Skip tab-separated DevTools rows — take first column if it looks like name=value
+        if "\t" in line:
+            line = line.split("\t", 1)[0].strip()
+        if "=" not in line:
+            continue
+        parts.append(line.rstrip(";").strip())
+    return "; ".join(parts) if parts else None
+
+
+def apply_request_auth(*, cookie_file: Path | None = None) -> None:
+    cookie = load_cookie_header(cookie_file)
+    REQUEST_HEADERS["User-Agent"] = os.environ.get("TURBO_USER_AGENT", USER_AGENT).strip() or USER_AGENT
+    if cookie:
+        REQUEST_HEADERS["Cookie"] = cookie
+        print("Using browser Cookie header for turbo.az requests", flush=True)
+    else:
+        REQUEST_HEADERS.pop("Cookie", None)
 
 
 def catalog_fuel_ids(catalog: dict[str, Any]) -> list[str]:
@@ -85,14 +153,7 @@ def fetch_autocatalog_html(
     last_error: Exception | None = None
 
     for attempt in range(1, max_retries + 1):
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "text/html",
-                "Referer": "https://turbo.az/autocatalog",
-            },
-        )
+        req = urllib.request.Request(url, headers=dict(REQUEST_HEADERS))
         try:
             with urllib.request.urlopen(req, timeout=90) as resp:
                 return resp.read().decode("utf-8", errors="replace")
@@ -293,9 +354,15 @@ def fetch_raw_generations_for_make(
     *,
     delay: float,
     max_retries: int,
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], str | None]:
+    """
+    Returns (generations, error_tag).
+    error_tag is set when every seed failed (e.g. 'HTTP 403') — do not treat as empty catalog.
+    """
     merged: list[dict[str, Any]] = []
     known_models: set[str] = set()
+    last_fail: str | None = None
+    any_http_ok = False
 
     for i, seed_id in enumerate(seed_model_ids, start=1):
         raw: list[dict[str, Any]] = []
@@ -303,8 +370,14 @@ def fetch_raw_generations_for_make(
             try:
                 html = fetch_autocatalog_html(make_id, seed_id)
                 raw = parse_generations_json(html)
+                any_http_ok = True
+                last_fail = None
                 break
             except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as exc:
+                if isinstance(exc, urllib.error.HTTPError):
+                    last_fail = f"HTTP {exc.code}"
+                else:
+                    last_fail = type(exc).__name__
                 if attempt == max_retries:
                     print(f"    seed {i}/{len(seed_model_ids)} model={seed_id}: FAILED {exc}", file=sys.stderr)
                 else:
@@ -333,7 +406,9 @@ def fetch_raw_generations_for_make(
         if delay > 0:
             time.sleep(delay)
 
-    return merged
+    if not merged and not any_http_ok and last_fail:
+        return [], last_fail
+    return merged, None
 
 
 def extract_targets(raw_generations: list[dict[str, Any]]) -> set[tuple[str, str]]:
@@ -507,63 +582,289 @@ def build_make_shard(
         "makeId": make_id,
         "makeName": make_name,
         "fetchedAt": datetime.now(timezone.utc).isoformat(),
+        "fetchStatus": STATUS_OK,
+        "note": "Full autocatalog tree with modification discovery.",
         "modelCount": len(result_models),
         "models": result_models,
     }
 
 
-def load_checkpoint() -> set[str]:
+def load_checkpoint_doc() -> dict[str, Any]:
     if not CHECKPOINT_FILE.exists():
-        return set()
+        return {"completedMakeIds": [], "makes": {}, "updatedAt": None}
     try:
         with CHECKPOINT_FILE.open(encoding="utf-8") as f:
             data = json.load(f)
-        return set(str(x) for x in data.get("completedMakeIds") or [])
+        if not isinstance(data, dict):
+            return {"completedMakeIds": [], "makes": {}, "updatedAt": None}
+        data.setdefault("completedMakeIds", [])
+        data.setdefault("makes", {})
+        return data
     except (json.JSONDecodeError, OSError):
-        return set()
+        return {"completedMakeIds": [], "makes": {}, "updatedAt": None}
 
 
-def save_checkpoint(completed: set[str]) -> None:
+def load_checkpoint() -> set[str]:
+    data = load_checkpoint_doc()
+    return set(str(x) for x in data.get("completedMakeIds") or [])
+
+
+def save_checkpoint(
+    completed: set[str],
+    *,
+    make_update: dict[str, Any] | None = None,
+    catalog_make_ids: list[str] | None = None,
+) -> None:
+    """
+    Merge completed ids + per-make status so we always know:
+      ok / empty_on_turbo / skipped_rate_limit / failed / remaining
+    """
     CHECKPOINT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with CHECKPOINT_FILE.open("w", encoding="utf-8") as f:
-        json.dump(
-            {
-                "completedMakeIds": sorted(completed),
-                "updatedAt": datetime.now(timezone.utc).isoformat(),
-            },
-            f,
-            ensure_ascii=False,
-            indent=2,
-        )
+    doc = load_checkpoint_doc()
+    merged_ids = set(str(x) for x in (doc.get("completedMakeIds") or [])) | {str(x) for x in completed}
+    makes: dict[str, Any] = dict(doc.get("makes") or {})
+
+    if make_update:
+        mid = str(make_update["makeId"])
+        prev = dict(makes.get(mid) or {})
+        prev.update(make_update)
+        prev["updatedAt"] = datetime.now(timezone.utc).isoformat()
+        makes[mid] = prev
+        status = prev.get("status")
+        # Terminal "done for resume" statuses stay in completedMakeIds.
+        if status in {STATUS_OK, STATUS_EMPTY, STATUS_RATE_LIMIT}:
+            merged_ids.add(mid)
+        elif status == STATUS_FAILED:
+            # Keep out of completed so --resume retries; still recorded under makes.
+            merged_ids.discard(mid)
+
+    summary = _checkpoint_summary(merged_ids, makes, catalog_make_ids)
+    payload = {
+        "completedMakeIds": sorted(merged_ids, key=lambda x: int(x) if x.isdigit() else x),
+        "makes": dict(sorted(makes.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else kv[0])),
+        "summary": summary,
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "note": (
+            "Per-make status in makes{}. "
+            "skipped_rate_limit / empty_on_turbo / ok are in completedMakeIds (resume skips). "
+            "failed stays out of completedMakeIds so --resume retries. "
+            "Re-run rate-limited with --force-refetch --make-id <id>."
+        ),
+    }
+    tmp = CHECKPOINT_FILE.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    tmp.replace(CHECKPOINT_FILE)
+
+
+def _checkpoint_summary(
+    completed_ids: set[str],
+    makes: dict[str, Any],
+    catalog_make_ids: list[str] | None,
+) -> dict[str, Any]:
+    by_status: dict[str, list[str]] = {
+        STATUS_OK: [],
+        STATUS_EMPTY: [],
+        STATUS_RATE_LIMIT: [],
+        STATUS_FAILED: [],
+        STATUS_IN_PROGRESS: [],
+    }
+    for mid, info in makes.items():
+        st = str(info.get("status") or "")
+        if st in by_status:
+            by_status[st].append(str(mid))
+
+    catalog_ids = [str(x) for x in (catalog_make_ids or [])]
+    remaining = [mid for mid in catalog_ids if mid not in completed_ids] if catalog_ids else []
+
+    return {
+        "ok": len(by_status[STATUS_OK]),
+        "empty_on_turbo": len(by_status[STATUS_EMPTY]),
+        "skipped_rate_limit": len(by_status[STATUS_RATE_LIMIT]),
+        "failed": len(by_status[STATUS_FAILED]),
+        "in_progress": len(by_status[STATUS_IN_PROGRESS]),
+        "completedMakeIds": len(completed_ids),
+        "remaining": len(remaining),
+        "remainingMakeIds": remaining[:50],  # cap list size in checkpoint
+        "remainingMakeIdsTruncated": max(0, len(remaining) - 50),
+        "failedMakeIds": by_status[STATUS_FAILED],
+        "rateLimitedMakeIds": by_status[STATUS_RATE_LIMIT],
+        "emptyMakeIds": by_status[STATUS_EMPTY],
+    }
+
+
+def print_checkpoint_status(catalog_make_ids: list[str] | None = None) -> None:
+    doc = load_checkpoint_doc()
+    summary = doc.get("summary") or _checkpoint_summary(
+        set(str(x) for x in doc.get("completedMakeIds") or []),
+        dict(doc.get("makes") or {}),
+        catalog_make_ids,
+    )
+    print("=== catalog fetch status ===", flush=True)
+    print(
+        f"  ok={summary.get('ok', 0)}  empty={summary.get('empty_on_turbo', 0)}  "
+        f"rate_limited={summary.get('skipped_rate_limit', 0)}  failed={summary.get('failed', 0)}  "
+        f"remaining={summary.get('remaining', '?')}",
+        flush=True,
+    )
+    for label, key in (
+        ("failed", "failedMakeIds"),
+        ("rate_limited", "rateLimitedMakeIds"),
+        ("empty", "emptyMakeIds"),
+    ):
+        ids = summary.get(key) or []
+        if ids:
+            print(f"  {label}: {', '.join(ids)}", flush=True)
+    rem = summary.get("remainingMakeIds") or []
+    trunc = summary.get("remainingMakeIdsTruncated") or 0
+    if rem:
+        extra = f" (+{trunc} more)" if trunc else ""
+        print(f"  remaining sample: {', '.join(rem)}{extra}", flush=True)
+
+
+def record_make_status(
+    completed: set[str],
+    *,
+    make_id: str,
+    make_name: str,
+    status: str,
+    note: str,
+    catalog_make_ids: list[str] | None = None,
+    **extra: Any,
+) -> None:
+    update = {
+        "makeId": make_id,
+        "makeName": make_name,
+        "status": status,
+        "note": note,
+        **extra,
+    }
+    if status in {STATUS_OK, STATUS_EMPTY, STATUS_RATE_LIMIT}:
+        completed.add(make_id)
+    elif status == STATUS_FAILED:
+        completed.discard(make_id)
+    save_checkpoint(completed, make_update=update, catalog_make_ids=catalog_make_ids)
 
 
 def shard_looks_complete(path: Path) -> bool:
-    """True when an on-disk make shard has at least one model (usable for resume)."""
+    """True when shard is finished work (has models, or confirmed empty / rate-limit skip)."""
     try:
         with path.open(encoding="utf-8") as f:
             data = json.load(f)
+        if data.get("fetchStatus") in {STATUS_EMPTY, STATUS_RATE_LIMIT}:
+            return True
         models = data.get("models") or []
         return isinstance(models, list) and len(models) > 0
     except (json.JSONDecodeError, OSError, TypeError):
         return False
 
 
+def build_empty_shard(make_id: str, make_name: str) -> dict[str, Any]:
+    """Make exists in catalog but autocatalog returns no generations."""
+    return {
+        "version": 1,
+        "source": "external-catalog",
+        "makeId": make_id,
+        "makeName": make_name,
+        "fetchedAt": datetime.now(timezone.utc).isoformat(),
+        "fetchStatus": STATUS_EMPTY,
+        "modelCount": 0,
+        "models": [],
+        "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch.",
+    }
+
+
+def build_rate_limit_shard(make_id: str, make_name: str, detail: str) -> dict[str, Any]:
+    return {
+        "version": 1,
+        "source": "external-catalog",
+        "makeId": make_id,
+        "makeName": make_name,
+        "fetchedAt": datetime.now(timezone.utc).isoformat(),
+        "fetchStatus": STATUS_RATE_LIMIT,
+        "modelCount": 0,
+        "models": [],
+        "note": (
+            f"Skipped after HTTP error during catalog fetch ({detail}); "
+            "re-run with --force-refetch --make-id later if needed."
+        ),
+    }
+
+
 def sync_checkpoint_from_shards(output_dir: Path, completed: set[str]) -> set[str]:
-    """Backfill checkpoint from existing shards so resume does not re-fetch finished makes."""
-    added = 0
-    for path in output_dir.glob("*.json"):
+    """Backfill checkpoint completed ids + per-make status from on-disk shards."""
+    doc = load_checkpoint_doc()
+    makes_map: dict[str, Any] = dict(doc.get("makes") or {})
+    added_ids = 0
+    added_status = 0
+
+    for path in sorted(output_dir.glob("*.json")):
         if path.name.startswith("."):
             continue
         make_id = path.stem
-        if make_id in completed:
+        if not shard_looks_complete(path):
             continue
-        if shard_looks_complete(path):
+        try:
+            with path.open(encoding="utf-8") as f:
+                data = json.load(f)
+        except (json.JSONDecodeError, OSError):
+            continue
+
+        if make_id not in completed:
             completed.add(make_id)
-            added += 1
-    if added:
-        save_checkpoint(completed)
-        print(f"Synced checkpoint from shards: +{added} makes (now {len(completed)})", flush=True)
+            added_ids += 1
+
+        fetch_status = data.get("fetchStatus")
+        if fetch_status == STATUS_EMPTY:
+            status = STATUS_EMPTY
+        elif fetch_status == STATUS_RATE_LIMIT:
+            status = STATUS_RATE_LIMIT
+        else:
+            status = STATUS_OK
+
+        prev = makes_map.get(make_id) or {}
+        # Don't overwrite a richer live status with a weaker backfill unless missing.
+        if prev.get("status") in {STATUS_OK, STATUS_EMPTY, STATUS_RATE_LIMIT, STATUS_FAILED} and prev.get("note"):
+            # Still refresh counts if missing
+            if "modelCount" not in prev:
+                prev["modelCount"] = data.get("modelCount") or len(data.get("models") or [])
+                makes_map[make_id] = prev
+            continue
+
+        makes_map[make_id] = {
+            "makeId": make_id,
+            "makeName": str(data.get("makeName") or make_id),
+            "status": status,
+            "note": data.get("note")
+            or (
+                "Restored from on-disk shard (full tree)."
+                if status == STATUS_OK
+                else str(fetch_status or status)
+            ),
+            "modelCount": data.get("modelCount") or len(data.get("models") or []),
+            "updatedAt": data.get("fetchedAt") or datetime.now(timezone.utc).isoformat(),
+        }
+        added_status += 1
+
+    if added_ids or added_status:
+        # Persist via save_checkpoint with merged makes
+        CHECKPOINT_FILE.parent.mkdir(parents=True, exist_ok=True)
+        # Seed doc makes then save
+        seeded = load_checkpoint_doc()
+        seeded["makes"] = makes_map
+        seeded["completedMakeIds"] = sorted(completed, key=lambda x: int(x) if x.isdigit() else x)
+        tmp = CHECKPOINT_FILE.with_suffix(".tmp")
+        with tmp.open("w", encoding="utf-8") as f:
+            json.dump(seeded, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        tmp.replace(CHECKPOINT_FILE)
+        save_checkpoint(completed)  # recompute summary
+        print(
+            f"Synced checkpoint from shards: +{added_ids} ids, +{added_status} status entries "
+            f"(completed={len(completed)})",
+            flush=True,
+        )
     return completed
 
 def iter_makes(
@@ -605,8 +906,20 @@ def main() -> int:
         help="Parallel workers for modification discovery per target",
     )
     parser.add_argument("--skip-discovery", action="store_true", help="Only store default modification per category")
+    parser.add_argument(
+        "--discovery-progress-every",
+        type=int,
+        default=5,
+        help="Print discovery progress every N model/generation targets (default 5)",
+    )
     parser.add_argument("--resume", action="store_true", help="Skip makes already in checkpoint / on-disk shards")
     parser.add_argument("--force-refetch", action="store_true", help="Ignore checkpoint for selected makes")
+    parser.add_argument(
+        "--cookie-file",
+        type=Path,
+        default=None,
+        help="Browser Cookie header file (or set TURBO_COOKIE / TURBO_COOKIE_FILE). Do not commit.",
+    )
     parser.add_argument(
         "--multi-seed",
         action="store_true",
@@ -619,13 +932,20 @@ def main() -> int:
         help="Max seed model ids per make when --multi-seed is set",
     )
     parser.add_argument("--max-retries", type=int, default=3)
+    parser.add_argument(
+        "--status",
+        action="store_true",
+        help="Print checkpoint status (ok / failed / rate_limited / remaining) and exit",
+    )
     args = parser.parse_args()
+    apply_request_auth(cookie_file=args.cookie_file)
 
     if not args.catalog.exists():
         print(f"Catalog not found: {args.catalog}. Run catalog:fetch first.", file=sys.stderr)
         return 1
 
     catalog = load_catalog(args.catalog)
+    catalog_make_ids = [str(m["id"]) for m in (catalog.get("makes") or [])]
     fuel_ids = catalog_fuel_ids(catalog)
     trans_ids = catalog_transmission_ids(catalog)
     makes = iter_makes(catalog, popular_only=args.popular_only, make_ids=args.make_ids)
@@ -633,15 +953,25 @@ def main() -> int:
         print("No makes to fetch.", file=sys.stderr)
         return 1
 
+    if args.status:
+        completed = load_checkpoint()
+        completed = sync_checkpoint_from_shards(args.output_dir, completed)
+        save_checkpoint(completed, catalog_make_ids=catalog_make_ids)
+        print_checkpoint_status(catalog_make_ids)
+        return 0
+
     use_multi_seed = args.multi_seed or args.popular_only or bool(args.make_ids)
     spec_keys = load_spec_model_keys() if use_multi_seed else set()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    completed = load_checkpoint() if args.resume and not args.force_refetch else set()
-    # When resuming, trust existing shards so a lost/partial checkpoint
-    # does not force days of duplicate work.
-    if args.resume and not args.force_refetch:
-        completed = sync_checkpoint_from_shards(args.output_dir, completed)
+    completed = load_checkpoint()
+    completed = sync_checkpoint_from_shards(args.output_dir, completed)
+    if args.force_refetch:
+        for make in makes:
+            completed.discard(str(make["id"]))
+
+    save_checkpoint(completed, catalog_make_ids=catalog_make_ids)
+    print_checkpoint_status(catalog_make_ids)
 
     ok = 0
     skipped = 0
@@ -651,20 +981,39 @@ def main() -> int:
         make_id = str(make["id"])
         make_name = make["name"]
 
-        if args.resume and make_id in completed:
+        if make_id in completed:
             skipped += 1
             continue
 
         models = make.get("models") or []
         if not models:
             print(f"[{i}/{len(makes)}] {make_name} ({make_id}): no models, skip")
-            completed.add(make_id)
+            record_make_status(
+                completed,
+                make_id=make_id,
+                make_name=make_name,
+                status=STATUS_EMPTY,
+                note="Make has no models in vehicle-catalog.json.",
+                catalog_make_ids=catalog_make_ids,
+            )
             continue
 
         first_model_id = str(models[0]["id"])
         model_names = {str(m["id"]): m["name"] for m in models}
 
+        record_make_status(
+            completed,
+            make_id=make_id,
+            make_name=make_name,
+            status=STATUS_IN_PROGRESS,
+            note="Fetch started.",
+            catalog_make_ids=catalog_make_ids,
+        )
+        completed.discard(make_id)
+        save_checkpoint(completed, catalog_make_ids=catalog_make_ids)
+
         raw_gens: list[dict[str, Any]] = []
+        fetch_error: str | None = None
         if use_multi_seed:
             seed_ids = choose_seed_model_ids(make, spec_keys=spec_keys, max_seeds=args.max_seeds)
             print(
@@ -672,7 +1021,7 @@ def main() -> int:
                 f"fetching {len(seed_ids)} seed models...",
                 flush=True,
             )
-            raw_gens = fetch_raw_generations_for_make(
+            raw_gens, fetch_error = fetch_raw_generations_for_make(
                 make_id,
                 seed_ids,
                 delay=args.delay,
@@ -683,8 +1032,13 @@ def main() -> int:
                 try:
                     html = fetch_autocatalog_html(make_id, first_model_id)
                     raw_gens = parse_generations_json(html)
+                    fetch_error = None
                     break
                 except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as exc:
+                    if isinstance(exc, urllib.error.HTTPError):
+                        fetch_error = f"HTTP {exc.code}"
+                    else:
+                        fetch_error = type(exc).__name__
                     if attempt == args.max_retries:
                         print(f"[{i}/{len(makes)}] {make_name} ({make_id}): FAILED {exc}", file=sys.stderr)
                         failed.append(make_id)
@@ -697,12 +1051,63 @@ def main() -> int:
                             backoff = attempt * 10.0
                         time.sleep(backoff)
 
-        if not raw_gens:
-            if make_id not in failed:
-                print(f"[{i}/{len(makes)}] {make_name} ({make_id}): empty generations", file=sys.stderr)
-                if use_multi_seed:
+        if fetch_error and not raw_gens:
+            out_path = args.output_dir / f"{make_id}.json"
+            is_rate = fetch_error.startswith("HTTP 403") or fetch_error.startswith("HTTP 429")
+            if is_rate:
+                shard = build_rate_limit_shard(make_id, make_name, fetch_error)
+                with out_path.open("w", encoding="utf-8") as f:
+                    json.dump(shard, f, ensure_ascii=False, indent=2)
+                    f.write("\n")
+                record_make_status(
+                    completed,
+                    make_id=make_id,
+                    make_name=make_name,
+                    status=STATUS_RATE_LIMIT,
+                    note=shard["note"],
+                    catalog_make_ids=catalog_make_ids,
+                )
+                print(
+                    f"[{i}/{len(makes)}] {make_name} ({make_id}): "
+                    f"skipped ({fetch_error}) — noted in checkpoint; "
+                    f"re-run with --force-refetch --make-id {make_id}",
+                    flush=True,
+                )
+            else:
+                if make_id not in failed:
                     failed.append(make_id)
-            save_checkpoint(completed)
+                record_make_status(
+                    completed,
+                    make_id=make_id,
+                    make_name=make_name,
+                    status=STATUS_FAILED,
+                    note=f"Fetch failed: {fetch_error}. Will retry on --resume.",
+                    catalog_make_ids=catalog_make_ids,
+                )
+            if args.delay > 0:
+                time.sleep(args.delay)
+            continue
+
+        if not raw_gens:
+            out_path = args.output_dir / f"{make_id}.json"
+            empty = build_empty_shard(make_id, make_name)
+            with out_path.open("w", encoding="utf-8") as f:
+                json.dump(empty, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            record_make_status(
+                completed,
+                make_id=make_id,
+                make_name=make_name,
+                status=STATUS_EMPTY,
+                note=empty["note"],
+                modelCount=0,
+                catalog_make_ids=catalog_make_ids,
+            )
+            print(
+                f"[{i}/{len(makes)}] {make_name} ({make_id}): "
+                f"empty on turbo — marked done (no generations)",
+                flush=True,
+            )
             if args.delay > 0:
                 time.sleep(args.delay)
             continue
@@ -710,7 +1115,15 @@ def main() -> int:
         discovered: dict[tuple[str, str], list[dict[str, Any]]] = {}
         if not args.skip_discovery:
             targets = extract_targets(raw_gens)
-            print(f"[{i}/{len(makes)}] {make_name} ({make_id}): discovering mods for {len(targets)} model/generation pairs...")
+            combos_n = len(discovery_param_combos(fuel_ids, trans_ids))
+            est_min = (len(targets) * combos_n * max(args.discover_delay, 0.05)) / 60.0
+            print(
+                f"[{i}/{len(makes)}] {make_name} ({make_id}): discovering mods for "
+                f"{len(targets)} model/generation pairs "
+                f"(~{combos_n} requests each, ~{est_min:.0f} min at delay={args.discover_delay}s)...",
+                flush=True,
+            )
+            t0 = time.monotonic()
             for j, (model_id, gen_id) in enumerate(sorted(targets), start=1):
                 mods = discover_modifications_for_target(
                     make_id,
@@ -722,33 +1135,68 @@ def main() -> int:
                     discover_workers=args.discover_workers,
                 )
                 discovered[(model_id, gen_id)] = mods
-                if j % 25 == 0:
-                    print(f"  ... {j}/{len(targets)} targets")
+                every = max(1, args.discovery_progress_every)
+                if j % every == 0 or j == len(targets):
+                    elapsed = time.monotonic() - t0
+                    rate = j / elapsed if elapsed > 0 else 0
+                    remain = (len(targets) - j) / rate / 60.0 if rate > 0 else 0
+                    print(
+                        f"  ... {j}/{len(targets)} targets "
+                        f"({len(mods)} mods last, {elapsed/60:.1f} min elapsed, ~{remain:.0f} min left)",
+                        flush=True,
+                    )
+                    record_make_status(
+                        completed,
+                        make_id=make_id,
+                        make_name=make_name,
+                        status=STATUS_IN_PROGRESS,
+                        note=f"Discovery {j}/{len(targets)} targets.",
+                        discoveryDone=j,
+                        discoveryTotal=len(targets),
+                        catalog_make_ids=catalog_make_ids,
+                    )
+                    completed.discard(make_id)
 
         shard = build_make_shard(make_id, make_name, raw_gens, model_names, discovered)
+        if args.skip_discovery:
+            shard["note"] = (
+                "Default modifications only (--skip-discovery); "
+                "fuel/trans variants not expanded."
+            )
         out_path = args.output_dir / f"{make_id}.json"
         with out_path.open("w", encoding="utf-8") as f:
             json.dump(shard, f, ensure_ascii=False, indent=2)
             f.write("\n")
 
-        completed.add(make_id)
-        save_checkpoint(completed)
-        ok += 1
         mod_count = sum(
             len(c.get("modifications") or [])
             for m in shard["models"]
             for g in m.get("generations") or []
             for c in g.get("categories") or []
         )
+        record_make_status(
+            completed,
+            make_id=make_id,
+            make_name=make_name,
+            status=STATUS_OK,
+            note=shard.get("note") or "Full autocatalog tree.",
+            modelCount=shard["modelCount"],
+            modificationCount=mod_count,
+            catalog_make_ids=catalog_make_ids,
+        )
+        ok += 1
         print(
             f"[{i}/{len(makes)}] {make_name} ({make_id}): "
-            f"{shard['modelCount']} models, {len(raw_gens)} raw generations, {mod_count} modifications"
+            f"{shard['modelCount']} models, {len(raw_gens)} raw generations, {mod_count} modifications",
+            flush=True,
         )
 
         if args.delay > 0:
             time.sleep(args.delay)
 
-    print(f"\nDone: {ok} written, {skipped} skipped, {len(failed)} failed")
+    save_checkpoint(completed, catalog_make_ids=catalog_make_ids)
+    print(f"\nDone: {ok} written, {skipped} skipped, {len(failed)} failed", flush=True)
+    print_checkpoint_status(catalog_make_ids)
     if failed:
         print(f"Failed make ids: {', '.join(failed)}", file=sys.stderr)
         return 1

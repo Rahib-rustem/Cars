@@ -49,7 +49,7 @@ export function LoginView() {
         <div className="mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bold text-gray-900">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white text-sm font-bold">C</span>
-            Cars.az
+            Avtoline
           </Link>
           <p className="mt-2 text-sm text-gray-500">{t('auth.login.title')}</p>
         </div>

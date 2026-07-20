@@ -110,14 +110,14 @@ export interface VehicleModelProfile {
 }
 
 export interface VehicleVariant {
-  turboFuelTypeId: string;
-  turboFuelTypeName: string;
+  sourceFuelTypeId: string;
+  sourceFuelTypeName: string;
   fuelType: string | null;
   engineVolume: number | null;
   power: number;
   batteryCapacity?: number | null;
-  turboTransmissionId?: string | null;
-  turboTransmissionName?: string | null;
+  sourceTransmissionId?: string | null;
+  sourceTransmissionName?: string | null;
   transmission?: string | null;
 }
 

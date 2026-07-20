@@ -22,25 +22,25 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Fetches make/model trees from turbo.az properties API — same source as turbo.az listing form (Minik / cars).
+ * Fetches make/model trees from the external catalog properties API.
  */
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class TurboAzPropertiesClient {
+public class ExternalCatalogPropertiesClient {
 
-    private static final String PROPERTIES_URL = "https://turbo.az/api/v2/properties?property=make";
     private static final Duration CACHE_TTL = Duration.ofHours(6);
 
     private final ObjectMapper objectMapper;
+    private final ExternalCatalogEndpoints endpoints;
 
-    @Value("${app.vehicle-catalog.live-sync:true}")
+    @Value("${app.vehicle-catalog.live-sync:false}")
     private boolean liveSyncEnabled;
 
     private volatile CacheEntry cache;
 
     public VehicleCatalogFile fetchCatalog() {
-        if (!liveSyncEnabled) {
+        if (!liveSyncEnabled || !endpoints.isConfigured()) {
             return null;
         }
         CacheEntry cached = cache;
@@ -48,12 +48,12 @@ public class TurboAzPropertiesClient {
             return cached.catalog();
         }
         try {
-            VehicleCatalogFile catalog = parseCatalog(fetchJson(PROPERTIES_URL));
+            VehicleCatalogFile catalog = parseCatalog(fetchJson(endpoints.propertiesMakesUrl()));
             cache = new CacheEntry(catalog, Instant.now().plus(CACHE_TTL));
-            log.info("Synced vehicle catalog from turbo.az properties API ({} makes)", catalog.getMakes().size());
+            log.info("Synced vehicle catalog from external catalog properties API ({} makes)", catalog.getMakes().size());
             return catalog;
         } catch (Exception ex) {
-            log.warn("turbo.az properties API unavailable: {}", ex.getMessage());
+            log.warn("external catalog properties API unavailable: {}", ex.getMessage());
             return cached != null ? cached.catalog() : null;
         }
     }
@@ -61,7 +61,7 @@ public class TurboAzPropertiesClient {
     VehicleCatalogFile parseCatalog(JsonNode root) {
         VehicleCatalogFile file = new VehicleCatalogFile();
         file.setVersion(3);
-        file.setSource("turbo.az-properties");
+        file.setSource("cars-catalog-properties");
         file.setFetchedAt(Instant.now().toString());
 
         List<String> popularIds = new ArrayList<>();
@@ -224,13 +224,13 @@ public class TurboAzPropertiesClient {
                 .timeout(Duration.ofSeconds(90))
                 .header("User-Agent", "Mozilla/5.0 (compatible; CarsAzCatalog/1.0)")
                 .header("Accept", "application/json")
-                .header("Referer", "https://turbo.az/autos")
+                .header("Referer", endpoints.autosReferer())
                 .GET()
                 .build();
         HttpResponse<String> response = HttpClient.newHttpClient()
                 .send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() >= 400) {
-            throw new IllegalStateException("turbo.az HTTP " + response.statusCode());
+            throw new IllegalStateException("external catalog HTTP " + response.statusCode());
         }
         return objectMapper.readTree(response.body());
     }

@@ -29,6 +29,7 @@
     "import:autowini:dry": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py --dry-run --limit 3 \"$@\"' bash",
     "catalog:fetch": "python3 scripts/fetch-turbo-az-catalog.py",
     "catalog:fetch:generations": "python3 scripts/fetch-turbo-az-autocatalog.py --resume --discover-workers 1 --discover-delay 0.1 --delay 0.5",
+    "catalog:fetch:status": "python3 scripts/fetch-turbo-az-autocatalog.py --status",
     "catalog:resume:generations": "python3 scripts/catalog-wait-and-resume-generations.py",
     "catalog:fetch:generations:mercedes": "python3 scripts/fetch-turbo-az-autocatalog.py --make-id 4 --force-refetch --multi-seed --max-seeds 120 --discover-workers 1 --discover-delay 0.12 --delay 0.6",
     "catalog:fetch:generations:popular": "python3 scripts/fetch-turbo-az-autocatalog.py --popular-only --multi-seed --max-seeds 60 --discover-workers 1 --discover-delay 0.12 --delay 0.6 --resume",
@@ -42,6 +43,12 @@
     "catalog:audit:live": "python3 scripts/catalog-audit.py --live",
     "catalog:enrich": "python3 scripts/enrich-model-specs.py --popular-only",
     "catalog:fetch:all": "npm run catalog:fetch && npm run catalog:fetch:generations && npm run catalog:fetch:specs",
+    "catalog:migrate-media": "python3 scripts/migrate-catalog-media.py --resume",
+    "catalog:migrate-media:icons": "python3 scripts/migrate-catalog-media.py --icons-only",
+    "catalog:migrate-media:logos": "python3 scripts/migrate-catalog-media.py --logos-only --resume",
+    "catalog:migrate-media:dry": "python3 scripts/migrate-catalog-media.py --dry-run --resume",
+    "catalog:upload-s3": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/upload-catalog-media-s3.py \"$@\"' bash",
+    "catalog:upload-s3:delete-local": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/upload-catalog-media-s3.py --delete-local --skip-confirm \"$@\"' bash",
     "content:export-seed": "tsx scripts/export-content-seed.ts"
   },
   "devDependencies": {

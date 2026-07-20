@@ -27,7 +27,7 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
   const title = `${car.make} ${car.model}`;
   const location = car.location?.trim() || null;
 
-  // turbo.az style: one compact specs line
+  // marketplace style: one compact specs line
   const specs = [
     String(car.year),
     formatMileage(car.mileage),
@@ -37,7 +37,7 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
     .filter(Boolean)
     .join(', ');
 
-  // turbo.az: "Bakı, bugün 11:02" or for order listings "Sifarişlə, bugün 11:02"
+  // "Bakı, bugün 11:02" or for order listings "Sifarişlə, bugün 11:02"
   const localeTag = locale === 'en' ? 'en-GB' : locale === 'ru' ? 'ru-RU' : 'az-AZ';
   const when = car.createdAt
     ? formatListingCardTime(

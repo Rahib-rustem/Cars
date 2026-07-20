@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 public class AdminCreateCarRequest extends CreateCarRequest {
 
-    /** Optional — omit for private-seller listings (turbo.az style). */
+    /** Optional — omit for private-seller listings (marketplace style). */
     private Long dealerId;
 
     /** Optional — assign listing to a registered user when no dealership is selected. */

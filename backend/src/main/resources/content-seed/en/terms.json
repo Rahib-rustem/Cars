@@ -1,8 +1,8 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Terms of Use — Cars.az",
-    "description": "Terms, rights, and obligations for using the Cars.az platform."
+    "title": "Terms of Use — Avtoline",
+    "description": "Terms, rights, and obligations for using the Avtoline platform."
   },
   "hero": {
     "title": "Terms of Use",
@@ -15,9 +15,9 @@
       "title": "1. General provisions",
       "variant": "section",
       "paragraphs": [
-        "1.1. This document sets the rules for using Cars.az (the \"Platform\").",
+        "1.1. This document sets the rules for using Avtoline (the \"Platform\").",
         "1.2. The following terms apply in this agreement:",
-        "1.2.1. Platform — the cars.az website, mobile interfaces, and related software.",
+        "1.2.1. Platform — the avtoline.az website, mobile interfaces, and related software.",
         "1.2.2. Operator — the legal entity that operates the Platform.",
         "1.2.3. User — anyone who signs in or browses listings on the Platform.",
         "1.2.4. Seller — a private individual or dealer who posts a listing.",
@@ -75,8 +75,8 @@
       "title": "6. Contact",
       "variant": "section",
       "paragraphs": [
-        "6.1. Agreement questions: support@cars.az",
-        "6.2. Privacy matters: support@cars.az (subject: Privacy)"
+        "6.1. Agreement questions: support@avtoline.az",
+        "6.2. Privacy matters: support@avtoline.az (subject: Privacy)"
       ]
     }
   ]

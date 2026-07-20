@@ -86,8 +86,7 @@ export function Navbar() {
     <header className="border-b border-gray-200 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Link href="/" className="mr-2 flex shrink-0 items-center gap-0.5">
-          <span className="text-xl font-bold text-primary-600">Cars</span>
-          <span className="text-xl font-bold text-gray-900">.az</span>
+          <span className="text-xl font-bold text-primary-600">Avtoline</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">

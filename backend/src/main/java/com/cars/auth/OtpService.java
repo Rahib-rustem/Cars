@@ -168,7 +168,7 @@ public class OtpService {
         try {
             snsClient.publish(PublishRequest.builder()
                     .phoneNumber(phone)
-                    .message("Cars.az - Doğrulama kodu: " + code + ". 5 dəqiqə ərzində etibarlıdır.")
+                    .message("Avtoline - Doğrulama kodu: " + code + ". 5 dəqiqə ərzində etibarlıdır.")
                     .build());
         } catch (Exception e) {
             log.error("Failed to send SMS to {}: {}", maskPhone(phone), e.getMessage());

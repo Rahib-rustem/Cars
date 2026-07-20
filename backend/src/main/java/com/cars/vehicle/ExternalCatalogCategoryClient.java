@@ -21,16 +21,19 @@ import java.util.concurrent.ConcurrentHashMap;
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class TurboAzCategoryClient {
+public class ExternalCatalogCategoryClient {
 
-    private static final String AUTOS_URL = "https://turbo.az/api/v2/autos";
     private static final Duration CACHE_TTL = Duration.ofHours(12);
 
     private final ObjectMapper objectMapper;
+    private final ExternalCatalogEndpoints endpoints;
 
     private final Map<String, CacheEntry> cache = new ConcurrentHashMap<>();
 
     public Set<CategoryRef> fetchCategoriesForModel(String makeId, String modelId) {
+        if (!endpoints.isConfigured()) {
+            return Set.of();
+        }
         String key = makeId + ":" + modelId;
         CacheEntry cached = cache.get(key);
         if (cached != null && !cached.isExpired()) {
@@ -40,7 +43,7 @@ public class TurboAzCategoryClient {
         Set<CategoryRef> found = new LinkedHashSet<>();
         for (int page = 1; page <= 3 && found.size() < 8; page++) {
             try {
-                String url = AUTOS_URL
+                String url = endpoints.autosUrl()
                         + "?q[make][]=" + encode(makeId)
                         + "&q[model][]=" + encode(modelId)
                         + "&page=" + page;
@@ -59,7 +62,7 @@ public class TurboAzCategoryClient {
                     }
                 }
             } catch (Exception ex) {
-                log.debug("turbo.az category fetch failed for {}: {}", key, ex.getMessage());
+                log.debug("external catalog category fetch failed for {}: {}", key, ex.getMessage());
                 break;
             }
         }
@@ -99,13 +102,13 @@ public class TurboAzCategoryClient {
                 .uri(URI.create(url))
                 .header("User-Agent", "CarsAzCatalog/1.0")
                 .header("Accept", "application/json")
-                .header("Referer", "https://turbo.az/autos")
+                .header("Referer", endpoints.autosReferer())
                 .GET()
                 .build();
         var response = java.net.http.HttpClient.newHttpClient()
                 .send(request, java.net.http.HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() >= 400) {
-            throw new IllegalStateException("turbo.az HTTP " + response.statusCode());
+            throw new IllegalStateException("external catalog HTTP " + response.statusCode());
         }
         return objectMapper.readTree(response.body());
     }

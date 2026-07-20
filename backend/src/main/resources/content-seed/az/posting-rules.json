@@ -1,8 +1,8 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Qaydalar — Cars.az",
-    "description": "Cars.az-da elan yerləşdirmə, media, qiymət və moderasiya qaydaları."
+    "title": "Qaydalar — Avtoline",
+    "description": "Avtoline-da elan yerləşdirmə, media, qiymət və moderasiya qaydaları."
   },
   "hero": {
     "title": "Qaydalar",
@@ -15,7 +15,7 @@
       "title": "Ümumi prinsiplər",
       "variant": "group",
       "paragraphs": [
-        "Cars.az-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın rəddinə, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun."
+        "Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın rəddinə, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun."
       ]
     },
     {
@@ -102,7 +102,7 @@
       "variant": "section",
       "paragraphs": [
         "8.1. Moderatora qarşı hörmətsizlik, saxta qiymət, oğurlanmış şəkil və ya sistemli qayda pozuntusu hesabın bloklanmasına səbəb ola bilər.",
-        "8.2. Blok qərarı support@cars.az vasitəsilə apellyasiya edilə bilər."
+        "8.2. Blok qərarı support@avtoline.az vasitəsilə apellyasiya edilə bilər."
       ]
     },
     {
@@ -121,14 +121,14 @@
       "title": "10. Dəstək",
       "variant": "section",
       "paragraphs": [
-        "10.1. Texniki və moderasiya sualları: support@cars.az (iş günləri, 09:00–18:00, UTC+4).",
-        "10.2. Diler doğulaması: dealers@cars.az",
+        "10.1. Texniki və moderasiya sualları: support@avtoline.az (iş günləri, 09:00–18:00, UTC+4).",
+        "10.2. Diler doğulaması: dealers@avtoline.az",
         "10.3. Müraciətdə elan ID-sini və ya qeydiyyat e-poçtunu qeyd edin."
       ]
     }
   ],
   "footnotes": [
     "Qayda pozuntusu aşkar edilərsə, elan istifadəçiyə xəbərdarlıq edilmədən də silinə bilər.",
-    "Cars.az qaydaları vaxtaşırı yenilənir; cari versiya həmişə bu səhifədədir."
+    "Avtoline qaydaları vaxtaşırı yenilənir; cari versiya həmişə bu səhifədədir."
   ]
 }

@@ -1,8 +1,8 @@
 {
   "type": "about",
   "meta": {
-    "title": "About — Cars.az",
-    "description": "Cars.az is Azerbaijan's modern car marketplace. AI price insights, verified dealers, video listings, and transparent buying."
+    "title": "About — Avtoline",
+    "description": "Avtoline is Azerbaijan's modern car marketplace. AI price insights, verified dealers, video listings, and transparent buying."
   },
   "hero": {
     "title": "About us",
@@ -11,7 +11,7 @@
   "mission": {
     "title": "Our mission",
     "paragraphs": [
-      "Cars.az connects buyers and sellers across Azerbaijan. We raise marketplace standards through trusted data, quality listings, and verified showrooms.",
+      "Avtoline connects buyers and sellers across Azerbaijan. We raise marketplace standards through trusted data, quality listings, and verified showrooms.",
       "The platform serves private sellers and official dealers alike — with AI tools, VIN checks, video listings, and smart search."
     ]
   },

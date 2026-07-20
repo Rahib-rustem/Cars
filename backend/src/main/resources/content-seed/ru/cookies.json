@@ -1,8 +1,8 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Политика cookies — Cars.az",
-    "description": "Какие cookies используются на Cars.az и как ими управлять."
+    "title": "Политика cookies — Avtoline",
+    "description": "Какие cookies используются на Avtoline и как ими управлять."
   },
   "hero": {
     "title": "Политика cookies",
@@ -47,7 +47,7 @@
       "id": "contact",
       "title": "5. Контакты",
       "paragraphs": [
-        "Вопросы: support@cars.az"
+        "Вопросы: support@avtoline.az"
       ]
     }
   ]

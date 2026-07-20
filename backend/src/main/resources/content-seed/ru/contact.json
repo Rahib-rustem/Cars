@@ -1,8 +1,8 @@
 {
   "type": "contact",
   "meta": {
-    "title": "Контакты — Cars.az",
-    "description": "Свяжитесь с поддержкой Cars.az: технические вопросы, модерация, верификация дилеров."
+    "title": "Контакты — Avtoline",
+    "description": "Свяжитесь с поддержкой Avtoline: технические вопросы, модерация, верификация дилеров."
   },
   "hero": {
     "title": "Связаться с нами",
@@ -12,22 +12,22 @@
     {
       "id": "email",
       "label": "Email",
-      "value": "support@cars.az",
-      "href": "mailto:support@cars.az",
+      "value": "support@avtoline.az",
+      "href": "mailto:support@avtoline.az",
       "hint": "Общая и техническая поддержка"
     },
     {
       "id": "dealers",
       "label": "Поддержка дилеров",
-      "value": "dealers@cars.az",
-      "href": "mailto:dealers@cars.az",
+      "value": "dealers@avtoline.az",
+      "href": "mailto:dealers@avtoline.az",
       "hint": "Верификация и аккаунты дилеров"
     },
     {
       "id": "abuse",
       "label": "Сообщить о нарушении",
-      "value": "abuse@cars.az",
-      "href": "mailto:abuse@cars.az?subject=Жалоба",
+      "value": "abuse@avtoline.az",
+      "href": "mailto:abuse@avtoline.az?subject=Жалоба",
       "hint": "Подозрительное объявление или мошенничество"
     },
     {

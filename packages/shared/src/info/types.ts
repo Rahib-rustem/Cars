@@ -27,7 +27,7 @@ export interface InfoPageHero {
 export interface LegalSection {
   id: string;
   title: string;
-  /** turbo.az: #### ÜMUMİ QAYDALAR kimi bölmə başlığı */
+  /** #### ÜMUMİ QAYDALAR kimi bölmə başlığı */
   variant?: 'group' | 'section';
   paragraphs: string[];
   bullets?: string[];

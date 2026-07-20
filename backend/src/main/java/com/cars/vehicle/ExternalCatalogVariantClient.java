@@ -23,17 +23,20 @@ import java.util.concurrent.ConcurrentHashMap;
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class TurboAzVariantClient {
+public class ExternalCatalogVariantClient {
 
-    private static final String AUTOS_URL = "https://turbo.az/api/v2/autos";
     private static final Duration CACHE_TTL = Duration.ofHours(12);
     private static final int MAX_PAGES = 12;
 
     private final ObjectMapper objectMapper;
+    private final ExternalCatalogEndpoints endpoints;
 
     private final Map<String, CacheEntry> cache = new ConcurrentHashMap<>();
 
     public ModelProfile fetchModelProfile(String makeId, String modelId) {
+        if (!endpoints.isConfigured()) {
+            return emptyProfile();
+        }
         String key = makeId + ":" + modelId;
         CacheEntry cached = cache.get(key);
         if (cached != null && !cached.isExpired()) {
@@ -46,7 +49,7 @@ public class TurboAzVariantClient {
 
         for (int page = 1; page <= MAX_PAGES; page++) {
             try {
-                String url = AUTOS_URL
+                String url = endpoints.autosUrl()
                         + "?q[make][]=" + encode(makeId)
                         + "&q[model][]=" + encode(modelId)
                         + "&page=" + page;
@@ -73,7 +76,7 @@ public class TurboAzVariantClient {
                     break;
                 }
             } catch (Exception ex) {
-                log.debug("turbo.az profile fetch failed for {}: {}", key, ex.getMessage());
+                log.debug("external catalog profile fetch failed for {}: {}", key, ex.getMessage());
                 break;
             }
         }
@@ -144,19 +147,23 @@ public class TurboAzVariantClient {
                 .uri(URI.create(url))
                 .header("User-Agent", "CarsAzCatalog/1.0")
                 .header("Accept", "application/json")
-                .header("Referer", "https://turbo.az/autos")
+                .header("Referer", endpoints.autosReferer())
                 .GET()
                 .build();
         var response = java.net.http.HttpClient.newHttpClient()
                 .send(request, java.net.http.HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() >= 400) {
-            throw new IllegalStateException("turbo.az HTTP " + response.statusCode());
+            throw new IllegalStateException("external catalog HTTP " + response.statusCode());
         }
         return objectMapper.readTree(response.body());
     }
 
     private static String encode(String value) {
         return URLEncoder.encode(value, StandardCharsets.UTF_8);
+    }
+
+    private static ModelProfile emptyProfile() {
+        return new ModelProfile(List.of(), List.of(), List.of());
     }
 
     record ModelProfile(
@@ -168,20 +175,20 @@ public class TurboAzVariantClient {
     record CategoryRef(String id, String name) {}
 
     record VariantRef(
-            String turboFuelTypeId,
-            String turboFuelTypeName,
+            String sourceFuelTypeId,
+            String sourceFuelTypeName,
             Integer engineVolume,
             Integer power,
             Double batteryCapacity,
-            String turboTransmissionId,
-            String turboTransmissionName
+            String sourceTransmissionId,
+            String sourceTransmissionName
     ) {
         String key() {
-            return turboFuelTypeId + ":"
+            return sourceFuelTypeId + ":"
                     + Objects.toString(engineVolume, "none") + ":"
                     + power + ":"
                     + Objects.toString(batteryCapacity, "none") + ":"
-                    + Objects.toString(turboTransmissionId, "none");
+                    + Objects.toString(sourceTransmissionId, "none");
         }
     }
 

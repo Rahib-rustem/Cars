@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "source": "turbo.az",
+  "source": "external-catalog",
   "makeId": "869",
   "makeName": "Shelby",
-  "fetchedAt": "2026-07-20T06:40:33.833794+00:00",
-  "fetchStatus": "skipped_rate_limit",
+  "fetchedAt": "2026-07-20T08:47:52.941969+00:00",
+  "fetchStatus": "empty_on_turbo",
   "modelCount": 0,
   "models": [],
-  "note": "Skipped after HTTP 403 during catalog fetch; re-run with --make-id later if needed."
+  "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch."
 }

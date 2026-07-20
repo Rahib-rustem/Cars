@@ -1,7 +1,7 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Diler və salon bələdçisi — Cars.az",
+    "title": "Diler və salon bələdçisi — Avtoline",
     "description": "Diler qeydiyyatı, salon doğrulaması, nişanlar, limitlər və profil optimallaşdırması."
   },
   "hero": {
@@ -65,7 +65,7 @@
       "id": "support",
       "title": "6. Dəstək",
       "paragraphs": [
-        "Diler sualları üçün: dealers@cars.az"
+        "Diler sualları üçün: dealers@avtoline.az"
       ]
     }
   ]

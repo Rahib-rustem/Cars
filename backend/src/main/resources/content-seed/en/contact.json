@@ -1,8 +1,8 @@
 {
   "type": "contact",
   "meta": {
-    "title": "Contact — Cars.az",
-    "description": "Reach the Cars.az support team for technical issues, moderation, dealer verification, and general questions."
+    "title": "Contact — Avtoline",
+    "description": "Reach the Avtoline support team for technical issues, moderation, dealer verification, and general questions."
   },
   "hero": {
     "title": "Contact us",
@@ -12,22 +12,22 @@
     {
       "id": "email",
       "label": "Email",
-      "value": "support@cars.az",
-      "href": "mailto:support@cars.az",
+      "value": "support@avtoline.az",
+      "href": "mailto:support@avtoline.az",
       "hint": "General and technical support"
     },
     {
       "id": "dealers",
       "label": "Dealer support",
-      "value": "dealers@cars.az",
-      "href": "mailto:dealers@cars.az",
+      "value": "dealers@avtoline.az",
+      "href": "mailto:dealers@avtoline.az",
       "hint": "Verification and dealer accounts"
     },
     {
       "id": "abuse",
       "label": "Report abuse",
-      "value": "abuse@cars.az",
-      "href": "mailto:abuse@cars.az?subject=Listing%20report",
+      "value": "abuse@avtoline.az",
+      "href": "mailto:abuse@avtoline.az?subject=Listing%20report",
       "hint": "Suspicious listing or fraud"
     },
     {

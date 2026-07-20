@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import type { FuelType, Transmission, VehicleModelProfile } from '@cars/types';
 import type { ListingFormState } from './listingFormSchema';
 import { resetVehicleCascadeFields } from './listingFormSchema';
-import { mapTurboFuelName, mapTurboTransmissionName } from './turboCatalogMappers';
+import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
 import { isVehicleFieldComplete } from './vehicleSelectionFlow';
 
 /** Pause so the user sees the section / scroll before the chip selects. */
@@ -113,7 +113,7 @@ function nextSingleAutoSelect({
       const opt = fuels[0];
       return {
         fuelTypeId: opt.id,
-        fuelType: mapTurboFuelName(opt.name),
+        fuelType: mapCatalogFuelName(opt.name),
         drivetrainId: '',
         drivetrain: '',
         transmissionId: '',
@@ -145,7 +145,7 @@ function nextSingleAutoSelect({
       const opt = transmissions[0];
       return {
         transmissionId: opt.id,
-        transmission: mapTurboTransmissionName(opt.name),
+        transmission: mapCatalogTransmissionName(opt.name),
         modificationId: '',
         engineSize: '',
         horsepower: '',

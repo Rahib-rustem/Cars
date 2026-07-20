@@ -6,13 +6,13 @@ import lombok.Data;
 @Data
 @Builder
 public class VehicleVariantResponse {
-    private String turboFuelTypeId;
-    private String turboFuelTypeName;
+    private String sourceFuelTypeId;
+    private String sourceFuelTypeName;
     private String fuelType;
     private Integer engineVolume;
     private Integer power;
     private Double batteryCapacity;
-    private String turboTransmissionId;
-    private String turboTransmissionName;
+    private String sourceTransmissionId;
+    private String sourceTransmissionName;
     private String transmission;
 }

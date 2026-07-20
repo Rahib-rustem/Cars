@@ -16,13 +16,13 @@
           "yearsLabel": "2024 – i.z.",
           "yearFrom": 2024,
           "yearTo": 2026,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F10%2F17%2F09%2F48%2F41%2Fa8aa5b43-75b4-4e28-b6aa-5cddf182063e%2F89649_IdiJWhN4F5E3SSESYyyqZg.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F10%2F17%2F09%2F48%2F41%2Fa8aa5b43-75b4-4e28-b6aa-5cddf182063e%2F89649_IdiJWhN4F5E3SSESYyyqZg.jpg",
+          "photoUrl": "catalog/photos/a14654490da7625af3df.jpg",
+          "thumbnailUrl": "catalog/thumbs/4d27c0d4a0ce6f4fd541.jpg",
           "categories": [
             {
               "id": "6",
               "name": "Pikap, ikiqat kabin",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+              "icon": "catalog/icons/b651205e15ffa7f7de31.png",
               "modifications": [
                 {
                   "id": "82715",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "6",
                   "categoryName": "Pikap, ikiqat kabin",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 158,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F10%2F17%2F09%2F48%2F41%2Fa8aa5b43-75b4-4e28-b6aa-5cddf182063e%2F89649_IdiJWhN4F5E3SSESYyyqZg.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F10%2F17%2F09%2F48%2F41%2Fa8aa5b43-75b4-4e28-b6aa-5cddf182063e%2F89649_IdiJWhN4F5E3SSESYyyqZg.jpg"
+                  "photoUrl": "catalog/photos/a14654490da7625af3df.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4d27c0d4a0ce6f4fd541.jpg"
                 }
               ]
             }

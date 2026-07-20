@@ -1,6 +1,8 @@
-# Cars Sale Platform — Project Overview
+# Avtoline — Project Overview
 
-> A professional, scalable car sales marketplace built with Spring Boot, Next.js, PostgreSQL, and AWS.
+> Azerbaijan car marketplace (**avtoline.az**) — Spring Boot, Next.js, PostgreSQL, and AWS.
+
+Production hosts: `avtoline.az` (public), `avtoline.az/api` (API), `admin.avtoline.az` (admin). See [`docs/DOMAINS.md`](./docs/DOMAINS.md).
 
 ---
 
@@ -25,6 +27,7 @@
 
 | File | Description |
 |---|---|
+| [`docs/DOMAINS.md`](./docs/DOMAINS.md) | Production domains (`avtoline.az`) vs localhost |
 | [`docs/AWS.md`](./docs/AWS.md) | AWS account setup, services, cost management |
 | [`docs/BACKEND.md`](./docs/BACKEND.md) | Spring Boot architecture, tasks, best practices |
 | [`docs/FRONTEND.md`](./docs/FRONTEND.md) | Next.js architecture, pages, components, tasks |

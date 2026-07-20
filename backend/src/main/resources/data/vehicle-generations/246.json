@@ -16,13 +16,13 @@
           "yearsLabel": "1985 – 2005",
           "yearFrom": 1985,
           "yearTo": 2005,
-          "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F03%2F18%2F11%2F04%2Ffec28de9-9147-47f5-91ad-407216916c56%2F3528_Q1lPu2yra0tvVqTBugrxVg.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F03%2F18%2F11%2F04%2Ffec28de9-9147-47f5-91ad-407216916c56%2F3528_Q1lPu2yra0tvVqTBugrxVg.jpg",
+          "photoUrl": "catalog/photos/a3244fb07020eb25efc4.jpg",
+          "thumbnailUrl": "catalog/thumbs/ca10ee696348af280c54.jpg",
           "categories": [
             {
               "id": "1",
               "name": "Sedan",
-              "icon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
               "modifications": [
                 {
                   "id": "80696",
@@ -33,7 +33,7 @@
                   "generationName": "I",
                   "categoryId": "1",
                   "categoryName": "Sedan",
-                  "categoryIcon": "https://turbo.azstatic.com/assets/shared/category/sedan-38b1401b73f9509f62b5ce62967049eb762e8c1e0129e059b665cc111faf7a24.png",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
                   "fuelTypeId": "1",
                   "fuelTypeName": "Benzin",
                   "gearId": "1",
@@ -45,8 +45,8 @@
                   "powerHp": 65,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f710x568/2025%2F02%2F03%2F18%2F11%2F04%2Ffec28de9-9147-47f5-91ad-407216916c56%2F3528_Q1lPu2yra0tvVqTBugrxVg.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/thumbnail/2025%2F02%2F03%2F18%2F11%2F04%2Ffec28de9-9147-47f5-91ad-407216916c56%2F3528_Q1lPu2yra0tvVqTBugrxVg.jpg"
+                  "photoUrl": "catalog/photos/a3244fb07020eb25efc4.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ca10ee696348af280c54.jpg"
                 }
               ]
             }

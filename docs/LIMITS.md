@@ -60,7 +60,7 @@ Every limit has a clear upgrade path (Tier 1 → Tier 2 verified dealer).
 | VIN auto-fill | N/A | 10/month | Unlimited |
 | AI Price Badge (view) | Unlimited | Unlimited | Unlimited |
 
-**AI description generator is unlimited for all dealers** — cost is ~$0.00006 per generation, negligible at any scale. This is a differentiator vs turbo.az and should be marketed as "Free AI for every listing."
+**AI description generator is unlimited for all dealers** — cost is ~$0.00006 per generation, negligible at any scale. Market as "Free AI for every listing."
 
 ---
 
