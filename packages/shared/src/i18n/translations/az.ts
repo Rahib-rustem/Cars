@@ -364,8 +364,10 @@ const az = {
   'listing.edit.vehicleLocked':     'Marka, model və il dəyişdirilə bilməz. Yeni elan yaradın.',
   'listing.create.step.vehicle':    'Avtomobil',
   'listing.create.step.specs':      'Xüsusiyyətlər',
+  'listing.create.step.details':    'Məlumatlar',
   'listing.create.step.media':      'Media',
   'listing.create.step.review':     'Yoxlama',
+
   'listing.create.generation':      'Nəsil',
   'listing.create.drivetrain':      'Ötürücü',
   'listing.create.modification':    'Modifikasiya',

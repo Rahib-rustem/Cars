@@ -346,8 +346,10 @@ const ru: TranslationDictionary = {
   'listing.edit.vehicleLocked':     'Марку, модель и год изменить нельзя. Создайте новое объявление.',
   'listing.create.step.vehicle':    'Авто',
   'listing.create.step.specs':      'Характеристики',
+  'listing.create.step.details':    'Данные',
   'listing.create.step.media':      'Медиа',
   'listing.create.step.review':     'Проверка',
+
   'listing.create.generation':      'Поколение',
   'listing.create.drivetrain':      'Привод',
   'listing.create.modification':    'Модификация',

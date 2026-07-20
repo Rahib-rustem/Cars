@@ -128,13 +128,18 @@ export function validateStep1(f: ListingFormState, hasCascade = true): string[] 
 export function validateStep2(f: ListingFormState, hasCascade = true): string[] {
   const errors: string[] = [];
   if (!f.price || Number(f.price) <= 0)   errors.push('price');
-  if (!f.mileage || Number(f.mileage) < 0) errors.push('mileage');
+  if (f.mileage === '' || Number(f.mileage) < 0) errors.push('mileage');
   if (!hasCascade) {
     if (!f.fuelType)                       errors.push('fuelType');
     if (!f.transmission)                   errors.push('transmission');
   }
   if (!f.location.trim())                  errors.push('location');
   return errors;
+}
+
+/** Combined vehicle + specs validation for the turbo-style details page. */
+export function validateDetails(f: ListingFormState, hasCascade = true): string[] {
+  return [...validateStep1(f, hasCascade), ...validateStep2(f, hasCascade)];
 }
 
 export function validateStep3(f: ListingFormState): string[] {

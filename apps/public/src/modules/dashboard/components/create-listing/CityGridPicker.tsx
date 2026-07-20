@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { City } from '@cars/types';
 import { cn, ChipGridSkeleton } from '@/design-system';
-import { CheckIcon, LocationIcon, SearchIcon } from '@cars/ui/icons';
+import { CheckIcon, ChevronDownIcon, LocationIcon, SearchIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { POPULAR_CITIES } from '@/modules/cars/components/carFilterUtils';
@@ -17,8 +17,9 @@ interface Props {
 export function CityGridPicker({ value, onChange, error }: Props) {
   const { t } = useI18n();
   const loadCities = useLoadCities();
+  const [open, setOpen] = useState(false);
   const [cities, setCities] = useState<City[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
 
@@ -37,9 +38,10 @@ export function CityGridPicker({ value, onChange, error }: Props) {
   }, [loadCities, t]);
 
   useEffect(() => {
+    if (!open) return;
     const timer = window.setTimeout(() => void fetchCities(query), query.trim() ? 300 : 0);
     return () => window.clearTimeout(timer);
-  }, [query, fetchCities]);
+  }, [open, query, fetchCities]);
 
   const popularCities = useMemo(
     () => POPULAR_CITIES
@@ -48,13 +50,19 @@ export function CityGridPicker({ value, onChange, error }: Props) {
     [cities],
   );
 
+  function selectCity(name: string) {
+    onChange(name);
+    setOpen(false);
+    setQuery('');
+  }
+
   function renderCityButton(city: City) {
     const active = value === city.name;
     return (
       <button
         key={city.id}
         type="button"
-        onClick={() => onChange(city.name)}
+        onClick={() => selectCity(city.name)}
         className={cn(
           'flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 text-left text-sm transition-colors',
           active
@@ -77,63 +85,90 @@ export function CityGridPicker({ value, onChange, error }: Props) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative">
-        <SearchIcon
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          'flex h-11 w-full items-center gap-2 rounded-xl border bg-white px-3 text-left text-sm transition-colors',
+          open || error
+            ? 'border-primary-500 ring-2 ring-primary-500/20'
+            : 'border-gray-200 hover:border-primary-300',
+          error && !open ? 'border-red-400 ring-red-200' : '',
+        )}
+        aria-expanded={open}
+      >
+        <LocationIcon size={16} className="shrink-0 text-gray-400" />
+        <span className={cn('min-w-0 flex-1 truncate', value ? 'font-medium text-gray-900' : 'text-gray-400')}>
+          {value || t('admin.dealers.selectCity')}
+        </span>
+        <ChevronDownIcon
           size={16}
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+          className={cn('shrink-0 text-gray-400 transition-transform duration-200', open && 'rotate-180')}
         />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t('action.search')}
-          className="h-10 w-full rounded-lg border border-gray-200 bg-white pl-9 pr-3 text-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600"
-        />
-      </div>
+      </button>
 
-      {loading && (
-        <ChipGridSkeleton count={12} className="grid-cols-2 sm:grid-cols-3" />
-      )}
+      {open && (
+        <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-gray-50/50 p-3">
+          <div className="relative">
+            <SearchIcon
+              size={16}
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t('action.search')}
+              autoFocus
+              className="h-10 w-full rounded-lg border border-gray-200 bg-white pl-9 pr-3 text-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600"
+            />
+          </div>
 
-      {!loading && loadError && (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-          {loadError}
-        </p>
-      )}
-
-      {!loading && !loadError && (
-        <>
-          {!query.trim() && popularCities.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {popularCities.map((city) => {
-                const active = value === city.name;
-                return (
-                  <button
-                    key={city.id}
-                    type="button"
-                    onClick={() => onChange(city.name)}
-                    className={cn(
-                      'rounded-full border px-3 py-1.5 text-sm font-medium transition',
-                      active
-                        ? 'border-primary-300 bg-primary-50 text-primary-700'
-                        : 'border-gray-200 bg-white text-gray-700 hover:border-primary-200',
-                    )}
-                  >
-                    {city.name}
-                  </button>
-                );
-              })}
-            </div>
+          {loading && (
+            <ChipGridSkeleton count={12} className="grid-cols-2 sm:grid-cols-3" />
           )}
 
-          {cities.length === 0 ? (
-            <p className="py-6 text-center text-sm text-gray-500">{t('common.noResults')}</p>
-          ) : (
-            <div className="grid max-h-60 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">
-              {cities.map(renderCityButton)}
-            </div>
+          {!loading && loadError && (
+            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+              {loadError}
+            </p>
           )}
-        </>
+
+          {!loading && !loadError && (
+            <>
+              {!query.trim() && popularCities.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {popularCities.map((city) => {
+                    const active = value === city.name;
+                    return (
+                      <button
+                        key={city.id}
+                        type="button"
+                        onClick={() => selectCity(city.name)}
+                        className={cn(
+                          'rounded-full border px-3 py-1.5 text-sm font-medium transition',
+                          active
+                            ? 'border-primary-300 bg-primary-50 text-primary-700'
+                            : 'border-gray-200 bg-white text-gray-700 hover:border-primary-200',
+                        )}
+                      >
+                        {city.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {cities.length === 0 ? (
+                <p className="py-6 text-center text-sm text-gray-500">{t('common.noResults')}</p>
+              ) : (
+                <div className="grid max-h-60 grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3">
+                  {cities.map(renderCityButton)}
+                </div>
+              )}
+            </>
+          )}
+        </div>
       )}
 
       {error && <p className="text-sm text-red-600">{error}</p>}

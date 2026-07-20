@@ -12,10 +12,9 @@ export enum MyListingsFilter {
 
 /** Create-listing multi-step form steps */
 export enum CreateListingStep {
-  VEHICLE = 1,
-  SPECS   = 2,
-  MEDIA   = 3,
-  REVIEW  = 4,
+  DETAILS = 1,
+  MEDIA   = 2,
+  REVIEW  = 3,
 }
 
 /** Inquiry read-state filter */

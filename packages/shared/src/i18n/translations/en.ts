@@ -354,8 +354,10 @@ const en: TranslationDictionary = {
   'listing.edit.vehicleLocked':     'Make, model and year cannot be changed. Create a new listing instead.',
   'listing.create.step.vehicle':    'Vehicle',
   'listing.create.step.specs':      'Specs',
+  'listing.create.step.details':    'Details',
   'listing.create.step.media':      'Media',
   'listing.create.step.review':     'Review',
+
   'listing.create.generation':      'Generation',
   'listing.create.drivetrain':      'Drivetrain',
   'listing.create.modification':    'Modification',
