@@ -40,8 +40,8 @@ function GhostSlot({ angle }: { angle: PhotoAngleGuideItem }) {
         'flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-[#f8f9fc] px-2',
       )}
     >
-      <div className="flex h-12 w-full items-center justify-center text-[#8eb5e8]">
-        <CarAngleArt angleId={angle.id} className="h-11 w-full" />
+      <div className="flex h-14 w-full items-center justify-center text-sky-600">
+        <CarAngleArt angleId={angle.id} />
       </div>
       <span className="text-center text-[11px] leading-tight text-gray-500">{angle.label}</span>
     </div>

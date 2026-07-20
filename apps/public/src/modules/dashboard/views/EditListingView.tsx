@@ -117,7 +117,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
     const current = form;
     const errors = [
       ...validateStep1(current, hasCascade),
-      ...validateStep2(current, hasCascade),
+      ...validateStep2(current),
       ...validateStep3(current),
     ];
     if (errors.length) {

@@ -38,6 +38,8 @@ import { mapTurboFuelName, mapTurboTransmissionName } from './turboCatalogMapper
 interface Props {
   form: ListingFormState;
   errors: string[];
+  /** Bumps on each failed submit so we re-scroll even if the same fields fail. */
+  validationAttempt?: number;
   onChange: (patch: Partial<ListingFormState>) => void;
 }
 
@@ -63,18 +65,30 @@ function sectionDomId(id: SectionId): string {
   return `listing-section-${id}`;
 }
 
-/** Smooth scroll to section — never past an unselected one (caller picks first incomplete). */
+let scrollTimer: number | undefined;
+
+/**
+ * Smooth scroll so the section sits near the top of the viewport.
+ * Prefer this over scrollIntoView({ block: 'center' }) for progressive unlock —
+ * centering often jumps upward when the next section is already nearby.
+ */
 function scrollToSection(
   id: SectionId,
   delayMs = 140,
   block: ScrollLogicalPosition = 'start',
 ) {
+  if (scrollTimer !== undefined) window.clearTimeout(scrollTimer);
   window.requestAnimationFrame(() => {
-    window.setTimeout(() => {
-      document.getElementById(sectionDomId(id))?.scrollIntoView({
-        behavior: 'smooth',
-        block,
-      });
+    scrollTimer = window.setTimeout(() => {
+      const el = document.getElementById(sectionDomId(id));
+      if (!el) return;
+      if (block === 'center') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const offset = 96;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }, delayMs);
   });
 }
@@ -83,9 +97,14 @@ const ERROR_TO_SECTION: Record<string, SectionId> = {
   make: 'make',
   model: 'model',
   year: 'year',
+  body: 'body',
+  generation: 'generation',
   fuelType: 'fuelType',
+  drivetrain: 'drivetrain',
   transmission: 'transmission',
+  modification: 'modification',
   color: 'color',
+  market: 'market',
   price: 'price',
   mileage: 'mileage',
   location: 'location',
@@ -142,6 +161,7 @@ function FormSection({
   selectedLabel,
   onClearSelected,
   clearLabel,
+  bare = false,
 }: {
   id: SectionId;
   label: string;
@@ -151,13 +171,18 @@ function FormSection({
   selectedLabel?: string;
   onClearSelected?: () => void;
   clearLabel?: string;
+  /** Skip section divider — for fields grouped in a shared row. */
+  bare?: boolean;
 }) {
   const collapsed = Boolean(selectedLabel && onClearSelected);
 
   return (
     <section
       id={sectionDomId(id)}
-      className="scroll-mt-24 space-y-3 border-b border-gray-100 pb-6 last:border-b-0 last:pb-0"
+      className={cn(
+        'scroll-mt-24 space-y-3',
+        !bare && 'border-b border-gray-100 pb-6 last:border-b-0 last:pb-0',
+      )}
     >
       <h3 className="text-sm font-semibold text-gray-900">{label}</h3>
       {collapsed ? (
@@ -193,7 +218,7 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
 }
 
 /** Turbo.az-style single-page vehicle + specs form (no stacked field steps). */
-export function ListingDetailsForm({ form, errors, onChange }: Props) {
+export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChange }: Props) {
   const { t } = useI18n();
   const salonActive = useSalonActive();
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
@@ -294,8 +319,8 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
   const showColorBlock = vehicleCoreReady;
   const hasMarkets = (meta?.markets?.length ?? 0) > 0;
   const hasExtras = (meta?.extras?.length ?? 0) > 0;
-  const showListingSpecs = Boolean(form.color.trim())
-    && (!hasMarkets || Boolean(form.marketId));
+  /** Price, city, description, badges — unlock right after color. */
+  const showListingSpecs = Boolean(form.color.trim());
 
   const prevErrorsKeyRef = useRef('');
   const prevIncompleteRef = useRef<SectionId | null>(null);
@@ -312,7 +337,7 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
       prevErrorsKeyRef.current = '';
       return;
     }
-    const key = errors.join(',');
+    const key = `${validationAttempt}:${errors.join(',')}`;
     if (prevErrorsKeyRef.current === key) return;
     prevErrorsKeyRef.current = key;
     const first = errors
@@ -321,13 +346,19 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
         return ERROR_TO_SECTION[e];
       })
       .find(Boolean);
-    if (first) scrollToSection(first);
-  }, [errors, hasCascade]);
+    if (first) scrollToSection(first, 120, 'center');
+  }, [errors, hasCascade, validationAttempt]);
 
   // Smooth-scroll only to the first incomplete scrollable section (incl. Bazar after color).
+  // Use block:'start' (via scrollTo) for unlock steps — 'center' jumps upward when the next
+  // section is already nearby (e.g. Bazar → Avadanlıq).
   useEffect(() => {
     if (!firstIncomplete) {
+      const prev = prevIncompleteRef.current;
       prevIncompleteRef.current = null;
+      if (prev === 'market') {
+        scrollToSection(hasExtras ? 'extras' : 'price', 280);
+      }
       return;
     }
     if (prevIncompleteRef.current === null) {
@@ -335,20 +366,28 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
       return;
     }
     if (prevIncompleteRef.current === firstIncomplete) return;
+
+    const prev = prevIncompleteRef.current;
     prevIncompleteRef.current = firstIncomplete;
+
+    // After Bazar is chosen, scroll down to Avadanlıq (or price if no extras).
+    if (prev === 'market') {
+      scrollToSection(hasExtras ? 'extras' : 'price', 280);
+      return;
+    }
+
     if (!SCROLLABLE_INCOMPLETE.has(firstIncomplete)) return;
-    // Center cascade chips so auto-select is visible; start for denser pickers.
     const isCascadeStep =
       firstIncomplete === 'generation'
       || firstIncomplete === 'fuelType'
       || firstIncomplete === 'drivetrain'
       || firstIncomplete === 'transmission'
       || firstIncomplete === 'modification';
-    // Longer delay on cascade so the just-selected chip is visible before moving on.
     scrollToSection(firstIncomplete, isCascadeStep ? 420 : 160, isCascadeStep ? 'center' : 'start');
-  }, [firstIncomplete]);
+  }, [firstIncomplete, hasExtras]);
 
-  // After Bazar (or color when no markets) — scroll Avadanlıq into view.
+  // Color selected + no markets → Avadanlıq; market selected → Avadanlıq (backup if firstIncomplete
+  // does not transition through 'market', e.g. already-complete form).
   useEffect(() => {
     const marketJustSelected = !prevMarketIdRef.current && Boolean(form.marketId);
     prevMarketIdRef.current = form.marketId;
@@ -356,30 +395,36 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
     const colorJustSelected = !prevColorForExtrasRef.current && Boolean(form.color.trim());
     prevColorForExtrasRef.current = form.color.trim();
 
-    if (!hasExtras) return;
-
     if (marketJustSelected) {
-      scrollToSection('extras', 220, 'center');
+      scrollToSection(hasExtras ? 'extras' : 'price', 320);
       return;
     }
 
-    if (colorJustSelected && !hasMarkets) {
-      scrollToSection('extras', 220, 'center');
+    if (colorJustSelected && !hasMarkets && hasExtras) {
+      scrollToSection('extras', 280);
     }
   }, [form.marketId, form.color, hasMarkets, hasExtras]);
 
   function err(key: string): string | undefined {
     if (!errors.includes(key)) return undefined;
-    if (key === 'make') return t('car.make');
-    if (key === 'model') return t('car.model');
-    if (key === 'year') return t('car.year');
-    if (key === 'fuelType') return t('car.fuel');
-    if (key === 'transmission') return t('car.transmission');
-    if (key === 'color') return t('car.color');
-    if (key === 'price') return t('car.price');
-    if (key === 'mileage') return t('car.mileage');
-    if (key === 'location') return t('car.location');
-    return undefined;
+    const map: Record<string, TranslationKey> = {
+      make: 'listing.validation.make',
+      model: 'listing.validation.model',
+      year: 'listing.validation.year',
+      body: 'listing.validation.body',
+      generation: 'listing.validation.generation',
+      fuelType: 'listing.validation.fuelType',
+      drivetrain: 'listing.validation.drivetrain',
+      transmission: 'listing.validation.transmission',
+      modification: 'listing.validation.modification',
+      color: 'listing.validation.color',
+      market: 'listing.validation.market',
+      price: 'listing.validation.price',
+      mileage: 'listing.validation.mileage',
+      location: 'listing.validation.location',
+    };
+    const msgKey = map[key];
+    return msgKey ? t(msgKey) : undefined;
   }
 
   return (
@@ -513,7 +558,7 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
       )}
 
       {showBody && (
-        <FormSection id="body" label={t('car.body')}>
+        <FormSection id="body" label={t('car.body')} error={err('body')}>
           <BodyTypeMenu
             makeId={form.makeId}
             modelId={form.modelId}
@@ -547,7 +592,7 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
       )}
 
       {showGeneration && (
-        <FormSection id="generation" label={t('listing.create.generation')}>
+        <FormSection id="generation" label={t('listing.create.generation')} error={err('generation')}>
           <GenerationPicker
             generations={profile?.generations ?? []}
             value={form.generationId}
@@ -596,7 +641,7 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
       )}
 
       {showDrivetrain && (
-        <FormSection id="drivetrain" label={t('listing.create.drivetrain')}>
+        <FormSection id="drivetrain" label={t('listing.create.drivetrain')} error={err('drivetrain')}>
           <ChipPicker
             options={profile?.gears ?? meta?.gears ?? []}
             value={form.drivetrainId}
@@ -634,7 +679,7 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
       )}
 
       {showModification && (
-        <FormSection id="modification" label={t('listing.create.modification')}>
+        <FormSection id="modification" label={t('listing.create.modification')} error={err('modification')}>
           <ModificationPicker
             modifications={mods}
             value={form.modificationId}
@@ -715,7 +760,7 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
           )}
 
           {hasMarkets && Boolean(form.color.trim()) && (
-            <FormSection id="market" label={t('listing.create.market')}>
+            <FormSection id="market" label={t('listing.create.market')} error={err('market')}>
               <ChipPicker
                 options={meta?.markets ?? []}
                 value={form.marketId}
@@ -724,9 +769,7 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
             </FormSection>
           )}
 
-          {Boolean(form.color.trim())
-            && (!hasMarkets || Boolean(form.marketId))
-            && hasExtras && (
+          {showListingSpecs && hasExtras && (
             <FormSection id="extras" label={t('listing.create.extras')}>
               <ExtrasPicker
                 options={meta?.extras ?? []}
@@ -735,74 +778,76 @@ export function ListingDetailsForm({ form, errors, onChange }: Props) {
               />
             </FormSection>
           )}
-        </>
-      )}
 
-      {showListingSpecs && (
-        <>
-          <FormSection id="price" label={`${t('car.price')} (AZN)`} error={err('price')}>
-            <Input
-              type="text"
-              inputMode="numeric"
-              placeholder={formatGroupedDigits('25000')}
-              value={formatGroupedDigits(form.price)}
-              onChange={(e) => onChange({ price: parseGroupedDigits(e.target.value) })}
-            />
-          </FormSection>
+          {showListingSpecs && (
+            <>
+              <div className="grid grid-cols-1 gap-4 border-b border-gray-100 pb-6 sm:grid-cols-2">
+                <FormSection id="price" label={`${t('car.price')} (AZN)`} error={err('price')} bare>
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    placeholder={formatGroupedDigits('25000')}
+                    value={formatGroupedDigits(form.price)}
+                    onChange={(e) => onChange({ price: parseGroupedDigits(e.target.value) })}
+                  />
+                </FormSection>
 
-          <FormSection id="mileage" label={`${t('car.mileage')} (km)`} error={err('mileage')}>
-            <Input
-              type="text"
-              inputMode="numeric"
-              placeholder={formatGroupedDigits('80000')}
-              value={formatGroupedDigits(form.mileage)}
-              onChange={(e) => onChange({ mileage: parseGroupedDigits(e.target.value) })}
-            />
-          </FormSection>
+                <FormSection id="mileage" label={`${t('car.mileage')} (km)`} error={err('mileage')} bare>
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    placeholder={formatGroupedDigits('80000')}
+                    value={formatGroupedDigits(form.mileage)}
+                    onChange={(e) => onChange({ mileage: parseGroupedDigits(e.target.value) })}
+                  />
+                </FormSection>
+              </div>
 
-          <FormSection id="location" label={t('car.location')} error={err('location')}>
-            <CityGridPicker
-              value={form.location}
-              onChange={(location) => onChange({ location })}
-              error={err('location')}
-            />
-          </FormSection>
+              <FormSection id="location" label={t('car.location')} error={err('location')}>
+                <CityGridPicker
+                  value={form.location}
+                  onChange={(location) => onChange({ location })}
+                  error={err('location')}
+                />
+              </FormSection>
 
-          <section className="space-y-3 border-b border-gray-100 pb-6">
-            <h3 className="text-sm font-semibold text-gray-900">{t('car.description')}</h3>
-            <RichTextEditor
-              placeholder={t('car.description.placeholder')}
-              value={form.description}
-              onChange={(description) => onChange({ description })}
-              labels={getRichTextEditorLabels(t)}
-              minHeight={140}
-            />
-          </section>
+              <section className="space-y-3 border-b border-gray-100 pb-6">
+                <h3 className="text-sm font-semibold text-gray-900">{t('car.description')}</h3>
+                <RichTextEditor
+                  placeholder={t('car.description.placeholder')}
+                  value={form.description}
+                  onChange={(description) => onChange({ description })}
+                  labels={getRichTextEditorLabels(t)}
+                  minHeight={140}
+                />
+              </section>
 
-          <ListingBadgePicker
-            title={t('car.listingBadges')}
-            value={{
-              isOfficial: form.isOfficial,
-              hasShowroom: form.hasShowroom,
-              vinVerified: form.vinVerified,
-              availableByOrder: form.availableByOrder,
-              barterPossible: form.barterPossible,
-              creditAvailable: form.creditAvailable,
-              creditRate: form.creditRate ? Number(form.creditRate) : null,
-            }}
-            onChange={(patch) => {
-              const { creditRate, ...rest } = patch;
-              onChange({
-                ...rest,
-                ...(creditRate !== undefined
-                  ? { creditRate: creditRate != null ? String(creditRate) : '' }
-                  : {}),
-              });
-            }}
-            getLabel={(key) => badgeLabel(key, t)}
-            creditRateLabel={t('car.creditRate.label')}
-            hiddenKeys={salonActive ? [] : ['availableByOrder']}
-          />
+              <ListingBadgePicker
+                title={t('car.listingBadges')}
+                value={{
+                  isOfficial: form.isOfficial,
+                  hasShowroom: form.hasShowroom,
+                  vinVerified: form.vinVerified,
+                  availableByOrder: form.availableByOrder,
+                  barterPossible: form.barterPossible,
+                  creditAvailable: form.creditAvailable,
+                  creditRate: form.creditRate ? Number(form.creditRate) : null,
+                }}
+                onChange={(patch) => {
+                  const { creditRate, ...rest } = patch;
+                  onChange({
+                    ...rest,
+                    ...(creditRate !== undefined
+                      ? { creditRate: creditRate != null ? String(creditRate) : '' }
+                      : {}),
+                  });
+                }}
+                getLabel={(key) => badgeLabel(key, t)}
+                creditRateLabel={t('car.creditRate.label')}
+                hiddenKeys={salonActive ? [] : ['availableByOrder']}
+              />
+            </>
+          )}
         </>
       )}
     </div>

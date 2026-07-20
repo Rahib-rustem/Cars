@@ -538,6 +538,34 @@ def save_checkpoint(completed: set[str]) -> None:
         f.write("\n")
 
 
+def shard_looks_complete(path: Path) -> bool:
+    """True when an on-disk make shard has at least one model (usable for resume)."""
+    try:
+        with path.open(encoding="utf-8") as f:
+            data = json.load(f)
+        models = data.get("models") or []
+        return isinstance(models, list) and len(models) > 0
+    except (json.JSONDecodeError, OSError, TypeError):
+        return False
+
+
+def sync_checkpoint_from_shards(output_dir: Path, completed: set[str]) -> set[str]:
+    """Backfill checkpoint from existing shards so resume does not re-fetch finished makes."""
+    added = 0
+    for path in output_dir.glob("*.json"):
+        if path.name.startswith("."):
+            continue
+        make_id = path.stem
+        if make_id in completed:
+            continue
+        if shard_looks_complete(path):
+            completed.add(make_id)
+            added += 1
+    if added:
+        save_checkpoint(completed)
+        print(f"Synced checkpoint from shards: +{added} makes (now {len(completed)})", flush=True)
+    return completed
+
 def iter_makes(
     catalog: dict[str, Any],
     *,
@@ -577,7 +605,7 @@ def main() -> int:
         help="Parallel workers for modification discovery per target",
     )
     parser.add_argument("--skip-discovery", action="store_true", help="Only store default modification per category")
-    parser.add_argument("--resume", action="store_true", help="Skip makes already in checkpoint")
+    parser.add_argument("--resume", action="store_true", help="Skip makes already in checkpoint / on-disk shards")
     parser.add_argument("--force-refetch", action="store_true", help="Ignore checkpoint for selected makes")
     parser.add_argument(
         "--multi-seed",
@@ -610,6 +638,10 @@ def main() -> int:
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     completed = load_checkpoint() if args.resume and not args.force_refetch else set()
+    # When resuming, trust existing shards so a lost/partial checkpoint
+    # does not force days of duplicate work.
+    if args.resume and not args.force_refetch:
+        completed = sync_checkpoint_from_shards(args.output_dir, completed)
 
     ok = 0
     skipped = 0

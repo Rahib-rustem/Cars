@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "source": "turbo.az",
+  "makeId": "869",
+  "makeName": "Shelby",
+  "fetchedAt": "2026-07-20T06:40:33.833794+00:00",
+  "fetchStatus": "skipped_rate_limit",
+  "modelCount": 0,
+  "models": [],
+  "note": "Skipped after HTTP 403 during catalog fetch; re-run with --make-id later if needed."
+}

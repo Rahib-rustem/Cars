@@ -218,7 +218,7 @@ export function Step3Media({
       )}
 
       {errors.includes('photos') && (
-        <Alert variant="error">{t('listing.media.minPhotosWarning')}</Alert>
+        <Alert variant="error">{t('listing.validation.photos')}</Alert>
       )}
     </div>
   );

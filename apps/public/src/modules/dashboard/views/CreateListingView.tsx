@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button, Alert } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -22,6 +23,7 @@ import { Step3Media } from '../components/create-listing/Step3Media';
 import { Step4Review } from '../components/create-listing/Step4Review';
 import { PublishOtpModal } from '../components/create-listing/PublishOtpModal';
 import { uploadPendingMedia } from '@/shared/hooks/useMediaUpload';
+import { vehicleCatalogApi } from '../services/vehicleCatalogApi';
 
 interface CreateListingViewProps {
   successPath?: string;
@@ -34,41 +36,70 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
   const { user, login, isAuthenticated } = useAuth();
 
   const [form, setForm] = useState<ListingFormState>(EMPTY_FORM);
+  const [fieldErrors, setFieldErrors] = useState<string[]>([]);
+  const [validationAttempt, setValidationAttempt] = useState(0);
   const [submitStatus, setSubmitStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [submitError, setSubmitError] = useState('');
   const [showOtpGate, setShowOtpGate] = useState(false);
   const [pendingImages, setPendingImages] = useState<File[]>([]);
   const [pendingVideo, setPendingVideo] = useState<File | null>(null);
+  const [hasMarkets, setHasMarkets] = useState(false);
 
   const { profile } = useVehicleCascadeProfile(form);
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
+  const hasMods = (profile?.modifications?.length ?? 0) > 0;
 
+  useEffect(() => {
+    vehicleCatalogApi
+      .meta()
+      .then((res) => setHasMarkets((res.data.markets?.length ?? 0) > 0))
+      .catch(() => setHasMarkets(false));
+  }, []);
+
+  const colorSelected = Boolean(form.color.trim());
   const detailsReady = useMemo(
-    () => validateDetails(form, hasCascade).length === 0,
-    [form, hasCascade],
+    () => validateDetails(form, hasCascade, { hasMods, hasMarkets }).length === 0,
+    [form, hasCascade, hasMods, hasMarkets],
   );
   const mediaReady = useMemo(
-    () => validateStep3(form).length === 0 || pendingImages.length > 0,
+    () => validateStep3(form, pendingImages.length).length === 0,
     [form, pendingImages.length],
   );
 
   function patch(update: Partial<ListingFormState>) {
     setForm((f) => ({ ...f, ...update }));
+    setFieldErrors((prev) => {
+      if (prev.length === 0) return prev;
+      const next = { ...form, ...update };
+      return validateDetails(next, hasCascade, { hasMods, hasMarkets }).filter((key) =>
+        prev.includes(key),
+      );
+    });
   }
 
   function handlePublishClick() {
     setSubmitError('');
-    const detailErrors = validateDetails(form, hasCascade);
-    if (detailErrors.length) {
-      setSubmitError(t('common.error'));
+    const detailErrors = validateDetails(form, hasCascade, { hasMods, hasMarkets });
+    const photoErrors = validateStep3(form, pendingImages.length);
+    const allErrors = [...detailErrors, ...photoErrors];
+
+    if (allErrors.length) {
+      setFieldErrors(allErrors);
+      setValidationAttempt((n) => n + 1);
+      if (photoErrors.length && detailErrors.length === 0) {
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            document.getElementById('listing-section-photos')?.scrollIntoView({
+              behavior: 'smooth',
+              block: 'center',
+            });
+          }, 120);
+        });
+      }
       return;
     }
-    const photoErrors = validateStep3(form);
-    const hasPending = pendingImages.length > 0;
-    if (photoErrors.length && !hasPending) {
-      setSubmitError(t('listing.media.minPhotosWarning'));
-      return;
-    }
+
+    setFieldErrors([]);
     if (!isAuthenticated) {
       setShowOtpGate(true);
       return;
@@ -91,8 +122,14 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
       }
 
       if (imageUrls.length === 0) {
-        setSubmitError(t('listing.media.minPhotosWarning'));
+        setFieldErrors(['photos']);
+        setValidationAttempt((n) => n + 1);
+        setSubmitError(t('listing.validation.photos'));
         setSubmitStatus(AsyncStatus.ERROR);
+        document.getElementById('listing-section-photos')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
         return;
       }
 
@@ -125,26 +162,44 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
         </div>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
-          <ListingDetailsForm form={form} errors={[]} onChange={patch} />
+          <ListingDetailsForm
+            form={form}
+            errors={fieldErrors}
+            validationAttempt={validationAttempt}
+            onChange={patch}
+          />
         </div>
 
-        {detailsReady && (
-          <div className="rounded-2xl border-2 border-gray-200 bg-white p-6 shadow-lg">
+        {colorSelected && (
+          <div
+            id="listing-section-photos"
+            className="scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6"
+          >
             <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('listing.create.step.media')}</h2>
+            {fieldErrors.includes('photos') && (
+              <Alert variant="error" className="mb-4">
+                {t('listing.validation.photos')}
+              </Alert>
+            )}
             <Step3Media
               form={form}
-              errors={[]}
+              errors={fieldErrors}
               onChange={patch}
               pendingImages={pendingImages}
               pendingVideo={pendingVideo}
-              onPendingImagesChange={setPendingImages}
+              onPendingImagesChange={(files) => {
+                setPendingImages(files);
+                if (files.length > 0) {
+                  setFieldErrors((prev) => prev.filter((e) => e !== 'photos'));
+                }
+              }}
               onPendingVideoChange={setPendingVideo}
             />
           </div>
         )}
 
-        {detailsReady && mediaReady && (
-          <div className="rounded-2xl border-2 border-gray-200 bg-white p-6 shadow-lg">
+        {colorSelected && detailsReady && mediaReady && (
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
             <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('listing.create.step.review')}</h2>
             <Step4Review form={form} showGuestHint={!isAuthenticated} />
           </div>
@@ -152,15 +207,41 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
 
         {submitError && <Alert variant="error">{submitError}</Alert>}
 
-        {detailsReady && mediaReady && (
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              onClick={handlePublishClick}
-              isLoading={submitStatus === AsyncStatus.LOADING}
-            >
-              {t('listing.create.publish')}
-            </Button>
+        {colorSelected && (
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
+            <p className="mb-4 text-sm leading-relaxed text-gray-600">
+              {t('listing.create.agreePrefix')}{' '}
+              <Link
+                href="/pages/terms-and-conditions"
+                className="font-medium text-primary-700 underline-offset-2 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('listing.create.agreeTerms')}
+              </Link>{' '}
+              {t('listing.create.agreeAnd')}{' '}
+              <Link
+                href="/pages/rules"
+                className="font-medium text-primary-700 underline-offset-2 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('listing.create.agreeRules')}
+              </Link>{' '}
+              {t('listing.create.agreeSuffix')}
+            </p>
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-gray-500">{t('listing.create.submitHint')}</p>
+              <Button
+                type="button"
+                onClick={handlePublishClick}
+                isLoading={submitStatus === AsyncStatus.LOADING}
+                className="w-full sm:w-auto sm:min-w-[200px]"
+              >
+                {t('listing.create.publish')}
+              </Button>
+            </div>
           </div>
         )}
       </div>

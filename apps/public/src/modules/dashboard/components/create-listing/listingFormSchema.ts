@@ -112,39 +112,60 @@ export function deriveConditionFromYear(year: string, current: CarCondition | ''
   return current || 'NEW';
 }
 
-export function validateStep1(f: ListingFormState, hasCascade = true): string[] {
+export interface ValidateDetailsOptions {
+  hasMods?: boolean;
+  hasMarkets?: boolean;
+}
+
+export function validateStep1(
+  f: ListingFormState,
+  hasCascade = true,
+  options: ValidateDetailsOptions = {},
+): string[] {
   const errors: string[] = [];
-  if (!f.make.trim())           errors.push('make');
-  if (!f.model.trim())          errors.push('model');
-  if (!f.year || isNaN(Number(f.year)) || Number(f.year) < 1900 || Number(f.year) > new Date().getFullYear() + 1) errors.push('year');
-  if (hasCascade) {
-    if (!f.fuelType && !f.fuelTypeId)       errors.push('fuelType');
-    if (!f.transmission && !f.transmissionId) errors.push('transmission');
+  if (!f.makeId && !f.make.trim()) errors.push('make');
+  if (!f.modelId && !f.model.trim()) errors.push('model');
+  if (!f.year || isNaN(Number(f.year)) || Number(f.year) < 1900 || Number(f.year) > new Date().getFullYear() + 1) {
+    errors.push('year');
   }
-  if (!f.color.trim())          errors.push('color');
+  if (!f.bodyTypeId && !f.bodyType.trim()) errors.push('body');
+
+  if (hasCascade) {
+    if (!f.generationId) errors.push('generation');
+    if (!f.fuelType && !f.fuelTypeId) errors.push('fuelType');
+    if (!f.drivetrainId) errors.push('drivetrain');
+    if (!f.transmission && !f.transmissionId) errors.push('transmission');
+    if (options.hasMods && !f.modificationId) errors.push('modification');
+  } else {
+    if (!f.fuelType) errors.push('fuelType');
+    if (!f.transmission) errors.push('transmission');
+  }
+
+  if (!f.color.trim()) errors.push('color');
+  if (options.hasMarkets && !f.marketId) errors.push('market');
   return errors;
 }
 
-export function validateStep2(f: ListingFormState, hasCascade = true): string[] {
+export function validateStep2(f: ListingFormState): string[] {
   const errors: string[] = [];
-  if (!f.price || Number(f.price) <= 0)   errors.push('price');
+  if (!f.price || Number(f.price) <= 0) errors.push('price');
   if (f.mileage === '' || Number(f.mileage) < 0) errors.push('mileage');
-  if (!hasCascade) {
-    if (!f.fuelType)                       errors.push('fuelType');
-    if (!f.transmission)                   errors.push('transmission');
-  }
-  if (!f.location.trim())                  errors.push('location');
+  if (!f.location.trim()) errors.push('location');
   return errors;
 }
 
 /** Combined vehicle + specs validation for the turbo-style details page. */
-export function validateDetails(f: ListingFormState, hasCascade = true): string[] {
-  return [...validateStep1(f, hasCascade), ...validateStep2(f, hasCascade)];
+export function validateDetails(
+  f: ListingFormState,
+  hasCascade = true,
+  options: ValidateDetailsOptions = {},
+): string[] {
+  return [...validateStep1(f, hasCascade, options), ...validateStep2(f)];
 }
 
-export function validateStep3(f: ListingFormState): string[] {
+export function validateStep3(f: ListingFormState, pendingImageCount = 0): string[] {
   const errors: string[] = [];
-  if (f.imageUrls.length === 0) errors.push('photos');
+  if (f.imageUrls.length === 0 && pendingImageCount === 0) errors.push('photos');
   return errors;
 }
 
