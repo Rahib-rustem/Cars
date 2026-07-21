@@ -75,7 +75,7 @@ export function BodyTypeMenu({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
         {options.map((opt) => {
           const selected = Boolean(valueId && valueId === opt.id) || value === opt.name;
           const icon = bodyCategoryIconUrl(opt.id, opt.iconUrl);
@@ -85,7 +85,7 @@ export function BodyTypeMenu({
               type="button"
               onClick={() => onChange(opt.name, opt.id)}
               className={cn(
-                'group flex flex-col items-center gap-2 rounded-2xl border bg-white px-3 py-4 text-center transition-all duration-300 ease-out',
+                'group flex flex-col items-center gap-1.5 rounded-xl border bg-white px-2 py-2.5 text-center transition-all duration-200',
                 selected
                   ? 'border-primary-500 bg-primary-50/60 ring-2 ring-primary-200'
                   : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50',
@@ -93,24 +93,29 @@ export function BodyTypeMenu({
             >
               <span
                 className={cn(
-                  'flex h-14 w-full items-center justify-center',
+                  'flex h-9 w-full items-center justify-center',
                   selected ? 'opacity-100' : 'opacity-80 group-hover:opacity-100',
                 )}
               >
                 {icon ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={icon} alt="" className="h-10 w-auto max-w-full object-contain" />
+                  <img src={icon} alt="" className="h-7 w-auto max-w-full object-contain" />
                 ) : (
-                  <CarIcon size={32} className={selected ? 'text-primary-600' : 'text-gray-400'} />
+                  <CarIcon size={22} className={selected ? 'text-primary-600' : 'text-gray-400'} />
                 )}
               </span>
-              <span className="flex items-center gap-1.5">
+              <span className="flex items-center justify-center gap-1">
                 {selected && (
-                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary-500 text-white">
-                    <CheckIcon className="h-2.5 w-2.5" />
+                  <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-primary-500 text-white">
+                    <CheckIcon className="h-2 w-2" />
                   </span>
                 )}
-                <span className={cn('text-sm font-medium leading-tight', selected ? 'text-primary-800' : 'text-gray-800')}>
+                <span
+                  className={cn(
+                    'text-xs font-medium leading-tight',
+                    selected ? 'text-primary-800' : 'text-gray-800',
+                  )}
+                >
                   {opt.name}
                 </span>
               </span>

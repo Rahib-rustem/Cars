@@ -377,6 +377,7 @@ const en: TranslationDictionary = {
   'listing.create.drivetrain':      'Drivetrain',
   'listing.create.modification':    'Modification',
   'listing.create.seats':           'Seats',
+  'listing.create.seatsOption':     '{{count}} seats',
   'listing.create.market':          'Market',
   'listing.create.clearSelection':  'Clear selection',
   'listing.create.extras':          'Equipment',

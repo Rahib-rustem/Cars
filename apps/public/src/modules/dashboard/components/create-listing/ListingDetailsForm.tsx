@@ -174,39 +174,47 @@ function FormSection({
 }) {
   const collapsed = Boolean(selectedLabel && onClearSelected);
 
+  // Selected sections collapse to a single "label — chip" row so the finished
+  // steps stay compact and the open step stands out.
   return (
     <section
       id={sectionDomId(id)}
       className={cn(
-        'scroll-mt-24 space-y-3',
-        !bare && 'border-b border-gray-100 pb-6 last:border-b-0 last:pb-0',
+        'scroll-mt-24',
+        !bare && 'border-b border-gray-100 last:border-b-0 last:pb-0',
+        !bare && (collapsed ? 'pb-3.5' : 'pb-5'),
       )}
     >
-      <h3 className="text-sm font-semibold text-gray-900">{label}</h3>
       {collapsed ? (
-        <button
-          type="button"
-          onClick={onClearSelected}
-          aria-label={clearLabel}
-          title={clearLabel}
-          className={cn(
-            'inline-flex max-w-full items-center gap-2 rounded-xl border-2 border-primary-500 bg-primary-50',
-            'px-3.5 py-2.5 text-left text-sm font-semibold text-primary-800 shadow-sm',
-            'transition-colors hover:border-primary-600 hover:bg-primary-100',
-          )}
-        >
-          <span className="min-w-0 truncate">{selectedLabel}</span>
-          <span
-            aria-hidden
-            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-500 text-xs font-bold leading-none text-white"
+        <div className="flex items-center gap-4">
+          <h3 className="w-24 shrink-0 text-sm font-medium text-gray-500">{label}</h3>
+          <button
+            type="button"
+            onClick={onClearSelected}
+            aria-label={clearLabel}
+            title={clearLabel}
+            className={cn(
+              'inline-flex max-w-full items-center gap-2 rounded-lg border border-primary-300 bg-primary-50',
+              'px-3 py-1.5 text-left text-sm font-semibold text-primary-800',
+              'transition-colors hover:border-primary-400 hover:bg-primary-100',
+            )}
           >
-            ×
-          </span>
-        </button>
+            <span className="min-w-0 truncate">{selectedLabel}</span>
+            <span
+              aria-hidden
+              className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary-500 text-[10px] font-bold leading-none text-white"
+            >
+              ×
+            </span>
+          </button>
+        </div>
       ) : (
-        children
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold text-gray-900">{label}</h3>
+          {children}
+        </div>
       )}
-      {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
+      {error ? <p className="mt-2 text-sm font-medium text-red-600">{error}</p> : null}
     </section>
   );
 }
@@ -286,6 +294,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
     form,
     profile,
     yearOptions,
+    bodyCategories,
     hasCascade,
     onChange,
   });
@@ -426,7 +435,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <FormSection
         id="make"
         label={t('car.make')}
@@ -725,23 +734,27 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
       {showColorBlock && (
         <>
           {(profile?.seats?.length ?? 0) > 0 && (
-            <section className="space-y-3 border-b border-gray-100 pb-6">
+            <section className="space-y-3 border-b border-gray-100 pb-5">
               <h3 className="text-sm font-semibold text-gray-900">{t('listing.create.seats')}</h3>
               <div className="flex flex-wrap gap-2">
-                {(profile?.seats ?? []).map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => onChange({ seats: String(n) })}
-                    className={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-medium transition-all duration-300 ${
-                      form.seats === String(n)
-                        ? 'border-primary-500 bg-primary-500 text-white'
-                        : 'border-gray-200 bg-white text-gray-800'
-                    }`}
-                  >
-                    {n}
-                  </button>
-                ))}
+                {(profile?.seats ?? []).map((n) => {
+                  const selected = form.seats === String(n);
+                  return (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => onChange({ seats: String(n) })}
+                      className={cn(
+                        'rounded-full border px-4 py-2.5 text-sm font-medium transition-colors',
+                        selected
+                          ? 'border-primary-500 bg-primary-500 text-white shadow-sm'
+                          : 'border-gray-200 bg-white text-gray-800 hover:border-primary-300',
+                      )}
+                    >
+                      {t('listing.create.seatsOption', { count: String(n) })}
+                    </button>
+                  );
+                })}
               </div>
             </section>
           )}
@@ -779,7 +792,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
 
           {showListingSpecs && (
             <>
-              <div className="grid grid-cols-1 gap-4 border-b border-gray-100 pb-6 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 border-b border-gray-100 pb-5 sm:grid-cols-2">
                 <FormSection id="price" label={`${t('car.price')} (AZN)`} error={err('price')} bare>
                   <Input
                     type="text"

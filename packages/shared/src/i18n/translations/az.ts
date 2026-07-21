@@ -387,6 +387,7 @@ const az = {
   'listing.create.drivetrain':      'Ötürücü',
   'listing.create.modification':    'Modifikasiya',
   'listing.create.seats':           'Yerlərin sayı',
+  'listing.create.seatsOption':     '{{count}} yer',
   'listing.create.market':          'Bazar',
   'listing.create.clearSelection':  'Seçimi ləğv et',
   'listing.create.extras':          'Avadanlıq',

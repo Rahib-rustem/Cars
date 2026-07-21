@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { FuelType, Transmission, VehicleModelProfile } from '@cars/types';
+import type { FuelType, Transmission, VehicleModelProfile, VehicleOption } from '@cars/types';
 import type { ListingFormState } from './listingFormSchema';
 import { resetVehicleCascadeFields } from './listingFormSchema';
 import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
@@ -14,6 +14,7 @@ interface Params {
   form: ListingFormState;
   profile: VehicleModelProfile | null;
   yearOptions: number[];
+  bodyCategories: VehicleOption[];
   hasCascade: boolean;
   onChange: (patch: Partial<ListingFormState>) => void;
 }
@@ -21,12 +22,13 @@ interface Params {
 /**
  * Auto-fill the next unlocked step when it has exactly one option.
  * Applies one field at a time (with delay) so selection feels sequential.
- * Body, color, and market stay manual.
+ * Color and market stay manual.
  */
 export function useAutoSelectSingleOption({
   form,
   profile,
   yearOptions,
+  bodyCategories,
   hasCascade,
   onChange,
 }: Params) {
@@ -41,6 +43,7 @@ export function useAutoSelectSingleOption({
         form,
         profile,
         yearOptions,
+        bodyCategories,
         hasCascade,
       });
       if (patch) onChangeRef.current(patch);
@@ -63,6 +66,7 @@ export function useAutoSelectSingleOption({
     form.seats,
     profile,
     yearOptions,
+    bodyCategories,
     hasCascade,
   ]);
 }
@@ -71,19 +75,43 @@ function nextSingleAutoSelect({
   form,
   profile,
   yearOptions,
+  bodyCategories,
   hasCascade,
 }: {
   form: ListingFormState;
   profile: VehicleModelProfile | null;
   yearOptions: number[];
+  bodyCategories: VehicleOption[];
   hasCascade: boolean;
 }): Partial<ListingFormState> | null {
-  // Year unlocks after model — may auto-fill. Stops here (body is manual).
+  // Year unlocks after model — may auto-fill.
   if (yearOptions.length === 1 && !isVehicleFieldComplete('year', form)) {
     return { year: String(yearOptions[0]), ...resetVehicleCascadeFields() };
   }
 
   if (!form.year) return null;
+
+  // Body type — auto when exactly one category.
+  if (bodyCategories.length === 1 && !isVehicleFieldComplete('bodyType', form)) {
+    const opt = bodyCategories[0];
+    return {
+      bodyType: opt.name,
+      bodyTypeId: opt.id,
+      generationId: '',
+      generationName: '',
+      fuelTypeId: '',
+      drivetrainId: '',
+      drivetrain: '',
+      transmissionId: '',
+      modificationId: '',
+      fuelType: '',
+      transmission: '',
+      engineSize: '',
+      horsepower: '',
+      color: '',
+    };
+  }
+
   if (!form.bodyTypeId && !form.bodyType) return null;
 
   if (hasCascade) {

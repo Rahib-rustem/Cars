@@ -369,6 +369,7 @@ const ru: TranslationDictionary = {
   'listing.create.drivetrain':      'Привод',
   'listing.create.modification':    'Модификация',
   'listing.create.seats':           'Количество мест',
+  'listing.create.seatsOption':     '{{count}} мест',
   'listing.create.market':          'Рынок',
   'listing.create.clearSelection':  'Сбросить выбор',
   'listing.create.extras':          'Оборудование',
