@@ -62,9 +62,10 @@ const ANGLE_ICONS: Record<string, React.ComponentType<{ size?: number; className
 /** Proprietary listing photo-angle illustrations for empty media slots. */
 export function CarAngleArt({ angleId, className }: { angleId: string; className?: string }) {
   const Icon = ANGLE_ICONS[angleId] ?? CarFrontIcon;
+  const size = angleId === 'interior' ? 72 : 64;
   return (
     <span className={cn('inline-flex w-full items-center justify-center', className)}>
-      <Icon size={52} className="max-h-full max-w-full" />
+      <Icon size={size} className="max-h-[58px] max-w-[92%]" />
     </span>
   );
 }
