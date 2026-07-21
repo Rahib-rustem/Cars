@@ -7,7 +7,7 @@ import { Button, Alert } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { cn } from '@/design-system';
-import { AsyncStatus, type AuthResponse } from '@cars/types';
+import { AsyncStatus, type AuthResponse, type Car } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
 import {
@@ -22,8 +22,11 @@ import { useVehicleCascadeProfile } from '../components/create-listing/useVehicl
 import { Step3Media } from '../components/create-listing/Step3Media';
 import { Step4Review } from '../components/create-listing/Step4Review';
 import { PublishOtpModal } from '../components/create-listing/PublishOtpModal';
+import { ListingResultModal } from '../components/create-listing/ListingResultModal';
 import { uploadPendingMedia } from '@/shared/hooks/useMediaUpload';
 import { vehicleCatalogApi } from '../services/vehicleCatalogApi';
+import { RichTextEditor } from '@cars/ui/rich-text-editor';
+import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 
 interface CreateListingViewProps {
   successPath?: string;
@@ -44,6 +47,8 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
   const [pendingImages, setPendingImages] = useState<File[]>([]);
   const [pendingVideo, setPendingVideo] = useState<File | null>(null);
   const [hasMarkets, setHasMarkets] = useState(false);
+  const [submitResult, setSubmitResult] = useState<Car | null>(null);
+  const [resultDestination, setResultDestination] = useState('/account');
 
   const { profile } = useVehicleCascadeProfile(form);
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
@@ -133,7 +138,9 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
         return;
       }
 
-      await dashboardApi.createListing(formToRequest({ ...form, imageUrls, videoUrl }));
+      const created = await dashboardApi.createListing(
+        formToRequest({ ...form, imageUrls, videoUrl }),
+      );
       setSubmitStatus(AsyncStatus.SUCCESS);
       setShowOtpGate(false);
 
@@ -141,7 +148,9 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
       const destination =
         successPath ??
         (role === 'DEALER' || role === 'ADMIN' ? '/dashboard/listings' : '/account');
-      router.push(destination);
+      // Show the moderation outcome first; navigate when the user dismisses it
+      setResultDestination(destination);
+      setSubmitResult(created);
     } catch (err: unknown) {
       setSubmitError(getApiErrorMessage(err, t('common.error'), t));
       setSubmitStatus(AsyncStatus.ERROR);
@@ -194,6 +203,19 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
                 }
               }}
               onPendingVideoChange={setPendingVideo}
+            />
+          </div>
+        )}
+
+        {colorSelected && (
+          <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('car.description')}</h2>
+            <RichTextEditor
+              placeholder={t('car.description.placeholder')}
+              value={form.description}
+              onChange={(description) => patch({ description })}
+              labels={getRichTextEditorLabels(t)}
+              minHeight={140}
             />
           </div>
         )}
@@ -251,6 +273,14 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
         onClose={() => setShowOtpGate(false)}
         onVerified={handleOtpVerified}
         publishing={submitStatus === AsyncStatus.LOADING}
+      />
+
+      <ListingResultModal
+        result={submitResult}
+        onClose={() => {
+          setSubmitResult(null);
+          router.push(resultDestination);
+        }}
       />
     </>
   );

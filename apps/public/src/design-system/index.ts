@@ -29,6 +29,6 @@ export { CitySelect, SearchableSelect, type SearchableSelectOption } from '@cars
 export { cn } from './utils/cn';
 
 // ── App-specific components (public app only) ──────────────────────────────
-export { ListingImageBadges, ListingDetailBadges, PriceBadge } from './components/ListingBadges';
+export { ListingImageBadges, ListingDetailBadges } from './components/ListingBadges';
 export { Pagination } from './components/Pagination';
 export { PhoneInput } from './components/PhoneInput';

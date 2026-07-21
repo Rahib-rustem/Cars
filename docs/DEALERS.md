@@ -158,8 +158,9 @@ Step-by-step form:
    - **VIN auto-fill button** → pre-fills specs from NHTSA/VINaudit
    - Listing badges: Kreditdədir (enter %), Barter, Sifarişlə, VİN verified
 3. Media (up to 10 photos + 1 video for Tier 1, up to 20 photos + 2 videos for Tier 2)
-   - **AI description generator button** → generates professional description from specs
 4. Review + Submit
+
+After submit, **AI auto-moderation** checks text + images (trusted sellers may go live automatically on APPROVE). See [`docs/AI.md`](./AI.md).
 
 ### Inquiries Page
 - List of inquiries received per listing

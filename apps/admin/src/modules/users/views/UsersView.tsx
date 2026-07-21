@@ -16,6 +16,7 @@ import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { PermissionGate } from '@/shared/components/PermissionGate';
+import { isOtpPlaceholderEmail } from '@/shared/utils/otpEmail';
 import { IconAction } from '@/shared/components/IconAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { UserFormModal } from '@/modules/users/components/UserFormModal';
@@ -83,6 +84,15 @@ export function UsersView() {
         key: 'email',
         label: t('auth.email'),
         sortable: true,
+        render: (u) =>
+          isOtpPlaceholderEmail(u.email) ? (
+            <span className="inline-flex items-center gap-1.5 text-gray-500">
+              <Badge variant="gray">{t('admin.users.otpSignup')}</Badge>
+              <span>{u.phone}</span>
+            </span>
+          ) : (
+            u.email
+          ),
       },
       {
         key: 'role',

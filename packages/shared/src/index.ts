@@ -72,7 +72,7 @@ export function capitalize(str: string): string {
 // Car display helpers
 // ─────────────────────────────────────────────
 
-import type { FuelType, Transmission, CarCondition, PriceBadge } from '@cars/types';
+import type { FuelType, Transmission, CarCondition } from '@cars/types';
 
 export const FUEL_TYPE_LABELS: Record<FuelType, string> = {
   GASOLINE: 'Benzin',
@@ -95,15 +95,6 @@ export const CONDITION_LABELS: Record<CarCondition, string> = {
   NEW: 'Yeni',
   USED: 'İşlənmiş',
   CERTIFIED_PRE_OWNED: 'Sertifikatlı',
-};
-
-export const PRICE_BADGE_CONFIG: Record<PriceBadge, { label: string; color: string }> = {
-  GREAT_DEAL: { label: 'Əla qiymət', color: 'green' },
-  GOOD_PRICE: { label: 'Yaxşı qiymət', color: 'emerald' },
-  FAIR: { label: 'Orta qiymət', color: 'blue' },
-  HIGH_PRICE: { label: 'Yüksək qiymət', color: 'orange' },
-  OVERPRICED: { label: 'Bahalı', color: 'red' },
-  INSUFFICIENT_DATA: { label: 'Məlumat yoxdur', color: 'gray' },
 };
 
 // ─────────────────────────────────────────────

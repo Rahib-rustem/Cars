@@ -16,6 +16,17 @@ interface Props {
   embedded?: boolean;
 }
 
+/** Perceived brightness (YIQ) — decides check-mark contrast on light swatches. */
+function isLightColor(hex: string): boolean {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return (r * 299 + g * 587 + b * 114) / 1000 > 168;
+}
+
 function ColorGrid({
   colors,
   value,
@@ -26,26 +37,44 @@ function ColorGrid({
   onChange: (color: string) => void;
 }) {
   return (
-    <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
+    <div className="grid grid-cols-4 gap-1 sm:grid-cols-5 md:grid-cols-7">
       {colors.map((color) => {
         const active = value === color.name;
+        const light = isLightColor(color.hex);
         return (
           <button
             key={color.id}
             type="button"
             title={color.name}
+            aria-pressed={active}
             onClick={() => onChange(color.name)}
             className={cn(
-              'relative flex h-9 w-9 items-center justify-center rounded-lg border-2',
-              active ? 'border-primary-600 ring-2 ring-primary-200' : 'border-gray-200',
+              'group flex flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 transition-colors',
+              active ? 'bg-primary-50' : 'hover:bg-gray-50',
             )}
-            style={{ backgroundColor: color.hex }}
           >
-            {active && (
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white/90 text-primary-700">
-                <CheckIcon size={10} />
-              </span>
-            )}
+            <span
+              className={cn(
+                'flex h-10 w-10 items-center justify-center rounded-full border shadow-sm transition-all duration-150',
+                light ? 'border-gray-300' : 'border-black/10',
+                active
+                  ? 'ring-2 ring-primary-600 ring-offset-2'
+                  : 'group-hover:scale-110 group-hover:shadow',
+              )}
+              style={{ backgroundColor: color.hex }}
+            >
+              {active && (
+                <CheckIcon size={16} className={light ? 'text-gray-900' : 'text-white'} />
+              )}
+            </span>
+            <span
+              className={cn(
+                'max-w-full truncate text-[11px] leading-tight',
+                active ? 'font-semibold text-primary-700' : 'text-gray-600',
+              )}
+            >
+              {color.name}
+            </span>
           </button>
         );
       })}
@@ -66,23 +95,7 @@ export function ColorMenu({ colors, value, onChange, error, embedded = false }: 
 
   if (embedded) {
     return (
-      <div className="flex flex-col gap-3">
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            placeholder={t('car.color.placeholder')}
-            className="h-10 min-w-0 flex-1 rounded-lg border border-gray-200 px-3 text-sm"
-          />
-          <input
-            type="color"
-            value={swatchHex}
-            onChange={(e) => onChange(e.target.value)}
-            aria-label={t('car.color')}
-            className="h-10 w-10 shrink-0 cursor-pointer rounded-lg border border-gray-200 p-1"
-          />
-        </div>
+      <div className="flex flex-col gap-2">
         <ColorGrid colors={colors} value={value} onChange={onChange} />
         {error && <p className="text-xs text-red-600">{error}</p>}
       </div>
@@ -99,13 +112,16 @@ export function ColorMenu({ colors, value, onChange, error, embedded = false }: 
         type="button"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          'flex h-11 w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 text-left text-sm',
+          'flex h-11 w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 text-left text-sm transition-colors hover:border-gray-300',
           error ? 'border-red-400' : 'border-gray-200',
         )}
       >
         <span className="flex min-w-0 items-center gap-3">
           <span
-            className="h-6 w-6 shrink-0 rounded-md border border-black/10"
+            className={cn(
+              'h-6 w-6 shrink-0 rounded-full border shadow-sm',
+              isLightColor(swatchHex) ? 'border-gray-300' : 'border-black/10',
+            )}
             style={{ backgroundColor: swatchHex }}
           />
           <span className={cn('truncate', displayLabel ? 'text-gray-900' : 'text-gray-400')}>
@@ -118,24 +134,15 @@ export function ColorMenu({ colors, value, onChange, error, embedded = false }: 
       {error && <p className="text-xs text-red-600">{error}</p>}
 
       {open && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
-          <div className="mb-3 flex gap-2">
-            <input
-              type="text"
-              value={value}
-              onChange={(e) => onChange(e.target.value)}
-              placeholder={t('car.color.placeholder')}
-              className="h-10 min-w-0 flex-1 rounded-lg border border-gray-200 px-3 text-sm"
-            />
-            <input
-              type="color"
-              value={swatchHex}
-              onChange={(e) => onChange(e.target.value)}
-              aria-label={t('car.color')}
-              className="h-10 w-10 shrink-0 cursor-pointer rounded-lg border border-gray-200 p-1"
-            />
-          </div>
-          <ColorGrid colors={colors} value={value} onChange={(color) => { onChange(color); setOpen(false); }} />
+        <div className="absolute left-0 right-0 top-full z-40 mt-2 min-w-[320px] rounded-xl border border-gray-200 bg-white p-3 shadow-xl">
+          <ColorGrid
+            colors={colors}
+            value={value}
+            onChange={(color) => {
+              onChange(color);
+              setOpen(false);
+            }}
+          />
         </div>
       )}
     </div>

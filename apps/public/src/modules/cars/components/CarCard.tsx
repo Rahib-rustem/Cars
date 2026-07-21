@@ -12,7 +12,7 @@ import {
   FUEL_TYPE_LABELS,
   TRANSMISSION_LABELS,
 } from '@cars/shared';
-import { ListingImageBadges, PriceBadge } from '@/design-system';
+import { ListingImageBadges } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -114,11 +114,6 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
           <FavoriteButton carId={car.id} size="sm" onChanged={onFavoriteChange} />
         </div>
 
-        {car.priceBadge && car.priceBadge !== 'INSUFFICIENT_DATA' && (
-          <div className="absolute bottom-2 right-2 z-[1] origin-bottom-right scale-90">
-            <PriceBadge badge={car.priceBadge} />
-          </div>
-        )}
       </div>
 
       <div className="flex flex-1 flex-col px-2.5 py-2">

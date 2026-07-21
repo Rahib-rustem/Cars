@@ -24,6 +24,9 @@ import { useVehicleCascadeProfile } from '../components/create-listing/useVehicl
 import { Step2Specs } from '../components/create-listing/Step2Specs';
 import { Step3Media } from '../components/create-listing/Step3Media';
 import { ColorMenu } from '../components/create-listing/ColorMenu';
+import { ListingResultModal } from '../components/create-listing/ListingResultModal';
+import { RichTextEditor } from '@cars/ui/rich-text-editor';
+import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 
 interface Props {
   listingId: number;
@@ -86,6 +89,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
   const [loadError, setLoadError] = useState(false);
   const [pendingImages, setPendingImages] = useState<File[]>([]);
   const [pendingVideo, setPendingVideo] = useState<File | null>(null);
+  const [submitResult, setSubmitResult] = useState<Car | null>(null);
 
   useEffect(() => {
     vehicleCatalogApi.meta().then((res) => setMeta(res.data)).catch(() => setMeta(null));
@@ -129,9 +133,10 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
     setSubmitStatus(AsyncStatus.LOADING);
     setSubmitError('');
     try {
-      await dashboardApi.updateListing(listingId, formToRequest(current));
+      const updated = await dashboardApi.updateListing(listingId, formToRequest(current));
       setSubmitStatus(AsyncStatus.SUCCESS);
-      router.push(successPath);
+      // Show the moderation outcome first; navigate when the user dismisses it
+      setSubmitResult(updated);
     } catch (err: unknown) {
       setSubmitError(getApiErrorMessage(err, t('common.error'), t));
       setSubmitStatus(AsyncStatus.ERROR);
@@ -234,6 +239,17 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
         />
       </section>
 
+      <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 className="mb-4 text-sm font-semibold text-gray-900">{t('car.description')}</h2>
+        <RichTextEditor
+          placeholder={t('car.description.placeholder')}
+          value={form.description}
+          onChange={(description) => patch({ description })}
+          labels={getRichTextEditorLabels(t)}
+          minHeight={140}
+        />
+      </section>
+
       {submitError && <Alert variant="error">{submitError}</Alert>}
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
@@ -248,6 +264,14 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
           {t('action.save')}
         </Button>
       </div>
+
+      <ListingResultModal
+        result={submitResult}
+        onClose={() => {
+          setSubmitResult(null);
+          router.push(successPath);
+        }}
+      />
     </div>
   );
 }

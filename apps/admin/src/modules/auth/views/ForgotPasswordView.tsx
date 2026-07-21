@@ -5,7 +5,7 @@ import { Button, Input, Card, CardBody, Alert } from '@cars/ui/components';
 import { AsyncStatus } from '@cars/types';
 import { t } from '@/shared/utils/t';
 import { getApiErrorMessage, isBackendUnavailableError } from '@/shared/utils/apiError';
-import { AvtolineLogo } from '/ui/brand';
+import { AvtolineLogo } from '@cars/ui/brand';
 
 function DevResetLink({ url }: { url: string }) {
   return (

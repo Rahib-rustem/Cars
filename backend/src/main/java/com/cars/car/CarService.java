@@ -319,12 +319,11 @@ public class CarService {
         return CarResponse.from(carRepository.save(car));
     }
 
+    /** Public dealer profile — never expose non-public statuses regardless of the requested filter. */
     @Transactional(readOnly = true)
     public Page<CarResponse> getDealerCars(Long dealerId, CarStatus status, Pageable pageable) {
-        if (status != null) {
-            return carRepository.findByDealerIdAndStatus(dealerId, status, pageable).map(CarResponse::from);
-        }
-        return carRepository.findByDealerId(dealerId, pageable).map(CarResponse::from);
+        CarStatus effective = status != null && isPubliclyVisible(status) ? status : CarStatus.ACTIVE;
+        return carRepository.findByDealerIdAndStatus(dealerId, effective, pageable).map(CarResponse::from);
     }
 
     @Transactional(readOnly = true)
@@ -336,6 +335,8 @@ public class CarService {
     }
 
     private void attachMedia(Car car, java.util.List<String> imageUrls, String videoUrl) {
+        // Keep the in-memory collection in sync: findById within the same transaction returns
+        // the cached entity, so moderation would otherwise see an empty media list.
         if (imageUrls != null && !imageUrls.isEmpty()) {
             imageUrls = imageUrls.stream().distinct().toList();
             for (int i = 0; i < imageUrls.size(); i++) {
@@ -348,7 +349,7 @@ public class CarService {
                         .displayOrder(i)
                         .car(car)
                         .build();
-                carMediaRepository.save(media);
+                car.getMedia().add(carMediaRepository.save(media));
             }
         }
         if (videoUrl != null && !videoUrl.isBlank()) {
@@ -360,7 +361,7 @@ public class CarService {
                     .displayOrder(imageUrls != null ? imageUrls.size() : 0)
                     .car(car)
                     .build();
-            carMediaRepository.save(video);
+            car.getMedia().add(carMediaRepository.save(video));
         }
     }
 

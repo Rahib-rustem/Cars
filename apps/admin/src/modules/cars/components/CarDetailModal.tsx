@@ -180,9 +180,6 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={STATUS_COLORS[car.status]}>{STATUS_LABELS[car.status]}</Badge>
                 <span className="text-lg font-semibold text-gray-900">{formatPrice(car.price)}</span>
-                {car.priceBadge && (
-                  <Badge variant="blue">{String(car.priceBadge)}</Badge>
-                )}
                 <Badge variant={isSalon ? 'green' : 'gray'}>
                   {isSalon ? t('admin.cars.seller.salon') : t('admin.cars.seller.private')}
                 </Badge>

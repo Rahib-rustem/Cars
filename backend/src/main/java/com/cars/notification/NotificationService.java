@@ -17,16 +17,32 @@ import org.springframework.util.StringUtils;
 
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class NotificationService {
 
+    /**
+     * Moderation runs synchronously inside the submit request, so without a delay the
+     * seller would receive the outcome notification the same second they press submit
+     * (the on-screen result modal already covers that moment).
+     */
+    private static final long SELLER_MODERATION_DELAY_SECONDS = 8;
+
     private final NotificationRepository notificationRepository;
     private final UserRepository userRepository;
     private final AdminPermissionService adminPermissionService;
     private final NotificationWebSocketHandler wsHandler;
+
+    private final ScheduledExecutorService delayedSender = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "notification-delayed-sender");
+        t.setDaemon(true);
+        return t;
+    });
 
     // ─────────────────────────────────────────────
     // Send helpers — called from other services
@@ -55,10 +71,22 @@ public class NotificationService {
         return notification;
     }
 
+    /** Send after a short delay so the notification doesn't land in the same second as the submit. */
+    private void sendDelayed(Long userId, NotificationType type, NotificationCategory category,
+                             String title, String message, String link, Map<String, Object> metadata) {
+        delayedSender.schedule(() -> {
+            try {
+                send(userId, type, category, title, message, link, metadata);
+            } catch (Exception e) {
+                log.warn("Delayed notification failed for user={}: {}", userId, e.getMessage());
+            }
+        }, SELLER_MODERATION_DELAY_SECONDS, TimeUnit.SECONDS);
+    }
+
     // Convenience overloads used throughout the codebase
 
     public void carApproved(Long userId, Long carId, String carTitle, String slug) {
-        send(userId, NotificationType.SUCCESS, NotificationCategory.CAR_APPROVED,
+        sendDelayed(userId, NotificationType.SUCCESS, NotificationCategory.CAR_APPROVED,
                 "Elanınız təsdiqləndi",
                 "\"" + carTitle + "\" elanı aktiv oldu.",
                 "/cars/" + slug,
@@ -66,10 +94,12 @@ public class NotificationService {
     }
 
     public void carRejected(Long userId, Long carId, String carTitle, String reason) {
-        send(userId, NotificationType.ERROR, NotificationCategory.CAR_REJECTED,
+        // Resolve the link now — the delayed task runs outside the request context
+        String link = sellerListingsLink(userId);
+        sendDelayed(userId, NotificationType.ERROR, NotificationCategory.CAR_REJECTED,
                 "Elanınız rədd edildi",
                 "\"" + carTitle + "\" rədd edildi. Səbəb: " + reason,
-                sellerListingsLink(userId),
+                link,
                 Map.of("carId", carId, "reason", reason));
     }
 
@@ -114,7 +144,7 @@ public class NotificationService {
         }
         String carTitle = car.getYear() + " " + car.getMake() + " " + car.getModel();
         String link = car.getDealer() != null ? "/dashboard/listings" : "/account";
-        send(seller.getId(), NotificationType.INFO, NotificationCategory.LISTING_SUBMITTED,
+        sendDelayed(seller.getId(), NotificationType.INFO, NotificationCategory.LISTING_SUBMITTED,
                 "Elan moderasiya üçün göndərildi",
                 "\"" + carTitle + "\" yoxlanılır. Təsdiqlənəndə və ya ləğv ediləndə bildiriş alacaqsınız.",
                 link,
@@ -145,8 +175,6 @@ public class NotificationService {
                     "/moderation",
                     metadata);
         }
-
-        listingSubmittedForSeller(car);
     }
 
     private String sellerListingsLink(Long userId) {

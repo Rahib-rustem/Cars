@@ -10,6 +10,7 @@ import { Alert, Button, Input, Select } from '@cars/ui/components';
 import { Modal, useToast } from '@cars/ui/overlays';
 import { t } from '@/shared/utils/t';
 import { extractApiErrorBody, getApiErrorMessage, mapValidationErrors } from '@/shared/utils/apiError';
+import { isOtpPlaceholderEmail } from '@/shared/utils/otpEmail';
 
 interface FormState {
   firstName: string;
@@ -37,7 +38,8 @@ function userToForm(u: AdminUser): FormState {
   return {
     firstName: u.firstName,
     lastName: u.lastName,
-    email: u.email,
+    // OTP signups carry a synthetic placeholder email — show empty instead
+    email: isOtpPlaceholderEmail(u.email) ? '' : u.email,
     phone: u.phone,
     password: '',
     role: u.role === 'DEALER' ? 'DEALER' : 'BUYER',
@@ -86,7 +88,8 @@ export function UserFormModal({ user, onClose }: Props) {
         const body: AdminUpdateUserPayload = {
           firstName: form.firstName.trim(),
           lastName: form.lastName.trim(),
-          email: form.email.trim(),
+          // Empty email on an OTP account keeps the placeholder untouched
+          email: form.email.trim() || user.email,
           phone: form.phone.trim(),
           enabled: form.enabled,
           role: form.role,
@@ -136,7 +139,14 @@ export function UserFormModal({ user, onClose }: Props) {
           <Input label={t('auth.name.last')} value={form.lastName} error={fieldErrors.lastName} onChange={(e) => setForm((p) => ({ ...p, lastName: e.target.value }))} required />
         </div>
 
-        <Input label={t('auth.email')} value={form.email} error={fieldErrors.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} required />
+        <Input
+          label={t('auth.email')}
+          value={form.email}
+          error={fieldErrors.email}
+          placeholder={isEdit && isOtpPlaceholderEmail(user?.email) ? t('admin.users.otpSignup') : undefined}
+          onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+          required={!(isEdit && isOtpPlaceholderEmail(user?.email))}
+        />
         <Input label={t('auth.phone')} value={form.phone} error={fieldErrors.phone} onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))} required />
 
         <Input

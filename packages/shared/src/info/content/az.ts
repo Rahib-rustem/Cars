@@ -7,7 +7,7 @@ const az: InfoPageContentMap = {
     meta: {
       title: 'Haqqımızda — Avtoline',
       description:
-        'Avtoline Azərbaycanın müasir avtomobil elan platformasıdır. AI qiymət analizi, doğrulanmış salonlar, video elanlar və şəffaf alış-satış təcrübəsi.',
+        'Avtoline Azərbaycanın müasir avtomobil elan platformasıdır. Doğrulanmış salonlar, video elanlar, avtomatik moderasiya və şəffaf alış-satış təcrübəsi.',
     },
     hero: {
       title: 'Haqqımızda',
@@ -18,13 +18,13 @@ const az: InfoPageContentMap = {
       title: 'Missiyamız',
       paragraphs: [
         'Avtoline Azərbaycan bazarında alıcı və satıcıları bir platformada birləşdirir. Məqsədimiz — etibarlı məlumat, keyfiyyətli elanlar və real salonların doğrulanması ilə avtomobil bazarında standartı yüksəltməkdir.',
-        'Platformamız həm fərdi satıcılar, həm də rəsmi salonlar üçün nəzərdə tutulub. AI dəstəyi, VIN yoxlaması, video elanlar və ağıllı axtarış ilə hər istifadəçi özünə uyğun avtomobili daha tez tapır.',
+        'Platformamız həm fərdi satıcılar, həm də rəsmi salonlar üçün nəzərdə tutulub. Elanların avtomatik moderasiyası, video elanlar və ağıllı filtrlər ilə hər istifadəçi özünə uyğun avtomobili daha tez tapır.',
       ],
     },
     values: [
       {
         title: 'Şəffaflıq',
-        description: 'Qiymət analizi, VIN məlumatı və salon doğrulaması ilə qərar verməni asanlaşdırırıq.',
+        description: 'Qiymət, VIN məlumatı və salon doğrulaması ilə qərar verməni asanlaşdırırıq.',
       },
       {
         title: 'Təhlükəsizlik',
@@ -36,7 +36,7 @@ const az: InfoPageContentMap = {
       },
       {
         title: 'İnnovasiya',
-        description: 'AI axtarış, avtomatik təsvir və bazar analizi ilə klassik elan saytlarından fərqlənirik.',
+        description: 'Elanların avtomatik AI moderasiyası ilə qeyri-etik və qaydalara zidd kontenti dayandırırıq.',
       },
     ],
   },
@@ -113,7 +113,7 @@ const az: InfoPageContentMap = {
             id: 'search',
             question: 'Avtomobil axtarışı pulsuzdur?',
             answer:
-              'Bəli. Bütün elanlara baxmaq, filtrləmək və salon profillərinə baxmaq tamamilə pulsuzdur. AI təbii dil axtarışı gündə 20 sorğu ilə məhdudlaşdırılıb.',
+              'Bəli. Bütün elanlara baxmaq, filtrləmək və salon profillərinə baxmaq tamamilə pulsuzdur.',
           },
           {
             id: 'favorites',
@@ -266,7 +266,7 @@ const az: InfoPageContentMap = {
         ],
         bullets: [
           'Avtomobili mütləq şəxsən yoxlayın',
-          'Bazar qiymətini müqayisə edin (AI qiymət nişanına baxın)',
+          'Oxşar elanların qiymətlərini müqayisə edin',
           'Çox aşağı qiymətə şübhə ilə yanaşın',
         ],
       },

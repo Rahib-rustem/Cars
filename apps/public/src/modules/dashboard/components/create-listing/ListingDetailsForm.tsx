@@ -9,13 +9,11 @@ import type {
   VehicleOption,
 } from '@cars/types';
 import { cn, Input } from '@/design-system';
-import { RichTextEditor } from '@cars/ui/rich-text-editor';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { formatGroupedDigits, parseGroupedDigits } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 import type { ListingFormState } from './listingFormSchema';
@@ -810,17 +808,6 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
                   error={err('location')}
                 />
               </FormSection>
-
-              <section className="space-y-3 border-b border-gray-100 pb-6">
-                <h3 className="text-sm font-semibold text-gray-900">{t('car.description')}</h3>
-                <RichTextEditor
-                  placeholder={t('car.description.placeholder')}
-                  value={form.description}
-                  onChange={(description) => onChange({ description })}
-                  labels={getRichTextEditorLabels(t)}
-                  minHeight={140}
-                />
-              </section>
 
               <ListingBadgePicker
                 title={t('car.listingBadges')}

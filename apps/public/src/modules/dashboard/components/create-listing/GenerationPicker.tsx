@@ -16,7 +16,7 @@ export function GenerationPicker({ generations, value, onChange }: Props) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
       {generations.map((gen) => {
         const selected = value === gen.id;
         const image = gen.thumbnailUrl || gen.photoUrl;
@@ -27,7 +27,7 @@ export function GenerationPicker({ generations, value, onChange }: Props) {
             type="button"
             onClick={() => onChange(gen)}
             className={cn(
-              'group relative overflow-hidden rounded-2xl border text-left transition-all',
+              'group relative overflow-hidden rounded-xl border text-left transition-all',
               selected
                 ? 'border-primary-500 ring-2 ring-primary-200'
                 : 'border-gray-200 hover:border-primary-300',
@@ -41,16 +41,16 @@ export function GenerationPicker({ generations, value, onChange }: Props) {
                 <div className="flex h-full items-center justify-center text-sm text-gray-400">—</div>
               )}
             </div>
-            <div className="flex items-center gap-2 px-3 py-2.5">
+            <div className="flex items-center gap-1.5 px-2 py-2">
               <span
                 className={cn(
-                  'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border',
+                  'flex h-4 w-4 shrink-0 items-center justify-center rounded-full border',
                   selected ? 'border-primary-500 bg-primary-500 text-white' : 'border-gray-300 bg-white',
                 )}
               >
-                {selected && <CheckIcon className="h-3 w-3" />}
+                {selected && <CheckIcon className="h-2.5 w-2.5" />}
               </span>
-              <span className="text-sm font-medium text-gray-900">{label}</span>
+              <span className="truncate text-xs font-medium text-gray-900">{label}</span>
             </div>
           </button>
         );

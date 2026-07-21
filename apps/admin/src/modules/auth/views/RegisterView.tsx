@@ -12,7 +12,7 @@ import { t } from '@/shared/utils/t';
 import { useAuth } from '@/shared/hooks/usePermissions';
 import { getFirstAccessibleAdminPath } from '@/shared/config/adminNav';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-import { AvtolineLogo } from '/ui/brand';
+import { AvtolineLogo } from '@cars/ui/brand';
 
 interface FormState {
   firstName: string;

@@ -2,7 +2,6 @@
 
 import { useMemo, useEffect } from 'react';
 import { Input, CitySelect, SpecFieldsSkeleton } from '@/design-system';
-import { RichTextEditor } from '@cars/ui/rich-text-editor';
 import type { VehicleMeta } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
@@ -10,7 +9,6 @@ import { getListingSuggestions } from '@cars/shared/listing-suggestions';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
-import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 import type { ListingFormState } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { CascadeSpecFields } from './CascadeSpecFields';
@@ -147,15 +145,6 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
           />
         </div>
       </div>
-
-      <RichTextEditor
-        label={t('car.description')}
-        placeholder={t('car.description.placeholder')}
-        value={form.description}
-        onChange={(description) => onChange({ description })}
-        labels={getRichTextEditorLabels(t)}
-        minHeight={120}
-      />
 
       {!hideSuggestions && (
         <AiSuggestionsPanel

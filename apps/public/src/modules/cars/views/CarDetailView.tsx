@@ -5,7 +5,7 @@ import { formatPrice, formatMileage, FUEL_TYPE_LABELS, TRANSMISSION_LABELS, COND
 import { carListingSchema, breadcrumbSchema } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { CarIcon } from '@cars/ui/icons';
-import { Badge, ListingDetailBadges, PriceBadge, cn } from '@/design-system';
+import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { ContactSellerSection } from '../components/ContactSellerSection';
@@ -180,13 +180,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 </p>
                 {isSold ? (
                   <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
-                ) : (
-                  <PriceBadge
-                    badge={car.priceBadge}
-                    estimatedFairPrice={car.estimatedFairPrice}
-                    showPrice
-                  />
-                )}
+                ) : null}
               </div>
 
               <p className="mt-3 text-xs text-gray-400">

@@ -7,7 +7,7 @@ const en: InfoPageContentMap = {
     meta: {
       title: 'About — Avtoline',
       description:
-        'Avtoline is Azerbaijan\'s modern car marketplace. AI price insights, verified dealers, video listings, and transparent buying.',
+        'Avtoline is Azerbaijan\'s modern car marketplace. Verified dealers, video listings, automated moderation, and transparent buying.',
     },
     hero: {
       title: 'About us',
@@ -17,14 +17,14 @@ const en: InfoPageContentMap = {
       title: 'Our mission',
       paragraphs: [
         'Avtoline connects buyers and sellers across Azerbaijan. We raise marketplace standards through trusted data, quality listings, and verified showrooms.',
-        'The platform serves private sellers and official dealers alike — with AI tools, VIN checks, video listings, and smart search.',
+        'The platform serves private sellers and official dealers alike — with automated listing moderation, video listings, and smart filters.',
       ],
     },
     values: [
-      { title: 'Transparency', description: 'Price analysis, VIN data, and dealer verification help you decide with confidence.' },
+      { title: 'Transparency', description: 'Clear pricing, VIN data, and dealer verification help you decide with confidence.' },
       { title: 'Safety', description: 'OTP verification, listing rules, and buyer safety guides protect our community.' },
       { title: 'Quality', description: 'Moderation and media standards reduce misleading or low-quality listings.' },
-      { title: 'Innovation', description: 'AI search, auto descriptions, and market analytics set us apart from classic classifieds.' },
+      { title: 'Innovation', description: 'Automated AI moderation keeps unethical and off-platform content off the marketplace.' },
     ],
   },
 
@@ -67,7 +67,7 @@ const en: InfoPageContentMap = {
         id: 'buyers',
         title: 'For buyers',
         items: [
-          { id: 'search', question: 'Is browsing free?', answer: 'Yes. Browsing and filtering are free. AI natural-language search is limited to 20 queries per day.' },
+          { id: 'search', question: 'Is browsing free?', answer: 'Yes. Browsing and filtering are free.' },
           { id: 'favorites', question: 'How do I save listings?', answer: 'Sign in with your phone number and tap the heart icon. You can save up to 50 listings.' },
           { id: 'inquiry', question: 'How do I contact a seller?', answer: 'Use "Contact seller" on the listing page. You can send up to 5 inquiries per day.' },
           { id: 'otp', question: 'Why is SMS OTP required?', answer: 'OTP verifies real users and reduces spam. Your number is not shared with third parties.' },

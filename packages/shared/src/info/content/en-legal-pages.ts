@@ -50,7 +50,7 @@ export const termsEn: LegalPageContent = {
         '3.2. Transactions between buyers and sellers are their responsibility; the Platform is not a party to the sale.',
         '3.3. Detailed posting rules are on the Rules page.',
         '3.4. The Operator may moderate, reject, or remove low-quality, misleading, or illegal listings.',
-        '3.5. AI price analysis, VIN data, and other automated indicators are advisory only.',
+        '3.5. Automated AI listing moderation helps enforce content rules; admin review may still apply.',
       ],
     },
     {
@@ -114,7 +114,7 @@ export const privacyEn: LegalPageContent = {
         '2.1. Account data: phone number (OTP), email and company name (dealers).',
         '2.2. Listing data: photos, video, specifications, price, city.',
         '2.3. Technical data: IP address, browser type, session, language, cookies.',
-        '2.4. Usage statistics: views, favorites, inquiries, AI search queries (with limits).',
+        '2.4. Usage statistics: views, favorites, inquiries.',
       ],
     },
     {
@@ -126,7 +126,7 @@ export const privacyEn: LegalPageContent = {
         '3.2. Publishing listings, search display, and moderation.',
         '3.3. Delivering buyer–seller inquiries.',
         '3.4. Support, security monitoring, and platform improvement.',
-        '3.5. AI features (price analysis, natural-language search) with anonymized statistics.',
+        '3.5. AI listing moderation with anonymized statistics.',
       ],
     },
     {
@@ -222,7 +222,7 @@ export const postingRulesEn: LegalPageContent = {
       paragraphs: [
         '4.1. The price field must show the full sale price.',
         '4.2. If sold on credit, state terms in the description; do not put down payment in the price field.',
-        '4.3. AI price badge is market guidance — sellers must not manipulate pricing.',
+        '4.3. Price must be the full sale price — deposit-only or misleading amounts are forbidden.',
       ],
     },
     {

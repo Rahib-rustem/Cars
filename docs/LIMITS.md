@@ -10,7 +10,6 @@ Every limit has a clear upgrade path (Tier 1 → Tier 2 verified dealer).
 | Feature | Limit | Reason |
 |---|---|---|
 | Browse & search | Unlimited | Core experience, never limited |
-| AI natural language search | 20/day | GPT API cost protection |
 | Save favorites | 50 listings | DB storage |
 | Send inquiries | 5/day | Anti-spam |
 | Compare cars side-by-side | 3 at once | UX clarity |
@@ -28,8 +27,6 @@ Every limit has a clear upgrade path (Tier 1 → Tier 2 verified dealer).
 | Photos per listing | 10 |
 | Videos per listing | 1 |
 | New listings per day | 3 |
-| AI description generator | **Unlimited** |
-| VIN auto-fill | 10/month |
 | Listing duration | 30 days (auto-expires, can renew) |
 | Dealer profile page | Basic (no cover photo, no services) |
 | Listing analytics | No |
@@ -42,8 +39,6 @@ Every limit has a clear upgrade path (Tier 1 → Tier 2 verified dealer).
 | Photos per listing | 20 |
 | Videos per listing | 2 |
 | New listings per day | 10 |
-| AI description generator | **Unlimited** |
-| VIN auto-fill | Unlimited |
 | Listing duration | 90 days (auto-expires, can renew) |
 | Dealer profile page | Full (cover photo, logo, services, map, working hours) |
 | Listing analytics | Yes (views, inquiries, click-through per listing) |
@@ -51,16 +46,17 @@ Every limit has a clear upgrade path (Tier 1 → Tier 2 verified dealer).
 
 ---
 
-## 3. AI Feature Limits
+## 3. AI (listing moderation only)
 
-| Feature | Buyers | Tier 1 Dealer | Tier 2 Dealer |
-|---|---|---|---|
-| AI natural language search | 20/day | 20/day | 50/day |
-| AI description generator | N/A | Unlimited | Unlimited |
-| VIN auto-fill | N/A | 10/month | Unlimited |
-| AI Price Badge (view) | Unlimited | Unlimited | Unlimited |
+AI is used **only** to auto-moderate submitted listings (text + images). There is no AI search, price advice, or description generator.
 
-**AI description generator is unlimited for all dealers** — cost is ~$0.00006 per generation, negligible at any scale. Market as "Free AI for every listing."
+| Concern | Limit / control |
+|---|---|
+| Listing auto-moderation | On every submit (trusted users may auto-publish on APPROVE) |
+| Spend | Admin budget / hard-cap settings + provider dashboard caps |
+| Browse & filter search | Unlimited — **no AI** |
+
+See [`docs/AI.md`](./AI.md).
 
 ---
 

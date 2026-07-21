@@ -56,7 +56,7 @@ export const termsAz: LegalPageContent = {
         '3.2. Alıcı və satıcı arasındakı əməliyyat birbaşa onların öhdəliyindədir; Platforma satış müqaviləsinin tərəfi deyil.',
         '3.3. Elanların dəqiq yerləşdirilmə qaydaları «Qaydalar» səhifəsində göstərilir.',
         '3.4. Operator keyfiyyətsiz, aldadıcı və ya qanunları pozan elanları moderasiya edə, rədd edə və ya silə bilər.',
-        '3.5. AI qiymət analizi, VIN məlumatı və digər avtomatik göstəricilər məsləhət xarakteri daşıyır; yeganə qərar mənbəyi deyil.',
+        '3.5. Elanların avtomatik AI moderasiyası məzmunu qaydalara uyğun saxlamaq üçündür; yeganə qərar mənbəyi deyil (admin yoxlaması da ola bilər).',
       ],
     },
     {
@@ -120,7 +120,7 @@ export const privacyAz: LegalPageContent = {
         '2.1. Hesab məlumatları: telefon nömrəsi (OTP), e-poçt və şirkət adı (dilerlər).',
         '2.2. Elan məlumatları: şəkillər, video, texniki göstəricilər, qiymət, şəhər.',
         '2.3. Texniki məlumatlar: IP ünvanı, brauzer tipi, sessiya, dil seçimi, cookie.',
-        '2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular, AI axtarış sorğuları (limitlərlə).',
+        '2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular.',
       ],
     },
     {
@@ -132,7 +132,7 @@ export const privacyAz: LegalPageContent = {
         '3.2. Elanların dərci, axtarışda göstərilməsi və moderasiyası.',
         '3.3. Alıcı-satıcı sorğularının çatdırılması.',
         '3.4. Dəstək, təhlükəsizlik monitorinqi və platformanın təkmilləşdirilməsi.',
-        '3.5. AI funksiyalarının işləməsi (qiymət təhlili, təbii dil axtarışı) — anonimləşdirilmiş statistika ilə.',
+        '3.5. Elan moderasiyası üçün AI istifadəsi — anonimləşdirilmiş statistika ilə.',
       ],
     },
     {
@@ -228,7 +228,7 @@ export const postingRulesAz: LegalPageContent = {
       paragraphs: [
         '4.1. Qiymət sahəsində avtomobilin tam satış qiyməti göstərilməlidir.',
         '4.2. Kreditlə satış varsa, faiz dərəcəsini və şərtləri təsvirdə aydın yazın; ilkin ödənişi qiymət sahəsinə yazmaq olmaz.',
-        '4.3. AI qiymət nişanı bazar müqayisəsidir — satıcı qiyməti qəsdən manipulyasiya etməməlidir.',
+        '4.3. Qiymət tam satış qiyməti olmalıdır — ilkin ödəniş və ya aldadıcı məbləğ qadağandır.',
       ],
     },
     {
