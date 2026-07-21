@@ -364,6 +364,9 @@ const ru: TranslationDictionary = {
   'listing.create.step.details':    'Данные',
   'listing.create.step.media':      'Медиа',
   'listing.create.step.review':     'Проверка',
+  'listing.create.group.body':      'Кузов и поколение',
+  'listing.create.group.appearance':'Внешний вид',
+  'listing.create.group.listing':   'Цена и место',
 
   'listing.create.generation':      'Поколение',
   'listing.create.drivetrain':      'Привод',

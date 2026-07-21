@@ -151,6 +151,23 @@ const SCROLLABLE_INCOMPLETE = new Set<SectionId>([
   'extras',
 ]);
 
+function FormGroup({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="border-b border-gray-100 bg-gray-50 px-4 py-2.5 sm:px-5">
+        <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-500">{title}</h2>
+      </div>
+      <div className="space-y-4 px-4 py-4 sm:px-5 sm:py-5">{children}</div>
+    </div>
+  );
+}
+
 function FormSection({
   id,
   label,
@@ -169,7 +186,7 @@ function FormSection({
   selectedLabel?: string;
   onClearSelected?: () => void;
   clearLabel?: string;
-  /** Skip section divider — for fields grouped in a shared row. */
+  /** Skip field chrome — for fields grouped in a shared row. */
   bare?: boolean;
 }) {
   const collapsed = Boolean(selectedLabel && onClearSelected);
@@ -177,17 +194,10 @@ function FormSection({
   // Selected sections collapse to a single "label — chip" row so the finished
   // steps stay compact and the open step stands out.
   return (
-    <section
-      id={sectionDomId(id)}
-      className={cn(
-        'scroll-mt-24',
-        !bare && 'border-b border-gray-100 last:border-b-0 last:pb-0',
-        !bare && (collapsed ? 'pb-3.5' : 'pb-5'),
-      )}
-    >
+    <section id={sectionDomId(id)} className={cn('scroll-mt-24', !bare && 'space-y-0')}>
       {collapsed ? (
-        <div className="flex items-center gap-4">
-          <h3 className="w-24 shrink-0 text-sm font-medium text-gray-500">{label}</h3>
+        <div className="flex items-center gap-3">
+          <h3 className="w-20 shrink-0 text-sm font-medium text-gray-500 sm:w-24">{label}</h3>
           <button
             type="button"
             onClick={onClearSelected}
@@ -209,8 +219,11 @@ function FormSection({
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
-          <h3 className="text-sm font-semibold text-gray-900">{label}</h3>
+        <div className={cn(bare ? undefined : 'space-y-2.5')}>
+          {!bare && <h3 className="text-sm font-semibold text-gray-900">{label}</h3>}
+          {bare && label ? (
+            <label className="mb-1.5 block text-sm font-medium text-gray-700">{label}</label>
+          ) : null}
           {children}
         </div>
       )}
@@ -435,7 +448,8 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
+      <FormGroup title={t('listing.create.step.vehicle')}>
       <FormSection
         id="make"
         label={t('car.make')}
@@ -563,8 +577,10 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
           />
         </FormSection>
       )}
+      </FormGroup>
 
       {showBody && (
+        <FormGroup title={t('listing.create.group.body')}>
         <FormSection id="body" label={t('car.body')} error={err('body')}>
           <BodyTypeMenu
             makeId={form.makeId}
@@ -596,34 +612,38 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
             }}
           />
         </FormSection>
+
+        {showGeneration && (
+          <FormSection id="generation" label={t('listing.create.generation')} error={err('generation')}>
+            <GenerationPicker
+              generations={profile?.generations ?? []}
+              value={form.generationId}
+              onChange={(gen) => {
+                const label = [gen.yearsLabel, gen.name].filter(Boolean).join(', ');
+                onChange({
+                  generationId: gen.id,
+                  generationName: label,
+                  fuelTypeId: '',
+                  drivetrainId: '',
+                  drivetrain: '',
+                  transmissionId: '',
+                  modificationId: '',
+                  fuelType: '',
+                  transmission: '',
+                  engineSize: '',
+                  horsepower: '',
+                  color: '',
+                });
+              }}
+            />
+          </FormSection>
+        )}
+      </FormGroup>
       )}
 
-      {showGeneration && (
-        <FormSection id="generation" label={t('listing.create.generation')} error={err('generation')}>
-          <GenerationPicker
-            generations={profile?.generations ?? []}
-            value={form.generationId}
-            onChange={(gen) => {
-              const label = [gen.yearsLabel, gen.name].filter(Boolean).join(', ');
-              onChange({
-                generationId: gen.id,
-                generationName: label,
-                fuelTypeId: '',
-                drivetrainId: '',
-                drivetrain: '',
-                transmissionId: '',
-                modificationId: '',
-                fuelType: '',
-                transmission: '',
-                engineSize: '',
-                horsepower: '',
-                color: '',
-              });
-            }}
-          />
-        </FormSection>
-      )}
-
+      {(showFuel || showDrivetrain || showTransmission || showModification || showEngineSpecs
+        || (showColorBlock && (profile?.seats?.length ?? 0) > 0)) && (
+        <FormGroup title={t('listing.create.step.specs')}>
       {showFuel && (
         <FormSection id="fuelType" label={t('car.fuel')} error={err('fuelType')}>
           <ChipPicker
@@ -731,10 +751,8 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
         </FormSection>
       )}
 
-      {showColorBlock && (
-        <>
-          {(profile?.seats?.length ?? 0) > 0 && (
-            <section className="space-y-3 border-b border-gray-100 pb-5">
+          {showColorBlock && (profile?.seats?.length ?? 0) > 0 && (
+            <div className="space-y-2.5">
               <h3 className="text-sm font-semibold text-gray-900">{t('listing.create.seats')}</h3>
               <div className="flex flex-wrap gap-2">
                 {(profile?.seats ?? []).map((n) => {
@@ -756,9 +774,13 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
                   );
                 })}
               </div>
-            </section>
+            </div>
           )}
+        </FormGroup>
+      )}
 
+      {showColorBlock && (
+        <FormGroup title={t('listing.create.group.appearance')}>
           {meta && (
             <FormSection id="color" label={t('car.color')} error={err('color')}>
               <ColorMenu
@@ -769,86 +791,90 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
               />
             </FormSection>
           )}
+        </FormGroup>
+      )}
 
-          {hasMarkets && Boolean(form.color.trim()) && (
-            <FormSection id="market" label={t('listing.create.market')} error={err('market')}>
-              <ChipPicker
-                options={meta?.markets ?? []}
-                value={form.marketId}
-                onChange={(opt) => onChange({ marketId: opt.id, marketName: opt.name })}
+      {showColorBlock && hasMarkets && Boolean(form.color.trim()) && (
+        <FormGroup title={t('listing.create.market')}>
+          <FormSection id="market" label="" bare error={err('market')}>
+            <ChipPicker
+              options={meta?.markets ?? []}
+              value={form.marketId}
+              onChange={(opt) => onChange({ marketId: opt.id, marketName: opt.name })}
+            />
+          </FormSection>
+        </FormGroup>
+      )}
+
+      {showListingSpecs && hasExtras && (
+        <FormGroup title={t('listing.create.extras')}>
+          <FormSection id="extras" label="" bare>
+            <ExtrasPicker
+              options={meta?.extras ?? []}
+              value={form.extras}
+              onChange={(extras) => onChange({ extras })}
+            />
+          </FormSection>
+        </FormGroup>
+      )}
+
+      {showListingSpecs && (
+        <FormGroup title={t('listing.create.group.listing')}>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <FormSection id="price" label={`${t('car.price')} (AZN)`} error={err('price')} bare>
+              <Input
+                type="text"
+                inputMode="numeric"
+                placeholder={formatGroupedDigits('25000')}
+                value={formatGroupedDigits(form.price)}
+                onChange={(e) => onChange({ price: parseGroupedDigits(e.target.value) })}
               />
             </FormSection>
-          )}
 
-          {showListingSpecs && hasExtras && (
-            <FormSection id="extras" label={t('listing.create.extras')}>
-              <ExtrasPicker
-                options={meta?.extras ?? []}
-                value={form.extras}
-                onChange={(extras) => onChange({ extras })}
+            <FormSection id="mileage" label={`${t('car.mileage')} (km)`} error={err('mileage')} bare>
+              <Input
+                type="text"
+                inputMode="numeric"
+                placeholder={formatGroupedDigits('80000')}
+                value={formatGroupedDigits(form.mileage)}
+                onChange={(e) => onChange({ mileage: parseGroupedDigits(e.target.value) })}
               />
             </FormSection>
-          )}
+          </div>
 
-          {showListingSpecs && (
-            <>
-              <div className="grid grid-cols-1 gap-4 border-b border-gray-100 pb-5 sm:grid-cols-2">
-                <FormSection id="price" label={`${t('car.price')} (AZN)`} error={err('price')} bare>
-                  <Input
-                    type="text"
-                    inputMode="numeric"
-                    placeholder={formatGroupedDigits('25000')}
-                    value={formatGroupedDigits(form.price)}
-                    onChange={(e) => onChange({ price: parseGroupedDigits(e.target.value) })}
-                  />
-                </FormSection>
+          <FormSection id="location" label={t('car.location')} error={err('location')}>
+            <CityGridPicker
+              value={form.location}
+              onChange={(location) => onChange({ location })}
+              error={err('location')}
+            />
+          </FormSection>
 
-                <FormSection id="mileage" label={`${t('car.mileage')} (km)`} error={err('mileage')} bare>
-                  <Input
-                    type="text"
-                    inputMode="numeric"
-                    placeholder={formatGroupedDigits('80000')}
-                    value={formatGroupedDigits(form.mileage)}
-                    onChange={(e) => onChange({ mileage: parseGroupedDigits(e.target.value) })}
-                  />
-                </FormSection>
-              </div>
-
-              <FormSection id="location" label={t('car.location')} error={err('location')}>
-                <CityGridPicker
-                  value={form.location}
-                  onChange={(location) => onChange({ location })}
-                  error={err('location')}
-                />
-              </FormSection>
-
-              <ListingBadgePicker
-                title={t('car.listingBadges')}
-                value={{
-                  isOfficial: form.isOfficial,
-                  hasShowroom: form.hasShowroom,
-                  vinVerified: form.vinVerified,
-                  availableByOrder: form.availableByOrder,
-                  barterPossible: form.barterPossible,
-                  creditAvailable: form.creditAvailable,
-                  creditRate: form.creditRate ? Number(form.creditRate) : null,
-                }}
-                onChange={(patch) => {
-                  const { creditRate, ...rest } = patch;
-                  onChange({
-                    ...rest,
-                    ...(creditRate !== undefined
-                      ? { creditRate: creditRate != null ? String(creditRate) : '' }
-                      : {}),
-                  });
-                }}
-                getLabel={(key) => badgeLabel(key, t)}
-                creditRateLabel={t('car.creditRate.label')}
-                hiddenKeys={salonActive ? [] : ['availableByOrder']}
-              />
-            </>
-          )}
-        </>
+          <ListingBadgePicker
+            title={t('car.listingBadges')}
+            value={{
+              isOfficial: form.isOfficial,
+              hasShowroom: form.hasShowroom,
+              vinVerified: form.vinVerified,
+              availableByOrder: form.availableByOrder,
+              barterPossible: form.barterPossible,
+              creditAvailable: form.creditAvailable,
+              creditRate: form.creditRate ? Number(form.creditRate) : null,
+            }}
+            onChange={(patch) => {
+              const { creditRate, ...rest } = patch;
+              onChange({
+                ...rest,
+                ...(creditRate !== undefined
+                  ? { creditRate: creditRate != null ? String(creditRate) : '' }
+                  : {}),
+              });
+            }}
+            getLabel={(key) => badgeLabel(key, t)}
+            creditRateLabel={t('car.creditRate.label')}
+            hiddenKeys={salonActive ? [] : ['availableByOrder']}
+          />
+        </FormGroup>
       )}
     </div>
   );

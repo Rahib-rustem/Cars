@@ -170,14 +170,12 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
           <p className="mt-1 text-sm text-gray-500">{t('listing.create.subtitle')}</p>
         </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
-          <ListingDetailsForm
-            form={form}
-            errors={fieldErrors}
-            validationAttempt={validationAttempt}
-            onChange={patch}
-          />
-        </div>
+        <ListingDetailsForm
+          form={form}
+          errors={fieldErrors}
+          validationAttempt={validationAttempt}
+          onChange={patch}
+        />
 
         {colorSelected && (
           <div

@@ -372,6 +372,9 @@ const en: TranslationDictionary = {
   'listing.create.step.details':    'Details',
   'listing.create.step.media':      'Media',
   'listing.create.step.review':     'Review',
+  'listing.create.group.body':      'Body & generation',
+  'listing.create.group.appearance':'Appearance',
+  'listing.create.group.listing':   'Price & location',
 
   'listing.create.generation':      'Generation',
   'listing.create.drivetrain':      'Drivetrain',

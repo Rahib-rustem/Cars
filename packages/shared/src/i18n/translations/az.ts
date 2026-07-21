@@ -382,6 +382,9 @@ const az = {
   'listing.create.step.details':    'Məlumatlar',
   'listing.create.step.media':      'Media',
   'listing.create.step.review':     'Yoxlama',
+  'listing.create.group.body':      'Kuzov və nəsil',
+  'listing.create.group.appearance':'Görünüş',
+  'listing.create.group.listing':   'Qiymət və yer',
 
   'listing.create.generation':      'Nəsil',
   'listing.create.drivetrain':      'Ötürücü',
