@@ -43,7 +43,10 @@ public class OpenAiPolicyFallbackClient {
                     You are a car marketplace listing moderator for Azerbaijan.
                     Respond ONLY with JSON:
                     {"decision":"APPROVE"|"REJECT"|"REVIEW","confidence":0.0,"messageAz":"...","reasons":[{"code":"X"}]}
-                    
+
+                    You cannot see photos or video. If the listing mentions media or you cannot verify brand consistency, prefer REVIEW (not APPROVE).
+                    Hard REJECT for contact-in-description, NSFW text, scam language.
+
                     Listing: %s %s %s, price=%s, mileage=%s, location=%s
                     description=%s
                     """.formatted(

@@ -64,11 +64,11 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
   const colorSelected = Boolean(form.color.trim());
   const detailsReady = useMemo(
     () => validateDetails(form, hasCascade, { hasMods, hasMarkets }).length === 0,
-    [form, hasCascade, hasMods, hasMarkets],
+    [form, hasCascade, hasMods, hasMarkets]
   );
   const mediaReady = useMemo(
     () => validateStep3(form, pendingImages.length).length === 0,
-    [form, pendingImages.length],
+    [form, pendingImages.length]
   );
 
   function patch(update: Partial<ListingFormState>) {
@@ -77,7 +77,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
       if (prev.length === 0) return prev;
       const next = { ...form, ...update };
       return validateDetails(next, hasCascade, { hasMods, hasMarkets }).filter((key) =>
-        prev.includes(key),
+        prev.includes(key)
       );
     });
   }
@@ -139,16 +139,15 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
       }
 
       const created = await dashboardApi.createListing(
-        formToRequest({ ...form, imageUrls, videoUrl }),
+        formToRequest({ ...form, imageUrls, videoUrl })
       );
       setSubmitStatus(AsyncStatus.SUCCESS);
       setShowOtpGate(false);
 
       const role = authRole ?? user?.role;
       const destination =
-        successPath ??
-        (role === 'DEALER' || role === 'ADMIN' ? '/dashboard/listings' : '/account');
-      // Show the moderation outcome first; navigate when the user dismisses it
+        successPath ?? (role === 'DEALER' || role === 'ADMIN' ? '/dashboard/listings' : '/account');
+      // Listing is created as pending; approve/reject arrives later via notifications
       setResultDestination(destination);
       setSubmitResult(created);
     } catch (err: unknown) {
@@ -182,7 +181,9 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
             id="listing-section-photos"
             className="scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6"
           >
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('listing.create.step.media')}</h2>
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">
+              {t('listing.create.step.media')}
+            </h2>
             {fieldErrors.includes('photos') && (
               <Alert variant="error" className="mb-4">
                 {t('listing.validation.photos')}
@@ -220,7 +221,9 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
 
         {colorSelected && detailsReady && mediaReady && (
           <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('listing.create.step.review')}</h2>
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">
+              {t('listing.create.step.review')}
+            </h2>
             <Step4Review form={form} showGuestHint={!isAuthenticated} />
           </div>
         )}
@@ -233,7 +236,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
               {t('listing.create.agreePrefix')}{' '}
               <Link
                 href="/pages/terms-and-conditions"
-                className="font-medium text-primary-700 underline-offset-2 hover:underline"
+                className="text-primary-700 font-medium underline-offset-2 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -242,7 +245,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
               {t('listing.create.agreeAnd')}{' '}
               <Link
                 href="/pages/rules"
-                className="font-medium text-primary-700 underline-offset-2 hover:underline"
+                className="text-primary-700 font-medium underline-offset-2 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -14,7 +14,7 @@ import {
 } from '@/shared/config/contentNav';
 import type { InfoPageId } from '@cars/shared/info';
 import type { Locale } from '@cars/shared/i18n';
-import { Badge, Button, FormPageSkeleton } from '@cars/ui/components';
+import { Badge, Button, ContentEditorSkeleton } from '@cars/ui/components';
 import { ContentLocaleEditor } from '../components/ContentLocaleEditor';
 import { t } from '@/shared/utils/t';
 import { usePermissions, useAuth } from '@/shared/hooks/usePermissions';
@@ -122,7 +122,7 @@ export function ContentPageManageView() {
       </div>
 
       {isLoading ? (
-        <FormPageSkeleton sections={2} />
+        <ContentEditorSkeleton />
       ) : (
         <ContentLocaleEditor
           pageId={navItem.pageId as InfoPageId}

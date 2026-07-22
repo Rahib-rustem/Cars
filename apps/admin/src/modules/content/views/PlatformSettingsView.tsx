@@ -5,7 +5,7 @@ import {
   useGetPlatformSettingsQuery,
   useUpdatePlatformSettingMutation,
 } from '@/services/endpoints/content/platformSettingsApi';
-import { Button, Input, FormPageSkeleton, Alert } from '@cars/ui/components';
+import { Button, Input, SettingsFieldsSkeleton, Alert } from '@cars/ui/components';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { useToast } from '@cars/ui/overlays';
 import { t } from '@/shared/utils/t';
@@ -41,7 +41,7 @@ export function PlatformSettingsView() {
 
       <PermissionGate permission="settings.manage" fallback={<Alert variant="error">{t('admin.content.settingsDenied')}</Alert>}>
         {isLoading ? (
-          <FormPageSkeleton sections={2} />
+          <SettingsFieldsSkeleton />
         ) : (
           <div className="space-y-4 max-w-2xl">
             {(settings ?? []).map((s) => (

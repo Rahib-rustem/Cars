@@ -30,6 +30,8 @@ public class GeminiModerationClient {
     private static final BigDecimal OUTPUT_PER_M = new BigDecimal("2.50");
     private static final int MAX_IMAGES = 6;
     private static final int MAX_IMAGE_BYTES = 1_500_000;
+    /** Inline video for Gemini; larger files are skipped and force REVIEW. */
+    private static final int MAX_VIDEO_BYTES = 8_000_000;
 
     private final ObjectMapper objectMapper;
     private final AiSettingsService aiSettingsService;
@@ -48,10 +50,15 @@ public class GeminiModerationClient {
         String model = aiSettingsService.get("gemini_model", "gemini-2.5-flash");
         long start = System.currentTimeMillis();
         try {
-            List<Map<String, Object>> parts = new ArrayList<>();
-            parts.add(Map.of("text", buildPrompt(car)));
+            List<CarMedia> media = car.getMedia() == null ? List.of() : car.getMedia();
+            boolean videoPresent = media.stream().anyMatch(m -> m.getMediaType() == MediaType.VIDEO
+                    && m.getUrl() != null && !m.getUrl().isBlank());
+            boolean videoAttached = false;
 
-            List<String> imageUrls = car.getMedia() == null ? List.of() : car.getMedia().stream()
+            List<Map<String, Object>> parts = new ArrayList<>();
+            parts.add(Map.of("text", buildPrompt(car, videoPresent)));
+
+            List<String> imageUrls = media.stream()
                     .filter(m -> m.getMediaType() == MediaType.IMAGE)
                     .sorted((a, b) -> Boolean.compare(b.isPrimary(), a.isPrimary()))
                     .map(CarMedia::getUrl)
@@ -60,14 +67,34 @@ public class GeminiModerationClient {
                     .toList();
 
             for (String url : imageUrls) {
-                byte[] bytes = fetchImageBytes(url);
+                byte[] bytes = fetchBytes(url, MAX_IMAGE_BYTES);
                 if (bytes == null || bytes.length == 0) {
                     continue;
                 }
                 Map<String, Object> inline = new HashMap<>();
-                inline.put("mime_type", guessMime(url));
+                inline.put("mime_type", guessImageMime(url));
                 inline.put("data", Base64.getEncoder().encodeToString(bytes));
                 parts.add(Map.of("inline_data", inline));
+            }
+
+            if (videoPresent) {
+                String videoUrl = media.stream()
+                        .filter(m -> m.getMediaType() == MediaType.VIDEO)
+                        .map(CarMedia::getUrl)
+                        .filter(u -> u != null && !u.isBlank())
+                        .findFirst()
+                        .orElse(null);
+                byte[] videoBytes = videoUrl == null ? null : fetchBytes(videoUrl, MAX_VIDEO_BYTES);
+                if (videoBytes != null && videoBytes.length > 0) {
+                    Map<String, Object> inline = new HashMap<>();
+                    inline.put("mime_type", guessVideoMime(videoUrl));
+                    inline.put("data", Base64.getEncoder().encodeToString(videoBytes));
+                    parts.add(Map.of("inline_data", inline));
+                    videoAttached = true;
+                } else {
+                    log.info("Listing {} has video but it could not be attached for Gemini moderation",
+                            car.getId());
+                }
             }
 
             Map<String, Object> body = Map.of(
@@ -92,33 +119,66 @@ public class GeminiModerationClient {
                     .retrieve()
                     .body(String.class);
 
-            return parseResponse(response, (int) (System.currentTimeMillis() - start), "gemini_flash");
+            PolicyModerationResult result = parseResponse(
+                    response, (int) (System.currentTimeMillis() - start), "gemini_flash");
+
+            // Never auto-approve when a listing video could not be inspected.
+            if (videoPresent && !videoAttached
+                    && result.available()
+                    && result.decision() == ModerationDecision.APPROVE) {
+                List<String> codes = new ArrayList<>(
+                        result.reasonCodes() == null ? List.of() : result.reasonCodes());
+                codes.add("VIDEO_UNVERIFIED");
+                return new PolicyModerationResult(
+                        ModerationDecision.REVIEW,
+                        result.confidence() == null
+                                ? new BigDecimal("0.40")
+                                : result.confidence().min(new BigDecimal("0.50")),
+                        result.provider(),
+                        "Video AI yoxlamasına əlavə edilmədi — REVIEW.",
+                        codes,
+                        result.rawJson(),
+                        result.tokensIn(),
+                        result.tokensOut(),
+                        result.costUsd(),
+                        result.latencyMs(),
+                        true
+                );
+            }
+            return result;
         } catch (Exception e) {
             log.warn("Gemini moderation failed: {}", e.getMessage());
             return PolicyModerationResult.unavailable("gemini_flash", "Gemini xətası: " + e.getMessage());
         }
     }
 
-    private byte[] fetchImageBytes(String url) {
+    private byte[] fetchBytes(String url, int maxBytes) {
         try {
             try (InputStream in = URI.create(url).toURL().openStream()) {
-                byte[] data = in.readNBytes(MAX_IMAGE_BYTES + 1);
-                if (data.length > MAX_IMAGE_BYTES) {
+                byte[] data = in.readNBytes(maxBytes + 1);
+                if (data.length > maxBytes) {
                     return null;
                 }
                 return data;
             }
         } catch (Exception e) {
-            log.debug("Skip image for moderation {}: {}", url, e.getMessage());
+            log.debug("Skip media for moderation {}: {}", url, e.getMessage());
             return null;
         }
     }
 
-    private static String guessMime(String url) {
+    private static String guessImageMime(String url) {
         String lower = url.toLowerCase();
         if (lower.contains(".png")) return "image/png";
         if (lower.contains(".webp")) return "image/webp";
         return "image/jpeg";
+    }
+
+    private static String guessVideoMime(String url) {
+        String lower = url.toLowerCase();
+        if (lower.contains(".webm")) return "video/webm";
+        if (lower.contains(".mov")) return "video/quicktime";
+        return "video/mp4";
     }
 
     PolicyModerationResult parseResponse(String response, int latencyMs, String provider) throws Exception {
@@ -199,16 +259,23 @@ public class GeminiModerationClient {
         return in.add(out);
     }
 
-    private static String buildPrompt(Car car) {
+    private static String buildPrompt(Car car, boolean videoPresent) {
         return """
                 You are a car marketplace listing moderator for Azerbaijan (avtoline.az), following Avtoline marketplace rules.
                 Decide if this listing may be published. Respond ONLY with JSON:
                 {
                   "decision": "APPROVE" | "REJECT" | "REVIEW",
                   "confidence": 0.0-1.0,
-                  "messageAz": "user-facing Azerbaijani reason if REJECT/REVIEW",
+                  "messageAz": "user-facing Azerbaijani reason if REJECT/REVIEW — never mention AI, Gemini, OpenAI, or automation",
                   "reasons": [{"code":"CODE","messageAz":"..."}]
                 }
+
+                CRITICAL — brand / media consistency (Hard REJECT with code BRAND_MISMATCH):
+                - Declared make/model MUST match the vehicle visible in EVERY photo and in the video (if present).
+                - Example: listing says Lada but photos or video show Kia (or any other make) → REJECT BRAND_MISMATCH.
+                - If photos show one make and the video shows a different make → REJECT BRAND_MISMATCH.
+                - If you cannot identify the make in media but it clearly conflicts with the declared make → REJECT BRAND_MISMATCH.
+                - messageAz for brand issues: "Şəkil və ya video elanda göstərilən marka/modellə uyğun gəlmir."
 
                 Hard REJECT (use reason code POLICY_VIOLATION or more specific; for NSFW/porn/hate/scam set messageAz exactly:
                 "Tələblərə uyğun olmayan kontent paylaşımı"):
@@ -216,20 +283,24 @@ public class GeminiModerationClient {
                 - Hate, insults, threats, discrimination in description or media
                 - Scam, phishing, stolen vehicle signals, fake documents
                 - Screenshots of other sites, watermarked/logoed photos, phone numbers written on photos
-                - AI-generated / synthetic car photos (not real vehicle photos)
+                - Synthetic / fake car photos (not real vehicle photos)
                 - Photos that do not show the actual car for sale (stock-only, unrelated objects)
                 - Contact info in description (phone, WhatsApp, Instagram, other site URLs)
                 - Price that is clearly not the full sale price (deposit-only / "ilkin ödəniş")
                 - Duplicate spam / unrelated non-vehicle ads
 
-                REVIEW if uncertain (blurry media, borderline watermark, incomplete exterior angles).
-                APPROVE normal legitimate used/new car listings with real photos.
+                REVIEW if uncertain (blurry media, borderline watermark, incomplete exterior angles,
+                or declared make is plausible but you are not confident).
+                APPROVE only when ALL attached media clearly matches the declared make/model and policy is OK.
+                Never write the words AI, Gemini, OpenAI, or "avtomatik" in messageAz.
 
+                Listing media: images attached below; videoPresent=%s
                 Listing:
                 make=%s model=%s year=%s price=%s mileage=%s fuel=%s transmission=%s
                 color=%s body=%s location=%s vin=%s
                 description=%s
                 """.formatted(
+                videoPresent,
                 car.getMake(), car.getModel(), car.getYear(), car.getPrice(), car.getMileage(),
                 car.getFuelType(), car.getTransmission(), car.getColor(), car.getBodyType(),
                 car.getLocation(), car.getVin(),
@@ -237,4 +308,3 @@ public class GeminiModerationClient {
         );
     }
 }
-

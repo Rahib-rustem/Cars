@@ -19,6 +19,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.math.BigDecimal;
 
@@ -194,14 +196,12 @@ public class CarService {
         car.setSlug(slugService.generateCarSlug(car.getMake(), car.getModel(), car.getYear(), car.getId()));
         car = carRepository.save(car);
         attachMedia(car, request.getImageUrls(), request.getVideoUrl());
-        // Reload with media for moderation
         car = carRepository.findById(car.getId()).orElse(car);
         if (notifyReview) {
-            car = listingModerationService.moderateAfterSubmit(car);
-            if (car.getStatus() == CarStatus.PENDING_REVIEW) {
-                notificationService.listingSubmittedForReview(car);
-                notificationService.listingSubmittedForSeller(car);
-            }
+            // Return immediately as pending; AI moderation runs async.
+            // Approve/reject outcomes are delivered via notifications only.
+            notificationService.listingSubmittedForSeller(car);
+            scheduleAsyncModeration(car.getId());
         }
         return CarResponse.from(car);
     }
@@ -226,7 +226,6 @@ public class CarService {
     }
 
     private CarResponse applyCarUpdate(Car car, CreateCarRequest request) {
-        CarStatus previousStatus = car.getStatus();
         boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
         Dealer dealer = car.getDealer();
         if (byOrder && (dealer == null || !dealer.isSalonActive())) {
@@ -270,13 +269,23 @@ public class CarService {
         car = carRepository.save(car);
         replaceMedia(car, request.getImageUrls(), request.getVideoUrl());
         car = carRepository.findById(car.getId()).orElse(car);
-        car = listingModerationService.moderateAfterSubmit(car);
-        if (car.getStatus() == CarStatus.PENDING_REVIEW
-                && previousStatus != CarStatus.PENDING_REVIEW) {
-            notificationService.listingSubmittedForReview(car);
-            notificationService.listingSubmittedForSeller(car);
-        }
+        notificationService.listingSubmittedForSeller(car);
+        scheduleAsyncModeration(car.getId());
         return CarResponse.from(car);
+    }
+
+    /** Ensure the listing row + media are committed before background AI runs. */
+    private void scheduleAsyncModeration(Long carId) {
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    listingModerationService.moderateAfterSubmitAsync(carId);
+                }
+            });
+        } else {
+            listingModerationService.moderateAfterSubmitAsync(carId);
+        }
     }
 
     @Transactional

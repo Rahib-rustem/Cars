@@ -6,6 +6,7 @@ import java.util.Set;
 
 /**
  * User-facing rejection messages (AZ primary). Keep in sync with admin reject presets / i18n.
+ * Never expose AI / provider names to sellers.
  */
 public final class RejectionReasons {
 
@@ -33,6 +34,33 @@ public final class RejectionReasons {
     public static final String PHONE_REQUIRED =
             "Əlaqə telefonu düzgün qeyd olunmalıdır.";
 
+    public static final String BRAND_MISMATCH =
+            "Şəkil və ya video elanda göstərilən marka/modellə uyğun gəlmir.";
+
+    /**
+     * Seller-facing copy when a check needs a human moderator.
+     * Never mention AI / providers here.
+     */
+    public static final String NEEDS_MANUAL_REVIEW =
+            "Elan əlavə yoxlamaya göndərildi. Moderator yoxladıqdan sonra yayımlanacaq.";
+
+    // ── Internal / admin event log messages (AI wording OK) ──
+
+    public static final String LOG_AI_CHECK_INCOMPLETE =
+            "AI yoxlaması tamamlanmadı — admin növbəsinə göndərildi.";
+
+    public static final String LOG_AI_DISABLED =
+            "AI moderasiya söndürülüb — admin növbəsinə göndərildi.";
+
+    public static final String LOG_AI_APPROVED_AWAITING_ADMIN =
+            "AI təsdiqlədi — admin yoxlaması gözlənilir (təsdiqlənməmiş istifadəçi).";
+
+    public static final String LOG_VIDEO_UNVERIFIED =
+            "Video AI yoxlamasına əlavə edilmədi — REVIEW.";
+
+    public static final String LOG_MEDIA_BLIND_FALLBACK =
+            "OpenAI text fallback — media yoxlanılmayıb, REVIEW.";
+
     private static final Set<String> CONTENT_CODES = Set.of(
             "SAFETY_FLAGGED",
             "NSFW",
@@ -50,14 +78,25 @@ public final class RejectionReasons {
             "POLICY_VIOLATION"
     );
 
+    private static final Set<String> BRAND_CODES = Set.of(
+            "BRAND_MISMATCH",
+            "MAKE_MISMATCH",
+            "MODEL_MISMATCH",
+            "VIDEO_MISMATCH",
+            "MEDIA_BRAND_MISMATCH"
+    );
+
     private RejectionReasons() {}
 
-    /** Prefer standard content message for policy/safety rejects. */
+    /** Prefer standard content message for policy/safety rejects. Never leak AI wording. */
     public static String forAiReject(List<String> reasonCodes, String modelMessage) {
         if (reasonCodes != null) {
             for (String code : reasonCodes) {
                 if (code == null) continue;
                 String c = code.toUpperCase(Locale.ROOT);
+                if (BRAND_CODES.contains(c) || c.contains("BRAND") || c.contains("MISMATCH")) {
+                    return BRAND_MISMATCH;
+                }
                 if (CONTENT_CODES.contains(c) || c.contains("NSFW") || c.contains("PORN")
                         || c.contains("SEXUAL") || c.contains("HATE") || c.contains("SCAM")) {
                     return NONCOMPLIANT_CONTENT;
@@ -66,12 +105,46 @@ public final class RejectionReasons {
         }
         if (modelMessage != null && !modelMessage.isBlank()) {
             String lower = modelMessage.toLowerCase(Locale.ROOT);
+            if (mentionsAutomation(lower)) {
+                return NONCOMPLIANT_CONTENT;
+            }
+            if (lower.contains("marka") || lower.contains("brand") || lower.contains("uyğun gəlmir")
+                    || lower.contains("mismatch")
+                    || (lower.contains("lada") && lower.contains("kia"))) {
+                return BRAND_MISMATCH;
+            }
             if (lower.contains("nsfw") || lower.contains("porn") || lower.contains("seksual")
                     || lower.contains("təhqir") || lower.contains("scam") || lower.contains("saxta")) {
                 return NONCOMPLIANT_CONTENT;
             }
-            return modelMessage.trim();
+            return sanitizeUserFacing(modelMessage.trim());
         }
         return NONCOMPLIANT_CONTENT;
+    }
+
+    /** Strip / replace any automation wording before showing reason to a seller. */
+    public static String sanitizeUserFacing(String message) {
+        if (message == null || message.isBlank()) {
+            return NONCOMPLIANT_CONTENT;
+        }
+        if (mentionsAutomation(message.toLowerCase(Locale.ROOT))) {
+            return NONCOMPLIANT_CONTENT;
+        }
+        return message.trim();
+    }
+
+    private static boolean mentionsAutomation(String lower) {
+        return lower.contains("ai yoxlama")
+                || lower.contains("ai moderasiya")
+                || lower.contains("aı yoxlama")
+                || lower.contains("aı moderasiya")
+                || lower.contains("gemini")
+                || lower.contains("openai")
+                || lower.contains("chatgpt")
+                || lower.contains("gpt-")
+                || lower.contains("avtomatik yoxlama")
+                || lower.contains("avtomatik moderasiya")
+                || lower.matches(".*\\bai\\b.*")
+                || lower.matches(".*\\baı\\b.*");
     }
 }

@@ -13,7 +13,7 @@ import {
   useSaveContentPageMutation,
   useUnpublishContentPageMutation,
 } from '@/services/endpoints/content/contentApi';
-import { Button, Input, Badge, FormPageSkeleton, Skeleton } from '@cars/ui/components';
+import { Button, Input, Badge, ContentEditorSkeleton, Skeleton } from '@cars/ui/components';
 import { useConfirm, useToast } from '@cars/ui/overlays';
 import { ContentBodyEditor } from './ContentBodyEditor';
 import { TrashIcon } from '@cars/ui/icons';
@@ -171,7 +171,7 @@ export function ContentLocaleEditor({
   }
 
   if (ensuring) {
-    return <FormPageSkeleton sections={1} />;
+    return <ContentEditorSkeleton />;
   }
 
   if (!page) {

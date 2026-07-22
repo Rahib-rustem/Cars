@@ -12,7 +12,7 @@ import {
   useCreatePermissionsBatchMutation,
 } from '@/services/endpoints/roles/rolesApi';
 import type { AdminStaffDto } from '@cars/types';
-import { Button, Input, Badge, Alert, FormPageSkeleton, Select } from '@cars/ui/components';
+import { Button, Input, Badge, Alert, AdminTablePageSkeleton, Select } from '@cars/ui/components';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
 import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import { t } from '@/shared/utils/t';
@@ -295,7 +295,7 @@ export function AdminUsersView() {
     }
   }
 
-  if (isLoading) return <FormPageSkeleton sections={2} />;
+  if (isLoading) return <AdminTablePageSkeleton />;
 
   const staffLoadError =
     staffError && staffQueryError

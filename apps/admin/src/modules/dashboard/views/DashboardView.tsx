@@ -1,5 +1,5 @@
 import { useGetStatsQuery } from '@/services/endpoints/statistics/statisticsApi';
-import { Card, CardBody, DashboardSkeleton, Alert } from '@cars/ui/components';
+import { Card, CardBody, AdminDashboardSkeleton, Alert } from '@cars/ui/components';
 import { ListIcon, ClockIcon, BarChartIcon, BuildingIcon } from '@cars/ui/icons';
 import { KpiCard } from '@/shared/components/KpiCard';
 import { t } from '@/shared/utils/t';
@@ -11,7 +11,7 @@ import {
 export function DashboardView() {
   const { data: stats, isLoading, isError } = useGetStatsQuery();
 
-  if (isLoading) return <DashboardSkeleton />;
+  if (isLoading) return <AdminDashboardSkeleton />;
   if (isError || !stats) return <Alert variant="error">{t('common.noData')}</Alert>;
 
   const fuelChartData = Object.entries(stats.fuelTypeDistribution).map(([name, value]) => ({ name, value }));

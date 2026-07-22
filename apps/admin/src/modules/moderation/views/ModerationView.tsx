@@ -7,7 +7,7 @@ import {
 import type { AdminCar } from '@cars/types';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
-import { Button, Badge, EmptyState, Card, CardBody } from '@cars/ui/components';
+import { Button, Badge, EmptyState, Card, CardBody, ModerationCardsSkeleton } from '@cars/ui/components';
 import { ListingFeatureBadges } from '@cars/ui/listing-badges';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
 import { CheckIcon, EyeIcon, XCircleIcon } from '@cars/ui/icons';
@@ -208,7 +208,9 @@ export function ModerationView() {
             </div>
           )}
         />
-      ) : loading ? null : empty ? (
+      ) : loading ? (
+        <ModerationCardsSkeleton />
+      ) : empty ? (
         <EmptyState icon="✅" title={t('admin.mod.empty')} description={t('admin.mod.empty.desc')} />
       ) : (
         <>

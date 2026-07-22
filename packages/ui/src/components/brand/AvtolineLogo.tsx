@@ -10,8 +10,8 @@ type Props = {
 } & SVGProps<SVGSVGElement>;
 
 /**
- * Avtoline brand mark + wordmark — fits the white header (h-16) and orange primary.
- * Mark: rounded tile with a stylized road / horizon line (not a car clipart).
+ * Avtoline brand mark + wordmark.
+ * Mark: “A” monogram pierced by dual speed streaks — motion-first, not car clipart.
  */
 export function AvtolineLogo({
   className,
@@ -23,7 +23,7 @@ export function AvtolineLogo({
   const text = size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-3xl' : 'text-xl';
 
   return (
-    <span className={cn('inline-flex items-center gap-2', className)}>
+    <span className={cn('inline-flex items-center gap-2.5', className)}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width={mark}
@@ -34,22 +34,19 @@ export function AvtolineLogo({
         {...props}
       >
         <rect width="32" height="32" rx="8" fill="#ea580c" />
+        {/* Left leg of A */}
         <path
-          d="M7 20.5c2.2-4.5 6.2-7 9-7s6.8 2.5 9 7"
-          stroke="white"
-          strokeWidth="2"
-          strokeLinecap="round"
-          opacity="0.95"
+          fill="white"
+          d="M16 5.8 9.05 24.8H5.9L14.35 5.8H16Z"
         />
+        {/* Right leg of A */}
         <path
-          d="M8 14h16"
-          stroke="white"
-          strokeWidth="2"
-          strokeLinecap="round"
-          opacity="0.55"
+          fill="white"
+          d="M16 5.8h1.65L26.1 24.8h-3.15L16 5.8Z"
         />
-        <circle cx="12.5" cy="21.5" r="1.6" fill="white" />
-        <circle cx="19.5" cy="21.5" r="1.6" fill="white" />
+        {/* Dual speed streaks */}
+        <rect x="4.75" y="13.85" width="22.5" height="2.35" rx="1.15" fill="white" />
+        <rect x="4.75" y="17.55" width="22.5" height="2.35" rx="1.15" fill="white" />
       </svg>
       {withWordmark ? (
         <span className={cn('font-bold tracking-tight', text)}>

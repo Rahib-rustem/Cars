@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,14 +37,39 @@ public class ListingModerationService {
     @Value("${app.ai.moderation.enabled:true}")
     private boolean moderationEnabledProp;
 
+    /**
+     * Runs moderation off the request thread so create/update can return PENDING immediately.
+     */
+    @Async("moderationExecutor")
+    @Transactional
+    public void moderateAfterSubmitAsync(Long carId) {
+        Car car = carRepository.findById(carId).orElse(null);
+        if (car == null) {
+            log.warn("Async moderation skipped — car {} not found", carId);
+            return;
+        }
+        if (car.getStatus() != CarStatus.PENDING_REVIEW) {
+            log.info("Async moderation skipped — car {} status is {}", carId, car.getStatus());
+            return;
+        }
+        try {
+            moderateAfterSubmit(car);
+        } catch (Exception e) {
+            log.error("Async moderation failed for car {}: {}", carId, e.getMessage(), e);
+            carRepository.findById(carId).ifPresent(c -> {
+                if (c.getStatus() == CarStatus.PENDING_REVIEW) {
+                    pending(c, "async_error", ModerationDecision.FAILED, null, null,
+                            RejectionReasons.LOG_AI_CHECK_INCOMPLETE);
+                }
+            });
+        }
+    }
+
     @Transactional
     public Car moderateAfterSubmit(Car car) {
         if (!isModerationEnabled()) {
-            car.setStatus(CarStatus.PENDING_REVIEW);
-            car.setModerationDecision(ModerationDecision.REVIEW.name());
-            car.setModerationProvider("disabled");
-            car.setModerationCheckedAt(LocalDateTime.now());
-            return carRepository.save(car);
+            return pending(car, "disabled", ModerationDecision.REVIEW, null, null,
+                    RejectionReasons.LOG_AI_DISABLED);
         }
 
         User seller = car.getSellerUser();
@@ -97,7 +123,7 @@ public class ListingModerationService {
         if (!policy.available() || policy.decision() == ModerationDecision.FAILED) {
             return pending(car, policy.provider() != null ? policy.provider() : "failed",
                     ModerationDecision.FAILED, null, policy.rawJson(),
-                    "AI yoxlaması tamamlanmadı — admin növbəsinə göndərildi.");
+                    RejectionReasons.LOG_AI_CHECK_INCOMPLETE);
         }
 
         if (policy.decision() == ModerationDecision.REJECT) {
@@ -108,9 +134,26 @@ public class ListingModerationService {
 
         boolean lowConfidence = policy.confidence() != null
                 && policy.confidence().compareTo(new BigDecimal("0.55")) < 0;
-        if (policy.decision() == ModerationDecision.REVIEW || lowConfidence) {
-            return pending(car, policy.provider(), ModerationDecision.REVIEW, policy.confidence(),
-                    policy.rawJson(), policy.userMessageAz());
+        boolean unverifiedVideo = policy.reasonCodes() != null
+                && policy.reasonCodes().stream().anyMatch(c ->
+                c != null && c.equalsIgnoreCase("VIDEO_UNVERIFIED"));
+        // Text-only fallback never saw photos/video — never auto-publish.
+        boolean mediaBlindFallback = "fallback_gpt".equals(policy.provider());
+        if (policy.decision() == ModerationDecision.REVIEW || lowConfidence
+                || unverifiedVideo || mediaBlindFallback) {
+            // Internal log may mention AI; sellers only get listingNeedsManualReview (no AI).
+            String internalNote = unverifiedVideo
+                    ? RejectionReasons.LOG_VIDEO_UNVERIFIED
+                    : mediaBlindFallback
+                    ? RejectionReasons.LOG_MEDIA_BLIND_FALLBACK
+                    : (policy.userMessageAz() != null && !policy.userMessageAz().isBlank()
+                            ? policy.userMessageAz()
+                            : RejectionReasons.LOG_AI_CHECK_INCOMPLETE);
+            return pending(car, policy.provider(),
+                    unverifiedVideo || mediaBlindFallback ? ModerationDecision.REVIEW : policy.decision(),
+                    policy.confidence(),
+                    policy.rawJson(),
+                    internalNote);
         }
 
         // 4) Trust gate (APPROVE)
@@ -121,7 +164,7 @@ public class ListingModerationService {
                 trusted && autoPublish ? ModerationDecision.APPROVE : ModerationDecision.REVIEW,
                 "trust_gate", null, null, BigDecimal.ZERO, 0,
                 List.of(trusted ? "TRUSTED" : "UNTRUSTED"),
-                trusted && autoPublish ? "Avtomatik yayım" : "Admin təsdiqi tələb olunur",
+                trusted && autoPublish ? "Avtomatik yayım (trusted + AI APPROVE)" : "Admin təsdiqi tələb olunur",
                 null);
 
         if (trusted && autoPublish) {
@@ -141,13 +184,14 @@ public class ListingModerationService {
         }
 
         return pending(car, policy.provider(), ModerationDecision.APPROVE, policy.confidence(),
-                policy.rawJson(), "AI təsdiqlədi — admin yoxlaması gözlənilir (təsdiqlənməmiş istifadəçi).");
+                policy.rawJson(), RejectionReasons.LOG_AI_APPROVED_AWAITING_ADMIN);
     }
 
     private Car reject(Car car, String provider, String reason, BigDecimal confidence,
                        List<String> codes, String rawJson) {
+        String userFacing = RejectionReasons.sanitizeUserFacing(reason);
         car.setStatus(CarStatus.REJECTED);
-        car.setRejectionReason(reason);
+        car.setRejectionReason(userFacing);
         car.setModerationDecision(ModerationDecision.REJECT.name());
         car.setModerationProvider(provider);
         car.setModerationConfidence(confidence);
@@ -157,13 +201,16 @@ public class ListingModerationService {
         User seller = saved.getSellerUser();
         if (seller != null) {
             notificationService.carRejected(seller.getId(), saved.getId(),
-                    saved.getMake() + " " + saved.getModel(), reason);
+                    saved.getMake() + " " + saved.getModel(), userFacing);
         }
         return saved;
     }
 
+    /**
+     * @param internalLogMessage admin/event log only — may mention AI. Never shown to sellers.
+     */
     private Car pending(Car car, String provider, ModerationDecision decision,
-                        BigDecimal confidence, String rawJson, String message) {
+                        BigDecimal confidence, String rawJson, String internalLogMessage) {
         car.setStatus(CarStatus.PENDING_REVIEW);
         car.setRejectionReason(null);
         car.setModerationDecision(decision.name());
@@ -171,7 +218,26 @@ public class ListingModerationService {
         car.setModerationConfidence(confidence);
         car.setModerationCheckedAt(LocalDateTime.now());
         car.setModerationRawJson(rawJson);
-        return carRepository.save(car);
+        Car saved = carRepository.save(car);
+
+        User seller = saved.getSellerUser();
+        Long userId = seller != null ? seller.getId() : null;
+        logEvent(saved.getId(), userId, ModerationStage.TRUST_GATE, decision, provider,
+                null, null, BigDecimal.ZERO, 0, List.of(),
+                internalLogMessage, rawJson);
+
+        notificationService.listingSubmittedForReview(saved);
+
+        boolean trusted = seller != null && seller.getListingTrust() == ListingTrust.TRUSTED;
+        boolean checkIncomplete = decision == ModerationDecision.FAILED
+                || "disabled".equals(provider)
+                || "async_error".equals(provider)
+                || "failed".equals(provider);
+        // Seller notification: no AI wording.
+        if (trusted || checkIncomplete) {
+            notificationService.listingNeedsManualReview(saved);
+        }
+        return saved;
     }
 
     private void logEvent(Long carId, Long userId, ModerationStage stage, ModerationDecision decision,

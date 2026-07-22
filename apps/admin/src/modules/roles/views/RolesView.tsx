@@ -8,7 +8,7 @@ import {
   useDeleteRoleMutation,
 } from '@/services/endpoints/roles/rolesApi';
 import type { AdminRoleDto } from '@cars/types';
-import { Button, Input, Card, CardBody, FormPageSkeleton, Alert, Select } from '@cars/ui/components';
+import { Button, Input, Card, CardBody, RolesGridSkeleton, Alert, Select } from '@cars/ui/components';
 import { PermissionPicker } from '@/shared/components/PermissionPicker';
 import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import { EditIcon, TrashIcon } from '@cars/ui/icons';
@@ -235,7 +235,7 @@ export function RolesView() {
     await performDelete(reassignTarget.id, Number(reassignRoleId));
   }
 
-  if (isLoading) return <FormPageSkeleton sections={2} />;
+  if (isLoading) return <RolesGridSkeleton />;
 
   return (
     <div className="space-y-6">

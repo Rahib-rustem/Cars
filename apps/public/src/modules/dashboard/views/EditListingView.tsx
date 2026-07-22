@@ -135,7 +135,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
     try {
       const updated = await dashboardApi.updateListing(listingId, formToRequest(current));
       setSubmitStatus(AsyncStatus.SUCCESS);
-      // Show the moderation outcome first; navigate when the user dismisses it
+      // Listing is pending review; approve/reject arrives later via notifications
       setSubmitResult(updated);
     } catch (err: unknown) {
       setSubmitError(getApiErrorMessage(err, t('common.error'), t));
@@ -267,6 +267,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
 
       <ListingResultModal
         result={submitResult}
+        mode="edit"
         onClose={() => {
           setSubmitResult(null);
           router.push(successPath);

@@ -17,7 +17,7 @@ import {
   Button,
   Card,
   CardBody,
-  FormPageSkeleton,
+  AiControlSkeleton,
   Input,
   Select,
 } from '@cars/ui/components';
@@ -157,7 +157,7 @@ export function AiControlView() {
   }
 
   if (isLoading || !dashboard) {
-    return <FormPageSkeleton sections={4} />;
+    return <AiControlSkeleton />;
   }
 
   const expanded = eventsPage?.content.find((e) => e.id === expandedEvent);
