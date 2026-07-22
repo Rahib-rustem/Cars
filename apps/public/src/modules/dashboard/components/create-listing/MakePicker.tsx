@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { VehicleMake } from '@cars/types';
-import { cn, ChipGridSkeleton } from '@/design-system';
+import { Button, cn, ChipGridSkeleton } from '@/design-system';
 import { CarIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -29,14 +29,15 @@ function MakeGrid({
       {makes.map((make) => {
         const active = make.id === makeId;
         return (
-          <button
+          <Button
             key={make.id}
             type="button"
+            variant="ghost"
             onClick={() => onSelect(make)}
             className={cn(
-              'flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 text-left transition-colors',
+              'h-auto justify-start gap-2 rounded-xl border-2 px-3 py-2.5 text-left font-normal shadow-none',
               active
-                ? 'border-primary-500 bg-primary-50'
+                ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
                 : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
             )}
           >
@@ -53,7 +54,7 @@ function MakeGrid({
               </span>
             )}
             <span className="min-w-0 truncate text-sm font-medium text-gray-900">{make.name}</span>
-          </button>
+          </Button>
         );
       })}
     </div>
@@ -67,6 +68,8 @@ function MakeBrowseContent({
   other,
   results,
   loading,
+  showAllOther,
+  onShowAllOther,
   onSelect,
 }: {
   query: string;
@@ -75,6 +78,8 @@ function MakeBrowseContent({
   other: VehicleMake[];
   results: VehicleMake[];
   loading: boolean;
+  showAllOther: boolean;
+  onShowAllOther: () => void;
   onSelect: (make: VehicleMake) => void;
 }) {
   const { t } = useI18n();
@@ -104,11 +109,27 @@ function MakeBrowseContent({
         </section>
       )}
       {other.length > 0 && (
-        <section>
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-400">
-            {t('listing.filters.allMakes')}
-          </p>
-          <MakeGrid makes={other} makeId={makeId} onSelect={onSelect} />
+        <section className="space-y-2">
+          {showAllOther ? (
+            <>
+              <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                {t('listing.filters.allMakes')}
+              </p>
+              <MakeGrid makes={other} makeId={makeId} onSelect={onSelect} />
+            </>
+          ) : (
+            <div className="flex justify-end">
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                onClick={onShowAllOther}
+                className="h-auto px-0"
+              >
+                {t('listing.filters.allMakes')}
+              </Button>
+            </div>
+          )}
         </section>
       )}
     </div>
@@ -123,6 +144,7 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
   const [other, setOther] = useState<VehicleMake[]>([]);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
+  const [showAllOther, setShowAllOther] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -154,7 +176,10 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
   }, []);
 
   useEffect(() => {
-    if (!query.trim()) return;
+    if (!query.trim()) {
+      setShowAllOther(false);
+      return;
+    }
     const timer = setTimeout(() => void loadMakes(query), 200);
     return () => clearTimeout(timer);
   }, [query, loadMakes]);
@@ -199,6 +224,8 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
       other={other}
       results={results}
       loading={loading}
+      showAllOther={showAllOther}
+      onShowAllOther={() => setShowAllOther(true)}
       onSelect={onSelect}
     />
   );
