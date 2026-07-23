@@ -8,7 +8,7 @@ import type {
   VehicleModelProfile,
   VehicleOption,
 } from '@cars/types';
-import { cn, Input } from '@/design-system';
+import { Button, cn, Input } from '@/design-system';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
@@ -32,6 +32,7 @@ import { EngineSpecCascade } from './EngineSpecCascade';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { useAutoSelectSingleOption } from './useAutoSelectSingleOption';
 import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
+import { bodyCategoryIconUrl } from './bodyCategoryIcons';
 
 interface Props {
   form: ListingFormState;
@@ -66,26 +67,26 @@ function sectionDomId(id: SectionId): string {
 let scrollTimer: number | undefined;
 
 /**
- * Smooth scroll so the section sits near the top of the viewport.
- * Prefer this over scrollIntoView({ block: 'center' }) for progressive unlock —
- * centering often jumps upward when the next section is already nearby.
+ * Scroll only when the target is outside a comfortable viewport band.
+ * Avoids jump-to-top when completed chips replace tall pickers.
  */
-function scrollToSection(
-  id: SectionId,
-  delayMs = 140,
-  block: ScrollLogicalPosition = 'start',
-) {
+function scrollToSection(id: SectionId, delayMs = 140) {
   if (scrollTimer !== undefined) window.clearTimeout(scrollTimer);
   window.requestAnimationFrame(() => {
     scrollTimer = window.setTimeout(() => {
       const el = document.getElementById(sectionDomId(id));
       if (!el) return;
-      if (block === 'center') {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-      const offset = 96;
-      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      const rect = el.getBoundingClientRect();
+      const header = 104;
+      const bottomPad = 32;
+      const viewH = window.innerHeight;
+      const comfortable =
+        rect.top >= header
+        && rect.bottom <= viewH - bottomPad
+        && rect.top < viewH * 0.55;
+      if (comfortable) return;
+      if (rect.top >= header && rect.top <= viewH * 0.65) return;
+      const top = rect.top + window.scrollY - header;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }, delayMs);
   });
@@ -173,61 +174,85 @@ function FormSection({
   label,
   error,
   children,
-  selectedLabel,
-  onClearSelected,
-  clearLabel,
   bare = false,
 }: {
   id: SectionId;
   label: string;
   error?: string;
   children: ReactNode;
-  /** When set, picker collapses to a compact selected chip. */
-  selectedLabel?: string;
-  onClearSelected?: () => void;
-  clearLabel?: string;
-  /** Skip field chrome — for fields grouped in a shared row. */
   bare?: boolean;
 }) {
-  const collapsed = Boolean(selectedLabel && onClearSelected);
-
-  // Selected sections collapse to a single "label — chip" row so the finished
-  // steps stay compact and the open step stands out.
   return (
-    <section id={sectionDomId(id)} className={cn('scroll-mt-24', !bare && 'space-y-0')}>
-      {collapsed ? (
-        <div className="flex items-center gap-3">
-          <h3 className="w-20 shrink-0 text-sm font-medium text-gray-500 sm:w-24">{label}</h3>
-          <button
-            type="button"
-            onClick={onClearSelected}
-            aria-label={clearLabel}
-            title={clearLabel}
+    <section id={sectionDomId(id)} className={cn('scroll-mt-24', !bare && 'space-y-2.5')}>
+      {!bare && <h3 className="text-sm font-semibold text-gray-900">{label}</h3>}
+      {bare && label ? (
+        <label className="mb-1.5 block text-sm font-medium text-gray-700">{label}</label>
+      ) : null}
+      {children}
+      {error ? <p className="mt-2 text-sm font-medium text-red-600">{error}</p> : null}
+    </section>
+  );
+}
+
+/** Content-sized selected chips — never stretched to full row width. */
+function SelectedChipRow({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap items-center gap-2">{children}</div>;
+}
+
+function SelectedChip({
+  id,
+  fieldLabel,
+  value,
+  clearLabel,
+  onClear,
+  media,
+  wrapValue = false,
+}: {
+  id: SectionId;
+  fieldLabel: string;
+  value: string;
+  clearLabel: string;
+  onClear: () => void;
+  media?: ReactNode;
+  /** Allow full value text (e.g. generation years + name) without ellipsis. */
+  wrapValue?: boolean;
+}) {
+  return (
+    <section id={sectionDomId(id)} className="scroll-mt-24 w-fit max-w-full">
+      <Button
+        type="button"
+        variant="ghost"
+        onClick={onClear}
+        aria-label={clearLabel}
+        title={clearLabel}
+        className={cn(
+          'h-auto w-auto items-center gap-2.5 rounded-xl border border-primary-300',
+          'bg-primary-50 px-2.5 py-2 text-left font-normal shadow-none',
+          'hover:border-primary-400 hover:bg-primary-100/80',
+          wrapValue ? 'max-w-full sm:max-w-[28rem]' : 'max-w-[24rem]',
+        )}
+      >
+        {media}
+        <span className={cn('min-w-0', wrapValue && 'flex-1')}>
+          <span className="block text-[10px] font-medium leading-tight text-primary-600/80">
+            {fieldLabel}
+          </span>
+          <span
             className={cn(
-              'inline-flex max-w-full items-center gap-2 rounded-lg border border-primary-300 bg-primary-50',
-              'px-3 py-1.5 text-left text-sm font-semibold text-primary-800',
-              'transition-colors hover:border-primary-400 hover:bg-primary-100',
+              'block text-sm font-semibold leading-snug text-primary-900',
+              wrapValue ? 'whitespace-normal break-words' : 'truncate',
             )}
           >
-            <span className="min-w-0 truncate">{selectedLabel}</span>
-            <span
-              aria-hidden
-              className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary-500 text-[10px] font-bold leading-none text-white"
-            >
-              ×
-            </span>
-          </button>
-        </div>
-      ) : (
-        <div className={cn(bare ? undefined : 'space-y-2.5')}>
-          {!bare && <h3 className="text-sm font-semibold text-gray-900">{label}</h3>}
-          {bare && label ? (
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">{label}</label>
-          ) : null}
-          {children}
-        </div>
-      )}
-      {error ? <p className="mt-2 text-sm font-medium text-red-600">{error}</p> : null}
+            {value}
+          </span>
+        </span>
+        <span
+          aria-hidden
+          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-500 text-xs font-bold leading-none text-white"
+        >
+          ×
+        </span>
+      </Button>
     </section>
   );
 }
@@ -236,19 +261,41 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
   return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
 }
 
-/** Single-page vehicle + specs form (no stacked field steps). */
+/** Single-page vehicle + specs form — Summary + Active cascade through color. */
 export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChange }: Props) {
   const { t } = useI18n();
   const salonActive = useSalonActive();
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [baseProfile, setBaseProfile] = useState<VehicleModelProfile | null>(null);
   const [fetchedBodyCategories, setFetchedBodyCategories] = useState<VehicleOption[]>([]);
+  const [makeLogoUrl, setMakeLogoUrl] = useState<string | null>(null);
 
   const { profile: cascadeProfile } = useVehicleCascadeProfile(form);
 
   useEffect(() => {
     vehicleCatalogApi.meta().then((res) => setMeta(res.data)).catch(() => setMeta(null));
   }, []);
+
+  useEffect(() => {
+    if (!form.makeId) {
+      setMakeLogoUrl(null);
+      return;
+    }
+    let cancelled = false;
+    vehicleCatalogApi
+      .searchMakes(form.make, 40)
+      .then((res) => {
+        if (cancelled) return;
+        const match = res.data.find((m) => m.id === form.makeId);
+        setMakeLogoUrl(match?.logoUrl ?? null);
+      })
+      .catch(() => {
+        if (!cancelled) setMakeLogoUrl(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [form.makeId, form.make]);
 
   useEffect(() => {
     if (!form.makeId || !form.modelId) {
@@ -339,8 +386,20 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
   const showColorBlock = vehicleCoreReady;
   const hasMarkets = (meta?.markets?.length ?? 0) > 0;
   const hasExtras = (meta?.extras?.length ?? 0) > 0;
-  /** Price, city, description, badges — unlock right after color. */
   const showListingSpecs = Boolean(form.color.trim());
+
+  const clearLabel = t('listing.create.clearSelection');
+  const selectedGeneration = profile?.generations?.find((g) => g.id === form.generationId);
+  const generationImage =
+    selectedGeneration?.thumbnailUrl || selectedGeneration?.photoUrl || null;
+  const bodyIcon = form.bodyTypeId
+    ? bodyCategoryIconUrl(
+      form.bodyTypeId,
+      bodyCategories.find((c) => c.id === form.bodyTypeId)?.iconUrl,
+    )
+    : null;
+  const selectedColor = meta?.colors?.find((c) => c.name === form.color);
+  const selectedMod = mods.find((m) => m.id === form.modificationId);
 
   const prevErrorsKeyRef = useRef('');
   const prevIncompleteRef = useRef<SectionId | null>(null);
@@ -366,12 +425,9 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
         return ERROR_TO_SECTION[e];
       })
       .find(Boolean);
-    if (first) scrollToSection(first, 120, 'center');
+    if (first) scrollToSection(first, 120);
   }, [errors, hasCascade, validationAttempt]);
 
-  // Smooth-scroll only to the first incomplete scrollable section (incl. Bazar after color).
-  // Use block:'start' (via scrollTo) for unlock steps — 'center' jumps upward when the next
-  // section is already nearby (e.g. Bazar → Avadanlıq).
   useEffect(() => {
     if (!firstIncomplete) {
       const prev = prevIncompleteRef.current;
@@ -390,7 +446,6 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
     const prev = prevIncompleteRef.current;
     prevIncompleteRef.current = firstIncomplete;
 
-    // After Bazar is chosen, scroll down to Avadanlıq (or price if no extras).
     if (prev === 'market') {
       scrollToSection(hasExtras ? 'extras' : 'price', 280);
       return;
@@ -403,11 +458,9 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
       || firstIncomplete === 'drivetrain'
       || firstIncomplete === 'transmission'
       || firstIncomplete === 'modification';
-    scrollToSection(firstIncomplete, isCascadeStep ? 420 : 160, isCascadeStep ? 'center' : 'start');
+    scrollToSection(firstIncomplete, isCascadeStep ? 220 : 120);
   }, [firstIncomplete, hasExtras]);
 
-  // Color selected + no markets → Avadanlıq; market selected → Avadanlıq (backup if firstIncomplete
-  // does not transition through 'market', e.g. already-complete form).
   useEffect(() => {
     const marketJustSelected = !prevMarketIdRef.current && Boolean(form.marketId);
     prevMarketIdRef.current = form.marketId;
@@ -450,62 +503,48 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
   return (
     <div className="space-y-5">
       <FormGroup title={t('listing.create.step.vehicle')}>
-      <FormSection
-        id="make"
-        label={t('car.make')}
-        error={err('make')}
-        selectedLabel={form.makeId && form.make ? form.make : undefined}
-        clearLabel={t('listing.create.clearSelection')}
-        onClearSelected={
-          form.makeId
-            ? () => {
-                onChange({
-                  make: '',
-                  makeId: '',
-                  model: '',
-                  modelId: '',
-                  year: '',
-                  color: '',
-                  marketId: '',
-                  marketName: '',
-                  extras: [],
-                  ...resetVehicleCascadeFields(),
-                });
-              }
-            : undefined
-        }
-      >
-        <MakePicker
-          value={form.make}
-          makeId={form.makeId}
-          onSelect={(make) => {
-            onChange({
-              make: make.name,
-              makeId: make.id,
-              model: '',
-              modelId: '',
-              year: '',
-              color: '',
-              marketId: '',
-              marketName: '',
-              extras: [],
-              ...resetVehicleCascadeFields(),
-            });
-          }}
-          embedded
-        />
-      </FormSection>
-
-      {showModel && (
-        <FormSection
-          id="model"
-          label={t('car.model')}
-          error={err('model')}
-          selectedLabel={form.modelId && form.model ? form.model : undefined}
-          clearLabel={t('listing.create.clearSelection')}
-          onClearSelected={
-            form.modelId
-              ? () => {
+        {(form.makeId || form.modelId || form.year) && (
+          <SelectedChipRow>
+            {form.makeId && form.make ? (
+              <SelectedChip
+                id="make"
+                fieldLabel={t('car.make')}
+                value={form.make}
+                clearLabel={clearLabel}
+                onClear={() => {
+                  setMakeLogoUrl(null);
+                  onChange({
+                    make: '',
+                    makeId: '',
+                    model: '',
+                    modelId: '',
+                    year: '',
+                    color: '',
+                    marketId: '',
+                    marketName: '',
+                    extras: [],
+                    ...resetVehicleCascadeFields(),
+                  });
+                }}
+                media={
+                  makeLogoUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={makeLogoUrl}
+                      alt=""
+                      className="h-7 w-7 shrink-0 rounded object-contain"
+                    />
+                  ) : undefined
+                }
+              />
+            ) : null}
+            {form.modelId && form.model ? (
+              <SelectedChip
+                id="model"
+                fieldLabel={t('car.model')}
+                value={form.model}
+                clearLabel={clearLabel}
+                onClear={() => {
                   onChange({
                     model: '',
                     modelId: '',
@@ -516,42 +555,16 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
                     extras: [],
                     ...resetVehicleCascadeFields(),
                   });
-                }
-              : undefined
-          }
-        >
-          <ModelPickerPanel
-            makeId={form.makeId}
-            makeName={form.make}
-            value={form.model}
-            modelId={form.modelId}
-            onSelect={(model) => {
-              onChange({
-                model: model.name,
-                modelId: model.id,
-                year: '',
-                ...resetVehicleCascadeFields(),
-                color: '',
-                marketId: '',
-                marketName: '',
-                extras: [],
-              });
-            }}
-            embedded
-          />
-        </FormSection>
-      )}
-
-      {showYear && (
-        <FormSection
-          id="year"
-          label={t('car.year')}
-          error={err('year')}
-          selectedLabel={form.year || undefined}
-          clearLabel={t('listing.create.clearSelection')}
-          onClearSelected={
-            form.year
-              ? () => {
+                }}
+              />
+            ) : null}
+            {form.year ? (
+              <SelectedChip
+                id="year"
+                fieldLabel={t('car.year')}
+                value={form.year}
+                clearLabel={clearLabel}
+                onClear={() => {
                   onChange({
                     year: '',
                     color: '',
@@ -560,196 +573,408 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
                     extras: [],
                     ...resetVehicleCascadeFields(),
                   });
-                }
-              : undefined
-          }
-        >
-          <ModelYearMenu
-            makeId={form.makeId}
-            modelId={form.modelId}
-            modelName={form.model}
-            value={form.year}
-            fallbackYears={yearOptions}
-            onChange={(patch) => {
-              onChange({ ...patch, ...resetVehicleCascadeFields() });
-            }}
-            embedded
-          />
-        </FormSection>
-      )}
-      </FormGroup>
+                }}
+              />
+            ) : null}
+          </SelectedChipRow>
+        )}
 
-      {showBody && (
-        <FormGroup title={t('listing.create.group.body')}>
-        <FormSection id="body" label={t('car.body')} error={err('body')}>
-          <BodyTypeMenu
-            makeId={form.makeId}
-            modelId={form.modelId}
-            modelName={form.model}
-            value={form.bodyType}
-            valueId={form.bodyTypeId}
-            categories={bodyCategories.length > 0 ? bodyCategories : undefined}
-            onChange={(bodyType, categoryId) => {
-              onChange({
-                bodyType,
-                bodyTypeId: categoryId || '',
-                generationId: '',
-                generationName: '',
-                fuelTypeId: '',
-                drivetrainId: '',
-                drivetrain: '',
-                transmissionId: '',
-                modificationId: '',
-                fuelType: '',
-                transmission: '',
-                engineSize: '',
-                horsepower: '',
-                color: '',
-                marketId: '',
-                marketName: '',
-                extras: [],
-              });
-            }}
-          />
-        </FormSection>
-
-        {showGeneration && (
-          <FormSection id="generation" label={t('listing.create.generation')} error={err('generation')}>
-            <GenerationPicker
-              generations={profile?.generations ?? []}
-              value={form.generationId}
-              onChange={(gen) => {
-                const label = [gen.yearsLabel, gen.name].filter(Boolean).join(', ');
+        {!form.makeId && (
+          <FormSection id="make" label={t('car.make')} error={err('make')}>
+            <MakePicker
+              value={form.make}
+              makeId={form.makeId}
+              onSelect={(make) => {
+                setMakeLogoUrl(make.logoUrl);
                 onChange({
-                  generationId: gen.id,
-                  generationName: label,
-                  fuelTypeId: '',
-                  drivetrainId: '',
-                  drivetrain: '',
-                  transmissionId: '',
-                  modificationId: '',
-                  fuelType: '',
-                  transmission: '',
-                  engineSize: '',
-                  horsepower: '',
+                  make: make.name,
+                  makeId: make.id,
+                  model: '',
+                  modelId: '',
+                  year: '',
                   color: '',
+                  marketId: '',
+                  marketName: '',
+                  extras: [],
+                  ...resetVehicleCascadeFields(),
                 });
               }}
+              embedded
+            />
+          </FormSection>
+        )}
+
+        {showModel && !form.modelId && (
+          <FormSection id="model" label={t('car.model')} error={err('model')}>
+            <ModelPickerPanel
+              makeId={form.makeId}
+              makeName={form.make}
+              value={form.model}
+              modelId={form.modelId}
+              onSelect={(model) => {
+                onChange({
+                  model: model.name,
+                  modelId: model.id,
+                  year: '',
+                  ...resetVehicleCascadeFields(),
+                  color: '',
+                  marketId: '',
+                  marketName: '',
+                  extras: [],
+                });
+              }}
+              embedded
+            />
+          </FormSection>
+        )}
+
+        {showYear && !form.year && (
+          <FormSection id="year" label={t('car.year')} error={err('year')}>
+            <ModelYearMenu
+              makeId={form.makeId}
+              modelId={form.modelId}
+              modelName={form.model}
+              value={form.year}
+              fallbackYears={yearOptions}
+              onChange={(patch) => {
+                onChange({ ...patch, ...resetVehicleCascadeFields() });
+              }}
+              embedded
             />
           </FormSection>
         )}
       </FormGroup>
+
+      {showBody && (
+        <FormGroup title={t('listing.create.group.body')}>
+          {(bodySelected || form.generationId) && (
+            <SelectedChipRow>
+              {bodySelected ? (
+                <SelectedChip
+                  id="body"
+                  fieldLabel={t('car.body')}
+                  value={form.bodyType}
+                  clearLabel={clearLabel}
+                  onClear={() => {
+                    onChange({
+                      bodyType: '',
+                      bodyTypeId: '',
+                      generationId: '',
+                      generationName: '',
+                      fuelTypeId: '',
+                      drivetrainId: '',
+                      drivetrain: '',
+                      transmissionId: '',
+                      modificationId: '',
+                      fuelType: '',
+                      transmission: '',
+                      engineSize: '',
+                      horsepower: '',
+                      color: '',
+                      marketId: '',
+                      marketName: '',
+                      extras: [],
+                    });
+                  }}
+                  media={
+                    bodyIcon ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={bodyIcon}
+                        alt=""
+                        className="h-9 w-auto max-w-[3.25rem] shrink-0 object-contain"
+                      />
+                    ) : undefined
+                  }
+                />
+              ) : null}
+              {form.generationId ? (
+                <SelectedChip
+                  id="generation"
+                  fieldLabel={t('listing.create.generation')}
+                  value={form.generationName || form.generationId}
+                  clearLabel={clearLabel}
+                  wrapValue
+                  onClear={() => {
+                    onChange({
+                      generationId: '',
+                      generationName: '',
+                      fuelTypeId: '',
+                      drivetrainId: '',
+                      drivetrain: '',
+                      transmissionId: '',
+                      modificationId: '',
+                      fuelType: '',
+                      transmission: '',
+                      engineSize: '',
+                      horsepower: '',
+                      color: '',
+                    });
+                  }}
+                  media={
+                    generationImage ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={generationImage}
+                        alt=""
+                        className="h-16 w-[6.5rem] shrink-0 rounded-lg object-cover"
+                      />
+                    ) : undefined
+                  }
+                />
+              ) : null}
+            </SelectedChipRow>
+          )}
+
+          {!bodySelected && (
+            <FormSection id="body" label={t('car.body')} error={err('body')}>
+              <BodyTypeMenu
+                makeId={form.makeId}
+                modelId={form.modelId}
+                modelName={form.model}
+                value={form.bodyType}
+                valueId={form.bodyTypeId}
+                categories={bodyCategories.length > 0 ? bodyCategories : undefined}
+                onChange={(bodyType, categoryId) => {
+                  onChange({
+                    bodyType,
+                    bodyTypeId: categoryId || '',
+                    generationId: '',
+                    generationName: '',
+                    fuelTypeId: '',
+                    drivetrainId: '',
+                    drivetrain: '',
+                    transmissionId: '',
+                    modificationId: '',
+                    fuelType: '',
+                    transmission: '',
+                    engineSize: '',
+                    horsepower: '',
+                    color: '',
+                    marketId: '',
+                    marketName: '',
+                    extras: [],
+                  });
+                }}
+              />
+            </FormSection>
+          )}
+
+          {showGeneration && !form.generationId && (
+            <FormSection id="generation" label={t('listing.create.generation')} error={err('generation')}>
+              <GenerationPicker
+                generations={profile?.generations ?? []}
+                value={form.generationId}
+                onChange={(gen) => {
+                  const label = [gen.yearsLabel, gen.name].filter(Boolean).join(', ');
+                  onChange({
+                    generationId: gen.id,
+                    generationName: label,
+                    fuelTypeId: '',
+                    drivetrainId: '',
+                    drivetrain: '',
+                    transmissionId: '',
+                    modificationId: '',
+                    fuelType: '',
+                    transmission: '',
+                    engineSize: '',
+                    horsepower: '',
+                    color: '',
+                  });
+                }}
+              />
+            </FormSection>
+          )}
+        </FormGroup>
       )}
 
       {(showFuel || showDrivetrain || showTransmission || showModification || showEngineSpecs
         || (showColorBlock && (profile?.seats?.length ?? 0) > 0)) && (
         <FormGroup title={t('listing.create.step.specs')}>
-      {showFuel && (
-        <FormSection id="fuelType" label={t('car.fuel')} error={err('fuelType')}>
-          <ChipPicker
-            options={profile?.fuelTypes ?? meta?.fuelTypes ?? []}
-            value={form.fuelTypeId}
-            onChange={(opt) =>
-              onChange({
-                fuelTypeId: opt.id,
-                fuelType: mapCatalogFuelName(opt.name),
-                drivetrainId: '',
-                drivetrain: '',
-                transmissionId: '',
-                modificationId: '',
-                transmission: '',
-                engineSize: '',
-                horsepower: '',
-                color: '',
-              })
-            }
-          />
-        </FormSection>
-      )}
+          {(form.fuelTypeId || form.drivetrainId || form.transmissionId || form.modificationId
+            || (!hasCascade && Boolean(form.fuelType && form.transmission))) && (
+            <SelectedChipRow>
+              {form.fuelTypeId || (!hasCascade && form.fuelType) ? (
+                <SelectedChip
+                  id="fuelType"
+                  fieldLabel={t('car.fuel')}
+                  value={form.fuelType || form.fuelTypeId}
+                  clearLabel={clearLabel}
+                  onClear={() => {
+                    onChange({
+                      fuelTypeId: '',
+                      fuelType: '',
+                      drivetrainId: '',
+                      drivetrain: '',
+                      transmissionId: '',
+                      modificationId: '',
+                      transmission: '',
+                      engineSize: '',
+                      horsepower: '',
+                      color: '',
+                    });
+                  }}
+                />
+              ) : null}
+              {form.drivetrainId ? (
+                <SelectedChip
+                  id="drivetrain"
+                  fieldLabel={t('listing.create.drivetrain')}
+                  value={form.drivetrain || form.drivetrainId}
+                  clearLabel={clearLabel}
+                  onClear={() => {
+                    onChange({
+                      drivetrainId: '',
+                      drivetrain: '',
+                      transmissionId: '',
+                      modificationId: '',
+                      transmission: '',
+                      color: '',
+                    });
+                  }}
+                />
+              ) : null}
+              {form.transmissionId || (!hasCascade && form.transmission) ? (
+                <SelectedChip
+                  id="transmission"
+                  fieldLabel={t('car.transmission')}
+                  value={form.transmission || form.transmissionId}
+                  clearLabel={clearLabel}
+                  onClear={() => {
+                    onChange({
+                      transmissionId: '',
+                      transmission: '',
+                      modificationId: '',
+                      engineSize: '',
+                      horsepower: '',
+                      color: '',
+                    });
+                  }}
+                />
+              ) : null}
+              {form.modificationId && selectedMod ? (
+                <SelectedChip
+                  id="modification"
+                  fieldLabel={t('listing.create.modification')}
+                  value={selectedMod.label}
+                  clearLabel={clearLabel}
+                  onClear={() => {
+                    onChange({
+                      modificationId: '',
+                      color: '',
+                    });
+                  }}
+                />
+              ) : null}
+            </SelectedChipRow>
+          )}
 
-      {showDrivetrain && (
-        <FormSection id="drivetrain" label={t('listing.create.drivetrain')} error={err('drivetrain')}>
-          <ChipPicker
-            options={profile?.gears ?? meta?.gears ?? []}
-            value={form.drivetrainId}
-            onChange={(opt) =>
-              onChange({
-                drivetrainId: opt.id,
-                drivetrain: opt.name,
-                transmissionId: '',
-                modificationId: '',
-                transmission: '',
-                color: '',
-              })
-            }
-          />
-        </FormSection>
-      )}
+          {showFuel && !form.fuelTypeId && (
+            <FormSection id="fuelType" label={t('car.fuel')} error={err('fuelType')}>
+              <ChipPicker
+                options={profile?.fuelTypes ?? meta?.fuelTypes ?? []}
+                value={form.fuelTypeId}
+                onChange={(opt) =>
+                  onChange({
+                    fuelTypeId: opt.id,
+                    fuelType: mapCatalogFuelName(opt.name),
+                    drivetrainId: '',
+                    drivetrain: '',
+                    transmissionId: '',
+                    modificationId: '',
+                    transmission: '',
+                    engineSize: '',
+                    horsepower: '',
+                    color: '',
+                  })
+                }
+              />
+            </FormSection>
+          )}
 
-      {showTransmission && (
-        <FormSection id="transmission" label={t('car.transmission')} error={err('transmission')}>
-          <ChipPicker
-            options={profile?.transmissions ?? meta?.transmissions ?? []}
-            value={form.transmissionId}
-            onChange={(opt) =>
-              onChange({
-                transmissionId: opt.id,
-                transmission: mapCatalogTransmissionName(opt.name),
-                modificationId: '',
-                engineSize: '',
-                horsepower: '',
-                color: '',
-              })
-            }
-          />
-        </FormSection>
-      )}
+          {showDrivetrain && !form.drivetrainId && (
+            <FormSection id="drivetrain" label={t('listing.create.drivetrain')} error={err('drivetrain')}>
+              <ChipPicker
+                options={profile?.gears ?? meta?.gears ?? []}
+                value={form.drivetrainId}
+                onChange={(opt) =>
+                  onChange({
+                    drivetrainId: opt.id,
+                    drivetrain: opt.name,
+                    transmissionId: '',
+                    modificationId: '',
+                    transmission: '',
+                    color: '',
+                  })
+                }
+              />
+            </FormSection>
+          )}
 
-      {showModification && (
-        <FormSection id="modification" label={t('listing.create.modification')} error={err('modification')}>
-          <ModificationPicker
-            modifications={mods}
-            value={form.modificationId}
-            onChange={(mod) =>
-              onChange({
-                modificationId: mod.id,
-                fuelTypeId: mod.fuelTypeId || form.fuelTypeId,
-                fuelType: (mod.fuelType as FuelType) || form.fuelType,
-                drivetrainId: mod.gearId || form.drivetrainId,
-                drivetrain: mod.gearName || form.drivetrain,
-                transmissionId: mod.transmissionId || form.transmissionId,
-                transmission: (mod.transmission as Transmission) || form.transmission,
-                engineSize: mod.engineCapacityLiters != null ? String(mod.engineCapacityLiters) : form.engineSize,
-                horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
-                seats: mod.seats != null ? String(mod.seats) : form.seats,
-                doors: mod.doors != null ? String(mod.doors) : form.doors,
-                color: '',
-              })
-            }
-          />
-        </FormSection>
-      )}
+          {showTransmission && !form.transmissionId && (
+            <FormSection id="transmission" label={t('car.transmission')} error={err('transmission')}>
+              <ChipPicker
+                options={profile?.transmissions ?? meta?.transmissions ?? []}
+                value={form.transmissionId}
+                onChange={(opt) =>
+                  onChange({
+                    transmissionId: opt.id,
+                    transmission: mapCatalogTransmissionName(opt.name),
+                    modificationId: '',
+                    engineSize: '',
+                    horsepower: '',
+                    color: '',
+                  })
+                }
+              />
+            </FormSection>
+          )}
 
-      {showEngineSpecs && (
-        <FormSection id="engineSpecs" label={t('listing.create.step.specs')} error={err('fuelType') || err('transmission')}>
-          <EngineSpecCascade
-            makeId={form.makeId}
-            modelId={form.modelId}
-            modelName={form.model}
-            year={form.year}
-            generationId={form.generationId}
-            bodyTypeId={form.bodyTypeId}
-            bodyType={form.bodyType}
-            fuelType={form.fuelType}
-            engineSize={form.engineSize}
-            horsepower={form.horsepower}
-            transmission={form.transmission}
-            onChange={onChange}
-            fuelError={err('fuelType')}
-            transmissionError={err('transmission')}
-          />
-        </FormSection>
-      )}
+          {showModification && !form.modificationId && (
+            <FormSection id="modification" label={t('listing.create.modification')} error={err('modification')}>
+              <ModificationPicker
+                modifications={mods}
+                value={form.modificationId}
+                onChange={(mod) =>
+                  onChange({
+                    modificationId: mod.id,
+                    fuelTypeId: mod.fuelTypeId || form.fuelTypeId,
+                    fuelType: (mod.fuelType as FuelType) || form.fuelType,
+                    drivetrainId: mod.gearId || form.drivetrainId,
+                    drivetrain: mod.gearName || form.drivetrain,
+                    transmissionId: mod.transmissionId || form.transmissionId,
+                    transmission: (mod.transmission as Transmission) || form.transmission,
+                    engineSize: mod.engineCapacityLiters != null ? String(mod.engineCapacityLiters) : form.engineSize,
+                    horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
+                    seats: mod.seats != null ? String(mod.seats) : form.seats,
+                    doors: mod.doors != null ? String(mod.doors) : form.doors,
+                    color: '',
+                  })
+                }
+              />
+            </FormSection>
+          )}
+
+          {showEngineSpecs && !(form.fuelType && form.transmission) && (
+            <FormSection id="engineSpecs" label={t('listing.create.step.specs')} error={err('fuelType') || err('transmission')}>
+              <EngineSpecCascade
+                makeId={form.makeId}
+                modelId={form.modelId}
+                modelName={form.model}
+                year={form.year}
+                generationId={form.generationId}
+                bodyTypeId={form.bodyTypeId}
+                bodyType={form.bodyType}
+                fuelType={form.fuelType}
+                engineSize={form.engineSize}
+                horsepower={form.horsepower}
+                transmission={form.transmission}
+                onChange={onChange}
+                fuelError={err('fuelType')}
+                transmissionError={err('transmission')}
+              />
+            </FormSection>
+          )}
 
           {showColorBlock && (profile?.seats?.length ?? 0) > 0 && (
             <div className="space-y-2.5">
@@ -758,19 +983,20 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
                 {(profile?.seats ?? []).map((n) => {
                   const selected = form.seats === String(n);
                   return (
-                    <button
+                    <Button
                       key={n}
                       type="button"
+                      variant="ghost"
                       onClick={() => onChange({ seats: String(n) })}
                       className={cn(
-                        'rounded-full border px-4 py-2.5 text-sm font-medium transition-colors',
+                        'h-auto rounded-xl border px-4 py-2.5 text-sm font-medium shadow-none',
                         selected
-                          ? 'border-primary-500 bg-primary-500 text-white shadow-sm'
+                          ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
                           : 'border-gray-200 bg-white text-gray-800 hover:border-primary-300',
                       )}
                     >
                       {t('listing.create.seatsOption', { count: String(n) })}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -781,7 +1007,25 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
 
       {showColorBlock && (
         <FormGroup title={t('listing.create.group.appearance')}>
-          {meta && (
+          {meta && form.color.trim() ? (
+            <SelectedChipRow>
+              <SelectedChip
+                id="color"
+                fieldLabel={t('car.color')}
+                value={form.color}
+                clearLabel={clearLabel}
+                onClear={() => onChange({ color: '' })}
+                media={
+                  selectedColor ? (
+                    <span
+                      className="h-7 w-7 shrink-0 rounded-full border border-black/10 shadow-sm"
+                      style={{ backgroundColor: selectedColor.hex }}
+                    />
+                  ) : undefined
+                }
+              />
+            </SelectedChipRow>
+          ) : meta ? (
             <FormSection id="color" label={t('car.color')} error={err('color')}>
               <ColorMenu
                 colors={meta.colors}
@@ -790,7 +1034,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
                 embedded
               />
             </FormSection>
-          )}
+          ) : null}
         </FormGroup>
       )}
 

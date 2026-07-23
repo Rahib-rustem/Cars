@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { cn, ChipGridSkeleton } from '@/design-system';
+import { Button, cn, ChipGridSkeleton } from '@/design-system';
 import { CalendarIcon, ChevronDownIcon, CheckIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -75,23 +75,25 @@ export function ModelYearMenu({
     const key = String(y);
     const active = value === key;
     return (
-      <button
+      <Button
         key={key}
         type="button"
+        variant="ghost"
         onClick={() => {
           onChange({ year: key });
           if (!embedded) setOpen(false);
         }}
         className={cn(
+          'h-auto font-normal shadow-none',
           embedded
-            ? 'rounded-lg border-2 px-2 py-2.5 text-center text-sm font-semibold transition-all'
-            : 'flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition-colors',
+            ? 'rounded-xl border-2 px-2 py-2.5 text-center text-sm font-semibold'
+            : 'flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm',
           embedded
             ? active
-              ? 'border-primary-500 bg-primary-50 text-primary-800'
+              ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
               : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40'
             : active
-              ? 'bg-primary-50 text-primary-800'
+              ? 'bg-primary-50 text-primary-800 hover:bg-primary-50'
               : 'hover:bg-gray-50',
         )}
       >
@@ -100,7 +102,7 @@ export function ModelYearMenu({
         )}
         <span className={embedded ? undefined : 'flex-1'}>{y}</span>
         {!embedded && active && <CheckIcon size={14} className="text-primary-600" />}
-      </button>
+      </Button>
     );
   };
 
@@ -135,12 +137,13 @@ export function ModelYearMenu({
         {t('car.year')} <span className="text-red-500">*</span>
       </label>
 
-      <button
+      <Button
         type="button"
+        variant="ghost"
         disabled={disabled}
         onClick={() => !disabled && setOpen((v) => !v)}
         className={cn(
-          'flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-white px-4 text-left text-sm',
+          'flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-white px-4 text-left text-sm font-normal shadow-none',
           disabled && 'cursor-not-allowed bg-gray-50 text-gray-400',
           error ? 'border-red-400' : 'border-gray-200',
         )}
@@ -149,7 +152,7 @@ export function ModelYearMenu({
           {value || (disabled ? t('listing.spec.selectModelFirst') : t('listing.year.select'))}
         </span>
         <ChevronDownIcon size={16} className={cn('shrink-0 text-gray-400', open && 'rotate-180')} />
-      </button>
+      </Button>
 
       {error && <p className="text-xs text-red-600">{error}</p>}
 
@@ -161,3 +164,4 @@ export function ModelYearMenu({
     </div>
   );
 }
+

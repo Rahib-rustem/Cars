@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { VehicleColor } from '@cars/types';
-import { cn } from '@/design-system';
+import { Button, cn } from '@/design-system';
 import { ChevronDownIcon, CheckIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
@@ -42,15 +42,16 @@ function ColorGrid({
         const active = value === color.name;
         const light = isLightColor(color.hex);
         return (
-          <button
+          <Button
             key={color.id}
             type="button"
+            variant="ghost"
             title={color.name}
             aria-pressed={active}
             onClick={() => onChange(color.name)}
             className={cn(
-              'group flex flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 transition-colors',
-              active ? 'bg-primary-50' : 'hover:bg-gray-50',
+              'group h-auto flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 font-normal shadow-none',
+              active ? 'bg-primary-50 hover:bg-primary-50' : 'hover:bg-gray-50',
             )}
           >
             <span
@@ -75,7 +76,7 @@ function ColorGrid({
             >
               {color.name}
             </span>
-          </button>
+          </Button>
         );
       })}
     </div>
@@ -108,11 +109,12 @@ export function ColorMenu({ colors, value, onChange, error, embedded = false }: 
         {t('car.color')} <span className="text-red-500">*</span>
       </label>
 
-      <button
+      <Button
         type="button"
+        variant="ghost"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          'flex h-11 w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 text-left text-sm transition-colors hover:border-gray-300',
+          'flex h-11 w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 text-left text-sm font-normal shadow-none hover:border-gray-300',
           error ? 'border-red-400' : 'border-gray-200',
         )}
       >
@@ -129,7 +131,7 @@ export function ColorMenu({ colors, value, onChange, error, embedded = false }: 
           </span>
         </span>
         <ChevronDownIcon size={16} className={cn('shrink-0 text-gray-400', open && 'rotate-180')} />
-      </button>
+      </Button>
 
       {error && <p className="text-xs text-red-600">{error}</p>}
 

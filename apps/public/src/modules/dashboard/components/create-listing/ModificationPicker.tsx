@@ -1,7 +1,7 @@
 'use client';
 
 import type { VehicleModification } from '@cars/types';
-import { cn } from '@/design-system';
+import { Button, cn } from '@/design-system';
 import { CheckIcon } from '@cars/ui/icons';
 
 interface Props {
@@ -26,15 +26,16 @@ export function ModificationPicker({ modifications, value, onChange }: Props) {
         const selected = value === mod.id;
         const subtitle = modificationSubtitle(mod);
         return (
-          <button
+          <Button
             key={mod.id}
             type="button"
+            variant="ghost"
             onClick={() => onChange(mod)}
             className={cn(
-              'group flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white px-3 py-4 text-center transition-all duration-300 ease-out',
+              'group flex h-auto min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-xl border-2 bg-white px-3 py-4 text-center font-normal shadow-none',
               selected
-                ? 'border-primary-500 bg-primary-50/60 ring-2 ring-primary-200'
-                : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50',
+                ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
+                : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
             )}
           >
             <span className="flex items-center gap-1.5">
@@ -57,7 +58,7 @@ export function ModificationPicker({ modifications, value, onChange }: Props) {
                 {mod.optionName}
               </span>
             )}
-          </button>
+          </Button>
         );
       })}
     </div>

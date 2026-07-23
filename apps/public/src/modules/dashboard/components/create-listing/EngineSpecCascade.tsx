@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FuelType, Transmission, VehicleVariant } from '@cars/types';
-import { cn, Input, SpecFieldsSkeleton } from '@/design-system';
+import { Button, cn, Input, SpecFieldsSkeleton } from '@/design-system';
 import { CheckIcon } from '@cars/ui/icons';
 import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -102,15 +102,16 @@ function SpecOptionGrid({
       {options.map((opt) => {
         const selected = value === opt.key;
         return (
-          <button
+          <Button
             key={opt.key}
             type="button"
+            variant="ghost"
             onClick={() => onSelect(opt.key)}
             className={cn(
-              'flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl border bg-white px-3 py-3 text-center transition-all',
+              'flex h-auto min-h-[72px] flex-col items-center justify-center gap-1 rounded-xl border-2 bg-white px-3 py-3 text-center font-normal shadow-none',
               selected
-                ? 'border-primary-500 bg-primary-50/60 ring-2 ring-primary-200'
-                : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50',
+                ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
+                : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
             )}
           >
             <span className="flex items-center gap-1.5">
@@ -126,7 +127,7 @@ function SpecOptionGrid({
             {opt.sublabel && (
               <span className={cn('text-xs', selected ? 'text-primary-700/80' : 'text-gray-500')}>{opt.sublabel}</span>
             )}
-          </button>
+          </Button>
         );
       })}
     </div>

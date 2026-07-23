@@ -1,7 +1,7 @@
 'use client';
 
 import type { VehicleOption } from '@cars/types';
-import { cn } from '@/design-system';
+import { Button, cn } from '@/design-system';
 
 interface Props {
   options: VehicleOption[];
@@ -9,6 +9,7 @@ interface Props {
   onChange: (option: VehicleOption) => void;
 }
 
+/** Soft tiles matching MakePicker — same family as other cascade pickers. */
 export function ChipPicker({ options, value, onChange }: Props) {
   if (options.length === 0) {
     return <p className="text-sm text-gray-500">—</p>;
@@ -19,19 +20,20 @@ export function ChipPicker({ options, value, onChange }: Props) {
       {options.map((option) => {
         const selected = value === option.id;
         return (
-          <button
+          <Button
             key={option.id}
             type="button"
+            variant="ghost"
             onClick={() => onChange(option)}
             className={cn(
-              'rounded-full border px-4 py-2.5 text-sm font-medium transition-colors',
+              'h-auto rounded-xl border-2 px-4 py-2.5 text-sm font-medium shadow-none',
               selected
-                ? 'border-primary-500 bg-primary-500 text-white shadow-sm'
-                : 'border-gray-200 bg-white text-gray-800 hover:border-primary-300',
+                ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
+                : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40',
             )}
           >
             {option.name}
-          </button>
+          </Button>
         );
       })}
     </div>

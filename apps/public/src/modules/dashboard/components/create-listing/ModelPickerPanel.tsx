@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { VehicleModel, VehiclePickerModel } from '@cars/types';
-import { cn, ChipGridSkeleton } from '@/design-system';
+import { Button, cn, ChipGridSkeleton } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 
@@ -115,13 +115,14 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
 
           {hasMoreModels && !showAll && (
             <div className="flex justify-end pt-1">
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 onClick={() => setShowAll(true)}
-                className="text-sm font-medium text-primary-600 hover:text-primary-700"
+                className="h-auto px-2 py-1 text-sm font-medium text-primary-600 shadow-none hover:bg-transparent hover:text-primary-700"
               >
                 {t('listing.model.allModels')}
-              </button>
+              </Button>
             </div>
           )}
         </div>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { VehicleOption } from '@cars/types';
-import { cn, ChipGridSkeleton } from '@/design-system';
+import { Button, cn, ChipGridSkeleton } from '@/design-system';
 import { CarIcon, CheckIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -80,15 +80,16 @@ export function BodyTypeMenu({
           const selected = Boolean(valueId && valueId === opt.id) || value === opt.name;
           const icon = bodyCategoryIconUrl(opt.id, opt.iconUrl);
           return (
-            <button
+            <Button
               key={opt.id}
               type="button"
+              variant="ghost"
               onClick={() => onChange(opt.name, opt.id)}
               className={cn(
-                'group flex flex-col items-center gap-1.5 rounded-xl border bg-white px-2 py-2.5 text-center transition-all duration-200',
+                'group h-auto flex-col items-center gap-1.5 rounded-xl border-2 bg-white px-2 py-2.5 text-center font-normal shadow-none',
                 selected
-                  ? 'border-primary-500 bg-primary-50/60 ring-2 ring-primary-200'
-                  : 'border-gray-200 hover:border-primary-300 hover:bg-gray-50',
+                  ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
+                  : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
               )}
             >
               <span
@@ -119,7 +120,7 @@ export function BodyTypeMenu({
                   {opt.name}
                 </span>
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>
