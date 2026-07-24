@@ -4,7 +4,7 @@ import type { Car, Page, Role } from '@cars/types';
 export interface AccountSummary {
   userId: number;
   phone: string;
-  email: string;
+  email: string | null;
   firstName: string;
   lastName: string;
   role: Role;
@@ -13,9 +13,23 @@ export interface AccountSummary {
   totalListings: number;
 }
 
+function hideSyntheticEmail(summary: AccountSummary): AccountSummary {
+  return summary.email?.endsWith('@otp.placeholder')
+    ? { ...summary, email: null }
+    : summary;
+}
+
 export const accountApi = {
   getSummary(): Promise<AccountSummary> {
-    return apiClient.get<AccountSummary>('/account/summary').then((r) => r.data);
+    return apiClient.get<AccountSummary>('/account/summary').then((r) => hideSyntheticEmail(r.data));
+  },
+
+  updateProfile(data: {
+    firstName?: string;
+    lastName?: string;
+    email?: string;
+  }): Promise<AccountSummary> {
+    return apiClient.put<AccountSummary>('/account/profile', data).then((r) => hideSyntheticEmail(r.data));
   },
 
   getListings(params: Record<string, string | number> = {}): Promise<Page<Car>> {

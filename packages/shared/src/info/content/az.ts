@@ -159,9 +159,9 @@ const az: InfoPageContentMap = {
           },
           {
             id: 'moderation',
-            question: 'Elanım niyə rədd olundu?',
+            question: 'Elanım niyə qəbul edilmədi?',
             answer:
-              'Səbəb adətən keyfiyyətsiz şəkillər, yanlış məlumat və ya qadağan olunmuş məzmundur. Kabinetdə rədd səbəbini görə və düzəldib yenidən göndərə bilərsiniz.',
+              'Səbəb adətən keyfiyyətsiz şəkillər, yanlış məlumat və ya qadağan olunmuş məzmundur. Kabinetdə səbəbi görə və düzəldib yenidən göndərə bilərsiniz.',
           },
         ],
       },

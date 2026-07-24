@@ -18,6 +18,8 @@ import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { AsyncStatus } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
+import { accountApi } from '@/modules/account/services/accountApi';
+import { isValidOptionalEmail } from '@/modules/dashboard/components/create-listing/listingFormSchema';
 import type { Dealer } from '@cars/types';
 
 interface Props {
@@ -30,7 +32,7 @@ function FieldLabel({ children }: { children: ReactNode }) {
 
 export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
   const { t } = useI18n();
-  const { user } = useAuth();
+  const { user, patchUser } = useAuth();
   const loadCities = useLoadCities();
 
   const [profile, setProfile] = useState<Dealer | null>(null);
@@ -48,10 +50,18 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
     whatsapp: '',
     workingHours: '',
   });
+  const [email, setEmail] = useState('');
+  const [emailStatus, setEmailStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
+  const [emailError, setEmailError] = useState('');
 
   const [pwStatus, setPwStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [pwError, setPwError] = useState('');
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
+
+  useEffect(() => {
+    const stored = user?.email?.endsWith('@otp.placeholder') ? '' : (user?.email ?? '');
+    setEmail(stored);
+  }, [user?.email]);
 
   useEffect(() => {
     dashboardApi
@@ -71,6 +81,27 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
       .catch((err: unknown) => setLoadError(getApiErrorMessage(err, t('common.error'), t)))
       .finally(() => setLoading(false));
   }, [t]);
+
+  async function handleSaveEmail(e: React.FormEvent) {
+    e.preventDefault();
+    setEmailError('');
+    if (!isValidOptionalEmail(email)) {
+      setEmailError(t('account.email.invalid'));
+      return;
+    }
+    const trimmed = email.trim();
+    if (!trimmed) return;
+    setEmailStatus(AsyncStatus.LOADING);
+    try {
+      const updated = await accountApi.updateProfile({ email: trimmed });
+      if (updated.email) patchUser({ email: updated.email });
+      setEmail(updated.email ?? '');
+      setEmailStatus(AsyncStatus.SUCCESS);
+    } catch (err: unknown) {
+      setEmailError(getApiErrorMessage(err, t('common.error'), t));
+      setEmailStatus(AsyncStatus.ERROR);
+    }
+  }
 
   async function handleSaveProfile(e: React.FormEvent) {
     e.preventDefault();
@@ -170,7 +201,9 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
                 </span>
               )}
             </div>
-            <p className="mt-0.5 truncate text-sm text-gray-500">{user?.email}</p>
+            <p className="mt-0.5 truncate text-sm text-gray-500">
+              {email || t('account.email.optional')}
+            </p>
             <p className="mt-2 text-xs text-gray-400">{t('account.identity.hint')}</p>
           </div>
           <div className="grid w-full gap-3 border-t border-gray-100 pt-3 sm:w-auto sm:min-w-[14rem] sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
@@ -186,6 +219,36 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
             </div>
           </div>
         </div>
+
+        <form onSubmit={handleSaveEmail} className="mt-4 space-y-3 border-t border-gray-100 pt-4">
+          <Input
+            label={t('account.email.optional')}
+            type="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setEmailStatus(AsyncStatus.IDLE);
+              setEmailError('');
+            }}
+            placeholder="name@example.com"
+            hint={t('account.email.hint')}
+            error={emailError || undefined}
+            autoComplete="email"
+          />
+          {emailStatus === AsyncStatus.SUCCESS && (
+            <Alert variant="success">{t('account.email.saved')}</Alert>
+          )}
+          <div className="flex justify-end">
+            <Button
+              type="submit"
+              size="sm"
+              isLoading={emailStatus === AsyncStatus.LOADING}
+              disabled={!email.trim()}
+            >
+              {t('action.save')}
+            </Button>
+          </div>
+        </form>
       </section>
 
       {/* Contact — constrained width so inputs stay readable */}

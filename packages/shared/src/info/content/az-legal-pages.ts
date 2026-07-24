@@ -55,7 +55,7 @@ export const termsAz: LegalPageContent = {
         '3.1. Satıcı yerləşdirdiyi elanın düzgünlüyünə, şəkillərinin həqiqiliyinə və qanunauyğunluğuna görə tam məsuliyyət daşıyır.',
         '3.2. Alıcı və satıcı arasındakı əməliyyat birbaşa onların öhdəliyindədir; Platforma satış müqaviləsinin tərəfi deyil.',
         '3.3. Elanların dəqiq yerləşdirilmə qaydaları «Qaydalar» səhifəsində göstərilir.',
-        '3.4. Operator keyfiyyətsiz, aldadıcı və ya qanunları pozan elanları moderasiya edə, rədd edə və ya silə bilər.',
+        '3.4. Operator keyfiyyətsiz, aldadıcı və ya qanunları pozan elanları moderasiya edə, qəbul etməyə və ya silə bilər.',
         '3.5. Elanların avtomatik AI moderasiyası məzmunu qaydalara uyğun saxlamaq üçündür; yeganə qərar mənbəyi deyil (admin yoxlaması da ola bilər).',
       ],
     },
@@ -182,7 +182,7 @@ export const postingRulesAz: LegalPageContent = {
       title: 'Ümumi prinsiplər',
       variant: 'group',
       paragraphs: [
-        'Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın rəddinə, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun.',
+        'Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın qəbul edilməməsinə, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun.',
       ],
     },
     {
@@ -247,7 +247,7 @@ export const postingRulesAz: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '6.1. Bütün elanlar avtomatik və əl ilə yoxlanır.',
-        '6.2. Rədd səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.',
+        '6.2. Elanın qəbul edilməmə səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.',
         '6.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər.',
       ],
     },

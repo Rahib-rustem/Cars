@@ -9,6 +9,7 @@ import lombok.Data;
 public class AccountSummaryResponse {
     private Long userId;
     private String phone;
+    /** Null when user has no real email (e.g. OTP placeholder). */
     private String email;
     private String firstName;
     private String lastName;

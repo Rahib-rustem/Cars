@@ -57,6 +57,7 @@ export const DownloadIcon  = icon(<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-
 export const RefreshIcon   = icon(<><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.62"/></>);
 export const CopyIcon      = icon(<><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></>);
 export const SendIcon      = icon(<><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></>);
+export const MoreHorizontalIcon = icon(<><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></>);
 
 // ── Auth & User ────────────────────────────────────────────────────────────
 export const UserIcon      = icon(<><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>);

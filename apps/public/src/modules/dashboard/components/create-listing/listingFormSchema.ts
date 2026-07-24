@@ -1,4 +1,4 @@
-import type { CreateCarRequest, FuelType, Transmission, CarCondition } from '@cars/types';
+import type { CreateCarRequest, FuelType, Transmission, CarCondition, PriceCurrency } from '@cars/types';
 
 /** Shape of the multi-step form state — all fields optional until submitted */
 export interface ListingFormState {
@@ -25,6 +25,7 @@ export interface ListingFormState {
 
   // Step 2 — Specs
   price:       string;
+  priceCurrency: PriceCurrency;
   mileage:     string;
   fuelType:    FuelType | '';
   transmission: Transmission | '';
@@ -36,13 +37,22 @@ export interface ListingFormState {
   location:    string;
   description: string;
 
+  // Turbo-style condition flags
+  hasHit:   boolean;
+  painted:  boolean;
+  forParts: boolean;
+
+  // Contact (listing-level)
+  contactName:  string;
+  contactPhone: string;
+  contactEmail: string;
+
   // Badges
   isOfficial:       boolean;
   hasShowroom:      boolean;
   vinVerified:      boolean;
   availableByOrder: boolean;
   creditAvailable:  boolean;
-  creditRate:       string;
   barterPossible:   boolean;
 
   // Step 3 — Media (handled separately via upload)
@@ -54,11 +64,13 @@ export const EMPTY_FORM: ListingFormState = {
   make: '', makeId: '', model: '', modelId: '', year: '', condition: '', bodyType: '', bodyTypeId: '',
   generationId: '', generationName: '', fuelTypeId: '', drivetrainId: '', drivetrain: '',
   transmissionId: '', modificationId: '', color: '', marketId: '', marketName: '', extras: [],
-  price: '', mileage: '', fuelType: '', transmission: '',
+  price: '', priceCurrency: 'AZN', mileage: '', fuelType: '', transmission: '',
   engineSize: '', horsepower: '', doors: '', seats: '',
   vin: '', location: '', description: '',
+  hasHit: false, painted: false, forParts: false,
+  contactName: '', contactPhone: '', contactEmail: '',
   isOfficial: false, hasShowroom: false, vinVerified: false,
-  availableByOrder: false, creditAvailable: false, creditRate: '', barterPossible: false,
+  availableByOrder: false, creditAvailable: false, barterPossible: false,
   imageUrls: [], videoUrl: '',
 };
 
@@ -69,11 +81,13 @@ export function deriveConditionFromMileage(mileage: string): CarCondition {
 }
 
 export function formToRequest(f: ListingFormState): CreateCarRequest {
+  const vin = normalizeVin(f.vin);
   return {
     make:         f.make,
     model:        f.model,
     year:         Number(f.year),
     price:        Number(f.price),
+    priceCurrency: f.priceCurrency,
     mileage:      Number(f.mileage),
     color:        f.color,
     fuelType:     f.fuelType as FuelType,
@@ -89,16 +103,21 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     drivetrain:   f.drivetrain || undefined,
     marketId:     f.marketId || undefined,
     extras:       f.extras.length > 0 ? f.extras : undefined,
-    vin:          f.vin        || undefined,
+    vin:          vin || undefined,
     location:     f.location   || undefined,
     description:  f.description || undefined,
+    contactName:  f.contactName.trim(),
+    contactPhone: normalizeAzPhone(f.contactPhone),
+    contactEmail: f.contactEmail.trim() || undefined,
     isOfficial:       f.isOfficial,
     hasShowroom:      f.hasShowroom,
-    vinVerified:      f.vinVerified,
+    vinVerified:      false,
     availableByOrder: f.availableByOrder,
     creditAvailable:  f.creditAvailable,
-    creditRate:       f.creditRate ? Number(f.creditRate) : undefined,
     barterPossible:   f.barterPossible,
+    hasHit:   f.hasHit,
+    painted:  f.painted,
+    forParts: f.forParts,
     imageUrls: f.imageUrls.length > 0 ? f.imageUrls : undefined,
     videoUrl:  f.videoUrl || undefined,
   };
@@ -146,12 +165,48 @@ export function validateStep1(
   return errors;
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Optional profile email — empty is valid. */
+export function isValidOptionalEmail(raw: string): boolean {
+  const email = raw.trim();
+  if (!email) return true;
+  return EMAIL_RE.test(email);
+}
+
+
+import {
+  formatAzPhoneDisplay,
+  normalizeAzPhone,
+  parseAzPhoneInput,
+} from '@/shared/utils/azPhone';
+
+export { formatAzPhoneDisplay, normalizeAzPhone, parseAzPhoneInput };
+
 export function validateStep2(f: ListingFormState): string[] {
   const errors: string[] = [];
   if (!f.price || Number(f.price) <= 0) errors.push('price');
   if (f.mileage === '' || Number(f.mileage) < 0) errors.push('mileage');
   if (!f.location.trim()) errors.push('location');
+  if (!isValidOptionalVin(f.vin)) errors.push('vin');
+  if (!f.contactName.trim()) errors.push('contactName');
+  if (!normalizeAzPhone(f.contactPhone)) errors.push('contactPhone');
   return errors;
+}
+
+/** Uppercase VIN without spaces/dashes. Empty string stays empty. */
+export function normalizeVin(raw: string): string {
+  return raw.replace(/[\s-]/g, '').toUpperCase();
+}
+
+/**
+ * Optional VIN: empty is OK; if provided must be ISO-style 17 chars
+ * (letters I, O, Q excluded).
+ */
+export function isValidOptionalVin(raw: string): boolean {
+  const vin = normalizeVin(raw);
+  if (!vin) return true;
+  return /^[A-HJ-NPR-Z0-9]{17}$/.test(vin);
 }
 
 /** Combined vehicle + specs validation for the single-page details form. */
@@ -186,5 +241,36 @@ export function resetVehicleCascadeFields(): Partial<ListingFormState> {
     horsepower: '',
     doors: '',
     seats: '',
+  };
+}
+
+export function contactPrefillFromUser(user: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string | null;
+}): Partial<ListingFormState> {
+  const name = `${user.firstName} ${user.lastName}`.trim();
+  let phone = user.phone?.trim() || '';
+  if (phone && !phone.startsWith('+') && /^\d+$/.test(phone)) {
+    phone = `+${phone}`;
+  }
+
+  return {
+    ...(name ? { contactName: name } : {}),
+    ...(phone ? { contactPhone: phone } : {}),
+  };
+}
+
+/** Merge account/dealer profile into contact prefill (logged-in create flow). */
+export function mergeContactPrefill(
+  base: Partial<ListingFormState>,
+  extra: { name?: string | null; phone?: string | null },
+): Partial<ListingFormState> {
+  const name = base.contactName?.trim() || extra.name?.trim() || '';
+  const phone = base.contactPhone?.trim() || extra.phone?.trim() || '';
+  return {
+    ...(name ? { contactName: name } : {}),
+    ...(phone ? { contactPhone: phone } : {}),
   };
 }

@@ -118,7 +118,7 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
 
       <div className="flex flex-1 flex-col px-2.5 py-2">
         <p className="truncate text-base font-bold tabular-nums leading-tight text-gray-900">
-          {formatPrice(car.price)}
+          {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
         </p>
 
         <h3

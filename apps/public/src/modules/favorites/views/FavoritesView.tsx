@@ -10,7 +10,7 @@ import { useFavorites } from '@/shared/contexts/FavoritesContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { favoritesApi, fetchCarsByIds } from '@/modules/favorites/services/favoritesApi';
 import { CarCard } from '@/modules/cars/components/CarCard';
-import { AccountTabs } from '@/modules/account/components/AccountTabs';
+import { AccountShell } from '@/modules/account/components/AccountShell';
 import type { Car, Page } from '@cars/types';
 
 const PAGE_SIZE = 12;
@@ -92,17 +92,10 @@ export function FavoritesView() {
     else loadServerPage();
   }
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t('favorites.title')}</h1>
-        <p className="mt-1 text-sm text-gray-500">
-          {mode === 'local' ? t('favorites.subtitleLocal') : t('favorites.subtitle')}
-        </p>
-      </div>
+  const subtitle = mode === 'local' ? t('favorites.subtitleLocal') : t('favorites.subtitle');
 
-      {isAuthenticated && <AccountTabs />}
-
+  const body = (
+    <>
       {!isAuthenticated && (
         <Alert variant="info">
           {t('favorites.guestHint')}{' '}
@@ -167,6 +160,24 @@ export function FavoritesView() {
           )}
         </>
       )}
+    </>
+  );
+
+  if (isAuthenticated) {
+    return (
+      <AccountShell title={t('favorites.title')} subtitle={subtitle}>
+        <div className="space-y-6">{body}</div>
+      </AccountShell>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">{t('favorites.title')}</h1>
+        <p className="mt-1 text-sm text-gray-500">{subtitle}</p>
+      </div>
+      {body}
     </div>
   );
 }

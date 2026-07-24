@@ -24,6 +24,8 @@ public class CreateCarRequest {
     @DecimalMin(value = "0.01", message = ValidationMessages.MIN)
     private BigDecimal price;
 
+    private PriceCurrency priceCurrency;
+
     @NotNull(message = ValidationMessages.REQUIRED)
     @Min(value = 0, message = ValidationMessages.MIN)
     private Integer mileage;
@@ -55,9 +57,21 @@ public class CreateCarRequest {
     @Size(max = 4000, message = ValidationMessages.SIZE_MAX)
     private String description;
 
+    /** Optional; when present must be 17 ISO VIN characters (no I/O/Q). */
+    @Pattern(regexp = "^$|^[A-HJ-NPR-Z0-9]{17}$", message = ValidationMessages.PATTERN)
+    @Size(max = 17, message = ValidationMessages.SIZE_MAX)
     private String vin;
     private String location;
     private String country;
+
+    @Size(max = 120, message = ValidationMessages.SIZE_MAX)
+    private String contactName;
+
+    @Size(max = 40, message = ValidationMessages.SIZE_MAX)
+    private String contactPhone;
+
+    @Size(max = 255, message = ValidationMessages.SIZE_MAX)
+    private String contactEmail;
 
     private Boolean isOfficial;
     private Boolean hasShowroom;
@@ -70,6 +84,10 @@ public class CreateCarRequest {
     private BigDecimal creditRate;
 
     private Boolean barterPossible;
+
+    private Boolean hasHit;
+    private Boolean painted;
+    private Boolean forParts;
 
     @NotEmpty(message = ValidationMessages.PHOTOS_REQUIRED)
     private java.util.List<@NotBlank(message = ValidationMessages.REQUIRED) String> imageUrls;

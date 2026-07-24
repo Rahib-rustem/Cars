@@ -21,7 +21,11 @@ export async function getCar(slug: string): Promise<Car | null> {
 }
 
 function resolveSellerPhone(car: Car): string | null {
-  return car.dealerPhone ?? car.ownerPhone ?? null;
+  return car.contactPhone ?? car.dealerPhone ?? car.ownerPhone ?? null;
+}
+
+function resolveSellerName(car: Car, fallback: string): string {
+  return car.contactName?.trim() || car.dealerName || car.ownerName || fallback;
 }
 
 interface CarDetailViewProps {
@@ -35,8 +39,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   if (!car) notFound();
 
   const isSold = car.status === 'SOLD';
-  const sellerName = car.dealerName || car.ownerName || t('car.seller.private');
+  const sellerName = resolveSellerName(car, t('car.seller.private'));
   const sellerPhone = resolveSellerPhone(car);
+  const priceCurrency = car.priceCurrency ?? 'AZN';
 
   const galleryItems: CarPhotoGalleryItem[] = (() => {
     const images: CarPhotoGalleryItem[] = car.media
@@ -69,6 +74,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     { label: t('car.fuel'),         value: FUEL_TYPE_LABELS[car.fuelType] },
     { label: t('car.transmission'), value: TRANSMISSION_LABELS[car.transmission] },
     { label: t('car.condition'),    value: CONDITION_LABELS[car.condition] },
+    car.hasHit      ? { label: t('car.condition.hasHit'), value: t('common.yes') } : null,
+    car.painted     ? { label: t('car.condition.painted'), value: t('common.yes') } : null,
+    car.forParts    ? { label: t('car.condition.forParts'), value: t('common.yes') } : null,
     car.engineSize  ? { label: t('car.engine'), value: `${car.engineSize / 1000}L` } : null,
     car.horsepower  ? { label: t('car.hp'),     value: `${car.horsepower} hp` }      : null,
     car.color       ? { label: t('car.color'),  value: car.color }                   : null,
@@ -176,7 +184,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                     isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
                   )}
                 >
-                  {formatPrice(car.price)}
+                  {formatPrice(car.price, priceCurrency)}
                 </p>
                 {isSold ? (
                   <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>

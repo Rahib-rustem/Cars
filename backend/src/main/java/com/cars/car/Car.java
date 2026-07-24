@@ -40,6 +40,11 @@ public class Car {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 3)
+    @Builder.Default
+    private PriceCurrency priceCurrency = PriceCurrency.AZN;
+
     @Column(nullable = false)
     private Integer mileage;
 
@@ -84,6 +89,11 @@ public class Car {
     private String location;
     private String country;
 
+    /** Listing contact shown to buyers (may differ from account profile). */
+    private String contactName;
+    private String contactPhone;
+    private String contactEmail;
+
     @Column(nullable = false)
     @Builder.Default
     private Integer viewCount = 0;
@@ -96,6 +106,14 @@ public class Car {
     private Boolean creditAvailable  = false;
     private BigDecimal creditRate;
     private Boolean barterPossible   = false;
+
+    /** Turbo-style vehicle history flags (independent of NEW/USED). */
+    @Builder.Default
+    private Boolean hasHit = false;
+    @Builder.Default
+    private Boolean painted = false;
+    @Builder.Default
+    private Boolean forParts = false;
 
     // AI price intelligence (computed nightly)
     @Enumerated(EnumType.STRING)

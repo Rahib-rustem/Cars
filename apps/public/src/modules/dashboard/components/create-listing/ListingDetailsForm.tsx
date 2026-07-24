@@ -33,6 +33,8 @@ import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { useAutoSelectSingleOption } from './useAutoSelectSingleOption';
 import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
 import { bodyCategoryIconUrl } from './bodyCategoryIcons';
+import { PriceCurrencyField } from './PriceCurrencyField';
+import { VehicleConditionFields } from './VehicleConditionFields';
 
 interface Props {
   form: ListingFormState;
@@ -58,7 +60,8 @@ type SectionId =
   | 'extras'
   | 'price'
   | 'mileage'
-  | 'location';
+  | 'location'
+  | 'vin';
 
 function sectionDomId(id: SectionId): string {
   return `listing-section-${id}`;
@@ -107,6 +110,7 @@ const ERROR_TO_SECTION: Record<string, SectionId> = {
   price: 'price',
   mileage: 'mileage',
   location: 'location',
+  vin: 'vin',
 };
 
 function resolveFirstIncompleteSection(
@@ -495,6 +499,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
       price: 'listing.validation.price',
       mileage: 'listing.validation.mileage',
       location: 'listing.validation.location',
+      vin: 'listing.validation.vin',
     };
     const msgKey = map[key];
     return msgKey ? t(msgKey) : undefined;
@@ -1063,15 +1068,23 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
       )}
 
       {showListingSpecs && (
+        <FormGroup title={t('car.condition.section')}>
+          <div id="listing-section-vin">
+            <VehicleConditionFields form={form} errors={errors} onChange={onChange} />
+          </div>
+        </FormGroup>
+      )}
+
+      {showListingSpecs && (
         <FormGroup title={t('listing.create.group.listing')}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormSection id="price" label={`${t('car.price')} (AZN)`} error={err('price')} bare>
-              <Input
-                type="text"
-                inputMode="numeric"
-                placeholder={formatGroupedDigits('25000')}
-                value={formatGroupedDigits(form.price)}
-                onChange={(e) => onChange({ price: parseGroupedDigits(e.target.value) })}
+            <FormSection id="price" label="" bare>
+              <PriceCurrencyField
+                price={form.price}
+                currency={form.priceCurrency}
+                error={err('price')}
+                onPriceChange={(price) => onChange({ price })}
+                onCurrencyChange={(priceCurrency) => onChange({ priceCurrency })}
               />
             </FormSection>
 
@@ -1099,24 +1112,24 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
             value={{
               isOfficial: form.isOfficial,
               hasShowroom: form.hasShowroom,
-              vinVerified: form.vinVerified,
+              vinVerified: false,
               availableByOrder: form.availableByOrder,
               barterPossible: form.barterPossible,
               creditAvailable: form.creditAvailable,
-              creditRate: form.creditRate ? Number(form.creditRate) : null,
             }}
             onChange={(patch) => {
-              const { creditRate, ...rest } = patch;
+              const { creditRate: _rate, vinVerified: _ignored, ...rest } = patch;
               onChange({
                 ...rest,
-                ...(creditRate !== undefined
-                  ? { creditRate: creditRate != null ? String(creditRate) : '' }
-                  : {}),
+                vinVerified: false,
               });
             }}
             getLabel={(key) => badgeLabel(key, t)}
-            creditRateLabel={t('car.creditRate.label')}
-            hiddenKeys={salonActive ? [] : ['availableByOrder']}
+            hiddenKeys={
+              salonActive
+                ? ['vinVerified']
+                : ['availableByOrder', 'vinVerified']
+            }
           />
         </FormGroup>
       )}

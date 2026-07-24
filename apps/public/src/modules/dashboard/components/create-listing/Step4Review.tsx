@@ -33,16 +33,21 @@ export function Step4Review({ form, showGuestHint }: Props) {
 
   const specs: { label: string; value: string | number | undefined }[] = [
     { label: t('car.year'), value: form.year },
-    { label: t('car.price'), value: form.price ? formatPrice(Number(form.price)) : '' },
+    { label: t('car.price'), value: form.price ? formatPrice(Number(form.price), form.priceCurrency) : '' },
     { label: `${t('car.mileage')} (km)`, value: form.mileage !== '' ? formatMileage(Number(form.mileage)) : '' },
     { label: t('car.fuel'), value: form.fuelType ? FUEL_TYPE_LABELS[form.fuelType] : '' },
     { label: t('car.transmission'), value: form.transmission ? TRANSMISSION_LABELS[form.transmission] : '' },
     { label: t('car.condition'), value: CONDITION_LABELS[deriveConditionFromMileage(form.mileage)] },
+    { label: t('car.condition.hasHit'), value: form.hasHit ? t('common.yes') : '' },
+    { label: t('car.condition.painted'), value: form.painted ? t('common.yes') : '' },
+    { label: t('car.condition.forParts'), value: form.forParts ? t('common.yes') : '' },
     { label: t('car.color'), value: form.color },
     { label: t('car.location'), value: form.location },
     { label: t('car.engine'), value: form.engineSize ? `${form.engineSize}L` : undefined },
     { label: t('car.hp'), value: form.horsepower ? `${form.horsepower} hp` : undefined },
     { label: t('car.vin'), value: form.vin },
+    { label: t('listing.contact.name'), value: form.contactName },
+    { label: t('listing.contact.phone'), value: form.contactPhone },
   ].filter((s) => s.value);
 
   const activeBadges: string[] = useMemo(
@@ -130,7 +135,9 @@ export function Step4Review({ form, showGuestHint }: Props) {
           {form.make} {form.model} {form.year}
         </h2>
         {form.price && (
-          <p className="mt-1 text-2xl font-bold text-primary-600">{formatPrice(Number(form.price))}</p>
+          <p className="mt-1 text-2xl font-bold text-primary-600">
+            {formatPrice(Number(form.price), form.priceCurrency)}
+          </p>
         )}
       </div>
 

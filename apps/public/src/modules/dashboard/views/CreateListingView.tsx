@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button, Alert } from '@/design-system';
@@ -10,14 +10,18 @@ import { cn } from '@/design-system';
 import { AsyncStatus, type AuthResponse, type Car } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
+import { accountApi } from '@/modules/account/services/accountApi';
 import {
   EMPTY_FORM,
+  contactPrefillFromUser,
+  mergeContactPrefill,
   formToRequest,
   validateDetails,
   validateStep3,
   type ListingFormState,
 } from '../components/create-listing/listingFormSchema';
 import { ListingDetailsForm } from '../components/create-listing/ListingDetailsForm';
+import { ListingContactFields } from '../components/create-listing/ListingContactFields';
 import { useVehicleCascadeProfile } from '../components/create-listing/useVehicleCascadeProfile';
 import { Step3Media } from '../components/create-listing/Step3Media';
 import { Step4Review } from '../components/create-listing/Step4Review';
@@ -36,7 +40,7 @@ interface CreateListingViewProps {
 export function CreateListingView({ successPath, wideMediaStep = false }: CreateListingViewProps) {
   const router = useRouter();
   const { t } = useI18n();
-  const { user, login, isAuthenticated } = useAuth();
+  const { user, login, isAuthenticated, isLoading: authLoading } = useAuth();
 
   const [form, setForm] = useState<ListingFormState>(EMPTY_FORM);
   const [fieldErrors, setFieldErrors] = useState<string[]>([]);
@@ -49,6 +53,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
   const [hasMarkets, setHasMarkets] = useState(false);
   const [submitResult, setSubmitResult] = useState<Car | null>(null);
   const [resultDestination, setResultDestination] = useState('/account');
+  const contactAutofilledRef = useRef(false);
 
   const { profile } = useVehicleCascadeProfile(form);
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
@@ -60,6 +65,59 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
       .then((res) => setHasMarkets((res.data.markets?.length ?? 0) > 0))
       .catch(() => setHasMarkets(false));
   }, []);
+
+  /** Logged-in users: autofill contact once from session + account/dealer profile. */
+  useEffect(() => {
+    if (authLoading || !user || contactAutofilledRef.current) return;
+
+    let cancelled = false;
+
+    async function autofillContact() {
+      let prefill = contactPrefillFromUser(user!);
+
+      try {
+        const summary = await accountApi.getSummary();
+        if (cancelled) return;
+        const summaryName = `${summary.firstName} ${summary.lastName}`.trim();
+        prefill = mergeContactPrefill(prefill, {
+          name: summaryName || null,
+          phone: summary.phone || null,
+        });
+      } catch {
+        /* keep session prefill */
+      }
+
+      if (user!.role === 'DEALER') {
+        try {
+          const dealer = await dashboardApi.getMyProfile();
+          if (cancelled) return;
+          prefill = mergeContactPrefill(prefill, {
+            name: dealer.companyName || null,
+            phone: dealer.phone || null,
+          });
+        } catch {
+          /* keep prior prefill */
+        }
+      }
+
+      if (cancelled || (!prefill.contactName && !prefill.contactPhone)) {
+        contactAutofilledRef.current = true;
+        return;
+      }
+
+      setForm((f) => ({
+        ...f,
+        contactName: f.contactName || prefill.contactName || '',
+        contactPhone: f.contactPhone || prefill.contactPhone || '',
+      }));
+      contactAutofilledRef.current = true;
+    }
+
+    void autofillContact();
+    return () => {
+      cancelled = true;
+    };
+  }, [user, authLoading]);
 
   const colorSelected = Boolean(form.color.trim());
   const detailsReady = useMemo(
@@ -91,16 +149,22 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
     if (allErrors.length) {
       setFieldErrors(allErrors);
       setValidationAttempt((n) => n + 1);
-      if (photoErrors.length && detailErrors.length === 0) {
-        window.requestAnimationFrame(() => {
-          window.setTimeout(() => {
-            document.getElementById('listing-section-photos')?.scrollIntoView({
+      const contactError = allErrors.some((e) => e.startsWith('contact'));
+      window.requestAnimationFrame(() => {
+        window.setTimeout(() => {
+          const targetId = contactError
+            ? 'listing-section-contact'
+            : photoErrors.length && detailErrors.length === 0
+              ? 'listing-section-photos'
+              : null;
+          if (targetId) {
+            document.getElementById(targetId)?.scrollIntoView({
               behavior: 'smooth',
               block: 'center',
             });
-          }, 120);
-        });
-      }
+          }
+        }, 120);
+      });
       return;
     }
 
@@ -215,6 +279,20 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
               onChange={(description) => patch({ description })}
               labels={getRichTextEditorLabels(t)}
               minHeight={140}
+            />
+          </div>
+        )}
+
+        {colorSelected && (
+          <div
+            id="listing-section-contact"
+            className="scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6"
+          >
+            <ListingContactFields
+              form={form}
+              errors={fieldErrors}
+              onChange={patch}
+              verifiedPhone={user?.phone}
             />
           </div>
         )}

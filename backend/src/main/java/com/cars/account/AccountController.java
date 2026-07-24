@@ -3,6 +3,7 @@ package com.cars.account;
 import com.cars.car.CarResponse;
 import com.cars.car.CarStatus;
 import com.cars.user.User;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -23,6 +24,14 @@ public class AccountController {
     @GetMapping("/summary")
     public ResponseEntity<AccountSummaryResponse> summary(@AuthenticationPrincipal User user) {
         return ResponseEntity.ok(accountService.getSummary(user));
+    }
+
+    @PutMapping("/profile")
+    public ResponseEntity<AccountSummaryResponse> updateProfile(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody AccountProfileUpdateRequest request
+    ) {
+        return ResponseEntity.ok(accountService.updateProfile(user, request));
     }
 
     @GetMapping("/listings")

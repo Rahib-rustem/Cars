@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/design-system';
 import { DropdownMenu, useConfirm, useToast } from '@cars/ui/overlays';
+import { CheckCircleIcon, EditIcon, MoreHorizontalIcon, TrashIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
@@ -68,6 +68,7 @@ export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
     {
       key: 'edit',
       label: t('action.edit'),
+      icon: <EditIcon size={16} />,
       onClick: () => router.push(editPath ?? `/dashboard/listings/${id}/edit`),
       disabled: busy,
     },
@@ -75,6 +76,7 @@ export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
       ? [{
           key: 'sold',
           label: t('status.sold'),
+          icon: <CheckCircleIcon size={16} />,
           onClick: handleMarkSold,
           disabled: busy,
         }]
@@ -82,6 +84,7 @@ export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
     {
       key: 'delete',
       label: t('action.delete'),
+      icon: <TrashIcon size={16} />,
       onClick: handleDelete,
       variant: 'danger' as const,
       disabled: busy,
@@ -90,12 +93,14 @@ export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
 
   return (
     <DropdownMenu
-      trigger={
-        <Button size="sm" variant="secondary" disabled={busy}>
-          {t('common.actions')}
-        </Button>
-      }
+      trigger={<MoreHorizontalIcon size={20} />}
       items={items}
+      align="right"
+      showChevron={false}
+      ariaLabel={t('common.actions')}
+      triggerClassName="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-500 shadow-sm transition-colors hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+      menuClassName="min-w-44"
+      className={busy ? 'pointer-events-none opacity-50' : undefined}
     />
   );
 }

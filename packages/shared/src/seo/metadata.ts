@@ -25,7 +25,7 @@ export interface PageMeta {
 }
 
 export function buildCarPageMeta(car: Car): PageMeta {
-  const title = `${car.year} ${car.make} ${car.model} — ${formatPrice(car.price)}`;
+  const title = `${car.year} ${car.make} ${car.model} — ${formatPrice(car.price, car.priceCurrency ?? 'AZN')}`;
   const description =
     car.description?.slice(0, 155) ??
     `${car.year} ${car.make} ${car.model} satılır. ${formatMileage(car.mileage)} · ${FUEL_TYPE_LABELS[car.fuelType]} · ${car.location ?? 'Azərbaycan'}. ${car.dealerName}.`;

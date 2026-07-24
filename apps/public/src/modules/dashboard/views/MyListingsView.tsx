@@ -126,7 +126,7 @@ export function MyListingsView() {
                     </Badge>
                   </div>
                   <p className="mt-0.5 text-sm text-gray-500">
-                    {formatPrice(car.price)} · {formatMileage(car.mileage)} · {car.viewCount}{' '}
+                    {formatPrice(car.price, car.priceCurrency ?? 'AZN')} · {formatMileage(car.mileage)} · {car.viewCount}{' '}
                     {t('car.views')} · {formatShortDate(car.createdAt)}
                   </p>
                   {car.status === 'REJECTED' && car.rejectionReason && (

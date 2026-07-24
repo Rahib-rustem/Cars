@@ -4,18 +4,27 @@ import com.cars.car.CarRepository;
 import com.cars.car.CarResponse;
 import com.cars.car.CarService;
 import com.cars.car.CarStatus;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.user.User;
+import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.regex.Pattern;
 
 @Service
 @RequiredArgsConstructor
 public class AccountService {
 
+    private static final Pattern EMAIL_RE = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
+
     private final CarRepository carRepository;
     private final CarService carService;
+    private final UserRepository userRepository;
 
     public AccountSummaryResponse getSummary(User user) {
         Long userId = user.getId();
@@ -26,7 +35,7 @@ public class AccountService {
         return AccountSummaryResponse.builder()
                 .userId(userId)
                 .phone(user.getPhone())
-                .email(user.getEmail())
+                .email(displayEmail(user.getEmail()))
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
                 .role(user.getRole())
@@ -38,5 +47,60 @@ public class AccountService {
 
     public Page<CarResponse> getMyListings(Long userId, CarStatus status, Pageable pageable) {
         return carService.getOwnerCars(userId, status, pageable);
+    }
+
+    /**
+     * Optional profile fields. Empty email leaves the current value unchanged.
+     * OTP placeholder emails are treated as “no email” in the API response.
+     */
+    @Transactional
+    public AccountSummaryResponse updateProfile(User principal, AccountProfileUpdateRequest request) {
+        User user = userRepository.findById(principal.getId())
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND));
+
+        updateName(request.getFirstName(), request.getLastName(), user);
+
+        String raw = request.getEmail();
+        if (raw != null) {
+            String email = raw.trim();
+            if (!email.isEmpty()) {
+                String normalized = email.toLowerCase();
+                if (!EMAIL_RE.matcher(normalized).matches()) {
+                    throw ApiErrors.badRequest(ErrorCode.VALIDATION_EMAIL);
+                }
+                if (!normalized.equalsIgnoreCase(user.getEmail())
+                        && userRepository.existsByEmail(normalized)) {
+                    throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
+                }
+                if (!normalized.equalsIgnoreCase(user.getEmail())) {
+                    user.setEmail(normalized);
+                    user.setEmailVerified(false);
+                }
+            }
+        }
+
+        user = userRepository.save(user);
+        return getSummary(user);
+    }
+
+    private static void updateName(String rawFirstName, String rawLastName, User user) {
+        if (rawFirstName == null && rawLastName == null) {
+            return;
+        }
+        String firstName = rawFirstName == null ? "" : rawFirstName.trim();
+        String lastName = rawLastName == null ? "" : rawLastName.trim();
+        if (firstName.isEmpty() || lastName.isEmpty()) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
+        }
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+    }
+
+    /** Hide synthetic OTP emails from clients. */
+    private static String displayEmail(String email) {
+        if (email == null || email.endsWith("@otp.placeholder")) {
+            return null;
+        }
+        return email;
     }
 }

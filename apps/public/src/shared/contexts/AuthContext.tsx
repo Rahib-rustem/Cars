@@ -35,6 +35,8 @@ interface AuthContextValue {
   authHint: boolean;
   login: (response: AuthResponse) => void;
   logout: () => void;
+  /** Merge fields into the stored session user (e.g. after profile update). */
+  patchUser: (partial: Partial<Pick<AuthUser, 'email' | 'firstName' | 'lastName' | 'phone'>>) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -48,12 +50,6 @@ function setAuthHintCookie(on: boolean) {
   }
 }
 
-function phoneFromEmail(email: string | undefined): string | null {
-  if (!email?.endsWith('@otp.placeholder')) return null;
-  const local = email.slice(0, -'@otp.placeholder'.length);
-  return local || null;
-}
-
 function normalizeStoredUser(raw: unknown, token: string): AuthUser | null {
   if (!raw || typeof raw !== 'object') return null;
   const u = raw as Partial<AuthUser> & { id?: number };
@@ -63,7 +59,7 @@ function normalizeStoredUser(raw: unknown, token: string): AuthUser | null {
     email: u.email,
     firstName: u.firstName ?? '',
     lastName: u.lastName ?? '',
-    phone: u.phone ?? phoneFromEmail(u.email),
+    phone: u.phone ?? null,
     role: u.role,
     dealerId: u.dealerId ?? null,
     token,
@@ -76,7 +72,7 @@ function toAuthUser(response: AuthResponse): AuthUser {
     email: response.email,
     firstName: response.firstName,
     lastName: response.lastName,
-    phone: response.phone ?? phoneFromEmail(response.email),
+    phone: response.phone ?? null,
     role: response.role,
     dealerId: response.dealerId,
     token: response.token,
@@ -141,6 +137,18 @@ export function AuthProvider({
     setUser(null);
   }, []);
 
+  const patchUser = useCallback(
+    (partial: Partial<Pick<AuthUser, 'email' | 'firstName' | 'lastName' | 'phone'>>) => {
+      setUser((current) => {
+        if (!current) return current;
+        const next = { ...current, ...partial };
+        storage.set(AUTH_USER_KEY, JSON.stringify(next));
+        return next;
+      });
+    },
+    [],
+  );
+
   return (
     <AuthContext.Provider
       value={{
@@ -150,6 +158,7 @@ export function AuthProvider({
         authHint: authHint || !!user,
         login,
         logout,
+        patchUser,
       }}
     >
       {children}

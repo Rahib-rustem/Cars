@@ -47,6 +47,8 @@ export type Transmission = 'MANUAL' | 'AUTOMATIC' | 'CVT' | 'SEMI_AUTOMATIC';
 
 export type CarCondition = 'NEW' | 'USED' | 'CERTIFIED_PRE_OWNED';
 
+export type PriceCurrency = 'AZN' | 'USD' | 'EUR';
+
 export type PriceBadge = 'GREAT_DEAL' | 'GOOD_PRICE' | 'FAIR' | 'HIGH_PRICE' | 'OVERPRICED' | 'INSUFFICIENT_DATA';
 
 export type DealerTier = 'TIER_1' | 'TIER_2';
@@ -169,6 +171,8 @@ export interface Car {
   model: string;
   year: number;
   price: number;
+  /** Defaults to AZN for older API payloads. */
+  priceCurrency?: PriceCurrency;
   mileage: number;
   color: string;
   fuelType: FuelType;
@@ -189,6 +193,9 @@ export interface Car {
   vin: string | null;
   location: string | null;
   country: string | null;
+  contactName: string | null;
+  contactPhone: string | null;
+  contactEmail: string | null;
   viewCount: number;
 
   // Listing badges
@@ -199,6 +206,9 @@ export interface Car {
   creditAvailable: boolean;
   creditRate: number | null;
   barterPossible: boolean;
+  hasHit: boolean;
+  painted: boolean;
+  forParts: boolean;
 
   // Price intelligence
   priceBadge: PriceBadge | null;
@@ -230,6 +240,7 @@ export interface CreateCarRequest {
   model: string;
   year: number;
   price: number;
+  priceCurrency?: PriceCurrency;
   mileage: number;
   color: string;
   fuelType: FuelType;
@@ -249,6 +260,9 @@ export interface CreateCarRequest {
   vin?: string;
   location?: string;
   country?: string;
+  contactName?: string;
+  contactPhone?: string;
+  contactEmail?: string;
   // Badges
   isOfficial?: boolean;
   hasShowroom?: boolean;
@@ -257,6 +271,9 @@ export interface CreateCarRequest {
   creditAvailable?: boolean;
   creditRate?: number;
   barterPossible?: boolean;
+  hasHit?: boolean;
+  painted?: boolean;
+  forParts?: boolean;
   /** Pre-uploaded S3 URLs — backend attaches as CarMediaItem rows */
   imageUrls?: string[];
   videoUrl?: string;
@@ -481,6 +498,8 @@ export interface AdminCar {
   model: string;
   year: number;
   price: number;
+  /** Defaults to AZN for older API payloads. */
+  priceCurrency?: PriceCurrency;
   mileage: number;
   color: string;
   fuelType: FuelType;
@@ -502,6 +521,9 @@ export interface AdminCar {
   vin: string | null;
   location: string | null;
   country: string | null;
+  contactName: string | null;
+  contactPhone: string | null;
+  contactEmail: string | null;
   viewCount: number;
   rejectionReason: string | null;
   moderationDecision?: string | null;
@@ -517,6 +539,9 @@ export interface AdminCar {
   creditAvailable: boolean;
   creditRate: number | null;
   barterPossible: boolean;
+  hasHit: boolean;
+  painted: boolean;
+  forParts: boolean;
   dealerId: number | null;
   dealerName: string | null;
   dealerSlug: string | null;

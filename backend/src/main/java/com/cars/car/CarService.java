@@ -160,6 +160,7 @@ public class CarService {
                 .model(request.getModel())
                 .year(request.getYear())
                 .price(request.getPrice())
+                .priceCurrency(request.getPriceCurrency() != null ? request.getPriceCurrency() : PriceCurrency.AZN)
                 .mileage(request.getMileage())
                 .color(request.getColor())
                 .fuelType(request.getFuelType())
@@ -176,16 +177,22 @@ public class CarService {
                 .marketId(request.getMarketId())
                 .extras(serializeExtras(request.getExtras()))
                 .description(request.getDescription())
-                .vin(request.getVin())
+                .vin(normalizeVin(request.getVin()))
                 .location(request.getLocation())
                 .country(request.getCountry())
+                .contactName(trimToNull(request.getContactName()))
+                .contactPhone(trimToNull(request.getContactPhone()))
+                .contactEmail(trimToNull(request.getContactEmail()))
                 .isOfficial(Boolean.TRUE.equals(request.getIsOfficial()))
                 .hasShowroom(salonBadge)
-                .vinVerified(Boolean.TRUE.equals(request.getVinVerified()))
+                .vinVerified(false)
                 .availableByOrder(byOrder)
                 .creditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()))
                 .creditRate(request.getCreditRate())
                 .barterPossible(Boolean.TRUE.equals(request.getBarterPossible()))
+                .hasHit(Boolean.TRUE.equals(request.getHasHit()))
+                .painted(Boolean.TRUE.equals(request.getPainted()))
+                .forParts(Boolean.TRUE.equals(request.getForParts()))
                 .dealer(dealer)
                 .owner(owner)
                 .status(status)
@@ -236,6 +243,7 @@ public class CarService {
         car.setModel(request.getModel());
         car.setYear(request.getYear());
         car.setPrice(request.getPrice());
+        car.setPriceCurrency(request.getPriceCurrency() != null ? request.getPriceCurrency() : PriceCurrency.AZN);
         car.setMileage(request.getMileage());
         car.setColor(request.getColor());
         car.setFuelType(request.getFuelType());
@@ -252,17 +260,28 @@ public class CarService {
         car.setMarketId(request.getMarketId());
         car.setExtras(serializeExtras(request.getExtras()));
         car.setDescription(request.getDescription());
-        car.setVin(request.getVin());
+        car.setVin(normalizeVin(request.getVin()));
         car.setLocation(request.getLocation());
         car.setCountry(request.getCountry());
+        car.setContactName(trimToNull(request.getContactName()));
+        car.setContactPhone(trimToNull(request.getContactPhone()));
+        car.setContactEmail(trimToNull(request.getContactEmail()));
         car.setIsOfficial(Boolean.TRUE.equals(request.getIsOfficial()));
         // Salon label never coexists with Sifarişlə
         car.setHasShowroom(!byOrder && Boolean.TRUE.equals(request.getHasShowroom()));
-        car.setVinVerified(Boolean.TRUE.equals(request.getVinVerified()));
+        // Ignore client vinVerified — sellers cannot self-assert; keep existing admin/system flag.
         car.setAvailableByOrder(byOrder);
         car.setCreditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()));
-        car.setCreditRate(request.getCreditRate());
+        // Public clients omit creditRate; only overwrite when a value is sent (admin).
+        if (request.getCreditRate() != null) {
+            car.setCreditRate(request.getCreditRate());
+        } else if (!Boolean.TRUE.equals(request.getCreditAvailable())) {
+            car.setCreditRate(null);
+        }
         car.setBarterPossible(Boolean.TRUE.equals(request.getBarterPossible()));
+        car.setHasHit(Boolean.TRUE.equals(request.getHasHit()));
+        car.setPainted(Boolean.TRUE.equals(request.getPainted()));
+        car.setForParts(Boolean.TRUE.equals(request.getForParts()));
         // Reset to pending review when listing content changes
         car.setStatus(CarStatus.PENDING_REVIEW);
 
@@ -399,5 +418,22 @@ public class CarService {
             return null;
         }
         return String.join(",", extras);
+    }
+
+    /** Trim spaces/dashes and uppercase; blank becomes null. */
+    private static String normalizeVin(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        String vin = raw.replaceAll("[\\s-]+", "").toUpperCase();
+        return vin.isEmpty() ? null : vin;
+    }
+
+    private static String trimToNull(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        String trimmed = raw.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 }

@@ -46,7 +46,7 @@ export function carListingSchema(car: Car) {
     offers: {
       '@type': 'Offer',
       price: car.price,
-      priceCurrency: 'AZN',
+      priceCurrency: car.priceCurrency ?? 'AZN',
       availability:
         car.status === 'ACTIVE'
           ? 'https://schema.org/InStock'

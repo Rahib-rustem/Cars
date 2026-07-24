@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Input, CitySelect, SpecFieldsSkeleton } from '@/design-system';
 import type { VehicleMeta } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -15,6 +15,10 @@ import { CascadeSpecFields } from './CascadeSpecFields';
 import { EngineSpecCascade } from './EngineSpecCascade';
 import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
+import { PriceCurrencyField } from './PriceCurrencyField';
+import { VehicleConditionFields } from './VehicleConditionFields';
+import { ListingContactFields } from './ListingContactFields';
+import { useAuth } from '@/shared/contexts/AuthContext';
 
 interface Props {
   form: ListingFormState;
@@ -31,6 +35,7 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
 
 export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestions = false }: Props) {
   const { t } = useI18n();
+  const { user } = useAuth();
   const salonActive = useSalonActive();
   const loadCities = useLoadCities();
   const { profile, loading: profileLoading } = useVehicleCascadeProfile(form);
@@ -54,16 +59,15 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
 
   return (
     <div className="space-y-6">
+      <VehicleConditionFields form={form} errors={errors} onChange={onChange} />
+
       <div className="grid gap-5 sm:grid-cols-2">
-        <Input
-          label={`${t('car.price')} (AZN)`}
-          type="number"
-          placeholder="25000"
-          min={0}
-          value={form.price}
-          onChange={(e) => onChange({ price: e.target.value })}
-          error={errors.includes('price') ? t('car.price') : undefined}
-          required
+        <PriceCurrencyField
+          price={form.price}
+          currency={form.priceCurrency}
+          error={errors.includes('price') ? t('listing.validation.price') : undefined}
+          onPriceChange={(price) => onChange({ price })}
+          onCurrencyChange={(priceCurrency) => onChange({ priceCurrency })}
         />
         <Input
           label={`${t('car.mileage')} (km)`}
@@ -125,13 +129,6 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
           </>
         )}
 
-        <Input
-          label={t('car.vin')}
-          placeholder="1HGBH41JXMN109186"
-          value={form.vin}
-          onChange={(e) => onChange({ vin: e.target.value })}
-          className="sm:col-span-2"
-        />
         <div className="sm:col-span-2">
           <CitySelect
             label={t('car.location')}
@@ -167,24 +164,29 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
         value={{
           isOfficial: form.isOfficial,
           hasShowroom: form.hasShowroom,
-          vinVerified: form.vinVerified,
+          vinVerified: false,
           availableByOrder: form.availableByOrder,
           barterPossible: form.barterPossible,
           creditAvailable: form.creditAvailable,
-          creditRate: form.creditRate ? Number(form.creditRate) : null,
         }}
         onChange={(patch) => {
-          const { creditRate, ...rest } = patch;
+          const { creditRate: _rate, vinVerified: _ignored, ...rest } = patch;
           onChange({
             ...rest,
-            ...(creditRate !== undefined
-              ? { creditRate: creditRate != null ? String(creditRate) : '' }
-              : {}),
+            vinVerified: false,
           });
         }}
         getLabel={(key) => badgeLabel(key, t)}
-        creditRateLabel={t('car.creditRate.label')}
-        hiddenKeys={salonActive ? [] : ['availableByOrder']}
+        hiddenKeys={
+          salonActive ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
+        }
+      />
+
+      <ListingContactFields
+        form={form}
+        errors={errors}
+        onChange={onChange}
+        verifiedPhone={user?.phone}
       />
     </div>
   );

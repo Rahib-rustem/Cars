@@ -2,18 +2,27 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Button, Badge, FilterPills, EmptyState, Alert, Card, CardBody, ListingRowsSkeleton, BuyerAccountSkeleton, Skeleton } from '@/design-system';
-import { CarIcon, PlusIcon, PhoneIcon } from '@cars/ui/icons';
+import {
+  Button,
+  Badge,
+  FilterPills,
+  EmptyState,
+  Alert,
+  ListingRowsSkeleton,
+  BuyerAccountSkeleton,
+} from '@/design-system';
+import { CarIcon, PlusIcon, EyeIcon } from '@cars/ui/icons';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatPrice, formatMileage, formatShortDate } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { accountApi, type AccountSummary } from '../services/accountApi';
 import { ListingActionsMenu } from '@/modules/dashboard/components/ListingActionsMenu';
-import { AccountTabs } from '../components/AccountTabs';
+import { AccountShell } from '../components/AccountShell';
 import { MyListingsFilter } from '@cars/types';
 import type { Car, Page } from '@cars/types';
 import type { FilterOption } from '@cars/ui/components';
+import type { TranslationKey } from '@cars/shared/i18n';
 
 const STATUS_COLOR = {
   PENDING_REVIEW: 'orange',
@@ -31,6 +40,7 @@ const STATUS_I18N: Record<string, string> = {
   ARCHIVED: 'archived',
 };
 
+/** /account — listings only. Personal info lives on /account/profile. */
 export function BuyerAccountView() {
   const { t } = useI18n();
   const [summary, setSummary] = useState<AccountSummary | null>(null);
@@ -79,127 +89,113 @@ export function BuyerAccountView() {
   if (errorMessage && !page) return <Alert variant="error">{errorMessage}</Alert>;
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">{t('account.title')}</h1>
-          <p className="mt-1 text-sm text-gray-500">{t('account.subtitle')}</p>
-        </div>
+    <AccountShell
+      title={t('account.myListings')}
+      subtitle={
+        summary
+          ? t('account.listings.stats', {
+              total: String(summary.totalListings),
+              active: String(summary.activeListings),
+              pending: String(summary.pendingListings),
+            })
+          : t('account.listings.subtitle')
+      }
+      action={
         <Link href="/cars/create">
-          <Button leftIcon={<PlusIcon size={16} />}>{t('nav.post')}</Button>
+          <Button leftIcon={<PlusIcon size={16} />} className="w-full sm:w-auto">
+            {t('nav.post')}
+          </Button>
         </Link>
-      </div>
-
-      <AccountTabs />
-
-      {summary ? (
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Card>
-            <CardBody className="py-4">
-              <p className="text-xs text-gray-400">{t('account.stats.total')}</p>
-              <p className="text-2xl font-bold text-gray-900">{summary.totalListings}</p>
-            </CardBody>
-          </Card>
-          <Card>
-            <CardBody className="py-4">
-              <p className="text-xs text-gray-400">{t('status.active')}</p>
-              <p className="text-2xl font-bold text-green-600">{summary.activeListings}</p>
-            </CardBody>
-          </Card>
-          <Card>
-            <CardBody className="py-4">
-              <p className="text-xs text-gray-400">{t('status.pending')}</p>
-              <p className="text-2xl font-bold text-orange-600">{summary.pendingListings}</p>
-            </CardBody>
-          </Card>
-        </div>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-3" aria-busy="true">
-          {Array.from({ length: 3 }, (_, i) => (
-            <Card key={i}>
-              <CardBody className="py-4">
-                <Skeleton className="h-3 w-20" />
-                <Skeleton className="mt-2 h-8 w-12" />
-              </CardBody>
-            </Card>
-          ))}
-        </div>
-      )}
-
-      <Card>
-        <CardBody>
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-              <PhoneIcon size={18} />
-            </span>
-            <div>
-              <p className="text-xs text-gray-400">{t('auth.phone')}</p>
-              <p className="font-medium text-gray-900">{summary?.phone || '—'}</p>
-            </div>
-          </div>
-        </CardBody>
-      </Card>
-
+      }
+    >
       <div className="space-y-4">
-        <h2 className="text-lg font-semibold text-gray-900">{t('account.myListings')}</h2>
-
         <FilterPills
           options={FILTER_OPTIONS}
           value={filter}
           onChange={(v) => setFilter(v as MyListingsFilter)}
         />
 
+        {errorMessage ? <Alert variant="error">{errorMessage}</Alert> : null}
+
         {loading ? (
           <ListingRowsSkeleton rows={5} />
         ) : !page || page.empty ? (
-          <EmptyState
-            icon="🚗"
-            title={t('account.noListings.title')}
-            description={t('account.noListings.desc')}
-            action={
-              <Link href="/cars/create">
-                <Button size="sm">{t('nav.post')}</Button>
-              </Link>
-            }
-          />
+          <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/60 px-6 py-14">
+            <EmptyState
+              icon="🚗"
+              title={t('account.noListings.title')}
+              description={t('account.noListings.desc')}
+              action={
+                <Link href="/cars/create">
+                  <Button size="sm" leftIcon={<PlusIcon size={15} />}>
+                    {t('nav.post')}
+                  </Button>
+                </Link>
+              }
+            />
+          </div>
         ) : (
-          <div className="rounded-xl border border-gray-100 bg-white shadow-card">
-            <ul className="divide-y divide-gray-50">
+          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <ul className="divide-y divide-gray-100">
               {page.content.map((car) => (
-                <li key={car.id} className="relative flex flex-wrap items-start gap-4 p-4">
+                <li
+                  key={car.id}
+                  className="group relative flex gap-3 p-3.5 transition-colors hover:bg-gray-50/80 sm:gap-4 sm:p-4"
+                >
                   <Link
                     href={`/cars/${car.slug}`}
-                    className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100"
+                    className="relative h-[4.5rem] w-[6.5rem] shrink-0 overflow-hidden rounded-xl bg-gray-100 sm:h-20 sm:w-28"
                   >
                     {car.primaryImageUrl ? (
-                      <ListingImage src={car.primaryImageUrl} alt="" fill className="object-cover" />
+                      <ListingImage
+                        src={car.primaryImageUrl}
+                        alt=""
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
                     ) : (
                       <div className="flex h-full items-center justify-center text-gray-300">
-                        <CarIcon size={24} />
+                        <CarIcon size={28} />
                       </div>
                     )}
                   </Link>
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Link
-                        href={`/cars/${car.slug}`}
-                        className="font-semibold text-gray-900 hover:text-primary-600"
-                      >
-                        {car.make} {car.model} {car.year}
-                      </Link>
-                      <Badge variant={STATUS_COLOR[car.status]}>
-                        {t(`status.${STATUS_I18N[car.status]}` as Parameters<typeof t>[0])}
-                      </Badge>
+                  <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/cars/${car.slug}`}
+                          className="truncate text-[15px] font-semibold text-gray-900 hover:text-primary-700"
+                        >
+                          {car.make} {car.model} {car.year}
+                        </Link>
+                        <Badge variant={STATUS_COLOR[car.status]}>
+                          {t(`status.${STATUS_I18N[car.status]}` as TranslationKey)}
+                        </Badge>
+                      </div>
+                      <p className="mt-1 text-base font-bold tabular-nums text-gray-900">
+                        {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
+                      </p>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
+                        <span>{formatMileage(car.mileage)}</span>
+                        <span className="text-gray-300" aria-hidden>
+                          ·
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <EyeIcon size={12} />
+                          {car.viewCount}
+                        </span>
+                        <span className="text-gray-300" aria-hidden>
+                          ·
+                        </span>
+                        <span>{formatShortDate(car.createdAt)}</span>
+                      </p>
+                      {car.status === 'REJECTED' && car.rejectionReason ? (
+                        <p className="mt-2 text-xs leading-snug text-red-600">{car.rejectionReason}</p>
+                      ) : null}
                     </div>
-                    <p className="mt-0.5 text-sm text-gray-500">
-                      {formatPrice(car.price)} · {formatMileage(car.mileage)} · {car.viewCount}{' '}
-                      {t('car.views')} · {formatShortDate(car.createdAt)}
-                    </p>
-                    {car.status === 'REJECTED' && car.rejectionReason && (
-                      <p className="mt-1 text-xs text-red-500">{car.rejectionReason}</p>
-                    )}
-                  <div className="mt-2 relative z-20">
+
+                    <div className="relative z-20 shrink-0 self-start">
                       <ListingActionsMenu
                         id={car.id}
                         status={car.status}
@@ -212,9 +208,9 @@ export function BuyerAccountView() {
               ))}
             </ul>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-4 py-3 text-sm text-gray-500">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 bg-gray-50/50 px-4 py-3 text-sm text-gray-500">
               <span>{t('common.total', { count: String(page.totalElements) })}</span>
-              {page.totalPages > 1 && (
+              {page.totalPages > 1 ? (
                 <div className="flex items-center gap-2">
                   <Button
                     size="sm"
@@ -224,7 +220,7 @@ export function BuyerAccountView() {
                   >
                     {t('common.previous')}
                   </Button>
-                  <span>
+                  <span className="tabular-nums">
                     {t('common.page')} {page.number + 1} / {page.totalPages}
                   </span>
                   <Button
@@ -236,11 +232,11 @@ export function BuyerAccountView() {
                     {t('common.next')}
                   </Button>
                 </div>
-              )}
+              ) : null}
             </div>
           </div>
         )}
       </div>
-    </div>
+    </AccountShell>
   );
 }

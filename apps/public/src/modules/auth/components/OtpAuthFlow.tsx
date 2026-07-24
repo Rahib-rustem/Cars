@@ -1,10 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Alert } from '@cars/ui/components';
-import { PhoneInput } from '@/design-system';
+import { Button, Alert, Input } from '@/design-system';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import {
+  formatAzPhoneDisplay,
+  normalizeAzPhone,
+  parseAzPhoneInput,
+} from '@/shared/utils/azPhone';
 import { authApi } from '../services/authApi';
 import { OtpInput } from './OtpInput';
 import { OtpStep, type AuthResponse } from '@cars/types';
@@ -26,20 +30,22 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
   const [countdown, setCountdown] = useState(0);
 
   async function handleSendOtp() {
-    if (phone.length < 12) {
+    const normalized = normalizeAzPhone(phone);
+    if (!normalized) {
       setError(t('auth.error.phone'));
       return;
     }
     setError('');
     setLoading(true);
     try {
-      const res = await authApi.sendOtp({ phone });
+      const res = await authApi.sendOtp({ phone: normalized });
       if (res.data.code) {
         setDevCode(res.data.code);
         setOtp(res.data.code);
       } else {
         setDevCode('');
       }
+      setPhone(normalized);
       setStep(OtpStep.OTP);
       startCountdown(60);
     } catch (err: unknown) {
@@ -83,7 +89,9 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
   if (step === OtpStep.OTP) {
     return (
       <div className="flex flex-col gap-5">
-        <p className="text-center text-sm text-gray-500">{t('auth.otp.code.sent', { phone })}</p>
+        <p className="text-center text-sm text-gray-500">
+          {t('auth.otp.code.sent', { phone: formatAzPhoneDisplay(phone) })}
+        </p>
 
         {devCode && (
           <Alert variant="info">
@@ -110,7 +118,7 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
           {countdown > 0 ? (
             <span>{t('auth.otp.resend.wait', { seconds: String(countdown) })}</span>
           ) : (
-            <Button variant="link" size="sm" onClick={() => { setOtp(''); handleSendOtp(); }}>
+            <Button variant="link" size="sm" onClick={() => { setOtp(''); void handleSendOtp(); }}>
               {t('auth.otp.resend')}
             </Button>
           )}
@@ -130,13 +138,21 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
 
   return (
     <div className="flex flex-col gap-5">
-      <PhoneInput
+      <Input
         label={t('auth.phone')}
-        value={phone}
-        onChange={setPhone}
-        error={error}
+        type="tel"
+        inputMode="tel"
+        autoComplete="tel-national"
+        placeholder={t('auth.phone.placeholder')}
+        hint={error ? undefined : t('auth.phone.hint')}
+        value={formatAzPhoneDisplay(phone)}
+        onChange={(e) => {
+          setPhone(parseAzPhoneInput(e.target.value));
+          setError('');
+        }}
+        error={error || undefined}
         disabled={loading || disabled}
-        onKeyDown={(e) => e.key === 'Enter' && handleSendOtp()}
+        onKeyDown={(e) => e.key === 'Enter' && void handleSendOtp()}
       />
 
       <Button onClick={handleSendOtp} isLoading={loading} disabled={loading || disabled} className="w-full">

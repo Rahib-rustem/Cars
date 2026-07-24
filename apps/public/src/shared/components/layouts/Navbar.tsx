@@ -17,17 +17,9 @@ function accountHref(role: string | undefined): string {
   return '/account';
 }
 
-/** Display AZ mobile numbers in a readable form */
-function formatPhoneDisplay(phone: string | null | undefined): string | null {
-  if (!phone?.trim()) return null;
-  const digits = phone.replace(/\D/g, '');
-  if (digits.length === 12 && digits.startsWith('994')) {
-    return `+994 ${digits.slice(3, 5)} ${digits.slice(5, 8)} ${digits.slice(8)}`;
-  }
-  if (digits.length === 9) {
-    return `+994 ${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5)}`;
-  }
-  return phone;
+function displayAccountEmail(email: string | null | undefined): string | null {
+  if (!email || email.endsWith('@otp.placeholder')) return null;
+  return email;
 }
 
 function NavLinkItem({
@@ -72,16 +64,16 @@ export function Navbar() {
   const cabinetHref = user ? accountHref(user.role) : '/account';
   const isDealer = user?.role === 'DEALER' || user?.role === 'ADMIN';
   const companyName = useSalonCompanyName(Boolean(isDealer));
-  const phoneDisplay = formatPhoneDisplay(user?.phone);
   const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
+  const accountEmail = displayAccountEmail(user?.email);
 
-  const menuLabel = isDealer ? t('nav.accountSalon') : t('nav.phoneLabel');
+  const menuLabel = isDealer ? t('nav.accountSalon') : t('account.title');
   const menuTitle = isDealer
-    ? companyName || personName || user?.email || t('nav.accountNameMissing')
-    : phoneDisplay || personName || t('nav.phoneMissing');
+    ? companyName || personName || accountEmail || t('nav.accountNameMissing')
+    : personName || t('nav.accountNameMissing');
   const menuTitleClass = isDealer
     ? 'mt-0.5 truncate text-sm font-semibold text-gray-900'
-    : 'mt-0.5 truncate text-sm font-semibold tabular-nums text-gray-900';
+    : 'mt-0.5 truncate text-sm font-semibold text-gray-900';
 
   return (
     <header className="border-b border-gray-200 bg-white">
@@ -205,7 +197,7 @@ export function Navbar() {
                   <p className="px-2 py-1.5 text-xs text-gray-500">
                     <span className="block uppercase tracking-wide text-gray-400">{menuLabel}</span>
                     <span
-                      className={`mt-0.5 block truncate font-medium text-gray-800 ${isDealer ? '' : 'tabular-nums'}`}
+                      className="mt-0.5 block truncate font-medium text-gray-800"
                     >
                       {menuTitle}
                     </span>

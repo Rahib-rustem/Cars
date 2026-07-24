@@ -17,6 +17,7 @@ public class CarResponse {
     private String model;
     private Integer year;
     private BigDecimal price;
+    private PriceCurrency priceCurrency;
     private Integer mileage;
     private String color;
     private FuelType fuelType;
@@ -37,6 +38,9 @@ public class CarResponse {
     private String vin;
     private String location;
     private String country;
+    private String contactName;
+    private String contactPhone;
+    private String contactEmail;
     private Integer viewCount;
 
     // Listing condition badges
@@ -47,6 +51,10 @@ public class CarResponse {
     private Boolean creditAvailable;
     private java.math.BigDecimal creditRate;
     private Boolean barterPossible;
+
+    private Boolean hasHit;
+    private Boolean painted;
+    private Boolean forParts;
 
     // AI price badge
     private PriceBadge priceBadge;
@@ -108,6 +116,7 @@ public class CarResponse {
                 .model(car.getModel())
                 .year(car.getYear())
                 .price(car.getPrice())
+                .priceCurrency(car.getPriceCurrency() != null ? car.getPriceCurrency() : PriceCurrency.AZN)
                 .mileage(car.getMileage())
                 .color(car.getColor())
                 .fuelType(car.getFuelType())
@@ -128,6 +137,9 @@ public class CarResponse {
                 .vin(car.getVin())
                 .location(car.getLocation())
                 .country(car.getCountry())
+                .contactName(car.getContactName())
+                .contactPhone(car.getContactPhone())
+                .contactEmail(car.getContactEmail())
                 .viewCount(car.getViewCount())
                 .isOfficial(car.getIsOfficial())
                 .hasShowroom(car.getHasShowroom())
@@ -136,6 +148,9 @@ public class CarResponse {
                 .creditAvailable(car.getCreditAvailable())
                 .creditRate(car.getCreditRate())
                 .barterPossible(car.getBarterPossible())
+                .hasHit(Boolean.TRUE.equals(car.getHasHit()))
+                .painted(Boolean.TRUE.equals(car.getPainted()))
+                .forParts(Boolean.TRUE.equals(car.getForParts()))
                 .priceBadge(car.getPriceBadge())
                 .estimatedFairPrice(car.getEstimatedFairPrice())
                 .slug(car.getSlug())

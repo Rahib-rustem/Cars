@@ -23,6 +23,7 @@ public class AdminCarResponse {
     private String model;
     private Integer year;
     private BigDecimal price;
+    private PriceCurrency priceCurrency;
     private Integer mileage;
     private String color;
     private FuelType fuelType;
@@ -44,6 +45,9 @@ public class AdminCarResponse {
     private String vin;
     private String location;
     private String country;
+    private String contactName;
+    private String contactPhone;
+    private String contactEmail;
     private Integer viewCount;
     private String rejectionReason;
     private String moderationDecision;
@@ -61,6 +65,9 @@ public class AdminCarResponse {
     private Boolean creditAvailable;
     private BigDecimal creditRate;
     private Boolean barterPossible;
+    private Boolean hasHit;
+    private Boolean painted;
+    private Boolean forParts;
 
     // Dealer info (optional — private listings have no dealership)
     private Long dealerId;
@@ -116,6 +123,7 @@ public class AdminCarResponse {
                 .model(car.getModel())
                 .year(car.getYear())
                 .price(car.getPrice())
+                .priceCurrency(car.getPriceCurrency() != null ? car.getPriceCurrency() : PriceCurrency.AZN)
                 .mileage(car.getMileage())
                 .color(car.getColor())
                 .fuelType(car.getFuelType())
@@ -137,6 +145,9 @@ public class AdminCarResponse {
                 .vin(car.getVin())
                 .location(car.getLocation())
                 .country(car.getCountry())
+                .contactName(car.getContactName())
+                .contactPhone(car.getContactPhone())
+                .contactEmail(car.getContactEmail())
                 .viewCount(car.getViewCount())
                 .rejectionReason(car.getRejectionReason())
                 .moderationDecision(car.getModerationDecision())
@@ -152,6 +163,9 @@ public class AdminCarResponse {
                 .creditAvailable(car.getCreditAvailable())
                 .creditRate(car.getCreditRate())
                 .barterPossible(car.getBarterPossible())
+                .hasHit(Boolean.TRUE.equals(car.getHasHit()))
+                .painted(Boolean.TRUE.equals(car.getPainted()))
+                .forParts(Boolean.TRUE.equals(car.getForParts()))
                 .dealerId(car.getDealer() != null ? car.getDealer().getId() : null)
                 .dealerName(car.getDealer() != null ? car.getDealer().getCompanyName() : null)
                 .dealerSlug(car.getDealer() != null ? car.getDealer().getSlug() : null)

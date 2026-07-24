@@ -68,8 +68,8 @@ public class NotificationService {
     public void carRejected(Long userId, Long carId, String carTitle, String reason) {
         String link = sellerListingsLink(userId);
         send(userId, NotificationType.ERROR, NotificationCategory.CAR_REJECTED,
-                "Elanınız rədd edildi",
-                "\"" + carTitle + "\" rədd edildi. Səbəb: " + reason,
+                "Elanınız qəbul edilmədi",
+                "\"" + carTitle + "\" yoxlamadan keçmədi. Səbəb: " + reason,
                 link,
                 Map.of("carId", carId, "reason", reason));
     }
@@ -101,7 +101,7 @@ public class NotificationService {
 
     public void dealerVerificationRejected(Long userId, String reason) {
         send(userId, NotificationType.ERROR, NotificationCategory.DEALER_VERIFICATION_REJECTED,
-                "Doğrulama sorğunuz rədd edildi",
+                "Doğrulama sorğunuz qəbul edilmədi",
                 "Səbəb: " + reason,
                 "/dashboard",
                 Map.of("reason", reason));

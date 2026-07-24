@@ -9,6 +9,7 @@ export interface DropdownMenuItem {
   key: string;
   label: string;
   onClick: () => void;
+  icon?: ReactNode;
   variant?: 'default' | 'danger';
   disabled?: boolean;
 }
@@ -18,6 +19,8 @@ export interface DropdownMenuProps {
   items: DropdownMenuItem[];
   align?: 'left' | 'right';
   className?: string;
+  triggerClassName?: string;
+  menuClassName?: string;
   /** Show chevron next to trigger (default true) */
   showChevron?: boolean;
   /** Accessible name for the menu button */
@@ -37,6 +40,8 @@ export function DropdownMenu({
   items,
   align = 'right',
   className,
+  triggerClassName,
+  menuClassName,
   showChevron = true,
   ariaLabel,
   header,
@@ -120,7 +125,10 @@ export function DropdownMenu({
           minWidth: coords?.minWidth ?? 208,
           visibility: coords ? 'visible' : 'hidden',
         }}
-        className="z-[80] rounded-xl border border-gray-200 bg-white py-1.5 shadow-lg"
+        className={cn(
+          'z-[80] overflow-hidden rounded-xl border border-gray-200 bg-white py-1.5 shadow-xl shadow-gray-900/10',
+          menuClassName,
+        )}
       >
         {header && <div className="border-b border-gray-100 px-3.5 py-2.5">{header}</div>}
         {items.map((item) => (
@@ -130,7 +138,7 @@ export function DropdownMenu({
             role="menuitem"
             disabled={item.disabled}
             className={cn(
-              'block w-full px-3.5 py-2.5 text-left text-sm font-medium transition-colors disabled:opacity-50',
+              'flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm font-medium transition-colors disabled:opacity-50',
               item.variant === 'danger'
                 ? 'text-red-600 hover:bg-red-50'
                 : 'text-gray-700 hover:bg-gray-50',
@@ -140,7 +148,8 @@ export function DropdownMenu({
               item.onClick();
             }}
           >
-            {item.label}
+            {item.icon ? <span className="shrink-0">{item.icon}</span> : null}
+            <span>{item.label}</span>
           </button>
         ))}
       </div>,
@@ -151,7 +160,10 @@ export function DropdownMenu({
     <div ref={triggerRef} className={cn('relative inline-block', className)}>
       <button
         type="button"
-        className="inline-flex items-center gap-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+        className={cn(
+          'inline-flex items-center gap-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600',
+          triggerClassName,
+        )}
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"

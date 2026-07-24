@@ -1,0 +1,73 @@
+'use client';
+
+import { Input, cn } from '@/design-system';
+import { useI18n } from '@/shared/contexts/I18nContext';
+import {
+  formatAzPhoneDisplay,
+  normalizeAzPhone,
+  parseAzPhoneInput,
+  type ListingFormState,
+} from './listingFormSchema';
+
+interface Props {
+  form: ListingFormState;
+  errors: string[];
+  onChange: (patch: Partial<ListingFormState>) => void;
+  className?: string;
+  /** Show verified check when phone matches authenticated account phone. */
+  verifiedPhone?: string | null;
+}
+
+/** Listing contact — name + phone only (email lives optionally in cabinet profile). */
+export function ListingContactFields({
+  form,
+  errors,
+  onChange,
+  className,
+  verifiedPhone,
+}: Props) {
+  const { t } = useI18n();
+  const phoneVerified =
+    Boolean(verifiedPhone) &&
+    normalizeAzPhone(form.contactPhone) === normalizeAzPhone(verifiedPhone ?? '');
+
+  return (
+    <div className={cn('space-y-4', className)}>
+      <div>
+        <h3 className="text-base font-semibold text-gray-900">{t('listing.contact.title')}</h3>
+        <p className="mt-1 text-xs text-gray-500">{t('listing.contact.hint')}</p>
+      </div>
+
+      <Input
+        label={`${t('listing.contact.name')} *`}
+        value={form.contactName}
+        onChange={(e) => onChange({ contactName: e.target.value })}
+        error={errors.includes('contactName') ? t('listing.validation.contactName') : undefined}
+        autoComplete="name"
+      />
+
+      <div className="relative">
+        <Input
+          label={`${t('listing.contact.phone')} *`}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel-national"
+          placeholder={t('listing.contact.phone.placeholder')}
+          hint={errors.includes('contactPhone') ? undefined : t('listing.contact.phone.hint')}
+          value={formatAzPhoneDisplay(form.contactPhone)}
+          onChange={(e) => onChange({ contactPhone: parseAzPhoneInput(e.target.value) })}
+          error={errors.includes('contactPhone') ? t('listing.validation.contactPhone') : undefined}
+          className={phoneVerified ? 'pr-9' : undefined}
+        />
+        {phoneVerified ? (
+          <span
+            className="pointer-events-none absolute right-3 top-9 text-sky-700"
+            aria-hidden
+          >
+            ✓
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+}
