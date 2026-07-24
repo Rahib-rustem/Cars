@@ -1,5 +1,6 @@
 package com.cars.car;
 
+import com.cars.ai.PriceOutlierService;
 import com.cars.user.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,7 @@ import java.util.List;
 public class CarController {
 
     private final CarService carService;
+    private final PriceOutlierService priceOutlierService;
 
     @GetMapping
     public ResponseEntity<Page<CarResponse>> getCars(
@@ -65,6 +67,14 @@ public class CarController {
     @GetMapping("/slug/{slug}")
     public ResponseEntity<CarResponse> getCarBySlug(@PathVariable String slug) {
         return ResponseEntity.ok(carService.getCarBySlug(slug));
+    }
+
+    /** Advisory only: price anomalies are sent to moderation, never blocked here. */
+    @PostMapping("/price-assessment")
+    public ResponseEntity<PriceOutlierService.PriceOutlierAssessment> assessPrice(
+            @Valid @RequestBody PriceAssessmentRequest request
+    ) {
+        return ResponseEntity.ok(priceOutlierService.assess(request));
     }
 
     @GetMapping("/{id}")

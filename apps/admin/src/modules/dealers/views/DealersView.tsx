@@ -43,6 +43,7 @@ import { PermissionGate } from '@/shared/components/PermissionGate';
 import { IconAction } from '@/shared/components/IconAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { DealerFormModal } from '@/modules/dealers/components/DealerFormModal';
+import { BrandAuthorizationsModal } from '@/modules/dealers/components/BrandAuthorizationsModal';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 
 const FILTER_OPTIONS: FilterOption<DealerVerificationFilter>[] = [
@@ -536,6 +537,7 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
   const [rejectReason, setRejectReason] = useState('');
   const [loadingId, setLoadingId] = useState<number | null>(null);
   const [detail, setDetail] = useState<AdminSalonReview | null>(null);
+  const [brandAuthorizationDealerId, setBrandAuthorizationDealerId] = useState<number | null>(null);
 
   useEffect(() => {
     table.setPage(0);
@@ -718,6 +720,12 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
                 <IconAction title={t('action.edit')} onClick={() => onEdit(d)}>
                   <EditIcon size={16} />
                 </IconAction>
+                <IconAction
+                  title={t('admin.dealers.brandAuthorizations')}
+                  onClick={() => setBrandAuthorizationDealerId(d.id)}
+                >
+                  <BadgeCheckIcon size={16} />
+                </IconAction>
               </PermissionGate>
               {pending && (
                 <PermissionGate permission="dealers.update">
@@ -788,6 +796,10 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
           onConfirm={confirmReject}
         />
       )}
+      <BrandAuthorizationsModal
+        dealerId={brandAuthorizationDealerId}
+        onClose={() => setBrandAuthorizationDealerId(null)}
+      />
     </div>
   );
 }

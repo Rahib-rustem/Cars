@@ -38,6 +38,7 @@ public class AdminService {
     private final CarRepository carRepository;
     private final CarService carService;
     private final DealerRepository dealerRepository;
+    private final DealerBrandAuthorizationRepository dealerBrandAuthorizationRepository;
     private final DealerService dealerService;
     private final DealerSalonService dealerSalonService;
     private final UserRepository userRepository;
@@ -60,6 +61,60 @@ public class AdminService {
     public AdminCarResponse getCar(Long id) {
         Car car = getCarOrThrow(id);
         return AdminCarResponse.from(car);
+    }
+
+    // ─────────────────────────────────────────────
+    // DEALER BRAND AUTHORIZATIONS
+    // ─────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public List<DealerBrandAuthorizationResponse> getDealerBrandAuthorizations(Long dealerId) {
+        getDealerOrThrow(dealerId);
+        return dealerBrandAuthorizationRepository.findByDealerIdOrderByMakeAsc(dealerId).stream()
+                .map(DealerBrandAuthorizationResponse::from)
+                .toList();
+    }
+
+    @Transactional
+    public DealerBrandAuthorizationResponse createDealerBrandAuthorization(
+            Long dealerId,
+            DealerBrandAuthorizationRequest request
+    ) {
+        Dealer dealer = getDealerOrThrow(dealerId);
+        String make = request.getMake().trim();
+        DealerBrandAuthorization authorization = dealerBrandAuthorizationRepository
+                .findByDealerIdAndMakeIgnoreCase(dealerId, make)
+                .orElseGet(DealerBrandAuthorization::new);
+        authorization.setDealer(dealer);
+        authorization.setMake(make);
+        authorization.setDocuments(request.getDocuments());
+        authorization.setNotes(request.getNotes());
+        if (authorization.getStatus() == null) {
+            authorization.setStatus(DealerBrandAuthorizationStatus.PENDING);
+        }
+        return DealerBrandAuthorizationResponse.from(dealerBrandAuthorizationRepository.save(authorization));
+    }
+
+    @Transactional
+    public DealerBrandAuthorizationResponse approveDealerBrandAuthorization(Long id, User admin) {
+        DealerBrandAuthorization authorization = getDealerBrandAuthorizationOrThrow(id);
+        authorization.setStatus(DealerBrandAuthorizationStatus.ACTIVE);
+        authorization.setReviewedBy(admin);
+        authorization.setReviewedAt(LocalDateTime.now());
+        return DealerBrandAuthorizationResponse.from(dealerBrandAuthorizationRepository.save(authorization));
+    }
+
+    @Transactional
+    public DealerBrandAuthorizationResponse revokeDealerBrandAuthorization(Long id, User admin) {
+        DealerBrandAuthorization authorization = getDealerBrandAuthorizationOrThrow(id);
+        authorization.setStatus(DealerBrandAuthorizationStatus.REVOKED);
+        authorization.setReviewedBy(admin);
+        authorization.setReviewedAt(LocalDateTime.now());
+        carRepository.clearOfficialForDealerAndMake(
+                authorization.getDealer().getId(),
+                authorization.getMake()
+        );
+        return DealerBrandAuthorizationResponse.from(dealerBrandAuthorizationRepository.save(authorization));
     }
 
     @Transactional
@@ -593,6 +648,11 @@ public class AdminService {
     private Dealer getDealerOrThrow(Long id) {
         return dealerRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "id", id));
+    }
+
+    private DealerBrandAuthorization getDealerBrandAuthorizationOrThrow(Long id) {
+        return dealerBrandAuthorizationRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "brandAuthorizationId", id));
     }
 
     private User getUserOrThrow(Long id) {

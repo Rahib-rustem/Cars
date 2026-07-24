@@ -20,7 +20,6 @@ public class ListingRuleChecker {
     private static final int MIN_IMAGES = 3;
     private static final int MAX_IMAGES_PRIVATE = 21;
     private static final int MAX_IMAGES_SALON = 48;
-    private static final BigDecimal MIN_PRICE = new BigDecimal("500");
     private static final BigDecimal MAX_PRICE = new BigDecimal("5000000");
     private static final Pattern PHONE_IN_TEXT = Pattern.compile(
             "(?:\\+?994|0)?[-\\s]?\\(?\\d{2,3}\\)?[-\\s]?\\d{3}[-\\s]?\\d{2}[-\\s]?\\d{2}|\\b\\d{7,12}\\b"
@@ -52,10 +51,10 @@ public class ListingRuleChecker {
         }
 
         if (car.getPrice() == null
-                || car.getPrice().compareTo(MIN_PRICE) < 0
+                || car.getPrice().signum() <= 0
                 || car.getPrice().compareTo(MAX_PRICE) > 0) {
             codes.add("PRICE_RANGE");
-            messages.add(RejectionReasons.PRICE_FULL + " (" + MIN_PRICE + "–" + MAX_PRICE + " AZN).");
+            messages.add(RejectionReasons.PRICE_FULL + " (0–" + MAX_PRICE + " AZN).");
         }
 
         if (!StringUtils.hasText(car.getMake()) || !StringUtils.hasText(car.getModel()) || car.getYear() == null) {

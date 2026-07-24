@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
+import { useAuth } from '@/shared/contexts/AuthContext';
 
 /** Published (or pending) salon company name for the logged-in dealer. */
 export function useSalonCompanyName(enabled = true): string | null {
+  const { user, isAuthenticated } = useAuth();
   const [name, setName] = useState<string | null>(null);
+  const isDealer = user?.role === 'DEALER';
 
   useEffect(() => {
-    if (!enabled) {
+    if (!enabled || !isAuthenticated || !isDealer) {
       setName(null);
       return;
     }
@@ -27,7 +30,7 @@ export function useSalonCompanyName(enabled = true): string | null {
     return () => {
       cancelled = true;
     };
-  }, [enabled]);
+  }, [enabled, isAuthenticated, isDealer]);
 
   return name;
 }

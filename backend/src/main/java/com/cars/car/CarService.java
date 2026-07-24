@@ -3,6 +3,8 @@ package com.cars.car;
 import com.cars.ai.ListingModerationService;
 import com.cars.common.SlugService;
 import com.cars.dealer.Dealer;
+import com.cars.dealer.DealerBrandAuthorizationRepository;
+import com.cars.dealer.DealerBrandAuthorizationStatus;
 import com.cars.dealer.DealerRepository;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
@@ -30,6 +32,7 @@ public class CarService {
 
     private final CarRepository carRepository;
     private final DealerRepository dealerRepository;
+    private final DealerBrandAuthorizationRepository dealerBrandAuthorizationRepository;
     private final UserRepository userRepository;
     private final CarMediaRepository carMediaRepository;
     private final MediaService mediaService;
@@ -148,6 +151,7 @@ public class CarService {
             boolean notifyReview
     ) {
         boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
+        validateConditionFlags(request);
         if (byOrder && (dealer == null || !dealer.isSalonActive())) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_REQUIRES_SALON);
         }
@@ -183,7 +187,7 @@ public class CarService {
                 .contactName(trimToNull(request.getContactName()))
                 .contactPhone(trimToNull(request.getContactPhone()))
                 .contactEmail(trimToNull(request.getContactEmail()))
-                .isOfficial(Boolean.TRUE.equals(request.getIsOfficial()))
+                .isOfficial(isOfficialDealerListing(dealer, request.getMake()))
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
                 .availableByOrder(byOrder)
@@ -235,6 +239,7 @@ public class CarService {
     private CarResponse applyCarUpdate(Car car, CreateCarRequest request) {
         boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
         Dealer dealer = car.getDealer();
+        validateConditionFlags(request);
         if (byOrder && (dealer == null || !dealer.isSalonActive())) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_REQUIRES_SALON);
         }
@@ -266,9 +271,12 @@ public class CarService {
         car.setContactName(trimToNull(request.getContactName()));
         car.setContactPhone(trimToNull(request.getContactPhone()));
         car.setContactEmail(trimToNull(request.getContactEmail()));
-        car.setIsOfficial(Boolean.TRUE.equals(request.getIsOfficial()));
+        car.setIsOfficial(isOfficialDealerListing(dealer, request.getMake()));
         // Salon label never coexists with Sifarişlə
-        car.setHasShowroom(!byOrder && Boolean.TRUE.equals(request.getHasShowroom()));
+        car.setHasShowroom(!byOrder && (
+                Boolean.TRUE.equals(request.getHasShowroom())
+                        || (dealer != null && dealer.isSalonActive())
+        ));
         // Ignore client vinVerified — sellers cannot self-assert; keep existing admin/system flag.
         car.setAvailableByOrder(byOrder);
         car.setCreditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()));
@@ -291,6 +299,26 @@ public class CarService {
         notificationService.listingSubmittedForSeller(car);
         scheduleAsyncModeration(car.getId());
         return CarResponse.from(car);
+    }
+
+    private static void validateConditionFlags(CreateCarRequest request) {
+        if (request.getCondition() == CarCondition.NEW
+                && (Boolean.TRUE.equals(request.getHasHit())
+                || Boolean.TRUE.equals(request.getPainted())
+                || Boolean.TRUE.equals(request.getForParts()))) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_NEW_CONDITION_CONFLICT);
+        }
+    }
+
+    private boolean isOfficialDealerListing(Dealer dealer, String make) {
+        return dealer != null
+                && dealer.isSalonActive()
+                && make != null
+                && dealerBrandAuthorizationRepository.existsByDealerIdAndMakeIgnoreCaseAndStatus(
+                        dealer.getId(),
+                        make.trim(),
+                        DealerBrandAuthorizationStatus.ACTIVE
+                );
     }
 
     /** Ensure the listing row + media are committed before background AI runs. */

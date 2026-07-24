@@ -7,6 +7,8 @@ import type {
 } from '@cars/types';
 import type { DealerStats } from '@cars/types';
 
+let salonRequest: Promise<DealerSalon> | null = null;
+
 export const dashboardApi = {
   // ── Stats ────────────────────────────────────────────────────
   getStats(): Promise<DealerStats> {
@@ -82,7 +84,15 @@ export const dashboardApi = {
   },
 
   getSalon(): Promise<DealerSalon> {
-    return apiClient.get<DealerSalon>('/dealers/me/salon').then((r) => r.data);
+    if (!salonRequest) {
+      salonRequest = apiClient
+        .get<DealerSalon>('/dealers/me/salon')
+        .then((r) => r.data)
+        .finally(() => {
+          salonRequest = null;
+        });
+    }
+    return salonRequest;
   },
 
   saveSalonDraft(data: SalonProfileData): Promise<DealerSalon> {

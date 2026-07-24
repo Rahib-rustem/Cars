@@ -8,7 +8,7 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 export function useSalonActive(): boolean {
   const { user, isAuthenticated } = useAuth();
   const [active, setActive] = useState(false);
-  const isDealer = user?.role === 'DEALER' || user?.role === 'ADMIN';
+  const isDealer = user?.role === 'DEALER';
 
   useEffect(() => {
     if (!isAuthenticated || !isDealer) {

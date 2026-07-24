@@ -81,6 +81,11 @@ export function VehicleConditionFields({ form, errors, onChange, className }: Pr
           );
         })}
       </div>
+      {errors.includes('condition') ? (
+        <p className="text-sm font-medium text-red-600">
+          {t('listing.validation.newCondition')}
+        </p>
+      ) : null}
 
       <div className="space-y-1.5">
         <Input

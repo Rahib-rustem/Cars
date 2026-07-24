@@ -4,6 +4,7 @@ import type {
   AdminSalonReview,
   DealerSalon,
   DealerVerificationRequestDto,
+  DealerBrandAuthorization,
   Page,
   DealerTier,
 } from '@cars/types';
@@ -42,6 +43,29 @@ export const dealersApi = baseApi.injectEndpoints({
     disableDealer: builder.mutation<void, number>({
       query: (id) => ({ url: `/admin/dealers/${id}/disable`, method: 'PATCH' }),
       invalidatesTags: ['Dealers'],
+    }),
+    getDealerBrandAuthorizations: builder.query<DealerBrandAuthorization[], number>({
+      query: (id) => `/admin/dealers/${id}/brand-authorizations`,
+      providesTags: (_r, _e, id) => [{ type: 'Dealers', id }],
+    }),
+    createDealerBrandAuthorization: builder.mutation<
+      DealerBrandAuthorization,
+      { dealerId: number; make: string; documents?: string; notes?: string }
+    >({
+      query: ({ dealerId, ...body }) => ({
+        url: `/admin/dealers/${dealerId}/brand-authorizations`,
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: (_r, _e, { dealerId }) => [{ type: 'Dealers', id: dealerId }],
+    }),
+    approveDealerBrandAuthorization: builder.mutation<DealerBrandAuthorization, number>({
+      query: (id) => ({ url: `/admin/dealer-brand-authorizations/${id}/approve`, method: 'PATCH' }),
+      invalidatesTags: ['Dealers'],
+    }),
+    revokeDealerBrandAuthorization: builder.mutation<DealerBrandAuthorization, number>({
+      query: (id) => ({ url: `/admin/dealer-brand-authorizations/${id}/revoke`, method: 'PATCH' }),
+      invalidatesTags: ['Dealers', 'Cars'],
     }),
     getVerificationRequests: builder.query<Page<DealerVerificationRequestDto>, VerificationQueryParams | void>({
       query: (params) => ({
@@ -150,6 +174,10 @@ export const {
   useLazyGetDealerQuery,
   useVerifyDealerMutation,
   useDisableDealerMutation,
+  useGetDealerBrandAuthorizationsQuery,
+  useCreateDealerBrandAuthorizationMutation,
+  useApproveDealerBrandAuthorizationMutation,
+  useRevokeDealerBrandAuthorizationMutation,
   useCreateDealerMutation,
   useUpdateDealerMutation,
   useDeleteDealerMutation,

@@ -114,6 +114,8 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
 
   const { profile } = useVehicleCascadeProfile(form ?? EMPTY_FORM);
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
+  const hasMods = (profile?.modifications?.length ?? 0) > 0;
+  const hasMarkets = (meta?.markets?.length ?? 0) > 0;
 
   if (loadError) return <Alert variant="error">{t('common.noData')}</Alert>;
   if (!form) return <FormPageSkeleton />;
@@ -126,7 +128,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
     if (!form) return;
     const current = form;
     const errors = [
-      ...validateStep1(current, hasCascade),
+      ...validateStep1(current, hasCascade, { hasMods, hasMarkets }),
       ...validateStep2(current),
       ...validateStep3(current),
     ];

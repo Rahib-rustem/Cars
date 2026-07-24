@@ -115,6 +115,7 @@ public class DealerSalonService {
         dealer.setSalonStatus(SalonStatus.READY);
         Dealer saved = dealerRepository.saveAndFlush(dealer);
         carRepository.clearShowroomForDealer(saved.getId());
+        carRepository.clearOfficialForDealer(saved.getId());
         return toSalonResponse(saved);
     }
 

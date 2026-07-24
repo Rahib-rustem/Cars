@@ -52,6 +52,7 @@ export type PriceCurrency = 'AZN' | 'USD' | 'EUR';
 export type PriceBadge = 'GREAT_DEAL' | 'GOOD_PRICE' | 'FAIR' | 'HIGH_PRICE' | 'OVERPRICED' | 'INSUFFICIENT_DATA';
 
 export type DealerTier = 'TIER_1' | 'TIER_2';
+export type DealerBrandAuthorizationStatus = 'PENDING' | 'ACTIVE' | 'REVOKED';
 
 export type SalonStatus = 'NONE' | 'DRAFT' | 'PENDING_REVIEW' | 'READY' | 'ACTIVE';
 
@@ -530,6 +531,7 @@ export interface AdminCar {
   moderationProvider?: string | null;
   moderationConfidence?: number | null;
   moderationCheckedAt?: string | null;
+  moderationRawJson?: string | null;
   priceBadge: PriceBadge | null;
   estimatedFairPrice: number | null;
   isOfficial: boolean;
@@ -567,6 +569,17 @@ export interface City {
   id: number;
   name: string;
   slug: string;
+}
+
+export interface DealerBrandAuthorization {
+  id: number;
+  make: string;
+  status: DealerBrandAuthorizationStatus;
+  documents: string | null;
+  notes: string | null;
+  reviewedById: number | null;
+  reviewedAt: string | null;
+  createdAt: string;
 }
 
 export interface AdminDealer {

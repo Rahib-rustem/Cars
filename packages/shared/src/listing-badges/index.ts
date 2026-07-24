@@ -20,7 +20,6 @@ export const LISTING_BADGE_KEYS: ListingBadgeKey[] = [
 
 /** Keys dealers can toggle on a listing — Salon comes from verification, not a checkbox. */
 export const LISTING_BADGE_PICKER_KEYS: ListingBadgeKey[] = [
-  'isOfficial',
   'vinVerified',
   'availableByOrder',
   'barterPossible',

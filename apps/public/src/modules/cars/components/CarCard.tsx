@@ -98,7 +98,11 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
         </div>
 
         <div className="absolute left-2 top-2 z-[1]">
-          <ListingImageBadges car={car} />
+          <ListingImageBadges car={car} display="icons" />
+        </div>
+
+        <div className="absolute bottom-2 right-2 z-[1]">
+          <ListingImageBadges car={car} display="text" className="flex-col items-end gap-1" />
         </div>
 
         {videoUrl ? (

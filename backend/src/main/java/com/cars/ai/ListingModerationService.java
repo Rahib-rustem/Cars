@@ -26,6 +26,7 @@ public class ListingModerationService {
     private final CarRepository carRepository;
     private final AiModerationEventRepository eventRepository;
     private final ListingRuleChecker ruleChecker;
+    private final PriceOutlierService priceOutlierService;
     private final OpenAiModerationClient openAiModerationClient;
     private final GeminiModerationClient geminiModerationClient;
     private final OpenAiPolicyFallbackClient openAiPolicyFallbackClient;
@@ -82,6 +83,17 @@ public class ListingModerationService {
                 "rules", null, null, BigDecimal.ZERO, 0, rules.codes(), rules.messageAz(), null);
         if (!rules.ok()) {
             return reject(car, "rules", rules.messageAz(), null, rules.codes(), null);
+        }
+
+        // Price anomalies are never an automatic rejection: unusual but valid
+        // vehicles (damage, parts, classics) need an admin decision.
+        PriceOutlierService.PriceOutlierAssessment priceAssessment = priceOutlierService.assess(car);
+        if (priceAssessment.outlier()) {
+            String note = priceAssessment.moderationNote();
+            logEvent(car.getId(), userId, ModerationStage.RULES, ModerationDecision.REVIEW,
+                    "price_outlier", null, null, BigDecimal.ZERO, 0,
+                    List.of("PRICE_OUTLIER"), note, note);
+            return pending(car, "price_outlier", ModerationDecision.REVIEW, null, note, note);
         }
 
         // 2) Safety (OpenAI Moderation — free)

@@ -187,6 +187,12 @@ export function validateStep2(f: ListingFormState): string[] {
   const errors: string[] = [];
   if (!f.price || Number(f.price) <= 0) errors.push('price');
   if (f.mileage === '' || Number(f.mileage) < 0) errors.push('mileage');
+  if (
+    deriveConditionFromMileage(f.mileage) === 'NEW'
+    && (f.hasHit || f.painted || f.forParts)
+  ) {
+    errors.push('condition');
+  }
   if (!f.location.trim()) errors.push('location');
   if (!isValidOptionalVin(f.vin)) errors.push('vin');
   if (!f.contactName.trim()) errors.push('contactName');

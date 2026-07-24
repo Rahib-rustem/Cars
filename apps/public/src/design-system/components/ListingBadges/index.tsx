@@ -20,17 +20,19 @@ interface ListingBadgesProps {
     | 'creditRate'
     | 'dealerVerified'
   >;
+  display?: 'all' | 'icons' | 'text';
   className?: string;
 }
 
-/** Badges on listing card photos — Salon/Sifarişlə as text, others as icons + tooltip. */
-export function ListingImageBadges({ car, className }: ListingBadgesProps) {
+/** Badges on listing card photos — status text and feature icons can be positioned independently. */
+export function ListingImageBadges({ car, display, className }: ListingBadgesProps) {
   const { t } = useI18n();
   return (
     <ListingCardFeatureIcons
       car={car}
       getLabel={listingBadgeLabelResolver(t)}
       requireVerifiedDealerForShowroom
+      display={display}
       className={className}
     />
   );

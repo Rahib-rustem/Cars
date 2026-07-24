@@ -172,19 +172,19 @@ export function ListingFeatureBadges({
   );
 }
 
-/** Icon-only markers on cards — Salon / Sifarişlə are text for clarity. */
-const CARD_ICON_KEYS = ['barterPossible', 'creditAvailable', 'isOfficial', 'vinVerified'] as const satisfies readonly ListingBadgeKey[];
+/** Compact markers on cards — commercial status badges remain text for clarity. */
+const CARD_ICON_KEYS = ['barterPossible', 'creditAvailable', 'vinVerified'] as const satisfies readonly ListingBadgeKey[];
 
-const CARD_TEXT_KEYS = ['hasShowroom', 'availableByOrder'] as const satisfies readonly ListingBadgeKey[];
+const CARD_TEXT_KEYS = ['isOfficial', 'hasShowroom', 'availableByOrder'] as const satisfies readonly ListingBadgeKey[];
 
 const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
   barterPossible: 'bg-emerald-500 text-white',
   creditAvailable: 'bg-amber-500 text-white',
-  isOfficial: 'bg-emerald-700 text-white',
   vinVerified: 'bg-slate-700 text-white',
 };
 
 const CARD_TEXT_SURFACE: Record<(typeof CARD_TEXT_KEYS)[number], string> = {
+  isOfficial: 'bg-emerald-700 text-white',
   hasShowroom: 'bg-emerald-600 text-white',
   availableByOrder: 'bg-violet-600 text-white',
 };
@@ -193,6 +193,7 @@ export interface ListingCardFeatureIconsProps {
   car: ListingBadgeValues;
   getLabel: (key: ListingBadgeKey) => string;
   requireVerifiedDealerForShowroom?: boolean;
+  display?: 'all' | 'icons' | 'text';
   className?: string;
 }
 
@@ -220,14 +221,21 @@ export function ListingCardFeatureIcons({
   car,
   getLabel,
   requireVerifiedDealerForShowroom = true,
+  display = 'all',
   className,
 }: ListingCardFeatureIconsProps) {
-  const textBadges = CARD_TEXT_KEYS.filter((key) =>
-    isBadgeActive(car, key, requireVerifiedDealerForShowroom),
-  );
-  const iconBadges = CARD_ICON_KEYS.filter((key) =>
-    isBadgeActive(car, key, requireVerifiedDealerForShowroom),
-  );
+  const textBadges =
+    display === 'icons'
+      ? []
+      : CARD_TEXT_KEYS
+          .filter((key) => isBadgeActive(car, key, requireVerifiedDealerForShowroom))
+          .slice(0, 2);
+  const iconBadges =
+    display === 'text'
+      ? []
+      : CARD_ICON_KEYS.filter((key) =>
+          isBadgeActive(car, key, requireVerifiedDealerForShowroom),
+        );
 
   if (textBadges.length === 0 && iconBadges.length === 0) return null;
 

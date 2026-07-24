@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
-import { Input, CitySelect, SpecFieldsSkeleton } from '@/design-system';
+import { useEffect, useMemo, useState } from 'react';
+import { Alert, Input, CitySelect, SpecFieldsSkeleton } from '@/design-system';
 import type { VehicleMeta } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
@@ -19,6 +19,9 @@ import { PriceCurrencyField } from './PriceCurrencyField';
 import { VehicleConditionFields } from './VehicleConditionFields';
 import { ListingContactFields } from './ListingContactFields';
 import { useAuth } from '@/shared/contexts/AuthContext';
+import { apiClient } from '@/shared/libs/api';
+import { formatPrice } from '@cars/shared';
+import { deriveConditionFromMileage } from './listingFormSchema';
 
 interface Props {
   form: ListingFormState;
@@ -27,6 +30,14 @@ interface Props {
   meta?: VehicleMeta | null;
   /** Hide AI price/spec suggestions (edit page keeps saved values). */
   hideSuggestions?: boolean;
+}
+
+interface PriceAssessment {
+  available: boolean;
+  outlier: boolean;
+  lowerBound: number | null;
+  upperBound: number | null;
+  currency: 'AZN' | 'USD' | 'EUR' | null;
 }
 
 function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): string {
@@ -38,6 +49,7 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
   const { user } = useAuth();
   const salonActive = useSalonActive();
   const loadCities = useLoadCities();
+  const [priceAssessment, setPriceAssessment] = useState<PriceAssessment | null>(null);
   const { profile, loading: profileLoading } = useVehicleCascadeProfile(form);
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
   const suggestions = useMemo(
@@ -57,6 +69,45 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
     }
   }, [salonActive, form.availableByOrder, onChange]);
 
+  useEffect(() => {
+    const price = Number(form.price);
+    const year = Number(form.year);
+    if (!form.make || !form.model || !Number.isFinite(price) || price <= 0 || !Number.isInteger(year)) {
+      setPriceAssessment(null);
+      return;
+    }
+
+    const timeout = window.setTimeout(() => {
+      void apiClient
+        .post<PriceAssessment>('/cars/price-assessment', {
+          make: form.make,
+          model: form.model,
+          year,
+          condition: deriveConditionFromMileage(form.mileage),
+          price,
+          priceCurrency: form.priceCurrency,
+          location: form.location,
+          hasHit: form.hasHit,
+          painted: form.painted,
+          forParts: form.forParts,
+        })
+        .then((response) => setPriceAssessment(response.data))
+        .catch(() => setPriceAssessment(null));
+    }, 450);
+    return () => window.clearTimeout(timeout);
+  }, [
+    form.forParts,
+    form.hasHit,
+    form.make,
+    form.mileage,
+    form.model,
+    form.painted,
+    form.price,
+    form.priceCurrency,
+    form.location,
+    form.year,
+  ]);
+
   return (
     <div className="space-y-6">
       <VehicleConditionFields form={form} errors={errors} onChange={onChange} />
@@ -69,6 +120,20 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
           onPriceChange={(price) => onChange({ price })}
           onCurrencyChange={(priceCurrency) => onChange({ priceCurrency })}
         />
+        {priceAssessment?.available
+        && priceAssessment.outlier
+        && priceAssessment.lowerBound != null
+        && priceAssessment.upperBound != null
+        && priceAssessment.currency ? (
+          <div className="sm:col-span-2">
+            <Alert variant="warning">
+              {t('listing.price.outlierWarning', {
+                min: formatPrice(priceAssessment.lowerBound, priceAssessment.currency),
+                max: formatPrice(priceAssessment.upperBound, priceAssessment.currency),
+              })}
+            </Alert>
+          </div>
+        ) : null}
         <Input
           label={`${t('car.mileage')} (km)`}
           type="number"

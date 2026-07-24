@@ -54,6 +54,7 @@ public class AdminCarResponse {
     private String moderationProvider;
     private BigDecimal moderationConfidence;
     private LocalDateTime moderationCheckedAt;
+    private String moderationRawJson;
     private PriceBadge priceBadge;
     private BigDecimal estimatedFairPrice;
 
@@ -154,6 +155,7 @@ public class AdminCarResponse {
                 .moderationProvider(car.getModerationProvider())
                 .moderationConfidence(car.getModerationConfidence())
                 .moderationCheckedAt(car.getModerationCheckedAt())
+                .moderationRawJson(car.getModerationRawJson())
                 .priceBadge(car.getPriceBadge())
                 .estimatedFairPrice(car.getEstimatedFairPrice())
                 .isOfficial(car.getIsOfficial())

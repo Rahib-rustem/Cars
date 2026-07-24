@@ -69,6 +69,7 @@ public enum ErrorCode {
     LISTING_NOT_OWNED("listing.not_owned"),
     /** “Sifarişlə” only for active verified salons / importers */
     LISTING_ORDER_REQUIRES_SALON("listing.order_requires_salon"),
+    LISTING_NEW_CONDITION_CONFLICT("listing.new_condition_conflict"),
     MEDIA_UNSUPPORTED_TYPE("media.unsupported_type"),
     MEDIA_VIDEO_TOO_LARGE("media.video_too_large"),
   MEDIA_IMAGE_TOO_LARGE("media.image_too_large"),

@@ -257,6 +257,11 @@ export function ModerationView() {
                             : ''}
                         </p>
                       )}
+                      {car.moderationProvider === 'price_outlier' && car.moderationRawJson && (
+                        <p className="mt-1 text-xs text-amber-700">
+                          {t('admin.mod.priceOutlier')}: {car.moderationRawJson}
+                        </p>
+                      )}
                       {car.rejectionReason && (
                         <p className="mt-1 text-xs text-red-600">{car.rejectionReason}</p>
                       )}

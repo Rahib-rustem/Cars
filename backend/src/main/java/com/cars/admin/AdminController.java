@@ -176,6 +176,41 @@ public class AdminController {
         return ResponseEntity.ok(adminService.disableDealer(id));
     }
 
+    @GetMapping("/dealers/{id}/brand-authorizations")
+    @RequirePermission("dealers.read")
+    public ResponseEntity<java.util.List<DealerBrandAuthorizationResponse>> getDealerBrandAuthorizations(
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(adminService.getDealerBrandAuthorizations(id));
+    }
+
+    @PostMapping("/dealers/{id}/brand-authorizations")
+    @RequirePermission("dealers.update")
+    public ResponseEntity<DealerBrandAuthorizationResponse> createDealerBrandAuthorization(
+            @PathVariable Long id,
+            @Valid @RequestBody DealerBrandAuthorizationRequest request
+    ) {
+        return ResponseEntity.status(201).body(adminService.createDealerBrandAuthorization(id, request));
+    }
+
+    @PatchMapping("/dealer-brand-authorizations/{id}/approve")
+    @RequirePermission("dealers.update")
+    public ResponseEntity<DealerBrandAuthorizationResponse> approveDealerBrandAuthorization(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User admin
+    ) {
+        return ResponseEntity.ok(adminService.approveDealerBrandAuthorization(id, admin));
+    }
+
+    @PatchMapping("/dealer-brand-authorizations/{id}/revoke")
+    @RequirePermission("dealers.update")
+    public ResponseEntity<DealerBrandAuthorizationResponse> revokeDealerBrandAuthorization(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User admin
+    ) {
+        return ResponseEntity.ok(adminService.revokeDealerBrandAuthorization(id, admin));
+    }
+
     // ─────────────────────────────────────────────
     // USERS
     // ─────────────────────────────────────────────

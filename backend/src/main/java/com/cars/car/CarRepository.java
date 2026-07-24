@@ -58,6 +58,19 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     @Query("UPDATE Car c SET c.hasShowroom = false WHERE c.dealer.id = :dealerId AND c.hasShowroom = true")
     int clearShowroomForDealer(@Param("dealerId") Long dealerId);
 
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("UPDATE Car c SET c.isOfficial = false WHERE c.dealer.id = :dealerId AND c.isOfficial = true")
+    int clearOfficialForDealer(@Param("dealerId") Long dealerId);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+            UPDATE Car c SET c.isOfficial = false
+            WHERE c.dealer.id = :dealerId
+              AND LOWER(c.make) = LOWER(:make)
+              AND c.isOfficial = true
+            """)
+    int clearOfficialForDealerAndMake(@Param("dealerId") Long dealerId, @Param("make") String make);
+
     @Query("SELECT COALESCE(SUM(c.viewCount), 0) FROM Car c WHERE c.dealer.id = :dealerId")
     long sumViewCountByDealerId(@Param("dealerId") Long dealerId);
 
@@ -78,14 +91,40 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
               AND LOWER(model) = LOWER(:model)
               AND ABS(year - :year) <= 1
               AND condition = :condition
+              AND price_currency = :currency
+              AND (:location IS NULL OR LOWER(COALESCE(location, '')) = LOWER(:location))
               AND status = 'ACTIVE'
-              AND id != :excludeId
+              AND (:excludeId IS NULL OR id != :excludeId)
             """, nativeQuery = true)
     Optional<BigDecimal> findMedianPrice(
             @Param("make") String make,
             @Param("model") String model,
             @Param("year") int year,
             @Param("condition") String condition,
+            @Param("currency") String currency,
+            @Param("location") String location,
+            @Param("excludeId") Long excludeId
+    );
+
+    @Query(value = """
+            SELECT COUNT(*)
+            FROM cars
+            WHERE LOWER(make) = LOWER(:make)
+              AND LOWER(model) = LOWER(:model)
+              AND ABS(year - :year) <= 1
+              AND condition = :condition
+              AND price_currency = :currency
+              AND (:location IS NULL OR LOWER(COALESCE(location, '')) = LOWER(:location))
+              AND status = 'ACTIVE'
+              AND (:excludeId IS NULL OR id != :excludeId)
+            """, nativeQuery = true)
+    long countPriceComparables(
+            @Param("make") String make,
+            @Param("model") String model,
+            @Param("year") int year,
+            @Param("condition") String condition,
+            @Param("currency") String currency,
+            @Param("location") String location,
             @Param("excludeId") Long excludeId
     );
 
