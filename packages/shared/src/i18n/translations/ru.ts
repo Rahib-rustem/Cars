@@ -612,6 +612,8 @@ const ru: TranslationDictionary = {
   'account.profile.details': 'Данные профиля',
   'account.profile.detailsHint': 'Ваше имя отображается в объявлениях и сообщениях.',
   'account.profile.nameRequired': 'Введите имя и фамилию',
+  'account.profile.nameTooLong': 'Имя и фамилия не могут быть длиннее 80 символов',
+  'account.profile.emailTooLong': 'E-mail не может быть длиннее 255 символов',
   'account.profile.saveChanges': 'Сохранить изменения',
   'account.profile':        'Профиль',
   'account.profile.hint':   'Контактные данные. Телефон привязан к аккаунту.',

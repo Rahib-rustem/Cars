@@ -40,7 +40,7 @@ export function DealerLoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
       <Input
         label={t('auth.email')}
         type="email"

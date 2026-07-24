@@ -87,7 +87,7 @@ export function ForgotPasswordView() {
                 </Link>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <p className="text-sm text-gray-500">{t('auth.forgot.desc')}</p>
                 <Input
                   label={t('auth.email')}

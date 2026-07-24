@@ -10,14 +10,32 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, hint, leftIcon, rightIcon, id, ...props }, ref) => {
+  (
+    {
+      className,
+      label,
+      error,
+      hint,
+      leftIcon,
+      rightIcon,
+      id,
+      required,
+      pattern: _pattern,
+      min: _min,
+      max: _max,
+      minLength: _minLength,
+      maxLength: _maxLength,
+      ...props
+    },
+    ref,
+  ) => {
     const inputId = id ?? React.useId();
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
           <label htmlFor={inputId} className="text-sm font-medium text-gray-700">
             {label}
-            {props.required && <span className="ml-1 text-red-500">*</span>}
+            {required && <span className="ml-1 text-red-500">*</span>}
           </label>
         )}
         <div className="relative">
@@ -39,6 +57,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             )}
             aria-describedby={error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined}
             aria-invalid={!!error}
+            aria-required={required || undefined}
             {...props}
           />
           {rightIcon && (

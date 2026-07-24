@@ -84,16 +84,12 @@ public class AccountService {
     }
 
     private static void updateName(String rawFirstName, String rawLastName, User user) {
-        if (rawFirstName == null && rawLastName == null) {
-            return;
+        if (rawFirstName != null && !rawFirstName.trim().isEmpty()) {
+            user.setFirstName(rawFirstName.trim());
         }
-        String firstName = rawFirstName == null ? "" : rawFirstName.trim();
-        String lastName = rawLastName == null ? "" : rawLastName.trim();
-        if (firstName.isEmpty() || lastName.isEmpty()) {
-            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
+        if (rawLastName != null && !rawLastName.trim().isEmpty()) {
+            user.setLastName(rawLastName.trim());
         }
-        user.setFirstName(firstName);
-        user.setLastName(lastName);
     }
 
     /** Hide synthetic OTP emails from clients. */

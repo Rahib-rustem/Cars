@@ -633,6 +633,8 @@ const az = {
   'account.profile.details': 'Profil məlumatları',
   'account.profile.detailsHint': 'Adınız elanlarda və mesajlarda görünür.',
   'account.profile.nameRequired': 'Ad və soyad daxil edin',
+  'account.profile.nameTooLong': 'Ad və soyad 80 simvoldan uzun ola bilməz',
+  'account.profile.emailTooLong': 'E-poçt 255 simvoldan uzun ola bilməz',
   'account.profile.saveChanges': 'Dəyişiklikləri yadda saxla',
   'account.profile':        'Profil',
   'account.profile.hint':   'Əlaqə məlumatlarınız. Telefon hesabla bağlıdır.',

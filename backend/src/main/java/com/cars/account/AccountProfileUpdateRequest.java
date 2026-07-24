@@ -7,11 +7,11 @@ import lombok.Data;
 @Data
 public class AccountProfileUpdateRequest {
 
-    /** Optional. Blank values are rejected when a name update is requested. */
+    /** Optional. Blank values leave the existing first name unchanged. */
     @Size(max = 80, message = ValidationMessages.SIZE_MAX)
     private String firstName;
 
-    /** Optional. Blank values are rejected when a name update is requested. */
+    /** Optional. Blank values leave the existing last name unchanged. */
     @Size(max = 80, message = ValidationMessages.SIZE_MAX)
     private String lastName;
 

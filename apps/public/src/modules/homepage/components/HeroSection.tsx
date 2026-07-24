@@ -33,7 +33,7 @@ export function HeroSection() {
         <h1 className="text-3xl font-bold text-white sm:text-5xl md:text-6xl">{t('hero.title')}</h1>
         <p className="mt-4 text-lg text-primary-100 sm:text-xl">{t('hero.subtitle')}</p>
 
-        <form onSubmit={handleSearch} className="mx-auto mt-10 max-w-2xl rounded-2xl bg-white p-4 shadow-modal">
+        <form noValidate onSubmit={handleSearch} className="mx-auto mt-10 max-w-2xl rounded-2xl bg-white p-4 shadow-modal">
           <div className="grid gap-3 sm:grid-cols-3">
             <Select
               options={[

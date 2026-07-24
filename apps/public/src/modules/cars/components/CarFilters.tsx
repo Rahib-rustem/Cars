@@ -744,6 +744,7 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
     <section className="border-b border-gray-200 bg-gradient-to-b from-slate-50 to-white">
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-4">
         <form
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
             apply();

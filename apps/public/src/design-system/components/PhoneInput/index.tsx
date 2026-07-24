@@ -21,7 +21,21 @@ function normalizeLocalDigits(input: string): string {
 }
 
 export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
-  ({ label, error, value, onChange, className, ...props }, ref) => {
+  (
+    {
+      label,
+      error,
+      value,
+      onChange,
+      className,
+      required,
+      pattern: _pattern,
+      minLength: _minLength,
+      maxLength: _maxLength,
+      ...props
+    },
+    ref,
+  ) => {
     function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
       const local = normalizeLocalDigits(e.target.value);
       onChange(local ? `+994${local}` : '');
@@ -48,6 +62,8 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
               'flex-1 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none',
               className,
             )}
+            aria-invalid={!!error}
+            aria-required={required || undefined}
             {...props}
           />
         </div>

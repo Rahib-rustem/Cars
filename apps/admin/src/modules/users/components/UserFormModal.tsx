@@ -131,7 +131,7 @@ export function UserFormModal({ user, onClose }: Props) {
       title={isEdit ? t('admin.users.edit') : t('admin.users.create')}
       className="max-w-lg"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form noValidate onSubmit={handleSubmit} className="space-y-4">
         {error && <Alert variant="error">{error}</Alert>}
 
         <div className="grid grid-cols-2 gap-3">

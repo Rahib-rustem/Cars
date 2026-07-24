@@ -220,7 +220,7 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
           </div>
         </div>
 
-        <form onSubmit={handleSaveEmail} className="mt-4 space-y-3 border-t border-gray-100 pt-4">
+        <form noValidate onSubmit={handleSaveEmail} className="mt-4 space-y-3 border-t border-gray-100 pt-4">
           <Input
             label={t('account.email.optional')}
             type="email"
@@ -257,7 +257,7 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
           <h2 className="text-sm font-semibold text-gray-900">{t('account.section.contact')}</h2>
           <p className="mt-0.5 text-xs text-gray-500">{t('account.dealerProfile')}</p>
         </div>
-        <form onSubmit={handleSaveProfile} className="space-y-3.5">
+        <form noValidate onSubmit={handleSaveProfile} className="space-y-3.5">
           <div className="grid gap-3.5 sm:grid-cols-2">
             <PhoneInput
               label={t('dealer.contact')}
@@ -322,7 +322,7 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
           <h2 className="text-sm font-semibold text-gray-900">{t('account.section.security')}</h2>
           <p className="mt-0.5 text-xs text-gray-500">{t('account.changePassword')}</p>
         </div>
-        <form onSubmit={handleChangePassword} className="space-y-3.5">
+        <form noValidate onSubmit={handleChangePassword} className="space-y-3.5">
           <Input
             label={t('account.currentPassword')}
             type="password"

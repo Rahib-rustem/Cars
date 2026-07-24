@@ -278,7 +278,7 @@ export function CarFormModal({ car, onClose }: Props) {
           <PageLoader />
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="flex flex-col">
+        <form noValidate onSubmit={handleSubmit} className="flex flex-col">
           <div className="max-h-[min(70dvh,40rem)] space-y-3 overflow-y-auto px-5 py-4">
             {error && <Alert variant="error">{error}</Alert>}
 

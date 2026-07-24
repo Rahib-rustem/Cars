@@ -64,9 +64,12 @@ public class CreateCarRequest {
     private String location;
     private String country;
 
+    @NotBlank(message = ValidationMessages.REQUIRED)
     @Size(max = 120, message = ValidationMessages.SIZE_MAX)
     private String contactName;
 
+    @NotBlank(message = ValidationMessages.REQUIRED)
+    @Pattern(regexp = "^\\+994\\d{9}$", message = ValidationMessages.PHONE)
     @Size(max = 40, message = ValidationMessages.SIZE_MAX)
     private String contactPhone;
 

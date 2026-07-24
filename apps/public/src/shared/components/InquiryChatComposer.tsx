@@ -48,7 +48,7 @@ export function InquiryChatComposer({
           <Alert variant="error">{error}</Alert>
         </div>
       )}
-      <form onSubmit={handleSubmit} className="flex items-end gap-2 p-3">
+      <form noValidate onSubmit={handleSubmit} className="flex items-end gap-2 p-3">
         <div className="min-w-0 flex-1">
           <Textarea
             aria-label={t('inquiry.message')}

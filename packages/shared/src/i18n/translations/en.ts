@@ -620,6 +620,8 @@ const en: TranslationDictionary = {
   'account.profile.details': 'Profile details',
   'account.profile.detailsHint': 'Your name appears on listings and messages.',
   'account.profile.nameRequired': 'Enter your first and last name',
+  'account.profile.nameTooLong': 'Names cannot exceed 80 characters',
+  'account.profile.emailTooLong': 'E-mail cannot exceed 255 characters',
   'account.profile.saveChanges': 'Save changes',
   'account.profile':        'Profile',
   'account.profile.hint':   'Your contact details. Phone is linked to your account.',

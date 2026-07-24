@@ -9,7 +9,19 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
 }
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, label, error, placeholder, options, id, ...props }, ref) => {
+  (
+    {
+      className,
+      label,
+      error,
+      placeholder,
+      options,
+      id,
+      required,
+      ...props
+    },
+    ref,
+  ) => {
     const selectId = id ?? React.useId();
     return (
       <div className="flex flex-col gap-1.5">
@@ -27,6 +39,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             error ? 'border-red-400' : 'border-gray-200',
             className
           )}
+          aria-invalid={!!error}
+          aria-required={required || undefined}
           {...props}
         >
           {placeholder && <option value="">{placeholder}</option>}

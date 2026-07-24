@@ -58,8 +58,6 @@ export function OtpInput({ length = 6, value, onChange, disabled, error }: OtpIn
           ref={(el) => { inputRefs.current[i] = el; }}
           type="text"
           inputMode="numeric"
-          pattern="[0-9]*"
-          maxLength={1}
           value={digits[i] ?? ''}
           disabled={disabled}
           onChange={(e) => update(i, e.target.value.replace(/\D/g, ''))}

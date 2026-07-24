@@ -258,7 +258,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
       {isEdit && isFetching && !freshDealer ? (
         <PageLoader />
       ) : (
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form noValidate onSubmit={handleSubmit} className="space-y-6">
         {error && <Alert variant="error">{error}</Alert>}
 
         <section className="space-y-3">

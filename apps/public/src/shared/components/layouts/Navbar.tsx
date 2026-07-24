@@ -11,6 +11,7 @@ import { HeartIcon, LogoutIcon, MenuIcon, UserIcon, XIcon } from '@cars/ui/icons
 import { AvtolineLogo } from '@cars/ui/brand';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
 import { useSalonCompanyName } from '@/modules/dashboard/hooks/useSalonCompanyName';
+import { formatAzPhoneDisplay } from '@/shared/utils/azPhone';
 
 function accountHref(role: string | undefined): string {
   if (role === 'DEALER' || role === 'ADMIN') return '/dashboard';
@@ -20,6 +21,11 @@ function accountHref(role: string | undefined): string {
 function displayAccountEmail(email: string | null | undefined): string | null {
   if (!email || email.endsWith('@otp.placeholder')) return null;
   return email;
+}
+
+function displayPhone(phone: string | null | undefined): string | null {
+  if (!phone?.trim()) return null;
+  return formatAzPhoneDisplay(phone) || null;
 }
 
 function NavLinkItem({
@@ -66,14 +72,15 @@ export function Navbar() {
   const companyName = useSalonCompanyName(Boolean(isDealer));
   const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
   const accountEmail = displayAccountEmail(user?.email);
+  const phone = displayPhone(user?.phone);
 
   const menuLabel = isDealer ? t('nav.accountSalon') : t('account.title');
   const menuTitle = isDealer
     ? companyName || personName || accountEmail || t('nav.accountNameMissing')
-    : personName || t('nav.accountNameMissing');
+    : personName || phone || t('nav.accountNameMissing');
   const menuTitleClass = isDealer
     ? 'mt-0.5 truncate text-sm font-semibold text-gray-900'
-    : 'mt-0.5 truncate text-sm font-semibold text-gray-900';
+    : `mt-0.5 truncate text-sm font-semibold text-gray-900 ${!personName && phone ? 'tabular-nums' : ''}`;
 
   return (
     <header className="border-b border-gray-200 bg-white">

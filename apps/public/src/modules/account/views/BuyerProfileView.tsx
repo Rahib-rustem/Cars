@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { z } from 'zod';
 import { Alert, Button, Input, AccountFormSkeleton } from '@/design-system';
 import { PhoneIcon, UserIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -24,6 +25,7 @@ export function BuyerProfileView() {
   const [email, setEmail] = useState('');
   const [saveStatus, setSaveStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [formError, setFormError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     setLoading(true);
@@ -44,30 +46,49 @@ export function BuyerProfileView() {
     return `${summary.firstName} ${summary.lastName}`.trim();
   }, [summary]);
 
-  const hasChanges =
-    firstName.trim() !== (summary?.firstName ?? '') ||
-    lastName.trim() !== (summary?.lastName ?? '') ||
-    email.trim() !== (summary?.email ?? '');
+  const profileSchema = useMemo(
+    () =>
+      z.object({
+        firstName: z.string().trim().max(80, t('account.profile.nameTooLong')),
+        lastName: z.string().trim().max(80, t('account.profile.nameTooLong')),
+        email: z
+          .string()
+          .trim()
+          .max(255, t('account.profile.emailTooLong'))
+          .refine((value) => !value || isValidOptionalEmail(value), t('account.email.invalid')),
+      }),
+    [t],
+  );
+
+  const profileUpdate = useMemo(() => {
+    const nextFirstName = firstName.trim();
+    const nextLastName = lastName.trim();
+    const nextEmail = email.trim();
+    return {
+      ...(nextFirstName && nextFirstName !== (summary?.firstName ?? '') ? { firstName: nextFirstName } : {}),
+      ...(nextLastName && nextLastName !== (summary?.lastName ?? '') ? { lastName: nextLastName } : {}),
+      ...(nextEmail && nextEmail !== (summary?.email ?? '') ? { email: nextEmail } : {}),
+    };
+  }, [email, firstName, lastName, summary]);
+  const hasChanges = Object.keys(profileUpdate).length > 0;
   const displayPhone = summary?.phone ? formatAzPhoneDisplay(summary.phone) : '';
 
   async function handleSaveProfile(e: React.FormEvent) {
     e.preventDefault();
     setFormError('');
-    if (!firstName.trim() || !lastName.trim()) {
-      setFormError(t('account.profile.nameRequired'));
+    const parsed = profileSchema.safeParse({ firstName, lastName, email });
+    if (!parsed.success) {
+      const errors = Object.fromEntries(
+        parsed.error.issues.map((issue) => [issue.path[0], issue.message]),
+      ) as Record<string, string>;
+      setFieldErrors(errors);
       return;
     }
-    if (!isValidOptionalEmail(email)) {
-      setFormError(t('account.email.invalid'));
-      return;
-    }
+    setFieldErrors({});
+    if (!hasChanges) return;
     setSaveStatus(AsyncStatus.LOADING);
     try {
-      const updated = await accountApi.updateProfile({
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
-        email: email.trim(),
-      });
+      const updated = await accountApi.updateProfile(profileUpdate);
       setSummary(updated);
       setFirstName(updated.firstName);
       setLastName(updated.lastName);
@@ -103,7 +124,7 @@ export function BuyerProfileView() {
             </div>
           </div>
 
-          <form onSubmit={handleSaveProfile} className="space-y-5 p-5 sm:p-6">
+          <form noValidate onSubmit={handleSaveProfile} className="space-y-5 p-5 sm:p-6">
             <div>
               <h2 className="text-sm font-semibold text-gray-900">{t('account.profile.details')}</h2>
               <p className="mt-1 text-sm text-gray-500">{t('account.profile.detailsHint')}</p>
@@ -116,9 +137,10 @@ export function BuyerProfileView() {
                   setFirstName(e.target.value);
                   setSaveStatus(AsyncStatus.IDLE);
                   setFormError('');
+                  setFieldErrors((errors) => ({ ...errors, firstName: '' }));
                 }}
                 autoComplete="given-name"
-                required
+                error={fieldErrors.firstName}
               />
               <Input
                 label={t('auth.name.last')}
@@ -127,9 +149,10 @@ export function BuyerProfileView() {
                   setLastName(e.target.value);
                   setSaveStatus(AsyncStatus.IDLE);
                   setFormError('');
+                  setFieldErrors((errors) => ({ ...errors, lastName: '' }));
                 }}
                 autoComplete="family-name"
-                required
+                error={fieldErrors.lastName}
               />
             </div>
             <Input
@@ -140,9 +163,11 @@ export function BuyerProfileView() {
                 setEmail(e.target.value);
                 setSaveStatus(AsyncStatus.IDLE);
                 setFormError('');
+                setFieldErrors((errors) => ({ ...errors, email: '' }));
               }}
               hint={t('account.email.hint')}
               autoComplete="email"
+              error={fieldErrors.email}
             />
             <Input
               label={t('auth.phone')}

@@ -8,14 +8,27 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
 }
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, label, error, hint, id, ...props }, ref) => {
+  (
+    {
+      className,
+      label,
+      error,
+      hint,
+      id,
+      required,
+      minLength: _minLength,
+      maxLength: _maxLength,
+      ...props
+    },
+    ref,
+  ) => {
     const inputId = id ?? React.useId();
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
           <label htmlFor={inputId} className="text-sm font-medium text-gray-700">
             {label}
-            {props.required && <span className="ml-1 text-red-500">*</span>}
+            {required && <span className="ml-1 text-red-500">*</span>}
           </label>
         )}
         <textarea
@@ -30,6 +43,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           )}
           aria-describedby={error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined}
           aria-invalid={!!error}
+          aria-required={required || undefined}
           {...props}
         />
         {error && <p id={`${inputId}-error`} className="text-xs text-red-600">{error}</p>}

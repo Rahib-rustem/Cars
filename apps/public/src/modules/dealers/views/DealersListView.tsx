@@ -116,7 +116,7 @@ export async function DealersListView({ searchParams }: Props) {
         <p className="mt-1 text-sm text-gray-500">{t('dealers.page.desc')}</p>
       </div>
 
-      <form method="get" className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end">
+      <form noValidate method="get" className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <Input
             name="search"

@@ -88,7 +88,7 @@ export function DealerRegisterForm() {
   const isLoading = status === AsyncStatus.LOADING;
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-4">
         <Input label={t('auth.name.first')} value={form.firstName} onChange={set('firstName')}
           placeholder="Əli" error={errors.firstName} disabled={isLoading} />

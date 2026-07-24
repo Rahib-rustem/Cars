@@ -364,6 +364,7 @@ export function SalonVerificationView() {
       <Card>
         <CardBody>
           <form
+            noValidate
             className="space-y-6"
             onSubmit={(e) => {
               e.preventDefault();
