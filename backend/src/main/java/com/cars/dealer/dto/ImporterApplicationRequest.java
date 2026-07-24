@@ -9,7 +9,7 @@ import java.util.List;
 
 public record ImporterApplicationRequest(
         @NotBlank @Size(max = 200) String companyName,
-        @Size(max = 50) String taxId,
+        @NotBlank @Size(max = 50) String taxId,
         @Size(max = 100) String businessRegNo,
         /** SHOWROOM or IMPORTER; defaults to IMPORTER when absent. */
         DealerBusinessType businessType,

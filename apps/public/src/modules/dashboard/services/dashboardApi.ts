@@ -110,8 +110,7 @@ export const dashboardApi = {
 
   submitBusinessApplication(data: {
     companyName: string;
-    taxId?: string;
-    businessRegNo?: string;
+    taxId: string;
     businessType: DealerBusinessType;
     makes: string[];
     documents: string[];

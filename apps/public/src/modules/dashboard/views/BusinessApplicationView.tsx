@@ -9,6 +9,7 @@ import { dashboardApi } from '../services/dashboardApi';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { validateImageFile } from '@cars/shared/media';
+import { MakeMultiChipPicker } from '../components/MakeMultiChipPicker';
 
 interface BusinessApplicationViewProps {
   embedded?: boolean;
@@ -22,9 +23,8 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   const [businessType, setBusinessType] = useState<DealerBusinessType>(fixedType ?? 'SHOWROOM');
   const [companyName, setCompanyName] = useState('');
   const [taxId, setTaxId] = useState('');
-  const [businessRegNo, setBusinessRegNo] = useState('');
-  const [makes, setMakes] = useState('');
-  const [documents, setDocuments] = useState('');
+  const [makes, setMakes] = useState<string[]>([]);
+  const [documents, setDocuments] = useState<string[]>([]);
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
 
@@ -36,9 +36,8 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
           setBusinessType(fixedType ?? current.businessType);
           setCompanyName(current.companyName);
           setTaxId(current.taxId ?? '');
-          setBusinessRegNo(current.businessRegNo ?? '');
-          setMakes(current.makes.join(', '));
-          setDocuments(current.documents.join(', '));
+          setMakes(current.makes);
+          setDocuments(current.documents);
         }
       })
       .catch((err: unknown) => setError(getApiErrorMessage(err, t('common.error'), t)));
@@ -47,9 +46,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   const isImporter = businessType === 'IMPORTER';
 
   async function submit() {
-    const makeList = makes.split(',').map((value) => value.trim()).filter(Boolean);
-    const documentList = documents.split(',').map((value) => value.trim()).filter(Boolean);
-    if (!companyName.trim() || documentList.length === 0 || (isImporter && makeList.length === 0)) {
+    if (!companyName.trim() || !taxId.trim() || documents.length === 0 || (isImporter && makes.length === 0)) {
       setError(t('importer.validation.required'));
       return;
     }
@@ -58,11 +55,10 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
     try {
       const saved = await dashboardApi.submitBusinessApplication({
         companyName: companyName.trim(),
-        taxId: taxId.trim() || undefined,
-        businessRegNo: businessRegNo.trim() || undefined,
+        taxId: taxId.trim(),
         businessType,
-        makes: isImporter ? makeList : [],
-        documents: documentList,
+        makes: isImporter ? makes : [],
+        documents,
       });
       setApplication(saved);
       setStatus(AsyncStatus.SUCCESS);
@@ -75,7 +71,6 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   const pending = application?.status === 'PENDING';
   const approved = application?.status === 'APPROVED';
   const locked = pending || approved;
-  const documentValues = documents.split(',').map((value) => value.trim()).filter(Boolean);
 
   async function uploadDocument(file: File): Promise<string> {
     const validation = validateImageFile(file);
@@ -118,37 +113,46 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
               </p>
             </div>
           )}
-          <Input label={t('importer.companyName')} value={companyName} onChange={(event) => setCompanyName(event.target.value)} disabled={locked} />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Input label={t('importer.taxId')} value={taxId} onChange={(event) => setTaxId(event.target.value)} disabled={locked} />
-            <Input label={t('importer.registrationNumber')} value={businessRegNo} onChange={(event) => setBusinessRegNo(event.target.value)} disabled={locked} />
-          </div>
-          {isImporter && (
-            <Input label={t('importer.makes')} value={makes} onChange={(event) => setMakes(event.target.value)} disabled={locked} />
-          )}
-          <Input label={t('importer.documents')} value={documents} onChange={(event) => setDocuments(event.target.value)} disabled={locked} />
-          <FileUpload
-            multiple
-            maxFiles={8}
-            value={documentValues}
-            onChange={(value) => setDocuments((Array.isArray(value) ? value : value ? [value] : []).join(', '))}
-            onUploadFile={uploadDocument}
-            onImportUrl={(url) => importMediaFromUrl(url)}
+          <Input
+            label={t('importer.companyName')}
+            value={companyName}
+            onChange={(event) => setCompanyName(event.target.value)}
             disabled={locked}
-            labels={{
-              dropHint: t('fileUpload.dropHint'),
-              browse: t('fileUpload.browse'),
-              orPasteUrl: t('fileUpload.orPasteUrl'),
-              urlPlaceholder: t('fileUpload.urlPlaceholder'),
-              addUrl: t('fileUpload.addUrl'),
-              uploading: t('fileUpload.uploading'),
-              remove: t('action.delete'),
-              maxReached: t('fileUpload.maxReached'),
-              invalidUrl: t('fileUpload.invalidUrl'),
-            }}
-            onError={setError}
           />
-          <p className="text-xs text-gray-500">{t('importer.documentsHint')}</p>
+          <Input
+            label={t('importer.taxId')}
+            value={taxId}
+            onChange={(event) => setTaxId(event.target.value)}
+            disabled={locked}
+          />
+          {isImporter && (
+            <MakeMultiChipPicker value={makes} onChange={setMakes} disabled={locked} />
+          )}
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-gray-700">{t('importer.documents')}</p>
+            <p className="text-xs text-gray-500">{t('importer.documentsHint')}</p>
+            <FileUpload
+              multiple
+              maxFiles={8}
+              value={documents}
+              onChange={(value) => setDocuments(Array.isArray(value) ? value : value ? [value] : [])}
+              onUploadFile={uploadDocument}
+              onImportUrl={(url) => importMediaFromUrl(url)}
+              disabled={locked}
+              labels={{
+                dropHint: t('fileUpload.dropHint'),
+                browse: t('fileUpload.browse'),
+                orPasteUrl: t('fileUpload.orPasteUrl'),
+                urlPlaceholder: t('fileUpload.urlPlaceholder'),
+                addUrl: t('fileUpload.addUrl'),
+                uploading: t('fileUpload.uploading'),
+                remove: t('action.delete'),
+                maxReached: t('fileUpload.maxReached'),
+                invalidUrl: t('fileUpload.invalidUrl'),
+              }}
+              onError={setError}
+            />
+          </div>
           {!locked && (
             <Button type="button" onClick={() => void submit()} isLoading={status === AsyncStatus.LOADING}>
               {t('importer.submit')}

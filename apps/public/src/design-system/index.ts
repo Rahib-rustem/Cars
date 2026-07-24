@@ -25,7 +25,7 @@ export {
   SalonVerificationSkeleton,
   AuthCardSkeleton,
 } from '@cars/ui/components';
-export { CitySelect, SearchableSelect, type SearchableSelectOption } from '@cars/ui/searchable-select';
+export { CitySelect, SearchableSelect, ChipMultiSelect, type SearchableSelectOption, type ChipMultiSelectOption } from '@cars/ui/searchable-select';
 export { cn } from './utils/cn';
 
 // ── App-specific components (public app only) ──────────────────────────────
