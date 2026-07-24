@@ -14,7 +14,7 @@ import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/lis
 import type { TranslationKey } from '@cars/shared/i18n';
 import { formatGroupedDigits, parseGroupedDigits } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
+import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 import type { ListingFormState } from './listingFormSchema';
 import { resetVehicleCascadeFields } from './listingFormSchema';
@@ -268,7 +268,7 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
 /** Single-page vehicle + specs form — Summary + Active cascade through color. */
 export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChange }: Props) {
   const { t } = useI18n();
-  const salonActive = useSalonActive();
+  const orderListingEligible = useOrderListingEligible(form.make);
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [baseProfile, setBaseProfile] = useState<VehicleModelProfile | null>(null);
   const [fetchedBodyCategories, setFetchedBodyCategories] = useState<VehicleOption[]>([]);
@@ -349,10 +349,10 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
   }, [form.makeId, form.modelId, form.model, hasCascade, profile?.categories?.length]);
 
   useEffect(() => {
-    if (!salonActive && form.availableByOrder) {
+    if (!orderListingEligible && form.availableByOrder) {
       onChange({ availableByOrder: false });
     }
-  }, [salonActive, form.availableByOrder, onChange]);
+  }, [orderListingEligible, form.availableByOrder, onChange]);
 
   useAutoSelectSingleOption({
     form,
@@ -1126,7 +1126,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
             }}
             getLabel={(key) => badgeLabel(key, t)}
             hiddenKeys={
-              salonActive
+              orderListingEligible
                 ? ['vinVerified']
                 : ['availableByOrder', 'vinVerified']
             }

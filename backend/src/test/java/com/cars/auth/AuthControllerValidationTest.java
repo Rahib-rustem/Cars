@@ -47,22 +47,4 @@ class AuthControllerValidationTest {
                 .andExpect(jsonPath("$.errors.password").value("validation.required"));
     }
 
-    @Test
-    void register_dealerWithoutCompanyName_returnsCompanyNameRequired() throws Exception {
-        mockMvc.perform(post("/api/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "firstName": "Ali",
-                                  "lastName": "Hasanov",
-                                  "email": "dealer@example.com",
-                                  "password": "password123",
-                                  "phone": "+994501234567",
-                                  "role": "DEALER"
-                                }
-                                """))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.code").value("validation.failed"))
-                .andExpect(jsonPath("$.errors.companyName").value("dealer.company_name_required"));
-    }
 }

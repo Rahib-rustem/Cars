@@ -7,6 +7,7 @@ import {
   type AdminUpdateDealerPayload,
 } from '@/services/endpoints/dealers/dealersApi';
 import type { AdminDealer, SalonProfileData } from '@cars/types';
+import { displayEmail } from '@/shared/utils/otpEmail';
 import { Alert, Button, Input, PageLoader, Textarea } from '@cars/ui/components';
 import { Checkbox } from '@cars/ui/data-table';
 import { FileUpload } from '@cars/ui/file-upload';
@@ -92,7 +93,7 @@ function dealerToForm(d: AdminDealer): FormState {
   return {
     firstName: d.firstName,
     lastName: d.lastName,
-    email: d.email,
+    email: displayEmail(d.email) ?? '',
     phone: d.phone ?? '',
     password: '',
     companyName: d.companyName,

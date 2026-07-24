@@ -52,6 +52,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/cars/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/cities", "/api/cities/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/vehicle/**").permitAll()
+                .requestMatchers("/api/dealers/me/importer-application").hasAnyRole("BUYER", "DEALER")
                 .requestMatchers("/api/dealers/me/**").hasRole("DEALER")
                 .requestMatchers(HttpMethod.GET, "/api/dealers/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/seo/**").permitAll()

@@ -3,7 +3,6 @@ package com.cars.auth;
 import com.cars.admin.AdminPermissionService;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
-import com.cars.common.SlugService;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerRepository;
 import com.cars.email.EmailService;
@@ -33,8 +32,6 @@ public class AuthService {
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
-    private final SlugService slugService;
-
     @org.springframework.beans.factory.annotation.Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
 
@@ -49,42 +46,6 @@ public class AuthService {
 
     @org.springframework.beans.factory.annotation.Value("${app.email.enabled:false}")
     private boolean emailEnabled;
-
-    @Transactional
-    public AuthResponse register(RegisterRequest request) {
-        if (request.getRole() == Role.ADMIN) {
-            throw ApiErrors.forbidden(ErrorCode.AUTH_ADMIN_REGISTER_FORBIDDEN);
-        }
-
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
-        }
-
-        User user = User.builder()
-                .firstName(request.getFirstName())
-                .lastName(request.getLastName())
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .phone(request.getPhone())
-                .role(request.getRole() != null ? request.getRole() : Role.BUYER)
-                .build();
-
-        user = userRepository.save(user);
-
-        Long dealerId = null;
-        if (user.getRole() == Role.DEALER && request.getCompanyName() != null) {
-            Dealer dealer = Dealer.builder()
-                    .companyName(request.getCompanyName())
-                    .user(user)
-                    .build();
-            dealer = dealerRepository.save(dealer);
-            dealer.setSlug(slugService.generateDealerSlug(dealer.getCompanyName(), dealer.getId()));
-            dealer = dealerRepository.save(dealer);
-            dealerId = dealer.getId();
-        }
-
-        return buildAuthResponse(user, dealerId);
-    }
 
     /** Bootstrap endpoint — only allowed when no admin profile exists (realestate pattern) */
     @Transactional

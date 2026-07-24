@@ -2,7 +2,6 @@ import { apiClient } from '@/shared/libs/api';
 import type {
   AuthResponse,
   LoginRequest,
-  RegisterRequest,
   OtpSendRequest,
   OtpSendResponse,
   OtpVerifyRequest,
@@ -12,11 +11,6 @@ export const authApi = {
   /** Dealer / buyer email+password login */
   login(data: LoginRequest) {
     return apiClient.post<AuthResponse>('/auth/login', data);
-  },
-
-  /** Dealer / buyer email+password register */
-  register(data: RegisterRequest) {
-    return apiClient.post<AuthResponse>('/auth/register', data);
   },
 
   /** Step 1 — send OTP to phone (buyer login) */

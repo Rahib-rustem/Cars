@@ -4,6 +4,7 @@ import type {
   DealerProfileUpdate, CreateCarRequest,
   DealerVerificationRequest, DealerVerificationStatus,
   DealerSalon, SalonProfileData,
+  ImporterApplication, DealerBusinessType,
 } from '@cars/types';
 import type { DealerStats } from '@cars/types';
 
@@ -93,6 +94,29 @@ export const dashboardApi = {
         });
     }
     return salonRequest;
+  },
+
+  getOrderEligibleMakes(): Promise<string[]> {
+    return apiClient.get<string[]>('/dealers/me/order-eligible-makes').then((r) => r.data);
+  },
+
+  getImporterApplication(): Promise<ImporterApplication | null> {
+    return apiClient
+      .get<ImporterApplication>('/dealers/me/importer-application', {
+        validateStatus: (status) => status === 200 || status === 204,
+      })
+      .then((response) => (response.status === 204 ? null : response.data));
+  },
+
+  submitBusinessApplication(data: {
+    companyName: string;
+    taxId?: string;
+    businessRegNo?: string;
+    businessType: DealerBusinessType;
+    makes: string[];
+    documents: string[];
+  }): Promise<ImporterApplication> {
+    return apiClient.post<ImporterApplication>('/dealers/me/importer-application', data).then((r) => r.data);
   },
 
   saveSalonDraft(data: SalonProfileData): Promise<DealerSalon> {

@@ -83,9 +83,6 @@ export function DealerLoginForm() {
         <a href="/forgot-password" className="text-primary-600 hover:underline">
           {t('auth.forgot.password')}
         </a>
-        <a href="/register" className="font-medium text-primary-600 hover:underline">
-          {t('auth.register')} →
-        </a>
       </div>
     </form>
   );

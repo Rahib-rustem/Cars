@@ -3,6 +3,7 @@ package com.cars.admin;
 import com.cars.car.Car;
 import com.cars.car.CarStatus;
 import com.cars.dealer.Dealer;
+import com.cars.dealer.DealerBusinessType;
 import com.cars.user.Role;
 import com.cars.user.User;
 import jakarta.persistence.criteria.JoinType;
@@ -37,11 +38,14 @@ public final class AdminSpecifications {
         };
     }
 
-    public static Specification<Dealer> dealers(Boolean verified, String search) {
+    public static Specification<Dealer> dealers(Boolean verified, DealerBusinessType businessType, String search) {
         return (root, query, cb) -> {
             List<Predicate> preds = new ArrayList<>();
             if (verified != null) {
                 preds.add(cb.equal(root.get("verified"), verified));
+            }
+            if (businessType != null) {
+                preds.add(cb.equal(root.get("businessType"), businessType));
             }
             if (search != null && !search.isBlank()) {
                 String q = "%" + search.trim().toLowerCase() + "%";

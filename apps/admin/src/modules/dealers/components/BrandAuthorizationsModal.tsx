@@ -6,9 +6,13 @@ import {
   useCreateDealerBrandAuthorizationMutation,
   useGetDealerBrandAuthorizationsQuery,
   useRevokeDealerBrandAuthorizationMutation,
+  useGetDealerQuery,
+  useUpdateDealerMutation,
 } from '@/services/endpoints/dealers/dealersApi';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { t } from '@/shared/utils/t';
+import type { DealerBrandAuthorizationType, DealerBusinessType } from '@cars/types';
+import type { TranslationKey } from '@cars/shared/i18n';
 
 const STATUS_LABELS = {
   PENDING: 'admin.dealers.brandAuthorization.pending',
@@ -24,6 +28,8 @@ interface Props {
 export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
   const [make, setMake] = useState('');
   const [documents, setDocuments] = useState('');
+  const [authorizationType, setAuthorizationType] =
+    useState<DealerBrandAuthorizationType>('OFFICIAL_REPRESENTATIVE');
   const toast = useToast();
   const { data = [], isLoading } = useGetDealerBrandAuthorizationsQuery(dealerId ?? 0, {
     skip: dealerId == null,
@@ -31,13 +37,29 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
   const [create, { isLoading: isCreating }] = useCreateDealerBrandAuthorizationMutation();
   const [approve, { isLoading: isApproving }] = useApproveDealerBrandAuthorizationMutation();
   const [revoke, { isLoading: isRevoking }] = useRevokeDealerBrandAuthorizationMutation();
+  const { data: dealer } = useGetDealerQuery(dealerId ?? 0, { skip: dealerId == null });
+  const [updateDealer, { isLoading: isUpdatingDealer }] = useUpdateDealerMutation();
 
   async function addAuthorization() {
     if (!dealerId || !make.trim()) return;
     try {
-      await create({ dealerId, make: make.trim(), documents: documents.trim() || undefined }).unwrap();
+      await create({
+        dealerId,
+        make: make.trim(),
+        authorizationType,
+        documents: documents.trim() || undefined,
+      }).unwrap();
       setMake('');
       setDocuments('');
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, t('common.error'), t));
+    }
+  }
+
+  async function updateBusinessType(businessType: DealerBusinessType) {
+    if (!dealerId) return;
+    try {
+      await updateDealer({ id: dealerId, body: { businessType } }).unwrap();
     } catch (error) {
       toast.error(getApiErrorMessage(error, t('common.error'), t));
     }
@@ -55,6 +77,23 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
   return (
     <Modal open={dealerId != null} onClose={onClose} title={t('admin.dealers.brandAuthorizations')}>
       <div className="space-y-4 px-5 py-4">
+        <div>
+          <p className="mb-2 text-sm font-medium text-gray-700">{t('admin.dealers.businessType')}</p>
+          <div className="flex gap-2">
+            {(['SHOWROOM', 'IMPORTER'] as const).map((businessType) => (
+              <Button
+                key={businessType}
+                type="button"
+                size="sm"
+                variant={dealer?.businessType === businessType ? 'primary' : 'secondary'}
+                onClick={() => void updateBusinessType(businessType)}
+                isLoading={isUpdatingDealer}
+              >
+                {t(`admin.dealers.businessType.${businessType.toLowerCase()}` as TranslationKey)}
+              </Button>
+            ))}
+          </div>
+        </div>
         <div className="flex gap-2">
           <Input
             label={t('admin.dealers.authorizedMake')}
@@ -76,6 +115,19 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
           value={documents}
           onChange={(event) => setDocuments(event.target.value)}
         />
+        <div className="flex flex-wrap gap-2">
+          {(['OFFICIAL_REPRESENTATIVE', 'ORDER_LISTING'] as const).map((type) => (
+            <Button
+              key={type}
+              type="button"
+              size="sm"
+              variant={authorizationType === type ? 'primary' : 'secondary'}
+              onClick={() => setAuthorizationType(type)}
+            >
+              {t(`admin.dealers.authorizationType.${type.toLowerCase()}` as TranslationKey)}
+            </Button>
+          ))}
+        </div>
         {isLoading ? (
           <p className="text-sm text-gray-500">{t('common.loading')}</p>
         ) : data.length === 0 ? (
@@ -86,6 +138,9 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
               <div key={authorization.id} className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 p-3">
                 <div>
                   <p className="font-medium text-gray-900">{authorization.make}</p>
+                  <p className="text-xs text-gray-500">
+                    {t(`admin.dealers.authorizationType.${authorization.authorizationType.toLowerCase()}` as TranslationKey)}
+                  </p>
                   <Badge variant={authorization.status === 'ACTIVE' ? 'green' : authorization.status === 'PENDING' ? 'orange' : 'gray'}>
                     {t(STATUS_LABELS[authorization.status])}
                   </Badge>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { ChatBubbleIcon, HeartIcon, ListIcon, UserIcon } from '@cars/ui/icons';
+import { BuildingIcon, ChatBubbleIcon, HeartIcon, ListIcon, UserIcon } from '@cars/ui/icons';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 interface NavItem {
@@ -20,6 +20,7 @@ const TABS: NavItem[] = [
   { href: '/account/favorites', labelKey: 'favorites.title', Icon: HeartIcon },
   { href: '/account/inquiries', labelKey: 'account.inquiries', Icon: ChatBubbleIcon },
   { href: '/account/profile', labelKey: 'account.personalInfo', Icon: UserIcon },
+  { href: '/account/business', labelKey: 'business.nav', Icon: BuildingIcon },
 ];
 
 export function AccountTabs() {

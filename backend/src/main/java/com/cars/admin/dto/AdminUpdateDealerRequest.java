@@ -1,6 +1,7 @@
 package com.cars.admin.dto;
 
 import com.cars.common.ValidationMessages;
+import com.cars.dealer.DealerBusinessType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -26,6 +27,7 @@ public class AdminUpdateDealerRequest {
     private String password;
 
     private Boolean enabled;
+    private DealerBusinessType businessType;
 
     @Size(max = 200, message = ValidationMessages.SIZE_MAX)
     private String companyName;

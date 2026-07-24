@@ -85,10 +85,7 @@ export function LoginView() {
 
         {tab === LoginTab.DEALER && (
           <p className="mt-5 text-center text-sm text-gray-500">
-            {t('auth.no.account')}{' '}
-            <Link href="/register" className="font-medium text-primary-600 hover:underline">
-              {t('auth.register.free')}
-            </Link>
+            {t('auth.business.hint')}
           </p>
         )}
 

@@ -12,10 +12,10 @@ import {
 import type {
   AdminDealer,
   AdminSalonReview,
-  DealerVerificationFilter,
+  DealerListFilter,
   SalonProfileData,
 } from '@cars/types';
-import { DealerVerificationFilter as DVF } from '@cars/types';
+import { DealerListFilter as DLF } from '@cars/types';
 import {
   Button,
   Badge,
@@ -44,18 +44,18 @@ import { IconAction } from '@/shared/components/IconAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { DealerFormModal } from '@/modules/dealers/components/DealerFormModal';
 import { BrandAuthorizationsModal } from '@/modules/dealers/components/BrandAuthorizationsModal';
+import { displayEmail } from '@/shared/utils/otpEmail';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 
-const FILTER_OPTIONS: FilterOption<DealerVerificationFilter>[] = [
-  { value: DVF.ALL, label: t('common.all') },
-  { value: DVF.UNVERIFIED, label: t('admin.dealers.unverified') },
-  { value: DVF.VERIFIED, label: t('admin.dealers.verified') },
+const FILTER_OPTIONS: FilterOption<DealerListFilter>[] = [
+  { value: DLF.ALL, label: t('common.all') },
+  { value: DLF.SHOWROOM, label: t('admin.dealers.businessType.showroom') },
+  { value: DLF.IMPORTER, label: t('admin.dealers.businessType.importer') },
 ];
 
-function filterToParams(filter: DealerVerificationFilter): Record<string, unknown> {
-  if (filter === DVF.ALL) return {};
-  if (filter === DVF.VERIFIED) return { verified: true };
-  if (filter === DVF.UNVERIFIED) return { verified: false };
+function filterToParams(filter: DealerListFilter): Record<string, unknown> {
+  if (filter === DLF.SHOWROOM) return { businessType: 'SHOWROOM' };
+  if (filter === DLF.IMPORTER) return { businessType: 'IMPORTER' };
   return {};
 }
 
@@ -259,8 +259,8 @@ function SalonReviewDetailModal({
       className="max-w-2xl"
       bodyClassName="space-y-4"
     >
-          {detail.email && (
-            <p className="-mt-2 text-sm text-gray-500">{detail.email}</p>
+          {detail.email && displayEmail(detail.email) && (
+            <p className="-mt-2 text-sm text-gray-500">{displayEmail(detail.email)}</p>
           )}
 
           <Badge variant={detail.kind === 'FIRST_SUBMIT' ? 'blue' : 'orange'}>
@@ -519,7 +519,7 @@ function reviewFromDealer(d: AdminDealer): AdminSalonReview {
 function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
   const { hasPermission } = usePermissions();
   const canUpdate = hasPermission('dealers.update');
-  const [filter, setFilter] = useState<DealerVerificationFilter>(DVF.ALL);
+  const [filter, setFilter] = useState<DealerListFilter>(DLF.ALL);
   const table = useServerTable(20);
   const [verifyDealer] = useVerifyDealerMutation();
   const [disableDealer] = useDisableDealerMutation();
@@ -561,7 +561,21 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
           </div>
         ),
       },
-      { key: 'email', label: t('auth.email'), sortable: true },
+      {
+        key: 'email',
+        label: t('auth.email'),
+        sortable: true,
+        render: (d) => displayEmail(d.email) ?? d.phone ?? '—',
+      },
+      {
+        key: 'businessType',
+        label: t('admin.dealers.businessType'),
+        render: (d) => (
+          <Badge variant={d.businessType === 'IMPORTER' ? 'blue' : 'gray'}>
+            {t(d.businessType === 'IMPORTER' ? 'admin.dealers.businessType.importer' : 'admin.dealers.businessType.showroom')}
+          </Badge>
+        ),
+      },
       {
         key: 'activeCarsCount',
         label: t('dealer.listings'),
@@ -693,7 +707,7 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
       <FilterPills
         options={FILTER_OPTIONS}
         value={filter}
-        onChange={(v) => setFilter(v as DealerVerificationFilter)}
+        onChange={(v) => setFilter(v as DealerListFilter)}
       />
       <DataTable
         columns={columns}
@@ -831,7 +845,7 @@ function SalonReviewsTab() {
         render: (r) => (
           <div>
             <p className="font-medium">{r.pending?.companyName ?? r.companyName}</p>
-            <p className="text-xs text-gray-400">{r.email}</p>
+            <p className="text-xs text-gray-400">{displayEmail(r.email) ?? '—'}</p>
           </div>
         ),
       },

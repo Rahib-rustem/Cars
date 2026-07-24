@@ -2,6 +2,7 @@ package com.cars.admin.dto;
 
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerTier;
+import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.ProfileChangeStatus;
 import com.cars.dealer.SalonProfileData;
 import com.cars.dealer.SalonStatus;
@@ -35,6 +36,7 @@ public class AdminDealerResponse {
     private String slug;
     private boolean verified;
     private DealerTier tier;
+    private DealerBusinessType businessType;
     private SalonStatus salonStatus;
     private ProfileChangeStatus profileChangeStatus;
     private SalonProfileData pendingProfile;
@@ -64,6 +66,7 @@ public class AdminDealerResponse {
                 .slug(dealer.getSlug())
                 .verified(dealer.isVerified())
                 .tier(dealer.getTier())
+                .businessType(dealer.getBusinessType())
                 .salonStatus(dealer.getSalonStatus())
                 .profileChangeStatus(dealer.getProfileChangeStatus())
                 .pendingProfile(normalizeProfileCovers(dealer.getPendingProfile()))

@@ -24,6 +24,7 @@ import java.util.List;
 public class DealerSalonService {
 
     private final DealerRepository dealerRepository;
+    private final DealerBrandAuthorizationRepository dealerBrandAuthorizationRepository;
     private final DealerVerificationRepository verificationRepository;
     private final CarRepository carRepository;
     private final SlugService slugService;
@@ -32,6 +33,19 @@ public class DealerSalonService {
     @Transactional(readOnly = true)
     public DealerSalonResponse getSalon(Long userId) {
         return toSalonResponse(requireDealer(userId));
+    }
+
+    @Transactional(readOnly = true)
+    public List<String> getOrderEligibleMakes(Long userId) {
+        Dealer dealer = requireDealer(userId);
+        if (dealer.getBusinessType() != DealerBusinessType.IMPORTER && !dealer.isSalonActive()) {
+            return List.of();
+        }
+        return dealerBrandAuthorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId()).stream()
+                .filter(authorization -> authorization.getStatus() == DealerBrandAuthorizationStatus.ACTIVE)
+                .filter(authorization -> authorization.getAuthorizationType() == DealerBrandAuthorizationType.ORDER_LISTING)
+                .map(DealerBrandAuthorization::getMake)
+                .toList();
     }
 
     @Transactional

@@ -26,6 +26,13 @@ export enum OtpStep {
   OTP   = 'OTP',
 }
 
+/** Admin dealer list filter by business type */
+export enum DealerListFilter {
+  ALL = 'ALL',
+  SHOWROOM = 'SHOWROOM',
+  IMPORTER = 'IMPORTER',
+}
+
 /** Admin dealer verification filter */
 export enum DealerVerificationFilter {
   ALL        = 'ALL',
@@ -53,6 +60,9 @@ export type PriceBadge = 'GREAT_DEAL' | 'GOOD_PRICE' | 'FAIR' | 'HIGH_PRICE' | '
 
 export type DealerTier = 'TIER_1' | 'TIER_2';
 export type DealerBrandAuthorizationStatus = 'PENDING' | 'ACTIVE' | 'REVOKED';
+export type DealerBusinessType = 'SHOWROOM' | 'IMPORTER';
+export type DealerBrandAuthorizationType = 'OFFICIAL_REPRESENTATIVE' | 'ORDER_LISTING';
+export type ImporterApplicationStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
 export type SalonStatus = 'NONE' | 'DRAFT' | 'PENDING_REVIEW' | 'READY' | 'ACTIVE';
 
@@ -123,16 +133,6 @@ export interface AdminRegisterRequest {
 
 export interface AdminSetupStatus {
   registrationAllowed: boolean;
-}
-
-export interface RegisterRequest {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-  phone: string;
-  role?: Role;
-  companyName?: string;
 }
 
 export interface OtpSendRequest {
@@ -575,11 +575,30 @@ export interface DealerBrandAuthorization {
   id: number;
   make: string;
   status: DealerBrandAuthorizationStatus;
+  authorizationType: DealerBrandAuthorizationType;
   documents: string | null;
   notes: string | null;
   reviewedById: number | null;
   reviewedAt: string | null;
   createdAt: string;
+}
+
+export interface ImporterApplication {
+  id: number;
+  dealerId: number;
+  companyName: string;
+  taxId: string | null;
+  businessRegNo: string | null;
+  businessType: DealerBusinessType;
+  makes: string[];
+  documents: string[];
+  status: ImporterApplicationStatus;
+  reviewNote: string | null;
+  reviewedAt: string | null;
+  createdAt: string;
+  applicantName: string | null;
+  applicantPhone: string | null;
+  applicantEmail: string | null;
 }
 
 export interface AdminDealer {
@@ -599,6 +618,7 @@ export interface AdminDealer {
   description?: string | null;
   slug: string | null;
   verified: boolean;
+  businessType: DealerBusinessType;
   tier: DealerTier;
   salonStatus?: SalonStatus;
   profileChangeStatus?: ProfileChangeStatus;

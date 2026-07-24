@@ -5,6 +5,8 @@ import com.cars.common.SlugService;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerBrandAuthorizationRepository;
 import com.cars.dealer.DealerBrandAuthorizationStatus;
+import com.cars.dealer.DealerBrandAuthorizationType;
+import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.DealerRepository;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
@@ -152,9 +154,7 @@ public class CarService {
     ) {
         boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
         validateConditionFlags(request);
-        if (byOrder && (dealer == null || !dealer.isSalonActive())) {
-            throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_REQUIRES_SALON);
-        }
+        validateByOrderListing(request, dealer);
         // Salon and Sifarişlə are mutually exclusive labels
         boolean salonBadge = !byOrder && (Boolean.TRUE.equals(request.getHasShowroom())
                 || (dealer != null && dealer.isSalonActive()));
@@ -240,9 +240,7 @@ public class CarService {
         boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
         Dealer dealer = car.getDealer();
         validateConditionFlags(request);
-        if (byOrder && (dealer == null || !dealer.isSalonActive())) {
-            throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_REQUIRES_SALON);
-        }
+        validateByOrderListing(request, dealer);
 
         car.setMake(request.getMake());
         car.setModel(request.getModel());
@@ -314,11 +312,36 @@ public class CarService {
         return dealer != null
                 && dealer.isSalonActive()
                 && make != null
-                && dealerBrandAuthorizationRepository.existsByDealerIdAndMakeIgnoreCaseAndStatus(
+                && dealerBrandAuthorizationRepository.existsByDealerIdAndMakeIgnoreCaseAndAuthorizationTypeAndStatus(
                         dealer.getId(),
                         make.trim(),
+                        DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE,
                         DealerBrandAuthorizationStatus.ACTIVE
                 );
+    }
+
+    private void validateByOrderListing(CreateCarRequest request, Dealer dealer) {
+        if (!Boolean.TRUE.equals(request.getAvailableByOrder())) {
+            return;
+        }
+        if (dealer == null || request.getMake() == null
+                || !isEligibleOrderBusiness(dealer)
+                || !dealerBrandAuthorizationRepository
+                .existsByDealerIdAndMakeIgnoreCaseAndAuthorizationTypeAndStatus(
+                        dealer.getId(),
+                        request.getMake().trim(),
+                        DealerBrandAuthorizationType.ORDER_LISTING,
+                        DealerBrandAuthorizationStatus.ACTIVE
+                )) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED);
+        }
+        if (request.getImageUrls() == null || request.getImageUrls().size() < 7) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_MIN_PHOTOS);
+        }
+    }
+
+    private static boolean isEligibleOrderBusiness(Dealer dealer) {
+        return dealer.getBusinessType() == DealerBusinessType.IMPORTER || dealer.isSalonActive();
     }
 
     /** Ensure the listing row + media are committed before background AI runs. */

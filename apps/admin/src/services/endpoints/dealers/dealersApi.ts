@@ -7,10 +7,14 @@ import type {
   DealerBrandAuthorization,
   Page,
   DealerTier,
+  DealerBusinessType,
+  DealerBrandAuthorizationType,
+  ImporterApplication,
 } from '@cars/types';
 
 export interface DealersQueryParams {
   verified?: boolean;
+  businessType?: DealerBusinessType;
   page?: number;
   size?: number;
   search?: string;
@@ -50,7 +54,13 @@ export const dealersApi = baseApi.injectEndpoints({
     }),
     createDealerBrandAuthorization: builder.mutation<
       DealerBrandAuthorization,
-      { dealerId: number; make: string; documents?: string; notes?: string }
+      {
+        dealerId: number;
+        make: string;
+        authorizationType: DealerBrandAuthorizationType;
+        documents?: string;
+        notes?: string;
+      }
     >({
       query: ({ dealerId, ...body }) => ({
         url: `/admin/dealers/${dealerId}/brand-authorizations`,
@@ -66,6 +76,18 @@ export const dealersApi = baseApi.injectEndpoints({
     revokeDealerBrandAuthorization: builder.mutation<DealerBrandAuthorization, number>({
       query: (id) => ({ url: `/admin/dealer-brand-authorizations/${id}/revoke`, method: 'PATCH' }),
       invalidatesTags: ['Dealers', 'Cars'],
+    }),
+    getImporterApplications: builder.query<Page<ImporterApplication>, { page?: number; size?: number } | void>({
+      query: (params) => ({ url: '/admin/importer-applications', params: params ?? {} }),
+      providesTags: ['Dealers'],
+    }),
+    approveImporterApplication: builder.mutation<ImporterApplication, number>({
+      query: (id) => ({ url: `/admin/importer-applications/${id}/approve`, method: 'PATCH' }),
+      invalidatesTags: ['Dealers'],
+    }),
+    rejectImporterApplication: builder.mutation<ImporterApplication, { id: number; reason?: string }>({
+      query: ({ id, reason }) => ({ url: `/admin/importer-applications/${id}/reject`, method: 'PATCH', body: { reason } }),
+      invalidatesTags: ['Dealers'],
     }),
     getVerificationRequests: builder.query<Page<DealerVerificationRequestDto>, VerificationQueryParams | void>({
       query: (params) => ({
@@ -166,6 +188,7 @@ export interface AdminUpdateDealerPayload {
   offersTestDrive?: boolean;
   taxId?: string;
   businessRegNo?: string;
+  businessType?: DealerBusinessType;
 }
 
 export const {
@@ -178,6 +201,9 @@ export const {
   useCreateDealerBrandAuthorizationMutation,
   useApproveDealerBrandAuthorizationMutation,
   useRevokeDealerBrandAuthorizationMutation,
+  useGetImporterApplicationsQuery,
+  useApproveImporterApplicationMutation,
+  useRejectImporterApplicationMutation,
   useCreateDealerMutation,
   useUpdateDealerMutation,
   useDeleteDealerMutation,

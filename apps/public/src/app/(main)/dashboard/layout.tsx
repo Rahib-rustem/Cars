@@ -7,7 +7,7 @@ import { Button } from '@/design-system';
 import { MenuIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
-export function DashboardLayoutShell({ children }: { children: React.ReactNode }) {
+function DashboardLayoutShell({ children }: { children: React.ReactNode }) {
   const { t } = useI18n();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 

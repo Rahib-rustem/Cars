@@ -3,7 +3,7 @@ import { AUTH_TOKEN_KEY, AUTH_USER_KEY } from '@/shared/auth/constants';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api';
 
-const AUTH_PAGE_PREFIXES = ['/login', '/register', '/forgot-password', '/reset-password'];
+const AUTH_PAGE_PREFIXES = ['/login', '/forgot-password', '/reset-password'];
 
 export function getAuthToken(): string | null {
   if (typeof window === 'undefined') return null;

@@ -82,11 +82,15 @@ public class AdminService {
     ) {
         Dealer dealer = getDealerOrThrow(dealerId);
         String make = request.getMake().trim();
+        DealerBrandAuthorizationType authorizationType = request.getAuthorizationType() == null
+                ? DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE
+                : request.getAuthorizationType();
         DealerBrandAuthorization authorization = dealerBrandAuthorizationRepository
-                .findByDealerIdAndMakeIgnoreCase(dealerId, make)
+                .findByDealerIdAndMakeIgnoreCaseAndAuthorizationType(dealerId, make, authorizationType)
                 .orElseGet(DealerBrandAuthorization::new);
         authorization.setDealer(dealer);
         authorization.setMake(make);
+        authorization.setAuthorizationType(authorizationType);
         authorization.setDocuments(request.getDocuments());
         authorization.setNotes(request.getNotes());
         if (authorization.getStatus() == null) {
@@ -111,9 +115,15 @@ public class AdminService {
         authorization.setReviewedBy(admin);
         authorization.setReviewedAt(LocalDateTime.now());
         carRepository.clearOfficialForDealerAndMake(
-                authorization.getDealer().getId(),
-                authorization.getMake()
-        );
+                    authorization.getDealer().getId(),
+                    authorization.getMake()
+            );
+        if (authorization.getAuthorizationType() == DealerBrandAuthorizationType.ORDER_LISTING) {
+            carRepository.clearAvailableByOrderForDealerAndMake(
+                    authorization.getDealer().getId(),
+                    authorization.getMake()
+            );
+        }
         return DealerBrandAuthorizationResponse.from(dealerBrandAuthorizationRepository.save(authorization));
     }
 
@@ -234,9 +244,14 @@ public class AdminService {
     // DEALERS
     // ─────────────────────────────────────────────
 
-    public Page<AdminDealerResponse> getDealers(Boolean verified, String search, Pageable pageable) {
+    public Page<AdminDealerResponse> getDealers(
+            Boolean verified,
+            DealerBusinessType businessType,
+            String search,
+            Pageable pageable
+    ) {
         Pageable sorted = AdminPageUtils.remapSort(pageable, DEALER_SORT);
-        Specification<Dealer> spec = AdminSpecifications.dealers(verified, search);
+        Specification<Dealer> spec = AdminSpecifications.dealers(verified, businessType, search);
         return dealerRepository.findAll(spec, sorted).map(this::mapDealer);
     }
 
@@ -326,6 +341,9 @@ public class AdminService {
         }
         if (request.getEnabled() != null) {
             user.setEnabled(request.getEnabled());
+        }
+        if (request.getBusinessType() != null) {
+            dealer.setBusinessType(request.getBusinessType());
         }
         if (request.getCompanyName() != null && !request.getCompanyName().isBlank()) {
             dealer.setCompanyName(request.getCompanyName().trim());

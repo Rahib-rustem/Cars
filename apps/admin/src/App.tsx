@@ -17,6 +17,9 @@ const DashboardView  = lazy(() => import('./modules/dashboard/views/DashboardVie
 const CarsView       = lazy(() => import('./modules/cars/views/CarsView').then(m => ({ default: m.CarsView })));
 const ModerationView = lazy(() => import('./modules/moderation/views/ModerationView').then(m => ({ default: m.ModerationView })));
 const DealersView    = lazy(() => import('./modules/dealers/views/DealersView').then(m => ({ default: m.DealersView })));
+const BusinessApplicationsView = lazy(() =>
+  import('./modules/dealers/views/BusinessApplicationsView').then((m) => ({ default: m.BusinessApplicationsView })),
+);
 const UsersView      = lazy(() => import('./modules/users/views/UsersView').then(m => ({ default: m.UsersView })));
 const StatisticsView = lazy(() => import('./modules/statistics/views/StatisticsView').then(m => ({ default: m.StatisticsView })));
 const RolesView        = lazy(() => import('./modules/roles/views/RolesView').then(m => ({ default: m.RolesView })));
@@ -71,6 +74,14 @@ function AppRoutes() {
           <Route path="cars"       element={<ProtectedRoute requiredPermission="cars.read"><CarsView /></ProtectedRoute>} />
           <Route path="moderation" element={<ProtectedRoute requiredPermission="moderation.read"><ModerationView /></ProtectedRoute>} />
           <Route path="dealers"    element={<ProtectedRoute requiredPermission="dealers.read"><DealersView /></ProtectedRoute>} />
+          <Route
+            path="business-applications"
+            element={
+              <ProtectedRoute requiredPermission="dealers.read">
+                <BusinessApplicationsView />
+              </ProtectedRoute>
+            }
+          />
           <Route path="users"      element={<ProtectedRoute requiredPermission="users.read"><UsersView /></ProtectedRoute>} />
           <Route path="admin-users" element={<ProtectedRoute requiredPermission="admin_users.manage"><AdminUsersView /></ProtectedRoute>} />
           <Route path="statistics" element={<ProtectedRoute requiredPermission="statistics.read"><StatisticsView /></ProtectedRoute>} />

@@ -13,7 +13,7 @@ import type { ListingFormState } from './listingFormSchema';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { CascadeSpecFields } from './CascadeSpecFields';
 import { EngineSpecCascade } from './EngineSpecCascade';
-import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
+import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { PriceCurrencyField } from './PriceCurrencyField';
 import { VehicleConditionFields } from './VehicleConditionFields';
@@ -47,7 +47,7 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
 export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestions = false }: Props) {
   const { t } = useI18n();
   const { user } = useAuth();
-  const salonActive = useSalonActive();
+  const orderListingEligible = useOrderListingEligible(form.make);
   const loadCities = useLoadCities();
   const [priceAssessment, setPriceAssessment] = useState<PriceAssessment | null>(null);
   const { profile, loading: profileLoading } = useVehicleCascadeProfile(form);
@@ -64,10 +64,10 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
   );
 
   useEffect(() => {
-    if (!salonActive && form.availableByOrder) {
+    if (!orderListingEligible && form.availableByOrder) {
       onChange({ availableByOrder: false });
     }
-  }, [salonActive, form.availableByOrder, onChange]);
+  }, [orderListingEligible, form.availableByOrder, onChange]);
 
   useEffect(() => {
     const price = Number(form.price);
@@ -243,7 +243,7 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
         }}
         getLabel={(key) => badgeLabel(key, t)}
         hiddenKeys={
-          salonActive ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
+          orderListingEligible ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
         }
       />
 

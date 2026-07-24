@@ -11,11 +11,22 @@ public interface DealerBrandAuthorizationRepository extends JpaRepository<Dealer
 
     List<DealerBrandAuthorization> findByDealerIdOrderByMakeAsc(Long dealerId);
 
-    Optional<DealerBrandAuthorization> findByDealerIdAndMakeIgnoreCase(Long dealerId, String make);
+    Optional<DealerBrandAuthorization> findByDealerIdAndMakeIgnoreCaseAndAuthorizationType(
+            Long dealerId,
+            String make,
+            DealerBrandAuthorizationType authorizationType
+    );
 
     boolean existsByDealerIdAndMakeIgnoreCaseAndStatus(
             Long dealerId,
             String make,
+            DealerBrandAuthorizationStatus status
+    );
+
+    boolean existsByDealerIdAndMakeIgnoreCaseAndAuthorizationTypeAndStatus(
+            Long dealerId,
+            String make,
+            DealerBrandAuthorizationType authorizationType,
             DealerBrandAuthorizationStatus status
     );
 }

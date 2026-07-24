@@ -25,6 +25,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard/listings',     labelKey: 'dash.listings',  Icon: CarIcon },
   { href: '/dashboard/inquiries',    labelKey: 'dash.inquiries', Icon: ChatBubbleIcon },
   { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon },
+  { href: '/dashboard/importer',     labelKey: 'importer.nav', Icon: CarIcon },
   { href: '/dashboard/account',      labelKey: 'dash.account',   Icon: UserIcon },
 ];
 

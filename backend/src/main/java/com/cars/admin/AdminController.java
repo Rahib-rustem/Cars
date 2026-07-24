@@ -4,6 +4,10 @@ import com.cars.admin.dto.*;
 import com.cars.car.CarStatus;
 import com.cars.car.CreateCarRequest;
 import com.cars.user.User;
+import com.cars.dealer.DealerBusinessType;
+import com.cars.dealer.ImporterApplicationService;
+import com.cars.dealer.dto.ImporterApplicationResponse;
+import com.cars.dealer.dto.ImporterApplicationReviewRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -23,6 +27,7 @@ public class AdminController {
 
     private final AdminService adminService;
     private final AdminPermissionService adminPermissionService;
+    private final ImporterApplicationService importerApplicationService;
 
     // ─────────────────────────────────────────────
     // CARS
@@ -126,10 +131,11 @@ public class AdminController {
     @RequirePermission("dealers.read")
     public ResponseEntity<Page<AdminDealerResponse>> getDealers(
             @RequestParam(required = false) Boolean verified,
+            @RequestParam(required = false) DealerBusinessType businessType,
             @RequestParam(required = false) String search,
             @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
     ) {
-        return ResponseEntity.ok(adminService.getDealers(verified, search, pageable));
+        return ResponseEntity.ok(adminService.getDealers(verified, businessType, search, pageable));
     }
 
     @GetMapping("/dealers/{id}")
@@ -174,6 +180,33 @@ public class AdminController {
     @RequirePermission("dealers.update")
     public ResponseEntity<AdminDealerResponse> disableDealer(@PathVariable Long id) {
         return ResponseEntity.ok(adminService.disableDealer(id));
+    }
+
+    @GetMapping("/importer-applications")
+    @RequirePermission("dealers.read")
+    public ResponseEntity<Page<ImporterApplicationResponse>> getImporterApplications(
+            @PageableDefault(size = 20, sort = "createdAt") Pageable pageable
+    ) {
+        return ResponseEntity.ok(importerApplicationService.pending(pageable));
+    }
+
+    @PatchMapping("/importer-applications/{id}/approve")
+    @RequirePermission("dealers.update")
+    public ResponseEntity<ImporterApplicationResponse> approveImporterApplication(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User admin
+    ) {
+        return ResponseEntity.ok(importerApplicationService.approve(id, admin));
+    }
+
+    @PatchMapping("/importer-applications/{id}/reject")
+    @RequirePermission("dealers.update")
+    public ResponseEntity<ImporterApplicationResponse> rejectImporterApplication(
+            @PathVariable Long id,
+            @Valid @RequestBody ImporterApplicationReviewRequest request,
+            @AuthenticationPrincipal User admin
+    ) {
+        return ResponseEntity.ok(importerApplicationService.reject(id, request.reason(), admin));
     }
 
     @GetMapping("/dealers/{id}/brand-authorizations")

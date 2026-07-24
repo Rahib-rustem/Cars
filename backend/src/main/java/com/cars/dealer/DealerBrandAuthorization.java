@@ -34,6 +34,10 @@ public class DealerBrandAuthorization {
     @Column(nullable = false, length = 20)
     private DealerBrandAuthorizationStatus status = DealerBrandAuthorizationStatus.PENDING;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "authorization_type", nullable = false, length = 30)
+    private DealerBrandAuthorizationType authorizationType = DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE;
+
     @Column(columnDefinition = "TEXT")
     private String documents;
 

@@ -3,6 +3,8 @@ package com.cars.dealer;
 import com.cars.dealer.dto.DealerPublicResponse;
 import com.cars.dealer.dto.DealerSalonResponse;
 import com.cars.dealer.dto.DealerVerificationStatusResponse;
+import com.cars.dealer.dto.ImporterApplicationRequest;
+import com.cars.dealer.dto.ImporterApplicationResponse;
 import com.cars.dealer.dto.SalonProfileRequest;
 import com.cars.user.User;
 import jakarta.validation.Valid;
@@ -24,6 +26,7 @@ public class DealerController {
     private final DealerService dealerService;
     private final DealerPublicService dealerPublicService;
     private final DealerSalonService dealerSalonService;
+    private final ImporterApplicationService importerApplicationService;
 
     @GetMapping
     public ResponseEntity<Page<DealerPublicResponse>> getDealers(
@@ -47,6 +50,28 @@ public class DealerController {
     @PreAuthorize("hasRole('DEALER')")
     public ResponseEntity<DealerSalonResponse> getSalon(@AuthenticationPrincipal User user) {
         return ResponseEntity.ok(dealerSalonService.getSalon(user.getId()));
+    }
+
+    @GetMapping("/me/order-eligible-makes")
+    @PreAuthorize("hasRole('DEALER')")
+    public ResponseEntity<java.util.List<String>> getOrderEligibleMakes(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(dealerSalonService.getOrderEligibleMakes(user.getId()));
+    }
+
+    @GetMapping("/me/importer-application")
+    @PreAuthorize("hasAnyRole('BUYER', 'DEALER')")
+    public ResponseEntity<ImporterApplicationResponse> getImporterApplication(@AuthenticationPrincipal User user) {
+        ImporterApplicationResponse response = importerApplicationService.getForDealer(user.getId());
+        return response == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/me/importer-application")
+    @PreAuthorize("hasAnyRole('BUYER', 'DEALER')")
+    public ResponseEntity<ImporterApplicationResponse> submitImporterApplication(
+            @Valid @RequestBody ImporterApplicationRequest request,
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(importerApplicationService.submit(user.getId(), request));
     }
 
     @PutMapping("/me/salon")

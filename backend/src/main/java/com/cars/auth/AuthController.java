@@ -17,11 +17,6 @@ public class AuthController {
     private final AuthService authService;
     private final OtpService otpService;
 
-    @PostMapping("/register")
-    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
-        return ResponseEntity.ok(authService.register(request));
-    }
-
     @GetMapping("/admin/setup-status")
     public ResponseEntity<AdminSetupStatusResponse> adminSetupStatus() {
         return ResponseEntity.ok(authService.adminSetupStatus());

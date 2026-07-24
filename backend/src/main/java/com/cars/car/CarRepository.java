@@ -71,6 +71,16 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """)
     int clearOfficialForDealerAndMake(@Param("dealerId") Long dealerId, @Param("make") String make);
 
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+            UPDATE Car c
+            SET c.availableByOrder = false, c.status = com.cars.car.CarStatus.PENDING_REVIEW
+            WHERE c.dealer.id = :dealerId
+              AND LOWER(c.make) = LOWER(:make)
+              AND c.availableByOrder = true
+            """)
+    int clearAvailableByOrderForDealerAndMake(@Param("dealerId") Long dealerId, @Param("make") String make);
+
     @Query("SELECT COALESCE(SUM(c.viewCount), 0) FROM Car c WHERE c.dealer.id = :dealerId")
     long sumViewCountByDealerId(@Param("dealerId") Long dealerId);
 

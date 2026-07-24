@@ -80,6 +80,11 @@ public class Dealer {
     @Builder.Default
     private SalonStatus salonStatus = SalonStatus.NONE;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "business_type", nullable = false)
+    @Builder.Default
+    private DealerBusinessType businessType = DealerBusinessType.SHOWROOM;
+
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "pending_profile", columnDefinition = "jsonb")
     private SalonProfileData pendingProfile;
