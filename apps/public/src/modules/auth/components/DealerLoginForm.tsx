@@ -46,7 +46,7 @@ export function DealerLoginForm() {
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        placeholder="diler@example.com"
+        placeholder="biznes@example.com"
         autoComplete="email"
         disabled={status === AsyncStatus.LOADING}
       />
