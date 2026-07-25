@@ -36,6 +36,7 @@ export const ERROR_I18N_KEYS = {
   'validation.email': 'error.validation.email',
   'validation.password_min': 'error.validation.password_min',
   'validation.phone': 'error.validation.phone',
+  'validation.name_profane': 'error.validation.name_profane',
   'validation.photos_required': 'error.validation.photos_required',
   'validation.min': 'error.validation.min',
   'validation.max': 'error.validation.max',

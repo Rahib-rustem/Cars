@@ -1,5 +1,6 @@
 import type { CreateCarRequest, FuelType, Transmission, CarCondition, PriceCurrency } from '@cars/types';
 import { LISTING_MEDIA } from '@cars/shared/media';
+import { containsProfanePersonName } from '@cars/shared';
 
 /** Shape of the multi-step form state — all fields optional until submitted */
 export interface ListingFormState {
@@ -27,7 +28,9 @@ export interface ListingFormState {
   // Step 2 — Specs
   price:       string;
   priceCurrency: PriceCurrency;
+  /** Always stored as kilometres; UI may display miles via mileageUnit. */
   mileage:     string;
+  mileageUnit: 'km' | 'mi';
   fuelType:    FuelType | '';
   transmission: Transmission | '';
   engineSize:  string;
@@ -65,7 +68,7 @@ export const EMPTY_FORM: ListingFormState = {
   make: '', makeId: '', model: '', modelId: '', year: '', condition: '', bodyType: '', bodyTypeId: '',
   generationId: '', generationName: '', fuelTypeId: '', drivetrainId: '', drivetrain: '',
   transmissionId: '', modificationId: '', color: '', marketId: '', marketName: '', extras: [],
-  price: '', priceCurrency: 'AZN', mileage: '', fuelType: '', transmission: '',
+  price: '', priceCurrency: 'AZN', mileage: '', mileageUnit: 'km', fuelType: '', transmission: '',
   engineSize: '', horsepower: '', doors: '', seats: '',
   vin: '', location: '', description: '',
   hasHit: false, painted: false, forParts: false,
@@ -196,7 +199,11 @@ export function validateStep2(f: ListingFormState): string[] {
   }
   if (!f.location.trim()) errors.push('location');
   if (!isValidOptionalVin(f.vin)) errors.push('vin');
-  if (!f.contactName.trim()) errors.push('contactName');
+  if (!f.contactName.trim()) {
+    errors.push('contactName');
+  } else if (containsProfanePersonName(f.contactName)) {
+    errors.push('contactNameProfane');
+  }
   if (!normalizeAzPhone(f.contactPhone)) errors.push('contactPhone');
   return errors;
 }
@@ -223,6 +230,26 @@ export function validateDetails(
   options: ValidateDetailsOptions = {},
 ): string[] {
   return [...validateStep1(f, hasCascade, options), ...validateStep2(f)];
+}
+
+/** Core vehicle identity + drivetrain path ready (color / price not required). */
+export function isVehicleCoreReady(
+  f: ListingFormState,
+  hasCascade: boolean,
+  hasMods: boolean,
+): boolean {
+  if (!f.make.trim() || !f.model.trim() || !f.year.trim()) return false;
+  if (hasCascade) {
+    return Boolean(
+      f.generationId
+      && f.fuelTypeId
+      && f.drivetrainId
+      && f.transmissionId
+      && (!hasMods || f.modificationId),
+    );
+  }
+  const bodySelected = Boolean(f.bodyType.trim() || f.bodyTypeId.trim());
+  return Boolean(bodySelected && f.fuelType && f.transmission);
 }
 
 export function validateStep3(f: ListingFormState): string[] {

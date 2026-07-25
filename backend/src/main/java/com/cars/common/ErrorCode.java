@@ -65,6 +65,8 @@ public enum ErrorCode {
     VALIDATION_SIZE_MAX("validation.size_max"),
     VALIDATION_POSITIVE("validation.positive"),
     VALIDATION_PATTERN("validation.pattern"),
+    /** Person name contains insult / spam */
+    VALIDATION_NAME_PROFANE("validation.name_profane"),
     REQUEST_BODY_INVALID("request.body_invalid"),
     DEALER_ID_REQUIRED("dealer.id_required"),
     COMPANY_NAME_REQUIRED("dealer.company_name_required"),

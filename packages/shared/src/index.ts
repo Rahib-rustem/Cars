@@ -56,6 +56,13 @@ export function kmToMiles(km: number): number {
   return Math.round(Math.abs(n) / KM_PER_MILE);
 }
 
+/** Statute miles → km (listing storage is always km). */
+export function milesToKm(miles: number): number {
+  const n = Number(miles);
+  if (!Number.isFinite(n)) return 0;
+  return Math.round(Math.abs(n) * KM_PER_MILE);
+}
+
 /** Primary km + secondary miles, e.g. `120 000 km (74 565 mil)`. */
 export function formatMileage(km: number, locale: string = 'az'): string {
   const n = Math.round(Number(km));
@@ -154,3 +161,8 @@ export function setCookie(name: string, value: string, days = 365): void {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
   document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
 }
+
+export {
+  containsProfanePersonName,
+  splitDisplayName,
+} from './validation/personName';

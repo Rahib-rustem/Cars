@@ -8,6 +8,7 @@ import com.cars.car.CarService;
 import com.cars.car.CarStatus;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import com.cars.common.PersonNameGuard;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -86,11 +87,23 @@ public class AccountService {
     }
 
     private static void updateName(String rawFirstName, String rawLastName, User user) {
-        if (rawFirstName != null && !rawFirstName.trim().isEmpty()) {
-            user.setFirstName(rawFirstName.trim());
+        if (rawFirstName != null) {
+            String first = rawFirstName.trim();
+            if (!first.isEmpty()) {
+                PersonNameGuard.assertClean(first);
+                user.setFirstName(first);
+            }
         }
-        if (rawLastName != null && !rawLastName.trim().isEmpty()) {
-            user.setLastName(rawLastName.trim());
+        if (rawLastName != null) {
+            String last = rawLastName.trim();
+            if (!last.isEmpty()) {
+                PersonNameGuard.assertClean(last);
+            }
+            // Empty lastName is allowed when firstName is updated in the same request
+            // (listing contact sync / single-word names).
+            if (rawFirstName != null || !last.isEmpty()) {
+                user.setLastName(last);
+            }
         }
     }
 

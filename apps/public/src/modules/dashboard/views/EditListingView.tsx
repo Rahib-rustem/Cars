@@ -57,6 +57,7 @@ function carToForm(car: Car): ListingFormState {
     price: String(car.price),
     priceCurrency: car.priceCurrency ?? 'AZN',
     mileage: String(car.mileage),
+    mileageUnit: 'km',
     fuelType: car.fuelType,
     transmission: car.transmission,
     engineSize: car.engineSize ? String(car.engineSize / 1000) : '',

@@ -8,11 +8,10 @@ import type {
   VehicleModelProfile,
   VehicleOption,
 } from '@cars/types';
-import { Button, cn, Input } from '@/design-system';
+import { Button, cn } from '@/design-system';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
-import { formatGroupedDigits, parseGroupedDigits } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -34,6 +33,7 @@ import { useAutoSelectSingleOption } from './useAutoSelectSingleOption';
 import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
 import { bodyCategoryIconUrl } from './bodyCategoryIcons';
 import { PriceCurrencyField } from './PriceCurrencyField';
+import { MileageUnitField } from './MileageUnitField';
 import { VehicleConditionFields } from './VehicleConditionFields';
 
 interface Props {
@@ -70,25 +70,42 @@ function sectionDomId(id: SectionId): string {
 let scrollTimer: number | undefined;
 
 /**
- * Scroll only when the target is outside a comfortable viewport band.
- * Avoids jump-to-top when completed chips replace tall pickers.
+ * Scroll helpers.
+ * Soft scroll skips when already in view (cascade chip flow).
+ * Forced scroll centers the section under the sticky progress bar (validation).
  */
-function scrollToSection(id: SectionId, delayMs = 140) {
+function scrollToSection(
+  id: SectionId,
+  delayMs = 140,
+  options: { force?: boolean; align?: 'start' | 'center' } = {},
+) {
+  const { force = false, align = 'start' } = options;
   if (scrollTimer !== undefined) window.clearTimeout(scrollTimer);
   window.requestAnimationFrame(() => {
     scrollTimer = window.setTimeout(() => {
       const el = document.getElementById(sectionDomId(id));
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const header = 104;
-      const bottomPad = 32;
+      const header = 160; // sticky progress + page chrome
       const viewH = window.innerHeight;
-      const comfortable =
-        rect.top >= header
-        && rect.bottom <= viewH - bottomPad
-        && rect.top < viewH * 0.55;
-      if (comfortable) return;
-      if (rect.top >= header && rect.top <= viewH * 0.65) return;
+
+      if (!force) {
+        const bottomPad = 32;
+        const comfortable =
+          rect.top >= header
+          && rect.bottom <= viewH - bottomPad
+          && rect.top < viewH * 0.55;
+        if (comfortable) return;
+        if (rect.top >= header && rect.top <= viewH * 0.65) return;
+      }
+
+      if (align === 'center' || force) {
+        const centerOffset = Math.max(header, (viewH - rect.height) / 2);
+        const top = rect.top + window.scrollY - centerOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        return;
+      }
+
       const top = rect.top + window.scrollY - header;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }, delayMs);
@@ -156,19 +173,38 @@ const SCROLLABLE_INCOMPLETE = new Set<SectionId>([
   'extras',
 ]);
 
+/** Same typography as `@cars/ui` Input error — no Alert box. */
+function FieldError({ message }: { message: string }) {
+  return (
+    <p role="alert" className="mt-1.5 text-xs text-red-600">
+      {message}
+    </p>
+  );
+}
+
 function FormGroup({
   title,
   children,
+  error,
 }: {
   title: string;
   children: ReactNode;
+  error?: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div
+      className={cn(
+        'overflow-hidden rounded-xl border bg-white shadow-sm',
+        error ? 'border-red-300' : 'border-gray-200',
+      )}
+    >
       <div className="border-b border-gray-100 bg-gray-50 px-4 py-2.5 sm:px-5">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-500">{title}</h2>
       </div>
-      <div className="space-y-4 px-4 py-4 sm:px-5 sm:py-5">{children}</div>
+      <div className="space-y-4 px-4 py-4 sm:px-5 sm:py-5">
+        {children}
+        {error ? <FieldError message={error} /> : null}
+      </div>
     </div>
   );
 }
@@ -179,21 +215,24 @@ function FormSection({
   error,
   children,
   bare = false,
+  /** When true, parent renders the message (e.g. control has its own error). */
+  hideErrorMessage = false,
 }: {
   id: SectionId;
   label: string;
   error?: string;
   children: ReactNode;
   bare?: boolean;
+  hideErrorMessage?: boolean;
 }) {
   return (
-    <section id={sectionDomId(id)} className={cn('scroll-mt-24', !bare && 'space-y-2.5')}>
+    <section id={sectionDomId(id)} className={cn('scroll-mt-36', !bare && 'space-y-2.5')}>
       {!bare && <h3 className="text-sm font-semibold text-gray-900">{label}</h3>}
       {bare && label ? (
         <label className="mb-1.5 block text-sm font-medium text-gray-700">{label}</label>
       ) : null}
       {children}
-      {error ? <p className="mt-2 text-sm font-medium text-red-600">{error}</p> : null}
+      {error && !hideErrorMessage ? <FieldError message={error} /> : null}
     </section>
   );
 }
@@ -390,7 +429,8 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
   const showColorBlock = vehicleCoreReady;
   const hasMarkets = (meta?.markets?.length ?? 0) > 0;
   const hasExtras = (meta?.extras?.length ?? 0) > 0;
-  const showListingSpecs = Boolean(form.color.trim());
+  /** Price / condition unlock with vehicle core — color is no longer a hard gate. */
+  const showListingSpecs = vehicleCoreReady;
 
   const clearLabel = t('listing.create.clearSelection');
   const selectedGeneration = profile?.generations?.find((g) => g.id === form.generationId);
@@ -429,7 +469,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
         return ERROR_TO_SECTION[e];
       })
       .find(Boolean);
-    if (first) scrollToSection(first, 120);
+    if (first) scrollToSection(first, 120, { force: true, align: 'center' });
   }, [errors, hasCascade, validationAttempt]);
 
   useEffect(() => {
@@ -1044,8 +1084,8 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
       )}
 
       {showColorBlock && hasMarkets && Boolean(form.color.trim()) && (
-        <FormGroup title={t('listing.create.market')}>
-          <FormSection id="market" label="" bare error={err('market')}>
+        <FormGroup title={t('listing.create.market')} error={err('market')}>
+          <FormSection id="market" label="" bare>
             <ChipPicker
               options={meta?.markets ?? []}
               value={form.marketId}
@@ -1077,7 +1117,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
 
       {showListingSpecs && (
         <FormGroup title={t('listing.create.group.listing')}>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div id="listing-section-price" className="scroll-mt-28 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <FormSection id="price" label="" bare>
               <PriceCurrencyField
                 price={form.price}
@@ -1088,18 +1128,18 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
               />
             </FormSection>
 
-            <FormSection id="mileage" label={`${t('car.mileage')} (${t('listing.unit.km')})`} error={err('mileage')} bare>
-              <Input
-                type="text"
-                inputMode="numeric"
-                placeholder={formatGroupedDigits(t('listing.placeholder.mileage'))}
-                value={formatGroupedDigits(form.mileage)}
-                onChange={(e) => onChange({ mileage: parseGroupedDigits(e.target.value) })}
+            <FormSection id="mileage" label="" bare hideErrorMessage>
+              <MileageUnitField
+                mileageKm={form.mileage}
+                unit={form.mileageUnit}
+                error={err('mileage')}
+                onMileageKmChange={(mileage) => onChange({ mileage })}
+                onUnitChange={(mileageUnit) => onChange({ mileageUnit })}
               />
             </FormSection>
           </div>
 
-          <FormSection id="location" label={t('car.location')} error={err('location')}>
+          <FormSection id="location" label={t('car.location')} error={err('location')} hideErrorMessage>
             <CityGridPicker
               value={form.location}
               onChange={(location) => onChange({ location })}

@@ -11,11 +11,13 @@ import { AsyncStatus, type AuthResponse, type Car } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
 import { accountApi } from '@/modules/account/services/accountApi';
+import { splitDisplayName } from '@cars/shared';
 import {
   EMPTY_FORM,
   contactPrefillFromUser,
   mergeContactPrefill,
   formToRequest,
+  isVehicleCoreReady,
   validateDetails,
   validateStep3,
   type ListingFormState,
@@ -27,6 +29,7 @@ import { Step3Media } from '../components/create-listing/Step3Media';
 import { Step4Review } from '../components/create-listing/Step4Review';
 import { PublishOtpModal } from '../components/create-listing/PublishOtpModal';
 import { ListingResultModal } from '../components/create-listing/ListingResultModal';
+import { CreateListingProgress } from '../components/create-listing/CreateListingProgress';
 import { uploadPendingMedia } from '@/shared/hooks/useMediaUpload';
 import { vehicleCatalogApi } from '../services/vehicleCatalogApi';
 import { RichTextEditor } from '@cars/ui/rich-text-editor';
@@ -40,7 +43,7 @@ interface CreateListingViewProps {
 export function CreateListingView({ successPath, wideMediaStep = false }: CreateListingViewProps) {
   const router = useRouter();
   const { t } = useI18n();
-  const { user, login, isAuthenticated, isLoading: authLoading } = useAuth();
+  const { user, login, isAuthenticated, isLoading: authLoading, patchUser } = useAuth();
 
   const [form, setForm] = useState<ListingFormState>(EMPTY_FORM);
   const [fieldErrors, setFieldErrors] = useState<string[]>([]);
@@ -119,14 +122,31 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
     };
   }, [user, authLoading]);
 
-  const colorSelected = Boolean(form.color.trim());
+  const sectionsUnlocked = useMemo(
+    () => isVehicleCoreReady(form, hasCascade, hasMods),
+    [form, hasCascade, hasMods],
+  );
   const detailsReady = useMemo(
     () => validateDetails(form, hasCascade, { hasMods, hasMarkets }).length === 0,
-    [form, hasCascade, hasMods, hasMarkets]
+    [form, hasCascade, hasMods, hasMarkets],
   );
   const mediaReady = useMemo(
     () => validateStep3(form).length === 0,
-    [form]
+    [form],
+  );
+  const priceReady = Boolean(form.price.trim() && form.mileage.trim() && form.location.trim());
+  const contactReady = Boolean(form.contactName.trim() && form.contactPhone.trim());
+  const vehiclePhaseDone = sectionsUnlocked && Boolean(form.color.trim());
+
+  const progressSteps = useMemo(
+    () => [
+      { id: 'vehicle' as const, done: vehiclePhaseDone },
+      { id: 'media' as const, done: mediaReady },
+      { id: 'price' as const, done: priceReady },
+      { id: 'contact' as const, done: contactReady },
+      { id: 'publish' as const, done: detailsReady && mediaReady },
+    ],
+    [vehiclePhaseDone, mediaReady, priceReady, contactReady, detailsReady],
   );
 
   function patch(update: Partial<ListingFormState>) {
@@ -150,13 +170,16 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
       setFieldErrors(allErrors);
       setValidationAttempt((n) => n + 1);
       const contactError = allErrors.some((e) => e.startsWith('contact'));
+      const priceError = allErrors.some((e) => e === 'price' || e === 'mileage' || e === 'location');
       window.requestAnimationFrame(() => {
         window.setTimeout(() => {
           const targetId = contactError
             ? 'listing-section-contact'
             : photoErrors.length && detailErrors.length === 0
               ? 'listing-section-photos'
-              : null;
+              : priceError
+                ? 'listing-section-price'
+                : null;
           if (targetId) {
             document.getElementById(targetId)?.scrollIntoView({
               behavior: 'smooth',
@@ -205,6 +228,14 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
       const created = await dashboardApi.createListing(
         formToRequest({ ...form, imageUrls, videoUrl })
       );
+
+      // Backend also persists contact name; refresh local session for next autofill.
+      const displayName = form.contactName.trim();
+      if (displayName) {
+        const { firstName, lastName } = splitDisplayName(displayName);
+        patchUser({ firstName, lastName });
+      }
+
       setSubmitStatus(AsyncStatus.SUCCESS);
       setShowOtpGate(false);
 
@@ -225,29 +256,46 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
     await publishListing(response.role);
   }
 
+  const publishing = submitStatus === AsyncStatus.LOADING;
+
   return (
     <>
-      <div className={cn('mx-auto w-full space-y-8', wideMediaStep ? 'max-w-5xl' : 'max-w-4xl')}>
+      <div
+        className={cn(
+          'mx-auto w-full space-y-8',
+          wideMediaStep ? 'max-w-5xl' : 'max-w-4xl',
+          sectionsUnlocked && 'pb-28 sm:pb-0',
+        )}
+      >
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{t('nav.post')}</h1>
           <p className="mt-1 text-sm text-gray-500">{t('listing.create.subtitle')}</p>
         </div>
 
-        <ListingDetailsForm
-          form={form}
-          errors={fieldErrors}
-          validationAttempt={validationAttempt}
-          onChange={patch}
-        />
+        <CreateListingProgress steps={progressSteps} />
 
-        {colorSelected && (
+        <div id="listing-progress-vehicle" className="scroll-mt-28">
+          <ListingDetailsForm
+            form={form}
+            errors={fieldErrors}
+            validationAttempt={validationAttempt}
+            onChange={patch}
+          />
+        </div>
+
+        {sectionsUnlocked && (
           <div
             id="listing-section-photos"
-            className="scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6"
+            className="scroll-mt-28 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6"
           >
             <h2 className="mb-4 text-lg font-semibold text-gray-900">
               {t('listing.create.step.media')}
             </h2>
+            {!isAuthenticated && (
+              <Alert variant="info" className="mb-4">
+                {t('listing.publish.guestHint')}
+              </Alert>
+            )}
             {fieldErrors.includes('photos') && (
               <Alert variant="error" className="mb-4">
                 {t('listing.validation.photos')}
@@ -270,7 +318,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
           </div>
         )}
 
-        {colorSelected && (
+        {sectionsUnlocked && (
           <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
             <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('car.description')}</h2>
             <RichTextEditor
@@ -283,10 +331,10 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
           </div>
         )}
 
-        {colorSelected && (
+        {sectionsUnlocked && (
           <div
             id="listing-section-contact"
-            className="scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6"
+            className="scroll-mt-28 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6"
           >
             <ListingContactFields
               form={form}
@@ -297,7 +345,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
           </div>
         )}
 
-        {colorSelected && detailsReady && mediaReady && (
+        {sectionsUnlocked && detailsReady && mediaReady && (
           <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
             <h2 className="mb-4 text-lg font-semibold text-gray-900">
               {t('listing.create.step.review')}
@@ -308,8 +356,11 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
 
         {submitError && <Alert variant="error">{submitError}</Alert>}
 
-        {colorSelected && (
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
+        {sectionsUnlocked && (
+          <div
+            id="listing-section-publish"
+            className="scroll-mt-28 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6"
+          >
             <p className="mb-4 text-sm leading-relaxed text-gray-600">
               {t('listing.create.agreePrefix')}{' '}
               <Link
@@ -337,8 +388,8 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
               <Button
                 type="button"
                 onClick={handlePublishClick}
-                isLoading={submitStatus === AsyncStatus.LOADING}
-                className="w-full sm:w-auto sm:min-w-[200px]"
+                isLoading={publishing}
+                className="hidden w-full sm:inline-flex sm:w-auto sm:min-w-[200px]"
               >
                 {t('listing.create.publish')}
               </Button>
@@ -347,11 +398,31 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
         )}
       </div>
 
+      {sectionsUnlocked && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm sm:hidden">
+          <div className="mx-auto flex max-w-5xl items-center gap-3">
+            <p className="min-w-0 flex-1 truncate text-xs text-gray-500">
+              {detailsReady && mediaReady
+                ? t('listing.create.readyToPublish')
+                : t('listing.create.validationHint')}
+            </p>
+            <Button
+              type="button"
+              onClick={handlePublishClick}
+              isLoading={publishing}
+              className="shrink-0 min-w-[140px]"
+            >
+              {t('listing.create.publish')}
+            </Button>
+          </div>
+        </div>
+      )}
+
       <PublishOtpModal
         open={showOtpGate}
         onClose={() => setShowOtpGate(false)}
         onVerified={handleOtpVerified}
-        publishing={submitStatus === AsyncStatus.LOADING}
+        publishing={publishing}
       />
 
       <ListingResultModal

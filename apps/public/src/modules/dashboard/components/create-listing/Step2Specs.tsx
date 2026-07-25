@@ -17,6 +17,7 @@ import { EngineSpecCascade } from './EngineSpecCascade';
 import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { PriceCurrencyField } from './PriceCurrencyField';
+import { MileageUnitField } from './MileageUnitField';
 import { VehicleConditionFields } from './VehicleConditionFields';
 import { ListingContactFields } from './ListingContactFields';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -135,15 +136,12 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
             </Alert>
           </div>
         ) : null}
-        <Input
-          label={`${t('car.mileage')} (${t('listing.unit.km')})`}
-          type="number"
-          placeholder={t('listing.placeholder.mileage')}
-          min={0}
-          value={form.mileage}
-          onChange={(e) => onChange({ mileage: e.target.value })}
-          error={errors.includes('mileage') ? t('car.mileage') : undefined}
-          required
+        <MileageUnitField
+          mileageKm={form.mileage}
+          unit={form.mileageUnit}
+          error={errors.includes('mileage') ? t('listing.validation.mileage') : undefined}
+          onMileageKmChange={(mileage) => onChange({ mileage })}
+          onUnitChange={(mileageUnit) => onChange({ mileageUnit })}
         />
 
         {profileLoading && form.makeId ? (

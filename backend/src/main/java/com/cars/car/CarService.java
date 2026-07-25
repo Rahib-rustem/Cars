@@ -11,6 +11,7 @@ import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.DealerRepository;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import com.cars.common.PersonNameGuard;
 import com.cars.media.CarMedia;
 import com.cars.media.CarMediaRepository;
 import com.cars.media.MediaService;
@@ -178,6 +179,10 @@ public class CarService {
         boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
         validateConditionFlags(request);
         validateByOrderListing(request, dealer);
+        String contactName = trimToNull(request.getContactName());
+        if (contactName != null) {
+            PersonNameGuard.assertClean(contactName);
+        }
         // Salon and Sifarişlə are mutually exclusive labels
         boolean salonBadge = !byOrder && (Boolean.TRUE.equals(request.getHasShowroom())
                 || (dealer != null && dealer.isSalonActive()));
@@ -207,7 +212,7 @@ public class CarService {
                 .vin(normalizeVin(request.getVin()))
                 .location(request.getLocation())
                 .country(request.getCountry())
-                .contactName(trimToNull(request.getContactName()))
+                .contactName(contactName)
                 .contactPhone(trimToNull(request.getContactPhone()))
                 .contactEmail(trimToNull(request.getContactEmail()))
                 .isOfficial(isOfficialDealerListing(dealer, request.getMake()))
@@ -231,6 +236,7 @@ public class CarService {
         car = carRepository.save(car);
         attachMedia(car, request.getImageUrls(), request.getVideoUrl());
         car = carRepository.findById(car.getId()).orElse(car);
+        syncSellerContactName(owner != null ? owner : (dealer != null ? dealer.getUser() : null), contactName);
         if (notifyReview) {
             // Return immediately as pending; AI moderation runs async.
             // Approve/reject outcomes are delivered via notifications only.
@@ -241,6 +247,24 @@ public class CarService {
             frontendRevalidateService.revalidateCarListing(car);
         }
         return CarResponse.from(car);
+    }
+
+    /** Persist listing contact display name onto the seller account for next autofill. */
+    private void syncSellerContactName(User seller, String contactName) {
+        if (seller == null || contactName == null || contactName.isBlank()) {
+            return;
+        }
+        String[] parts = contactName.trim().split("\\s+", 2);
+        String first = parts[0];
+        String last = parts.length > 1 ? parts[1] : "";
+        String currentFirst = seller.getFirstName() == null ? "" : seller.getFirstName();
+        String currentLast = seller.getLastName() == null ? "" : seller.getLastName();
+        if (first.equals(currentFirst) && last.equals(currentLast)) {
+            return;
+        }
+        seller.setFirstName(first);
+        seller.setLastName(last);
+        userRepository.save(seller);
     }
 
     @Transactional
@@ -292,7 +316,12 @@ public class CarService {
         car.setVin(normalizeVin(request.getVin()));
         car.setLocation(request.getLocation());
         car.setCountry(request.getCountry());
-        car.setContactName(trimToNull(request.getContactName()));
+        String nextContactName = trimToNull(request.getContactName());
+        if (nextContactName != null) {
+            PersonNameGuard.assertClean(nextContactName);
+        }
+        car.setContactName(nextContactName);
+        syncSellerContactName(car.getSellerUser(), nextContactName);
         car.setContactPhone(trimToNull(request.getContactPhone()));
         car.setContactEmail(trimToNull(request.getContactEmail()));
         car.setIsOfficial(isOfficialDealerListing(dealer, request.getMake()));

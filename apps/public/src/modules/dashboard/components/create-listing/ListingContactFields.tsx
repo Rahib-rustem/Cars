@@ -42,7 +42,13 @@ export function ListingContactFields({
         label={`${t('listing.contact.name')} *`}
         value={form.contactName}
         onChange={(e) => onChange({ contactName: e.target.value })}
-        error={errors.includes('contactName') ? t('listing.validation.contactName') : undefined}
+        error={
+          errors.includes('contactNameProfane')
+            ? t('listing.validation.contactNameProfane')
+            : errors.includes('contactName')
+              ? t('listing.validation.contactName')
+              : undefined
+        }
         autoComplete="name"
       />
 

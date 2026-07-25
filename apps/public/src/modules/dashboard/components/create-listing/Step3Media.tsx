@@ -2,7 +2,8 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Alert } from '@/design-system';
+import { Alert, cn } from '@/design-system';
+import { CheckIcon } from '@cars/ui/icons';
 import { ListingMediaGallery } from '@cars/ui/listing-media';
 import {
   LISTING_MEDIA,
@@ -266,8 +267,51 @@ export function Step3Media({
         : error)
     : '';
 
+  const angleChecklist = useMemo(
+    () => [
+      { id: 'front', label: t('listing.media.angle.front') },
+      { id: 'rear', label: t('listing.media.angle.rear') },
+      { id: 'interior', label: t('listing.media.angle.interior') },
+    ],
+    [t],
+  );
+  const filledAngles = Math.min(form.imageUrls.length, angleChecklist.length);
+
   return (
     <div className="space-y-4">
+      <div className="rounded-xl border border-gray-100 bg-gray-50/80 px-3 py-3">
+        <p className="mb-2 text-xs font-medium text-gray-600">
+          {t('listing.create.mediaChecklist.title', {
+            count: String(filledAngles),
+            total: String(angleChecklist.length),
+          })}
+        </p>
+        <ul className="flex flex-wrap gap-2">
+          {angleChecklist.map((angle, index) => {
+            const done = form.imageUrls.length > index;
+            return (
+              <li
+                key={angle.id}
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium',
+                  done ? 'bg-emerald-100 text-emerald-800' : 'bg-white text-gray-500 ring-1 ring-gray-200',
+                )}
+              >
+                <span
+                  className={cn(
+                    'flex h-4 w-4 items-center justify-center rounded-full',
+                    done ? 'bg-emerald-600 text-white' : 'bg-gray-200 text-gray-500',
+                  )}
+                >
+                  {done ? <CheckIcon size={10} /> : <span className="text-[9px]">{index + 1}</span>}
+                </span>
+                {angle.label}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
       <ListingMediaGallery
         imageUrls={form.imageUrls}
         videoUrl={form.videoUrl}

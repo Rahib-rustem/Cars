@@ -89,18 +89,20 @@ export function CityGridPicker({ value, onChange, error }: Props) {
   }
 
   return (
-    <div ref={rootRef} className="flex flex-col gap-3">
+    <div ref={rootRef} className="flex flex-col gap-1.5">
       <Button
         type="button"
         variant="ghost"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
+        aria-invalid={Boolean(error) || undefined}
         className={cn(
           'h-11 w-full justify-start gap-2 rounded-xl border bg-white px-3 text-left font-normal shadow-none',
-          open || error
-            ? 'border-primary-500 ring-2 ring-primary-500/20'
-            : 'border-gray-200 hover:border-primary-300',
-          error && !open ? 'border-red-400 ring-red-200' : '',
+          error
+            ? 'border-red-400 focus-visible:ring-red-200'
+            : open
+              ? 'border-primary-500 ring-2 ring-primary-500/20'
+              : 'border-gray-200 hover:border-primary-300',
         )}
       >
         <LocationIcon size={16} className="shrink-0 text-gray-400" />
@@ -112,9 +114,14 @@ export function CityGridPicker({ value, onChange, error }: Props) {
           className={cn('shrink-0 text-gray-400 transition-transform duration-200', open && 'rotate-180')}
         />
       </Button>
+      {error ? (
+        <p role="alert" className="text-xs text-red-600">
+          {error}
+        </p>
+      ) : null}
 
       {open && (
-        <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-gray-50/50 p-3">
+        <div className="mt-1.5 flex flex-col gap-3 rounded-xl border border-gray-200 bg-gray-50/50 p-3">
           <Input
             type="search"
             value={query}
