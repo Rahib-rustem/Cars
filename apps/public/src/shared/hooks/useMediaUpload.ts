@@ -43,6 +43,12 @@ export async function uploadFileViaPresign(
     credentials: isLocalApiUpload ? 'include' : 'omit',
   });
   if (!res.ok) throw new Error('Upload failed');
+
+  // Server re-checks size + magic bytes (S3 PUT can ignore signed Content-Type).
+  await apiClient.post('/media/confirm', {
+    publicUrl: data.publicUrl,
+    mediaType,
+  });
   return data.publicUrl;
 }
 

@@ -73,7 +73,16 @@ function AppRoutes() {
           />
           <Route path="cars"       element={<ProtectedRoute requiredPermission="cars.read"><CarsView /></ProtectedRoute>} />
           <Route path="moderation" element={<ProtectedRoute requiredPermission="moderation.read"><ModerationView /></ProtectedRoute>} />
-          <Route path="dealers"    element={<ProtectedRoute requiredPermission="dealers.read"><DealersView /></ProtectedRoute>} />
+          {/* Nav uses AZ path; keep /dealers as alias for bookmarks */}
+          <Route
+            path="avtosalonlar"
+            element={
+              <ProtectedRoute requiredPermission="dealers.read">
+                <DealersView />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="dealers" element={<Navigate to="/avtosalonlar" replace />} />
           <Route
             path="business-applications"
             element={

@@ -10,6 +10,8 @@ export interface ApiClientConfig {
 const CSRF_COOKIE = 'XSRF-TOKEN';
 const CSRF_HEADER = 'X-XSRF-TOKEN';
 
+type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean };
+
 function readCookie(name: string): string | null {
   if (typeof document === 'undefined') return null;
   const parts = document.cookie.split(';');
@@ -22,9 +24,14 @@ function readCookie(name: string): string | null {
   return null;
 }
 
+function isAuthAttemptUrl(url: string): boolean {
+  return /\/auth\/(login|register|otp\/|forgot-password|reset-password|refresh|csrf)/.test(url);
+}
+
 /**
  * Factory function — call once per app with the environment-specific base URL.
  * Auth uses HttpOnly ACCESS_TOKEN cookie + CSRF double-submit (XSRF-TOKEN).
+ * On 401, silently rotates via POST /auth/refresh once before calling onUnauthorized.
  */
 export function createApiClient(config: ApiClientConfig): AxiosInstance {
   const client = axios.create({
@@ -33,6 +40,25 @@ export function createApiClient(config: ApiClientConfig): AxiosInstance {
     timeout: 15_000,
     withCredentials: true,
   });
+
+  let refreshPromise: Promise<boolean> | null = null;
+
+  async function trySilentRefresh(): Promise<boolean> {
+    if (!refreshPromise) {
+      refreshPromise = (async () => {
+        try {
+          await client.get('/auth/csrf');
+          await client.post('/auth/refresh');
+          return true;
+        } catch {
+          return false;
+        } finally {
+          refreshPromise = null;
+        }
+      })();
+    }
+    return refreshPromise;
+  }
 
   client.interceptors.request.use((req: InternalAxiosRequestConfig) => {
     const method = (req.method ?? 'get').toLowerCase();
@@ -47,17 +73,28 @@ export function createApiClient(config: ApiClientConfig): AxiosInstance {
 
   client.interceptors.response.use(
     (res) => res,
-    (error) => {
-      if (error.response?.status === 401) {
-        // Credential / OTP failures return 401 — that is not session expiry.
-        // Hard-redirecting would reload /login and wipe in-form errors.
-        const url = String(error.config?.url ?? '');
-        const isAuthAttempt =
-          /\/auth\/(login|register|otp\/|forgot-password|reset-password)/.test(url);
-        if (!isAuthAttempt) {
+    async (error) => {
+      const original = error.config as RetryConfig | undefined;
+      if (error.response?.status !== 401 || !original) {
+        return Promise.reject(error);
+      }
+
+      const url = String(original.url ?? '');
+      // Credential / OTP / refresh failures — do not redirect or retry-loop.
+      if (isAuthAttemptUrl(url) || original._retry) {
+        if (!isAuthAttemptUrl(url)) {
           config.onUnauthorized?.();
         }
+        return Promise.reject(error);
       }
+
+      const refreshed = await trySilentRefresh();
+      if (refreshed) {
+        original._retry = true;
+        return client.request(original);
+      }
+
+      config.onUnauthorized?.();
       return Promise.reject(error);
     }
   );

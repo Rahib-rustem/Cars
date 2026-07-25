@@ -1,22 +1,23 @@
 package com.cars.auth;
 
+import com.cars.common.ratelimit.RateLimitStore;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.time.Duration;
 
 /**
- * In-memory failed-login throttle keyed by email + client IP.
+ * Failed-login throttle keyed by email + client IP.
+ * Backed by Redis when enabled, otherwise in-memory.
  */
 @Component
+@RequiredArgsConstructor
 public class LoginRateLimiter {
 
-    private final Map<String, Deque<Instant>> failures = new ConcurrentHashMap<>();
+    private static final String KEY_PREFIX = "rl:login:";
+
+    private final RateLimitStore store;
 
     @Value("${app.login.max-failures:10}")
     private int maxFailures;
@@ -25,40 +26,24 @@ public class LoginRateLimiter {
     private int windowMinutes;
 
     public boolean isBlocked(String email, String clientIp) {
-        String key = key(email, clientIp);
-        Deque<Instant> q = failures.get(key);
-        if (q == null) return false;
-        prune(q);
-        return q.size() >= maxFailures;
+        return store.getCount(key(email, clientIp), window()) >= maxFailures;
     }
 
     public void recordFailure(String email, String clientIp) {
-        String key = key(email, clientIp);
-        Deque<Instant> q = failures.computeIfAbsent(key, k -> new ArrayDeque<>());
-        synchronized (q) {
-            prune(q);
-            q.addLast(Instant.now());
-        }
+        store.increment(key(email, clientIp), window());
     }
 
     public void clear(String email, String clientIp) {
-        failures.remove(key(email, clientIp));
+        store.clear(key(email, clientIp));
     }
 
-    private void prune(Deque<Instant> q) {
-        Instant cutoff = Instant.now().minusSeconds(windowMinutes * 60L);
-        synchronized (q) {
-            Iterator<Instant> it = q.iterator();
-            while (it.hasNext()) {
-                if (it.next().isBefore(cutoff)) it.remove();
-                else break;
-            }
-        }
+    private Duration window() {
+        return Duration.ofMinutes(windowMinutes);
     }
 
     private static String key(String email, String clientIp) {
         String e = email == null ? "" : email.trim().toLowerCase();
         String ip = clientIp == null ? "" : clientIp.trim();
-        return e + "|" + ip;
+        return KEY_PREFIX + e + "|" + ip;
     }
 }

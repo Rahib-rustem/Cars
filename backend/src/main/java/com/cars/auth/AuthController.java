@@ -44,7 +44,7 @@ public class AuthController {
             HttpServletResponse response
     ) {
         AuthSession session = authService.adminRegister(request);
-        authCookieService.setAccessToken(response, session.accessToken());
+        writeSessionCookies(response, session);
         return ResponseEntity.status(201).body(session.body());
     }
 
@@ -55,13 +55,27 @@ public class AuthController {
             HttpServletResponse response
     ) {
         AuthSession session = authService.login(request, clientIp(httpRequest));
-        authCookieService.setAccessToken(response, session.accessToken());
+        writeSessionCookies(response, session);
         return ResponseEntity.ok(session.body());
     }
 
+    @PostMapping("/refresh")
+    public ResponseEntity<Map<String, String>> refresh(
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) {
+        AuthSession session = authService.refresh(authCookieService.readRefreshToken(request));
+        writeSessionCookies(response, session);
+        return ResponseEntity.ok(Map.of("message", "Refreshed"));
+    }
+
     @PostMapping("/logout")
-    public ResponseEntity<Map<String, String>> logout(HttpServletResponse response) {
-        authCookieService.clearAccessToken(response);
+    public ResponseEntity<Map<String, String>> logout(
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) {
+        authService.logout(authCookieService.readRefreshToken(request));
+        authCookieService.clearSessionCookies(response);
         return ResponseEntity.ok(Map.of("message", "Logged out"));
     }
 
@@ -95,8 +109,11 @@ public class AuthController {
     }
 
     @PostMapping("/otp/send")
-    public ResponseEntity<OtpSendResponse> sendOtp(@Valid @RequestBody OtpRequest request) {
-        return ResponseEntity.ok(otpService.sendOtp(request.getPhone()));
+    public ResponseEntity<OtpSendResponse> sendOtp(
+            @Valid @RequestBody OtpRequest request,
+            HttpServletRequest httpRequest
+    ) {
+        return ResponseEntity.ok(otpService.sendOtp(request.getPhone(), clientIp(httpRequest)));
     }
 
     @PostMapping("/otp/verify")
@@ -105,8 +122,16 @@ public class AuthController {
             HttpServletResponse response
     ) {
         AuthSession session = otpService.verifyOtp(request.getPhone(), request.getCode());
-        authCookieService.setAccessToken(response, session.accessToken());
+        writeSessionCookies(response, session);
         return ResponseEntity.ok(session.body());
+    }
+
+    private void writeSessionCookies(HttpServletResponse response, AuthSession session) {
+        if (session.refreshToken() != null) {
+            authCookieService.setSessionCookies(response, session.accessToken(), session.refreshToken());
+        } else {
+            authCookieService.setAccessToken(response, session.accessToken());
+        }
     }
 
     private static String clientIp(HttpServletRequest request) {

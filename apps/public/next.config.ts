@@ -70,6 +70,54 @@ const azPathRewrites = [
 
 const isDev = process.env.NODE_ENV === 'development';
 
+/**
+ * Production CSP — no unsafe-eval; media/connect limited to our hosts + S3.
+ * script/style still allow unsafe-inline (Next.js App Router / JSON-LD) until nonces.
+ */
+function buildProductionCsp(): string {
+  const bucket = (process.env.AWS_S3_BUCKET || process.env.NEXT_PUBLIC_S3_BUCKET || '').trim();
+  const region = (process.env.AWS_REGION || process.env.NEXT_PUBLIC_AWS_REGION || 'eu-north-1').trim();
+  const catalogBase = (
+    process.env.CATALOG_MEDIA_PUBLIC_BASE_URL ||
+    process.env.NEXT_PUBLIC_CATALOG_ICON_BASE_URL ||
+    process.env.NEXT_PUBLIC_MEDIA_BASE_URL ||
+    ''
+  ).trim();
+
+  const mediaHosts = new Set<string>(['https://*.amazonaws.com']);
+  if (bucket) {
+    mediaHosts.add(`https://${bucket}.s3.${region}.amazonaws.com`);
+    mediaHosts.add(`https://${bucket}.s3.amazonaws.com`);
+  }
+  if (catalogBase) {
+    try {
+      mediaHosts.add(new URL(catalogBase).origin);
+    } catch {
+      /* ignore invalid */
+    }
+  }
+
+  const media = [...mediaHosts].join(' ');
+
+  return [
+    "default-src 'self'",
+    // Next.js still emits some inline bootstrapping; drop unsafe-eval (prod only).
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob: ${media}`,
+    "font-src 'self' data:",
+    // API is same-origin (/api proxy); S3 for direct PUT; WS same-origin.
+    `connect-src 'self' ${media}`,
+    `media-src 'self' blob: ${media}`,
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    'upgrade-insecure-requests',
+  ].join('; ');
+}
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
@@ -141,19 +189,7 @@ const nextConfig: NextConfig = {
         : [
             {
               key: 'Content-Security-Policy',
-              // Compatible baseline — tighten with nonces later if needed.
-              value: [
-                "default-src 'self'",
-                "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-                "style-src 'self' 'unsafe-inline'",
-                "img-src 'self' data: blob: https:",
-                "font-src 'self' data:",
-                "connect-src 'self' https: wss:",
-                "media-src 'self' blob: https:",
-                "frame-ancestors 'none'",
-                "base-uri 'self'",
-                "form-action 'self'",
-              ].join('; '),
+              value: buildProductionCsp(),
             },
           ]),
     ];

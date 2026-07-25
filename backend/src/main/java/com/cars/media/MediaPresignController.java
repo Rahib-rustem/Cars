@@ -1,5 +1,6 @@
 package com.cars.media;
 
+import com.cars.media.dto.ConfirmUploadRequest;
 import com.cars.media.dto.ImportUrlRequest;
 import com.cars.media.dto.PresignRequest;
 import com.cars.media.dto.PresignResponse;
@@ -25,6 +26,19 @@ public class MediaPresignController {
             @AuthenticationPrincipal User user
     ) {
         return ResponseEntity.ok(mediaService.createPresignedUpload(user.getId(), request));
+    }
+
+    /**
+     * After client PUT to S3/local — verify ownership, size, and magic bytes.
+     * Rejects spoofed Content-Type uploads before they are attached to a listing.
+     */
+    @PostMapping("/confirm")
+    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
+    public ResponseEntity<PresignResponse> confirm(
+            @Valid @RequestBody ConfirmUploadRequest request,
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(mediaService.confirmUpload(user.getId(), request.getPublicUrl(), request.getMediaType()));
     }
 
     /** Fetch remote image bytes and store in our storage (never save the source URL). */

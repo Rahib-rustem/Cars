@@ -58,6 +58,11 @@ Auth cookies (HttpOnly `ACCESS_TOKEN` + readable `XSRF-TOKEN`): set `COOKIE_DOMA
 4. SES: verify `avtoline.az` (and `noreply@avtoline.az`)  
 5. S3 CORS: allow `https://avtoline.az` and `https://admin.avtoline.az`
 
+## Content-Security-Policy
+
+- **Public (Next):** production headers in `apps/public/next.config.ts` — no `unsafe-eval`; images/media/connect allow `'self'` + S3 (`AWS_S3_BUCKET` / `AWS_REGION`) and optional catalog CDN base. Dev has no CSP (HMR).
+- **Admin (Vite):** security headers in `apps/admin/vite.config.ts` (`preview`); set the same CSP at nginx/CloudFront for `admin.avtoline.az` in production.
+
 ## What stays localhost
 
 Daily `npm run dev` / `.env.development.example` — no Avtoline hostnames required until you deploy.

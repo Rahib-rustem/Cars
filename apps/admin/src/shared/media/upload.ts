@@ -52,6 +52,17 @@ export async function uploadFileViaPresign(file: File, mediaType: 'IMAGE' | 'VID
     credentials: isLocalApiUpload ? 'include' : 'omit',
   });
   if (!putRes.ok) throw new Error('upload failed');
+
+  const confirmRes = await fetch(`${API_URL}/media/confirm`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: mutatingHeaders(),
+    body: JSON.stringify({
+      publicUrl: data.publicUrl,
+      mediaType,
+    }),
+  });
+  if (!confirmRes.ok) throw new Error('confirm failed');
   return data.publicUrl;
 }
 

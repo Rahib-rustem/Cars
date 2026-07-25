@@ -2,22 +2,81 @@ import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolk
 import { adminRawBaseQuery } from '@/services/client/adminRawBaseQuery';
 import { TOKEN_KEY } from '@/services/interceptors/prepareAdminHeaders';
 
+const API_URL = import.meta.env.DEV
+  ? '/api'
+  : (import.meta.env.VITE_API_URL ?? '/api');
+
+let refreshPromise: Promise<boolean> | null = null;
+
+function readCookie(name: string): string | null {
+  const parts = document.cookie.split(';');
+  for (const part of parts) {
+    const [rawKey, ...rest] = part.trim().split('=');
+    if (rawKey === name) {
+      return decodeURIComponent(rest.join('='));
+    }
+  }
+  return null;
+}
+
+function isAuthAttemptUrl(url: string): boolean {
+  return /\/auth\/(login|register|otp\/|forgot-password|reset-password|refresh|csrf)/.test(url);
+}
+
+async function trySilentRefresh(): Promise<boolean> {
+  if (!refreshPromise) {
+    refreshPromise = (async () => {
+      try {
+        await fetch(`${API_URL}/auth/csrf`, { credentials: 'include' });
+        const csrf = readCookie('XSRF-TOKEN');
+        const res = await fetch(`${API_URL}/auth/refresh`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(csrf ? { 'X-XSRF-TOKEN': csrf } : {}),
+          },
+        });
+        return res.ok;
+      } catch {
+        return false;
+      } finally {
+        refreshPromise = null;
+      }
+    })();
+  }
+  return refreshPromise;
+}
+
+function redirectToLogin() {
+  try {
+    localStorage.removeItem(TOKEN_KEY);
+  } catch { /* noop */ }
+  if (window.location.pathname !== '/login') {
+    window.location.href = '/login';
+  }
+}
+
 export const baseQueryWithUnauthorizedRedirect: BaseQueryFn<
   string | FetchArgs,
   unknown,
   FetchBaseQueryError
 > = async (args, api, extraOptions) => {
   const result = await adminRawBaseQuery(args, api, extraOptions);
-  if (result.error?.status === 401) {
-    const url = typeof args === 'string' ? args : args.url;
-    const isAuthAttempt =
-      /\/auth\/(login|register|otp\/|forgot-password|reset-password|csrf)/.test(url);
-    if (!isAuthAttempt && window.location.pathname !== '/login') {
-      try {
-        localStorage.removeItem(TOKEN_KEY);
-      } catch { /* noop */ }
-      window.location.href = '/login';
-    }
+  if (result.error?.status !== 401) {
+    return result;
   }
+
+  const url = typeof args === 'string' ? args : args.url;
+  if (isAuthAttemptUrl(url)) {
+    return result;
+  }
+
+  const refreshed = await trySilentRefresh();
+  if (refreshed) {
+    return adminRawBaseQuery(args, api, extraOptions);
+  }
+
+  redirectToLogin();
   return result;
 };

@@ -14,16 +14,23 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectResponse;
+import software.amazon.awssdk.services.s3.model.HeadObjectRequest;
+import software.amazon.awssdk.services.s3.model.HeadObjectResponse;
+import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
+import software.amazon.awssdk.services.s3.model.S3Exception;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -33,8 +40,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 @Slf4j
 @Service
@@ -52,6 +61,12 @@ public class MediaService {
     private static final long MAX_IMAGE_BYTES = 10 * 1024 * 1024L;
     private static final long MAX_VIDEO_BYTES = 200 * 1024 * 1024L;
     private static final long MAX_DOCUMENT_BYTES = 10 * 1024 * 1024L;
+    /** Presign flow: `{userId}/photos|videos|documents/{file}` */
+    private static final Pattern OWNED_UPLOAD_PATH =
+            Pattern.compile("^\\d+/(photos|videos|documents)/[^/]+$");
+    /** Legacy multipart: `cars/{carId}/{file}` */
+    private static final Pattern LEGACY_CAR_MEDIA_PATH =
+            Pattern.compile("^cars/\\d+/[^/]+$");
 
     private final CarRepository carRepository;
     private final CarMediaRepository carMediaRepository;
@@ -150,6 +165,33 @@ public class MediaService {
                 .uploadUrl(uploadUrl)
                 .publicUrl(publicUrl)
                 .build();
+    }
+
+    /**
+     * Post-upload gate: object must belong to {@code userId}, match size limits,
+     * and pass magic-byte sniff (S3 clients can ignore signed Content-Type).
+     */
+    public PresignResponse confirmUpload(Long userId, String publicUrl, String mediaType) {
+        String relativeKey = requireOwnedRelativeKey(userId, publicUrl);
+        try {
+            validateStoredObject(relativeKey, mediaType);
+        } catch (ApiException ex) {
+            deleteStoredObjectQuietly(toObjectKey(relativeKey));
+            throw ex;
+        }
+        return PresignResponse.builder()
+                .uploadUrl(publicUrl)
+                .publicUrl(publicUrl)
+                .build();
+    }
+
+    /**
+     * Validate an already-uploaded object before attaching it to a listing.
+     * Ownership may be any platform user folder (admin can upload for a seller listing).
+     */
+    public void assertSafeStoredMedia(String publicUrl, String mediaType) {
+        String relativeKey = requireOurRelativeKey(publicUrl);
+        validateStoredObject(relativeKey, mediaType);
     }
 
     /**
@@ -530,5 +572,171 @@ public class MediaService {
             return url.substring(idx + ".amazonaws.com/".length());
         }
         return url;
+    }
+
+    private String requireOwnedRelativeKey(Long userId, String publicUrl) {
+        if (publicUrl == null || publicUrl.isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+        if (!isOurStorageUrl(publicUrl)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+        String relative = stripUploadsPrefix(extractS3Key(publicUrl));
+        if (relative.contains("..") || !OWNED_UPLOAD_PATH.matcher(relative).matches()) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_PATH_INVALID);
+        }
+        if (!relative.startsWith(userId + "/")) {
+            throw ApiErrors.forbidden(ErrorCode.MEDIA_NOT_AUTHORIZED);
+        }
+        return relative;
+    }
+
+    private String requireOurRelativeKey(String publicUrl) {
+        if (publicUrl == null || publicUrl.isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+        if (!isOurStorageUrl(publicUrl)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+        String extracted = extractS3Key(publicUrl);
+        String relative = stripUploadsPrefix(extracted);
+        if (relative.contains("..")
+                || !(OWNED_UPLOAD_PATH.matcher(relative).matches()
+                || LEGACY_CAR_MEDIA_PATH.matcher(relative).matches())) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_PATH_INVALID);
+        }
+        return relative;
+    }
+
+    private boolean isOurStorageUrl(String url) {
+        if (!awsEnabled) {
+            return url.startsWith(localPublicUrl + "/") || url.startsWith(localPublicUrl);
+        }
+        if (bucketName == null || bucketName.isBlank() || region == null || region.isBlank()) {
+            return false;
+        }
+        String canonical = String.format("https://%s.s3.%s.amazonaws.com/", bucketName, region);
+        if (url.startsWith(canonical)) {
+            return true;
+        }
+        return url.contains(".amazonaws.com/") && url.contains(bucketName);
+    }
+
+    private static String stripUploadsPrefix(String key) {
+        if (key == null) return "";
+        return key.startsWith("uploads/") ? key.substring("uploads/".length()) : key;
+    }
+
+    private String toObjectKey(String relativeKey) {
+        if (!awsEnabled) {
+            return relativeKey;
+        }
+        if (relativeKey.startsWith("uploads/") || relativeKey.startsWith("cars/")) {
+            return relativeKey;
+        }
+        return "uploads/" + relativeKey;
+    }
+
+    private void validateStoredObject(String relativeKey, String mediaType) {
+        String kind = mediaType != null ? mediaType.trim().toUpperCase(Locale.ROOT) : "IMAGE";
+        long maxBytes = switch (kind) {
+            case "VIDEO" -> MAX_VIDEO_BYTES;
+            case "DOCUMENT" -> MAX_DOCUMENT_BYTES;
+            default -> MAX_IMAGE_BYTES;
+        };
+
+        String objectKey = toObjectKey(relativeKey);
+        long size;
+        byte[] header;
+
+        if (awsEnabled) {
+            if (s3Client == null) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            }
+            try {
+                HeadObjectResponse head = s3Client.headObject(HeadObjectRequest.builder()
+                        .bucket(bucketName)
+                        .key(objectKey)
+                        .build());
+                size = head.contentLength() != null ? head.contentLength() : 0L;
+                header = readS3HeaderBytes(objectKey);
+            } catch (NoSuchKeyException e) {
+                throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
+            } catch (S3Exception e) {
+                if (e.statusCode() == 404) {
+                    throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
+                }
+                log.warn("S3 validate failed for key={}: {}", objectKey, e.awsErrorDetails());
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            }
+        } else {
+            Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
+            Path root = Paths.get(localStoragePath).normalize().toAbsolutePath();
+            if (!target.toAbsolutePath().startsWith(root) || !Files.isRegularFile(target)) {
+                throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
+            }
+            try {
+                size = Files.size(target);
+                try (InputStream in = Files.newInputStream(target)) {
+                    header = in.readNBytes(16);
+                }
+            } catch (IOException e) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            }
+        }
+
+        if (size <= 0) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+        if (size > maxBytes) {
+            throw ApiErrors.badRequest(switch (kind) {
+                case "VIDEO" -> ErrorCode.MEDIA_VIDEO_TOO_LARGE;
+                case "DOCUMENT" -> ErrorCode.MEDIA_DOCUMENT_TOO_LARGE;
+                default -> ErrorCode.MEDIA_IMAGE_TOO_LARGE;
+            });
+        }
+
+        String sniffed = sniffContentType(header);
+        if (!matchesExpectedMedia(kind, sniffed)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+    }
+
+    private byte[] readS3HeaderBytes(String objectKey) {
+        GetObjectRequest get = GetObjectRequest.builder()
+                .bucket(bucketName)
+                .key(objectKey)
+                .range("bytes=0-15")
+                .build();
+        try (ResponseInputStream<GetObjectResponse> stream = s3Client.getObject(get)) {
+            return stream.readNBytes(16);
+        } catch (IOException e) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+    }
+
+    private String sniffContentType(byte[] header) {
+        String image = sniffImageContentType(header);
+        if (!image.isBlank()) return image;
+        String video = sniffVideoContentType(header);
+        if (!video.isBlank()) return video;
+        return sniffPdfContentType(header);
+    }
+
+    private boolean matchesExpectedMedia(String kind, String sniffed) {
+        if (sniffed == null || sniffed.isBlank()) return false;
+        return switch (kind) {
+            case "VIDEO" -> ALLOWED_VIDEO_TYPES.contains(sniffed);
+            case "DOCUMENT" -> ALLOWED_DOCUMENT_TYPES.contains(sniffed);
+            default -> ALLOWED_IMAGE_TYPES.contains(sniffed);
+        };
+    }
+
+    private void deleteStoredObjectQuietly(String objectKey) {
+        try {
+            deleteFromS3(objectKey);
+        } catch (Exception e) {
+            log.warn("Failed to delete rejected upload key={}", objectKey, e);
+        }
     }
 }

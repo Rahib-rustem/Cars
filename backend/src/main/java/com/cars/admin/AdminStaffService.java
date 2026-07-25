@@ -1,6 +1,7 @@
 package com.cars.admin;
 
 import com.cars.admin.dto.*;
+import com.cars.auth.RefreshTokenService;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.user.Role;
@@ -24,6 +25,7 @@ public class AdminStaffService {
     private final UserRepository userRepository;
     private final AdminPermissionService adminPermissionService;
     private final PasswordEncoder passwordEncoder;
+    private final RefreshTokenService refreshTokenService;
 
     @Transactional(readOnly = true)
     public List<AdminStaffResponse> listStaff(User actor) {
@@ -101,9 +103,13 @@ public class AdminStaffService {
         }
         if (request.getPassword() != null && !request.getPassword().isBlank()) {
             user.setPassword(passwordEncoder.encode(request.getPassword()));
+            refreshTokenService.revokeAllForUser(user.getId());
         }
         if (request.getEnabled() != null) {
             user.setEnabled(request.getEnabled());
+            if (!request.getEnabled()) {
+                refreshTokenService.revokeAllForUser(user.getId());
+            }
         }
         if (request.getRoleId() != null && !profile.isSuperAdmin()) {
             profile.setRole(resolveAssignableRole(request.getRoleId()));

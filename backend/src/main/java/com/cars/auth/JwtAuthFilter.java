@@ -11,6 +11,7 @@ import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -33,7 +34,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
 
-        final String token = resolveToken(request);
+        final String token = authCookieService.readAccessToken(request);
         if (token == null) {
             filterChain.doFilter(request, response);
             return;
@@ -47,39 +48,46 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            User user = userRepository.findByEmail(email).orElse(null);
-            if (user != null && jwtUtil.isTokenValid(token, org.springframework.security.core.userdetails.User
-                    .withUsername(user.getEmail())
-                    .password(user.getPassword() != null && !user.getPassword().isBlank()
-                            ? user.getPassword()
-                            : "{noop}")
-                    .authorities("ROLE_" + user.getRole().name())
-                    .build())) {
-
-                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                        user,
-                        null,
-                        List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
-                );
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authToken);
-            }
+        if (email == null || SecurityContextHolder.getContext().getAuthentication() != null) {
+            filterChain.doFilter(request, response);
+            return;
         }
+
+        User user = userRepository.findByEmail(email).orElse(null);
+        if (user == null) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        // Disabled accounts must not keep a live session even with a valid JWT cookie.
+        if (!user.isEnabled()) {
+            authCookieService.clearAccessToken(response);
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        UserDetails principal = org.springframework.security.core.userdetails.User
+                .withUsername(user.getEmail())
+                .password(user.getPassword() != null && !user.getPassword().isBlank()
+                        ? user.getPassword()
+                        : "{noop}")
+                .disabled(!user.isEnabled())
+                .authorities("ROLE_" + user.getRole().name())
+                .build();
+
+        if (!jwtUtil.isTokenValid(token, principal)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                user,
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
+        );
+        authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+        SecurityContextHolder.getContext().setAuthentication(authToken);
 
         filterChain.doFilter(request, response);
-    }
-
-    private String resolveToken(HttpServletRequest request) {
-        String fromCookie = authCookieService.readAccessToken(request);
-        if (fromCookie != null) return fromCookie;
-
-        // Legacy / non-browser clients may still send Bearer (not used by web apps).
-        final String authHeader = request.getHeader("Authorization");
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            String bearer = authHeader.substring(7).trim();
-            return bearer.isEmpty() ? null : bearer;
-        }
-        return null;
     }
 }

@@ -431,6 +431,7 @@ public class CarService {
             imageUrls = imageUrls.stream().distinct().toList();
             for (int i = 0; i < imageUrls.size(); i++) {
                 String url = imageUrls.get(i);
+                mediaService.assertSafeStoredMedia(url, "IMAGE");
                 CarMedia media = CarMedia.builder()
                         .url(url)
                         .s3Key(mediaService.extractS3Key(url))
@@ -443,6 +444,7 @@ public class CarService {
             }
         }
         if (videoUrl != null && !videoUrl.isBlank()) {
+            mediaService.assertSafeStoredMedia(videoUrl, "VIDEO");
             CarMedia video = CarMedia.builder()
                     .url(videoUrl)
                     .s3Key(mediaService.extractS3Key(videoUrl))

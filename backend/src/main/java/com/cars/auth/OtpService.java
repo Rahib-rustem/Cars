@@ -10,6 +10,7 @@ import com.cars.user.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import software.amazon.awssdk.services.sns.SnsClient;
@@ -27,16 +28,25 @@ public class OtpService {
     private final UserRepository userRepository;
     private final JwtUtil jwtUtil;
     private final SnsClient snsClient;
+    private final Environment environment;
+    private final OtpIpRateLimiter otpIpRateLimiter;
+    private final RefreshTokenService refreshTokenService;
 
     public OtpService(
             OtpRepository otpRepository,
             UserRepository userRepository,
             JwtUtil jwtUtil,
+            Environment environment,
+            OtpIpRateLimiter otpIpRateLimiter,
+            RefreshTokenService refreshTokenService,
             @Autowired(required = false) SnsClient snsClient
     ) {
         this.otpRepository = otpRepository;
         this.userRepository = userRepository;
         this.jwtUtil = jwtUtil;
+        this.environment = environment;
+        this.otpIpRateLimiter = otpIpRateLimiter;
+        this.refreshTokenService = refreshTokenService;
         this.snsClient = snsClient;
     }
 
@@ -49,7 +59,10 @@ public class OtpService {
     @Value("${app.sms.enabled:false}")
     private boolean smsEnabled;
 
-    /** Dev only: include OTP in POST /otp/send JSON (never enable in production). */
+    /**
+     * Localhost only: set OTP_EXPOSE_CODE=true in .env.local.
+     * Never enable on remote dev/prod — SMS off alone must not leak the code.
+     */
     @Value("${app.otp.expose-code-in-response:false}")
     private boolean exposeCodeInResponse;
 
@@ -60,8 +73,12 @@ public class OtpService {
     // ─────────────────────────────────────────────
 
     @Transactional
-    public OtpSendResponse sendOtp(String phone) {
-        // Rate limiting: max 3 OTPs per 10 minutes
+    public OtpSendResponse sendOtp(String phone, String clientIp) {
+        if (otpIpRateLimiter.isBlocked(clientIp)) {
+            throw ApiErrors.conflict(ErrorCode.AUTH_OTP_RATE_LIMIT);
+        }
+
+        // Per-phone: max 3 OTPs per 10 minutes (DB — multi-instance safe)
         LocalDateTime tenMinutesAgo = LocalDateTime.now().minusMinutes(10);
         long recentCount = otpRepository.countRecentByPhone(phone, tenMinutesAgo);
         if (recentCount >= 3) {
@@ -75,17 +92,26 @@ public class OtpService {
                 .expiresAt(LocalDateTime.now().plusMinutes(otpExpiryMinutes))
                 .build();
         otpRepository.save(otp);
+        otpIpRateLimiter.recordSend(clientIp);
 
         sendSms(phone, code);
         log.info("OTP sent to {}", maskPhone(phone));
 
         OtpSendResponse.OtpSendResponseBuilder response = OtpSendResponse.builder()
                 .message("OTP sent");
-        if (exposeCodeInResponse || !smsEnabled) {
+        if (shouldExposeCodeInResponse()) {
             response.code(code);
-            log.info("[DEV] OTP code returned in API response for {}", maskPhone(phone));
+            log.info("[LOCAL] OTP code returned in API response for {}", maskPhone(phone));
         }
         return response.build();
+    }
+
+    /** Explicit local opt-in only — never on prod profile, never because SMS is disabled. */
+    private boolean shouldExposeCodeInResponse() {
+        if (environment.matchesProfiles("prod")) {
+            return false;
+        }
+        return exposeCodeInResponse;
     }
 
     // ─────────────────────────────────────────────
@@ -145,7 +171,7 @@ public class OtpService {
                 .phone(user.getPhone())
                 .role(user.getRole())
                 .build();
-        return new AuthSession(body, accessToken);
+        return new AuthSession(body, accessToken, refreshTokenService.issue(user));
     }
 
     // ─────────────────────────────────────────────

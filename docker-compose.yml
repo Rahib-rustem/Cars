@@ -1,10 +1,13 @@
-# Local development stack — PostgreSQL only.
+# Local development stack — PostgreSQL (+ optional Redis for shared rate limits).
 # Apps run on the host: npm run dev (from repo root)
 #
 # Quick start:
 #   npm run db:up
 #   cp .env.development.example .env.local
 #   npm run dev
+#
+# Optional Redis (multi-instance rate limits):
+#   REDIS_ENABLED=true in .env.local  (compose starts redis on 6379)
 #
 # Optional AWS integration testing:
 #   cp .env.aws-dev.example .env.local  # uses real dev S3/SES bucket
@@ -28,5 +31,20 @@ services:
       timeout: 5s
       retries: 5
 
+  redis:
+    image: redis:7-alpine
+    container_name: cars-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - cars_redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
 volumes:
   cars_pg_data:
+  cars_redis_data:

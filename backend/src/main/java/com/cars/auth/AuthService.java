@@ -34,6 +34,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final LoginRateLimiter loginRateLimiter;
+    private final RefreshTokenService refreshTokenService;
     @org.springframework.beans.factory.annotation.Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
 
@@ -72,7 +73,7 @@ public class AuthService {
         user = userRepository.save(user);
         adminPermissionService.createFirstSuperAdminProfile(user);
 
-        return buildAuthSession(user, null);
+        return buildAuthSession(user, null, true);
     }
 
     public AdminSetupStatusResponse adminSetupStatus() {
@@ -103,15 +104,28 @@ public class AuthService {
                 .map(Dealer::getId)
                 .orElse(null);
 
-        return buildAuthSession(user, dealerId);
+        return buildAuthSession(user, dealerId, true);
     }
 
     public AuthSession me(User user) {
+        if (!user.isEnabled()) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_ACCOUNT_DISABLED);
+        }
         Long dealerId = dealerRepository.findByUserId(user.getId())
                 .map(Dealer::getId)
                 .orElse(null);
-        // Fresh JWT so role upgrades (e.g. buyer → dealer) apply without re-login.
-        return buildAuthSession(user, dealerId);
+        // Fresh access JWT so role upgrades apply — do not rotate refresh on every /me.
+        return buildAuthSession(user, dealerId, false);
+    }
+
+    @Transactional
+    public AuthSession refresh(String rawRefreshToken) {
+        return refreshTokenService.rotate(rawRefreshToken);
+    }
+
+    @Transactional
+    public void logout(String rawRefreshToken) {
+        refreshTokenService.revoke(rawRefreshToken);
     }
 
     @Transactional
@@ -194,6 +208,7 @@ public class AuthService {
         User user = resetToken.getUser();
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
         userRepository.save(user);
+        refreshTokenService.revokeAllForUser(user.getId());
 
         resetToken.setUsed(true);
         resetTokenRepository.save(resetToken);
@@ -236,7 +251,7 @@ public class AuthService {
         userRepository.save(user);
     }
 
-    private AuthSession buildAuthSession(User user, Long dealerId) {
+    private AuthSession buildAuthSession(User user, Long dealerId, boolean issueRefresh) {
         String password = user.getPassword() != null && !user.getPassword().isBlank()
                 ? user.getPassword()
                 : "{noop}";
@@ -266,6 +281,7 @@ public class AuthService {
                    .permissions(permissions);
         }
 
-        return new AuthSession(builder.build(), accessToken);
+        String refreshToken = issueRefresh ? refreshTokenService.issue(user) : null;
+        return new AuthSession(builder.build(), accessToken, refreshToken);
     }
 }

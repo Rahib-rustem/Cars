@@ -5,6 +5,7 @@ import com.cars.ai.AiModerationEvent;
 import com.cars.ai.AiModerationEventRepository;
 import com.cars.ai.ModerationDecision;
 import com.cars.ai.ModerationStage;
+import com.cars.auth.RefreshTokenService;
 import com.cars.car.*;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
@@ -47,6 +48,7 @@ public class AdminService {
     private final PasswordEncoder passwordEncoder;
     private final FrontendRevalidateService frontendRevalidateService;
     private final AiModerationEventRepository aiModerationEventRepository;
+    private final RefreshTokenService refreshTokenService;
 
     // ─────────────────────────────────────────────
     // CARS
@@ -285,6 +287,7 @@ public class AdminService {
         User user = dealer.getUser();
         user.setEnabled(false);
         userRepository.save(user);
+        refreshTokenService.revokeAllForUser(user.getId());
         Dealer saved = dealerRepository.saveAndFlush(dealer);
         if (wasActive) {
             carRepository.clearShowroomForDealer(saved.getId());
@@ -342,9 +345,13 @@ public class AdminService {
         }
         if (request.getPassword() != null && !request.getPassword().isBlank()) {
             user.setPassword(passwordEncoder.encode(request.getPassword()));
+            refreshTokenService.revokeAllForUser(user.getId());
         }
         if (request.getEnabled() != null) {
             user.setEnabled(request.getEnabled());
+            if (!request.getEnabled()) {
+                refreshTokenService.revokeAllForUser(user.getId());
+            }
         }
         if (request.getBusinessType() != null) {
             dealer.setBusinessType(request.getBusinessType());
@@ -456,6 +463,9 @@ public class AdminService {
             throw ApiErrors.badRequest(ErrorCode.ADMIN_MANAGE_VIA_ADMIN_USERS);
         }
         user.setEnabled(enabled);
+        if (!enabled) {
+            refreshTokenService.revokeAllForUser(user.getId());
+        }
         return AdminUserResponse.from(userRepository.save(user));
     }
 
@@ -517,9 +527,13 @@ public class AdminService {
         }
         if (request.getPassword() != null && !request.getPassword().isBlank()) {
             user.setPassword(passwordEncoder.encode(request.getPassword()));
+            refreshTokenService.revokeAllForUser(user.getId());
         }
         if (request.getEnabled() != null) {
             user.setEnabled(request.getEnabled());
+            if (!request.getEnabled()) {
+                refreshTokenService.revokeAllForUser(user.getId());
+            }
         }
         if (request.getRole() != null && request.getRole() != user.getRole()) {
             if (user.getRole() == Role.DEALER && request.getRole() == Role.BUYER) {

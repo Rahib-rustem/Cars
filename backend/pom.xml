@@ -101,6 +101,12 @@
             <artifactId>spring-boot-starter-cache</artifactId>
         </dependency>
 
+        <!-- Redis (optional rate limits — enable with REDIS_ENABLED=true) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
         <!-- AWS SNS (for OTP SMS) -->
         <dependency>
             <groupId>software.amazon.awssdk</groupId>

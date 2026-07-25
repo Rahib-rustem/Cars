@@ -13,6 +13,6 @@ import lombok.NoArgsConstructor;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class OtpSendResponse {
     private String message;
-    /** OTP digits — returned only in dev when app.otp.expose-code-in-response=true */
+    /** OTP digits — only when OTP_EXPOSE_CODE=true on localhost; never on remote/prod */
     private String code;
 }

@@ -13,6 +13,7 @@ import java.time.Duration;
 public class AuthCookieService {
 
     public static final String ACCESS_TOKEN_COOKIE = "ACCESS_TOKEN";
+    public static final String REFRESH_TOKEN_COOKIE = "REFRESH_TOKEN";
 
     @Value("${app.cookie.domain:}")
     private String cookieDomain;
@@ -23,22 +24,56 @@ public class AuthCookieService {
     @Value("${app.cookie.same-site:Lax}")
     private String cookieSameSite;
 
-    @Value("${app.jwt.expiration-ms:86400000}")
+    @Value("${app.jwt.expiration-ms:900000}")
     private long jwtExpirationMs;
 
+    @Value("${app.jwt.refresh-expiration-ms:2592000000}")
+    private long refreshExpirationMs;
+
+    public void setSessionCookies(HttpServletResponse response, String accessToken, String refreshToken) {
+        setAccessToken(response, accessToken);
+        setRefreshToken(response, refreshToken);
+    }
+
     public void setAccessToken(HttpServletResponse response, String token) {
-        response.addHeader("Set-Cookie", buildCookie(token, Duration.ofMillis(jwtExpirationMs)).toString());
+        response.addHeader("Set-Cookie",
+                buildCookie(ACCESS_TOKEN_COOKIE, token, Duration.ofMillis(jwtExpirationMs), "/").toString());
+    }
+
+    public void setRefreshToken(HttpServletResponse response, String token) {
+        // Narrow path — only auth endpoints need the refresh cookie.
+        response.addHeader("Set-Cookie",
+                buildCookie(REFRESH_TOKEN_COOKIE, token, Duration.ofMillis(refreshExpirationMs), "/api/auth").toString());
+    }
+
+    public void clearSessionCookies(HttpServletResponse response) {
+        clearAccessToken(response);
+        clearRefreshToken(response);
     }
 
     public void clearAccessToken(HttpServletResponse response) {
-        response.addHeader("Set-Cookie", buildCookie("", Duration.ZERO).toString());
+        response.addHeader("Set-Cookie",
+                buildCookie(ACCESS_TOKEN_COOKIE, "", Duration.ZERO, "/").toString());
+    }
+
+    public void clearRefreshToken(HttpServletResponse response) {
+        response.addHeader("Set-Cookie",
+                buildCookie(REFRESH_TOKEN_COOKIE, "", Duration.ZERO, "/api/auth").toString());
     }
 
     public String readAccessToken(HttpServletRequest request) {
+        return readCookie(request, ACCESS_TOKEN_COOKIE);
+    }
+
+    public String readRefreshToken(HttpServletRequest request) {
+        return readCookie(request, REFRESH_TOKEN_COOKIE);
+    }
+
+    private String readCookie(HttpServletRequest request, String name) {
         Cookie[] cookies = request.getCookies();
         if (cookies == null) return null;
         for (Cookie cookie : cookies) {
-            if (ACCESS_TOKEN_COOKIE.equals(cookie.getName())) {
+            if (name.equals(cookie.getName())) {
                 String value = cookie.getValue();
                 return (value == null || value.isBlank()) ? null : value;
             }
@@ -46,11 +81,11 @@ public class AuthCookieService {
         return null;
     }
 
-    private ResponseCookie buildCookie(String value, Duration maxAge) {
-        ResponseCookie.ResponseCookieBuilder builder = ResponseCookie.from(ACCESS_TOKEN_COOKIE, value)
+    private ResponseCookie buildCookie(String name, String value, Duration maxAge, String path) {
+        ResponseCookie.ResponseCookieBuilder builder = ResponseCookie.from(name, value)
                 .httpOnly(true)
                 .secure(cookieSecure)
-                .path("/")
+                .path(path)
                 .maxAge(maxAge)
                 .sameSite(normalizeSameSite(cookieSameSite));
 
