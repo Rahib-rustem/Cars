@@ -44,6 +44,8 @@ export interface ListingMediaGalleryProps {
   maxImages?: number;
   minImages?: number;
   uploading?: boolean;
+  /** Blob/remote URLs that are mid-upload — per-tile spinner. */
+  uploadingUrls?: string[];
   uploadProgress?: string;
   error?: string;
   labels: ListingMediaGalleryLabels;
@@ -59,6 +61,7 @@ export function ListingMediaGallery({
   maxImages = 25,
   minImages = 3,
   uploading,
+  uploadingUrls = [],
   uploadProgress,
   error,
   labels,
@@ -108,11 +111,13 @@ export function ListingMediaGallery({
         imageUrls={imageUrls}
         maxImages={maxImages}
         minImages={minImages}
-        uploading={uploading}
+        uploadingUrls={uploadingUrls}
         labels={labels.photoSlots}
         guideAngles={labels.photoAngles}
         onUploadClick={() => photoInputRef.current?.click()}
+        onFilesDropped={(files) => onUploadImages(files)}
         onRemove={removeImage}
+        onReorder={(next) => onChange({ imageUrls: next })}
         onSetPrimary={setPrimary}
         onPreview={openPhotoPreview}
       />
@@ -121,7 +126,8 @@ export function ListingMediaGallery({
         type="file"
         accept="image/jpeg,image/png,image/webp"
         multiple
-        className="hidden"
+        className="sr-only"
+        tabIndex={-1}
         onChange={(e) => {
           if (e.target.files) onUploadImages(e.target.files);
           e.target.value = '';
@@ -140,14 +146,15 @@ export function ListingMediaGallery({
         ref={videoInputRef}
         type="file"
         accept="video/mp4,video/quicktime"
-        className="hidden"
+        className="sr-only"
+        tabIndex={-1}
         onChange={(e) => {
           if (e.target.files?.[0]) onUploadVideo(e.target.files[0]);
           e.target.value = '';
         }}
       />
 
-      {uploading && (
+      {uploading && uploadingUrls.length === 0 && (
         <div className="flex items-center gap-2 text-sm text-gray-500">
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-600 border-t-transparent" />
           {uploadProgress ?? labels.uploading}
@@ -155,7 +162,9 @@ export function ListingMediaGallery({
       )}
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+          {error}
+        </p>
       )}
 
       <MediaPreviewLightbox

@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Alert } from '@/design-system';
 import { ListingMediaGallery } from '@cars/ui/listing-media';
 import {
@@ -15,7 +16,7 @@ import {
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
-import { useMediaUpload } from '@/shared/hooks/useMediaUpload';
+import { uploadFileViaPresign, useMediaUpload } from '@/shared/hooks/useMediaUpload';
 import type { ListingFormState } from './listingFormSchema';
 
 interface Props {
@@ -32,6 +33,17 @@ function isBlobUrl(url: string) {
   return url.startsWith('blob:');
 }
 
+/** Cosmetic: keep tile spinner visible long enough to read as “processing”. */
+const MIN_TILE_LOADER_MS = 550;
+
+function waitAtLeast(startedAt: number, minMs: number) {
+  const left = minMs - (Date.now() - startedAt);
+  if (left <= 0) return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    window.setTimeout(resolve, left);
+  });
+}
+
 export function Step3Media({
   form,
   errors,
@@ -43,7 +55,11 @@ export function Step3Media({
 }: Props) {
   const { t } = useI18n();
   const { isAuthenticated } = useAuth();
-  const { uploading, progress, error, uploadImages, uploadVideo, clearError, setError } = useMediaUpload(
+  const [uploadingUrls, setUploadingUrls] = useState<string[]>([]);
+  const imageUrlsRef = useRef(form.imageUrls);
+  imageUrlsRef.current = form.imageUrls;
+
+  const { uploading, progress, error, uploadVideo, clearError, setError } = useMediaUpload(
     (err) => getApiErrorMessage(err, t('listing.media.uploadFailed'), t),
   );
 
@@ -84,8 +100,11 @@ export function Step3Media({
         photoLimits: (min: number, max: number) =>
           t('listing.media.photoLimits', { min: String(min), max: String(max) }),
         primaryBadge: t('listing.media.primaryBadge'),
+        setPrimary: t('listing.media.setPrimary'),
         remove: t('listing.media.remove'),
         openFullscreen: t('listing.gallery.openFullscreen'),
+        dragToReorder: t('listing.media.dragToReorder'),
+        uploading: t('listing.media.uploading'),
       },
       videoSlot: {
         videoTitle: t('listing.media.video'),
@@ -112,36 +131,75 @@ export function Step3Media({
     [t],
   );
 
+  function removeBlobFromForm(blob: string) {
+    const next = imageUrlsRef.current.filter((u) => u !== blob);
+    imageUrlsRef.current = next;
+    onChange({ imageUrls: next });
+    URL.revokeObjectURL(blob);
+    setUploadingUrls((prev) => prev.filter((u) => u !== blob));
+  }
+
+  function clearTileLoader(url: string) {
+    setUploadingUrls((prev) => prev.filter((u) => u !== url));
+  }
+
   async function handleUploadImages(files: FileList | File[]) {
     clearError();
-
-    if (isAuthenticated) {
-      const uploaded = await uploadImages(files, form.imageUrls.length);
-      if (uploaded?.length) {
-        onChange({ imageUrls: [...form.imageUrls, ...uploaded] });
-      }
-      return;
-    }
-
     const list = Array.from(files);
-    if (form.imageUrls.length + list.length > LISTING_MEDIA.maxImages) {
+    if (imageUrlsRef.current.length + list.length > LISTING_MEDIA.maxImages) {
       setError('listing.media.maxPhotos');
       return;
     }
 
-    const valid: File[] = [];
-    for (const file of list) {
+    // Paint preview + spinner immediately (before validation/upload work).
+    const prepared = list.map((file) => ({ file, blob: URL.createObjectURL(file) }));
+    const blobs = prepared.map((p) => p.blob);
+    const nextUrls = [...imageUrlsRef.current, ...blobs];
+    imageUrlsRef.current = nextUrls;
+    flushSync(() => {
+      onChange({ imageUrls: nextUrls });
+      setUploadingUrls((prev) => [...prev, ...blobs]);
+    });
+
+    const acceptedGuestFiles: File[] = [];
+
+    for (const { file, blob } of prepared) {
+      const startedAt = Date.now();
       const check = await validateListingImageFile(file);
       if (!check.ok) {
+        removeBlobFromForm(blob);
         setError(listingImageErrorKey(check.error ?? 'type'));
-        return;
+        continue;
       }
-      valid.push(file);
+
+      if (!isAuthenticated) {
+        acceptedGuestFiles.push(file);
+        await waitAtLeast(startedAt, MIN_TILE_LOADER_MS);
+        clearTileLoader(blob);
+        continue;
+      }
+
+      try {
+        const remote = await uploadFileViaPresign(file, 'IMAGE');
+        const replaced = imageUrlsRef.current.map((u) => (u === blob ? remote : u));
+        imageUrlsRef.current = replaced;
+        // Keep spinner on the same tile after blob → remote swap.
+        flushSync(() => {
+          onChange({ imageUrls: replaced });
+          setUploadingUrls((prev) => prev.map((u) => (u === blob ? remote : u)));
+        });
+        URL.revokeObjectURL(blob);
+        await waitAtLeast(startedAt, MIN_TILE_LOADER_MS);
+        clearTileLoader(remote);
+      } catch (err: unknown) {
+        removeBlobFromForm(blob);
+        setError(getApiErrorMessage(err, t('listing.media.uploadFailed'), t));
+      }
     }
 
-    const previews = valid.map((f) => URL.createObjectURL(f));
-    onPendingImagesChange([...pendingImages, ...valid]);
-    onChange({ imageUrls: [...form.imageUrls, ...previews] });
+    if (!isAuthenticated && acceptedGuestFiles.length > 0) {
+      onPendingImagesChange([...pendingImages, ...acceptedGuestFiles]);
+    }
   }
 
   async function handleUploadVideo(file: File) {
@@ -183,6 +241,7 @@ export function Step3Media({
         onPendingImagesChange(reordered);
       }
 
+      imageUrlsRef.current = patch.imageUrls;
       onChange({ imageUrls: patch.imageUrls });
     }
 
@@ -196,7 +255,15 @@ export function Step3Media({
   }
 
   const uploadError = error
-    ? (error.startsWith('listing.') ? t(error as ListingImageErrorKey | ListingVideoErrorKey | 'listing.media.maxPhotos' | 'listing.media.uploadFailed') : error)
+    ? (error.startsWith('listing.')
+        ? t(
+            error as
+              | ListingImageErrorKey
+              | ListingVideoErrorKey
+              | 'listing.media.maxPhotos'
+              | 'listing.media.uploadFailed',
+          )
+        : error)
     : '';
 
   return (
@@ -206,7 +273,8 @@ export function Step3Media({
         videoUrl={form.videoUrl}
         maxImages={LISTING_MEDIA.maxImages}
         minImages={LISTING_MEDIA.minImages}
-        uploading={uploading}
+        uploading={uploading || uploadingUrls.length > 0}
+        uploadingUrls={uploadingUrls}
         uploadProgress={progress ? `${t('listing.media.uploading')} (${progress})` : undefined}
         error={uploadError}
         labels={labels}
