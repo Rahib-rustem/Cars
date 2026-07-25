@@ -37,7 +37,7 @@ export interface ListingFormState {
   location:    string;
   description: string;
 
-  // Turbo-style condition flags
+  // Vehicle history / condition flags (independent of NEW/USED)
   hasHit:   boolean;
   painted:  boolean;
   forParts: boolean;

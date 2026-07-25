@@ -7,24 +7,28 @@ const en: InfoPageContentMap = {
     meta: {
       title: 'About — Avtoline',
       description:
-        'Avtoline is Azerbaijan\'s modern car marketplace. Verified dealers, video listings, automated moderation, and transparent buying.',
+        'Avtoline is Azerbaijan\'s modern car marketplace. Video listings, moderation, and transparent buying.',
     },
     hero: {
       title: 'About us',
-      subtitle: 'We make car buying and selling more transparent, safer, and smarter.',
+      subtitle: 'We make car buying and selling more transparent, safer, and easier.',
     },
     mission: {
       title: 'Our mission',
       paragraphs: [
-        'Avtoline connects buyers and sellers across Azerbaijan. We raise marketplace standards through trusted data, quality listings, and verified showrooms.',
-        'The platform serves private sellers and official dealers alike — with automated listing moderation, video listings, and smart filters.',
+        'Avtoline connects buyers and sellers across Azerbaijan. We raise marketplace standards through trusted data and quality listings.',
+        'The platform is built for private sellers and buyers — with listing moderation, video listings, and convenient filters.',
+        // TEMP: AI / salon marketing paused
+        // '…smart filters…',
+        // '…verified showrooms…',
       ],
     },
     values: [
-      { title: 'Transparency', description: 'Clear pricing, VIN data, and dealer verification help you decide with confidence.' },
+      { title: 'Transparency', description: 'Clear pricing and VIN data help you decide with confidence.' },
       { title: 'Safety', description: 'OTP verification, listing rules, and buyer safety guides protect our community.' },
       { title: 'Quality', description: 'Moderation and media standards reduce misleading or low-quality listings.' },
-      { title: 'Innovation', description: 'Automated AI moderation keeps unethical and off-platform content off the marketplace.' },
+      // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+      // { title: 'Innovation', description: 'Automated AI moderation keeps unethical and off-platform content off the marketplace.' },
     ],
   },
 
@@ -32,7 +36,7 @@ const en: InfoPageContentMap = {
     type: 'contact',
     meta: {
       title: 'Contact — Avtoline',
-      description: 'Reach the Avtoline support team for technical issues, moderation, dealer verification, and general questions.',
+      description: 'Reach the Avtoline support team for technical issues, moderation, and general questions.',
     },
     hero: {
       title: 'Contact us',
@@ -40,7 +44,6 @@ const en: InfoPageContentMap = {
     },
     channels: [
       { id: 'email', label: 'Email', value: 'support.avtoline@gmail.com', href: 'mailto:support.avtoline@gmail.com', hint: 'General and technical support' },
-      { id: 'dealers', label: 'Dealer support', value: 'dealers@avtoline.az', href: 'mailto:dealers@avtoline.az', hint: 'Verification and dealer accounts' },
       { id: 'abuse', label: 'Report abuse', value: 'abuse@avtoline.az', href: 'mailto:abuse@avtoline.az?subject=Listing%20report', hint: 'Suspicious listing or fraud' },
       { id: 'hours', label: 'Business hours', value: 'Mon – Fri, 09:00 – 18:00', hint: 'Azerbaijan time (UTC+4)' },
     ],
@@ -49,7 +52,6 @@ const en: InfoPageContentMap = {
       { label: 'FAQ', href: '/help/popular_questions' },
       { label: 'Rules', href: '/pages/rules' },
       { label: 'Buyer safety', href: '/help/safety' },
-      { label: 'Dealer verification', href: '/help/dealers' },
       { label: 'Privacy policy', href: '/pages/privacy' },
     ],
     responseNote: 'We usually reply within 1–2 business days. For urgent safety issues, put "Urgent" in the subject line.',
@@ -59,7 +61,7 @@ const en: InfoPageContentMap = {
     type: 'faq',
     meta: {
       title: 'FAQ — Avtoline',
-      description: 'Frequently asked questions about accounts, listings, dealer verification, payments, and safety on Avtoline.',
+      description: 'Frequently asked questions about accounts, listings, payments, and safety on Avtoline.',
     },
     hero: { title: 'Frequently asked questions', subtitle: 'Can\'t find an answer? Contact us.' },
     categories: [
@@ -75,11 +77,10 @@ const en: InfoPageContentMap = {
       },
       {
         id: 'sellers',
-        title: 'For sellers & dealers',
+        title: 'For sellers',
         items: [
           { id: 'post-free', question: 'Is posting free?', answer: 'Yes at launch. Limits on active listings and daily posts prevent spam.' },
-          { id: 'limits', question: 'How many listings can I post?', answer: 'Regular dealer: 5 active, 3 per day. Verified salon: 50 active, 10 per day.' },
-          { id: 'verification', question: 'How does salon verification work?', answer: 'Apply from Dashboard → Settings. Submit business documents and showroom photos. After review you receive the Salon badge.' },
+          { id: 'limits', question: 'How many listings can I post?', answer: 'Your account has active listing and daily post limits. If you hit a limit, remove an older listing or contact support.' },
           { id: 'moderation', question: 'Why was my listing rejected?', answer: 'Usually due to poor photos, inaccurate data, or prohibited content. Check the reason in your dashboard and resubmit.' },
         ],
       },
@@ -89,7 +90,7 @@ const en: InfoPageContentMap = {
         items: [
           { id: 'one-phone', question: 'How many accounts per mobile number?', answer: 'One buyer account per mobile number for security and trust.' },
           { id: 'delete', question: 'Can I delete my account?', answer: 'Yes. Email support.avtoline@gmail.com. Data is removed per our Privacy Policy.' },
-          { id: 'data', question: 'What data do you collect?', answer: 'Phone, email (dealers), listing content, and usage stats. See Privacy Policy for details.' },
+          { id: 'data', question: 'What data do you collect?', answer: 'Phone, listing content, and usage stats. See Privacy Policy for details.' },
         ],
       },
     ],
@@ -117,7 +118,13 @@ const en: InfoPageContentMap = {
     meta: { title: 'Buyer Safety — Avtoline', description: 'Tips for safe car buying: meetings, payments, documents, and scam warning signs.' },
     hero: { title: 'Buyer safety', subtitle: 'Practical tips for in-person and local purchases.' },
     sections: [
-      { id: 'basics', title: '1. Basics', paragraphs: ['Avtoline helps you connect; transactions are between buyer and seller.'], bullets: ['Inspect the car in person', 'Compare market price (see AI price badge)', 'Be wary of unusually low prices'] },
+      { id: 'basics', title: '1. Basics', paragraphs: ['Avtoline helps you connect; transactions are between buyer and seller.'], bullets: [
+        'Inspect the car in person',
+        // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+        // 'Compare market price (see AI price badge)',
+        'Compare the asking price with similar listings',
+        'Be wary of unusually low prices',
+      ] },
       { id: 'meeting', title: '2. Meeting safely', paragraphs: ['When meeting a seller:'], bullets: ['Meet in daylight, public places', 'Don\'t go alone if possible', 'Verify address and seller identity', 'Valid license for test drives'] },
       { id: 'payment', title: '3. Payments', paragraphs: ['To avoid fraud:'], bullets: ['Never pay before seeing the car and documents', 'Avoid unknown transfer requests or "reservation" fees', 'Request official sale contract and invoice', 'Verify identity for cash payments'] },
       { id: 'documents', title: '4. Documents', paragraphs: ['Before buying check:'], bullets: ['Registration certificate — VIN match', 'Ownership matches seller', 'Liens, damage, or legal issues', 'VIN history when available'] },

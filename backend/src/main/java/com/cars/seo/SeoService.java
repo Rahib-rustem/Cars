@@ -26,10 +26,11 @@ public class SeoService {
 
     @Transactional(readOnly = true)
     public SitemapResponse getSitemapEntries() {
-        List<SitemapEntryDto> cars = carRepository.findSitemapEntries(CarStatus.ACTIVE).stream()
+        List<SitemapEntryDto> cars = carRepository.findSitemapEntries().stream()
                 .map(row -> SitemapEntryDto.builder()
                         .path("/cars/" + row[0])
                         .lastModified((LocalDateTime) row[1])
+                        .imageUrl(row[2] != null ? row[2].toString() : null)
                         .build())
                 .toList();
 
@@ -53,6 +54,7 @@ public class SeoService {
         SeoLandingsResponse all = buildLandings();
         return new SeoHubsResponse(
                 all.makes().stream().limit(POPULAR_HUB_LIMIT).toList(),
+                all.models().stream().limit(POPULAR_HUB_LIMIT).toList(),
                 all.cities().stream().limit(POPULAR_HUB_LIMIT).toList()
         );
     }

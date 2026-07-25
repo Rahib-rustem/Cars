@@ -10,6 +10,7 @@ function isLocalDevMedia(src: string) {
 type ListingImageProps = Omit<ImageProps, 'src' | 'alt'> & {
   src: string;
   alt: string;
+  fetchPriority?: 'high' | 'low' | 'auto';
 };
 
 /** Renders listing photos — plain img for local dev media or CSS-sized slots; Next Image when fill/size known. */
@@ -22,6 +23,7 @@ export function ListingImage({
   height,
   priority,
   loading,
+  fetchPriority,
   ...props
 }: ListingImageProps) {
   const useNativeImg =
@@ -36,6 +38,7 @@ export function ListingImage({
         alt={alt}
         className={imgClass}
         loading={priority ? 'eager' : loading}
+        fetchPriority={fetchPriority ?? (priority ? 'high' : 'auto')}
         decoding="async"
       />
     );
@@ -51,6 +54,7 @@ export function ListingImage({
       height={height}
       priority={priority}
       loading={loading}
+      fetchPriority={fetchPriority ?? (priority ? 'high' : undefined)}
       {...props}
     />
   );

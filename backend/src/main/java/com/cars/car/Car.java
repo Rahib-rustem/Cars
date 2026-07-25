@@ -107,7 +107,7 @@ public class Car {
     private BigDecimal creditRate;
     private Boolean barterPossible   = false;
 
-    /** Turbo-style vehicle history flags (independent of NEW/USED). */
+    /** Vehicle history / condition flags (independent of NEW/USED). */
     @Builder.Default
     private Boolean hasHit = false;
     @Builder.Default

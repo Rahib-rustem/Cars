@@ -8,7 +8,6 @@ import { ADMIN_NAV_ITEMS } from '@/shared/config/adminNav';
 import {
   CONTENT_GROUP_LABELS,
   CONTENT_NAV_ITEMS,
-  CONTENT_SETTINGS_NAV,
   isContentAdminPath,
 } from '@/shared/config/contentNav';
 import type { ContentNavGroup } from '@/shared/config/contentNav';
@@ -36,7 +35,6 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
   }, [onContentSection]);
 
   const canReadContent = isSuperAdmin || hasPermission('content.read');
-  const canManageSettings = isSuperAdmin || hasPermission('settings.manage');
 
   const visibleItems = ADMIN_NAV_ITEMS.filter((item) => {
     if (isSuperAdmin) return true;
@@ -148,25 +146,6 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
                     </ul>
                   </li>
                 ))}
-
-                {canManageSettings && (
-                  <li className="pt-1">
-                    <NavLink
-                      to={CONTENT_SETTINGS_NAV.to}
-                      onClick={onNavigate}
-                      className={({ isActive }) =>
-                        cn(
-                          'block rounded-lg px-3 py-2 text-sm transition-colors',
-                          isActive
-                            ? 'bg-primary-50 font-medium text-primary-600'
-                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
-                        )
-                      }
-                    >
-                      {t(CONTENT_SETTINGS_NAV.labelKey as Parameters<typeof t>[0])}
-                    </NavLink>
-                  </li>
-                )}
               </ul>
             )}
           </li>

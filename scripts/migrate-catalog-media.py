@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Migrate catalog media off external CDN into Cars.az local media storage.
+Migrate catalog media off external CDN into Avtoline local media storage.
 
 1. Scans vehicle-generations/*.json + vehicle-catalog.json for azstatic URLs
 2. Downloads into data/uploads/catalog/{photos|thumbs|icons|logos}/…

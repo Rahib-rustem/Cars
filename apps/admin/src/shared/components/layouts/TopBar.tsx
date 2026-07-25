@@ -7,7 +7,6 @@ import { MenuIcon } from '@cars/ui/icons';
 import { DropdownMenu } from '@cars/ui/overlays';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
 import { usePermissions } from '@/shared/hooks/usePermissions';
-import { CONTENT_SETTINGS_NAV } from '@/shared/config/contentNav';
 import { t } from '@/shared/utils/t';
 
 interface TopBarProps {
@@ -25,9 +24,9 @@ interface AccountMenuLink {
 const ACCOUNT_SETTINGS_LINKS: AccountMenuLink[] = [
   {
     key: 'platform-settings',
-    to: CONTENT_SETTINGS_NAV.to,
-    labelKey: 'admin.content.tabSettings',
-    permission: CONTENT_SETTINGS_NAV.permission,
+    to: '/settings',
+    labelKey: 'admin.settings.title',
+    permission: 'settings.manage',
   },
   {
     key: 'ai',

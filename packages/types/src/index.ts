@@ -346,6 +346,8 @@ export interface DealerPublic extends Dealer {
 export interface SitemapEntry {
   path: string;
   lastModified: string;
+  /** Primary listing image for Google image sitemap extension */
+  imageUrl?: string | null;
 }
 
 export interface SeoLandingEntry {
@@ -368,6 +370,7 @@ export interface SeoLandingsData {
 
 export interface SeoHubsData {
   popularMakes: SeoLandingEntry[];
+  popularModels?: SeoLandingEntry[];
   popularCities: SeoLandingEntry[];
 }
 

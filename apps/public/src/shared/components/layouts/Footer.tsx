@@ -1,6 +1,12 @@
+import { Suspense } from 'react';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { PopularSeoHubs } from '@/modules/cars/components/PopularSeoHubs';
 import { FooterChrome } from './FooterChrome';
+
+/** SEO hub mesh — streamed; must never block navbar / main shell. */
+async function FooterSeoHubs() {
+  return <PopularSeoHubs />;
+}
 
 export async function Footer() {
   const t = await getServerT();
@@ -10,7 +16,9 @@ export async function Footer() {
     <footer className="border-t border-gray-100 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <FooterChrome />
-        <PopularSeoHubs />
+        <Suspense fallback={null}>
+          <FooterSeoHubs />
+        </Suspense>
         <div className="mt-10 border-t border-gray-100 pt-6 text-center text-sm text-gray-400">
           {t('footer.copyright', { year: String(year) })}
         </div>

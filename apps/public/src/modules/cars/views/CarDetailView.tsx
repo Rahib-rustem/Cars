@@ -108,18 +108,23 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
       <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <nav className="mb-6 text-sm text-gray-500" aria-label={t('nav.breadcrumb')}>
           <ol className="flex flex-wrap items-center gap-1.5">
-            {crumbItems.map((crumb, i) => (
-              <li key={`${crumb.path}-${i}`} className="flex items-center gap-1.5">
-                {i > 0 ? <span aria-hidden>/</span> : null}
-                {i < crumbItems.length - 1 ? (
-                  <Link href={crumb.path} className="hover:text-gray-700">
-                    {crumb.name}
-                  </Link>
-                ) : (
-                  <span className="font-medium text-gray-900">{crumb.name}</span>
-                )}
-              </li>
-            ))}
+            {crumbItems.map((crumb, i) => {
+              const isCurrent = i === crumbItems.length - 1;
+              return (
+                <li key={`${crumb.path}-${i}`} className="flex items-center gap-1.5">
+                  {i > 0 ? <span aria-hidden="true">/</span> : null}
+                  {isCurrent ? (
+                    <span className="font-medium text-gray-900" aria-current="page">
+                      {crumb.name}
+                    </span>
+                  ) : (
+                    <Link href={crumb.path} className="hover:text-gray-700">
+                      {crumb.name}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </nav>
 

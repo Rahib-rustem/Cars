@@ -23,7 +23,7 @@ export function PlatformSettingsView() {
         await updateSetting({ key, value }).unwrap();
       }
       setDraftSettings({});
-      toast.success(t('admin.content.settingsSaved'));
+      toast.success(t('admin.settings.saved'));
     } catch (err) {
       toast.error(getApiErrorMessage(err, t('common.error'), t));
     }
@@ -32,25 +32,29 @@ export function PlatformSettingsView() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-xs font-medium uppercase tracking-wide text-primary-600">
-          {t('admin.content.title')}
-        </p>
-        <h1 className="text-xl font-bold text-gray-900">{t('admin.content.tabSettings')}</h1>
-        <p className="mt-1 text-sm text-gray-500">{t('admin.content.settingsHint')}</p>
+        <h1 className="text-xl font-bold text-gray-900">{t('admin.settings.title')}</h1>
+        <p className="mt-1 text-sm text-gray-500">{t('admin.settings.hint')}</p>
       </div>
 
-      <PermissionGate permission="settings.manage" fallback={<Alert variant="error">{t('admin.content.settingsDenied')}</Alert>}>
+      <PermissionGate
+        permission="settings.manage"
+        fallback={<Alert variant="error">{t('admin.settings.denied')}</Alert>}
+      >
         {isLoading ? (
           <SettingsFieldsSkeleton />
         ) : (
-          <div className="space-y-4 max-w-2xl">
+          <div className="max-w-2xl space-y-4">
             {(settings ?? []).map((s) => (
               <label key={s.key} className="block space-y-1">
                 <span className="text-sm font-medium text-gray-700">{s.key}</span>
-                {s.description && <span className="block text-xs text-gray-400">{s.description}</span>}
+                {s.description && (
+                  <span className="block text-xs text-gray-400">{s.description}</span>
+                )}
                 <Input
                   value={draftSettings[s.key] ?? s.value}
-                  onChange={(e) => setDraftSettings((prev) => ({ ...prev, [s.key]: e.target.value }))}
+                  onChange={(e) =>
+                    setDraftSettings((prev) => ({ ...prev, [s.key]: e.target.value }))
+                  }
                 />
               </label>
             ))}

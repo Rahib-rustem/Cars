@@ -14,7 +14,6 @@ import { CarCard } from '../components/CarCard';
 interface CatalogHubViewProps {
   hub: SeoLandingEntry;
   carsPage: Page<Car>;
-  page: number;
   /** Base path without query, e.g. /cars/make/toyota */
   basePath: string;
   breadcrumbs: { name: string; path: string }[];
@@ -24,7 +23,6 @@ interface CatalogHubViewProps {
 export async function CatalogHubView({
   hub,
   carsPage,
-  page,
   basePath,
   breadcrumbs,
   h1,
@@ -42,24 +40,26 @@ export async function CatalogHubView({
         ]}
       />
 
-      {page > 0 ? <link rel="prev" href={hrefForPage(page - 1)} /> : null}
-      {!carsPage.last ? <link rel="next" href={hrefForPage(page + 1)} /> : null}
-
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <nav className="mb-4 text-sm text-gray-500" aria-label={t('nav.breadcrumb')}>
           <ol className="flex flex-wrap items-center gap-1.5">
-            {breadcrumbs.map((crumb, i) => (
-              <li key={crumb.path} className="flex items-center gap-1.5">
-                {i > 0 ? <span aria-hidden>/</span> : null}
-                {i < breadcrumbs.length - 1 ? (
-                  <Link href={crumb.path} className="hover:text-gray-700">
-                    {crumb.name}
-                  </Link>
-                ) : (
-                  <span className="font-medium text-gray-900">{crumb.name}</span>
-                )}
-              </li>
-            ))}
+            {breadcrumbs.map((crumb, i) => {
+              const isCurrent = i === breadcrumbs.length - 1;
+              return (
+                <li key={crumb.path} className="flex items-center gap-1.5">
+                  {i > 0 ? <span aria-hidden="true">/</span> : null}
+                  {isCurrent ? (
+                    <span className="font-medium text-gray-900" aria-current="page">
+                      {crumb.name}
+                    </span>
+                  ) : (
+                    <Link href={crumb.path} className="hover:text-gray-700">
+                      {crumb.name}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </nav>
 
@@ -70,27 +70,28 @@ export async function CatalogHubView({
           </p>
         </header>
 
-        {carsPage.empty ? (
-          <EmptyState title={t('common.noResults')} />
-        ) : (
-          <ul className="grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {carsPage.content.map((car) => (
-              <li key={car.id} className="min-w-0 h-full">
-                <CarCard car={car} />
-              </li>
-            ))}
-          </ul>
-        )}
+        <section aria-label={h1}>
+          {carsPage.empty ? (
+            <EmptyState title={t('common.noResults')} />
+          ) : (
+            <ul className="grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+              {carsPage.content.map((car, index) => (
+                <li key={car.id} className="min-w-0 h-full">
+                  <CarCard car={car} priority={index < 4} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-        <div className="mt-8">
-          <PaginationNav
-            currentPage={carsPage.number}
-            totalPages={carsPage.totalPages}
-            isFirst={carsPage.first}
-            isLast={carsPage.last}
-            hrefForPage={hrefForPage}
-          />
-        </div>
+        <PaginationNav
+          className="mt-8"
+          currentPage={carsPage.number}
+          totalPages={carsPage.totalPages}
+          isFirst={carsPage.first}
+          isLast={carsPage.last}
+          hrefForPage={hrefForPage}
+        />
       </div>
     </>
   );

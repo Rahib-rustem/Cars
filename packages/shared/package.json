@@ -7,9 +7,15 @@
   "exports": {
     ".": "./src/index.ts",
     "./i18n": "./src/i18n/index.ts",
+    "./i18n/runtime": "./src/i18n/runtime.ts",
+    "./i18n/translations/az": "./src/i18n/translations/az.ts",
+    "./i18n/translations/en": "./src/i18n/translations/en.ts",
+    "./i18n/translations/ru": "./src/i18n/translations/ru.ts",
+
     "./seo": "./src/seo/index.ts",
     "./cities": "./src/cities/index.ts",
     "./listing-badges": "./src/listing-badges/index.ts",
+    "./product": "./src/product/flags.ts",
     "./media": "./src/media/index.ts",
     "./listing-colors": "./src/listing-colors/index.ts",
     "./listing-suggestions": "./src/listing-suggestions/index.ts",

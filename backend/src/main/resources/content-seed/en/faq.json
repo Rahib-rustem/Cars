@@ -1,8 +1,7 @@
 {
   "type": "faq",
   "meta": {
-    "title": "FAQ — Avtoline",
-    "description": "Frequently asked questions about accounts, listings, dealer verification, payments, and safety on Avtoline."
+    "title": "FAQ — Avtoline"
   },
   "hero": {
     "title": "Frequently asked questions",
@@ -15,8 +14,7 @@
       "items": [
         {
           "id": "search",
-          "question": "Is browsing free?",
-          "answer": "Yes. Browsing and filtering are free. AI natural-language search is limited to 20 queries per day."
+          "question": "Is browsing free?"
         },
         {
           "id": "favorites",
@@ -46,13 +44,7 @@
         },
         {
           "id": "limits",
-          "question": "How many listings can I post?",
-          "answer": "Regular dealer: 5 active, 3 per day. Verified salon: 50 active, 10 per day."
-        },
-        {
-          "id": "verification",
-          "question": "How does salon verification work?",
-          "answer": "Apply from Dashboard → Settings. Submit business documents and showroom photos. After review you receive the Salon badge."
+          "question": "How many listings can I post?"
         },
         {
           "id": "moderation",

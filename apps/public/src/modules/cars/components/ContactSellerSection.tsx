@@ -140,7 +140,7 @@ export function ContactSellerSection({
       <InquiryChatPanel
         viewer="BUYER"
         counterpartName={name}
-        counterpartRole={dealerSlug ? t('inquiry.role.salon') : t('car.seller')}
+        counterpartRole={t('car.seller')}
         messages={messages}
         draft={draft}
         onDraftChange={setDraft}
@@ -150,7 +150,7 @@ export function ContactSellerSection({
         phone={sellerPhone}
         dealerSlug={dealerSlug}
         dealerVerified={dealerVerified}
-        emptyHint={dealerSlug || dealerId != null ? t('inquiry.startHint.salon') : t('inquiry.startHint')}
+        emptyHint={t('inquiry.startHint')}
         variant="card"
       />
 

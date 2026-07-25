@@ -16,8 +16,7 @@
         "Two main tiers:"
       ],
       "bullets": [
-        "Regular dealer — instant signup, 5 active listings, basic profile",
-        "Verified salon — document review, Salon badge, 50 listings, full profile & analytics"
+        "Regular dealer — instant signup, 5 active listings, basic profile"
       ]
     },
     {
@@ -37,8 +36,7 @@
         "Tax ID and business registration",
         "Showroom address and city",
         "1–5 showroom photos (min 800px wide)",
-        "Business license (PDF or image)",
-        "Optional: brand authorization for Official badge"
+        "Business license (PDF or image)"
       ]
     },
     {
@@ -57,9 +55,7 @@
     {
       "id": "profile",
       "title": "5. Profile optimization",
-      "paragraphs": [
-        "Verified salons can add cover photo, logo, services, map, and hours. Complete profiles build trust."
-      ]
+      "paragraphs": []
     },
     {
       "id": "support",

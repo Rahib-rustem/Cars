@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Fetch vehicle catalog (makes, models, colors, categories) from turbo.az public API
-and write a normalized JSON file for Cars.az.
+and write a normalized JSON file for Avtoline.
 
 Source: GET https://turbo.az/api/v2/properties?property=make
 

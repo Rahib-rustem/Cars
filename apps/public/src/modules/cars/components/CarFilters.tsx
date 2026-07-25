@@ -19,6 +19,7 @@ import { ColorSelect } from '@cars/ui/color-picker';
 import { ChevronDownIcon, FilterIcon, SearchIcon, XIcon } from '@cars/ui/icons';
 import { vehicleCatalogApi } from '@/modules/dashboard/services/vehicleCatalogApi';
 import { FilterSuggestInput } from './FilterSuggestInput';
+import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import {
   AVAILABILITY_OPTIONS,
   BODY_TYPE_OPTIONS,
@@ -242,14 +243,16 @@ function AdvancedFiltersPanel({
     label: t(transmissionTypeKey(v)),
   }));
 
-  const sellerOptions = SELLER_TYPE_OPTIONS.map((o) => ({
-    value: o.value,
-    label: t(o.labelKey as Parameters<typeof t>[0]),
-  }));
+  const sellerOptions = SELLER_TYPE_OPTIONS
+    .filter((o) => PUBLIC_SHOWROOM_PROGRAM_ENABLED || o.value !== 'dealer')
+    .map((o) => ({
+      value: o.value,
+      label: t(o.labelKey as Parameters<typeof t>[0]),
+    }));
 
   return (
     <div className="space-y-3">
-      {/* Dense label-less grid — field names live in placeholders (compact, Turbo-style) */}
+      {/* Dense label-less grid — field names live in placeholders */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         <ColorSelect
           aria-label={t('car.color')}
@@ -435,23 +438,43 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
     setAdvancedOpen(false);
   }, [paramsKey]);
 
+  // Defer catalog enrichment until after first paint / idle — chrome stays instant.
   useEffect(() => {
-    vehicleCatalogApi
-      .popularMakes()
-      .then((res) => {
-        const names = (res.data ?? []).map((m) => m.name).filter(Boolean);
-        if (names.length) setPopularMakes(names.slice(0, 12));
-      })
-      .catch(() => {});
-  }, []);
+    let cancelled = false;
+    const load = () => {
+      if (cancelled) return;
+      void vehicleCatalogApi
+        .popularMakes()
+        .then((res) => {
+          if (cancelled) return;
+          const names = (res.data ?? []).map((m) => m.name).filter(Boolean);
+          if (names.length) setPopularMakes(names.slice(0, 12));
+        })
+        .catch(() => {});
+      void vehicleCatalogApi
+        .meta()
+        .then((res) => {
+          if (cancelled) return;
+          if (res.data) setMeta(res.data);
+        })
+        .catch(() => {});
+    };
 
-  useEffect(() => {
-    vehicleCatalogApi
-      .meta()
-      .then((res) => {
-        if (res.data) setMeta(res.data);
-      })
-      .catch(() => {});
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(load, { timeout: 1500 });
+    } else {
+      timeoutId = setTimeout(load, 200);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId != null && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId != null) clearTimeout(timeoutId);
+    };
   }, []);
 
   useEffect(() => {

@@ -56,7 +56,8 @@ export const termsAz: LegalPageContent = {
         '3.2. Alıcı və satıcı arasındakı əməliyyat birbaşa onların öhdəliyindədir; Platforma satış müqaviləsinin tərəfi deyil.',
         '3.3. Elanların dəqiq yerləşdirilmə qaydaları «Qaydalar» səhifəsində göstərilir.',
         '3.4. Operator keyfiyyətsiz, aldadıcı və ya qanunları pozan elanları moderasiya edə, qəbul etməyə və ya silə bilər.',
-        '3.5. Elanların avtomatik AI moderasiyası məzmunu qaydalara uyğun saxlamaq üçündür; yeganə qərar mənbəyi deyil (admin yoxlaması da ola bilər).',
+        // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+        // '3.5. Elanların avtomatik AI moderasiyası məzmunu qaydalara uyğun saxlamaq üçündür; yeganə qərar mənbəyi deyil (admin yoxlaması da ola bilər).',
       ],
     },
     {
@@ -132,7 +133,8 @@ export const privacyAz: LegalPageContent = {
         '3.2. Elanların dərci, axtarışda göstərilməsi və moderasiyası.',
         '3.3. Alıcı-satıcı sorğularının çatdırılması.',
         '3.4. Dəstək, təhlükəsizlik monitorinqi və platformanın təkmilləşdirilməsi.',
-        '3.5. Elan moderasiyası üçün AI istifadəsi — anonimləşdirilmiş statistika ilə.',
+        // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+        // '3.5. Elan moderasiyası üçün AI istifadəsi — anonimləşdirilmiş statistika ilə.',
       ],
     },
     {
@@ -191,8 +193,10 @@ export const postingRulesAz: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '1.1. Hazırkı mərhələdə əsas funksiyalar pulsuzdur; spamın qarşısını almaq üçün limitlər tətbiq olunur.',
-        '1.2. Adi diler: 5 aktiv elan, gündə 3 yeni elan, 30 gün müddət.',
-        '1.3. Doğrulanmış salon: 50 aktiv elan, gündə 10 yeni elan, 90 gün müddət.',
+        '1.2. Hesab üçün aktiv elan və gündəlik yerləşdirmə limitləri tətbiq olunur.',
+        // TEMP: showroom program paused — restore with PUBLIC_SHOWROOM_PROGRAM_ENABLED
+        // '1.2. Adi diler: 5 aktiv elan, gündə 3 yeni elan, 30 gün müddət.',
+        // '1.3. Doğrulanmış salon: 50 aktiv elan, gündə 10 yeni elan, 90 gün müddət.',
         '1.4. Eyni avtomobil üçün eyni vaxtda bir neçə aktiv elan saxlanıla bilməz.',
         '1.5. Satılmış və ya artıq mövcud olmayan avtomobil üçün aktiv elan saxlanılmamalıdır.',
         '1.6. Bir elanda göstərilən avtomobil məlumatını sonradan tamamilə başqa avtomobilə dəyişmək qadağandır — yeni elan yaradın.',
@@ -204,9 +208,12 @@ export const postingRulesAz: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '2.1. Minimum 1 şəkil mütləqdir; tövsiyə olunan 3 rakurs: ön, arxa və salon (qəzalı avtomobillər istisna olmaqla).',
-        '2.2. Maksimum: adi diler — 10 şəkil, doğrulanmış salon — 20 şəkil.',
+        '2.2. Maksimum 10 şəkil.',
         '2.3. Şəkillər real avtomobilinizə aid olmalıdır; keyfiyyətli, fokuslanmış və kifayət qədər işıqlı olmalıdır.',
-        '2.4. Qadağandır: skrinşot, çərçivəli şəkil, su nişanı, başqa saytdan kopya, AI ilə yaradılmış və ya redaktə olunmuş şəkil.',
+        '2.4. Qadağandır: skrinşot, çərçivəli şəkil, su nişanı, başqa saytdan kopya və ya ağır redaktə olunmuş şəkil.',
+        // TEMP: showroom / AI marketing paused — restore with flags
+        // '2.2. Maksimum: adi diler — 10 şəkil, doğrulanmış salon — 20 şəkil.',
+        // '2.4. … AI ilə yaradılmış …',
         '2.5. Dövlət nömrə nişanını və şəxsləri gizlətmək üçün stiker/smiley istifadəsi qadağandır.',
         '2.6. Şəkildə reklam, əlaqə nömrəsi və ya başqa platforma loqosu olmamalıdır.',
         '2.7. Qəza və ya ciddi qüsur varsa, bunu elanda açıq şəkildə qeyd edin.',
@@ -217,7 +224,9 @@ export const postingRulesAz: LegalPageContent = {
       title: '3. Video',
       variant: 'section',
       paragraphs: [
-        '3.1. Video tövsiyə olunur: adi diler — 1, doğrulanmış salon — 2 video.',
+        '3.1. Video tövsiyə olunur (ən çox 1–2 video).',
+        // TEMP: showroom program paused
+        // '3.1. Video tövsiyə olunur: adi diler — 1, doğrulanmış salon — 2 video.',
         '3.2. Video real avtomobili göstərməlidir; reklam overlay və kənar platforma loqotipləri qadağandır.',
       ],
     },
@@ -261,24 +270,12 @@ export const postingRulesAz: LegalPageContent = {
       ],
     },
     {
-      id: 'dealers',
-      title: '8. Dilerlər və salonlar',
-      variant: 'section',
-      paragraphs: [
-        '8.1. Ticarət fəaliyyəti aşkar olunan hesablar diler limitlərinə keçirilir.',
-        '8.2. Doğrulanmış salon üçün VÖEN, ünvan, salon şəkilləri və biznes sənədləri tələb olunur.',
-        '8.3. «Rəsmi» nişanı yalnız təsdiqlənmiş brend autorizasiyası ilə verilir.',
-        '8.4. Salon şəkilləri yalnız həmin salonun elanlarında istifadə oluna bilər.',
-      ],
-    },
-    {
       id: 'support',
-      title: '9. Dəstək',
+      title: '8. Dəstək',
       variant: 'section',
       paragraphs: [
-        '9.1. Texniki və moderasiya sualları: support.avtoline@gmail.com (iş günləri, 09:00–18:00, UTC+4).',
-        '9.2. Diler doğulaması: dealers@avtoline.az',
-        '9.3. Müraciətdə elan ID-sini və ya qeydiyyat e-poçtunu qeyd edin.',
+        '8.1. Texniki və moderasiya sualları: support.avtoline@gmail.com (iş günləri, 09:00–18:00, UTC+4).',
+        '8.2. Müraciətdə elan ID-sini və ya mobil nömrənizi qeyd edin.',
       ],
     },
   ],
@@ -339,8 +336,8 @@ export const orderRecommendationsAz: LegalPageContent = {
       title: '1. Satıcını yoxlayın',
       variant: 'section',
       paragraphs: [
-        '1.1. Doğrulanmış salon və ya «Salon» / «Rəsmi» nişanlarına baxın.',
-        '1.2. Şirkətin VÖEN-ini və qeydiyyat məlumatını özlünüz yoxlayın.',
+        '1.1. Satıcının əlaqə məlumatını və yazışma tarixçəsini yoxlayın.',
+        '1.2. Şirkət və ya satıcı kimliyini özlünüz təsdiqləyin.',
         '1.3. Qiymətə nə daxildir (gömrük, çatdırılma, rəsmiləşdirmə) — yazılı soruşun.',
       ],
     },

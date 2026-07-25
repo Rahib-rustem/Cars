@@ -3,6 +3,7 @@ import type { InfoPageContent, InfoPageId } from './types';
 import az from './content/az';
 import en from './content/en';
 import ru from './content/ru';
+import { isPublicInfoPageId } from './sanitizePublicContent';
 
 export type {
   InfoPageId,
@@ -16,6 +17,13 @@ export type {
   LegalPageContent,
   LawPageContent,
 } from './types';
+
+export {
+  HIDDEN_PUBLIC_INFO_PAGE_IDS,
+  isPublicInfoPageId,
+  rebrandLegacyProductCopy,
+  sanitizePublicInfoContent,
+} from './sanitizePublicContent';
 
 const byLocale = { az, en, ru } as const;
 
@@ -47,4 +55,7 @@ export const INFO_ROUTE_ALIASES: Record<string, InfoPageId> = {
   '/help/posting-rules': 'posting-rules',
 };
 
-export const SITEMAP_INFO_ROUTES = Object.values(INFO_PAGE_PATHS);
+/** Public sitemap — excludes paused showroom program pages. */
+export const SITEMAP_INFO_ROUTES = Object.entries(INFO_PAGE_PATHS)
+  .filter(([pageId]) => isPublicInfoPageId(pageId as InfoPageId))
+  .map(([, path]) => path);

@@ -159,9 +159,23 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     @Query("SELECT c FROM Car c WHERE c.status = 'ACTIVE' ORDER BY c.viewCount DESC")
     Page<Car> findTopByViews(Pageable pageable);
 
-    // SEO sitemap
-    @Query("SELECT c.slug, COALESCE(c.updatedAt, c.createdAt) FROM Car c WHERE c.status = :status AND c.slug IS NOT NULL")
-    List<Object[]> findSitemapEntries(@Param("status") CarStatus status);
+    // SEO sitemap: slug, lastModified, primary (or first) image URL
+    @Query(value = """
+            SELECT c.slug,
+                   COALESCE(c.updated_at, c.created_at),
+                   (
+                     SELECT m.url
+                     FROM car_media m
+                     WHERE m.car_id = c.id
+                       AND m.media_type = 'IMAGE'
+                     ORDER BY m.is_primary DESC, m.display_order ASC, m.id ASC
+                     LIMIT 1
+                   )
+            FROM cars c
+            WHERE c.status = 'ACTIVE'
+              AND c.slug IS NOT NULL
+            """, nativeQuery = true)
+    List<Object[]> findSitemapEntries();
 
     /** make, count, lastModified */
     @Query("""

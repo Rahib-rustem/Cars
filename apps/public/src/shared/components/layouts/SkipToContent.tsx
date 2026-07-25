@@ -1,10 +1,8 @@
-'use client';
-
-import { useI18n } from '@/shared/contexts/I18nContext';
+import { getServerT } from '@/shared/i18n/getServerT';
 
 /** First focusable control — jumps keyboard users past chrome into main content. */
-export function SkipToContent() {
-  const { t } = useI18n();
+export async function SkipToContent() {
+  const t = await getServerT();
 
   return (
     <a

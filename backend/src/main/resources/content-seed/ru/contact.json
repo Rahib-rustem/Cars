@@ -2,7 +2,7 @@
   "type": "contact",
   "meta": {
     "title": "Контакты — Avtoline",
-    "description": "Свяжитесь с поддержкой Avtoline: технические вопросы, модерация, верификация дилеров."
+    "description": "Свяжитесь с поддержкой Avtoline: технические вопросы, модерация."
   },
   "hero": {
     "title": "Связаться с нами",
@@ -15,13 +15,6 @@
       "value": "support.avtoline@gmail.com",
       "href": "mailto:support.avtoline@gmail.com",
       "hint": "Общая и техническая поддержка"
-    },
-    {
-      "id": "dealers",
-      "label": "Поддержка дилеров",
-      "value": "dealers@avtoline.az",
-      "href": "mailto:dealers@avtoline.az",
-      "hint": "Верификация и аккаунты дилеров"
     },
     {
       "id": "abuse",
@@ -50,10 +43,6 @@
     {
       "label": "Безопасность покупателя",
       "href": "/help/safety"
-    },
-    {
-      "label": "Верификация салона",
-      "href": "/help/dealers"
     },
     {
       "label": "Политика конфиденциальности",

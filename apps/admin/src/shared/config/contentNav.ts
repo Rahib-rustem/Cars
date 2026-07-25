@@ -11,7 +11,7 @@ export interface ContentNavItem {
   publicPath: string;
 }
 
-/** Admin sidebar sub-items under Məzmun */
+/** Admin sidebar sub-items under Məzmun — CMS pages only */
 export const CONTENT_NAV_ITEMS: ContentNavItem[] = [
   { pageId: 'about', labelKey: 'admin.content.pages.about', group: 'company', to: '/content/about', publicPath: INFO_PAGE_PATHS.about },
   { pageId: 'contact', labelKey: 'admin.content.pages.contact', group: 'company', to: '/content/contact', publicPath: INFO_PAGE_PATHS.contact },
@@ -31,12 +31,6 @@ export const CONTENT_GROUP_LABELS: Record<ContentNavGroup, string> = {
   help: 'admin.content.groupHelp',
   legal: 'admin.content.groupLegal',
 };
-
-export const CONTENT_SETTINGS_NAV = {
-  to: '/content/settings',
-  labelKey: 'admin.content.tabSettings',
-  permission: 'settings.manage',
-} as const;
 
 export function findContentNavItem(pageId: string): ContentNavItem | undefined {
   return CONTENT_NAV_ITEMS.find((item) => item.pageId === pageId);

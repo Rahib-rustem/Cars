@@ -21,6 +21,8 @@ import { CarCardHoverVideo } from './CarCardHoverVideo';
 interface CarCardProps {
   car: Car;
   onFavoriteChange?: (favorited: boolean) => void;
+  /** First-row LCP candidates — eager load + high fetch priority. */
+  priority?: boolean;
 }
 
 function listingVideoUrl(car: Car): string | null {
@@ -34,7 +36,7 @@ function listingImageUrl(car: Car): string | null {
   return image?.trim() || null;
 }
 
-export function CarCard({ car, onFavoriteChange }: CarCardProps) {
+export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProps) {
   const { t, locale } = useI18n();
   const href = car.slug ? `/cars/${car.slug}` : `/cars/${car.id}`;
   const title = `${car.make} ${car.model}`;
@@ -89,7 +91,9 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
                 src={imageUrl}
                 alt={`${title} ${car.year}`}
                 fill
-                loading="lazy"
+                priority={priority}
+                loading={priority ? 'eager' : 'lazy'}
+                fetchPriority={priority ? 'high' : 'auto'}
                 className="object-cover"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />

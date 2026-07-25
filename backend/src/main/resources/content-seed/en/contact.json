@@ -2,7 +2,7 @@
   "type": "contact",
   "meta": {
     "title": "Contact — Avtoline",
-    "description": "Reach the Avtoline support team for technical issues, moderation, dealer verification, and general questions."
+    "description": "Reach the Avtoline support team for technical issues, moderation, and general questions."
   },
   "hero": {
     "title": "Contact us",
@@ -15,13 +15,6 @@
       "value": "support.avtoline@gmail.com",
       "href": "mailto:support.avtoline@gmail.com",
       "hint": "General and technical support"
-    },
-    {
-      "id": "dealers",
-      "label": "Dealer support",
-      "value": "dealers@avtoline.az",
-      "href": "mailto:dealers@avtoline.az",
-      "hint": "Verification and dealer accounts"
     },
     {
       "id": "abuse",
@@ -50,10 +43,6 @@
     {
       "label": "Buyer safety",
       "href": "/help/safety"
-    },
-    {
-      "label": "Dealer verification",
-      "href": "/help/dealers"
     },
     {
       "label": "Privacy policy",

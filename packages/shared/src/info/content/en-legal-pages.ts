@@ -50,7 +50,8 @@ export const termsEn: LegalPageContent = {
         '3.2. Transactions between buyers and sellers are their responsibility; the Platform is not a party to the sale.',
         '3.3. Detailed posting rules are on the Rules page.',
         '3.4. The Operator may moderate, reject, or remove low-quality, misleading, or illegal listings.',
-        '3.5. Automated AI listing moderation helps enforce content rules; admin review may still apply.',
+        // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+        // '3.5. Automated AI listing moderation helps enforce content rules; admin review may still apply.',
       ],
     },
     {
@@ -126,7 +127,8 @@ export const privacyEn: LegalPageContent = {
         '3.2. Publishing listings, search display, and moderation.',
         '3.3. Delivering buyer–seller inquiries.',
         '3.4. Support, security monitoring, and platform improvement.',
-        '3.5. AI listing moderation with anonymized statistics.',
+        // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+        // '3.5. AI listing moderation with anonymized statistics.',
       ],
     },
     {
@@ -186,7 +188,8 @@ export const postingRulesEn: LegalPageContent = {
       paragraphs: [
         '1.1. Core features are free at launch; limits prevent spam.',
         '1.2. Regular dealer: 5 active listings, 3 new per day, 30-day duration.',
-        '1.3. Verified salon: 50 active listings, 10 new per day, 90-day duration.',
+        // TEMP: showroom program paused — restore with PUBLIC_SHOWROOM_PROGRAM_ENABLED
+        // '1.3. Verified salon: 50 active listings, 10 new per day, 90-day duration.',
         '1.4. Multiple active listings for the same car are not allowed.',
         '1.5. Sold or unavailable cars must not remain active.',
         '1.6. Replacing listing content with a completely different car is prohibited — create a new listing.',
@@ -198,9 +201,12 @@ export const postingRulesEn: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '2.1. Minimum 1 photo required; 3 angles recommended: front, rear, and interior (except damaged cars).',
-        '2.2. Maximum: regular dealer — 10 photos; verified salon — 20.',
+        '2.2. Maximum 10 photos.',
         '2.3. Photos must be of your real car; clear, focused, and well lit.',
-        '2.4. Prohibited: screenshots, frames, watermarks, copies from other sites, AI-generated or heavily edited images.',
+        '2.4. Prohibited: screenshots, frames, watermarks, copies from other sites, or heavily edited images.',
+        // TEMP: showroom / AI marketing paused
+        // '2.2. Maximum: regular dealer — 10 photos; verified salon — 20.',
+        // '2.4. … AI-generated …',
         '2.5. Stickers or emojis hiding license plates or people are prohibited.',
         '2.6. No ads, mobile numbers, or other platform logos in photos.',
         '2.7. Disclose accidents or serious defects clearly in the listing.',
@@ -211,7 +217,9 @@ export const postingRulesEn: LegalPageContent = {
       title: '3. Video',
       variant: 'section',
       paragraphs: [
-        '3.1. Video recommended: regular dealer — 1; verified salon — 2.',
+        '3.1. Video recommended (up to 1–2 videos).',
+        // TEMP: showroom program paused
+        // '3.1. Video recommended: regular dealer — 1; verified salon — 2.',
         '3.2. Video must show the real car; no ad overlays or third-party logos.',
       ],
     },
@@ -255,24 +263,12 @@ export const postingRulesEn: LegalPageContent = {
       ],
     },
     {
-      id: 'dealers',
-      title: '8. Dealers and salons',
-      variant: 'section',
-      paragraphs: [
-        '8.1. Commercial activity may move accounts to dealer limits.',
-        '8.2. Verified salon requires tax ID, address, showroom photos, and business documents.',
-        '8.3. "Official" badge only with approved brand authorization.',
-        '8.4. Showroom photos may only be used for that salon\'s listings.',
-      ],
-    },
-    {
       id: 'support',
-      title: '9. Support',
+      title: '8. Support',
       variant: 'section',
       paragraphs: [
-        '9.1. Technical and moderation: support.avtoline@gmail.com (business days, 09:00–18:00 UTC+4).',
-        '9.2. Dealer verification: dealers@avtoline.az',
-        '9.3. Include listing ID or registration email in your message.',
+        '8.1. Technical and moderation: support.avtoline@gmail.com (business days, 09:00–18:00 UTC+4).',
+        '8.2. Include listing ID or your mobile number in your message.',
       ],
     },
   ],
@@ -327,8 +323,8 @@ export const orderRecommendationsEn: LegalPageContent = {
       title: '1. Verify the seller',
       variant: 'section',
       paragraphs: [
-        '1.1. Check verified salon or Salon / Official badges.',
-        '1.2. Verify the company tax ID and registration yourself.',
+        '1.1. Check the seller\'s contact details and chat history.',
+        '1.2. Verify the seller or company identity yourself.',
         '1.3. Ask in writing what the price includes (customs, delivery, registration).',
       ],
     },

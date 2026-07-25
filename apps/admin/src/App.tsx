@@ -25,7 +25,7 @@ const StatisticsView = lazy(() => import('./modules/statistics/views/StatisticsV
 const RolesView        = lazy(() => import('./modules/roles/views/RolesView').then(m => ({ default: m.RolesView })));
 const AdminUsersView   = lazy(() => import('./modules/admin-users/views/AdminUsersView').then(m => ({ default: m.AdminUsersView })));
 const ContentPageManageView = lazy(() => import('./modules/content/views/ContentPageManageView').then(m => ({ default: m.ContentPageManageView })));
-const PlatformSettingsView = lazy(() => import('./modules/content/views/PlatformSettingsView').then(m => ({ default: m.PlatformSettingsView })));
+const PlatformSettingsView = lazy(() => import('./modules/settings/views/PlatformSettingsView').then(m => ({ default: m.PlatformSettingsView })));
 const AiControlView = lazy(() => import('./modules/ai/views/AiControlView').then(m => ({ default: m.AiControlView })));
 
 function RedirectIfAuth({ children }: { children: React.ReactNode }) {
@@ -86,8 +86,9 @@ function AppRoutes() {
           <Route path="admin-users" element={<ProtectedRoute requiredPermission="admin_users.manage"><AdminUsersView /></ProtectedRoute>} />
           <Route path="statistics" element={<ProtectedRoute requiredPermission="statistics.read"><StatisticsView /></ProtectedRoute>} />
           <Route path="content" element={<Navigate to="/content/faq" replace />} />
-          <Route path="content/settings" element={<ProtectedRoute requiredPermission="settings.manage"><PlatformSettingsView /></ProtectedRoute>} />
+          <Route path="content/settings" element={<Navigate to="/settings" replace />} />
           <Route path="content/:pageId" element={<ProtectedRoute requiredPermission="content.read"><ContentPageManageView /></ProtectedRoute>} />
+          <Route path="settings" element={<ProtectedRoute requiredPermission="settings.manage"><PlatformSettingsView /></ProtectedRoute>} />
           <Route path="roles" element={<ProtectedRoute requiredPermission="roles.manage"><RolesView /></ProtectedRoute>} />
           <Route path="ai" element={<ProtectedRoute requiredPermission="ai.read"><AiControlView /></ProtectedRoute>} />
         </Route>

@@ -14,4 +14,6 @@ import java.time.LocalDateTime;
 public class SitemapEntryDto {
     private String path;
     private LocalDateTime lastModified;
+    /** Primary listing image URL when available (Google image sitemap). */
+    private String imageUrl;
 }

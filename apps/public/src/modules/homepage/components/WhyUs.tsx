@@ -1,23 +1,35 @@
 'use client';
 
+import {
+  PUBLIC_AI_FEATURES_ENABLED,
+  PUBLIC_SHOWROOM_PROGRAM_ENABLED,
+} from '@cars/shared/product';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface Feature {
-  icon:  string;
+  icon: string;
   title: string;
-  desc:  string;
+  desc: string;
 }
 
 export function WhyUs() {
   const { t } = useI18n();
 
   const features: Feature[] = [
-    { icon: '🤖', title: t('whyus.ai.title'),       desc: t('whyus.ai.desc') },
-    { icon: '✅', title: t('whyus.verified.title'),  desc: t('whyus.verified.desc') },
-    { icon: '📹', title: t('whyus.video.title'),     desc: t('whyus.video.desc') },
-    { icon: '🔍', title: t('whyus.vin.title'),       desc: t('whyus.vin.desc') },
-    { icon: '💳', title: t('whyus.credit.title'),    desc: t('whyus.credit.desc') },
-    { icon: '🔔', title: t('whyus.notify.title'),    desc: t('whyus.notify.desc') },
+    // TEMP: AI marketing paused — restore when PUBLIC_AI_FEATURES_ENABLED
+    // { icon: '🤖', title: t('whyus.ai.title'), desc: t('whyus.ai.desc') },
+    ...(PUBLIC_AI_FEATURES_ENABLED
+      ? [{ icon: '🤖', title: t('whyus.ai.title'), desc: t('whyus.ai.desc') }]
+      : []),
+    // TEMP: showroom marketing paused — restore when PUBLIC_SHOWROOM_PROGRAM_ENABLED
+    // { icon: '✅', title: t('whyus.verified.title'), desc: t('whyus.verified.desc') },
+    ...(PUBLIC_SHOWROOM_PROGRAM_ENABLED
+      ? [{ icon: '✅', title: t('whyus.verified.title'), desc: t('whyus.verified.desc') }]
+      : [{ icon: '✅', title: t('whyus.safeChat.title'), desc: t('whyus.safeChat.desc') }]),
+    { icon: '📹', title: t('whyus.video.title'), desc: t('whyus.video.desc') },
+    { icon: '🔍', title: t('whyus.vin.title'), desc: t('whyus.vin.desc') },
+    { icon: '💳', title: t('whyus.credit.title'), desc: t('whyus.credit.desc') },
+    { icon: '🔔', title: t('whyus.notify.title'), desc: t('whyus.notify.desc') },
   ];
 
   return (

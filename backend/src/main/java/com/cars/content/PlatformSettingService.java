@@ -17,8 +17,9 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class PlatformSettingService {
 
+    /** Public site contacts — dealers_email omitted while showroom program is paused. */
     private static final Set<String> PUBLIC_KEYS = Set.of(
-            "support_email", "abuse_email", "dealers_email", "contact_phone",
+            "support_email", "abuse_email", "contact_phone",
             "support_hours_az", "support_hours_en", "support_hours_ru"
     );
 

@@ -63,9 +63,10 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
       </div>
 
       <ul className="grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
-        {cars.map((car) => (
+        {cars.map((car, index) => (
           <li key={car.id} className="min-w-0 h-full" style={{ contain: 'layout' }}>
-            <CarCard car={car} />
+            {/* First row (≤4) is the LCP candidate; rest stay lazy. */}
+            <CarCard car={car} priority={index < 4} />
           </li>
         ))}
 

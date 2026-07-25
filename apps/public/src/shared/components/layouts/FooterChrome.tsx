@@ -1,9 +1,7 @@
-'use client';
-
 import Link from 'next/link';
-import { useI18n } from '@/shared/contexts/I18nContext';
 import { AvtolineLogo } from '@cars/ui/brand';
 import { SITE_SUPPORT_EMAIL } from '@cars/shared/seo';
+import { getServerT } from '@/shared/i18n/getServerT';
 
 interface FooterLink {
   href: string;
@@ -17,8 +15,7 @@ interface FooterLink {
     | 'footer.postingRules'
     | 'footer.orderTips'
     | 'footer.cookies'
-    | 'footer.safety'
-    | 'footer.dealersHelp';
+    | 'footer.safety';
 }
 
 const FOOTER_GROUPS: {
@@ -52,8 +49,9 @@ const FOOTER_GROUPS: {
   },
 ];
 
-export function FooterChrome() {
-  const { t } = useI18n();
+/** Static footer chrome — RSC, no client hydration. */
+export async function FooterChrome() {
+  const t = await getServerT();
 
   return (
     <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Import sample elanlar from turbo.az into the local Cars.az backend (dev/testing only).
+Import sample elanlar from turbo.az into the local Avtoline backend (dev/testing only).
 
 Scrapes public listing pages, downloads photos, uploads via /api/media/presign,
 creates listings via /api/admin/cars, and optionally auto-approves them.

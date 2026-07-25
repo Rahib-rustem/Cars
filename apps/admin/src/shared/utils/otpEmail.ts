@@ -1,7 +1,12 @@
 /** Synthetic system emails that must never be shown as real contact addresses. */
 export function isSyntheticEmail(email: string | null | undefined): boolean {
   if (!email) return false;
-  return email.endsWith('@otp.placeholder') || email.endsWith('@cars.az.local');
+  return (
+    email.endsWith('@otp.placeholder') ||
+    email.endsWith('@avtoline.az.local') ||
+    // legacy seed domain
+    email.endsWith('@cars.az.local')
+  );
 }
 
 /** @deprecated Prefer {@link isSyntheticEmail} */

@@ -2,7 +2,7 @@
   "type": "contact",
   "meta": {
     "title": "Əlaqə — Avtoline",
-    "description": "Avtoline dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası, salon doğrulaması və ümumi suallar."
+    "description": "Avtoline dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası və ümumi suallar."
   },
   "hero": {
     "title": "Bizimlə əlaqə",
@@ -15,13 +15,6 @@
       "value": "support.avtoline@gmail.com",
       "href": "mailto:support.avtoline@gmail.com",
       "hint": "Ümumi suallar və texniki dəstək"
-    },
-    {
-      "id": "dealers",
-      "label": "Salon dəstəyi",
-      "value": "dealers@avtoline.az",
-      "href": "mailto:dealers@avtoline.az",
-      "hint": "Doğrulama və diler hesabları"
     },
     {
       "id": "abuse",
@@ -50,10 +43,6 @@
     {
       "label": "Alıcı təhlükəsizliyi",
       "href": "/help/safety"
-    },
-    {
-      "label": "Salon doğrulaması",
-      "href": "/help/dealers"
     },
     {
       "label": "Məxfilik siyasəti",

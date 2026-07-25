@@ -26,7 +26,9 @@ const az = {
   'nav.primary': 'Əsas naviqasiya',
 
   'home.meta.title':       'Avtoline — Avtomobil alqı-satqısı',
-  'home.meta.description': 'Azərbaycanda ən böyük avtomobil elanları platforması. AI dəstəkli qiymət analizi ilə ən yaxşı sövdəni tapın.',
+  // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+  // 'home.meta.description': 'Azərbaycanda ən böyük avtomobil elanları platforması. AI dəstəkli qiymət analizi ilə ən yaxşı sövdəni tapın.',
+  'home.meta.description': 'Azərbaycanda avtomobil elanları platforması. Minlərlə elan arasında özünüzə uyğun avtomobili tapın.',
   'home.h1': 'Avtomobil elanları',
 
   'seo.hub.make.title': '{{make}} avtomobilləri satılır',
@@ -36,6 +38,7 @@ const az = {
   'seo.hub.city.title': '{{city}} avtomobil elanları',
   'seo.hub.city.desc': '{{city}} şəhərində {{count}} aktiv avtomobil elanı.',
   'seo.hub.popularMakes': 'Populyar markalar',
+  'seo.hub.popularModels': 'Populyar modellər',
   'seo.hub.popularCities': 'Populyar şəhərlər',
 
 
@@ -120,7 +123,9 @@ const az = {
 
   // ── Hero section ──────────────────────────────────────────────
   'hero.title':            'Arzuladığın maşını tap',
-  'hero.subtitle':         'AI dəstəkli qiymət analizi ilə minlərlə elan arasında ən yaxşı sövdəni tapın',
+  // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+  // 'hero.subtitle': 'AI dəstəkli qiymət analizi ilə minlərlə elan arasında ən yaxşı sövdəni tapın',
+  'hero.subtitle':         'Minlərlə elan arasında özünüzə uyğun avtomobili tapın',
   'hero.search.all.makes': 'Bütün markalar',
   'hero.search.max.price': 'Maks. qiymət (AZN)',
 
@@ -1052,11 +1057,16 @@ const az = {
   'admin.permissionResourceRoles': 'Rollar',
   'admin.permissionResourceContent': 'Məzmun (CMS)',
 
+  // Platform settings (top-level — not under CMS)
+  'admin.settings.title': 'Platforma parametrləri',
+  'admin.settings.hint': 'Dəstək email, mobil nömrə və iş saatları',
+  'admin.settings.saved': 'Parametrlər saxlanıldı',
+  'admin.settings.denied': 'Platforma parametrlərinə yalnız icazəsi olan admin baxa bilər',
+
   // CMS
   'admin.content.title': 'Məzmun',
-  'admin.content.subtitle': 'Info səhifələri, FAQ, hüquqi mətnlər və platforma parametrləri',
+  'admin.content.subtitle': 'Info səhifələri, FAQ və hüquqi mətnlər',
   'admin.content.tabPages': 'Səhifələr',
-  'admin.content.tabSettings': 'Platforma parametrləri',
   'admin.content.page': 'Səhifə',
   'admin.content.locale': 'Dil',
   'admin.content.status': 'Status',
@@ -1153,8 +1163,6 @@ const az = {
   'admin.content.linkN': 'Link {{n}}',
   'admin.content.addLink': 'Link əlavə et',
   'admin.content.unsupportedType': 'Bu məzmun tipi üçün vizual redaktor mövcud deyil',
-  'admin.content.settingsSaved': 'Parametrlər saxlanıldı',
-  'admin.content.settingsDenied': 'Platforma parametrlərinə yalnız super admin baxa bilər',
   'admin.content.groupCompany': 'Şirkət',
   'admin.content.groupHelp': 'Kömək',
   'admin.content.groupLegal': 'Hüquqi',
@@ -1178,7 +1186,6 @@ const az = {
   'admin.content.deletedNamed': '{{pageName}} ({{locale}}) silindi',
   'admin.content.unpublishConfirmNamed': '«{{pageName}} ({{locale}})» saytda gizlədiləcək. Davam?',
   'admin.content.publishedLive': 'Dərc olundu — sayt yenilənir',
-  'admin.content.settingsHint': 'Dəstək email, mobil nömrə və iş saatları',
   'admin.content.pages.about': 'Haqqımızda',
   'admin.content.pages.contact': 'Əlaqə',
   'admin.content.pages.faq': 'FAQ',
@@ -1301,6 +1308,8 @@ const az = {
   'whyus.ai.desc':          'Hər elan üçün AI bazarı analiz edir və sizə ədalətli qiymət haqqında məlumat verir.',
   'whyus.verified.title':   'Doğrulanmış Salonlar',
   'whyus.verified.desc':    'Rəsmi salonlar doğrulaşdırılmış olur. Güvənilir satıcıdan al.',
+  'whyus.safeChat.title':   'Təhlükəsiz yazışma',
+  'whyus.safeChat.desc':    'Satıcı ilə platforma daxilində OTP ilə təsdiqlənmiş yazışma.',
   'whyus.video.title':      'Video Elanlar',
   'whyus.video.desc':       'Şəkil çatmır? Video ilə maşını tam göstər. HLS stream ilə sürətli yüklənir.',
   'whyus.vin.title':        'VIN Yoxlama',

@@ -1,8 +1,7 @@
 {
   "type": "faq",
   "meta": {
-    "title": "Tez-tez verilən suallar — Avtoline",
-    "description": "Avtoline haqqında ən çox verilən suallar: hesab, elan yerləşdirmə, salon doğrulaması, ödənişlər və təhlükəsizlik."
+    "title": "Tez-tez verilən suallar — Avtoline"
   },
   "hero": {
     "title": "Tez-tez verilən suallar",
@@ -15,8 +14,7 @@
       "items": [
         {
           "id": "search",
-          "question": "Avtomobil axtarışı pulsuzdur?",
-          "answer": "Bəli. Bütün elanlara baxmaq, filtrləmək və salon profillərinə baxmaq tamamilə pulsuzdur. AI təbii dil axtarışı gündə 20 sorğu ilə məhdudlaşdırılıb."
+          "question": "Avtomobil axtarışı pulsuzdur?"
         },
         {
           "id": "favorites",
@@ -46,13 +44,7 @@
         },
         {
           "id": "limits",
-          "question": "Neçə elan yerləşdirə bilərəm?",
-          "answer": "Adi diler: 5 aktiv elan, gündə 3 yeni elan. Doğrulanmış salon: 50 aktiv elan, gündə 10 yeni elan. Limitlər hesab tipinizə görə avtomatik tətbiq olunur."
-        },
-        {
-          "id": "verification",
-          "question": "Salon doğrulaması necə işləyir?",
-          "answer": "Kabinet → Parametrlər bölməsindən müraciət edin. Biznes sənədləri, VÖEN və salon şəkilləri təqdim edin. Admin komandası yoxladıqdan sonra «Salon» nişanı verilir."
+          "question": "Neçə elan yerləşdirə bilərəm?"
         },
         {
           "id": "moderation",

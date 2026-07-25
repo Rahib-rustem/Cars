@@ -4,8 +4,8 @@
   "makeId": "858",
   "makeName": "Evolution",
   "fetchedAt": "2026-07-20T08:47:52.941665+00:00",
-  "fetchStatus": "empty_on_turbo",
+  "fetchStatus": "empty_on_source",
   "modelCount": 0,
   "models": [],
-  "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch."
+  "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch."
 }

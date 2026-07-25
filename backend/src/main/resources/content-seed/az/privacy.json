@@ -6,7 +6,7 @@
   },
   "hero": {
     "title": "Məxfilik siyasəti",
-    "subtitle": "İstifadəçi razılaşmasının ayrılmaz hissəsi",
+    "subtitle": "İstifadəçi razılaşmasının ayrılmaz hissəsi.",
     "lastUpdated": "2026-07-15"
   },
   "sections": [
@@ -27,8 +27,7 @@
       "paragraphs": [
         "2.1. Hesab məlumatları: telefon nömrəsi (OTP), e-poçt və şirkət adı (dilerlər).",
         "2.2. Elan məlumatları: şəkillər, video, texniki göstəricilər, qiymət, şəhər.",
-        "2.3. Texniki məlumatlar: IP ünvanı, brauzer tipi, sessiya, dil seçimi, cookie.",
-        "2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular, AI axtarış sorğuları (limitlərlə)."
+        "2.3. Texniki məlumatlar: IP ünvanı, brauzer tipi, sessiya, dil seçimi, cookie."
       ]
     },
     {
@@ -39,8 +38,7 @@
         "3.1. Hesab yaradılması və OTP ilə təsdiq.",
         "3.2. Elanların dərci, axtarışda göstərilməsi və moderasiyası.",
         "3.3. Alıcı-satıcı sorğularının çatdırılması.",
-        "3.4. Dəstək, təhlükəsizlik monitorinqi və platformanın təkmilləşdirilməsi.",
-        "3.5. AI funksiyalarının işləməsi (qiymət təhlili, təbii dil axtarışı) — anonimləşdirilmiş statistika ilə."
+        "3.4. Dəstək, təhlükəsizlik monitorinqi və platformanın təkmilləşdirilməsi."
       ]
     },
     {

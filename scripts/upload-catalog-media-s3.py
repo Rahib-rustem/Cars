@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Upload Cars.az catalog media to S3 and optionally delete local copies.
+Upload Avtoline catalog media to S3 and optionally delete local copies.
 
 Local layout (after migrate-catalog-media.py):
   backend/data/uploads/catalog/{photos|thumbs|icons|logos}/…

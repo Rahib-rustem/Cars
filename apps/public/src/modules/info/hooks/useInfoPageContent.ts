@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { getInfoPageContent } from '@cars/shared/info';
+import { getInfoPageContent, sanitizePublicInfoContent } from '@cars/shared/info';
 import type { InfoPageContent, InfoPageId } from '@cars/shared/info';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api';
@@ -19,7 +19,7 @@ export function useInfoPageContent(
   initialContent?: InfoPageContent,
 ): InfoPageContent {
   const { locale } = useI18n();
-  const fallback = initialContent ?? getInfoPageContent(locale, pageId);
+  const fallback = sanitizePublicInfoContent(initialContent ?? getInfoPageContent(locale, pageId));
   const [content, setContent] = useState(fallback);
 
   const fetchLive = useCallback(async () => {
@@ -30,14 +30,14 @@ export function useInfoPageContent(
       });
       if (!res.ok) return;
       const data = (await res.json()) as ContentPageApiResponse;
-      if (data?.content) setContent(data.content);
+      if (data?.content) setContent(sanitizePublicInfoContent(data.content));
     } catch {
       // keep current content
     }
   }, [pageId, locale]);
 
   useEffect(() => {
-    setContent(initialContent ?? getInfoPageContent(locale, pageId));
+    setContent(sanitizePublicInfoContent(initialContent ?? getInfoPageContent(locale, pageId)));
     fetchLive();
     const interval = setInterval(fetchLive, 60_000);
     const onFocus = () => fetchLive();

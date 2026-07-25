@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Seed turbo.az-style salons + badge test listings into local Cars.az (dev only).
+Seed turbo.az-style salons + badge test listings into local Avtoline (dev only).
 
 Sources salon metadata from scripts/data/turbo-salons-seed.json
 (collected from https://turbo.az/avtosalonlar for local QA).
@@ -135,7 +135,7 @@ def slugify(value: str) -> str:
 
 def email_for(company: str, index: int) -> str:
     base = slugify(company).replace("-", "")[:20] or f"salon{index}"
-    return f"seed.{base}.{index}@cars.az.local"
+    return f"seed.{base}.{index}@avtoline.az.local"
 
 
 def phone_for(index: int) -> str:

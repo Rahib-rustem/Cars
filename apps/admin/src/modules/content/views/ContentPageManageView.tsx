@@ -1,17 +1,14 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Navigate, NavLink, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import {
   useEnsureAllContentPagesMutation,
   useEnsureContentPageMutation,
   useGetContentPagesQuery,
 } from '@/services/endpoints/content/contentApi';
 import type { ContentPageDto } from '@cars/types';
-import {
-  CONTENT_NAV_ITEMS,
-  findContentNavItem,
-} from '@/shared/config/contentNav';
+import { findContentNavItem } from '@/shared/config/contentNav';
 import type { InfoPageId } from '@cars/shared/info';
 import type { Locale } from '@cars/shared/i18n';
 import { Badge, Button, ContentEditorSkeleton } from '@cars/ui/components';
@@ -134,25 +131,6 @@ export function ContentPageManageView() {
           onChanged={() => refetch()}
         />
       )}
-
-      <div className="rounded-lg border border-gray-100 bg-gray-50 p-4">
-        <p className="text-xs font-medium text-gray-500">{t('admin.content.allPages')}</p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {CONTENT_NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.pageId}
-              to={item.to}
-              className={({ isActive }) =>
-                `rounded-lg px-3 py-1.5 text-xs font-medium ${
-                  isActive ? 'bg-primary-100 text-primary-700' : 'bg-white text-gray-600 hover:bg-gray-100'
-                }`
-              }
-            >
-              {t(item.labelKey as Parameters<typeof t>[0])}
-            </NavLink>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

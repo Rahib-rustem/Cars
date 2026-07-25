@@ -1,8 +1,7 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Diler və salon bələdçisi — Avtoline",
-    "description": "Diler qeydiyyatı, salon doğrulaması, nişanlar, limitlər və profil optimallaşdırması."
+    "title": "Diler və salon bələdçisi — Avtoline"
   },
   "hero": {
     "title": "Diler və salon bələdçisi",
@@ -16,8 +15,7 @@
         "İki əsas səviyyə mövcuddur:"
       ],
       "bullets": [
-        "Adi diler — dərhal qeydiyyat, 5 aktiv elan, əsas profil",
-        "Doğrulanmış salon — sənəd təsdiqi, «Salon» nişanı, 50 aktiv elan, tam profil və analitika"
+        "Adi diler — dərhal qeydiyyat, 5 aktiv elan, əsas profil"
       ]
     },
     {
@@ -29,16 +27,12 @@
     },
     {
       "id": "verification",
-      "title": "3. Salon doğrulaması",
-      "paragraphs": [
-        "Kabinet → Parametrlər → «Salon doğrulaması üçün müraciət»:"
-      ],
+      "paragraphs": [],
       "bullets": [
         "VÖEN və biznes qeydiyyat nömrəsi",
         "Salon ünvanı və şəhər",
         "1–5 salon şəkli (min. 800px en)",
-        "Biznes lisenziyası (PDF və ya şəkil)",
-        "İsteğe bağlı: rəsmi distribütor sənədi («Rəsmi» nişanı üçün)"
+        "Biznes lisenziyası (PDF və ya şəkil)"
       ]
     },
     {
@@ -57,9 +51,7 @@
     {
       "id": "profile",
       "title": "5. Profil optimallaşdırması",
-      "paragraphs": [
-        "Doğrulanmış salonlar üz qabığı şəkli, loqo, xidmətlər, xəritə və iş saatları əlavə edə bilər. Tam profil alıcı etimadını artırır."
-      ]
+      "paragraphs": []
     },
     {
       "id": "support",

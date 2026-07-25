@@ -9,6 +9,7 @@ import {
   TrendingUpIcon,
   SettingsIcon,
   ShieldIcon,
+  LockIcon,
   UserIcon,
 } from '@cars/ui/icons';
 import { hasPermissionKey } from '@/shared/utils/hasPermissionKey';
@@ -34,7 +35,8 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { to: '/admin-users', labelKey: 'admin.staff.title', Icon: UserIcon, permission: 'admin_users.manage' },
   { to: '/statistics', labelKey: 'admin.stats.title', Icon: TrendingUpIcon, permission: 'statistics.read' },
   { to: '/ai', labelKey: 'admin.ai.title', Icon: ShieldIcon, permission: 'ai.read' },
-  { to: '/roles', labelKey: 'admin.roles.title', Icon: SettingsIcon, permission: 'roles.manage' },
+  { to: '/roles', labelKey: 'admin.roles.title', Icon: LockIcon, permission: 'roles.manage' },
+  { to: '/settings', labelKey: 'admin.settings.title', Icon: SettingsIcon, permission: 'settings.manage' },
 ];
 
 export function getFirstAccessibleAdminPath(
@@ -55,9 +57,6 @@ export function canAccessAdminPath(
 ): boolean {
   if (isSuperAdmin) return true;
   if (isContentAdminPath(path)) {
-    if (path === '/content/settings' || path.startsWith('/content/settings')) {
-      return hasPermissionKey(permissions, 'settings.manage');
-    }
     return hasPermissionKey(permissions, 'content.read');
   }
   const item = ADMIN_NAV_ITEMS.find((nav) => nav.to === path);

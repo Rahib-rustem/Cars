@@ -7,24 +7,27 @@ const az: InfoPageContentMap = {
     meta: {
       title: 'Haqqımızda — Avtoline',
       description:
-        'Avtoline Azərbaycanın müasir avtomobil elan platformasıdır. Doğrulanmış salonlar, video elanlar, avtomatik moderasiya və şəffaf alış-satış təcrübəsi.',
+        'Avtoline Azərbaycanın müasir avtomobil elan platformasıdır. Video elanlar, moderasiya və şəffaf alış-satış təcrübəsi.',
     },
     hero: {
       title: 'Haqqımızda',
       subtitle:
-        'Biz avtomobil alış-satışını daha şəffaf, daha təhlükəsiz və daha ağıllı etmək üçün buradayıq.',
+        'Biz avtomobil alış-satışını daha şəffaf, daha təhlükəsiz və daha rahat etmək üçün buradayıq.',
     },
     mission: {
       title: 'Missiyamız',
       paragraphs: [
-        'Avtoline Azərbaycan bazarında alıcı və satıcıları bir platformada birləşdirir. Məqsədimiz — etibarlı məlumat, keyfiyyətli elanlar və real salonların doğrulanması ilə avtomobil bazarında standartı yüksəltməkdir.',
-        'Platformamız həm fərdi satıcılar, həm də rəsmi salonlar üçün nəzərdə tutulub. Elanların avtomatik moderasiyası, video elanlar və ağıllı filtrlər ilə hər istifadəçi özünə uyğun avtomobili daha tez tapır.',
+        'Avtoline Azərbaycan bazarında alıcı və satıcıları bir platformada birləşdirir. Məqsədimiz — etibarlı məlumat və keyfiyyətli elanlarla avtomobil bazarında standartı yüksəltməkdir.',
+        'Platformamız fərdi satıcılar və alıcılar üçündür. Elan moderasiyası, video elanlar və rahat filtrlər ilə hər istifadəçi özünə uyğun avtomobili daha tez tapır.',
+        // TEMP: AI / salon marketing paused
+        // '…ağıllı filtrlər…',
+        // '…real salonların doğrulanması…',
       ],
     },
     values: [
       {
         title: 'Şəffaflıq',
-        description: 'Qiymət, VIN məlumatı və salon doğrulaması ilə qərar verməni asanlaşdırırıq.',
+        description: 'Qiymət və VIN məlumatı ilə qərar verməni asanlaşdırırıq.',
       },
       {
         title: 'Təhlükəsizlik',
@@ -34,10 +37,11 @@ const az: InfoPageContentMap = {
         title: 'Keyfiyyət',
         description: 'Yanlış və ya aldadıcı elanlara qarşı moderasiya və media tələbləri tətbiq olunur.',
       },
-      {
-        title: 'İnnovasiya',
-        description: 'Elanların avtomatik AI moderasiyası ilə qeyri-etik və qaydalara zidd kontenti dayandırırıq.',
-      },
+      // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+      // {
+      //   title: 'İnnovasiya',
+      //   description: 'Elanların avtomatik AI moderasiyası ilə qeyri-etik və qaydalara zidd kontenti dayandırırıq.',
+      // },
     ],
   },
 
@@ -46,7 +50,7 @@ const az: InfoPageContentMap = {
     meta: {
       title: 'Əlaqə — Avtoline',
       description:
-        'Avtoline dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası, salon doğrulaması və ümumi suallar.',
+        'Avtoline dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası və ümumi suallar.',
     },
     hero: {
       title: 'Bizimlə əlaqə',
@@ -59,13 +63,6 @@ const az: InfoPageContentMap = {
         value: 'support.avtoline@gmail.com',
         href: 'mailto:support.avtoline@gmail.com',
         hint: 'Ümumi suallar və texniki dəstək',
-      },
-      {
-        id: 'dealers',
-        label: 'Salon dəstəyi',
-        value: 'dealers@avtoline.az',
-        href: 'mailto:dealers@avtoline.az',
-        hint: 'Doğrulama və diler hesabları',
       },
       {
         id: 'abuse',
@@ -86,7 +83,6 @@ const az: InfoPageContentMap = {
       { label: 'Tez-tez verilən suallar', href: '/help/popular_questions' },
       { label: 'Qaydalar', href: '/pages/rules' },
       { label: 'Alıcı təhlükəsizliyi', href: '/help/safety' },
-      { label: 'Salon doğrulaması', href: '/help/dealers' },
       { label: 'Məxfilik siyasəti', href: '/pages/privacy' },
     ],
     responseNote:
@@ -98,7 +94,7 @@ const az: InfoPageContentMap = {
     meta: {
       title: 'Tez-tez verilən suallar — Avtoline',
       description:
-        'Avtoline haqqında ən çox verilən suallar: hesab, elan yerləşdirmə, salon doğrulaması, ödənişlər və təhlükəsizlik.',
+        'Avtoline haqqında ən çox verilən suallar: hesab, elan yerləşdirmə, ödənişlər və təhlükəsizlik.',
     },
     hero: {
       title: 'Tez-tez verilən suallar',
@@ -113,7 +109,7 @@ const az: InfoPageContentMap = {
             id: 'search',
             question: 'Avtomobil axtarışı pulsuzdur?',
             answer:
-              'Bəli. Bütün elanlara baxmaq, filtrləmək və salon profillərinə baxmaq tamamilə pulsuzdur.',
+              'Bəli. Bütün elanlara baxmaq və filtrləmək tamamilə pulsuzdur.',
           },
           {
             id: 'favorites',
@@ -137,7 +133,7 @@ const az: InfoPageContentMap = {
       },
       {
         id: 'sellers',
-        title: 'Satıcılar və dilerlər',
+        title: 'Satıcılar üçün',
         items: [
           {
             id: 'post-free',
@@ -149,13 +145,7 @@ const az: InfoPageContentMap = {
             id: 'limits',
             question: 'Neçə elan yerləşdirə bilərəm?',
             answer:
-              'Adi diler: 5 aktiv elan, gündə 3 yeni elan. Doğrulanmış salon: 50 aktiv elan, gündə 10 yeni elan. Limitlər hesab tipinizə görə avtomatik tətbiq olunur.',
-          },
-          {
-            id: 'verification',
-            question: 'Salon doğrulaması necə işləyir?',
-            answer:
-              'Kabinet → Parametrlər bölməsindən müraciət edin. Biznes sənədləri, VÖEN və salon şəkilləri təqdim edin. Admin komandası yoxladıqdan sonra «Salon» nişanı verilir.',
+              'Hesabınız üçün aktiv elan və gündəlik yerləşdirmə limitləri tətbiq olunur. Limitə çatsanız, köhnə elanı silin və ya dəstəyə yazın.',
           },
           {
             id: 'moderation',
@@ -184,7 +174,7 @@ const az: InfoPageContentMap = {
             id: 'data',
             question: 'Hansı məlumatlarım toplanır?',
             answer:
-              'Mobil nömrə, e-poçt (dilerlər üçün), elan məlumatları və platformadan istifadə statistikası. Ətraflı məlumat üçün Məxfilik Siyasətinə baxın.',
+              'Mobil nömrə, elan məlumatları və platformadan istifadə statistikası. Ətraflı məlumat üçün Məxfilik Siyasətinə baxın.',
           },
         ],
       },

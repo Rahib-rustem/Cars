@@ -34,8 +34,10 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     count: String(hub.count),
   });
   const page = Math.max(1, Number(sp.page) || 1);
-  const path = page > 1 ? `${hub.path}?page=${page}` : hub.path;
-  return toNextMetadata(buildHubPageMeta(title, description, path));
+  return toNextMetadata(buildHubPageMeta(title, description, hub.path), {
+    index: page <= 1,
+    follow: true,
+  });
 }
 
 export default async function ModelHubPage({ params, searchParams }: PageProps) {
@@ -60,7 +62,6 @@ export default async function ModelHubPage({ params, searchParams }: PageProps) 
     <CatalogHubView
       hub={hub}
       carsPage={carsPage}
-      page={page}
       basePath={hub.path}
       h1={h1}
       breadcrumbs={[

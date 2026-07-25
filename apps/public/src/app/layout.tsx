@@ -10,9 +10,15 @@ import { OverlaysProvider } from '@/shared/components/OverlaysProvider';
 import { AUTH_HINT_COOKIE } from '@/shared/auth/constants';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
+import { loadLocaleDictionary } from '@cars/shared/i18n/runtime';
 import { defaultOgImage, getSiteUrl, SITE_NAME } from '@cars/shared/seo';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+const inter = Inter({
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  display: 'swap',
+  variable: '--font-inter',
+  preload: true,
+});
 
 const OG_LOCALE: Record<string, string> = {
   az: 'az_AZ',
@@ -78,6 +84,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const cookieStore = await cookies();
   const initialAuthHint = cookieStore.has(AUTH_HINT_COOKIE);
   const locale = await getLocale();
+  const dictionary = await loadLocaleDictionary(locale);
   const mediaOrigin = mediaPreconnectOrigin();
 
   return (
@@ -89,7 +96,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </head>
       ) : null}
       <body className="min-h-screen flex flex-col font-sans" suppressHydrationWarning>
-        <I18nProvider initialLocale={locale}>
+        <I18nProvider initialLocale={locale} initialDictionary={dictionary}>
           <OverlaysProvider>
             <AuthProvider initialAuthHint={initialAuthHint}>
               <NotificationsProvider>

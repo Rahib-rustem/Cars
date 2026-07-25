@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Import sample elanlar from Autowini (Korean used cars) into local Cars.az backend.
+Import sample elanlar from Autowini (Korean used cars) into local Avtoline backend.
 
 Uses the public mobile API (v2api.autowini.com) for listings and scrapes the mobile
 detail page for full photo sets and MP4 walkaround videos.
@@ -11,7 +11,7 @@ Usage:
   python3 scripts/import-autowini.py --limit 5
 
 Options:
-  --dry-run         Parse only; do not call Cars.az API
+  --dry-run         Parse only; do not call Avtoline API
   --limit N         Listings to import (default: 5)
   --max-images N    Photos per listing (default: 8, max 20)
   --page-start N    First Autowini pageOffset (1-based, default: 1)
@@ -513,7 +513,7 @@ def normalize_video_content_type(content_type: str, url: str) -> str:
 
 
 def fetch_existing_autowini_ids(api: ApiClient) -> set[str]:
-    """Find Autowini listing IDs already stored in Cars.az descriptions."""
+    """Find Autowini listing IDs already stored in Avtoline descriptions."""
     found: set[str] = set()
     page = 0
     while True:
@@ -974,7 +974,7 @@ def main() -> int:
     if args.skip_existing:
         existing_ids = fetch_existing_autowini_ids(api)
         if existing_ids:
-            print(f"Skipping {len(existing_ids)} Autowini listing(s) already in Cars.az.")
+            print(f"Skipping {len(existing_ids)} Autowini listing(s) already in Avtoline.")
 
     imported = 0
     skipped = 0

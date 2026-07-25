@@ -20,7 +20,7 @@ Production hosts: `avtoline.az` (public), `avtoline.az/api` (API). See `docs/DOM
 | Freshness after admin edits | On-demand `revalidatePath` / `revalidateTag` (≤60s TTL fallback) |
 | Private surfaces | `noindex` on auth, account, dashboard; sold / non-ACTIVE listings |
 
-**Current product note:** Avtosalonlar catalog (`/dealers`, `/avtosalonlar`) is temporarily redirected and **excluded from the sitemap**. Re-enable dealer URLs + `AutoDealer` schema when the catalog returns.
+**Current product note:** Showroom program and public AI marketing are paused (`PUBLIC_SHOWROOM_PROGRAM_ENABLED` / `PUBLIC_AI_FEATURES_ENABLED` = false). `/dealers`, `/avtosalonlar`, and `/help/dealers` redirect home; AI price-analysis / smart-search copy is commented or sanitized. Re-enable the flags + badges + `AutoDealer` schema together when those products return.
 
 Locale is cookie-driven (`lang` on `<html>`). There are **no separate hreflang URLs** yet — document before adding multi-URL locales.
 
@@ -112,7 +112,9 @@ SearchAction on `WebSite` targets `/cars?make={search_term_string}` (catalog mak
 | Detail | `<article>` with `<header>` (`h1` first), `<section>` for specs/description, `<aside>` for buy box |
 | Dates | `<time dateTime="…">` on listing cards and detail |
 | Auth | Auth chrome + `<main>`; `noindex` |
-| Footer mesh | Popular make/city hub links from `/api/seo/hubs` |
+| Footer mesh | Popular make / model / city hub links from `/api/seo/hubs` |
+| Breadcrumbs | `<nav aria-label>` + `<ol>`; current crumb `aria-current="page"` |
+| Pagination | `<nav aria-label>` with `rel="prev|next"` on links |
 
 Do not nest `<main>` inside `<main>` (dashboard content uses `<section>`).
 
@@ -120,11 +122,22 @@ Do not nest `<main>` inside `<main>` (dashboard content uses `<section>`).
 
 ## 7. Sitemap & robots
 
-**Sitemap includes:** `/`, `/cars`, info pages, ACTIVE car listing URLs, make/model/city landings.
+Professional sitemap **index** (not a single flat file):
 
-**Sitemap omits (while disabled):** `/dealers`, dealer slugs.
+| URL | Contents |
+|---|---|
+| `/sitemap.xml` | Index pointing at child sitemaps |
+| `/sitemaps/pages.xml` | `/`, `/cars`, published help/legal info |
+| `/sitemaps/hubs.xml` | Make / model / city path hubs (`count ≥ 1`) |
+| `/sitemaps/listings/{n}` | ACTIVE listings (sharded at 40k URLs) + primary `image:image` |
 
-**Robots:** disallow auth, account, dashboard, API paths — see `apps/public/src/app/robots.ts`.
+Implementation: `apps/public/src/app/sitemap.xml/route.ts` + `sitemaps/*`, helpers in `shared/libs/seo/sitemapXml.ts`. Backend `/api/seo/sitemap` supplies listing paths, `lastModified`, and `imageUrl`.
+
+**Sitemap omits (while disabled):** `/dealers`, dealer slugs, auth/account/dashboard, query-facet URLs, hub `?page=` URLs.
+
+**Hub pagination SEO:** page 2+ → `noindex,follow` with canonical to page 1.
+
+**Robots:** disallow auth, account, dashboard, API paths, paused showroom routes — see `apps/public/src/app/robots.ts`. `Sitemap:` points at `/sitemap.xml`.
 
 ---
 
@@ -144,3 +157,18 @@ Do not nest `<main>` inside `<main>` (dashboard content uses `<section>`).
 ## 9. Search Console
 
 Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` so root `generateMetadata` emits `verification.google`. Until the property is ready, leave unset — do not commit placeholder tokens.
+
+---
+
+## 10. Core Web Vitals (public catalog)
+
+Goal: **chrome instant, cards can stream**.
+
+| Lever | Practice |
+|---|---|
+| FCP | RSC shell (navbar/footer chrome, h1); footer SEO hubs in `Suspense`; filters code-split |
+| LCP | First 4 listing images `priority` + `fetchPriority=high`; Inter with `latin-ext` + `cyrillic`; AVIF/WebP |
+| JS | I18n loads **one** locale (`@cars/shared/i18n/runtime`); catalog meta/popularMakes after `requestIdleCallback` |
+| Caching | `serverApiGet` tags + 60s ISR; long-cache `/_next/static` |
+
+Measure with production build (`next build && next start`) + Lighthouse / CrUX — not `next dev`.

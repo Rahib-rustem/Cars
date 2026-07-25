@@ -2489,8 +2489,8 @@
     "578": {
       "makeId": "578",
       "makeName": "OMODA JAECOO",
-      "status": "empty_on_turbo",
-      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "status": "empty_on_source",
+      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
       "updatedAt": "2026-07-20T08:47:52.940855+00:00"
     },
@@ -2921,8 +2921,8 @@
     "632": {
       "makeId": "632",
       "makeName": "Yangwang",
-      "status": "empty_on_turbo",
-      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "status": "empty_on_source",
+      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
       "updatedAt": "2026-07-20T08:47:52.941463+00:00"
     },
@@ -3201,16 +3201,16 @@
     "858": {
       "makeId": "858",
       "makeName": "Evolution",
-      "status": "empty_on_turbo",
-      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "status": "empty_on_source",
+      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
       "updatedAt": "2026-07-20T08:47:52.941665+00:00"
     },
     "861": {
       "makeId": "861",
       "makeName": "Shandong",
-      "status": "empty_on_turbo",
-      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "status": "empty_on_source",
+      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
       "updatedAt": "2026-07-20T08:47:52.941806+00:00"
     },
@@ -3241,8 +3241,8 @@
     "869": {
       "makeId": "869",
       "makeName": "Shelby",
-      "status": "empty_on_turbo",
-      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "status": "empty_on_source",
+      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
       "updatedAt": "2026-07-20T08:47:52.941969+00:00"
     },
@@ -3273,15 +3273,15 @@
     "884": {
       "makeId": "884",
       "makeName": "Cengo",
-      "status": "empty_on_turbo",
-      "note": "turbo.az autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "status": "empty_on_source",
+      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
       "updatedAt": "2026-07-20T08:47:52.942034+00:00"
     }
   },
   "summary": {
     "ok": 358,
-    "empty_on_turbo": 6,
+    "empty_on_source": 6,
     "skipped_rate_limit": 0,
     "failed": 0,
     "in_progress": 0,
@@ -3301,5 +3301,5 @@
     ]
   },
   "updatedAt": "2026-07-20T10:43:46.173609+00:00",
-  "note": "Per-make status in makes{}. skipped_rate_limit / empty_on_turbo / ok are in completedMakeIds (resume skips). failed stays out of completedMakeIds so --resume retries. Re-run rate-limited with --force-refetch --make-id <id>."
+  "note": "Per-make status in makes{}. skipped_rate_limit / empty_on_source / ok are in completedMakeIds (resume skips). failed stays out of completedMakeIds so --resume retries. Re-run rate-limited with --force-refetch --make-id <id>."
 }

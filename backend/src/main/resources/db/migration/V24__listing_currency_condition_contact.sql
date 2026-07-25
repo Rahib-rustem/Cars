@@ -1,4 +1,4 @@
--- Price currency, Turbo-style condition flags, listing contact overrides
+-- Price currency, vehicle condition flags, listing contact overrides
 ALTER TABLE cars
     ADD COLUMN IF NOT EXISTS price_currency VARCHAR(3) NOT NULL DEFAULT 'AZN',
     ADD COLUMN IF NOT EXISTS has_hit BOOLEAN NOT NULL DEFAULT FALSE,

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { Button, cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -64,9 +65,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   );
 
   const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
-  const typeLabel = businessType === 'IMPORTER'
-    ? t('business.type.importer')
-    : t('business.type.showroom');
+  const typeLabel = !PUBLIC_SHOWROOM_PROGRAM_ENABLED
+    ? t('dash.account')
+    : businessType === 'IMPORTER'
+      ? t('business.type.importer')
+      : t('business.type.showroom');
   const displayName = companyName || personName || typeLabel;
 
   return (

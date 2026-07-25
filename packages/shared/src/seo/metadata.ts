@@ -96,13 +96,21 @@ export function buildDealerPageMeta(dealer: DealerPublic): PageMeta {
 }
 
 /** Convert PageMeta → Next.js Metadata object */
-export function toNextMetadata(meta: PageMeta) {
+export function toNextMetadata(
+  meta: PageMeta,
+  options?: { index?: boolean; follow?: boolean },
+) {
+  const index = options?.index ?? true;
+  const follow = options?.follow ?? true;
   return {
     title: meta.title,
     description: meta.description,
     alternates: { canonical: meta.canonical },
     openGraph: meta.openGraph,
     twitter: meta.twitter,
+    ...(index && follow
+      ? {}
+      : { robots: { index, follow } }),
   };
 }
 

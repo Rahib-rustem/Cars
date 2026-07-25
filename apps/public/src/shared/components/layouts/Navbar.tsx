@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
@@ -54,11 +55,12 @@ export function Navbar() {
   const accountEmail = displayAccountEmail(user?.email);
   const phone = displayPhone(user?.phone);
 
-  const menuLabel = isDealer ? t('nav.accountSalon') : t('account.title');
-  const menuTitle = isDealer
+  const showSalonIdentity = PUBLIC_SHOWROOM_PROGRAM_ENABLED && isDealer;
+  const menuLabel = showSalonIdentity ? t('nav.accountSalon') : t('account.title');
+  const menuTitle = showSalonIdentity
     ? companyName || personName || accountEmail || t('nav.accountNameMissing')
     : personName || phone || t('nav.accountNameMissing');
-  const menuTitleClass = isDealer
+  const menuTitleClass = showSalonIdentity
     ? 'mt-0.5 truncate text-sm font-semibold text-gray-900'
     : `mt-0.5 truncate text-sm font-semibold text-gray-900 ${!personName && phone ? 'tabular-nums' : ''}`;
 

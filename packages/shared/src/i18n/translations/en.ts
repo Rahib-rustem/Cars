@@ -26,7 +26,9 @@ const en: TranslationDictionary = {
   'nav.primary': 'Primary navigation',
 
   'home.meta.title':       'Avtoline — Car marketplace',
-  'home.meta.description': 'Azerbaijan\'s largest car listings platform. Find the best deal with AI-powered price analysis.',
+  // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+  // 'home.meta.description': 'Azerbaijan\'s largest car listings platform. Find the best deal with AI-powered price analysis.',
+  'home.meta.description': 'Azerbaijan\'s car listings platform. Find the right car among thousands of listings.',
   'home.h1': 'Car listings',
 
   'seo.hub.make.title': '{{make}} cars for sale',
@@ -36,6 +38,7 @@ const en: TranslationDictionary = {
   'seo.hub.city.title': 'Cars for sale in {{city}}',
   'seo.hub.city.desc': '{{count}} active car listings in {{city}}.',
   'seo.hub.popularMakes': 'Popular makes',
+  'seo.hub.popularModels': 'Popular models',
   'seo.hub.popularCities': 'Popular cities',
 
 
@@ -115,7 +118,9 @@ const en: TranslationDictionary = {
   'auth.error.otp.length':          'Enter 6-digit code',
 
   'hero.title':            'Find your dream car',
-  'hero.subtitle':         'Find the best deal among thousands of listings with AI-powered price analysis',
+  // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+  // 'hero.subtitle': 'Find the best deal among thousands of listings with AI-powered price analysis',
+  'hero.subtitle':         'Find the right car among thousands of listings',
   'hero.search.all.makes': 'All makes',
   'hero.search.max.price': 'Max price (AZN)',
 
@@ -1038,10 +1043,15 @@ const en: TranslationDictionary = {
   'admin.permissionResourceAdminUsers': 'Admin users',
   'admin.permissionResourceRoles': 'Roles',
   'admin.permissionResourceContent': 'Content (CMS)',
+  // Platform settings (top-level — not under CMS)
+  'admin.settings.title': 'Platform settings',
+  'admin.settings.hint': 'Support email, mobile number, and business hours',
+  'admin.settings.saved': 'Settings saved',
+  'admin.settings.denied': 'Only admins with permission can manage platform settings',
+
   'admin.content.title': 'Content',
-  'admin.content.subtitle': 'Info pages, FAQ, legal text, and platform settings',
+  'admin.content.subtitle': 'Info pages, FAQ, and legal text',
   'admin.content.tabPages': 'Pages',
-  'admin.content.tabSettings': 'Platform settings',
   'admin.content.page': 'Page',
   'admin.content.locale': 'Locale',
   'admin.content.status': 'Status',
@@ -1138,8 +1148,6 @@ const en: TranslationDictionary = {
   'admin.content.linkN': 'Link {{n}}',
   'admin.content.addLink': 'Add link',
   'admin.content.unsupportedType': 'No visual editor for this content type',
-  'admin.content.settingsSaved': 'Settings saved',
-  'admin.content.settingsDenied': 'Only super admin can manage platform settings',
   'admin.content.groupCompany': 'Company',
   'admin.content.groupHelp': 'Help',
   'admin.content.groupLegal': 'Legal',
@@ -1163,7 +1171,6 @@ const en: TranslationDictionary = {
   'admin.content.deletedNamed': '{{pageName}} ({{locale}}) deleted',
   'admin.content.unpublishConfirmNamed': '{{pageName}} ({{locale}}) will be hidden on the site. Continue?',
   'admin.content.publishedLive': 'Published — site is updating',
-  'admin.content.settingsHint': 'Support email, mobile number, and business hours',
   'admin.content.pages.about': 'About',
   'admin.content.pages.contact': 'Contact',
   'admin.content.pages.faq': 'FAQ',
@@ -1282,6 +1289,8 @@ const en: TranslationDictionary = {
   'whyus.ai.desc':          'For every listing, AI analyses the market and informs you about fair pricing.',
   'whyus.verified.title':   'Verified showrooms',
   'whyus.verified.desc':    'Official showrooms are verified. Buy from a trusted seller.',
+  'whyus.safeChat.title':   'Safe messaging',
+  'whyus.safeChat.desc':    'Chat with sellers on-platform after OTP verification.',
   'whyus.video.title':      'Video Listings',
   'whyus.video.desc':       'Pictures not enough? Show the car fully with video. Fast loading via HLS stream.',
   'whyus.vin.title':        'VIN Check',

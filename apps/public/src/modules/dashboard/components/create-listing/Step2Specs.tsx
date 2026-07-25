@@ -10,6 +10,7 @@ import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/lis
 import type { TranslationKey } from '@cars/shared/i18n';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import type { ListingFormState } from './listingFormSchema';
+import { PUBLIC_AI_FEATURES_ENABLED } from '@cars/shared/product';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { CascadeSpecFields } from './CascadeSpecFields';
 import { EngineSpecCascade } from './EngineSpecCascade';
@@ -208,7 +209,8 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
         </div>
       </div>
 
-      {!hideSuggestions && (
+      {/* TEMP: AI suggestions UI paused — restore with PUBLIC_AI_FEATURES_ENABLED */}
+      {PUBLIC_AI_FEATURES_ENABLED && !hideSuggestions && (
         <AiSuggestionsPanel
           suggestions={suggestions}
           onApply={(patch) => {

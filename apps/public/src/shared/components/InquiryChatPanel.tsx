@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { Button, Skeleton } from '@/design-system';
 import { ArrowLeftIcon, BadgeCheckIcon, PhoneIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -89,7 +90,7 @@ export function InquiryChatPanel({
           <div className="min-w-0 flex-1">
             <p className="text-xs text-gray-500">{counterpartRole}</p>
             <div className="flex min-w-0 items-center gap-1.5">
-              {dealerSlug ? (
+              {PUBLIC_SHOWROOM_PROGRAM_ENABLED && dealerSlug ? (
                 <Link
                   href={`/dealers/${dealerSlug}`}
                   className="truncate text-base font-semibold text-primary-600 hover:underline"
@@ -99,7 +100,7 @@ export function InquiryChatPanel({
               ) : (
                 <h2 className="truncate text-base font-semibold text-gray-900">{counterpartName}</h2>
               )}
-              {dealerVerified && (
+              {PUBLIC_SHOWROOM_PROGRAM_ENABLED && dealerVerified ? (
                 <span
                   className="inline-flex shrink-0 text-emerald-600"
                   title={t('dealer.verified')}
@@ -107,7 +108,7 @@ export function InquiryChatPanel({
                 >
                   <BadgeCheckIcon size={16} />
                 </span>
-              )}
+              ) : null}
             </div>
             {listingHref && listingLabel && (
               <Link

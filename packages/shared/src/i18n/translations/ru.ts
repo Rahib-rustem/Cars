@@ -12,7 +12,9 @@ const ru: TranslationDictionary = {
   'nav.search':    'Поиск',
 
   'home.meta.title':       'Avtoline — Купля-продажа автомобилей',
-  'home.meta.description': 'Крупнейшая платформа автомобильных объявлений в Азербайджане. Найдите лучшую сделку с AI-анализом цен.',
+  // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+  // 'home.meta.description': 'Крупнейшая платформа автомобильных объявлений в Азербайджане. Найдите лучшую сделку с AI-анализом цен.',
+  'home.meta.description': 'Платформа автомобильных объявлений в Азербайджане. Найдите подходящий автомобиль среди тысяч объявлений.',
   'home.h1': 'Автомобильные объявления',
   'seo.hub.make.title': '{{make}} — автомобили в продаже',
   'seo.hub.make.desc': '{{count}} активных объявлений {{make}}. Фильтруйте по цене и городу.',
@@ -21,6 +23,7 @@ const ru: TranslationDictionary = {
   'seo.hub.city.title': 'Автомобили в {{city}}',
   'seo.hub.city.desc': '{{count}} активных объявлений в городе {{city}}.',
   'seo.hub.popularMakes': 'Популярные марки',
+  'seo.hub.popularModels': 'Популярные модели',
   'seo.hub.popularCities': 'Популярные города',
   'nav.skipToContent': 'Перейти к содержимому',
   'nav.primary': 'Основная навигация',
@@ -101,7 +104,9 @@ const ru: TranslationDictionary = {
   'auth.error.otp.length':          'Введите 6-значный код',
 
   'hero.title':            'Найдите автомобиль мечты',
-  'hero.subtitle':         'С помощью AI анализа цен найдите лучшую сделку среди тысяч объявлений',
+  // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
+  // 'hero.subtitle': 'С помощью AI анализа цен найдите лучшую сделку среди тысяч объявлений',
+  'hero.subtitle':         'Найдите подходящий автомобиль среди тысяч объявлений',
   'hero.search.all.makes': 'Все марки',
   'hero.search.max.price': 'Макс. цена (AZN)',
 
@@ -1037,10 +1042,15 @@ const ru: TranslationDictionary = {
   'admin.permissionResourceAdminUsers': 'Администраторы',
   'admin.permissionResourceRoles': 'Роли',
   'admin.permissionResourceContent': 'Контент (CMS)',
+  // Platform settings (top-level — not under CMS)
+  'admin.settings.title': 'Настройки платформы',
+  'admin.settings.hint': 'Email поддержки, мобильный номер и часы работы',
+  'admin.settings.saved': 'Настройки сохранены',
+  'admin.settings.denied': 'Управлять настройками платформы могут только админы с доступом',
+
   'admin.content.title': 'Контент',
-  'admin.content.subtitle': 'Инфо-страницы, FAQ, юридические тексты и настройки платформы',
+  'admin.content.subtitle': 'Инфо-страницы, FAQ и юридические тексты',
   'admin.content.tabPages': 'Страницы',
-  'admin.content.tabSettings': 'Настройки платформы',
   'admin.content.page': 'Страница',
   'admin.content.locale': 'Язык',
   'admin.content.status': 'Статус',
@@ -1137,8 +1147,6 @@ const ru: TranslationDictionary = {
   'admin.content.linkN': 'Ссылка {{n}}',
   'admin.content.addLink': 'Добавить ссылку',
   'admin.content.unsupportedType': 'Визуальный редактор для этого типа недоступен',
-  'admin.content.settingsSaved': 'Настройки сохранены',
-  'admin.content.settingsDenied': 'Только супер-админ может управлять настройками платформы',
   'admin.content.groupCompany': 'Компания',
   'admin.content.groupHelp': 'Помощь',
   'admin.content.groupLegal': 'Правовое',
@@ -1162,7 +1170,6 @@ const ru: TranslationDictionary = {
   'admin.content.deletedNamed': '{{pageName}} ({{locale}}) удалена',
   'admin.content.unpublishConfirmNamed': '«{{pageName}} ({{locale}})» будет скрыта на сайте. Продолжить?',
   'admin.content.publishedLive': 'Опубликовано — сайт обновляется',
-  'admin.content.settingsHint': 'Email поддержки, мобильный номер и часы работы',
   'admin.content.pages.about': 'О нас',
   'admin.content.pages.contact': 'Контакты',
   'admin.content.pages.faq': 'FAQ',
@@ -1281,6 +1288,8 @@ const ru: TranslationDictionary = {
   'whyus.ai.desc':          'Для каждого объявления AI анализирует рынок и информирует о справедливой цене.',
   'whyus.verified.title':   'Верифицированные салоны',
   'whyus.verified.desc':    'Официальные салоны верифицированы. Покупайте у проверенных продавцов.',
+  'whyus.safeChat.title':   'Безопасная переписка',
+  'whyus.safeChat.desc':    'Пишите продавцу на платформе после OTP-подтверждения.',
   'whyus.video.title':      'Видеообъявления',
   'whyus.video.desc':       'Фото не хватает? Покажите авто полностью с помощью видео. Быстрая загрузка через HLS.',
   'whyus.vin.title':        'Проверка VIN',

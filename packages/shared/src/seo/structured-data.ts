@@ -2,6 +2,7 @@ import type { Car, DealerPublic } from '@cars/types';
 import type { FaqPageContent } from '../info/types';
 import { fuelTypeKey, transmissionTypeKey } from '../index';
 import { getT } from '../i18n';
+import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '../product/flags';
 import { absoluteUrl, getSiteUrl, SITE_NAME, SITE_SUPPORT_EMAIL } from './site';
 
 const tAz = getT('az');
@@ -57,7 +58,8 @@ export function carListingSchema(car: Car) {
           : 'https://schema.org/OutOfStock',
       url: absoluteUrl(`/cars/${car.slug}`),
       seller: compact({
-        '@type': car.dealerId != null ? 'AutoDealer' : 'Person',
+        '@type':
+          PUBLIC_SHOWROOM_PROGRAM_ENABLED && car.dealerId != null ? 'AutoDealer' : 'Person',
         name: car.dealerName || car.ownerName || car.contactName || undefined,
       }),
     },

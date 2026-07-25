@@ -53,13 +53,13 @@ public class ContentPageService {
         ContentPage page = contentPageRepository
                 .findByPageIdAndLocaleAndStatus(pageId, locale, ContentPageStatus.PUBLISHED)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CONTENT_PAGE_NOT_FOUND, "pageId", pageId));
-        return ContentPageResponse.from(page);
+        return toResponse(page);
     }
 
     @Transactional(readOnly = true)
     public List<ContentPageResponse> listAll() {
         return contentPageRepository.findAllByOrderByPageIdAscLocaleAsc().stream()
-                .map(ContentPageResponse::from)
+                .map(this::toResponse)
                 .toList();
     }
 
@@ -67,7 +67,7 @@ public class ContentPageService {
     public ContentPageResponse getById(Long id) {
         ContentPage page = contentPageRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CONTENT_PAGE_NOT_FOUND));
-        return ContentPageResponse.from(page);
+        return toResponse(page);
     }
 
     @Transactional(readOnly = true)
@@ -82,6 +82,8 @@ public class ContentPageService {
     @Transactional(readOnly = true)
     public List<ContentSitemapEntry> sitemapEntries() {
         return contentPageRepository.findAllByStatusOrderByPageIdAscLocaleAsc(ContentPageStatus.PUBLISHED).stream()
+                // Showroom onboarding guide is temporarily off the public site.
+                .filter(page -> !"dealers-help".equals(page.getPageId()))
                 .map(page -> ContentSitemapEntry.builder()
                         .pageId(page.getPageId())
                         .locale(page.getLocale())
@@ -113,7 +115,7 @@ public class ContentPageService {
 
         ContentPage saved = contentPageRepository.save(page);
         saveRevision(saved, admin, request.revisionNote());
-        return ContentPageResponse.from(saved);
+        return toResponse(saved);
     }
 
     @Transactional
@@ -127,7 +129,7 @@ public class ContentPageService {
         ContentPage saved = contentPageRepository.save(page);
         saveRevision(saved, admin, "Published");
         frontendRevalidateService.revalidatePage(saved.getPageId());
-        return ContentPageResponse.from(saved);
+        return toResponse(saved);
     }
 
     @Transactional
@@ -139,7 +141,7 @@ public class ContentPageService {
         ContentPage saved = contentPageRepository.save(page);
         saveRevision(saved, admin, "Unpublished");
         frontendRevalidateService.revalidatePage(saved.getPageId());
-        return ContentPageResponse.from(saved);
+        return toResponse(saved);
     }
 
     @Transactional
@@ -155,7 +157,7 @@ public class ContentPageService {
         page.setUpdatedBy(admin);
         ContentPage saved = contentPageRepository.save(page);
         saveRevision(saved, admin, "Restored revision #" + revisionId);
-        return ContentPageResponse.from(saved);
+        return toResponse(saved);
     }
 
     @Transactional
@@ -177,7 +179,7 @@ public class ContentPageService {
         validatePageId(pageId);
         validateLocale(locale);
         return contentPageRepository.findByPageIdAndLocale(pageId, locale)
-                .map(ContentPageResponse::from)
+                .map(this::toResponse)
                 .orElseGet(() -> createFromSeed(admin, pageId, locale));
     }
 
@@ -210,7 +212,7 @@ public class ContentPageService {
                 .build();
         ContentPage saved = contentPageRepository.save(page);
         saveRevision(saved, admin, "Auto-provisioned from seed");
-        return ContentPageResponse.from(saved);
+        return toResponse(saved);
     }
 
     private JsonNode loadSeedContent(String pageId, String locale) {
@@ -276,6 +278,22 @@ public class ContentPageService {
                 .createdBy(admin)
                 .build();
         revisionRepository.save(revision);
+    }
+
+    private ContentPageResponse toResponse(ContentPage page) {
+        ContentPageResponse base = ContentPageResponse.from(page);
+        return ContentPageResponse.builder()
+                .id(base.id())
+                .pageId(base.pageId())
+                .locale(base.locale())
+                .status(base.status())
+                .content(ContentBrandCopy.rebrand(base.content(), objectMapper))
+                .createdAt(base.createdAt())
+                .updatedAt(base.updatedAt())
+                .publishedAt(base.publishedAt())
+                .updatedById(base.updatedById())
+                .updatedByEmail(base.updatedByEmail())
+                .build();
     }
 
     private void validatePageId(String pageId) {

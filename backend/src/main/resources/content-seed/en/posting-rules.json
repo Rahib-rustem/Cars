@@ -25,7 +25,6 @@
       "paragraphs": [
         "1.1. Core features are free at launch; limits prevent spam.",
         "1.2. Regular dealer: 5 active listings, 3 new per day, 30-day duration.",
-        "1.3. Verified salon: 50 active listings, 10 new per day, 90-day duration.",
         "1.4. Multiple active listings for the same car are not allowed.",
         "1.5. Sold or unavailable cars must not remain active.",
         "1.6. Replacing listing content with a completely different car is prohibited — create a new listing."
@@ -37,9 +36,7 @@
       "variant": "section",
       "paragraphs": [
         "2.1. At least 3 photos are required: front, rear, and interior (interior optional for damaged cars, but the overall minimum remains 3).",
-        "2.2. Maximum: private/regular seller — 21 photos; verified salon — 48.",
         "2.3. Photos must be of your real car; clear, focused, and well lit.",
-        "2.4. Prohibited: screenshots, frames, watermarks, copies from other sites, AI-generated or heavily edited images.",
         "2.5. Stickers or emojis hiding license plates or people are prohibited.",
         "2.6. No ads, phone numbers, or other platform logos in photos.",
         "2.7. Disclose accidents or serious defects clearly in the listing."
@@ -50,20 +47,17 @@
       "title": "3. Video",
       "variant": "section",
       "paragraphs": [
-        "3.1. Video recommended: regular dealer — 1; verified salon — 2.",
         "3.2. Video must show the real car; no ad overlays or third-party logos.",
         "3.3. Pornographic, sexual, or other adult content in video is prohibited."
       ]
     },
-
     {
       "id": "price",
       "title": "4. Price and credit",
       "variant": "section",
       "paragraphs": [
         "4.1. The price field must show the full sale price.",
-        "4.2. If sold on credit, state terms in the description; do not put down payment in the price field.",
-        "4.3. AI price badge is market guidance — sellers must not manipulate pricing."
+        "4.2. If sold on credit, state terms in the description; do not put down payment in the price field."
       ]
     },
     {
@@ -107,23 +101,11 @@
       ]
     },
     {
-      "id": "dealers",
-      "title": "9. Dealers and salons",
-      "variant": "section",
-      "paragraphs": [
-        "9.1. Commercial activity may move accounts to dealer limits.",
-        "9.2. Verified salon requires tax ID, address, showroom photos, and business documents.",
-        "9.3. \"Official\" badge only with approved brand authorization.",
-        "9.4. Showroom photos may only be used for that salon's listings."
-      ]
-    },
-    {
       "id": "support",
       "title": "10. Support",
       "variant": "section",
       "paragraphs": [
         "10.1. Technical and moderation: support.avtoline@gmail.com (business days, 09:00–18:00 UTC+4).",
-        "10.2. Dealer verification: dealers@avtoline.az",
         "10.3. Include listing ID or registration email in your message."
       ]
     }
