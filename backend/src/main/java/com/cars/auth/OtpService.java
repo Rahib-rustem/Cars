@@ -93,7 +93,7 @@ public class OtpService {
     // ─────────────────────────────────────────────
 
     @Transactional
-    public AuthResponse verifyOtp(String phone, String code) {
+    public AuthSession verifyOtp(String phone, String code) {
         OtpCode otp = otpRepository
                 .findFirstByPhoneAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(phone, LocalDateTime.now())
                 .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_OTP_EXPIRED));
@@ -129,7 +129,7 @@ public class OtpService {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_ACCOUNT_DISABLED);
         }
 
-        String token = jwtUtil.generateToken(
+        String accessToken = jwtUtil.generateToken(
                 org.springframework.security.core.userdetails.User
                         .withUsername(user.getEmail())
                         .password("{noop}")
@@ -137,8 +137,7 @@ public class OtpService {
                         .build()
         );
 
-        return AuthResponse.builder()
-                .token(token)
+        AuthResponse body = AuthResponse.builder()
                 .userId(user.getId())
                 .email(user.getEmail())
                 .firstName(user.getFirstName())
@@ -146,6 +145,7 @@ public class OtpService {
                 .phone(user.getPhone())
                 .role(user.getRole())
                 .build();
+        return new AuthSession(body, accessToken);
     }
 
     // ─────────────────────────────────────────────

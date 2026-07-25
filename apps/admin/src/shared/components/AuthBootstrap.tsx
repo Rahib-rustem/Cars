@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { PageLoader } from '@cars/ui/components';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   clearCredentials,
@@ -6,17 +7,18 @@ import {
   setUserFromMe,
   selectAuthLoading,
 } from '@/store/slices/authSlice';
-import { useLazyGetMeQuery } from '@/services/endpoints/auth/authApi';
+import { useLazyGetMeQuery, useLazyEnsureCsrfQuery } from '@/services/endpoints/auth/authApi';
 import { TOKEN_KEY } from '@/services/interceptors/prepareAdminHeaders';
+import { t } from '@/shared/utils/t';
 
 /**
- * Bootstraps auth state from localStorage token on app load.
- * Replaces AuthContext.checkAuth — uses RTK Query + Redux slice.
+ * Bootstraps auth from HttpOnly ACCESS_TOKEN via GET /auth/me.
  */
 export function AuthBootstrap({ children }: { children: ReactNode }) {
   const dispatch   = useAppDispatch();
   const isLoading  = useAppSelector(selectAuthLoading);
   const [getMe]    = useLazyGetMeQuery();
+  const [ensureCsrf] = useLazyEnsureCsrfQuery();
   const startedRef = useRef(false);
 
   useEffect(() => {
@@ -24,14 +26,14 @@ export function AuthBootstrap({ children }: { children: ReactNode }) {
     startedRef.current = true;
 
     async function bootstrap() {
-      const token = localStorage.getItem(TOKEN_KEY);
-      if (!token) {
-        dispatch(setAuthLoading(false));
-        return;
-      }
+      // Drop legacy JWT from older builds
+      try {
+        localStorage.removeItem(TOKEN_KEY);
+      } catch { /* noop */ }
 
       dispatch(setAuthLoading(true));
       try {
+        await ensureCsrf().unwrap();
         const data = await getMe().unwrap();
         if (data.role !== 'ADMIN') {
           dispatch(clearCredentials());
@@ -45,12 +47,11 @@ export function AuthBootstrap({ children }: { children: ReactNode }) {
       }
     }
 
-    bootstrap();
-  }, [dispatch, getMe]);
+    void bootstrap();
+  }, [dispatch, getMe, ensureCsrf]);
 
-  // Prevent flash of protected content before bootstrap completes
-  if (isLoading && localStorage.getItem(TOKEN_KEY)) {
-    return null;
+  if (isLoading) {
+    return <PageLoader text={t('admin.loading')} className="h-screen" />;
   }
 
   return children;

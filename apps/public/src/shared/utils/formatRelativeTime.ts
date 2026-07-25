@@ -1,3 +1,4 @@
+import { formatShortDate } from '@cars/shared';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 type Translate = (key: TranslationKey, replacements?: Record<string, string>) => string;
@@ -15,9 +16,5 @@ export function formatRelativeTime(isoDate: string, t: Translate): string {
   if (diffHours < 24) return t('time.hoursAgo', { count: String(diffHours) });
   if (diffDays < 7) return t('time.daysAgo', { count: String(diffDays) });
 
-  return date.toLocaleDateString(undefined, {
-    month: 'short',
-    day: 'numeric',
-    year: date.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined,
-  });
+  return formatShortDate(isoDate);
 }

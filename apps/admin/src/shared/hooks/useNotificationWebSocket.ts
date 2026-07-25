@@ -10,15 +10,16 @@ import {
   setUnreadCount,
 } from '@/store/slices/notificationsSlice';
 import { incrementPendingModeration } from '@/store/slices/sidebarSlice';
-import { selectAuthToken, selectIsAuthenticated } from '@/store/slices/authSlice';
+import { selectIsAuthenticated } from '@/store/slices/authSlice';
 import { useWebSocket, type WebSocketMessage } from './useWebSocket';
 
 const LAST_SEEN_KEY = 'admin_notifications_last_seen';
 
-function buildWsUrl(token: string): string {
+/** Cookie auth: ACCESS_TOKEN sent on handshake (dev Vite proxies /ws). */
+function buildWsUrl(): string {
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
   const host = import.meta.env.VITE_WS_HOST ?? window.location.host;
-  return `${protocol}//${host}/ws/notifications?token=${encodeURIComponent(token)}`;
+  return `${protocol}//${host}/ws/notifications`;
 }
 
 function isNotificationPayload(value: unknown): value is Notification {
@@ -63,13 +64,12 @@ interface Options {
 export function useNotificationWebSocket(options: Options = {}) {
   const { enabled = true, onNewNotification } = options;
   const dispatch = useAppDispatch();
-  const token = useAppSelector(selectAuthToken);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const sendRef = useRef<(msg: WebSocketMessage) => void>(() => {});
 
   const wsUrl = useMemo(
-    () => (token ? buildWsUrl(token) : ''),
-    [token],
+    () => (isAuthenticated ? buildWsUrl() : ''),
+    [isAuthenticated],
   );
 
   const pushNotification = useCallback((notification: Notification) => {
@@ -135,7 +135,7 @@ export function useNotificationWebSocket(options: Options = {}) {
 
   const ws = useWebSocket({
     url: wsUrl,
-    enabled: enabled && isAuthenticated && !!token,
+    enabled: enabled && isAuthenticated && !!wsUrl,
     onMessage: handleMessage,
     onOpen: handleOpen,
   });

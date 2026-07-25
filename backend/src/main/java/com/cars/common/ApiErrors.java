@@ -44,6 +44,10 @@ public final class ApiErrors {
         return forbidden(ErrorCode.AUTH_FORBIDDEN);
     }
 
+    public static ApiException tooManyRequests(ErrorCode code) {
+        return of(code, HttpStatus.TOO_MANY_REQUESTS);
+    }
+
     public static ApiException serviceUnavailable(ErrorCode code) {
         return of(code, HttpStatus.SERVICE_UNAVAILABLE);
     }

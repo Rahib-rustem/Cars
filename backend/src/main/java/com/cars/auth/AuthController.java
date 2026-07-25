@@ -1,11 +1,16 @@
 package com.cars.auth;
 
 import com.cars.auth.dto.*;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.user.User;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -17,6 +22,16 @@ public class AuthController {
 
     private final AuthService authService;
     private final OtpService otpService;
+    private final AuthCookieService authCookieService;
+
+    @GetMapping("/csrf")
+    public ResponseEntity<Map<String, String>> csrf(CsrfToken csrfToken) {
+        return ResponseEntity.ok(Map.of(
+                "headerName", csrfToken.getHeaderName(),
+                "parameterName", csrfToken.getParameterName(),
+                "token", csrfToken.getToken()
+        ));
+    }
 
     @GetMapping("/admin/setup-status")
     public ResponseEntity<AdminSetupStatusResponse> adminSetupStatus() {
@@ -24,18 +39,43 @@ public class AuthController {
     }
 
     @PostMapping("/admin/register")
-    public ResponseEntity<AuthResponse> adminRegister(@Valid @RequestBody AdminRegisterRequest request) {
-        return ResponseEntity.status(201).body(authService.adminRegister(request));
+    public ResponseEntity<AuthResponse> adminRegister(
+            @Valid @RequestBody AdminRegisterRequest request,
+            HttpServletResponse response
+    ) {
+        AuthSession session = authService.adminRegister(request);
+        authCookieService.setAccessToken(response, session.accessToken());
+        return ResponseEntity.status(201).body(session.body());
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
-        return ResponseEntity.ok(authService.login(request));
+    public ResponseEntity<AuthResponse> login(
+            @Valid @RequestBody LoginRequest request,
+            HttpServletRequest httpRequest,
+            HttpServletResponse response
+    ) {
+        AuthSession session = authService.login(request, clientIp(httpRequest));
+        authCookieService.setAccessToken(response, session.accessToken());
+        return ResponseEntity.ok(session.body());
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Map<String, String>> logout(HttpServletResponse response) {
+        authCookieService.clearAccessToken(response);
+        return ResponseEntity.ok(Map.of("message", "Logged out"));
     }
 
     @GetMapping("/me")
-    public ResponseEntity<AuthResponse> me(@AuthenticationPrincipal User user) {
-        return ResponseEntity.ok(authService.me(user));
+    public ResponseEntity<AuthResponse> me(
+            @AuthenticationPrincipal User user,
+            HttpServletResponse response
+    ) {
+        if (user == null) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
+        AuthSession session = authService.me(user);
+        authCookieService.setAccessToken(response, session.accessToken());
+        return ResponseEntity.ok(session.body());
     }
 
     @PostMapping("/forgot-password")
@@ -60,7 +100,20 @@ public class AuthController {
     }
 
     @PostMapping("/otp/verify")
-    public ResponseEntity<AuthResponse> verifyOtp(@Valid @RequestBody OtpVerifyRequest request) {
-        return ResponseEntity.ok(otpService.verifyOtp(request.getPhone(), request.getCode()));
+    public ResponseEntity<AuthResponse> verifyOtp(
+            @Valid @RequestBody OtpVerifyRequest request,
+            HttpServletResponse response
+    ) {
+        AuthSession session = otpService.verifyOtp(request.getPhone(), request.getCode());
+        authCookieService.setAccessToken(response, session.accessToken());
+        return ResponseEntity.ok(session.body());
+    }
+
+    private static String clientIp(HttpServletRequest request) {
+        String forwarded = request.getHeader("X-Forwarded-For");
+        if (forwarded != null && !forwarded.isBlank()) {
+            return forwarded.split(",")[0].trim();
+        }
+        return request.getRemoteAddr();
     }
 }

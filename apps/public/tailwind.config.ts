@@ -14,7 +14,11 @@ const config: Config = {
         warning: tokens.colors.warning,
         error:   tokens.colors.error,
       },
-      fontFamily: tokens.fontFamily,
+      // next/font sets --font-inter; without it, Inter woff2 is preloaded but never applied.
+      fontFamily: {
+        ...tokens.fontFamily,
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+      },
       borderRadius: tokens.borderRadius,
       boxShadow: tokens.boxShadow,
       keyframes: {

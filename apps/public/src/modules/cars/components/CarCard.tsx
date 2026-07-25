@@ -96,8 +96,8 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
                 alt={`${title} ${car.year}`}
                 fill
                 priority={priority}
-                loading={priority ? 'eager' : 'lazy'}
-                fetchPriority={priority ? 'high' : 'auto'}
+                // next/image sets loading/fetchPriority when priority is true — don't override.
+                loading={priority ? undefined : 'lazy'}
                 className="object-cover"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />

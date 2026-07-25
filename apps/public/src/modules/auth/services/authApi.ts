@@ -1,4 +1,4 @@
-import { apiClient } from '@/shared/libs/api';
+import { apiClient, ensureCsrf } from '@/shared/libs/api';
 import type {
   AuthResponse,
   LoginRequest,
@@ -9,31 +9,30 @@ import type {
 
 export const authApi = {
   /** Dealer / buyer email+password login */
-  login(data: LoginRequest) {
+  async login(data: LoginRequest) {
+    await ensureCsrf();
     return apiClient.post<AuthResponse>('/auth/login', data);
   },
 
   /** Step 1 — send OTP to phone (buyer login) */
-  sendOtp(data: OtpSendRequest) {
+  async sendOtp(data: OtpSendRequest) {
+    await ensureCsrf();
     return apiClient.post<OtpSendResponse>('/auth/otp/send', data);
   },
 
-  /** Step 2 — verify OTP and receive JWT (buyer login) */
-  verifyOtp(data: OtpVerifyRequest) {
+  /** Step 2 — verify OTP; session cookie set by API */
+  async verifyOtp(data: OtpVerifyRequest) {
+    await ensureCsrf();
     return apiClient.post<AuthResponse>('/auth/otp/verify', data);
   },
 
-  /** Current session user (issues a fresh JWT when role/dealer changes). */
+  /** Current session user (refreshes HttpOnly JWT cookie). */
   me() {
     return apiClient.get<AuthResponse>('/auth/me').then((r) => r.data);
   },
 
-  /** Refresh token */
-  refresh(token: string) {
-    return apiClient.post<AuthResponse>('/auth/refresh', { token });
-  },
-
-  forgotPassword(data: { email: string; clientApp?: string }) {
+  async forgotPassword(data: { email: string; clientApp?: string }) {
+    await ensureCsrf();
     return apiClient.post<{ message: string; devResetUrl?: string }>('/auth/forgot-password', data);
   },
 
@@ -44,7 +43,8 @@ export const authApi = {
     ).then((res) => res.data);
   },
 
-  resetPassword(data: { token: string; newPassword: string }) {
+  async resetPassword(data: { token: string; newPassword: string }) {
+    await ensureCsrf();
     return apiClient.post<{ message: string }>('/auth/reset-password', data);
   },
 };

@@ -1,25 +1,36 @@
 package com.cars.config;
 
 import com.cars.auth.JwtAuthFilter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.csrf.CsrfTokenRequestHandler;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
+import org.springframework.util.StringUtils;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.function.Supplier;
 
 @Configuration
 @EnableWebSecurity
@@ -30,6 +41,7 @@ public class SecurityConfig {
     private final JwtAuthFilter jwtAuthFilter;
     private final JsonAuthenticationEntryPoint authenticationEntryPoint;
     private final JsonAccessDeniedHandler accessDeniedHandler;
+    private final Environment environment;
 
     @Value("${app.cors.allowed-origins}")
     private String allowedOrigins;
@@ -37,37 +49,89 @@ public class SecurityConfig {
     @Value("${app.cors.allowed-origin-patterns:}")
     private String allowedOriginPatterns;
 
+    @Value("${app.cookie.domain:}")
+    private String cookieDomain;
+
+    @Value("${app.cookie.secure:false}")
+    private boolean cookieSecure;
+
+    @Value("${app.cookie.same-site:Lax}")
+    private String cookieSameSite;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        boolean prod = Arrays.asList(environment.getActiveProfiles()).contains("prod");
+
+        CookieCsrfTokenRepository csrfRepo = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        csrfRepo.setCookieCustomizer(cookie -> {
+            cookie.path("/");
+            cookie.secure(cookieSecure);
+            cookie.sameSite(normalizeSameSite(cookieSameSite));
+            if (StringUtils.hasText(cookieDomain)) {
+                cookie.domain(cookieDomain.trim());
+            }
+        });
+
+        // Plain SPA CSRF (no XOR masking): cookie value == X-XSRF-TOKEN header value.
+        // Axios/fetch read XSRF-TOKEN cookie and echo it — XOR/BREACH masking breaks that.
         http
-            .csrf(AbstractHttpConfigurer::disable)
+            .csrf(csrf -> csrf
+                    .csrfTokenRepository(csrfRepo)
+                    .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
+                    .ignoringRequestMatchers("/ws/**")
+            )
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(ex -> ex
                     .authenticationEntryPoint(authenticationEntryPoint)
                     .accessDeniedHandler(accessDeniedHandler)
             )
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/cars/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/cities", "/api/cities/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/vehicle/**").permitAll()
-                .requestMatchers("/api/dealers/me/importer-application").hasAnyRole("BUYER", "DEALER")
-                .requestMatchers("/api/dealers/me/**").hasRole("DEALER")
-                .requestMatchers(HttpMethod.GET, "/api/dealers/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/seo/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/content/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/media/files/**").permitAll()
-                .requestMatchers(HttpMethod.HEAD, "/media/files/**").permitAll()
-                .requestMatchers("/api/dashboard/**").hasRole("DEALER")
-                .requestMatchers("/api/account/**").hasAnyRole("BUYER", "DEALER", "ADMIN")
-                .requestMatchers("/api/media/presign").hasAnyRole("DEALER", "BUYER", "ADMIN")
-                .requestMatchers(HttpMethod.PUT, "/api/media/local/**").hasAnyRole("DEALER", "BUYER", "ADMIN")
-                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                .requestMatchers("/ws/**").permitAll()   // WebSocket — JWT validated in handshake
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                .anyRequest().authenticated()
-            )
+            .headers(headers -> {
+                headers.contentTypeOptions(Customizer.withDefaults());
+                headers.frameOptions(frame -> frame.deny());
+                headers.referrerPolicy(referrer -> referrer.policy(
+                        ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN
+                ));
+                if (prod || cookieSecure) {
+                    headers.httpStrictTransportSecurity(hsts -> hsts
+                            .includeSubDomains(true)
+                            .maxAgeInSeconds(31_536_000)
+                    );
+                } else {
+                    headers.httpStrictTransportSecurity(hsts -> hsts.disable());
+                }
+            })
+            .authorizeHttpRequests(auth -> {
+                auth.requestMatchers("/api/auth/csrf", "/api/auth/login", "/api/auth/otp/**",
+                                "/api/auth/forgot-password", "/api/auth/reset-password/**",
+                                "/api/auth/admin/setup-status", "/api/auth/admin/register")
+                        .permitAll();
+                auth.requestMatchers("/api/auth/logout").permitAll();
+                auth.requestMatchers("/api/auth/me").authenticated();
+                auth.requestMatchers("/api/auth/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/cars/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/cities", "/api/cities/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/vehicle/**").permitAll();
+                auth.requestMatchers("/api/dealers/me/importer-application").hasAnyRole("BUYER", "DEALER");
+                auth.requestMatchers("/api/dealers/me/**").hasRole("DEALER");
+                auth.requestMatchers(HttpMethod.GET, "/api/dealers/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/seo/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/content/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/media/files/**").permitAll();
+                auth.requestMatchers(HttpMethod.HEAD, "/media/files/**").permitAll();
+                auth.requestMatchers("/api/dashboard/**").hasRole("DEALER");
+                auth.requestMatchers("/api/account/**").hasAnyRole("BUYER", "DEALER", "ADMIN");
+                auth.requestMatchers("/api/media/presign").hasAnyRole("DEALER", "BUYER", "ADMIN");
+                auth.requestMatchers(HttpMethod.PUT, "/api/media/local/**").hasAnyRole("DEALER", "BUYER", "ADMIN");
+                if (prod) {
+                    auth.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").denyAll();
+                } else {
+                    auth.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll();
+                }
+                auth.requestMatchers("/ws/**").permitAll();
+                auth.requestMatchers("/api/admin/**").hasRole("ADMIN");
+                auth.anyRequest().authenticated();
+            })
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
@@ -82,14 +146,14 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(
-                java.util.Arrays.stream(allowedOrigins.split(","))
+                Arrays.stream(allowedOrigins.split(","))
                         .map(String::trim)
                         .filter(s -> !s.isEmpty())
                         .toList()
         );
         if (allowedOriginPatterns != null && !allowedOriginPatterns.isBlank()) {
             config.setAllowedOriginPatterns(
-                    java.util.Arrays.stream(allowedOriginPatterns.split(","))
+                    Arrays.stream(allowedOriginPatterns.split(","))
                             .map(String::trim)
                             .filter(s -> !s.isEmpty())
                             .toList()
@@ -97,11 +161,44 @@ public class SecurityConfig {
         }
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
+        config.setExposedHeaders(List.of("X-XSRF-TOKEN"));
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", config);
         return source;
+    }
+
+    private static String normalizeSameSite(String sameSite) {
+        if (sameSite == null || sameSite.isBlank()) return "Lax";
+        String s = sameSite.trim();
+        if ("none".equalsIgnoreCase(s)) return "None";
+        if ("strict".equalsIgnoreCase(s)) return "Strict";
+        return "Lax";
+    }
+
+    /**
+     * Cookie double-submit CSRF for SPAs: force cookie write on every request and resolve
+     * the raw cookie/header value (no XOR masking).
+     */
+    static final class SpaCsrfTokenRequestHandler implements CsrfTokenRequestHandler {
+        private final CsrfTokenRequestAttributeHandler delegate = new CsrfTokenRequestAttributeHandler();
+
+        SpaCsrfTokenRequestHandler() {
+            // Ensure CookieCsrfTokenRepository loads/writes on every request for SPAs.
+            delegate.setCsrfRequestAttributeName(null);
+        }
+
+        @Override
+        public void handle(HttpServletRequest request, HttpServletResponse response, Supplier<CsrfToken> csrfToken) {
+            delegate.handle(request, response, csrfToken);
+            csrfToken.get();
+        }
+
+        @Override
+        public String resolveCsrfTokenValue(HttpServletRequest request, CsrfToken csrfToken) {
+            return delegate.resolveCsrfTokenValue(request, csrfToken);
+        }
     }
 }

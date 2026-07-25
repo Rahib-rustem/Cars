@@ -2,11 +2,18 @@
 
 import { useCallback, useState } from 'react';
 import { LISTING_MEDIA, validateImageFile, validateVideoFile } from '@cars/shared/media';
-import { apiClient, getAuthToken } from '@/shared/libs/api';
+import { apiClient } from '@/shared/libs/api';
 
 interface PresignedResponse {
   uploadUrl: string;
   publicUrl: string;
+}
+
+function readCsrfToken(): string | null {
+  if (typeof document === 'undefined') return null;
+  const match = document.cookie.split(';').map((p) => p.trim()).find((p) => p.startsWith('XSRF-TOKEN='));
+  if (!match) return null;
+  return decodeURIComponent(match.slice('XSRF-TOKEN='.length));
 }
 
 export async function uploadFileViaPresign(
@@ -21,12 +28,20 @@ export async function uploadFileViaPresign(
   });
 
   const headers: Record<string, string> = { 'Content-Type': file.type };
-  if (data.uploadUrl.includes('/api/media/local/')) {
-    const token = getAuthToken();
-    if (token) headers.Authorization = `Bearer ${token}`;
-  }
-
-  const res = await fetch(data.uploadUrl, { method: 'PUT', body: file, headers });
+  // Local media PUT goes through our API — send cookies + CSRF (not Bearer).
+  const isLocalApiUpload =
+    data.uploadUrl.includes('/api/media/local/') || data.uploadUrl.startsWith('/api/media/local/');
+  const res = await fetch(data.uploadUrl, {
+    method: 'PUT',
+    body: file,
+    headers: isLocalApiUpload
+      ? {
+          ...headers,
+          ...(readCsrfToken() ? { 'X-XSRF-TOKEN': readCsrfToken()! } : {}),
+        }
+      : headers,
+    credentials: isLocalApiUpload ? 'include' : 'omit',
+  });
   if (!res.ok) throw new Error('Upload failed');
   return data.publicUrl;
 }

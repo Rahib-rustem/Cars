@@ -33,6 +33,7 @@ public class AuthService {
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
+    private final LoginRateLimiter loginRateLimiter;
     @org.springframework.beans.factory.annotation.Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
 
@@ -50,7 +51,7 @@ public class AuthService {
 
     /** Bootstrap endpoint — only allowed when no admin profile exists (realestate pattern) */
     @Transactional
-    public AuthResponse adminRegister(AdminRegisterRequest request) {
+    public AuthSession adminRegister(AdminRegisterRequest request) {
         if (adminPermissionService.hasAnyAdmin()) {
             throw ApiErrors.forbidden(ErrorCode.AUTH_ADMIN_BOOTSTRAP_CLOSED);
         }
@@ -71,7 +72,7 @@ public class AuthService {
         user = userRepository.save(user);
         adminPermissionService.createFirstSuperAdminProfile(user);
 
-        return buildAuthResponse(user, null);
+        return buildAuthSession(user, null);
     }
 
     public AdminSetupStatusResponse adminSetupStatus() {
@@ -80,11 +81,15 @@ public class AuthService {
                 .build();
     }
 
-    public AuthResponse login(LoginRequest request) {
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_INVALID_CREDENTIALS));
+    public AuthSession login(LoginRequest request, String clientIp) {
+        String email = request.getEmail() != null ? request.getEmail().trim() : "";
+        if (loginRateLimiter.isBlocked(email, clientIp)) {
+            throw ApiErrors.tooManyRequests(ErrorCode.AUTH_LOGIN_RATE_LIMIT);
+        }
 
-        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+        User user = userRepository.findByEmail(email).orElse(null);
+        if (user == null || !passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+            loginRateLimiter.recordFailure(email, clientIp);
             throw ApiErrors.unauthorized(ErrorCode.AUTH_INVALID_CREDENTIALS);
         }
 
@@ -92,19 +97,21 @@ public class AuthService {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_ACCOUNT_DISABLED);
         }
 
+        loginRateLimiter.clear(email, clientIp);
+
         Long dealerId = dealerRepository.findByUserId(user.getId())
                 .map(Dealer::getId)
                 .orElse(null);
 
-        return buildAuthResponse(user, dealerId);
+        return buildAuthSession(user, dealerId);
     }
 
-    public AuthResponse me(User user) {
+    public AuthSession me(User user) {
         Long dealerId = dealerRepository.findByUserId(user.getId())
                 .map(Dealer::getId)
                 .orElse(null);
         // Fresh JWT so role upgrades (e.g. buyer → dealer) apply without re-login.
-        return buildAuthResponse(user, dealerId);
+        return buildAuthSession(user, dealerId);
     }
 
     @Transactional
@@ -229,18 +236,18 @@ public class AuthService {
         userRepository.save(user);
     }
 
-    private AuthResponse buildAuthResponse(User user, Long dealerId) {
-        String token = jwtUtil.generateToken(
+    private AuthSession buildAuthSession(User user, Long dealerId) {
+        String password = user.getPassword() != null && !user.getPassword().isBlank()
+                ? user.getPassword()
+                : "{noop}";
+        String accessToken = jwtUtil.generateToken(
                 org.springframework.security.core.userdetails.User
                         .withUsername(user.getEmail())
-                        .password(user.getPassword())
+                        .password(password)
                         .authorities("ROLE_" + user.getRole().name())
                         .build()
         );
-        return buildAuthResponse(user, dealerId, token);
-    }
 
-    private AuthResponse buildAuthResponse(User user, Long dealerId, String token) {
         List<String> permissions = adminPermissionService.getPermissions(user);
         boolean isSuperAdmin = user.getRole() == Role.ADMIN
                 && adminPermissionService.isSuperAdmin(user.getId());
@@ -259,10 +266,6 @@ public class AuthService {
                    .permissions(permissions);
         }
 
-        if (token != null) {
-            builder.token(token);
-        }
-
-        return builder.build();
+        return new AuthSession(builder.build(), accessToken);
     }
 }

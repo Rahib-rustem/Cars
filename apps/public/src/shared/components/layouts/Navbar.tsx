@@ -133,10 +133,18 @@ export function Navbar() {
                 ]}
               />
             ) : (
-              /* Same chrome as logged-in avatar until session hydrates — no empty flash */
-              <span className="inline-flex" aria-hidden>
-                <UserAvatarButton />
-              </span>
+              /* Session hint before /auth/me — keep avatar chrome, but navigable */
+              <Button
+                variant="ghost"
+                size="icon"
+                asChild
+                className="rounded-full p-0"
+                aria-label={t('nav.userMenu')}
+              >
+                <Link href={cabinetHref}>
+                  <UserAvatarButton />
+                </Link>
+              </Button>
             )
           ) : (
             <Button variant="ghost" size="sm" asChild>
@@ -208,10 +216,14 @@ export function Navbar() {
                   </Button>
                 </>
               ) : (
-                <div className="flex items-center gap-2 px-2 py-2.5 text-sm text-gray-400" aria-hidden>
+                <Link
+                  href={cabinetHref}
+                  className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
+                  onClick={() => setMenuOpen(false)}
+                >
                   <UserIcon size={16} />
                   {t('nav.dashboard')}
-                </div>
+                </Link>
               )
             ) : (
               <Link

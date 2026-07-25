@@ -5,6 +5,7 @@ import { setCredentials } from '@/store/slices/authSlice';
 import {
   useAdminRegisterMutation,
   useGetAdminSetupStatusQuery,
+  useLazyEnsureCsrfQuery,
 } from '@/services/endpoints/auth/authApi';
 import { Button, Input, Card, CardBody, Alert, PageLoader } from '@cars/ui/components';
 import { AsyncStatus } from '@cars/types';
@@ -40,6 +41,7 @@ export function RegisterView() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const { data: setup, isLoading: setupLoading } = useGetAdminSetupStatusQuery();
   const [register] = useAdminRegisterMutation();
+  const [ensureCsrf] = useLazyEnsureCsrfQuery();
 
   const [form, setForm] = useState<FormState>(INITIAL);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -91,6 +93,7 @@ export function RegisterView() {
     setErrors({});
     setStatus(AsyncStatus.LOADING);
     try {
+      await ensureCsrf().unwrap();
       const data = await register({
         firstName: form.firstName.trim(),
         lastName: form.lastName.trim(),

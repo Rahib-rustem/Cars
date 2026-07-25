@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Button, Input, Alert } from '@/design-system';
 import { EyeIcon, EyeOffIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
@@ -12,7 +11,6 @@ import { authApi } from '../services/authApi';
 import { AsyncStatus } from '@cars/types';
 
 export function DealerLoginForm() {
-  const router    = useRouter();
   const { login } = useAuth();
   const { t }     = useI18n();
   const redirectTo = useLoginRedirect('/dashboard');
@@ -32,7 +30,7 @@ export function DealerLoginForm() {
       const res = await authApi.login({ email, password });
       login(res.data);
       setStatus(AsyncStatus.SUCCESS);
-      router.push(redirectTo);
+      window.location.assign(redirectTo);
     } catch (err: unknown) {
       setError(getApiErrorMessage(err, t('auth.error.generic'), t));
       setStatus(AsyncStatus.ERROR);

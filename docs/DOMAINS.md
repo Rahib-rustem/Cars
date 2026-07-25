@@ -48,6 +48,8 @@ Terminate TLS at the load balancer / nginx, then:
 
 WebSocket (notifications): allow the same origins as `CORS_ORIGINS`.
 
+Auth cookies (HttpOnly `ACCESS_TOKEN` + readable `XSRF-TOKEN`): set `COOKIE_DOMAIN=.avtoline.az`, `COOKIE_SECURE=true`, `COOKIE_SAME_SITE=None` so public and `admin.avtoline.az` share the session against `avtoline.az/api`.
+
 ## DNS checklist
 
 1. Apex `A`/`ALIAS` → load balancer / hosting  

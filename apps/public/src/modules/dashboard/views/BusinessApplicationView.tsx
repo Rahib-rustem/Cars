@@ -104,7 +104,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
     let cancelled = false;
     authApi.me()
       .then((me) => {
-        if (!cancelled && me.token) login(me);
+        if (!cancelled && me.userId) login(me);
       })
       .catch(() => {
         /* keep current session; user can still see approved state */

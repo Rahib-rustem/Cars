@@ -1,5 +1,3 @@
-import { TOKEN_KEY } from '@/services/interceptors/prepareAdminHeaders';
-
 interface PresignedResponse {
   uploadUrl: string;
   publicUrl: string;
@@ -9,15 +7,27 @@ const API_URL = import.meta.env.DEV
   ? '/api'
   : ((import.meta.env.VITE_API_URL as string | undefined) ?? '/api');
 
-function authHeaders(): Record<string, string> {
-  const token = localStorage.getItem(TOKEN_KEY);
-  return token ? { Authorization: `Bearer ${token}` } : {};
+function readCsrfToken(): string | null {
+  const match = document.cookie
+    .split(';')
+    .map((p) => p.trim())
+    .find((p) => p.startsWith('XSRF-TOKEN='));
+  if (!match) return null;
+  return decodeURIComponent(match.slice('XSRF-TOKEN='.length));
+}
+
+function mutatingHeaders(): Record<string, string> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  const csrf = readCsrfToken();
+  if (csrf) headers['X-XSRF-TOKEN'] = csrf;
+  return headers;
 }
 
 export async function uploadFileViaPresign(file: File, mediaType: 'IMAGE' | 'VIDEO' = 'IMAGE'): Promise<string> {
   const presignRes = await fetch(`${API_URL}/media/presign`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...authHeaders() },
+    credentials: 'include',
+    headers: mutatingHeaders(),
     body: JSON.stringify({
       filename: file.name,
       contentType: file.type,
@@ -29,10 +39,18 @@ export async function uploadFileViaPresign(file: File, mediaType: 'IMAGE' | 'VID
   const data = (await presignRes.json()) as PresignedResponse;
 
   const putHeaders: Record<string, string> = { 'Content-Type': file.type };
-  if (data.uploadUrl.includes('/api/media/local/')) {
-    Object.assign(putHeaders, authHeaders());
+  const isLocalApiUpload =
+    data.uploadUrl.includes('/api/media/local/') || data.uploadUrl.startsWith('/api/media/local/');
+  if (isLocalApiUpload) {
+    const csrf = readCsrfToken();
+    if (csrf) putHeaders['X-XSRF-TOKEN'] = csrf;
   }
-  const putRes = await fetch(data.uploadUrl, { method: 'PUT', body: file, headers: putHeaders });
+  const putRes = await fetch(data.uploadUrl, {
+    method: 'PUT',
+    body: file,
+    headers: putHeaders,
+    credentials: isLocalApiUpload ? 'include' : 'omit',
+  });
   if (!putRes.ok) throw new Error('upload failed');
   return data.publicUrl;
 }
@@ -41,7 +59,8 @@ export async function uploadFileViaPresign(file: File, mediaType: 'IMAGE' | 'VID
 export async function importMediaFromUrl(sourceUrl: string): Promise<string> {
   const res = await fetch(`${API_URL}/media/import-url`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...authHeaders() },
+    credentials: 'include',
+    headers: mutatingHeaders(),
     body: JSON.stringify({ url: sourceUrl }),
   });
   if (!res.ok) throw new Error('import failed');

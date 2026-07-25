@@ -1,18 +1,39 @@
+import {
+  formatDateTime,
+  formatShortDate,
+  formatTime,
+  formatListingCardTime,
+  formatRelativeTimeWithLabels,
+} from './datetime';
+
+export {
+  formatDateTime,
+  formatShortDate,
+  formatTime,
+  formatListingCardTime,
+  formatRelativeTimeWithLabels,
+};
+
 // ─────────────────────────────────────────────
 // Format utilities
 // ─────────────────────────────────────────────
 
+/**
+ * Deterministic money display — do not use Intl currency style.
+ * Node ICU vs browsers format az-AZ/AZN differently (`3.000 ₼` vs `AZN 3,000`),
+ * which breaks React hydration on SSR cards.
+ */
 export function formatPrice(price: number, currency = 'AZN'): string {
-  return new Intl.NumberFormat('az-AZ', {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(price);
+  const n = Math.round(Number(price));
+  if (!Number.isFinite(n)) return `0 ${currency}`;
+  const grouped = formatGroupedDigits(Math.abs(n));
+  return `${n < 0 ? '-' : ''}${grouped} ${currency}`;
 }
 
 export function formatMileage(km: number): string {
-  return new Intl.NumberFormat('az-AZ').format(km) + ' km';
+  const n = Math.round(Number(km));
+  if (!Number.isFinite(n)) return '0 km';
+  return `${formatGroupedDigits(Math.abs(n))} km`;
 }
 
 /** Digits only → "10 000" (thin space groups for AZ readability). */
@@ -27,20 +48,9 @@ export function parseGroupedDigits(value: string): string {
   return value.replace(/\D/g, '');
 }
 
-export {
-  formatDateTime,
-  formatShortDate,
-  formatTime,
-  formatListingCardTime,
-  formatRelativeTimeWithLabels,
-} from './datetime';
-
-export function formatDate(iso: string, locale = 'az-AZ'): string {
-  return new Date(iso).toLocaleDateString(locale, {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+/** Deterministic calendar date (same as formatShortDate). */
+export function formatDate(iso: string, _locale = 'az-AZ'): string {
+  return formatShortDate(iso);
 }
 
 export function formatRelativeTime(iso: string): string {

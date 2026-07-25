@@ -12,7 +12,8 @@ export interface AdminUser {
 }
 
 interface AuthState {
-  token:     string | null;
+  /** True once HttpOnly session is confirmed via /auth/me or login */
+  sessionAuthenticated: boolean;
   user:      AdminUser | null;
   isLoading: boolean;
 }
@@ -29,9 +30,9 @@ function toAdminUser(data: AuthResponse): AdminUser {
 }
 
 const initialState: AuthState = {
-  token:     localStorage.getItem(TOKEN_KEY),
+  sessionAuthenticated: false,
   user:      null,
-  isLoading: !!localStorage.getItem(TOKEN_KEY),
+  isLoading: true,
 };
 
 const authSlice = createSlice({
@@ -39,12 +40,15 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     setCredentials(state, action: PayloadAction<AuthResponse>) {
-      state.token = action.payload.token;
+      state.sessionAuthenticated = true;
       state.user  = toAdminUser(action.payload);
       state.isLoading = false;
-      localStorage.setItem(TOKEN_KEY, action.payload.token);
+      try {
+        localStorage.removeItem(TOKEN_KEY);
+      } catch { /* noop */ }
     },
     setUserFromMe(state, action: PayloadAction<AuthResponse>) {
+      state.sessionAuthenticated = true;
       state.user = toAdminUser(action.payload);
       state.isLoading = false;
     },
@@ -52,10 +56,12 @@ const authSlice = createSlice({
       state.isLoading = action.payload;
     },
     clearCredentials(state) {
-      state.token = null;
+      state.sessionAuthenticated = false;
       state.user  = null;
       state.isLoading = false;
-      localStorage.removeItem(TOKEN_KEY);
+      try {
+        localStorage.removeItem(TOKEN_KEY);
+      } catch { /* noop */ }
     },
   },
 });
@@ -65,9 +71,11 @@ export default authSlice.reducer;
 
 // ── Selectors ──────────────────────────────────────────────────
 interface AuthSliceState { auth: AuthState }
-export const selectAuthToken       = (s: AuthSliceState) => s.auth.token;
+/** @deprecated No client-readable JWT; always null. */
+export const selectAuthToken       = (_s: AuthSliceState) => null as string | null;
 export const selectAuthUser        = (s: AuthSliceState) => s.auth.user;
 export const selectAuthLoading     = (s: AuthSliceState) => s.auth.isLoading;
-export const selectIsAuthenticated = (s: AuthSliceState) => !!s.auth.token && !!s.auth.user;
+export const selectIsAuthenticated = (s: AuthSliceState) =>
+  s.auth.sessionAuthenticated && !!s.auth.user;
 export const selectIsSuperAdmin    = (s: AuthSliceState) => s.auth.user?.isSuperAdmin ?? false;
 export const selectPermissions     = (s: AuthSliceState) => s.auth.user?.permissions ?? [];

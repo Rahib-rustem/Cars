@@ -107,7 +107,8 @@ export interface Page<T> {
 // ─────────────────────────────────────────────
 
 export interface AuthResponse {
-  token: string;
+  /** @deprecated JWT is HttpOnly cookie only; omitted by API */
+  token?: string;
   userId: number;
   email: string;
   firstName: string;

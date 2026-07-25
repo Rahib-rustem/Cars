@@ -3,11 +3,20 @@ import type { AdminRegisterRequest, AdminSetupStatus, AuthResponse, LoginRequest
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    ensureCsrf: builder.query<{ token: string }, void>({
+      query: () => '/auth/csrf',
+    }),
     login: builder.mutation<AuthResponse, LoginRequest>({
       query: (body) => ({
         url: '/auth/login',
         method: 'POST',
         body,
+      }),
+    }),
+    logout: builder.mutation<{ message: string }, void>({
+      query: () => ({
+        url: '/auth/logout',
+        method: 'POST',
       }),
     }),
     adminRegister: builder.mutation<AuthResponse, AdminRegisterRequest>({
@@ -59,9 +68,11 @@ export const authApi = baseApi.injectEndpoints({
 
 export const {
   useLoginMutation,
+  useLogoutMutation,
   useAdminRegisterMutation,
   useGetAdminSetupStatusQuery,
   useLazyGetMeQuery,
+  useLazyEnsureCsrfQuery,
   useLazyGetPermissionsQuery,
   useLazyCheckIsAdminQuery,
   useLazyCheckIsSuperAdminQuery,

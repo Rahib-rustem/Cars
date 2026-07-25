@@ -6,14 +6,13 @@ import React, {
   useState,
   useLayoutEffect,
   useCallback,
+  useEffect,
+  useRef,
 } from 'react';
 import type { AuthResponse, Role } from '@cars/types';
 import { storage } from '@cars/shared';
-import {
-  AUTH_HINT_COOKIE,
-  AUTH_TOKEN_KEY,
-  AUTH_USER_KEY,
-} from '@/shared/auth/constants';
+import { AUTH_HINT_COOKIE, AUTH_USER_KEY } from '@/shared/auth/constants';
+import { apiClient, ensureCsrf } from '@/shared/libs/api';
 
 interface AuthUser {
   id: number;
@@ -23,12 +22,11 @@ interface AuthUser {
   phone: string | null;
   role: Role;
   dealerId: number | null;
-  token: string;
 }
 
 interface AuthContextValue {
   user: AuthUser | null;
-  /** False until local session has been read (useLayoutEffect) */
+  /** False until session bootstrap finished (or skipped when no session hint). */
   isLoading: boolean;
   isAuthenticated: boolean;
   /** True when a logged-in session is expected (cookie and/or user) — avoids avatar flash */
@@ -41,6 +39,8 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+const BOOTSTRAP_TIMEOUT_MS = 4_000;
+
 function setAuthHintCookie(on: boolean) {
   if (typeof document === 'undefined') return;
   if (on) {
@@ -50,10 +50,10 @@ function setAuthHintCookie(on: boolean) {
   }
 }
 
-function normalizeStoredUser(raw: unknown, token: string): AuthUser | null {
+function normalizeStoredUser(raw: unknown): AuthUser | null {
   if (!raw || typeof raw !== 'object') return null;
   const u = raw as Partial<AuthUser> & { id?: number };
-  if (u.id == null || !u.email || !u.role || !token) return null;
+  if (u.id == null || !u.email || !u.role) return null;
   return {
     id: u.id,
     email: u.email,
@@ -62,7 +62,6 @@ function normalizeStoredUser(raw: unknown, token: string): AuthUser | null {
     phone: u.phone ?? null,
     role: u.role,
     dealerId: u.dealerId ?? null,
-    token,
   };
 }
 
@@ -75,19 +74,16 @@ function toAuthUser(response: AuthResponse): AuthUser {
     phone: response.phone ?? null,
     role: response.role,
     dealerId: response.dealerId,
-    token: response.token,
   };
 }
 
 function readStoredUser(): AuthUser | null {
   const stored = storage.get(AUTH_USER_KEY);
-  const token = storage.get(AUTH_TOKEN_KEY);
-  if (!stored || !token) return null;
+  if (!stored) return null;
   try {
-    return normalizeStoredUser(JSON.parse(stored), token);
+    return normalizeStoredUser(JSON.parse(stored));
   } catch {
     storage.remove(AUTH_USER_KEY);
-    storage.remove(AUTH_TOKEN_KEY);
     return null;
   }
 }
@@ -100,28 +96,84 @@ export function AuthProvider({
   /** From server cookie — keeps avatar visible on first paint */
   initialAuthHint?: boolean;
 }) {
+  // SSR + first client paint must match: only the server-known hint may set loading.
+  // localStorage is read after mount (useLayoutEffect), never in useState init.
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(initialAuthHint);
   const [authHint, setAuthHint] = useState(initialAuthHint);
+  const bootGen = useRef(0);
 
-  // Restore session before browser paint → no avatar flash
+  // Restore cached profile after mount; validate HttpOnly session via /auth/me
   useLayoutEffect(() => {
     const restored = readStoredUser();
     if (restored) {
       setUser(restored);
       setAuthHint(true);
       setAuthHintCookie(true);
-    } else {
+      setIsLoading(true);
+    } else if (!initialAuthHint) {
       setUser(null);
       setAuthHint(false);
-      setAuthHintCookie(false);
+      setIsLoading(false);
     }
-    setIsLoading(false);
-  }, []);
+  }, [initialAuthHint]);
+
+  useEffect(() => {
+    const gen = ++bootGen.current;
+    let cancelled = false;
+
+    async function bootstrap() {
+      const hasHint = initialAuthHint || !!readStoredUser();
+      if (!hasHint) {
+        if (!cancelled && bootGen.current === gen) {
+          setIsLoading(false);
+          setAuthHint(false);
+          setAuthHintCookie(false);
+        }
+        return;
+      }
+
+      try {
+        const data = await Promise.race([
+          (async () => {
+            await ensureCsrf();
+            const res = await apiClient.get<AuthResponse>('/auth/me');
+            return res.data;
+          })(),
+          new Promise<never>((_, reject) => {
+            window.setTimeout(
+              () => reject(new Error('auth-bootstrap-timeout')),
+              BOOTSTRAP_TIMEOUT_MS,
+            );
+          }),
+        ]);
+        if (cancelled || bootGen.current !== gen) return;
+        const authUser = toAuthUser(data);
+        storage.set(AUTH_USER_KEY, JSON.stringify(authUser));
+        setUser(authUser);
+        setAuthHint(true);
+        setAuthHintCookie(true);
+      } catch {
+        if (cancelled || bootGen.current !== gen) return;
+        storage.remove(AUTH_USER_KEY);
+        setUser(null);
+        setAuthHint(false);
+        setAuthHintCookie(false);
+      } finally {
+        if (!cancelled && bootGen.current === gen) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    void bootstrap();
+    return () => {
+      cancelled = true;
+    };
+  }, [initialAuthHint]);
 
   const login = useCallback((response: AuthResponse) => {
     const authUser = toAuthUser(response);
-    storage.set(AUTH_TOKEN_KEY, response.token);
     storage.set(AUTH_USER_KEY, JSON.stringify(authUser));
     setAuthHintCookie(true);
     setAuthHint(true);
@@ -130,11 +182,25 @@ export function AuthProvider({
   }, []);
 
   const logout = useCallback(() => {
-    storage.remove(AUTH_TOKEN_KEY);
-    storage.remove(AUTH_USER_KEY);
-    setAuthHintCookie(false);
-    setAuthHint(false);
-    setUser(null);
+    void (async () => {
+      try {
+        await ensureCsrf();
+        await apiClient.post('/auth/logout');
+      } catch {
+        /* clear local state anyway */
+      } finally {
+        storage.remove(AUTH_USER_KEY);
+        try {
+          localStorage.removeItem('auth_token');
+        } catch {
+          /* noop */
+        }
+        setAuthHintCookie(false);
+        setAuthHint(false);
+        setUser(null);
+        setIsLoading(false);
+      }
+    })();
   }, []);
 
   const patchUser = useCallback(

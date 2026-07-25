@@ -94,11 +94,20 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['@cars/ui', '@cars/ui/icons', '@cars/ui/overlays', '@cars/shared'],
   },
-  // Dev: layout.js is large (full locale dictionary) and often recompiles while the
-  // browser is still fetching — raise timeout so HMR races don't surface as ChunkLoadError.
-  webpack: (config, { dev }) => {
+  // Dev: root layout recompiles often (i18n dictionary). Default eval-source-map can
+  // corrupt mid-fetch chunks → "Invalid or unexpected token" and dead clicks.
+  // Next reverts a plain `config.devtool = …` assignment; lock via defineProperty.
+  webpack: (config, { dev, isServer }) => {
     if (dev) {
       config.output = { ...config.output, chunkLoadTimeout: 120_000 };
+      if (!isServer) {
+        Object.defineProperty(config, 'devtool', {
+          get: () => 'cheap-module-source-map',
+          set: () => {},
+          enumerable: true,
+          configurable: true,
+        });
+      }
     }
     return config;
   },
@@ -106,10 +115,54 @@ const nextConfig: NextConfig = {
     return [...azPathRedirects];
   },
   async rewrites() {
-    return [...azPathRewrites];
+    const rewrites: { source: string; destination: string }[] = [...azPathRewrites];
+    if (isDev) {
+      // Same-origin /api → Spring so HttpOnly ACCESS_TOKEN binds to :3000.
+      // Next route handlers (e.g. /api/revalidate) take precedence over rewrites.
+      rewrites.push({
+        source: '/api/:path*',
+        destination: 'http://localhost:8080/api/:path*',
+      });
+    }
+    return rewrites;
   },
   async headers() {
+    // CSP only in production — Next.js webpack eval-source-map in dev is fragile under CSP.
+    const securityHeaders = [
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'X-Frame-Options', value: 'DENY' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      {
+        key: 'Permissions-Policy',
+        value: 'camera=(), microphone=(), geolocation=()',
+      },
+      ...(isDev
+        ? []
+        : [
+            {
+              key: 'Content-Security-Policy',
+              // Compatible baseline — tighten with nonces later if needed.
+              value: [
+                "default-src 'self'",
+                "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+                "style-src 'self' 'unsafe-inline'",
+                "img-src 'self' data: blob: https:",
+                "font-src 'self' data:",
+                "connect-src 'self' https: wss:",
+                "media-src 'self' blob: https:",
+                "frame-ancestors 'none'",
+                "base-uri 'self'",
+                "form-action 'self'",
+              ].join('; '),
+            },
+          ]),
+    ];
+
     return [
+      {
+        source: '/:path*',
+        headers: securityHeaders,
+      },
       {
         source: '/_next/static/:path*',
         headers: [

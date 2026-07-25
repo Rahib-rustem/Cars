@@ -395,23 +395,65 @@ public class MediaService {
         if (file == null || file.isEmpty()) {
             throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
         }
-        String contentType = file.getContentType() != null ? file.getContentType() : "";
-        boolean isVideo = contentType.startsWith("video");
-        if (isVideo) {
-            if (!ALLOWED_VIDEO_TYPES.contains(contentType)) {
+        byte[] header;
+        try {
+            header = file.getInputStream().readNBytes(16);
+        } catch (IOException e) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+
+        String sniffedImage = sniffImageContentType(header);
+        String sniffedVideo = sniffVideoContentType(header);
+        String sniffedPdf = sniffPdfContentType(header);
+        String sniffed = !sniffedImage.isBlank() ? sniffedImage
+                : !sniffedVideo.isBlank() ? sniffedVideo
+                : sniffedPdf;
+
+        if (sniffed.isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+
+        String declared = file.getContentType() != null ? file.getContentType() : "";
+        if (!declared.isBlank() && !declared.equalsIgnoreCase(sniffed)
+                && !(declared.startsWith("video/") && sniffed.startsWith("video/"))) {
+            // Allow minor video subtype mismatch only when both are allowed videos.
+            if (!(ALLOWED_VIDEO_TYPES.contains(declared) && ALLOWED_VIDEO_TYPES.contains(sniffed))) {
                 throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
             }
+        }
+
+        if (ALLOWED_VIDEO_TYPES.contains(sniffed)) {
             if (file.getSize() > MAX_VIDEO_BYTES) {
                 throw ApiErrors.badRequest(ErrorCode.MEDIA_VIDEO_TOO_LARGE);
             }
-        } else {
-            if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-            }
+        } else if (ALLOWED_IMAGE_TYPES.contains(sniffed)) {
             if (file.getSize() > MAX_IMAGE_BYTES) {
                 throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
             }
+        } else if (ALLOWED_DOCUMENT_TYPES.contains(sniffed)) {
+            if (file.getSize() > MAX_DOCUMENT_BYTES) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_DOCUMENT_TOO_LARGE);
+            }
+        } else {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
+    }
+
+    private String sniffVideoContentType(byte[] bytes) {
+        // ISO BMFF / MP4 / MOV: ....ftyp
+        if (bytes.length >= 8
+                && bytes[4] == 'f' && bytes[5] == 't' && bytes[6] == 'y' && bytes[7] == 'p') {
+            return "video/mp4";
+        }
+        return "";
+    }
+
+    private String sniffPdfContentType(byte[] bytes) {
+        if (bytes.length >= 5
+                && bytes[0] == '%' && bytes[1] == 'P' && bytes[2] == 'D' && bytes[3] == 'F' && bytes[4] == '-') {
+            return "application/pdf";
+        }
+        return "";
     }
 
     private String buildS3Key(Long carId, String originalFilename) {

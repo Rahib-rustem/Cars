@@ -1,12 +1,10 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useLoginRedirect } from '@/shared/hooks/useLoginRedirect';
 import { OtpAuthFlow } from './OtpAuthFlow';
 
 export function BuyerLoginForm() {
-  const router = useRouter();
   const { login } = useAuth();
   const redirectTo = useLoginRedirect('/');
 
@@ -14,7 +12,9 @@ export function BuyerLoginForm() {
     <OtpAuthFlow
       onSuccess={(response) => {
         login(response);
-        router.push(redirectTo);
+        // Full navigation after cookie session is set — avoids stuck auth skeleton
+        // when client RSC prefetch fails amid hydration/chunk errors.
+        window.location.assign(redirectTo);
       }}
     />
   );

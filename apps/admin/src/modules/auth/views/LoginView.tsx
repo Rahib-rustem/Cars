@@ -3,7 +3,11 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAppDispatch } from '@/store/hooks';
 import { setCredentials } from '@/store/slices/authSlice';
 import { Link } from 'react-router-dom';
-import { useLoginMutation, useGetAdminSetupStatusQuery } from '@/services/endpoints/auth/authApi';
+import {
+  useLoginMutation,
+  useGetAdminSetupStatusQuery,
+  useLazyEnsureCsrfQuery,
+} from '@/services/endpoints/auth/authApi';
 import { Button, Input, Card, CardBody, Alert } from '@cars/ui/components';
 import { AsyncStatus } from '@cars/types';
 import { t } from '@/shared/utils/t';
@@ -23,6 +27,7 @@ export function LoginView() {
   const location   = useLocation();
   const dispatch   = useAppDispatch();
   const [login]    = useLoginMutation();
+  const [ensureCsrf] = useLazyEnsureCsrfQuery();
   const { data: setup } = useGetAdminSetupStatusQuery();
   const [form, setForm]     = useState<FormState>({ email: '', password: '' });
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -42,6 +47,7 @@ export function LoginView() {
     setStatus(AsyncStatus.LOADING);
     setErrors({});
     try {
+      await ensureCsrf().unwrap();
       const data = await login({
         email: form.email.trim(),
         password: form.password,

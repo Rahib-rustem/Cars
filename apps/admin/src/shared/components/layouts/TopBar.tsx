@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { clearCredentials } from '@/store/slices/authSlice';
+import { useLogoutMutation, useLazyEnsureCsrfQuery } from '@/services/endpoints/auth/authApi';
 import { Button } from '@cars/ui/components';
 import { MenuIcon } from '@cars/ui/icons';
 import { DropdownMenu } from '@cars/ui/overlays';
@@ -62,6 +63,8 @@ export function TopBar({ onMenuClick }: TopBarProps) {
   const navigate = useNavigate();
   const user = useAppSelector((s) => s.auth.user);
   const { hasPermission, isSuperAdmin } = usePermissions();
+  const [logout] = useLogoutMutation();
+  const [ensureCsrf] = useLazyEnsureCsrfQuery();
 
   const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim()
     || user?.email
@@ -82,10 +85,22 @@ export function TopBar({ onMenuClick }: TopBarProps) {
         key: 'logout',
         label: t('auth.logout'),
         variant: 'danger' as const,
-        onClick: () => dispatch(clearCredentials()),
+        onClick: () => {
+          void (async () => {
+            try {
+              await ensureCsrf().unwrap();
+              await logout().unwrap();
+            } catch {
+              /* clear local session anyway */
+            } finally {
+              dispatch(clearCredentials());
+              navigate('/login', { replace: true });
+            }
+          })();
+        },
       },
     ];
-  }, [dispatch, hasPermission, isSuperAdmin, navigate]);
+  }, [dispatch, ensureCsrf, hasPermission, isSuperAdmin, logout, navigate]);
 
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-gray-100 bg-white px-4 sm:px-6">

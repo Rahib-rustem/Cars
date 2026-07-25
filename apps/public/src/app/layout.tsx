@@ -14,11 +14,16 @@ import { getServerT } from '@/shared/i18n/getServerT';
 import { loadLocaleDictionary } from '@cars/shared/i18n/runtime';
 import { defaultOgImage, getSiteUrl, SITE_NAME } from '@cars/shared/seo';
 
+/**
+ * One Inter instance only — two Inter() calls made Next preload both CSS sets
+ * (unused subset files → Chrome "preloaded but not used" warnings).
+ * preload:false: subsets still load via @font-face when glyphs are needed; no unused <link preload>.
+ */
 const inter = Inter({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
   display: 'swap',
   variable: '--font-inter',
-  preload: true,
+  preload: false,
 });
 
 const OG_LOCALE: Record<string, string> = {
@@ -96,7 +101,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <link rel="dns-prefetch" href={mediaOrigin} />
         </head>
       ) : null}
-      <body className="min-h-screen flex flex-col font-sans" suppressHydrationWarning>
+      <body className={`${inter.className} min-h-screen flex flex-col`} suppressHydrationWarning>
         <ChunkLoadRecovery />
         <I18nProvider initialLocale={locale} initialDictionary={dictionary}>
           <OverlaysProvider>

@@ -2,31 +2,49 @@ import axios, { type AxiosInstance, type AxiosRequestConfig, type InternalAxiosR
 
 export interface ApiClientConfig {
   baseURL: string;
+  /** @deprecated JWT is HttpOnly cookie; ignored when present. */
   getToken?: () => string | null;
   onUnauthorized?: () => void;
 }
 
+const CSRF_COOKIE = 'XSRF-TOKEN';
+const CSRF_HEADER = 'X-XSRF-TOKEN';
+
+function readCookie(name: string): string | null {
+  if (typeof document === 'undefined') return null;
+  const parts = document.cookie.split(';');
+  for (const part of parts) {
+    const [rawKey, ...rest] = part.trim().split('=');
+    if (rawKey === name) {
+      return decodeURIComponent(rest.join('='));
+    }
+  }
+  return null;
+}
+
 /**
  * Factory function — call once per app with the environment-specific base URL.
- * Each app (public, admin) creates its own instance.
+ * Auth uses HttpOnly ACCESS_TOKEN cookie + CSRF double-submit (XSRF-TOKEN).
  */
 export function createApiClient(config: ApiClientConfig): AxiosInstance {
   const client = axios.create({
     baseURL: config.baseURL,
     headers: { 'Content-Type': 'application/json' },
     timeout: 15_000,
+    withCredentials: true,
   });
 
-  // ── Request: attach JWT ──
   client.interceptors.request.use((req: InternalAxiosRequestConfig) => {
-    const token = config.getToken?.();
-    if (token && req.headers) {
-      req.headers.Authorization = `Bearer ${token}`;
+    const method = (req.method ?? 'get').toLowerCase();
+    if (method !== 'get' && method !== 'head' && method !== 'options') {
+      const csrf = readCookie(CSRF_COOKIE);
+      if (csrf && req.headers) {
+        req.headers[CSRF_HEADER] = csrf;
+      }
     }
     return req;
   });
 
-  // ── Response: handle errors globally ──
   client.interceptors.response.use(
     (res) => res,
     (error) => {
@@ -47,9 +65,13 @@ export function createApiClient(config: ApiClientConfig): AxiosInstance {
   return client;
 }
 
-// ─────────────────────────────────────────────
-// Typed API helpers
-// ─────────────────────────────────────────────
+/**
+ * Ensure a fresh CSRF cookie before mutating auth calls.
+ * Always hits /auth/csrf so a stale/mismatched cookie cannot block login.
+ */
+export async function ensureCsrfCookie(client: AxiosInstance): Promise<void> {
+  await client.get('/auth/csrf');
+}
 
 export type { AxiosInstance, AxiosRequestConfig };
 
@@ -61,7 +83,7 @@ export function toParams(obj: Record<string, unknown>): URLSearchParams {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(obj)) {
     if (value !== undefined && value !== null && value !== '') {
-      params.set(key, String(value));
+      params.set(String(key), String(value));
     }
   }
   return params;

@@ -26,6 +26,9 @@ class AuthControllerValidationTest {
     @Mock
     private OtpService otpService;
 
+    @Mock
+    private AuthCookieService authCookieService;
+
     @InjectMocks
     private AuthController authController;
 

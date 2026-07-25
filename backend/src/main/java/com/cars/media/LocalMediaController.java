@@ -44,9 +44,43 @@ public class LocalMediaController {
         if (!target.toAbsolutePath().normalize().startsWith(root)) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_PATH_INVALID);
         }
+        if (body == null || body.length == 0) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
+        }
+        // Magic-byte gate (images / mp4-family / pdf). Reject spoofed uploads.
+        if (!looksLikeAllowedMedia(body)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
         Files.createDirectories(target.getParent());
         Files.write(target, body);
         log.debug("[DEV] Saved local media: {}", target);
         return ResponseEntity.ok().build();
+    }
+
+    private static boolean looksLikeAllowedMedia(byte[] bytes) {
+        if (bytes.length >= 3
+                && (bytes[0] & 0xFF) == 0xFF
+                && (bytes[1] & 0xFF) == 0xD8
+                && (bytes[2] & 0xFF) == 0xFF) {
+            return true; // jpeg
+        }
+        if (bytes.length >= 8
+                && bytes[0] == (byte) 0x89
+                && bytes[1] == 0x50
+                && bytes[2] == 0x4E
+                && bytes[3] == 0x47) {
+            return true; // png
+        }
+        if (bytes.length >= 12
+                && bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F'
+                && bytes[8] == 'W' && bytes[9] == 'E' && bytes[10] == 'B' && bytes[11] == 'P') {
+            return true; // webp
+        }
+        if (bytes.length >= 8
+                && bytes[4] == 'f' && bytes[5] == 't' && bytes[6] == 'y' && bytes[7] == 'p') {
+            return true; // mp4/mov
+        }
+        return bytes.length >= 5
+                && bytes[0] == '%' && bytes[1] == 'P' && bytes[2] == 'D' && bytes[3] == 'F' && bytes[4] == '-';
     }
 }

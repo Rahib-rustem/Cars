@@ -24,6 +24,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
     private final UserRepository userRepository;
+    private final AuthCookieService authCookieService;
 
     @Override
     protected void doFilterInternal(
@@ -32,16 +33,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
 
-        final String authHeader = request.getHeader("Authorization");
-
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+        final String token = resolveToken(request);
+        if (token == null) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        final String token = authHeader.substring(7);
         final String email;
-
         try {
             email = jwtUtil.extractUsername(token);
         } catch (Exception e) {
@@ -53,7 +51,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             User user = userRepository.findByEmail(email).orElse(null);
             if (user != null && jwtUtil.isTokenValid(token, org.springframework.security.core.userdetails.User
                     .withUsername(user.getEmail())
-                    .password(user.getPassword())
+                    .password(user.getPassword() != null && !user.getPassword().isBlank()
+                            ? user.getPassword()
+                            : "{noop}")
                     .authorities("ROLE_" + user.getRole().name())
                     .build())) {
 
@@ -68,5 +68,18 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    private String resolveToken(HttpServletRequest request) {
+        String fromCookie = authCookieService.readAccessToken(request);
+        if (fromCookie != null) return fromCookie;
+
+        // Legacy / non-browser clients may still send Bearer (not used by web apps).
+        final String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String bearer = authHeader.substring(7).trim();
+            return bearer.isEmpty() ? null : bearer;
+        }
+        return null;
     }
 }

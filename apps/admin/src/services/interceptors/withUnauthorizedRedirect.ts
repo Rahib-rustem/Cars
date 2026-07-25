@@ -9,8 +9,13 @@ export const baseQueryWithUnauthorizedRedirect: BaseQueryFn<
 > = async (args, api, extraOptions) => {
   const result = await adminRawBaseQuery(args, api, extraOptions);
   if (result.error?.status === 401) {
-    if (window.location.pathname !== '/login') {
-      localStorage.removeItem(TOKEN_KEY);
+    const url = typeof args === 'string' ? args : args.url;
+    const isAuthAttempt =
+      /\/auth\/(login|register|otp\/|forgot-password|reset-password|csrf)/.test(url);
+    if (!isAuthAttempt && window.location.pathname !== '/login') {
+      try {
+        localStorage.removeItem(TOKEN_KEY);
+      } catch { /* noop */ }
       window.location.href = '/login';
     }
   }

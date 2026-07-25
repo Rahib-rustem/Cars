@@ -17,11 +17,14 @@ import { useWebSocket, type WebSocketMessage } from '@/shared/hooks/useWebSocket
 
 const LAST_SEEN_KEY = 'public_notifications_last_seen';
 
-function buildWsUrl(token: string): string {
-  const api = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api';
-  const httpBase = api.replace(/\/api\/?$/, '');
-  const wsBase = httpBase.replace(/^http/, 'ws');
-  return `${wsBase}/ws/notifications?token=${encodeURIComponent(token)}`;
+/** Cookie auth: ACCESS_TOKEN is sent automatically on handshake (no query token). */
+function buildWsUrl(): string {
+  if (typeof window === 'undefined') return '';
+  const isDev = process.env.NODE_ENV === 'development';
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  // Dev: hit Spring directly (Next does not proxy WS). Cookies are host-bound, not port-bound.
+  const host = isDev ? 'localhost:8080' : window.location.host;
+  return `${protocol}//${host}/ws/notifications`;
 }
 
 function normalizeNotification(raw: Record<string, unknown>): Notification {
@@ -60,8 +63,7 @@ interface NotificationsContextValue {
 const NotificationsContext = createContext<NotificationsContextValue | null>(null);
 
 export function NotificationsProvider({ children }: { children: ReactNode }) {
-  const { user, isAuthenticated } = useAuth();
-  const token = user?.token ?? '';
+  const { isAuthenticated } = useAuth();
   const [items, setItems] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -134,14 +136,11 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     } catch { /* noop */ }
   }, []);
 
-  const wsUrl = useMemo(
-    () => (token ? buildWsUrl(token) : ''),
-    [token],
-  );
+  const wsUrl = useMemo(() => (isAuthenticated ? buildWsUrl() : ''), [isAuthenticated]);
 
   const ws = useWebSocket({
     url: wsUrl,
-    enabled: isAuthenticated && !!token,
+    enabled: isAuthenticated && !!wsUrl,
     onMessage: handleMessage,
     onOpen: handleOpen,
   });

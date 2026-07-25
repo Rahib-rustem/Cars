@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Button, AuthCardSkeleton } from '@/design-system';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -11,39 +10,24 @@ import { AvtolineLogo } from '@cars/ui/brand';
 
 /**
  * Auth layout — light chrome (back + logo), no full Navbar/Footer.
- * Redirects already-authenticated users to their appropriate landing page.
+ * Redirects already-authenticated users after mount (SSR/client HTML must match).
  */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
   const { t } = useI18n();
   const { user, isLoading } = useAuth();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    if (isLoading) return;
-    if (!user) return;
-    // Authenticated: send dealers/admins to dashboard, buyers to homepage
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted || isLoading || !user) return;
     const dest = user.role === 'BUYER' ? '/' : '/dashboard';
-    router.replace(dest);
-  }, [isLoading, user, router]);
+    window.location.replace(dest);
+  }, [mounted, isLoading, user]);
 
-  if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-        <AuthCardSkeleton />
-      </div>
-    );
-  }
-
-  // While redirecting, keep auth-shaped skeleton instead of flashing the form
-  if (user) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-        <AuthCardSkeleton />
-      </div>
-    );
-  }
-
-  return (
+  const shell = (
     <div className="min-h-screen bg-gray-50">
       <header className="sticky top-0 z-20 border-b border-gray-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-lg items-center gap-3 px-4">
@@ -60,7 +44,6 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           >
             <AvtolineLogo size="sm" />
           </Link>
-          {/* Balance the back button so the logo stays visually centered */}
           <span className="w-[5.5rem] shrink-0" aria-hidden />
         </div>
       </header>
@@ -69,4 +52,19 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </main>
     </div>
   );
+
+  // First paint (SSR + hydrate) always uses the same shell — avoids skeleton/extension mismatches.
+  if (!mounted) {
+    return shell;
+  }
+
+  if (isLoading || user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+        <AuthCardSkeleton />
+      </div>
+    );
+  }
+
+  return shell;
 }
