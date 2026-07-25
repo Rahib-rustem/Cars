@@ -10,6 +10,7 @@
     "./components": "./src/components/index.ts",
     "./data-table": "./src/components/DataTable/index.ts",
     "./hooks/useDebouncedValue": "./src/hooks/useDebouncedValue.ts",
+    "./hooks/useDismissOnOutside": "./src/hooks/useDismissOnOutside.ts",
     "./searchable-select": "./src/components/searchable-select/index.ts",
     "./listing-badges": "./src/components/listing-badges/index.ts",
     "./color-picker": "./src/components/color-picker/index.ts",

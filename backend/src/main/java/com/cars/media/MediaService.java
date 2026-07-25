@@ -58,8 +58,8 @@ public class MediaService {
     private static final Set<String> ALLOWED_DOCUMENT_TYPES = Set.of(
             "application/pdf"
     );
-    private static final long MAX_IMAGE_BYTES = 10 * 1024 * 1024L;
-    private static final long MAX_VIDEO_BYTES = 200 * 1024 * 1024L;
+    private static final long MAX_IMAGE_BYTES = ListingMediaLimits.MAX_IMAGE_BYTES;
+    private static final long MAX_VIDEO_BYTES = ListingMediaLimits.MAX_VIDEO_BYTES;
     private static final long MAX_DOCUMENT_BYTES = 10 * 1024 * 1024L;
     /** Presign flow: `{userId}/photos|videos|documents/{file}` */
     private static final Pattern OWNED_UPLOAD_PATH =
@@ -237,9 +237,23 @@ public class MediaService {
 
         // Sniff from magic bytes when header is missing/wrong
         if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
-            contentType = sniffImageContentType(bytes);
+            contentType = MediaMagicBytes.sniffImageContentType(bytes);
         }
         if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+
+        try {
+            MediaImageProbe.Dimensions dim = MediaImageProbe.readDimensions(bytes, contentType);
+            int minEdge = Math.min(dim.width(), dim.height());
+            int maxEdge = Math.max(dim.width(), dim.height());
+            if (minEdge < ListingMediaLimits.MIN_IMAGE_EDGE_PX
+                    || maxEdge > ListingMediaLimits.MAX_IMAGE_EDGE_PX) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_DIMENSIONS);
+            }
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
 
@@ -312,28 +326,6 @@ public class MediaService {
         }
     }
 
-    private String sniffImageContentType(byte[] bytes) {
-        if (bytes.length >= 3
-                && (bytes[0] & 0xFF) == 0xFF
-                && (bytes[1] & 0xFF) == 0xD8
-                && (bytes[2] & 0xFF) == 0xFF) {
-            return "image/jpeg";
-        }
-        if (bytes.length >= 8
-                && bytes[0] == (byte) 0x89
-                && bytes[1] == 0x50
-                && bytes[2] == 0x4E
-                && bytes[3] == 0x47) {
-            return "image/png";
-        }
-        if (bytes.length >= 12
-                && bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F'
-                && bytes[8] == 'W' && bytes[9] == 'E' && bytes[10] == 'B' && bytes[11] == 'P') {
-            return "image/webp";
-        }
-        return "";
-    }
-
     @Transactional
     public List<CarMediaResponse> uploadMedia(Long carId, Long userId, List<MultipartFile> files) throws IOException {
         Car car = carRepository.findById(carId)
@@ -346,7 +338,7 @@ public class MediaService {
         if (files == null || files.isEmpty()) {
             throw ApiErrors.badRequest(ErrorCode.VALIDATION_PHOTOS_REQUIRED);
         }
-        if (files.size() > 20) {
+        if (files.size() > 25) {
             throw ApiErrors.badRequest(ErrorCode.VALIDATION_MAX);
         }
 
@@ -437,65 +429,61 @@ public class MediaService {
         if (file == null || file.isEmpty()) {
             throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
         }
-        byte[] header;
+
+        Path temp = null;
         try {
-            header = file.getInputStream().readNBytes(16);
-        } catch (IOException e) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-        }
+            temp = Files.createTempFile("media-multipart-", ".bin");
+            file.transferTo(temp);
 
-        String sniffedImage = sniffImageContentType(header);
-        String sniffedVideo = sniffVideoContentType(header);
-        String sniffedPdf = sniffPdfContentType(header);
-        String sniffed = !sniffedImage.isBlank() ? sniffedImage
-                : !sniffedVideo.isBlank() ? sniffedVideo
-                : sniffedPdf;
+            byte[] header;
+            try (InputStream in = Files.newInputStream(temp)) {
+                header = in.readNBytes(64);
+            }
 
-        if (sniffed.isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-        }
+            String sniffedImage = MediaMagicBytes.sniffImageContentType(header);
+            String sniffedVideo = MediaMagicBytes.sniffVideoContentType(header);
+            String sniffedPdf = MediaMagicBytes.sniffPdfContentType(header);
+            String sniffed = !sniffedImage.isBlank() ? sniffedImage
+                    : !sniffedVideo.isBlank() ? sniffedVideo
+                    : sniffedPdf;
 
-        String declared = file.getContentType() != null ? file.getContentType() : "";
-        if (!declared.isBlank() && !declared.equalsIgnoreCase(sniffed)
-                && !(declared.startsWith("video/") && sniffed.startsWith("video/"))) {
-            // Allow minor video subtype mismatch only when both are allowed videos.
-            if (!(ALLOWED_VIDEO_TYPES.contains(declared) && ALLOWED_VIDEO_TYPES.contains(sniffed))) {
+            if (sniffed.isBlank()) {
                 throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
             }
-        }
 
-        if (ALLOWED_VIDEO_TYPES.contains(sniffed)) {
-            if (file.getSize() > MAX_VIDEO_BYTES) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_VIDEO_TOO_LARGE);
+            String declared = file.getContentType() != null ? file.getContentType() : "";
+            if (!declared.isBlank() && !declared.equalsIgnoreCase(sniffed)
+                    && !(declared.startsWith("video/") && sniffed.startsWith("video/"))) {
+                if (!(ALLOWED_VIDEO_TYPES.contains(declared) && ALLOWED_VIDEO_TYPES.contains(sniffed))) {
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+                }
             }
-        } else if (ALLOWED_IMAGE_TYPES.contains(sniffed)) {
-            if (file.getSize() > MAX_IMAGE_BYTES) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
+
+            long size = Files.size(temp);
+            if (ALLOWED_VIDEO_TYPES.contains(sniffed)) {
+                assertSizeWithinLimit(size, "VIDEO", MAX_VIDEO_BYTES);
+                assertVideoDuration(temp);
+            } else if (ALLOWED_IMAGE_TYPES.contains(sniffed)) {
+                assertSizeWithinLimit(size, "IMAGE", MAX_IMAGE_BYTES);
+                assertImageDimensions(temp, sniffed);
+            } else if (ALLOWED_DOCUMENT_TYPES.contains(sniffed)) {
+                assertSizeWithinLimit(size, "DOCUMENT", MAX_DOCUMENT_BYTES);
+            } else {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
             }
-        } else if (ALLOWED_DOCUMENT_TYPES.contains(sniffed)) {
-            if (file.getSize() > MAX_DOCUMENT_BYTES) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_DOCUMENT_TOO_LARGE);
-            }
-        } else {
+        } catch (ApiException e) {
+            throw e;
+        } catch (IOException e) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        } finally {
+            if (temp != null) {
+                try {
+                    Files.deleteIfExists(temp);
+                } catch (IOException ignored) {
+                    /* best-effort */
+                }
+            }
         }
-    }
-
-    private String sniffVideoContentType(byte[] bytes) {
-        // ISO BMFF / MP4 / MOV: ....ftyp
-        if (bytes.length >= 8
-                && bytes[4] == 'f' && bytes[5] == 't' && bytes[6] == 'y' && bytes[7] == 'p') {
-            return "video/mp4";
-        }
-        return "";
-    }
-
-    private String sniffPdfContentType(byte[] bytes) {
-        if (bytes.length >= 5
-                && bytes[0] == '%' && bytes[1] == 'P' && bytes[2] == 'D' && bytes[3] == 'F' && bytes[4] == '-') {
-            return "application/pdf";
-        }
-        return "";
     }
 
     private String buildS3Key(Long carId, String originalFilename) {
@@ -646,45 +634,87 @@ public class MediaService {
         };
 
         String objectKey = toObjectKey(relativeKey);
-        long size;
-        byte[] header;
+        Path materialised = null;
+        Path temp = null;
+        try {
+            if (awsEnabled) {
+                if (s3Client == null) {
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+                }
+                try {
+                    HeadObjectResponse head = s3Client.headObject(HeadObjectRequest.builder()
+                            .bucket(bucketName)
+                            .key(objectKey)
+                            .build());
+                    long size = head.contentLength() != null ? head.contentLength() : 0L;
+                    assertSizeWithinLimit(size, kind, maxBytes);
 
-        if (awsEnabled) {
-            if (s3Client == null) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-            }
-            try {
-                HeadObjectResponse head = s3Client.headObject(HeadObjectRequest.builder()
-                        .bucket(bucketName)
-                        .key(objectKey)
-                        .build());
-                size = head.contentLength() != null ? head.contentLength() : 0L;
-                header = readS3HeaderBytes(objectKey);
-            } catch (NoSuchKeyException e) {
-                throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
-            } catch (S3Exception e) {
-                if (e.statusCode() == 404) {
+                    if ("DOCUMENT".equals(kind)) {
+                        byte[] header = readS3HeaderBytes(objectKey);
+                        String sniffed = sniffContentType(header);
+                        if (!matchesExpectedMedia(kind, sniffed)) {
+                            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+                        }
+                        return;
+                    }
+
+                    temp = Files.createTempFile("media-validate-", ".bin");
+                    downloadS3Object(objectKey, temp);
+                    materialised = temp;
+                } catch (NoSuchKeyException e) {
+                    throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
+                } catch (S3Exception e) {
+                    if (e.statusCode() == 404) {
+                        throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
+                    }
+                    log.warn("S3 validate failed for key={}: {}", objectKey, e.awsErrorDetails());
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+                } catch (IOException e) {
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+                }
+            } else {
+                Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
+                Path root = Paths.get(localStoragePath).normalize().toAbsolutePath();
+                if (!target.toAbsolutePath().startsWith(root) || !Files.isRegularFile(target)) {
                     throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
                 }
-                log.warn("S3 validate failed for key={}: {}", objectKey, e.awsErrorDetails());
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-            }
-        } else {
-            Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
-            Path root = Paths.get(localStoragePath).normalize().toAbsolutePath();
-            if (!target.toAbsolutePath().startsWith(root) || !Files.isRegularFile(target)) {
-                throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
-            }
-            try {
-                size = Files.size(target);
-                try (InputStream in = Files.newInputStream(target)) {
-                    header = in.readNBytes(16);
+                try {
+                    assertSizeWithinLimit(Files.size(target), kind, maxBytes);
+                } catch (IOException e) {
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
                 }
+                materialised = target;
+            }
+
+            byte[] header;
+            try (InputStream in = Files.newInputStream(materialised)) {
+                header = in.readNBytes(64);
             } catch (IOException e) {
                 throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
             }
-        }
 
+            String sniffed = sniffContentType(header);
+            if (!matchesExpectedMedia(kind, sniffed)) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            }
+
+            if ("VIDEO".equals(kind)) {
+                assertVideoDuration(materialised);
+            } else if (!"DOCUMENT".equals(kind)) {
+                assertImageDimensions(materialised, sniffed);
+            }
+        } finally {
+            if (temp != null) {
+                try {
+                    Files.deleteIfExists(temp);
+                } catch (IOException ignored) {
+                    /* best-effort */
+                }
+            }
+        }
+    }
+
+    private void assertSizeWithinLimit(long size, String kind, long maxBytes) {
         if (size <= 0) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
@@ -695,10 +725,47 @@ public class MediaService {
                 default -> ErrorCode.MEDIA_IMAGE_TOO_LARGE;
             });
         }
+    }
 
-        String sniffed = sniffContentType(header);
-        if (!matchesExpectedMedia(kind, sniffed)) {
+    private void assertImageDimensions(Path path, String contentType) {
+        try {
+            MediaImageProbe.Dimensions dim = MediaImageProbe.readDimensions(path, contentType);
+            int minEdge = Math.min(dim.width(), dim.height());
+            int maxEdge = Math.max(dim.width(), dim.height());
+            if (minEdge < ListingMediaLimits.MIN_IMAGE_EDGE_PX
+                    || maxEdge > ListingMediaLimits.MAX_IMAGE_EDGE_PX) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_DIMENSIONS);
+            }
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            log.debug("Image dimension probe failed: {}", e.toString());
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+    }
+
+    private void assertVideoDuration(Path path) {
+        try {
+            double seconds = MediaVideoProbe.readDurationSeconds(path);
+            if (seconds < ListingMediaLimits.MIN_VIDEO_SECONDS
+                    || seconds > ListingMediaLimits.MAX_VIDEO_SECONDS) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_VIDEO_DURATION);
+            }
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            log.debug("Video duration probe failed: {}", e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+    }
+
+    private void downloadS3Object(String objectKey, Path target) throws IOException {
+        GetObjectRequest get = GetObjectRequest.builder()
+                .bucket(bucketName)
+                .key(objectKey)
+                .build();
+        try (ResponseInputStream<GetObjectResponse> stream = s3Client.getObject(get)) {
+            Files.copy(stream, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         }
     }
 
@@ -706,21 +773,21 @@ public class MediaService {
         GetObjectRequest get = GetObjectRequest.builder()
                 .bucket(bucketName)
                 .key(objectKey)
-                .range("bytes=0-15")
+                .range("bytes=0-63")
                 .build();
         try (ResponseInputStream<GetObjectResponse> stream = s3Client.getObject(get)) {
-            return stream.readNBytes(16);
+            return stream.readNBytes(64);
         } catch (IOException e) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
     }
 
     private String sniffContentType(byte[] header) {
-        String image = sniffImageContentType(header);
+        String image = MediaMagicBytes.sniffImageContentType(header);
         if (!image.isBlank()) return image;
-        String video = sniffVideoContentType(header);
+        String video = MediaMagicBytes.sniffVideoContentType(header);
         if (!video.isBlank()) return video;
-        return sniffPdfContentType(header);
+        return MediaMagicBytes.sniffPdfContentType(header);
     }
 
     private boolean matchesExpectedMedia(String kind, String sniffed) {

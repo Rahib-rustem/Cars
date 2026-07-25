@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Button, cn, Input } from '@/design-system';
+import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '@/modules/dashboard/services/vehicleCatalogApi';
 
@@ -74,13 +75,7 @@ export function FilterSuggestInput({
     };
   }, [value, open, load]);
 
-  useEffect(() => {
-    function onDoc(e: MouseEvent) {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
-    }
-    document.addEventListener('mousedown', onDoc);
-    return () => document.removeEventListener('mousedown', onDoc);
-  }, []);
+  useDismissOnOutside(open, wrapRef, () => setOpen(false));
 
   function pick(name: string) {
     onChange(name);

@@ -1,7 +1,13 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { LISTING_MEDIA, validateImageFile, validateVideoFile } from '@cars/shared/media';
+import {
+  LISTING_MEDIA,
+  listingImageErrorKey,
+  listingVideoErrorKey,
+  validateListingImageFile,
+  validateListingVideoFile,
+} from '@cars/shared/media';
 import { apiClient } from '@/shared/libs/api';
 
 interface PresignedResponse {
@@ -90,7 +96,7 @@ export function useMediaUpload(resolveError?: (err: unknown) => string) {
   const uploadImages = useCallback(async (files: FileList | File[], currentCount: number) => {
     const list = Array.from(files);
     if (currentCount + list.length > LISTING_MEDIA.maxImages) {
-      setError('maxPhotos');
+      setError('listing.media.maxPhotos');
       return null;
     }
 
@@ -101,9 +107,9 @@ export function useMediaUpload(resolveError?: (err: unknown) => string) {
     try {
       for (let i = 0; i < list.length; i++) {
         const file = list[i];
-        const check = validateImageFile(file);
+        const check = await validateListingImageFile(file);
         if (!check.ok) {
-          setError(check.error === 'size' ? 'imageSize' : 'imageType');
+          setError(listingImageErrorKey(check.error ?? 'type'));
           break;
         }
         setProgress(`${i + 1}/${list.length}`);
@@ -111,18 +117,18 @@ export function useMediaUpload(resolveError?: (err: unknown) => string) {
       }
       return uploaded;
     } catch (err: unknown) {
-      setError(resolveError?.(err) ?? 'uploadFailed');
+      setError(resolveError?.(err) ?? 'listing.media.uploadFailed');
       return null;
     } finally {
       setUploading(false);
       setProgress('');
     }
-  }, []);
+  }, [resolveError]);
 
   const uploadVideo = useCallback(async (file: File) => {
-    const check = validateVideoFile(file);
+    const check = await validateListingVideoFile(file);
     if (!check.ok) {
-      setError(check.error === 'size' ? 'videoSize' : 'videoType');
+      setError(listingVideoErrorKey(check.error ?? 'type'));
       return null;
     }
 
@@ -132,15 +138,15 @@ export function useMediaUpload(resolveError?: (err: unknown) => string) {
       setProgress('1/1');
       return await uploadFileViaPresign(file, 'VIDEO');
     } catch (err: unknown) {
-      setError(resolveError?.(err) ?? 'uploadFailed');
+      setError(resolveError?.(err) ?? 'listing.media.uploadFailed');
       return null;
     } finally {
       setUploading(false);
       setProgress('');
     }
-  }, []);
+  }, [resolveError]);
 
   const clearError = useCallback(() => setError(''), []);
 
-  return { uploading, progress, error, uploadImages, uploadVideo, clearError };
+  return { uploading, progress, error, uploadImages, uploadVideo, clearError, setError };
 }

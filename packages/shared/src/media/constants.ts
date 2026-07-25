@@ -1,10 +1,19 @@
-/** Platform media limits — aligned with docs/MEDIA.md §13 */
+/** Platform media limits — aligned with listing create rules (buyer/seller MVP). */
 
 export const LISTING_MEDIA = {
-  maxImages: 20,
+  minImages: 3,
+  maxImages: 25,
   maxVideos: 1,
   maxImageBytes: 10 * 1024 * 1024,
   maxVideoBytes: 200 * 1024 * 1024,
+  /** Shortest side — rejects tiny / placeholder images. */
+  minImageEdgePx: 640,
+  /** Longest side — rejects absurd / non-photo dumps. */
+  maxImageEdgePx: 10_000,
+  /** Reject accidental taps; still easy for a short phone clip. */
+  minVideoSeconds: 5,
+  /** Phone-friendly hard cap (guide soft-target stays ~30–90s). */
+  maxVideoSeconds: 90,
   imageTypes: ['image/jpeg', 'image/png', 'image/webp'] as const,
   videoTypes: ['video/mp4', 'video/quicktime'] as const,
 } as const;

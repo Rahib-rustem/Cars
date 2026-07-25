@@ -5,6 +5,7 @@ import {
   LISTING_BADGE_PICKER_KEYS,
   LISTING_BADGE_LABEL_KEYS,
   LISTING_BADGE_VARIANTS,
+  LISTING_BADGES_ORDER_ENABLED,
   LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED,
   isSalonBadgeActive,
   type ListingBadgeKey,
@@ -122,7 +123,7 @@ export interface ListingFeatureBadgesProps {
 }
 
 function formatCreditLabel(base: string, rate: number | null | undefined): string {
-  // Card/detail titles are "Kreditdədir" without rate; rate stays a form field only
+  // Card/detail titles are "Kreditlə" without rate; rate stays a form field only
   void rate;
   return base;
 }
@@ -135,9 +136,10 @@ function isBadgeActive(
   if (key === 'isOfficial' || key === 'hasShowroom') {
     if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
   }
+  if (key === 'availableByOrder' && !LISTING_BADGES_ORDER_ENABLED) return false;
   if (key === 'hasShowroom') {
     // “Sifarişlə” and “Salon” labels never appear together
-    if (car.availableByOrder) return false;
+    if (LISTING_BADGES_ORDER_ENABLED && car.availableByOrder) return false;
     return requireVerifiedDealerForShowroom
       ? isSalonBadgeActive(car)
       : Boolean(car.hasShowroom) || isSalonBadgeActive(car);

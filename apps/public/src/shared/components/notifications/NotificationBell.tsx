@@ -1,15 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button, cn } from '@/design-system';
 import { BellIcon } from '@cars/ui/icons';
+import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useNotifications } from '@/shared/contexts/NotificationsContext';
 import { NotificationDropdown } from './NotificationDropdown';
 
 export function NotificationBell() {
   const { t } = useI18n();
+  const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  useDismissOnOutside(open, rootRef, () => setOpen(false));
   const {
     items,
     unreadCount,
@@ -31,7 +34,7 @@ export function NotificationBell() {
   const badgeLabel = unreadCount > 99 ? '99+' : String(unreadCount);
 
   return (
-    <div className="relative">
+    <div ref={rootRef} className="relative">
       <Button
         variant="ghost"
         size="icon"

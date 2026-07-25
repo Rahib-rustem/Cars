@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Notification } from '@cars/types';
 import { Button, Skeleton } from '@/design-system';
@@ -28,24 +27,6 @@ export function NotificationDropdown({
 }: Props) {
   const router = useRouter();
   const { t } = useI18n();
-  const panelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleOutside = (event: MouseEvent) => {
-      if (panelRef.current && !panelRef.current.contains(event.target as Node)) {
-        onClose();
-      }
-    };
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('mousedown', handleOutside);
-    document.addEventListener('keydown', handleEscape);
-    return () => {
-      document.removeEventListener('mousedown', handleOutside);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, [onClose]);
 
   const handleClick = (notification: Notification) => {
     if (!notification.read) onMarkAsRead(notification.id);
@@ -57,7 +38,6 @@ export function NotificationDropdown({
 
   return (
     <div
-      ref={panelRef}
       className="absolute right-0 top-full z-50 mt-2 flex max-h-[28rem] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl"
       role="dialog"
       aria-label={t('nav.notifications')}

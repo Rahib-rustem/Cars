@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '../../cn';
+import { useDismissOnOutside } from '../../hooks/useDismissOnOutside';
 import { ChevronDownIcon } from '../icons';
 
 export interface DropdownMenuItem {
@@ -90,26 +91,7 @@ export function DropdownMenu({
     };
   }, [open, align, items.length, header]);
 
-  useEffect(() => {
-    if (!open) return;
-
-    function onDocClick(e: MouseEvent) {
-      const target = e.target as Node;
-      if (triggerRef.current?.contains(target) || menuRef.current?.contains(target)) {
-        return;
-      }
-      setOpen(false);
-    }
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpen(false);
-    }
-    document.addEventListener('mousedown', onDocClick);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDocClick);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
+  useDismissOnOutside(open, [triggerRef, menuRef], () => setOpen(false));
 
   const menu =
     open &&

@@ -125,8 +125,8 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
     [form, hasCascade, hasMods, hasMarkets]
   );
   const mediaReady = useMemo(
-    () => validateStep3(form, pendingImages.length).length === 0,
-    [form, pendingImages.length]
+    () => validateStep3(form).length === 0,
+    [form]
   );
 
   function patch(update: Partial<ListingFormState>) {
@@ -143,7 +143,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
   function handlePublishClick() {
     setSubmitError('');
     const detailErrors = validateDetails(form, hasCascade, { hasMods, hasMarkets });
-    const photoErrors = validateStep3(form, pendingImages.length);
+    const photoErrors = validateStep3(form);
     const allErrors = [...detailErrors, ...photoErrors];
 
     if (allErrors.length) {

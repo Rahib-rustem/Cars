@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { VehicleMake } from '@cars/types';
 import { Button, ChipGridSkeleton, Input, cn } from '@/design-system';
 import { CarIcon } from '@cars/ui/icons';
+import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 
@@ -184,14 +185,7 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
     return () => clearTimeout(timer);
   }, [query, loadMakes]);
 
-  useEffect(() => {
-    if (!open || embedded) return;
-    const onClick = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
-  }, [open, embedded]);
+  useDismissOnOutside(Boolean(open && !embedded), rootRef, () => setOpen(false));
 
   const searchInput = (
     <Input

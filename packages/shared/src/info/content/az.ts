@@ -343,7 +343,7 @@ const az: InfoPageContentMap = {
         bullets: [
           'Salon — doğrulanmış biznes',
           'Rəsmi — brend autorizasiyası təsdiqlənib',
-          'Kreditdədir — elan səviyyəsində, faiz dərəcəsi göstərilir',
+          'Kreditlə — elan səviyyəsində, faiz dərəcəsi göstərilir',
           'Mobil nömrə təsdiqlənib — OTP ilə yoxlanmış nömrə',
         ],
       },

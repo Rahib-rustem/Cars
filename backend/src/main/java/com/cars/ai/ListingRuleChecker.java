@@ -1,6 +1,7 @@
 package com.cars.ai;
 
 import com.cars.car.Car;
+import com.cars.media.ListingMediaLimits;
 import com.cars.media.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
@@ -18,10 +19,10 @@ import java.util.regex.Pattern;
 @Component
 public class ListingRuleChecker {
 
-    /** Matches LISTING_MEDIA.maxImages and posting-rules §2. */
-    private static final int MIN_IMAGES = 3;
+    /** Matches packages/shared LISTING_MEDIA and ListingMediaLimits. */
+    private static final int MIN_IMAGES = ListingMediaLimits.MIN_IMAGES;
     private static final int MIN_IMAGES_ORDER = 7;
-    private static final int MAX_IMAGES_PRIVATE = 20;
+    private static final int MAX_IMAGES_PRIVATE = ListingMediaLimits.MAX_IMAGES;
     private static final int MAX_IMAGES_SALON = 48;
     private static final BigDecimal MAX_PRICE = new BigDecimal("5000000");
 

@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { cn } from '../cn';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
+import { useDismissOnOutside } from '../hooks/useDismissOnOutside';
 import { Checkbox } from './Checkbox';
 import { Spinner } from './Spinner';
 import { CheckIcon, ChevronDownIcon, LocationIcon, SearchIcon, XIcon } from './icons';
@@ -80,16 +81,7 @@ export function SearchableSelect({
     }
   }, [debouncedSearch, onSearchChange]);
 
-  React.useEffect(() => {
-    if (!open) return;
-    const handleClickOutside = (event: MouseEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [open]);
+  useDismissOnOutside(open, rootRef, () => setOpen(false));
 
   React.useEffect(() => {
     if (open) {

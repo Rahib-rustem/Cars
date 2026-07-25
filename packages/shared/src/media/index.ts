@@ -9,6 +9,14 @@ export {
   validateImageFile,
   validateVideoFile,
   validateBusinessDocumentFile,
+  validateListingImageFile,
+  validateListingVideoFile,
+  listingImageErrorKey,
+  listingVideoErrorKey,
   type MediaValidationResult,
+  type MediaValidationError,
+  type ListingImageErrorKey,
+  type ListingVideoErrorKey,
 } from './validateMediaFile';
+export { sniffImageContentType, sniffVideoContentType, readFileHeader } from './sniffMedia';
 export { urlToImageFile } from './urlToImageFile';

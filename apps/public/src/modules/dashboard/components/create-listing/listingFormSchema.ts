@@ -1,4 +1,5 @@
 import type { CreateCarRequest, FuelType, Transmission, CarCondition, PriceCurrency } from '@cars/types';
+import { LISTING_MEDIA } from '@cars/shared/media';
 
 /** Shape of the multi-step form state — all fields optional until submitted */
 export interface ListingFormState {
@@ -224,10 +225,12 @@ export function validateDetails(
   return [...validateStep1(f, hasCascade, options), ...validateStep2(f)];
 }
 
-export function validateStep3(f: ListingFormState, pendingImageCount = 0): string[] {
+export function validateStep3(f: ListingFormState): string[] {
   const errors: string[] = [];
-  const imageCount = f.imageUrls.length + pendingImageCount;
-  if (imageCount < 3 || (f.availableByOrder && imageCount < 7)) errors.push('photos');
+  // Guest pending files are already represented as blob URLs in imageUrls.
+  const imageCount = f.imageUrls.length;
+  const minImages = f.availableByOrder ? 7 : LISTING_MEDIA.minImages;
+  if (imageCount < minImages || imageCount > LISTING_MEDIA.maxImages) errors.push('photos');
   return errors;
 }
 

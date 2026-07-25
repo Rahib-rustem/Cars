@@ -1,12 +1,18 @@
 export type ListingBadgeVariant = 'blue' | 'green' | 'orange' | 'red' | 'gray' | 'primary';
 
-import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '../product/flags';
+import {
+  PUBLIC_ORDER_LISTINGS_ENABLED,
+  PUBLIC_SHOWROOM_PROGRAM_ENABLED,
+} from '../product/flags';
 
 /**
  * Temporary product flag: Salon + Official listing badges are off until the
  * showroom / business program is re-enabled.
  */
 export const LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED = PUBLIC_SHOWROOM_PROGRAM_ENABLED;
+
+/** Temporary: “Sifarişlə” badge/picker off until importer program re-opens. */
+export const LISTING_BADGES_ORDER_ENABLED = PUBLIC_ORDER_LISTINGS_ENABLED;
 
 /** Boolean flags stored on car listings (CreateCarRequest + Car entity). */
 export type ListingBadgeKey =
@@ -79,6 +85,7 @@ export function activeListingBadgeKeys(car: ListingBadgeValues): ListingBadgeKey
     if (key === 'isOfficial' || key === 'hasShowroom') {
       if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
     }
+    if (key === 'availableByOrder' && !LISTING_BADGES_ORDER_ENABLED) return false;
     if (key === 'hasShowroom') return isSalonBadgeActive(car);
     return Boolean(car[key]);
   });

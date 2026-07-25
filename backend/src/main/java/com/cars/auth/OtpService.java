@@ -188,8 +188,14 @@ public class OtpService {
     }
 
     private void sendSms(String phone, String code) {
+        boolean prod = environment.matchesProfiles("prod");
         if (!smsEnabled || snsClient == null) {
-            // Development mode: log the OTP instead of sending
+            // Never pretend SMS was sent in production — login/publish would soft-lock users.
+            if (prod) {
+                log.error("OTP SMS unavailable in prod (smsEnabled={}, snsPresent={})",
+                        smsEnabled, snsClient != null);
+                throw ApiErrors.serviceUnavailable(ErrorCode.SMS_UNAVAILABLE);
+            }
             log.info("[DEV] OTP for {}: {}", maskPhone(phone), code);
             return;
         }

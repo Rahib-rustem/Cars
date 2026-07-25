@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { VehicleColor } from '@cars/types';
 import { Button, cn } from '@/design-system';
 import { ChevronDownIcon, CheckIcon } from '@cars/ui/icons';
+import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface Props {
@@ -85,7 +86,9 @@ function ColorGrid({
 
 export function ColorMenu({ colors, value, onChange, error, embedded = false }: Props) {
   const { t } = useI18n();
+  const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  useDismissOnOutside(open, rootRef, () => setOpen(false));
 
   const selected = colors.find(
     (c) => c.name.toLowerCase() === value.trim().toLowerCase()
@@ -104,7 +107,7 @@ export function ColorMenu({ colors, value, onChange, error, embedded = false }: 
   }
 
   return (
-    <div className="relative flex flex-col gap-1.5">
+    <div ref={rootRef} className="relative flex flex-col gap-1.5">
       <label className="text-sm font-medium text-gray-700">
         {t('car.color')} <span className="text-red-500">*</span>
       </label>
@@ -113,6 +116,7 @@ export function ColorMenu({ colors, value, onChange, error, embedded = false }: 
         type="button"
         variant="ghost"
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
         className={cn(
           'flex h-11 w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 text-left text-sm font-normal shadow-none hover:border-gray-300',
           error ? 'border-red-400' : 'border-gray-200',

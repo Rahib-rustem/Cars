@@ -7,6 +7,7 @@ import com.cars.seo.dto.SeoHubsResponse;
 import com.cars.seo.dto.SeoLandingEntry;
 import com.cars.seo.dto.SeoLandingsResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,9 +25,15 @@ public class SeoService {
     private final CarRepository carRepository;
     private final SlugService slugService;
 
+    @Value("${app.product.order-listings-enabled:false}")
+    private boolean orderListingsEnabled;
+
     @Transactional(readOnly = true)
     public SitemapResponse getSitemapEntries() {
-        List<SitemapEntryDto> cars = carRepository.findSitemapEntries().stream()
+        List<Object[]> rows = orderListingsEnabled
+                ? carRepository.findSitemapEntries()
+                : carRepository.findSitemapEntriesExcludingOrder();
+        List<SitemapEntryDto> cars = rows.stream()
                 .map(row -> SitemapEntryDto.builder()
                         .path("/elanlar/" + row[0])
                         .lastModified((LocalDateTime) row[1])

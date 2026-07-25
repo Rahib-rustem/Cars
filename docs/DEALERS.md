@@ -77,7 +77,7 @@ These are set per listing, not per dealer:
 
 | Badge | Field | Set when |
 |---|---|---|
-| **Kreditdədir** | `creditAvailable + creditRate` | Dealer offers financing — they enter interest rate % |
+| **Kreditlə** | `creditAvailable + creditRate` | Dealer offers financing — they enter interest rate % |
 | **Barter mümkündür** | `barterPossible` | Dealer accepts trade-in as partial payment |
 | **Sifarişlə** | `availableByOrder` | Car not in stock, can be ordered |
 | **VİN** | `vinVerified` | VIN has been verified via VIN auto-fill or manual entry |
@@ -156,7 +156,7 @@ Step-by-step form:
 1. Vehicle info (make, model, year, condition, body type)
 2. Specs (price, mileage, fuel, transmission, color, engine, doors, VIN, location)
    - **VIN auto-fill button** → pre-fills specs from NHTSA/VINaudit
-   - Listing badges: Kreditdədir (enter %), Barter, Sifarişlə, VİN verified
+   - Listing badges: Kreditlə (enter %), Barter, Sifarişlə, VİN verified
 3. Media (up to 10 photos + 1 video for Tier 1, up to 20 photos + 2 videos for Tier 2)
 4. Review + Submit
 

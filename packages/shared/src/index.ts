@@ -30,10 +30,39 @@ export function formatPrice(price: number, currency = 'AZN'): string {
   return `${n < 0 ? '-' : ''}${grouped} ${currency}`;
 }
 
-export function formatMileage(km: number): string {
+/** International statute mile — used only for secondary display next to km. */
+export const KM_PER_MILE = 1.609344;
+
+type MileageLocale = 'az' | 'en' | 'ru';
+
+function mileageLang(locale?: string): MileageLocale {
+  if (!locale) return 'az';
+  const base = locale.toLowerCase().split(/[-_]/)[0];
+  if (base === 'en') return 'en';
+  if (base === 'ru') return 'ru';
+  return 'az';
+}
+
+/** Localized unit labels — AZ uses “mil” (not “milə”). */
+const MILEAGE_UNITS: Record<MileageLocale, { km: string; mi: string }> = {
+  az: { km: 'km', mi: 'mil' },
+  en: { km: 'km', mi: 'mi' },
+  ru: { km: 'км', mi: 'миль' },
+};
+
+export function kmToMiles(km: number): number {
+  const n = Number(km);
+  if (!Number.isFinite(n)) return 0;
+  return Math.round(Math.abs(n) / KM_PER_MILE);
+}
+
+/** Primary km + secondary miles, e.g. `120 000 km (74 565 mil)`. */
+export function formatMileage(km: number, locale: string = 'az'): string {
   const n = Math.round(Number(km));
-  if (!Number.isFinite(n)) return '0 km';
-  return `${formatGroupedDigits(Math.abs(n))} km`;
+  const units = MILEAGE_UNITS[mileageLang(locale)];
+  if (!Number.isFinite(n)) return `0 ${units.km} (0 ${units.mi})`;
+  const abs = Math.abs(n);
+  return `${formatGroupedDigits(abs)} ${units.km} (${formatGroupedDigits(kmToMiles(abs))} ${units.mi})`;
 }
 
 /** Digits only → "10 000" (thin space groups for AZ readability). */

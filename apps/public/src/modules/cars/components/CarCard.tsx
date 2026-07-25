@@ -51,7 +51,7 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
 
   const specs = [
     String(car.year),
-    formatMileage(car.mileage),
+    formatMileage(car.mileage, locale),
     t(fuelTypeKey(car.fuelType)),
     t(transmissionTypeKey(car.transmission)),
   ]

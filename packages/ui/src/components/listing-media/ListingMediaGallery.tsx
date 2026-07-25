@@ -56,7 +56,7 @@ export interface ListingMediaGalleryProps {
 export function ListingMediaGallery({
   imageUrls,
   videoUrl,
-  maxImages = 20,
+  maxImages = 25,
   minImages = 3,
   uploading,
   uploadProgress,

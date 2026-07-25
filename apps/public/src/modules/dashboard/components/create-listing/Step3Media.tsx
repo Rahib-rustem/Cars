@@ -3,7 +3,15 @@
 import { useMemo } from 'react';
 import { Alert } from '@/design-system';
 import { ListingMediaGallery } from '@cars/ui/listing-media';
-import { LISTING_MEDIA, validateImageFile, validateVideoFile } from '@cars/shared/media';
+import {
+  LISTING_MEDIA,
+  listingImageErrorKey,
+  listingVideoErrorKey,
+  validateListingImageFile,
+  validateListingVideoFile,
+  type ListingImageErrorKey,
+  type ListingVideoErrorKey,
+} from '@cars/shared/media';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
@@ -20,15 +28,6 @@ interface Props {
   onPendingVideoChange: (file: File | null) => void;
 }
 
-const ERROR_KEYS = {
-  maxPhotos: 'listing.media.maxPhotos',
-  imageSize: 'listing.media.imageSize',
-  imageType: 'listing.media.imageType',
-  videoSize: 'listing.media.videoSize',
-  videoType: 'listing.media.videoType',
-  uploadFailed: 'listing.media.uploadFailed',
-} as const;
-
 function isBlobUrl(url: string) {
   return url.startsWith('blob:');
 }
@@ -44,7 +43,7 @@ export function Step3Media({
 }: Props) {
   const { t } = useI18n();
   const { isAuthenticated } = useAuth();
-  const { uploading, progress, error, uploadImages, uploadVideo, clearError } = useMediaUpload(
+  const { uploading, progress, error, uploadImages, uploadVideo, clearError, setError } = useMediaUpload(
     (err) => getApiErrorMessage(err, t('listing.media.uploadFailed'), t),
   );
 
@@ -126,13 +125,17 @@ export function Step3Media({
 
     const list = Array.from(files);
     if (form.imageUrls.length + list.length > LISTING_MEDIA.maxImages) {
+      setError('listing.media.maxPhotos');
       return;
     }
 
     const valid: File[] = [];
     for (const file of list) {
-      const check = validateImageFile(file);
-      if (!check.ok) return;
+      const check = await validateListingImageFile(file);
+      if (!check.ok) {
+        setError(listingImageErrorKey(check.error ?? 'type'));
+        return;
+      }
       valid.push(file);
     }
 
@@ -150,8 +153,11 @@ export function Step3Media({
       return;
     }
 
-    const check = validateVideoFile(file);
-    if (!check.ok) return;
+    const check = await validateListingVideoFile(file);
+    if (!check.ok) {
+      setError(listingVideoErrorKey(check.error ?? 'type'));
+      return;
+    }
 
     if (form.videoUrl && isBlobUrl(form.videoUrl)) {
       URL.revokeObjectURL(form.videoUrl);
@@ -190,20 +196,16 @@ export function Step3Media({
   }
 
   const uploadError = error
-    ? (error in ERROR_KEYS ? t(ERROR_KEYS[error as keyof typeof ERROR_KEYS]) : error)
+    ? (error.startsWith('listing.') ? t(error as ListingImageErrorKey | ListingVideoErrorKey | 'listing.media.maxPhotos' | 'listing.media.uploadFailed') : error)
     : '';
 
   return (
     <div className="space-y-4">
-      {!isAuthenticated && (
-        <Alert variant="info">{t('listing.media.guestHint')}</Alert>
-      )}
-
       <ListingMediaGallery
         imageUrls={form.imageUrls}
         videoUrl={form.videoUrl}
         maxImages={LISTING_MEDIA.maxImages}
-        minImages={3}
+        minImages={LISTING_MEDIA.minImages}
         uploading={uploading}
         uploadProgress={progress ? `${t('listing.media.uploading')} (${progress})` : undefined}
         error={uploadError}
@@ -213,7 +215,7 @@ export function Step3Media({
         onUploadVideo={handleUploadVideo}
       />
 
-      {form.imageUrls.length < 3 && (
+      {form.imageUrls.length < LISTING_MEDIA.minImages && (
         <Alert variant="warning">{t('listing.media.minPhotosWarning')}</Alert>
       )}
 

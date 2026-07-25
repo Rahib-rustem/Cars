@@ -20,7 +20,10 @@ import { ColorSelect } from '@cars/ui/color-picker';
 import { ChevronDownIcon, FilterIcon, SearchIcon, XIcon } from '@cars/ui/icons';
 import { vehicleCatalogApi } from '@/modules/dashboard/services/vehicleCatalogApi';
 import { FilterSuggestInput } from './FilterSuggestInput';
-import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
+import {
+  PUBLIC_ORDER_LISTINGS_ENABLED,
+  PUBLIC_SHOWROOM_PROGRAM_ENABLED,
+} from '@cars/shared/product';
 import {
   AVAILABILITY_OPTIONS,
   BODY_TYPE_OPTIONS,
@@ -693,15 +696,17 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
             options={conditionOptions}
           />
         </div>
-        <div className="min-w-0 flex-[1.15]">
-          <FieldLabel>{t('listing.filters.availability')}</FieldLabel>
-          <SegmentedControl
-            size="sm"
-            value={values.availableByOrder ?? ''}
-            onChange={setAvailability}
-            options={availabilityOptions}
-          />
-        </div>
+        {PUBLIC_ORDER_LISTINGS_ENABLED && (
+          <div className="min-w-0 flex-[1.15]">
+            <FieldLabel>{t('listing.filters.availability')}</FieldLabel>
+            <SegmentedControl
+              size="sm"
+              value={values.availableByOrder ?? ''}
+              onChange={setAvailability}
+              options={availabilityOptions}
+            />
+          </div>
+        )}
         <div className="flex shrink-0 items-end gap-1.5">
           <FilterToggle active={values.creditAvailable === 'true'} onClick={toggleCredit}>
             {t('listing.filters.credit')}
@@ -909,14 +914,16 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
               options={conditionOptions}
             />
           </div>
-          <div>
-            <FieldLabel>{t('listing.filters.availability')}</FieldLabel>
-            <SegmentedControl
-              value={values.availableByOrder ?? ''}
-              onChange={setAvailability}
-              options={availabilityOptions}
-            />
-          </div>
+          {PUBLIC_ORDER_LISTINGS_ENABLED && (
+            <div>
+              <FieldLabel>{t('listing.filters.availability')}</FieldLabel>
+              <SegmentedControl
+                value={values.availableByOrder ?? ''}
+                onChange={setAvailability}
+                options={availabilityOptions}
+              />
+            </div>
+          )}
           <div className="flex gap-1.5">
             <FilterToggle active={values.creditAvailable === 'true'} onClick={toggleCredit}>
               {t('listing.filters.credit')}

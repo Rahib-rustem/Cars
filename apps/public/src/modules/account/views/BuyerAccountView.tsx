@@ -42,7 +42,7 @@ const STATUS_I18N: Record<string, string> = {
 
 /** /account — listings only. Personal info lives on /account/profile. */
 export function BuyerAccountView() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [summary, setSummary] = useState<AccountSummary | null>(null);
   const [page, setPage] = useState<Page<Car> | null>(null);
   const [pageNum, setPageNum] = useState(0);
@@ -177,7 +177,7 @@ export function BuyerAccountView() {
                         {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
                       </p>
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
-                        <span>{formatMileage(car.mileage)}</span>
+                        <span>{formatMileage(car.mileage, locale)}</span>
                         <span className="text-gray-300" aria-hidden>
                           ·
                         </span>

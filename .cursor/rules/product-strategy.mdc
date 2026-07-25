@@ -1,0 +1,36 @@
+---
+description: Avtoline current-phase product strategy — buyer/seller MVP first, defer showroom/importer
+alwaysApply: true
+---
+
+# Product strategy (current phase)
+
+Full write-up: `docs/PRODUCT_STRATEGY.md`. Follow it on every product/engineering decision.
+
+## Goal
+
+Ship a **stable buyer ↔ seller** core on AWS prep. Drive user acquisition. Emphasize that listing is **free**. Do **not** prioritize showroom / importer / salon products until that core is reliable.
+
+## In scope now
+
+- Mobile **OTP** login  
+- Listing **create / edit**  
+- Moderation: **untrusted → manual**, **trusted → automatic** (when enabled)  
+- Filters + **strong SEO**  
+- Clear **free / pulsuz** messaging on primary surfaces  
+
+Public showroom program stays paused (`PUBLIC_SHOWROOM_PROGRAM_ENABLED = false`).
+
+## Out of scope for now
+
+- Public avtosalon / importer growth features  
+- New paid products or expanding paused surfaces  
+
+## When choosing work
+
+1. Core funnel reliability (OTP → create → moderate → public → edit → filters)  
+2. AWS deps for that funnel (SNS SMS, S3, Redis, cookies)  
+3. Free messaging + SEO  
+4. Only then later products  
+
+If a change helps salon/importer but delays or risks the MVP funnel — **defer it**. Admin dealer tools may remain; they must not confuse the public MVP.

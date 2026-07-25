@@ -1,3 +1,4 @@
+import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
 import { cityHubPath, makeHubPath, modelHubPath } from '@cars/shared/seo';
 
 export type CarFilterValues = Record<string, string>;
@@ -92,6 +93,7 @@ export function countActiveFilters(values: CarFilterValues): number {
 export function buildSearchParams(values: CarFilterValues): URLSearchParams {
   const params = new URLSearchParams();
   FILTER_KEYS.forEach((key) => {
+    if (key === 'availableByOrder' && !PUBLIC_ORDER_LISTINGS_ENABLED) return;
     const val = values[key]?.trim();
     if (!val) return;
     if (key === 'extras') {
@@ -280,6 +282,9 @@ export function normalizeFilterParams(
       const s = String(value).trim();
       if (s) out[key] = s;
     }
+  }
+  if (!PUBLIC_ORDER_LISTINGS_ENABLED) {
+    delete out.availableByOrder;
   }
   return out;
 }

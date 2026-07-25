@@ -31,7 +31,7 @@ const STATUS_I18N: Record<string, string> = {
 };
 
 export function MyListingsView() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [page, setPage] = useState<Page<Car> | null>(null);
   const [pageNum, setPageNum] = useState(0);
   const [filter, setFilter] = useState<MyListingsFilter>(MyListingsFilter.ALL);
@@ -126,7 +126,7 @@ export function MyListingsView() {
                     </Badge>
                   </div>
                   <p className="mt-0.5 text-sm text-gray-500">
-                    {formatPrice(car.price, car.priceCurrency ?? 'AZN')} · {formatMileage(car.mileage)} · {car.viewCount}{' '}
+                    {formatPrice(car.price, car.priceCurrency ?? 'AZN')} · {formatMileage(car.mileage, locale)} · {car.viewCount}{' '}
                     {t('car.views')} · {formatShortDate(car.createdAt)}
                   </p>
                   {car.status === 'REJECTED' && car.rejectionReason && (

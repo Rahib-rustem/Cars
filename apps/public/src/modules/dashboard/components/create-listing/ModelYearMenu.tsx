@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button, cn, ChipGridSkeleton } from '@/design-system';
 import { CalendarIcon, ChevronDownIcon, CheckIcon } from '@cars/ui/icons';
+import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 
@@ -62,14 +63,7 @@ export function ModelYearMenu({
     if (autoOpen && !disabled) setOpen(true);
   }, [autoOpen, disabled]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onClick = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
-  }, [open]);
+  useDismissOnOutside(open, rootRef, () => setOpen(false));
 
   const yearButton = (y: number) => {
     const key = String(y);

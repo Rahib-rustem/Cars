@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { City } from '@cars/types';
 import { Button, ChipGridSkeleton, Input, cn } from '@/design-system';
 import { CheckIcon, ChevronDownIcon, LocationIcon, SearchIcon } from '@cars/ui/icons';
+import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { POPULAR_CITIES } from '@/modules/cars/components/carFilterUtils';
@@ -17,11 +18,14 @@ interface Props {
 export function CityGridPicker({ value, onChange, error }: Props) {
   const { t } = useI18n();
   const loadCities = useLoadCities();
+  const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [cities, setCities] = useState<City[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+
+  useDismissOnOutside(open, rootRef, () => setOpen(false));
 
   const fetchCities = useCallback(async (search: string) => {
     setLoading(true);
@@ -85,7 +89,7 @@ export function CityGridPicker({ value, onChange, error }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div ref={rootRef} className="flex flex-col gap-3">
       <Button
         type="button"
         variant="ghost"

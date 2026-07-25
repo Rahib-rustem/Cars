@@ -7,7 +7,8 @@ import {
 import { useGetDealersQuery } from '@/services/endpoints/dealers/dealersApi';
 import type { AdminCar, CarCondition, CreateCarRequest, FuelType, Transmission } from '@cars/types';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
-import { validateImageFile } from '@cars/shared/media';
+import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
+import { LISTING_MEDIA, listingImageErrorKey, validateListingImageFile } from '@cars/shared/media';
 import { Alert, Button, Input, Select, PageLoader } from '@cars/ui/components';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import { FileUpload } from '@cars/ui/file-upload';
@@ -134,7 +135,7 @@ function toRequest(form: CarFormState): CreateCarRequest | null {
   if (!form.fuelType || !form.transmission || !form.condition) {
     return null;
   }
-  if (form.imageUrls.length < 3) {
+  if (form.imageUrls.length < LISTING_MEDIA.minImages || form.imageUrls.length > LISTING_MEDIA.maxImages) {
     return null;
   }
 
@@ -234,9 +235,9 @@ export function CarFormModal({ car, onClose }: Props) {
   );
 
   async function handleUploadFile(file: File): Promise<string> {
-    const check = validateImageFile(file);
+    const check = await validateListingImageFile(file);
     if (!check.ok) {
-      throw new Error(t(check.error === 'size' ? 'listing.media.imageSize' : 'listing.media.imageType'));
+      throw new Error(t(listingImageErrorKey(check.error ?? 'type')));
     }
     return uploadFileViaPresign(file, 'IMAGE');
   }
@@ -246,8 +247,11 @@ export function CarFormModal({ car, onClose }: Props) {
     setError(null);
 
     try {
-      if (form.imageUrls.length < 3) {
-        setError(t('admin.cars.photosRequired'));
+      if (
+        form.imageUrls.length < LISTING_MEDIA.minImages ||
+        form.imageUrls.length > LISTING_MEDIA.maxImages
+      ) {
+        setError(t('listing.validation.photos'));
         return;
       }
       const body = toRequest(form);
@@ -392,6 +396,7 @@ export function CarFormModal({ car, onClose }: Props) {
               }}
               getLabel={badgeLabel}
               creditRateLabel={t('car.creditRate.label')}
+              hiddenKeys={PUBLIC_ORDER_LISTINGS_ENABLED ? [] : ['availableByOrder']}
             />
           </div>
 

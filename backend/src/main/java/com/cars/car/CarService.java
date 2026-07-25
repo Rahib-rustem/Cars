@@ -19,6 +19,7 @@ import com.cars.notification.NotificationService;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -44,6 +45,10 @@ public class CarService {
     private final ListingModerationService listingModerationService;
     private final FrontendRevalidateService frontendRevalidateService;
 
+    /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
+    @Value("${app.product.order-listings-enabled:false}")
+    private boolean orderListingsEnabled;
+
     @Transactional(readOnly = true)
     public Page<CarResponse> getCars(
             String make, String model, Integer yearMin, Integer yearMax,
@@ -59,11 +64,12 @@ public class CarService {
             java.util.List<String> extras,
             Pageable pageable
     ) {
+        Boolean orderFilter = orderListingsEnabled ? availableByOrder : Boolean.FALSE;
         Specification<Car> spec = CarSpecification.filter(
                 make, model, yearMin, yearMax, priceMin, priceMax,
                 mileageMin, mileageMax,
                 fuelType, transmission, condition, bodyType, location,
-                availableByOrder, creditAvailable, barterPossible,
+                orderFilter, creditAvailable, barterPossible,
                 color, drivetrain, engineSizeMin, engineSizeMax,
                 horsepowerMin, horsepowerMax, seats, marketId, sellerType, extras,
                 CarStatus.ACTIVE
@@ -96,6 +102,11 @@ public class CarService {
         boolean privileged = viewer != null
                 && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
         if (!isPubliclyVisible(car.getStatus()) && !privileged) {
+            throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
+        }
+        if (!privileged
+                && !orderListingsEnabled
+                && Boolean.TRUE.equals(car.getAvailableByOrder())) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
         }
         if (isPubliclyVisible(car.getStatus()) && !privileged) {
@@ -331,6 +342,9 @@ public class CarService {
         if (!Boolean.TRUE.equals(request.getAvailableByOrder())) {
             return;
         }
+        if (!orderListingsEnabled) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_DISABLED);
+        }
         if (dealer == null || request.getMake() == null
                 || !isEligibleOrderBusiness(dealer)
                 || !dealerBrandAuthorizationRepository
@@ -467,8 +481,11 @@ public class CarService {
     }
 
     /** Public catalogue detail — only live (or sold) listings. */
-    private static void requirePubliclyVisible(Car car) {
+    private void requirePubliclyVisible(Car car) {
         if (!isPubliclyVisible(car.getStatus())) {
+            throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", car.getId());
+        }
+        if (!orderListingsEnabled && Boolean.TRUE.equals(car.getAvailableByOrder())) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", car.getId());
         }
     }
