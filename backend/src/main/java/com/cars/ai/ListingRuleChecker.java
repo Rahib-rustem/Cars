@@ -12,20 +12,29 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * Hard listing requirements aligned with Avtoline posting rules (Avtoline).
+ * Hard listing requirements aligned with public posting rules (/sehifeler/qaydalar).
+ * Failures must REJECT — never auto-approve.
  */
 @Component
 public class ListingRuleChecker {
 
+    /** Matches LISTING_MEDIA.maxImages and posting-rules §2. */
     private static final int MIN_IMAGES = 3;
-    private static final int MAX_IMAGES_PRIVATE = 21;
+    private static final int MIN_IMAGES_ORDER = 7;
+    private static final int MAX_IMAGES_PRIVATE = 20;
     private static final int MAX_IMAGES_SALON = 48;
     private static final BigDecimal MAX_PRICE = new BigDecimal("5000000");
+
     private static final Pattern PHONE_IN_TEXT = Pattern.compile(
             "(?:\\+?994|0)?[-\\s]?\\(?\\d{2,3}\\)?[-\\s]?\\d{3}[-\\s]?\\d{2}[-\\s]?\\d{2}|\\b\\d{7,12}\\b"
     );
     private static final Pattern URL_IN_TEXT = Pattern.compile(
-            "(?i)(https?://|www\\.|turbo\\.az|instagram\\.com|whatsapp|t\\.me/)"
+            "(?i)(https?://|www\\.|turbo\\.az|instagram\\.com|whatsapp|t\\.me/|facebook\\.com|tiktok\\.com)"
+    );
+    /** Deposit / misleading price language in description (posting-rules §4). */
+    private static final Pattern DEPOSIT_PRICE = Pattern.compile(
+            "(?i)(ilkin\\s*ödəniş|ilkin\\s*odenis|yalnız\\s*ilkin|первый\\s*взнос|задаток|"
+                    + "down\\s*payment|deposit\\s*only|prepayment\\s*only|только\\s*задаток)"
     );
 
     public record RuleResult(boolean ok, String messageAz, List<String> codes) {}
@@ -37,9 +46,14 @@ public class ListingRuleChecker {
         long images = car.getMedia() == null ? 0 : car.getMedia().stream()
                 .filter(m -> m.getMediaType() == MediaType.IMAGE)
                 .count();
-        if (images < MIN_IMAGES) {
+
+        boolean byOrder = Boolean.TRUE.equals(car.getAvailableByOrder());
+        int minImages = byOrder ? MIN_IMAGES_ORDER : MIN_IMAGES;
+        if (images < minImages) {
             codes.add("MIN_IMAGES");
-            messages.add(RejectionReasons.MIN_PHOTOS);
+            messages.add(byOrder
+                    ? "Sifarişlə elan üçün ən azı 7 şəkil lazımdır."
+                    : RejectionReasons.MIN_PHOTOS);
         }
 
         int maxImages = car.getDealer() != null && car.getDealer().isSalonActive()
@@ -90,7 +104,9 @@ public class ListingRuleChecker {
         }
 
         String phone = null;
-        if (car.getDealer() != null && StringUtils.hasText(car.getDealer().getPhone())) {
+        if (StringUtils.hasText(car.getContactPhone())) {
+            phone = car.getContactPhone();
+        } else if (car.getDealer() != null && StringUtils.hasText(car.getDealer().getPhone())) {
             phone = car.getDealer().getPhone();
         } else if (car.getOwner() != null && StringUtils.hasText(car.getOwner().getPhone())) {
             phone = car.getOwner().getPhone();
@@ -106,6 +122,10 @@ public class ListingRuleChecker {
         if (PHONE_IN_TEXT.matcher(desc).find() || URL_IN_TEXT.matcher(desc).find()) {
             codes.add("DESCRIPTION_CONTACT");
             messages.add(RejectionReasons.DESCRIPTION_CONTACT);
+        }
+        if (DEPOSIT_PRICE.matcher(desc).find()) {
+            codes.add("PRICE_DEPOSIT");
+            messages.add(RejectionReasons.PRICE_FULL);
         }
 
         if (codes.isEmpty()) {

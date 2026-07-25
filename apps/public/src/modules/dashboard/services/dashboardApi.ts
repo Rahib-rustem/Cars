@@ -72,13 +72,13 @@ export const dashboardApi = {
 
   requestVerification(data: DealerVerificationRequest): Promise<DealerVerificationStatus> {
     return apiClient
-      .post<DealerVerificationStatus>('/dealers/me/verify', data)
+      .post<DealerVerificationStatus>('/avtosalonlar/me/verify', data)
       .then((r) => r.data);
   },
 
   getVerificationStatus(): Promise<DealerVerificationStatus | null> {
     return apiClient
-      .get<DealerVerificationStatus>('/dealers/me/verify/status', {
+      .get<DealerVerificationStatus>('/avtosalonlar/me/verify/status', {
         validateStatus: (status) => status === 200 || status === 204,
       })
       .then((r) => (r.status === 204 || !r.data ? null : r.data));
@@ -87,7 +87,7 @@ export const dashboardApi = {
   getSalon(): Promise<DealerSalon> {
     if (!salonRequest) {
       salonRequest = apiClient
-        .get<DealerSalon>('/dealers/me/salon')
+        .get<DealerSalon>('/avtosalonlar/me/salon')
         .then((r) => r.data)
         .finally(() => {
           salonRequest = null;
@@ -97,12 +97,12 @@ export const dashboardApi = {
   },
 
   getOrderEligibleMakes(): Promise<string[]> {
-    return apiClient.get<string[]>('/dealers/me/order-eligible-makes').then((r) => r.data);
+    return apiClient.get<string[]>('/avtosalonlar/me/order-eligible-makes').then((r) => r.data);
   },
 
   getImporterApplication(): Promise<ImporterApplication | null> {
     return apiClient
-      .get<ImporterApplication>('/dealers/me/importer-application', {
+      .get<ImporterApplication>('/avtosalonlar/me/importer-application', {
         validateStatus: (status) => status === 200 || status === 204,
       })
       .then((response) => (response.status === 204 ? null : response.data));
@@ -120,22 +120,22 @@ export const dashboardApi = {
     makes: string[];
     documents: string[];
   }): Promise<ImporterApplication> {
-    return apiClient.post<ImporterApplication>('/dealers/me/importer-application', data).then((r) => r.data);
+    return apiClient.post<ImporterApplication>('/avtosalonlar/me/importer-application', data).then((r) => r.data);
   },
 
   saveSalonDraft(data: SalonProfileData): Promise<DealerSalon> {
-    return apiClient.put<DealerSalon>('/dealers/me/salon', data).then((r) => r.data);
+    return apiClient.put<DealerSalon>('/avtosalonlar/me/salon', data).then((r) => r.data);
   },
 
   submitSalon(data: SalonProfileData): Promise<DealerSalon> {
-    return apiClient.post<DealerSalon>('/dealers/me/salon/submit', data).then((r) => r.data);
+    return apiClient.post<DealerSalon>('/avtosalonlar/me/salon/submit', data).then((r) => r.data);
   },
 
   activateSalon(): Promise<DealerSalon> {
-    return apiClient.post<DealerSalon>('/dealers/me/salon/activate').then((r) => r.data);
+    return apiClient.post<DealerSalon>('/avtosalonlar/me/salon/activate').then((r) => r.data);
   },
 
   deactivateSalon(): Promise<DealerSalon> {
-    return apiClient.post<DealerSalon>('/dealers/me/salon/deactivate').then((r) => r.data);
+    return apiClient.post<DealerSalon>('/avtosalonlar/me/salon/deactivate').then((r) => r.data);
   },
 };

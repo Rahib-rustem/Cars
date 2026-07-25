@@ -54,7 +54,7 @@ const az: InfoPageContentMap = {
     },
     hero: {
       title: 'Bizimlə əlaqə',
-      subtitle: 'Komandamız iş günləri ərzində suallarınıza cavab verməyə hazırdır.',
+      subtitle: '',
     },
     channels: [
       {
@@ -65,28 +65,19 @@ const az: InfoPageContentMap = {
         hint: 'Ümumi suallar və texniki dəstək',
       },
       {
-        id: 'abuse',
-        label: 'Pozuntu bildirişi',
-        value: 'abuse@avtoline.az',
-        href: 'mailto:abuse@avtoline.az?subject=Elan%20pozuntusu',
-        hint: 'Şübhəli elan və ya dolandırıcılıq',
-      },
-      {
         id: 'hours',
         label: 'İş saatları',
         value: 'B.e – Cümə, 09:00 – 18:00',
-        hint: 'Azərbaycan vaxtı (UTC+4)',
       },
     ],
     topicsTitle: 'Tez-tez müraciət olunan mövzular',
     topics: [
-      { label: 'Tez-tez verilən suallar', href: '/help/popular_questions' },
-      { label: 'Qaydalar', href: '/pages/rules' },
-      { label: 'Alıcı təhlükəsizliyi', href: '/help/safety' },
-      { label: 'Məxfilik siyasəti', href: '/pages/privacy' },
+      { label: 'Tez-tez verilən suallar', href: '/komek/tez-tez-verilen-suallar' },
+      { label: 'Qaydalar', href: '/sehifeler/qaydalar' },
+      { label: 'Alıcı təhlükəsizliyi', href: '/komek/alici-tehlukesizliyi' },
+      { label: 'Məxfilik siyasəti', href: '/sehifeler/mexfilik' },
     ],
-    responseNote:
-      'Mesajlarınıza adətən 1–2 iş günü ərzində cavab verilir. Təcili təhlükəsizlik hallarında mövzu sətirində «Təcili» qeyd edin.',
+    responseNote: '',
   },
 
   faq: {
@@ -149,7 +140,7 @@ const az: InfoPageContentMap = {
           },
           {
             id: 'moderation',
-            question: 'Elanım niyə qəbul edilmədi?',
+            question: 'Elanım niyə imtina olundu?',
             answer:
               'Səbəb adətən keyfiyyətsiz şəkillər, yanlış məlumat və ya qadağan olunmuş məzmundur. Kabinetdə səbəbi görə və düzəldib yenidən göndərə bilərsiniz.',
           },
@@ -241,11 +232,11 @@ const az: InfoPageContentMap = {
     meta: {
       title: 'Alıcı təhlükəsizliyi — Avtoline',
       description:
-        'Avtomobil alarkən təhlükəsiz qalmaq üçün tövsiyələr: görüş, ödəniş, sənədlər və dolandırıcılıq siqnalları.',
+        'Avtomobil alarkən təhlükəsiz qalmaq üçün tövsiyələr: ödəniş, sənədlər və dolandırıcılıq siqnalları.',
     },
     hero: {
       title: 'Alıcı təhlükəsizliyi',
-      subtitle: 'Şəxsən görüş və yerli alış üçün praktik tövsiyələr.',
+      subtitle: 'Şəxsən yoxlama və yerli alış üçün praktik tövsiyələr.',
     },
     sections: [
       {
@@ -261,19 +252,8 @@ const az: InfoPageContentMap = {
         ],
       },
       {
-        id: 'meeting',
-        title: '2. Görüş təhlükəsizliyi',
-        paragraphs: ['Satıcı ilə görüşərkən:'],
-        bullets: [
-          'Gündüz, ictimai və ya tanış ərazidə görüşün',
-          'Yalnız getməyin — mümkünsə yanında bir nəfər olsun',
-          'Əvvəlcədən ünvanı və satıcı məlumatını yoxlayın',
-          'Test sürüşü üçün etibarlı sürücülük vəsiqəniz olsun',
-        ],
-      },
-      {
         id: 'payment',
-        title: '3. Ödəniş qaydaları',
+        title: '2. Ödəniş qaydaları',
         paragraphs: ['Dolandırıcılıqdan qorunmaq üçün:'],
         bullets: [
           'Avtomobili görmədən və sənədləri yoxlamadan ödəniş etməyin',
@@ -284,7 +264,7 @@ const az: InfoPageContentMap = {
       },
       {
         id: 'documents',
-        title: '4. Sənədlərin yoxlanması',
+        title: '3. Sənədlərin yoxlanması',
         paragraphs: ['Alışdan əvvəl yoxlayın:'],
         bullets: [
           'Qeydiyyat şəhadətnaməsi (texniki passport) — VIN uyğunluğu',
@@ -295,7 +275,7 @@ const az: InfoPageContentMap = {
       },
       {
         id: 'scams',
-        title: '5. Dolandırıcılıq siqnalları',
+        title: '4. Dolandırıcılıq siqnalları',
         paragraphs: ['Aşağıdakı hallarda ehtiyatlı olun:'],
         bullets: [
           'Satıcı tez tələbkar ödəniş və ya depozit istəyir',
@@ -306,9 +286,9 @@ const az: InfoPageContentMap = {
       },
       {
         id: 'report',
-        title: '6. Pozuntu bildirin',
+        title: '5. Pozuntu bildirin',
         paragraphs: [
-          'Şübhəli elan görsəniz, elan linkini və qısa təsvirini abuse@avtoline.az ünvanına göndərin. Komandamız mümkün qədər tez araşdırır.',
+          'Şübhəli elan görsəniz, elan linkini və qısa təsvirini support.avtoline@gmail.com ünvanına göndərin (mövzuda «Pozuntu» yazın). Mümkün qədər tez araşdırırıq.',
         ],
       },
     ],

@@ -1,22 +1,22 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Dealer Guide — Avtoline",
-    "description": "Dealer registration, salon verification, badges, limits, and profile tips."
+    "title": "Seller Guide — Avtoline",
+    "description": "Seller registration, salon verification, badges, limits, and profile tips."
   },
   "hero": {
-    "title": "Dealer & salon guide",
+    "title": "Seller & salon guide",
     "subtitle": "Register, get verified, and reach more buyers."
   },
   "sections": [
     {
       "id": "tiers",
-      "title": "1. Dealer tiers",
+      "title": "1. Seller tiers",
       "paragraphs": [
         "Two main tiers:"
       ],
       "bullets": [
-        "Regular dealer — instant signup, 5 active listings, basic profile"
+        "Regular seller — instant signup, 5 active listings, basic profile"
       ]
     },
     {

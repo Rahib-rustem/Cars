@@ -11,7 +11,7 @@ npm run s3:verify                # check credentials + bucket access
 npm run dev
 ```
 
-Then create an elan with photos at `http://localhost:3000/cars/create`.
+Then create an elan with photos at `http://localhost:3000/elanlar/yarat`.
 
 ---
 
@@ -78,7 +78,7 @@ Backend log should **not** register `LocalMediaController` / local file handler 
 
 ## 4. Test upload
 
-1. Open `http://localhost:3000/cars/create`
+1. Open `http://localhost:3000/elanlar/yarat`
 2. Add photos on step 3 (log in first, or guest flow + OTP at publish)
 3. Publish listing
 4. Check S3 console: `uploads/{userId}/photos/{uuid}.jpg`

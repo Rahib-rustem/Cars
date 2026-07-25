@@ -13,16 +13,16 @@ Production hosts: `avtoline.az` (public), `avtoline.az/api` (API). See `docs/DOM
 |---|---|
 | Listing in Google Image Search | `next/image` / `ListingImage` + meaningful `alt` + OG image |
 | “Toyota Corolla satılır Bakı” → listing | Per-listing `generateMetadata` + JSON-LD `Car` + `BreadcrumbList` |
-| Make / model / city discovery | Path hubs `/cars/make/{slug}`, `/cars/make/{make}/{model}`, `/cars/city/{slug}` |
-| Catalog discovery | `/` and `/cars` with `ItemList`, WebSite + Organization on home |
-| FAQ rich results | `FAQPage` JSON-LD on `/help/popular_questions` |
+| Make / model / city discovery | Path hubs `/elanlar/marka/{slug}`, `/elanlar/marka/{make}/{model}`, `/elanlar/sheher/{slug}` |
+| Catalog discovery | `/` and `/elanlar` with `ItemList`, WebSite + Organization on home |
+| FAQ rich results | `FAQPage` JSON-LD on `/komek/tez-tez-verilen-suallar` |
 | Fast indexing | `sitemap.xml` (listings + landings) + `robots.txt` + SSR HTML |
 | Freshness after admin edits | On-demand `revalidatePath` / `revalidateTag` (≤60s TTL fallback) |
 | Private surfaces | `noindex` on auth, account, dashboard; sold / non-ACTIVE listings |
 
-**Current product note:** Showroom program and public AI marketing are paused (`PUBLIC_SHOWROOM_PROGRAM_ENABLED` / `PUBLIC_AI_FEATURES_ENABLED` = false). `/dealers`, `/avtosalonlar`, and `/help/dealers` redirect home; AI price-analysis / smart-search copy is commented or sanitized. Re-enable the flags + badges + `AutoDealer` schema together when those products return.
+**Current product note:** Showroom program and public AI marketing are paused (`PUBLIC_SHOWROOM_PROGRAM_ENABLED` / `PUBLIC_AI_FEATURES_ENABLED` = false). `/dealers`, `/avtosalonlar`, and `/komek/avtosalonlar` redirect home; AI price-analysis / smart-search copy is commented or sanitized. Re-enable the flags + badges + `AutoDealer` schema together when those products return.
 
-Locale is cookie-driven (`lang` on `<html>`). There are **no separate hreflang URLs** yet — document before adding multi-URL locales.
+**Locale URLs (hreflang):** AZ (default) and the homepage are **unprefixed** (`/elaqe`, `/`). EN/RU use a prefix only on concrete public paths (`/en/elaqe`, `/ru/elanlar/...`). `/az/...` and bare `/en`|/ru` 308 → the unprefixed form. Middleware rewrites `/en|ru/...` to the App Router tree and sets locale for RSC (home locale comes from the cookie). Metadata emits `alternates.languages` (az/en/ru + `x-default`→az). Sitemap uses the same rules. Private routes (`/dashboard`, `/account`, auth) stay unprefixed (cookie only).
 
 ---
 
@@ -31,7 +31,9 @@ Locale is cookie-driven (`lang` on `<html>`). There are **no separate hreflang U
 | Concern | Location |
 |---|---|
 | Site URL / OG defaults | `packages/shared/src/seo/site.ts` |
+| AZ public path constants | `packages/shared/src/seo/paths.ts` |
 | Slug / hub paths | `packages/shared/src/seo/slug.ts` (sync with backend `SlugService`) |
+| EN→AZ 301 + AZ→internal rewrites | `apps/public/next.config.ts` |
 | JSON-LD builders | `packages/shared/src/seo/structured-data.ts` |
 | Listing / hub meta helpers | `packages/shared/src/seo/metadata.ts` |
 | Root metadata + GSC verification | `apps/public/src/app/layout.tsx` |
@@ -55,16 +57,16 @@ Private routes: `robots: { index: false, follow: false }` (dashboard layout cove
 
 ## 3. Path hubs (vs query SEO)
 
-Reserved segments under `/cars/`:
+Reserved segments under `/elanlar/`:
 
 | URL | Meaning |
 |---|---|
-| `/cars/make/toyota` | All ACTIVE Toyota listings |
-| `/cars/make/toyota/camry` | Make + model hub |
-| `/cars/city/baki` | City hub (`location`) |
-| `/cars/{listingSlug}` | Individual listing |
+| `/elanlar/marka/toyota` | All ACTIVE Toyota listings |
+| `/elanlar/marka/toyota/camry` | Make + model hub |
+| `/elanlar/sheher/baki` | City hub (`location`) |
+| `/elanlar/{listingSlug}` | Individual listing |
 
-Filters that are **only** make, make+model, or city navigate to these paths (not `?make=`). Composite query filters on `/` and `/cars` stay as query URLs and are **`noindex`** with canonical back to `/` or `/cars`. Pure make/model/city query URLs canonicalize to the matching hub.
+Filters that are **only** make, make+model, or city navigate to these paths (not `?make=`). Composite query filters on `/` and `/elanlar` stay as query URLs and are **`noindex`** with canonical back to `/` or `/elanlar`. Pure make/model/city query URLs canonicalize to the matching hub.
 
 ---
 
@@ -92,10 +94,10 @@ Use `<JsonLd data={…} />` (supports one object or an array).
 | Schema | Where |
 |---|---|
 | `Organization` + `WebSite` | Homepage |
-| `ItemList` | First page of listing results (home + `/cars`) |
+| `ItemList` | First page of listing results (home + `/elanlar`) |
 | `CollectionPage` + `BreadcrumbList` + `ItemList` | Make / model / city hubs |
 | `Car` + `BreadcrumbList` (Home→Cars→Make→Model→Listing) | Car detail |
-| `FAQPage` | `/help/popular_questions` |
+| `FAQPage` | `/komek/tez-tez-verilen-suallar` |
 | `AutoDealer` | Dealer detail (ready in code; routes currently redirected) |
 
 SearchAction on `WebSite` targets `/cars?make={search_term_string}` (catalog make filter; clients should prefer hub paths when possible).
@@ -107,7 +109,7 @@ SearchAction on `WebSite` targets `/cars?make={search_term_string}` (catalog mak
 | Rule | Practice |
 |---|---|
 | Landmarks | Skip link → `header` / `nav` → `main#main-content` → `footer` |
-| One `h1` | Homepage, `/cars`, hubs, car detail header, info pages |
+| One `h1` | Homepage, `/elanlar`, hubs, car detail header, info pages |
 | Listing cards | `<article>` + grid as `<ul>/<li>`; favorite control **outside** the card link |
 | Detail | `<article>` with `<header>` (`h1` first), `<section>` for specs/description, `<aside>` for buy box |
 | Dates | `<time dateTime="…">` on listing cards and detail |
@@ -127,7 +129,7 @@ Professional sitemap **index** (not a single flat file):
 | URL | Contents |
 |---|---|
 | `/sitemap.xml` | Index pointing at child sitemaps |
-| `/sitemaps/pages.xml` | `/`, `/cars`, published help/legal info |
+| `/sitemaps/pages.xml` | `/`, `/elanlar`, published help/legal info |
 | `/sitemaps/hubs.xml` | Make / model / city path hubs (`count ≥ 1`) |
 | `/sitemaps/listings/{n}` | ACTIVE listings (sharded at 40k URLs) + primary `image:image` |
 

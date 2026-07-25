@@ -431,7 +431,7 @@ public class NotificationService {
             NotificationType.SUCCESS,
             "Listing Approved",
             String.format("Your %d %s %s listing is now live!", car.getYear(), car.getMake(), car.getModel()),
-            "/cars/" + car.getId(),
+            "/elanlar/" + car.getId(),
             Map.of("carId", car.getId(), "make", car.getMake(), "model", car.getModel())
         );
     }

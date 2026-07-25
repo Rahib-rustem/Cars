@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import { CarsListView } from '@/modules/cars/views/CarsListView';
-import { absoluteUrl, defaultOgImage } from '@cars/shared/seo';
+import {
+  absoluteUrl,
+  defaultOgImage,
+  hreflangLanguages,
+  withLocale,
+} from '@cars/shared/seo';
+import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 import {
   catalogQuerySeoPolicy,
@@ -12,18 +18,22 @@ interface PageProps {
 }
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const t = await getServerT();
+  const locale = await getLocale();
+  const t = await getServerT(locale);
   const title = t('car.title');
   const description = t('cars.page.desc');
   const og = defaultOgImage(title);
   const values = normalizeFilterParams(await searchParams);
-  const { canonicalPath, index } = catalogQuerySeoPolicy(values, '/cars');
-  const canonical = absoluteUrl(canonicalPath);
+  const { canonicalPath, index } = catalogQuerySeoPolicy(values, '/elanlar');
+  const canonical = absoluteUrl(withLocale(locale, canonicalPath));
 
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: hreflangLanguages(canonicalPath),
+    },
     robots: { index, follow: true },
     openGraph: {
       title,

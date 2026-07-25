@@ -29,7 +29,7 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { to: '/dashboard', labelKey: 'admin.dash.title', Icon: BarChartIcon, permission: 'dashboard.read' },
   { to: '/moderation', labelKey: 'admin.mod.title', Icon: SearchIcon, permission: 'moderation.read' },
   { to: '/cars', labelKey: 'admin.cars.title', Icon: CarIcon, permission: 'cars.read' },
-  { to: '/dealers', labelKey: 'admin.dealers.title', Icon: BuildingIcon, permission: 'dealers.read' },
+  { to: '/avtosalonlar', labelKey: 'admin.dealers.title', Icon: BuildingIcon, permission: 'dealers.read' },
   { to: '/business-applications', labelKey: 'admin.business.title', Icon: ListIcon, permission: 'dealers.read' },
   { to: '/users', labelKey: 'admin.users.title', Icon: UsersIcon, permission: 'users.read' },
   { to: '/admin-users', labelKey: 'admin.staff.title', Icon: UserIcon, permission: 'admin_users.manage' },

@@ -1,0 +1,39 @@
+-- Strict public CMS scrub: diler/dealer/дилер → biznes/seller wording (showroom paused).
+
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'Satıcılar və dilerlər', 'Satıcılar')::jsonb WHERE content_json::text LIKE '%Satıcılar və dilerlər%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'For sellers & dealers', 'For sellers')::jsonb WHERE content_json::text LIKE '%For sellers & dealers%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'Для продавцов и дилеров', 'Для продавцов')::jsonb WHERE content_json::text LIKE '%Для продавцов и дилеров%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'və ya diler', 'və ya biznes hesabı')::jsonb WHERE content_json::text LIKE '%və ya diler%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'or dealer', 'or business account')::jsonb WHERE content_json::text LIKE '%or dealer%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'или дилер', 'или бизнес-аккаунт')::jsonb WHERE content_json::text LIKE '%или дилер%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'dilerlər isə', 'biznes hesabları isə')::jsonb WHERE content_json::text LIKE '%dilerlər isə%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'dilerlər', 'biznes hesabları')::jsonb WHERE content_json::text LIKE '%dilerlər%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'Dilerlər', 'Biznes hesabları')::jsonb WHERE content_json::text LIKE '%Dilerlər%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, '(dealers)', '(business accounts)')::jsonb WHERE content_json::text LIKE '%(dealers)%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, '(дилеры)', '(бизнес-аккаунты)')::jsonb WHERE content_json::text LIKE '%(дилеры)%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'dealers via', 'business accounts via')::jsonb WHERE content_json::text LIKE '%dealers via%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'дилеры', 'бизнес-аккаунты')::jsonb WHERE content_json::text LIKE '%дилеры%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'dealers@avtoline.az', 'support.avtoline@gmail.com')::jsonb WHERE content_json::text LIKE '%dealers@avtoline.az%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'Верификация дилеров:', 'Бизнес-поддержка:')::jsonb WHERE content_json::text LIKE '%Верификация дилеров:%';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, ' dealer ', ' seller ')::jsonb WHERE content_json::text LIKE '% dealer %';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, ' дилер ', ' продавец ')::jsonb WHERE content_json::text LIKE '% дилер %';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'Diler ', 'Satıcı ')::jsonb WHERE content_json::text LIKE '%Diler %';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'Dealer ', 'Seller ')::jsonb WHERE content_json::text LIKE '%Dealer %';
+UPDATE content_pages SET content_json = REPLACE(content_json::text, 'Дилер ', 'Продавец ')::jsonb WHERE content_json::text LIKE '%Дилер %';
+
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'Satıcılar və dilerlər', 'Satıcılar')::jsonb WHERE content_json::text LIKE '%Satıcılar və dilerlər%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'For sellers & dealers', 'For sellers')::jsonb WHERE content_json::text LIKE '%For sellers & dealers%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'Для продавцов и дилеров', 'Для продавцов')::jsonb WHERE content_json::text LIKE '%Для продавцов и дилеров%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'və ya diler', 'və ya biznes hesabı')::jsonb WHERE content_json::text LIKE '%və ya diler%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'or dealer', 'or business account')::jsonb WHERE content_json::text LIKE '%or dealer%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'или дилер', 'или бизнес-аккаунт')::jsonb WHERE content_json::text LIKE '%или дилер%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'dilerlər isə', 'biznes hesabları isə')::jsonb WHERE content_json::text LIKE '%dilerlər isə%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'dilerlər', 'biznes hesabları')::jsonb WHERE content_json::text LIKE '%dilerlər%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, '(dealers)', '(business accounts)')::jsonb WHERE content_json::text LIKE '%(dealers)%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, '(дилеры)', '(бизнес-аккаунты)')::jsonb WHERE content_json::text LIKE '%(дилеры)%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'dealers via', 'business accounts via')::jsonb WHERE content_json::text LIKE '%dealers via%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'дилеры', 'бизнес-аккаунты')::jsonb WHERE content_json::text LIKE '%дилеры%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'dealers@avtoline.az', 'support.avtoline@gmail.com')::jsonb WHERE content_json::text LIKE '%dealers@avtoline.az%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, 'Верификация дилеров:', 'Бизнес-поддержка:')::jsonb WHERE content_json::text LIKE '%Верификация дилеров:%';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, ' dealer ', ' seller ')::jsonb WHERE content_json::text LIKE '% dealer %';
+UPDATE content_page_revisions SET content_json = REPLACE(content_json::text, ' дилер ', ' продавец ')::jsonb WHERE content_json::text LIKE '% дилер %';

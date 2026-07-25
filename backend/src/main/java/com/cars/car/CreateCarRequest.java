@@ -93,6 +93,7 @@ public class CreateCarRequest {
     private Boolean forParts;
 
     @NotEmpty(message = ValidationMessages.PHOTOS_REQUIRED)
+    @Size(min = 3, message = ValidationMessages.PHOTOS_REQUIRED)
     private java.util.List<@NotBlank(message = ValidationMessages.REQUIRED) String> imageUrls;
 
     private String videoUrl;

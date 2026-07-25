@@ -6,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function FaqAliasPage() {
-  redirect('/help/popular_questions');
+  redirect('/komek/tez-tez-verilen-suallar');
 }

@@ -24,7 +24,7 @@
       "variant": "section",
       "paragraphs": [
         "1.1. Core features are free at launch; limits prevent spam.",
-        "1.2. Regular dealer: 5 active listings, 3 new per day, 30-day duration.",
+        "1.2. Regular seller: 5 active listings, 3 new per day, 30-day duration.",
         "1.4. Multiple active listings for the same car are not allowed.",
         "1.5. Sold or unavailable cars must not remain active.",
         "1.6. Replacing listing content with a completely different car is prohibited — create a new listing."
@@ -53,11 +53,11 @@
     },
     {
       "id": "price",
-      "title": "4. Price and credit",
+      "title": "4. Price",
       "variant": "section",
       "paragraphs": [
         "4.1. The price field must show the full sale price.",
-        "4.2. If sold on credit, state terms in the description; do not put down payment in the price field."
+        "4.2. Price must be the full sale price — deposit-only or misleading amounts are forbidden."
       ]
     },
     {

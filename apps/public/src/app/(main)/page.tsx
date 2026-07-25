@@ -1,7 +1,15 @@
 import type { Metadata } from 'next';
 import { HomepageView } from '@/modules/homepage/views/HomepageView';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
-import { absoluteUrl, defaultOgImage, organizationSchema, websiteSchema } from '@cars/shared/seo';
+import {
+  absoluteUrl,
+  defaultOgImage,
+  hreflangLanguages,
+  organizationSchema,
+  websiteSchema,
+  withLocale,
+} from '@cars/shared/seo';
+import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 import {
   catalogQuerySeoPolicy,
@@ -13,18 +21,22 @@ interface PageProps {
 }
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const t = await getServerT();
+  const locale = await getLocale();
+  const t = await getServerT(locale);
   const title = t('home.meta.title');
   const description = t('home.meta.description');
   const og = defaultOgImage(title);
   const values = normalizeFilterParams(await searchParams);
   const { canonicalPath, index } = catalogQuerySeoPolicy(values, '/');
-  const canonical = absoluteUrl(canonicalPath);
+  const canonical = absoluteUrl(withLocale(locale, canonicalPath));
 
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: hreflangLanguages(canonicalPath),
+    },
     robots: { index, follow: true },
     openGraph: {
       title,

@@ -310,7 +310,7 @@ export function countAdvancedFilters(values: CarFilterValues): number {
 
 /**
  * Prefer path hubs over query strings when the filter set is only make / model / city.
- * Keeps crawl equity on `/cars/make/…` and `/cars/city/…`.
+ * Keeps crawl equity on `/elanlar/marka/…` and `/elanlar/sheher/…`.
  */
 export function resolveFilterHref(basePath: string, values: CarFilterValues): string {
   const cleaned: CarFilterValues = {};
@@ -323,7 +323,7 @@ export function resolveFilterHref(basePath: string, values: CarFilterValues): st
   const model = cleaned.model;
   const location = cleaned.location;
   const keys = Object.keys(cleaned);
-  const hubEligible = basePath === '/cars' || basePath === '/';
+  const hubEligible = basePath === '/elanlar' || basePath === '/';
 
   if (hubEligible) {
     if (make && model && keys.every((k) => k === 'make' || k === 'model')) {
@@ -341,10 +341,10 @@ export function resolveFilterHref(basePath: string, values: CarFilterValues): st
   return qs ? `${basePath}?${qs}` : basePath;
 }
 
-/** Canonical + robots policy for `/` and `/cars` query URLs. */
+/** Canonical + robots policy for `/` and `/elanlar` query URLs. */
 export function catalogQuerySeoPolicy(
   values: CarFilterValues,
-  defaultPath: '/' | '/cars',
+  defaultPath: '/' | '/elanlar',
 ): { canonicalPath: string; index: boolean } {
   const cleaned: CarFilterValues = {};
   for (const [key, val] of Object.entries(values)) {

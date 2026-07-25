@@ -1,15 +1,24 @@
 import type { Car, DealerPublic } from '@cars/types';
 import { formatMileage, formatPrice, fuelTypeKey } from '../index';
-import { getT } from '../i18n';
+import { getT, type Locale } from '../i18n';
+import { DEFAULT_LOCALE } from '../i18n/runtime';
+import { hreflangLanguages, withLocale } from './localeUrl';
+import { listingPath, PATH_SHOWROOMS } from './paths';
 import { absoluteUrl, defaultOgImage, SITE_NAME } from './site';
 
-const tAz = getT('az');
+const OG_LOCALE: Record<Locale, string> = {
+  az: 'az_AZ',
+  en: 'en_US',
+  ru: 'ru_RU',
+};
 
 /** Framework-agnostic metadata shape — mapped to Next.js Metadata in pages */
 export interface PageMeta {
   title: string;
   description: string;
   canonical: string;
+  /** Locale-less path used to build hreflang alternates */
+  pathWithoutLocale: string;
   openGraph: {
     title: string;
     description: string;
@@ -27,13 +36,15 @@ export interface PageMeta {
   };
 }
 
-export function buildCarPageMeta(car: Car): PageMeta {
+export function buildCarPageMeta(car: Car, locale: Locale = DEFAULT_LOCALE): PageMeta {
+  const t = getT(locale);
+  const path = listingPath(car.slug ?? String(car.id));
   const title = `${car.year} ${car.make} ${car.model} — ${formatPrice(car.price, car.priceCurrency ?? 'AZN')}`;
   const description =
     car.description?.slice(0, 155) ??
-    `${car.year} ${car.make} ${car.model} satılır. ${formatMileage(car.mileage)} · ${tAz(fuelTypeKey(car.fuelType))} · ${car.location ?? 'Azərbaycan'}. ${car.dealerName}.`;
+    `${car.year} ${car.make} ${car.model} · ${formatMileage(car.mileage)} · ${t(fuelTypeKey(car.fuelType))} · ${car.location ?? 'Azərbaycan'}.`;
 
-  const canonical = absoluteUrl(`/cars/${car.slug}`);
+  const canonical = absoluteUrl(withLocale(locale, path));
   const ogImage = car.primaryImageUrl
     ? [{ url: car.primaryImageUrl, width: 1200, height: 630, alt: title }]
     : [defaultOgImage(title)];
@@ -42,12 +53,13 @@ export function buildCarPageMeta(car: Car): PageMeta {
     title,
     description,
     canonical,
+    pathWithoutLocale: path,
     openGraph: {
       title,
       description,
       type: 'website',
       siteName: SITE_NAME,
-      locale: 'az_AZ',
+      locale: OG_LOCALE[locale],
       url: canonical,
       images: ogImage,
     },
@@ -60,15 +72,17 @@ export function buildCarPageMeta(car: Car): PageMeta {
   };
 }
 
-export function buildDealerPageMeta(dealer: DealerPublic): PageMeta {
+export function buildDealerPageMeta(dealer: DealerPublic, locale: Locale = DEFAULT_LOCALE): PageMeta {
   const city = dealer.city ?? 'Azərbaycan';
-  const title = `${dealer.companyName} — ${city} avtosalonu`;
+  const title = `${dealer.companyName} — ${city}`;
   const description =
     dealer.description?.slice(0, 155) ??
-    `${dealer.companyName} salonundan ${dealer.activeListingCount} aktiv avtomobil elanı. ${city}, Azərbaycan.`;
+    `${dealer.companyName} · ${dealer.activeListingCount} · ${city}`;
 
-  const path = dealer.slug ? `/dealers/${dealer.slug}` : `/dealers/${dealer.id}`;
-  const canonical = absoluteUrl(path);
+  const path = dealer.slug
+    ? `${PATH_SHOWROOMS}/${dealer.slug}`
+    : `${PATH_SHOWROOMS}/${dealer.id}`;
+  const canonical = absoluteUrl(withLocale(locale, path));
   const ogImage = dealer.logoUrl
     ? [{ url: dealer.logoUrl, width: 400, height: 400, alt: dealer.companyName }]
     : undefined;
@@ -77,12 +91,13 @@ export function buildDealerPageMeta(dealer: DealerPublic): PageMeta {
     title,
     description,
     canonical,
+    pathWithoutLocale: path,
     openGraph: {
       title,
       description,
       type: 'website',
       siteName: SITE_NAME,
-      locale: 'az_AZ',
+      locale: OG_LOCALE[locale],
       url: canonical,
       images: ogImage,
     },
@@ -95,7 +110,7 @@ export function buildDealerPageMeta(dealer: DealerPublic): PageMeta {
   };
 }
 
-/** Convert PageMeta → Next.js Metadata object */
+/** Convert PageMeta → Next.js Metadata object (includes hreflang). */
 export function toNextMetadata(
   meta: PageMeta,
   options?: { index?: boolean; follow?: boolean },
@@ -105,29 +120,36 @@ export function toNextMetadata(
   return {
     title: meta.title,
     description: meta.description,
-    alternates: { canonical: meta.canonical },
+    alternates: {
+      canonical: meta.canonical,
+      languages: hreflangLanguages(meta.pathWithoutLocale),
+    },
     openGraph: meta.openGraph,
     twitter: meta.twitter,
-    ...(index && follow
-      ? {}
-      : { robots: { index, follow } }),
+    ...(index && follow ? {} : { robots: { index, follow } }),
   };
 }
 
 /** Hub / catalog page meta from already-localized title & description. */
-export function buildHubPageMeta(title: string, description: string, path: string): PageMeta {
-  const canonical = absoluteUrl(path);
+export function buildHubPageMeta(
+  title: string,
+  description: string,
+  pathWithoutLocale: string,
+  locale: Locale = DEFAULT_LOCALE,
+): PageMeta {
+  const canonical = absoluteUrl(withLocale(locale, pathWithoutLocale));
   const og = defaultOgImage(title);
   return {
     title,
     description,
     canonical,
+    pathWithoutLocale,
     openGraph: {
       title,
       description,
       type: 'website',
       siteName: SITE_NAME,
-      locale: 'az_AZ',
+      locale: OG_LOCALE[locale],
       url: canonical,
       images: [og],
     },

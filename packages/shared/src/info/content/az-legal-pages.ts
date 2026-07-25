@@ -28,7 +28,7 @@ export const termsAz: LegalPageContent = {
         '1.2.1. Platforma — avtoline.az veb saytı, mobil interfeyslər və əlaqəli proqram təminatı.',
         '1.2.2. Operator — Platformanın idarə edilməsini həyata keçirən hüquqi şəxs.',
         '1.2.3. İstifadəçi — Platformaya daxil olan və ya elanlara baxan hər bir şəxs.',
-        '1.2.4. Satıcı — avtomobil elanı yerləşdirən fərdi şəxs və ya diler.',
+        '1.2.4. Satıcı — avtomobil elanı yerləşdirən fərdi şəxs və ya biznes hesabı.',
         '1.2.5. Kabinet — istifadəçinin şəxsi paneli (elanlar, sorğular, parametrlər).',
         '1.3. Platformadan istifadə Azərbaycan Respublikasının qanunvericiliyinə və bu razılaşmaya tabedir.',
         '1.4. Xidmət ictimai oferta kimi təqdim olunur; istifadə şərtlərinin qəbulu qeydiyyat və ya OTP təsdiqi ilə baş verir.',
@@ -40,7 +40,7 @@ export const termsAz: LegalPageContent = {
       title: '2. Hesablar və autentifikasiya',
       variant: 'section',
       paragraphs: [
-        '2.1. Alıcılar mobil nömrə və SMS OTP ilə, dilerlər isə e-poçt və şifrə ilə autentifikasiya olunur.',
+        '2.1. Alıcılar mobil nömrə və SMS OTP ilə, biznes hesabları isə e-poçt və şifrə ilə autentifikasiya olunur.',
         '2.2. Hər mobil nömrə yalnız bir alıcı hesabına bağlana bilər.',
         '2.3. İstifadəçi təqdim etdiyi məlumatların düzgünlüyünə və hesab təhlükəsizliyinə görə məsuliyyət daşıyır.',
         '2.4. OTP kodu, şifrə və giriş məlumatlarını üçüncü şəxslərlə paylaşmaq qadağandır.',
@@ -55,7 +55,7 @@ export const termsAz: LegalPageContent = {
         '3.1. Satıcı yerləşdirdiyi elanın düzgünlüyünə, şəkillərinin həqiqiliyinə və qanunauyğunluğuna görə tam məsuliyyət daşıyır.',
         '3.2. Alıcı və satıcı arasındakı əməliyyat birbaşa onların öhdəliyindədir; Platforma satış müqaviləsinin tərəfi deyil.',
         '3.3. Elanların dəqiq yerləşdirilmə qaydaları «Qaydalar» səhifəsində göstərilir.',
-        '3.4. Operator keyfiyyətsiz, aldadıcı və ya qanunları pozan elanları moderasiya edə, qəbul etməyə və ya silə bilər.',
+        '3.4. Operator keyfiyyətsiz, aldadıcı və ya qanunları pozan elanları moderasiya edə, imtina edə və ya silə bilər.',
         // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
         // '3.5. Elanların avtomatik AI moderasiyası məzmunu qaydalara uyğun saxlamaq üçündür; yeganə qərar mənbəyi deyil (admin yoxlaması da ola bilər).',
       ],
@@ -118,7 +118,7 @@ export const privacyAz: LegalPageContent = {
       title: '2. Hansı məlumatlar toplanır',
       variant: 'section',
       paragraphs: [
-        '2.1. Hesab məlumatları: mobil nömrə (OTP), e-poçt və şirkət adı (dilerlər).',
+        '2.1. Hesab məlumatları: mobil nömrə (OTP), e-poçt və şirkət adı (biznes hesabları).',
         '2.2. Elan məlumatları: şəkillər, video, texniki göstəricilər, qiymət, şəhər.',
         '2.3. Texniki məlumatlar: IP ünvanı, brauzer tipi, sessiya, dil seçimi, cookie.',
         '2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular.',
@@ -184,7 +184,7 @@ export const postingRulesAz: LegalPageContent = {
       title: 'Ümumi prinsiplər',
       variant: 'group',
       paragraphs: [
-        'Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın qəbul edilməməsinə, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun.',
+        'Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın imtinasına, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun.',
       ],
     },
     {
@@ -207,8 +207,8 @@ export const postingRulesAz: LegalPageContent = {
       title: '2. Şəkillər',
       variant: 'section',
       paragraphs: [
-        '2.1. Minimum 1 şəkil mütləqdir; tövsiyə olunan 3 rakurs: ön, arxa və salon (qəzalı avtomobillər istisna olmaqla).',
-        '2.2. Maksimum 10 şəkil.',
+        '2.1. Minimum 3 şəkil mütləqdir: ön, arxa və salon (qəzalı avtomobillər üçün salon şəkli məcburi deyil, lakin ümumi minimum 3 qalır).',
+        '2.2. Maksimum 20 şəkil.',
         '2.3. Şəkillər real avtomobilinizə aid olmalıdır; keyfiyyətli, fokuslanmış və kifayət qədər işıqlı olmalıdır.',
         '2.4. Qadağandır: skrinşot, çərçivəli şəkil, su nişanı, başqa saytdan kopya və ya ağır redaktə olunmuş şəkil.',
         // TEMP: showroom / AI marketing paused — restore with flags
@@ -232,12 +232,11 @@ export const postingRulesAz: LegalPageContent = {
     },
     {
       id: 'price',
-      title: '4. Qiymət və kredit',
+      title: '4. Qiymət',
       variant: 'section',
       paragraphs: [
         '4.1. Qiymət sahəsində avtomobilin tam satış qiyməti göstərilməlidir.',
-        '4.2. Kreditlə satış varsa, faiz dərəcəsini və şərtləri təsvirdə aydın yazın; ilkin ödənişi qiymət sahəsinə yazmaq olmaz.',
-        '4.3. Qiymət tam satış qiyməti olmalıdır — ilkin ödəniş və ya aldadıcı məbləğ qadağandır.',
+        '4.2. Qiymət tam satış qiyməti olmalıdır — ilkin ödəniş və ya aldadıcı məbləğ qadağandır.',
       ],
     },
     {
@@ -255,8 +254,8 @@ export const postingRulesAz: LegalPageContent = {
       title: '6. Moderasiya',
       variant: 'section',
       paragraphs: [
-        '6.1. Bütün elanlar avtomatik və əl ilə yoxlanır.',
-        '6.2. Elanın qəbul edilməmə səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.',
+        '6.1. Bütün elanlar avtomatik və əl ilə yoxlanır. Avtomoderasiya bu səhifədəki qaydalara riayət edir — pozuntusu olan elanlar təsdiqlənmir.',
+        '6.2. İmtina səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.',
         '6.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər.',
       ],
     },
@@ -298,15 +297,15 @@ export const lawAz: LawPageContent = {
   links: [
     {
       label: 'Yol hərəkəti haqqında Azərbaycan Respublikasının Qanunu',
-      href: 'https://e-qanun.az/code/35399',
+      href: 'https://e-qanun.az/framework/3423',
     },
     {
       label: 'İnzibati xətalar məcəlləsi',
-      href: 'https://e-qanun.az/code/34210',
+      href: 'https://e-qanun.az/framework/32184',
     },
     {
       label: 'Nəqliyyat xidmətləri — rəsmi dövlət portalı',
-      href: 'https://www.gov.az/az/services-for-citizens-and-businesses/transport',
+      href: 'https://www.e-gov.az/az/services',
       description: 'Qeydiyyat, cərimələr və digər dövlət xidmətləri.',
     },
   ],

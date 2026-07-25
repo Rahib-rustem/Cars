@@ -13,6 +13,8 @@
     "./i18n/translations/ru": "./src/i18n/translations/ru.ts",
 
     "./seo": "./src/seo/index.ts",
+    "./seo/localeUrl": "./src/seo/localeUrl.ts",
+    "./seo/paths": "./src/seo/paths.ts",
     "./cities": "./src/cities/index.ts",
     "./listing-badges": "./src/listing-badges/index.ts",
     "./product": "./src/product/flags.ts",

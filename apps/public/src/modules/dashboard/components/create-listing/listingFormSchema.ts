@@ -227,7 +227,7 @@ export function validateDetails(
 export function validateStep3(f: ListingFormState, pendingImageCount = 0): string[] {
   const errors: string[] = [];
   const imageCount = f.imageUrls.length + pendingImageCount;
-  if (imageCount === 0 || (f.availableByOrder && imageCount < 7)) errors.push('photos');
+  if (imageCount < 3 || (f.availableByOrder && imageCount < 7)) errors.push('photos');
   return errors;
 }
 

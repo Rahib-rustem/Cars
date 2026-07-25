@@ -22,7 +22,7 @@ export const termsEn: LegalPageContent = {
         '1.2.1. Platform — the avtoline.az website, mobile interfaces, and related software.',
         '1.2.2. Operator — the legal entity that operates the Platform.',
         '1.2.3. User — anyone who signs in or browses listings on the Platform.',
-        '1.2.4. Seller — a private individual or dealer who posts a listing.',
+        '1.2.4. Seller — a private individual or business account who posts a listing.',
         '1.2.5. Dashboard — the user\'s personal area (listings, inquiries, settings).',
         '1.3. Use of the Platform is governed by the laws of Azerbaijan and this agreement.',
         '1.4. The service is a public offer; acceptance occurs through registration or OTP verification.',
@@ -34,7 +34,7 @@ export const termsEn: LegalPageContent = {
       title: '2. Accounts and authentication',
       variant: 'section',
       paragraphs: [
-        '2.1. Buyers authenticate via mobile number and SMS OTP; dealers via email and password.',
+        '2.1. Buyers authenticate via mobile number and SMS OTP; business accounts via email and password.',
         '2.2. One buyer account per mobile number.',
         '2.3. Users are responsible for accurate information and account security.',
         '2.4. Do not share OTP codes, passwords, or login credentials with third parties.',
@@ -112,7 +112,7 @@ export const privacyEn: LegalPageContent = {
       title: '2. Data we collect',
       variant: 'section',
       paragraphs: [
-        '2.1. Account data: mobile number (OTP), email and company name (dealers).',
+        '2.1. Account data: mobile number (OTP), email and company name (business accounts).',
         '2.2. Listing data: photos, video, specifications, price, city.',
         '2.3. Technical data: IP address, browser type, session, language, cookies.',
         '2.4. Usage statistics: views, favorites, inquiries.',
@@ -187,7 +187,9 @@ export const postingRulesEn: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '1.1. Core features are free at launch; limits prevent spam.',
-        '1.2. Regular dealer: 5 active listings, 3 new per day, 30-day duration.',
+        // TEMP: showroom / dealer tiers paused
+        // '1.2. Regular dealer: 5 active listings, 3 new per day, 30-day duration.',
+        '1.2. Active listing and daily post limits apply to reduce spam.',
         // TEMP: showroom program paused — restore with PUBLIC_SHOWROOM_PROGRAM_ENABLED
         // '1.3. Verified salon: 50 active listings, 10 new per day, 90-day duration.',
         '1.4. Multiple active listings for the same car are not allowed.',
@@ -200,8 +202,8 @@ export const postingRulesEn: LegalPageContent = {
       title: '2. Photos',
       variant: 'section',
       paragraphs: [
-        '2.1. Minimum 1 photo required; 3 angles recommended: front, rear, and interior (except damaged cars).',
-        '2.2. Maximum 10 photos.',
+        '2.1. At least 3 photos are required: front, rear, and interior (interior optional for damaged cars, but the overall minimum remains 3).',
+        '2.2. Maximum 20 photos.',
         '2.3. Photos must be of your real car; clear, focused, and well lit.',
         '2.4. Prohibited: screenshots, frames, watermarks, copies from other sites, or heavily edited images.',
         // TEMP: showroom / AI marketing paused
@@ -225,12 +227,11 @@ export const postingRulesEn: LegalPageContent = {
     },
     {
       id: 'price',
-      title: '4. Price and credit',
+      title: '4. Price',
       variant: 'section',
       paragraphs: [
         '4.1. The price field must show the full sale price.',
-        '4.2. If sold on credit, state terms in the description; do not put down payment in the price field.',
-        '4.3. Price must be the full sale price — deposit-only or misleading amounts are forbidden.',
+        '4.2. Price must be the full sale price — deposit-only or misleading amounts are forbidden.',
       ],
     },
     {
@@ -248,7 +249,7 @@ export const postingRulesEn: LegalPageContent = {
       title: '6. Moderation',
       variant: 'section',
       paragraphs: [
-        '6.1. All listings pass automated and manual review.',
+        '6.1. All listings pass automated and manual review. Auto-moderation follows these rules — non-compliant listings are not approved.',
         '6.2. Rejection reasons appear in the dashboard; you may fix and resubmit.',
         '6.3. Repeat violations may lead to restrictions or account closure.',
       ],
@@ -289,11 +290,11 @@ export const lawEn: LawPageContent = {
     subtitle: 'For reference only — always check the official source.',
   },
   links: [
-    { label: 'Law on road traffic of the Republic of Azerbaijan', href: 'https://e-qanun.az/code/35399' },
-    { label: 'Code of Administrative Offences of the Republic of Azerbaijan', href: 'https://e-qanun.az/code/34210' },
+    { label: 'Law on road traffic of the Republic of Azerbaijan', href: 'https://e-qanun.az/framework/3423' },
+    { label: 'Code of Administrative Offences of the Republic of Azerbaijan', href: 'https://e-qanun.az/framework/32184' },
     {
       label: 'Transport services — official government portal',
-      href: 'https://www.gov.az/az/services-for-citizens-and-businesses/transport',
+      href: 'https://www.e-gov.az/az/services',
       description: 'Registration, fines, and other public services.',
     },
   ],

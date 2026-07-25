@@ -101,7 +101,7 @@ export function BuyerAccountView() {
           : t('account.listings.subtitle')
       }
       action={
-        <Link href="/cars/create">
+        <Link href="/elanlar/yarat">
           <Button leftIcon={<PlusIcon size={16} />} className="w-full sm:w-auto">
             {t('nav.post')}
           </Button>
@@ -126,7 +126,7 @@ export function BuyerAccountView() {
               title={t('account.noListings.title')}
               description={t('account.noListings.desc')}
               action={
-                <Link href="/cars/create">
+                <Link href="/elanlar/yarat">
                   <Button size="sm" leftIcon={<PlusIcon size={15} />}>
                     {t('nav.post')}
                   </Button>
@@ -143,7 +143,7 @@ export function BuyerAccountView() {
                   className="group relative flex gap-3 p-3.5 transition-colors hover:bg-gray-50/80 sm:gap-4 sm:p-4"
                 >
                   <Link
-                    href={`/cars/${car.slug}`}
+                    href={`/elanlar/${car.slug}`}
                     className="relative h-[4.5rem] w-[6.5rem] shrink-0 overflow-hidden rounded-xl bg-gray-100 sm:h-20 sm:w-28"
                   >
                     {car.primaryImageUrl ? (
@@ -164,7 +164,7 @@ export function BuyerAccountView() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
-                          href={`/cars/${car.slug}`}
+                          href={`/elanlar/${car.slug}`}
                           className="truncate text-[15px] font-semibold text-gray-900 hover:text-primary-700"
                         >
                           {car.make} {car.model} {car.year}

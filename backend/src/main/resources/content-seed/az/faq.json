@@ -35,7 +35,7 @@
     },
     {
       "id": "sellers",
-      "title": "Satıcılar və dilerlər",
+      "title": "Satıcılar",
       "items": [
         {
           "id": "post-free",
@@ -48,8 +48,8 @@
         },
         {
           "id": "moderation",
-          "question": "Elanım niyə rədd olundu?",
-          "answer": "Səbəb adətən keyfiyyətsiz şəkillər, yanlış məlumat və ya qadağan olunmuş məzmundur. Kabinetdə rədd səbəbini görə və düzəldib yenidən göndərə bilərsiniz."
+          "question": "Elanım niyə imtina olundu?",
+          "answer": "Səbəb adətən keyfiyyətsiz şəkillər, yanlış məlumat və ya qadağan olunmuş məzmundur. Kabinetdə imtina səbəbini görə və düzəldib yenidən göndərə bilərsiniz."
         }
       ]
     },
@@ -70,7 +70,7 @@
         {
           "id": "data",
           "question": "Hansı məlumatlarım toplanır?",
-          "answer": "Telefon, e-poçt (dilerlər üçün), elan məlumatları və platformadan istifadə statistikası. Ətraflı məlumat üçün Məxfilik Siyasətinə baxın."
+          "answer": "Telefon, e-poçt (biznes hesabları üçün), elan məlumatları və platformadan istifadə statistikası. Ətraflı məlumat üçün Məxfilik Siyasətinə baxın."
         }
       ]
     }

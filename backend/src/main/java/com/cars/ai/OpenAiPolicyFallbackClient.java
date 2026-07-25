@@ -40,16 +40,20 @@ public class OpenAiPolicyFallbackClient {
         long start = System.currentTimeMillis();
         try {
             String prompt = """
-                    You are a car marketplace listing moderator for Azerbaijan.
-                    Respond ONLY with JSON:
+                    You are a car marketplace listing moderator for Azerbaijan (avtoline.az).
+                    Enforce Avtoline posting rules. Respond ONLY with JSON:
                     {"decision":"APPROVE"|"REJECT"|"REVIEW","confidence":0.0,"messageAz":"...","reasons":[{"code":"X"}]}
 
-                    You cannot see photos or video. If the listing mentions media or you cannot verify brand consistency, prefer REVIEW (not APPROVE).
-                    Hard REJECT for contact-in-description, NSFW text, scam language.
+                    %s
+
+                    You cannot see photos or video — NEVER return APPROVE. Prefer REVIEW when media cannot be verified.
+                    Hard REJECT for contact-in-description, deposit-only price language, NSFW text, scam language.
+                    Never mention AI/OpenAI/automation in messageAz.
 
                     Listing: %s %s %s, price=%s, mileage=%s, location=%s
                     description=%s
                     """.formatted(
+                    PostingRulesPolicy.CHECKLIST,
                     car.getMake(), car.getModel(), car.getYear(), car.getPrice(),
                     car.getMileage(), car.getLocation(),
                     car.getDescription() == null ? "" : car.getDescription().replaceAll("<[^>]+>", " ")

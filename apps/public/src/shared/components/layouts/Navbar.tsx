@@ -10,7 +10,9 @@ import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
 import { HeartIcon, LogoutIcon, MenuIcon, UserIcon, XIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
+import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
+import { localizeHref } from '@/shared/i18n/localizeHref';
 import { useSalonCompanyName } from '@/modules/dashboard/hooks/useSalonCompanyName';
 import { formatAzPhoneDisplay } from '@/shared/utils/azPhone';
 
@@ -45,8 +47,10 @@ function UserAvatarButton() {
 export function Navbar() {
   const router = useRouter();
   const { user, authHint, logout } = useAuth();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
+  const homeHref = localizeHref(locale, '/');
+  const postHref = localizeHref(locale, '/elanlar/yarat');
   const showAccount = !!user || authHint;
   const cabinetHref = user ? accountHref(user.role) : '/account';
   const isDealer = user?.role === 'DEALER' || user?.role === 'ADMIN';
@@ -67,11 +71,13 @@ export function Navbar() {
   return (
     <header className="border-b border-gray-200 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="mr-2 flex shrink-0 items-center" aria-label={t('nav.brand')}>
+        <Link href={homeHref} className="mr-2 flex shrink-0 items-center" aria-label={t('nav.brand')}>
           <AvtolineLogo />
         </Link>
 
         <nav className="ml-auto flex items-center gap-1.5 sm:gap-2" aria-label={t('nav.primary')}>
+          <LocaleSwitcher />
+
           {user && <NotificationBell />}
 
           <Button
@@ -87,7 +93,7 @@ export function Navbar() {
           </Button>
 
           <Button size="sm" asChild className="hidden sm:inline-flex">
-            <Link href="/cars/create">{t('nav.post')}</Link>
+            <Link href={postHref}>{t('nav.post')}</Link>
           </Button>
 
           {showAccount ? (
@@ -163,7 +169,7 @@ export function Navbar() {
               {t('favorites.title')}
             </Link>
             <Link
-              href="/cars/create"
+              href={postHref}
               className="rounded-lg px-2 py-2.5 text-sm font-semibold text-primary-700 hover:bg-primary-50"
               onClick={() => setMenuOpen(false)}
             >

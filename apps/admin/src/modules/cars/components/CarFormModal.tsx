@@ -134,7 +134,7 @@ function toRequest(form: CarFormState): CreateCarRequest | null {
   if (!form.fuelType || !form.transmission || !form.condition) {
     return null;
   }
-  if (form.imageUrls.length === 0) {
+  if (form.imageUrls.length < 3) {
     return null;
   }
 
@@ -246,7 +246,7 @@ export function CarFormModal({ car, onClose }: Props) {
     setError(null);
 
     try {
-      if (form.imageUrls.length === 0) {
+      if (form.imageUrls.length < 3) {
         setError(t('admin.cars.photosRequired'));
         return;
       }

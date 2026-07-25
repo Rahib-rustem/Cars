@@ -1,12 +1,13 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { Suspense } from 'react';
-import { dealerSchema, breadcrumbSchema } from '@cars/shared/seo';
+import { dealerSchema, withLocale } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
+import { getLocale } from '@/shared/i18n/getLocale';
 import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon } from '@cars/ui/icons';
 import type { DealerPublic } from '@cars/types';
 import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkeleton';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
+import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { dealersApi } from '../services/dealersApi';
 import { DealerContactCard } from '../components/DealerContactCard';
@@ -40,7 +41,8 @@ interface Props {
 }
 
 export async function DealerDetailView({ slug, searchParams }: Props) {
-  const t = await getServerT();
+  const locale = await getLocale();
+  const t = await getServerT(locale);
 
   const dealer = await getDealer(slug);
   if (!dealer) notFound();
@@ -50,12 +52,14 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
     ? new Date(dealer.createdAt).getFullYear()
     : null;
 
-  const dealerPath = dealer.slug ? `/dealers/${dealer.slug}` : `/dealers/${dealer.id}`;
-  const breadcrumbs = breadcrumbSchema([
-    { name: t('nav.home'), path: '/' },
-    { name: t('dealers.page.title'), path: '/dealers' },
-    { name: dealer.companyName, path: dealerPath },
-  ]);
+  const dealerPath = dealer.slug
+    ? `/avtosalonlar/${dealer.slug}`
+    : `/avtosalonlar/${dealer.id}`;
+  const crumbItems = [
+    { label: t('nav.home'), href: withLocale(locale, '/') },
+    { label: t('dealers.page.title'), href: withLocale(locale, '/avtosalonlar') },
+    { label: dealer.companyName, href: withLocale(locale, dealerPath) },
+  ];
 
   const coverUrls = resolveCoverUrls(dealer);
   const address = dealer.address?.trim() || null;
@@ -69,23 +73,15 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
 
   return (
     <>
-      <JsonLd data={[dealerSchema(dealer), breadcrumbs]} />
+      <JsonLd data={[dealerSchema(dealer)]} />
 
       <div className="min-h-screen bg-gray-50 pb-12">
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
-          <nav className="mb-4 text-sm text-gray-500" aria-label={t('nav.breadcrumb')}>
-            <ol className="flex flex-wrap items-center gap-1.5">
-              <li><Link href="/" className="hover:text-gray-700">{t('nav.home')}</Link></li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/dealers" className="hover:text-gray-700">
-                  {t('dealers.page.title')}
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="font-medium text-gray-800">{dealer.companyName}</li>
-            </ol>
-          </nav>
+          <Breadcrumbs
+            items={crumbItems}
+            ariaLabel={t('nav.breadcrumb')}
+            className="mb-4"
+          />
 
           <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-5">
             <article className="rounded-xl border border-gray-200 bg-white shadow-sm lg:col-start-1 lg:row-start-1">

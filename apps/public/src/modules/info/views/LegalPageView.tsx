@@ -21,6 +21,7 @@ export function LegalPageView({ pageId, initialContent }: LegalPageViewProps) {
 
   return (
     <StaticPageShell
+      pageId={pageId}
       title={content.hero.title}
       subtitle={content.hero.subtitle}
       lastUpdated={content.hero.lastUpdated}
@@ -30,9 +31,9 @@ export function LegalPageView({ pageId, initialContent }: LegalPageViewProps) {
         sections={content.sections}
         footnotes={content.footnotes}
         footerLinks={[
-          { href: '/pages/rules', label: t('footer.postingRules') },
-          { href: '/pages/terms-and-conditions', label: t('footer.terms') },
-          { href: '/help/popular_questions', label: t('footer.faq') },
+          { href: '/sehifeler/qaydalar', label: t('footer.postingRules') },
+          { href: '/sehifeler/istifade-shertleri', label: t('footer.terms') },
+          { href: '/komek/tez-tez-verilen-suallar', label: t('footer.faq') },
         ]}
       />
     </StaticPageShell>

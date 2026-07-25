@@ -28,7 +28,7 @@ public class SeoService {
     public SitemapResponse getSitemapEntries() {
         List<SitemapEntryDto> cars = carRepository.findSitemapEntries().stream()
                 .map(row -> SitemapEntryDto.builder()
-                        .path("/cars/" + row[0])
+                        .path("/elanlar/" + row[0])
                         .lastModified((LocalDateTime) row[1])
                         .imageUrl(row[2] != null ? row[2].toString() : null)
                         .build())
@@ -96,8 +96,8 @@ public class SeoService {
             long count = (Long) row[1];
             LocalDateTime updated = (LocalDateTime) row[2];
             String slug = slugService.toSlug(name);
-            if ("listing".equals(slug) || count < 1) continue;
-            makes.add(SeoLandingEntry.make(name, slug, "/cars/make/" + slug, count, updated));
+            if (isReservedHubSlug(slug) || count < 1) continue;
+            makes.add(SeoLandingEntry.make(name, slug, "/elanlar/marka/" + slug, count, updated));
         }
 
         List<SeoLandingEntry> models = new ArrayList<>();
@@ -108,10 +108,10 @@ public class SeoService {
             LocalDateTime updated = (LocalDateTime) row[3];
             String makeSlug = slugService.toSlug(makeName);
             String modelSlug = slugService.toSlug(modelName);
-            if ("listing".equals(makeSlug) || "listing".equals(modelSlug) || count < 1) continue;
+            if (isReservedHubSlug(makeSlug) || isReservedHubSlug(modelSlug) || count < 1) continue;
             models.add(SeoLandingEntry.model(
                     makeName, makeSlug, modelName, modelSlug,
-                    "/cars/make/" + makeSlug + "/" + modelSlug,
+                    "/elanlar/marka/" + makeSlug + "/" + modelSlug,
                     count, updated
             ));
         }
@@ -122,10 +122,18 @@ public class SeoService {
             long count = (Long) row[1];
             LocalDateTime updated = (LocalDateTime) row[2];
             String slug = slugService.toSlug(name);
-            if ("listing".equals(slug) || count < 1) continue;
-            cities.add(SeoLandingEntry.city(name, slug, "/cars/city/" + slug, count, updated));
+            if (isReservedHubSlug(slug) || count < 1) continue;
+            cities.add(SeoLandingEntry.city(name, slug, "/elanlar/sheher/" + slug, count, updated));
         }
 
         return new SeoLandingsResponse(makes, models, cities);
+    }
+
+    /** Structural segments under /elanlar — never treat as make/model/city hub slugs. */
+    private static boolean isReservedHubSlug(String slug) {
+        return "listing".equals(slug)
+                || "yarat".equals(slug)
+                || "marka".equals(slug)
+                || "sheher".equals(slug);
     }
 }

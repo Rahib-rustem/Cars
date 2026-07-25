@@ -27,7 +27,7 @@ function hrefFor(page: number, search: string, sort: string) {
   if (search) params.set('search', search);
   if (sort && sort !== 'name_asc') params.set('sort', sort);
   const q = params.toString();
-  return q ? `/dealers?${q}` : '/dealers';
+  return q ? `/dealers?${q}` : '/avtosalonlar';
 }
 
 async function DealersGrid({

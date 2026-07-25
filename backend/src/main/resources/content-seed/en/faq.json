@@ -35,7 +35,7 @@
     },
     {
       "id": "sellers",
-      "title": "For sellers & dealers",
+      "title": "For sellers",
       "items": [
         {
           "id": "post-free",
@@ -70,7 +70,7 @@
         {
           "id": "data",
           "question": "What data do you collect?",
-          "answer": "Phone, email (dealers), listing content, and usage stats. See Privacy Policy for details."
+          "answer": "Phone, email (business accounts), listing content, and usage stats. See Privacy Policy for details."
         }
       ]
     }

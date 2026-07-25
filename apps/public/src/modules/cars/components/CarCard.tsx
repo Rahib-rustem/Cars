@@ -16,6 +16,7 @@ import { ListingImageBadges } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { localizeHref } from '@/shared/i18n/localizeHref';
 import { CarCardHoverVideo } from './CarCardHoverVideo';
 
 interface CarCardProps {
@@ -38,7 +39,10 @@ function listingImageUrl(car: Car): string | null {
 
 export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProps) {
   const { t, locale } = useI18n();
-  const href = car.slug ? `/cars/${car.slug}` : `/cars/${car.id}`;
+  const href = localizeHref(
+    locale,
+    car.slug ? `/elanlar/${car.slug}` : `/elanlar/${car.id}`,
+  );
   const title = `${car.make} ${car.model}`;
   const location = car.location?.trim() || null;
   const videoUrl = listingVideoUrl(car);

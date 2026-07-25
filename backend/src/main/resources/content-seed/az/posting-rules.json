@@ -15,7 +15,7 @@
       "title": "Ümumi prinsiplər",
       "variant": "group",
       "paragraphs": [
-        "Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın rəddinə, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun."
+        "Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın imtinasına, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun."
       ]
     },
     {
@@ -24,7 +24,7 @@
       "variant": "section",
       "paragraphs": [
         "1.1. Hazırkı mərhələdə əsas funksiyalar pulsuzdur; spamın qarşısını almaq üçün limitlər tətbiq olunur.",
-        "1.2. Adi diler: 5 aktiv elan, gündə 3 yeni elan, 30 gün müddət.",
+        "1.2. Adi satıcı: 5 aktiv elan, gündə 3 yeni elan, 30 gün müddət.",
         "1.4. Eyni avtomobil üçün eyni vaxtda bir neçə aktiv elan saxlanıla bilməz.",
         "1.5. Satılmış və ya artıq mövcud olmayan avtomobil üçün aktiv elan saxlanılmamalıdır.",
         "1.6. Bir elanda göstərilən avtomobil məlumatını sonradan tamamilə başqa avtomobilə dəyişmək qadağandır — yeni elan yaradın."
@@ -53,11 +53,11 @@
     },
     {
       "id": "price",
-      "title": "4. Qiymət və kredit",
+      "title": "4. Qiymət",
       "variant": "section",
       "paragraphs": [
         "4.1. Qiymət sahəsində avtomobilin tam satış qiyməti göstərilməlidir.",
-        "4.2. Kreditlə satış varsa, faiz dərəcəsini və şərtləri təsvirdə aydın yazın; ilkin ödənişi qiymət sahəsinə yazmaq olmaz."
+        "4.2. Qiymət tam satış qiyməti olmalıdır — ilkin ödəniş və ya aldadıcı məbləğ qadağandır."
       ]
     },
     {
@@ -87,7 +87,7 @@
       "variant": "section",
       "paragraphs": [
         "7.1. Bütün elanlar avtomatik və əl ilə yoxlanır.",
-        "7.2. Rədd səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.",
+        "7.2. İmtina səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.",
         "7.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər."
       ]
     },

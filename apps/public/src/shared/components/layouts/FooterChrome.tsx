@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { AvtolineLogo } from '@cars/ui/brand';
-import { SITE_SUPPORT_EMAIL } from '@cars/shared/seo';
+import { SITE_SUPPORT_EMAIL, withLocale } from '@cars/shared/seo';
+import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 
 interface FooterLink {
@@ -13,7 +14,6 @@ interface FooterLink {
     | 'footer.privacy'
     | 'footer.law'
     | 'footer.postingRules'
-    | 'footer.orderTips'
     | 'footer.cookies'
     | 'footer.safety';
 }
@@ -25,26 +25,25 @@ const FOOTER_GROUPS: {
   {
     titleKey: 'footer.legal',
     links: [
-      { href: '/pages/rules', labelKey: 'footer.postingRules' },
-      { href: '/pages/terms-and-conditions', labelKey: 'footer.terms' },
-      { href: '/pages/privacy', labelKey: 'footer.privacy' },
-      { href: '/legal/cookies', labelKey: 'footer.cookies' },
-      { href: '/pages/law', labelKey: 'footer.law' },
+      { href: '/sehifeler/qaydalar', labelKey: 'footer.postingRules' },
+      { href: '/sehifeler/istifade-shertleri', labelKey: 'footer.terms' },
+      { href: '/sehifeler/mexfilik', labelKey: 'footer.privacy' },
+      { href: '/huquqi/kukiler', labelKey: 'footer.cookies' },
+      { href: '/sehifeler/qanunlar', labelKey: 'footer.law' },
     ],
   },
   {
     titleKey: 'footer.help',
     links: [
-      { href: '/help/popular_questions', labelKey: 'footer.faq' },
-      { href: '/pages/order-recommendations', labelKey: 'footer.orderTips' },
-      { href: '/help/safety', labelKey: 'footer.safety' },
+      { href: '/komek/tez-tez-verilen-suallar', labelKey: 'footer.faq' },
+      { href: '/komek/alici-tehlukesizliyi', labelKey: 'footer.safety' },
     ],
   },
   {
     titleKey: 'footer.company',
     links: [
-      { href: '/about', labelKey: 'footer.about' },
-      { href: '/contact', labelKey: 'footer.contact' },
+      { href: '/haqqimizda', labelKey: 'footer.about' },
+      { href: '/elaqe', labelKey: 'footer.contact' },
     ],
   },
 ];
@@ -52,11 +51,16 @@ const FOOTER_GROUPS: {
 /** Static footer chrome — RSC, no client hydration. */
 export async function FooterChrome() {
   const t = await getServerT();
+  const locale = await getLocale();
 
   return (
     <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
       <div className="lg:col-span-2">
-        <Link href="/" className="inline-flex items-center" aria-label={t('nav.brand')}>
+        <Link
+          href={withLocale(locale, '/')}
+          className="inline-flex items-center"
+          aria-label={t('nav.brand')}
+        >
           <AvtolineLogo />
         </Link>
         <p className="mt-3 max-w-xs text-sm text-gray-500">{t('footer.tagline')}</p>
@@ -79,7 +83,7 @@ export async function FooterChrome() {
             {group.links.map((link) => (
               <li key={link.href}>
                 <Link
-                  href={link.href}
+                  href={withLocale(locale, link.href)}
                   className="text-sm text-gray-600 transition-colors hover:text-primary-600"
                 >
                   {t(link.labelKey)}

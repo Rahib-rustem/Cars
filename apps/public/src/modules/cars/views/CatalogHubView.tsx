@@ -1,20 +1,21 @@
-import Link from 'next/link';
 import type { Car, Page, SeoLandingEntry } from '@cars/types';
 import {
-  breadcrumbSchema,
   carItemListSchema,
   collectionPageSchema,
+  withLocale,
 } from '@cars/shared/seo';
+import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { EmptyState } from '@/design-system';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
+import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { PaginationNav } from '@/shared/components/PaginationNav';
 import { CarCard } from '../components/CarCard';
 
 interface CatalogHubViewProps {
   hub: SeoLandingEntry;
   carsPage: Page<Car>;
-  /** Base path without query, e.g. /cars/make/toyota */
+  /** Base path without locale / query, e.g. /elanlar/marka/toyota */
   basePath: string;
   breadcrumbs: { name: string; path: string }[];
   h1: string;
@@ -27,41 +28,33 @@ export async function CatalogHubView({
   breadcrumbs,
   h1,
 }: CatalogHubViewProps) {
-  const t = await getServerT();
-  const hrefForPage = (p: number) => (p <= 0 ? basePath : `${basePath}?page=${p + 1}`);
+  const locale = await getLocale();
+  const t = await getServerT(locale);
+  const localizedBase = withLocale(locale, basePath);
+  const localizedCrumbs = breadcrumbs.map((c) => ({
+    label: c.name,
+    href: withLocale(locale, c.path),
+  }));
+  const hrefForPage = (p: number) =>
+    p <= 0 ? localizedBase : `${localizedBase}?page=${p + 1}`;
 
   return (
     <>
       <JsonLd
         data={[
-          collectionPageSchema(h1, basePath, hub.name),
-          breadcrumbSchema(breadcrumbs),
-          ...(carsPage.content.length > 0 ? [carItemListSchema(carsPage.content, basePath)] : []),
+          collectionPageSchema(h1, localizedBase, hub.name),
+          ...(carsPage.content.length > 0
+            ? [carItemListSchema(carsPage.content, localizedBase, locale)]
+            : []),
         ]}
       />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <nav className="mb-4 text-sm text-gray-500" aria-label={t('nav.breadcrumb')}>
-          <ol className="flex flex-wrap items-center gap-1.5">
-            {breadcrumbs.map((crumb, i) => {
-              const isCurrent = i === breadcrumbs.length - 1;
-              return (
-                <li key={crumb.path} className="flex items-center gap-1.5">
-                  {i > 0 ? <span aria-hidden="true">/</span> : null}
-                  {isCurrent ? (
-                    <span className="font-medium text-gray-900" aria-current="page">
-                      {crumb.name}
-                    </span>
-                  ) : (
-                    <Link href={crumb.path} className="hover:text-gray-700">
-                      {crumb.name}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+        <Breadcrumbs
+          items={localizedCrumbs}
+          ariaLabel={t('nav.breadcrumb')}
+          className="mb-4"
+        />
 
         <header className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900">{h1}</h1>

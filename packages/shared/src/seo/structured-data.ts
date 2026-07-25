@@ -3,7 +3,10 @@ import type { FaqPageContent } from '../info/types';
 import { fuelTypeKey, transmissionTypeKey } from '../index';
 import { getT } from '../i18n';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '../product/flags';
+import { withLocale } from './localeUrl';
+import { listingPath, PATH_CATALOG, PATH_SHOWROOMS } from './paths';
 import { absoluteUrl, getSiteUrl, SITE_NAME, SITE_SUPPORT_EMAIL } from './site';
+import { DEFAULT_LOCALE } from '../i18n/runtime';
 
 const tAz = getT('az');
 
@@ -56,7 +59,7 @@ export function carListingSchema(car: Car) {
         car.status === 'ACTIVE'
           ? 'https://schema.org/InStock'
           : 'https://schema.org/OutOfStock',
-      url: absoluteUrl(`/cars/${car.slug}`),
+      url: absoluteUrl(listingPath(car.slug ?? String(car.id))),
       seller: compact({
         '@type':
           PUBLIC_SHOWROOM_PROGRAM_ENABLED && car.dealerId != null ? 'AutoDealer' : 'Person',
@@ -75,7 +78,9 @@ export function dealerSchema(dealer: DealerPublic) {
     image: dealer.logoUrl ?? undefined,
     telephone: dealer.phone ?? undefined,
     email: dealer.contactEmail ?? undefined,
-    url: dealer.slug ? absoluteUrl(`/dealers/${dealer.slug}`) : absoluteUrl(`/dealers/${dealer.id}`),
+    url: dealer.slug
+      ? absoluteUrl(`${PATH_SHOWROOMS}/${dealer.slug}`)
+      : absoluteUrl(`${PATH_SHOWROOMS}/${dealer.id}`),
     address: dealer.address || dealer.city
       ? compact({
           '@type': 'PostalAddress',
@@ -131,7 +136,7 @@ export function websiteSchema() {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${getSiteUrl()}/cars?make={search_term_string}`,
+        urlTemplate: `${getSiteUrl()}${withLocale(DEFAULT_LOCALE, PATH_CATALOG)}?make={search_term_string}`,
       },
       'query-input': 'required name=search_term_string',
     },
@@ -157,18 +162,22 @@ export function faqPageSchema(content: FaqPageContent) {
   };
 }
 
-/** ItemList for the first page of listing results (home /cars). */
-export function carItemListSchema(cars: Car[], listPath: string = '/cars') {
+/** ItemList for the first page of listing results (home / elanlar). */
+export function carItemListSchema(
+  cars: Car[],
+  listPath: string = withLocale(DEFAULT_LOCALE, PATH_CATALOG),
+  locale: typeof DEFAULT_LOCALE = DEFAULT_LOCALE,
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     itemListElement: cars.map((car, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: absoluteUrl(car.slug ? `/cars/${car.slug}` : `/cars/${car.id}`),
+      url: absoluteUrl(withLocale(locale, listingPath(car.slug ?? String(car.id)))),
       name: `${car.year} ${car.make} ${car.model}`,
     })),
-    url: absoluteUrl(listPath),
+    url: absoluteUrl(withLocale(locale, listPath)),
   };
 }
 

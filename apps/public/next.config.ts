@@ -1,15 +1,85 @@
 import type { NextConfig } from 'next';
 
+/**
+ * Canonical public URLs use Azerbaijani path segments (SEO).
+ * App Router folders stay English; rewrites map AZ → internal routes.
+ * Old English URLs 301 → AZ.
+ */
+/** Legacy English → canonical AZ paths (unprefixed; en/ru get prefixes via middleware). */
+const azPathRedirects = [
+  { source: '/cars', destination: '/elanlar', permanent: true },
+  { source: '/cars/create', destination: '/elanlar/yarat', permanent: true },
+  { source: '/cars/make/:make', destination: '/elanlar/marka/:make', permanent: true },
+  {
+    source: '/cars/make/:make/:model',
+    destination: '/elanlar/marka/:make/:model',
+    permanent: true,
+  },
+  { source: '/cars/city/:city', destination: '/elanlar/sheher/:city', permanent: true },
+  { source: '/cars/:slug', destination: '/elanlar/:slug', permanent: true },
+
+  { source: '/about', destination: '/haqqimizda', permanent: true },
+  { source: '/contact', destination: '/elaqe', permanent: true },
+  { source: '/faq', destination: '/komek/tez-tez-verilen-suallar', permanent: true },
+  {
+    source: '/help/popular_questions',
+    destination: '/komek/tez-tez-verilen-suallar',
+    permanent: true,
+  },
+  { source: '/help/safety', destination: '/komek/alici-tehlukesizliyi', permanent: true },
+  { source: '/help/dealers', destination: '/komek/avtosalonlar', permanent: true },
+  { source: '/help/posting-rules', destination: '/sehifeler/qaydalar', permanent: true },
+
+  { source: '/pages/terms-and-conditions', destination: '/sehifeler/istifade-shertleri', permanent: true },
+  { source: '/terms', destination: '/sehifeler/istifade-shertleri', permanent: true },
+  { source: '/legal/terms', destination: '/sehifeler/istifade-shertleri', permanent: true },
+  { source: '/pages/privacy', destination: '/sehifeler/mexfilik', permanent: true },
+  { source: '/legal/privacy', destination: '/sehifeler/mexfilik', permanent: true },
+  { source: '/pages/rules', destination: '/sehifeler/qaydalar', permanent: true },
+  { source: '/pages/law', destination: '/sehifeler/qanunlar', permanent: true },
+  {
+    source: '/pages/order-recommendations',
+    destination: '/sehifeler/sifarish-meslehetleri',
+    permanent: true,
+  },
+  { source: '/legal/cookies', destination: '/huquqi/kukiler', permanent: true },
+  { source: '/dealers', destination: '/avtosalonlar', permanent: true },
+  { source: '/dealers/:slug', destination: '/avtosalonlar/:slug', permanent: true },
+] as const;
+
+const azPathRewrites = [
+  { source: '/elanlar', destination: '/cars' },
+  { source: '/elanlar/yarat', destination: '/cars/create' },
+  { source: '/elanlar/marka/:make', destination: '/cars/make/:make' },
+  { source: '/elanlar/marka/:make/:model', destination: '/cars/make/:make/:model' },
+  { source: '/elanlar/sheher/:city', destination: '/cars/city/:city' },
+  { source: '/elanlar/:slug', destination: '/cars/:slug' },
+
+  { source: '/haqqimizda', destination: '/about' },
+  { source: '/elaqe', destination: '/contact' },
+  { source: '/komek/tez-tez-verilen-suallar', destination: '/help/popular_questions' },
+  { source: '/komek/alici-tehlukesizliyi', destination: '/help/safety' },
+  { source: '/komek/avtosalonlar', destination: '/help/dealers' },
+  { source: '/sehifeler/istifade-shertleri', destination: '/pages/terms-and-conditions' },
+  { source: '/sehifeler/mexfilik', destination: '/pages/privacy' },
+  { source: '/sehifeler/qaydalar', destination: '/pages/rules' },
+  { source: '/sehifeler/qanunlar', destination: '/pages/law' },
+  { source: '/sehifeler/sifarish-meslehetleri', destination: '/pages/order-recommendations' },
+  { source: '/huquqi/kukiler', destination: '/legal/cookies' },
+] as const;
+
+const isDev = process.env.NODE_ENV === 'development';
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   transpilePackages: ['@cars/ui', '@cars/shared', '@cars/api-client', '@cars/types'],
   // Dev: put metadata in <head> synchronously — avoids hydration mismatch on the
   // streaming metadata wrapper (<div hidden><Suspense>) when extensions modify the DOM.
-  htmlLimitedBots: process.env.NODE_ENV === 'development' ? /.*/ : undefined,
+  htmlLimitedBots: isDev ? /.*/ : undefined,
   images: {
     // Dev media is served from Spring Boot :8080 — skip optimizer to avoid fetch issues
-    unoptimized: process.env.NODE_ENV === 'development',
+    unoptimized: isDev,
     formats: ['image/avif', 'image/webp'],
     // Card thumbs dominate catalog LCP — keep device sizes tight for faster variants
     deviceSizes: [384, 640, 750, 828, 1080, 1200, 1920],
@@ -24,6 +94,20 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['@cars/ui', '@cars/ui/icons', '@cars/ui/overlays', '@cars/shared'],
   },
+  // Dev: layout.js is large (full locale dictionary) and often recompiles while the
+  // browser is still fetching — raise timeout so HMR races don't surface as ChunkLoadError.
+  webpack: (config, { dev }) => {
+    if (dev) {
+      config.output = { ...config.output, chunkLoadTimeout: 120_000 };
+    }
+    return config;
+  },
+  async redirects() {
+    return [...azPathRedirects];
+  },
+  async rewrites() {
+    return [...azPathRewrites];
+  },
   async headers() {
     return [
       {
@@ -31,7 +115,11 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
+            // Never mark unhashed /_next/static/* as immutable in dev — stale layout.js
+            // after recompile causes "Loading chunk app/layout failed (timeout)".
+            value: isDev
+              ? 'no-store, must-revalidate'
+              : 'public, max-age=31536000, immutable',
           },
         ],
       },
@@ -40,7 +128,9 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=86400, stale-while-revalidate=604800',
+            value: isDev
+              ? 'no-store, must-revalidate'
+              : 'public, max-age=86400, stale-while-revalidate=604800',
           },
         ],
       },

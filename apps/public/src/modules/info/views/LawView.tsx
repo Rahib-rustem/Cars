@@ -9,7 +9,7 @@ export function LawView({ initialContent }: { initialContent?: InfoPageContent }
   if (content.type !== 'law') return null;
 
   return (
-    <StaticPageShell title={content.hero.title} subtitle={content.hero.subtitle} document>
+    <StaticPageShell pageId="law" title={content.hero.title} subtitle={content.hero.subtitle} document>
       <ul className="space-y-4">
         {content.links.map((link) => (
           <li key={link.href}>

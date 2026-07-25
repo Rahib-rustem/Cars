@@ -28,17 +28,17 @@ public class ContentPageService {
     private static final Set<String> VALID_LOCALES = Set.of("az", "en", "ru");
 
     private static final Map<String, String> PAGE_PATHS = Map.ofEntries(
-            Map.entry("about", "/about"),
-            Map.entry("contact", "/contact"),
-            Map.entry("faq", "/help/popular_questions"),
-            Map.entry("terms", "/pages/terms-and-conditions"),
-            Map.entry("privacy", "/pages/privacy"),
-            Map.entry("cookies", "/legal/cookies"),
-            Map.entry("safety", "/help/safety"),
-            Map.entry("posting-rules", "/pages/rules"),
-            Map.entry("dealers-help", "/help/dealers"),
-            Map.entry("law", "/pages/law"),
-            Map.entry("order-recommendations", "/pages/order-recommendations")
+            Map.entry("about", "/haqqimizda"),
+            Map.entry("contact", "/elaqe"),
+            Map.entry("faq", "/komek/tez-tez-verilen-suallar"),
+            Map.entry("terms", "/sehifeler/istifade-shertleri"),
+            Map.entry("privacy", "/sehifeler/mexfilik"),
+            Map.entry("cookies", "/huquqi/kukiler"),
+            Map.entry("safety", "/komek/alici-tehlukesizliyi"),
+            Map.entry("posting-rules", "/sehifeler/qaydalar"),
+            Map.entry("dealers-help", "/komek/avtosalonlar"),
+            Map.entry("law", "/sehifeler/qanunlar"),
+            Map.entry("order-recommendations", "/sehifeler/sifarish-meslehetleri")
     );
 
     private final ContentPageRepository contentPageRepository;

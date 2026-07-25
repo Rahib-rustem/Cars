@@ -287,7 +287,7 @@ frontend/src/
 - Why choose us / trust section
 - CTA to register as dealer
 
-### Cars Listing Page (`/cars`)
+### Cars Listing Page (`/elanlar`)
 - Filter sidebar (make, model, year, price, fuel type, transmission, condition, body type, location)
 - Sort by: newest, price low-high, price high-low, mileage
 - Grid / list view toggle
@@ -296,7 +296,7 @@ frontend/src/
 - Total results count
 - URL reflects all active filters (shareable/bookmarkable URLs)
 
-### Car Detail Page (`/cars/[id]`)
+### Car Detail Page (`/elanlar/[id]`)
 - Full-screen image gallery with thumbnails
 - Video player (if video exists)
 - All car specs in a clean table
@@ -434,13 +434,13 @@ api.interceptors.response.use(
 ```typescript
 // lib/api/cars.ts
 export const getCars = (params: CarFilters): Promise<PageResponse<CarResponse>> =>
-  api.get('/cars', { params }).then(res => res.data)
+  api.get('/elanlar', { params }).then(res => res.data)
 
 export const getCarById = (id: number): Promise<CarResponse> =>
-  api.get(`/cars/${id}`).then(res => res.data)
+  api.get(`/elanlar/${id}`).then(res => res.data)
 
 export const createCar = (data: CreateCarRequest): Promise<CarResponse> =>
-  api.post('/cars', data).then(res => res.data)
+  api.post('/elanlar', data).then(res => res.data)
 ```
 
 ### TypeScript Types Match Backend DTOs
@@ -654,7 +654,7 @@ SEO is critical for a car sales platform — Google search is the primary traffi
 
 ### Per-Page SEO
 
-#### Car Listing Page (`/cars`)
+#### Car Listing Page (`/elanlar`)
 ```typescript
 export const metadata: Metadata = {
   title: 'Buy & Sell Cars | CarsMarket',
@@ -662,7 +662,7 @@ export const metadata: Metadata = {
 }
 ```
 
-#### Car Detail Page (`/cars/[id]`)
+#### Car Detail Page (`/elanlar/[id]`)
 ```typescript
 // Dynamic metadata from data
 export async function generateMetadata({ params }): Promise<Metadata> {
@@ -859,8 +859,8 @@ mobile/          ← React Native / Expo
 ### Core Pages
 - [ ] Build root layout (`layout.tsx`) with Navbar and Footer
 - [ ] Build home page with hero section and featured listings
-- [ ] Build listings page (`/cars`) with filter sidebar and car grid
-- [ ] Build car detail page (`/cars/[id]`) with gallery and specs
+- [ ] Build listings page (`/elanlar`) with filter sidebar and car grid
+- [ ] Build car detail page (`/elanlar/[id]`) with gallery and specs
 - [ ] Build login page with form validation
 - [ ] Build register page (Buyer/Dealer toggle)
 

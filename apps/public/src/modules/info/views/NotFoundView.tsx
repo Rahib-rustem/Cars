@@ -2,19 +2,28 @@
 
 import Link from 'next/link';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { localizeHref } from '@/shared/i18n/localizeHref';
 import { StaticPageShell } from '../components/StaticPageShell';
 
 export function NotFoundView() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   const links = [
-    { href: '/', label: t('nav.home') },
-    { href: '/help/popular_questions', label: t('footer.faq') },
-    { href: '/contact', label: t('footer.contact') },
+    { href: localizeHref(locale, '/'), label: t('nav.home') },
+    { href: localizeHref(locale, '/komek/tez-tez-verilen-suallar'), label: t('footer.faq') },
+    { href: localizeHref(locale, '/elaqe'), label: t('footer.contact') },
   ];
 
   return (
-    <StaticPageShell title={t('page.notFound.title')} subtitle={t('page.notFound.subtitle')}>
+    <StaticPageShell
+      hideSupport
+      title={t('page.notFound.title')}
+      subtitle={t('page.notFound.subtitle')}
+      breadcrumbs={[
+        { label: t('nav.home'), href: localizeHref(locale, '/') },
+        { label: t('page.notFound.title') },
+      ]}
+    >
       <div className="rounded-xl border border-gray-100 bg-white p-8 text-center">
         <p className="text-6xl font-bold text-gray-200">404</p>
         <ul className="mt-8 flex flex-wrap justify-center gap-3">

@@ -1,4 +1,4 @@
--- Allow private-seller listings without a linked dealership.
+-- Allow private-seller listings (turbo.az style) without a linked dealership.
 ALTER TABLE cars ALTER COLUMN dealer_id DROP NOT NULL;
 
 ALTER TABLE cars

@@ -1,5 +1,6 @@
 import type { ContentSitemapEntry, SitemapData } from '@cars/types';
-import { absoluteUrl, getSiteUrl } from '@cars/shared/seo';
+import { SUPPORTED_LOCALES } from '@cars/shared/i18n/runtime';
+import { absoluteUrl, withLocale } from '@cars/shared/seo';
 import { SITEMAP_INFO_ROUTES } from '@cars/shared/info';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
@@ -7,8 +8,26 @@ import type { SitemapUrlEntry } from './sitemapXml';
 import { SITEMAP_URL_LIMIT } from './sitemapXml';
 
 const HIDDEN_INFO_PATHS = new Set(
-  PUBLIC_SHOWROOM_PROGRAM_ENABLED ? [] : ['/help/dealers', '/dealers', '/avtosalonlar'],
+  PUBLIC_SHOWROOM_PROGRAM_ENABLED
+    ? []
+    : ['/komek/avtosalonlar', '/avtosalonlar', '/dealers'],
 );
+
+/** Emit locale URLs (AZ/home unprefixed; en|ru prefixed on concrete paths). Dedupe identical locs. */
+function expandLocales(
+  pathWithoutLocale: string,
+  base: Omit<SitemapUrlEntry, 'loc'>,
+): SitemapUrlEntry[] {
+  const seen = new Set<string>();
+  const out: SitemapUrlEntry[] = [];
+  for (const locale of SUPPORTED_LOCALES) {
+    const loc = absoluteUrl(withLocale(locale, pathWithoutLocale));
+    if (seen.has(loc)) continue;
+    seen.add(loc);
+    out.push({ ...base, loc });
+  }
+  return out;
+}
 
 export async function loadInfoSitemapEntries(): Promise<SitemapUrlEntry[]> {
   try {
@@ -22,19 +41,21 @@ export async function loadInfoSitemapEntries(): Promise<SitemapUrlEntry[]> {
       const updated = new Date(entry.updatedAt);
       if (!existing || updated > existing) byPath.set(entry.path, updated);
     }
-    return Array.from(byPath.entries()).map(([path, lastModified]) => ({
-      loc: absoluteUrl(path),
-      lastModified,
-      changeFrequency: 'monthly' as const,
-      priority: path.startsWith('/legal') ? 0.4 : 0.5,
-    }));
+    return Array.from(byPath.entries()).flatMap(([path, lastModified]) =>
+      expandLocales(path, {
+        lastModified,
+        changeFrequency: 'monthly',
+        priority: path.startsWith('/huquqi') || path.startsWith('/sehifeler') ? 0.4 : 0.5,
+      }),
+    );
   } catch {
-    return SITEMAP_INFO_ROUTES.filter((path) => !HIDDEN_INFO_PATHS.has(path)).map((path) => ({
-      loc: absoluteUrl(path),
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: path.startsWith('/legal') ? 0.4 : 0.5,
-    }));
+    return SITEMAP_INFO_ROUTES.filter((path) => !HIDDEN_INFO_PATHS.has(path)).flatMap((path) =>
+      expandLocales(path, {
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: path.startsWith('/huquqi') || path.startsWith('/sehifeler') ? 0.4 : 0.5,
+      }),
+    );
   }
 }
 
@@ -48,21 +69,22 @@ export async function loadSeoSitemapData(): Promise<SitemapData | null> {
   }
 }
 
-export function pagesSitemapEntries(info: SitemapUrlEntry[], newestListing?: Date | null): SitemapUrlEntry[] {
+export function pagesSitemapEntries(
+  info: SitemapUrlEntry[],
+  newestListing?: Date | null,
+): SitemapUrlEntry[] {
   const homeLastMod = newestListing ?? new Date();
   return [
-    {
-      loc: getSiteUrl(),
+    ...expandLocales('/', {
       lastModified: homeLastMod,
       changeFrequency: 'daily',
       priority: 1.0,
-    },
-    {
-      loc: absoluteUrl('/cars'),
+    }),
+    ...expandLocales('/elanlar', {
       lastModified: homeLastMod,
       changeFrequency: 'hourly',
       priority: 0.9,
-    },
+    }),
     ...info,
   ];
 }
@@ -73,23 +95,25 @@ export function hubSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {
     ...(data.landings.makes ?? []),
     ...(data.landings.models ?? []),
     ...(data.landings.cities ?? []),
-  ].map((entry) => ({
-    loc: absoluteUrl(entry.path),
-    lastModified: entry.lastModified,
-    changeFrequency: 'daily' as const,
-    priority: 0.75,
-  }));
+  ].flatMap((entry) =>
+    expandLocales(entry.path, {
+      lastModified: entry.lastModified,
+      changeFrequency: 'daily',
+      priority: 0.75,
+    }),
+  );
 }
 
 export function listingSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {
   if (!data?.cars?.length) return [];
-  return data.cars.map((entry) => ({
-    loc: absoluteUrl(entry.path),
-    lastModified: entry.lastModified,
-    changeFrequency: 'daily' as const,
-    priority: 0.8,
-    images: entry.imageUrl ? [entry.imageUrl] : undefined,
-  }));
+  return data.cars.flatMap((entry) =>
+    expandLocales(entry.path, {
+      lastModified: entry.lastModified,
+      changeFrequency: 'daily',
+      priority: 0.8,
+      images: entry.imageUrl ? [entry.imageUrl] : undefined,
+    }),
+  );
 }
 
 export function newestDate(entries: SitemapUrlEntry[]): Date | null {

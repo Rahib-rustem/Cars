@@ -90,7 +90,7 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
                   {unseenBusinessApplications > 99 ? '99+' : unseenBusinessApplications}
                 </span>
               )}
-              {to === '/dealers' && unseenSalonReviews > 0 && (
+              {to === '/avtosalonlar' && unseenSalonReviews > 0 && (
                 <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
                   {unseenSalonReviews > 99 ? '99+' : unseenSalonReviews}
                 </span>

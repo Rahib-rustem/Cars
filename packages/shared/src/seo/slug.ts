@@ -1,3 +1,5 @@
+import { PATH_CATALOG, PATH_HUB_CITY, PATH_HUB_MAKE } from './paths';
+
 /**
  * URL-safe slug for SEO hubs — keep in sync with backend SlugService.toSlug.
  */
@@ -24,13 +26,13 @@ export function toSeoSlug(input: string | null | undefined): string {
 }
 
 export function makeHubPath(make: string): string {
-  return `/cars/make/${toSeoSlug(make)}`;
+  return `${PATH_CATALOG}/${PATH_HUB_MAKE}/${toSeoSlug(make)}`;
 }
 
 export function modelHubPath(make: string, model: string): string {
-  return `/cars/make/${toSeoSlug(make)}/${toSeoSlug(model)}`;
+  return `${PATH_CATALOG}/${PATH_HUB_MAKE}/${toSeoSlug(make)}/${toSeoSlug(model)}`;
 }
 
 export function cityHubPath(city: string): string {
-  return `/cars/city/${toSeoSlug(city)}`;
+  return `${PATH_CATALOG}/${PATH_HUB_CITY}/${toSeoSlug(city)}`;
 }

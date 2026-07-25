@@ -6,6 +6,7 @@ import { ShareIcon } from '@cars/ui/icons';
 import { useToast } from '@cars/ui/overlays';
 import { absoluteUrl } from '@cars/shared/seo';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { localizeHref } from '@/shared/i18n/localizeHref';
 
 interface ShareListingButtonProps {
   title: string;
@@ -14,11 +15,11 @@ interface ShareListingButtonProps {
 }
 
 export function ShareListingButton({ title, slug, className }: ShareListingButtonProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
 
-  const url = absoluteUrl(`/cars/${slug}`);
+  const url = absoluteUrl(localizeHref(locale, `/elanlar/${slug}`));
 
   async function handleShare() {
     if (busy) return;

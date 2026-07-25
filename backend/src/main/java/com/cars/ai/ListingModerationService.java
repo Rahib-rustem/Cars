@@ -70,21 +70,22 @@ public class ListingModerationService {
 
     @Transactional
     public Car moderateAfterSubmit(Car car) {
-        if (!isModerationEnabled()) {
-            return pending(car, "disabled", ModerationDecision.REVIEW, null, null,
-                    RejectionReasons.LOG_AI_DISABLED);
-        }
-
         User seller = car.getSellerUser();
         Long userId = seller != null ? seller.getId() : null;
 
-        // 1) Rules
+        // 1) Hard posting rules (/sehifeler/qaydalar) — always enforced, even if AI is off.
         ListingRuleChecker.RuleResult rules = ruleChecker.check(car);
         logEvent(car.getId(), userId, ModerationStage.RULES,
                 rules.ok() ? ModerationDecision.APPROVE : ModerationDecision.REJECT,
                 "rules", null, null, BigDecimal.ZERO, 0, rules.codes(), rules.messageAz(), null);
         if (!rules.ok()) {
             return reject(car, "rules", rules.messageAz(), null, rules.codes(), null);
+        }
+
+        if (!isModerationEnabled()) {
+            // Rules passed; AI pipeline off → admin queue (never auto-publish).
+            return pending(car, "disabled", ModerationDecision.REVIEW, null, null,
+                    RejectionReasons.LOG_AI_DISABLED);
         }
 
         // Price anomalies are never an automatic rejection: unusual but valid

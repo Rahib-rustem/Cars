@@ -320,7 +320,7 @@ export function InquiriesView() {
                 viewer="SELLER"
                 counterpartName={selectedPreview.contactName}
                 counterpartRole={t('inquiry.role.buyer')}
-                listingHref={`/cars/${selectedPreview.carSlug}`}
+                listingHref={`/elanlar/${selectedPreview.carSlug}`}
                 listingLabel={selectedPreview.carTitle}
                 messages={selectedThread?.messages ?? []}
                 draft={draft}

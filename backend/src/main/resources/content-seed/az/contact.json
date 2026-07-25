@@ -6,7 +6,7 @@
   },
   "hero": {
     "title": "Bizimlə əlaqə",
-    "subtitle": "Komandamız iş günləri ərzində suallarınıza cavab verməyə hazırdır."
+    "subtitle": ""
   },
   "channels": [
     {
@@ -17,17 +17,9 @@
       "hint": "Ümumi suallar və texniki dəstək"
     },
     {
-      "id": "abuse",
-      "label": "Pozuntu bildirişi",
-      "value": "abuse@avtoline.az",
-      "href": "mailto:abuse@avtoline.az?subject=Elan%20pozuntusu",
-      "hint": "Şübhəli elan və ya dolandırıcılıq"
-    },
-    {
       "id": "hours",
       "label": "İş saatları",
-      "value": "B.e – Cümə, 09:00 – 18:00",
-      "hint": "Azərbaycan vaxtı (UTC+4)"
+      "value": "B.e – Cümə, 09:00 – 18:00"
     }
   ],
   "topicsTitle": "Tez-tez müraciət olunan mövzular",
@@ -49,5 +41,5 @@
       "href": "/pages/privacy"
     }
   ],
-  "responseNote": "Mesajlarınıza adətən 1–2 iş günü ərzində cavab verilir. Təcili təhlükəsizlik hallarında mövzu sətirində «Təcili» qeyd edin."
+  "responseNote": ""
 }

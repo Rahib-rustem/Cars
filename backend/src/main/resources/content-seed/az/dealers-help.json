@@ -1,21 +1,21 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Diler və salon bələdçisi — Avtoline"
+    "title": "Satıcı və salon bələdçisi — Avtoline"
   },
   "hero": {
-    "title": "Diler və salon bələdçisi",
+    "title": "Satıcı və salon bələdçisi",
     "subtitle": "Salonunuzu qurun, doğrulayın və daha çox alıcı cəlb edin."
   },
   "sections": [
     {
       "id": "tiers",
-      "title": "1. Diler səviyyələri",
+      "title": "1. Satıcı səviyyələri",
       "paragraphs": [
         "İki əsas səviyyə mövcuddur:"
       ],
       "bullets": [
-        "Adi diler — dərhal qeydiyyat, 5 aktiv elan, əsas profil"
+        "Adi satıcı — dərhal qeydiyyat, 5 aktiv elan, əsas profil"
       ]
     },
     {

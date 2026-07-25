@@ -533,7 +533,7 @@ All routes are defined in `App.tsx` using React Router v6. Every protected route
   <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
 
   <Route
-    path="/cars"
+    path="/elanlar"
     element={
       <ProtectedRoute requiredPermission="cars.read">
         <Cars />
@@ -541,7 +541,7 @@ All routes are defined in `App.tsx` using React Router v6. Every protected route
     }
   />
   <Route
-    path="/cars/:id"
+    path="/elanlar/:id"
     element={
       <ProtectedRoute requiredPermission="cars.read">
         <CarDetail />
@@ -557,7 +557,7 @@ All routes are defined in `App.tsx` using React Router v6. Every protected route
     }
   />
   <Route
-    path="/dealers"
+    path="/avtosalonlar"
     element={
       <ProtectedRoute requiredPermission="dealers.read">
         <Dealers />
@@ -735,9 +735,9 @@ Menu items only appear if the user has the required permission:
 // shared/components/Sidebar.tsx
 const navItems = [
   { path: '/', label: 'Dashboard', icon: HomeIcon },
-  { path: '/cars', label: 'Cars', icon: CarIcon, permission: 'cars.read' },
+  { path: '/elanlar', label: 'Cars', icon: CarIcon, permission: 'cars.read' },
   { path: '/moderation', label: 'Moderation', icon: ShieldIcon, permission: 'moderation.read' },
-  { path: '/dealers', label: 'Dealers', icon: BuildingIcon, permission: 'dealers.read' },
+  { path: '/avtosalonlar', label: 'Dealers', icon: BuildingIcon, permission: 'dealers.read' },
   { path: '/users', label: 'Users', icon: UsersIcon, permission: 'users.read' },
   { path: '/statistics', label: 'Statistics', icon: ChartIcon, permission: 'statistics.read' },
   { path: '/settings', label: 'Settings', icon: SettingsIcon, permission: 'settings.manage' },
@@ -810,15 +810,15 @@ export const carsApi = {
   },
 
   getById(id: number): Promise<CarResponse> {
-    return api.get(`/cars/${id}`).then(r => r.data)
+    return api.get(`/elanlar/${id}`).then(r => r.data)
   },
 
   create(data: CreateCarRequest): Promise<CarResponse> {
-    return api.post('/cars', data).then(r => r.data)
+    return api.post('/elanlar', data).then(r => r.data)
   },
 
   update(id: number, data: Partial<CreateCarRequest>): Promise<CarResponse> {
-    return api.put(`/cars/${id}`, data).then(r => r.data)
+    return api.put(`/elanlar/${id}`, data).then(r => r.data)
   },
 
   updateStatus(id: number, status: string, note?: string): Promise<void> {
@@ -834,7 +834,7 @@ export const carsApi = {
   },
 
   delete(id: number): Promise<void> {
-    return api.delete(`/cars/${id}`).then(r => r.data)
+    return api.delete(`/elanlar/${id}`).then(r => r.data)
   },
 }
 ```

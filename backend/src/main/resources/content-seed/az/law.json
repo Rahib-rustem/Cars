@@ -11,15 +11,15 @@
   "links": [
     {
       "label": "Yol hərəkəti haqqında Azərbaycan Respublikasının Qanunu",
-      "href": "https://e-qanun.az/code/35399"
+      "href": "https://e-qanun.az/framework/3423"
     },
     {
       "label": "İnzibati xətalar məcəlləsi",
-      "href": "https://e-qanun.az/code/34210"
+      "href": "https://e-qanun.az/framework/32184"
     },
     {
       "label": "Nəqliyyat xidmətləri — rəsmi dövlət portalı",
-      "href": "https://www.gov.az/az/services-for-citizens-and-businesses/transport",
+      "href": "https://www.e-gov.az/az/services",
       "description": "Qeydiyyat, cərimələr və digər dövlət xidmətləri."
     }
   ]

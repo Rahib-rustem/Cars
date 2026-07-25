@@ -61,14 +61,14 @@ public class NotificationService {
         send(userId, NotificationType.SUCCESS, NotificationCategory.CAR_APPROVED,
                 "Elanınız təsdiqləndi",
                 "\"" + carTitle + "\" elanı aktiv oldu.",
-                "/cars/" + slug,
+                "/elanlar/" + slug,
                 Map.of("carId", carId));
     }
 
     public void carRejected(Long userId, Long carId, String carTitle, String reason) {
         String link = sellerListingsLink(userId);
         send(userId, NotificationType.ERROR, NotificationCategory.CAR_REJECTED,
-                "Elanınız qəbul edilmədi",
+                "Elanınız imtina edildi",
                 "\"" + carTitle + "\" yoxlamadan keçmədi. Səbəb: " + reason,
                 link,
                 Map.of("carId", carId, "reason", reason));
@@ -83,7 +83,7 @@ public class NotificationService {
     }
 
     public void inquiryReplied(Long buyerUserId, Long inquiryId, String carTitle, String carSlug) {
-        String link = StringUtils.hasText(carSlug) ? "/cars/" + carSlug : "/";
+        String link = StringUtils.hasText(carSlug) ? "/elanlar/" + carSlug : "/";
         send(buyerUserId, NotificationType.INFO, NotificationCategory.INQUIRY_REPLIED,
                 "Sorğunuza cavab",
                 "\"" + carTitle + "\" elanı üçün satıcı cavab yazıb.",
@@ -101,7 +101,7 @@ public class NotificationService {
 
     public void dealerVerificationRejected(Long userId, String reason) {
         send(userId, NotificationType.ERROR, NotificationCategory.DEALER_VERIFICATION_REJECTED,
-                "Doğrulama sorğunuz qəbul edilmədi",
+                "Doğrulama sorğunuz imtina edildi",
                 "Səbəb: " + reason,
                 "/dashboard",
                 Map.of("reason", reason));
@@ -124,7 +124,7 @@ public class NotificationService {
                 ? "\"" + companyName + "\" müraciəti təsdiqlənmədi. Səbəb: " + reason
                 : "\"" + companyName + "\" müraciəti təsdiqlənmədi.";
         send(userId, NotificationType.ERROR, NotificationCategory.BUSINESS_REJECTED,
-                "Biznes müraciətiniz qəbul edilmədi",
+                "Biznes müraciətiniz imtina edildi",
                 message,
                 "/account/business",
                 reason != null ? Map.of("companyName", companyName, "reason", reason) : Map.of("companyName", companyName));

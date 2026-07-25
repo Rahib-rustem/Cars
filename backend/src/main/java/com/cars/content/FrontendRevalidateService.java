@@ -26,17 +26,17 @@ public class FrontendRevalidateService {
     private static final RestTemplate REST = new RestTemplate();
 
     private static final Map<String, String> PAGE_PATHS = Map.ofEntries(
-            Map.entry("about", "/about"),
-            Map.entry("contact", "/contact"),
-            Map.entry("faq", "/help/popular_questions"),
-            Map.entry("terms", "/pages/terms-and-conditions"),
-            Map.entry("privacy", "/pages/privacy"),
-            Map.entry("cookies", "/legal/cookies"),
-            Map.entry("safety", "/help/safety"),
-            Map.entry("posting-rules", "/pages/rules"),
-            Map.entry("dealers-help", "/help/dealers"),
-            Map.entry("law", "/pages/law"),
-            Map.entry("order-recommendations", "/pages/order-recommendations")
+            Map.entry("about", "/haqqimizda"),
+            Map.entry("contact", "/elaqe"),
+            Map.entry("faq", "/komek/tez-tez-verilen-suallar"),
+            Map.entry("terms", "/sehifeler/istifade-shertleri"),
+            Map.entry("privacy", "/sehifeler/mexfilik"),
+            Map.entry("cookies", "/huquqi/kukiler"),
+            Map.entry("safety", "/komek/alici-tehlukesizliyi"),
+            Map.entry("posting-rules", "/sehifeler/qaydalar"),
+            Map.entry("dealers-help", "/komek/avtosalonlar"),
+            Map.entry("law", "/sehifeler/qanunlar"),
+            Map.entry("order-recommendations", "/sehifeler/sifarish-meslehetleri")
     );
 
     private final SlugService slugService;
@@ -75,27 +75,27 @@ public class FrontendRevalidateService {
         tags.add("seo:sitemap");
         tags.add("seo:hubs");
         paths.add("/");
-        paths.add("/cars");
+        paths.add("/elanlar");
 
         if (slug != null && !slug.isBlank()) {
-            paths.add("/cars/" + slug);
+            paths.add("/elanlar/" + slug);
             tags.add("car:" + slug);
         }
 
         String makeSlug = slugService.toSlug(make);
         if (make != null && !make.isBlank() && !"listing".equals(makeSlug)) {
-            paths.add("/cars/make/" + makeSlug);
+            paths.add("/elanlar/marka/" + makeSlug);
             tags.add("hub:make:" + makeSlug);
             String modelSlug = slugService.toSlug(model);
             if (model != null && !model.isBlank() && !"listing".equals(modelSlug)) {
-                paths.add("/cars/make/" + makeSlug + "/" + modelSlug);
+                paths.add("/elanlar/marka/" + makeSlug + "/" + modelSlug);
                 tags.add("hub:model:" + makeSlug + "/" + modelSlug);
             }
         }
 
         String citySlug = slugService.toSlug(location);
         if (location != null && !location.isBlank() && !"listing".equals(citySlug)) {
-            paths.add("/cars/city/" + citySlug);
+            paths.add("/elanlar/sheher/" + citySlug);
             tags.add("hub:city:" + citySlug);
         }
 

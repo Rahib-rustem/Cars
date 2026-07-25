@@ -572,8 +572,8 @@ const videoUrl = getMediaUrl('cars/123/hls/abc.m3u8')
 
 | Content Type | Cache TTL | Reason |
 |---|---|---|
-| `/cars/*/photos/*` | 7 days | Images don't change after upload |
-| `/cars/*/hls/*` | 7 days | HLS segments are immutable |
+| `/elanlar/*/photos/*` | 7 days | Images don't change after upload |
+| `/elanlar/*/hls/*` | 7 days | HLS segments are immutable |
 | `/dealers/*/logo*` | 1 day | Logos rarely change |
 | `/users/*/avatar*` | 1 hour | Avatars may be updated |
 

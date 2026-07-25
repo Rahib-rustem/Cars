@@ -6,6 +6,7 @@ import { AuthProvider } from '@/shared/contexts/AuthContext';
 import { FavoritesProvider } from '@/shared/contexts/FavoritesContext';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { NotificationsProvider } from '@/shared/contexts/NotificationsContext';
+import { ChunkLoadRecovery } from '@/shared/components/ChunkLoadRecovery';
 import { OverlaysProvider } from '@/shared/components/OverlaysProvider';
 import { AUTH_HINT_COOKIE } from '@/shared/auth/constants';
 import { getLocale } from '@/shared/i18n/getLocale';
@@ -96,6 +97,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </head>
       ) : null}
       <body className="min-h-screen flex flex-col font-sans" suppressHydrationWarning>
+        <ChunkLoadRecovery />
         <I18nProvider initialLocale={locale} initialDictionary={dictionary}>
           <OverlaysProvider>
             <AuthProvider initialAuthHint={initialAuthHint}>

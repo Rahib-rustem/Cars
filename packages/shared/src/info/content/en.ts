@@ -40,21 +40,20 @@ const en: InfoPageContentMap = {
     },
     hero: {
       title: 'Contact us',
-      subtitle: 'Our team is ready to help on business days.',
+      subtitle: '',
     },
     channels: [
       { id: 'email', label: 'Email', value: 'support.avtoline@gmail.com', href: 'mailto:support.avtoline@gmail.com', hint: 'General and technical support' },
-      { id: 'abuse', label: 'Report abuse', value: 'abuse@avtoline.az', href: 'mailto:abuse@avtoline.az?subject=Listing%20report', hint: 'Suspicious listing or fraud' },
-      { id: 'hours', label: 'Business hours', value: 'Mon – Fri, 09:00 – 18:00', hint: 'Azerbaijan time (UTC+4)' },
+      { id: 'hours', label: 'Business hours', value: 'Mon – Fri, 09:00 – 18:00' },
     ],
     topicsTitle: 'Popular topics',
     topics: [
-      { label: 'FAQ', href: '/help/popular_questions' },
-      { label: 'Rules', href: '/pages/rules' },
-      { label: 'Buyer safety', href: '/help/safety' },
-      { label: 'Privacy policy', href: '/pages/privacy' },
+      { label: 'FAQ', href: '/komek/tez-tez-verilen-suallar' },
+      { label: 'Rules', href: '/sehifeler/qaydalar' },
+      { label: 'Buyer safety', href: '/komek/alici-tehlukesizliyi' },
+      { label: 'Privacy policy', href: '/sehifeler/mexfilik' },
     ],
-    responseNote: 'We usually reply within 1–2 business days. For urgent safety issues, put "Urgent" in the subject line.',
+    responseNote: '',
   },
 
   faq: {
@@ -115,8 +114,8 @@ const en: InfoPageContentMap = {
 
   safety: {
     type: 'legal',
-    meta: { title: 'Buyer Safety — Avtoline', description: 'Tips for safe car buying: meetings, payments, documents, and scam warning signs.' },
-    hero: { title: 'Buyer safety', subtitle: 'Practical tips for in-person and local purchases.' },
+    meta: { title: 'Buyer Safety — Avtoline', description: 'Tips for safe car buying: payments, documents, and scam warning signs.' },
+    hero: { title: 'Buyer safety', subtitle: 'Practical tips for in-person inspection and local purchases.' },
     sections: [
       { id: 'basics', title: '1. Basics', paragraphs: ['Avtoline helps you connect; transactions are between buyer and seller.'], bullets: [
         'Inspect the car in person',
@@ -125,11 +124,10 @@ const en: InfoPageContentMap = {
         'Compare the asking price with similar listings',
         'Be wary of unusually low prices',
       ] },
-      { id: 'meeting', title: '2. Meeting safely', paragraphs: ['When meeting a seller:'], bullets: ['Meet in daylight, public places', 'Don\'t go alone if possible', 'Verify address and seller identity', 'Valid license for test drives'] },
-      { id: 'payment', title: '3. Payments', paragraphs: ['To avoid fraud:'], bullets: ['Never pay before seeing the car and documents', 'Avoid unknown transfer requests or "reservation" fees', 'Request official sale contract and invoice', 'Verify identity for cash payments'] },
-      { id: 'documents', title: '4. Documents', paragraphs: ['Before buying check:'], bullets: ['Registration certificate — VIN match', 'Ownership matches seller', 'Liens, damage, or legal issues', 'VIN history when available'] },
-      { id: 'scams', title: '5. Scam signals', paragraphs: ['Watch for:'], bullets: ['Urgent payment or deposit demands', 'Low-quality or copied photos', 'Seller avoids meeting', 'Price far below market without explanation'] },
-      { id: 'report', title: '6. Report abuse', paragraphs: ['For suspicious listings, email abuse@avtoline.az with the listing URL and a short description. We review reports as quickly as possible.'] },
+      { id: 'payment', title: '2. Payments', paragraphs: ['To avoid fraud:'], bullets: ['Never pay before seeing the car and documents', 'Avoid unknown transfer requests or "reservation" fees', 'Request official sale contract and invoice', 'Verify identity for cash payments'] },
+      { id: 'documents', title: '3. Documents', paragraphs: ['Before buying check:'], bullets: ['Registration certificate — VIN match', 'Ownership matches seller', 'Liens, damage, or legal issues', 'VIN history when available'] },
+      { id: 'scams', title: '4. Scam signals', paragraphs: ['Watch for:'], bullets: ['Urgent payment or deposit demands', 'Low-quality or copied photos', 'Seller avoids meeting', 'Price far below market without explanation'] },
+      { id: 'report', title: '5. Report abuse', paragraphs: ['For suspicious listings, email support.avtoline@gmail.com with the listing URL and a short description (subject: “Report”). We review reports as quickly as possible.'] },
     ],
   },
 

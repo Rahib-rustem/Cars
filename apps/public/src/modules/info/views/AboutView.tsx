@@ -14,7 +14,7 @@ export function AboutView({ initialContent }: { initialContent?: InfoPageContent
 
   return (
     <>
-      <StaticPageShell title={content.hero.title} subtitle={content.hero.subtitle}>
+      <StaticPageShell pageId="about" title={content.hero.title} subtitle={content.hero.subtitle}>
         <section className="rounded-xl border border-gray-100 bg-white p-6 sm:p-8">
           <h2 className="text-xl font-bold text-gray-900">{content.mission.title}</h2>
           <div className="mt-4 flex flex-col gap-3 text-sm leading-relaxed text-gray-600">
@@ -35,13 +35,13 @@ export function AboutView({ initialContent }: { initialContent?: InfoPageContent
 
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
-            href="/cars/create"
+            href="/elanlar/yarat"
             className="inline-flex items-center rounded-xl bg-primary-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-primary-700"
           >
             {t('nav.post')}
           </Link>
           <Link
-            href="/cars"
+            href="/elanlar"
             className="inline-flex items-center rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
           >
             {t('nav.cars')}

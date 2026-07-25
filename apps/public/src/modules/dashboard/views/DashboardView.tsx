@@ -140,7 +140,7 @@ export function DashboardView() {
                     <p className="truncate text-sm font-medium text-gray-900">{inq.contactName}</p>
                     <p className="truncate text-xs text-gray-500">{inq.message.slice(0, 80)}…</p>
                     <Link
-                      href={`/cars/${inq.carSlug}`}
+                      href={`/elanlar/${inq.carSlug}`}
                       className="mt-1 inline-flex max-w-full items-center gap-1.5 text-xs text-primary-600 hover:underline"
                     >
                       <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded bg-gray-100 ring-1 ring-gray-200">

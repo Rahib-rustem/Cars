@@ -1026,7 +1026,7 @@ cols={2}: mobile=1col, md=2col
 <Breadcrumb
   items={[
     { label: 'Home', href: '/' },
-    { label: 'Cars', href: '/cars' },
+    { label: 'Cars', href: '/elanlar' },
     { label: '2022 Toyota Corolla' },  // current page — no href
   ]}
 />
@@ -1308,7 +1308,7 @@ if (!cars.length) return <EmptyState title="No cars found" />
 return <CarGrid cars={cars} />
 
 // ✅ Use the Button component for links
-<Button href="/cars/123">View Details</Button>
+<Button href="/elanlar/123">View Details</Button>
 ```
 
 ### Don'ts

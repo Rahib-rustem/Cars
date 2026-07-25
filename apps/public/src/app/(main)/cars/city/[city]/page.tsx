@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buildHubPageMeta, toNextMetadata } from '@cars/shared/seo';
+import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { CatalogHubView } from '@/modules/cars/views/CatalogHubView';
 import { seoApi } from '@/modules/cars/services/seoApi';
@@ -23,14 +24,15 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const sp = await searchParams;
   const hub = await loadHub(city);
   if (!hub) return { robots: { index: false, follow: false } };
-  const t = await getServerT();
+  const locale = await getLocale();
+  const t = await getServerT(locale);
   const title = t('seo.hub.city.title', { city: hub.name });
   const description = t('seo.hub.city.desc', {
     city: hub.name,
     count: String(hub.count),
   });
   const page = Math.max(1, Number(sp.page) || 1);
-  return toNextMetadata(buildHubPageMeta(title, description, hub.path), {
+  return toNextMetadata(buildHubPageMeta(title, description, hub.path, locale), {
     index: page <= 1,
     follow: true,
   });
@@ -55,7 +57,7 @@ export default async function CityHubPage({ params, searchParams }: PageProps) {
       h1={h1}
       breadcrumbs={[
         { name: t('nav.home'), path: '/' },
-        { name: t('nav.cars'), path: '/cars' },
+        { name: t('nav.cars'), path: '/elanlar' },
         { name: hub.name, path: hub.path },
       ]}
     />

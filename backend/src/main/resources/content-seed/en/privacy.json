@@ -25,7 +25,7 @@
       "title": "2. Data we collect",
       "variant": "section",
       "paragraphs": [
-        "2.1. Account data: phone number (OTP), email and company name (dealers).",
+        "2.1. Account data: phone number (OTP), email and company name (business accounts).",
         "2.2. Listing data: photos, video, specifications, price, city.",
         "2.3. Technical data: IP address, browser type, session, language, cookies."
       ]

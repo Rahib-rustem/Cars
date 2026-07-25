@@ -313,7 +313,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
             <p className="mb-4 text-sm leading-relaxed text-gray-600">
               {t('listing.create.agreePrefix')}{' '}
               <Link
-                href="/pages/terms-and-conditions"
+                href="/sehifeler/istifade-shertleri"
                 className="text-primary-700 font-medium underline-offset-2 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -322,7 +322,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
               </Link>{' '}
               {t('listing.create.agreeAnd')}{' '}
               <Link
-                href="/pages/rules"
+                href="/sehifeler/qaydalar"
                 className="text-primary-700 font-medium underline-offset-2 hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"

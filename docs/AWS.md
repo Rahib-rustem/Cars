@@ -241,7 +241,7 @@ CloudFront caches and delivers your S3 images/videos from servers close to the u
 ### CloudFront Cache Behaviors
 | Path | Cache TTL | Use Case |
 |---|---|---|
-| `/cars/*` | 7 days | Car images (rarely change) |
+| `/elanlar/*` | 7 days | Car images (rarely change) |
 | `/dealers/*` | 1 day | Dealer logos |
 | `/users/*` | 1 hour | User avatars |
 
@@ -404,7 +404,7 @@ Never hardcode passwords or API keys in your code or environment files.
 CloudWatch collects logs and metrics so you know when something goes wrong.
 
 ### Log Groups
-- [ ] Create log group: `/cars/backend/application`
+- [ ] Create log group: `/elanlar/backend/application`
 - [ ] Configure Spring Boot to ship logs to CloudWatch (via CloudWatch agent)
 - [ ] Retention: 30 days (reduce cost)
 

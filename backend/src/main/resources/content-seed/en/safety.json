@@ -2,11 +2,11 @@
   "type": "legal",
   "meta": {
     "title": "Buyer Safety — Avtoline",
-    "description": "Tips for safe car buying: meetings, payments, documents, and scam warning signs."
+    "description": "Tips for safe car buying: payments, documents, and scam warning signs."
   },
   "hero": {
     "title": "Buyer safety",
-    "subtitle": "Practical tips for in-person and local purchases."
+    "subtitle": "Practical tips for in-person inspection and local purchases."
   },
   "sections": [
     {
@@ -21,21 +21,8 @@
       ]
     },
     {
-      "id": "meeting",
-      "title": "2. Meeting safely",
-      "paragraphs": [
-        "When meeting a seller:"
-      ],
-      "bullets": [
-        "Meet in daylight, public places",
-        "Don't go alone if possible",
-        "Verify address and seller identity",
-        "Valid license for test drives"
-      ]
-    },
-    {
       "id": "payment",
-      "title": "3. Payments",
+      "title": "2. Payments",
       "paragraphs": [
         "To avoid fraud:"
       ],
@@ -48,7 +35,7 @@
     },
     {
       "id": "documents",
-      "title": "4. Documents",
+      "title": "3. Documents",
       "paragraphs": [
         "Before buying check:"
       ],
@@ -61,7 +48,7 @@
     },
     {
       "id": "scams",
-      "title": "5. Scam signals",
+      "title": "4. Scam signals",
       "paragraphs": [
         "Watch for:"
       ],
@@ -74,9 +61,9 @@
     },
     {
       "id": "report",
-      "title": "6. Report abuse",
+      "title": "5. Report abuse",
       "paragraphs": [
-        "For suspicious listings, email abuse@avtoline.az with the listing URL and a short description. We review reports as quickly as possible."
+        "For suspicious listings, email support.avtoline@gmail.com with the listing URL and a short description. We review reports as quickly as possible."
       ]
     }
   ]

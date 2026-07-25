@@ -1,8 +1,11 @@
 'use client';
 
+import { INFO_PAGE_PATHS, type InfoPageId } from '@cars/shared/info';
 import { cn } from '@/design-system';
 import { SITE_SUPPORT_EMAIL } from '@cars/shared/seo';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { localizeHref } from '@/shared/i18n/localizeHref';
+import { Breadcrumbs, type BreadcrumbItem } from '@/shared/components/Breadcrumbs';
 
 interface StaticPageShellProps {
   title: string;
@@ -12,6 +15,14 @@ interface StaticPageShellProps {
   className?: string;
   wide?: boolean;
   document?: boolean;
+  /** Info page id — builds Home → current breadcrumbs */
+  pageId?: InfoPageId;
+  /** Override path when not using pageId (locale-less AZ path) */
+  pagePath?: string;
+  /** Fully custom trail (wins over pageId / pagePath) */
+  breadcrumbs?: BreadcrumbItem[];
+  /** Hide support email line (e.g. 404) */
+  hideSupport?: boolean;
 }
 
 export function StaticPageShell({
@@ -22,30 +33,62 @@ export function StaticPageShell({
   className,
   wide = false,
   document = false,
+  pageId,
+  pagePath,
+  breadcrumbs,
+  hideSupport = false,
 }: StaticPageShellProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const path = pagePath ?? (pageId ? INFO_PAGE_PATHS[pageId] : undefined);
+  const crumbs =
+    breadcrumbs ??
+    (path
+      ? [
+          { label: t('nav.home'), href: localizeHref(locale, '/') },
+          { label: title, href: localizeHref(locale, path) },
+        ]
+      : null);
 
   return (
     <div className={cn(document ? 'bg-white' : 'bg-gray-50')}>
       <div className={cn('border-b border-gray-100', document ? 'bg-white' : 'bg-white')}>
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-          <p className="text-sm text-gray-500">
-            {t('footer.support')}:{' '}
-            <a href={`mailto:${SITE_SUPPORT_EMAIL}`} className="font-medium text-gray-700 hover:text-primary-600">
-              {SITE_SUPPORT_EMAIL}
-            </a>
-          </p>
-          <h1 className="mt-4 text-2xl font-bold text-gray-900 sm:text-[1.75rem]">{title}</h1>
-          {subtitle && (
+          {crumbs ? (
+            <Breadcrumbs
+              items={crumbs}
+              ariaLabel={t('nav.breadcrumb')}
+              className="mb-5"
+            />
+          ) : null}
+          {!hideSupport && (
+            <p className="text-sm text-gray-500">
+              {t('footer.support')}:{' '}
+              <a
+                href={`mailto:${SITE_SUPPORT_EMAIL}`}
+                className="font-medium text-gray-700 hover:text-primary-600"
+              >
+                {SITE_SUPPORT_EMAIL}
+              </a>
+            </p>
+          )}
+          <h1
+            className={cn(
+              'text-2xl font-bold text-gray-900 sm:text-[1.75rem]',
+              !hideSupport || crumbs ? 'mt-4' : undefined,
+            )}
+          >
+            {title}
+          </h1>
+          {subtitle ? (
             <p className={cn('mt-2 text-sm text-gray-600', subtitle.startsWith('İstifadəçi') && 'font-medium')}>
               {subtitle}
             </p>
-          )}
-          {lastUpdated && (
+          ) : null}
+          {lastUpdated ? (
             <p className="mt-4 text-xs text-gray-400">
               {t('page.lastUpdated')}: {lastUpdated}
             </p>
-          )}
+          ) : null}
         </div>
       </div>
 

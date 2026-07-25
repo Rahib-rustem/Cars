@@ -213,7 +213,7 @@ export function Step3Media({
         onUploadVideo={handleUploadVideo}
       />
 
-      {form.imageUrls.length === 0 && (
+      {form.imageUrls.length < 3 && (
         <Alert variant="warning">{t('listing.media.minPhotosWarning')}</Alert>
       )}
 

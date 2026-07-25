@@ -2,13 +2,20 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Car } from '@cars/types';
 import { formatPrice, formatMileage, formatShortDate, fuelTypeKey, transmissionTypeKey, conditionTypeKey } from '@cars/shared';
-import { carListingSchema, breadcrumbSchema, makeHubPath, modelHubPath, cityHubPath } from '@cars/shared/seo';
+import {
+  carListingSchema,
+  makeHubPath,
+  modelHubPath,
+  cityHubPath,
+  withLocale,
+} from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { CarIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
+import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { ContactSellerSection } from '../components/ContactSellerSection';
 import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
@@ -88,45 +95,28 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     car.vin         ? { label: t('car.vin'),    value: car.vin }                     : null,
   ].filter(Boolean) as { label: string; value: string | number }[];
 
-  const makePath = makeHubPath(car.make);
-  const modelPath = modelHubPath(car.make, car.model);
-  const cityPath = car.location ? cityHubPath(car.location) : null;
+  const makePath = withLocale(locale, makeHubPath(car.make));
+  const modelPath = withLocale(locale, modelHubPath(car.make, car.model));
+  const cityPath = car.location ? withLocale(locale, cityHubPath(car.location)) : null;
 
   const crumbItems = [
-    { name: t('nav.home'), path: '/' },
-    { name: t('nav.cars'), path: '/cars' },
-    { name: car.make, path: makePath },
-    { name: car.model, path: modelPath },
-    { name: listingTitle, path: `/cars/${car.slug}` },
+    { label: t('nav.home'), href: withLocale(locale, '/') },
+    { label: t('nav.cars'), href: withLocale(locale, '/elanlar') },
+    { label: car.make, href: makePath },
+    { label: car.model, href: modelPath },
+    { label: listingTitle, href: withLocale(locale, `/elanlar/${car.slug}`) },
   ];
-  const breadcrumbs = breadcrumbSchema(crumbItems);
 
   return (
     <>
-      <JsonLd data={[carListingSchema(car), breadcrumbs]} />
+      <JsonLd data={[carListingSchema(car)]} />
 
       <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <nav className="mb-6 text-sm text-gray-500" aria-label={t('nav.breadcrumb')}>
-          <ol className="flex flex-wrap items-center gap-1.5">
-            {crumbItems.map((crumb, i) => {
-              const isCurrent = i === crumbItems.length - 1;
-              return (
-                <li key={`${crumb.path}-${i}`} className="flex items-center gap-1.5">
-                  {i > 0 ? <span aria-hidden="true">/</span> : null}
-                  {isCurrent ? (
-                    <span className="font-medium text-gray-900" aria-current="page">
-                      {crumb.name}
-                    </span>
-                  ) : (
-                    <Link href={crumb.path} className="hover:text-gray-700">
-                      {crumb.name}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+        <Breadcrumbs
+          items={crumbItems}
+          ariaLabel={t('nav.breadcrumb')}
+          className="mb-6"
+        />
 
         {isSold && (
           <SoldListingBanner

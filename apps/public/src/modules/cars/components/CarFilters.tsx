@@ -14,6 +14,7 @@ import {
 } from '@cars/shared';
 import type { CarCondition, FuelType, Transmission } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { localizeHref } from '@/shared/i18n/localizeHref';
 import { Modal } from '@cars/ui/overlays';
 import { ColorSelect } from '@cars/ui/color-picker';
 import { ChevronDownIcon, FilterIcon, SearchIcon, XIcon } from '@cars/ui/icons';
@@ -41,7 +42,7 @@ import {
 
 interface CarFiltersProps {
   initialParams: Record<string, string | string[] | undefined>;
-  basePath?: '/' | '/cars';
+  basePath?: '/' | '/elanlar';
 }
 
 /** marketplace-style connected segment group */
@@ -420,7 +421,7 @@ function AdvancedFiltersPanel({
 
 export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
   const router = useRouter();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const normalizedInitial = useMemo(() => normalizeFilterParams(initialParams), [initialParams]);
   const [values, setValues] = useState<CarFilterValues>(normalizedInitial);
   const [makeId, setMakeId] = useState('');
@@ -503,9 +504,9 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
 
   const navigate = useCallback(
     (next: CarFilterValues) => {
-      router.push(resolveFilterHref(basePath, next));
+      router.push(localizeHref(locale, resolveFilterHref(basePath, next)));
     },
-    [basePath, router],
+    [basePath, locale, router],
   );
 
   const apply = useCallback(
@@ -522,8 +523,8 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
     setMakeId('');
     setAdvancedOpen(false);
     setMobileOpen(false);
-    router.push(basePath);
-  }, [basePath, router]);
+    router.push(localizeHref(locale, basePath));
+  }, [basePath, locale, router]);
 
   const activeCount = countActiveFilters(values);
   const advancedActiveCount = countAdvancedFilters(values);

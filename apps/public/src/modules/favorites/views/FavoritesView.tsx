@@ -113,7 +113,7 @@ export function FavoritesView() {
           title={t('favorites.empty.title')}
           description={t('favorites.empty.desc')}
           action={
-            <Link href="/cars">
+            <Link href="/elanlar">
               <Button size="sm">{t('nav.cars')}</Button>
             </Link>
           }
