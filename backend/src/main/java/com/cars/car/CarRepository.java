@@ -93,6 +93,57 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """, nativeQuery = true)
     long countCreatedTodayByDealer(@Param("dealerId") Long dealerId);
 
+    /** Pending listings for a seller (private owner or dealer account). */
+    @Query("""
+            SELECT COUNT(c) FROM Car c
+            LEFT JOIN c.dealer d
+            WHERE (c.owner.id = :userId OR d.user.id = :userId)
+              AND c.status = com.cars.car.CarStatus.PENDING_REVIEW
+            """)
+    long countPendingBySellerUserId(@Param("userId") Long userId);
+
+    /**
+     * Near-duplicate fingerprint: same make/model/year and mileage within ±5% (min 500 km).
+     * Only live/queued listings — REJECTED is excluded so honest users can re-submit after fixes.
+     */
+    @Query(value = """
+            SELECT COUNT(*)
+            FROM cars c
+            LEFT JOIN dealers d ON c.dealer_id = d.id
+            WHERE (c.owner_id = :userId OR d.user_id = :userId)
+              AND LOWER(c.make) = LOWER(:make)
+              AND LOWER(c.model) = LOWER(:model)
+              AND c.year = :year
+              AND (
+                    :mileage IS NULL
+                    OR c.mileage IS NULL
+                    OR ABS(c.mileage - :mileage) <= GREATEST(500, CAST(ROUND(c.mileage * 0.05) AS INTEGER))
+                  )
+              AND c.status IN ('ACTIVE', 'PENDING_REVIEW')
+            """, nativeQuery = true)
+    long countNearDuplicatesForSeller(
+            @Param("userId") Long userId,
+            @Param("make") String make,
+            @Param("model") String model,
+            @Param("year") int year,
+            @Param("mileage") Integer mileage
+    );
+
+    @Query(value = """
+            SELECT COUNT(*)
+            FROM cars c
+            LEFT JOIN dealers d ON c.dealer_id = d.id
+            WHERE (c.owner_id = :userId OR d.user_id = :userId)
+              AND UPPER(TRIM(c.vin)) = UPPER(TRIM(:vin))
+              AND c.vin IS NOT NULL
+              AND TRIM(c.vin) <> ''
+              AND c.status IN ('ACTIVE', 'PENDING_REVIEW')
+            """, nativeQuery = true)
+    long countDuplicateVinForSeller(
+            @Param("userId") Long userId,
+            @Param("vin") String vin
+    );
+
     // For AI price badge computation — median price in same bucket
     @Query(value = """
             SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY price)

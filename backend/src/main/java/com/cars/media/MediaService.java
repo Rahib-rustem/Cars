@@ -466,6 +466,7 @@ public class MediaService {
             } else if (ALLOWED_IMAGE_TYPES.contains(sniffed)) {
                 assertSizeWithinLimit(size, "IMAGE", MAX_IMAGE_BYTES);
                 assertImageDimensions(temp, sniffed);
+                assertImageQuality(temp);
             } else if (ALLOWED_DOCUMENT_TYPES.contains(sniffed)) {
                 assertSizeWithinLimit(size, "DOCUMENT", MAX_DOCUMENT_BYTES);
             } else {
@@ -702,6 +703,7 @@ public class MediaService {
                 assertVideoDuration(materialised);
             } else if (!"DOCUMENT".equals(kind)) {
                 assertImageDimensions(materialised, sniffed);
+                assertImageQuality(materialised);
             }
         } finally {
             if (temp != null) {
@@ -740,6 +742,25 @@ public class MediaService {
             throw e;
         } catch (Exception e) {
             log.debug("Image dimension probe failed: {}", e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+    }
+
+    private void assertImageQuality(Path path) {
+        try {
+            MediaImageQualityProbe.QualityIssue issue = MediaImageQualityProbe.inspect(path);
+            if (issue == null) {
+                return;
+            }
+            throw ApiErrors.badRequest(switch (issue) {
+                case BLURRY -> ErrorCode.MEDIA_IMAGE_BLURRY;
+                case FRAMED -> ErrorCode.MEDIA_IMAGE_FRAMED;
+                case SCREENSHOT -> ErrorCode.MEDIA_IMAGE_SCREENSHOT;
+            });
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
+            log.debug("Image quality probe failed: {}", e.toString());
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
     }

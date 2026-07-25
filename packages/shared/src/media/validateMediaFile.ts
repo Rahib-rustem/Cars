@@ -1,7 +1,16 @@
 import { BUSINESS_DOCUMENT_MEDIA, LISTING_MEDIA } from './constants';
+import { inspectImageQuality } from './imageQuality';
 import { readFileHeader, sniffImageContentType, sniffVideoContentType } from './sniffMedia';
 
-export type MediaValidationError = 'type' | 'size' | 'empty' | 'dimensions' | 'duration';
+export type MediaValidationError =
+  | 'type'
+  | 'size'
+  | 'empty'
+  | 'dimensions'
+  | 'duration'
+  | 'blur'
+  | 'framed'
+  | 'screenshot';
 
 export interface MediaValidationResult {
   ok: boolean;
@@ -47,7 +56,7 @@ export function validateBusinessDocumentFile(file: File): MediaValidationResult 
   return { ok: true };
 }
 
-/** Listing photos: size + magic bytes (+ optional MIME) + pixel dimensions. */
+/** Listing photos: size + magic bytes + dimensions + blur/frame/screenshot heuristics. */
 export async function validateListingImageFile(file: File): Promise<MediaValidationResult> {
   if (!file || file.size <= 0) {
     return { ok: false, error: 'empty' };
@@ -73,15 +82,21 @@ export async function validateListingImageFile(file: File): Promise<MediaValidat
 
   try {
     const bitmap = await createImageBitmap(file);
-    const { width, height } = bitmap;
-    bitmap.close();
-    const minEdge = Math.min(width, height);
-    const maxEdge = Math.max(width, height);
-    if (
-      minEdge < LISTING_MEDIA.minImageEdgePx ||
-      maxEdge > LISTING_MEDIA.maxImageEdgePx
-    ) {
-      return { ok: false, error: 'dimensions' };
+    try {
+      const minEdge = Math.min(bitmap.width, bitmap.height);
+      const maxEdge = Math.max(bitmap.width, bitmap.height);
+      if (
+        minEdge < LISTING_MEDIA.minImageEdgePx ||
+        maxEdge > LISTING_MEDIA.maxImageEdgePx
+      ) {
+        return { ok: false, error: 'dimensions' };
+      }
+      const quality = inspectImageQuality(bitmap);
+      if (quality) {
+        return { ok: false, error: quality };
+      }
+    } finally {
+      bitmap.close();
     }
   } catch {
     return { ok: false, error: 'type' };
@@ -141,7 +156,6 @@ export async function validateListingVideoFile(file: File): Promise<MediaValidat
   if (!sniffed) {
     return { ok: false, error: 'type' };
   }
-  // Browsers often report MOV as video/mp4 (and vice versa) — both are allowed.
   if (
     file.type &&
     sniffed !== file.type &&
@@ -173,7 +187,10 @@ export type ListingImageErrorKey =
   | 'listing.media.imageEmpty'
   | 'listing.media.imageSize'
   | 'listing.media.imageDimensions'
-  | 'listing.media.imageType';
+  | 'listing.media.imageType'
+  | 'listing.media.imageBlurry'
+  | 'listing.media.imageFramed'
+  | 'listing.media.imageScreenshot';
 
 export type ListingVideoErrorKey =
   | 'listing.media.videoEmpty'
@@ -189,6 +206,12 @@ export function listingImageErrorKey(error: MediaValidationError): ListingImageE
       return 'listing.media.imageSize';
     case 'dimensions':
       return 'listing.media.imageDimensions';
+    case 'blur':
+      return 'listing.media.imageBlurry';
+    case 'framed':
+      return 'listing.media.imageFramed';
+    case 'screenshot':
+      return 'listing.media.imageScreenshot';
     default:
       return 'listing.media.imageType';
   }

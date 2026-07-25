@@ -18,16 +18,25 @@ final class PostingRulesPolicy {
             PHOTOS
             - Minimum 3 photos required. Prefer front + rear + interior (cabin).
               Damaged cars may omit a clear cabin shot, but still need ≥3 photos.
-            - Maximum 20 photos for a normal listing.
-            - Photos must show the real car for sale: sharp enough, well lit.
-            - REJECT: screenshots of other sites, heavy frames/watermarks, other-platform logos,
-              phone numbers written on photos, synthetic/fake car images, unrelated stock photos.
+            - Maximum 25 photos for a normal listing.
+            - Photos must show the REAL car for sale: sharp enough, well lit, no heavy blur.
+            - Hard REJECT (code SCREENSHOT): screenshots of other sites/apps, phone screen captures,
+              listing pages from turbo.az or any marketplace, status-bar UI chrome.
+            - Hard REJECT (code WATERMARK / LOGO): heavy decorative frames, collages with borders,
+              other-platform logos, big watermarks, phone numbers written on photos.
+            - Hard REJECT (code UNRELATED): non-car photos (people-only, memes, documents-only,
+              landscapes without the vehicle, random objects, interiors of houses, etc.).
+            - Hard REJECT (code FAKE_PHOTOS): synthetic/AI-generated cars, stock photos that are
+              clearly not the listed vehicle.
             - REJECT: stickers/smileys used to hide plate numbers or people (rule 2.5).
-            - If damage/accident is visible, the listing must disclose it (description or condition).
+            - Severely blurry photos where the car cannot be identified → REJECT (not APPROVE).
+              Only use REVIEW when blur is mild and make/model is still readable.
 
             VIDEO (when present)
-            - Must show the same real car; no ad overlays / third-party logos.
-            - REJECT NSFW / sexual / adult video content.
+            - Must show the same real car for sale; no ad overlays / third-party logos.
+            - Hard REJECT: screenshots/screen recordings of other listings, unrelated clips,
+              memes, NSFW / sexual / adult content, videos that do not show a car.
+            - Blurry video where the vehicle cannot be identified → REJECT or REVIEW (never APPROVE).
 
             PRICE
             - Price field must be the FULL sale price.
@@ -42,7 +51,7 @@ final class PostingRulesPolicy {
 
             GENERAL
             - REJECT non-vehicle spam, stolen-vehicle signals, fake documents.
-            - Do NOT APPROVE when you cannot verify the car in media.
+            - Do NOT APPROVE when you cannot verify a real car in media.
             - Never mention AI, Gemini, OpenAI, or automation in messageAz.
             """;
 }

@@ -77,10 +77,19 @@ public enum ErrorCode {
     LISTING_ORDER_DISABLED("listing.order_disabled"),
     LISTING_ORDER_MIN_PHOTOS("listing.order_min_photos"),
     LISTING_NEW_CONDITION_CONFLICT("listing.new_condition_conflict"),
+    /** Too many listing creates in the hourly/daily window */
+    LISTING_CREATE_RATE_LIMIT("listing.create_rate_limit"),
+    /** Too many listings still pending moderation */
+    LISTING_PENDING_LIMIT("listing.pending_limit"),
+    /** Same seller already has a near-duplicate listing (make/model/year/mileage or VIN) */
+    LISTING_DUPLICATE("listing.duplicate"),
     MEDIA_UNSUPPORTED_TYPE("media.unsupported_type"),
     MEDIA_VIDEO_TOO_LARGE("media.video_too_large"),
     MEDIA_IMAGE_TOO_LARGE("media.image_too_large"),
     MEDIA_IMAGE_DIMENSIONS("media.image_dimensions"),
+    MEDIA_IMAGE_BLURRY("media.image_blurry"),
+    MEDIA_IMAGE_FRAMED("media.image_framed"),
+    MEDIA_IMAGE_SCREENSHOT("media.image_screenshot"),
     MEDIA_VIDEO_DURATION("media.video_duration"),
     MEDIA_DOCUMENT_TOO_LARGE("media.document_too_large"),
     MEDIA_NOT_AUTHORIZED("media.not_authorized"),

@@ -44,6 +44,7 @@ public class CarService {
     private final NotificationService notificationService;
     private final ListingModerationService listingModerationService;
     private final FrontendRevalidateService frontendRevalidateService;
+    private final ListingAbuseGuard listingAbuseGuard;
 
     /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
     @Value("${app.product.order-listings-enabled:false}")
@@ -122,7 +123,14 @@ public class CarService {
         }
         Dealer dealer = dealerRepository.findById(dealerId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "id", dealerId));
-        return saveNewCar(request, dealer, null);
+        User seller = dealer.getUser();
+        if (seller == null) {
+            throw ApiErrors.notFound(ErrorCode.USER_NOT_FOUND);
+        }
+        listingAbuseGuard.assertCanCreate(seller, request);
+        CarResponse created = saveNewCar(request, dealer, null);
+        listingAbuseGuard.recordCreate(seller.getId());
+        return created;
     }
 
     @Transactional
@@ -147,11 +155,13 @@ public class CarService {
     public CarResponse createCar(CreateCarRequest request, Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND, "id", userId));
+        listingAbuseGuard.assertCanCreate(user, request);
         Dealer dealer = dealerRepository.findByUserId(userId).orElse(null);
-        if (dealer != null) {
-            return saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true);
-        }
-        return saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true);
+        CarResponse created = dealer != null
+                ? saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true)
+                : saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true);
+        listingAbuseGuard.recordCreate(userId);
+        return created;
     }
 
     private CarResponse saveNewCar(CreateCarRequest request, Dealer dealer, User owner) {

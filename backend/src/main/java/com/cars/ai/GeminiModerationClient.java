@@ -280,9 +280,15 @@ public class GeminiModerationClient {
 
                 For NSFW/porn/hate/scam set messageAz exactly: "Tələblərə uyğun olmayan kontent paylaşımı"
 
-                REVIEW only if media is genuinely unclear (too blurry to identify make, borderline watermark).
+                Hard REJECT screenshots, framed/decorative photos, unrelated non-car media, and videos
+                that are not of the listed car (codes: SCREENSHOT, WATERMARK, UNRELATED, FAKE_PHOTOS).
+                messageAz for those: "Skrinşot, çərçivəli və ya maşına aid olmayan media qəbul edilmir."
+
+                Severely blurry photos/video where the car cannot be identified → REJECT (not APPROVE).
+                REVIEW only if media is mildly unclear but still likely the declared car.
                 Incomplete required angles with fewer than 3 usable car photos → REJECT MIN_IMAGES (not APPROVE).
-                APPROVE only when media clearly matches declared make/model AND all posting rules above are satisfied.
+                APPROVE only when media clearly shows a real car matching declared make/model AND
+                all posting rules above are satisfied.
                 Never write the words AI, Gemini, OpenAI, or "avtomatik" in messageAz.
 
                 Listing media: images attached below; videoPresent=%s
