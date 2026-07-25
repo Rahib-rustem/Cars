@@ -79,15 +79,19 @@ export const dealersApi = baseApi.injectEndpoints({
     }),
     getImporterApplications: builder.query<Page<ImporterApplication>, { page?: number; size?: number } | void>({
       query: (params) => ({ url: '/admin/importer-applications', params: params ?? {} }),
-      providesTags: ['Dealers'],
+      providesTags: ['ImporterApplications'],
+    }),
+    getImporterApplicationsCount: builder.query<{ count: number; ids: number[] }, void>({
+      query: () => '/admin/importer-applications/count',
+      providesTags: ['ImporterApplications'],
     }),
     approveImporterApplication: builder.mutation<ImporterApplication, number>({
       query: (id) => ({ url: `/admin/importer-applications/${id}/approve`, method: 'PATCH' }),
-      invalidatesTags: ['Dealers'],
+      invalidatesTags: ['Dealers', 'ImporterApplications'],
     }),
     rejectImporterApplication: builder.mutation<ImporterApplication, { id: number; reason?: string }>({
       query: ({ id, reason }) => ({ url: `/admin/importer-applications/${id}/reject`, method: 'PATCH', body: { reason } }),
-      invalidatesTags: ['Dealers'],
+      invalidatesTags: ['ImporterApplications'],
     }),
     getVerificationRequests: builder.query<Page<DealerVerificationRequestDto>, VerificationQueryParams | void>({
       query: (params) => ({
@@ -116,6 +120,10 @@ export const dealersApi = baseApi.injectEndpoints({
         url: '/admin/salon-reviews',
         params: params ?? {},
       }),
+      providesTags: ['SalonReviews'],
+    }),
+    getSalonReviewsCount: builder.query<{ count: number; ids: number[] }, void>({
+      query: () => '/admin/salon-reviews/count',
       providesTags: ['SalonReviews'],
     }),
     approveSalonReview: builder.mutation<DealerSalon, number>({
@@ -202,6 +210,7 @@ export const {
   useApproveDealerBrandAuthorizationMutation,
   useRevokeDealerBrandAuthorizationMutation,
   useGetImporterApplicationsQuery,
+  useGetImporterApplicationsCountQuery,
   useApproveImporterApplicationMutation,
   useRejectImporterApplicationMutation,
   useCreateDealerMutation,
@@ -211,6 +220,7 @@ export const {
   useApproveVerificationRequestMutation,
   useRejectVerificationRequestMutation,
   useGetSalonReviewsQuery,
+  useGetSalonReviewsCountQuery,
   useApproveSalonReviewMutation,
   useRejectSalonReviewMutation,
 } = dealersApi;

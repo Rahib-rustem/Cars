@@ -605,6 +605,10 @@ public class AdminService {
         return dealerSalonService.findPendingReviewResponses(pageable);
     }
 
+    public java.util.List<Long> getPendingSalonReviewIds() {
+        return dealerRepository.findPendingSalonReviewIds();
+    }
+
     @Transactional
     public com.cars.dealer.dto.DealerSalonResponse approveSalonReview(Long dealerId, User admin) {
         return dealerSalonService.approve(dealerId, admin);

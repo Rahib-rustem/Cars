@@ -1,11 +1,6 @@
 import { redirect } from 'next/navigation';
 
-interface PageProps {
-  searchParams: Promise<Record<string, string>>;
-}
-
-export default async function AvtosalonlarRedirectPage({ searchParams }: PageProps) {
-  const params = await searchParams;
-  const q = new URLSearchParams(params).toString();
-  redirect(q ? `/dealers?${q}` : '/dealers');
+/** Avtosalonlar catalog temporarily disabled in the public app. */
+export default function AvtosalonlarRedirectPage() {
+  redirect('/');
 }

@@ -6,7 +6,6 @@ import { VideoIcon } from '@cars/ui/icons';
 import { MediaPreviewLightbox } from '@cars/ui/listing-media';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { useSalonActive } from '@/modules/dashboard/hooks/useSalonActive';
 import { formatMileage, formatPrice, FUEL_TYPE_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@cars/shared';
 import { cn } from '@/design-system';
 import type { ListingFormState } from './listingFormSchema';
@@ -21,7 +20,6 @@ const THUMB = 'h-[72px] w-[72px]';
 
 export function Step4Review({ form, showGuestHint }: Props) {
   const { t } = useI18n();
-  const salonActive = useSalonActive();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
@@ -55,14 +53,12 @@ export function Step4Review({ form, showGuestHint }: Props) {
   const activeBadges: string[] = useMemo(
     () =>
       [
-        form.isOfficial ? t('badge.official') : '',
-        !form.availableByOrder && (salonActive || form.hasShowroom) ? t('badge.showroom') : '',
         form.vinVerified ? t('badge.vin') : '',
         form.availableByOrder ? t('badge.order') : '',
         form.creditAvailable ? t('badge.credit') : '',
         form.barterPossible ? t('badge.barter') : '',
       ].filter(Boolean),
-    [form, salonActive, t],
+    [form, t],
   );
 
   function openAt(index: number) {

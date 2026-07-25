@@ -1,5 +1,11 @@
 export type ListingBadgeVariant = 'blue' | 'green' | 'orange' | 'red' | 'gray' | 'primary';
 
+/**
+ * Temporary product flag: Salon + Official listing badges are off until the
+ * showroom / business program is re-enabled.
+ */
+export const LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED = false;
+
 /** Boolean flags stored on car listings (CreateCarRequest + Car entity). */
 export type ListingBadgeKey =
   | 'isOfficial'
@@ -31,6 +37,7 @@ export const LISTING_BADGE_PICKER_KEYS: ListingBadgeKey[] = [
  *  Credit/barter remain allowed with order — Avtoline order-listing rule.
  */
 export function isSalonBadgeActive(car: ListingBadgeValues): boolean {
+  if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
   if (car.availableByOrder) return false;
   return car.dealerVerified === true;
 }
@@ -67,6 +74,9 @@ export const LISTING_BADGE_VARIANTS: Record<ListingBadgeKey, ListingBadgeVariant
 
 export function activeListingBadgeKeys(car: ListingBadgeValues): ListingBadgeKey[] {
   return LISTING_BADGE_KEYS.filter((key) => {
+    if (key === 'isOfficial' || key === 'hasShowroom') {
+      if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
+    }
     if (key === 'hasShowroom') return isSalonBadgeActive(car);
     return Boolean(car[key]);
   });

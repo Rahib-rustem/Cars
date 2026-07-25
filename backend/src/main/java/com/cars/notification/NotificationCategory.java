@@ -12,5 +12,9 @@ public enum NotificationCategory {
     SYSTEM,
     MODERATION,
     /** Seller: listing entered moderation queue */
-    LISTING_SUBMITTED
+    LISTING_SUBMITTED,
+    /** Buyer/dealer: business (showroom/importer) application approved */
+    BUSINESS_APPROVED,
+    /** Buyer/dealer: business application rejected */
+    BUSINESS_REJECTED
 }

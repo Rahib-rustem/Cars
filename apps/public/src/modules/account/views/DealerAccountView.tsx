@@ -171,12 +171,6 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">{t('dash.account')}</h1>
           <p className="mt-1 text-sm text-gray-500">{t('account.dealer.subtitle')}</p>
         </div>
-        <Link
-          href="/dashboard/verification"
-          className="text-sm font-medium text-primary-600 hover:underline"
-        >
-          {t('account.salonProfileLink')}
-        </Link>
       </div>
 
       {/* Identity — compact summary, not a form */}

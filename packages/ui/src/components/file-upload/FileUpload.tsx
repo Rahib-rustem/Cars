@@ -47,6 +47,24 @@ function asList(value: string | string[]): string[] {
   return value ? [value] : [];
 }
 
+function isPdfUrl(url: string): boolean {
+  try {
+    const path = new URL(url, 'http://localhost').pathname.toLowerCase();
+    return path.endsWith('.pdf');
+  } catch {
+    return url.toLowerCase().split('?')[0].endsWith('.pdf');
+  }
+}
+
+function fileLabelFromUrl(url: string): string {
+  try {
+    const name = decodeURIComponent(new URL(url, 'http://localhost').pathname.split('/').pop() || '');
+    return name || 'PDF';
+  } catch {
+    return 'PDF';
+  }
+}
+
 export function FileUpload({
   value,
   onChange,
@@ -253,15 +271,24 @@ export function FileUpload({
                 index >= urls.length && 'ring-1 ring-primary-300',
               )}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={url}
-                alt=""
-                className={cn(
-                  'h-full w-full',
-                  variant === 'avatar' ? 'object-contain p-1' : 'object-cover',
-                )}
-              />
+              {isPdfUrl(url) ? (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-1 px-2 text-center">
+                  <UploadIcon size={18} className="text-primary-600" />
+                  <span className="line-clamp-2 break-all text-[10px] font-medium text-gray-700">
+                    {fileLabelFromUrl(url)}
+                  </span>
+                </div>
+              ) : (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={url}
+                  alt=""
+                  className={cn(
+                    'h-full w-full',
+                    variant === 'avatar' ? 'object-contain p-1' : 'object-cover',
+                  )}
+                />
+              )}
               {!disabled && (
                 <button
                   type="button"

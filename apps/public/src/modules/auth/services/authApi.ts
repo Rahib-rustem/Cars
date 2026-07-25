@@ -23,6 +23,11 @@ export const authApi = {
     return apiClient.post<AuthResponse>('/auth/otp/verify', data);
   },
 
+  /** Current session user (issues a fresh JWT when role/dealer changes). */
+  me() {
+    return apiClient.get<AuthResponse>('/auth/me').then((r) => r.data);
+  },
+
   /** Refresh token */
   refresh(token: string) {
     return apiClient.post<AuthResponse>('/auth/refresh', { token });

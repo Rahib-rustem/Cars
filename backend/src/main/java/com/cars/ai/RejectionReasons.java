@@ -23,7 +23,7 @@ public final class RejectionReasons {
             "Qiymət sahəsində avtomobilin tam satış qiyməti göstərilməlidir.";
 
     public static final String DESCRIPTION_CONTACT =
-            "Təsvirdə telefon və ya digər əlaqə məlumatı ola bilməz.";
+            "Təsvirdə mobil nömrə və ya digər əlaqə məlumatı ola bilməz.";
 
     public static final String CATALOG_REQUIRED =
             "Marka, model və buraxılış ili mütləqdir.";
@@ -32,7 +32,7 @@ public final class RejectionReasons {
             "Şəhər/yer məlumatı tələb olunur.";
 
     public static final String PHONE_REQUIRED =
-            "Əlaqə telefonu düzgün qeyd olunmalıdır.";
+            "Əlaqə mobil nömrəsi düzgün qeyd olunmalıdır.";
 
     public static final String BRAND_MISMATCH =
             "Şəkil və ya video elanda göstərilən marka/modellə uyğun gəlmir.";

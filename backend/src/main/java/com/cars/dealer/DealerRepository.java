@@ -41,6 +41,14 @@ public interface DealerRepository extends JpaRepository<Dealer, Long>, JpaSpecif
     Page<Dealer> findPendingSalonReviews(Pageable pageable);
 
     @Query("""
+            SELECT d.id FROM Dealer d
+            WHERE d.salonStatus = com.cars.dealer.SalonStatus.PENDING_REVIEW
+               OR d.profileChangeStatus = com.cars.dealer.ProfileChangeStatus.PENDING
+            ORDER BY d.updatedAt ASC
+            """)
+    List<Long> findPendingSalonReviewIds();
+
+    @Query("""
             SELECT d FROM Dealer d
             WHERE d.salonStatus = com.cars.dealer.SalonStatus.ACTIVE
               AND (

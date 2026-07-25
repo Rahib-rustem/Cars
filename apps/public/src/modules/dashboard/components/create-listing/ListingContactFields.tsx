@@ -53,7 +53,11 @@ export function ListingContactFields({
           inputMode="tel"
           autoComplete="tel-national"
           placeholder={t('listing.contact.phone.placeholder')}
-          hint={errors.includes('contactPhone') ? undefined : t('listing.contact.phone.hint')}
+          hint={
+            errors.includes('contactPhone') || !t('listing.contact.phone.hint')
+              ? undefined
+              : t('listing.contact.phone.hint')
+          }
           value={formatAzPhoneDisplay(form.contactPhone)}
           onChange={(e) => onChange({ contactPhone: parseAzPhoneInput(e.target.value) })}
           error={errors.includes('contactPhone') ? t('listing.validation.contactPhone') : undefined}

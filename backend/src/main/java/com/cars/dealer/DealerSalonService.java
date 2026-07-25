@@ -481,19 +481,34 @@ public class DealerSalonService {
 
     private void requireCompleteProfile(SalonProfileData profile) {
         if (profile == null) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_ADDRESS_REQUIRED);
+            throw ApiErrors.badRequest(ErrorCode.SALON_COMPANY_REQUIRED);
+        }
+        if (profile.getCompanyName() == null || profile.getCompanyName().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_COMPANY_REQUIRED);
         }
         if (profile.getAddress() == null || profile.getAddress().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_ADDRESS_REQUIRED);
         }
-        if (profile.getLogoUrl() == null || profile.getLogoUrl().isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_LOGO_REQUIRED);
+        if (profile.getCity() == null || profile.getCity().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_CITY_REQUIRED);
         }
-        if (profile.getCoverPhotoUrl() == null || profile.getCoverPhotoUrl().isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_COVER_REQUIRED);
+        if (profile.getPhone() == null || profile.getPhone().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_PHONE_REQUIRED);
+        }
+        if (profile.getWhatsapp() == null || profile.getWhatsapp().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_WHATSAPP_REQUIRED);
+        }
+        if (profile.getWorkingHours() == null || profile.getWorkingHours().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_HOURS_REQUIRED);
         }
         if (profile.getDescription() == null || profile.getDescription().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_DESCRIPTION_REQUIRED);
+        }
+        if (profile.getLogoUrl() == null || profile.getLogoUrl().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_LOGO_REQUIRED);
+        }
+        if (!DealerSalonResponse.hasCover(profile)) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_COVER_REQUIRED);
         }
     }
 

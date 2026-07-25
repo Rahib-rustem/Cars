@@ -68,7 +68,7 @@ const en: InfoPageContentMap = {
         title: 'For buyers',
         items: [
           { id: 'search', question: 'Is browsing free?', answer: 'Yes. Browsing and filtering are free.' },
-          { id: 'favorites', question: 'How do I save listings?', answer: 'Sign in with your phone number and tap the heart icon. You can save up to 50 listings.' },
+          { id: 'favorites', question: 'How do I save listings?', answer: 'Sign in with your mobile number and tap the heart icon. You can save up to 50 listings.' },
           { id: 'inquiry', question: 'How do I contact a seller?', answer: 'Use "Contact seller" on the listing page. You can send up to 5 inquiries per day.' },
           { id: 'otp', question: 'Why is SMS OTP required?', answer: 'OTP verifies real users and reduces spam. Your number is not shared with third parties.' },
         ],
@@ -87,7 +87,7 @@ const en: InfoPageContentMap = {
         id: 'account',
         title: 'Account & privacy',
         items: [
-          { id: 'one-phone', question: 'How many accounts per phone?', answer: 'One buyer account per phone number for security and trust.' },
+          { id: 'one-phone', question: 'How many accounts per mobile number?', answer: 'One buyer account per mobile number for security and trust.' },
           { id: 'delete', question: 'Can I delete my account?', answer: 'Yes. Email support.avtoline@gmail.com. Data is removed per our Privacy Policy.' },
           { id: 'data', question: 'What data do you collect?', answer: 'Phone, email (dealers), listing content, and usage stats. See Privacy Policy for details.' },
         ],

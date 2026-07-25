@@ -1,14 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Alert, Badge, Button, Card, CardBody, Input, Tabs } from '@/design-system';
+import Link from 'next/link';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Alert, Button, Card, CardBody, Input, Tabs, Textarea } from '@/design-system';
 import { FileUpload } from '@cars/ui/file-upload';
+import { CheckCircleIcon, ClockIcon, XCircleIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useAuth } from '@/shared/contexts/AuthContext';
 import { AsyncStatus, type DealerBusinessType, type ImporterApplication } from '@cars/types';
 import { dashboardApi } from '../services/dashboardApi';
+import { authApi } from '@/modules/auth/services/authApi';
 import { getApiErrorMessage } from '@cars/shared/errors';
+import { validateBusinessDocumentFile } from '@cars/shared/media';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
-import { validateImageFile } from '@cars/shared/media';
 import { MakeMultiChipPicker } from '../components/MakeMultiChipPicker';
 
 interface BusinessApplicationViewProps {
@@ -17,16 +21,61 @@ interface BusinessApplicationViewProps {
   fixedType?: DealerBusinessType;
 }
 
+function StatusPanel({
+  tone,
+  icon,
+  title,
+  description,
+  action,
+}: {
+  tone: 'pending' | 'approved' | 'rejected';
+  icon: ReactNode;
+  title: string;
+  description: string;
+  action?: ReactNode;
+}) {
+  const tones = {
+    pending: 'border-amber-200 bg-amber-50 text-amber-900',
+    approved: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    rejected: 'border-red-200 bg-red-50 text-red-900',
+  } as const;
+  const iconTone = {
+    pending: 'text-amber-500',
+    approved: 'text-emerald-600',
+    rejected: 'text-red-600',
+  } as const;
+
+  return (
+    <div className={`rounded-xl border px-4 py-4 ${tones[tone]}`}>
+      <div className="flex gap-3">
+        <span className={`mt-0.5 shrink-0 ${iconTone[tone]}`}>{icon}</span>
+        <div className="min-w-0 flex-1 space-y-1">
+          <p className="font-semibold">{title}</p>
+          <p className="text-sm opacity-90">{description}</p>
+          {action ? <div className="pt-2">{action}</div> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function BusinessApplicationView({ embedded = false, fixedType }: BusinessApplicationViewProps) {
   const { t } = useI18n();
+  const { user, login } = useAuth();
   const [application, setApplication] = useState<ImporterApplication | null>(null);
   const [businessType, setBusinessType] = useState<DealerBusinessType>(fixedType ?? 'SHOWROOM');
   const [companyName, setCompanyName] = useState('');
   const [taxId, setTaxId] = useState('');
+  const [city, setCity] = useState('');
+  const [address, setAddress] = useState('');
+  const [website, setWebsite] = useState('');
+  const [contactPersonName, setContactPersonName] = useState('');
+  const [notes, setNotes] = useState('');
   const [makes, setMakes] = useState<string[]>([]);
   const [documents, setDocuments] = useState<string[]>([]);
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
+  const [justSubmitted, setJustSubmitted] = useState(false);
 
   useEffect(() => {
     dashboardApi.getImporterApplication()
@@ -36,6 +85,11 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
           setBusinessType(fixedType ?? current.businessType);
           setCompanyName(current.companyName);
           setTaxId(current.taxId ?? '');
+          setCity(current.city ?? '');
+          setAddress(current.address ?? '');
+          setWebsite(current.website ?? '');
+          setContactPersonName(current.contactPersonName ?? '');
+          setNotes(current.notes ?? '');
           setMakes(current.makes);
           setDocuments(current.documents);
         }
@@ -43,24 +97,58 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
       .catch((err: unknown) => setError(getApiErrorMessage(err, t('common.error'), t)));
   }, [t, fixedType]);
 
+  // After admin approval, refresh JWT/session so dashboard access works without re-login.
+  useEffect(() => {
+    if (application?.status !== 'APPROVED') return;
+    if (user?.role === 'DEALER' && user.dealerId != null) return;
+    let cancelled = false;
+    authApi.me()
+      .then((me) => {
+        if (!cancelled && me.token) login(me);
+      })
+      .catch(() => {
+        /* keep current session; user can still see approved state */
+      });
+    return () => { cancelled = true; };
+  }, [application?.status, user?.role, user?.dealerId, login]);
+
   const isImporter = businessType === 'IMPORTER';
+  const pending = application?.status === 'PENDING';
+  const approved = application?.status === 'APPROVED';
+  const rejected = application?.status === 'REJECTED';
+  const locked = pending || approved;
 
   async function submit() {
-    if (!companyName.trim() || !taxId.trim() || documents.length === 0 || (isImporter && makes.length === 0)) {
+    if (
+      !companyName.trim()
+      || !taxId.trim()
+      || !city.trim()
+      || !contactPersonName.trim()
+      || documents.length === 0
+      || (isImporter && makes.length === 0)
+      || (!isImporter && !address.trim())
+    ) {
       setError(t('importer.validation.required'));
       return;
     }
     setStatus(AsyncStatus.LOADING);
     setError('');
+    setJustSubmitted(false);
     try {
       const saved = await dashboardApi.submitBusinessApplication({
         companyName: companyName.trim(),
         taxId: taxId.trim(),
+        city: city.trim(),
+        address: address.trim() || undefined,
+        website: website.trim() || undefined,
+        contactPersonName: contactPersonName.trim(),
+        notes: notes.trim() || undefined,
         businessType,
         makes: isImporter ? makes : [],
         documents,
       });
       setApplication(saved);
+      setJustSubmitted(true);
       setStatus(AsyncStatus.SUCCESS);
     } catch (err: unknown) {
       setError(getApiErrorMessage(err, t('common.error'), t));
@@ -68,14 +156,11 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
     }
   }
 
-  const pending = application?.status === 'PENDING';
-  const approved = application?.status === 'APPROVED';
-  const locked = pending || approved;
-
   async function uploadDocument(file: File): Promise<string> {
-    const validation = validateImageFile(file);
-    if (!validation.ok) throw new Error(t('dash.verify.error.image'));
-    return uploadFileViaPresign(file, 'IMAGE');
+    const validation = validateBusinessDocumentFile(file);
+    if (!validation.ok) throw new Error(t('importer.documents.error.type'));
+    const mediaType = file.type === 'application/pdf' ? 'DOCUMENT' : 'IMAGE';
+    return uploadFileViaPresign(file, mediaType);
   }
 
   return (
@@ -86,14 +171,59 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
           <p className="mt-1 text-sm text-gray-500">{t('business.subtitle')}</p>
         </div>
       ) : null}
-      {application && (
-        <Badge variant={approved ? 'green' : pending ? 'orange' : 'red'}>
-          {t(`importer.status.${application.status.toLowerCase()}` as Parameters<typeof t>[0])}
-        </Badge>
-      )}
-      {approved ? <Alert variant="success">{t('business.approvedNote')}</Alert> : null}
-      {application?.reviewNote ? <Alert variant="error">{application.reviewNote}</Alert> : null}
+
+      {justSubmitted && pending ? (
+        <Alert variant="success">{t('business.submitSuccess')}</Alert>
+      ) : null}
+
+      {pending ? (
+        <StatusPanel
+          tone="pending"
+          icon={<ClockIcon size={22} />}
+          title={t('business.status.pending.title')}
+          description={t('business.status.pending.desc')}
+        />
+      ) : null}
+
+      {approved && !isImporter ? (
+        <StatusPanel
+          tone="approved"
+          icon={<CheckCircleIcon size={22} />}
+          title={t('business.status.approved.showroom.title')}
+          description={t('business.status.approved.showroom.desc')}
+          action={(
+            <Button asChild size="sm">
+              <Link href="/dashboard/verification">{t('business.status.approved.showroom.cta')}</Link>
+            </Button>
+          )}
+        />
+      ) : null}
+
+      {approved && isImporter ? (
+        <StatusPanel
+          tone="approved"
+          icon={<CheckCircleIcon size={22} />}
+          title={t('business.status.approved.importer.title')}
+          description={t('business.status.approved.importer.desc')}
+          action={(
+            <Button asChild size="sm">
+              <Link href="/dashboard">{t('business.status.approved.importer.cta')}</Link>
+            </Button>
+          )}
+        />
+      ) : null}
+
+      {rejected ? (
+        <StatusPanel
+          tone="rejected"
+          icon={<XCircleIcon size={22} />}
+          title={t('business.status.rejected.title')}
+          description={application?.reviewNote?.trim() || t('business.status.rejected.desc')}
+        />
+      ) : null}
+
       {error ? <Alert variant="error">{error}</Alert> : null}
+
       <Card>
         <CardBody className="space-y-4">
           {!fixedType && (
@@ -125,6 +255,46 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
             onChange={(event) => setTaxId(event.target.value)}
             disabled={locked}
           />
+          <Input
+            label={t('importer.city')}
+            value={city}
+            onChange={(event) => setCity(event.target.value)}
+            disabled={locked}
+          />
+          <div className="space-y-1">
+            <Input
+              label={t('importer.address')}
+              value={address}
+              onChange={(event) => setAddress(event.target.value)}
+              disabled={locked}
+            />
+            {!isImporter ? (
+              <p className="text-xs text-gray-500">{t('importer.addressHint')}</p>
+            ) : null}
+          </div>
+          <Input
+            label={t('importer.website')}
+            value={website}
+            onChange={(event) => setWebsite(event.target.value)}
+            disabled={locked}
+            placeholder="https://"
+          />
+          <Input
+            label={t('importer.contactPerson')}
+            value={contactPersonName}
+            onChange={(event) => setContactPersonName(event.target.value)}
+            disabled={locked}
+          />
+          <div className="space-y-1">
+            <Textarea
+              label={t('importer.notes')}
+              value={notes}
+              onChange={(event) => setNotes(event.target.value)}
+              disabled={locked}
+              rows={3}
+            />
+            <p className="text-xs text-gray-500">{t('importer.notesHint')}</p>
+          </div>
           {isImporter && (
             <MakeMultiChipPicker value={makes} onChange={setMakes} disabled={locked} />
           )}
@@ -134,6 +304,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
             <FileUpload
               multiple
               maxFiles={8}
+              accept="image/jpeg,image/png,image/webp,application/pdf"
               value={documents}
               onChange={(value) => setDocuments(Array.isArray(value) ? value : value ? [value] : [])}
               onUploadFile={uploadDocument}

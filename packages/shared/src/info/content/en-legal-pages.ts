@@ -34,8 +34,8 @@ export const termsEn: LegalPageContent = {
       title: '2. Accounts and authentication',
       variant: 'section',
       paragraphs: [
-        '2.1. Buyers authenticate via phone number and SMS OTP; dealers via email and password.',
-        '2.2. One buyer account per phone number.',
+        '2.1. Buyers authenticate via mobile number and SMS OTP; dealers via email and password.',
+        '2.2. One buyer account per mobile number.',
         '2.3. Users are responsible for accurate information and account security.',
         '2.4. Do not share OTP codes, passwords, or login credentials with third parties.',
         '2.5. The Operator may restrict or close fake accounts, bots, and accounts that violate the rules.',
@@ -111,7 +111,7 @@ export const privacyEn: LegalPageContent = {
       title: '2. Data we collect',
       variant: 'section',
       paragraphs: [
-        '2.1. Account data: phone number (OTP), email and company name (dealers).',
+        '2.1. Account data: mobile number (OTP), email and company name (dealers).',
         '2.2. Listing data: photos, video, specifications, price, city.',
         '2.3. Technical data: IP address, browser type, session, language, cookies.',
         '2.4. Usage statistics: views, favorites, inquiries.',
@@ -202,7 +202,7 @@ export const postingRulesEn: LegalPageContent = {
         '2.3. Photos must be of your real car; clear, focused, and well lit.',
         '2.4. Prohibited: screenshots, frames, watermarks, copies from other sites, AI-generated or heavily edited images.',
         '2.5. Stickers or emojis hiding license plates or people are prohibited.',
-        '2.6. No ads, phone numbers, or other platform logos in photos.',
+        '2.6. No ads, mobile numbers, or other platform logos in photos.',
         '2.7. Disclose accidents or serious defects clearly in the listing.',
       ],
     },

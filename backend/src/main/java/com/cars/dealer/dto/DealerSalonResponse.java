@@ -25,6 +25,7 @@ public class DealerSalonResponse {
     private String profileRejectReason;
     private boolean verified;
     private DealerTier tier;
+    private com.cars.dealer.DealerBusinessType businessType;
     private String slug;
     private SalonProfileData published;
     private SalonProfileData pending;
@@ -51,6 +52,9 @@ public class DealerSalonResponse {
                 .profileRejectReason(dealer.getProfileRejectReason())
                 .verified(dealer.isVerified())
                 .tier(dealer.getTier())
+                .businessType(dealer.getBusinessType() != null
+                        ? dealer.getBusinessType()
+                        : com.cars.dealer.DealerBusinessType.SHOWROOM)
                 .slug(dealer.getSlug())
                 .published(published)
                 .pending(normalizePendingCovers(dealer.getPendingProfile()))
@@ -98,10 +102,15 @@ public class DealerSalonResponse {
 
     public static boolean isProfileComplete(SalonProfileData profile) {
         if (profile == null) return false;
-        return hasText(profile.getAddress())
+        return hasText(profile.getCompanyName())
+                && hasText(profile.getAddress())
+                && hasText(profile.getCity())
+                && hasText(profile.getPhone())
+                && hasText(profile.getWhatsapp())
+                && hasText(profile.getWorkingHours())
+                && hasText(profile.getDescription())
                 && hasText(profile.getLogoUrl())
-                && hasCover(profile)
-                && hasText(profile.getDescription());
+                && hasCover(profile);
     }
 
     public static List<String> resolveCoverUrls(List<String> urls, String primary) {
@@ -119,7 +128,7 @@ public class DealerSalonResponse {
         return out;
     }
 
-    private static boolean hasCover(SalonProfileData profile) {
+    public static boolean hasCover(SalonProfileData profile) {
         if (profile.getCoverPhotoUrls() != null) {
             for (String url : profile.getCoverPhotoUrls()) {
                 if (url != null && !url.isBlank()) return true;

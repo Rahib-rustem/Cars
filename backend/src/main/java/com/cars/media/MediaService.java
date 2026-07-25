@@ -14,8 +14,10 @@ import org.springframework.web.multipart.MultipartFile;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
 
 import java.io.IOException;
@@ -31,6 +33,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+@Slf4j
 @Service
 public class MediaService {
 
@@ -40,8 +43,12 @@ public class MediaService {
     private static final Set<String> ALLOWED_VIDEO_TYPES = Set.of(
             "video/mp4", "video/quicktime"
     );
+    private static final Set<String> ALLOWED_DOCUMENT_TYPES = Set.of(
+            "application/pdf"
+    );
     private static final long MAX_IMAGE_BYTES = 10 * 1024 * 1024L;
     private static final long MAX_VIDEO_BYTES = 200 * 1024 * 1024L;
+    private static final long MAX_DOCUMENT_BYTES = 10 * 1024 * 1024L;
 
     private final CarRepository carRepository;
     private final CarMediaRepository carMediaRepository;
@@ -81,7 +88,9 @@ public class MediaService {
     /** Pre-create upload — user uploads before listing exists */
     public PresignResponse createPresignedUpload(Long userId, PresignRequest request) {
         String contentType = request.getContentType() != null ? request.getContentType() : "image/jpeg";
-        boolean isVideo = "VIDEO".equalsIgnoreCase(request.getMediaType());
+        String mediaType = request.getMediaType() != null ? request.getMediaType().trim().toUpperCase() : "IMAGE";
+        boolean isVideo = "VIDEO".equals(mediaType);
+        boolean isDocument = "DOCUMENT".equals(mediaType);
 
         if (isVideo) {
             if (!ALLOWED_VIDEO_TYPES.contains(contentType)) {
@@ -89,6 +98,13 @@ public class MediaService {
             }
             if (request.getFileSize() != null && request.getFileSize() > MAX_VIDEO_BYTES) {
                 throw ApiErrors.badRequest(ErrorCode.MEDIA_VIDEO_TOO_LARGE);
+            }
+        } else if (isDocument) {
+            if (!ALLOWED_DOCUMENT_TYPES.contains(contentType)) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            }
+            if (request.getFileSize() != null && request.getFileSize() > MAX_DOCUMENT_BYTES) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
             }
         } else {
             if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
@@ -100,7 +116,7 @@ public class MediaService {
         }
 
         String ext = extensionFromFilename(request.getFilename(), contentType);
-        String folder = isVideo ? "videos" : "photos";
+        String folder = isVideo ? "videos" : isDocument ? "documents" : "photos";
         String storageKey = String.format("%d/%s/%s%s", userId, folder, UUID.randomUUID(), ext);
 
         if (!awsEnabled) {
@@ -408,6 +424,7 @@ public class MediaService {
         if ("image/webp".equals(contentType)) return ".webp";
         if ("video/mp4".equals(contentType)) return ".mp4";
         if ("video/quicktime".equals(contentType)) return ".mov";
+        if ("application/pdf".equals(contentType)) return ".pdf";
         return ".jpg";
     }
 
@@ -416,6 +433,41 @@ public class MediaService {
             return localPublicUrl + "/" + s3Key.replaceFirst("^uploads/", "");
         }
         return String.format("https://%s.s3.%s.amazonaws.com/%s", bucketName, region, s3Key);
+    }
+
+    /**
+     * Readable URL for private S3 objects (short-lived GET presign).
+     * Local/dev URLs are returned unchanged.
+     */
+    public String toReadableUrl(String storedUrl) {
+        if (storedUrl == null || storedUrl.isBlank() || !awsEnabled || s3Presigner == null) {
+            return storedUrl;
+        }
+        try {
+            String key = extractS3Key(storedUrl);
+            if (key.isBlank() || key.startsWith("http")) {
+                return storedUrl;
+            }
+            GetObjectRequest getObjectRequest = GetObjectRequest.builder()
+                    .bucket(bucketName)
+                    .key(key)
+                    .build();
+            GetObjectPresignRequest presignRequest = GetObjectPresignRequest.builder()
+                    .signatureDuration(Duration.ofMinutes(30))
+                    .getObjectRequest(getObjectRequest)
+                    .build();
+            return s3Presigner.presignGetObject(presignRequest).url().toString();
+        } catch (Exception e) {
+            log.warn("Failed to presign media URL: {}", storedUrl, e);
+            return storedUrl;
+        }
+    }
+
+    public List<String> toReadableUrls(List<String> storedUrls) {
+        if (storedUrls == null || storedUrls.isEmpty()) {
+            return storedUrls == null ? List.of() : storedUrls;
+        }
+        return storedUrls.stream().map(this::toReadableUrl).toList();
     }
 
     /** Extract storage key from a full public URL, or return the URL itself as fallback */

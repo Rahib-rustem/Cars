@@ -9,7 +9,10 @@ interface PresignedResponse {
   publicUrl: string;
 }
 
-export async function uploadFileViaPresign(file: File, mediaType: 'IMAGE' | 'VIDEO'): Promise<string> {
+export async function uploadFileViaPresign(
+  file: File,
+  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT',
+): Promise<string> {
   const { data } = await apiClient.post<PresignedResponse>('/media/presign', {
     filename: file.name,
     contentType: file.type,

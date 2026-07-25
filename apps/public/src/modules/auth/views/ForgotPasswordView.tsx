@@ -8,7 +8,6 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { AsyncStatus } from '@cars/types';
 import { unwrap } from '@cars/api-client';
 import { authApi } from '../services/authApi';
-import { AvtolineLogo } from '@cars/ui/brand';
 
 function DevResetLink({ url }: { url: string }) {
   const { t } = useI18n();
@@ -53,13 +52,10 @@ export function ForgotPasswordView() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4 py-12">
+    <div className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <Link href="/" className="inline-flex items-center gap-2 text-2xl font-bold text-gray-900">
-            <AvtolineLogo size="lg" />
-          </Link>
-          <p className="mt-2 text-sm text-gray-500">{t('auth.forgot.password')}</p>
+        <div className="mb-6 text-center">
+          <h1 className="text-xl font-semibold text-gray-900">{t('auth.forgot.password')}</h1>
         </div>
 
         <Card>
@@ -82,7 +78,7 @@ export function ForgotPasswordView() {
                     </p>
                   )
                 )}
-                <Link href="/login?tab=dealer" className="block text-sm font-medium text-primary-600 hover:underline">
+                <Link href="/login" className="block text-sm font-medium text-primary-600 hover:underline">
                   {t('auth.forgot.backToLogin', { action: t('action.login') })}
                 </Link>
               </div>
@@ -103,7 +99,7 @@ export function ForgotPasswordView() {
                 <Button type="submit" isLoading={status === AsyncStatus.LOADING} className="w-full">
                   {t('auth.forgot.submit')}
                 </Button>
-                <Link href="/login?tab=dealer" className="text-center text-sm text-gray-500 hover:text-gray-700">
+                <Link href="/login" className="text-center text-sm text-gray-500 hover:text-gray-700">
                   {t('auth.forgot.backToLogin', { action: t('action.login') })}
                 </Link>
               </form>

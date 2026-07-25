@@ -6,7 +6,7 @@ export const REJECT_PRESET_MESSAGES = {
   NONCOMPLIANT_CONTENT: 'Tələblərə uyğun olmayan kontent paylaşımı',
   MIN_PHOTOS: 'Elanda minimum 3 şəkil olmalıdır (ön, arxa və salon).',
   PRICE_FULL: 'Qiymət sahəsində avtomobilin tam satış qiyməti göstərilməlidir.',
-  DESCRIPTION_CONTACT: 'Təsvirdə telefon və ya digər əlaqə məlumatı ola bilməz.',
+  DESCRIPTION_CONTACT: 'Təsvirdə mobil nömrə və ya digər əlaqə məlumatı ola bilməz.',
   FAKE_PHOTOS: 'Şəkillər tələblərə uyğun deyil (skrinşot, su nişanı, AI və ya saxta foto).',
 } as const;
 

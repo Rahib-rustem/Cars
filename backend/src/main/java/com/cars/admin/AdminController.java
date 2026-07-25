@@ -190,6 +190,16 @@ public class AdminController {
         return ResponseEntity.ok(importerApplicationService.pending(pageable));
     }
 
+    @GetMapping("/importer-applications/count")
+    @RequirePermission("dealers.read")
+    public ResponseEntity<java.util.Map<String, Object>> getImporterApplicationsCount() {
+        java.util.List<Long> ids = importerApplicationService.pendingIds();
+        return ResponseEntity.ok(java.util.Map.of(
+                "count", (long) ids.size(),
+                "ids", ids
+        ));
+    }
+
     @PatchMapping("/importer-applications/{id}/approve")
     @RequirePermission("dealers.update")
     public ResponseEntity<ImporterApplicationResponse> approveImporterApplication(
@@ -335,6 +345,16 @@ public class AdminController {
             @PageableDefault(size = 20) Pageable pageable
     ) {
         return ResponseEntity.ok(adminService.getSalonReviews(pageable));
+    }
+
+    @GetMapping("/salon-reviews/count")
+    @RequirePermission("dealers.read")
+    public ResponseEntity<java.util.Map<String, Object>> getSalonReviewsCount() {
+        java.util.List<Long> ids = adminService.getPendingSalonReviewIds();
+        return ResponseEntity.ok(java.util.Map.of(
+                "count", (long) ids.size(),
+                "ids", ids
+        ));
     }
 
     @PatchMapping("/salon-reviews/{dealerId}/approve")

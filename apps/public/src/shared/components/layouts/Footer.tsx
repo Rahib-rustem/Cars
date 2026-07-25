@@ -18,18 +18,11 @@ interface FooterLink {
     | 'footer.orderTips'
     | 'footer.cookies'
     | 'footer.safety'
-    | 'footer.dealersHelp'
-    | 'nav.dealers';
+    | 'footer.dealersHelp';
 }
 
 /** Info səhifələri — struktur elan-portal praktikasına uyğun, məzmun Avtoline-a məxsus */
 const FOOTER_GROUPS: { titleKey: 'footer.company' | 'footer.legal' | 'footer.help' | null; links: FooterLink[] }[] = [
-  {
-    titleKey: null,
-    links: [
-      { href: '/dealers', labelKey: 'nav.dealers' },
-    ],
-  },
   {
     titleKey: 'footer.legal',
     links: [
@@ -46,7 +39,6 @@ const FOOTER_GROUPS: { titleKey: 'footer.company' | 'footer.legal' | 'footer.hel
       { href: '/help/popular_questions', labelKey: 'footer.faq' },
       { href: '/pages/order-recommendations', labelKey: 'footer.orderTips' },
       { href: '/help/safety', labelKey: 'footer.safety' },
-      { href: '/help/dealers', labelKey: 'footer.dealersHelp' },
     ],
   },
   {

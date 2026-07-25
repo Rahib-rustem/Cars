@@ -5,6 +5,7 @@ import {
   LISTING_BADGE_PICKER_KEYS,
   LISTING_BADGE_LABEL_KEYS,
   LISTING_BADGE_VARIANTS,
+  LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED,
   isSalonBadgeActive,
   type ListingBadgeKey,
   type ListingBadgeValues,
@@ -131,6 +132,9 @@ function isBadgeActive(
   key: ListingBadgeKey,
   requireVerifiedDealerForShowroom: boolean,
 ): boolean {
+  if (key === 'isOfficial' || key === 'hasShowroom') {
+    if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
+  }
   if (key === 'hasShowroom') {
     // “Sifarişlə” and “Salon” labels never appear together
     if (car.availableByOrder) return false;

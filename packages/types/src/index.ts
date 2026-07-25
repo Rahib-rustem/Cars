@@ -81,7 +81,9 @@ export type NotificationCategory =
   | 'DEALER_DISABLED'
   | 'SYSTEM'
   | 'MODERATION'
-  | 'LISTING_SUBMITTED';
+  | 'LISTING_SUBMITTED'
+  | 'BUSINESS_APPROVED'
+  | 'BUSINESS_REJECTED';
 
 export type MediaType = 'IMAGE' | 'VIDEO';
 
@@ -413,6 +415,7 @@ export interface DealerSalon {
   profileRejectReason?: string | null;
   verified: boolean;
   tier: DealerTier;
+  businessType?: DealerBusinessType;
   slug?: string | null;
   published: SalonProfileData;
   pending?: SalonProfileData | null;
@@ -585,10 +588,15 @@ export interface DealerBrandAuthorization {
 
 export interface ImporterApplication {
   id: number;
-  dealerId: number;
+  dealerId: number | null;
   companyName: string;
   taxId: string | null;
   businessRegNo: string | null;
+  city: string | null;
+  address: string | null;
+  website: string | null;
+  contactPersonName: string | null;
+  notes: string | null;
   businessType: DealerBusinessType;
   makes: string[];
   documents: string[];

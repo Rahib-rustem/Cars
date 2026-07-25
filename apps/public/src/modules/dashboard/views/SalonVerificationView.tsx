@@ -12,7 +12,7 @@ import {
   Badge,
 } from '@/design-system';
 import { Checkbox } from '@cars/ui/data-table';
-import { BadgeCheckIcon, BuildingIcon } from '@cars/ui/icons';
+import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon, PhoneIcon } from '@cars/ui/icons';
 import { FileUpload } from '@cars/ui/file-upload';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { AsyncStatus, type DealerSalon, type SalonProfileData } from '@cars/types';
@@ -21,6 +21,8 @@ import type { TranslationKey } from '@cars/shared/i18n';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { validateImageFile } from '@cars/shared/media';
+import { ListingImage } from '@/shared/components/ListingImage';
+import { DealerCoverSlider } from '@/modules/dealers/components/DealerCoverSlider';
 
 const MAX_COVERS = 5;
 
@@ -104,20 +106,16 @@ function toPayload(form: FormState) {
 
 /** Returns i18n error key for first missing required field, or null if complete. */
 function firstMissingRequiredKey(form: FormState): TranslationKey | null {
+  if (!form.companyName.trim()) return 'error.salon.company_required';
   if (!form.address.trim()) return 'error.salon.address_required';
+  if (!form.city.trim()) return 'error.salon.city_required';
+  if (!form.phone.trim()) return 'error.salon.phone_required';
+  if (!form.whatsapp.trim()) return 'error.salon.whatsapp_required';
+  if (!form.workingHours.trim()) return 'error.salon.hours_required';
+  if (!form.description.trim()) return 'error.salon.description_required';
   if (!form.logoUrl.trim()) return 'error.salon.logo_required';
   if (form.coverPhotoUrls.length === 0) return 'error.salon.cover_required';
-  if (!form.description.trim()) return 'error.salon.description_required';
   return null;
-}
-
-function isPublishedComplete(published?: SalonProfileData | null): boolean {
-  return Boolean(
-    published?.address?.trim()
-    && published?.logoUrl?.trim()
-    && resolveCoverUrls(published).length > 0
-    && published?.description?.trim(),
-  );
 }
 
 export function SalonVerificationView() {
@@ -238,15 +236,6 @@ export function SalonVerificationView() {
           <Badge variant={approved ? 'green' : pendingReview ? 'orange' : 'gray'}>
             {t(`dash.salon.status.${salon.salonStatus}`)}
           </Badge>
-          {approved && (
-            <span
-              className="inline-flex text-emerald-600"
-              title={t('dealer.verified')}
-              aria-label={t('dealer.verified')}
-            >
-              <BadgeCheckIcon size={22} />
-            </span>
-          )}
           {salon.profileChangeStatus === 'PENDING' && (
             <Badge variant="orange">{t('dash.salon.profilePending')}</Badge>
           )}
@@ -281,47 +270,110 @@ export function SalonVerificationView() {
 
       {ready && !pendingReview && (
         <Card>
-          <CardBody className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-              <BadgeCheckIcon size={22} />
-            </span>
-            <div className="flex-1">
+          <CardBody className="space-y-4">
+            <div>
               <p className="font-semibold text-gray-900">{t('dash.salon.ready.title')}</p>
               <p className="mt-1 text-sm text-gray-600">{t('dash.salon.ready.desc')}</p>
-              {!isPublishedComplete(salon?.published) && (
-                <Alert variant="warning" className="mt-3">
-                  {t('dash.salon.ready.incomplete')}
-                </Alert>
-              )}
-              {salon?.canActivate ? (
-                <Button
-                  className="mt-3"
-                  size="sm"
-                  isLoading={actionKind === 'activate'}
-                  disabled={busy}
-                  onClick={() => {
-                    const missing = firstMissingRequiredKey({
-                      ...form,
-                      address: salon.published?.address ?? form.address,
-                      logoUrl: salon.published?.logoUrl ?? form.logoUrl,
-                      coverPhotoUrls: resolveCoverUrls(salon.published).length
-                        ? resolveCoverUrls(salon.published)
-                        : form.coverPhotoUrls,
-                      description: salon.published?.description ?? form.description,
-                    });
-                    if (missing) {
-                      setActionError(t(missing));
-                      return;
-                    }
-                    runAction('activate', () => dashboardApi.activateSalon());
-                  }}
-                >
-                  {t('dash.salon.activate')}
-                </Button>
-              ) : (
-                <p className="mt-2 text-sm text-amber-700">{t('dash.salon.validation.required')}</p>
-              )}
             </div>
+
+            <div className="overflow-hidden rounded-xl border border-gray-200">
+              <p className="border-b border-gray-100 bg-gray-50 px-3 py-2 text-xs font-medium uppercase tracking-wide text-gray-500">
+                {t('dash.salon.preview.title')}
+              </p>
+              <div className="relative h-36 bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50 sm:h-44">
+                <DealerCoverSlider
+                  urls={resolveCoverUrls(salon?.published).length
+                    ? resolveCoverUrls(salon?.published)
+                    : form.coverPhotoUrls}
+                  alt={salon?.published?.companyName ?? form.companyName}
+                  labels={{
+                    previous: t('common.previous'),
+                    next: t('common.next'),
+                    photoOf: t('listing.gallery.photoOf'),
+                  }}
+                />
+              </div>
+              <div className="relative px-4 pb-4">
+                <div className="relative z-10 -mt-10 flex items-end gap-3">
+                  <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-[3px] border-white bg-white shadow-md">
+                    {(salon?.published?.logoUrl || form.logoUrl) ? (
+                      <ListingImage
+                        src={salon?.published?.logoUrl || form.logoUrl}
+                        alt={salon?.published?.companyName ?? form.companyName}
+                        fill
+                        className="object-contain p-1.5"
+                        sizes="80px"
+                      />
+                    ) : (
+                      <BuildingIcon size={32} className="text-gray-300" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1 pb-0.5">
+                    <p className="truncate text-lg font-bold text-gray-900">
+                      {salon?.published?.companyName || form.companyName}
+                    </p>
+                    <p className="text-xs text-gray-500">{t('dash.salon.preview.hint')}</p>
+                  </div>
+                </div>
+                <div className="mt-3 space-y-2 text-sm text-gray-700">
+                  {(salon?.published?.address || form.address || salon?.published?.city || form.city) && (
+                    <p className="flex items-start gap-2">
+                      <LocationIcon size={16} className="mt-0.5 shrink-0 text-primary-500" />
+                      <span>
+                        {[salon?.published?.address || form.address, salon?.published?.city || form.city]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                    </p>
+                  )}
+                  {(salon?.published?.phone || form.phone) && (
+                    <p className="flex items-center gap-2">
+                      <PhoneIcon size={16} className="shrink-0 text-primary-500" />
+                      <span>{salon?.published?.phone || form.phone}</span>
+                    </p>
+                  )}
+                  {(salon?.published?.workingHours || form.workingHours) && (
+                    <p className="flex items-start gap-2">
+                      <ClockIcon size={16} className="mt-0.5 shrink-0 text-primary-500" />
+                      <span className="whitespace-pre-wrap">
+                        {salon?.published?.workingHours || form.workingHours}
+                      </span>
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {salon?.canActivate ? (
+              <Button
+                size="sm"
+                isLoading={actionKind === 'activate'}
+                disabled={busy}
+                onClick={() => {
+                  const missing = firstMissingRequiredKey({
+                    ...form,
+                    companyName: salon.published?.companyName ?? form.companyName,
+                    address: salon.published?.address ?? form.address,
+                    city: salon.published?.city ?? form.city,
+                    phone: salon.published?.phone ?? form.phone,
+                    whatsapp: salon.published?.whatsapp ?? form.whatsapp,
+                    workingHours: salon.published?.workingHours ?? form.workingHours,
+                    logoUrl: salon.published?.logoUrl ?? form.logoUrl,
+                    coverPhotoUrls: resolveCoverUrls(salon.published).length
+                      ? resolveCoverUrls(salon.published)
+                      : form.coverPhotoUrls,
+                    description: salon.published?.description ?? form.description,
+                  });
+                  if (missing) {
+                    setActionError(t(missing));
+                    return;
+                  }
+                  runAction('activate', () => dashboardApi.activateSalon());
+                }}
+              >
+                {t('dash.salon.activate')}
+              </Button>
+            ) : null}
           </CardBody>
         </Card>
       )}
@@ -387,6 +439,7 @@ export function SalonVerificationView() {
                 label={t('dash.salon.form.companyName')}
                 value={form.companyName}
                 onChange={(e) => setField('companyName', e.target.value)}
+                required
                 disabled={!canEdit}
               />
               <Textarea
@@ -403,24 +456,28 @@ export function SalonVerificationView() {
                   label={t('dealer.city')}
                   value={form.city}
                   onChange={(e) => setField('city', e.target.value)}
+                  required
                   disabled={!canEdit}
                 />
                 <Input
                   label={t('dash.salon.form.phone')}
                   value={form.phone}
                   onChange={(e) => setField('phone', e.target.value)}
+                  required
                   disabled={!canEdit}
                 />
                 <Input
                   label={t('dealer.whatsapp')}
                   value={form.whatsapp}
                   onChange={(e) => setField('whatsapp', e.target.value)}
+                  required
                   disabled={!canEdit}
                 />
                 <Input
                   label={t('dash.salon.form.hours')}
                   value={form.workingHours}
                   onChange={(e) => setField('workingHours', e.target.value)}
+                  required
                   disabled={!canEdit}
                 />
               </div>
@@ -436,6 +493,7 @@ export function SalonVerificationView() {
                 value={form.description}
                 onChange={(e) => setField('description', e.target.value)}
                 rows={4}
+                required
                 disabled={!canEdit}
               />
             </section>
@@ -446,7 +504,10 @@ export function SalonVerificationView() {
               </h2>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-gray-700">{t('dash.salon.form.logo')}</p>
+                  <p className="text-sm font-medium text-gray-700">
+                    {t('dash.salon.form.logo')}
+                    <span className="ml-1 text-red-500">*</span>
+                  </p>
                   <FileUpload
                     variant="avatar"
                     value={form.logoUrl}
@@ -474,7 +535,10 @@ export function SalonVerificationView() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-gray-700">{t('dash.salon.form.cover')}</p>
+                  <p className="text-sm font-medium text-gray-700">
+                    {t('dash.salon.form.cover')}
+                    <span className="ml-1 text-red-500">*</span>
+                  </p>
                   <p className="text-xs text-gray-500">{t('dash.salon.form.coverHint')}</p>
                   <FileUpload
                     variant="cover"

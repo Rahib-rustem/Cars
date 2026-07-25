@@ -26,7 +26,7 @@ const CONTENT_GROUPS: ContentNavGroup[] = ['company', 'help', 'legal'];
 export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
   const { isSuperAdmin } = useAuth();
   const { hasPermission, loading } = usePermissions();
-  const { pendingModeration } = useSidebarPendingCounts();
+  const { pendingModeration, unseenBusinessApplications, unseenSalonReviews } = useSidebarPendingCounts();
   const location = useLocation();
   const onContentSection = isContentAdminPath(location.pathname);
   const [contentOpen, setContentOpen] = useState(onContentSection);
@@ -85,6 +85,16 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
               {to === '/moderation' && pendingModeration > 0 && (
                 <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
                   {pendingModeration > 99 ? '99+' : pendingModeration}
+                </span>
+              )}
+              {to === '/business-applications' && unseenBusinessApplications > 0 && (
+                <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
+                  {unseenBusinessApplications > 99 ? '99+' : unseenBusinessApplications}
+                </span>
+              )}
+              {to === '/dealers' && unseenSalonReviews > 0 && (
+                <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
+                  {unseenSalonReviews > 99 ? '99+' : unseenSalonReviews}
                 </span>
               )}
             </NavLink>

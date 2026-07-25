@@ -9,5 +9,12 @@ export const LISTING_MEDIA = {
   videoTypes: ['video/mp4', 'video/quicktime'] as const,
 } as const;
 
+/** Business application docs — images + PDF (aligned with MediaService DOCUMENT). */
+export const BUSINESS_DOCUMENT_MEDIA = {
+  maxBytes: 10 * 1024 * 1024,
+  types: ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'] as const,
+} as const;
+
 export type ListingImageMime = (typeof LISTING_MEDIA.imageTypes)[number];
 export type ListingVideoMime = (typeof LISTING_MEDIA.videoTypes)[number];
+export type BusinessDocumentMime = (typeof BUSINESS_DOCUMENT_MEDIA.types)[number];

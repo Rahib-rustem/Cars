@@ -36,6 +36,16 @@ public class ImporterApplication {
     private String companyName;
     private String taxId;
     private String businessRegNo;
+    @Column(length = 100)
+    private String city;
+    @Column(length = 500)
+    private String address;
+    @Column(length = 300)
+    private String website;
+    @Column(length = 150)
+    private String contactPersonName;
+    @Column(columnDefinition = "TEXT")
+    private String notes;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(nullable = false, columnDefinition = "jsonb")

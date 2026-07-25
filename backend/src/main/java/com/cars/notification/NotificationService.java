@@ -107,6 +107,29 @@ public class NotificationService {
                 Map.of("reason", reason));
     }
 
+    public void businessApplicationApproved(Long userId, String companyName, boolean importer) {
+        String title = "Biznes müraciətiniz təsdiqləndi";
+        String message = importer
+                ? "\"" + companyName + "\" üçün idxalçı statusu aktivləşdirildi. İdarəetmə panelindən sifarişlə elan yerləşdirə bilərsiniz."
+                : "\"" + companyName + "\" üçün avtosalon statusu aktivləşdirildi. Növbəti addım — salon profilinizi tamamlayın.";
+        send(userId, NotificationType.SUCCESS, NotificationCategory.BUSINESS_APPROVED,
+                title,
+                message,
+                "/account/business",
+                Map.of("companyName", companyName, "importer", importer));
+    }
+
+    public void businessApplicationRejected(Long userId, String companyName, String reason) {
+        String message = StringUtils.hasText(reason)
+                ? "\"" + companyName + "\" müraciəti təsdiqlənmədi. Səbəb: " + reason
+                : "\"" + companyName + "\" müraciəti təsdiqlənmədi.";
+        send(userId, NotificationType.ERROR, NotificationCategory.BUSINESS_REJECTED,
+                "Biznes müraciətiniz qəbul edilmədi",
+                message,
+                "/account/business",
+                reason != null ? Map.of("companyName", companyName, "reason", reason) : Map.of("companyName", companyName));
+    }
+
     /** Notify seller that their listing was sent for moderation (next-step guidance). */
     public void listingSubmittedForSeller(Car car) {
         User seller = car.getSellerUser();

@@ -14,6 +14,11 @@ public record ImporterApplicationResponse(
         String companyName,
         String taxId,
         String businessRegNo,
+        String city,
+        String address,
+        String website,
+        String contactPersonName,
+        String notes,
         DealerBusinessType businessType,
         List<String> makes,
         List<String> documents,
@@ -32,13 +37,51 @@ public record ImporterApplicationResponse(
                 : ((applicant.getFirstName() == null ? "" : applicant.getFirstName()) + " "
                         + (applicant.getLastName() == null ? "" : applicant.getLastName())).trim();
         return new ImporterApplicationResponse(
-                application.getId(), application.getDealer() == null ? null : application.getDealer().getId(), application.getCompanyName(),
-                application.getTaxId(), application.getBusinessRegNo(), application.getBusinessType(), application.getMakes(),
-                application.getDocuments(), application.getStatus(), application.getReviewNote(),
-                application.getReviewedAt(), application.getCreatedAt(),
+                application.getId(),
+                application.getDealer() == null ? null : application.getDealer().getId(),
+                application.getCompanyName(),
+                application.getTaxId(),
+                application.getBusinessRegNo(),
+                application.getCity(),
+                application.getAddress(),
+                application.getWebsite(),
+                application.getContactPersonName(),
+                application.getNotes(),
+                application.getBusinessType(),
+                application.getMakes(),
+                application.getDocuments(),
+                application.getStatus(),
+                application.getReviewNote(),
+                application.getReviewedAt(),
+                application.getCreatedAt(),
                 applicantName == null || applicantName.isEmpty() ? null : applicantName,
                 applicant == null ? null : applicant.getPhone(),
                 applicant == null ? null : applicant.getEmail()
+        );
+    }
+
+    public ImporterApplicationResponse withDocuments(List<String> readableDocuments) {
+        return new ImporterApplicationResponse(
+                id,
+                dealerId,
+                companyName,
+                taxId,
+                businessRegNo,
+                city,
+                address,
+                website,
+                contactPersonName,
+                notes,
+                businessType,
+                makes,
+                readableDocuments,
+                status,
+                reviewNote,
+                reviewedAt,
+                createdAt,
+                applicantName,
+                applicantPhone,
+                applicantEmail
         );
     }
 }

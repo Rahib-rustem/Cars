@@ -40,8 +40,8 @@ export const termsAz: LegalPageContent = {
       title: '2. Hesablar və autentifikasiya',
       variant: 'section',
       paragraphs: [
-        '2.1. Alıcılar telefon nömrəsi və SMS OTP ilə, dilerlər isə e-poçt və şifrə ilə autentifikasiya olunur.',
-        '2.2. Hər telefon nömrəsi yalnız bir alıcı hesabına bağlana bilər.',
+        '2.1. Alıcılar mobil nömrə və SMS OTP ilə, dilerlər isə e-poçt və şifrə ilə autentifikasiya olunur.',
+        '2.2. Hər mobil nömrə yalnız bir alıcı hesabına bağlana bilər.',
         '2.3. İstifadəçi təqdim etdiyi məlumatların düzgünlüyünə və hesab təhlükəsizliyinə görə məsuliyyət daşıyır.',
         '2.4. OTP kodu, şifrə və giriş məlumatlarını üçüncü şəxslərlə paylaşmaq qadağandır.',
         '2.5. Operator saxta hesabları, bot fəaliyyətini və qaydaları pozan hesabları məhdudlaşdıra və ya bağlaya bilər.',
@@ -117,7 +117,7 @@ export const privacyAz: LegalPageContent = {
       title: '2. Hansı məlumatlar toplanır',
       variant: 'section',
       paragraphs: [
-        '2.1. Hesab məlumatları: telefon nömrəsi (OTP), e-poçt və şirkət adı (dilerlər).',
+        '2.1. Hesab məlumatları: mobil nömrə (OTP), e-poçt və şirkət adı (dilerlər).',
         '2.2. Elan məlumatları: şəkillər, video, texniki göstəricilər, qiymət, şəhər.',
         '2.3. Texniki məlumatlar: IP ünvanı, brauzer tipi, sessiya, dil seçimi, cookie.',
         '2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular.',

@@ -38,6 +38,8 @@ import {
 import { formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
+import { useSidebarPendingCounts } from '@/shared/hooks/useSidebarPendingCounts';
+import { ADMIN_UNSEEN_CHANGED_EVENT, getUnseenDealerIds } from '@/shared/utils/adminUnseen';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { IconAction } from '@/shared/components/IconAction';
@@ -519,6 +521,7 @@ function reviewFromDealer(d: AdminDealer): AdminSalonReview {
 function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
   const { hasPermission } = usePermissions();
   const canUpdate = hasPermission('dealers.update');
+  const { markDealerAsSeen, markSalonReviewAsSeen } = useSidebarPendingCounts();
   const [filter, setFilter] = useState<DealerListFilter>(DLF.ALL);
   const table = useServerTable(20);
   const [verifyDealer] = useVerifyDealerMutation();
@@ -538,6 +541,26 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
   const [loadingId, setLoadingId] = useState<number | null>(null);
   const [detail, setDetail] = useState<AdminSalonReview | null>(null);
   const [brandAuthorizationDealerId, setBrandAuthorizationDealerId] = useState<number | null>(null);
+  const [seenTick, setSeenTick] = useState(0);
+  const unseenDealerIds = useMemo(() => new Set(getUnseenDealerIds()), [seenTick]);
+
+  useEffect(() => {
+    const onChange = () => setSeenTick((n) => n + 1);
+    window.addEventListener(ADMIN_UNSEEN_CHANGED_EVENT, onChange);
+    return () => window.removeEventListener(ADMIN_UNSEEN_CHANGED_EVENT, onChange);
+  }, []);
+
+  function viewDealer(d: AdminDealer) {
+    markDealerAsSeen(d.id);
+    setSeenTick((n) => n + 1);
+    onEdit(d);
+  }
+
+  function viewBrandAuth(dealerId: number) {
+    markDealerAsSeen(dealerId);
+    setSeenTick((n) => n + 1);
+    setBrandAuthorizationDealerId(dealerId);
+  }
 
   useEffect(() => {
     table.setPage(0);
@@ -556,7 +579,12 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
         sortable: true,
         render: (d) => (
           <div>
-            <p className="font-medium text-gray-900">{d.companyName}</p>
+            <p className="inline-flex items-center gap-2 font-medium text-gray-900">
+              {d.companyName}
+              {unseenDealerIds.has(d.id) && (
+                <span className="h-2 w-2 shrink-0 rounded-full bg-red-500" aria-hidden />
+              )}
+            </p>
             <p className="text-xs text-gray-400">{d.city ?? '—'}</p>
           </div>
         ),
@@ -619,7 +647,7 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
         render: (d) => <span className="text-gray-500">{formatShortDate(d.createdAt)}</span>,
       },
     ],
-    [],
+    [unseenDealerIds],
   );
 
   function findReview(dealerId: number): AdminSalonReview | undefined {
@@ -627,6 +655,9 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
   }
 
   async function openReview(d: AdminDealer) {
+    markDealerAsSeen(d.id);
+    markSalonReviewAsSeen(d.id);
+    setSeenTick((n) => n + 1);
     try {
       const [freshDealer, reviews] = await Promise.all([
         fetchDealer(d.id).unwrap(),
@@ -724,19 +755,19 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
         pagination={table.paginationProps(page)}
         rowKey="id"
         onRowClick={(d) => {
-          if (canUpdate) onEdit(d);
+          if (canUpdate) viewDealer(d);
         }}
         actions={(d) => {
           const pending = isSalonPending(d);
           return (
             <div className="flex flex-nowrap items-center gap-1">
               <PermissionGate permission="dealers.update">
-                <IconAction title={t('action.edit')} onClick={() => onEdit(d)}>
+                <IconAction title={t('action.edit')} onClick={() => viewDealer(d)}>
                   <EditIcon size={16} />
                 </IconAction>
                 <IconAction
                   title={t('admin.dealers.brandAuthorizations')}
-                  onClick={() => setBrandAuthorizationDealerId(d.id)}
+                  onClick={() => viewBrandAuth(d.id)}
                 >
                   <BadgeCheckIcon size={16} />
                 </IconAction>
@@ -821,6 +852,7 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
 function SalonReviewsTab() {
   const table = useServerTable(20);
   const toast = useToast();
+  const { markSalonReviewAsSeen } = useSidebarPendingCounts();
   const { data: page, isLoading, isFetching } = useGetSalonReviewsQuery(table.queryParams);
   const [approve] = useApproveSalonReviewMutation();
   const [reject] = useRejectSalonReviewMutation();
@@ -936,7 +968,13 @@ function SalonReviewsTab() {
         actions={(r) => (
           <PermissionGate permission="dealers.update">
             <div className="flex flex-nowrap items-center gap-1">
-              <IconAction title={t('admin.salon.review')} onClick={() => setDetail(r)}>
+              <IconAction
+                title={t('admin.salon.review')}
+                onClick={() => {
+                  markSalonReviewAsSeen(r.dealerId);
+                  setDetail(r);
+                }}
+              >
                 <EyeIcon size={16} />
               </IconAction>
               <IconAction

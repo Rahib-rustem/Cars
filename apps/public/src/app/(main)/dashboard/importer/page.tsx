@@ -1,12 +1,6 @@
-import type { Metadata } from 'next';
-import { BusinessApplicationView } from '@/modules/dashboard/views/BusinessApplicationView';
-import { getServerT } from '@/shared/i18n/getServerT';
+import { redirect } from 'next/navigation';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getServerT();
-  return { title: t('importer.title'), robots: { index: false, follow: false } };
-}
-
+/** Importer applications temporarily disabled in the public app. */
 export default function ImporterApplicationPage() {
-  return <BusinessApplicationView fixedType="IMPORTER" />;
+  redirect('/dashboard');
 }

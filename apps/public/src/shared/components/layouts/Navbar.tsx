@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
@@ -26,26 +26,6 @@ function displayAccountEmail(email: string | null | undefined): string | null {
 function displayPhone(phone: string | null | undefined): string | null {
   if (!phone?.trim()) return null;
   return formatAzPhoneDisplay(phone) || null;
-}
-
-function NavLinkItem({
-  href,
-  children,
-  onClick,
-}: {
-  href: string;
-  children: ReactNode;
-  onClick?: () => void;
-}) {
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
-    >
-      {children}
-    </Link>
-  );
 }
 
 function UserAvatarButton() {
@@ -88,10 +68,6 @@ export function Navbar() {
         <Link href="/" className="mr-2 flex shrink-0 items-center" aria-label="Avtoline">
           <AvtolineLogo />
         </Link>
-
-        <nav className="hidden items-center gap-6 md:flex">
-          <NavLinkItem href="/dealers">{t('nav.dealers')}</NavLinkItem>
-        </nav>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
           {user && <NotificationBell />}
@@ -176,13 +152,6 @@ export function Navbar() {
       {menuOpen && (
         <nav className="border-t border-gray-100 bg-white px-4 py-3 md:hidden">
           <div className="flex flex-col gap-1">
-            <Link
-              href="/dealers"
-              className="rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t('nav.dealers')}
-            </Link>
             <Link
               href="/account/favorites"
               className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"

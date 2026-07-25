@@ -144,7 +144,7 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
         inputMode="tel"
         autoComplete="tel-national"
         placeholder={t('auth.phone.placeholder')}
-        hint={error ? undefined : t('auth.phone.hint')}
+        hint={error || !t('auth.phone.hint') ? undefined : t('auth.phone.hint')}
         value={formatAzPhoneDisplay(phone)}
         onChange={(e) => {
           setPhone(parseAzPhoneInput(e.target.value));

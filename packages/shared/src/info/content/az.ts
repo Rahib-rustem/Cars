@@ -119,7 +119,7 @@ const az: InfoPageContentMap = {
             id: 'favorites',
             question: 'Seçilmiş elanları necə saxlayım?',
             answer:
-              'Telefon nömrənizlə daxil olduqdan sonra elan kartındakı ürək ikonuna klikləyin. Maksimum 50 elan saxlaya bilərsiniz.',
+              'Mobil nömrənizlə daxil olduqdan sonra elan kartındakı ürək ikonuna klikləyin. Maksimum 50 elan saxlaya bilərsiniz.',
           },
           {
             id: 'inquiry',
@@ -171,8 +171,8 @@ const az: InfoPageContentMap = {
         items: [
           {
             id: 'one-phone',
-            question: 'Bir telefon nömrəsi ilə neçə hesab açıla bilər?',
-            answer: 'Hər telefon nömrəsi yalnız bir alıcı hesabına bağlana bilər. Bu, etibarlılıq və təhlükəsizlik üçündür.',
+            question: 'Bir mobil nömrə ilə neçə hesab açıla bilər?',
+            answer: 'Hər mobil nömrə yalnız bir alıcı hesabına bağlana bilər. Bu, etibarlılıq və təhlükəsizlik üçündür.',
           },
           {
             id: 'delete',
@@ -184,7 +184,7 @@ const az: InfoPageContentMap = {
             id: 'data',
             question: 'Hansı məlumatlarım toplanır?',
             answer:
-              'Telefon, e-poçt (dilerlər üçün), elan məlumatları və platformadan istifadə statistikası. Ətraflı məlumat üçün Məxfilik Siyasətinə baxın.',
+              'Mobil nömrə, e-poçt (dilerlər üçün), elan məlumatları və platformadan istifadə statistikası. Ətraflı məlumat üçün Məxfilik Siyasətinə baxın.',
           },
         ],
       },
@@ -351,7 +351,7 @@ const az: InfoPageContentMap = {
         id: 'register',
         title: '2. Qeydiyyat',
         paragraphs: [
-          'Şirkət adı, e-poçt, şifrə və telefon ilə qeydiyyatdan keçin. E-poçtu təsdiqlədikdən sonra kabinet açılır və elan yerləşdirə bilərsiniz.',
+          'Şirkət adı, e-poçt, şifrə və mobil nömrə ilə qeydiyyatdan keçin. E-poçtu təsdiqlədikdən sonra kabinet açılır və elan yerləşdirə bilərsiniz.',
         ],
       },
       {
@@ -374,7 +374,7 @@ const az: InfoPageContentMap = {
           'Salon — doğrulanmış biznes',
           'Rəsmi — brend autorizasiyası təsdiqlənib',
           'Kreditdədir — elan səviyyəsində, faiz dərəcəsi göstərilir',
-          'Telefon təsdiqlənib — OTP ilə yoxlanmış nömrə',
+          'Mobil nömrə təsdiqlənib — OTP ilə yoxlanmış nömrə',
         ],
       },
       {

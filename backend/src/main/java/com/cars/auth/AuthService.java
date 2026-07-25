@@ -102,7 +102,8 @@ public class AuthService {
         Long dealerId = dealerRepository.findByUserId(user.getId())
                 .map(Dealer::getId)
                 .orElse(null);
-        return buildAuthResponse(user, dealerId, null);
+        // Fresh JWT so role upgrades (e.g. buyer → dealer) apply without re-login.
+        return buildAuthResponse(user, dealerId);
     }
 
     @Transactional

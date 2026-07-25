@@ -5,6 +5,8 @@ import com.cars.common.ErrorCode;
 import com.cars.common.SlugService;
 import com.cars.dealer.dto.ImporterApplicationRequest;
 import com.cars.dealer.dto.ImporterApplicationResponse;
+import com.cars.media.MediaService;
+import com.cars.notification.NotificationService;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import com.cars.user.Role;
@@ -15,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -25,11 +28,14 @@ public class ImporterApplicationService {
     private final DealerBrandAuthorizationRepository authorizationRepository;
     private final UserRepository userRepository;
     private final SlugService slugService;
+    private final NotificationService notificationService;
+    private final MediaService mediaService;
+    private final DealerVerificationRepository verificationRepository;
 
     @Transactional(readOnly = true)
     public ImporterApplicationResponse getForDealer(Long userId) {
         return importerApplicationRepository.findFirstByUserIdOrderByCreatedAtDesc(userId)
-                .map(ImporterApplicationResponse::from)
+                .map(this::toResponse)
                 .orElse(null);
     }
 
@@ -45,6 +51,10 @@ public class ImporterApplicationService {
         if (businessType == DealerBusinessType.IMPORTER && makes.isEmpty()) {
             throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
         }
+        if (businessType == DealerBusinessType.SHOWROOM
+                && (request.address() == null || request.address().isBlank())) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
+        }
         ImporterApplication application = importerApplicationRepository
                 .findFirstByUserIdOrderByCreatedAtDesc(userId)
                 .filter(current -> current.getStatus() == ImporterApplicationStatus.PENDING)
@@ -54,19 +64,34 @@ public class ImporterApplicationService {
         application.setCompanyName(request.companyName().trim());
         application.setTaxId(trimToNull(request.taxId()));
         application.setBusinessRegNo(trimToNull(request.businessRegNo()));
+        application.setCity(request.city().trim());
+        application.setAddress(trimToNull(request.address()));
+        application.setWebsite(trimToNull(request.website()));
+        application.setContactPersonName(request.contactPersonName().trim());
+        application.setNotes(trimToNull(request.notes()));
         application.setMakes(makes);
         application.setDocuments(request.documents().stream().map(String::trim).distinct().toList());
         application.setStatus(ImporterApplicationStatus.PENDING);
         application.setReviewNote(null);
         application.setReviewedAt(null);
         application.setReviewedBy(null);
-        return ImporterApplicationResponse.from(importerApplicationRepository.save(application));
+        return toResponse(importerApplicationRepository.save(application));
     }
 
     @Transactional(readOnly = true)
     public Page<ImporterApplicationResponse> pending(Pageable pageable) {
         return importerApplicationRepository.findByStatusOrderByCreatedAtAsc(ImporterApplicationStatus.PENDING, pageable)
-                .map(ImporterApplicationResponse::from);
+                .map(this::toResponse);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Long> pendingIds() {
+        return importerApplicationRepository.findIdsByStatusOrderByCreatedAtAsc(ImporterApplicationStatus.PENDING);
+    }
+
+    @Transactional(readOnly = true)
+    public long pendingCount() {
+        return importerApplicationRepository.countByStatus(ImporterApplicationStatus.PENDING);
     }
 
     @Transactional
@@ -95,6 +120,9 @@ public class ImporterApplicationService {
         if (businessType == DealerBusinessType.IMPORTER) {
             // Showrooms stay unverified here — they go through the salon review pipeline.
             dealer.setVerified(true);
+        } else {
+            // Prefill salon profile basics from the business application; logo/cover come later.
+            seedShowroomProfileFromApplication(dealer, application, user);
         }
         dealerRepository.save(dealer);
         if (user.getRole() == Role.BUYER) {
@@ -124,7 +152,13 @@ public class ImporterApplicationService {
         application.setReviewNote(null);
         application.setReviewedBy(admin);
         application.setReviewedAt(LocalDateTime.now());
-        return ImporterApplicationResponse.from(importerApplicationRepository.save(application));
+        ImporterApplication saved = importerApplicationRepository.save(application);
+        notificationService.businessApplicationApproved(
+                user.getId(),
+                application.getCompanyName(),
+                businessType == DealerBusinessType.IMPORTER
+        );
+        return toResponse(saved);
     }
 
     @Transactional
@@ -134,7 +168,63 @@ public class ImporterApplicationService {
         application.setReviewNote(trimToNull(reason));
         application.setReviewedBy(admin);
         application.setReviewedAt(LocalDateTime.now());
-        return ImporterApplicationResponse.from(importerApplicationRepository.save(application));
+        ImporterApplication saved = importerApplicationRepository.save(application);
+        notificationService.businessApplicationRejected(
+                application.getUser().getId(),
+                application.getCompanyName(),
+                application.getReviewNote()
+        );
+        return toResponse(saved);
+    }
+
+    private ImporterApplicationResponse toResponse(ImporterApplication application) {
+        ImporterApplicationResponse base = ImporterApplicationResponse.from(application);
+        return base.withDocuments(mediaService.toReadableUrls(base.documents()));
+    }
+
+    /**
+     * After business approval, showroom dealers open salon profile with company fields
+     * already filled. Logo / cover / description are completed on /dashboard/verification.
+     */
+    private void seedShowroomProfileFromApplication(Dealer dealer, ImporterApplication application, User user) {
+        if (application.getCity() != null && !application.getCity().isBlank()) {
+            dealer.setCity(application.getCity().trim());
+        }
+        if (application.getAddress() != null && !application.getAddress().isBlank()) {
+            dealer.setAddress(application.getAddress().trim());
+        }
+        if (application.getWebsite() != null && !application.getWebsite().isBlank()) {
+            dealer.setWebsite(application.getWebsite().trim());
+        }
+        if ((dealer.getPhone() == null || dealer.getPhone().isBlank()) && user.getPhone() != null) {
+            dealer.setPhone(user.getPhone());
+        }
+        SalonStatus status = dealer.getSalonStatus() != null ? dealer.getSalonStatus() : SalonStatus.NONE;
+        if (status == SalonStatus.NONE) {
+            dealer.setSalonStatus(SalonStatus.DRAFT);
+        }
+        ensureBusinessVerificationSeed(dealer, application);
+    }
+
+    private void ensureBusinessVerificationSeed(Dealer dealer, ImporterApplication application) {
+        var existing = verificationRepository.findFirstByDealerIdOrderByCreatedAtDesc(dealer.getId());
+        DealerVerificationRequest ver = existing.orElseGet(() -> DealerVerificationRequest.builder()
+                .dealer(dealer)
+                .status("PENDING")
+                .build());
+        if (application.getTaxId() != null && !application.getTaxId().isBlank()) {
+            ver.setTaxId(application.getTaxId().trim());
+        }
+        if (application.getBusinessRegNo() != null && !application.getBusinessRegNo().isBlank()) {
+            ver.setBusinessRegNo(application.getBusinessRegNo().trim());
+        }
+        if (application.getAddress() != null && !application.getAddress().isBlank()) {
+            ver.setShowroomAddress(application.getAddress().trim());
+        }
+        if (application.getDocuments() != null && !application.getDocuments().isEmpty()) {
+            ver.setDocuments(new ArrayList<>(application.getDocuments()));
+        }
+        verificationRepository.save(ver);
     }
 
     private User requireUser(Long userId) {
