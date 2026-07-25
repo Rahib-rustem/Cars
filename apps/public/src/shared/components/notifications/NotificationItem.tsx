@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@/design-system';
+import { Button, cn } from '@/design-system';
 import type { Notification, NotificationType } from '@cars/types';
 import { CheckIcon, XIcon, InfoIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -35,52 +35,52 @@ export function NotificationItem({ notification, onClick, onDelete }: Props) {
 
   return (
     <div
-      role="button"
-      tabIndex={0}
-      onClick={() => onClick(notification)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') onClick(notification);
-      }}
       className={cn(
-        'group flex cursor-pointer items-start gap-3 border-b border-gray-50 px-4 py-3 transition-colors hover:bg-gray-50',
+        'group flex items-start border-b border-gray-50 transition-colors hover:bg-gray-50',
         !notification.read && 'bg-primary-50/40',
       )}
     >
-      <div
-        className={cn(
-          'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full',
-          TYPE_STYLES[notification.type],
-        )}
+      <Button
+        type="button"
+        variant="ghost"
+        onClick={() => onClick(notification)}
+        className="h-auto min-w-0 flex-1 justify-start gap-3 rounded-none px-4 py-3 text-left hover:bg-transparent"
       >
-        <TypeIcon type={notification.type} />
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <p
+        <div
           className={cn(
-            'text-sm',
-            notification.read ? 'text-gray-700' : 'font-semibold text-gray-900',
+            'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full',
+            TYPE_STYLES[notification.type],
           )}
         >
-          {notification.title}
-        </p>
-        <p className="mt-0.5 line-clamp-2 text-xs text-gray-500">{notification.message}</p>
-        <p className="mt-1 text-xs text-gray-400">
-          {formatRelativeTime(notification.createdAt, t)}
-        </p>
-      </div>
+          <TypeIcon type={notification.type} />
+        </div>
 
-      <button
+        <div className="min-w-0 flex-1">
+          <p
+            className={cn(
+              'text-sm',
+              notification.read ? 'text-gray-700' : 'font-semibold text-gray-900',
+            )}
+          >
+            {notification.title}
+          </p>
+          <p className="mt-0.5 line-clamp-2 text-xs font-normal text-gray-500">{notification.message}</p>
+          <p className="mt-1 text-xs font-normal text-gray-400">
+            {formatRelativeTime(notification.createdAt, t)}
+          </p>
+        </div>
+      </Button>
+
+      <Button
         type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onDelete(notification.id);
-        }}
-        className="shrink-0 rounded p-1 text-gray-300 opacity-0 transition-opacity hover:text-gray-500 group-hover:opacity-100"
+        variant="ghost"
+        size="icon"
+        onClick={() => onDelete(notification.id)}
+        className="mr-2 mt-2 h-7 w-7 shrink-0 text-gray-300 opacity-0 hover:bg-transparent hover:text-gray-500 group-hover:opacity-100"
         aria-label={t('common.close')}
       >
         <XIcon size={14} />
-      </button>
+      </Button>
     </div>
   );
 }

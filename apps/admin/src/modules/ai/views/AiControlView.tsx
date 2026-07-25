@@ -30,10 +30,30 @@ import { getTableLabels } from '@/shared/utils/tableLabels';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { useToast } from '@cars/ui/overlays';
 
+function statusLabel(status: string): string {
+  switch (status) {
+    case 'ONLINE':
+      return t('status.online');
+    case 'OFFLINE':
+      return t('status.offline');
+    case 'ACTIVE':
+      return t('status.active');
+    case 'PAST_DUE':
+      return t('status.pastDue');
+    case 'DISABLED':
+      return t('status.disabled');
+    case 'UNKNOWN':
+      return t('status.unknown');
+    default:
+      return status;
+  }
+}
+
 function statusBadge(status: string) {
-  if (status === 'ONLINE' || status === 'ACTIVE') return <Badge variant="green">{status}</Badge>;
-  if (status === 'PAST_DUE' || status === 'OFFLINE') return <Badge variant="red">{status}</Badge>;
-  return <Badge variant="gray">{status}</Badge>;
+  const label = statusLabel(status);
+  if (status === 'ONLINE' || status === 'ACTIVE') return <Badge variant="green">{label}</Badge>;
+  if (status === 'PAST_DUE' || status === 'OFFLINE') return <Badge variant="red">{label}</Badge>;
+  return <Badge variant="gray">{label}</Badge>;
 }
 
 function toLocalInput(iso: string | null | undefined): string {
@@ -266,10 +286,10 @@ export function AiControlView() {
                         }))
                       }
                       options={[
-                        { value: 'ACTIVE', label: 'ACTIVE' },
-                        { value: 'PAST_DUE', label: 'PAST_DUE' },
-                        { value: 'DISABLED', label: 'DISABLED' },
-                        { value: 'UNKNOWN', label: 'UNKNOWN' },
+                        { value: 'ACTIVE', label: t('status.active') },
+                        { value: 'PAST_DUE', label: t('status.pastDue') },
+                        { value: 'DISABLED', label: t('status.disabled') },
+                        { value: 'UNKNOWN', label: t('status.unknown') },
                       ]}
                     />
                     <Input

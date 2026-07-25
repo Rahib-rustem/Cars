@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FuelType, Transmission, VehicleVariant } from '@cars/types';
 import { Button, cn, Input, SpecFieldsSkeleton } from '@/design-system';
 import { CheckIcon } from '@cars/ui/icons';
-import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
+import { fuelTypeKey, transmissionTypeKey } from '@cars/shared';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 import { getFuelOptions, getTransmissionOptions } from './listingFormIcons';
@@ -194,18 +194,18 @@ export function EngineSpecCascade({
       if (!v.fuelType || seen.has(v.fuelType)) continue;
       seen.set(v.fuelType, {
         key: v.fuelType,
-        label: FUEL_TYPE_LABELS[v.fuelType as FuelType] ?? v.fuelType,
+        label: t(fuelTypeKey(v.fuelType as FuelType)),
       });
     }
     return [...seen.values()];
-  }, [variants]);
+  }, [variants, t]);
 
   const engineOptions = useMemo(() => {
     if (!fuelType) return [];
     const seen = new Map<string, MenuOption>();
     for (const v of variants) {
       if (!matchesVariant(v, fuelType, null, null) || v.engineVolume == null) continue;
-      const label = `${ccToLiters(v.engineVolume)} L`;
+      const label = `${ccToLiters(v.engineVolume)} ${t('listing.unit.liters')}`;
       if (seen.has(label)) continue;
       seen.set(label, {
         key: String(v.engineVolume),
@@ -214,7 +214,7 @@ export function EngineSpecCascade({
       });
     }
     return [...seen.values()].sort((a, b) => Number(a.key) - Number(b.key));
-  }, [variants, fuelType]);
+  }, [variants, fuelType, t]);
 
   const hpOptions = useMemo(() => {
     if (!fuelType) return [];
@@ -242,23 +242,23 @@ export function EngineSpecCascade({
       if (seen.has(v.transmission)) continue;
       seen.set(v.transmission, {
         key: v.transmission,
-        label: TRANSMISSION_LABELS[v.transmission as Transmission] ?? v.transmission,
+        label: t(transmissionTypeKey(v.transmission as Transmission)),
       });
     }
     return [...seen.values()];
-  }, [variants, fuelType, engineOptions.length, hpOptions.length, selectedEngineCc, selectedPower]);
+  }, [variants, fuelType, engineOptions.length, hpOptions.length, selectedEngineCc, selectedPower, t]);
 
   const needsEngine = engineOptions.length > 0;
   const needsHp = hpOptions.length > 0;
   const needsTransmission = transmissionOptions.length > 0;
 
   const legacyFuelOptions = useMemo(
-    () => getFuelOptions().map((o) => ({ id: o.value, name: o.label })),
-    [],
+    () => getFuelOptions(t).map((o) => ({ id: o.value, name: o.label })),
+    [t],
   );
   const legacyTransmissionOptions = useMemo(
-    () => getTransmissionOptions().map((o) => ({ id: o.value, name: o.label })),
-    [],
+    () => getTransmissionOptions(t).map((o) => ({ id: o.value, name: o.label })),
+    [t],
   );
 
   if (loading) {
@@ -276,9 +276,9 @@ export function EngineSpecCascade({
           />
         </SpecSection>
         <Input
-          label={`${t('car.engine')} (L)`}
+          label={`${t('car.engine')} (${t('listing.unit.liters')})`}
           type="number"
-          placeholder="2.0"
+          placeholder={t('listing.placeholder.engineSize')}
           step="0.1"
           min={0}
           value={engineSize}
@@ -287,7 +287,7 @@ export function EngineSpecCascade({
         <Input
           label={t('car.hp')}
           type="number"
-          placeholder="150"
+          placeholder={t('listing.placeholder.horsepower')}
           min={0}
           value={horsepower}
           onChange={(e) => onChange({ horsepower: e.target.value })}
@@ -319,7 +319,7 @@ export function EngineSpecCascade({
       </SpecSection>
 
       {needsEngine && (
-        <SpecSection label={`${t('car.engine')} (L)`}>
+        <SpecSection label={`${t('car.engine')} (${t('listing.unit.liters')})`}>
           <SpecOptionGrid
             options={engineOptions}
             value={engineValue}

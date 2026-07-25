@@ -1,6 +1,10 @@
 import type { Car, DealerPublic } from '@cars/types';
-import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '../index';
-import { absoluteUrl, getSiteUrl, SITE_NAME } from './site';
+import type { FaqPageContent } from '../info/types';
+import { fuelTypeKey, transmissionTypeKey } from '../index';
+import { getT } from '../i18n';
+import { absoluteUrl, getSiteUrl, SITE_NAME, SITE_SUPPORT_EMAIL } from './site';
+
+const tAz = getT('az');
 
 /** Strip undefined/null keys — keeps JSON-LD clean for crawlers */
 function compact<T extends Record<string, unknown>>(obj: T): T {
@@ -33,8 +37,8 @@ export function carListingSchema(car: Car) {
       value: car.mileage,
       unitCode: 'KMT',
     },
-    fuelType: FUEL_TYPE_LABELS[car.fuelType] ?? car.fuelType,
-    vehicleTransmission: TRANSMISSION_LABELS[car.transmission] ?? car.transmission,
+    fuelType: tAz(fuelTypeKey(car.fuelType)),
+    vehicleTransmission: tAz(transmissionTypeKey(car.transmission)),
     color: car.color,
     numberOfDoors: car.doors ?? undefined,
     bodyType: car.bodyType ?? undefined,
@@ -53,9 +57,8 @@ export function carListingSchema(car: Car) {
           : 'https://schema.org/OutOfStock',
       url: absoluteUrl(`/cars/${car.slug}`),
       seller: compact({
-        '@type': 'AutoDealer',
-        name: car.dealerName,
-        url: car.dealerSlug ? absoluteUrl(`/dealers/${car.dealerSlug}`) : undefined,
+        '@type': car.dealerId != null ? 'AutoDealer' : 'Person',
+        name: car.dealerName || car.ownerName || car.contactName || undefined,
       }),
     },
   });
@@ -95,12 +98,33 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
+/** Sitewide Organization — use on homepage (with WebSite). */
+export function organizationSchema() {
+  return compact({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: getSiteUrl(),
+    logo: absoluteUrl('/og-default.jpg'),
+    email: SITE_SUPPORT_EMAIL,
+  });
+}
+
+/**
+ * WebSite schema. SearchAction points at the cars catalog (make filter),
+ * which matches how discovery works on Avtoline today.
+ */
 export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
     url: getSiteUrl(),
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: getSiteUrl(),
+    },
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -110,4 +134,53 @@ export function websiteSchema() {
       'query-input': 'required name=search_term_string',
     },
   };
+}
+
+export function faqPageSchema(content: FaqPageContent) {
+  const entities = content.categories.flatMap((category) =>
+    category.items.map((item) => ({
+      '@type': 'Question' as const,
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer' as const,
+        text: item.answer,
+      },
+    })),
+  );
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entities,
+  };
+}
+
+/** ItemList for the first page of listing results (home /cars). */
+export function carItemListSchema(cars: Car[], listPath: string = '/cars') {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: cars.map((car, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: absoluteUrl(car.slug ? `/cars/${car.slug}` : `/cars/${car.id}`),
+      name: `${car.year} ${car.make} ${car.model}`,
+    })),
+    url: absoluteUrl(listPath),
+  };
+}
+
+export function collectionPageSchema(name: string, path: string, description?: string) {
+  return compact({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description: description ?? undefined,
+    url: absoluteUrl(path),
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: getSiteUrl(),
+    },
+  });
 }

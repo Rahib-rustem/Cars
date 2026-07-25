@@ -34,5 +34,5 @@ export {
   SalonVerificationSkeleton,
   AuthCardSkeleton,
 } from './skeletons';
-// Client-only components (DataTable, Checkbox) live in @cars/ui/data-table
+// Client-only components (DataTable, Checkbox, Radio) live in @cars/ui/data-table
 // so Next.js server components can import this barrel safely.

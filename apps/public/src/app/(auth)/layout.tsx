@@ -3,10 +3,9 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/design-system';
+import { Button, AuthCardSkeleton } from '@/design-system';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { AuthCardSkeleton } from '@cars/ui/components';
 import { ArrowLeftIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
 
@@ -57,7 +56,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <Link
             href="/"
             className="mx-auto inline-flex items-center"
-            aria-label={t('nav.home')}
+            aria-label={t('nav.brand')}
           >
             <AvtolineLogo size="sm" />
           </Link>
@@ -65,7 +64,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <span className="w-[5.5rem] shrink-0" aria-hidden />
         </div>
       </header>
-      {children}
+      <main id="main-content" className="flex-1" tabIndex={-1}>
+        {children}
+      </main>
     </div>
   );
 }

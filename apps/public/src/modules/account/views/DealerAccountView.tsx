@@ -151,7 +151,7 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
   return (
     <div className="space-y-6">
       {showDashboardBreadcrumb && (
-        <nav className="text-sm text-gray-500" aria-label="Breadcrumb">
+        <nav className="text-sm text-gray-500" aria-label={t('nav.breadcrumb')}>
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
               <Link href="/dashboard" className="hover:text-primary-600 hover:underline">
@@ -224,7 +224,7 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
               setEmailStatus(AsyncStatus.IDLE);
               setEmailError('');
             }}
-            placeholder="name@example.com"
+            placeholder={t('account.email.placeholder')}
             hint={t('account.email.hint')}
             error={emailError || undefined}
             autoComplete="email"
@@ -257,11 +257,13 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
               label={t('dealer.contact')}
               value={form.phone}
               onChange={(phone) => setForm((f) => ({ ...f, phone }))}
+              placeholder={t('auth.phone.placeholder')}
             />
             <PhoneInput
               label={t('dealer.whatsapp')}
               value={form.whatsapp}
               onChange={(whatsapp) => setForm((f) => ({ ...f, whatsapp }))}
+              placeholder={t('auth.phone.placeholder')}
             />
             <Input
               label={t('dealer.location')}
@@ -282,13 +284,13 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
               label={t('dealer.website')}
               value={form.website}
               onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
-              placeholder="https://"
+              placeholder={t('common.placeholder.url')}
             />
             <Input
               label={t('account.workingHours')}
               value={form.workingHours}
               onChange={(e) => setForm((f) => ({ ...f, workingHours: e.target.value }))}
-              placeholder="09:00–18:00"
+              placeholder={t('account.workingHours.placeholder')}
             />
           </div>
           <Textarea

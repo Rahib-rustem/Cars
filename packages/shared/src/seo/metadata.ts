@@ -1,6 +1,9 @@
 import type { Car, DealerPublic } from '@cars/types';
-import { formatMileage, formatPrice, FUEL_TYPE_LABELS } from '../index';
-import { absoluteUrl, SITE_NAME } from './site';
+import { formatMileage, formatPrice, fuelTypeKey } from '../index';
+import { getT } from '../i18n';
+import { absoluteUrl, defaultOgImage, SITE_NAME } from './site';
+
+const tAz = getT('az');
 
 /** Framework-agnostic metadata shape — mapped to Next.js Metadata in pages */
 export interface PageMeta {
@@ -28,12 +31,12 @@ export function buildCarPageMeta(car: Car): PageMeta {
   const title = `${car.year} ${car.make} ${car.model} — ${formatPrice(car.price, car.priceCurrency ?? 'AZN')}`;
   const description =
     car.description?.slice(0, 155) ??
-    `${car.year} ${car.make} ${car.model} satılır. ${formatMileage(car.mileage)} · ${FUEL_TYPE_LABELS[car.fuelType]} · ${car.location ?? 'Azərbaycan'}. ${car.dealerName}.`;
+    `${car.year} ${car.make} ${car.model} satılır. ${formatMileage(car.mileage)} · ${tAz(fuelTypeKey(car.fuelType))} · ${car.location ?? 'Azərbaycan'}. ${car.dealerName}.`;
 
   const canonical = absoluteUrl(`/cars/${car.slug}`);
   const ogImage = car.primaryImageUrl
     ? [{ url: car.primaryImageUrl, width: 1200, height: 630, alt: title }]
-    : undefined;
+    : [defaultOgImage(title)];
 
   return {
     title,
@@ -52,7 +55,7 @@ export function buildCarPageMeta(car: Car): PageMeta {
       card: 'summary_large_image',
       title,
       description,
-      images: car.primaryImageUrl ? [car.primaryImageUrl] : undefined,
+      images: car.primaryImageUrl ? [car.primaryImageUrl] : [defaultOgImage(title).url],
     },
   };
 }
@@ -100,5 +103,31 @@ export function toNextMetadata(meta: PageMeta) {
     alternates: { canonical: meta.canonical },
     openGraph: meta.openGraph,
     twitter: meta.twitter,
+  };
+}
+
+/** Hub / catalog page meta from already-localized title & description. */
+export function buildHubPageMeta(title: string, description: string, path: string): PageMeta {
+  const canonical = absoluteUrl(path);
+  const og = defaultOgImage(title);
+  return {
+    title,
+    description,
+    canonical,
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      siteName: SITE_NAME,
+      locale: 'az_AZ',
+      url: canonical,
+      images: [og],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [og.url],
+    },
   };
 }

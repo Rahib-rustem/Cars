@@ -1,7 +1,7 @@
 'use client';
 
 import { AuthGuard } from '@/shared/components/guards/AuthGuard';
-import { AccountView } from '@/modules/dashboard/views/AccountView';
+import { AccountView } from '@/modules/account/views/AccountView';
 import { BuyerAccountSkeleton } from '@/design-system';
 
 export default function AccountPage() {

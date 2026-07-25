@@ -3,6 +3,8 @@ package com.cars.dealer;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.common.SlugService;
+import com.cars.dealer.dto.DealerProfileUpdateRequest;
+import com.cars.dealer.dto.DealerVerificationSubmitRequest;
 import com.cars.user.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

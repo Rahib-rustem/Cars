@@ -1,338 +1,146 @@
-# SEO Guide
+# SEO Guide (Avtoline)
 
-Cars is primarily a content-discovery platform — buyers find listings through search engines, not direct navigation.
-SEO is not an afterthought; it is the main acquisition channel for the public app.
+Cars (Avtoline) is primarily a content-discovery platform — buyers find listings through search engines.
+SEO is a first-class acquisition channel for the public Next.js app (`apps/public`).
+
+Production hosts: `avtoline.az` (public), `avtoline.az/api` (API). See `docs/DOMAINS.md`.
 
 ---
 
-## 1. Strategy Overview
+## 1. Strategy
 
 | Goal | How |
 |---|---|
-| Car listing in Google Image Search | `next/image` + `alt` text + OG image |
-| "Toyota Corolla for sale Baku" → our listing | JSON-LD Car schema + title/description per listing |
-| Dealer discovery | JSON-LD AutoDealer + dedicated dealer pages |
-| Long-tail query capture | Dynamic titles matching search intent |
-| Fast indexing | Sitemap.xml + Robots.txt + prerendered HTML |
+| Listing in Google Image Search | `next/image` / `ListingImage` + meaningful `alt` + OG image |
+| “Toyota Corolla satılır Bakı” → listing | Per-listing `generateMetadata` + JSON-LD `Car` + `BreadcrumbList` |
+| Make / model / city discovery | Path hubs `/cars/make/{slug}`, `/cars/make/{make}/{model}`, `/cars/city/{slug}` |
+| Catalog discovery | `/` and `/cars` with `ItemList`, WebSite + Organization on home |
+| FAQ rich results | `FAQPage` JSON-LD on `/help/popular_questions` |
+| Fast indexing | `sitemap.xml` (listings + landings) + `robots.txt` + SSR HTML |
+| Freshness after admin edits | On-demand `revalidatePath` / `revalidateTag` (≤60s TTL fallback) |
+| Private surfaces | `noindex` on auth, account, dashboard; sold / non-ACTIVE listings |
+
+**Current product note:** Avtosalonlar catalog (`/dealers`, `/avtosalonlar`) is temporarily redirected and **excluded from the sitemap**. Re-enable dealer URLs + `AutoDealer` schema when the catalog returns.
+
+Locale is cookie-driven (`lang` on `<html>`). There are **no separate hreflang URLs** yet — document before adding multi-URL locales.
 
 ---
 
-## 2. Next.js Metadata API
+## 2. Implementation map
 
-Every page uses `generateMetadata()` (async server function) or the static `metadata` export.
+| Concern | Location |
+|---|---|
+| Site URL / OG defaults | `packages/shared/src/seo/site.ts` |
+| Slug / hub paths | `packages/shared/src/seo/slug.ts` (sync with backend `SlugService`) |
+| JSON-LD builders | `packages/shared/src/seo/structured-data.ts` |
+| Listing / hub meta helpers | `packages/shared/src/seo/metadata.ts` |
+| Root metadata + GSC verification | `apps/public/src/app/layout.tsx` |
+| Sitemap / robots / manifest | `sitemap.ts`, `robots.ts`, `manifest.ts` |
+| On-demand revalidate API | `apps/public/src/app/api/revalidate/route.ts` |
+| Backend landings / hubs | `com.cars.seo.SeoService` + `SeoController` |
+| Backend → public invalidation | `FrontendRevalidateService` |
+| Favicon / apple icon | `apps/public/src/app/icon.svg`, `apple-icon.tsx` |
 
-### Root Layout Defaults
+### Required metadata pattern
 
-```typescript
-// app/layout.tsx
-export const metadata: Metadata = {
-  metadataBase: new URL('https://carsplatform.com'),
-  title: {
-    template: '%s | Cars Platform',
-    default: 'Buy & Sell Cars | Cars Platform',
-  },
-  description: 'Browse thousands of new and used cars from verified dealers. Best prices, verified listings, fast delivery across Azerbaijan.',
-  openGraph: {
-    type: 'website',
-    siteName: 'Cars Platform',
-    locale: 'en_US',
-  },
-  twitter: {
-    card: 'summary_large_image',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true },
-  },
-  verification: {
-    google: 'GOOGLE_VERIFICATION_CODE',
-  },
-}
-```
+Every **indexable** page should set:
 
-### Dynamic Page Metadata
+- `title` / `description` (via `t()` / content CMS where applicable)
+- `alternates.canonical`
+- `openGraph` + `twitter` (inherit root default OG image when no listing photo)
 
-```typescript
-// app/cars/[slug]/page.tsx
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const car = await getCarBySlug(params.slug)
-  if (!car) return { title: 'Listing Not Found' }
-
-  const title = `${car.year} ${car.make} ${car.model} — ${formatPrice(car.price)}`
-  const description = `Buy this ${car.year} ${car.make} ${car.model}. ${formatMileage(car.mileage)} · ${car.fuelType} · ${car.location}. Contact ${car.dealerName}.`
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      images: [{ url: car.primaryImageUrl, width: 1200, height: 630, alt: title }],
-    },
-    twitter: { title, description, images: [car.primaryImageUrl] },
-    alternates: { canonical: `https://carsplatform.com/cars/${car.slug}` },
-  }
-}
-```
+Private routes: `robots: { index: false, follow: false }` (dashboard layout covers the whole `/dashboard/*` tree).
 
 ---
 
-## 3. JSON-LD Structured Data
+## 3. Path hubs (vs query SEO)
 
-### `src/shared/utils/structuredData.ts`
+Reserved segments under `/cars/`:
 
-```typescript
-export function carListingSchema(car: CarResponse) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Car',
-    'name': `${car.year} ${car.make} ${car.model}`,
-    'brand': { '@type': 'Brand', 'name': car.make },
-    'model': car.model,
-    'modelDate': String(car.year),
-    'vehicleIdentificationNumber': car.vin,
-    'mileageFromOdometer': {
-      '@type': 'QuantitativeValue',
-      'value': car.mileage,
-      'unitCode': 'KMT',
-    },
-    'fuelType': car.fuelType,
-    'vehicleTransmission': car.transmission,
-    'color': car.color,
-    'numberOfDoors': car.doors,
-    'itemCondition': car.condition === 'NEW'
-      ? 'https://schema.org/NewCondition'
-      : 'https://schema.org/UsedCondition',
-    'offers': {
-      '@type': 'Offer',
-      'price': car.price,
-      'priceCurrency': 'USD',
-      'availability': car.status === 'ACTIVE'
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/OutOfStock',
-      'seller': {
-        '@type': 'AutoDealer',
-        'name': car.dealerName,
-      },
-    },
-    'image': car.imageUrls,
-  }
-}
+| URL | Meaning |
+|---|---|
+| `/cars/make/toyota` | All ACTIVE Toyota listings |
+| `/cars/make/toyota/camry` | Make + model hub |
+| `/cars/city/baki` | City hub (`location`) |
+| `/cars/{listingSlug}` | Individual listing |
 
-export function dealerSchema(dealer: DealerResponse) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'AutoDealer',
-    'name': dealer.companyName,
-    'telephone': dealer.phone,
-    'email': dealer.email,
-    'address': {
-      '@type': 'PostalAddress',
-      'addressLocality': dealer.city,
-    },
-  }
-}
-
-export function breadcrumbSchema(items: { name: string; url: string }[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': items.map((item, index) => ({
-      '@type': 'ListItem',
-      'position': index + 1,
-      'name': item.name,
-      'item': item.url,
-    })),
-  }
-}
-
-export function websiteSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    'name': 'Cars Platform',
-    'url': 'https://carsplatform.com',
-    'potentialAction': {
-      '@type': 'SearchAction',
-      'target': 'https://carsplatform.com/cars?q={search_term_string}',
-      'query-input': 'required name=search_term_string',
-    },
-  }
-}
-```
-
-### Inject in Pages
-
-```tsx
-// In each page component:
-<script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{ __html: JSON.stringify(carListingSchema(car)) }}
-/>
-```
+Filters that are **only** make, make+model, or city navigate to these paths (not `?make=`). Composite query filters on `/` and `/cars` stay as query URLs and are **`noindex`** with canonical back to `/` or `/cars`. Pure make/model/city query URLs canonicalize to the matching hub.
 
 ---
 
-## 4. URL Slug System
+## 4. Cache freshness contract
 
-### Rules
+| Mechanism | Role |
+|---|---|
+| `revalidateTag` / `revalidatePath` | Primary — triggered by backend after approve/reject/archive/update/sold |
+| `fetch` `revalidate: 60` | Fallback TTL via `serverApiGet` |
+| Tags | `cars`, `car:{slug}`, `hub:make:…`, `hub:model:…`, `hub:city:…`, `seo:sitemap`, `seo:hubs` |
 
-1. Slugs are generated server-side when a listing is created — stored in the database
-2. Slugs are unique — duplicates get a numeric suffix (`-2`, `-3`)
-3. Slugs never change after creation (to preserve incoming links and Google rankings)
-4. Old slugs can be redirected via a `car_slug_redirects` table (future)
+**Required env:**
 
-### Pattern
+- Public: `REVALIDATE_SECRET`
+- Backend: `app.frontend.revalidate-secret` (same value) + `app.frontend.url`
 
-```
-{year}-{make}-{model}-{bodyType}-{mileage}km-{city}
-→ "2022-toyota-corolla-sedan-45000km-baku"
-
-Max 80 characters — truncate at word boundary
-```
-
-### Implementation
-
-```typescript
-// @cars/shared/src/format/slugGenerator.ts
-
-const AZ_CHARS: Record<string, string> = {
-  'ə': 'e', 'ı': 'i', 'ö': 'o', 'ü': 'u', 'ğ': 'g',
-  'ç': 'c', 'ş': 's', 'Ə': 'E', 'İ': 'I',
-}
-
-export function generateCarSlug(car: {
-  year: number; make: string; model: string;
-  bodyType: string; mileage: number; location: string
-}): string {
-  const parts = [car.year, car.make, car.model, car.bodyType, `${car.mileage}km`, car.location]
-  return parts
-    .join('-')
-    .toLowerCase()
-    .split('')
-    .map(c => AZ_CHARS[c] ?? c)
-    .join('')
-    .replace(/[^a-z0-9-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-    .slice(0, 80)
-    .replace(/-[^-]*$/, '') // trim trailing partial word
-}
-```
+If the secret is empty, invalidation is skipped (logged) and public pages rely on the 60s TTL only.
 
 ---
 
-## 5. Sitemap
+## 5. JSON-LD
 
-```typescript
-// app/sitemap.ts
-import type { MetadataRoute } from 'next'
+Use `<JsonLd data={…} />` (supports one object or an array).
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [cars, dealers] = await Promise.all([
-    getAllActiveCars(),   // GET /api/cars?status=ACTIVE&size=10000
-    getAllDealers(),
-  ])
+| Schema | Where |
+|---|---|
+| `Organization` + `WebSite` | Homepage |
+| `ItemList` | First page of listing results (home + `/cars`) |
+| `CollectionPage` + `BreadcrumbList` + `ItemList` | Make / model / city hubs |
+| `Car` + `BreadcrumbList` (Home→Cars→Make→Model→Listing) | Car detail |
+| `FAQPage` | `/help/popular_questions` |
+| `AutoDealer` | Dealer detail (ready in code; routes currently redirected) |
 
-  return [
-    {
-      url: 'https://carsplatform.com',
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: 'https://carsplatform.com/cars',
-      changeFrequency: 'hourly',
-      priority: 0.9,
-    },
-    ...cars.map(car => ({
-      url: `https://carsplatform.com/cars/${car.slug}`,
-      lastModified: new Date(car.updatedAt),
-      changeFrequency: 'daily' as const,
-      priority: 0.8,
-    })),
-    ...dealers.map(dealer => ({
-      url: `https://carsplatform.com/dealers/${dealer.slug}`,
-      lastModified: new Date(dealer.updatedAt),
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    })),
-  ]
-}
-```
+SearchAction on `WebSite` targets `/cars?make={search_term_string}` (catalog make filter; clients should prefer hub paths when possible).
 
 ---
 
-## 6. Robots.txt
+## 6. HTML semantics (public)
 
-```typescript
-// app/robots.ts
-export default function robots() {
-  return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/dashboard/', '/account/', '/api/'],
-      },
-    ],
-    sitemap: 'https://carsplatform.com/sitemap.xml',
-  }
-}
-```
+| Rule | Practice |
+|---|---|
+| Landmarks | Skip link → `header` / `nav` → `main#main-content` → `footer` |
+| One `h1` | Homepage, `/cars`, hubs, car detail header, info pages |
+| Listing cards | `<article>` + grid as `<ul>/<li>`; favorite control **outside** the card link |
+| Detail | `<article>` with `<header>` (`h1` first), `<section>` for specs/description, `<aside>` for buy box |
+| Dates | `<time dateTime="…">` on listing cards and detail |
+| Auth | Auth chrome + `<main>`; `noindex` |
+| Footer mesh | Popular make/city hub links from `/api/seo/hubs` |
+
+Do not nest `<main>` inside `<main>` (dashboard content uses `<section>`).
 
 ---
 
-## 7. Core Web Vitals
+## 7. Sitemap & robots
 
-| Metric | Target | Our Approach |
-|---|---|---|
-| LCP (Largest Contentful Paint) | < 2.5s | `priority={true}` on first listing image, preload hero image |
-| CLS (Cumulative Layout Shift) | < 0.1 | All images have explicit sizes, no late-loading layout shifts |
-| FID / INP (Interaction to Next Paint) | < 200ms | Server Components (no hydration cost), minimal client JS |
+**Sitemap includes:** `/`, `/cars`, info pages, ACTIVE car listing URLs, make/model/city landings.
 
-### Image Optimization
+**Sitemap omits (while disabled):** `/dealers`, dealer slugs.
 
-```tsx
-// Primary image on listing detail — MUST be priority
-<Image
-  src={car.primaryImageUrl}
-  alt={`${car.year} ${car.make} ${car.model}`}
-  fill
-  priority           // ← preloads in <head>
-  sizes="(max-width: 768px) 100vw, 60vw"
-/>
-```
-
-### Server Components
-
-- [ ] Homepage hero: Server Component (no hydration)
-- [ ] Featured listings: Server Component
-- [ ] Car detail page: Server Component (client boundary only at gallery + inquiry modal)
-- [ ] Dealer profile: Server Component
+**Robots:** disallow auth, account, dashboard, API paths — see `apps/public/src/app/robots.ts`.
 
 ---
 
-## 8. SEO Checklist Per Page
+## 8. Checklist before shipping a new public page
 
-| Page | Title | Description | OG Image | JSON-LD | Canonical |
-|---|---|---|---|---|---|
-| Homepage | Platform default | Platform description | Homepage banner | WebSite | `/` |
-| Cars list | "Cars for Sale" | "Browse N cars..." | Category image | None | `/cars` |
-| Car detail | "{Year} {Make} {Model}" | Year/mileage/price/dealer | Primary car image | Car | `/cars/{slug}` |
-| Dealer list | "Car Dealers" | Platform + dealers | Default | None | `/dealers` |
-| Dealer profile | "{Name} — Dealer" | Dealer + city | Dealer logo | AutoDealer | `/dealers/{slug}` |
-| Login/Register | "Login" / "Register" | — | — | None | noindex |
-| Dashboard | — | — | — | None | noindex |
+- [ ] `generateMetadata` (or shared helper) with title, description, canonical
+- [ ] OG/Twitter images (default OG OK for non-listing pages)
+- [ ] Correct heading outline (`h1` → `h2`…)
+- [ ] Landmarks / lists / `alt` text
+- [ ] JSON-LD if the page type warrants it (listing, FAQ, org, hub)
+- [ ] `noindex` if the page is private, sold, or a thin query facet
+- [ ] Add to sitemap only if permanently public and indexable
+- [ ] Wire cache tags + backend revalidate if the page shows listing data
 
 ---
 
-## 9. Common Mistakes to Avoid
+## 9. Search Console
 
-- **Never use `<title>` directly** — always via `metadata` or `generateMetadata`
-- **Don't set canonical to paginated URLs** — canonical always points to page 1 or the canonical form
-- **Don't block Googlebot on any public page** — only dashboard and API should be in disallow
-- **Never serve the same content on two URLs** — use redirects, not duplicates
-- **JSON-LD must be valid** — test every schema type at [schema.org Validator](https://validator.schema.org/)
+Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` so root `generateMetadata` emits `verification.google`. Until the property is ready, leave unset — do not commit placeholder tokens.

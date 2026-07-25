@@ -1,3 +1,5 @@
+import { cityHubPath, makeHubPath, modelHubPath } from '@cars/shared/seo';
+
 export type CarFilterValues = Record<string, string>;
 
 export const BODY_TYPE_OPTIONS = [
@@ -304,4 +306,70 @@ export function countAdvancedFilters(values: CarFilterValues): number {
   let count = ADVANCED_FILTER_KEYS.filter((key) => Boolean(values[key]?.trim())).length;
   if (values.sort && values.sort !== 'createdAt,desc') count += 1;
   return count;
+}
+
+/**
+ * Prefer path hubs over query strings when the filter set is only make / model / city.
+ * Keeps crawl equity on `/cars/make/…` and `/cars/city/…`.
+ */
+export function resolveFilterHref(basePath: string, values: CarFilterValues): string {
+  const cleaned: CarFilterValues = {};
+  for (const [key, val] of Object.entries(values)) {
+    const trimmed = val?.trim();
+    if (trimmed) cleaned[key] = trimmed;
+  }
+
+  const make = cleaned.make;
+  const model = cleaned.model;
+  const location = cleaned.location;
+  const keys = Object.keys(cleaned);
+  const hubEligible = basePath === '/cars' || basePath === '/';
+
+  if (hubEligible) {
+    if (make && model && keys.every((k) => k === 'make' || k === 'model')) {
+      return modelHubPath(make, model);
+    }
+    if (make && !model && keys.every((k) => k === 'make')) {
+      return makeHubPath(make);
+    }
+    if (location && !make && !model && keys.every((k) => k === 'location')) {
+      return cityHubPath(location);
+    }
+  }
+
+  const qs = buildSearchParams(cleaned).toString();
+  return qs ? `${basePath}?${qs}` : basePath;
+}
+
+/** Canonical + robots policy for `/` and `/cars` query URLs. */
+export function catalogQuerySeoPolicy(
+  values: CarFilterValues,
+  defaultPath: '/' | '/cars',
+): { canonicalPath: string; index: boolean } {
+  const cleaned: CarFilterValues = {};
+  for (const [key, val] of Object.entries(values)) {
+    if (key === 'page') continue;
+    const trimmed = val?.trim();
+    if (trimmed) cleaned[key] = trimmed;
+  }
+
+  const make = cleaned.make;
+  const model = cleaned.model;
+  const location = cleaned.location;
+  const keys = Object.keys(cleaned);
+
+  if (keys.length === 0) {
+    return { canonicalPath: defaultPath, index: true };
+  }
+  if (make && model && keys.every((k) => k === 'make' || k === 'model')) {
+    return { canonicalPath: modelHubPath(make, model), index: true };
+  }
+  if (make && !model && keys.every((k) => k === 'make')) {
+    return { canonicalPath: makeHubPath(make), index: true };
+  }
+  if (location && !make && !model && keys.every((k) => k === 'location')) {
+    return { canonicalPath: cityHubPath(location), index: true };
+  }
+
+  return { canonicalPath: defaultPath, index: false };
 }

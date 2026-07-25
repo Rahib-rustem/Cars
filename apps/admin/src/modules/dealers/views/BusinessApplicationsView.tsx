@@ -133,7 +133,7 @@ function BusinessApplicationDetailModal({
               >
                 {isPdfUrl(url) ? (
                   <div className="flex h-full w-full flex-col items-center justify-center gap-0.5 px-1 text-center">
-                    <span className="text-[10px] font-semibold text-primary-700">PDF</span>
+                    <span className="text-[10px] font-semibold text-primary-700">{t('admin.business.pdf')}</span>
                     <span className="text-[9px] text-gray-500">{index + 1}</span>
                   </div>
                 ) : (

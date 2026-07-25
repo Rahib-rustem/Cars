@@ -9,8 +9,8 @@ import {
   formatMileage,
   formatListingCardTime,
   formatShortDate,
-  FUEL_TYPE_LABELS,
-  TRANSMISSION_LABELS,
+  fuelTypeKey,
+  transmissionTypeKey,
 } from '@cars/shared';
 import { ListingImageBadges } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
@@ -46,8 +46,8 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
   const specs = [
     String(car.year),
     formatMileage(car.mileage),
-    FUEL_TYPE_LABELS[car.fuelType],
-    TRANSMISSION_LABELS[car.transmission],
+    t(fuelTypeKey(car.fuelType)),
+    t(transmissionTypeKey(car.transmission)),
   ]
     .filter(Boolean)
     .join(', ');
@@ -65,12 +65,10 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
       )
     : null;
   const place = car.availableByOrder ? t('badge.order') : location;
-  const footer = [place, when].filter(Boolean).join(', ');
 
   return (
-    <Link
-      href={href}
-      className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm"
+    <article
+      className="relative flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm"
       onMouseEnter={() => {
         if (videoUrl && window.matchMedia('(hover: hover)').matches) {
           setHoverPreview(true);
@@ -78,71 +76,76 @@ export function CarCard({ car, onFavoriteChange }: CarCardProps) {
       }}
       onMouseLeave={() => setHoverPreview(false)}
     >
-      <div className="relative aspect-[3/2] shrink-0 bg-gray-100">
-        <div className="absolute inset-0 overflow-hidden rounded-t-lg">
-          {imageUrl ? (
-            <ListingImage
-              src={imageUrl}
-              alt={`${title} ${car.year}`}
-              fill
-              loading="lazy"
-              className="object-cover"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-gray-300">
-              <CarIcon size={40} strokeWidth={1} />
-            </div>
-          )}
-          {videoUrl ? <CarCardHoverVideo src={videoUrl} active={hoverPreview} /> : null}
-        </div>
+      {/* Favorite sits outside the link — avoids nested interactive controls */}
+      <div className="absolute right-2 top-2 z-10">
+        <FavoriteButton carId={car.id} size="sm" onChanged={onFavoriteChange} />
+      </div>
 
-        <div className="absolute left-2 top-2 z-[1]">
-          <ListingImageBadges car={car} display="icons" />
-        </div>
-
-        <div className="absolute bottom-2 right-2 z-[1]">
-          <ListingImageBadges car={car} display="text" className="flex-col items-end gap-1" />
-        </div>
-
-        {videoUrl ? (
-          <div className="absolute bottom-2 left-2 z-[1]">
-            <span className="inline-flex items-center gap-1 rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-[2px]">
-              <VideoIcon size={11} />
-              {t('listing.card.video')}
-            </span>
+      <Link href={href} className="flex h-full min-h-0 flex-col">
+        <div className="relative aspect-[3/2] shrink-0 bg-gray-100">
+          <div className="absolute inset-0 overflow-hidden rounded-t-lg">
+            {imageUrl ? (
+              <ListingImage
+                src={imageUrl}
+                alt={`${title} ${car.year}`}
+                fill
+                loading="lazy"
+                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center text-gray-300">
+                <CarIcon size={40} strokeWidth={1} />
+              </div>
+            )}
+            {videoUrl ? <CarCardHoverVideo src={videoUrl} active={hoverPreview} /> : null}
           </div>
-        ) : null}
 
-        <div className="absolute right-2 top-2 z-10">
-          <FavoriteButton carId={car.id} size="sm" onChanged={onFavoriteChange} />
+          <div className="absolute left-2 top-2 z-[1]">
+            <ListingImageBadges car={car} display="icons" />
+          </div>
+
+          <div className="absolute bottom-2 right-2 z-[1]">
+            <ListingImageBadges car={car} display="text" className="flex-col items-end gap-1" />
+          </div>
+
+          {videoUrl ? (
+            <div className="absolute bottom-2 left-2 z-[1]">
+              <span className="inline-flex items-center gap-1 rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-[2px]">
+                <VideoIcon size={11} />
+                {t('listing.card.video')}
+              </span>
+            </div>
+          ) : null}
         </div>
 
-      </div>
+        <div className="flex flex-1 flex-col px-2.5 py-2">
+          <p className="truncate text-base font-bold tabular-nums leading-tight text-gray-900">
+            {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
+          </p>
 
-      <div className="flex flex-1 flex-col px-2.5 py-2">
-        <p className="truncate text-base font-bold tabular-nums leading-tight text-gray-900">
-          {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
-        </p>
+          <h3
+            className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"
+            title={title}
+          >
+            {title}
+          </h3>
 
-        <h3
-          className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"
-          title={title}
-        >
-          {title}
-        </h3>
+          <p className="mt-1 truncate text-xs leading-snug text-gray-500" title={specs}>
+            {specs}
+          </p>
 
-        <p className="mt-1 truncate text-xs leading-snug text-gray-500" title={specs}>
-          {specs}
-        </p>
-
-        <p
-          className="mt-1.5 truncate text-[11px] leading-snug text-gray-400"
-          title={footer || undefined}
-        >
-          {footer || '\u00a0'}
-        </p>
-      </div>
-    </Link>
+          <p className="mt-1.5 truncate text-[11px] leading-snug text-gray-400">
+            {place ? <span>{place}</span> : null}
+            {place && when ? <span aria-hidden>, </span> : null}
+            {car.createdAt && when ? (
+              <time dateTime={car.createdAt}>{when}</time>
+            ) : !place ? (
+              '\u00a0'
+            ) : null}
+          </p>
+        </div>
+      </Link>
+    </article>
   );
 }

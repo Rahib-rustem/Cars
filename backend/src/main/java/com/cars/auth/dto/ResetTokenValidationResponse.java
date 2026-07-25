@@ -1,4 +1,4 @@
-package com.cars.auth;
+package com.cars.auth.dto;
 
 import lombok.Builder;
 import lombok.Data;

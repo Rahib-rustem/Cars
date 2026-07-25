@@ -1,4 +1,4 @@
-package com.cars.dealer;
+package com.cars.dealer.dto;
 
 import com.cars.common.ValidationMessages;
 import jakarta.validation.constraints.NotBlank;

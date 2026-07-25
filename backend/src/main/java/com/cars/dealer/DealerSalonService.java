@@ -6,6 +6,8 @@ import com.cars.common.ErrorCode;
 import com.cars.common.SlugService;
 import com.cars.dealer.dto.AdminSalonReviewResponse;
 import com.cars.dealer.dto.DealerSalonResponse;
+import com.cars.dealer.dto.DealerVerificationStatusResponse;
+import com.cars.dealer.dto.DealerVerificationSubmitRequest;
 import com.cars.dealer.dto.SalonProfileRequest;
 import com.cars.notification.NotificationService;
 import com.cars.user.User;
@@ -510,6 +512,49 @@ public class DealerSalonService {
         if (!DealerSalonResponse.hasCover(profile)) {
             throw ApiErrors.badRequest(ErrorCode.SALON_COVER_REQUIRED);
         }
+    }
+
+    @Transactional
+    public DealerSalonResponse submitVerification(Long userId, DealerVerificationSubmitRequest request) {
+        SalonProfileRequest salonReq = new SalonProfileRequest();
+        salonReq.setAddress(request.getShowroomAddress());
+        salonReq.setBusinessRegNo(request.getBusinessRegNo());
+        salonReq.setTaxId(request.getTaxId());
+        salonReq.setDocuments(request.getDocuments());
+        return submit(userId, salonReq);
+    }
+
+    @Transactional(readOnly = true)
+    public DealerVerificationStatusResponse getVerificationStatus(Long userId) {
+        DealerSalonResponse salon = getSalon(userId);
+        SalonProfileData pending = salon.getPending();
+        SalonProfileData published = salon.getPublished();
+
+        String status;
+        if (salon.getSalonStatus() == SalonStatus.PENDING_REVIEW
+                || salon.getProfileChangeStatus() == ProfileChangeStatus.PENDING) {
+            status = "PENDING";
+        } else if (salon.getProfileChangeStatus() == ProfileChangeStatus.REJECTED
+                || (salon.getSalonStatus() == SalonStatus.DRAFT && salon.getProfileRejectReason() != null)) {
+            status = "REJECTED";
+        } else if (salon.getSalonStatus() == SalonStatus.READY
+                || salon.getSalonStatus() == SalonStatus.ACTIVE) {
+            status = "APPROVED";
+        } else {
+            return null;
+        }
+
+        SalonProfileData src = pending != null ? pending : published;
+        return DealerVerificationStatusResponse.builder()
+                .status(status)
+                .showroomAddress(src != null ? src.getAddress() : null)
+                .businessRegNo(src != null ? src.getBusinessRegNo() : null)
+                .taxId(src != null ? src.getTaxId() : null)
+                .documents(src != null ? src.getDocuments() : null)
+                .rejectionReason(salon.getProfileRejectReason())
+                .dealerVerified(salon.getSalonStatus() == SalonStatus.ACTIVE
+                        || salon.getSalonStatus() == SalonStatus.READY)
+                .build();
     }
 
     private Dealer requireDealer(Long userId) {

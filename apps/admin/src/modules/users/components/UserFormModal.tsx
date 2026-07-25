@@ -7,6 +7,7 @@ import {
 } from '@/services/endpoints/users/usersApi';
 import type { AdminUser } from '@cars/types';
 import { Alert, Button, Input, Select } from '@cars/ui/components';
+import { Checkbox } from '@cars/ui/data-table';
 import { Modal, useToast } from '@cars/ui/overlays';
 import { t } from '@/shared/utils/t';
 import { extractApiErrorBody, getApiErrorMessage, mapValidationErrors } from '@/shared/utils/apiError';
@@ -171,10 +172,11 @@ export function UserFormModal({ user, onClose }: Props) {
         )}
 
         {isEdit && (
-          <label className="flex items-center gap-2 text-sm text-gray-700">
-            <input type="checkbox" checked={form.enabled} onChange={(e) => setForm((p) => ({ ...p, enabled: e.target.checked }))} />
-            {t('status.active')}
-          </label>
+          <Checkbox
+            label={t('status.active')}
+            checked={form.enabled}
+            onChange={(e) => setForm((p) => ({ ...p, enabled: e.target.checked }))}
+          />
         )}
 
         <div className="flex justify-end gap-2 pt-2">

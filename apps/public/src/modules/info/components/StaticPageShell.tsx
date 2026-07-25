@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@cars/ui';
+import { cn } from '@/design-system';
 import { SITE_SUPPORT_EMAIL } from '@cars/shared/seo';
 import { useI18n } from '@/shared/contexts/I18nContext';
 

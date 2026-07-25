@@ -348,9 +348,33 @@ export interface SitemapEntry {
   lastModified: string;
 }
 
+export interface SeoLandingEntry {
+  name: string;
+  slug: string;
+  path: string;
+  count: number;
+  lastModified: string;
+  makeName?: string | null;
+  makeSlug?: string | null;
+  modelName?: string | null;
+  modelSlug?: string | null;
+}
+
+export interface SeoLandingsData {
+  makes: SeoLandingEntry[];
+  models: SeoLandingEntry[];
+  cities: SeoLandingEntry[];
+}
+
+export interface SeoHubsData {
+  popularMakes: SeoLandingEntry[];
+  popularCities: SeoLandingEntry[];
+}
+
 export interface SitemapData {
   cars: SitemapEntry[];
   dealers: SitemapEntry[];
+  landings?: SeoLandingsData;
 }
 
 export interface DealerProfileUpdate {

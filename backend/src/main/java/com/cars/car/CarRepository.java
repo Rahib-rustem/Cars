@@ -162,4 +162,36 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     // SEO sitemap
     @Query("SELECT c.slug, COALESCE(c.updatedAt, c.createdAt) FROM Car c WHERE c.status = :status AND c.slug IS NOT NULL")
     List<Object[]> findSitemapEntries(@Param("status") CarStatus status);
+
+    /** make, count, lastModified */
+    @Query("""
+            SELECT c.make, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status AND c.make IS NOT NULL AND TRIM(c.make) <> ''
+            GROUP BY c.make
+            ORDER BY COUNT(c) DESC
+            """)
+    List<Object[]> findMakeLandingStats(@Param("status") CarStatus status);
+
+    /** make, model, count, lastModified */
+    @Query("""
+            SELECT c.make, c.model, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status
+              AND c.make IS NOT NULL AND TRIM(c.make) <> ''
+              AND c.model IS NOT NULL AND TRIM(c.model) <> ''
+            GROUP BY c.make, c.model
+            ORDER BY COUNT(c) DESC
+            """)
+    List<Object[]> findModelLandingStats(@Param("status") CarStatus status);
+
+    /** location, count, lastModified */
+    @Query("""
+            SELECT c.location, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status AND c.location IS NOT NULL AND TRIM(c.location) <> ''
+            GROUP BY c.location
+            ORDER BY COUNT(c) DESC
+            """)
+    List<Object[]> findCityLandingStats(@Param("status") CarStatus status);
 }

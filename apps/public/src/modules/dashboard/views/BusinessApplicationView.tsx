@@ -277,7 +277,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
             value={website}
             onChange={(event) => setWebsite(event.target.value)}
             disabled={locked}
-            placeholder="https://"
+            placeholder={t('common.placeholder.url')}
           />
           <Input
             label={t('importer.contactPerson')}

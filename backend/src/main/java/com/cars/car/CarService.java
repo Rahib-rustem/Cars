@@ -2,6 +2,7 @@ package com.cars.car;
 
 import com.cars.ai.ListingModerationService;
 import com.cars.common.SlugService;
+import com.cars.content.FrontendRevalidateService;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerBrandAuthorizationRepository;
 import com.cars.dealer.DealerBrandAuthorizationStatus;
@@ -41,6 +42,7 @@ public class CarService {
     private final SlugService slugService;
     private final NotificationService notificationService;
     private final ListingModerationService listingModerationService;
+    private final FrontendRevalidateService frontendRevalidateService;
 
     @Transactional(readOnly = true)
     public Page<CarResponse> getCars(
@@ -214,6 +216,9 @@ public class CarService {
             notificationService.listingSubmittedForSeller(car);
             scheduleAsyncModeration(car.getId());
         }
+        if (status == CarStatus.ACTIVE) {
+            frontendRevalidateService.revalidateCarListing(car);
+        }
         return CarResponse.from(car);
     }
 
@@ -296,6 +301,8 @@ public class CarService {
         car = carRepository.findById(car.getId()).orElse(car);
         notificationService.listingSubmittedForSeller(car);
         scheduleAsyncModeration(car.getId());
+        // Was possibly ACTIVE — clear public caches while pending review
+        frontendRevalidateService.revalidateCarListing(car);
         return CarResponse.from(car);
     }
 
@@ -382,7 +389,9 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
         car.setStatus(status);
-        return CarResponse.from(carRepository.save(car));
+        Car saved = carRepository.save(car);
+        frontendRevalidateService.revalidateCarListing(saved);
+        return CarResponse.from(saved);
     }
 
     @Transactional
@@ -395,7 +404,9 @@ public class CarService {
         }
 
         car.setStatus(CarStatus.SOLD);
-        return CarResponse.from(carRepository.save(car));
+        Car saved = carRepository.save(car);
+        frontendRevalidateService.revalidateCarListing(saved);
+        return CarResponse.from(saved);
     }
 
     /** Public dealer profile — never expose non-public statuses regardless of the requested filter. */

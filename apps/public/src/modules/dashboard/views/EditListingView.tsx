@@ -154,7 +154,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <nav className="mb-3 text-sm text-gray-500" aria-label="Breadcrumb">
+        <nav className="mb-3 text-sm text-gray-500" aria-label={t('nav.breadcrumb')}>
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
               <Link href={successPath} className="hover:text-primary-600 hover:underline">

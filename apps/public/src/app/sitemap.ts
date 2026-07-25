@@ -2,11 +2,13 @@ import type { MetadataRoute } from 'next';
 import type { ContentSitemapEntry, SitemapData } from '@cars/types';
 import { absoluteUrl, getSiteUrl } from '@cars/shared/seo';
 import { INFO_PAGE_PATHS } from '@cars/shared/info';
-import { serverApiGet } from '@/shared/libs/api/server';
+import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 
 async function infoSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   try {
-    const entries = await serverApiGet<ContentSitemapEntry[]>('/content/sitemap', { revalidate: 3600 });
+    const entries = await serverApiGet<ContentSitemapEntry[]>('/content/sitemap', {
+      tags: [CACHE_TAGS.seoSitemap],
+    });
     const byPath = new Map<string, Date>();
     for (const entry of entries) {
       const existing = byPath.get(entry.path);
@@ -30,9 +32,8 @@ async function infoSitemapEntries(): Promise<MetadataRoute.Sitemap> {
 }
 
 const STATIC_ROUTES: MetadataRoute.Sitemap = [
-  { url: getSiteUrl(),           lastModified: new Date(), changeFrequency: 'daily',  priority: 1.0 },
-  { url: absoluteUrl('/cars'),    lastModified: new Date(), changeFrequency: 'hourly', priority: 0.9 },
-  { url: absoluteUrl('/dealers'), lastModified: new Date(), changeFrequency: 'daily',  priority: 0.8 },
+  { url: getSiteUrl(),         lastModified: new Date(), changeFrequency: 'daily',  priority: 1.0 },
+  { url: absoluteUrl('/cars'), lastModified: new Date(), changeFrequency: 'hourly', priority: 0.9 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -40,7 +41,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let dynamic: MetadataRoute.Sitemap = [];
 
   try {
-    const data = await serverApiGet<SitemapData>('/seo/sitemap', { revalidate: 3600 });
+    const data = await serverApiGet<SitemapData>('/seo/sitemap', {
+      tags: [CACHE_TAGS.seoSitemap, CACHE_TAGS.cars],
+    });
 
     const carEntries: MetadataRoute.Sitemap = data.cars.map((entry) => ({
       url: absoluteUrl(entry.path),
@@ -49,16 +52,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-    const dealerEntries: MetadataRoute.Sitemap = data.dealers.map((entry) => ({
+    const landingEntries: MetadataRoute.Sitemap = [
+      ...(data.landings?.makes ?? []),
+      ...(data.landings?.models ?? []),
+      ...(data.landings?.cities ?? []),
+    ].map((entry) => ({
       url: absoluteUrl(entry.path),
       lastModified: new Date(entry.lastModified),
-      changeFrequency: 'weekly',
-      priority: 0.7,
+      changeFrequency: 'daily' as const,
+      priority: 0.75,
     }));
 
-    dynamic = [...carEntries, ...dealerEntries];
+    dynamic = [...carEntries, ...landingEntries];
   } catch {
-    // Sitemap still serves static routes if API is unavailable
+    // static + info only
   }
 
   return [...STATIC_ROUTES, ...infoRoutes, ...dynamic];

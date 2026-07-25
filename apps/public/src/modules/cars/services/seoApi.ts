@@ -1,0 +1,44 @@
+import type { Page, Car, SeoHubsData, SeoLandingEntry } from '@cars/types';
+import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
+import { buildCarsApiQuery } from '../components/carsListingUtils';
+
+export const seoApi = {
+  getMakeHub(makeSlug: string): Promise<SeoLandingEntry> {
+    return serverApiGet<SeoLandingEntry>(`/seo/hubs/make/${encodeURIComponent(makeSlug)}`, {
+      tags: [CACHE_TAGS.cars, CACHE_TAGS.hubMake(makeSlug), CACHE_TAGS.seoHubs],
+    });
+  },
+
+  getModelHub(makeSlug: string, modelSlug: string): Promise<SeoLandingEntry> {
+    return serverApiGet<SeoLandingEntry>(
+      `/seo/hubs/make/${encodeURIComponent(makeSlug)}/${encodeURIComponent(modelSlug)}`,
+      {
+        tags: [
+          CACHE_TAGS.cars,
+          CACHE_TAGS.hubMake(makeSlug),
+          CACHE_TAGS.hubModel(makeSlug, modelSlug),
+          CACHE_TAGS.seoHubs,
+        ],
+      },
+    );
+  },
+
+  getCityHub(citySlug: string): Promise<SeoLandingEntry> {
+    return serverApiGet<SeoLandingEntry>(`/seo/hubs/city/${encodeURIComponent(citySlug)}`, {
+      tags: [CACHE_TAGS.cars, CACHE_TAGS.hubCity(citySlug), CACHE_TAGS.seoHubs],
+    });
+  },
+
+  getPopularHubs(): Promise<SeoHubsData> {
+    return serverApiGet<SeoHubsData>('/seo/hubs', {
+      tags: [CACHE_TAGS.cars, CACHE_TAGS.seoHubs],
+    });
+  },
+
+  getCarsPage(filter: Record<string, string>, page: number): Promise<Page<Car>> {
+    const query = buildCarsApiQuery(filter, page);
+    return serverApiGet<Page<Car>>(`/cars?${query}`, {
+      tags: [CACHE_TAGS.cars],
+    });
+  },
+};

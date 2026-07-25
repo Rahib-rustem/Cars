@@ -1,4 +1,4 @@
-import { Skeleton } from '@cars/ui/components';
+import { Skeleton } from '@/design-system';
 import { CarCardSkeleton } from './CarCardSkeleton';
 
 const DEFAULT_COUNT = 12;

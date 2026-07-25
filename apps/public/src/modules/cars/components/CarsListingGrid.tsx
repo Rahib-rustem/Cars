@@ -1,7 +1,9 @@
-import { apiClient } from '@/shared/libs/api';
 import type { Car, Page } from '@cars/types';
 import { getServerT } from '@/shared/i18n/getServerT';
-import { EmptyState } from '@cars/ui/components';
+import { EmptyState } from '@/design-system';
+import { carItemListSchema } from '@cars/shared/seo';
+import { JsonLd } from '@/shared/components/seo/JsonLd';
+import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 import { buildCarsApiQuery, listingFilterKey } from './carsListingUtils';
 import { CarsListingInfinite } from './CarsListingInfinite';
 
@@ -19,10 +21,13 @@ const EMPTY_PAGE: Page<Car> = {
 
 interface CarsListingGridProps {
   searchParams: Record<string, string>;
+  /** Path for ItemList JSON-LD (`/` or `/cars`) */
+  listPath?: string;
 }
 
 export async function CarsListingGrid({
   searchParams,
+  listPath = '/cars',
 }: CarsListingGridProps) {
   const t = await getServerT();
 
@@ -34,8 +39,9 @@ export async function CarsListingGrid({
 
   try {
     const query = buildCarsApiQuery(filterParams, 0);
-    const res = await apiClient.get<Page<Car>>(`/cars?${query}`);
-    initialPage = res.data;
+    initialPage = await serverApiGet<Page<Car>>(`/cars?${query}`, {
+      tags: [CACHE_TAGS.cars],
+    });
   } catch {
     return (
       <div className="space-y-6">
@@ -45,10 +51,15 @@ export async function CarsListingGrid({
   }
 
   return (
-    <CarsListingInfinite
-      key={listingFilterKey(searchParams)}
-      initialPage={initialPage}
-      filterParams={filterParams}
-    />
+    <>
+      {!initialPage.empty && initialPage.content.length > 0 && (
+        <JsonLd data={carItemListSchema(initialPage.content, listPath)} />
+      )}
+      <CarsListingInfinite
+        key={listingFilterKey(searchParams)}
+        initialPage={initialPage}
+        filterParams={filterParams}
+      />
+    </>
   );
 }

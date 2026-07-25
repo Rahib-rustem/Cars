@@ -130,13 +130,17 @@ public class AdminService {
     @Transactional
     public AdminCarResponse createCar(AdminCreateCarRequest request) {
         CarResponse created = carService.createCarAsAdmin(request);
-        return AdminCarResponse.from(getCarOrThrow(created.getId()));
+        Car car = getCarOrThrow(created.getId());
+        frontendRevalidateService.revalidateCarListing(car);
+        return AdminCarResponse.from(car);
     }
 
     @Transactional
     public AdminCarResponse updateCar(Long id, CreateCarRequest request) {
         carService.updateCarAsAdmin(id, request);
-        return AdminCarResponse.from(getCarOrThrow(id));
+        Car car = getCarOrThrow(id);
+        frontendRevalidateService.revalidateCarListing(car);
+        return AdminCarResponse.from(car);
     }
 
     @Transactional
@@ -158,6 +162,7 @@ public class AdminService {
             notificationService.carApproved(seller.getId(), car.getId(),
                     car.getMake() + " " + car.getModel(), car.getSlug());
         }
+        frontendRevalidateService.revalidateCarListing(saved);
         return AdminCarResponse.from(saved);
     }
 
@@ -180,6 +185,7 @@ public class AdminService {
             notificationService.carRejected(seller.getId(), car.getId(),
                     car.getMake() + " " + car.getModel(), reason);
         }
+        frontendRevalidateService.revalidateCarListing(saved);
         return AdminCarResponse.from(saved);
     }
 
@@ -187,17 +193,16 @@ public class AdminService {
     public AdminCarResponse archiveCar(Long id) {
         Car car = getCarOrThrow(id);
         car.setStatus(CarStatus.ARCHIVED);
-        AdminCarResponse response = AdminCarResponse.from(carRepository.save(car));
-        frontendRevalidateService.revalidateCarListing(car.getSlug());
-        return response;
+        Car saved = carRepository.save(car);
+        frontendRevalidateService.revalidateCarListing(saved);
+        return AdminCarResponse.from(saved);
     }
 
     @Transactional
     public void deleteCar(Long id) {
         Car car = getCarOrThrow(id);
-        String slug = car.getSlug();
+        frontendRevalidateService.revalidateCarListing(car);
         carRepository.delete(car);
-        frontendRevalidateService.revalidateCarListing(slug);
     }
 
     @Transactional
@@ -208,7 +213,7 @@ public class AdminService {
             if (car != null) {
                 car.setStatus(CarStatus.ARCHIVED);
                 carRepository.save(car);
-                frontendRevalidateService.revalidateCarListing(car.getSlug());
+                frontendRevalidateService.revalidateCarListing(car);
                 count++;
             }
         }
@@ -221,9 +226,8 @@ public class AdminService {
         for (Long id : ids) {
             Car car = carRepository.findById(id).orElse(null);
             if (car != null) {
-                String slug = car.getSlug();
+                frontendRevalidateService.revalidateCarListing(car);
                 carRepository.delete(car);
-                frontendRevalidateService.revalidateCarListing(slug);
                 count++;
             }
         }

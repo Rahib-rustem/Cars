@@ -23,3 +23,15 @@ export function absoluteUrl(path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
   return `${getSiteUrl()}${normalized}`;
 }
+
+/** Default social preview (1200×630) under apps/public/public */
+export const DEFAULT_OG_IMAGE_PATH = '/og-default.jpg';
+
+export function defaultOgImage(alt: string = SITE_NAME) {
+  return {
+    url: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
+    width: 1200,
+    height: 630,
+    alt,
+  };
+}

@@ -6,12 +6,12 @@ import {
   Button,
   Card,
   CardBody,
+  Checkbox,
   Input,
   SalonVerificationSkeleton,
   Textarea,
   Badge,
 } from '@/design-system';
-import { Checkbox } from '@cars/ui/data-table';
 import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon, PhoneIcon } from '@cars/ui/icons';
 import { FileUpload } from '@cars/ui/file-upload';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -485,7 +485,7 @@ export function SalonVerificationView() {
                 label={t('dash.salon.form.website')}
                 value={form.website}
                 onChange={(e) => setField('website', e.target.value)}
-                placeholder="https://"
+                placeholder={t('common.placeholder.url')}
                 disabled={!canEdit}
               />
               <Textarea

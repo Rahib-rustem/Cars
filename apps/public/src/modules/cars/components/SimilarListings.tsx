@@ -1,13 +1,16 @@
 import Link from 'next/link';
 import type { Car, Page } from '@cars/types';
+import { makeHubPath, modelHubPath } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
-import { serverApiGet } from '@/shared/libs/api/server';
+import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 import { CarCard } from './CarCard';
 
 
 async function fetchCars(query: Record<string, string>): Promise<Car[]> {
   const params = new URLSearchParams({ size: '8', sort: 'createdAt,desc', ...query });
-  const page = await serverApiGet<Page<Car>>(`/cars?${params.toString()}`, { revalidate: 300 });
+  const page = await serverApiGet<Page<Car>>(`/cars?${params.toString()}`, {
+    tags: [CACHE_TAGS.cars],
+  });
   return page.content;
 }
 
@@ -49,7 +52,9 @@ export async function SimilarListings({ car }: SimilarListingsProps) {
   const cars = await getSimilarCars(car);
   if (cars.length === 0) return null;
 
-  const viewAllHref = `/cars?make=${encodeURIComponent(car.make)}`;
+  const viewAllHref = car.model
+    ? modelHubPath(car.make, car.model)
+    : makeHubPath(car.make);
 
   return (
     <section className="mt-12 border-t border-gray-100 pt-10">
@@ -63,11 +68,13 @@ export async function SimilarListings({ car }: SimilarListingsProps) {
         </Link>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {cars.map((item) => (
-          <CarCard key={item.id} car={item} />
+          <li key={item.id} className="min-w-0 h-full">
+            <CarCard car={item} />
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

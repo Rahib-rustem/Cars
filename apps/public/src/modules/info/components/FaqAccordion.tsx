@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronDownIcon } from '@cars/ui/icons';
-import { cn } from '@cars/ui';
+import { Button, cn } from '@/design-system';
 import type { FaqCategory } from '@cars/shared/info';
 
 interface FaqAccordionProps {
@@ -24,9 +24,10 @@ export function FaqAccordion({ categories }: FaqAccordionProps) {
               const isOpen = openId === item.id;
               return (
                 <li key={item.id} className="overflow-hidden rounded-xl border border-gray-100 bg-white">
-                  <button
+                  <Button
                     type="button"
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                    variant="ghost"
+                    className="h-auto w-full justify-between gap-4 rounded-none px-5 py-4 text-left hover:bg-transparent"
                     aria-expanded={isOpen}
                     onClick={() => setOpenId(isOpen ? null : item.id)}
                   >
@@ -35,7 +36,7 @@ export function FaqAccordion({ categories }: FaqAccordionProps) {
                       size={18}
                       className={cn('shrink-0 text-gray-400 transition-transform', isOpen && 'rotate-180')}
                     />
-                  </button>
+                  </Button>
                   {isOpen && (
                     <div className="border-t border-gray-50 px-5 pb-4 pt-1 text-sm leading-relaxed text-gray-600">
                       {item.answer}

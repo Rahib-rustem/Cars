@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon } from '@cars/ui/icons';
+import { Button } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
 
 const AUTO_MS = 5000;
@@ -79,22 +80,26 @@ export function DealerCoverSlider({ urls, alt, labels }: Props) {
 
       {multi && (
         <>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             onClick={goPrev}
             aria-label={labels.previous}
-            className="absolute left-3 top-1/2 z-[1] flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+            className="absolute left-3 top-1/2 z-[1] h-9 w-9 -translate-y-1/2 rounded-full bg-black/40 text-white backdrop-blur-sm hover:bg-black/55 hover:text-white focus-visible:ring-inset focus-visible:ring-white"
           >
             <ArrowLeftIcon size={18} />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             onClick={goNext}
             aria-label={labels.next}
-            className="absolute right-3 top-1/2 z-[1] flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+            className="absolute right-3 top-1/2 z-[1] h-9 w-9 -translate-y-1/2 rounded-full bg-black/40 text-white backdrop-blur-sm hover:bg-black/55 hover:text-white focus-visible:ring-inset focus-visible:ring-white"
           >
             <ArrowRightIcon size={18} />
-          </button>
+          </Button>
           <span
             className="pointer-events-none absolute bottom-3 right-3 z-[1] rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm"
             aria-live="polite"

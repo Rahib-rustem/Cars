@@ -1,5 +1,6 @@
 import { cn } from '@cars/ui';
 import type { Notification, NotificationType } from '@cars/types';
+import { Button } from '@cars/ui/components';
 import { CheckIcon, XIcon, InfoIcon } from '@cars/ui/icons';
 import { t } from '@/shared/utils/t';
 import { formatRelativeTime } from '@/shared/utils/formatRelativeTime';
@@ -55,14 +56,16 @@ export function NotificationItem({ notification, onClick, onDelete }: Props) {
         <p className="mt-1 text-xs text-gray-400">{formatRelativeTime(notification.createdAt)}</p>
       </div>
 
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon"
         onClick={(e) => { e.stopPropagation(); onDelete(notification.id); }}
-        className="shrink-0 rounded p-1 text-gray-300 opacity-0 transition-opacity hover:text-gray-500 group-hover:opacity-100"
+        className="h-7 w-7 shrink-0 rounded p-1 text-gray-300 opacity-0 transition-opacity hover:bg-transparent hover:text-gray-500 group-hover:opacity-100"
         aria-label={t('common.close')}
       >
         <XIcon size={14} />
-      </button>
+      </Button>
     </div>
   );
 }

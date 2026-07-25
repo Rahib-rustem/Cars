@@ -135,9 +135,9 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
           </div>
         ) : null}
         <Input
-          label={`${t('car.mileage')} (km)`}
+          label={`${t('car.mileage')} (${t('listing.unit.km')})`}
           type="number"
-          placeholder="80000"
+          placeholder={t('listing.placeholder.mileage')}
           min={0}
           value={form.mileage}
           onChange={(e) => onChange({ mileage: e.target.value })}
@@ -176,7 +176,7 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
             <Input
               label={t('car.doors')}
               type="number"
-              placeholder="4"
+              placeholder={t('listing.placeholder.doors')}
               min={2}
               max={6}
               value={form.doors}
@@ -185,7 +185,7 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
             <Input
               label={t('car.seats')}
               type="number"
-              placeholder="5"
+              placeholder={t('listing.placeholder.seats')}
               min={1}
               max={9}
               value={form.seats}

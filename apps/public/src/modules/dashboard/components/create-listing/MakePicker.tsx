@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { VehicleMake } from '@cars/types';
-import { Button, cn, ChipGridSkeleton } from '@/design-system';
+import { Button, ChipGridSkeleton, Input, cn } from '@/design-system';
 import { CarIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -194,8 +194,8 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
   }, [open, embedded]);
 
   const searchInput = (
-    <input
-      type="text"
+    <Input
+      type="search"
       value={query}
       onChange={(e) => {
         setQuery(e.target.value);
@@ -208,10 +208,10 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
         }
       }}
       placeholder={t('listing.make.search')}
+      error={embedded ? error : undefined}
       className={cn(
-        'h-11 w-full rounded-xl border bg-white px-4 text-sm text-gray-900 placeholder:text-gray-400',
-        'focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600/20',
-        error ? 'border-red-400' : 'border-gray-200',
+        'h-11 rounded-xl px-4',
+        !embedded && error && 'border-red-400',
       )}
     />
   );
@@ -234,7 +234,6 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
     return (
       <div className="flex w-full flex-col gap-3">
         {searchInput}
-        {error && <p className="text-xs text-red-600">{error}</p>}
         <div className="max-h-[min(560px,65vh)] w-full overflow-y-auto pr-1">{browse}</div>
       </div>
     );

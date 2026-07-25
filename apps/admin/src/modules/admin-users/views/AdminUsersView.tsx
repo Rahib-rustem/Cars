@@ -13,7 +13,7 @@ import {
 } from '@/services/endpoints/roles/rolesApi';
 import type { AdminStaffDto } from '@cars/types';
 import { Button, Input, Badge, Alert, AdminTablePageSkeleton, Select } from '@cars/ui/components';
-import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { Checkbox, DataTable, Radio, type DataTableColumn } from '@cars/ui/data-table';
 import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import { t } from '@/shared/utils/t';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
@@ -406,15 +406,13 @@ export function AdminUsersView() {
             {!editing && (
               <div className="space-y-3">
                 <p className="text-sm font-medium text-gray-700">{t('admin.roles.title')}</p>
-                <label className="flex items-center gap-2 text-sm">
-                  <input
-                    type="radio"
-                    checked={!createNewRole}
-                    onChange={() => setCreateNewRole(false)}
-                    disabled={saving}
-                  />
-                  {t('admin.staff.useExistingRole')}
-                </label>
+                <Radio
+                  name="staff-role-mode"
+                  checked={!createNewRole}
+                  onChange={() => setCreateNewRole(false)}
+                  disabled={saving}
+                  label={t('admin.staff.useExistingRole')}
+                />
                 {!createNewRole && (
                   <Select
                     value={form.roleId}
@@ -425,15 +423,13 @@ export function AdminUsersView() {
                     disabled={saving}
                   />
                 )}
-                <label className="flex items-center gap-2 text-sm">
-                  <input
-                    type="radio"
-                    checked={createNewRole}
-                    onChange={() => setCreateNewRole(true)}
-                    disabled={saving}
-                  />
-                  {t('admin.staff.createNewRole')}
-                </label>
+                <Radio
+                  name="staff-role-mode"
+                  checked={createNewRole}
+                  onChange={() => setCreateNewRole(true)}
+                  disabled={saving}
+                  label={t('admin.staff.createNewRole')}
+                />
                 {createNewRole && (
                   <div className="space-y-3 border-l-2 border-primary-100 pl-4">
                     <Input
@@ -470,15 +466,12 @@ export function AdminUsersView() {
             )}
 
             {editing && !editing.superAdmin && (
-              <label className="flex items-center gap-2 text-sm text-gray-700">
-                <input
-                  type="checkbox"
-                  checked={form.enabled}
-                  onChange={(e) => setForm((p) => ({ ...p, enabled: e.target.checked }))}
-                  disabled={saving}
-                />
-                {t('status.active')}
-              </label>
+              <Checkbox
+                label={t('status.active')}
+                checked={form.enabled}
+                onChange={(e) => setForm((p) => ({ ...p, enabled: e.target.checked }))}
+                disabled={saving}
+              />
             )}
 
             <div className="flex justify-end gap-2 pt-2">

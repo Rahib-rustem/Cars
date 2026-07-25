@@ -1,4 +1,4 @@
-package com.cars.account;
+package com.cars.account.dto;
 
 import com.cars.common.ValidationMessages;
 import jakarta.validation.constraints.Size;

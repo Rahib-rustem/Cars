@@ -1,13 +1,12 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Badge, Alert } from '@/design-system';
+import { Alert, Badge, Button, cn } from '@/design-system';
 import { VideoIcon } from '@cars/ui/icons';
 import { MediaPreviewLightbox } from '@cars/ui/listing-media';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { formatMileage, formatPrice, FUEL_TYPE_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@cars/shared';
-import { cn } from '@/design-system';
+import { formatMileage, formatPrice, fuelTypeKey, transmissionTypeKey, conditionTypeKey } from '@cars/shared';
 import type { ListingFormState } from './listingFormSchema';
 import { deriveConditionFromMileage } from './listingFormSchema';
 
@@ -34,17 +33,17 @@ export function Step4Review({ form, showGuestHint }: Props) {
   const specs: { label: string; value: string | number | undefined }[] = [
     { label: t('car.year'), value: form.year },
     { label: t('car.price'), value: form.price ? formatPrice(Number(form.price), form.priceCurrency) : '' },
-    { label: `${t('car.mileage')} (km)`, value: form.mileage !== '' ? formatMileage(Number(form.mileage)) : '' },
-    { label: t('car.fuel'), value: form.fuelType ? FUEL_TYPE_LABELS[form.fuelType] : '' },
-    { label: t('car.transmission'), value: form.transmission ? TRANSMISSION_LABELS[form.transmission] : '' },
-    { label: t('car.condition'), value: CONDITION_LABELS[deriveConditionFromMileage(form.mileage)] },
+    { label: `${t('car.mileage')} (${t('listing.unit.km')})`, value: form.mileage !== '' ? formatMileage(Number(form.mileage)) : '' },
+    { label: t('car.fuel'), value: form.fuelType ? t(fuelTypeKey(form.fuelType)) : '' },
+    { label: t('car.transmission'), value: form.transmission ? t(transmissionTypeKey(form.transmission)) : '' },
+    { label: t('car.condition'), value: t(conditionTypeKey(deriveConditionFromMileage(form.mileage))) },
     { label: t('car.condition.hasHit'), value: form.hasHit ? t('common.yes') : '' },
     { label: t('car.condition.painted'), value: form.painted ? t('common.yes') : '' },
     { label: t('car.condition.forParts'), value: form.forParts ? t('common.yes') : '' },
     { label: t('car.color'), value: form.color },
     { label: t('car.location'), value: form.location },
-    { label: t('car.engine'), value: form.engineSize ? `${form.engineSize}L` : undefined },
-    { label: t('car.hp'), value: form.horsepower ? `${form.horsepower} hp` : undefined },
+    { label: t('car.engine'), value: form.engineSize ? `${form.engineSize}${t('listing.unit.liters')}` : undefined },
+    { label: t('car.hp'), value: form.horsepower ? `${form.horsepower} ${t('car.hp.unit')}` : undefined },
     { label: t('car.vin'), value: form.vin },
     { label: t('listing.contact.name'), value: form.contactName },
     { label: t('listing.contact.phone'), value: form.contactPhone },
@@ -83,14 +82,15 @@ export function Step4Review({ form, showGuestHint }: Props) {
           </p>
           <div className="flex flex-wrap gap-2">
             {form.imageUrls.map((url, index) => (
-              <button
+              <Button
                 key={url}
                 type="button"
+                variant="ghost"
                 onClick={() => openAt(index)}
                 aria-label={t('listing.gallery.openFullscreen')}
                 className={cn(
                   THUMB,
-                  'relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-100',
+                  'relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-100 p-0 shadow-none hover:bg-gray-100',
                 )}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -100,16 +100,17 @@ export function Step4Review({ form, showGuestHint }: Props) {
                     {t('listing.media.primaryBadge')}
                   </span>
                 )}
-              </button>
+              </Button>
             ))}
             {form.videoUrl && (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 onClick={() => openAt(form.imageUrls.length)}
                 aria-label={t('listing.gallery.openFullscreen')}
                 className={cn(
                   THUMB,
-                  'relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-900',
+                  'relative shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-900 p-0 shadow-none hover:bg-gray-900',
                 )}
               >
                 <video
@@ -122,7 +123,7 @@ export function Step4Review({ form, showGuestHint }: Props) {
                 <div className="absolute inset-0 flex items-center justify-center bg-black/30">
                   <VideoIcon size={20} className="text-white" />
                 </div>
-              </button>
+              </Button>
             )}
           </div>
         </div>

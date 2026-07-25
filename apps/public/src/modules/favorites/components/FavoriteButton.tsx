@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { cn } from '@/design-system';
+import { Button, cn } from '@/design-system';
 import { HeartIcon } from '@cars/ui/icons';
 import { useToast } from '@cars/ui/overlays';
 import { getApiErrorMessage } from '@cars/shared/errors';
@@ -53,18 +53,20 @@ export function FavoriteButton({ carId, size = 'md', className, onChanged }: Fav
   }
 
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size="icon"
       onClick={handleClick}
       disabled={busy}
       aria-label={favorited ? t('favorites.remove') : t('favorites.add')}
       title={favorited ? t('favorites.remove') : t('favorites.add')}
       aria-pressed={favorited}
       className={cn(
-        'inline-flex items-center justify-center rounded-full border bg-white/90 shadow-sm backdrop-blur-sm transition-colors',
+        'rounded-full border bg-white/90 shadow-sm backdrop-blur-sm',
         'hover:bg-white disabled:opacity-60',
         favorited
-          ? 'border-red-200 text-red-500'
+          ? 'border-red-200 text-red-500 hover:text-red-500'
           : 'border-gray-200 text-gray-500 hover:text-red-500',
         btnSize,
         className,
@@ -74,6 +76,6 @@ export function FavoriteButton({ carId, size = 'md', className, onChanged }: Fav
         size={iconSize}
         className={cn(favorited && 'fill-current')}
       />
-    </button>
+    </Button>
   );
 }

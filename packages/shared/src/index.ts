@@ -72,30 +72,14 @@ export function capitalize(str: string): string {
 // Car display helpers
 // ─────────────────────────────────────────────
 
-import type { FuelType, Transmission, CarCondition } from '@cars/types';
-
-export const FUEL_TYPE_LABELS: Record<FuelType, string> = {
-  GASOLINE: 'Benzin',
-  DIESEL: 'Dizel',
-  ELECTRIC: 'Elektrik',
-  HYBRID: 'Hibrid',
-  PLUG_IN_HYBRID: 'Plug-in hibrid',
-  LPG: 'Qaz (LPG)',
-  CNG: 'CNG',
-};
-
-export const TRANSMISSION_LABELS: Record<Transmission, string> = {
-  MANUAL: 'Mexaniki',
-  AUTOMATIC: 'Avtomat',
-  CVT: 'Variator',
-  SEMI_AUTOMATIC: 'Yarıavtomat',
-};
-
-export const CONDITION_LABELS: Record<CarCondition, string> = {
-  NEW: 'Yeni',
-  USED: 'İşlənmiş',
-  CERTIFIED_PRE_OWNED: 'Sertifikatlı',
-};
+export {
+  FUEL_TYPE_LABELS,
+  TRANSMISSION_LABELS,
+  CONDITION_LABELS,
+  fuelTypeKey,
+  transmissionTypeKey,
+  conditionTypeKey,
+} from './carLabels';
 
 // ─────────────────────────────────────────────
 // Storage helpers (safe for SSR)

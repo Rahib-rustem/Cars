@@ -1,8 +1,7 @@
 'use client';
 
 import type { Car, Page } from '@cars/types';
-import { Button } from '@cars/ui';
-import { EmptyState } from '@cars/ui/components';
+import { Button, EmptyState } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll';
@@ -63,22 +62,28 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
         )}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {cars.map((car) => (
-          <div key={car.id} className="min-w-0 h-full" style={{ contain: 'layout' }}>
+          <li key={car.id} className="min-w-0 h-full" style={{ contain: 'layout' }}>
             <CarCard car={car} />
-          </div>
+          </li>
         ))}
 
         {isLoading &&
           Array.from({ length: skeletonCount }, (_, i) => (
-            <CarCardSkeleton
+            <li
               key={`skeleton-${i}`}
-              className="min-w-0 h-full motion-safe:animate-fadeIn"
-              style={{ animationDelay: `${i * 45}ms`, contain: 'layout' }}
-            />
+              className="min-w-0 h-full"
+              style={{ contain: 'layout' }}
+              aria-hidden
+            >
+              <CarCardSkeleton
+                className="min-w-0 h-full motion-safe:animate-fadeIn"
+                style={{ animationDelay: `${i * 45}ms`, contain: 'layout' }}
+              />
+            </li>
           ))}
-      </div>
+      </ul>
 
       {hasMore && (
         <div

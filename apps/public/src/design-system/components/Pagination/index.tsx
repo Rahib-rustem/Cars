@@ -5,6 +5,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button, cn } from '@cars/ui';
+import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface PaginationProps {
   currentPage: number;   // 0-based (Spring Boot style)
@@ -15,6 +16,7 @@ interface PaginationProps {
 export function Pagination({ currentPage, totalPages, className }: PaginationProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useI18n();
 
   if (totalPages <= 1) return null;
 
@@ -32,7 +34,7 @@ export function Pagination({ currentPage, totalPages, className }: PaginationPro
   });
 
   return (
-    <nav className={cn('flex items-center justify-center gap-1', className)} aria-label="Pagination">
+    <nav className={cn('flex items-center justify-center gap-1', className)} aria-label={t('nav.pagination')}>
       <Button
         variant="secondary"
         size="sm"

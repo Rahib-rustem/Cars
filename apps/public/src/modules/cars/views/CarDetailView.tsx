@@ -1,9 +1,10 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Car } from '@cars/types';
-import { formatPrice, formatMileage, FUEL_TYPE_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@cars/shared';
-import { carListingSchema, breadcrumbSchema } from '@cars/shared/seo';
+import { formatPrice, formatMileage, formatShortDate, fuelTypeKey, transmissionTypeKey, conditionTypeKey } from '@cars/shared';
+import { carListingSchema, breadcrumbSchema, makeHubPath, modelHubPath, cityHubPath } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
+import { getLocale } from '@/shared/i18n/getLocale';
 import { CarIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
@@ -34,6 +35,8 @@ interface CarDetailViewProps {
 
 export async function CarDetailView({ slug }: CarDetailViewProps) {
   const t = await getServerT();
+  const locale = await getLocale();
+  const localeTag = locale === 'en' ? 'en-GB' : locale === 'ru' ? 'ru-RU' : 'az-AZ';
 
   const car = await getCar(slug);
   if (!car) notFound();
@@ -42,6 +45,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const sellerName = resolveSellerName(car, t('car.seller.private'));
   const sellerPhone = resolveSellerPhone(car);
   const priceCurrency = car.priceCurrency ?? 'AZN';
+  const listingTitle = `${car.make} ${car.model}`;
 
   const galleryItems: CarPhotoGalleryItem[] = (() => {
     const images: CarPhotoGalleryItem[] = car.media
@@ -71,9 +75,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const specs = [
     { label: t('car.year'),         value: car.year },
     { label: t('car.mileage'),      value: formatMileage(car.mileage) },
-    { label: t('car.fuel'),         value: FUEL_TYPE_LABELS[car.fuelType] },
-    { label: t('car.transmission'), value: TRANSMISSION_LABELS[car.transmission] },
-    { label: t('car.condition'),    value: CONDITION_LABELS[car.condition] },
+    { label: t('car.fuel'),         value: t(fuelTypeKey(car.fuelType)) },
+    { label: t('car.transmission'), value: t(transmissionTypeKey(car.transmission)) },
+    { label: t('car.condition'),    value: t(conditionTypeKey(car.condition)) },
     car.hasHit      ? { label: t('car.condition.hasHit'), value: t('common.yes') } : null,
     car.painted     ? { label: t('car.condition.painted'), value: t('common.yes') } : null,
     car.forParts    ? { label: t('car.condition.forParts'), value: t('common.yes') } : null,
@@ -84,24 +88,38 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     car.vin         ? { label: t('car.vin'),    value: car.vin }                     : null,
   ].filter(Boolean) as { label: string; value: string | number }[];
 
-  const breadcrumbs = breadcrumbSchema([
-    { name: t('nav.home'),  path: '/' },
-    { name: t('nav.cars'),  path: '/cars' },
-    { name: `${car.make} ${car.model}`, path: `/cars/${car.slug}` },
-  ]);
+  const makePath = makeHubPath(car.make);
+  const modelPath = modelHubPath(car.make, car.model);
+  const cityPath = car.location ? cityHubPath(car.location) : null;
+
+  const crumbItems = [
+    { name: t('nav.home'), path: '/' },
+    { name: t('nav.cars'), path: '/cars' },
+    { name: car.make, path: makePath },
+    { name: car.model, path: modelPath },
+    { name: listingTitle, path: `/cars/${car.slug}` },
+  ];
+  const breadcrumbs = breadcrumbSchema(crumbItems);
 
   return (
     <>
       <JsonLd data={[carListingSchema(car), breadcrumbs]} />
 
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <nav className="mb-6 text-sm text-gray-500" aria-label="Breadcrumb">
+      <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <nav className="mb-6 text-sm text-gray-500" aria-label={t('nav.breadcrumb')}>
           <ol className="flex flex-wrap items-center gap-1.5">
-            <li><Link href="/" className="hover:text-gray-700">{t('nav.home')}</Link></li>
-            <li aria-hidden="true">/</li>
-            <li><Link href="/cars" className="hover:text-gray-700">{t('nav.cars')}</Link></li>
-            <li aria-hidden="true">/</li>
-            <li className="font-medium text-gray-900">{car.make} {car.model}</li>
+            {crumbItems.map((crumb, i) => (
+              <li key={`${crumb.path}-${i}`} className="flex items-center gap-1.5">
+                {i > 0 ? <span aria-hidden>/</span> : null}
+                {i < crumbItems.length - 1 ? (
+                  <Link href={crumb.path} className="hover:text-gray-700">
+                    {crumb.name}
+                  </Link>
+                ) : (
+                  <span className="font-medium text-gray-900">{crumb.name}</span>
+                )}
+              </li>
+            ))}
           </ol>
         </nav>
 
@@ -112,6 +130,36 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
             className="mb-6"
           />
         )}
+
+        <header className="mb-6">
+          <div className="flex flex-wrap items-center gap-2">
+            {isSold && (
+              <Badge variant="gray" className="border-slate-300 bg-slate-900 text-white">
+                {t('status.sold')}
+              </Badge>
+            )}
+            <ListingDetailBadges car={car} />
+          </div>
+          <h1 className="mt-3 text-2xl font-bold text-gray-900 sm:text-3xl">
+            {listingTitle}
+          </h1>
+          <p className="mt-1 text-gray-500">
+            {car.year}
+            {cityPath ? (
+              <>
+                {' · '}
+                <Link href={cityPath} className="hover:text-primary-600 hover:underline">
+                  {car.location}
+                </Link>
+              </>
+            ) : null}
+          </p>
+          {car.createdAt ? (
+            <p className="mt-1 text-xs text-gray-400">
+              <time dateTime={car.createdAt}>{formatShortDate(car.createdAt, localeTag)}</time>
+            </p>
+          ) : null}
+        </header>
 
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
@@ -135,8 +183,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </div>
             )}
 
-            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
-              <h2 className="mb-4 font-semibold text-gray-900">{t('car.specs')}</h2>
+            <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-specs-heading">
+              <h2 id="car-specs-heading" className="mb-4 font-semibold text-gray-900">{t('car.specs')}</h2>
               <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                 {specs.map((s) => (
                   <div key={s.label}>
@@ -145,32 +193,18 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   </div>
                 ))}
               </dl>
-            </div>
+            </section>
 
             {!isEmptyHtml(car.description ?? '') && (
-              <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
-                <h2 className="mb-3 font-semibold text-gray-900">{t('car.description')}</h2>
+              <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-description-heading">
+                <h2 id="car-description-heading" className="mb-3 font-semibold text-gray-900">{t('car.description')}</h2>
                 <RichTextViewer html={car.description!} />
-              </div>
+              </section>
             )}
           </div>
 
-          <div className="space-y-4 lg:sticky lg:top-6 lg:self-start">
+          <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
-              <div className="flex flex-wrap items-center gap-2">
-                {isSold && (
-                  <Badge variant="gray" className="border-slate-300 bg-slate-900 text-white">
-                    {t('status.sold')}
-                  </Badge>
-                )}
-                <ListingDetailBadges car={car} />
-              </div>
-
-              <h1 className="mt-3 text-2xl font-bold text-gray-900">
-                {car.make} {car.model}
-              </h1>
-              <p className="text-gray-500">{car.year} · {car.location ?? ''}</p>
-
               <ListingDetailActions
                 carId={car.id}
                 slug={car.slug ?? String(car.id)}
@@ -212,11 +246,11 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 ownerId={car.ownerId}
               />
             )}
-          </div>
+          </aside>
         </div>
 
         <SimilarListings car={car} />
-      </div>
+      </article>
     </>
   );
 }

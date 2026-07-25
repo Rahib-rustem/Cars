@@ -9,7 +9,8 @@ import { NotificationsProvider } from '@/shared/contexts/NotificationsContext';
 import { OverlaysProvider } from '@/shared/components/OverlaysProvider';
 import { AUTH_HINT_COOKIE } from '@/shared/auth/constants';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { getSiteUrl, SITE_NAME } from '@cars/shared/seo';
+import { getServerT } from '@/shared/i18n/getServerT';
+import { defaultOgImage, getSiteUrl, SITE_NAME } from '@cars/shared/seo';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 
@@ -21,39 +22,72 @@ const OG_LOCALE: Record<string, string> = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
+  const t = await getServerT(locale);
+  const og = defaultOgImage(t('home.meta.title'));
+  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
   return {
     metadataBase: new URL(getSiteUrl()),
     title: {
-      default: `${SITE_NAME} — Avtomobil alqı-satqısı`,
+      default: t('home.meta.title'),
       template: `%s | ${SITE_NAME}`,
     },
-    description:
-      'Azərbaycanda ən böyük avtomobil elanları platforması. Doğrulanmış salonlar, AI qiymət analizi, asan axtarış.',
-    keywords: ['avto', 'avtomobil', 'maşın', 'satış', 'azerbaijan', 'baku', 'salon'],
+    description: t('home.meta.description'),
+    keywords: ['avto', 'avtomobil', 'maşın', 'satış', 'azerbaijan', 'baku', 'avtoline'],
+    applicationName: SITE_NAME,
+    manifest: '/manifest.webmanifest',
     openGraph: {
       type: 'website',
       locale: OG_LOCALE[locale] ?? 'az_AZ',
       siteName: SITE_NAME,
       url: getSiteUrl(),
+      title: t('home.meta.title'),
+      description: t('home.meta.description'),
+      images: [og],
     },
     twitter: {
       card: 'summary_large_image',
+      title: t('home.meta.title'),
+      description: t('home.meta.description'),
+      images: [og.url],
     },
     robots: {
       index: true,
       follow: true,
       googleBot: { index: true, follow: true },
     },
+    ...(googleVerification
+      ? { verification: { google: googleVerification } }
+      : {}),
   };
+}
+
+function mediaPreconnectOrigin(): string | null {
+  const media =
+    process.env.NEXT_PUBLIC_CATALOG_ICON_BASE_URL?.trim() ||
+    process.env.NEXT_PUBLIC_MEDIA_BASE_URL?.trim();
+  if (!media) return null;
+  try {
+    return new URL(media).origin;
+  } catch {
+    return null;
+  }
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
   const initialAuthHint = cookieStore.has(AUTH_HINT_COOKIE);
   const locale = await getLocale();
+  const mediaOrigin = mediaPreconnectOrigin();
 
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
+      {mediaOrigin ? (
+        <head>
+          <link rel="preconnect" href={mediaOrigin} crossOrigin="anonymous" />
+          <link rel="dns-prefetch" href={mediaOrigin} />
+        </head>
+      ) : null}
       <body className="min-h-screen flex flex-col font-sans" suppressHydrationWarning>
         <I18nProvider initialLocale={locale}>
           <OverlaysProvider>

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { cn } from '@/design-system';
+import { Button, cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useSalonCompanyName } from '../hooks/useSalonCompanyName';
@@ -118,6 +118,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function DashboardSidebar({ mobileOpen = false, onMobileClose }: DashboardSidebarProps) {
+  const { t } = useI18n();
+
   return (
     <>
       <aside className="hidden w-56 shrink-0 flex-col lg:flex">
@@ -126,10 +128,11 @@ export function DashboardSidebar({ mobileOpen = false, onMobileClose }: Dashboar
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <button
+          <Button
             type="button"
-            className="absolute inset-0 bg-black/40"
-            aria-label="Close menu"
+            variant="ghost"
+            className="absolute inset-0 h-auto w-auto rounded-none bg-black/40 p-0 hover:bg-black/40"
+            aria-label={t('nav.closeMenu')}
             onClick={onMobileClose}
           />
           <aside className="relative flex h-full w-72 max-w-[85vw] flex-col bg-white p-4 shadow-xl">

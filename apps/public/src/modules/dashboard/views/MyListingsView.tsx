@@ -12,7 +12,7 @@ import { dashboardApi } from '../services/dashboardApi';
 import { ListingActionsMenu } from '../components/ListingActionsMenu';
 import { MyListingsFilter } from '@cars/types';
 import type { Car, Page } from '@cars/types';
-import type { FilterOption } from '@cars/ui/components';
+import type { FilterOption } from '@/design-system';
 
 const STATUS_COLOR = {
   PENDING_REVIEW: 'orange',

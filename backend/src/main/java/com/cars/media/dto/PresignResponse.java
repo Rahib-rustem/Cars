@@ -1,4 +1,4 @@
-package com.cars.media;
+package com.cars.media.dto;
 
 import lombok.Builder;
 import lombok.Data;

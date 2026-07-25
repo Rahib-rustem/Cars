@@ -65,11 +65,11 @@ export function Navbar() {
   return (
     <header className="border-b border-gray-200 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="mr-2 flex shrink-0 items-center" aria-label="Avtoline">
+        <Link href="/" className="mr-2 flex shrink-0 items-center" aria-label={t('nav.brand')}>
           <AvtolineLogo />
         </Link>
 
-        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <nav className="ml-auto flex items-center gap-1.5 sm:gap-2" aria-label={t('nav.primary')}>
           {user && <NotificationBell />}
 
           <Button
@@ -146,7 +146,7 @@ export function Navbar() {
           >
             {menuOpen ? <XIcon size={20} /> : <MenuIcon size={20} />}
           </Button>
-        </div>
+        </nav>
       </div>
 
       {menuOpen && (
@@ -186,9 +186,10 @@ export function Navbar() {
                     <UserIcon size={16} />
                     {t('nav.dashboard')}
                   </Link>
-                  <button
+                  <Button
                     type="button"
-                    className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                    variant="ghost"
+                    className="h-auto w-full justify-start gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-600"
                     onClick={() => {
                       setMenuOpen(false);
                       logout();
@@ -196,7 +197,7 @@ export function Navbar() {
                   >
                     <LogoutIcon size={16} />
                     {t('nav.logout')}
-                  </button>
+                  </Button>
                 </>
               ) : (
                 <div className="flex items-center gap-2 px-2 py-2.5 text-sm text-gray-400" aria-hidden>

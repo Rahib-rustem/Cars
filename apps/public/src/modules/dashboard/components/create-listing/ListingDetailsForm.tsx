@@ -1088,11 +1088,11 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
               />
             </FormSection>
 
-            <FormSection id="mileage" label={`${t('car.mileage')} (km)`} error={err('mileage')} bare>
+            <FormSection id="mileage" label={`${t('car.mileage')} (${t('listing.unit.km')})`} error={err('mileage')} bare>
               <Input
                 type="text"
                 inputMode="numeric"
-                placeholder={formatGroupedDigits('80000')}
+                placeholder={formatGroupedDigits(t('listing.placeholder.mileage'))}
                 value={formatGroupedDigits(form.mileage)}
                 onChange={(e) => onChange({ mileage: parseGroupedDigits(e.target.value) })}
               />

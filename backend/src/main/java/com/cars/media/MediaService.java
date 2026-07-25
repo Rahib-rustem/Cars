@@ -5,6 +5,9 @@ import com.cars.car.CarRepository;
 import com.cars.common.ApiErrors;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
+import com.cars.media.dto.CarMediaResponse;
+import com.cars.media.dto.PresignRequest;
+import com.cars.media.dto.PresignResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -290,7 +293,7 @@ public class MediaService {
     }
 
     @Transactional
-    public List<CarMedia> uploadMedia(Long carId, Long userId, List<MultipartFile> files) throws IOException {
+    public List<CarMediaResponse> uploadMedia(Long carId, Long userId, List<MultipartFile> files) throws IOException {
         Car car = carRepository.findById(carId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
 
@@ -307,7 +310,7 @@ public class MediaService {
 
         boolean hasPrimary = car.getMedia().stream().anyMatch(CarMedia::isPrimary);
         int orderStart = car.getMedia().size();
-        List<CarMedia> saved = new java.util.ArrayList<>();
+        List<CarMediaResponse> saved = new java.util.ArrayList<>();
 
         for (int i = 0; i < files.size(); i++) {
             MultipartFile file = files.get(i);
@@ -333,7 +336,7 @@ public class MediaService {
                     .car(car)
                     .build();
 
-            saved.add(carMediaRepository.save(media));
+            saved.add(CarMediaResponse.from(carMediaRepository.save(media)));
         }
         return saved;
     }

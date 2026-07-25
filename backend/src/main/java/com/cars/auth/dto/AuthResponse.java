@@ -1,4 +1,4 @@
-package com.cars.auth;
+package com.cars.auth.dto;
 
 import com.cars.user.Role;
 import lombok.Builder;

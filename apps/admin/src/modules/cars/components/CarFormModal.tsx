@@ -14,7 +14,14 @@ import { FileUpload } from '@cars/ui/file-upload';
 import { RichTextEditor } from '@cars/ui/rich-text-editor';
 import { Modal, useToast } from '@cars/ui/overlays';
 import { CitySelect } from '@cars/ui/searchable-select';
-import { CONDITION_LABELS, FUEL_TYPE_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
+import {
+  CONDITION_LABELS,
+  FUEL_TYPE_LABELS,
+  TRANSMISSION_LABELS,
+  conditionTypeKey,
+  fuelTypeKey,
+  transmissionTypeKey,
+} from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { extractApiErrorBody, getApiErrorMessage, mapValidationErrors } from '@/shared/utils/apiError';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
@@ -198,9 +205,18 @@ export function CarFormModal({ car, onClose }: Props) {
     [dealersPage],
   );
 
-  const fuelOptions = Object.entries(FUEL_TYPE_LABELS).map(([v, l]) => ({ value: v, label: l }));
-  const transmissionOptions = Object.entries(TRANSMISSION_LABELS).map(([v, l]) => ({ value: v, label: l }));
-  const conditionOptions = Object.entries(CONDITION_LABELS).map(([v, l]) => ({ value: v, label: l }));
+  const fuelOptions = (Object.keys(FUEL_TYPE_LABELS) as FuelType[]).map((v) => ({
+    value: v,
+    label: t(fuelTypeKey(v)),
+  }));
+  const transmissionOptions = (Object.keys(TRANSMISSION_LABELS) as Transmission[]).map((v) => ({
+    value: v,
+    label: t(transmissionTypeKey(v)),
+  }));
+  const conditionOptions = (Object.keys(CONDITION_LABELS) as CarCondition[]).map((v) => ({
+    value: v,
+    label: t(conditionTypeKey(v)),
+  }));
 
   const uploadLabels = useMemo(
     () => ({
@@ -302,11 +318,11 @@ export function CarFormModal({ car, onClose }: Props) {
               <Input label={t('car.color')} value={form.color} onChange={(e) => setForm((p) => ({ ...p, color: e.target.value }))} className={FIELD_SM} required />
               <Input label={t('car.price')} type="number" value={form.price} onChange={(e) => setForm((p) => ({ ...p, price: e.target.value }))} className={FIELD_SM} required />
               <Input label={t('car.mileage')} type="number" value={form.mileage} onChange={(e) => setForm((p) => ({ ...p, mileage: e.target.value }))} className={FIELD_SM} required />
-              <Select label={t('car.fuel')} value={form.fuelType} onChange={(e) => setForm((p) => ({ ...p, fuelType: e.target.value as FuelType }))} options={fuelOptions} placeholder="—" className={FIELD_SM} required />
-              <Select label={t('car.transmission')} value={form.transmission} onChange={(e) => setForm((p) => ({ ...p, transmission: e.target.value as Transmission }))} options={transmissionOptions} placeholder="—" className={FIELD_SM} required />
-              <Select label={t('car.condition')} value={form.condition} onChange={(e) => setForm((p) => ({ ...p, condition: e.target.value as CarCondition }))} options={conditionOptions} placeholder="—" className={FIELD_SM} required />
+              <Select label={t('car.fuel')} value={form.fuelType} onChange={(e) => setForm((p) => ({ ...p, fuelType: e.target.value as FuelType }))} options={fuelOptions} placeholder={t('common.placeholder.dash')} className={FIELD_SM} required />
+              <Select label={t('car.transmission')} value={form.transmission} onChange={(e) => setForm((p) => ({ ...p, transmission: e.target.value as Transmission }))} options={transmissionOptions} placeholder={t('common.placeholder.dash')} className={FIELD_SM} required />
+              <Select label={t('car.condition')} value={form.condition} onChange={(e) => setForm((p) => ({ ...p, condition: e.target.value as CarCondition }))} options={conditionOptions} placeholder={t('common.placeholder.dash')} className={FIELD_SM} required />
               <Input label={t('car.body')} value={form.bodyType} onChange={(e) => setForm((p) => ({ ...p, bodyType: e.target.value }))} className={FIELD_SM} />
-              <Input label={`${t('car.engine')} (L)`} type="number" step="0.1" value={form.engineSize} onChange={(e) => setForm((p) => ({ ...p, engineSize: e.target.value }))} className={FIELD_SM} />
+              <Input label={t('car.engineLiters')} type="number" step="0.1" value={form.engineSize} onChange={(e) => setForm((p) => ({ ...p, engineSize: e.target.value }))} className={FIELD_SM} />
               <Input label={t('car.hp')} type="number" value={form.horsepower} onChange={(e) => setForm((p) => ({ ...p, horsepower: e.target.value }))} className={FIELD_SM} />
               <Input label={t('car.doors')} type="number" value={form.doors} onChange={(e) => setForm((p) => ({ ...p, doors: e.target.value }))} className={FIELD_SM} />
               <Input label={t('car.seats')} type="number" value={form.seats} onChange={(e) => setForm((p) => ({ ...p, seats: e.target.value }))} className={FIELD_SM} />

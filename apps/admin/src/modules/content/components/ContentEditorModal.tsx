@@ -125,14 +125,14 @@ export function ContentEditorModal({ page, onClose, onSaved }: ContentEditorModa
 
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block space-y-1">
-              <span className="text-xs font-medium text-gray-500">SEO title</span>
+              <span className="text-xs font-medium text-gray-500">{t('admin.content.seoTitle')}</span>
               <Input
                 value={content.meta.title}
                 onChange={(e) => setContent({ ...content, meta: { ...content.meta, title: e.target.value } })}
               />
             </label>
             <label className="block space-y-1">
-              <span className="text-xs font-medium text-gray-500">SEO description</span>
+              <span className="text-xs font-medium text-gray-500">{t('admin.content.seoDescription')}</span>
               <Input
                 value={content.meta.description}
                 onChange={(e) => setContent({ ...content, meta: { ...content.meta, description: e.target.value } })}

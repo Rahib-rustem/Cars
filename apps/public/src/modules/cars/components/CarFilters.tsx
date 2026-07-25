@@ -4,7 +4,15 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { VehicleMeta } from '@cars/types';
 import { Button, Input, Select, cn } from '@/design-system';
-import { FUEL_TYPE_LABELS, CONDITION_LABELS, TRANSMISSION_LABELS } from '@cars/shared';
+import {
+  FUEL_TYPE_LABELS,
+  TRANSMISSION_LABELS,
+  CONDITION_LABELS,
+  fuelTypeKey,
+  transmissionTypeKey,
+  conditionTypeKey,
+} from '@cars/shared';
+import type { CarCondition, FuelType, Transmission } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Modal } from '@cars/ui/overlays';
 import { ColorSelect } from '@cars/ui/color-picker';
@@ -18,7 +26,6 @@ import {
   POPULAR_MAKES_FALLBACK,
   SELLER_TYPE_OPTIONS,
   SORT_OPTIONS,
-  buildSearchParams,
   countActiveFilters,
   countAdvancedFilters,
   getActiveFilterChips,
@@ -26,12 +33,10 @@ import {
   paramsKeyFrom,
   parseExtrasParam,
   removeFilterGroup,
+  resolveFilterHref,
   toggleExtraValue,
   type CarFilterValues,
 } from './carFilterUtils';
-
-const fuelOptions = Object.entries(FUEL_TYPE_LABELS).map(([v, l]) => ({ value: v, label: l }));
-const transmissionOptions = Object.entries(TRANSMISSION_LABELS).map(([v, l]) => ({ value: v, label: l }));
 
 interface CarFiltersProps {
   initialParams: Record<string, string | string[] | undefined>;
@@ -228,6 +233,15 @@ function AdvancedFiltersPanel({
   const seatOptions = (meta?.seats ?? []).map((s) => ({ value: s.name, label: s.name }));
   const extrasOptions = meta?.extras ?? [];
 
+  const fuelOptions = (Object.keys(FUEL_TYPE_LABELS) as FuelType[]).map((v) => ({
+    value: v,
+    label: t(fuelTypeKey(v)),
+  }));
+  const transmissionOptions = (Object.keys(TRANSMISSION_LABELS) as Transmission[]).map((v) => ({
+    value: v,
+    label: t(transmissionTypeKey(v)),
+  }));
+
   const sellerOptions = SELLER_TYPE_OPTIONS.map((o) => ({
     value: o.value,
     label: t(o.labelKey as Parameters<typeof t>[0]),
@@ -289,7 +303,7 @@ function AdvancedFiltersPanel({
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         <CompactRange
           groupLabel={t('car.engine')}
-          fromPlaceholder={`${t('car.engine')}, min.`}
+          fromPlaceholder={t('listing.filters.engineFrom')}
           toPlaceholder={t('listing.filters.engineTo')}
           fromValue={values.engineSizeMin ?? ''}
           toValue={values.engineSizeMax ?? ''}
@@ -298,7 +312,7 @@ function AdvancedFiltersPanel({
         />
         <CompactRange
           groupLabel={t('car.hp')}
-          fromPlaceholder={`${t('car.hp')}, min.`}
+          fromPlaceholder={t('listing.filters.powerFrom')}
           toPlaceholder={t('listing.filters.powerTo')}
           fromValue={values.horsepowerMin ?? ''}
           toValue={values.horsepowerMax ?? ''}
@@ -307,7 +321,7 @@ function AdvancedFiltersPanel({
         />
         <CompactRange
           groupLabel={t('car.mileage')}
-          fromPlaceholder={`${t('car.mileage')}, min.`}
+          fromPlaceholder={t('listing.filters.mileageFrom')}
           toPlaceholder={t('listing.filters.mileageTo')}
           fromValue={values.mileageMin ?? ''}
           toValue={values.mileageMax ?? ''}
@@ -345,9 +359,10 @@ function AdvancedFiltersPanel({
             {extrasOptions.map((opt) => {
               const active = selectedExtras.includes(opt.id);
               return (
-                <button
+                <Button
                   key={opt.id}
                   type="button"
+                  variant={active ? 'primary' : 'secondary'}
                   onClick={() =>
                     setValues((prev) => {
                       const next = { ...prev };
@@ -358,14 +373,14 @@ function AdvancedFiltersPanel({
                     })
                   }
                   className={cn(
-                    'rounded-full border px-3 py-1.5 text-xs font-semibold transition',
+                    'h-auto rounded-full border px-3 py-1.5 text-xs font-semibold shadow-none',
                     active
-                      ? 'border-primary-600 bg-primary-600 text-white'
-                      : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50',
+                      ? 'border-primary-600'
+                      : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50',
                   )}
                 >
                   {opt.name}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -376,9 +391,10 @@ function AdvancedFiltersPanel({
         <FieldLabel>{t('listing.filters.popularMakes')}</FieldLabel>
         <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {popularMakes.map((make) => (
-            <button
+            <Button
               key={make}
               type="button"
+              variant={values.make === make ? 'primary' : 'secondary'}
               onClick={() => {
                 const next: CarFilterValues = { ...values, make };
                 if (values.make !== make) delete next.model;
@@ -386,14 +402,12 @@ function AdvancedFiltersPanel({
                 apply(next);
               }}
               className={cn(
-                'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition',
-                values.make === make
-                  ? 'border-primary-600 bg-primary-600 text-white'
-                  : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300',
+                'h-auto shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold shadow-none',
+                values.make === make ? 'border-primary-600' : 'border-gray-200 hover:border-gray-300',
               )}
             >
               {make}
-            </button>
+            </Button>
           ))}
         </div>
       </section>
@@ -466,8 +480,7 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
 
   const navigate = useCallback(
     (next: CarFilterValues) => {
-      const qs = buildSearchParams(next).toString();
-      router.push(qs ? `${basePath}?${qs}` : basePath);
+      router.push(resolveFilterHref(basePath, next));
     },
     [basePath, router],
   );
@@ -530,9 +543,15 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
     sellerDealers: t('listing.filters.sellerDealers'),
     sellerPrivate: t('listing.filters.sellerPrivate'),
     extras: t('car.extras'),
-    fuelLabels: FUEL_TYPE_LABELS,
-    transmissionLabels: TRANSMISSION_LABELS,
-    conditionLabels: CONDITION_LABELS,
+    fuelLabels: Object.fromEntries(
+      (Object.keys(FUEL_TYPE_LABELS) as FuelType[]).map((v) => [v, t(fuelTypeKey(v))]),
+    ),
+    transmissionLabels: Object.fromEntries(
+      (Object.keys(TRANSMISSION_LABELS) as Transmission[]).map((v) => [v, t(transmissionTypeKey(v))]),
+    ),
+    conditionLabels: Object.fromEntries(
+      (Object.keys(CONDITION_LABELS) as CarCondition[]).map((v) => [v, t(conditionTypeKey(v))]),
+    ),
     bodyLabels,
   });
 
@@ -670,11 +689,12 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <button
+        <Button
           type="button"
+          variant="link"
           onClick={() => setAdvancedOpen((v) => !v)}
           className={cn(
-            'inline-flex items-center gap-1 text-xs font-semibold transition',
+            'inline-flex h-auto items-center gap-1 px-0 text-xs font-semibold',
             advancedOpen || advancedActiveCount > 0
               ? 'text-primary-700'
               : 'text-primary-600 hover:text-primary-800',
@@ -686,17 +706,18 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
             size={14}
             className={cn('transition-transform duration-200', advancedOpen && 'rotate-180')}
           />
-        </button>
+        </Button>
 
         <div className="flex flex-wrap items-center gap-2">
           {activeCount > 0 && (
-            <button
+            <Button
               type="button"
+              variant="link"
               onClick={reset}
-              className="px-2 text-xs font-semibold text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline"
+              className="h-auto px-2 text-xs font-semibold text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline"
             >
               {t('listing.filters.reset')}
-            </button>
+            </Button>
           )}
           <Button type="submit" size="md" leftIcon={<SearchIcon size={16} />} className="min-w-[10.5rem]">
             {t('listing.filters.showResults')}
@@ -714,27 +735,29 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
       {chips.length > 0 && (
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           {chips.map((chip) => (
-            <button
+            <Button
               key={chip.key + chip.label}
               type="button"
+              variant="secondary"
               onClick={() => {
                 const next = removeFilterGroup(values, chip.key);
                 setValues(next);
                 apply(next);
               }}
-              className="inline-flex items-center gap-1 rounded-full border border-primary-200 bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-900 transition hover:bg-primary-100"
+              className="h-auto inline-flex items-center gap-1 rounded-full border border-primary-200 bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-900 shadow-none hover:bg-primary-100"
             >
               {chip.label}
               <XIcon size={12} />
-            </button>
+            </Button>
           ))}
-          <button
+          <Button
             type="button"
+            variant="link"
             onClick={reset}
-            className="text-xs font-semibold text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline"
+            className="h-auto px-0 text-xs font-semibold text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline"
           >
             {t('listing.filters.reset')}
-          </button>
+          </Button>
         </div>
       )}
     </>
@@ -773,19 +796,20 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
         {chips.length > 0 && (
           <div className="mt-2 flex gap-1.5 overflow-x-auto lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {chips.map((chip) => (
-              <button
+              <Button
                 key={chip.key + chip.label}
                 type="button"
+                variant="secondary"
                 onClick={() => {
                   const next = removeFilterGroup(values, chip.key);
                   setValues(next);
                   apply(next);
                 }}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary-200 bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-900"
+                className="h-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-primary-200 bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-900 shadow-none"
               >
                 {chip.label}
                 <XIcon size={12} />
-              </button>
+              </Button>
             ))}
           </div>
         )}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { cn, Input } from '@/design-system';
+import { Button, cn, Input } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '@/modules/dashboard/services/vehicleCatalogApi';
 
@@ -138,17 +138,18 @@ export function FilterSuggestInput({
           {!loading &&
             items.map((item, i) => (
               <li key={item.id} role="option" aria-selected={i === highlight}>
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
                   className={cn(
-                    'flex w-full px-3 py-2 text-left text-sm',
+                    'h-auto w-full justify-start rounded-none px-3 py-2 text-left text-sm shadow-none',
                     i === highlight ? 'bg-primary-50 text-primary-800' : 'text-gray-800 hover:bg-gray-50',
                   )}
                   onMouseEnter={() => setHighlight(i)}
                   onClick={() => pick(item.name)}
                 >
                   {item.name}
-                </button>
+                </Button>
               </li>
             ))}
         </ul>

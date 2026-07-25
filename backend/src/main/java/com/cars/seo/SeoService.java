@@ -2,20 +2,27 @@ package com.cars.seo;
 
 import com.cars.car.CarRepository;
 import com.cars.car.CarStatus;
-import com.cars.dealer.DealerRepository;
+import com.cars.common.SlugService;
+import com.cars.seo.dto.SeoHubsResponse;
+import com.cars.seo.dto.SeoLandingEntry;
+import com.cars.seo.dto.SeoLandingsResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class SeoService {
 
+    private static final int POPULAR_HUB_LIMIT = 24;
+
     private final CarRepository carRepository;
-    private final DealerRepository dealerRepository;
+    private final SlugService slugService;
 
     @Transactional(readOnly = true)
     public SitemapResponse getSitemapEntries() {
@@ -26,22 +33,97 @@ public class SeoService {
                         .build())
                 .toList();
 
-        List<SitemapEntryDto> dealers = dealerRepository.findSitemapEntries().stream()
-                .map(row -> {
-                    String slug = (String) row[0];
-                    Long id = (Long) row[1];
-                    LocalDateTime updated = (LocalDateTime) row[2];
-                    String path = slug != null ? "/dealers/" + slug : "/dealers/" + id;
-                    return SitemapEntryDto.builder()
-                            .path(path)
-                            .lastModified(updated)
-                            .build();
-                })
-                .toList();
+        // Dealer catalog temporarily off in public app — keep empty for sitemap consumers.
+        List<SitemapEntryDto> dealers = List.of();
 
         return SitemapResponse.builder()
                 .cars(cars)
                 .dealers(dealers)
+                .landings(buildLandings())
                 .build();
+    }
+
+    @Transactional(readOnly = true)
+    public SeoLandingsResponse getLandings() {
+        return buildLandings();
+    }
+
+    @Transactional(readOnly = true)
+    public SeoHubsResponse getPopularHubs() {
+        SeoLandingsResponse all = buildLandings();
+        return new SeoHubsResponse(
+                all.makes().stream().limit(POPULAR_HUB_LIMIT).toList(),
+                all.cities().stream().limit(POPULAR_HUB_LIMIT).toList()
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<SeoLandingEntry> resolveMakeHub(String makeSlug) {
+        if (makeSlug == null || makeSlug.isBlank()) {
+            return Optional.empty();
+        }
+        return buildLandings().makes().stream()
+                .filter(e -> makeSlug.equals(e.slug()))
+                .findFirst();
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<SeoLandingEntry> resolveModelHub(String makeSlug, String modelSlug) {
+        if (makeSlug == null || modelSlug == null) {
+            return Optional.empty();
+        }
+        return buildLandings().models().stream()
+                .filter(e -> makeSlug.equals(e.makeSlug()) && modelSlug.equals(e.modelSlug()))
+                .findFirst();
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<SeoLandingEntry> resolveCityHub(String citySlug) {
+        if (citySlug == null || citySlug.isBlank()) {
+            return Optional.empty();
+        }
+        return buildLandings().cities().stream()
+                .filter(e -> citySlug.equals(e.slug()))
+                .findFirst();
+    }
+
+    private SeoLandingsResponse buildLandings() {
+        List<SeoLandingEntry> makes = new ArrayList<>();
+        for (Object[] row : carRepository.findMakeLandingStats(CarStatus.ACTIVE)) {
+            String name = (String) row[0];
+            long count = (Long) row[1];
+            LocalDateTime updated = (LocalDateTime) row[2];
+            String slug = slugService.toSlug(name);
+            if ("listing".equals(slug) || count < 1) continue;
+            makes.add(SeoLandingEntry.make(name, slug, "/cars/make/" + slug, count, updated));
+        }
+
+        List<SeoLandingEntry> models = new ArrayList<>();
+        for (Object[] row : carRepository.findModelLandingStats(CarStatus.ACTIVE)) {
+            String makeName = (String) row[0];
+            String modelName = (String) row[1];
+            long count = (Long) row[2];
+            LocalDateTime updated = (LocalDateTime) row[3];
+            String makeSlug = slugService.toSlug(makeName);
+            String modelSlug = slugService.toSlug(modelName);
+            if ("listing".equals(makeSlug) || "listing".equals(modelSlug) || count < 1) continue;
+            models.add(SeoLandingEntry.model(
+                    makeName, makeSlug, modelName, modelSlug,
+                    "/cars/make/" + makeSlug + "/" + modelSlug,
+                    count, updated
+            ));
+        }
+
+        List<SeoLandingEntry> cities = new ArrayList<>();
+        for (Object[] row : carRepository.findCityLandingStats(CarStatus.ACTIVE)) {
+            String name = (String) row[0];
+            long count = (Long) row[1];
+            LocalDateTime updated = (LocalDateTime) row[2];
+            String slug = slugService.toSlug(name);
+            if ("listing".equals(slug) || count < 1) continue;
+            cities.add(SeoLandingEntry.city(name, slug, "/cars/city/" + slug, count, updated));
+        }
+
+        return new SeoLandingsResponse(makes, models, cities);
     }
 }

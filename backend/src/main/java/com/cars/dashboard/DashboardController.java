@@ -1,12 +1,12 @@
 package com.cars.dashboard;
 
-import com.cars.auth.ChangePasswordRequest;
+import com.cars.auth.dto.ChangePasswordRequest;
 import com.cars.car.CarResponse;
 import com.cars.car.CarStatus;
-import com.cars.dealer.DealerProfileUpdateRequest;
-import com.cars.dealer.DealerVerificationRequest;
-import com.cars.dealer.DealerVerificationSubmitRequest;
+import com.cars.dealer.dto.DealerProfileUpdateRequest;
 import com.cars.dealer.dto.DealerProfileResponse;
+import com.cars.dealer.dto.DealerVerificationStatusResponse;
+import com.cars.dealer.dto.DealerVerificationSubmitRequest;
 import com.cars.user.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -72,7 +72,7 @@ public class DashboardController {
     }
 
     @PostMapping("/verification-request")
-    public ResponseEntity<DealerVerificationRequest> verificationRequest(
+    public ResponseEntity<DealerVerificationStatusResponse> verificationRequest(
             @AuthenticationPrincipal User user,
             @Valid @RequestBody DealerVerificationSubmitRequest request
     ) {

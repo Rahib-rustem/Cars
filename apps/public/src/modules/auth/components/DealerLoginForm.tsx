@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button, Input, Alert } from '@cars/ui/components';
+import { Button, Input, Alert } from '@/design-system';
 import { EyeIcon, EyeOffIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -46,7 +46,7 @@ export function DealerLoginForm() {
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        placeholder="biznes@example.com"
+        placeholder={t('auth.placeholder.email')}
         autoComplete="email"
         disabled={status === AsyncStatus.LOADING}
       />
@@ -56,7 +56,7 @@ export function DealerLoginForm() {
         type={showPw ? 'text' : 'password'}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        placeholder="••••••••"
+        placeholder={t('auth.placeholder.password')}
         autoComplete="current-password"
         disabled={status === AsyncStatus.LOADING}
         rightIcon={

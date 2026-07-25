@@ -1,6 +1,6 @@
 import { apiClient } from '@/shared/libs/api';
 import type { Car, Page } from '@cars/types';
-import { EmptyState } from '@cars/ui/components';
+import { EmptyState } from '@/design-system';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { PaginationNav } from '@/shared/components/PaginationNav';
 import { CarCard } from '@/modules/cars/components/CarCard';

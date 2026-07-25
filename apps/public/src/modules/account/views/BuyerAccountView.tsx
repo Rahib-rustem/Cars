@@ -21,7 +21,7 @@ import { ListingActionsMenu } from '@/modules/dashboard/components/ListingAction
 import { AccountShell } from '../components/AccountShell';
 import { MyListingsFilter } from '@cars/types';
 import type { Car, Page } from '@cars/types';
-import type { FilterOption } from '@cars/ui/components';
+import type { FilterOption } from '@/design-system';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 const STATUS_COLOR = {

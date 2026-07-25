@@ -282,10 +282,11 @@ export function DealerFormModal({ dealer, onClose }: Props) {
             required={!isEdit}
           />
           {isEdit && (
-            <label className="flex items-center gap-2 text-sm text-gray-700">
-              <input type="checkbox" checked={form.enabled} onChange={(e) => setField('enabled', e.target.checked)} />
-              {t('status.active')}
-            </label>
+            <Checkbox
+              label={t('status.active')}
+              checked={form.enabled}
+              onChange={(e) => setField('enabled', e.target.checked)}
+            />
           )}
         </section>
 

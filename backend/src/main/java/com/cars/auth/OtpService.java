@@ -1,5 +1,7 @@
 package com.cars.auth;
 
+import com.cars.auth.dto.AuthResponse;
+import com.cars.auth.dto.OtpSendResponse;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.user.Role;

@@ -1,11 +1,11 @@
 package com.cars.ai;
 
+import com.cars.ai.dto.AiSettingResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
@@ -41,19 +41,19 @@ public class AiSettingsService {
     }
 
     @Transactional(readOnly = true)
-    public List<AiSetting> listAll() {
-        return repository.findAll();
+    public List<AiSettingResponse> listAll() {
+        return repository.findAll().stream().map(AiSettingResponse::from).toList();
     }
 
     @Transactional
-    public AiSetting update(String key, String value, Long updatedBy) {
+    public AiSettingResponse update(String key, String value, Long updatedBy) {
         AiSetting setting = repository.findById(key).orElseGet(() ->
                 AiSetting.builder().key(key).description(key).build());
         setting.setValue(value);
         setting.setUpdatedBy(updatedBy);
         AiSetting saved = repository.save(setting);
         cache.put(key, new CacheEntry(value, System.currentTimeMillis()));
-        return saved;
+        return AiSettingResponse.from(saved);
     }
 
     public void invalidate() {

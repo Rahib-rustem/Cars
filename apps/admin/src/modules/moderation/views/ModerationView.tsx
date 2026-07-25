@@ -219,9 +219,10 @@ export function ModerationView() {
               <Card key={car.id}>
                 <CardBody>
                   <div className="flex items-start justify-between gap-4">
-                    <button
+                    <Button
                       type="button"
-                      className="min-w-0 flex-1 text-left"
+                      variant="ghost"
+                      className="h-auto min-w-0 flex-1 flex-col items-stretch justify-start rounded-none p-0 text-left hover:bg-transparent"
                       onClick={() => setViewingId(car.id)}
                     >
                       <div className="flex flex-wrap items-center gap-2">
@@ -266,7 +267,7 @@ export function ModerationView() {
                         <p className="mt-1 text-xs text-red-600">{car.rejectionReason}</p>
                       )}
                       <p className="mt-2 text-xs text-gray-400">{formatShortDate(car.createdAt)}</p>
-                    </button>
+                    </Button>
                     <div className="flex shrink-0 items-center gap-1">
                       <IconAction title={t('action.view')} onClick={() => setViewingId(car.id)}>
                         <EyeIcon size={16} />

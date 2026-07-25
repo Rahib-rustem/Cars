@@ -18,7 +18,7 @@ export async function PaginationNav({ currentPage, totalPages, isFirst, isLast, 
   if (totalPages <= 1) return null;
 
   return (
-    <nav className="flex items-center justify-center gap-2" aria-label="Pagination">
+    <nav className="flex items-center justify-center gap-2" aria-label={t('nav.pagination')}>
       {!isFirst && (
         <Link
           href={hrefForPage(currentPage - 1)}

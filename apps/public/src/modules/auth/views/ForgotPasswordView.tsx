@@ -90,7 +90,7 @@ export function ForgotPasswordView() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="biznes@example.com"
+                  placeholder={t('auth.placeholder.email')}
                   autoComplete="email"
                   required
                   disabled={status === AsyncStatus.LOADING}

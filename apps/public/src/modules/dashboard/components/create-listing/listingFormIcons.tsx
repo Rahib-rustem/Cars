@@ -7,15 +7,25 @@ import {
   ShieldIcon,
   SparkleIcon,
 } from '@cars/ui/icons';
-import { FUEL_TYPE_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@cars/shared';
+import {
+  CONDITION_LABELS,
+  FUEL_TYPE_LABELS,
+  TRANSMISSION_LABELS,
+  conditionTypeKey,
+  fuelTypeKey,
+  transmissionTypeKey,
+} from '@cars/shared';
+import type { TranslationKey } from '@cars/shared/i18n';
 import type { IconSelectOption } from '@cars/ui/icon-select';
 
 const BODY_TYPES = ['Sedan', 'SUV', 'Hatchback', 'Coupe', 'Cabrio', 'Station', 'Minivan', 'Pickup', 'Van'];
 
-export function getConditionOptions(): IconSelectOption[] {
-  return (Object.entries(CONDITION_LABELS) as [CarCondition, string][]).map(([value, label]) => ({
+type TFn = (key: TranslationKey) => string;
+
+export function getConditionOptions(t: TFn): IconSelectOption[] {
+  return (Object.keys(CONDITION_LABELS) as CarCondition[]).map((value) => ({
     value,
-    label,
+    label: t(conditionTypeKey(value)),
     icon: value === 'NEW' ? <BadgeCheckIcon size={18} /> : value === 'CERTIFIED_PRE_OWNED' ? <ShieldIcon size={18} /> : <CarIcon size={18} />,
   }));
 }
@@ -28,20 +38,20 @@ export function getBodyTypeOptions(): IconSelectOption[] {
   }));
 }
 
-export function getFuelOptions(): IconSelectOption[] {
-  return (Object.entries(FUEL_TYPE_LABELS) as [FuelType, string][]).map(([value, label]) => ({
+export function getFuelOptions(t: TFn): IconSelectOption[] {
+  return (Object.keys(FUEL_TYPE_LABELS) as FuelType[]).map((value) => ({
     value,
-    label,
+    label: t(fuelTypeKey(value)),
     icon: value === 'ELECTRIC' || value === 'HYBRID' || value === 'PLUG_IN_HYBRID'
       ? <SparkleIcon size={18} />
       : <FuelIcon size={18} />,
   }));
 }
 
-export function getTransmissionOptions(): IconSelectOption[] {
-  return (Object.entries(TRANSMISSION_LABELS) as [Transmission, string][]).map(([value, label]) => ({
+export function getTransmissionOptions(t: TFn): IconSelectOption[] {
+  return (Object.keys(TRANSMISSION_LABELS) as Transmission[]).map((value) => ({
     value,
-    label,
+    label: t(transmissionTypeKey(value)),
     icon: <GearIcon size={18} />,
   }));
 }

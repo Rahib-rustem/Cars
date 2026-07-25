@@ -1,10 +1,13 @@
 package com.cars.dashboard;
 
-import com.cars.auth.ChangePasswordRequest;
 import com.cars.auth.AuthService;
+import com.cars.auth.dto.ChangePasswordRequest;
 import com.cars.car.*;
 import com.cars.dealer.*;
 import com.cars.dealer.dto.DealerProfileResponse;
+import com.cars.dealer.dto.DealerProfileUpdateRequest;
+import com.cars.dealer.dto.DealerVerificationStatusResponse;
+import com.cars.dealer.dto.DealerVerificationSubmitRequest;
 import com.cars.inquiry.Inquiry;
 import com.cars.inquiry.InquiryRepository;
 import com.cars.user.User;
@@ -73,13 +76,24 @@ public class DashboardService {
     }
 
     @Transactional
-    public DealerVerificationRequest requestVerification(Long userId, DealerVerificationSubmitRequest request) {
-        com.cars.dealer.dto.SalonProfileRequest salonReq = new com.cars.dealer.dto.SalonProfileRequest();
-        salonReq.setAddress(request.getShowroomAddress());
-        salonReq.setBusinessRegNo(request.getBusinessRegNo());
-        salonReq.setTaxId(request.getTaxId());
-        salonReq.setDocuments(request.getDocuments());
-        dealerSalonService.submit(userId, salonReq);
-        return dealerService.getVerificationStatus(userId);
+    public DealerVerificationStatusResponse requestVerification(Long userId, DealerVerificationSubmitRequest request) {
+        dealerSalonService.submitVerification(userId, request);
+        DealerVerificationStatusResponse status = dealerSalonService.getVerificationStatus(userId);
+        if (status != null) {
+            return status;
+        }
+        DealerVerificationRequest legacy = dealerService.getVerificationStatus(userId);
+        if (legacy == null) {
+            return DealerVerificationStatusResponse.builder()
+                    .status("PENDING")
+                    .showroomAddress(request.getShowroomAddress())
+                    .businessRegNo(request.getBusinessRegNo())
+                    .taxId(request.getTaxId())
+                    .documents(request.getDocuments())
+                    .dealerVerified(false)
+                    .build();
+        }
+        Dealer dealer = dealerService.getDealerByUserId(userId);
+        return DealerVerificationStatusResponse.from(legacy, dealer.isVerified());
     }
 }

@@ -17,7 +17,7 @@ import { ListingImage } from '@/shared/components/ListingImage';
 import { dashboardApi } from '../services/dashboardApi';
 import { AsyncStatus, InquiryFilter } from '@cars/types';
 import type { Inquiry, Page } from '@cars/types';
-import type { FilterOption } from '@cars/ui/components';
+import type { FilterOption } from '@/design-system';
 
 type RichInquiry = Inquiry & { carTitle: string; carSlug: string; carImageUrl?: string | null };
 

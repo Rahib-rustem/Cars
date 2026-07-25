@@ -2,17 +2,31 @@ import type { Metadata } from 'next';
 import type { Locale } from '@cars/shared/i18n';
 import { INFO_PAGE_PATHS } from '@cars/shared/info';
 import type { InfoPageId } from '@cars/shared/info';
-import { absoluteUrl } from '@cars/shared/seo';
+import { absoluteUrl, defaultOgImage } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { fetchInfoPageContent } from './fetchContent';
 
 export async function infoPageMetadata(pageId: InfoPageId, locale?: Locale): Promise<Metadata> {
   const resolved = locale ?? (await getLocale());
   const content = await fetchInfoPageContent(resolved, pageId);
+  const canonical = absoluteUrl(INFO_PAGE_PATHS[pageId]);
+  const og = defaultOgImage(content.meta.title);
   return {
     title: content.meta.title,
     description: content.meta.description,
-    alternates: { canonical: absoluteUrl(INFO_PAGE_PATHS[pageId]) },
+    alternates: { canonical },
     robots: { index: true, follow: true },
+    openGraph: {
+      title: content.meta.title,
+      description: content.meta.description,
+      url: canonical,
+      images: [og],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: content.meta.title,
+      description: content.meta.description,
+      images: [og.url],
+    },
   };
 }

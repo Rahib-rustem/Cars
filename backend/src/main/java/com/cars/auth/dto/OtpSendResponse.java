@@ -1,4 +1,4 @@
-package com.cars.auth;
+package com.cars.auth.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;

@@ -73,7 +73,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
 
       <div className="min-h-screen bg-gray-50 pb-12">
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
-          <nav className="mb-4 text-sm text-gray-500" aria-label="Breadcrumb">
+          <nav className="mb-4 text-sm text-gray-500" aria-label={t('nav.breadcrumb')}>
             <ol className="flex flex-wrap items-center gap-1.5">
               <li><Link href="/" className="hover:text-gray-700">{t('nav.home')}</Link></li>
               <li aria-hidden="true">/</li>

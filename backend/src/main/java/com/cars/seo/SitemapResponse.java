@@ -1,5 +1,6 @@
 package com.cars.seo;
 
+import com.cars.seo.dto.SeoLandingsResponse;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,4 +15,5 @@ import java.util.List;
 public class SitemapResponse {
     private List<SitemapEntryDto> cars;
     private List<SitemapEntryDto> dealers;
+    private SeoLandingsResponse landings;
 }

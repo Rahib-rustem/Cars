@@ -3,6 +3,7 @@ package com.cars.ai;
 import com.cars.car.Car;
 import com.cars.car.CarRepository;
 import com.cars.car.CarStatus;
+import com.cars.content.FrontendRevalidateService;
 import com.cars.notification.NotificationService;
 import com.cars.user.ListingTrust;
 import com.cars.user.User;
@@ -33,6 +34,7 @@ public class ListingModerationService {
     private final AiSettingsService aiSettingsService;
     private final AiUsageService aiUsageService;
     private final NotificationService notificationService;
+    private final FrontendRevalidateService frontendRevalidateService;
     private final ObjectMapper objectMapper;
 
     @Value("${app.ai.moderation.enabled:true}")
@@ -192,6 +194,7 @@ public class ListingModerationService {
                 notificationService.carApproved(seller.getId(), saved.getId(),
                         saved.getMake() + " " + saved.getModel(), saved.getSlug());
             }
+            frontendRevalidateService.revalidateCarListing(saved);
             return saved;
         }
 

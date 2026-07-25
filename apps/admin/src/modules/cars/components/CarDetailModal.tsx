@@ -18,9 +18,9 @@ import { ListingFeatureBadges } from '@cars/ui/listing-badges';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import {
-  CONDITION_LABELS,
-  FUEL_TYPE_LABELS,
-  TRANSMISSION_LABELS,
+  conditionTypeKey,
+  fuelTypeKey,
+  transmissionTypeKey,
   formatDateTime,
   formatMileage,
   formatPrice,
@@ -220,9 +220,9 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
                   <Spec label={t('car.price')} value={formatPrice(car.price)} />
                   <Spec label={t('car.mileage')} value={formatMileage(car.mileage)} />
                   <Spec label={t('car.color')} value={car.color} />
-                  <Spec label={t('car.fuel')} value={FUEL_TYPE_LABELS[car.fuelType]} />
-                  <Spec label={t('car.transmission')} value={TRANSMISSION_LABELS[car.transmission]} />
-                  <Spec label={t('car.condition')} value={CONDITION_LABELS[car.condition]} />
+                  <Spec label={t('car.fuel')} value={t(fuelTypeKey(car.fuelType))} />
+                  <Spec label={t('car.transmission')} value={t(transmissionTypeKey(car.transmission))} />
+                  <Spec label={t('car.condition')} value={t(conditionTypeKey(car.condition))} />
                   <Spec label={t('car.body')} value={car.bodyType} />
                   <Spec
                     label={t('car.engine')}

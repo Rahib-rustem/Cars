@@ -5,13 +5,15 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { cn } from '@cars/ui';
+import { cn } from '../../utils/cn';
 
 interface PhoneInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange'> {
   label?: string;
   error?: string;
   value: string;
   onChange: (value: string) => void;
+  /** Local-digit placeholder — pass via t('auth.phone.placeholder') from callers. */
+  placeholder?: string;
 }
 
 function normalizeLocalDigits(input: string): string {
@@ -29,6 +31,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       onChange,
       className,
       required,
+      placeholder,
       pattern: _pattern,
       minLength: _minLength,
       maxLength: _maxLength,
@@ -57,7 +60,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             autoComplete="tel-national"
             value={display}
             onChange={handleChange}
-            placeholder="50 123 45 67"
+            placeholder={placeholder}
             className={cn(
               'flex-1 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none',
               className,

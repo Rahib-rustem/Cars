@@ -12,7 +12,7 @@ import {
   isContentAdminPath,
 } from '@/shared/config/contentNav';
 import type { ContentNavGroup } from '@/shared/config/contentNav';
-import { Skeleton, SkeletonText } from '@cars/ui/components';
+import { Button, Skeleton, SkeletonText } from '@cars/ui/components';
 import { ChevronDownIcon, ChevronRightIcon, GlobeIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
 
@@ -103,20 +103,21 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
 
         {canReadContent && (
           <li>
-            <button
+            <Button
               type="button"
+              variant="ghost"
               onClick={() => setContentOpen((v) => !v)}
               className={cn(
-                'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                'h-auto w-full justify-start gap-3 rounded-lg px-3 py-2.5 text-sm font-medium',
                 onContentSection
-                  ? 'bg-primary-50 text-primary-600'
+                  ? 'bg-primary-50 text-primary-600 hover:bg-primary-50'
                   : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900',
               )}
             >
               <GlobeIcon size={17} />
               <span className="flex-1 text-left">{t('admin.content.title')}</span>
               {contentOpen ? <ChevronDownIcon size={16} /> : <ChevronRightIcon size={16} />}
-            </button>
+            </Button>
 
             {contentOpen && (
               <ul className="ml-4 mt-1 space-y-0.5 border-l border-gray-100 pl-2">
@@ -184,7 +185,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
   const header = (
     <div className="flex h-16 shrink-0 items-center gap-2 border-b border-gray-100 px-5">
       <AvtolineLogo size="sm" />
-      <span className="rounded bg-primary-50 px-1.5 py-0.5 text-xs font-medium text-primary-600">Admin</span>
+      <span className="rounded bg-primary-50 px-1.5 py-0.5 text-xs font-medium text-primary-600">{t('admin.badge')}</span>
     </div>
   );
 
@@ -197,10 +198,11 @@ export function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <button
+          <Button
             type="button"
-            className="absolute inset-0 bg-black/40"
-            aria-label="Close menu"
+            variant="ghost"
+            className="absolute inset-0 h-auto w-auto rounded-none bg-black/40 p-0 hover:bg-black/40"
+            aria-label={t('nav.closeMenu')}
             onClick={onMobileClose}
           />
           <aside className="relative flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-xl">

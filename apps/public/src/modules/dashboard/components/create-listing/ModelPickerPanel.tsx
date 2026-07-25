@@ -1,9 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import type { VehicleModel, VehiclePickerModel } from '@cars/types';
-import { Button, cn, ChipGridSkeleton } from '@/design-system';
+import { Button, ChipGridSkeleton, Input, cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 
@@ -74,12 +73,12 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
             <p className="text-xs text-gray-500">{makeName}</p>
           </div>
         )}
-        <input
+        <Input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('listing.model.search')}
-          className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm"
+          className="h-11 w-full rounded-xl"
         />
       </div>
 
@@ -95,20 +94,20 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
             {visibleModels.map((model) => {
               const active = model.id === modelId || model.name === value;
               return (
-                <motion.button
+                <Button
                   key={model.id}
                   type="button"
-                  whileTap={{ scale: 0.97 }}
+                  variant="ghost"
                   onClick={() => onSelect(model)}
                   className={cn(
-                    'rounded-xl border-2 px-3 py-3 text-left text-sm font-semibold transition-all',
+                    'h-auto rounded-xl border-2 px-3 py-3 text-left text-sm font-semibold shadow-none',
                     active
-                      ? 'border-primary-500 bg-primary-50 text-primary-800'
+                      ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
                       : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40',
                   )}
                 >
                   {model.name}
-                </motion.button>
+                </Button>
               );
             })}
           </div>

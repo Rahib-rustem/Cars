@@ -1,7 +1,7 @@
 'use client';
 
 import type { VehicleOption } from '@cars/types';
-import { cn } from '@/design-system';
+import { Button, cn } from '@/design-system';
 
 interface Props {
   options: VehicleOption[];
@@ -27,19 +27,20 @@ export function ExtrasPicker({ options, value, onChange }: Props) {
       {options.map((option) => {
         const selected = value.includes(option.id);
         return (
-          <button
+          <Button
             key={option.id}
             type="button"
+            variant="ghost"
             onClick={() => toggle(option.id)}
             className={cn(
-              'rounded-full border px-4 py-2.5 text-sm font-medium transition-colors',
+              'h-auto rounded-full border px-4 py-2.5 text-sm font-medium shadow-none',
               selected
-                ? 'border-primary-500 bg-primary-500 text-white shadow-sm'
+                ? 'border-primary-500 bg-primary-500 text-white shadow-sm hover:bg-primary-500 hover:text-white'
                 : 'border-gray-200 bg-white text-gray-800 hover:border-primary-300',
             )}
           >
             {option.name}
-          </button>
+          </Button>
         );
       })}
     </div>

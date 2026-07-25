@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Skeleton } from '@cars/ui/components';
-import { cn } from '@cars/ui';
+import { Skeleton, cn } from '@/design-system';
 
 interface CarCardSkeletonProps {
   className?: string;

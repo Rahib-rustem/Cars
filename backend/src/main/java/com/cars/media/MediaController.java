@@ -1,5 +1,6 @@
 package com.cars.media;
 
+import com.cars.media.dto.CarMediaResponse;
 import com.cars.user.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,7 @@ public class MediaController {
 
     @PostMapping
     @PreAuthorize("hasRole('DEALER')")
-    public ResponseEntity<List<CarMedia>> uploadMedia(
+    public ResponseEntity<List<CarMediaResponse>> uploadMedia(
             @PathVariable Long carId,
             @RequestParam("files") List<MultipartFile> files,
             @AuthenticationPrincipal User user

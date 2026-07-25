@@ -1,6 +1,7 @@
 'use client';
 
 import type { FuelType, Transmission, VehicleMeta, VehicleModelProfile } from '@cars/types';
+import { Button, cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { ChipPicker } from './ChipPicker';
 import { ExtrasPicker } from './ExtrasPicker';
@@ -129,18 +130,21 @@ export function CascadeSpecFields({ form, profile, meta, errors, onChange }: Pro
         <p className="text-sm font-medium text-gray-700">{t('listing.create.seats')}</p>
         <div className="flex flex-wrap gap-2">
           {seats.map((n) => (
-            <button
+            <Button
               key={n}
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => onChange({ seats: String(n) })}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-medium ${
+              className={cn(
+                'rounded-full border text-sm font-medium shadow-none',
                 form.seats === String(n)
-                  ? 'border-primary-500 bg-primary-500 text-white'
-                  : 'border-gray-200 bg-white text-gray-800'
-              }`}
+                  ? 'border-primary-500 bg-primary-500 text-white hover:bg-primary-500 hover:text-white'
+                  : 'border-gray-200 bg-white text-gray-800',
+              )}
             >
               {n}
-            </button>
+            </Button>
           ))}
         </div>
       </div>

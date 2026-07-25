@@ -1,4 +1,4 @@
-package com.cars.media;
+package com.cars.media.dto;
 
 import com.cars.common.ValidationMessages;
 import jakarta.validation.constraints.NotBlank;

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useCallback, KeyboardEvent, ClipboardEvent } from 'react';
-import { cn } from '@cars/ui';
+import { Input, cn } from '@/design-system';
 
 interface OtpInputProps {
   length?: number;
@@ -53,7 +53,7 @@ export function OtpInput({ length = 6, value, onChange, disabled, error }: OtpIn
   return (
     <div className="flex gap-2">
       {Array.from({ length }).map((_, i) => (
-        <input
+        <Input
           key={i}
           ref={(el) => { inputRefs.current[i] = el; }}
           type="text"
@@ -65,14 +65,13 @@ export function OtpInput({ length = 6, value, onChange, disabled, error }: OtpIn
           onPaste={handlePaste}
           onFocus={(e) => e.target.select()}
           className={cn(
-            'h-12 w-12 rounded-xl border-2 text-center text-lg font-semibold transition-all',
-            'focus:outline-none',
+            'h-12 w-12 rounded-xl border-2 px-0 text-center text-lg font-semibold transition-all',
             digits[i]
               ? 'border-primary-600 bg-primary-50 text-primary-700'
               : 'border-gray-200 bg-white text-gray-900',
             error && 'border-red-400 bg-red-50',
             disabled && 'cursor-not-allowed opacity-50',
-            'focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20'
+            'focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20',
           )}
         />
       ))}

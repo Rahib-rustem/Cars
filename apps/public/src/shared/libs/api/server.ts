@@ -1,8 +1,23 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api';
 
+/** Default short fallback — on-demand revalidateTag/path is the primary freshness mechanism. */
+export const DEFAULT_REVALIDATE_SECONDS = 60;
+
+export const CACHE_TAGS = {
+  cars: 'cars',
+  car: (slug: string) => `car:${slug}`,
+  hubMake: (makeSlug: string) => `hub:make:${makeSlug}`,
+  hubModel: (makeSlug: string, modelSlug: string) => `hub:model:${makeSlug}/${modelSlug}`,
+  hubCity: (citySlug: string) => `hub:city:${citySlug}`,
+  seoSitemap: 'seo:sitemap',
+  seoHubs: 'seo:hubs',
+} as const;
+
 type FetchOptions = {
-  /** Next.js fetch revalidation in seconds */
+  /** Next.js fetch revalidation in seconds (fallback TTL). Default 60. */
   revalidate?: number;
+  /** Cache tags for on-demand revalidateTag */
+  tags?: string[];
 };
 
 /**
@@ -10,12 +25,15 @@ type FetchOptions = {
  * Uses native fetch with ISR caching — never touches browser localStorage.
  */
 export async function serverApiGet<T>(path: string, options: FetchOptions = {}): Promise<T> {
-  const { revalidate = 3600 } = options;
+  const { revalidate = DEFAULT_REVALIDATE_SECONDS, tags } = options;
   const url = `${API_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
   const res = await fetch(url, {
     headers: { Accept: 'application/json' },
-    next: { revalidate },
+    next: {
+      revalidate,
+      ...(tags && tags.length > 0 ? { tags } : {}),
+    },
   });
 
   if (!res.ok) {

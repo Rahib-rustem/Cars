@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { PageSkeleton } from '@cars/ui/components';
+import { PageSkeleton } from '@/design-system';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import type { Role } from '@cars/types';
 

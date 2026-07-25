@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { City } from '@cars/types';
-import { cn, ChipGridSkeleton } from '@/design-system';
+import { Button, ChipGridSkeleton, Input, cn } from '@/design-system';
 import { CheckIcon, ChevronDownIcon, LocationIcon, SearchIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
@@ -59,14 +59,15 @@ export function CityGridPicker({ value, onChange, error }: Props) {
   function renderCityButton(city: City) {
     const active = value === city.name;
     return (
-      <button
+      <Button
         key={city.id}
         type="button"
+        variant="ghost"
         onClick={() => selectCity(city.name)}
         className={cn(
-          'flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 text-left text-sm transition-colors',
+          'h-auto justify-start gap-2 rounded-xl border-2 px-3 py-2.5 text-left font-normal shadow-none',
           active
-            ? 'border-primary-500 bg-primary-50 shadow-sm'
+            ? 'border-primary-500 bg-primary-50 shadow-sm hover:bg-primary-50'
             : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
         )}
       >
@@ -79,23 +80,24 @@ export function CityGridPicker({ value, onChange, error }: Props) {
             <CheckIcon size={14} />
           </span>
         )}
-      </button>
+      </Button>
     );
   }
 
   return (
     <div className="flex flex-col gap-3">
-      <button
+      <Button
         type="button"
+        variant="ghost"
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
         className={cn(
-          'flex h-11 w-full items-center gap-2 rounded-xl border bg-white px-3 text-left text-sm transition-colors',
+          'h-11 w-full justify-start gap-2 rounded-xl border bg-white px-3 text-left font-normal shadow-none',
           open || error
             ? 'border-primary-500 ring-2 ring-primary-500/20'
             : 'border-gray-200 hover:border-primary-300',
           error && !open ? 'border-red-400 ring-red-200' : '',
         )}
-        aria-expanded={open}
       >
         <LocationIcon size={16} className="shrink-0 text-gray-400" />
         <span className={cn('min-w-0 flex-1 truncate', value ? 'font-medium text-gray-900' : 'text-gray-400')}>
@@ -105,24 +107,19 @@ export function CityGridPicker({ value, onChange, error }: Props) {
           size={16}
           className={cn('shrink-0 text-gray-400 transition-transform duration-200', open && 'rotate-180')}
         />
-      </button>
+      </Button>
 
       {open && (
         <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-gray-50/50 p-3">
-          <div className="relative">
-            <SearchIcon
-              size={16}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t('action.search')}
-              autoFocus
-              className="h-10 w-full rounded-lg border border-gray-200 bg-white pl-9 pr-3 text-sm focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600"
-            />
-          </div>
+          <Input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('action.search')}
+            autoFocus
+            leftIcon={<SearchIcon size={16} />}
+            className="h-10 rounded-lg"
+          />
 
           {loading && (
             <ChipGridSkeleton count={12} className="grid-cols-2 sm:grid-cols-3" />
@@ -141,19 +138,20 @@ export function CityGridPicker({ value, onChange, error }: Props) {
                   {popularCities.map((city) => {
                     const active = value === city.name;
                     return (
-                      <button
+                      <Button
                         key={city.id}
                         type="button"
+                        variant="ghost"
                         onClick={() => selectCity(city.name)}
                         className={cn(
-                          'rounded-full border px-3 py-1.5 text-sm font-medium transition',
+                          'h-auto rounded-full border px-3 py-1.5 text-sm font-medium shadow-none',
                           active
-                            ? 'border-primary-300 bg-primary-50 text-primary-700'
+                            ? 'border-primary-300 bg-primary-50 text-primary-700 hover:bg-primary-50'
                             : 'border-gray-200 bg-white text-gray-700 hover:border-primary-200',
                         )}
                       >
                         {city.name}
-                      </button>
+                      </Button>
                     );
                   })}
                 </div>
