@@ -21,7 +21,8 @@ final class PostingRulesPolicy {
             - Maximum 25 photos for a normal listing.
             - Photos must show the REAL car for sale: sharp enough, well lit, no heavy blur.
             - Hard REJECT (code SCREENSHOT): screenshots of other sites/apps, phone screen captures,
-              listing pages from turbo.az or any marketplace, status-bar UI chrome.
+              listing pages from other marketplaces, status-bar UI chrome.
+              Never name other marketplace brands in messageAz — say "digər sayt" only.
             - Hard REJECT (code WATERMARK / LOGO): heavy decorative frames, collages with borders,
               other-platform logos, big watermarks, phone numbers written on photos.
             - Hard REJECT (code UNRELATED): non-car photos (people-only, memes, documents-only,

@@ -203,19 +203,19 @@ export interface ListingCardFeatureIconsProps {
   className?: string;
 }
 
-/** Accessible hover/focus tooltip — neutral surface, clear type, no native title. */
+/** Accessible hover/focus tooltip — grows right so card overflow does not clip the label. */
 function BadgeTooltip({ label }: { label: string }) {
   return (
     <span
       role="tooltip"
       className={cn(
-        'pointer-events-none absolute left-1/2 top-full z-50 mt-1.5 -translate-x-1/2',
+        'pointer-events-none absolute left-0 top-full z-50 mt-1.5',
         'whitespace-nowrap rounded-md bg-slate-900 px-2 py-1',
         'text-[11px] font-medium leading-none text-white shadow-lg',
         'opacity-0 transition-opacity duration-150 group-hover/badge:opacity-100',
-        // caret
-        'after:absolute after:bottom-full after:left-1/2 after:-translate-x-1/2',
-        'after:border-4 after:border-transparent after:border-b-slate-900',
+        // caret under the icon (not under the middle of a long label)
+        'after:absolute after:bottom-full after:left-2 after:border-4',
+        'after:border-transparent after:border-b-slate-900',
       )}
     >
       {label}

@@ -37,6 +37,10 @@ public final class RejectionReasons {
     public static final String BRAND_MISMATCH =
             "Şəkil və ya video elanda göstərilən marka/modellə uyğun gəlmir.";
 
+    /** Watermark / other-site logos on photos — never name competitor brands. */
+    public static final String WATERMARKED_MEDIA =
+            "Şəkillərdə digər saytların loqosu və ya su nişanı olmamalıdır. Orijinal şəkillər yükləyin.";
+
     /**
      * Seller-facing copy when a check needs a human moderator.
      * Never mention AI / providers here.
@@ -97,6 +101,9 @@ public final class RejectionReasons {
                 if (BRAND_CODES.contains(c) || c.contains("BRAND") || c.contains("MISMATCH")) {
                     return BRAND_MISMATCH;
                 }
+                if (c.contains("WATERMARK") || c.contains("LOGO") || c.contains("SCREENSHOT")) {
+                    return WATERMARKED_MEDIA;
+                }
                 if (CONTENT_CODES.contains(c) || c.contains("NSFW") || c.contains("PORN")
                         || c.contains("SEXUAL") || c.contains("HATE") || c.contains("SCAM")) {
                     return NONCOMPLIANT_CONTENT;
@@ -107,6 +114,13 @@ public final class RejectionReasons {
             String lower = modelMessage.toLowerCase(Locale.ROOT);
             if (mentionsAutomation(lower)) {
                 return NONCOMPLIANT_CONTENT;
+            }
+            if (mentionsCompetitorBrand(lower)
+                    || lower.contains("su nişan")
+                    || lower.contains("watermark")
+                    || lower.contains("skrinşot")
+                    || lower.contains("screenshot")) {
+                return WATERMARKED_MEDIA;
             }
             if (lower.contains("marka") || lower.contains("brand") || lower.contains("uyğun gəlmir")
                     || lower.contains("mismatch")
@@ -122,15 +136,26 @@ public final class RejectionReasons {
         return NONCOMPLIANT_CONTENT;
     }
 
-    /** Strip / replace any automation wording before showing reason to a seller. */
+    /** Strip / replace automation or competitor-brand wording before showing reason to a seller. */
     public static String sanitizeUserFacing(String message) {
         if (message == null || message.isBlank()) {
             return NONCOMPLIANT_CONTENT;
         }
-        if (mentionsAutomation(message.toLowerCase(Locale.ROOT))) {
+        String lower = message.toLowerCase(Locale.ROOT);
+        if (mentionsAutomation(lower)) {
             return NONCOMPLIANT_CONTENT;
         }
+        if (mentionsCompetitorBrand(lower)) {
+            return WATERMARKED_MEDIA;
+        }
         return message.trim();
+    }
+
+    /** Competitor marketplace names must never appear in seller-facing copy. */
+    private static boolean mentionsCompetitorBrand(String lower) {
+        return lower.contains("turbo.az")
+                || lower.contains("turbo az")
+                || lower.contains("azstatic");
     }
 
     private static boolean mentionsAutomation(String lower) {

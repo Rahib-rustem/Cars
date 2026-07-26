@@ -48,7 +48,7 @@ public class OpenAiPolicyFallbackClient {
 
                     You cannot see photos or video — NEVER return APPROVE. Prefer REVIEW when media cannot be verified.
                     Hard REJECT for contact-in-description, deposit-only price language, NSFW text, scam language.
-                    Never mention AI/OpenAI/automation in messageAz.
+                    Never mention AI/OpenAI/automation or other marketplace brand names in messageAz.
 
                     Listing: %s %s %s, price=%s, mileage=%s, location=%s
                     description=%s

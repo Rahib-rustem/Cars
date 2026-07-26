@@ -267,7 +267,7 @@ public class GeminiModerationClient {
                 {
                   "decision": "APPROVE" | "REJECT" | "REVIEW",
                   "confidence": 0.0-1.0,
-                  "messageAz": "user-facing Azerbaijani reason if REJECT/REVIEW — never mention AI, Gemini, OpenAI, or automation",
+                  "messageAz": "user-facing Azerbaijani reason if REJECT/REVIEW — never mention AI, Gemini, OpenAI, automation, or any other marketplace brand name",
                   "reasons": [{"code":"CODE","messageAz":"..."}]
                 }
 
@@ -282,7 +282,8 @@ public class GeminiModerationClient {
 
                 Hard REJECT screenshots, framed/decorative photos, unrelated non-car media, and videos
                 that are not of the listed car (codes: SCREENSHOT, WATERMARK, UNRELATED, FAKE_PHOTOS).
-                messageAz for those: "Skrinşot, çərçivəli və ya maşına aid olmayan media qəbul edilmir."
+                messageAz for those: "Şəkillərdə digər saytların loqosu və ya su nişanı olmamalıdır. Orijinal şəkillər yükləyin."
+                Never name other marketplace brands in messageAz — only say "digər sayt".
 
                 Severely blurry photos/video where the car cannot be identified → REJECT (not APPROVE).
                 REVIEW only if media is mildly unclear but still likely the declared car.
