@@ -339,7 +339,8 @@ export function CarFormModal({ car, onClose }: Props) {
                 loadCities={loadCities}
                 placeholder={t('admin.dealers.selectCity')}
                 searchPlaceholder={t('action.search')}
-                emptyMessage={t('admin.cars.citiesLoadError')}
+                emptyMessage={t('listing.filters.suggestEmpty')}
+                loadFailedMessage={t('admin.cars.citiesLoadError')}
                 className="sm:col-span-1"
               />
             </div>

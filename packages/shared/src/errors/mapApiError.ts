@@ -193,6 +193,7 @@ export function mapApiErrorBody(
     }
   }
 
+  // Never surface raw API/exception text — codes map to i18n; unknown → fallback.
   return fallback;
 }
 

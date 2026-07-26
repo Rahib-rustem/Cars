@@ -292,6 +292,8 @@ export interface CitySelectProps extends Omit<
   onChange: (value: string) => void;
   loadCities: (search: string) => Promise<Array<{ id: number; name: string; slug: string }>>;
   multiple?: boolean;
+  /** Shown inside the dropdown when the cities request fails (never under the field). */
+  loadFailedMessage?: string;
 }
 
 export function CitySelect({
@@ -301,6 +303,7 @@ export function CitySelect({
   multiple = false,
   searchPlaceholder,
   emptyMessage,
+  loadFailedMessage,
   error: externalError,
   ...props
 }: CitySelectProps) {
@@ -328,13 +331,15 @@ export function CitySelect({
         .catch(() => {
           if (current !== requestId.current) return;
           setOptions([]);
-          setLoadError(emptyMessage ?? 'Failed to load cities');
+          setLoadError(
+            loadFailedMessage ?? emptyMessage ?? 'Could not load cities. Please try again later.',
+          );
         })
         .finally(() => {
           if (current === requestId.current) setLoading(false);
         });
     },
-    [loadCities, emptyMessage],
+    [loadCities, emptyMessage, loadFailedMessage],
   );
 
   React.useEffect(() => {
@@ -352,7 +357,8 @@ export function CitySelect({
       onSearchChange={handleSearch}
       searchPlaceholder={searchPlaceholder}
       emptyMessage={loadError ?? emptyMessage}
-      error={externalError ?? (loadError && !loading ? loadError : undefined)}
+      // Load failures stay inside the dropdown — never as a field error under the control.
+      error={externalError}
     />
   );
 }

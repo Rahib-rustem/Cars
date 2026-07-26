@@ -37,6 +37,12 @@ public class CarSpecification {
             String marketId,
             String sellerType,
             List<String> extras,
+            Boolean hasHit,
+            Boolean painted,
+            Boolean forParts,
+            Boolean vinVerified,
+            Integer doors,
+            Boolean goodDeal,
             CarStatus status
     ) {
         return (root, query, cb) -> {
@@ -131,6 +137,36 @@ public class CarSpecification {
                     String needle = extra.trim().toLowerCase();
                     predicates.add(cb.like(cb.lower(root.get("extras")), "%" + needle + "%"));
                 }
+            }
+            if (hasHit != null) {
+                if (Boolean.TRUE.equals(hasHit)) {
+                    predicates.add(cb.isTrue(root.get("hasHit")));
+                } else {
+                    predicates.add(cb.or(cb.isFalse(root.get("hasHit")), cb.isNull(root.get("hasHit"))));
+                }
+            }
+            if (painted != null) {
+                if (Boolean.TRUE.equals(painted)) {
+                    predicates.add(cb.isTrue(root.get("painted")));
+                } else {
+                    predicates.add(cb.or(cb.isFalse(root.get("painted")), cb.isNull(root.get("painted"))));
+                }
+            }
+            if (forParts != null) {
+                if (Boolean.TRUE.equals(forParts)) {
+                    predicates.add(cb.isTrue(root.get("forParts")));
+                } else {
+                    predicates.add(cb.or(cb.isFalse(root.get("forParts")), cb.isNull(root.get("forParts"))));
+                }
+            }
+            if (Boolean.TRUE.equals(vinVerified)) {
+                predicates.add(cb.isTrue(root.get("vinVerified")));
+            }
+            if (doors != null) {
+                predicates.add(cb.equal(root.get("doors"), doors));
+            }
+            if (Boolean.TRUE.equals(goodDeal)) {
+                predicates.add(root.get("priceBadge").in(PriceBadge.GREAT_DEAL, PriceBadge.GOOD_PRICE));
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));

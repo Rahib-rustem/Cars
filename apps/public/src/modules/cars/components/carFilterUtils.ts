@@ -1,4 +1,7 @@
-import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
+import {
+  PUBLIC_ORDER_LISTINGS_ENABLED,
+  PUBLIC_SHOWROOM_PROGRAM_ENABLED,
+} from '@cars/shared/product';
 import { cityHubPath, makeHubPath, modelHubPath } from '@cars/shared/seo';
 
 export type CarFilterValues = Record<string, string>;
@@ -80,8 +83,17 @@ const FILTER_KEYS = [
   'marketId',
   'sellerType',
   'extras',
+  'hasHit',
+  'painted',
+  'forParts',
+  'vinVerified',
+  'doors',
+  'goodDeal',
   'sort',
 ] as const;
+
+/** Static door count options for advanced search */
+export const DOOR_OPTIONS = ['2', '3', '4', '5'] as const;
 
 /** Keys that count toward "active filters" badge (exclude sort) */
 const ACTIVE_FILTER_KEYS = FILTER_KEYS.filter((k) => k !== 'sort');
@@ -94,6 +106,7 @@ export function buildSearchParams(values: CarFilterValues): URLSearchParams {
   const params = new URLSearchParams();
   FILTER_KEYS.forEach((key) => {
     if (key === 'availableByOrder' && !PUBLIC_ORDER_LISTINGS_ENABLED) return;
+    if (key === 'sellerType' && !PUBLIC_SHOWROOM_PROGRAM_ENABLED) return;
     const val = values[key]?.trim();
     if (!val) return;
     if (key === 'extras') {
@@ -144,6 +157,12 @@ export function getActiveFilterChips(
     sellerDealers: string;
     sellerPrivate: string;
     extras: string;
+    noHit: string;
+    noPainted: string;
+    noForParts: string;
+    vinVerified: string;
+    doors: string;
+    goodDeal: string;
     fuelLabels: Record<string, string>;
     transmissionLabels: Record<string, string>;
     conditionLabels: Record<string, string>;
@@ -228,6 +247,12 @@ export function getActiveFilterChips(
   if (values.extras) {
     chips.push({ key: 'extras', label: `${labels.extras}: ${values.extras.split(',').length}` });
   }
+  if (values.hasHit === 'false') chips.push({ key: 'hasHit', label: labels.noHit });
+  if (values.painted === 'false') chips.push({ key: 'painted', label: labels.noPainted });
+  if (values.forParts === 'false') chips.push({ key: 'forParts', label: labels.noForParts });
+  if (values.vinVerified === 'true') chips.push({ key: 'vinVerified', label: labels.vinVerified });
+  if (values.doors) chips.push({ key: 'doors', label: `${labels.doors}: ${values.doors}` });
+  if (values.goodDeal === 'true') chips.push({ key: 'goodDeal', label: labels.goodDeal });
 
   return chips;
 }
@@ -286,14 +311,15 @@ export function normalizeFilterParams(
   if (!PUBLIC_ORDER_LISTINGS_ENABLED) {
     delete out.availableByOrder;
   }
+  if (!PUBLIC_SHOWROOM_PROGRAM_ENABLED) {
+    delete out.sellerType;
+  }
   return out;
 }
 
 export const ADVANCED_FILTER_KEYS = [
-  'bodyType',
   'mileageMin',
   'mileageMax',
-  'fuelType',
   'transmission',
   'color',
   'drivetrain',
@@ -302,15 +328,32 @@ export const ADVANCED_FILTER_KEYS = [
   'horsepowerMin',
   'horsepowerMax',
   'seats',
+  'doors',
   'marketId',
   'sellerType',
   'extras',
+  'hasHit',
+  'painted',
+  'forParts',
+  'vinVerified',
+  'goodDeal',
 ] as const;
 
 export function countAdvancedFilters(values: CarFilterValues): number {
-  let count = ADVANCED_FILTER_KEYS.filter((key) => Boolean(values[key]?.trim())).length;
+  let count = ADVANCED_FILTER_KEYS.filter((key) => {
+    if (key === 'sellerType' && !PUBLIC_SHOWROOM_PROGRAM_ENABLED) return false;
+    return Boolean(values[key]?.trim());
+  }).length;
   if (values.sort && values.sort !== 'createdAt,desc') count += 1;
   return count;
+}
+
+/** Toggle a buyer-positive boolean filter stored as "true" | "false" in URL values. */
+export function toggleFlagValue(
+  current: string | undefined,
+  whenOn: 'true' | 'false',
+): string | undefined {
+  return current === whenOn ? undefined : whenOn;
 }
 
 /**

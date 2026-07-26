@@ -64,6 +64,8 @@ public class CarService {
             Integer horsepowerMin, Integer horsepowerMax,
             Integer seats, String marketId, String sellerType,
             java.util.List<String> extras,
+            Boolean hasHit, Boolean painted, Boolean forParts,
+            Boolean vinVerified, Integer doors, Boolean goodDeal,
             Pageable pageable
     ) {
         Boolean orderFilter = orderListingsEnabled ? availableByOrder : Boolean.FALSE;
@@ -74,6 +76,7 @@ public class CarService {
                 orderFilter, creditAvailable, barterPossible,
                 color, drivetrain, engineSizeMin, engineSizeMax,
                 horsepowerMin, horsepowerMax, seats, marketId, sellerType, extras,
+                hasHit, painted, forParts, vinVerified, doors, goodDeal,
                 CarStatus.ACTIVE
         );
         return carRepository.findAll(spec, pageable).map(CarResponse::from);

@@ -75,9 +75,7 @@ export function ForgotPasswordView() {
                 ) : (
                   import.meta.env.DEV && (
                     <p className="rounded-lg bg-amber-50 px-3 py-2 text-left text-xs text-amber-900">
-                      Dev rejimi: e-poçt göndərilmir. Bu e-poçt qeydiyyatda yoxdursa və ya sorğu limiti
-                      dolubsa, link göstərilmir. Backend terminalında da{' '}
-                      <code className="font-mono">[DEV] Password reset link</code> sətirinə baxın.
+                      {t('auth.forgot.devNoLink')}
                     </p>
                   )
                 )}

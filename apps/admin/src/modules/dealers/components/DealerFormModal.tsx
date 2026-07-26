@@ -304,7 +304,8 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                   loadCities={loadCities}
                   placeholder={t('admin.dealers.selectCity')}
                   searchPlaceholder={t('action.search')}
-                  emptyMessage={t('admin.cars.citiesLoadError')}
+                  emptyMessage={t('listing.filters.suggestEmpty')}
+                  loadFailedMessage={t('admin.cars.citiesLoadError')}
                 />
                 <Input label={t('dealer.website')} value={form.website} onChange={(e) => setField('website', e.target.value)} />
               </div>
@@ -395,7 +396,8 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                 loadCities={loadCities}
                 placeholder={t('admin.dealers.selectCity')}
                 searchPlaceholder={t('action.search')}
-                emptyMessage={t('admin.cars.citiesLoadError')}
+                emptyMessage={t('listing.filters.suggestEmpty')}
+                loadFailedMessage={t('admin.cars.citiesLoadError')}
               />
               <Input label={t('dealer.website')} value={form.website} onChange={(e) => setField('website', e.target.value)} />
             </div>

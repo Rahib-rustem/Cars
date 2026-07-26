@@ -1,0 +1,34 @@
+---
+description: Never show technical/developer jargon in user-facing UI copy
+alwaysApply: true
+---
+
+# No technical errors for users
+
+End users (public site **and** admin UI) must never see developer/ops language.
+
+**Users do not know what a “backend” is and cannot intervene technically on this platform.** Never ask them to restart services, check logs/terminals, or fix infrastructure.
+
+## Forbidden in user-visible copy (az / en / ru + JSX literals)
+
+- `backend`, `API`, `frontend`, `localhost` (as user instruction)
+- “Restart the server/backend”, “check the terminal/logs”
+- Raw stack traces, exception class names, SQL, Redis, JWT jargon
+- “database constraint”, “request body”, HTTP status codes as the main message
+- Env/profile names, “Dev mode: check [DEV] …”
+
+## Required instead
+
+- Calm product language in **all three** locales
+- Action the user *can* take: try again later, refresh, check email address
+- Technical detail → server/console logs only
+- Map API failures via error **codes** → i18n (`getApiErrorMessage` / `error.*`). Never show raw `body.message` / exception text.
+
+## Where to show load failures
+
+- Dropdown/select fetch failures → message **inside** the open panel, not as a red field error under the closed control
+- Example: “Şəhərləri götürmək mümkün olmadı. Bir az sonra cəhd edin.”
+
+## Before shipping any error/empty/toast string
+
+Re-read it as a buyer who has never heard of a backend and cannot restart anything. If it fails that test, rewrite it.

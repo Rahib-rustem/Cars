@@ -43,15 +43,19 @@ backend/             Spring Boot API (Java)
 4. **Admin**: `import { t } from '@/shared/utils/t'`
 5. **Public** (RSC or client): `import { getT } from '@cars/shared/i18n'` then `const t = getT('az')`
 6. Backend user-facing notifications/emails: prefer i18n-ready messages or clearly marked AZ defaults until email i18n is added
+7. **Copy / terminology fixes always touch all locales when needed** — if AZ wording changes (e.g. marketplace terms), open the same keys in `en.ts` and `ru.ts` and update them too when the meaning, tone, or label should stay aligned. Skip only when EN/RU already use the correct local equivalent (do not force AZ slang into EN/RU). Never leave a one-locale-only wording fix without checking the other two.
+8. **Never show technical / developer jargon to end users** (public or admin UI copy). Users do not know what a backend is and cannot intervene technically. Forbidden: `backend`, `API`, database/SQL jargon, “request body”, server restart, “check the terminal/logs”, raw exception text. Map failures via error codes → i18n only. Load failures for dropdowns → message **inside** the open list. See `.cursor/rules/no-technical-user-errors.mdc` (always apply).
 
 ```tsx
 // ❌ BAD
 <Button>Save</Button>
 throw new Error('Car not found');
+t('…') // 'Şəhərlər yüklənmədi. Backend-i yenidən başladın.'
 
 // ✅ GOOD
 <Button>{t('common.save')}</Button>
-// Backend: use meaningful exception keys or DTO messages consumed by frontend i18n
+t('…') // 'Şəhərlər yüklənmədi. Bir az sonra yenidən cəhd edin.'
+// Map API errors via error codes → i18n; never surface raw exception text
 ```
 
 ## UI & design system — mandatory (non-negotiable)

@@ -201,7 +201,8 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
             loadCities={loadCities}
             placeholder={t('admin.dealers.selectCity')}
             searchPlaceholder={t('action.search')}
-            emptyMessage={t('admin.cars.citiesLoadError')}
+            emptyMessage={t('listing.filters.suggestEmpty')}
+            loadFailedMessage={t('admin.cars.citiesLoadError')}
             error={errors.includes('location') ? t('car.location') : undefined}
           />
         </div>

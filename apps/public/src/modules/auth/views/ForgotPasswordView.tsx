@@ -72,9 +72,7 @@ export function ForgotPasswordView() {
                 ) : (
                   typeof window !== 'undefined' && window.location.hostname === 'localhost' && (
                     <p className="rounded-lg bg-amber-50 px-3 py-2 text-left text-xs text-amber-900">
-                      Dev mode: no email sent. If this email is not registered or rate-limited, no link
-                      is shown. Also check the backend log for{' '}
-                      <code className="font-mono">[DEV] Password reset link</code>.
+                      {t('auth.forgot.devNoLink')}
                     </p>
                   )
                 )}
