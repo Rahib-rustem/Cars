@@ -1,5 +1,6 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
+import { timingSafeEqual } from 'crypto';
 import { SUPPORTED_LOCALES } from '@cars/shared/i18n/runtime';
 import { stripLocalePrefix, withLocale } from '@cars/shared/seo/localeUrl';
 
@@ -48,14 +49,34 @@ function expandRevalidatePaths(path: string): string[] {
   return Array.from(paths);
 }
 
+function secretsMatch(provided: string | null, expected: string | undefined): boolean {
+  if (!provided || !expected) return false;
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
+function extractSecret(request: NextRequest): string | null {
+  const auth = request.headers.get('authorization');
+  if (auth?.startsWith('Bearer ')) {
+    return auth.slice('Bearer '.length).trim();
+  }
+  const header = request.headers.get('x-revalidate-secret');
+  if (header?.trim()) return header.trim();
+  // Legacy query param — accepted briefly for rolling deploys
+  return request.nextUrl.searchParams.get('secret');
+}
+
 /**
  * On-demand ISR invalidation for admin/publish hooks.
- * POST /api/revalidate?secret=…&path=/elanlar/…&tag=cars
+ * Prefer Authorization: Bearer <REVALIDATE_SECRET> (secret not in query/logs).
+ * POST /api/revalidate?path=/elanlar/…&tag=cars
  */
 export async function POST(request: NextRequest) {
-  const secret = request.nextUrl.searchParams.get('secret');
+  const secret = extractSecret(request);
 
-  if (!secret || secret !== process.env.REVALIDATE_SECRET) {
+  if (!secretsMatch(secret, process.env.REVALIDATE_SECRET)) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
 

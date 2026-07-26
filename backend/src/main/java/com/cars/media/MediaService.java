@@ -29,8 +29,10 @@ import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.InetAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -38,6 +40,11 @@ import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.Duration;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.UUID;
 import java.time.Duration;
 import java.util.List;
 import java.util.Locale;
@@ -200,33 +207,11 @@ public class MediaService {
      */
     public PresignResponse importFromUrl(Long userId, String rawUrl) {
         URI uri = parsePublicHttpUrl(rawUrl);
-        assertHostAllowed(uri);
+        assertUrlSafe(uri);
 
-        byte[] bytes;
-        String contentType;
-        try {
-            HttpClient client = HttpClient.newBuilder()
-                    .connectTimeout(Duration.ofSeconds(10))
-                    .followRedirects(HttpClient.Redirect.NORMAL)
-                    .build();
-            HttpRequest httpRequest = HttpRequest.newBuilder(uri)
-                    .timeout(Duration.ofSeconds(25))
-                    .header("User-Agent", "Avtoline-MediaImport/1.0")
-                    .GET()
-                    .build();
-            HttpResponse<byte[]> response = client.send(httpRequest, HttpResponse.BodyHandlers.ofByteArray());
-            if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
-            }
-            bytes = response.body();
-            contentType = response.headers().firstValue("Content-Type")
-                    .map(v -> v.split(";")[0].trim().toLowerCase())
-                    .orElse("");
-        } catch (ApiException e) {
-            throw e;
-        } catch (Exception e) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
-        }
+        FetchedImage fetched = fetchImageBytes(uri);
+        byte[] bytes = fetched.bytes();
+        String contentType = fetched.contentType();
 
         if (bytes == null || bytes.length == 0) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
@@ -310,7 +295,85 @@ public class MediaService {
     }
 
     private void assertHostAllowed(URI uri) {
-        String host = uri.getHost().toLowerCase();
+        assertUrlSafe(uri);
+    }
+
+    private record FetchedImage(byte[] bytes, String contentType) {}
+
+    /**
+     * Fetch with redirects disabled at the client; validate every hop manually.
+     * Caps body size while streaming to avoid memory DoS.
+     */
+    private FetchedImage fetchImageBytes(URI start) {
+        HttpClient client = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(10))
+                .followRedirects(HttpClient.Redirect.NEVER)
+                .build();
+
+        URI current = start;
+        for (int hop = 0; hop < 4; hop++) {
+            assertUrlSafe(current);
+            try {
+                HttpRequest httpRequest = HttpRequest.newBuilder(current)
+                        .timeout(Duration.ofSeconds(25))
+                        .header("User-Agent", "Avtoline-MediaImport/1.0")
+                        .GET()
+                        .build();
+                HttpResponse<InputStream> response =
+                        client.send(httpRequest, HttpResponse.BodyHandlers.ofInputStream());
+                int status = response.statusCode();
+                if (status >= 300 && status < 400) {
+                    String location = response.headers().firstValue("Location").orElse("");
+                    response.body().close();
+                    if (location.isBlank()) {
+                        throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
+                    }
+                    current = current.resolve(location);
+                    continue;
+                }
+                if (status < 200 || status >= 300) {
+                    response.body().close();
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
+                }
+                String contentType = response.headers().firstValue("Content-Type")
+                        .map(v -> v.split(";")[0].trim().toLowerCase(Locale.ROOT))
+                        .orElse("");
+                byte[] bytes = readLimited(response.body(), MAX_IMAGE_BYTES);
+                return new FetchedImage(bytes, contentType);
+            } catch (ApiException e) {
+                throw e;
+            } catch (Exception e) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
+            }
+        }
+        throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
+    }
+
+    private static byte[] readLimited(InputStream in, long maxBytes) throws IOException {
+        try (in; ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buf = new byte[8192];
+            long total = 0;
+            int n;
+            while ((n = in.read(buf)) >= 0) {
+                total += n;
+                if (total > maxBytes) {
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
+                }
+                out.write(buf, 0, n);
+            }
+            return out.toByteArray();
+        }
+    }
+
+    private void assertUrlSafe(URI uri) {
+        if (uri == null || uri.getHost() == null || uri.getHost().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+        if (!scheme.equals("http") && !scheme.equals("https")) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+        String host = uri.getHost().toLowerCase(Locale.ROOT);
         if (host.equals("localhost")
                 || host.equals("127.0.0.1")
                 || host.equals("0.0.0.0")
@@ -318,10 +381,37 @@ public class MediaService {
                 || host.endsWith(".local")
                 || host.endsWith(".internal")
                 || host.equals("metadata.google.internal")
+                || host.endsWith(".metadata.google.internal")
+                || host.equals("metadata")
                 || host.startsWith("169.254.")
                 || host.startsWith("10.")
                 || host.startsWith("192.168.")
                 || host.matches("172\\.(1[6-9]|2[0-9]|3[0-1])\\..*")) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
+        }
+        try {
+            InetAddress[] addresses = InetAddress.getAllByName(host);
+            for (InetAddress address : addresses) {
+                if (address.isAnyLocalAddress()
+                        || address.isLoopbackAddress()
+                        || address.isLinkLocalAddress()
+                        || address.isSiteLocalAddress()
+                        || address.isMulticastAddress()) {
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
+                }
+                byte[] raw = address.getAddress();
+                if (raw.length == 4) {
+                    int b0 = raw[0] & 0xff;
+                    int b1 = raw[1] & 0xff;
+                    // 100.64.0.0/10 (CGNAT) and 169.254.0.0/16 already covered by link-local
+                    if (b0 == 100 && b1 >= 64 && b1 <= 127) {
+                        throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
+                    }
+                }
+            }
+        } catch (ApiException e) {
+            throw e;
+        } catch (Exception e) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
         }
     }

@@ -10,6 +10,40 @@ import {
   stripLocalePrefix,
   withLocale,
 } from '@cars/shared/seo/localeUrl';
+import { safeInternalPath } from '@cars/shared/security';
+import { ACCESS_TOKEN_COOKIE, AUTH_HINT_COOKIE } from '@/shared/auth/constants';
+
+/** Private app surfaces — require a session cookie before the page shell loads. */
+function isSessionGatedPath(pathname: string): boolean {
+  return (
+    pathname === '/account' ||
+    pathname.startsWith('/account/') ||
+    pathname === '/dashboard' ||
+    pathname.startsWith('/dashboard/')
+  );
+}
+
+/**
+ * Soft session gate: ACCESS_TOKEN (real JWT) or cars_auth hint (survives brief access expiry
+ * while the client refreshes). Not a security boundary — API still enforces auth.
+ */
+function hasSessionCookie(request: NextRequest): boolean {
+  const access = request.cookies.get(ACCESS_TOKEN_COOKIE)?.value;
+  if (access && access.length > 0) return true;
+  const hint = request.cookies.get(AUTH_HINT_COOKIE)?.value;
+  return Boolean(hint && hint.length > 0);
+}
+
+function redirectToLogin(request: NextRequest): NextResponse {
+  const loginUrl = request.nextUrl.clone();
+  loginUrl.pathname = '/login';
+  const returnPath = safeInternalPath(
+    `${request.nextUrl.pathname}${request.nextUrl.search}`,
+    '/',
+  );
+  loginUrl.search = `?redirect=${encodeURIComponent(returnPath)}`;
+  return NextResponse.redirect(loginUrl);
+}
 
 /** Paths that stay outside locale prefixes (API, auth chrome, account, assets). */
 function shouldSkipLocale(pathname: string): boolean {
@@ -61,6 +95,10 @@ function withLocaleHeaders(
 
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  if (isSessionGatedPath(pathname) && !hasSessionCookie(request)) {
+    return redirectToLogin(request);
+  }
 
   if (shouldSkipLocale(pathname)) {
     return NextResponse.next();

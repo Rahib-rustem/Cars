@@ -147,11 +147,9 @@ public class AuthService {
         }
 
         if (!emailEnabled && resetTokenRepository.countRecentByUserId(user.getId(), oneHourAgo) >= maxResetRequestsPerHour) {
-            log.info("Password reset rate limit reached for userId={} — reusing latest valid dev link", user.getId());
-            return resetTokenRepository.findFirstByUser_IdAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(
-                            user.getId(), LocalDateTime.now())
-                    .map(t -> buildForgotPasswordResponse(buildResetUrl(clientApp, t.getToken())))
-                    .orElseGet(() -> createNewPasswordReset(user, clientApp));
+            // Raw tokens are not stored — cannot rebuild a previous link. Issue a fresh one.
+            log.info("Password reset rate limit reached for userId={} — issuing new token", user.getId());
+            return createNewPasswordReset(user, clientApp);
         }
 
         return createNewPasswordReset(user, clientApp);
@@ -163,7 +161,7 @@ public class AuthService {
         String token = UUID.randomUUID().toString();
         PasswordResetToken resetToken = PasswordResetToken.builder()
                 .user(user)
-                .token(token)
+                .token(RefreshTokenService.hash(token))
                 .expiresAt(LocalDateTime.now().plusHours(resetExpiryHours))
                 .build();
         resetTokenRepository.save(resetToken);
@@ -221,7 +219,8 @@ public class AuthService {
         if (token == null || token.isBlank()) {
             return Optional.empty();
         }
-        return resetTokenRepository.findByTokenAndUsedFalse(token.trim())
+        String hash = RefreshTokenService.hash(token.trim());
+        return resetTokenRepository.findByTokenAndUsedFalse(hash)
                 .filter(t -> t.getExpiresAt().isAfter(LocalDateTime.now()));
     }
 

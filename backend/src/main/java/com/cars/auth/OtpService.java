@@ -88,7 +88,7 @@ public class OtpService {
         String code = generateCode();
         OtpCode otp = OtpCode.builder()
                 .phone(phone)
-                .code(code)
+                .code(RefreshTokenService.hash(code))
                 .expiresAt(LocalDateTime.now().plusMinutes(otpExpiryMinutes))
                 .build();
         otpRepository.save(otp);
@@ -129,7 +129,7 @@ public class OtpService {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_LIMIT_EXCEEDED);
         }
 
-        if (!otp.getCode().equals(code)) {
+        if (!constantTimeEquals(otp.getCode(), RefreshTokenService.hash(code))) {
             otpRepository.save(otp);
             throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_INVALID);
         }
@@ -180,6 +180,16 @@ public class OtpService {
 
     private String generateCode() {
         return String.format("%06d", RANDOM.nextInt(1_000_000));
+    }
+
+    /** Constant-time compare for hashed OTP codes. */
+    private static boolean constantTimeEquals(String a, String b) {
+        if (a == null || b == null) {
+            return false;
+        }
+        byte[] x = a.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        byte[] y = b.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        return java.security.MessageDigest.isEqual(x, y);
     }
 
     private String maskPhone(String phone) {

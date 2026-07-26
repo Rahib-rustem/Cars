@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { PageSkeleton } from '@/design-system';
+import { safeInternalPath } from '@cars/shared/security';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import type { Role } from '@cars/types';
 
@@ -18,6 +19,7 @@ interface AuthGuardProps {
 
 /**
  * Client-side auth guard. Wraps a page/layout to protect it.
+ * Middleware already soft-gates /account and /dashboard; this enforces roles + refresh.
  */
 export function AuthGuard({ children, roles, redirectTo, fallback }: AuthGuardProps) {
   const router = useRouter();
@@ -26,7 +28,7 @@ export function AuthGuard({ children, roles, redirectTo, fallback }: AuthGuardPr
 
   const loginUrl =
     redirectTo ??
-    `/login?redirect=${encodeURIComponent(pathname)}`;
+    `/login?redirect=${encodeURIComponent(safeInternalPath(pathname, '/'))}`;
 
   useEffect(() => {
     if (isLoading) return;

@@ -107,6 +107,13 @@
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
 
+        <!-- HTML sanitizer for listing descriptions -->
+        <dependency>
+            <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
+            <artifactId>owasp-java-html-sanitizer</artifactId>
+            <version>20240325.1</version>
+        </dependency>
+
         <!-- AWS SNS (for OTP SMS) -->
         <dependency>
             <groupId>software.amazon.awssdk</groupId>

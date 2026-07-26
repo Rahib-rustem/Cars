@@ -25,6 +25,9 @@ public class ProdLaunchGuard implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(ProdLaunchGuard.class);
 
+    private static final String KNOWN_INSECURE_JWT_DEFAULT =
+            "c2VjcmV0LWtleS1mb3ItY2Fycy1zYWxlcy1wbGF0Zm9ybS0yMDI2LXZlcnktbG9uZy1zZWNyZXQ=";
+
     private final ObjectProvider<SnsClient> snsClient;
     private final boolean strict;
     private final boolean smsEnabled;
@@ -32,6 +35,7 @@ public class ProdLaunchGuard implements ApplicationRunner {
     private final String s3Bucket;
     private final boolean redisEnabled;
     private final String redisHost;
+    private final String jwtSecret;
 
     public ProdLaunchGuard(
             ObjectProvider<SnsClient> snsClient,
@@ -40,7 +44,8 @@ public class ProdLaunchGuard implements ApplicationRunner {
             @Value("${app.aws.enabled:false}") boolean awsEnabled,
             @Value("${app.aws.s3.bucket-name:}") String s3Bucket,
             @Value("${app.redis.enabled:false}") boolean redisEnabled,
-            @Value("${spring.data.redis.host:localhost}") String redisHost
+            @Value("${spring.data.redis.host:localhost}") String redisHost,
+            @Value("${app.jwt.secret:}") String jwtSecret
     ) {
         this.snsClient = snsClient;
         this.strict = strict;
@@ -49,6 +54,7 @@ public class ProdLaunchGuard implements ApplicationRunner {
         this.s3Bucket = s3Bucket;
         this.redisEnabled = redisEnabled;
         this.redisHost = redisHost;
+        this.jwtSecret = jwtSecret;
     }
 
     @Override
@@ -70,9 +76,14 @@ public class ProdLaunchGuard implements ApplicationRunner {
         if (redisEnabled && isLocalRedisHost(redisHost)) {
             problems.add("REDIS_ENABLED=true but REDIS_HOST is localhost/empty — set ElastiCache endpoint");
         }
+        if (jwtSecret == null || jwtSecret.isBlank()) {
+            problems.add("JWT_SECRET is empty — set a strong unique secret");
+        } else if (KNOWN_INSECURE_JWT_DEFAULT.equals(jwtSecret.trim())) {
+            problems.add("JWT_SECRET still uses the known development default — rotate it");
+        }
 
         if (problems.isEmpty()) {
-            log.info("Prod launch checks passed (SMS, SNS, S3, Redis host)");
+            log.info("Prod launch checks passed (SMS, SNS, S3, Redis host, JWT)");
             return;
         }
 

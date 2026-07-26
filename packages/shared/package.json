@@ -22,7 +22,8 @@
     "./listing-colors": "./src/listing-colors/index.ts",
     "./listing-suggestions": "./src/listing-suggestions/index.ts",
     "./errors": "./src/errors/index.ts",
-    "./info": "./src/info/index.ts"
+    "./info": "./src/info/index.ts",
+    "./security": "./src/security/safeInternalPath.ts"
   },
   "devDependencies": {
     "@cars/types": "*"

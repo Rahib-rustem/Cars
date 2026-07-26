@@ -2,6 +2,7 @@ package com.cars.auth;
 
 import com.cars.auth.dto.*;
 import com.cars.common.ApiErrors;
+import com.cars.common.ClientIp;
 import com.cars.common.ErrorCode;
 import com.cars.user.User;
 import jakarta.servlet.http.HttpServletRequest;
@@ -54,7 +55,7 @@ public class AuthController {
             HttpServletRequest httpRequest,
             HttpServletResponse response
     ) {
-        AuthSession session = authService.login(request, clientIp(httpRequest));
+        AuthSession session = authService.login(request, ClientIp.from(httpRequest));
         writeSessionCookies(response, session);
         return ResponseEntity.ok(session.body());
     }
@@ -113,7 +114,7 @@ public class AuthController {
             @Valid @RequestBody OtpRequest request,
             HttpServletRequest httpRequest
     ) {
-        return ResponseEntity.ok(otpService.sendOtp(request.getPhone(), clientIp(httpRequest)));
+        return ResponseEntity.ok(otpService.sendOtp(request.getPhone(), ClientIp.from(httpRequest)));
     }
 
     @PostMapping("/otp/verify")
@@ -132,13 +133,5 @@ public class AuthController {
         } else {
             authCookieService.setAccessToken(response, session.accessToken());
         }
-    }
-
-    private static String clientIp(HttpServletRequest request) {
-        String forwarded = request.getHeader("X-Forwarded-For");
-        if (forwarded != null && !forwarded.isBlank()) {
-            return forwarded.split(",")[0].trim();
-        }
-        return request.getRemoteAddr();
     }
 }

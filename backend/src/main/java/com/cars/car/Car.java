@@ -151,6 +151,7 @@ public class Car {
     private com.cars.user.User owner;
 
     @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
+    @org.hibernate.annotations.BatchSize(size = 48)
     @Builder.Default
     private List<CarMedia> media = new ArrayList<>();
 

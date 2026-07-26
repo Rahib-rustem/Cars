@@ -1,4 +1,4 @@
-import DOMPurify from 'dompurify';
+import DOMPurify from 'isomorphic-dompurify';
 import { isEmptyHtml } from './htmlText';
 
 const ALLOWED_TAGS = [
@@ -18,7 +18,8 @@ const ALLOWED_TAGS = [
   'span',
 ];
 
-const ALLOWED_ATTR = ['href', 'target', 'rel', 'style', 'class', 'data-icon'];
+/** No `style` — CSS injection / tracking via style attributes. */
+const ALLOWED_ATTR = ['href', 'target', 'rel', 'class', 'data-icon'];
 
 function escapeAttr(value: string): string {
   return value
@@ -76,21 +77,18 @@ function linkFromUrl(url: string, inner: string): string {
 export function normalizeIconSpans(html: string): string {
   let out = html;
 
-  // Escaped form — allow `&gt;` or literal `>`, and attrs that contain `&amp;`
   out = out.replace(
     /&lt;span\b[\s\S]*?data-icon\s*=\s*(?:&quot;|"|&#39;|')(https?:\/\/[\s\S]*?)(?:&quot;|"|&#39;|')[\s\S]*?(?:&gt;|>)([\s\S]*?)(?:&lt;\/span\s*&gt;|<\/span\s*>)/gi,
     (_m, url: string, inner: string) =>
       linkFromUrl(decodeHtmlEntitiesOnce(url).trim(), decodeHtmlEntitiesOnce(inner)),
   );
 
-  // Real span nodes with http(s) in data-icon → clickable link
   out = out.replace(
     /<span\b[^>]*?\sdata-icon\s*=\s*(["'])(https?:\/\/[^"']*)\1[^>]*>([\s\S]*?)<\/span>/gi,
     (_full, _q: string, iconId: string, inner: string) =>
       linkFromUrl(decodeHtmlEntitiesOnce(iconId.trim()), inner),
   );
 
-  // Curated icon id — keep glyph only (no custom TipTap node)
   out = out.replace(
     /<span\b[^>]*?\sdata-icon\s*=\s*(["'])(?!https?:\/\/)[^"']*\1[^>]*>([\s\S]*?)<\/span>/gi,
     (_full, _q: string, inner: string) => inner,
@@ -99,20 +97,12 @@ export function normalizeIconSpans(html: string): string {
   return out;
 }
 
-/** Sanitize HTML for storage / display. */
+/** Sanitize HTML for storage / display (SSR + client — isomorphic DOMPurify). */
 export function sanitizeHtml(dirty: string): string {
   if (!dirty) return '';
-  // Decode first so escaped TipTap junk becomes real tags, then promote icon spans
   let prepared = normalizeIconSpans(decodeEscapedHtml(dirty));
-  // Second pass if any escaped spans remain after mixed content
   if (hasEscapedHtmlTags(prepared) || /&lt;span\b/i.test(prepared)) {
     prepared = normalizeIconSpans(decodeEscapedHtml(prepared));
-  }
-  if (typeof window === 'undefined') {
-    const stripped = prepared
-      .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-      .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '');
-    return isEmptyHtml(stripped) ? '' : stripped;
   }
   const clean = DOMPurify.sanitize(prepared, {
     ALLOWED_TAGS,

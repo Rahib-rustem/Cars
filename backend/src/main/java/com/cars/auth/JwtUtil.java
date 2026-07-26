@@ -3,7 +3,9 @@ package com.cars.auth;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
@@ -20,11 +22,41 @@ import java.util.function.Function;
 @Component
 public class JwtUtil {
 
-    @Value("${app.jwt.secret}")
+    private static final String KNOWN_INSECURE_DEFAULT =
+            "c2VjcmV0LWtleS1mb3ItY2Fycy1zYWxlcy1wbGF0Zm9ybS0yMDI2LXZlcnktbG9uZy1zZWNyZXQ=";
+
+    private final Environment environment;
+
+    @Value("${app.jwt.secret:}")
     private String jwtSecret;
+
+    @Value("${app.jwt.secret-dev-fallback:}")
+    private String jwtSecretDevFallback;
 
     @Value("${app.jwt.expiration-ms}")
     private long jwtExpirationMs;
+
+    public JwtUtil(Environment environment) {
+        this.environment = environment;
+    }
+
+    @PostConstruct
+    void resolveSecret() {
+        boolean prod = environment.matchesProfiles("prod");
+        if (jwtSecret == null || jwtSecret.isBlank()) {
+            if (prod) {
+                throw new IllegalStateException("JWT_SECRET is required in production");
+            }
+            if (jwtSecretDevFallback == null || jwtSecretDevFallback.isBlank()) {
+                throw new IllegalStateException("app.jwt.secret-dev-fallback is empty");
+            }
+            jwtSecret = jwtSecretDevFallback;
+        }
+        if (prod && KNOWN_INSECURE_DEFAULT.equals(jwtSecret.trim())) {
+            throw new IllegalStateException(
+                    "JWT_SECRET must not use the known development default in production");
+        }
+    }
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(decodeSecretKey(jwtSecret));

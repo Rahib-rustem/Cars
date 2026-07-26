@@ -119,8 +119,7 @@ public class FrontendRevalidateService {
         }
         try {
             UriComponentsBuilder builder = UriComponentsBuilder
-                    .fromHttpUrl(frontendUrl + "/api/revalidate")
-                    .queryParam("secret", revalidateSecret);
+                    .fromHttpUrl(frontendUrl + "/api/revalidate");
             if (paths != null) {
                 for (String path : paths) {
                     if (path != null && !path.isBlank()) {
@@ -137,6 +136,7 @@ public class FrontendRevalidateService {
             }
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("Authorization", "Bearer " + revalidateSecret);
             REST.postForEntity(builder.toUriString(), new HttpEntity<>("{}", headers), Map.class);
             log.info("Triggered frontend revalidate paths={} tags={}", paths, tags);
         } catch (Exception e) {

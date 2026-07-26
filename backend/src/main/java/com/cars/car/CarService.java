@@ -11,6 +11,7 @@ import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.DealerRepository;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import com.cars.common.ListingHtmlSanitizer;
 import com.cars.common.PersonNameGuard;
 import com.cars.media.CarMedia;
 import com.cars.media.CarMediaRepository;
@@ -211,7 +212,7 @@ public class CarService {
                 .drivetrain(request.getDrivetrain())
                 .marketId(request.getMarketId())
                 .extras(serializeExtras(request.getExtras()))
-                .description(request.getDescription())
+                .description(ListingHtmlSanitizer.sanitize(request.getDescription()))
                 .vin(normalizeVin(request.getVin()))
                 .location(request.getLocation())
                 .country(request.getCountry())
@@ -315,7 +316,7 @@ public class CarService {
         car.setDrivetrain(request.getDrivetrain());
         car.setMarketId(request.getMarketId());
         car.setExtras(serializeExtras(request.getExtras()));
-        car.setDescription(request.getDescription());
+        car.setDescription(ListingHtmlSanitizer.sanitize(request.getDescription()));
         car.setVin(normalizeVin(request.getVin()));
         car.setLocation(request.getLocation());
         car.setCountry(request.getCountry());

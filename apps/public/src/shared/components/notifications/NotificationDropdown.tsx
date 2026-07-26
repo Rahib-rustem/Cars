@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import type { Notification } from '@cars/types';
 import { Button, Skeleton } from '@/design-system';
+import { safeInternalPath } from '@cars/shared/security';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { NotificationItem } from './NotificationItem';
 
@@ -32,7 +33,8 @@ export function NotificationDropdown({
     if (!notification.read) onMarkAsRead(notification.id);
     if (notification.link) {
       onClose();
-      router.push(notification.link.startsWith('/') ? notification.link : `/${notification.link}`);
+      const raw = notification.link.startsWith('/') ? notification.link : `/${notification.link}`;
+      router.push(safeInternalPath(raw, '/'));
     }
   };
 

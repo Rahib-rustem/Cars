@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Notification } from '@cars/types';
+import { safeInternalPath } from '@cars/shared/security';
 import { Button } from '@cars/ui/components';
 import { EmptyState } from '@cars/ui/components';
 import { t } from '@/shared/utils/t';
@@ -49,7 +50,8 @@ export function NotificationDropdown({
     if (!notification.read) onMarkAsRead(notification.id);
     if (notification.link) {
       onClose();
-      navigate(notification.link.startsWith('/') ? notification.link : `/${notification.link}`);
+      const raw = notification.link.startsWith('/') ? notification.link : `/${notification.link}`;
+      navigate(safeInternalPath(raw, '/'));
     }
   };
 
