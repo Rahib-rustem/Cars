@@ -109,6 +109,7 @@ function AdvancedFiltersPanel({
   meta,
   popularMakes,
   sortValue,
+  searchAction,
 }: {
   values: CarFilterValues;
   set: (key: string, val: string) => void;
@@ -117,6 +118,7 @@ function AdvancedFiltersPanel({
   meta: VehicleMeta | null;
   popularMakes: string[];
   sortValue: string;
+  searchAction?: React.ReactNode;
 }) {
   const { t } = useI18n();
   const selectedExtras = parseExtrasParam(values.extras);
@@ -150,8 +152,8 @@ function AdvancedFiltersPanel({
   };
 
   return (
-    <div className="space-y-2.5">
-      <section>
+    <div className="divide-y divide-primary-100/80">
+      <section className="pb-2.5">
         <SectionTitle>{t('listing.filters.sectionHistory')}</SectionTitle>
         <div className="flex flex-wrap gap-1">
           <FilterChipToggle active={values.hasHit === 'false'} onClick={() => setFlag('hasHit', 'false')}>
@@ -169,15 +171,12 @@ function AdvancedFiltersPanel({
           >
             {t('listing.filters.vinVerified')}
           </FilterChipToggle>
-          <FilterChipToggle active={values.goodDeal === 'true'} onClick={() => setFlag('goodDeal', 'true')}>
-            {t('listing.filters.goodDeal')}
-          </FilterChipToggle>
         </div>
       </section>
 
       {/* Selects + ranges share one grid: every row fills the full panel width,
           5 equal columns on desktop keep fields short but labels fully visible. */}
-      <section>
+      <section className="py-2.5">
         <SectionTitle>{t('listing.filters.sectionTech')}</SectionTitle>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
           <Select
@@ -271,7 +270,7 @@ function AdvancedFiltersPanel({
       </section>
 
       {extrasOptions.length > 0 && (
-        <section>
+        <section className="py-2.5">
           <SectionTitle>{t('listing.filters.sectionExtras')}</SectionTitle>
           <div className="flex flex-wrap gap-1">
             {extrasOptions.map((opt) => {
@@ -306,31 +305,34 @@ function AdvancedFiltersPanel({
         </section>
       )}
 
-      <section>
+      <section className="pt-2.5">
         <SectionTitle>{t('listing.filters.popularMakes')}</SectionTitle>
-        <div className="flex gap-1 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {popularMakes.map((make) => (
-            <Button
-              key={make}
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                const next: CarFilterValues = { ...values, make };
-                if (values.make !== make) delete next.model;
-                setValues(next);
-                apply(next);
-              }}
-              className={cn(
-                'h-10 shrink-0 rounded-lg px-3 text-xs font-semibold shadow-none',
-                values.make === make
-                  ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
-                  : 'border-gray-200 hover:border-primary-200 hover:bg-primary-50/40',
-              )}
-            >
-              {make}
-            </Button>
-          ))}
+        <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {popularMakes.map((make) => (
+              <Button
+                key={make}
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  const next: CarFilterValues = { ...values, make };
+                  if (values.make !== make) delete next.model;
+                  setValues(next);
+                  apply(next);
+                }}
+                className={cn(
+                  'h-10 shrink-0 rounded-lg px-3 text-xs font-semibold shadow-none',
+                  values.make === make
+                    ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
+                    : 'border-gray-200 hover:border-primary-200 hover:bg-primary-50/40',
+                )}
+              >
+                {make}
+              </Button>
+            ))}
+          </div>
+          {searchAction ? <div className="shrink-0">{searchAction}</div> : null}
         </div>
       </section>
     </div>
@@ -482,17 +484,15 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
       return next;
     });
 
-  const advancedPanel = (
-    <AdvancedFiltersPanel
-      values={values}
-      set={set}
-      setValues={setValues}
-      apply={apply}
-      meta={meta}
-      popularMakes={popularMakes}
-      sortValue={sortValue}
-    />
-  );
+  const advancedPanelProps = {
+    values,
+    set,
+    setValues,
+    apply,
+    meta,
+    popularMakes,
+    sortValue,
+  } as const;
 
   return (
     <section className="relative border-b border-primary-100/80 bg-gradient-to-b from-primary-50/90 via-primary-50/40 to-white">
@@ -520,10 +520,12 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
             onToggleCredit={toggleCredit}
             onToggleBarter={toggleBarter}
             trailing={
-              <Button type="submit" size="md" leftIcon={<SearchIcon size={16} />} className="h-10 w-full">
-                {t('action.search')}
-                {activeCount > 0 ? ` · ${activeCount}` : ''}
-              </Button>
+              advancedOpen ? undefined : (
+                <Button type="submit" size="md" leftIcon={<SearchIcon size={16} />} className="h-10 w-full">
+                  {t('action.search')}
+                  {activeCount > 0 ? ` · ${activeCount}` : ''}
+                </Button>
+              )
             }
           />
 
@@ -570,7 +572,21 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
 
           {advancedOpen && (
             <div className="mt-2 rounded-xl border border-primary-100 bg-white p-2.5 shadow-sm">
-              {advancedPanel}
+              <AdvancedFiltersPanel
+                {...advancedPanelProps}
+                searchAction={
+                  <Button
+                    type="submit"
+                    size="md"
+                    leftIcon={<SearchIcon size={16} />}
+                    className="h-10 min-w-[9.5rem]"
+                    onClick={() => setAdvancedOpen(false)}
+                  >
+                    {t('action.search')}
+                    {activeCount > 0 ? ` · ${activeCount}` : ''}
+                  </Button>
+                }
+              />
             </div>
           )}
         </form>
@@ -622,7 +638,9 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
               />
             </div>
           )}
-          <div className="border-t border-gray-100 pt-4">{advancedPanel}</div>
+          <div className="border-t border-gray-100 pt-4">
+            <AdvancedFiltersPanel {...advancedPanelProps} />
+          </div>
         </div>
         <div className="mt-6 flex gap-2 border-t border-gray-200 pt-4">
           <Button type="button" variant="secondary" className="flex-1" onClick={reset}>

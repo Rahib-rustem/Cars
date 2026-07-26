@@ -489,7 +489,6 @@ const en: TranslationDictionary = {
   'listing.filters.noPainted':        'Not repainted',
   'listing.filters.noForParts':       'Not for parts',
   'listing.filters.vinVerified':      'VIN verified',
-  'listing.filters.goodDeal':         'Good price',
   'listing.filters.sellerAll':        'All',
   'listing.filters.sellerDealers':    'Showrooms',
   'listing.filters.sellerPrivate':    'Private',

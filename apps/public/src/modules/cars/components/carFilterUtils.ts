@@ -88,7 +88,6 @@ const FILTER_KEYS = [
   'forParts',
   'vinVerified',
   'doors',
-  'goodDeal',
   'sort',
 ] as const;
 
@@ -162,7 +161,6 @@ export function getActiveFilterChips(
     noForParts: string;
     vinVerified: string;
     doors: string;
-    goodDeal: string;
     fuelLabels: Record<string, string>;
     transmissionLabels: Record<string, string>;
     conditionLabels: Record<string, string>;
@@ -252,7 +250,6 @@ export function getActiveFilterChips(
   if (values.forParts === 'false') chips.push({ key: 'forParts', label: labels.noForParts });
   if (values.vinVerified === 'true') chips.push({ key: 'vinVerified', label: labels.vinVerified });
   if (values.doors) chips.push({ key: 'doors', label: `${labels.doors}: ${values.doors}` });
-  if (values.goodDeal === 'true') chips.push({ key: 'goodDeal', label: labels.goodDeal });
 
   return chips;
 }
@@ -336,7 +333,6 @@ export const ADVANCED_FILTER_KEYS = [
   'painted',
   'forParts',
   'vinVerified',
-  'goodDeal',
 ] as const;
 
 export function countAdvancedFilters(values: CarFilterValues): number {

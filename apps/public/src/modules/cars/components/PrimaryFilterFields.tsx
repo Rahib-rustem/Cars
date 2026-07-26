@@ -204,7 +204,7 @@ interface PrimaryFilterFieldsProps {
   onToggleBarter: () => void;
   /** Desktop search composition vs stacked mobile sheet */
   dense?: boolean;
-  /** Inline CTA for the desktop command row (e.g. Search submit) */
+  /** Search CTA — second row when panel is compact; omitted while advanced is open */
   trailing?: React.ReactNode;
 }
 
@@ -238,13 +238,8 @@ export function PrimaryFilterFields({
   if (dense) {
     return (
       <div className="space-y-4">
-        {/* One row: equal-width fields + condition + search */}
-        <div
-          className={cn(
-            'grid items-center gap-1.5 rounded-2xl bg-white/90 p-2 shadow-sm ring-1 ring-black/[0.04]',
-            trailing ? 'grid-cols-5' : 'grid-cols-4',
-          )}
-        >
+        {/* Row 1: make / model / city / condition / credit+barter */}
+        <div className="grid grid-cols-5 items-center gap-1.5 rounded-2xl bg-white/90 p-2 shadow-sm ring-1 ring-black/[0.04]">
           <div className="min-w-0">
             <FilterSuggestInput
               mode="make"
@@ -292,11 +287,33 @@ export function PrimaryFilterFields({
             />
           </div>
 
-          {trailing ? <div className="min-w-0 [&_button]:w-full">{trailing}</div> : null}
+          <div className="flex min-w-0 gap-1.5">
+            <FilterChipToggle
+              size="md"
+              spread
+              active={values.creditAvailable === 'true'}
+              onClick={onToggleCredit}
+            >
+              {t('listing.filters.credit')}
+            </FilterChipToggle>
+            <FilterChipToggle
+              size="md"
+              spread
+              active={values.barterPossible === 'true'}
+              onClick={onToggleBarter}
+            >
+              {t('listing.filters.barter')}
+            </FilterChipToggle>
+          </div>
         </div>
 
-        {/* Refine — price/year, compact body/fuel, credit + barter */}
-        <div className="grid grid-cols-12 items-end gap-2.5">
+        {/* Row 2: price / year / body / fuel / search */}
+        <div
+          className={cn(
+            'grid items-end gap-2.5',
+            trailing ? 'grid-cols-12' : 'grid-cols-10',
+          )}
+        >
           <div className="col-span-3">
             <FieldCaption>{t('car.price')}</FieldCaption>
             <ConnectedRange
@@ -341,24 +358,9 @@ export function PrimaryFilterFields({
               placeholder={t('car.fuel')}
             />
           </div>
-          <div className="col-span-2 flex items-end gap-1.5">
-            <FilterChipToggle
-              size="md"
-              spread
-              active={values.creditAvailable === 'true'}
-              onClick={onToggleCredit}
-            >
-              {t('listing.filters.credit')}
-            </FilterChipToggle>
-            <FilterChipToggle
-              size="md"
-              spread
-              active={values.barterPossible === 'true'}
-              onClick={onToggleBarter}
-            >
-              {t('listing.filters.barter')}
-            </FilterChipToggle>
-          </div>
+          {trailing ? (
+            <div className="col-span-2 flex items-end [&_button]:w-full">{trailing}</div>
+          ) : null}
         </div>
       </div>
     );

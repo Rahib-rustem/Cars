@@ -56,7 +56,6 @@ public class CarController {
             @RequestParam(required = false) Boolean forParts,
             @RequestParam(required = false) Boolean vinVerified,
             @RequestParam(required = false) Integer doors,
-            @RequestParam(required = false) Boolean goodDeal,
             @PageableDefault(size = 12, sort = "createdAt") Pageable pageable
     ) {
         return ResponseEntity.ok(carService.getCars(
@@ -66,7 +65,7 @@ public class CarController {
                 availableByOrder, creditAvailable, barterPossible,
                 color, drivetrain, engineSizeMin, engineSizeMax,
                 horsepowerMin, horsepowerMax, seats, marketId, sellerType, extras,
-                hasHit, painted, forParts, vinVerified, doors, goodDeal,
+                hasHit, painted, forParts, vinVerified, doors,
                 pageable
         ));
     }

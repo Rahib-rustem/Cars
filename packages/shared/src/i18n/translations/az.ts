@@ -498,7 +498,6 @@ const az = {
   'listing.filters.noPainted':        'Rənglənməyib',
   'listing.filters.noForParts':       'Qəzalı deyil',
   'listing.filters.vinVerified':      'VİN yoxlanılıb',
-  'listing.filters.goodDeal':         'Yaxşı qiymət',
   'listing.filters.sellerAll':        'Hamısı',
   'listing.filters.sellerDealers':    'Avtosalonlar',
   'listing.filters.sellerPrivate':    'Şəxsi',

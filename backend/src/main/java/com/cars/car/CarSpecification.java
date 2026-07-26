@@ -42,7 +42,6 @@ public class CarSpecification {
             Boolean forParts,
             Boolean vinVerified,
             Integer doors,
-            Boolean goodDeal,
             CarStatus status
     ) {
         return (root, query, cb) -> {
@@ -164,9 +163,6 @@ public class CarSpecification {
             }
             if (doors != null) {
                 predicates.add(cb.equal(root.get("doors"), doors));
-            }
-            if (Boolean.TRUE.equals(goodDeal)) {
-                predicates.add(root.get("priceBadge").in(PriceBadge.GREAT_DEAL, PriceBadge.GOOD_PRICE));
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));

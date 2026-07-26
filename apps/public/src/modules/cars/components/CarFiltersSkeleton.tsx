@@ -32,9 +32,8 @@ export function CarFiltersSkeleton() {
               <Skeleton className="h-3 w-14 rounded" />
               <Skeleton className="h-10 w-full rounded-lg" />
             </div>
-            <div className="col-span-2 flex gap-1.5">
-              <Skeleton className="h-10 min-w-0 flex-1 rounded-lg" />
-              <Skeleton className="h-10 min-w-0 flex-1 rounded-lg" />
+            <div className="col-span-2">
+              <Skeleton className="h-10 w-full rounded-lg" />
             </div>
           </div>
         </div>

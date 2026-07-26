@@ -475,7 +475,6 @@ const ru: TranslationDictionary = {
   'listing.filters.noPainted':        'Без покраски',
   'listing.filters.noForParts':       'Не на запчасти',
   'listing.filters.vinVerified':      'VIN проверен',
-  'listing.filters.goodDeal':         'Хорошая цена',
   'listing.filters.sellerAll':        'Все',
   'listing.filters.sellerDealers':    'Автосалоны',
   'listing.filters.sellerPrivate':    'Частные',
