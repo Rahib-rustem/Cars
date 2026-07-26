@@ -5,6 +5,14 @@ export {
   type BreadcrumbsProps,
 } from './Breadcrumbs';
 export { Input, type InputProps } from './Input';
+export {
+  FloatingLabelInput,
+  type FloatingLabelInputProps,
+} from './FloatingLabelInput';
+export {
+  FloatingLabelSelect,
+  type FloatingLabelSelectProps,
+} from './FloatingLabelSelect';
 export { Textarea, type TextareaProps } from './Textarea';
 export { Select, type SelectProps } from './Select';
 export { Badge, type BadgeProps } from './Badge';

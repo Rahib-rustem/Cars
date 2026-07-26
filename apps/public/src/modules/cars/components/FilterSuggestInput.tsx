@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Button, cn, Input } from '@/design-system';
+import { Button, cn, FloatingLabelInput } from '@/design-system';
 import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { ChevronDownIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -19,7 +19,6 @@ interface SuggestSection {
 }
 
 interface FilterSuggestInputProps {
-  label?: string;
   placeholder: string;
   value: string;
   onChange: (value: string) => void;
@@ -31,7 +30,6 @@ interface FilterSuggestInputProps {
 }
 
 export function FilterSuggestInput({
-  label,
   placeholder,
   value,
   onChange,
@@ -47,6 +45,7 @@ export function FilterSuggestInput({
   const [sections, setSections] = useState<SuggestSection[]>([]);
   const [highlight, setHighlight] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const groupedCacheRef = useRef<{ popular: SuggestItem[]; other: SuggestItem[] } | null>(null);
 
@@ -124,16 +123,17 @@ export function FilterSuggestInput({
 
   return (
     <div ref={wrapRef} className={cn('relative', className)}>
-      <Input
-        label={label || undefined}
+      <FloatingLabelInput
+        ref={inputRef}
         type="text"
         role="combobox"
         aria-expanded={open}
         aria-controls={listId}
         aria-autocomplete="list"
         disabled={disabled}
-        placeholder={placeholder}
+        label={placeholder}
         value={value}
+        floatActive={open}
         autoComplete="off"
         onChange={(e) => {
           onChange(e.target.value);
@@ -168,7 +168,11 @@ export function FilterSuggestInput({
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
               if (disabled) return;
-              setOpen((v) => !v);
+              setOpen((v) => {
+                const next = !v;
+                if (next) inputRef.current?.focus();
+                return next;
+              });
             }}
             className="h-7 w-7 shadow-none hover:bg-transparent"
           >

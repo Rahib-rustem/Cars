@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, CitySelect, Input, Select, cn } from '@/design-system';
+import { Button, CitySelect, FloatingLabelInput, FloatingLabelSelect, cn } from '@/design-system';
 import { FUEL_TYPE_LABELS, fuelTypeKey } from '@cars/shared';
 import type { FuelType } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -11,7 +11,7 @@ import {
   type CarFilterValues,
 } from './carFilterUtils';
 
-/** Min/max pair — joined dual field for related ranges. */
+/** Min/max pair — joined dual field with floating labels on the outline. */
 export function ConnectedRange({
   groupLabel,
   fromPlaceholder,
@@ -31,17 +31,16 @@ export function ConnectedRange({
 }) {
   return (
     <div
-      className="flex overflow-hidden rounded-lg border border-gray-200 bg-white focus-within:border-primary-600 focus-within:ring-2 focus-within:ring-primary-600"
+      className="flex rounded-lg border border-gray-200 bg-white focus-within:border-primary-600 focus-within:ring-2 focus-within:ring-primary-600"
       role="group"
       aria-label={groupLabel}
     >
-      <Input
+      <FloatingLabelInput
         type="number"
-        placeholder={fromPlaceholder}
+        label={fromPlaceholder}
         value={fromValue}
         onChange={(e) => onFromChange(e.target.value)}
-        aria-label={fromPlaceholder}
-        className="h-10 rounded-none border-0 px-2.5 shadow-none focus:ring-0"
+        className="rounded-none rounded-l-[7px] border-0 shadow-none focus:ring-0"
       />
       <span
         className="flex shrink-0 items-center border-x border-gray-100 bg-gray-50 px-1.5 text-xs text-gray-400"
@@ -49,13 +48,12 @@ export function ConnectedRange({
       >
         –
       </span>
-      <Input
+      <FloatingLabelInput
         type="number"
-        placeholder={toPlaceholder}
+        label={toPlaceholder}
         value={toValue}
         onChange={(e) => onToChange(e.target.value)}
-        aria-label={toPlaceholder}
-        className="h-10 rounded-none border-0 px-2.5 shadow-none focus:ring-0"
+        className="rounded-none rounded-r-[7px] border-0 shadow-none focus:ring-0"
       />
     </div>
   );
@@ -263,6 +261,7 @@ export function PrimaryFilterFields({
           </div>
           <div className="min-w-0">
             <CitySelect
+              floatingLabel
               value={values.location ?? ''}
               onChange={(location) => set('location', location)}
               loadCities={loadCities}
@@ -334,21 +333,21 @@ export function PrimaryFilterFields({
             />
           </div>
           <div className="col-span-2">
-            <Select
+            <FloatingLabelSelect
               aria-label={t('car.body')}
+              label={t('car.body')}
               options={bodyOptions}
               value={values.bodyType ?? ''}
               onChange={(e) => set('bodyType', e.target.value)}
-              placeholder={t('car.body')}
             />
           </div>
           <div className="col-span-2">
-            <Select
+            <FloatingLabelSelect
               aria-label={t('car.fuel')}
+              label={t('car.fuel')}
               options={fuelOptions}
               value={values.fuelType ?? ''}
               onChange={(e) => set('fuelType', e.target.value)}
-              placeholder={t('car.fuel')}
             />
           </div>
           {trailing ? (
@@ -364,7 +363,6 @@ export function PrimaryFilterFields({
       <div className="grid gap-3 sm:grid-cols-2">
         <FilterSuggestInput
           mode="make"
-          label={t('car.make')}
           placeholder={t('car.make')}
           value={values.make ?? ''}
           onChange={(name) => {
@@ -379,7 +377,6 @@ export function PrimaryFilterFields({
           mode="model"
           makeId={makeId}
           disabled={!values.make?.trim()}
-          label={t('car.model')}
           placeholder={
             values.make?.trim() ? t('car.model') : t('listing.filters.selectMakeFirst')
           }
@@ -396,11 +393,11 @@ export function PrimaryFilterFields({
         />
       </div>
       <CitySelect
-        label={t('car.location')}
+        floatingLabel
         value={values.location ?? ''}
         onChange={(location) => set('location', location)}
         loadCities={loadCities}
-        placeholder={t('listing.filters.anyCity')}
+        placeholder={t('car.location')}
         searchPlaceholder={t('action.search')}
         emptyMessage={t('listing.filters.suggestEmpty')}
         loadFailedMessage={t('admin.cars.citiesLoadError')}
@@ -427,19 +424,17 @@ export function PrimaryFilterFields({
         </FilterChipToggle>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Select
+        <FloatingLabelSelect
           label={t('car.body')}
           options={bodyOptions}
           value={values.bodyType ?? ''}
           onChange={(e) => set('bodyType', e.target.value)}
-          placeholder={t('car.body')}
         />
-        <Select
+        <FloatingLabelSelect
           label={t('car.fuel')}
           options={fuelOptions}
           value={values.fuelType ?? ''}
           onChange={(e) => set('fuelType', e.target.value)}
-          placeholder={t('car.fuel')}
         />
       </div>
       <div>

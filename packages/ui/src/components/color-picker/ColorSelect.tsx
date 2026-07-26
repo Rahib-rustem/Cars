@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { cn } from '../../cn';
 import { CheckIcon, ChevronDownIcon } from '../icons';
+import { floatingLabelTextClassName } from '../floatingLabel';
 import type { ColorPickerOption } from './ColorPicker';
 
 export interface ColorSelectProps {
@@ -15,6 +16,8 @@ export interface ColorSelectProps {
   clearLabel?: string;
   className?: string;
   'aria-label'?: string;
+  /** Outline floating label (same motion as filter selects). */
+  floatingLabel?: boolean;
 }
 
 /** Compact select-style color picker: swatch + name trigger, swatch grid dropdown. */
@@ -26,6 +29,7 @@ export function ColorSelect({
   clearLabel,
   className,
   'aria-label': ariaLabel,
+  floatingLabel = false,
 }: ColorSelectProps) {
   const rootRef = React.useRef<HTMLDivElement>(null);
   const [open, setOpen] = React.useState(false);
@@ -33,6 +37,7 @@ export function ColorSelect({
   const selected = options.find(
     (o) => o.label.toLowerCase() === value.trim().toLowerCase(),
   );
+  const floated = floatingLabel && (open || !!selected);
 
   React.useEffect(() => {
     if (!open) return;
@@ -53,8 +58,9 @@ export function ColorSelect({
         className={cn(
           'flex h-10 w-full items-center gap-2 rounded-lg border bg-white px-3 text-sm transition-colors',
           'focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600',
+          floatingLabel && floated ? 'pb-1.5 pt-3' : '',
           open ? 'border-primary-600' : 'border-gray-200 hover:border-gray-300',
-          selected ? 'text-gray-900' : 'text-gray-500',
+          selected ? 'text-gray-900' : floatingLabel ? 'text-transparent' : 'text-gray-500',
         )}
       >
         {selected && (
@@ -63,14 +69,19 @@ export function ColorSelect({
             style={{ backgroundColor: selected.hex }}
           />
         )}
-        <span className="min-w-0 flex-1 truncate text-left">
-          {selected ? selected.label : placeholder}
+        <span className={cn('min-w-0 flex-1 truncate text-left', floatingLabel && !selected && 'invisible')}>
+          {selected ? selected.label : floatingLabel ? '-' : placeholder}
         </span>
         <ChevronDownIcon
           size={14}
           className={cn('shrink-0 text-gray-400 transition-transform', open && 'rotate-180')}
         />
       </button>
+      {floatingLabel ? (
+        <span className={floatingLabelTextClassName(floated, { accent: open })} aria-hidden>
+          {placeholder}
+        </span>
+      ) : null}
 
       {open && (
         <div className="absolute left-0 top-full z-50 mt-1 w-max min-w-full rounded-xl border border-gray-200 bg-white p-3 shadow-lg">

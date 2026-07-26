@@ -7,6 +7,7 @@ import { useDismissOnOutside } from '../hooks/useDismissOnOutside';
 import { Checkbox } from './Checkbox';
 import { Spinner } from './Spinner';
 import { CheckIcon, ChevronDownIcon, LocationIcon, SearchIcon, XIcon } from './icons';
+import { floatingLabelTextClassName } from './floatingLabel';
 
 export interface SearchableSelectOption {
   value: string;
@@ -30,6 +31,8 @@ export interface SearchableSelectProps {
   disabled?: boolean;
   clearable?: boolean;
   className?: string;
+  /** Outline floating label (uses `label` or `placeholder`). */
+  floatingLabel?: boolean;
   /** When set, filtering is server-side — parent should update `options` from API. */
   onSearchChange?: (query: string) => void;
   debounceMs?: number;
@@ -55,6 +58,7 @@ export function SearchableSelect({
   disabled = false,
   clearable = true,
   className,
+  floatingLabel = false,
   onSearchChange,
   debounceMs = 300,
 }: SearchableSelectProps) {
@@ -153,56 +157,78 @@ export function SearchableSelect({
     }
   }
 
+  const floatText = label || placeholder;
+  const floated = floatingLabel && (open || selectedLabels.length > 0);
+
   return (
-    <div ref={rootRef} className={cn('relative flex flex-col gap-1.5', className)}>
-      {label && <label className="text-sm font-medium text-gray-700">{label}</label>}
+    <div
+      ref={rootRef}
+      className={cn('relative flex flex-col', floatingLabel ? 'gap-0' : 'gap-1.5', className)}
+    >
+      {label && !floatingLabel && (
+        <label className="text-sm font-medium text-gray-700">{label}</label>
+      )}
 
-      <button
-        type="button"
-        disabled={disabled}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => !disabled && setOpen((v) => !v)}
-        onKeyDown={handleKeyDown}
-        className={cn(
-          'flex min-h-10 w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left text-sm',
-          'transition-colors focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600',
-          error ? 'border-red-400' : 'border-gray-200',
-          disabled && 'cursor-not-allowed bg-gray-50 opacity-60',
-        )}
-      >
-        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-          {selectedLabels.length === 0 ? (
-            <span className="text-gray-400">{placeholder}</span>
-          ) : multiple ? (
-            selectedLabels.map((text, idx) => (
+      <div className="relative">
+        <button
+          type="button"
+          disabled={disabled}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-label={floatingLabel ? floatText : undefined}
+          onClick={() => !disabled && setOpen((v) => !v)}
+          onKeyDown={handleKeyDown}
+          className={cn(
+            'flex min-h-10 w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 text-left text-sm',
+            'transition-colors focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-primary-600',
+            floatingLabel ? (floated ? 'pb-1.5 pt-3' : 'py-2') : 'py-2',
+            error ? 'border-red-400' : 'border-gray-200',
+            disabled && 'cursor-not-allowed bg-gray-50 opacity-60',
+          )}
+        >
+          <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+            {selectedLabels.length === 0 ? (
+              floatingLabel ? (
+                <span className="invisible text-sm">-</span>
+              ) : (
+                <span className="text-gray-400">{placeholder}</span>
+              )
+            ) : multiple ? (
+              selectedLabels.map((text, idx) => (
+                <span
+                  key={`${text}-${idx}`}
+                  className="inline-flex items-center gap-1 rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
+                >
+                  {text}
+                </span>
+              ))
+            ) : (
+              <span className="truncate text-gray-900">{selectedLabels[0]}</span>
+            )}
+          </span>
+
+          <span className="flex shrink-0 items-center gap-1 text-gray-400">
+            {clearable && selectedValues.length > 0 && !disabled && (
               <span
-                key={`${text}-${idx}`}
-                className="inline-flex items-center gap-1 rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
+                role="button"
+                tabIndex={-1}
+                aria-label="Clear"
+                className="rounded p-0.5 hover:bg-gray-100 hover:text-gray-600"
+                onClick={clearSelection}
               >
-                {text}
+                <XIcon size={14} />
               </span>
-            ))
-          ) : (
-            <span className="truncate text-gray-900">{selectedLabels[0]}</span>
-          )}
-        </span>
+            )}
+            <ChevronDownIcon size={16} className={cn('transition-transform', open && 'rotate-180')} />
+          </span>
+        </button>
 
-        <span className="flex shrink-0 items-center gap-1 text-gray-400">
-          {clearable && selectedValues.length > 0 && !disabled && (
-            <span
-              role="button"
-              tabIndex={-1}
-              aria-label="Clear"
-              className="rounded p-0.5 hover:bg-gray-100 hover:text-gray-600"
-              onClick={clearSelection}
-            >
-              <XIcon size={14} />
-            </span>
-          )}
-          <ChevronDownIcon size={16} className={cn('transition-transform', open && 'rotate-180')} />
-        </span>
-      </button>
+        {floatingLabel ? (
+          <span className={floatingLabelTextClassName(floated, { error: !!error, accent: open })} aria-hidden>
+            {floatText}
+          </span>
+        ) : null}
+      </div>
 
       {error && <p className="text-xs text-red-600">{error}</p>}
 

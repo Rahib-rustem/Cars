@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { VehicleMeta } from '@cars/types';
-import { Button, Input, Select, cn } from '@/design-system';
+import { Button, FloatingLabelSelect, Input, cn } from '@/design-system';
 import { TRANSMISSION_LABELS, transmissionTypeKey } from '@cars/shared';
 import type { Transmission } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -179,21 +179,22 @@ function AdvancedFiltersPanel({
       <section className="py-2.5">
         <SectionTitle>{t('listing.filters.sectionTech')}</SectionTitle>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
-          <Select
+          <FloatingLabelSelect
             aria-label={t('car.transmission')}
+            label={t('car.transmission')}
             options={transmissionOptions}
             value={values.transmission ?? ''}
             onChange={(e) => set('transmission', e.target.value)}
-            placeholder={t('car.transmission')}
           />
-          <Select
+          <FloatingLabelSelect
             aria-label={t('car.drivetrain')}
+            label={t('car.drivetrain')}
             options={drivetrainOptions}
             value={values.drivetrain ?? ''}
             onChange={(e) => set('drivetrain', e.target.value)}
-            placeholder={t('car.drivetrain')}
           />
           <ColorSelect
+            floatingLabel
             aria-label={t('car.color')}
             options={colorOptions}
             value={values.color ?? ''}
@@ -201,29 +202,31 @@ function AdvancedFiltersPanel({
             placeholder={t('car.color')}
             clearLabel={t('common.all')}
           />
-          <Select
+          <FloatingLabelSelect
             aria-label={t('car.doors')}
+            label={t('car.doors')}
             options={DOOR_OPTIONS.map((d) => ({ value: d, label: d }))}
             value={values.doors ?? ''}
             onChange={(e) => set('doors', e.target.value)}
-            placeholder={t('car.doors')}
           />
-          <Select
+          <FloatingLabelSelect
             aria-label={t('car.seats')}
+            label={t('car.seats')}
             options={seatOptions}
             value={values.seats ?? ''}
             onChange={(e) => set('seats', e.target.value)}
-            placeholder={t('car.seats')}
           />
-          <Select
+          <FloatingLabelSelect
             aria-label={t('listing.filters.market')}
+            label={t('listing.filters.market')}
             options={marketOptions}
             value={values.marketId ?? ''}
             onChange={(e) => set('marketId', e.target.value)}
-            placeholder={t('listing.filters.market')}
           />
-          <Select
+          <FloatingLabelSelect
             aria-label={t('listing.filters.sort')}
+            label={t('listing.filters.sort')}
+            allowEmpty={false}
             options={SORT_OPTIONS.map((o) => ({
               value: o.value,
               label: t(o.labelKey as Parameters<typeof t>[0]),

@@ -6,7 +6,7 @@ export { Badge, type BadgeProps } from './components/Badge';
 export { Card, CardHeader, CardBody, CardFooter } from './components/Card';
 export { Select, type SelectProps } from './components/Select';
 export { Spinner } from './components/Spinner';
-export { Tabs, Alert, type AlertProps, PageLoader, FilterPills, type FilterOption, EmptyState } from '@cars/ui/components';
+export { Tabs, Alert, type AlertProps, PageLoader, FilterPills, type FilterOption, EmptyState, FloatingLabelInput, type FloatingLabelInputProps, FloatingLabelSelect, type FloatingLabelSelectProps } from '@cars/ui/components';
 export {
   Skeleton,
   SkeletonText,
