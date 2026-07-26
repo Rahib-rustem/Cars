@@ -16,8 +16,12 @@ export async function HomepageView({ searchParams }: HomepageViewProps) {
   return (
     <>
       <CarFiltersLazy initialParams={params} basePath="/" />
-      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
-        <h1 className="mb-3 text-xl font-bold text-gray-900">{t('home.h1')}</h1>
+      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+        {/* Visible chrome is clean; crawlers/AT still get catalog heading + summary. */}
+        <header className="sr-only">
+          <h1>{t('home.h1')}</h1>
+          <p>{t('home.meta.description')}</p>
+        </header>
         <Suspense fallback={<CarsListingSkeleton />}>
           <CarsListingGrid searchParams={params} listPath="/" />
         </Suspense>

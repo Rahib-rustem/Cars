@@ -71,7 +71,8 @@ export function FilterPillGroup({
   spread = false,
 }: {
   options: { value: string; label: string }[];
-  value: string;
+  /** `undefined` = nothing highlighted (default “show all”); `''` = user chose “All”. */
+  value: string | undefined;
   onChange: (value: string) => void;
   className?: string;
   size?: 'sm' | 'md';
@@ -190,10 +191,6 @@ export function FilterChipToggle({
   );
 }
 
-function FieldCaption({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-gray-500">{children}</p>;
-}
-
 interface PrimaryFilterFieldsProps {
   values: CarFilterValues;
   makeId: string;
@@ -237,9 +234,9 @@ export function PrimaryFilterFields({
 
   if (dense) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-2">
         {/* Row 1: make / model / city / condition / credit+barter */}
-        <div className="grid grid-cols-5 items-center gap-1.5 rounded-2xl bg-white/90 p-2 shadow-sm ring-1 ring-black/[0.04]">
+        <div className="grid grid-cols-5 items-center gap-1.5">
           <div className="min-w-0">
             <FilterSuggestInput
               mode="make"
@@ -281,7 +278,7 @@ export function PrimaryFilterFields({
             <FilterPillGroup
               spread
               size="md"
-              value={values.condition ?? ''}
+              value={values.condition}
               onChange={(v) => set('condition', v)}
               options={conditionOptions}
             />
@@ -307,15 +304,14 @@ export function PrimaryFilterFields({
           </div>
         </div>
 
-        {/* Row 2: price / year / body / fuel / search */}
+        {/* Row 2: price / year / body / fuel / search — captions omitted to free above-the-fold space */}
         <div
           className={cn(
-            'grid items-end gap-2.5',
+            'grid items-center gap-2',
             trailing ? 'grid-cols-12' : 'grid-cols-10',
           )}
         >
           <div className="col-span-3">
-            <FieldCaption>{t('car.price')}</FieldCaption>
             <ConnectedRange
               groupLabel={t('car.price')}
               fromPlaceholder={t('listing.filters.priceFrom')}
@@ -327,7 +323,6 @@ export function PrimaryFilterFields({
             />
           </div>
           <div className="col-span-3">
-            <FieldCaption>{t('listing.filters.year')}</FieldCaption>
             <ConnectedRange
               groupLabel={t('listing.filters.year')}
               fromPlaceholder={t('listing.filters.yearFrom')}
@@ -339,7 +334,6 @@ export function PrimaryFilterFields({
             />
           </div>
           <div className="col-span-2">
-            <FieldCaption>{t('car.body')}</FieldCaption>
             <Select
               aria-label={t('car.body')}
               options={bodyOptions}
@@ -349,7 +343,6 @@ export function PrimaryFilterFields({
             />
           </div>
           <div className="col-span-2">
-            <FieldCaption>{t('car.fuel')}</FieldCaption>
             <Select
               aria-label={t('car.fuel')}
               options={fuelOptions}
@@ -359,7 +352,7 @@ export function PrimaryFilterFields({
             />
           </div>
           {trailing ? (
-            <div className="col-span-2 flex items-end [&_button]:w-full">{trailing}</div>
+            <div className="col-span-2 flex items-center [&_button]:w-full">{trailing}</div>
           ) : null}
         </div>
       </div>
@@ -397,7 +390,7 @@ export function PrimaryFilterFields({
       <div>
         <p className="mb-1.5 text-[13px] font-medium text-gray-700">{t('car.condition')}</p>
         <FilterPillGroup
-          value={values.condition ?? ''}
+          value={values.condition}
           onChange={(v) => set('condition', v)}
           options={conditionOptions}
         />

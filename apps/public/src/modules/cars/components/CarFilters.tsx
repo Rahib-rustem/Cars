@@ -152,7 +152,7 @@ function AdvancedFiltersPanel({
   };
 
   return (
-    <div className="divide-y divide-primary-100/80">
+    <div className="divide-y divide-gray-100">
       <section className="pb-2.5">
         <SectionTitle>{t('listing.filters.sectionHistory')}</SectionTitle>
         <div className="flex flex-wrap gap-1">
@@ -495,12 +495,8 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
   } as const;
 
   return (
-    <section className="relative border-b border-primary-100/80 bg-gradient-to-b from-primary-50/90 via-primary-50/40 to-white">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary-200/40 via-transparent to-transparent"
-        aria-hidden
-      />
-      <div className="relative mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5">
+    <section className="border-b border-gray-200 bg-white">
+      <div className="mx-auto max-w-7xl px-4 pb-2.5 pt-1 sm:px-6 sm:pb-3 sm:pt-1.5">
         {/* Desktop — Avtoline search composition */}
         <form
           noValidate
@@ -529,7 +525,7 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
             }
           />
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex min-w-0 flex-wrap items-center gap-3">
               {PUBLIC_ORDER_LISTINGS_ENABLED && (
                 <SegmentedControl
@@ -571,7 +567,7 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
           </div>
 
           {advancedOpen && (
-            <div className="mt-2 rounded-xl border border-primary-100 bg-white p-2.5 shadow-sm">
+            <div className="mt-2 rounded-xl border border-gray-200 bg-gray-50/50 p-2.5">
               <AdvancedFiltersPanel
                 {...advancedPanelProps}
                 searchAction={

@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
+import { stripLocalePrefix } from '@cars/shared/seo/localeUrl';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
@@ -15,6 +16,12 @@ import { NotificationBell } from '@/shared/components/notifications/Notification
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { useSalonCompanyName } from '@/modules/dashboard/hooks/useSalonCompanyName';
 import { formatAzPhoneDisplay } from '@/shared/utils/azPhone';
+
+/** Home + listing index share a continuous white chrome with the filter panel. */
+function isListingChromePath(pathname: string): boolean {
+  const { path } = stripLocalePrefix(pathname);
+  return path === '/' || path === '/elanlar';
+}
 
 function accountHref(role: string | undefined): string {
   if (role === 'DEALER' || role === 'ADMIN') return '/dashboard';
@@ -46,6 +53,7 @@ function UserAvatarButton() {
 
 export function Navbar() {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, authHint, logout } = useAuth();
   const { t, locale } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,6 +66,7 @@ export function Navbar() {
   const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
   const accountEmail = displayAccountEmail(user?.email);
   const phone = displayPhone(user?.phone);
+  const listingChrome = isListingChromePath(pathname);
 
   const showSalonIdentity = PUBLIC_SHOWROOM_PROGRAM_ENABLED && isDealer;
   const menuLabel = showSalonIdentity ? t('nav.accountSalon') : t('account.title');
@@ -69,8 +78,10 @@ export function Navbar() {
     : `mt-0.5 truncate text-sm font-semibold text-gray-900 ${!personName && phone ? 'tabular-nums' : ''}`;
 
   return (
-    <header className="border-b border-gray-200 bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
+    <header
+      className={cn('bg-white', listingChrome ? 'border-b-0' : 'border-b border-gray-200')}
+    >
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Link href={homeHref} className="mr-2 flex shrink-0 items-center" aria-label={t('nav.brand')}>
           <AvtolineLogo />
         </Link>
