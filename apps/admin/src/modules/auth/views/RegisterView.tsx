@@ -22,6 +22,7 @@ interface FormState {
   phone: string;
   password: string;
   confirmPassword: string;
+  bootstrapSecret: string;
 }
 
 type FieldErrors = Partial<Record<keyof FormState | 'general', string>>;
@@ -33,6 +34,7 @@ const INITIAL: FormState = {
   phone: '',
   password: '',
   confirmPassword: '',
+  bootstrapSecret: '',
 };
 
 export function RegisterView() {
@@ -81,6 +83,9 @@ export function RegisterView() {
     if (form.password !== form.confirmPassword) {
       next.confirmPassword = t('auth.error.password.match');
     }
+    if (setup?.requiresBootstrapSecret && !form.bootstrapSecret.trim()) {
+      next.bootstrapSecret = t('error.validation.required');
+    }
 
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -100,6 +105,9 @@ export function RegisterView() {
         email: form.email.trim(),
         phone: form.phone.trim(),
         password: form.password,
+        ...(setup?.requiresBootstrapSecret
+          ? { bootstrapSecret: form.bootstrapSecret.trim() }
+          : {}),
       }).unwrap();
 
       dispatch(setCredentials(data));
@@ -179,6 +187,18 @@ export function RegisterView() {
                 error={errors.confirmPassword}
                 disabled={isLoading}
               />
+              {setup?.requiresBootstrapSecret ? (
+                <Input
+                  label={t('admin.register.bootstrapSecret')}
+                  type="password"
+                  autoComplete="off"
+                  value={form.bootstrapSecret}
+                  onChange={setField('bootstrapSecret')}
+                  error={errors.bootstrapSecret}
+                  hint={t('admin.register.bootstrapSecretHint')}
+                  disabled={isLoading}
+                />
+              ) : null}
 
               {errors.general && <Alert variant="error">{errors.general}</Alert>}
 

@@ -898,6 +898,8 @@ const az = {
   'admin.register.closed':      'Admin qeydiyyatı bağlıdır. Super admin ilə əlaqə saxlayın.',
   'admin.register.hasAccount':  'Artıq hesabınız var?',
   'admin.register.noAccount':   'İlk admin hesabını yarat',
+  'admin.register.bootstrapSecret': 'Quraşdırma kodu',
+  'admin.register.bootstrapSecretHint': 'Yalnız ilk admin üçün — kodu komandadan alın',
   'admin.loading':            'Yüklənir...',
   'admin.mod.title':          'Moderasiya Növbəsi',
   'admin.mod.waiting':        '{{count}} gözləyir',

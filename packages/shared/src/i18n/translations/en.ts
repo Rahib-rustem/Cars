@@ -885,6 +885,8 @@ const en: TranslationDictionary = {
   'admin.register.closed':      'Admin registration is closed. Contact a super admin.',
   'admin.register.hasAccount':  'Already have an account?',
   'admin.register.noAccount':   'Create the first admin account',
+  'admin.register.bootstrapSecret': 'Setup code',
+  'admin.register.bootstrapSecretHint': 'For the first admin only — get the code from your team',
   'admin.loading':            'Loading...',
   'admin.mod.title':          'Moderation Queue',
   'admin.mod.waiting':        '{{count}} waiting',

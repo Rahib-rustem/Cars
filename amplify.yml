@@ -1,0 +1,24 @@
+# AWS Amplify Hosting — public Next.js (monorepo)
+# Console: App settings → General → App root = apps/public (or enable monorepo)
+version: 1
+applications:
+  - appRoot: apps/public
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - nvm install 20
+            - nvm use 20
+            - cd ../..
+            - npm ci
+        build:
+          commands:
+            - cd ../..
+            - npm run build --workspace=@cars/public
+      artifacts:
+        baseDirectory: .next
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - ../../node_modules/**/*

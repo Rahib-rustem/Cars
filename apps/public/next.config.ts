@@ -164,12 +164,17 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     const rewrites: { source: string; destination: string }[] = [...azPathRewrites];
-    if (isDev) {
-      // Same-origin /api → Spring so HttpOnly ACCESS_TOKEN binds to :3000.
-      // Next route handlers (e.g. /api/revalidate) take precedence over rewrites.
+    // Same-origin /api → Spring so HttpOnly ACCESS_TOKEN binds to the public host.
+    // Next route handlers (e.g. /api/revalidate) take precedence over rewrites.
+    // Dev: local Spring. Staging/prod without domain proxy: set API_PROXY_TARGET
+    // (e.g. http://cars-backend-env....elasticbeanstalk.com — no trailing /api).
+    const apiProxyTarget = (
+      isDev ? 'http://localhost:8080' : process.env.API_PROXY_TARGET?.trim() || ''
+    ).replace(/\/$/, '');
+    if (apiProxyTarget) {
       rewrites.push({
         source: '/api/:path*',
-        destination: 'http://localhost:8080/api/:path*',
+        destination: `${apiProxyTarget}/api/:path*`,
       });
     }
     return rewrites;

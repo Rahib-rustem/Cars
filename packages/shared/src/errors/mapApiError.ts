@@ -14,6 +14,7 @@ export const ERROR_I18N_KEYS = {
   'auth.otp_rate_limit': 'error.auth.otp_rate_limit',
   'auth.admin_register_forbidden': 'error.auth.admin_register_forbidden',
   'auth.admin_bootstrap_closed': 'error.auth.admin_bootstrap_closed',
+  'auth.admin_bootstrap_secret_invalid': 'error.auth.admin_bootstrap_secret_invalid',
   'auth.user_not_found': 'error.auth.user_not_found',
   'auth.refresh_invalid': 'error.auth.refresh_invalid',
   'auth.refresh_expired': 'error.auth.refresh_expired',

@@ -884,6 +884,8 @@ const ru: TranslationDictionary = {
   'admin.register.closed':      'Регистрация администратора закрыта. Обратитесь к супер-админу.',
   'admin.register.hasAccount':  'Уже есть аккаунт?',
   'admin.register.noAccount':   'Создать первого администратора',
+  'admin.register.bootstrapSecret': 'Код установки',
+  'admin.register.bootstrapSecretHint': 'Только для первого админа — код у команды',
   'admin.loading':            'Загрузка...',
   'admin.mod.title':          'Очередь модерации',
   'admin.mod.waiting':        '{{count}} ожидает',

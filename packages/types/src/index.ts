@@ -132,10 +132,13 @@ export interface AdminRegisterRequest {
   email: string;
   password: string;
   phone: string;
+  /** Required when setup status says requiresBootstrapSecret. */
+  bootstrapSecret?: string;
 }
 
 export interface AdminSetupStatus {
   registrationAllowed: boolean;
+  requiresBootstrapSecret: boolean;
 }
 
 export interface OtpSendRequest {
