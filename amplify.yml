@@ -1,7 +1,6 @@
-# AWS Amplify Hosting — public Next.js (npm workspaces monorepo)
-# AMPLIFY_MONOREPO_APP_ROOT must be apps/public
-# Do NOT use cd ../.. — buildPath: / already runs from repo root.
-# Docs: https://docs.aws.amazon.com/amplify/latest/userguide/monorepo-configuration.html
+# AWS Amplify Hosting — monorepo (public Next.js + admin Vite SPA)
+# Each Amplify app sets AMPLIFY_MONOREPO_APP_ROOT to match appRoot.
+# Do NOT use cd ../.. — buildPath: / runs from repo root.
 version: 1
 applications:
   - appRoot: apps/public
@@ -24,3 +23,37 @@ applications:
         paths:
           - node_modules/**/*
           - apps/public/.next/cache/**/*
+
+  - appRoot: apps/admin
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            - nvm install 20
+            - nvm use 20
+            - npm ci
+        build:
+          commands:
+            - npm run build --workspace=@cars/admin
+      artifacts:
+        baseDirectory: apps/admin/dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
+          - apps/admin/dist/**/*
+      # SPA fallback (React Router) + same-origin /api → Spring EB
+      customHeaders:
+        - pattern: '**/*'
+          headers:
+            - key: 'Strict-Transport-Security'
+              value: 'max-age=31536000; includeSubDomains'
+      redirects:
+        - source: '/api/<*>'
+          target: 'http://cars-backend-env.eba-gkm2fj94.eu-north-1.elasticbeanstalk.com/api/<*>'
+          status: '200'
+        - source: '</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>'
+          target: '/index.html'
+          status: '200'
