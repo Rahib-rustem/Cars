@@ -1,5 +1,6 @@
 package com.cars.config;
 
+import com.cars.admin.AdminPermissionService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -29,6 +30,7 @@ public class ProdLaunchGuard implements ApplicationRunner {
             "c2VjcmV0LWtleS1mb3ItY2Fycy1zYWxlcy1wbGF0Zm9ybS0yMDI2LXZlcnktbG9uZy1zZWNyZXQ=";
 
     private final ObjectProvider<SnsClient> snsClient;
+    private final AdminPermissionService adminPermissionService;
     private final boolean strict;
     private final boolean smsEnabled;
     private final boolean awsEnabled;
@@ -36,18 +38,22 @@ public class ProdLaunchGuard implements ApplicationRunner {
     private final boolean redisEnabled;
     private final String redisHost;
     private final String jwtSecret;
+    private final String adminBootstrapSecret;
 
     public ProdLaunchGuard(
             ObjectProvider<SnsClient> snsClient,
+            AdminPermissionService adminPermissionService,
             @Value("${app.launch.strict:true}") boolean strict,
             @Value("${app.sms.enabled:false}") boolean smsEnabled,
             @Value("${app.aws.enabled:false}") boolean awsEnabled,
             @Value("${app.aws.s3.bucket-name:}") String s3Bucket,
             @Value("${app.redis.enabled:false}") boolean redisEnabled,
             @Value("${spring.data.redis.host:localhost}") String redisHost,
-            @Value("${app.jwt.secret:}") String jwtSecret
+            @Value("${app.jwt.secret:}") String jwtSecret,
+            @Value("${app.admin.bootstrap-secret:}") String adminBootstrapSecret
     ) {
         this.snsClient = snsClient;
+        this.adminPermissionService = adminPermissionService;
         this.strict = strict;
         this.smsEnabled = smsEnabled;
         this.awsEnabled = awsEnabled;
@@ -55,6 +61,7 @@ public class ProdLaunchGuard implements ApplicationRunner {
         this.redisEnabled = redisEnabled;
         this.redisHost = redisHost;
         this.jwtSecret = jwtSecret;
+        this.adminBootstrapSecret = adminBootstrapSecret;
     }
 
     @Override
@@ -81,9 +88,14 @@ public class ProdLaunchGuard implements ApplicationRunner {
         } else if (KNOWN_INSECURE_JWT_DEFAULT.equals(jwtSecret.trim())) {
             problems.add("JWT_SECRET still uses the known development default — rotate it");
         }
+        if (!adminPermissionService.hasAnyAdmin()
+                && (adminBootstrapSecret == null || adminBootstrapSecret.isBlank())) {
+            problems.add(
+                    "No admin exists and ADMIN_BOOTSTRAP_SECRET is empty — set a secret to create the first admin");
+        }
 
         if (problems.isEmpty()) {
-            log.info("Prod launch checks passed (SMS, SNS, S3, Redis host, JWT)");
+            log.info("Prod launch checks passed (SMS, SNS, S3, Redis host, JWT, admin bootstrap)");
             return;
         }
 

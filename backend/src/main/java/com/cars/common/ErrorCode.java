@@ -25,6 +25,7 @@ public enum ErrorCode {
     AUTH_REFRESH_REUSED("auth.refresh_reused"),
     AUTH_ADMIN_REGISTER_FORBIDDEN("auth.admin_register_forbidden"),
     AUTH_ADMIN_BOOTSTRAP_CLOSED("auth.admin_bootstrap_closed"),
+    AUTH_ADMIN_BOOTSTRAP_SECRET_INVALID("auth.admin_bootstrap_secret_invalid"),
     AUTH_USER_NOT_FOUND("auth.user_not_found"),
 
     // Resources

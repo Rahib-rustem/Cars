@@ -87,7 +87,7 @@ public class AuthCookieService {
                 .secure(cookieSecure)
                 .path(path)
                 .maxAge(maxAge)
-                .sameSite(normalizeSameSite(cookieSameSite));
+                .sameSite(normalizeSameSite(cookieSameSite, cookieSecure));
 
         if (cookieDomain != null && !cookieDomain.isBlank()) {
             builder.domain(cookieDomain.trim());
@@ -95,10 +95,12 @@ public class AuthCookieService {
         return builder.build();
     }
 
-    private static String normalizeSameSite(String sameSite) {
+    private static String normalizeSameSite(String sameSite, boolean secure) {
         if (sameSite == null || sameSite.isBlank()) return "Lax";
         String s = sameSite.trim();
-        if ("none".equalsIgnoreCase(s)) return "None";
+        if ("none".equalsIgnoreCase(s)) {
+            return secure ? "None" : "Lax";
+        }
         if ("strict".equalsIgnoreCase(s)) return "Strict";
         return "Lax";
     }

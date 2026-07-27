@@ -1,6 +1,7 @@
 package com.cars.config;
 
 import com.cars.auth.JwtAuthFilter;
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -62,11 +63,15 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         boolean prod = Arrays.asList(environment.getActiveProfiles()).contains("prod");
 
+        // SameSite=None requires Secure; otherwise ResponseCookie throws on every request
+        // (CSRF cookie write) and Spring Security masks the failure as 401 via /error.
+        String effectiveSameSite = normalizeSameSite(cookieSameSite, cookieSecure);
+
         CookieCsrfTokenRepository csrfRepo = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfRepo.setCookieCustomizer(cookie -> {
             cookie.path("/");
             cookie.secure(cookieSecure);
-            cookie.sameSite(normalizeSameSite(cookieSameSite));
+            cookie.sameSite(effectiveSameSite);
             if (StringUtils.hasText(cookieDomain)) {
                 cookie.domain(cookieDomain.trim());
             }
@@ -102,6 +107,9 @@ public class SecurityConfig {
                 }
             })
             .authorizeHttpRequests(auth -> {
+                // Spring Security 6: ERROR/FORWARD re-authorize; without this, real failures become 401.
+                auth.dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll();
+                auth.requestMatchers("/error").permitAll();
                 auth.requestMatchers("/api/auth/csrf", "/api/auth/login", "/api/auth/otp/**",
                                 "/api/auth/forgot-password", "/api/auth/reset-password/**",
                                 "/api/auth/admin/setup-status", "/api/auth/admin/register")
@@ -109,7 +117,7 @@ public class SecurityConfig {
                 auth.requestMatchers("/api/auth/logout", "/api/auth/refresh").permitAll();
                 auth.requestMatchers("/api/auth/me").authenticated();
                 auth.requestMatchers("/api/auth/**").permitAll();
-                auth.requestMatchers(HttpMethod.GET, "/api/cars/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/cars", "/api/cars/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cities", "/api/cities/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/vehicle/**").permitAll();
                 auth.requestMatchers("/api/dealers/me/importer-application").hasAnyRole("BUYER", "DEALER");
@@ -170,10 +178,13 @@ public class SecurityConfig {
         return source;
     }
 
-    private static String normalizeSameSite(String sameSite) {
+    private static String normalizeSameSite(String sameSite, boolean secure) {
         if (sameSite == null || sameSite.isBlank()) return "Lax";
         String s = sameSite.trim();
-        if ("none".equalsIgnoreCase(s)) return "None";
+        if ("none".equalsIgnoreCase(s)) {
+            // Browser + Spring ResponseCookie require Secure when SameSite=None.
+            return secure ? "None" : "Lax";
+        }
         if ("strict".equalsIgnoreCase(s)) return "Strict";
         return "Lax";
     }

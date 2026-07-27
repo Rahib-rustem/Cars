@@ -25,4 +25,7 @@ public class AdminRegisterRequest {
 
     @NotBlank(message = ValidationMessages.REQUIRED)
     private String phone;
+
+    /** Required when ADMIN_BOOTSTRAP_SECRET is configured (always in prod). */
+    private String bootstrapSecret;
 }

@@ -37,4 +37,8 @@ public interface AdminProfileRepository extends JpaRepository<AdminProfile, Long
             WHERE ap.role.id = :roleId
             """)
     List<AdminProfile> findAllByRoleIdWithUser(Long roleId);
+
+    /** Serializes first-admin bootstrap across concurrent requests (Postgres). */
+    @Query(value = "SELECT pg_advisory_xact_lock(87201401)", nativeQuery = true)
+    void acquireBootstrapLock();
 }

@@ -1,6 +1,7 @@
 package com.cars.auth;
 
 import com.cars.admin.AdminPermissionService;
+import com.cars.admin.AdminProfileRepository;
 import com.cars.auth.dto.*;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
@@ -12,10 +13,14 @@ import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -30,32 +35,45 @@ public class AuthService {
     private final DealerRepository dealerRepository;
     private final PasswordResetTokenRepository resetTokenRepository;
     private final AdminPermissionService adminPermissionService;
+    private final AdminProfileRepository adminProfileRepository;
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final LoginRateLimiter loginRateLimiter;
     private final RefreshTokenService refreshTokenService;
-    @org.springframework.beans.factory.annotation.Value("${app.frontend.url:http://localhost:3000}")
+    private final Environment environment;
+
+    @Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
 
-    @org.springframework.beans.factory.annotation.Value("${app.admin.frontend.url:http://localhost:3001}")
+    @Value("${app.admin.frontend.url:http://localhost:3001}")
     private String adminFrontendUrl;
 
-    @org.springframework.beans.factory.annotation.Value("${app.password-reset.expiry-hours:1}")
+    @Value("${app.password-reset.expiry-hours:1}")
     private int resetExpiryHours;
 
-    @org.springframework.beans.factory.annotation.Value("${app.password-reset.max-requests-per-hour:3}")
+    @Value("${app.password-reset.max-requests-per-hour:3}")
     private int maxResetRequestsPerHour;
 
-    @org.springframework.beans.factory.annotation.Value("${app.email.enabled:false}")
+    @Value("${app.email.enabled:false}")
     private boolean emailEnabled;
 
-    /** Bootstrap endpoint — only allowed when no admin profile exists (realestate pattern) */
+    /** One-time first-admin gate. Required in prod when no admin exists. */
+    @Value("${app.admin.bootstrap-secret:}")
+    private String adminBootstrapSecret;
+
+    /** Bootstrap endpoint — only when no admin exists (+ secret in prod). */
     @Transactional
     public AuthSession adminRegister(AdminRegisterRequest request) {
+        adminProfileRepository.acquireBootstrapLock();
+
         if (adminPermissionService.hasAnyAdmin()) {
             throw ApiErrors.forbidden(ErrorCode.AUTH_ADMIN_BOOTSTRAP_CLOSED);
         }
+        if (!isBootstrapRegistrationOpen()) {
+            throw ApiErrors.forbidden(ErrorCode.AUTH_ADMIN_BOOTSTRAP_CLOSED);
+        }
+        assertBootstrapSecret(request.getBootstrapSecret());
 
         if (userRepository.existsByEmail(request.getEmail())) {
             throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
@@ -77,9 +95,41 @@ public class AuthService {
     }
 
     public AdminSetupStatusResponse adminSetupStatus() {
+        boolean open = isBootstrapRegistrationOpen();
         return AdminSetupStatusResponse.builder()
-                .registrationAllowed(!adminPermissionService.hasAnyAdmin())
+                .registrationAllowed(open)
+                .requiresBootstrapSecret(open && isBootstrapSecretConfigured())
                 .build();
+    }
+
+    private boolean isBootstrapRegistrationOpen() {
+        if (adminPermissionService.hasAnyAdmin()) {
+            return false;
+        }
+        // Prod: never leave an open unauthenticated create-admin window without a secret.
+        if (environment.matchesProfiles("prod") && !isBootstrapSecretConfigured()) {
+            return false;
+        }
+        return true;
+    }
+
+    private boolean isBootstrapSecretConfigured() {
+        return adminBootstrapSecret != null && !adminBootstrapSecret.isBlank();
+    }
+
+    private void assertBootstrapSecret(String provided) {
+        if (!isBootstrapSecretConfigured()) {
+            // Dev convenience: empty secret means no check (prod never reaches here open).
+            return;
+        }
+        if (provided == null || provided.isBlank()) {
+            throw ApiErrors.forbidden(ErrorCode.AUTH_ADMIN_BOOTSTRAP_SECRET_INVALID);
+        }
+        byte[] expected = adminBootstrapSecret.trim().getBytes(StandardCharsets.UTF_8);
+        byte[] actual = provided.trim().getBytes(StandardCharsets.UTF_8);
+        if (!MessageDigest.isEqual(expected, actual)) {
+            throw ApiErrors.forbidden(ErrorCode.AUTH_ADMIN_BOOTSTRAP_SECRET_INVALID);
+        }
     }
 
     public AuthSession login(LoginRequest request, String clientIp) {
