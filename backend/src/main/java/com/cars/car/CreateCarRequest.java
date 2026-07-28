@@ -30,6 +30,9 @@ public class CreateCarRequest {
     @Min(value = 0, message = ValidationMessages.MIN)
     private Integer mileage;
 
+    /** Display preference; defaults to km when omitted. */
+    private MileageUnit mileageUnit;
+
     @NotBlank(message = ValidationMessages.REQUIRED)
     private String color;
 

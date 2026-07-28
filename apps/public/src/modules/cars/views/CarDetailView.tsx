@@ -108,7 +108,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
 
   const specs = [
     { label: t('car.year'),         value: car.year },
-    { label: t('car.mileage'),      value: formatMileage(car.mileage, locale) },
+    { label: t('car.mileage'),      value: formatMileage(car.mileage, locale, car.mileageUnit ?? 'km') },
     { label: t('car.fuel'),         value: t(fuelTypeKey(car.fuelType)) },
     { label: t('car.transmission'), value: t(transmissionTypeKey(car.transmission)) },
     { label: t('car.condition'),    value: t(conditionTypeKey(car.condition)) },

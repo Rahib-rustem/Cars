@@ -48,6 +48,12 @@ public class Car {
     @Column(nullable = false)
     private Integer mileage;
 
+    /** Display preference only — mileage value is always stored as kilometres. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "mileage_unit", nullable = false, length = 2)
+    @Builder.Default
+    private MileageUnit mileageUnit = MileageUnit.km;
+
     @Column(nullable = false)
     private String color;
 

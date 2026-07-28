@@ -103,7 +103,7 @@ export function DashboardView() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium text-gray-900">{car.make} {car.model} {car.year}</p>
-                    <p className="text-xs text-gray-500">{formatPrice(car.price, car.priceCurrency ?? 'AZN')} · {formatMileage(car.mileage, locale)}</p>
+                    <p className="text-xs text-gray-500">{formatPrice(car.price, car.priceCurrency ?? 'AZN')} · {formatMileage(car.mileage, locale, car.mileageUnit ?? 'km')}</p>
                   </div>
                   <Badge variant={STATUS_COLOR[car.status]}>
                     {t(`status.${car.status === 'PENDING_REVIEW' ? 'pending' : car.status.toLowerCase()}` as Parameters<typeof t>[0])}

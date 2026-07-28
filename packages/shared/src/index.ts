@@ -63,13 +63,24 @@ export function milesToKm(miles: number): number {
   return Math.round(Math.abs(n) * KM_PER_MILE);
 }
 
-/** Primary km + secondary miles, e.g. `120 000 km (74 565 mil)`. */
-export function formatMileage(km: number, locale: string = 'az'): string {
+export type MileageDisplayUnit = 'km' | 'mi';
+
+/**
+ * Format stored kilometres using the listing’s display unit.
+ * Default is km only — miles appear only when the seller chose `mi`.
+ */
+export function formatMileage(
+  km: number,
+  locale: string = 'az',
+  unit: MileageDisplayUnit = 'km',
+): string {
   const n = Math.round(Number(km));
   const units = MILEAGE_UNITS[mileageLang(locale)];
-  if (!Number.isFinite(n)) return `0 ${units.km} (0 ${units.mi})`;
-  const abs = Math.abs(n);
-  return `${formatGroupedDigits(abs)} ${units.km} (${formatGroupedDigits(kmToMiles(abs))} ${units.mi})`;
+  const abs = Number.isFinite(n) ? Math.abs(n) : 0;
+  if (unit === 'mi') {
+    return `${formatGroupedDigits(kmToMiles(abs))} ${units.mi}`;
+  }
+  return `${formatGroupedDigits(abs)} ${units.km}`;
 }
 
 /** Digits only → "10 000" (thin space groups for AZ readability). */

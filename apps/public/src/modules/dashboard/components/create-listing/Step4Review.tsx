@@ -33,7 +33,7 @@ export function Step4Review({ form, showGuestHint }: Props) {
   const specs: { label: string; value: string | number | undefined }[] = [
     { label: t('car.year'), value: form.year },
     { label: t('car.price'), value: form.price ? formatPrice(Number(form.price), form.priceCurrency) : '' },
-    { label: t('car.mileage'), value: form.mileage !== '' ? formatMileage(Number(form.mileage), locale) : '' },
+    { label: t('car.mileage'), value: form.mileage !== '' ? formatMileage(Number(form.mileage), locale, form.mileageUnit) : '' },
     { label: t('car.fuel'), value: form.fuelType ? t(fuelTypeKey(form.fuelType)) : '' },
     { label: t('car.transmission'), value: form.transmission ? t(transmissionTypeKey(form.transmission)) : '' },
     { label: t('car.condition'), value: t(conditionTypeKey(deriveConditionFromMileage(form.mileage))) },

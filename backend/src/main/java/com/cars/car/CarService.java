@@ -224,6 +224,7 @@ public class CarService {
                 .price(request.getPrice())
                 .priceCurrency(request.getPriceCurrency() != null ? request.getPriceCurrency() : PriceCurrency.AZN)
                 .mileage(request.getMileage())
+                .mileageUnit(request.getMileageUnit() != null ? request.getMileageUnit() : MileageUnit.km)
                 .color(request.getColor())
                 .fuelType(request.getFuelType())
                 .transmission(request.getTransmission())
@@ -328,6 +329,7 @@ public class CarService {
         car.setPrice(request.getPrice());
         car.setPriceCurrency(request.getPriceCurrency() != null ? request.getPriceCurrency() : PriceCurrency.AZN);
         car.setMileage(request.getMileage());
+        car.setMileageUnit(request.getMileageUnit() != null ? request.getMileageUnit() : MileageUnit.km);
         car.setColor(request.getColor());
         car.setFuelType(request.getFuelType());
         car.setTransmission(request.getTransmission());

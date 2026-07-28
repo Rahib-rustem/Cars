@@ -43,7 +43,7 @@ export function buildCarPageMeta(car: Car, locale: Locale = DEFAULT_LOCALE): Pag
   const title = `${car.year} ${car.make} ${car.model} — ${formatPrice(car.price, car.priceCurrency ?? 'AZN')}`;
   const description =
     car.description?.slice(0, 155) ??
-    `${car.year} ${car.make} ${car.model} · ${formatMileage(car.mileage, locale)} · ${t(fuelTypeKey(car.fuelType))} · ${car.location ?? 'Azərbaycan'}.`;
+    `${car.year} ${car.make} ${car.model} · ${formatMileage(car.mileage, locale, car.mileageUnit ?? 'km')} · ${t(fuelTypeKey(car.fuelType))} · ${car.location ?? 'Azərbaycan'}.`;
 
   const canonical = absoluteUrl(withLocale(locale, path));
   const ogImage = car.primaryImageUrl

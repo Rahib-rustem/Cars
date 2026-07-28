@@ -56,6 +56,9 @@ export type CarCondition = 'NEW' | 'USED' | 'CERTIFIED_PRE_OWNED';
 
 export type PriceCurrency = 'AZN' | 'USD' | 'EUR';
 
+/** Display preference for mileage; stored value is always kilometres. */
+export type MileageUnit = 'km' | 'mi';
+
 export type PriceBadge = 'GREAT_DEAL' | 'GOOD_PRICE' | 'FAIR' | 'HIGH_PRICE' | 'OVERPRICED' | 'INSUFFICIENT_DATA';
 
 export type DealerTier = 'TIER_1' | 'TIER_2';
@@ -181,6 +184,8 @@ export interface Car {
   /** Defaults to AZN for older API payloads. */
   priceCurrency?: PriceCurrency;
   mileage: number;
+  /** Defaults to km for older API payloads. */
+  mileageUnit?: MileageUnit;
   color: string;
   fuelType: FuelType;
   transmission: Transmission;
@@ -253,6 +258,7 @@ export interface CreateCarRequest {
   price: number;
   priceCurrency?: PriceCurrency;
   mileage: number;
+  mileageUnit?: MileageUnit;
   color: string;
   fuelType: FuelType;
   transmission: Transmission;
@@ -540,6 +546,8 @@ export interface AdminCar {
   /** Defaults to AZN for older API payloads. */
   priceCurrency?: PriceCurrency;
   mileage: number;
+  /** Defaults to km for older API payloads. */
+  mileageUnit?: MileageUnit;
   color: string;
   fuelType: FuelType;
   transmission: Transmission;

@@ -177,7 +177,7 @@ export function BuyerAccountView() {
                         {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
                       </p>
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500">
-                        <span>{formatMileage(car.mileage, locale)}</span>
+                        <span>{formatMileage(car.mileage, locale, car.mileageUnit ?? 'km')}</span>
                         <span className="text-gray-300" aria-hidden>
                           ·
                         </span>

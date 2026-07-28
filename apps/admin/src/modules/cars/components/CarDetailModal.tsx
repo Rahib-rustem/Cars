@@ -218,7 +218,7 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
                   <Spec label={t('car.model')} value={car.model} />
                   <Spec label={t('car.year')} value={car.year} />
                   <Spec label={t('car.price')} value={formatPrice(car.price)} />
-                  <Spec label={t('car.mileage')} value={formatMileage(car.mileage)} />
+                  <Spec label={t('car.mileage')} value={formatMileage(car.mileage, 'az', car.mileageUnit ?? 'km')} />
                   <Spec label={t('car.color')} value={car.color} />
                   <Spec label={t('car.fuel')} value={t(fuelTypeKey(car.fuelType))} />
                   <Spec label={t('car.transmission')} value={t(transmissionTypeKey(car.transmission))} />

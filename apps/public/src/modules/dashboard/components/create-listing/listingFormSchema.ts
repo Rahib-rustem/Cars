@@ -93,6 +93,7 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     price:        Number(f.price),
     priceCurrency: f.priceCurrency,
     mileage:      Number(f.mileage),
+    mileageUnit:  f.mileageUnit,
     color:        f.color,
     fuelType:     f.fuelType as FuelType,
     transmission: f.transmission as Transmission,

@@ -19,6 +19,7 @@ public class CarResponse {
     private BigDecimal price;
     private PriceCurrency priceCurrency;
     private Integer mileage;
+    private MileageUnit mileageUnit;
     private String color;
     private FuelType fuelType;
     private Transmission transmission;
@@ -121,6 +122,7 @@ public class CarResponse {
                 .price(car.getPrice())
                 .priceCurrency(car.getPriceCurrency() != null ? car.getPriceCurrency() : PriceCurrency.AZN)
                 .mileage(car.getMileage())
+                .mileageUnit(car.getMileageUnit() != null ? car.getMileageUnit() : MileageUnit.km)
                 .color(car.getColor())
                 .fuelType(car.getFuelType())
                 .transmission(car.getTransmission())

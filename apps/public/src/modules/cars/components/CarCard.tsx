@@ -53,7 +53,7 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
 
   const specs = [
     String(car.year),
-    formatMileage(car.mileage, locale),
+    formatMileage(car.mileage, locale, car.mileageUnit ?? 'km'),
     t(fuelTypeKey(car.fuelType)),
     t(transmissionTypeKey(car.transmission)),
   ]
@@ -141,7 +141,7 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
             {title}
           </h3>
 
-          <p className="mt-1 truncate text-xs leading-snug text-gray-500" title={specs}>
+          <p className="mt-1 truncate text-xs leading-snug text-gray-900" title={specs}>
             {specs}
           </p>
 
