@@ -21,6 +21,10 @@ export const errorMessagesAz = {
   'error.auth.refresh_invalid': 'Sessiya etibarsızdır. Yenidən daxil olun.',
   'error.auth.refresh_expired': 'Sessiyanın vaxtı bitib. Yenidən daxil olun.',
   'error.auth.refresh_reused': 'Sessiya təhlükəsizlik səbəbindən bitirilib. Yenidən daxil olun.',
+  'error.account.delete_blocked_listings':
+    'Hesabı silmək üçün əvvəlcə aktiv və ya yoxlanışda olan elanlarınızı silin.',
+  'error.account.delete_blocked':
+    'Hesabı silmək üçün əvvəlcə tamamlanmamış proseslərinizi bitirin (məsələn, aktiv elanları silin və ya gözləyən müraciətləri gözləyin).',
   'error.car.not_found': 'Elan tapılmadı',
   'error.dealer.not_found': 'Salon tapılmadı',
   'error.user.not_found': 'İstifadəçi tapılmadı',
@@ -143,6 +147,10 @@ export const errorMessagesEn = {
   'error.auth.refresh_invalid': 'Session is invalid. Please sign in again.',
   'error.auth.refresh_expired': 'Session has expired. Please sign in again.',
   'error.auth.refresh_reused': 'Session ended for security reasons. Please sign in again.',
+  'error.account.delete_blocked_listings':
+    'Remove your active listings or listings under review before deleting your account.',
+  'error.account.delete_blocked':
+    'Finish any in-progress activity before deleting your account (for example, remove active listings or wait for pending reviews).',
   'error.car.not_found': 'Listing not found',
   'error.dealer.not_found': 'Showroom not found',
   'error.user.not_found': 'User not found',
@@ -265,6 +273,10 @@ export const errorMessagesRu = {
   'error.auth.refresh_invalid': 'Сессия недействительна. Войдите снова.',
   'error.auth.refresh_expired': 'Срок сессии истёк. Войдите снова.',
   'error.auth.refresh_reused': 'Сессия завершена по соображениям безопасности. Войдите снова.',
+  'error.account.delete_blocked_listings':
+    'Перед удалением аккаунта удалите активные объявления или объявления на проверке.',
+  'error.account.delete_blocked':
+    'Завершите незаконченные процессы перед удалением аккаунта (например, удалите активные объявления или дождитесь проверки).',
   'error.car.not_found': 'Объявление не найдено',
   'error.dealer.not_found': 'Автосалон не найден',
   'error.user.not_found': 'Пользователь не найден',

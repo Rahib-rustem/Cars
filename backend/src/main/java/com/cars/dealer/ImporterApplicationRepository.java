@@ -13,6 +13,10 @@ public interface ImporterApplicationRepository extends JpaRepository<ImporterApp
     Optional<ImporterApplication> findFirstByUserIdOrderByCreatedAtDesc(Long userId);
     Page<ImporterApplication> findByStatusOrderByCreatedAtAsc(ImporterApplicationStatus status, Pageable pageable);
 
+    boolean existsByUserIdAndStatus(Long userId, ImporterApplicationStatus status);
+
+    void deleteByUserId(Long userId);
+
     @Query("select a.id from ImporterApplication a where a.status = :status order by a.createdAt asc")
     List<Long> findIdsByStatusOrderByCreatedAtAsc(@Param("status") ImporterApplicationStatus status);
 

@@ -28,7 +28,7 @@ export const termsAz: LegalPageContent = {
         '1.2.1. Platforma — avtoline.az veb saytı, mobil interfeyslər və əlaqəli proqram təminatı.',
         '1.2.2. Operator — Platformanın idarə edilməsini həyata keçirən hüquqi şəxs.',
         '1.2.3. İstifadəçi — Platformaya daxil olan və ya elanlara baxan hər bir şəxs.',
-        '1.2.4. Satıcı — avtomobil elanı yerləşdirən fərdi şəxs və ya biznes hesabı.',
+        '1.2.4. Satıcı — Platformada avtomobil elanı yerləşdirən istifadəçi.',
         '1.2.5. Kabinet — istifadəçinin şəxsi paneli (elanlar, sorğular, parametrlər).',
         '1.3. Platformadan istifadə Azərbaycan Respublikasının qanunvericiliyinə və bu razılaşmaya tabedir.',
         '1.4. Xidmət ictimai oferta kimi təqdim olunur; istifadə şərtlərinin qəbulu qeydiyyat və ya SMS kodu ilə təsdiq zamanı baş verir.',
@@ -40,10 +40,10 @@ export const termsAz: LegalPageContent = {
       title: '2. Hesablar və autentifikasiya',
       variant: 'section',
       paragraphs: [
-        '2.1. Alıcılar mobil nömrə və SMS kodu ilə, biznes hesabları isə e-poçt və şifrə ilə daxil olur.',
-        '2.2. Hər mobil nömrə yalnız bir alıcı hesabına bağlana bilər.',
+        '2.1. Platformaya mobil nömrə və SMS kodu ilə daxil olun. Eyni hesabla həm elanlara baxa, həm də elan yerləşdirə bilərsiniz.',
+        '2.2. Hər mobil nömrə yalnız bir hesaba bağlana bilər.',
         '2.3. İstifadəçi təqdim etdiyi məlumatların düzgünlüyünə və hesab təhlükəsizliyinə görə məsuliyyət daşıyır.',
-        '2.4. SMS kodunu, şifrəni və giriş məlumatlarını üçüncü şəxslərlə paylaşmaq hesabınıza icazəsiz girişə və məlumatlarınızın itirilməsinə gətirib çıxara bilər.',
+        '2.4. SMS kodunu və giriş məlumatlarını üçüncü şəxslərlə paylaşmaq hesabınıza icazəsiz girişə və məlumatlarınızın itirilməsinə gətirib çıxara bilər.',
         '2.5. Operator saxta hesabları, bot fəaliyyətini və qaydaları pozan hesabları məhdudlaşdıra və ya bağlaya bilər.',
       ],
     },
@@ -65,7 +65,7 @@ export const termsAz: LegalPageContent = {
       title: '4. Qadağan olunmuş davranış',
       variant: 'section',
       paragraphs: [
-        '4.1. Aşağıdakılar qəti qadağandır: dolandırıcılıq və fişinq; spam sorğu və sorğu limitlərinin pozulması; başqasının şəkil və məlumatlarından icazəsiz istifadə; zərərli proqram və sistemə hücum; qanunları və üçüncü şəxs hüquqlarını pozan məzmun.',
+        '4.1. Aşağıdakılar qəti qadağandır: dolandırıcılıq və fişinq; həddindən artıq sorğu və sorğu limitlərinin pozulması; başqasının şəkil və məlumatlarından icazəsiz istifadə; zərərli proqram və sistemə hücum; qanunları və üçüncü şəxs hüquqlarını pozan məzmun.',
         '4.2. Platformanın adından çıxış edərək istifadəçiləri kənar ödənişə yönləndirmək qadağandır.',
       ],
     },
@@ -110,7 +110,7 @@ export const privacyAz: LegalPageContent = {
       paragraphs: [
         '1.1. Bu Məxfilik Siyasəti Avtoline İstifadəçi Razılaşmasının tərkib hissəsidir.',
         '1.2. Siyasət şəxsi məlumatların hansı hallarda toplandığını, nə üçün istifadə olunduğunu və necə qorunduğunu izah edir.',
-        '1.3. Məlumatların silinməsini və ya düzəlişini support.avtoline@gmail.com ünvanına yazaraq tələb edə bilərsiniz.',
+        '1.3. Məlumatların silinməsini və ya düzəlişini hesab profilindən (Şəxsi məlumatlar) edə bilərsiniz. Aktiv elanınız varsa, əvvəlcə onu silməlisiniz. Əlavə suallar üçün support.avtoline@gmail.com ünvanına yaza bilərsiniz.',
       ],
     },
     {
@@ -118,7 +118,7 @@ export const privacyAz: LegalPageContent = {
       title: '2. Hansı məlumatlar toplanır',
       variant: 'section',
       paragraphs: [
-        '2.1. Hesab məlumatları: mobil nömrə (SMS təsdiqi), e-poçt və şirkət adı (biznes hesabları).',
+        '2.1. Hesab məlumatları: mobil nömrə (SMS təsdiqi), istəyə bağlı e-poçt.',
         '2.2. Elan məlumatları: şəkillər, video, avtomobil göstəriciləri, qiymət, şəhər.',
         '2.3. Xidmət məlumatları: IP ünvanı, brauzer tipi, sessiya, dil seçimi, kukilər.',
         '2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular.',
@@ -192,7 +192,7 @@ export const postingRulesAz: LegalPageContent = {
       title: '1. Elan yerləşdirmə və limitlər',
       variant: 'section',
       paragraphs: [
-        '1.1. Hazırkı mərhələdə əsas funksiyalar pulsuzdur; spamın qarşısını almaq üçün limitlər tətbiq olunur.',
+        '1.1. Əsas funksiyalar pulsuzdur. Aşağıdakı hesab limitlərinə riayət edilməlidir.',
         '1.2. Bir hesab saat ərzində ən çox 5, gün ərzində isə ən çox 10 yeni elan yarada bilər.',
         '1.3. Eyni anda moderasiya gözləməsində (yoxlanılmamış) ən çox 5 elan ola bilər. Limit dolubsa, mövcud elanlar yoxlanılana qədər gözləyin.',
         // TEMP: showroom program paused — restore with PUBLIC_SHOWROOM_PROGRAM_ENABLED
@@ -209,7 +209,7 @@ export const postingRulesAz: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '2.1. Minimum 3 şəkil mütləqdir: ön, arxa və salon (qəzalı avtomobillər üçün salon şəkli məcburi deyil, lakin ümumi minimum 3 qalır).',
-        '2.2. Maksimum 20 şəkil.',
+        '2.2. Maksimum 25 şəkil.',
         '2.3. Şəkillər real avtomobilinizə aid olmalıdır; keyfiyyətli, fokuslanmış və kifayət qədər işıqlı olmalıdır.',
         '2.4. Qadağandır: skrinşot, çərçivəli şəkil, su nişanı, başqa saytdan kopya və ya ağır redaktə olunmuş şəkil.',
         // TEMP: showroom / AI marketing paused — restore with flags
@@ -225,7 +225,7 @@ export const postingRulesAz: LegalPageContent = {
       title: '3. Video',
       variant: 'section',
       paragraphs: [
-        '3.1. Video tövsiyə olunur (ən çox 1–2 video).',
+        '3.1. Video məcburi deyil — istəyə bağlıdır. Bir elana yalnız 1 video əlavə edilə bilər.',
         // TEMP: showroom program paused
         // '3.1. Video tövsiyə olunur: adi diler — 1, doğrulanmış salon — 2 video.',
         '3.2. Video real avtomobili göstərməlidir; reklam overlay və kənar platforma loqotipləri qadağandır.',
@@ -255,7 +255,7 @@ export const postingRulesAz: LegalPageContent = {
       title: '6. Moderasiya',
       variant: 'section',
       paragraphs: [
-        '6.1. Bütün elanlar avtomatik və əl ilə yoxlanır. Avtomoderasiya bu səhifədəki qaydalara riayət edir — pozuntusu olan elanlar təsdiqlənmir.',
+        '6.1. Bütün elanlar yoxlanılır. Bu səhifədəki qaydalara uyğun olmayan elanlar yayımlanmır.',
         '6.2. İmtina səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.',
         '6.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər.',
       ],

@@ -11,6 +11,7 @@ export interface AccountSummary {
   activeListings: number;
   pendingListings: number;
   totalListings: number;
+  canDeleteAccount: boolean;
 }
 
 function hideSyntheticEmail(summary: AccountSummary): AccountSummary {
@@ -34,5 +35,9 @@ export const accountApi = {
 
   getListings(params: Record<string, string | number> = {}): Promise<Page<Car>> {
     return apiClient.get<Page<Car>>('/account/listings', { params }).then((r) => r.data);
+  },
+
+  deleteAccount(): Promise<void> {
+    return apiClient.delete('/account').then(() => undefined);
   },
 };

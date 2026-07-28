@@ -69,16 +69,16 @@ const en: InfoPageContentMap = {
         title: 'For buyers',
         items: [
           { id: 'search', question: 'Is browsing free?', answer: 'Yes. Browsing and filtering are free.' },
-          { id: 'favorites', question: 'How do I save listings?', answer: 'Sign in with your mobile number and tap the heart icon. You can save up to 50 listings.' },
-          { id: 'inquiry', question: 'How do I contact a seller?', answer: 'Use "Contact seller" on the listing page. You can send up to 5 inquiries per day.' },
-          { id: 'otp', question: 'Why is an SMS code required?', answer: 'A one-time SMS code verifies real users and reduces spam. Your number is not shared with third parties.' },
+          { id: 'favorites', question: 'How do I save listings?', answer: 'Tap the heart icon on a listing card. Without signing in, saved listings stay in this browser; when you sign in with your mobile number, they move to your account and sync across devices. Up to 50 listings.' },
+          { id: 'inquiry', question: 'How do I contact a seller?', answer: 'Use the "Message" button on the listing page. You can send up to 5 inquiries per day. Replies appear in the seller dashboard.' },
+          { id: 'otp', question: 'Why is an SMS code required?', answer: 'A one-time SMS code verifies real users and reduces fake requests. Your number is not shared with third parties.' },
         ],
       },
       {
         id: 'sellers',
         title: 'For sellers',
         items: [
-          { id: 'post-free', question: 'Is posting free?', answer: 'Yes at launch. Limits apply to prevent spam: up to 5 new listings per hour, 10 per day, and at most 5 pending review at once.' },
+          { id: 'post-free', question: 'Is posting free?', answer: 'Yes. All core features are free. Limits apply: up to 5 new listings per hour, 10 per day, and at most 5 pending review at once.' },
           { id: 'limits', question: 'How many listings can I post?', answer: 'Up to 5 new listings per hour and 10 per day. At most 5 listings may await moderation at the same time. If you hit a limit, try again later or wait for review. See the Rules page for details.' },
           { id: 'moderation', question: 'Why was my listing rejected?', answer: 'Usually due to poor photos, inaccurate data, or prohibited content. Check the reason in your dashboard and resubmit.' },
         ],
@@ -87,8 +87,8 @@ const en: InfoPageContentMap = {
         id: 'account',
         title: 'Account & privacy',
         items: [
-          { id: 'one-phone', question: 'How many accounts per mobile number?', answer: 'One buyer account per mobile number for security and trust.' },
-          { id: 'delete', question: 'Can I delete my account?', answer: 'Yes. Email support.avtoline@gmail.com. Data is removed per our Privacy Policy.' },
+          { id: 'one-phone', question: 'How many accounts per mobile number?', answer: 'One account per mobile number. The same account lets you browse listings and publish your own. This keeps the platform trustworthy and secure.' },
+          { id: 'delete', question: 'Can I delete my account?', answer: 'Yes. Delete it from Personal info in your profile. If you have any in-progress activity (for example, an active listing or one under review), finish that first. Once everything is complete, you can delete your account.' },
           { id: 'data', question: 'What data do you collect?', answer: 'Phone, listing content, and usage stats. See Privacy Policy for details.' },
         ],
       },

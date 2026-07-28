@@ -102,6 +102,37 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """)
     long countPendingBySellerUserId(@Param("userId") Long userId);
 
+    @Query("""
+            SELECT COUNT(c) FROM Car c
+            LEFT JOIN c.dealer d
+            WHERE (c.owner.id = :userId OR d.user.id = :userId)
+              AND c.status = com.cars.car.CarStatus.ACTIVE
+            """)
+    long countActiveBySellerUserId(@Param("userId") Long userId);
+
+    @Query("""
+            SELECT COUNT(c) FROM Car c
+            LEFT JOIN c.dealer d
+            WHERE c.owner.id = :userId OR d.user.id = :userId
+            """)
+    long countBySellerUserId(@Param("userId") Long userId);
+
+    /** Active or pending listings block self-service account deletion. */
+    @Query("""
+            SELECT COUNT(c) FROM Car c
+            LEFT JOIN c.dealer d
+            WHERE (c.owner.id = :userId OR d.user.id = :userId)
+              AND c.status IN (com.cars.car.CarStatus.ACTIVE, com.cars.car.CarStatus.PENDING_REVIEW)
+            """)
+    long countActiveOrPendingBySellerUserId(@Param("userId") Long userId);
+
+    @Query("""
+            SELECT c.id FROM Car c
+            LEFT JOIN c.dealer d
+            WHERE c.owner.id = :userId OR d.user.id = :userId
+            """)
+    List<Long> findAllIdsBySellerUserId(@Param("userId") Long userId);
+
     /**
      * Near-duplicate fingerprint: same make/model/year and mileage within ±5% (min 500 km).
      * Only live/queued listings — REJECTED is excluded so honest users can re-submit after fixes.

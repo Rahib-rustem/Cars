@@ -799,6 +799,17 @@ const en: TranslationDictionary = {
   'account.workingHours':   'Working hours',
   'account.workingHours.placeholder': '09:00–18:00',
   'account.profileSaved':   'Profile updated',
+  'account.delete.title': 'Delete account',
+  'account.delete.description':
+    'Your account and personal data will be deleted. This cannot be undone.',
+  'account.delete.blocked':
+    'Finish all in-progress activity before deleting your account (for example, remove active listings or wait for pending reviews).',
+  'account.delete.blockedHint': 'When everything is complete, return here and try again.',
+  'account.delete.manageListings': 'Go to my listings',
+  'account.delete.confirmTitle': 'Delete your account?',
+  'account.delete.confirmMessage':
+    'Your account and personal data will be deleted. This cannot be undone.',
+  'account.delete.success': 'Your account has been deleted',
   'account.changePassword': 'Change password',
   'account.currentPassword':'Current password',
   'account.passwordSaved':  'Password changed',

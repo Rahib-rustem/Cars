@@ -9,6 +9,7 @@ import com.cars.car.CarStatus;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.common.PersonNameGuard;
+import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -28,12 +29,15 @@ public class AccountService {
     private final CarRepository carRepository;
     private final CarService carService;
     private final UserRepository userRepository;
+    private final AccountDeletionGuard accountDeletionGuard;
+    private final UserDataDeletionService userDataDeletionService;
 
     public AccountSummaryResponse getSummary(User user) {
         Long userId = user.getId();
-        long active = carRepository.countByOwnerIdAndStatus(userId, CarStatus.ACTIVE);
-        long pending = carRepository.countByOwnerIdAndStatus(userId, CarStatus.PENDING_REVIEW);
-        long total = carRepository.countByOwnerId(userId);
+        long active = carRepository.countActiveBySellerUserId(userId);
+        long pending = carRepository.countPendingBySellerUserId(userId);
+        long total = carRepository.countBySellerUserId(userId);
+        boolean canDeleteAccount = !accountDeletionGuard.hasBlockingProcesses(userId);
 
         return AccountSummaryResponse.builder()
                 .userId(userId)
@@ -45,6 +49,7 @@ public class AccountService {
                 .activeListings(active)
                 .pendingListings(pending)
                 .totalListings(total)
+                .canDeleteAccount(canDeleteAccount)
                 .build();
     }
 
@@ -84,6 +89,22 @@ public class AccountService {
 
         user = userRepository.save(user);
         return getSummary(user);
+    }
+
+    @Transactional
+    public void deleteAccount(User principal) {
+        User user = userRepository.findById(principal.getId())
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND));
+
+        if (user.getRole() == Role.ADMIN) {
+            throw ApiErrors.badRequest(ErrorCode.ADMIN_MANAGE_VIA_ADMIN_USERS);
+        }
+
+        if (accountDeletionGuard.hasBlockingProcesses(user.getId())) {
+            throw ApiErrors.conflict(ErrorCode.ACCOUNT_DELETE_BLOCKED);
+        }
+
+        userDataDeletionService.purgeUserData(user);
     }
 
     private static void updateName(String rawFirstName, String rawLastName, User user) {

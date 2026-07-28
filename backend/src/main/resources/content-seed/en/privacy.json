@@ -17,7 +17,7 @@
       "paragraphs": [
         "1.1. This Privacy Policy is part of the Avtoline Terms of Use.",
         "1.2. It explains when personal data is collected, why it is used, and how it is protected.",
-        "1.3. Request deletion or correction by emailing support.avtoline@gmail.com."
+        "1.3. Request deletion or correction from your account profile (Personal info). Remove active listings first if any. For other questions, email support.avtoline@gmail.com."
       ]
     },
     {
@@ -25,7 +25,7 @@
       "title": "2. Data we collect",
       "variant": "section",
       "paragraphs": [
-        "2.1. Account data: mobile number (SMS verification), email and company name (business accounts).",
+        "2.1. Account data: mobile number (SMS verification), optional email.",
         "2.2. Listing data: photos, video, specifications, price, city.",
         "2.3. Service data: IP address, browser type, session, language, cookies.",
         "2.4. Usage statistics: views, favorites, inquiries."

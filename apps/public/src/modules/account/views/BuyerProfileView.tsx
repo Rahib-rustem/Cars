@@ -1,9 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { z } from 'zod';
 import { Alert, Button, Input, AccountFormSkeleton } from '@/design-system';
 import { PhoneIcon, UserIcon } from '@cars/ui/icons';
+import { useConfirm, useToast } from '@cars/ui/overlays';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
@@ -16,7 +19,10 @@ import { AsyncStatus } from '@cars/types';
 /** /account/profile — personal info only. Listings stay on /account. */
 export function BuyerProfileView() {
   const { t } = useI18n();
-  const { patchUser } = useAuth();
+  const router = useRouter();
+  const confirm = useConfirm();
+  const toast = useToast();
+  const { patchUser, logout } = useAuth();
   const [summary, setSummary] = useState<AccountSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -26,6 +32,8 @@ export function BuyerProfileView() {
   const [saveStatus, setSaveStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [formError, setFormError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [deleteStatus, setDeleteStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
+  const [deleteError, setDeleteError] = useState('');
 
   useEffect(() => {
     setLoading(true);
@@ -40,6 +48,31 @@ export function BuyerProfileView() {
       .catch((err: unknown) => setLoadError(getApiErrorMessage(err, t('common.error'), t)))
       .finally(() => setLoading(false));
   }, [t]);
+
+  useEffect(() => {
+    function refreshSummary() {
+      accountApi
+        .getSummary()
+        .then((s) => {
+          setSummary(s);
+          setDeleteError('');
+        })
+        .catch(() => {
+          /* keep current summary on background refresh failure */
+        });
+    }
+
+    function onVisible() {
+      if (document.visibilityState === 'visible') refreshSummary();
+    }
+
+    window.addEventListener('focus', refreshSummary);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('focus', refreshSummary);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
 
   const displayName = useMemo(() => {
     if (!summary) return '';
@@ -72,6 +105,30 @@ export function BuyerProfileView() {
   }, [email, firstName, lastName, summary]);
   const hasChanges = Object.keys(profileUpdate).length > 0;
   const displayPhone = summary?.phone ? formatAzPhoneDisplay(summary.phone) : '';
+  const hasBlockingProcesses = summary?.canDeleteAccount === false;
+
+  async function handleDeleteAccount() {
+    setDeleteError('');
+    const ok = await confirm({
+      title: t('account.delete.confirmTitle'),
+      message: t('account.delete.confirmMessage'),
+      confirmLabel: t('action.delete'),
+      cancelLabel: t('action.cancel'),
+      variant: 'danger',
+    });
+    if (!ok) return;
+
+    setDeleteStatus(AsyncStatus.LOADING);
+    try {
+      await accountApi.deleteAccount();
+      toast.success(t('account.delete.success'));
+      logout();
+      router.push('/');
+    } catch (err: unknown) {
+      setDeleteError(getApiErrorMessage(err, t('common.error'), t));
+      setDeleteStatus(AsyncStatus.ERROR);
+    }
+  }
 
   async function handleSaveProfile(e: React.FormEvent) {
     e.preventDefault();
@@ -190,6 +247,40 @@ export function BuyerProfileView() {
               </Button>
             </div>
           </form>
+        </section>
+
+        <section className="overflow-hidden rounded-2xl border border-red-200 bg-white shadow-sm">
+          <div className="border-b border-red-100 px-5 py-4 sm:px-6">
+            <h2 className="text-sm font-semibold text-red-700">{t('account.delete.title')}</h2>
+            <p className="mt-1 text-sm text-gray-600">{t('account.delete.description')}</p>
+          </div>
+          <div className="space-y-4 p-5 sm:p-6">
+            {hasBlockingProcesses ? (
+              <Alert variant="warning">
+                <p>{t('account.delete.blocked')}</p>
+                <p className="mt-1 text-sm">{t('account.delete.blockedHint')}</p>
+              </Alert>
+            ) : null}
+            {deleteError ? <Alert variant="error">{deleteError}</Alert> : null}
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              {hasBlockingProcesses && (summary?.activeListings ?? 0) + (summary?.pendingListings ?? 0) > 0 ? (
+                <Button asChild variant="secondary">
+                  <Link href="/account">{t('account.delete.manageListings')}</Link>
+                </Button>
+              ) : (
+                <span />
+              )}
+              <Button
+                type="button"
+                variant="danger"
+                isLoading={deleteStatus === AsyncStatus.LOADING}
+                disabled={hasBlockingProcesses || deleteStatus === AsyncStatus.LOADING}
+                onClick={handleDeleteAccount}
+              >
+                {t('account.delete.title')}
+              </Button>
+            </div>
+          </div>
         </section>
 
       </div>

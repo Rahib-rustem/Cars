@@ -478,6 +478,14 @@ public class MediaService {
         carMediaRepository.delete(media);
     }
 
+    /** Best-effort removal of an uploaded object (local dev or S3). */
+    public void deleteStoredObject(String s3Key) {
+        if (s3Key == null || s3Key.isBlank()) {
+            return;
+        }
+        deleteFromS3(s3Key);
+    }
+
     private String uploadToS3(MultipartFile file, String s3Key) throws IOException {
         if (!awsEnabled) {
             Path target = Paths.get(localStoragePath).resolve(s3Key).normalize();

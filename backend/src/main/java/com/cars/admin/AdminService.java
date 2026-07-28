@@ -1,5 +1,6 @@
 package com.cars.admin;
 
+import com.cars.account.UserDataDeletionService;
 import com.cars.admin.dto.*;
 import com.cars.ai.AiModerationEvent;
 import com.cars.ai.AiModerationEventRepository;
@@ -51,6 +52,7 @@ public class AdminService {
     private final FrontendRevalidateService frontendRevalidateService;
     private final AiModerationEventRepository aiModerationEventRepository;
     private final RefreshTokenService refreshTokenService;
+    private final UserDataDeletionService userDataDeletionService;
 
     // ─────────────────────────────────────────────
     // CARS
@@ -567,7 +569,7 @@ public class AdminService {
         if (user.getRole() == Role.ADMIN) {
             throw ApiErrors.badRequest(ErrorCode.ADMIN_MANAGE_VIA_ADMIN_USERS);
         }
-        userRepository.delete(user);
+        userDataDeletionService.purgeUserData(user);
     }
 
     // ─────────────────────────────────────────────

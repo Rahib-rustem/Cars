@@ -22,7 +22,7 @@ export const termsEn: LegalPageContent = {
         '1.2.1. Platform — the avtoline.az website, mobile interfaces, and related software.',
         '1.2.2. Operator — the legal entity that operates the Platform.',
         '1.2.3. User — anyone who signs in or browses listings on the Platform.',
-        '1.2.4. Seller — a private individual or business account who posts a listing.',
+        '1.2.4. Seller — a user who posts a vehicle listing on the Platform.',
         '1.2.5. Dashboard — the user\'s personal area (listings, inquiries, settings).',
         '1.3. Use of the Platform is governed by the laws of Azerbaijan and this agreement.',
         '1.4. The service is a public offer; acceptance occurs through registration or SMS code verification.',
@@ -34,10 +34,10 @@ export const termsEn: LegalPageContent = {
       title: '2. Accounts and authentication',
       variant: 'section',
       paragraphs: [
-        '2.1. Buyers sign in with a mobile number and SMS code; business accounts use email and password.',
-        '2.2. One buyer account per mobile number.',
+        '2.1. Sign in with your mobile number and SMS code. The same account lets you browse listings and post your own.',
+        '2.2. One account per mobile number.',
         '2.3. Users are responsible for accurate information and account security.',
-        '2.4. Sharing SMS codes, passwords, or login credentials with third parties can lead to unauthorized access and loss of your account information.',
+        '2.4. Sharing SMS codes or login credentials with third parties can lead to unauthorized access and loss of your account information.',
         '2.5. The Operator may restrict or close fake accounts, bots, and accounts that violate the rules.',
       ],
     },
@@ -59,7 +59,7 @@ export const termsEn: LegalPageContent = {
       title: '4. Prohibited conduct',
       variant: 'section',
       paragraphs: [
-        '4.1. Strictly forbidden: fraud and phishing; spam inquiries and limit abuse; unauthorized use of others\' photos or data; malware and attacks on the system; content that violates law or third-party rights.',
+        '4.1. Strictly forbidden: fraud and phishing; excessive inquiries and abuse of inquiry limits; unauthorized use of others\' photos or data; malware and attacks on the system; content that violates law or third-party rights.',
         '4.2. Redirecting users to off-platform payments in the Platform\'s name is prohibited.',
       ],
     },
@@ -104,7 +104,7 @@ export const privacyEn: LegalPageContent = {
       paragraphs: [
         '1.1. This Privacy Policy is part of the Avtoline Terms of Use.',
         '1.2. It explains when personal data is collected, why it is used, and how it is protected.',
-        '1.3. Request deletion or correction by emailing support.avtoline@gmail.com.',
+        '1.3. Request deletion or correction from your account profile (Personal info). Remove active listings first if any. For other questions, email support.avtoline@gmail.com.',
       ],
     },
     {
@@ -112,7 +112,7 @@ export const privacyEn: LegalPageContent = {
       title: '2. Data we collect',
       variant: 'section',
       paragraphs: [
-        '2.1. Account data: mobile number (SMS verification), email and company name (business accounts).',
+        '2.1. Account data: mobile number (SMS verification), optional email.',
         '2.2. Listing data: photos, video, specifications, price, city.',
         '2.3. Service data: IP address, browser type, session, language, cookies.',
         '2.4. Usage statistics: views, favorites, inquiries.',
@@ -186,7 +186,7 @@ export const postingRulesEn: LegalPageContent = {
       title: '1. Posting and limits',
       variant: 'section',
       paragraphs: [
-        '1.1. Core features are free at launch; limits prevent spam.',
+        '1.1. Core features are free. Account limits are listed below.',
         '1.2. Each account may create up to 5 new listings per hour and up to 10 per day.',
         '1.3. At most 5 listings may be pending review at the same time. If you hit the limit, wait until current listings are reviewed.',
         // TEMP: showroom / dealer tiers paused
@@ -204,7 +204,7 @@ export const postingRulesEn: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '2.1. At least 3 photos are required: front, rear, and interior (interior optional for damaged cars, but the overall minimum remains 3).',
-        '2.2. Maximum 20 photos.',
+        '2.2. Maximum 25 photos.',
         '2.3. Photos must be of your real car; clear, focused, and well lit.',
         '2.4. Prohibited: screenshots, frames, watermarks, copies from other sites, or heavily edited images.',
         // TEMP: showroom / AI marketing paused
@@ -220,7 +220,7 @@ export const postingRulesEn: LegalPageContent = {
       title: '3. Video',
       variant: 'section',
       paragraphs: [
-        '3.1. Video recommended (up to 1–2 videos).',
+        '3.1. Video is optional. Each listing may include at most one video.',
         // TEMP: showroom program paused
         // '3.1. Video recommended: regular dealer — 1; verified salon — 2.',
         '3.2. Video must show the real car; no ad overlays or third-party logos.',
@@ -250,7 +250,7 @@ export const postingRulesEn: LegalPageContent = {
       title: '6. Moderation',
       variant: 'section',
       paragraphs: [
-        '6.1. All listings pass automated and manual review. Auto-moderation follows these rules — non-compliant listings are not approved.',
+        '6.1. All listings are reviewed. Listings that do not comply with the rules on this page are not published.',
         '6.2. Rejection reasons appear in the dashboard; you may fix and resubmit.',
         '6.3. Repeat violations may lead to restrictions or account closure.',
       ],

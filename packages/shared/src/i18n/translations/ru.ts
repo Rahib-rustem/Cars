@@ -785,6 +785,17 @@ const ru: TranslationDictionary = {
   'account.workingHours':   'Часы работы',
   'account.workingHours.placeholder': '09:00–18:00',
   'account.profileSaved':   'Профиль обновлён',
+  'account.delete.title': 'Удалить аккаунт',
+  'account.delete.description':
+    'Ваш аккаунт и персональные данные будут удалены. Это действие нельзя отменить.',
+  'account.delete.blocked':
+    'Завершите все незаконченные процессы перед удалением аккаунта (например, удалите активные объявления или дождитесь проверки).',
+  'account.delete.blockedHint': 'После завершения вернитесь на эту страницу и попробуйте снова.',
+  'account.delete.manageListings': 'К моим объявлениям',
+  'account.delete.confirmTitle': 'Удалить аккаунт?',
+  'account.delete.confirmMessage':
+    'Ваш аккаунт и персональные данные будут удалены. Это действие нельзя отменить.',
+  'account.delete.success': 'Аккаунт удалён',
   'account.changePassword': 'Сменить пароль',
   'account.currentPassword':'Текущий пароль',
   'account.passwordSaved':  'Пароль изменён',

@@ -21,17 +21,17 @@
         {
           "id": "favorites",
           "question": "Seçilmiş elanları necə saxlayım?",
-          "answer": "Mobil nömrənizlə daxil olduqdan sonra elan kartındakı ürək ikonuna klikləyin. Maksimum 50 elan saxlaya bilərsiniz."
+          "answer": "Elan kartındakı ürək ikonuna klikləyin. Daxil olmasanız belə, seçilmiş elanlar brauzerinizdə saxlanılır; mobil nömrə ilə daxil olduqda hesabınıza köçürülür və digər cihazlarda da görünür. Maksimum 50 elan."
         },
         {
           "id": "inquiry",
           "question": "Satıcıya necə mesaj göndərə bilərəm?",
-          "answer": "Elan səhifəsində «Satıcıya yaz» düyməsini istifadə edin. Gündə 5 sorğu göndərə bilərsiniz. Satıcı panelində cavab görünəcək."
+          "answer": "Elan səhifəsində «Mesaj» düyməsini istifadə edin. Gündə 5 sorğu göndərə bilərsiniz. Satıcı panelində cavab görünəcək."
         },
         {
           "id": "otp",
           "question": "Niyə SMS kod tələb olunur?",
-          "answer": "Birdəfəlik SMS kodu real istifadəçiləri təsdiqləyir, spam və saxta sorğuların qarşısını alır. Nömrəniz üçüncü tərəflərlə paylaşılmır."
+          "answer": "Birdəfəlik SMS kodu real istifadəçiləri təsdiqləyir və saxta sorğuların qarşısını alır. Nömrəniz üçüncü tərəflərlə paylaşılmır."
         }
       ]
     },
@@ -42,7 +42,7 @@
         {
           "id": "post-free",
           "question": "Elan yerləşdirmək pulsuzdur?",
-          "answer": "Bəli, hazırkı mərhələdə bütün əsas funksiyalar pulsuzdur. Spamın qarşısını almaq üçün saatda ən çox 5, gündə ən çox 10 yeni elan və eyni anda ən çox 5 gözləmədə olan elan limiti tətbiq olunur."
+          "answer": "Bəli, əsas funksiyalar pulsuzdur. Saatda ən çox 5, gündə ən çox 10 yeni elan və eyni anda ən çox 5 gözləmədə olan elan limiti tətbiq olunur."
         },
         {
           "id": "limits",
@@ -63,12 +63,12 @@
         {
           "id": "one-phone",
           "question": "Bir mobil nömrə ilə neçə hesab açıla bilər?",
-          "answer": "Hər mobil nömrə yalnız bir alıcı hesabına bağlana bilər. Bu, etibarlılıq və təhlükəsizlik üçündür."
+          "answer": "Hər mobil nömrə ilə yalnız bir hesab açıla bilər. Eyni hesabla həm elan baxa, həm də elan yerləşdirə bilərsiniz. Bu, etibarlılıq və təhlükəsizlik üçündür."
         },
         {
           "id": "delete",
           "question": "Hesabımı silmək mümkündür?",
-          "answer": "Bəli. Dəstək komandasına support.avtoline@gmail.com ünvanına yazın. Aktiv elanlarınız və şəxsi məlumatlarınız məxfilik siyasətinə uyğun silinəcək."
+          "answer": "Bəli. Hesabınızı Şəxsi məlumatlar bölməsindən silə bilərsiniz. Aktiv prosesiniz varsa (məsələn, aktiv elan və ya yoxlanışda olan elan), əvvəlcə onu tamamlamalısınız. Proseslər bitdikdən sonra hesabı silə bilərsiniz."
         },
         {
           "id": "data",

@@ -811,6 +811,17 @@ const az = {
   'account.workingHours':   'İş saatları',
   'account.workingHours.placeholder': '09:00–18:00',
   'account.profileSaved':   'Profil yeniləndi',
+  'account.delete.title': 'Hesabı sil',
+  'account.delete.description':
+    'Hesabınız və şəxsi məlumatlarınız silinəcək. Bu əməliyyat geri qaytarıla bilməz.',
+  'account.delete.blocked':
+    'Hesabı silmək üçün əvvəlcə bütün aktiv proseslərinizi tamamlamalısınız (məsələn, aktiv elanları silmək və ya gözləyən müraciətlərin nəticəsini gözləmək).',
+  'account.delete.blockedHint': 'Prosesləri tamamladıqdan sonra bu səhifəyə qayıdın və yenidən cəhd edin.',
+  'account.delete.manageListings': 'Elanlarıma keç',
+  'account.delete.confirmTitle': 'Hesabı silmək istəyirsiniz?',
+  'account.delete.confirmMessage':
+    'Hesabınız və şəxsi məlumatlarınız silinəcək. Bu əməliyyat geri qaytarıla bilməz.',
+  'account.delete.success': 'Hesabınız silindi',
   'account.changePassword': 'Şifrəni dəyiş',
   'account.currentPassword':'Cari şifrə',
   'account.passwordSaved':  'Şifrə dəyişdirildi',

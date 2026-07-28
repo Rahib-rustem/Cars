@@ -44,4 +44,10 @@ public class AccountController {
     ) {
         return ResponseEntity.ok(accountService.getMyListings(user.getId(), status, pageable));
     }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deleteAccount(@AuthenticationPrincipal User user) {
+        accountService.deleteAccount(user);
+        return ResponseEntity.noContent().build();
+    }
 }

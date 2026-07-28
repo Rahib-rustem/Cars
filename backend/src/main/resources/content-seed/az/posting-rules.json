@@ -23,7 +23,7 @@
       "title": "1. Elan yerləşdirmə və limitlər",
       "variant": "section",
       "paragraphs": [
-        "1.1. Hazırkı mərhələdə əsas funksiyalar pulsuzdur; spamın qarşısını almaq üçün limitlər tətbiq olunur.",
+        "1.1. Əsas funksiyalar pulsuzdur. Aşağıdakı hesab limitlərinə riayət edilməlidir.",
         "1.2. Bir hesab saat ərzində ən çox 5, gün ərzində isə ən çox 10 yeni elan yarada bilər.",
         "1.3. Eyni anda moderasiya gözləməsində (yoxlanılmamış) ən çox 5 elan ola bilər. Limit dolubsa, mövcud elanlar yoxlanılana qədər gözləyin.",
         "1.4. Eyni avtomobil üçün eyni vaxtda bir neçə aktiv elan saxlanıla bilməz.",
@@ -37,7 +37,7 @@
       "variant": "section",
       "paragraphs": [
         "2.1. Minimum 3 şəkil mütləqdir: ön, arxa və salon (qəzalı avtomobillər üçün salon şəkli məcburi deyil, lakin ümumi minimum 3 qalır).",
-        "2.2. Maksimum 20 şəkil.",
+        "2.2. Maksimum 25 şəkil.",
         "2.3. Şəkillər real avtomobilinizə aid olmalıdır; keyfiyyətli, fokuslanmış və kifayət qədər işıqlı olmalıdır.",
         "2.4. Qadağandır: skrinşot, çərçivəli şəkil, su nişanı, başqa saytdan kopya və ya ağır redaktə olunmuş şəkil.",
         "2.5. Dövlət nömrə nişanını və şəxsləri gizlətmək üçün stiker/smiley istifadəsi qadağandır.",
@@ -50,7 +50,7 @@
       "title": "3. Video",
       "variant": "section",
       "paragraphs": [
-        "3.1. Video tövsiyə olunur (ən çox 1–2 video).",
+        "3.1. Video məcburi deyil — istəyə bağlıdır. Bir elana yalnız 1 video əlavə edilə bilər.",
         "3.2. Video real avtomobili göstərməlidir; reklam overlay və kənar platforma loqotipləri qadağandır."
       ]
     },
@@ -78,7 +78,7 @@
       "title": "6. Moderasiya",
       "variant": "section",
       "paragraphs": [
-        "6.1. Bütün elanlar avtomatik və əl ilə yoxlanır. Avtomoderasiya bu səhifədəki qaydalara riayət edir — pozuntusu olan elanlar təsdiqlənmir.",
+        "6.1. Bütün elanlar yoxlanılır. Bu səhifədəki qaydalara uyğun olmayan elanlar yayımlanmır.",
         "6.2. İmtina səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.",
         "6.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər."
       ]

@@ -17,4 +17,6 @@ public class AccountSummaryResponse {
     private long activeListings;
     private long pendingListings;
     private long totalListings;
+    /** False while any in-progress platform activity must be finished first (listings, reviews, etc.). */
+    private boolean canDeleteAccount;
 }

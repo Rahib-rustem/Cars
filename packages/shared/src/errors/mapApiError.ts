@@ -19,6 +19,8 @@ export const ERROR_I18N_KEYS = {
   'auth.refresh_invalid': 'error.auth.refresh_invalid',
   'auth.refresh_expired': 'error.auth.refresh_expired',
   'auth.refresh_reused': 'error.auth.refresh_reused',
+  'account.delete_blocked_listings': 'error.account.delete_blocked',
+  'account.delete_blocked': 'error.account.delete_blocked',
   'car.not_found': 'error.car.not_found',
   'dealer.not_found': 'error.dealer.not_found',
   'user.not_found': 'error.user.not_found',

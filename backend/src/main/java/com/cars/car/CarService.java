@@ -470,6 +470,22 @@ public class CarService {
         carRepository.delete(car);
     }
 
+    /** Account deletion / admin purge — removes stored media files then the listing row. */
+    @Transactional
+    public void purgeListing(Long carId) {
+        Car car = carRepository.findById(carId).orElse(null);
+        if (car == null) {
+            return;
+        }
+        frontendRevalidateService.revalidateCarListing(car);
+        for (CarMedia media : carMediaRepository.findByCarIdOrderByDisplayOrderAsc(carId)) {
+            if (media.getS3Key() != null && !media.getS3Key().isBlank()) {
+                mediaService.deleteStoredObject(media.getS3Key());
+            }
+        }
+        carRepository.delete(car);
+    }
+
     @Transactional
     public CarResponse updateStatus(Long id, CarStatus status) {
         Car car = carRepository.findById(id)

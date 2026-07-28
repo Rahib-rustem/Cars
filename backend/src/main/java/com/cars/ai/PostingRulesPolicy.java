@@ -34,6 +34,7 @@ final class PostingRulesPolicy {
               Only use REVIEW when blur is mild and make/model is still readable.
 
             VIDEO (when present)
+            - Optional — at most 1 video per listing.
             - Must show the same real car for sale; no ad overlays / third-party logos.
             - Hard REJECT: screenshots/screen recordings of other listings, unrelated clips,
               memes, NSFW / sexual / adult content, videos that do not show a car.

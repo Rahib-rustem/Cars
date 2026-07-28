@@ -27,6 +27,8 @@ public enum ErrorCode {
     AUTH_ADMIN_BOOTSTRAP_CLOSED("auth.admin_bootstrap_closed"),
     AUTH_ADMIN_BOOTSTRAP_SECRET_INVALID("auth.admin_bootstrap_secret_invalid"),
     AUTH_USER_NOT_FOUND("auth.user_not_found"),
+    /** Self-delete blocked while seller has live or pending listings */
+    ACCOUNT_DELETE_BLOCKED("account.delete_blocked"),
 
     // Resources
     CAR_NOT_FOUND("car.not_found"),

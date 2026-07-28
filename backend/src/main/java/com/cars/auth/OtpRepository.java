@@ -24,4 +24,8 @@ public interface OtpRepository extends JpaRepository<OtpCode, Long> {
     @Modifying
     @Query("DELETE FROM OtpCode o WHERE o.expiresAt < :now OR o.used = true")
     void deleteExpiredAndUsed(@Param("now") LocalDateTime now);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("DELETE FROM OtpCode o WHERE o.phone = :phone")
+    void deleteByPhone(@Param("phone") String phone);
 }

@@ -65,6 +65,14 @@ public class ListingRuleChecker {
             messages.add(RejectionReasons.MAX_PHOTOS + " (maks: " + maxImages + ").");
         }
 
+        long videos = car.getMedia() == null ? 0 : car.getMedia().stream()
+                .filter(m -> m.getMediaType() == MediaType.VIDEO)
+                .count();
+        if (videos > ListingMediaLimits.MAX_VIDEOS) {
+            codes.add("MAX_VIDEOS");
+            messages.add("Bir elana yalnız 1 video əlavə edilə bilər.");
+        }
+
         if (car.getPrice() == null
                 || car.getPrice().signum() <= 0
                 || car.getPrice().compareTo(MAX_PRICE) > 0) {
