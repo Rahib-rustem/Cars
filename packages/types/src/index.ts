@@ -189,8 +189,12 @@ export interface Car {
   bodyType: string | null;
   generationId: string | null;
   modificationId: string | null;
+  /** Resolved from vehicle catalog on detail endpoints. */
+  generationName?: string | null;
+  modificationName?: string | null;
   drivetrain: string | null;
   marketId: string | null;
+  marketName?: string | null;
   extras: string[] | null;
   engineSize: number | null;
   horsepower: number | null;

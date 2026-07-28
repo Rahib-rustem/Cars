@@ -48,6 +48,8 @@ export {
   cityHubPath,
 } from './slug';
 
+export { carListingSlug } from './listingSlug';
+
 export {
   carListingSchema,
   dealerSchema,

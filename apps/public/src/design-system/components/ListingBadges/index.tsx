@@ -57,7 +57,7 @@ export function ListingDetailBadges({ car }: DetailBadgesProps) {
   const { t } = useI18n();
   return (
     <ListingFeatureBadges
-      car={car}
+      car={{ ...car, barterPossible: false, creditAvailable: false, creditRate: null }}
       getLabel={listingBadgeLabelResolver(t)}
       requireVerifiedDealerForShowroom
     />

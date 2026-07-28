@@ -18,6 +18,8 @@ import com.cars.media.CarMediaRepository;
 import com.cars.media.MediaService;
 import com.cars.media.MediaType;
 import com.cars.notification.NotificationService;
+import com.cars.vehicle.VehicleCatalogService;
+import com.cars.vehicle.dto.ListingCatalogDisplay;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -47,6 +49,7 @@ public class CarService {
     private final ListingModerationService listingModerationService;
     private final FrontendRevalidateService frontendRevalidateService;
     private final ListingAbuseGuard listingAbuseGuard;
+    private final VehicleCatalogService vehicleCatalogService;
 
     /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
     @Value("${app.product.order-listings-enabled:false}")
@@ -85,11 +88,20 @@ public class CarService {
 
     @Transactional
     public CarResponse getCarBySlug(String slug) {
-        Car car = carRepository.findBySlug(slug)
-                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "slug", slug));
+        Car car = carRepository.findBySlug(slug).orElse(null);
+        if (car == null) {
+            Long idFromSlug = slugService.extractCarIdFromSlug(slug);
+            if (idFromSlug != null) {
+                car = carRepository.findById(idFromSlug).orElse(null);
+            }
+        }
+        if (car == null) {
+            throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "slug", slug);
+        }
         requirePubliclyVisible(car);
+        ensureCanonicalSlug(car);
         carRepository.incrementViewCount(car.getId());
-        return CarResponse.from(car);
+        return toDetailResponse(car);
     }
 
     @Transactional
@@ -118,7 +130,21 @@ public class CarService {
         if (isPubliclyVisible(car.getStatus()) && !privileged) {
             carRepository.incrementViewCount(id);
         }
-        return CarResponse.from(car);
+        ensureCanonicalSlug(car);
+        return toDetailResponse(car);
+    }
+
+    private CarResponse toDetailResponse(Car car) {
+        CarResponse response = CarResponse.from(car);
+        ListingCatalogDisplay labels = vehicleCatalogService.resolveListingCatalogDisplay(
+                car.getMake(),
+                car.getModel(),
+                car.getGenerationId(),
+                car.getModificationId(),
+                car.getMarketId(),
+                response.getExtras()
+        );
+        return response.withCatalogDisplay(labels);
     }
 
     @Transactional
@@ -347,6 +373,7 @@ public class CarService {
         car.setHasHit(Boolean.TRUE.equals(request.getHasHit()));
         car.setPainted(Boolean.TRUE.equals(request.getPainted()));
         car.setForParts(Boolean.TRUE.equals(request.getForParts()));
+        car.setSlug(slugService.generateCarSlug(car.getMake(), car.getModel(), car.getYear(), car.getId()));
         // Reset to pending review when listing content changes
         car.setStatus(CarStatus.PENDING_REVIEW);
 
@@ -531,6 +558,52 @@ public class CarService {
         if (!orderListingsEnabled && Boolean.TRUE.equals(car.getAvailableByOrder())) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", car.getId());
         }
+    }
+
+    /** Rewrite legacy {@code make-model-year-id} slugs to {@code id-make-model-year}. */
+    private void ensureCanonicalSlug(Car car) {
+        if (car.getId() == null) {
+            return;
+        }
+        String canonical = slugService.generateCarSlug(car.getMake(), car.getModel(), car.getYear(), car.getId());
+        if (!canonical.equals(car.getSlug())) {
+            car.setSlug(canonical);
+            carRepository.save(car);
+        }
+    }
+
+    /**
+     * Startup/idempotent: migrate all listing slugs to id-prefix format.
+     * @return number of rows updated
+     */
+    @Transactional
+    public int ensureIdPrefixedSlugs() {
+        int updated = 0;
+        var pageable = org.springframework.data.domain.PageRequest.of(0, 200);
+        org.springframework.data.domain.Page<Car> page;
+        do {
+            page = carRepository.findAll(pageable);
+            java.util.List<Car> changed = new java.util.ArrayList<>();
+            for (Car car : page.getContent()) {
+                if (car.getId() == null) {
+                    continue;
+                }
+                String canonical = slugService.generateCarSlug(
+                        car.getMake(), car.getModel(), car.getYear(), car.getId());
+                if (!canonical.equals(car.getSlug())) {
+                    car.setSlug(canonical);
+                    changed.add(car);
+                    updated++;
+                }
+            }
+            if (!changed.isEmpty()) {
+                carRepository.saveAll(changed);
+            }
+            if (page.hasNext()) {
+                pageable = pageable.next();
+            }
+        } while (page.hasNext());
+        return updated;
     }
 
     private static boolean isPubliclyVisible(CarStatus status) {

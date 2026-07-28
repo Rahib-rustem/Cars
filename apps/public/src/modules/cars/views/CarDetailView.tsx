@@ -1,7 +1,7 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import type { Car } from '@cars/types';
-import { formatPrice, formatMileage, formatShortDate, fuelTypeKey, transmissionTypeKey, conditionTypeKey } from '@cars/shared';
+import { formatPrice, formatMileage, formatDateTime, formatListingTitle, fuelTypeKey, transmissionTypeKey, conditionTypeKey, carListingSlug } from '@cars/shared';
 import {
   carListingSchema,
   makeHubPath,
@@ -13,14 +13,15 @@ import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { CarIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
-import { RichTextViewer } from '@cars/ui/rich-text-editor';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { ContactSellerSection } from '../components/ContactSellerSection';
+import { CarDescriptionSection } from '../components/CarDescriptionSection';
 import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
 import { ListingDetailActions } from '../components/ListingDetailActions';
+import { ListingIdChip } from '../components/ListingIdChip';
 import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
 import { carsApi } from '../services/carsApi';
 
@@ -37,6 +38,10 @@ function resolveSellerName(car: Car, fallback: string): string {
   return car.contactName?.trim() || car.dealerName || car.ownerName || fallback;
 }
 
+function hpLabel(hp: number, unit: string): string {
+  return `${hp} ${unit}`;
+}
+
 interface CarDetailViewProps {
   slug: string;
 }
@@ -49,11 +54,19 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const car = await getCar(slug);
   if (!car) notFound();
 
+  const canonicalSlug = carListingSlug(car);
+  if (slug !== canonicalSlug) {
+    redirect(withLocale(locale, `/elanlar/${canonicalSlug}`));
+  }
+
   const isSold = car.status === 'SOLD';
   const sellerName = resolveSellerName(car, t('car.seller.private'));
   const sellerPhone = resolveSellerPhone(car);
   const priceCurrency = car.priceCurrency ?? 'AZN';
-  const listingTitle = `${car.make} ${car.model}`;
+  const listingTitle = formatListingTitle(car, {
+    yearSuffix: t('car.yearSuffix'),
+    km: t('listing.unit.km'),
+  });
 
   const galleryItems: CarPhotoGalleryItem[] = (() => {
     const images: CarPhotoGalleryItem[] = car.media
@@ -80,6 +93,19 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     return items;
   })();
 
+  const marketLabel = car.marketName?.trim() || car.marketId?.trim() || null;
+  const generationLabel = car.generationName?.trim() || null;
+  const modificationLabel = car.modificationName?.trim() || null;
+  const extras = (car.extras ?? []).map((e) => e.trim()).filter(Boolean);
+  const sideHighlights = [
+    car.barterPossible ? t('badge.barter') : null,
+    car.creditRate != null
+      ? t('car.credit.rate', { rate: String(car.creditRate) })
+      : car.creditAvailable
+        ? t('badge.credit')
+        : null,
+  ].filter(Boolean) as string[];
+
   const specs = [
     { label: t('car.year'),         value: car.year },
     { label: t('car.mileage'),      value: formatMileage(car.mileage, locale) },
@@ -89,11 +115,18 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     car.hasHit      ? { label: t('car.condition.hasHit'), value: t('common.yes') } : null,
     car.painted     ? { label: t('car.condition.painted'), value: t('common.yes') } : null,
     car.forParts    ? { label: t('car.condition.forParts'), value: t('common.yes') } : null,
+    car.bodyType    ? { label: t('car.body'), value: car.bodyType } : null,
+    generationLabel ? { label: t('car.generation'), value: generationLabel } : null,
+    modificationLabel ? { label: t('car.modification'), value: modificationLabel } : null,
+    car.drivetrain  ? { label: t('car.drivetrain'), value: car.drivetrain } : null,
     car.engineSize  ? { label: t('car.engine'), value: `${car.engineSize / 1000}L` } : null,
-    car.horsepower  ? { label: t('car.hp'),     value: `${car.horsepower} hp` }      : null,
-    car.color       ? { label: t('car.color'),  value: car.color }                   : null,
-    car.doors       ? { label: t('car.doors'),  value: car.doors }                   : null,
-    car.vin         ? { label: t('car.vin'),    value: car.vin }                     : null,
+    car.horsepower  ? { label: t('car.hp'), value: hpLabel(car.horsepower, t('car.hp.unit')) } : null,
+    car.color       ? { label: t('car.color'),  value: car.color } : null,
+    car.doors       ? { label: t('car.doors'),  value: car.doors } : null,
+    car.seats       ? { label: t('car.seats'),  value: car.seats } : null,
+    marketLabel     ? { label: t('car.market'), value: marketLabel } : null,
+    car.country     ? { label: t('car.country'), value: car.country } : null,
+    car.vin         ? { label: t('car.vin'),    value: car.vin } : null,
   ].filter(Boolean) as { label: string; value: string | number }[];
 
   const makePath = withLocale(locale, makeHubPath(car.make));
@@ -102,10 +135,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
 
   const crumbItems = [
     { label: t('nav.home'), href: withLocale(locale, '/') },
-    { label: t('nav.cars'), href: withLocale(locale, '/elanlar') },
     { label: car.make, href: makePath },
     { label: car.model, href: modelPath },
-    { label: listingTitle, href: withLocale(locale, `/elanlar/${car.slug}`) },
   ];
 
   return (
@@ -113,11 +144,14 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
       <JsonLd data={[carListingSchema(car)]} />
 
       <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <Breadcrumbs
-          items={crumbItems}
-          ariaLabel={t('nav.breadcrumb')}
-          className="mb-6"
-        />
+        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <Breadcrumbs
+            items={crumbItems}
+            ariaLabel={t('nav.breadcrumb')}
+            className="mb-0"
+          />
+          <ListingIdChip listingId={car.id} className="sm:shrink-0" />
+        </div>
 
         {isSold && (
           <SoldListingBanner
@@ -139,22 +173,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
           <h1 className="mt-3 text-2xl font-bold text-gray-900 sm:text-3xl">
             {listingTitle}
           </h1>
-          <p className="mt-1 text-gray-500">
-            {car.year}
-            {cityPath ? (
-              <>
-                {' · '}
-                <Link href={cityPath} className="hover:text-primary-600 hover:underline">
-                  {car.location}
-                </Link>
-              </>
-            ) : null}
-          </p>
-          {car.createdAt ? (
-            <p className="mt-1 text-xs text-gray-400">
-              <time dateTime={car.createdAt}>{formatShortDate(car.createdAt, localeTag)}</time>
-            </p>
-          ) : null}
         </header>
 
         <div className="grid gap-8 lg:grid-cols-3">
@@ -185,25 +203,36 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 {specs.map((s) => (
                   <div key={s.label}>
                     <dt className="text-xs text-gray-500">{s.label}</dt>
-                    <dd className="mt-0.5 font-medium text-gray-900">{s.value}</dd>
+                    <dd className="mt-0.5 break-words font-medium text-gray-900">{s.value}</dd>
                   </div>
                 ))}
               </dl>
             </section>
 
-            {!isEmptyHtml(car.description ?? '') && (
-              <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-description-heading">
-                <h2 id="car-description-heading" className="mb-3 font-semibold text-gray-900">{t('car.description')}</h2>
-                <RichTextViewer html={car.description!} />
+            {extras.length > 0 && (
+              <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-extras-heading">
+                <h2 id="car-extras-heading" className="mb-3 font-semibold text-gray-900">{t('car.extras')}</h2>
+                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {extras.map((item) => (
+                    <li key={item} className="flex gap-2 text-sm text-gray-700">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-500" aria-hidden />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </section>
+            )}
+
+            {!isEmptyHtml(car.description ?? '') && (
+              <CarDescriptionSection html={car.description!} />
             )}
           </div>
 
-          <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
+          <aside className="space-y-4 lg:sticky lg:top-3 lg:self-start">
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
               <ListingDetailActions
                 carId={car.id}
-                slug={car.slug ?? String(car.id)}
+                slug={canonicalSlug}
                 title={`${car.year} ${car.make} ${car.model}`}
               />
 
@@ -224,6 +253,38 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               <p className="mt-3 text-xs text-gray-400">
                 {t('car.views.count', { count: String(car.viewCount) })}
               </p>
+
+              <div className="mt-4 space-y-2 border-t border-gray-100 pt-4 text-sm">
+                {cityPath ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-gray-500">{t('car.location')}</span>
+                    <Link href={cityPath} className="font-medium text-gray-900 hover:text-primary-600 hover:underline">
+                      {car.location}
+                    </Link>
+                  </div>
+                ) : null}
+                {car.createdAt ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-gray-500">{t('car.publishedAt')}</span>
+                    <time className="text-right font-medium text-gray-900" dateTime={car.createdAt}>
+                      {formatDateTime(car.createdAt, localeTag)}
+                    </time>
+                  </div>
+                ) : null}
+              </div>
+
+              {sideHighlights.length > 0 ? (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {sideHighlights.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full bg-primary-50 px-3 py-1 text-sm font-medium text-primary-700"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </div>
 
             {isSold ? (
@@ -235,6 +296,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               <ContactSellerSection
                 listingId={car.id}
                 sellerName={sellerName}
+                showSellerRole={false}
                 sellerPhone={sellerPhone}
                 dealerSlug={car.dealerSlug}
                 dealerVerified={car.dealerVerified}

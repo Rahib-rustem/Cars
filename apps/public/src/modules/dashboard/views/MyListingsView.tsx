@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Button, Badge, FilterPills, EmptyState, Alert, ListingRowsSkeleton } from '@/design-system';
 import { CarIcon, PlusIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { formatPrice, formatMileage, formatShortDate } from '@cars/shared';
+import { formatPrice, formatMileage, formatShortDate, carListingSlug } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
 import { ListingActionsMenu } from '../components/ListingActionsMenu';
@@ -101,7 +101,7 @@ export function MyListingsView() {
             {page.content.map((car) => (
               <li key={car.id} className="relative flex flex-wrap items-start gap-4 p-4">
                 <Link
-                  href={`/elanlar/${car.slug}`}
+                  href={`/elanlar/${carListingSlug(car)}`}
                   className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100"
                 >
                   {car.primaryImageUrl ? (
@@ -116,7 +116,7 @@ export function MyListingsView() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
-                      href={`/elanlar/${car.slug}`}
+                      href={`/elanlar/${carListingSlug(car)}`}
                       className="font-semibold text-gray-900 hover:text-primary-600"
                     >
                       {car.make} {car.model} {car.year}

@@ -1,5 +1,6 @@
 package com.cars.vehicle;
 
+import com.cars.vehicle.dto.ListingCatalogDisplay;
 import com.cars.vehicle.dto.VehicleColorResponse;
 import com.cars.vehicle.dto.VehicleFuelTypeResponse;
 import com.cars.vehicle.dto.VehicleGenerationResponse;
@@ -1415,5 +1416,206 @@ public class VehicleCatalogService {
             return "";
         }
         return query.trim().toLowerCase(Locale.ROOT).replace('-', ' ').replaceAll("\\s+", " ");
+    }
+
+    /**
+     * Resolve generation / modification / market display names for a listing.
+     * Safe to call on every detail view — in-memory catalog + optional generation shard.
+     */
+    public ListingCatalogDisplay resolveListingCatalogDisplay(
+            String makeName,
+            String modelName,
+            String generationId,
+            String modificationId,
+            String marketId,
+            java.util.List<String> extras
+    ) {
+        String marketName = resolveOptionName(catalog != null ? catalog.getMarkets() : null, marketId);
+        List<String> extraNames = resolveExtraNames(extras);
+
+        if (!StringUtils.hasText(generationId) && !StringUtils.hasText(modificationId)) {
+            return new ListingCatalogDisplay(null, null, marketName, extraNames);
+        }
+
+        String makeId = findMakeIdByName(makeName);
+        if (makeId == null) {
+            return new ListingCatalogDisplay(null, null, marketName, extraNames);
+        }
+
+        VehicleGenerationsFile file = loadGenerationsForMake(makeId);
+        if (file == null || file.getModels() == null || file.getModels().isEmpty()) {
+            return new ListingCatalogDisplay(null, null, marketName, extraNames);
+        }
+
+        String modelId = findModelIdByName(makeId, modelName);
+        List<VehicleModelGenerationsEntry> pool = new ArrayList<>();
+        if (StringUtils.hasText(modelId)) {
+            VehicleModelGenerationsEntry matched = findModelGenerations(makeId, modelId);
+            if (matched != null) {
+                pool.add(matched);
+            }
+        }
+        if (pool.isEmpty()) {
+            pool.addAll(file.getModels());
+        }
+
+        String generationName = null;
+        String modificationName = null;
+
+        for (VehicleModelGenerationsEntry modelEntry : pool) {
+            if (modelEntry.getGenerations() == null) {
+                continue;
+            }
+            for (VehicleGenerationEntry generation : modelEntry.getGenerations()) {
+                if (StringUtils.hasText(generationId) && generationId.equals(generation.getId())) {
+                    generationName = generation.getName();
+                }
+                if (StringUtils.hasText(modificationId) && generation.getCategories() != null) {
+                    for (VehicleGenerationCategoryEntry category : generation.getCategories()) {
+                        if (category.getModifications() == null) {
+                            continue;
+                        }
+                        for (VehicleModificationEntry mod : category.getModifications()) {
+                            if (modificationId.equals(mod.getId())) {
+                                modificationName = StringUtils.hasText(mod.getOptionName())
+                                        ? mod.getOptionName()
+                                        : buildModificationLabel(mod);
+                                if (!StringUtils.hasText(generationName) && StringUtils.hasText(mod.getGenerationName())) {
+                                    generationName = mod.getGenerationName();
+                                }
+                                if (!StringUtils.hasText(generationName)
+                                        && StringUtils.hasText(generation.getName())) {
+                                    generationName = generation.getName();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (generationName != null && (modificationName != null || !StringUtils.hasText(modificationId))) {
+                break;
+            }
+        }
+
+        return new ListingCatalogDisplay(generationName, modificationName, marketName, extraNames);
+    }
+
+    private List<String> resolveExtraNames(List<String> extras) {
+        if (extras == null || extras.isEmpty()) {
+            return List.of();
+        }
+        List<VehicleOptionEntry> catalogExtras = catalog != null ? catalog.getExtras() : null;
+        List<String> names = new ArrayList<>();
+        for (String raw : extras) {
+            if (!StringUtils.hasText(raw)) {
+                continue;
+            }
+            String trimmed = raw.trim();
+            String name = resolveOptionName(catalogExtras, trimmed);
+            if (name != null && name.equals(trimmed) && catalogExtras != null) {
+                name = catalogExtras.stream()
+                        .filter(o -> trimmed.equalsIgnoreCase(o.getName()))
+                        .map(VehicleOptionEntry::getName)
+                        .findFirst()
+                        .orElse(name);
+            }
+            if (StringUtils.hasText(name)) {
+                names.add(name);
+            }
+        }
+        return names;
+    }
+
+    private String findMakeIdByName(String makeName) {
+        if (!StringUtils.hasText(makeName) || catalog == null || catalog.getMakes() == null) {
+            return null;
+        }
+        String normalized = normalizeLabel(makeName);
+        return catalog.getMakes().stream()
+                .filter(m -> StringUtils.hasText(m.getName()) && normalizeLabel(m.getName()).equals(normalized))
+                .map(VehicleMakeEntry::getId)
+                .findFirst()
+                .orElse(null);
+    }
+
+    private String findModelIdByName(String makeId, String modelName) {
+        if (!StringUtils.hasText(modelName)) {
+            return null;
+        }
+        String normalized = normalizeLabel(modelName);
+        VehicleMakeEntry make = makesById.get(makeId);
+        if (make != null) {
+            if (make.getModels() != null) {
+                for (VehicleModelEntry m : make.getModels()) {
+                    if (StringUtils.hasText(m.getName()) && normalizeLabel(m.getName()).equals(normalized)) {
+                        return m.getId();
+                    }
+                }
+            }
+            if (make.getModelGroups() != null) {
+                for (VehicleModelGroupEntry group : make.getModelGroups()) {
+                    if (group.getModels() == null) {
+                        continue;
+                    }
+                    for (VehicleModelEntry m : group.getModels()) {
+                        if (StringUtils.hasText(m.getName()) && normalizeLabel(m.getName()).equals(normalized)) {
+                            return m.getId();
+                        }
+                    }
+                }
+            }
+        }
+        VehicleGenerationsFile file = loadGenerationsForMake(makeId);
+        if (file != null && file.getModels() != null) {
+            for (VehicleModelGenerationsEntry entry : file.getModels()) {
+                if (StringUtils.hasText(entry.getModelName())
+                        && normalizeLabel(entry.getModelName()).equals(normalized)) {
+                    return entry.getModelId();
+                }
+            }
+        }
+        return null;
+    }
+
+    private static String resolveOptionName(List<VehicleOptionEntry> options, String raw) {
+        if (!StringUtils.hasText(raw) || options == null) {
+            return null;
+        }
+        String trimmed = raw.trim();
+        String byId = options.stream()
+                .filter(o -> trimmed.equals(o.getId()))
+                .map(VehicleOptionEntry::getName)
+                .filter(StringUtils::hasText)
+                .findFirst()
+                .orElse(null);
+        if (byId != null) {
+            return byId;
+        }
+        return options.stream()
+                .filter(o -> StringUtils.hasText(o.getName()) && trimmed.equalsIgnoreCase(o.getName()))
+                .map(VehicleOptionEntry::getName)
+                .findFirst()
+                .orElse(trimmed);
+    }
+
+    private static String buildModificationLabel(VehicleModificationEntry mod) {
+        StringBuilder sb = new StringBuilder();
+        if (mod.getEngineCapacityLiters() != null) {
+            sb.append(mod.getEngineCapacityLiters()).append('L');
+        } else if (mod.getEngineVolumeCc() != null) {
+            sb.append(mod.getEngineVolumeCc()).append(" cc");
+        }
+        if (StringUtils.hasText(mod.getFuelTypeName())) {
+            if (!sb.isEmpty()) sb.append(" · ");
+            sb.append(mod.getFuelTypeName());
+        }
+        if (StringUtils.hasText(mod.getTransmissionName())) {
+            if (!sb.isEmpty()) sb.append(" · ");
+            sb.append(mod.getTransmissionName());
+        } else if (StringUtils.hasText(mod.getGearName())) {
+            if (!sb.isEmpty()) sb.append(" · ");
+            sb.append(mod.getGearName());
+        }
+        return sb.isEmpty() ? mod.getId() : sb.toString();
     }
 }

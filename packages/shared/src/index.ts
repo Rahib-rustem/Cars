@@ -79,6 +79,39 @@ export function formatGroupedDigits(value: string | number): string {
   return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
 }
 
+interface ListingTitleInput {
+  make?: string | null;
+  model?: string | null;
+  engineSize?: number | null;
+  year?: number | null;
+  mileage?: number | null;
+}
+
+interface ListingTitleLabels {
+  yearSuffix: string;
+  km: string;
+}
+
+export function formatListingTitle(
+  car: ListingTitleInput,
+  labels: ListingTitleLabels,
+): string {
+  const title = [car.make, car.model].filter(Boolean).join(' ').trim();
+  const parts = [title];
+
+  if (car.engineSize) {
+    parts.push(`${(car.engineSize / 1000).toFixed(1)} L`);
+  }
+  if (car.year) {
+    parts.push(`${car.year} ${labels.yearSuffix}`.trim());
+  }
+  if (car.mileage != null) {
+    parts.push(`${formatGroupedDigits(car.mileage)} ${labels.km}`.trim());
+  }
+
+  return parts.filter(Boolean).join(', ');
+}
+
 /** Strip grouping from a formatted number input. */
 export function parseGroupedDigits(value: string): string {
   return value.replace(/\D/g, '');
@@ -126,6 +159,8 @@ export {
   transmissionTypeKey,
   conditionTypeKey,
 } from './carLabels';
+
+export { carListingSlug } from './seo/listingSlug';
 
 // ─────────────────────────────────────────────
 // Storage helpers (safe for SSR)

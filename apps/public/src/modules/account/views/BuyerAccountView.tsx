@@ -14,7 +14,7 @@ import {
 import { CarIcon, PlusIcon, EyeIcon } from '@cars/ui/icons';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { formatPrice, formatMileage, formatShortDate } from '@cars/shared';
+import { formatPrice, formatMileage, formatShortDate, carListingSlug } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { accountApi, type AccountSummary } from '../services/accountApi';
 import { ListingActionsMenu } from '@/modules/dashboard/components/ListingActionsMenu';
@@ -143,7 +143,7 @@ export function BuyerAccountView() {
                   className="group relative flex gap-3 p-3.5 transition-colors hover:bg-gray-50/80 sm:gap-4 sm:p-4"
                 >
                   <Link
-                    href={`/elanlar/${car.slug}`}
+                    href={`/elanlar/${carListingSlug(car)}`}
                     className="relative h-[4.5rem] w-[6.5rem] shrink-0 overflow-hidden rounded-xl bg-gray-100 sm:h-20 sm:w-28"
                   >
                     {car.primaryImageUrl ? (
@@ -164,7 +164,7 @@ export function BuyerAccountView() {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
-                          href={`/elanlar/${car.slug}`}
+                          href={`/elanlar/${carListingSlug(car)}`}
                           className="truncate text-[15px] font-semibold text-gray-900 hover:text-primary-700"
                         >
                           {car.make} {car.model} {car.year}

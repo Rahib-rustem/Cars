@@ -8,9 +8,11 @@ import {
   formatPrice,
   formatMileage,
   formatListingCardTime,
+  formatListingTitle,
   formatShortDate,
   fuelTypeKey,
   transmissionTypeKey,
+  carListingSlug,
 } from '@cars/shared';
 import { ListingImageBadges } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
@@ -39,11 +41,11 @@ function listingImageUrl(car: Car): string | null {
 
 export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProps) {
   const { t, locale } = useI18n();
-  const href = localizeHref(
-    locale,
-    car.slug ? `/elanlar/${car.slug}` : `/elanlar/${car.id}`,
-  );
-  const title = `${car.make} ${car.model}`;
+  const href = localizeHref(locale, `/elanlar/${carListingSlug(car)}`);
+  const title = formatListingTitle(car, {
+    yearSuffix: t('car.yearSuffix'),
+    km: t('listing.unit.km'),
+  });
   const location = car.location?.trim() || null;
   const videoUrl = listingVideoUrl(car);
   const imageUrl = listingImageUrl(car);

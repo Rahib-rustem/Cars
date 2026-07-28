@@ -9,6 +9,7 @@ import com.cars.auth.RefreshTokenService;
 import com.cars.car.*;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import com.cars.common.SlugService;
 import com.cars.content.FrontendRevalidateService;
 import com.cars.dealer.*;
 import com.cars.dealer.dto.DealerSalonResponse;
@@ -38,6 +39,7 @@ public class AdminService {
 
     private final CarRepository carRepository;
     private final CarService carService;
+    private final SlugService slugService;
     private final DealerRepository dealerRepository;
     private final DealerBrandAuthorizationRepository dealerBrandAuthorizationRepository;
     private final DealerService dealerService;
@@ -150,6 +152,11 @@ public class AdminService {
         Car car = getCarOrThrow(id);
         car.setStatus(CarStatus.ACTIVE);
         car.setRejectionReason(null);
+        String canonical = slugService.generateCarSlug(
+                car.getMake(), car.getModel(), car.getYear(), car.getId());
+        if (!canonical.equals(car.getSlug())) {
+            car.setSlug(canonical);
+        }
         Car saved = carRepository.save(car);
         aiModerationEventRepository.save(AiModerationEvent.builder()
                 .carId(saved.getId())

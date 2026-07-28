@@ -13,6 +13,7 @@ interface Props {
   sending?: boolean;
   error?: string;
   maxLength?: number;
+  autoFocus?: boolean;
 }
 
 export function InquiryChatComposer({
@@ -23,6 +24,7 @@ export function InquiryChatComposer({
   sending,
   error,
   maxLength = 2000,
+  autoFocus = false,
 }: Props) {
   const { t } = useI18n();
   const locked = Boolean(disabled);
@@ -58,6 +60,7 @@ export function InquiryChatComposer({
             onKeyDown={handleKeyDown}
             rows={2}
             disabled={sending || locked}
+            autoFocus={autoFocus}
             className="min-h-[2.75rem] resize-none"
           />
         </div>

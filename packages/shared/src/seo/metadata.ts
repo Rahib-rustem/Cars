@@ -3,6 +3,7 @@ import { formatMileage, formatPrice, fuelTypeKey } from '../index';
 import { getT, type Locale } from '../i18n';
 import { DEFAULT_LOCALE } from '../i18n/runtime';
 import { hreflangLanguages, withLocale } from './localeUrl';
+import { carListingSlug } from './listingSlug';
 import { listingPath, PATH_SHOWROOMS } from './paths';
 import { absoluteUrl, defaultOgImage, SITE_NAME } from './site';
 
@@ -38,7 +39,7 @@ export interface PageMeta {
 
 export function buildCarPageMeta(car: Car, locale: Locale = DEFAULT_LOCALE): PageMeta {
   const t = getT(locale);
-  const path = listingPath(car.slug ?? String(car.id));
+  const path = listingPath(carListingSlug(car));
   const title = `${car.year} ${car.make} ${car.model} — ${formatPrice(car.price, car.priceCurrency ?? 'AZN')}`;
   const description =
     car.description?.slice(0, 155) ??

@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import { ChatPanelSkeleton } from '@/design-system';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Button, ChatPanelSkeleton } from '@/design-system';
+import { MailIcon, PhoneIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -13,6 +14,8 @@ import { InquiryOtpModal } from './InquiryOtpModal';
 interface Props {
   listingId: number;
   sellerName?: string;
+  /** When false, counterpart role label is omitted (avoids “Satıcı / Fərdi satıcı”). */
+  showSellerRole?: boolean;
   sellerPhone?: string | null;
   dealerSlug?: string | null;
   dealerVerified?: boolean | null;
@@ -20,9 +23,15 @@ interface Props {
   ownerId?: number | null;
 }
 
+function obfuscatePhone(phone: string): string {
+  if (phone.length <= 6) return '••••••';
+  return `${phone.slice(0, 4)}${'•'.repeat(Math.max(phone.length - 7, 3))}${phone.slice(-3)}`;
+}
+
 export function ContactSellerSection({
   listingId,
   sellerName,
+  showSellerRole = true,
   sellerPhone,
   dealerSlug,
   dealerVerified,
@@ -38,6 +47,9 @@ export function ContactSellerSection({
   const [pendingMessage, setPendingMessage] = useState('');
   const [thread, setThread] = useState<Inquiry | null>(null);
   const [loadingThread, setLoadingThread] = useState(false);
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [phoneRevealed, setPhoneRevealed] = useState(false);
+  const openedRef = useRef(false);
 
   const isOwnListing =
     Boolean(user) &&
@@ -79,7 +91,15 @@ export function ContactSellerSection({
   }, [loadThread, isAuthenticated, isOwnListing]);
 
   const messages = thread?.messages ?? [];
-  const name = sellerName?.trim() || t('inquiry.role.seller');
+  const name = sellerName?.trim() || t('car.seller.private');
+  const roleLabel = showSellerRole ? t('car.seller') : '';
+
+  useEffect(() => {
+    if (messages.length > 0 && !openedRef.current) {
+      openedRef.current = true;
+      setComposerOpen(true);
+    }
+  }, [messages.length]);
 
   async function sendMessage(text: string) {
     setStatus(AsyncStatus.LOADING);
@@ -135,12 +155,62 @@ export function ContactSellerSection({
     return <ChatPanelSkeleton className="rounded-2xl" />;
   }
 
+  if (!composerOpen) {
+    return (
+      <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-card">
+        {roleLabel ? <p className="text-xs text-gray-500">{roleLabel}</p> : null}
+        <p className={roleLabel ? 'mt-0.5 text-base font-semibold text-gray-900' : 'text-base font-semibold text-gray-900'}>
+          {name}
+        </p>
+        {sellerPhone ? (
+          <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50 px-3 py-3">
+            <div className="flex min-w-0 items-center gap-2 text-sm text-gray-800">
+              <PhoneIcon size={16} className="shrink-0 text-primary-600" />
+              <span className="font-medium tabular-nums">
+                {phoneRevealed ? sellerPhone : obfuscatePhone(sellerPhone)}
+              </span>
+            </div>
+          </div>
+        ) : null}
+        <div className={sellerPhone ? 'mt-4 grid grid-cols-2 gap-2' : 'mt-4'}>
+          {sellerPhone ? (
+            phoneRevealed ? (
+              <Button size="md" variant="secondary" className="whitespace-nowrap" asChild>
+                <a href={`tel:${sellerPhone}`}>{t('car.contact.call')}</a>
+              </Button>
+            ) : (
+              <Button
+                size="md"
+                variant="secondary"
+                className="whitespace-nowrap px-3"
+                onClick={() => setPhoneRevealed(true)}
+              >
+                {t('car.contact.showPhone')}
+              </Button>
+            )
+          ) : (
+            null
+          )}
+          <Button
+            type="button"
+            size="md"
+            className={sellerPhone ? 'whitespace-nowrap px-3' : 'w-full whitespace-nowrap'}
+            onClick={() => setComposerOpen(true)}
+          >
+            <MailIcon size={16} className="mr-2" />
+            {t('inquiry.message')}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       <InquiryChatPanel
         viewer="BUYER"
         counterpartName={name}
-        counterpartRole={t('car.seller')}
+        counterpartRole={roleLabel}
         messages={messages}
         draft={draft}
         onDraftChange={setDraft}
@@ -152,6 +222,7 @@ export function ContactSellerSection({
         dealerVerified={dealerVerified}
         emptyHint={t('inquiry.startHint')}
         variant="card"
+        autoFocusComposer
       />
 
       <InquiryOtpModal

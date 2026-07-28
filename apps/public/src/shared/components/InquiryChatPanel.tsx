@@ -38,6 +38,8 @@ export interface InquiryChatPanelProps {
   emptyHint?: string;
   className?: string;
   variant?: 'page' | 'card';
+  /** Focus the message textarea when the panel mounts. */
+  autoFocusComposer?: boolean;
 }
 
 export function InquiryChatPanel({
@@ -60,6 +62,7 @@ export function InquiryChatPanel({
   emptyHint,
   className = '',
   variant = 'card',
+  autoFocusComposer = false,
 }: InquiryChatPanelProps) {
   const { t } = useI18n();
   const [phoneRevealed, setPhoneRevealed] = useState(false);
@@ -88,7 +91,7 @@ export function InquiryChatPanel({
             </Button>
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-xs text-gray-500">{counterpartRole}</p>
+            {counterpartRole ? <p className="text-xs text-gray-500">{counterpartRole}</p> : null}
             <div className="flex min-w-0 items-center gap-1.5">
               {PUBLIC_SHOWROOM_PROGRAM_ENABLED && dealerSlug ? (
                 <Link
@@ -168,6 +171,7 @@ export function InquiryChatPanel({
         onSend={onSend}
         sending={sending}
         error={error}
+        autoFocus={autoFocusComposer}
       />
     </div>
   );

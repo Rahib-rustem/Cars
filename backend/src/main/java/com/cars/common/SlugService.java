@@ -11,8 +11,8 @@ import java.util.regex.Pattern;
 
 /**
  * Generates URL-safe slugs for cars and dealers.
- * Format: {make}-{model}-{year}-{id}
- * Examples: toyota-camry-2022-143, bmw-3-seriya-2021-88
+ * Car format: {id}-{make}-{model}-{year} (id first — unique, unambiguous).
+ * Examples: 143-toyota-camry-2022, 88-bmw-3-seriya-2021
  */
 @Service
 @RequiredArgsConstructor
@@ -24,15 +24,53 @@ public class SlugService {
     private static final Pattern NON_LATIN        = Pattern.compile("[^\\w-]");
     private static final Pattern WHITESPACE        = Pattern.compile("\\s+");
     private static final Pattern MULTIPLE_DASHES   = Pattern.compile("-{2,}");
+    /** New canonical: leading numeric id. */
+    private static final Pattern LEADING_ID        = Pattern.compile("^(\\d+)(?:-|$)");
+    /** Legacy: trailing numeric id ({make}-{model}-{year}-{id}). */
+    private static final Pattern TRAILING_ID       = Pattern.compile("-(\\d+)$");
 
     // ─────────────────────────────────────────────
-    // Car slug: {make}-{model}-{year}-{id}
+    // Car slug: {id}-{make}-{model}-{year}
     // ─────────────────────────────────────────────
 
     public String generateCarSlug(String make, String model, Integer year, Long id) {
         String base = make + " " + model + " " + year;
-        String slug = toSlug(base) + "-" + id;
-        return slug;
+        return id + "-" + toSlug(base);
+    }
+
+    /**
+     * Extract listing id from a car slug when present.
+     * Supports canonical {@code 39-mercedes-...} and legacy {@code ...-2020-39}.
+     */
+    public Long extractCarIdFromSlug(String slug) {
+        if (slug == null || slug.isBlank()) {
+            return null;
+        }
+        String trimmed = slug.trim();
+        if (trimmed.chars().allMatch(Character::isDigit)) {
+            try {
+                return Long.parseLong(trimmed);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        var leading = LEADING_ID.matcher(trimmed);
+        if (leading.find()) {
+            try {
+                return Long.parseLong(leading.group(1));
+            } catch (NumberFormatException ignored) {
+                // fall through
+            }
+        }
+        var trailing = TRAILING_ID.matcher(trimmed);
+        if (trailing.find()) {
+            try {
+                return Long.parseLong(trailing.group(1));
+            } catch (NumberFormatException ignored) {
+                return null;
+            }
+        }
+        return null;
     }
 
     // ─────────────────────────────────────────────

@@ -43,6 +43,8 @@ export interface ListingPhotoGalleryProps {
   className?: string;
 }
 
+const INLINE_VISIBLE_THUMBS = 7;
+
 const DEFAULT_LABELS: ListingPhotoGalleryLabels = {
   previous: 'Previous',
   next: 'Next',
@@ -225,6 +227,9 @@ interface ThumbnailStripProps {
   alt: string;
   index: number;
   onSelect: (index: number) => void;
+  onOverflowClick?: (index: number) => void;
+  onPreview?: (index: number) => void;
+  onPreviewEnd?: () => void;
   labels: ListingPhotoGalleryLabels;
   renderImage: (props: GalleryImageRenderProps) => React.ReactNode;
   variant?: 'inline' | 'lightbox';
@@ -235,27 +240,57 @@ function ThumbnailStrip({
   alt,
   index,
   onSelect,
+  onOverflowClick,
+  onPreview,
+  onPreviewEnd,
   labels,
   renderImage,
   variant = 'inline',
 }: ThumbnailStripProps) {
   const { stripRef, canScrollLeft, canScrollRight, scrollBy, update } = useThumbScroll();
   const isLightbox = variant === 'lightbox';
+  const inlineOverflow = !isLightbox && photos.length > INLINE_VISIBLE_THUMBS;
+  const visibleThumbs = React.useMemo(() => {
+    if (isLightbox || !inlineOverflow) {
+      return photos.map((photo, photoIndex) => ({
+        photo,
+        photoIndex,
+        extraCount: 0,
+      }));
+    }
+    const baseCount = INLINE_VISIBLE_THUMBS - 1;
+    return [
+      ...photos.slice(0, baseCount).map((photo, photoIndex) => ({
+        photo,
+        photoIndex,
+        extraCount: 0,
+      })),
+      {
+        photo: photos[baseCount],
+        photoIndex: baseCount,
+        extraCount: photos.length - INLINE_VISIBLE_THUMBS,
+      },
+    ];
+  }, [inlineOverflow, isLightbox, photos]);
 
   React.useEffect(() => {
+    if (!isLightbox) return;
     update();
     stripRef.current?.children[index]?.scrollIntoView({
       behavior: 'smooth',
       block: 'nearest',
       inline: 'center',
     });
-  }, [index, update, stripRef]);
+  }, [index, isLightbox, update, stripRef]);
 
   if (photos.length <= 1) return null;
 
   return (
-    <div className={cn('relative', isLightbox ? 'px-11' : 'px-9')}>
-      {canScrollLeft && (
+    <div
+      className={cn('relative', isLightbox ? 'px-11' : undefined)}
+      onMouseLeave={onPreviewEnd}
+    >
+      {isLightbox && canScrollLeft && (
         <button
           type="button"
           aria-label={labels.scrollLeft}
@@ -270,7 +305,7 @@ function ThumbnailStrip({
           <ChevronLeftIcon size={16} />
         </button>
       )}
-      {canScrollRight && (
+      {isLightbox && canScrollRight && (
         <button
           type="button"
           aria-label={labels.scrollRight}
@@ -286,17 +321,18 @@ function ThumbnailStrip({
         </button>
       )}
 
-      {/* Selection uses a colored frame (padding), not ring-offset — never clipped by overflow-x */}
       <div
         ref={stripRef}
         role="tablist"
         aria-label={labels.thumbnails}
         className={cn(
-          'flex gap-2 overflow-x-auto scroll-smooth py-0.5',
-          isLightbox ? '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : '[scrollbar-width:thin]',
+          'flex gap-2 py-0.5',
+          isLightbox
+            ? 'overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+            : 'overflow-hidden',
         )}
       >
-        {photos.map((photo, photoIndex) => {
+        {visibleThumbs.map(({ photo, photoIndex, extraCount }) => {
           const active = photoIndex === index;
           return (
             <button
@@ -309,28 +345,46 @@ function ThumbnailStrip({
                   ? `${alt} ${labels.video}`
                   : `${alt} ${photoIndex + 1}`
               }
-              onClick={() => onSelect(photoIndex)}
+              onClick={() => {
+                if (!isLightbox && extraCount > 0) {
+                  onOverflowClick?.(photoIndex);
+                  return;
+                }
+                onSelect(photoIndex);
+              }}
+              onMouseEnter={() => onPreview?.(photoIndex)}
+              onFocus={() => onPreview?.(photoIndex)}
               className={cn(
-                'shrink-0 rounded-lg p-[3px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset',
+                'relative shrink-0 transition focus:outline-none focus-visible:outline-none',
                 isLightbox
-                  ? 'focus-visible:ring-white'
-                  : 'focus-visible:ring-primary-500',
-                active
-                  ? isLightbox
-                    ? 'bg-white'
-                    : 'bg-primary-600'
-                  : isLightbox
-                    ? 'bg-transparent opacity-55 hover:opacity-100'
-                    : 'bg-gray-200 opacity-80 hover:opacity-100',
+                  ? cn(
+                      'rounded-lg p-[3px]',
+                      active ? 'bg-white' : 'bg-transparent opacity-55 hover:opacity-100 focus-visible:opacity-100',
+                    )
+                  : active
+                    ? 'opacity-100'
+                    : 'opacity-70 hover:opacity-100 focus-visible:opacity-100',
               )}
             >
-              <span className="relative block h-14 w-14 overflow-hidden rounded-[5px] sm:h-16 sm:w-16">
+              <span
+                className={cn(
+                  'relative block overflow-hidden',
+                  isLightbox
+                    ? 'h-14 w-14 rounded-[5px] sm:h-16 sm:w-16'
+                    : 'h-14 w-14 rounded-lg sm:h-16 sm:w-16',
+                )}
+              >
                 <GalleryThumbnail
                   item={photo}
                   alt={alt}
                   videoLabel={labels.video}
                   renderImage={renderImage}
                 />
+                {!isLightbox && extraCount > 0 ? (
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/55 text-sm font-semibold text-white">
+                    +{extraCount}
+                  </span>
+                ) : null}
               </span>
             </button>
           );
@@ -460,6 +514,9 @@ function GalleryLightbox({
             alt={alt}
             index={index}
             onSelect={onIndexChange}
+            onOverflowClick={onIndexChange}
+            onPreview={onIndexChange}
+            onPreviewEnd={() => onIndexChange(index)}
             labels={labels}
             renderImage={renderImage}
             variant="lightbox"
@@ -480,17 +537,20 @@ export function ListingPhotoGallery({
 }: ListingPhotoGalleryProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
   const [index, setIndex] = React.useState(0);
+  const [previewIndex, setPreviewIndex] = React.useState<number | null>(null);
   const [lightboxOpen, setLightboxOpen] = React.useState(false);
   const [hovered, setHovered] = React.useState(false);
   const galleryRef = React.useRef<HTMLDivElement>(null);
 
   const lastIndex = photos.length - 1;
-  const active = photos[index];
+  const displayIndex = previewIndex ?? index;
+  const active = photos[displayIndex];
   const showControls = photos.length > 1;
 
   const goTo = React.useCallback(
     (next: number) => {
       if (!photos.length) return;
+      setPreviewIndex(null);
       setIndex((next + photos.length) % photos.length);
     },
     [photos.length],
@@ -500,11 +560,17 @@ export function ListingPhotoGallery({
   const goNext = React.useCallback(() => goTo(index + 1), [goTo, index]);
   const swipe = useSwipe(goNext, goPrev, showControls);
 
-  useAdjacentPreload(photos, index);
+  useAdjacentPreload(photos, displayIndex);
 
   React.useEffect(() => {
     if (index > lastIndex) setIndex(Math.max(0, lastIndex));
   }, [index, lastIndex]);
+
+  React.useEffect(() => {
+    if (previewIndex != null && previewIndex > lastIndex) {
+      setPreviewIndex(null);
+    }
+  }, [lastIndex, previewIndex]);
 
   React.useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -539,16 +605,16 @@ export function ListingPhotoGallery({
             {photos.map((photo, photoIndex) => (
               <div
                 key={photo.id}
-                aria-hidden={photoIndex !== index}
+                aria-hidden={photoIndex !== displayIndex}
                 className={cn(
                   'absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none',
-                  photoIndex === index ? 'opacity-100' : 'pointer-events-none opacity-0',
+                  photoIndex === displayIndex ? 'opacity-100' : 'pointer-events-none opacity-0',
                 )}
               >
                 <GalleryMedia
                   item={photo}
                   alt={`${alt} — ${photoIndex + 1}`}
-                  active={photoIndex === index}
+                  active={photoIndex === displayIndex}
                   fill
                   className="absolute inset-0 h-full w-full object-cover"
                   priority={photoIndex === 0}
@@ -596,7 +662,7 @@ export function ListingPhotoGallery({
                   className="pointer-events-none absolute bottom-3 right-3 z-[2] rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm"
                   aria-live="polite"
                 >
-                  {labels.photoOf(index + 1, photos.length)}
+                  {labels.photoOf(displayIndex + 1, photos.length)}
                 </span>
               </>
             )}
@@ -611,8 +677,15 @@ export function ListingPhotoGallery({
           <ThumbnailStrip
             photos={photos}
             alt={alt}
-            index={index}
+            index={displayIndex}
             onSelect={setIndex}
+            onOverflowClick={(photoIndex) => {
+              setPreviewIndex(null);
+              setIndex(photoIndex);
+              setLightboxOpen(true);
+            }}
+            onPreview={setPreviewIndex}
+            onPreviewEnd={() => setPreviewIndex(null)}
             labels={labels}
             renderImage={renderImage}
           />

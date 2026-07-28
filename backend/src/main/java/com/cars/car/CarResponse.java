@@ -31,8 +31,11 @@ public class CarResponse {
     private Integer seats;
     private String generationId;
     private String modificationId;
+    private String generationName;
+    private String modificationName;
     private String drivetrain;
     private String marketId;
+    private String marketName;
     private java.util.List<String> extras;
     private String description;
     private String vin;
@@ -179,5 +182,19 @@ public class CarResponse {
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
                 .toList();
+    }
+
+    /** Attach resolved catalog labels (generation / modification / market / extras names). */
+    public CarResponse withCatalogDisplay(com.cars.vehicle.dto.ListingCatalogDisplay display) {
+        if (display == null) {
+            return this;
+        }
+        this.generationName = display.generationName();
+        this.modificationName = display.modificationName();
+        this.marketName = display.marketName();
+        if (display.extraNames() != null && !display.extraNames().isEmpty()) {
+            this.extras = display.extraNames();
+        }
+        return this;
     }
 }

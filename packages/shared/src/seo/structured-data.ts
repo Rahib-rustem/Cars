@@ -4,6 +4,7 @@ import { fuelTypeKey, transmissionTypeKey } from '../index';
 import { getT } from '../i18n';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '../product/flags';
 import { withLocale } from './localeUrl';
+import { carListingSlug } from './listingSlug';
 import { listingPath, PATH_CATALOG, PATH_SHOWROOMS } from './paths';
 import { absoluteUrl, getSiteUrl, SITE_NAME, SITE_SUPPORT_EMAIL } from './site';
 import { DEFAULT_LOCALE } from '../i18n/runtime';
@@ -59,7 +60,7 @@ export function carListingSchema(car: Car) {
         car.status === 'ACTIVE'
           ? 'https://schema.org/InStock'
           : 'https://schema.org/OutOfStock',
-      url: absoluteUrl(listingPath(car.slug ?? String(car.id))),
+      url: absoluteUrl(listingPath(carListingSlug(car))),
       seller: compact({
         '@type':
           PUBLIC_SHOWROOM_PROGRAM_ENABLED && car.dealerId != null ? 'AutoDealer' : 'Person',
@@ -174,7 +175,7 @@ export function carItemListSchema(
     itemListElement: cars.map((car, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: absoluteUrl(withLocale(locale, listingPath(car.slug ?? String(car.id)))),
+      url: absoluteUrl(withLocale(locale, listingPath(carListingSlug(car)))),
       name: `${car.year} ${car.make} ${car.model}`,
     })),
     url: absoluteUrl(withLocale(locale, listPath)),
