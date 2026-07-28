@@ -25,7 +25,7 @@ export const termsEn: LegalPageContent = {
         '1.2.4. Seller — a private individual or business account who posts a listing.',
         '1.2.5. Dashboard — the user\'s personal area (listings, inquiries, settings).',
         '1.3. Use of the Platform is governed by the laws of Azerbaijan and this agreement.',
-        '1.4. The service is a public offer; acceptance occurs through registration or OTP verification.',
+        '1.4. The service is a public offer; acceptance occurs through registration or SMS code verification.',
         '1.5. The Operator may amend this agreement; the updated version applies once published on the site.',
       ],
     },
@@ -34,10 +34,10 @@ export const termsEn: LegalPageContent = {
       title: '2. Accounts and authentication',
       variant: 'section',
       paragraphs: [
-        '2.1. Buyers authenticate via mobile number and SMS OTP; business accounts via email and password.',
+        '2.1. Buyers sign in with a mobile number and SMS code; business accounts use email and password.',
         '2.2. One buyer account per mobile number.',
         '2.3. Users are responsible for accurate information and account security.',
-        '2.4. Do not share OTP codes, passwords, or login credentials with third parties.',
+        '2.4. Sharing SMS codes, passwords, or login credentials with third parties can lead to unauthorized access and loss of your account information.',
         '2.5. The Operator may restrict or close fake accounts, bots, and accounts that violate the rules.',
       ],
     },
@@ -112,9 +112,9 @@ export const privacyEn: LegalPageContent = {
       title: '2. Data we collect',
       variant: 'section',
       paragraphs: [
-        '2.1. Account data: mobile number (OTP), email and company name (business accounts).',
+        '2.1. Account data: mobile number (SMS verification), email and company name (business accounts).',
         '2.2. Listing data: photos, video, specifications, price, city.',
-        '2.3. Technical data: IP address, browser type, session, language, cookies.',
+        '2.3. Service data: IP address, browser type, session, language, cookies.',
         '2.4. Usage statistics: views, favorites, inquiries.',
       ],
     },
@@ -123,7 +123,7 @@ export const privacyEn: LegalPageContent = {
       title: '3. Purposes of use',
       variant: 'section',
       paragraphs: [
-        '3.1. Account creation and OTP verification.',
+        '3.1. Account creation and SMS code verification.',
         '3.2. Publishing listings, search display, and moderation.',
         '3.3. Delivering buyer–seller inquiries.',
         '3.4. Support, security monitoring, and platform improvement.',
@@ -178,7 +178,7 @@ export const postingRulesEn: LegalPageContent = {
       title: 'General principles',
       variant: 'group',
       paragraphs: [
-        'On Avtoline every listing — free or paid add-ons — must meet the same quality standards. Violations may lead to rejection, removal, or account restrictions. Read this page before posting.',
+        'On Avtoline every listing must meet the same quality standards. Violations may lead to rejection, removal, or account restrictions. Read this page before posting.',
       ],
     },
     {
@@ -187,9 +187,10 @@ export const postingRulesEn: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '1.1. Core features are free at launch; limits prevent spam.',
+        '1.2. Each account may create up to 5 new listings per hour and up to 10 per day.',
+        '1.3. At most 5 listings may be pending review at the same time. If you hit the limit, wait until current listings are reviewed.',
         // TEMP: showroom / dealer tiers paused
         // '1.2. Regular dealer: 5 active listings, 3 new per day, 30-day duration.',
-        '1.2. Active listing and daily post limits apply to reduce spam.',
         // TEMP: showroom program paused — restore with PUBLIC_SHOWROOM_PROGRAM_ENABLED
         // '1.3. Verified salon: 50 active listings, 10 new per day, 90-day duration.',
         '1.4. Multiple active listings for the same car are not allowed.',
@@ -268,8 +269,8 @@ export const postingRulesEn: LegalPageContent = {
       title: '8. Support',
       variant: 'section',
       paragraphs: [
-        '8.1. Technical and moderation: support.avtoline@gmail.com (business days, 09:00–18:00 UTC+4).',
-        '8.2. Include listing ID or your mobile number in your message.',
+        '8.1. Support and moderation: support.avtoline@gmail.com (business days, 09:00–18:00 UTC+4).',
+        '8.2. Include the listing number or your mobile number in your message.',
       ],
     },
   ],

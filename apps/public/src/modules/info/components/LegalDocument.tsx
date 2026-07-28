@@ -29,9 +29,9 @@ export function LegalDocument({ sections, footnotes, footerLinks }: LegalDocumen
           ))}
 
           {section.bullets && section.bullets.length > 0 && (
-            <ul className="mb-3 list-none space-y-2 pl-0">
+            <ul className="mb-3 list-disc space-y-2 pl-5 marker:text-gray-400">
               {section.bullets.map((b) => (
-                <li key={b.slice(0, 48)} className="pl-0">
+                <li key={b.slice(0, 48)} className="pl-1">
                   {b}
                 </li>
               ))}

@@ -1,7 +1,6 @@
-import DOMPurify from 'isomorphic-dompurify';
 import { isEmptyHtml } from './htmlText';
 
-const ALLOWED_TAGS = [
+const ALLOWED_TAGS = new Set([
   'p',
   'br',
   'strong',
@@ -16,10 +15,82 @@ const ALLOWED_TAGS = [
   'li',
   'a',
   'span',
-];
+]);
 
 /** No `style` — CSS injection / tracking via style attributes. */
-const ALLOWED_ATTR = ['href', 'target', 'rel', 'class', 'data-icon'];
+const ALLOWED_ATTR = new Set(['href', 'target', 'rel', 'class', 'data-icon']);
+
+/**
+ * Node/SSR-safe HTML sanitize — no jsdom / isomorphic-dompurify.
+ * (isomorphic-dompurify → html-encoding-sniffer@6 → ERR_REQUIRE_ESM on Next.)
+ * Listing HTML is already OWASP-sanitized on save; this is defense-in-depth.
+ * Same algorithm on server and client so RichTextViewer hydration stays stable.
+ */
+function purify(dirty: string): string {
+  return serverSanitize(dirty);
+}
+
+function sanitizeOpenTag(tag: string, rawAttrs: string): string {
+  const name = tag.toLowerCase();
+  if (!ALLOWED_TAGS.has(name)) return '';
+  if (name === 'br') return '<br>';
+
+  const attrs: string[] = [];
+  const attrRe =
+    /([^\s=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  let m: RegExpExecArray | null;
+  while ((m = attrRe.exec(rawAttrs)) !== null) {
+    const attrName = m[1].toLowerCase();
+    if (attrName.startsWith('on')) continue;
+    if (!ALLOWED_ATTR.has(attrName)) continue;
+    const value = m[2] ?? m[3] ?? m[4] ?? '';
+    if (attrName === 'href') {
+      const trimmed = value.trim();
+      if (/^(javascript|data|vbscript):/i.test(trimmed)) continue;
+      if (trimmed && !/^(https?:|mailto:|\/|#)/i.test(trimmed)) continue;
+      attrs.push(`href="${escapeAttr(trimmed)}"`);
+      continue;
+    }
+    if (attrName === 'target') {
+      if (value === '_blank') {
+        attrs.push('target="_blank"');
+        attrs.push('rel="noopener noreferrer"');
+      }
+      continue;
+    }
+    if (attrName === 'rel') {
+      attrs.push(`rel="${escapeAttr(value || 'noopener noreferrer')}"`);
+      continue;
+    }
+    attrs.push(`${attrName}="${escapeAttr(value)}"`);
+  }
+
+  if (name === 'a' && !attrs.some((a) => a.startsWith('href='))) {
+    return '';
+  }
+  return attrs.length ? `<${name} ${attrs.join(' ')}>` : `<${name}>`;
+}
+
+/** Lightweight allowlist strip — no jsdom. */
+function serverSanitize(html: string): string {
+  let out = html
+    .replace(/<(script|iframe|object|embed|form|link|meta|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(script|iframe|object|embed|link|meta|style)\b[^>]*\/?>/gi, '');
+
+  out = out.replace(/<\/([a-z0-9]+)\s*>/gi, (_full, tag: string) => {
+    const name = tag.toLowerCase();
+    if (name === 'br') return '';
+    return ALLOWED_TAGS.has(name) ? `</${name}>` : '';
+  });
+
+  out = out.replace(/<([a-z0-9]+)(\s[^>]*)?\s*\/?>/gi, (_full, tag: string, rawAttrs?: string) => {
+    const name = tag.toLowerCase();
+    if (name === 'br') return '<br>';
+    return sanitizeOpenTag(name, rawAttrs ?? '');
+  });
+
+  return out;
+}
 
 function escapeAttr(value: string): string {
   return value
@@ -97,19 +168,14 @@ export function normalizeIconSpans(html: string): string {
   return out;
 }
 
-/** Sanitize HTML for storage / display (SSR + client — isomorphic DOMPurify). */
+/** Sanitize HTML for storage / display (SSR-safe; no jsdom). */
 export function sanitizeHtml(dirty: string): string {
   if (!dirty) return '';
   let prepared = normalizeIconSpans(decodeEscapedHtml(dirty));
   if (hasEscapedHtmlTags(prepared) || /&lt;span\b/i.test(prepared)) {
     prepared = normalizeIconSpans(decodeEscapedHtml(prepared));
   }
-  const clean = DOMPurify.sanitize(prepared, {
-    ALLOWED_TAGS,
-    ALLOWED_ATTR,
-    ALLOW_DATA_ATTR: true,
-    ADD_ATTR: ['target'],
-  });
+  const clean = purify(prepared);
   return isEmptyHtml(clean) ? '' : clean;
 }
 

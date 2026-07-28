@@ -31,7 +31,7 @@ const az: InfoPageContentMap = {
       },
       {
         title: 'Təhlükəsizlik',
-        description: 'OTP ilə hesab təsdiqi, elan qaydaları və dolandırıcılıqdan qorunma təlimatları təqdim edirik.',
+        description: 'SMS kodu ilə hesab təsdiqi, elan qaydaları və dolandırıcılıqdan qorunma təlimatları təqdim edirik.',
       },
       {
         title: 'Keyfiyyət',
@@ -50,7 +50,7 @@ const az: InfoPageContentMap = {
     meta: {
       title: 'Əlaqə — Avtoline',
       description:
-        'Avtoline dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası və ümumi suallar.',
+        'Avtoline dəstək komandası ilə əlaqə saxlayın. Elan moderasiyası və ümumi suallar.',
     },
     hero: {
       title: 'Bizimlə əlaqə',
@@ -62,7 +62,7 @@ const az: InfoPageContentMap = {
         label: 'E-poçt',
         value: 'support.avtoline@gmail.com',
         href: 'mailto:support.avtoline@gmail.com',
-        hint: 'Ümumi suallar və texniki dəstək',
+        hint: 'Ümumi suallar və dəstək',
       },
       {
         id: 'hours',
@@ -85,7 +85,7 @@ const az: InfoPageContentMap = {
     meta: {
       title: 'Tez-tez verilən suallar — Avtoline',
       description:
-        'Avtoline haqqında ən çox verilən suallar: hesab, elan yerləşdirmə, ödənişlər və təhlükəsizlik.',
+        'Avtoline haqqında ən çox verilən suallar: hesab, elan yerləşdirmə və təhlükəsizlik.',
     },
     hero: {
       title: 'Tez-tez verilən suallar',
@@ -118,7 +118,7 @@ const az: InfoPageContentMap = {
             id: 'otp',
             question: 'Niyə SMS kod tələb olunur?',
             answer:
-              'OTP (birdəfəlik kod) real istifadəçiləri təsdiqləyir, spam və saxta sorğuların qarşısını alır. Nömrəniz üçüncü tərəflərlə paylaşılmır.',
+              'Birdəfəlik SMS kodu real istifadəçiləri təsdiqləyir, spam və saxta sorğuların qarşısını alır. Nömrəniz üçüncü tərəflərlə paylaşılmır.',
           },
         ],
       },
@@ -130,13 +130,13 @@ const az: InfoPageContentMap = {
             id: 'post-free',
             question: 'Elan yerləşdirmək pulsuzdur?',
             answer:
-              'Bəli, hazırkı mərhələdə bütün əsas funksiyalar pulsuzdur. Spamın qarşısını almaq üçün aktiv elan və gündəlik yerləşdirmə limitləri tətbiq olunur.',
+              'Bəli, hazırkı mərhələdə bütün əsas funksiyalar pulsuzdur. Spamın qarşısını almaq üçün saatda ən çox 5, gündə ən çox 10 yeni elan və eyni anda ən çox 5 gözləmədə olan elan limiti tətbiq olunur.',
           },
           {
             id: 'limits',
             question: 'Neçə elan yerləşdirə bilərəm?',
             answer:
-              'Hesabınız üçün aktiv elan və gündəlik yerləşdirmə limitləri tətbiq olunur. Limitə çatsanız, köhnə elanı silin və ya dəstəyə yazın.',
+              'Saat ərzində ən çox 5, gün ərzində ən çox 10 yeni elan yarada bilərsiniz. Eyni anda moderasiya gözləməsində ən çox 5 elan ola bilər. Limitə çatsanız, bir az sonra yenidən cəhd edin və ya mövcud elanların yoxlanmasını gözləyin. Ətraflı: Qaydalar səhifəsi.',
           },
           {
             id: 'moderation',
@@ -200,16 +200,16 @@ const az: InfoPageContentMap = {
         title: '2. Zəruri kukilər',
         paragraphs: ['Bu kukilər olmadan platforma düzgün işləyə bilməz:'],
         bullets: [
-          'Autentifikasiya sessiyası (daxil olmuş istifadəçilər)',
+          'Daxilolma sessiyası',
           'Dil seçimi (az / en / ru)',
-          'Təhlükəsizlik və CSRF qorunması',
+          'Hesab və forma təhlükəsizliyi',
         ],
       },
       {
         id: 'analytics',
         title: '3. Analitika',
         paragraphs: [
-          'Aqreqat istifadə statistikası platformanı təkmilləşdirmək üçün toplana bilər. Şəxsi reklam profilləri yaratmaq məqsədilə məlumat satılmır.',
+          'Ümumi istifadə statistikası platformanı təkmilləşdirmək üçün toplana bilər. Şəxsi reklam profilləri yaratmaq məqsədilə məlumat satılmır.',
         ],
       },
       {
@@ -344,7 +344,7 @@ const az: InfoPageContentMap = {
           'Salon — doğrulanmış biznes',
           'Rəsmi — brend autorizasiyası təsdiqlənib',
           'Kreditlə — elan səviyyəsində, faiz dərəcəsi göstərilir',
-          'Mobil nömrə təsdiqlənib — OTP ilə yoxlanmış nömrə',
+          'Mobil nömrə təsdiqlənib — SMS ilə yoxlanmış nömrə',
         ],
       },
       {

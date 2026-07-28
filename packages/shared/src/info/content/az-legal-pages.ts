@@ -31,7 +31,7 @@ export const termsAz: LegalPageContent = {
         '1.2.4. Satıcı — avtomobil elanı yerləşdirən fərdi şəxs və ya biznes hesabı.',
         '1.2.5. Kabinet — istifadəçinin şəxsi paneli (elanlar, sorğular, parametrlər).',
         '1.3. Platformadan istifadə Azərbaycan Respublikasının qanunvericiliyinə və bu razılaşmaya tabedir.',
-        '1.4. Xidmət ictimai oferta kimi təqdim olunur; istifadə şərtlərinin qəbulu qeydiyyat və ya OTP təsdiqi ilə baş verir.',
+        '1.4. Xidmət ictimai oferta kimi təqdim olunur; istifadə şərtlərinin qəbulu qeydiyyat və ya SMS kodu ilə təsdiq zamanı baş verir.',
         '1.5. Operator razılaşmaya dəyişiklik edə bilər; yenilənmiş versiya saytda dərc olunduqdan sonra tətbiq edilir.',
       ],
     },
@@ -40,10 +40,10 @@ export const termsAz: LegalPageContent = {
       title: '2. Hesablar və autentifikasiya',
       variant: 'section',
       paragraphs: [
-        '2.1. Alıcılar mobil nömrə və SMS OTP ilə, biznes hesabları isə e-poçt və şifrə ilə autentifikasiya olunur.',
+        '2.1. Alıcılar mobil nömrə və SMS kodu ilə, biznes hesabları isə e-poçt və şifrə ilə daxil olur.',
         '2.2. Hər mobil nömrə yalnız bir alıcı hesabına bağlana bilər.',
         '2.3. İstifadəçi təqdim etdiyi məlumatların düzgünlüyünə və hesab təhlükəsizliyinə görə məsuliyyət daşıyır.',
-        '2.4. OTP kodu, şifrə və giriş məlumatlarını üçüncü şəxslərlə paylaşmaq qadağandır.',
+        '2.4. SMS kodunu, şifrəni və giriş məlumatlarını üçüncü şəxslərlə paylaşmaq hesabınıza icazəsiz girişə və məlumatlarınızın itirilməsinə gətirib çıxara bilər.',
         '2.5. Operator saxta hesabları, bot fəaliyyətini və qaydaları pozan hesabları məhdudlaşdıra və ya bağlaya bilər.',
       ],
     },
@@ -109,7 +109,7 @@ export const privacyAz: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '1.1. Bu Məxfilik Siyasəti Avtoline İstifadəçi Razılaşmasının tərkib hissəsidir.',
-        '1.2. Siyasət şəxsi məlumatların hansı hallarda tolandığını, nə üçün istifadə olunduğunu və necə qorunduğunu izah edir.',
+        '1.2. Siyasət şəxsi məlumatların hansı hallarda toplandığını, nə üçün istifadə olunduğunu və necə qorunduğunu izah edir.',
         '1.3. Məlumatların silinməsini və ya düzəlişini support.avtoline@gmail.com ünvanına yazaraq tələb edə bilərsiniz.',
       ],
     },
@@ -118,9 +118,9 @@ export const privacyAz: LegalPageContent = {
       title: '2. Hansı məlumatlar toplanır',
       variant: 'section',
       paragraphs: [
-        '2.1. Hesab məlumatları: mobil nömrə (OTP), e-poçt və şirkət adı (biznes hesabları).',
-        '2.2. Elan məlumatları: şəkillər, video, texniki göstəricilər, qiymət, şəhər.',
-        '2.3. Texniki məlumatlar: IP ünvanı, brauzer tipi, sessiya, dil seçimi, cookie.',
+        '2.1. Hesab məlumatları: mobil nömrə (SMS təsdiqi), e-poçt və şirkət adı (biznes hesabları).',
+        '2.2. Elan məlumatları: şəkillər, video, avtomobil göstəriciləri, qiymət, şəhər.',
+        '2.3. Xidmət məlumatları: IP ünvanı, brauzer tipi, sessiya, dil seçimi, kukilər.',
         '2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular.',
       ],
     },
@@ -129,10 +129,10 @@ export const privacyAz: LegalPageContent = {
       title: '3. İstifadə məqsədləri',
       variant: 'section',
       paragraphs: [
-        '3.1. Hesab yaradılması və OTP ilə təsdiq.',
+        '3.1. Hesab yaradılması və SMS kodu ilə təsdiq.',
         '3.2. Elanların dərci, axtarışda göstərilməsi və moderasiyası.',
         '3.3. Alıcı-satıcı sorğularının çatdırılması.',
-        '3.4. Dəstək, təhlükəsizlik monitorinqi və platformanın təkmilləşdirilməsi.',
+        '3.4. Dəstək, təhlükəsizlik və platformanın təkmilləşdirilməsi.',
         // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
         // '3.5. Elan moderasiyası üçün AI istifadəsi — anonimləşdirilmiş statistika ilə.',
       ],
@@ -143,7 +143,7 @@ export const privacyAz: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '4.1. Şəxsi məlumatlar satılmır və reklam profilləri üçün ötürülmür.',
-        '4.2. Yalnız SMS, hosting, media saxlama kimi zəruri texniki tərəfdaşlarla məhdud paylaşım edilir.',
+        '4.2. Yalnız SMS, hosting və media saxlama kimi zəruri xidmət tərəfdaşları ilə məhdud paylaşım edilir.',
         '4.3. Hesab aktiv olduqca məlumat saxlanılır; silinmə tələbi qəbul edildikdə qanuni müddətlər çərçivəsində silinir və ya anonimləşdirilir.',
       ],
     },
@@ -184,7 +184,7 @@ export const postingRulesAz: LegalPageContent = {
       title: 'Ümumi prinsiplər',
       variant: 'group',
       paragraphs: [
-        'Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın imtinasına, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun.',
+        'Avtoline-da hər elan eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın imtinasına, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun.',
       ],
     },
     {
@@ -193,7 +193,8 @@ export const postingRulesAz: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '1.1. Hazırkı mərhələdə əsas funksiyalar pulsuzdur; spamın qarşısını almaq üçün limitlər tətbiq olunur.',
-        '1.2. Hesab üçün aktiv elan və gündəlik yerləşdirmə limitləri tətbiq olunur.',
+        '1.2. Bir hesab saat ərzində ən çox 5, gün ərzində isə ən çox 10 yeni elan yarada bilər.',
+        '1.3. Eyni anda moderasiya gözləməsində (yoxlanılmamış) ən çox 5 elan ola bilər. Limit dolubsa, mövcud elanlar yoxlanılana qədər gözləyin.',
         // TEMP: showroom program paused — restore with PUBLIC_SHOWROOM_PROGRAM_ENABLED
         // '1.2. Adi diler: 5 aktiv elan, gündə 3 yeni elan, 30 gün müddət.',
         // '1.3. Doğrulanmış salon: 50 aktiv elan, gündə 10 yeni elan, 90 gün müddət.',
@@ -273,8 +274,8 @@ export const postingRulesAz: LegalPageContent = {
       title: '8. Dəstək',
       variant: 'section',
       paragraphs: [
-        '8.1. Texniki və moderasiya sualları: support.avtoline@gmail.com (iş günləri, 09:00–18:00, UTC+4).',
-        '8.2. Müraciətdə elan ID-sini və ya mobil nömrənizi qeyd edin.',
+        '8.1. Dəstək və moderasiya sualları: support.avtoline@gmail.com (iş günləri, 09:00–18:00, UTC+4).',
+        '8.2. Müraciətdə elan nömrəsini və ya mobil nömrənizi qeyd edin.',
       ],
     },
   ],

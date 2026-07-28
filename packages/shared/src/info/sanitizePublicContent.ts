@@ -33,7 +33,15 @@ export function rebrandLegacyProductCopy<T>(value: T): T {
     .replace(/dealers@cars\.az/gi, 'dealers@avtoline.az')
     .replace(/@cars\.az\b/gi, '@avtoline.az')
     .replace(/Cars\.az/g, 'Avtoline')
-    .replace(/cars\.az/gi, 'Avtoline');
+    .replace(/cars\.az/gi, 'Avtoline')
+    // Known CMS copy bugs / jargon still present in older published rows
+    .replace(/tolandığını/g, 'toplandığını')
+    .replace(/Security and CSRF protection/g, 'Account and form security')
+    .replace(/Təhlükəsizlik və CSRF qorunması/g, 'Hesab və forma təhlükəsizliyi')
+    .replace(/Безопасность и CSRF/g, 'Безопасность аккаунта и форм')
+    .replace(/ — free or paid add-ons — /g, ' ')
+    .replace(/ — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — /g, ' ')
+    .replace(/ — бесплатное или с платными опциями — /g, ' ');
 
   try {
     return JSON.parse(next) as T;
@@ -223,6 +231,7 @@ export function sanitizePublicInfoContent(content: InfoPageContent): InfoPageCon
             items: cat.items
               .filter((item) => {
                 if (!PUBLIC_SHOWROOM_PROGRAM_ENABLED && item.id === 'verification') return false;
+                if (!String(item.answer ?? '').trim()) return false;
                 return !isPausedMarketingCopy(item.question + ' ' + item.answer);
               })
               .map((item) => ({

@@ -25,7 +25,7 @@ const en: InfoPageContentMap = {
     },
     values: [
       { title: 'Transparency', description: 'Clear pricing and VIN data help you decide with confidence.' },
-      { title: 'Safety', description: 'OTP verification, listing rules, and buyer safety guides protect our community.' },
+      { title: 'Safety', description: 'SMS code verification, listing rules, and buyer safety guides protect our community.' },
       { title: 'Quality', description: 'Moderation and media standards reduce misleading or low-quality listings.' },
       // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
       // { title: 'Innovation', description: 'Automated AI moderation keeps unethical and off-platform content off the marketplace.' },
@@ -36,14 +36,14 @@ const en: InfoPageContentMap = {
     type: 'contact',
     meta: {
       title: 'Contact — Avtoline',
-      description: 'Reach the Avtoline support team for technical issues, moderation, and general questions.',
+      description: 'Reach the Avtoline support team for moderation and general questions.',
     },
     hero: {
       title: 'Contact us',
       subtitle: '',
     },
     channels: [
-      { id: 'email', label: 'Email', value: 'support.avtoline@gmail.com', href: 'mailto:support.avtoline@gmail.com', hint: 'General and technical support' },
+      { id: 'email', label: 'Email', value: 'support.avtoline@gmail.com', href: 'mailto:support.avtoline@gmail.com', hint: 'General questions and support' },
       { id: 'hours', label: 'Business hours', value: 'Mon – Fri, 09:00 – 18:00' },
     ],
     topicsTitle: 'Popular topics',
@@ -60,7 +60,7 @@ const en: InfoPageContentMap = {
     type: 'faq',
     meta: {
       title: 'FAQ — Avtoline',
-      description: 'Frequently asked questions about accounts, listings, payments, and safety on Avtoline.',
+      description: 'Frequently asked questions about accounts, listings, and safety on Avtoline.',
     },
     hero: { title: 'Frequently asked questions', subtitle: 'Can\'t find an answer? Contact us.' },
     categories: [
@@ -71,15 +71,15 @@ const en: InfoPageContentMap = {
           { id: 'search', question: 'Is browsing free?', answer: 'Yes. Browsing and filtering are free.' },
           { id: 'favorites', question: 'How do I save listings?', answer: 'Sign in with your mobile number and tap the heart icon. You can save up to 50 listings.' },
           { id: 'inquiry', question: 'How do I contact a seller?', answer: 'Use "Contact seller" on the listing page. You can send up to 5 inquiries per day.' },
-          { id: 'otp', question: 'Why is SMS OTP required?', answer: 'OTP verifies real users and reduces spam. Your number is not shared with third parties.' },
+          { id: 'otp', question: 'Why is an SMS code required?', answer: 'A one-time SMS code verifies real users and reduces spam. Your number is not shared with third parties.' },
         ],
       },
       {
         id: 'sellers',
         title: 'For sellers',
         items: [
-          { id: 'post-free', question: 'Is posting free?', answer: 'Yes at launch. Limits on active listings and daily posts prevent spam.' },
-          { id: 'limits', question: 'How many listings can I post?', answer: 'Your account has active listing and daily post limits. If you hit a limit, remove an older listing or contact support.' },
+          { id: 'post-free', question: 'Is posting free?', answer: 'Yes at launch. Limits apply to prevent spam: up to 5 new listings per hour, 10 per day, and at most 5 pending review at once.' },
+          { id: 'limits', question: 'How many listings can I post?', answer: 'Up to 5 new listings per hour and 10 per day. At most 5 listings may await moderation at the same time. If you hit a limit, try again later or wait for review. See the Rules page for details.' },
           { id: 'moderation', question: 'Why was my listing rejected?', answer: 'Usually due to poor photos, inaccurate data, or prohibited content. Check the reason in your dashboard and resubmit.' },
         ],
       },
@@ -105,7 +105,7 @@ const en: InfoPageContentMap = {
     hero: { title: 'Cookie Policy', subtitle: 'What cookies we use and why.', lastUpdated: '2026-07-01' },
     sections: [
       { id: 'what', title: '1. What are cookies?', paragraphs: ['Small text files stored in your browser to run the site, remember language, and support security.'] },
-      { id: 'essential', title: '2. Essential cookies', paragraphs: ['Required for the platform:'], bullets: ['Authentication session', 'Language preference (az / en / ru)', 'Security and CSRF protection'] },
+      { id: 'essential', title: '2. Essential cookies', paragraphs: ['Required for the platform:'], bullets: ['Sign-in session', 'Language preference (az / en / ru)', 'Account and form security'] },
       { id: 'analytics', title: '3. Analytics', paragraphs: ['Aggregate usage stats may be collected to improve the product. We do not sell data for ad profiling.'] },
       { id: 'manage', title: '4. Managing cookies', paragraphs: ['You can block or delete cookies in browser settings. Disabling essential cookies may break sign-in and other features.'] },
       { id: 'contact', title: '5. Contact', paragraphs: ['Questions: support.avtoline@gmail.com'] },
@@ -141,7 +141,7 @@ const en: InfoPageContentMap = {
       { id: 'tiers', title: '1. Dealer tiers', paragraphs: ['Two main tiers:'], bullets: ['Regular dealer — instant signup, 5 active listings, basic profile', 'Verified salon — document review, Salon badge, 50 listings, full profile & analytics'] },
       { id: 'register', title: '2. Registration', paragraphs: ['Sign up with company name, email, password, and phone. Verify email to unlock the dashboard.'] },
       { id: 'verification', title: '3. Verification', paragraphs: ['Dashboard → Settings → Apply for verification:'], bullets: ['Tax ID and business registration', 'Showroom address and city', '1–5 showroom photos (min 800px wide)', 'Business license (PDF or image)', 'Optional: brand authorization for Official badge'] },
-      { id: 'badges', title: '4. Badges', paragraphs: ['Badges on profile and listings:'], bullets: ['Salon — verified business', 'Official — brand authorization approved', 'On credit — per listing with interest rate', 'Phone verified — OTP confirmed number'] },
+      { id: 'badges', title: '4. Badges', paragraphs: ['Badges on profile and listings:'], bullets: ['Salon — verified business', 'Official — brand authorization approved', 'On credit — per listing with interest rate', 'Phone verified — SMS-confirmed number'] },
       { id: 'profile', title: '5. Profile optimization', paragraphs: ['Verified salons can add cover photo, logo, services, map, and hours. Complete profiles build trust.'] },
       { id: 'support', title: '6. Support', paragraphs: ['Dealer questions: dealers@avtoline.az'] },
     ],

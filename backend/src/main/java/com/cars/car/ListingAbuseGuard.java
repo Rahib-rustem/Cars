@@ -62,7 +62,7 @@ public class ListingAbuseGuard {
     @Value("${app.listing.create.max-per-hour:5}")
     private int maxPerHour;
 
-    @Value("${app.listing.create.max-per-day:20}")
+    @Value("${app.listing.create.max-per-day:10}")
     private int maxPerDay;
 
     @Value("${app.listing.create.max-pending:5}")

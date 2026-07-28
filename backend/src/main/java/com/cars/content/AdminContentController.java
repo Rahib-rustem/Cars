@@ -109,4 +109,25 @@ public class AdminContentController {
         contentPageService.delete(admin, id);
         return ResponseEntity.noContent().build();
     }
+
+    /**
+     * Apply classpath content-seed to CMS.
+     * Default: only when seed fingerprint changed. {@code force=true} always overwrites.
+     */
+    @PostMapping("/sync-seed")
+    @RequirePermission("content.manage")
+    public ResponseEntity<Map<String, Object>> syncSeed(
+            @AuthenticationPrincipal User admin,
+            @RequestParam(defaultValue = "false") boolean force
+    ) throws java.io.IOException {
+        int updated = force
+                ? contentPageService.resyncPublishedFromClasspath()
+                : contentPageService.syncPublishedFromClasspathIfSeedChanged();
+        return ResponseEntity.ok(Map.of(
+                "updated", updated,
+                "forced", force,
+                "skipped", updated == 0 && !force,
+                "appliedHash", contentPageService.getAppliedSeedHash()
+        ));
+    }
 }

@@ -1,7 +1,8 @@
 {
   "type": "about",
   "meta": {
-    "title": "Haqqımızda — Avtoline"
+    "title": "Haqqımızda — Avtoline",
+    "description": "Avtoline Azərbaycanın müasir avtomobil elan platformasıdır. Video elanlar, moderasiya və şəffaf alış-satış təcrübəsi."
   },
   "hero": {
     "title": "Haqqımızda",
@@ -16,11 +17,12 @@
   },
   "values": [
     {
-      "title": "Şəffaflıq"
+      "title": "Şəffaflıq",
+      "description": "Qiymət və VIN məlumatı ilə qərar verməni asanlaşdırırıq."
     },
     {
       "title": "Təhlükəsizlik",
-      "description": "OTP ilə hesab təsdiqi, elan qaydaları və dolandırıcılıqdan qorunma təlimatları təqdim edirik."
+      "description": "SMS kodu ilə hesab təsdiqi, elan qaydaları və dolandırıcılıqdan qorunma təlimatları təqdim edirik."
     },
     {
       "title": "Keyfiyyət",

@@ -43,8 +43,12 @@ public class ContentPageService {
 
     private final ContentPageRepository contentPageRepository;
     private final ContentPageRevisionRepository revisionRepository;
+    private final PlatformSettingRepository platformSettingRepository;
     private final ObjectMapper objectMapper;
     private final FrontendRevalidateService frontendRevalidateService;
+
+    /** Fingerprint of last classpath seed applied to CMS rows. */
+    static final String SEED_APPLIED_HASH_KEY = "content.seed.applied_hash";
 
     @Transactional(readOnly = true)
     public ContentPageResponse getPublished(String pageId, String locale) {
@@ -246,10 +250,7 @@ public class ContentPageService {
             String filename = Objects.requireNonNull(resource.getFilename());
             String pageId = filename.replace(".json", "");
             String uri = Objects.requireNonNull(resource.getURI()).toString();
-            String locale = uri.contains("/content-seed/az/") ? "az"
-                    : uri.contains("/content-seed/en/") ? "en"
-                    : uri.contains("/content-seed/ru/") ? "ru"
-                    : null;
+            String locale = localeFromSeedUri(uri);
             if (locale == null || !VALID_PAGE_IDS.contains(pageId)) {
                 continue;
             }
@@ -268,6 +269,131 @@ public class ContentPageService {
             seeded++;
         }
         return seeded;
+    }
+
+    /**
+     * Overwrite all page×locale rows from classpath seed (published), then store seed fingerprint.
+     */
+    @Transactional
+    public int resyncPublishedFromClasspath() throws IOException {
+        String fingerprint = computeClasspathSeedFingerprint();
+        int updated = writeAllSeedPagesFromClasspath();
+        saveAppliedSeedHash(fingerprint);
+        return updated;
+    }
+
+    /**
+     * Safe startup sync: apply seed only when classpath content changed since last apply.
+     * Repeated restarts with the same JAR/seed are no-ops — no env flip required.
+     *
+     * @return pages written, or 0 when fingerprint already matches
+     */
+    @Transactional
+    public int syncPublishedFromClasspathIfSeedChanged() throws IOException {
+        String fingerprint = computeClasspathSeedFingerprint();
+        String applied = platformSettingRepository.findById(SEED_APPLIED_HASH_KEY)
+                .map(PlatformSetting::getValue)
+                .orElse("");
+        if (!applied.isBlank() && applied.equals(fingerprint)) {
+            return 0;
+        }
+        int updated = writeAllSeedPagesFromClasspath();
+        saveAppliedSeedHash(fingerprint);
+        return updated;
+    }
+
+    @Transactional(readOnly = true)
+    public String getAppliedSeedHash() {
+        return platformSettingRepository.findById(SEED_APPLIED_HASH_KEY)
+                .map(PlatformSetting::getValue)
+                .orElse("");
+    }
+
+    @Transactional(readOnly = true)
+    public String computeClasspathSeedFingerprint() throws IOException {
+        PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+        Resource[] resources = resolver.getResources("classpath:content-seed/*/*.json");
+        SortedMap<String, byte[]> payloads = new TreeMap<>();
+        for (Resource resource : resources) {
+            String filename = Objects.requireNonNull(resource.getFilename());
+            String pageId = filename.replace(".json", "");
+            String uri = Objects.requireNonNull(resource.getURI()).toString();
+            String locale = localeFromSeedUri(uri);
+            if (locale == null || !VALID_PAGE_IDS.contains(pageId)) {
+                continue;
+            }
+            payloads.put(locale + "/" + pageId, resource.getInputStream().readAllBytes());
+        }
+        try {
+            java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+            for (Map.Entry<String, byte[]> e : payloads.entrySet()) {
+                digest.update(e.getKey().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                digest.update((byte) 0);
+                digest.update(e.getValue());
+                digest.update((byte) 0);
+            }
+            return java.util.HexFormat.of().formatHex(digest.digest());
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 not available", e);
+        }
+    }
+
+    private int writeAllSeedPagesFromClasspath() throws IOException {
+        PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+        Resource[] resources = resolver.getResources("classpath:content-seed/*/*.json");
+        int updated = 0;
+        Set<String> touchedPages = new HashSet<>();
+        for (Resource resource : resources) {
+            String filename = Objects.requireNonNull(resource.getFilename());
+            String pageId = filename.replace(".json", "");
+            String uri = Objects.requireNonNull(resource.getURI()).toString();
+            String locale = localeFromSeedUri(uri);
+            if (locale == null || !VALID_PAGE_IDS.contains(pageId)) {
+                continue;
+            }
+            JsonNode content = objectMapper.readTree(resource.getInputStream());
+            Optional<ContentPage> existing = contentPageRepository.findByPageIdAndLocale(pageId, locale);
+            if (existing.isPresent()) {
+                ContentPage page = existing.get();
+                page.setContentJson(content);
+                page.setStatus(ContentPageStatus.PUBLISHED);
+                if (page.getPublishedAt() == null) {
+                    page.setPublishedAt(LocalDateTime.now());
+                }
+                contentPageRepository.save(page);
+            } else {
+                contentPageRepository.save(ContentPage.builder()
+                        .pageId(pageId)
+                        .locale(locale)
+                        .status(ContentPageStatus.PUBLISHED)
+                        .contentJson(content)
+                        .publishedAt(LocalDateTime.now())
+                        .build());
+            }
+            touchedPages.add(pageId);
+            updated++;
+        }
+        for (String pageId : touchedPages) {
+            frontendRevalidateService.revalidatePage(pageId);
+        }
+        return updated;
+    }
+
+    private void saveAppliedSeedHash(String fingerprint) {
+        PlatformSetting setting = platformSettingRepository.findById(SEED_APPLIED_HASH_KEY)
+                .orElseGet(() -> PlatformSetting.builder()
+                        .key(SEED_APPLIED_HASH_KEY)
+                        .description("SHA-256 of classpath content-seed last applied to CMS")
+                        .build());
+        setting.setValue(fingerprint);
+        platformSettingRepository.save(setting);
+    }
+
+    private static String localeFromSeedUri(String uri) {
+        if (uri.contains("/content-seed/az/")) return "az";
+        if (uri.contains("/content-seed/en/")) return "en";
+        if (uri.contains("/content-seed/ru/")) return "ru";
+        return null;
     }
 
     private void saveRevision(ContentPage page, User admin, String note) {

@@ -24,9 +24,9 @@
         "Required for the platform:"
       ],
       "bullets": [
-        "Authentication session",
+        "Sign-in session",
         "Language preference (az / en / ru)",
-        "Security and CSRF protection"
+        "Account and form security"
       ]
     },
     {

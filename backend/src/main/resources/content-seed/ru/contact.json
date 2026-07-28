@@ -2,7 +2,7 @@
   "type": "contact",
   "meta": {
     "title": "Контакты — Avtoline",
-    "description": "Свяжитесь с поддержкой Avtoline: технические вопросы, модерация."
+    "description": "Свяжитесь с поддержкой Avtoline: модерация и общие обращения."
   },
   "hero": {
     "title": "Связаться с нами",
@@ -14,7 +14,7 @@
       "label": "Email",
       "value": "support.avtoline@gmail.com",
       "href": "mailto:support.avtoline@gmail.com",
-      "hint": "Общая и техническая поддержка"
+      "hint": "Общие вопросы и поддержка"
     },
     {
       "id": "hours",
@@ -26,19 +26,19 @@
   "topics": [
     {
       "label": "FAQ",
-      "href": "/help/popular_questions"
+      "href": "/komek/tez-tez-verilen-suallar"
     },
     {
       "label": "Правила",
-      "href": "/pages/rules"
+      "href": "/sehifeler/qaydalar"
     },
     {
       "label": "Безопасность покупателя",
-      "href": "/help/safety"
+      "href": "/komek/alici-tehlukesizliyi"
     },
     {
       "label": "Политика конфиденциальности",
-      "href": "/pages/privacy"
+      "href": "/sehifeler/mexfilik"
     }
   ],
   "responseNote": ""

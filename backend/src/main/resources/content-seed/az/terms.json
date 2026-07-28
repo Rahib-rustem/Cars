@@ -23,7 +23,7 @@
         "1.2.4. Satıcı — avtomobil elanı yerləşdirən fərdi şəxs və ya biznes hesabı.",
         "1.2.5. Kabinet — istifadəçinin şəxsi paneli (elanlar, sorğular, parametrlər).",
         "1.3. Platformadan istifadə Azərbaycan Respublikasının qanunvericiliyinə və bu razılaşmaya tabedir.",
-        "1.4. Xidmət ictimai oferta kimi təqdim olunur; istifadə şərtlərinin qəbulu qeydiyyat və ya OTP təsdiqi ilə baş verir.",
+        "1.4. Xidmət ictimai oferta kimi təqdim olunur; istifadə şərtlərinin qəbulu qeydiyyat və ya SMS kodu ilə təsdiq zamanı baş verir.",
         "1.5. Operator razılaşmaya dəyişiklik edə bilər; yenilənmiş versiya saytda dərc olunduqdan sonra tətbiq edilir."
       ]
     },
@@ -32,10 +32,10 @@
       "title": "2. Hesablar və autentifikasiya",
       "variant": "section",
       "paragraphs": [
-        "2.1. Alıcılar telefon nömrəsi və SMS OTP ilə, biznes hesabları isə e-poçt və şifrə ilə autentifikasiya olunur.",
-        "2.2. Hər telefon nömrəsi yalnız bir alıcı hesabına bağlana bilər.",
+        "2.1. Alıcılar mobil nömrə və SMS kodu ilə, biznes hesabları isə e-poçt və şifrə ilə daxil olur.",
+        "2.2. Hər mobil nömrə yalnız bir alıcı hesabına bağlana bilər.",
         "2.3. İstifadəçi təqdim etdiyi məlumatların düzgünlüyünə və hesab təhlükəsizliyinə görə məsuliyyət daşıyır.",
-        "2.4. OTP kodu, şifrə və giriş məlumatlarını üçüncü şəxslərlə paylaşmaq qadağandır.",
+        "2.4. SMS kodunu, şifrəni və giriş məlumatlarını üçüncü şəxslərlə paylaşmaq hesabınıza icazəsiz girişə və məlumatlarınızın itirilməsinə gətirib çıxara bilər.",
         "2.5. Operator saxta hesabları, bot fəaliyyətini və qaydaları pozan hesabları məhdudlaşdıra və ya bağlaya bilər."
       ]
     },

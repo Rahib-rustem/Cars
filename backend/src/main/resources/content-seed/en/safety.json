@@ -17,6 +17,7 @@
       ],
       "bullets": [
         "Inspect the car in person",
+        "Compare the asking price with similar listings",
         "Be wary of unusually low prices"
       ]
     },
@@ -63,7 +64,7 @@
       "id": "report",
       "title": "5. Report abuse",
       "paragraphs": [
-        "For suspicious listings, email support.avtoline@gmail.com with the listing URL and a short description. We review reports as quickly as possible."
+        "For suspicious listings, email support.avtoline@gmail.com with the listing URL and a short description (subject: “Report”). We review reports as quickly as possible."
       ]
     }
   ]

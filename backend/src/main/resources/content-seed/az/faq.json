@@ -1,7 +1,8 @@
 {
   "type": "faq",
   "meta": {
-    "title": "Tez-tez verilən suallar — Avtoline"
+    "title": "Tez-tez verilən suallar — Avtoline",
+    "description": "Avtoline haqqında ən çox verilən suallar: hesab, elan yerləşdirmə və təhlükəsizlik."
   },
   "hero": {
     "title": "Tez-tez verilən suallar",
@@ -14,12 +15,13 @@
       "items": [
         {
           "id": "search",
-          "question": "Avtomobil axtarışı pulsuzdur?"
+          "question": "Avtomobil axtarışı pulsuzdur?",
+          "answer": "Bəli. Bütün elanlara baxmaq və filtrləmək tamamilə pulsuzdur."
         },
         {
           "id": "favorites",
           "question": "Seçilmiş elanları necə saxlayım?",
-          "answer": "Telefon nömrənizlə daxil olduqdan sonra elan kartındakı ürək ikonuna klikləyin. Maksimum 50 elan saxlaya bilərsiniz."
+          "answer": "Mobil nömrənizlə daxil olduqdan sonra elan kartındakı ürək ikonuna klikləyin. Maksimum 50 elan saxlaya bilərsiniz."
         },
         {
           "id": "inquiry",
@@ -29,27 +31,28 @@
         {
           "id": "otp",
           "question": "Niyə SMS kod tələb olunur?",
-          "answer": "OTP (birdəfəlik kod) real istifadəçiləri təsdiqləyir, spam və saxta sorğuların qarşısını alır. Nömrəniz üçüncü tərəflərlə paylaşılmır."
+          "answer": "Birdəfəlik SMS kodu real istifadəçiləri təsdiqləyir, spam və saxta sorğuların qarşısını alır. Nömrəniz üçüncü tərəflərlə paylaşılmır."
         }
       ]
     },
     {
       "id": "sellers",
-      "title": "Satıcılar",
+      "title": "Satıcılar üçün",
       "items": [
         {
           "id": "post-free",
           "question": "Elan yerləşdirmək pulsuzdur?",
-          "answer": "Bəli, hazırkı mərhələdə bütün əsas funksiyalar pulsuzdur. Spamın qarşısını almaq üçün aktiv elan və gündəlik yerləşdirmə limitləri tətbiq olunur."
+          "answer": "Bəli, hazırkı mərhələdə bütün əsas funksiyalar pulsuzdur. Spamın qarşısını almaq üçün saatda ən çox 5, gündə ən çox 10 yeni elan və eyni anda ən çox 5 gözləmədə olan elan limiti tətbiq olunur."
         },
         {
           "id": "limits",
-          "question": "Neçə elan yerləşdirə bilərəm?"
+          "question": "Neçə elan yerləşdirə bilərəm?",
+          "answer": "Saat ərzində ən çox 5, gün ərzində ən çox 10 yeni elan yarada bilərsiniz. Eyni anda moderasiya gözləməsində ən çox 5 elan ola bilər. Limitə çatsanız, bir az sonra yenidən cəhd edin və ya mövcud elanların yoxlanmasını gözləyin. Ətraflı: Qaydalar səhifəsi."
         },
         {
           "id": "moderation",
           "question": "Elanım niyə imtina olundu?",
-          "answer": "Səbəb adətən keyfiyyətsiz şəkillər, yanlış məlumat və ya qadağan olunmuş məzmundur. Kabinetdə imtina səbəbini görə və düzəldib yenidən göndərə bilərsiniz."
+          "answer": "Səbəb adətən keyfiyyətsiz şəkillər, yanlış məlumat və ya qadağan olunmuş məzmundur. Kabinetdə səbəbi görə və düzəldib yenidən göndərə bilərsiniz."
         }
       ]
     },
@@ -59,8 +62,8 @@
       "items": [
         {
           "id": "one-phone",
-          "question": "Bir telefon nömrəsi ilə neçə hesab açıla bilər?",
-          "answer": "Hər telefon nömrəsi yalnız bir alıcı hesabına bağlana bilər. Bu, etibarlılıq və təhlükəsizlik üçündür."
+          "question": "Bir mobil nömrə ilə neçə hesab açıla bilər?",
+          "answer": "Hər mobil nömrə yalnız bir alıcı hesabına bağlana bilər. Bu, etibarlılıq və təhlükəsizlik üçündür."
         },
         {
           "id": "delete",
@@ -70,7 +73,7 @@
         {
           "id": "data",
           "question": "Hansı məlumatlarım toplanır?",
-          "answer": "Telefon, e-poçt (biznes hesabları üçün), elan məlumatları və platformadan istifadə statistikası. Ətraflı məlumat üçün Məxfilik Siyasətinə baxın."
+          "answer": "Mobil nömrə, elan məlumatları və platformadan istifadə statistikası. Ətraflı məlumat üçün Məxfilik Siyasətinə baxın."
         }
       ]
     }

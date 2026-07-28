@@ -2,7 +2,7 @@
   "type": "contact",
   "meta": {
     "title": "Contact — Avtoline",
-    "description": "Reach the Avtoline support team for technical issues, moderation, and general questions."
+    "description": "Reach the Avtoline support team for moderation and general questions."
   },
   "hero": {
     "title": "Contact us",
@@ -14,7 +14,7 @@
       "label": "Email",
       "value": "support.avtoline@gmail.com",
       "href": "mailto:support.avtoline@gmail.com",
-      "hint": "General and technical support"
+      "hint": "General questions and support"
     },
     {
       "id": "hours",
@@ -26,19 +26,19 @@
   "topics": [
     {
       "label": "FAQ",
-      "href": "/help/popular_questions"
+      "href": "/komek/tez-tez-verilen-suallar"
     },
     {
       "label": "Rules",
-      "href": "/pages/rules"
+      "href": "/sehifeler/qaydalar"
     },
     {
       "label": "Buyer safety",
-      "href": "/help/safety"
+      "href": "/komek/alici-tehlukesizliyi"
     },
     {
       "label": "Privacy policy",
-      "href": "/pages/privacy"
+      "href": "/sehifeler/mexfilik"
     }
   ],
   "responseNote": ""

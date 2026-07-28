@@ -2,7 +2,7 @@
   "type": "contact",
   "meta": {
     "title": "Əlaqə — Avtoline",
-    "description": "Avtoline dəstək komandası ilə əlaqə saxlayın. Texniki problemlər, elan moderasiyası və ümumi suallar."
+    "description": "Avtoline dəstək komandası ilə əlaqə saxlayın. Elan moderasiyası və ümumi suallar."
   },
   "hero": {
     "title": "Bizimlə əlaqə",
@@ -14,7 +14,7 @@
       "label": "E-poçt",
       "value": "support.avtoline@gmail.com",
       "href": "mailto:support.avtoline@gmail.com",
-      "hint": "Ümumi suallar və texniki dəstək"
+      "hint": "Ümumi suallar və dəstək"
     },
     {
       "id": "hours",
@@ -26,19 +26,19 @@
   "topics": [
     {
       "label": "Tez-tez verilən suallar",
-      "href": "/help/popular_questions"
+      "href": "/komek/tez-tez-verilen-suallar"
     },
     {
       "label": "Qaydalar",
-      "href": "/pages/rules"
+      "href": "/sehifeler/qaydalar"
     },
     {
       "label": "Alıcı təhlükəsizliyi",
-      "href": "/help/safety"
+      "href": "/komek/alici-tehlukesizliyi"
     },
     {
       "label": "Məxfilik siyasəti",
-      "href": "/pages/privacy"
+      "href": "/sehifeler/mexfilik"
     }
   ],
   "responseNote": ""

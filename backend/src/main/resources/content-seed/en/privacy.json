@@ -6,7 +6,7 @@
   },
   "hero": {
     "title": "Privacy Policy",
-    "subtitle": "An integral part of the Terms of Use.",
+    "subtitle": "An integral part of the Terms of Use",
     "lastUpdated": "2026-07-15"
   },
   "sections": [
@@ -25,9 +25,10 @@
       "title": "2. Data we collect",
       "variant": "section",
       "paragraphs": [
-        "2.1. Account data: phone number (OTP), email and company name (business accounts).",
+        "2.1. Account data: mobile number (SMS verification), email and company name (business accounts).",
         "2.2. Listing data: photos, video, specifications, price, city.",
-        "2.3. Technical data: IP address, browser type, session, language, cookies."
+        "2.3. Service data: IP address, browser type, session, language, cookies.",
+        "2.4. Usage statistics: views, favorites, inquiries."
       ]
     },
     {
@@ -35,7 +36,7 @@
       "title": "3. Purposes of use",
       "variant": "section",
       "paragraphs": [
-        "3.1. Account creation and OTP verification.",
+        "3.1. Account creation and SMS code verification.",
         "3.2. Publishing listings, search display, and moderation.",
         "3.3. Delivering buyer–seller inquiries.",
         "3.4. Support, security monitoring, and platform improvement."

@@ -15,7 +15,7 @@
       "title": "Ümumi prinsiplər",
       "variant": "group",
       "paragraphs": [
-        "Avtoline-da hər elan — pulsuz və ya ödənişli əlavələrdən asılı olmayaraq — eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın imtinasına, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun."
+        "Avtoline-da hər elan eyni keyfiyyət standartlarına tabedir. Qaydaların pozulması elanın imtinasına, silinməsinə və ya hesabın məhdudlaşdırılmasına səbəb ola bilər. Elan verməzdən əvvəl bu səhifəni oxuyun."
       ]
     },
     {
@@ -24,7 +24,8 @@
       "variant": "section",
       "paragraphs": [
         "1.1. Hazırkı mərhələdə əsas funksiyalar pulsuzdur; spamın qarşısını almaq üçün limitlər tətbiq olunur.",
-        "1.2. Adi satıcı: 5 aktiv elan, gündə 3 yeni elan, 30 gün müddət.",
+        "1.2. Bir hesab saat ərzində ən çox 5, gün ərzində isə ən çox 10 yeni elan yarada bilər.",
+        "1.3. Eyni anda moderasiya gözləməsində (yoxlanılmamış) ən çox 5 elan ola bilər. Limit dolubsa, mövcud elanlar yoxlanılana qədər gözləyin.",
         "1.4. Eyni avtomobil üçün eyni vaxtda bir neçə aktiv elan saxlanıla bilməz.",
         "1.5. Satılmış və ya artıq mövcud olmayan avtomobil üçün aktiv elan saxlanılmamalıdır.",
         "1.6. Bir elanda göstərilən avtomobil məlumatını sonradan tamamilə başqa avtomobilə dəyişmək qadağandır — yeni elan yaradın."
@@ -36,7 +37,9 @@
       "variant": "section",
       "paragraphs": [
         "2.1. Minimum 3 şəkil mütləqdir: ön, arxa və salon (qəzalı avtomobillər üçün salon şəkli məcburi deyil, lakin ümumi minimum 3 qalır).",
+        "2.2. Maksimum 20 şəkil.",
         "2.3. Şəkillər real avtomobilinizə aid olmalıdır; keyfiyyətli, fokuslanmış və kifayət qədər işıqlı olmalıdır.",
+        "2.4. Qadağandır: skrinşot, çərçivəli şəkil, su nişanı, başqa saytdan kopya və ya ağır redaktə olunmuş şəkil.",
         "2.5. Dövlət nömrə nişanını və şəxsləri gizlətmək üçün stiker/smiley istifadəsi qadağandır.",
         "2.6. Şəkildə reklam, əlaqə nömrəsi və ya başqa platforma loqosu olmamalıdır.",
         "2.7. Qəza və ya ciddi qüsur varsa, bunu elanda açıq şəkildə qeyd edin."
@@ -47,8 +50,8 @@
       "title": "3. Video",
       "variant": "section",
       "paragraphs": [
-        "3.2. Video real avtomobili göstərməlidir; reklam overlay və kənar platforma loqotipləri qadağandır.",
-        "3.3. Pornoqrafik, seksual və ya digər yetkin məzmunlu video qadağandır."
+        "3.1. Video tövsiyə olunur (ən çox 1–2 video).",
+        "3.2. Video real avtomobili göstərməlidir; reklam overlay və kənar platforma loqotipləri qadağandır."
       ]
     },
     {
@@ -71,42 +74,31 @@
       ]
     },
     {
-      "id": "prohibited-content",
-      "title": "6. Qadağan olunmuş kontent",
-      "variant": "section",
-      "paragraphs": [
-        "6.1. Pornoqrafik, seksual, NSFW şəkil, video və mətn qadağandır.",
-        "6.2. Nifrət, ayrı-seçkilik, təhdid və təhqiramiz material qadağandır.",
-        "6.3. Saxta sənəd, oğurluq şübhəli elan, fırıldaq və spam qadağandır.",
-        "6.4. Bu qaydaların pozulması elanın avtomatik və ya əl ilə ləğvinə səbəb olur; istifadəçiyə «Tələblərə uyğun olmayan kontent paylaşımı» mesajı göstərilə bilər."
-      ]
-    },
-    {
       "id": "moderation",
-      "title": "7. Moderasiya",
+      "title": "6. Moderasiya",
       "variant": "section",
       "paragraphs": [
-        "7.1. Bütün elanlar avtomatik və əl ilə yoxlanır.",
-        "7.2. İmtina səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.",
-        "7.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər."
+        "6.1. Bütün elanlar avtomatik və əl ilə yoxlanır. Avtomoderasiya bu səhifədəki qaydalara riayət edir — pozuntusu olan elanlar təsdiqlənmir.",
+        "6.2. İmtina səbəbi kabinetdə göstərilir; düzəldib yenidən göndərə bilərsiniz.",
+        "6.3. Təkrar pozuntular hesab məhdudiyyəti və ya bağlanma ilə nəticələnə bilər."
       ]
     },
     {
       "id": "restrictions",
-      "title": "8. Hesab məhdudiyyətləri",
+      "title": "7. Hesab məhdudiyyətləri",
       "variant": "section",
       "paragraphs": [
-        "8.1. Moderatora qarşı hörmətsizlik, saxta qiymət, oğurlanmış şəkil və ya sistemli qayda pozuntusu hesabın bloklanmasına səbəb ola bilər.",
-        "8.2. Blok qərarı support.avtoline@gmail.com vasitəsilə apellyasiya edilə bilər."
+        "7.1. Moderatora qarşı hörmətsizlik, saxta qiymət, oğurlanmış şəkil və ya sistemli qayda pozuntusu hesabın bloklanmasına səbəb ola bilər.",
+        "7.2. Blok qərarı support.avtoline@gmail.com vasitəsilə apellyasiya edilə bilər."
       ]
     },
     {
       "id": "support",
-      "title": "10. Dəstək",
+      "title": "8. Dəstək",
       "variant": "section",
       "paragraphs": [
-        "10.1. Texniki və moderasiya sualları: support.avtoline@gmail.com (iş günləri, 09:00–18:00, UTC+4).",
-        "10.3. Müraciətdə elan ID-sini və ya qeydiyyat e-poçtunu qeyd edin."
+        "8.1. Dəstək və moderasiya sualları: support.avtoline@gmail.com (iş günləri, 09:00–18:00, UTC+4).",
+        "8.2. Müraciətdə elan nömrəsini və ya mobil nömrənizi qeyd edin."
       ]
     }
   ],

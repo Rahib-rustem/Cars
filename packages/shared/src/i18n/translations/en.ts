@@ -532,6 +532,7 @@ const en: TranslationDictionary = {
   'listing.filters.maxMileagePreset': '≤ {{km}} km',
 
   'listing.create.subtitle':        'Listing is free — no fees. Fill in details, upload media, review.',
+  'listing.create.limitsNote':      'Limits: 5 per hour, 10 per day; at most 5 pending review at once.',
   'listing.edit.subtitle':          'All fields on one page — change what you need and save.',
   'listing.edit.vehicleLocked':     'Make, model and year cannot be changed. Create a new listing instead.',
   'listing.create.step.vehicle':    'Vehicle',

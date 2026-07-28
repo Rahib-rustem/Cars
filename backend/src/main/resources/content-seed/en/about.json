@@ -1,7 +1,8 @@
 {
   "type": "about",
   "meta": {
-    "title": "About — Avtoline"
+    "title": "About — Avtoline",
+    "description": "Avtoline is Azerbaijan's modern car marketplace. Video listings, moderation, and transparent buying."
   },
   "hero": {
     "title": "About us",
@@ -16,11 +17,12 @@
   },
   "values": [
     {
-      "title": "Transparency"
+      "title": "Transparency",
+      "description": "Clear pricing and VIN data help you decide with confidence."
     },
     {
       "title": "Safety",
-      "description": "OTP verification, listing rules, and buyer safety guides protect our community."
+      "description": "SMS code verification, listing rules, and buyer safety guides protect our community."
     },
     {
       "title": "Quality",

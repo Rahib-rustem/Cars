@@ -541,6 +541,7 @@ const az = {
   'listing.filters.maxMileagePreset': '≤ {{km}} km',
 
   'listing.create.subtitle':        'Elan yerləşdirmək pulsuzdur — komissiya yoxdur. Məlumatları doldurun, media yükləyin, yoxlayın.',
+  'listing.create.limitsNote':      'Limitlər: saatda 5, gündə 10 yeni elan; eyni anda ən çox 5 gözləmədə.',
   'listing.edit.subtitle':          'Bütün sahələr bir səhifədə — lazım olanı dəyişib yadda saxlayın.',
   'listing.edit.vehicleLocked':     'Marka, model və il dəyişdirilə bilməz. Yeni elan yaradın.',
   'listing.create.step.vehicle':    'Avtomobil',
@@ -1362,7 +1363,7 @@ const az = {
   'footer.help':          'Kömək',
   'footer.about':         'Haqqımızda',
   'footer.contact':       'Əlaqə',
-  'footer.faq':           'FAQ',
+  'footer.faq':           'Tez-tez verilən suallar',
   'footer.terms':         'İstifadəçi razılaşması',
   'footer.privacy':       'Məxfilik',
   'footer.cookies':       'Kukilər',

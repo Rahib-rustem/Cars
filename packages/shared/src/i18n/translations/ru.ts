@@ -518,6 +518,7 @@ const ru: TranslationDictionary = {
   'listing.filters.maxMileagePreset': '≤ {{km}} км',
 
   'listing.create.subtitle':        'Размещение бесплатно — без комиссии. Заполните данные, загрузите медиа, проверьте.',
+  'listing.create.limitsNote':      'Лимиты: 5 в час, 10 в сутки; одновременно на модерации — не более 5.',
   'listing.edit.subtitle':          'Все поля на одной странице — измените нужное и сохраните.',
   'listing.edit.vehicleLocked':     'Марку, модель и год изменить нельзя. Создайте новое объявление.',
   'listing.create.step.vehicle':    'Авто',

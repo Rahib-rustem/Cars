@@ -6,7 +6,7 @@
   },
   "hero": {
     "title": "Məxfilik siyasəti",
-    "subtitle": "İstifadəçi razılaşmasının ayrılmaz hissəsi.",
+    "subtitle": "İstifadəçi razılaşmasının ayrılmaz hissəsi",
     "lastUpdated": "2026-07-15"
   },
   "sections": [
@@ -16,7 +16,7 @@
       "variant": "section",
       "paragraphs": [
         "1.1. Bu Məxfilik Siyasəti Avtoline İstifadəçi Razılaşmasının tərkib hissəsidir.",
-        "1.2. Siyasət şəxsi məlumatların hansı hallarda tolandığını, nə üçün istifadə olunduğunu və necə qorunduğunu izah edir.",
+        "1.2. Siyasət şəxsi məlumatların hansı hallarda toplandığını, nə üçün istifadə olunduğunu və necə qorunduğunu izah edir.",
         "1.3. Məlumatların silinməsini və ya düzəlişini support.avtoline@gmail.com ünvanına yazaraq tələb edə bilərsiniz."
       ]
     },
@@ -25,9 +25,10 @@
       "title": "2. Hansı məlumatlar toplanır",
       "variant": "section",
       "paragraphs": [
-        "2.1. Hesab məlumatları: telefon nömrəsi (OTP), e-poçt və şirkət adı (biznes hesabları).",
-        "2.2. Elan məlumatları: şəkillər, video, texniki göstəricilər, qiymət, şəhər.",
-        "2.3. Texniki məlumatlar: IP ünvanı, brauzer tipi, sessiya, dil seçimi, cookie."
+        "2.1. Hesab məlumatları: mobil nömrə (SMS təsdiqi), e-poçt və şirkət adı (biznes hesabları).",
+        "2.2. Elan məlumatları: şəkillər, video, avtomobil göstəriciləri, qiymət, şəhər.",
+        "2.3. Xidmət məlumatları: IP ünvanı, brauzer tipi, sessiya, dil seçimi, kukilər.",
+        "2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular."
       ]
     },
     {
@@ -35,10 +36,10 @@
       "title": "3. İstifadə məqsədləri",
       "variant": "section",
       "paragraphs": [
-        "3.1. Hesab yaradılması və OTP ilə təsdiq.",
+        "3.1. Hesab yaradılması və SMS kodu ilə təsdiq.",
         "3.2. Elanların dərci, axtarışda göstərilməsi və moderasiyası.",
         "3.3. Alıcı-satıcı sorğularının çatdırılması.",
-        "3.4. Dəstək, təhlükəsizlik monitorinqi və platformanın təkmilləşdirilməsi."
+        "3.4. Dəstək, təhlükəsizlik və platformanın təkmilləşdirilməsi."
       ]
     },
     {
@@ -47,7 +48,7 @@
       "variant": "section",
       "paragraphs": [
         "4.1. Şəxsi məlumatlar satılmır və reklam profilləri üçün ötürülmür.",
-        "4.2. Yalnız SMS, hosting, media saxlama kimi zəruri texniki tərəfdaşlarla məhdud paylaşım edilir.",
+        "4.2. Yalnız SMS, hosting və media saxlama kimi zəruri xidmət tərəfdaşları ilə məhdud paylaşım edilir.",
         "4.3. Hesab aktiv olduqca məlumat saxlanılır; silinmə tələbi qəbul edildikdə qanuni müddətlər çərçivəsində silinir və ya anonimləşdirilir."
       ]
     },

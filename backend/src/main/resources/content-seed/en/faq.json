@@ -1,7 +1,8 @@
 {
   "type": "faq",
   "meta": {
-    "title": "FAQ — Avtoline"
+    "title": "FAQ — Avtoline",
+    "description": "Frequently asked questions about accounts, listings, and safety on Avtoline."
   },
   "hero": {
     "title": "Frequently asked questions",
@@ -14,12 +15,13 @@
       "items": [
         {
           "id": "search",
-          "question": "Is browsing free?"
+          "question": "Is browsing free?",
+          "answer": "Yes. Browsing and filtering are free."
         },
         {
           "id": "favorites",
           "question": "How do I save listings?",
-          "answer": "Sign in with your phone number and tap the heart icon. You can save up to 50 listings."
+          "answer": "Sign in with your mobile number and tap the heart icon. You can save up to 50 listings."
         },
         {
           "id": "inquiry",
@@ -28,8 +30,8 @@
         },
         {
           "id": "otp",
-          "question": "Why is SMS OTP required?",
-          "answer": "OTP verifies real users and reduces spam. Your number is not shared with third parties."
+          "question": "Why is an SMS code required?",
+          "answer": "A one-time SMS code verifies real users and reduces spam. Your number is not shared with third parties."
         }
       ]
     },
@@ -40,11 +42,12 @@
         {
           "id": "post-free",
           "question": "Is posting free?",
-          "answer": "Yes at launch. Limits on active listings and daily posts prevent spam."
+          "answer": "Yes at launch. Limits apply to prevent spam: up to 5 new listings per hour, 10 per day, and at most 5 pending review at once."
         },
         {
           "id": "limits",
-          "question": "How many listings can I post?"
+          "question": "How many listings can I post?",
+          "answer": "Up to 5 new listings per hour and 10 per day. At most 5 listings may await moderation at the same time. If you hit a limit, try again later or wait for review. See the Rules page for details."
         },
         {
           "id": "moderation",
@@ -59,8 +62,8 @@
       "items": [
         {
           "id": "one-phone",
-          "question": "How many accounts per phone?",
-          "answer": "One buyer account per phone number for security and trust."
+          "question": "How many accounts per mobile number?",
+          "answer": "One buyer account per mobile number for security and trust."
         },
         {
           "id": "delete",
@@ -70,7 +73,7 @@
         {
           "id": "data",
           "question": "What data do you collect?",
-          "answer": "Phone, email (business accounts), listing content, and usage stats. See Privacy Policy for details."
+          "answer": "Phone, listing content, and usage stats. See Privacy Policy for details."
         }
       ]
     }
