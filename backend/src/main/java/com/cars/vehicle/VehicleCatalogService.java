@@ -183,6 +183,8 @@ public class VehicleCatalogService {
         file.setFetchedAt(Instant.now().toString());
         file.setPopularMakeIds(dbMakes.stream()
                 .filter(m -> Boolean.TRUE.equals(m.getPopular()))
+                .sorted(Comparator.comparing(
+                        m -> m.getSortOrder() == null ? 0 : m.getSortOrder()))
                 .map(m -> publicId(m.getLegacySourceId(), m.getId()))
                 .toList());
 

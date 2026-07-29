@@ -6,6 +6,8 @@ import com.cars.common.SlugService;
 import com.cars.seo.dto.SeoHubsResponse;
 import com.cars.seo.dto.SeoLandingEntry;
 import com.cars.seo.dto.SeoLandingsResponse;
+import com.cars.vehicle.VehicleCatalogService;
+import com.cars.vehicle.dto.VehicleMakeResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -13,7 +15,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -24,6 +30,7 @@ public class SeoService {
 
     private final CarRepository carRepository;
     private final SlugService slugService;
+    private final VehicleCatalogService vehicleCatalogService;
 
     @Value("${app.product.order-listings-enabled:false}")
     private boolean orderListingsEnabled;
@@ -60,10 +67,39 @@ public class SeoService {
     public SeoHubsResponse getPopularHubs() {
         SeoLandingsResponse all = buildLandings();
         return new SeoHubsResponse(
-                all.makes().stream().limit(POPULAR_HUB_LIMIT).toList(),
+                rankByCatalogPopularity(all.makes()).stream().limit(POPULAR_HUB_LIMIT).toList(),
                 all.models().stream().limit(POPULAR_HUB_LIMIT).toList(),
                 all.cities().stream().limit(POPULAR_HUB_LIMIT).toList()
         );
+    }
+
+    /**
+     * Footer "popular makes" should read as curated brand priority (Mercedes, Hyundai, LADA, …),
+     * not raw local listing counts — a couple of test listings for an obscure make shouldn't
+     * outrank a household-name brand with fewer, but still real, listings. Makes with zero
+     * active listings are still excluded (buildLandings already filters that) so every link
+     * stays a live SEO hub, never an empty landing page.
+     */
+    private List<SeoLandingEntry> rankByCatalogPopularity(List<SeoLandingEntry> makes) {
+        List<VehicleMakeResponse> popular = vehicleCatalogService.popularMakes();
+        Map<String, Integer> rankByNameKey = new HashMap<>();
+        for (int i = 0; i < popular.size(); i++) {
+            rankByNameKey.putIfAbsent(normalizeMakeKey(popular.get(i).getName()), i);
+        }
+        return makes.stream()
+                .sorted(Comparator.comparingInt(
+                        (SeoLandingEntry e) -> rankByNameKey.getOrDefault(normalizeMakeKey(e.name()), Integer.MAX_VALUE)))
+                .toList();
+    }
+
+    /** Loose match between free-text listing makes ("LADA") and catalog names ("LADA (VAZ)"). */
+    private static String normalizeMakeKey(String name) {
+        if (name == null) {
+            return "";
+        }
+        return name.replaceAll("\\(.*?\\)", "")
+                .toLowerCase(Locale.ROOT)
+                .replaceAll("[^a-z0-9]", "");
     }
 
     @Transactional(readOnly = true)

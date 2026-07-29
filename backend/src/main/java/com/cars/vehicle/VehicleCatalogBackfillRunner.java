@@ -81,9 +81,14 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
         backfillSimpleOptions(VehicleReferenceOptionType.SEAT_OPTION, catalog.getSeats());
         backfillColorOptions(catalog.getColors());
 
-        Set<String> popularIds = catalog.getPopularMakeIds() == null
-                ? Set.of()
-                : new HashSet<>(catalog.getPopularMakeIds());
+        // Rank, not just membership — popularMakeIds is curated priority order (Mercedes first,
+        // etc.), and the public/SEO "popular makes" lists must preserve it, not just the flag.
+        Map<String, Integer> popularRank = new HashMap<>();
+        if (catalog.getPopularMakeIds() != null) {
+            for (int i = 0; i < catalog.getPopularMakeIds().size(); i++) {
+                popularRank.putIfAbsent(catalog.getPopularMakeIds().get(i), i);
+            }
+        }
 
         Map<String, VehicleMake> makesByLegacyId = new HashMap<>();
         makeRepository.findAll().forEach(m -> {
@@ -113,7 +118,8 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
                         .name(makeEntry.getName())
                         .logoUrl(makeEntry.getLogoUrl())
                         .adCount(makeEntry.getAdCount())
-                        .popular(popularIds.contains(makeEntry.getId()))
+                        .popular(popularRank.containsKey(makeEntry.getId()))
+                        .sortOrder(popularRank.getOrDefault(makeEntry.getId(), 0))
                         .build());
                 makesByLegacyId.put(makeEntry.getId(), make);
             }
