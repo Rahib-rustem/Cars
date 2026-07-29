@@ -193,6 +193,32 @@ def sync_db() -> None:
     print(f"→ DB sync: {len(statements)} upsert ifadəsi tətbiq olundu (yalnız çatışmayanlar INSERT edilir)")
 
 
+def sanitize_logos(previous: dict) -> None:
+    """
+    fetch-turbo-az-catalog.py brings back raw turbo.azstatic.com logo URLs, but our logos
+    are self-hosted (catalog/logos/… keys, see migrate-catalog-media.py). Restore the
+    previous self-hosted URL for every existing make and blank out competitor URLs for
+    brand-new makes — a turbo domain must never reach the JSON, DB or public API.
+    New makes' logos are then fetched to our storage via: npm run catalog:migrate-media:logos
+    """
+    own_logos = {m["id"]: m.get("logoUrl") for m in previous.get("makes") or []
+                 if m.get("logoUrl") and "azstatic" not in m["logoUrl"]}
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    restored = blanked = 0
+    for make in catalog["makes"]:
+        own = own_logos.get(make["id"])
+        if own:
+            if make.get("logoUrl") != own:
+                restored += 1
+            make["logoUrl"] = own
+        elif "azstatic" in (make.get("logoUrl") or ""):
+            make["logoUrl"] = None
+            blanked += 1
+    CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"→ Loqolar qorundu: {restored} öz-hosted bərpa olundu, {blanked} yeni marka loqosu "
+          f"boşaldıldı (npm run catalog:migrate-media:logos ilə öz serverə köçürün)")
+
+
 def local_models_iter(make: dict):
     for m in make.get("models") or []:
         yield {**m, "_groupId": None}
@@ -221,8 +247,10 @@ def main() -> int:
         return 1
 
     print("→ vehicle-catalog.json yenilənir (fetch-turbo-az-catalog.py)…")
+    previous = json.loads(CATALOG.read_text(encoding="utf-8"))
     subprocess.run([sys.executable, str(ROOT / "scripts" / "fetch-turbo-az-catalog.py")],
                    cwd=ROOT, check=True)
+    sanitize_logos(previous)
     print("→ Yeni sətirlər Postgres-ə yazılır…")
     sync_db()
     print("✓ Sync bitdi. Keşi yeniləmək üçün backend-i restart edin və ya "
