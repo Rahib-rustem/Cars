@@ -48,11 +48,16 @@ async function trySilentRefresh(): Promise<boolean> {
   return refreshPromise;
 }
 
+const PUBLIC_ONLY_PATHS = ['/login', '/register', '/forgot-password', '/reset-password'];
+
 function redirectToLogin() {
   try {
     localStorage.removeItem(TOKEN_KEY);
   } catch { /* noop */ }
-  if (window.location.pathname !== '/login') {
+  // Already on a public-only auth page (e.g. reset-password with a token in the URL) —
+  // don't hard-navigate away. Let that page's own unauthenticated-state UI render instead
+  // of discarding query params like ?token=... on the way to /login.
+  if (!PUBLIC_ONLY_PATHS.includes(window.location.pathname)) {
     window.location.href = '/login';
   }
 }
