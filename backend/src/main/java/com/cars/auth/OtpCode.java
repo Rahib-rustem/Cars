@@ -21,7 +21,8 @@ public class OtpCode {
     @Column(nullable = false)
     private String phone;
 
-    @Column(nullable = false, length = 6)
+    /** Stores a SHA-256 hex hash of the raw 6-digit code, not the code itself — see V54. */
+    @Column(nullable = false, length = 64)
     private String code;
 
     @Column(nullable = false)
