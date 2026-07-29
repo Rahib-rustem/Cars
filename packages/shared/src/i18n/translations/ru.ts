@@ -416,6 +416,7 @@ const ru: TranslationDictionary = {
 
   'listing.filters.apply':          'Применить',
   'listing.filters.more':             'Расширенный поиск',
+  'listing.filters.showCompact':      'Свернуть',
   'listing.filters.clearAll':         'Сбросить фильтры',
   'listing.filters.active':           'Выбрано',
   'listing.filters.popularMakes':     'Популярные марки',

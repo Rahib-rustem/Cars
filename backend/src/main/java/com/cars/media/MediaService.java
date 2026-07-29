@@ -13,7 +13,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
+import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -29,9 +31,22 @@ import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
 
+import javax.imageio.IIOImage;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageWriteParam;
+import javax.imageio.ImageWriter;
+import javax.imageio.stream.ImageOutputStream;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.InetAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -41,11 +56,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
-import java.util.UUID;
-import java.time.Duration;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -199,6 +210,130 @@ public class MediaService {
     public void assertSafeStoredMedia(String publicUrl, String mediaType) {
         String relativeKey = requireOurRelativeKey(publicUrl);
         validateStoredObject(relativeKey, mediaType);
+    }
+
+    private static final String WATERMARK_TEXT = "Avtoline.az";
+
+    /**
+     * Stamps the platform mark onto a listing photo already sitting in storage.
+     * Best-effort: only ever called on freshly-attached (never-before-seen) listing photo
+     * URLs, so re-editing a listing without changing photos never re-stamps an already
+     * watermarked image. Never throws — a watermark failure must not block saving a listing.
+     */
+    public void watermarkImage(String publicUrl) {
+        try {
+            String relativeKey = requireOurRelativeKey(publicUrl);
+            String objectKey = toObjectKey(relativeKey);
+
+            byte[] original;
+            String contentType;
+            if (awsEnabled) {
+                if (s3Client == null) {
+                    return;
+                }
+                ResponseBytes<GetObjectResponse> resp = s3Client.getObjectAsBytes(
+                        GetObjectRequest.builder().bucket(bucketName).key(objectKey).build());
+                original = resp.asByteArray();
+                contentType = resp.response().contentType();
+            } else {
+                Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
+                Path root = Paths.get(localStoragePath).normalize().toAbsolutePath();
+                if (!target.toAbsolutePath().startsWith(root) || !Files.isRegularFile(target)) {
+                    return;
+                }
+                original = Files.readAllBytes(target);
+                contentType = null;
+            }
+
+            if (!StringUtils.hasText(contentType) || !ALLOWED_IMAGE_TYPES.contains(contentType)) {
+                contentType = MediaMagicBytes.sniffImageContentType(original);
+            }
+            if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
+                return;
+            }
+
+            BufferedImage src = ImageIO.read(new ByteArrayInputStream(original));
+            if (src == null) {
+                return;
+            }
+            BufferedImage watermarked = drawTiledWatermark(src);
+
+            boolean asPng = "image/png".equals(contentType);
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            if (asPng) {
+                ImageIO.write(watermarked, "png", out);
+            } else {
+                writeJpeg(watermarked, out);
+            }
+            byte[] stamped = out.toByteArray();
+
+            if (awsEnabled) {
+                s3Client.putObject(
+                        PutObjectRequest.builder()
+                                .bucket(bucketName)
+                                .key(objectKey)
+                                .contentType(asPng ? "image/png" : "image/jpeg")
+                                .build(),
+                        RequestBody.fromBytes(stamped));
+            } else {
+                Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
+                Files.write(target, stamped);
+            }
+        } catch (Exception e) {
+            log.warn("Watermark skipped for {}: {}", publicUrl, e.getMessage());
+        }
+    }
+
+    /**
+     * Repeating diagonal "Avtoline.az" tiles — legible brand mark that also discourages
+     * lifting photos into other listings/platforms, matching common marketplace practice.
+     */
+    private static BufferedImage drawTiledWatermark(BufferedImage src) {
+        BufferedImage out = new BufferedImage(src.getWidth(), src.getHeight(), BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = out.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(src, 0, 0, null);
+
+        int shortEdge = Math.min(src.getWidth(), src.getHeight());
+        int fontSize = Math.max(14, shortEdge / 16);
+        g.setFont(new Font("SansSerif", Font.BOLD, fontSize));
+        FontMetrics fm = g.getFontMetrics();
+        int textWidth = fm.stringWidth(WATERMARK_TEXT);
+
+        g.rotate(-Math.toRadians(28), src.getWidth() / 2.0, src.getHeight() / 2.0);
+        int stepX = textWidth + fontSize * 5;
+        int stepY = fontSize * 6;
+        for (int y = -src.getHeight(); y < src.getHeight() * 2; y += stepY) {
+            for (int x = -src.getWidth(); x < src.getWidth() * 2; x += stepX) {
+                g.setColor(new Color(0, 0, 0, 45));
+                g.drawString(WATERMARK_TEXT, x + 1, y + 1);
+                g.setColor(new Color(255, 255, 255, 95));
+                g.drawString(WATERMARK_TEXT, x, y);
+            }
+        }
+        g.dispose();
+        return out;
+    }
+
+    private static void writeJpeg(BufferedImage image, OutputStream out) throws IOException {
+        Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("jpg");
+        if (!writers.hasNext()) {
+            ImageIO.write(image, "jpg", out);
+            return;
+        }
+        ImageWriter writer = writers.next();
+        try {
+            ImageWriteParam param = writer.getDefaultWriteParam();
+            param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
+            param.setCompressionQuality(0.9f);
+            try (ImageOutputStream ios = ImageIO.createImageOutputStream(out)) {
+                writer.setOutput(ios);
+                writer.write(null, new IIOImage(image, null, null), param);
+            }
+        } finally {
+            writer.dispose();
+        }
     }
 
     /**

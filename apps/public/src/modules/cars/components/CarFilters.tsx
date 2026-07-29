@@ -539,22 +539,19 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
                   options={availabilityOptions}
                 />
               )}
-              <Button
-                type="button"
-                variant="link"
-                size="sm"
-                onClick={() => setAdvancedOpen((v) => !v)}
-                rightIcon={
-                  <ChevronDownIcon
-                    size={14}
-                    className={cn('transition-transform duration-200', advancedOpen && 'rotate-180')}
-                  />
-                }
-                className="h-auto px-0 text-sm font-semibold text-primary-700 no-underline shadow-none hover:text-primary-900"
-              >
-                {t('listing.filters.more')}
-                {advancedActiveCount > 0 ? ` · ${advancedActiveCount}` : ''}
-              </Button>
+              {!advancedOpen && (
+                <Button
+                  type="button"
+                  variant="link"
+                  size="sm"
+                  onClick={() => setAdvancedOpen(true)}
+                  rightIcon={<ChevronDownIcon size={14} />}
+                  className="h-auto px-0 text-sm font-semibold text-primary-700 no-underline shadow-none hover:text-primary-900"
+                >
+                  {t('listing.filters.more')}
+                  {advancedActiveCount > 0 ? ` · ${advancedActiveCount}` : ''}
+                </Button>
+              )}
             </div>
 
             {activeCount > 0 && (
@@ -574,16 +571,28 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
               <AdvancedFiltersPanel
                 {...advancedPanelProps}
                 searchAction={
-                  <Button
-                    type="submit"
-                    size="md"
-                    leftIcon={<SearchIcon size={16} />}
-                    className="h-10 min-w-[9.5rem]"
-                    onClick={() => setAdvancedOpen(false)}
-                  >
-                    {t('action.search')}
-                    {activeCount > 0 ? ` · ${activeCount}` : ''}
-                  </Button>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <Button
+                      type="button"
+                      variant="link"
+                      size="sm"
+                      onClick={() => setAdvancedOpen(false)}
+                      rightIcon={<ChevronDownIcon size={14} className="rotate-180" />}
+                      className="h-auto px-0 text-sm font-semibold text-primary-700 no-underline shadow-none hover:text-primary-900"
+                    >
+                      {t('listing.filters.showCompact')}
+                    </Button>
+                    <Button
+                      type="submit"
+                      size="md"
+                      leftIcon={<SearchIcon size={16} />}
+                      className="h-10 min-w-[9.5rem]"
+                      onClick={() => setAdvancedOpen(false)}
+                    >
+                      {t('action.search')}
+                      {activeCount > 0 ? ` · ${activeCount}` : ''}
+                    </Button>
+                  </div>
                 }
               />
             </div>

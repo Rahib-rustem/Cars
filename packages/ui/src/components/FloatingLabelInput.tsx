@@ -9,6 +9,8 @@ export interface FloatingLabelInputProps extends Omit<React.InputHTMLAttributes<
   wrapperClassName?: string;
   /** Trailing control (e.g. chevron) — rendered inside the field on the right. */
   rightIcon?: React.ReactNode;
+  /** Leading glyph (e.g. a selected make's logo) — rendered inside the field on the left. */
+  leftIcon?: React.ReactNode;
   /** Force floated label (e.g. while a suggest dropdown is open). */
   floatActive?: boolean;
 }
@@ -29,6 +31,7 @@ export const FloatingLabelInput = React.forwardRef<HTMLInputElement, FloatingLab
       value,
       defaultValue,
       rightIcon,
+      leftIcon,
       floatActive = false,
       ...props
     },
@@ -47,6 +50,7 @@ export const FloatingLabelInput = React.forwardRef<HTMLInputElement, FloatingLab
           className={cn(
             'peer h-10 w-full bg-transparent px-2.5 pt-2.5 text-sm text-gray-900',
             rightIcon && 'pr-10',
+            leftIcon && 'pl-8',
             'rounded-lg border border-gray-200 placeholder-transparent',
             'transition-colors focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600',
             error && 'border-red-400 focus:border-red-400 focus:ring-red-400',
@@ -56,11 +60,17 @@ export const FloatingLabelInput = React.forwardRef<HTMLInputElement, FloatingLab
           aria-required={required || undefined}
           {...props}
         />
+        {leftIcon ? (
+          <div className="pointer-events-none absolute left-2.5 top-1/2 z-[1] flex -translate-y-1/2 items-center">
+            {leftIcon}
+          </div>
+        ) : null}
         <label
           htmlFor={inputId}
           className={cn(
             'pointer-events-none absolute left-2 z-[1] max-w-[calc(100%-1rem)] truncate px-0.5',
             rightIcon && 'max-w-[calc(100%-2.75rem)]',
+            leftIcon && 'left-8',
             'origin-left transition-all duration-200 ease-out',
             // Resting: centered like a placeholder
             'top-1/2 -translate-y-1/2 text-sm text-gray-400',

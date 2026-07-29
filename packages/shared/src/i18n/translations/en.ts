@@ -430,6 +430,7 @@ const en: TranslationDictionary = {
 
   'listing.filters.apply':          'Apply',
   'listing.filters.more':             'Advanced search',
+  'listing.filters.showCompact':      'Show compact',
   'listing.filters.clearAll':         'Clear all filters',
   'listing.filters.active':           'Active',
   'listing.filters.popularMakes':     'Popular makes',

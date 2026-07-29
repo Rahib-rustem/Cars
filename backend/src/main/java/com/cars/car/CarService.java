@@ -527,6 +527,16 @@ public class CarService {
     }
 
     private void attachMedia(Car car, java.util.List<String> imageUrls, String videoUrl) {
+        attachMedia(car, imageUrls, videoUrl, java.util.Set.of());
+    }
+
+    /**
+     * @param alreadyWatermarkedUrls URLs already attached to this car before this call (edit-save
+     *                                resubmitting unchanged photos) — skip re-watermarking those.
+     */
+    private void attachMedia(
+            Car car, java.util.List<String> imageUrls, String videoUrl, java.util.Set<String> alreadyWatermarkedUrls
+    ) {
         // Keep the in-memory collection in sync: findById within the same transaction returns
         // the cached entity, so moderation would otherwise see an empty media list.
         if (imageUrls != null && !imageUrls.isEmpty()) {
@@ -534,6 +544,9 @@ public class CarService {
             for (int i = 0; i < imageUrls.size(); i++) {
                 String url = imageUrls.get(i);
                 mediaService.assertSafeStoredMedia(url, "IMAGE");
+                if (!alreadyWatermarkedUrls.contains(url)) {
+                    mediaService.watermarkImage(url);
+                }
                 CarMedia media = CarMedia.builder()
                         .url(url)
                         .s3Key(mediaService.extractS3Key(url))
@@ -563,9 +576,13 @@ public class CarService {
         if (imageUrls == null && (videoUrl == null || videoUrl.isBlank())) {
             return;
         }
+        java.util.Set<String> previousImageUrls = car.getMedia().stream()
+                .filter(m -> m.getMediaType() == MediaType.IMAGE)
+                .map(CarMedia::getUrl)
+                .collect(java.util.stream.Collectors.toSet());
         carMediaRepository.deleteByCarId(car.getId());
         car.getMedia().clear();
-        attachMedia(car, imageUrls, videoUrl);
+        attachMedia(car, imageUrls, videoUrl, previousImageUrls);
     }
 
     /** Public catalogue detail — only live (or sold) listings. */

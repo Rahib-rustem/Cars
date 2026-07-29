@@ -439,6 +439,7 @@ const az = {
 
   'listing.filters.apply':          'Tətbiq et',
   'listing.filters.more':             'Ətraflı axtarış',
+  'listing.filters.showCompact':      'Yığcam göstər',
   'listing.filters.clearAll':         'Filtrləri təmizlə',
   'listing.filters.active':           'Seçilmiş',
   'listing.filters.popularMakes':     'Populyar markalar',
