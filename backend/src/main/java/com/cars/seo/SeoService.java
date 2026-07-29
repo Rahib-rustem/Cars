@@ -80,7 +80,9 @@ public class SeoService {
      * active listings are still excluded (buildLandings already filters that) so every link
      * stays a live SEO hub, never an empty landing page.
      */
-    private List<SeoLandingEntry> rankByCatalogPopularity(List<SeoLandingEntry> makes) {
+    // Package-private (not private) so the ranking/fuzzy-match logic can be unit tested
+    // directly without needing real car listings in the DB.
+    List<SeoLandingEntry> rankByCatalogPopularity(List<SeoLandingEntry> makes) {
         List<VehicleMakeResponse> popular = vehicleCatalogService.popularMakes();
         Map<String, Integer> rankByNameKey = new HashMap<>();
         for (int i = 0; i < popular.size(); i++) {
@@ -93,7 +95,7 @@ public class SeoService {
     }
 
     /** Loose match between free-text listing makes ("LADA") and catalog names ("LADA (VAZ)"). */
-    private static String normalizeMakeKey(String name) {
+    static String normalizeMakeKey(String name) {
         if (name == null) {
             return "";
         }

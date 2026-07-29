@@ -254,7 +254,9 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
         }
     }
 
-    private Map<String, VehicleModelGroup> backfillModelGroups(VehicleMake make, List<VehicleModelGroupEntry> groups) {
+    // Package-private (not private) so backfill regression tests can exercise the exact
+    // group/model assignment logic without running the full multi-minute JSON backfill.
+    Map<String, VehicleModelGroup> backfillModelGroups(VehicleMake make, List<VehicleModelGroupEntry> groups) {
         Map<String, VehicleModelGroup> byId = new HashMap<>();
         if (groups == null) {
             return byId;
@@ -280,7 +282,7 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
      * {@code modelGroups[]} entry. Groups must be processed FIRST so a model's real group wins;
      * the flat-list pass then only fills in models that never appeared under any group.
      */
-    private Map<String, VehicleModel> backfillModels(
+    Map<String, VehicleModel> backfillModels(
             VehicleMake make,
             VehicleMakeEntry makeEntry,
             Map<String, VehicleModelGroup> groupsByLegacyId

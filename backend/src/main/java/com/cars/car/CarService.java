@@ -534,7 +534,9 @@ public class CarService {
      * @param alreadyWatermarkedUrls URLs already attached to this car before this call (edit-save
      *                                resubmitting unchanged photos) — skip re-watermarking those.
      */
-    private void attachMedia(
+    // Package-private (not private) so the watermark-idempotency exclusion logic can be unit
+    // tested directly with mocked collaborators, without exercising the full listing pipeline.
+    void attachMedia(
             Car car, java.util.List<String> imageUrls, String videoUrl, java.util.Set<String> alreadyWatermarkedUrls
     ) {
         // Keep the in-memory collection in sync: findById within the same transaction returns
