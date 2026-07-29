@@ -1,0 +1,465 @@
+package com.cars.vehicle;
+
+import com.cars.vehicle.catalog.VehicleCategory;
+import com.cars.vehicle.catalog.VehicleCategoryRepository;
+import com.cars.vehicle.catalog.VehicleGeneration;
+import com.cars.vehicle.catalog.VehicleGenerationRepository;
+import com.cars.vehicle.catalog.VehicleMake;
+import com.cars.vehicle.catalog.VehicleMakeRepository;
+import com.cars.vehicle.catalog.VehicleModel;
+import com.cars.vehicle.catalog.VehicleModelGroup;
+import com.cars.vehicle.catalog.VehicleModelGroupRepository;
+import com.cars.vehicle.catalog.VehicleModelRepository;
+import com.cars.vehicle.catalog.VehicleModification;
+import com.cars.vehicle.catalog.VehicleModificationRepository;
+import com.cars.vehicle.catalog.VehicleReferenceOption;
+import com.cars.vehicle.catalog.VehicleReferenceOptionRepository;
+import com.cars.vehicle.catalog.VehicleReferenceOptionType;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * One-time, idempotent, resumable backfill of the classpath vehicle catalog JSON
+ * (data/vehicle-catalog.json + data/vehicle-generations/*.json) into the vehicle_* DB tables.
+ * Off by default — enable explicitly per environment with app.vehicle-catalog.run-backfill=true.
+ * Safe to re-run: skips any row whose legacy_source_id already exists.
+ */
+@Component
+@RequiredArgsConstructor
+@Slf4j
+public class VehicleCatalogBackfillRunner implements ApplicationRunner {
+
+    private final ObjectMapper objectMapper;
+    private final VehicleCategoryRepository categoryRepository;
+    private final VehicleReferenceOptionRepository referenceOptionRepository;
+    private final VehicleMakeRepository makeRepository;
+    private final VehicleModelGroupRepository modelGroupRepository;
+    private final VehicleModelRepository modelRepository;
+    private final VehicleGenerationRepository generationRepository;
+    private final VehicleModificationRepository modificationRepository;
+
+    @Value("${app.vehicle-catalog.run-backfill:false}")
+    private boolean runBackfill;
+
+    @Override
+    @Transactional
+    public void run(ApplicationArguments args) throws IOException {
+        if (!runBackfill) {
+            return;
+        }
+        log.info("Vehicle catalog backfill starting…");
+
+        VehicleCatalogFile catalog = loadCatalog();
+
+        Map<String, VehicleCategory> categoriesByLegacyId = backfillCategories(catalog.getCategories());
+        Map<String, VehicleReferenceOption> fuelTypes = backfillFuelTypeOptions(catalog.getFuelTypes());
+        Map<String, VehicleReferenceOption> transmissions =
+                backfillSimpleOptions(VehicleReferenceOptionType.TRANSMISSION, catalog.getTransmissions());
+        Map<String, VehicleReferenceOption> gears =
+                backfillSimpleOptions(VehicleReferenceOptionType.GEAR, catalog.getGears());
+        backfillSimpleOptions(VehicleReferenceOptionType.MARKET, catalog.getMarkets());
+        backfillSimpleOptions(VehicleReferenceOptionType.EXTRA, catalog.getExtras());
+        backfillSimpleOptions(VehicleReferenceOptionType.SEAT_OPTION, catalog.getSeats());
+        backfillColorOptions(catalog.getColors());
+
+        Set<String> popularIds = catalog.getPopularMakeIds() == null
+                ? Set.of()
+                : new HashSet<>(catalog.getPopularMakeIds());
+
+        Map<String, VehicleMake> makesByLegacyId = new HashMap<>();
+        makeRepository.findAll().forEach(m -> {
+            if (m.getLegacySourceId() != null) {
+                makesByLegacyId.put(m.getLegacySourceId(), m);
+            }
+        });
+
+        // generation legacy ids are only unique within a model (small reused ordinals like "32" = "I"),
+        // so the dedup/resume key has to be the (modelDbId, legacyId) pair, not the legacy id alone.
+        Set<String> existingGenerationKeys = new HashSet<>();
+        for (Object[] pair : generationRepository.findAllModelIdAndLegacySourceIdPairs()) {
+            existingGenerationKeys.add(pair[0] + ":" + pair[1]);
+        }
+        Set<String> existingModificationIds = new HashSet<>(modificationRepository.findAllLegacySourceIds());
+
+        int makeCount = 0;
+        List<VehicleMakeEntry> makeEntries = catalog.getMakes() == null ? List.of() : catalog.getMakes();
+        for (VehicleMakeEntry makeEntry : makeEntries) {
+            if (!StringUtils.hasText(makeEntry.getId())) {
+                continue;
+            }
+            VehicleMake make = makesByLegacyId.get(makeEntry.getId());
+            if (make == null) {
+                make = makeRepository.save(VehicleMake.builder()
+                        .legacySourceId(makeEntry.getId())
+                        .name(makeEntry.getName())
+                        .logoUrl(makeEntry.getLogoUrl())
+                        .adCount(makeEntry.getAdCount())
+                        .popular(popularIds.contains(makeEntry.getId()))
+                        .build());
+                makesByLegacyId.put(makeEntry.getId(), make);
+            }
+
+            Map<String, VehicleModelGroup> groupsByLegacyId = backfillModelGroups(make, makeEntry.getModelGroups());
+            Map<String, VehicleModel> modelsByLegacyId = backfillModels(make, makeEntry, groupsByLegacyId);
+
+            backfillGenerationsAndModifications(
+                    makeEntry.getId(),
+                    modelsByLegacyId,
+                    categoriesByLegacyId,
+                    fuelTypes,
+                    transmissions,
+                    gears,
+                    existingGenerationKeys,
+                    existingModificationIds
+            );
+
+            makeCount++;
+            if (makeCount % 50 == 0) {
+                log.info("Vehicle catalog backfill progress: {}/{} makes processed", makeCount, makeEntries.size());
+            }
+        }
+
+        log.info(
+                "Vehicle catalog backfill done — makes={}, modelGroups={}, models={}, generations={}, "
+                        + "categories={}, modifications={}, referenceOptions={}",
+                makeRepository.count(),
+                modelGroupRepository.count(),
+                modelRepository.count(),
+                generationRepository.count(),
+                categoryRepository.count(),
+                modificationRepository.count(),
+                referenceOptionRepository.count()
+        );
+    }
+
+    private VehicleCatalogFile loadCatalog() throws IOException {
+        ClassPathResource resource = new ClassPathResource("data/vehicle-catalog.json");
+        try (InputStream in = resource.getInputStream()) {
+            return objectMapper.readValue(in, VehicleCatalogFile.class);
+        }
+    }
+
+    private Map<String, VehicleCategory> backfillCategories(List<VehicleOptionEntry> entries) {
+        Map<String, VehicleCategory> byId = new HashMap<>();
+        categoryRepository.findAll().forEach(c -> {
+            if (c.getLegacySourceId() != null) {
+                byId.put(c.getLegacySourceId(), c);
+            }
+        });
+        if (entries != null) {
+            for (VehicleOptionEntry entry : entries) {
+                if (!StringUtils.hasText(entry.getId()) || byId.containsKey(entry.getId())) {
+                    continue;
+                }
+                byId.put(entry.getId(), categoryRepository.save(VehicleCategory.builder()
+                        .legacySourceId(entry.getId())
+                        .name(entry.getName())
+                        .build()));
+            }
+        }
+        return byId;
+    }
+
+    private Map<String, VehicleReferenceOption> loadExistingOptions(VehicleReferenceOptionType type) {
+        Map<String, VehicleReferenceOption> byId = new HashMap<>();
+        referenceOptionRepository.findAllByOptionTypeOrderBySortOrderAscNameAsc(type).forEach(o -> {
+            if (o.getLegacySourceId() != null) {
+                byId.put(o.getLegacySourceId(), o);
+            }
+        });
+        return byId;
+    }
+
+    private Map<String, VehicleReferenceOption> backfillFuelTypeOptions(List<VehicleFuelTypeEntry> entries) {
+        Map<String, VehicleReferenceOption> byId = loadExistingOptions(VehicleReferenceOptionType.FUEL_TYPE);
+        if (entries != null) {
+            for (VehicleFuelTypeEntry entry : entries) {
+                if (!StringUtils.hasText(entry.getId()) || byId.containsKey(entry.getId())) {
+                    continue;
+                }
+                byId.put(entry.getId(), referenceOptionRepository.save(VehicleReferenceOption.builder()
+                        .legacySourceId(entry.getId())
+                        .optionType(VehicleReferenceOptionType.FUEL_TYPE)
+                        .name(entry.getName())
+                        .dependentFields(toJson(entry.getDependentFields()))
+                        .build()));
+            }
+        }
+        return byId;
+    }
+
+    private Map<String, VehicleReferenceOption> backfillSimpleOptions(
+            VehicleReferenceOptionType type,
+            List<VehicleOptionEntry> entries
+    ) {
+        Map<String, VehicleReferenceOption> byId = loadExistingOptions(type);
+        if (entries != null) {
+            int order = 0;
+            for (VehicleOptionEntry entry : entries) {
+                order++;
+                if (!StringUtils.hasText(entry.getId()) || byId.containsKey(entry.getId())) {
+                    continue;
+                }
+                byId.put(entry.getId(), referenceOptionRepository.save(VehicleReferenceOption.builder()
+                        .legacySourceId(entry.getId())
+                        .optionType(type)
+                        .name(entry.getName())
+                        .sortOrder(order)
+                        .build()));
+            }
+        }
+        return byId;
+    }
+
+    private void backfillColorOptions(List<VehicleColorEntry> entries) {
+        Map<String, VehicleReferenceOption> byId = loadExistingOptions(VehicleReferenceOptionType.COLOR);
+        if (entries == null) {
+            return;
+        }
+        for (VehicleColorEntry entry : entries) {
+            if (!StringUtils.hasText(entry.getId()) || byId.containsKey(entry.getId())) {
+                continue;
+            }
+            referenceOptionRepository.save(VehicleReferenceOption.builder()
+                    .legacySourceId(entry.getId())
+                    .optionType(VehicleReferenceOptionType.COLOR)
+                    .name(entry.getName())
+                    .hex(entry.getHex())
+                    .build());
+        }
+    }
+
+    private Map<String, VehicleModelGroup> backfillModelGroups(VehicleMake make, List<VehicleModelGroupEntry> groups) {
+        Map<String, VehicleModelGroup> byId = new HashMap<>();
+        if (groups == null) {
+            return byId;
+        }
+        for (VehicleModelGroupEntry entry : groups) {
+            if (!StringUtils.hasText(entry.getId())) {
+                continue;
+            }
+            VehicleModelGroup group = modelGroupRepository.findByLegacySourceId(entry.getId())
+                    .orElseGet(() -> modelGroupRepository.save(VehicleModelGroup.builder()
+                            .legacySourceId(entry.getId())
+                            .make(make)
+                            .name(entry.getName())
+                            .build()));
+            byId.put(entry.getId(), group);
+        }
+        return byId;
+    }
+
+    private Map<String, VehicleModel> backfillModels(
+            VehicleMake make,
+            VehicleMakeEntry makeEntry,
+            Map<String, VehicleModelGroup> groupsByLegacyId
+    ) {
+        Map<String, VehicleModel> byId = new LinkedHashMap<>();
+        if (makeEntry.getModels() != null) {
+            for (VehicleModelEntry entry : makeEntry.getModels()) {
+                upsertModel(entry, make, null, byId);
+            }
+        }
+        if (makeEntry.getModelGroups() != null) {
+            for (VehicleModelGroupEntry groupEntry : makeEntry.getModelGroups()) {
+                VehicleModelGroup group = groupsByLegacyId.get(groupEntry.getId());
+                if (groupEntry.getModels() == null) {
+                    continue;
+                }
+                for (VehicleModelEntry entry : groupEntry.getModels()) {
+                    upsertModel(entry, make, group, byId);
+                }
+            }
+        }
+        return byId;
+    }
+
+    private void upsertModel(
+            VehicleModelEntry entry,
+            VehicleMake make,
+            VehicleModelGroup group,
+            Map<String, VehicleModel> byId
+    ) {
+        if (!StringUtils.hasText(entry.getId()) || byId.containsKey(entry.getId())) {
+            return;
+        }
+        VehicleModel model = modelRepository.findByLegacySourceId(entry.getId())
+                .orElseGet(() -> modelRepository.save(VehicleModel.builder()
+                        .legacySourceId(entry.getId())
+                        .make(make)
+                        .modelGroup(group)
+                        .name(entry.getName())
+                        .build()));
+        byId.put(entry.getId(), model);
+    }
+
+    private void backfillGenerationsAndModifications(
+            String makeId,
+            Map<String, VehicleModel> modelsByLegacyId,
+            Map<String, VehicleCategory> categoriesByLegacyId,
+            Map<String, VehicleReferenceOption> fuelTypes,
+            Map<String, VehicleReferenceOption> transmissions,
+            Map<String, VehicleReferenceOption> gears,
+            Set<String> existingGenerationKeys,
+            Set<String> existingModificationIds
+    ) throws IOException {
+        ClassPathResource resource = new ClassPathResource("data/vehicle-generations/" + makeId + ".json");
+        if (!resource.exists()) {
+            return;
+        }
+        VehicleGenerationsFile file;
+        try (InputStream in = resource.getInputStream()) {
+            file = objectMapper.readValue(in, VehicleGenerationsFile.class);
+        }
+        if (file.getModels() == null) {
+            return;
+        }
+
+        for (VehicleModelGenerationsEntry modelEntry : file.getModels()) {
+            VehicleModel model = modelsByLegacyId.get(modelEntry.getModelId());
+            if (model == null || modelEntry.getGenerations() == null) {
+                continue;
+            }
+
+            for (VehicleGenerationEntry genEntry : modelEntry.getGenerations()) {
+                if (!StringUtils.hasText(genEntry.getId())) {
+                    continue;
+                }
+                String generationKey = model.getId() + ":" + genEntry.getId();
+                boolean generationExisted = existingGenerationKeys.contains(generationKey);
+                VehicleGeneration generation = generationExisted
+                        ? generationRepository.findByModelIdAndLegacySourceId(model.getId(), genEntry.getId())
+                                .orElseThrow()
+                        : generationRepository.save(VehicleGeneration.builder()
+                                .legacySourceId(genEntry.getId())
+                                .model(model)
+                                .name(genEntry.getName())
+                                .yearsLabel(genEntry.getYearsLabel())
+                                .yearFrom(genEntry.getYearFrom())
+                                .yearTo(genEntry.getYearTo())
+                                .photoUrl(genEntry.getPhotoUrl())
+                                .thumbnailUrl(genEntry.getThumbnailUrl())
+                                .build());
+                existingGenerationKeys.add(generationKey);
+
+                if (genEntry.getCategories() == null) {
+                    continue;
+                }
+                for (VehicleGenerationCategoryEntry catEntry : genEntry.getCategories()) {
+                    VehicleCategory category = resolveCategory(catEntry, categoriesByLegacyId);
+                    if (catEntry.getModifications() == null) {
+                        continue;
+                    }
+                    for (VehicleModificationEntry modEntry : catEntry.getModifications()) {
+                        if (!StringUtils.hasText(modEntry.getId())
+                                || existingModificationIds.contains(modEntry.getId())) {
+                            continue;
+                        }
+                        VehicleReferenceOption fuelType = resolveOption(
+                                fuelTypes, VehicleReferenceOptionType.FUEL_TYPE,
+                                modEntry.getFuelTypeId(), modEntry.getFuelTypeName());
+                        VehicleReferenceOption transmission = resolveOption(
+                                transmissions, VehicleReferenceOptionType.TRANSMISSION,
+                                modEntry.getTransmissionId(), modEntry.getTransmissionName());
+                        VehicleReferenceOption gear = resolveOption(
+                                gears, VehicleReferenceOptionType.GEAR,
+                                modEntry.getGearId(), modEntry.getGearName());
+
+                        modificationRepository.save(VehicleModification.builder()
+                                .legacySourceId(modEntry.getId())
+                                .generation(generation)
+                                .category(category)
+                                .optionName(modEntry.getOptionName())
+                                .generationNameSnapshot(modEntry.getGenerationName())
+                                .fuelTypeOption(fuelType)
+                                .gearOption(gear)
+                                .transmissionOption(transmission)
+                                .engineCapacityLiters(modEntry.getEngineCapacityLiters() != null
+                                        ? BigDecimal.valueOf(modEntry.getEngineCapacityLiters())
+                                        : null)
+                                .engineVolumeCc(modEntry.getEngineVolumeCc())
+                                .powerHp(modEntry.getPowerHp())
+                                .seats(modEntry.getSeats())
+                                .doors(modEntry.getDoors())
+                                .photoUrl(modEntry.getPhotoUrl())
+                                .thumbnailUrl(modEntry.getThumbnailUrl())
+                                .build());
+                        existingModificationIds.add(modEntry.getId());
+                    }
+                }
+            }
+        }
+    }
+
+    private VehicleCategory resolveCategory(
+            VehicleGenerationCategoryEntry entry,
+            Map<String, VehicleCategory> cache
+    ) {
+        if (!StringUtils.hasText(entry.getId())) {
+            return null;
+        }
+        VehicleCategory existing = cache.get(entry.getId());
+        if (existing != null) {
+            return existing;
+        }
+        VehicleCategory created = categoryRepository.save(VehicleCategory.builder()
+                .legacySourceId(entry.getId())
+                .name(StringUtils.hasText(entry.getName()) ? entry.getName() : entry.getId())
+                .iconUrl(entry.getIcon())
+                .build());
+        cache.put(entry.getId(), created);
+        return created;
+    }
+
+    private VehicleReferenceOption resolveOption(
+            Map<String, VehicleReferenceOption> cache,
+            VehicleReferenceOptionType type,
+            String id,
+            String name
+    ) {
+        if (!StringUtils.hasText(id)) {
+            return null;
+        }
+        VehicleReferenceOption existing = cache.get(id);
+        if (existing != null) {
+            return existing;
+        }
+        VehicleReferenceOption created = referenceOptionRepository.save(VehicleReferenceOption.builder()
+                .legacySourceId(id)
+                .optionType(type)
+                .name(StringUtils.hasText(name) ? name : id)
+                .build());
+        cache.put(id, created);
+        return created;
+    }
+
+    private String toJson(List<String> values) {
+        if (values == null || values.isEmpty()) {
+            return null;
+        }
+        try {
+            return objectMapper.writeValueAsString(values);
+        } catch (JsonProcessingException ex) {
+            return null;
+        }
+    }
+}

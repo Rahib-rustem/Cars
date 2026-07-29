@@ -27,6 +27,9 @@ const AdminUsersView   = lazy(() => import('./modules/admin-users/views/AdminUse
 const ContentPageManageView = lazy(() => import('./modules/content/views/ContentPageManageView').then(m => ({ default: m.ContentPageManageView })));
 const PlatformSettingsView = lazy(() => import('./modules/settings/views/PlatformSettingsView').then(m => ({ default: m.PlatformSettingsView })));
 const AiControlView = lazy(() => import('./modules/ai/views/AiControlView').then(m => ({ default: m.AiControlView })));
+const VehicleCatalogView = lazy(() =>
+  import('./modules/vehicleCatalog/views/VehicleCatalogView').then(m => ({ default: m.VehicleCatalogView }))
+);
 
 function RedirectIfAuth({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading, isSuperAdmin } = useAuth();
@@ -72,6 +75,7 @@ function AppRoutes() {
             }
           />
           <Route path="cars"       element={<ProtectedRoute requiredPermission="cars.read"><CarsView /></ProtectedRoute>} />
+          <Route path="vehicle-catalog" element={<ProtectedRoute requiredPermission="vehicle_catalog.read"><VehicleCatalogView /></ProtectedRoute>} />
           <Route path="moderation" element={<ProtectedRoute requiredPermission="moderation.read"><ModerationView /></ProtectedRoute>} />
           {/* Nav uses AZ path; keep /dealers as alias for bookmarks */}
           <Route

@@ -50,6 +50,8 @@
     "catalog:migrate-media:dry": "python3 scripts/migrate-catalog-media.py --dry-run --resume",
     "catalog:upload-s3": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/upload-catalog-media-s3.py \"$@\"' bash",
     "catalog:upload-s3:delete-local": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/upload-catalog-media-s3.py --delete-local --skip-confirm \"$@\"' bash",
+    "catalog:check": "python3 scripts/sync-turbo-catalog.py",
+    "catalog:sync": "python3 scripts/sync-turbo-catalog.py --sync",
     "content:export-seed": "tsx scripts/export-content-seed.ts",
     "content:sync": "python3 scripts/sync-content-seed.py"
   },

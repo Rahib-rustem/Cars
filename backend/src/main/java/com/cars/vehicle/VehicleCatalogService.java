@@ -1,5 +1,20 @@
 package com.cars.vehicle;
 
+import com.cars.vehicle.catalog.VehicleCategory;
+import com.cars.vehicle.catalog.VehicleCategoryRepository;
+import com.cars.vehicle.catalog.VehicleGeneration;
+import com.cars.vehicle.catalog.VehicleGenerationRepository;
+import com.cars.vehicle.catalog.VehicleMake;
+import com.cars.vehicle.catalog.VehicleMakeRepository;
+import com.cars.vehicle.catalog.VehicleModel;
+import com.cars.vehicle.catalog.VehicleModelGroup;
+import com.cars.vehicle.catalog.VehicleModelGroupRepository;
+import com.cars.vehicle.catalog.VehicleModelRepository;
+import com.cars.vehicle.catalog.VehicleModification;
+import com.cars.vehicle.catalog.VehicleModificationRepository;
+import com.cars.vehicle.catalog.VehicleReferenceOption;
+import com.cars.vehicle.catalog.VehicleReferenceOptionRepository;
+import com.cars.vehicle.catalog.VehicleReferenceOptionType;
 import com.cars.vehicle.dto.ListingCatalogDisplay;
 import com.cars.vehicle.dto.VehicleColorResponse;
 import com.cars.vehicle.dto.VehicleFuelTypeResponse;
@@ -14,6 +29,7 @@ import com.cars.vehicle.dto.VehicleModelResponse;
 import com.cars.vehicle.dto.VehiclePickerModelResponse;
 import com.cars.vehicle.dto.VehicleOptionResponse;
 import com.cars.vehicle.dto.VehicleVariantResponse;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 import lombok.Getter;
@@ -26,6 +42,7 @@ import org.springframework.util.StringUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -35,6 +52,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
@@ -54,6 +72,13 @@ public class VehicleCatalogService {
     private final ExternalCatalogPropertiesClient externalCatalogPropertiesClient;
     private final ExternalCatalogMakeModelsClient externalCatalogMakeModelsClient;
     private final VehiclePickerSuggestions vehiclePickerSuggestions;
+    private final VehicleMakeRepository vehicleMakeRepository;
+    private final VehicleModelGroupRepository vehicleModelGroupRepository;
+    private final VehicleModelRepository vehicleModelRepository;
+    private final VehicleGenerationRepository vehicleGenerationRepository;
+    private final VehicleModificationRepository vehicleModificationRepository;
+    private final VehicleCategoryRepository vehicleCategoryRepository;
+    private final VehicleReferenceOptionRepository vehicleReferenceOptionRepository;
 
     /** Fallback when AWS is off: {@code catalog/photos/…} → /media/files/catalog/photos/… */
     @Value("${app.media.local.public-url:http://localhost:8080/media/files}")
@@ -82,9 +107,14 @@ public class VehicleCatalogService {
     private Map<String, VehicleModelSpecEntry> modelSpecsByKey = Map.of();
     private Set<String> popularMakeIds = Set.of();
 
+    /** DB-sourced per-make generation trees, lazily populated; cleared wholesale on admin writes. */
+    private final Map<String, Optional<VehicleGenerationsFile>> generationsCache = new ConcurrentHashMap<>();
+
     @PostConstruct
     void loadCatalog() throws IOException {
-        catalog = loadCatalogFromClasspath();
+        VehicleCatalogFile jsonCatalog = loadCatalogFromClasspath();
+        VehicleCatalogFile dbCatalog = loadCatalogFromDatabase(jsonCatalog);
+        catalog = dbCatalog != null ? dbCatalog : jsonCatalog;
         applyCatalogIndexes();
 
         VehicleCatalogFile live = externalCatalogPropertiesClient.fetchCatalog();
@@ -101,11 +131,164 @@ public class VehicleCatalogService {
         );
     }
 
+    /**
+     * Reloads the eager catalog indexes (makes/models/categories/reference-options) and clears
+     * the per-make generations cache. Called by the admin catalog service after any write so
+     * public endpoints see the change immediately.
+     */
+    public synchronized void refreshCache() {
+        generationsCache.clear();
+        try {
+            loadCatalog();
+        } catch (IOException ex) {
+            log.error("Failed to refresh vehicle catalog cache", ex);
+        }
+    }
+
     private VehicleCatalogFile loadCatalogFromClasspath() throws IOException {
         ClassPathResource resource = new ClassPathResource("data/vehicle-catalog.json");
         try (InputStream in = resource.getInputStream()) {
             return objectMapper.readValue(in, VehicleCatalogFile.class);
         }
+    }
+
+    /**
+     * Builds the same {@link VehicleCatalogFile} shape the rest of this service already knows
+     * how to process, but sourced from the admin-managed DB tables. Returns null when the DB
+     * has no makes yet (pre-backfill), so callers fall back to the classpath JSON untouched.
+     * years/engineVolumes stay JSON-sourced — they're plain filter option lists, out of the
+     * make/model/generation/modification admin-CRUD scope.
+     */
+    private VehicleCatalogFile loadCatalogFromDatabase(VehicleCatalogFile jsonFallback) {
+        List<VehicleMake> dbMakes = vehicleMakeRepository.findAll();
+        if (dbMakes.isEmpty()) {
+            return null;
+        }
+        List<VehicleModelGroup> dbGroups = vehicleModelGroupRepository.findAll();
+        List<VehicleModel> dbModels = vehicleModelRepository.findAll();
+        List<VehicleCategory> dbCategories = vehicleCategoryRepository.findAll();
+        List<VehicleReferenceOption> dbOptions = vehicleReferenceOptionRepository.findAll();
+
+        Map<Long, List<VehicleModelGroup>> groupsByMakeId = dbGroups.stream()
+                .collect(Collectors.groupingBy(g -> g.getMake().getId()));
+        Map<Long, List<VehicleModel>> modelsByMakeId = dbModels.stream()
+                .collect(Collectors.groupingBy(m -> m.getMake().getId()));
+        Map<Long, List<VehicleModel>> modelsByGroupId = dbModels.stream()
+                .filter(m -> m.getModelGroup() != null)
+                .collect(Collectors.groupingBy(m -> m.getModelGroup().getId()));
+
+        VehicleCatalogFile file = new VehicleCatalogFile();
+        file.setVersion(1);
+        file.setSource("db");
+        file.setFetchedAt(Instant.now().toString());
+        file.setPopularMakeIds(dbMakes.stream()
+                .filter(m -> Boolean.TRUE.equals(m.getPopular()))
+                .map(m -> publicId(m.getLegacySourceId(), m.getId()))
+                .toList());
+
+        List<VehicleMakeEntry> makeEntries = new ArrayList<>();
+        for (VehicleMake dbMake : dbMakes) {
+            VehicleMakeEntry makeEntry = new VehicleMakeEntry();
+            makeEntry.setId(publicId(dbMake.getLegacySourceId(), dbMake.getId()));
+            makeEntry.setName(dbMake.getName());
+            makeEntry.setLogoUrl(dbMake.getLogoUrl());
+            makeEntry.setAdCount(dbMake.getAdCount() == null ? 0 : dbMake.getAdCount());
+
+            List<VehicleModelGroupEntry> groupEntries = new ArrayList<>();
+            for (VehicleModelGroup dbGroup : groupsByMakeId.getOrDefault(dbMake.getId(), List.of())) {
+                VehicleModelGroupEntry groupEntry = new VehicleModelGroupEntry();
+                groupEntry.setId(publicId(dbGroup.getLegacySourceId(), dbGroup.getId()));
+                groupEntry.setName(dbGroup.getName());
+                groupEntry.setModels(toModelEntries(modelsByGroupId.getOrDefault(dbGroup.getId(), List.of())));
+                groupEntries.add(groupEntry);
+            }
+            makeEntry.setModelGroups(groupEntries);
+
+            List<VehicleModel> ungrouped = modelsByMakeId.getOrDefault(dbMake.getId(), List.of()).stream()
+                    .filter(m -> m.getModelGroup() == null)
+                    .toList();
+            makeEntry.setModels(toModelEntries(ungrouped));
+
+            makeEntries.add(makeEntry);
+        }
+        file.setMakes(makeEntries);
+
+        file.setCategories(dbCategories.stream().map(c -> {
+            VehicleOptionEntry e = new VehicleOptionEntry();
+            e.setId(publicId(c.getLegacySourceId(), c.getId()));
+            e.setName(c.getName());
+            return e;
+        }).toList());
+
+        file.setColors(optionsOfType(dbOptions, VehicleReferenceOptionType.COLOR).stream().map(o -> {
+            VehicleColorEntry e = new VehicleColorEntry();
+            e.setId(publicId(o.getLegacySourceId(), o.getId()));
+            e.setName(o.getName());
+            e.setHex(o.getHex());
+            return e;
+        }).toList());
+
+        file.setFuelTypes(optionsOfType(dbOptions, VehicleReferenceOptionType.FUEL_TYPE).stream().map(o -> {
+            VehicleFuelTypeEntry e = new VehicleFuelTypeEntry();
+            e.setId(publicId(o.getLegacySourceId(), o.getId()));
+            e.setName(o.getName());
+            e.setDependentFields(fromJsonStringList(o.getDependentFields()));
+            return e;
+        }).toList());
+
+        file.setTransmissions(toOptionEntries(optionsOfType(dbOptions, VehicleReferenceOptionType.TRANSMISSION)));
+        file.setGears(toOptionEntries(optionsOfType(dbOptions, VehicleReferenceOptionType.GEAR)));
+        file.setMarkets(toOptionEntries(optionsOfType(dbOptions, VehicleReferenceOptionType.MARKET)));
+        file.setExtras(toOptionEntries(optionsOfType(dbOptions, VehicleReferenceOptionType.EXTRA)));
+        file.setSeats(toOptionEntries(optionsOfType(dbOptions, VehicleReferenceOptionType.SEAT_OPTION)));
+
+        file.setYears(jsonFallback != null && jsonFallback.getYears() != null ? jsonFallback.getYears() : List.of());
+        file.setEngineVolumes(jsonFallback != null && jsonFallback.getEngineVolumes() != null
+                ? jsonFallback.getEngineVolumes() : List.of());
+
+        return file;
+    }
+
+    private static List<VehicleModelEntry> toModelEntries(List<VehicleModel> models) {
+        return models.stream().map(m -> {
+            VehicleModelEntry e = new VehicleModelEntry();
+            e.setId(publicId(m.getLegacySourceId(), m.getId()));
+            e.setName(m.getName());
+            return e;
+        }).toList();
+    }
+
+    private static List<VehicleReferenceOption> optionsOfType(
+            List<VehicleReferenceOption> options,
+            VehicleReferenceOptionType type
+    ) {
+        return options.stream().filter(o -> o.getOptionType() == type).toList();
+    }
+
+    private static List<VehicleOptionEntry> toOptionEntries(List<VehicleReferenceOption> options) {
+        return options.stream().map(o -> {
+            VehicleOptionEntry e = new VehicleOptionEntry();
+            e.setId(publicId(o.getLegacySourceId(), o.getId()));
+            e.setName(o.getName());
+            return e;
+        }).toList();
+    }
+
+    private List<String> fromJsonStringList(String json) {
+        if (!StringUtils.hasText(json)) {
+            return List.of();
+        }
+        try {
+            return objectMapper.readValue(json, new TypeReference<List<String>>() {
+            });
+        } catch (IOException ex) {
+            return List.of();
+        }
+    }
+
+    /** Preserves legacy scrape IDs for backward compatibility with existing car listings/URLs. */
+    private static String publicId(String legacySourceId, Long dbId) {
+        return StringUtils.hasText(legacySourceId) ? legacySourceId : String.valueOf(dbId);
     }
 
     private void applyCatalogIndexes() {
@@ -745,6 +928,18 @@ public class VehicleCatalogService {
     }
 
     private VehicleGenerationsFile loadGenerationsForMake(String makeId) {
+        return generationsCache.computeIfAbsent(makeId, this::computeGenerationsForMake).orElse(null);
+    }
+
+    private Optional<VehicleGenerationsFile> computeGenerationsForMake(String makeId) {
+        VehicleGenerationsFile fromDb = loadGenerationsFromDatabase(makeId);
+        if (fromDb != null) {
+            return Optional.of(fromDb);
+        }
+        return Optional.ofNullable(loadGenerationsFromClasspath(makeId));
+    }
+
+    private VehicleGenerationsFile loadGenerationsFromClasspath(String makeId) {
         ClassPathResource resource = new ClassPathResource("data/vehicle-generations/" + makeId + ".json");
         if (!resource.exists()) {
             return null;
@@ -753,6 +948,149 @@ public class VehicleCatalogService {
             return objectMapper.readValue(in, VehicleGenerationsFile.class);
         } catch (IOException ex) {
             log.warn("Failed to load vehicle-generations/{}.json: {}", makeId, ex.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Mirrors loadGenerationsFromClasspath's shape but sourced from vehicle_generations /
+     * vehicle_modifications. Returns null when this make has no DB-side generation data yet, so
+     * the caller falls back to the classpath shard (and from there, the external live client).
+     */
+    private VehicleGenerationsFile loadGenerationsFromDatabase(String makeId) {
+        VehicleMake make = resolveDbMakeByPublicId(makeId);
+        if (make == null) {
+            return null;
+        }
+        List<VehicleModel> dbModels = vehicleModelRepository.findAllByMakeIdOrderByNameAsc(make.getId());
+        if (dbModels.isEmpty()) {
+            return null;
+        }
+        List<Long> modelIds = dbModels.stream().map(VehicleModel::getId).toList();
+        List<VehicleGeneration> dbGenerations = vehicleGenerationRepository.findAllByModelIdIn(modelIds);
+        if (dbGenerations.isEmpty()) {
+            return null;
+        }
+        List<Long> generationIds = dbGenerations.stream().map(VehicleGeneration::getId).toList();
+        List<VehicleModification> dbModifications =
+                vehicleModificationRepository.findAllByGenerationIdInWithAssociations(generationIds);
+
+        Map<Long, List<VehicleModification>> modsByGenerationId = dbModifications.stream()
+                .collect(Collectors.groupingBy(m -> m.getGeneration().getId()));
+        Map<Long, List<VehicleGeneration>> gensByModelId = dbGenerations.stream()
+                .collect(Collectors.groupingBy(g -> g.getModel().getId()));
+
+        VehicleGenerationsFile file = new VehicleGenerationsFile();
+        file.setVersion(1);
+        file.setSource("db");
+        file.setMakeId(makeId);
+        file.setMakeName(make.getName());
+        file.setFetchedAt(Instant.now().toString());
+
+        List<VehicleModelGenerationsEntry> modelEntries = new ArrayList<>();
+        for (VehicleModel dbModel : dbModels) {
+            List<VehicleGeneration> gens = gensByModelId.get(dbModel.getId());
+            if (gens == null || gens.isEmpty()) {
+                continue;
+            }
+            VehicleModelGenerationsEntry modelEntry = new VehicleModelGenerationsEntry();
+            modelEntry.setModelId(publicId(dbModel.getLegacySourceId(), dbModel.getId()));
+            modelEntry.setModelName(dbModel.getName());
+            modelEntry.setGenerations(gens.stream()
+                    .map(dbGen -> toGenerationEntry(dbGen, dbModel, modsByGenerationId.getOrDefault(dbGen.getId(), List.of())))
+                    .toList());
+            modelEntries.add(modelEntry);
+        }
+        file.setModels(modelEntries);
+        file.setModelCount(modelEntries.size());
+        return file;
+    }
+
+    private VehicleGenerationEntry toGenerationEntry(
+            VehicleGeneration dbGen,
+            VehicleModel dbModel,
+            List<VehicleModification> mods
+    ) {
+        VehicleGenerationEntry genEntry = new VehicleGenerationEntry();
+        genEntry.setId(publicId(dbGen.getLegacySourceId(), dbGen.getId()));
+        genEntry.setName(dbGen.getName());
+        genEntry.setYearsLabel(dbGen.getYearsLabel());
+        genEntry.setYearFrom(dbGen.getYearFrom());
+        genEntry.setYearTo(dbGen.getYearTo());
+        genEntry.setPhotoUrl(dbGen.getPhotoUrl());
+        genEntry.setThumbnailUrl(dbGen.getThumbnailUrl());
+
+        Map<Long, List<VehicleModification>> modsByCategory = mods.stream()
+                .collect(Collectors.groupingBy(m -> m.getCategory() != null ? m.getCategory().getId() : -1L));
+
+        List<VehicleGenerationCategoryEntry> catEntries = new ArrayList<>();
+        for (List<VehicleModification> categoryMods : modsByCategory.values()) {
+            VehicleCategory dbCategory = categoryMods.get(0).getCategory();
+            VehicleGenerationCategoryEntry catEntry = new VehicleGenerationCategoryEntry();
+            if (dbCategory != null) {
+                catEntry.setId(publicId(dbCategory.getLegacySourceId(), dbCategory.getId()));
+                catEntry.setName(dbCategory.getName());
+                catEntry.setIcon(dbCategory.getIconUrl());
+            }
+            catEntry.setModifications(categoryMods.stream()
+                    .map(mod -> toModificationEntry(mod, dbModel, dbGen, catEntry))
+                    .toList());
+            catEntries.add(catEntry);
+        }
+        genEntry.setCategories(catEntries);
+        return genEntry;
+    }
+
+    private VehicleModificationEntry toModificationEntry(
+            VehicleModification mod,
+            VehicleModel model,
+            VehicleGeneration generation,
+            VehicleGenerationCategoryEntry catEntry
+    ) {
+        VehicleModificationEntry e = new VehicleModificationEntry();
+        e.setId(publicId(mod.getLegacySourceId(), mod.getId()));
+        e.setOptionName(mod.getOptionName());
+        e.setModelId(publicId(model.getLegacySourceId(), model.getId()));
+        e.setModelName(model.getName());
+        e.setGenerationId(publicId(generation.getLegacySourceId(), generation.getId()));
+        e.setGenerationName(StringUtils.hasText(mod.getGenerationNameSnapshot())
+                ? mod.getGenerationNameSnapshot()
+                : generation.getName());
+        e.setCategoryId(catEntry.getId());
+        e.setCategoryName(catEntry.getName());
+        e.setCategoryIcon(catEntry.getIcon());
+        if (mod.getFuelTypeOption() != null) {
+            e.setFuelTypeId(publicId(mod.getFuelTypeOption().getLegacySourceId(), mod.getFuelTypeOption().getId()));
+            e.setFuelTypeName(mod.getFuelTypeOption().getName());
+        }
+        if (mod.getGearOption() != null) {
+            e.setGearId(publicId(mod.getGearOption().getLegacySourceId(), mod.getGearOption().getId()));
+            e.setGearName(mod.getGearOption().getName());
+        }
+        if (mod.getTransmissionOption() != null) {
+            e.setTransmissionId(publicId(
+                    mod.getTransmissionOption().getLegacySourceId(), mod.getTransmissionOption().getId()));
+            e.setTransmissionName(mod.getTransmissionOption().getName());
+        }
+        e.setEngineCapacityLiters(mod.getEngineCapacityLiters() != null
+                ? mod.getEngineCapacityLiters().doubleValue() : null);
+        e.setEngineVolumeCc(mod.getEngineVolumeCc());
+        e.setPowerHp(mod.getPowerHp());
+        e.setSeats(mod.getSeats());
+        e.setDoors(mod.getDoors());
+        e.setPhotoUrl(mod.getPhotoUrl());
+        e.setThumbnailUrl(mod.getThumbnailUrl());
+        return e;
+    }
+
+    private VehicleMake resolveDbMakeByPublicId(String makeId) {
+        Optional<VehicleMake> byLegacyId = vehicleMakeRepository.findByLegacySourceId(makeId);
+        if (byLegacyId.isPresent()) {
+            return byLegacyId.get();
+        }
+        try {
+            return vehicleMakeRepository.findById(Long.parseLong(makeId)).orElse(null);
+        } catch (NumberFormatException ex) {
             return null;
         }
     }

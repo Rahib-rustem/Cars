@@ -1,0 +1,404 @@
+package com.cars.vehicle.catalog;
+
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
+import com.cars.vehicle.VehicleCatalogService;
+import com.cars.vehicle.catalog.dto.VehicleCategoryAdminResponse;
+import com.cars.vehicle.catalog.dto.VehicleCategoryRequest;
+import com.cars.vehicle.catalog.dto.VehicleGenerationAdminResponse;
+import com.cars.vehicle.catalog.dto.VehicleGenerationRequest;
+import com.cars.vehicle.catalog.dto.VehicleMakeAdminResponse;
+import com.cars.vehicle.catalog.dto.VehicleMakeRequest;
+import com.cars.vehicle.catalog.dto.VehicleModelAdminResponse;
+import com.cars.vehicle.catalog.dto.VehicleModelGroupAdminResponse;
+import com.cars.vehicle.catalog.dto.VehicleModelGroupRequest;
+import com.cars.vehicle.catalog.dto.VehicleModelRequest;
+import com.cars.vehicle.catalog.dto.VehicleModificationAdminResponse;
+import com.cars.vehicle.catalog.dto.VehicleModificationRequest;
+import com.cars.vehicle.catalog.dto.VehicleReferenceOptionAdminResponse;
+import com.cars.vehicle.catalog.dto.VehicleReferenceOptionRequest;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class VehicleCatalogAdminService {
+
+    private final VehicleMakeRepository makeRepository;
+    private final VehicleModelGroupRepository modelGroupRepository;
+    private final VehicleModelRepository modelRepository;
+    private final VehicleGenerationRepository generationRepository;
+    private final VehicleModificationRepository modificationRepository;
+    private final VehicleCategoryRepository categoryRepository;
+    private final VehicleReferenceOptionRepository referenceOptionRepository;
+    private final VehicleCatalogService vehicleCatalogService;
+    private final ObjectMapper objectMapper;
+
+    /** Out-of-band cache reload — see VehicleCatalogAdminController#refreshCache. */
+    public void refreshCache() {
+        vehicleCatalogService.refreshCache();
+    }
+
+    // ─────────────────────────────────────────────
+    // MAKES
+    // ─────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public Page<VehicleMakeAdminResponse> getMakes(String search, Pageable pageable) {
+        Page<VehicleMake> page = StringUtils.hasText(search)
+                ? makeRepository.findByNameContainingIgnoreCase(search.trim(), pageable)
+                : makeRepository.findAll(pageable);
+        return page.map(VehicleMakeAdminResponse::from);
+    }
+
+    @Transactional(readOnly = true)
+    public VehicleMakeAdminResponse getMake(Long id) {
+        return VehicleMakeAdminResponse.from(getMakeOrThrow(id));
+    }
+
+    public VehicleMakeAdminResponse createMake(VehicleMakeRequest request) {
+        VehicleMake make = new VehicleMake();
+        applyMake(make, request);
+        VehicleMake saved = makeRepository.save(make);
+        vehicleCatalogService.refreshCache();
+        return VehicleMakeAdminResponse.from(saved);
+    }
+
+    public VehicleMakeAdminResponse updateMake(Long id, VehicleMakeRequest request) {
+        VehicleMake make = getMakeOrThrow(id);
+        applyMake(make, request);
+        VehicleMake saved = makeRepository.save(make);
+        vehicleCatalogService.refreshCache();
+        return VehicleMakeAdminResponse.from(saved);
+    }
+
+    public void deleteMake(Long id) {
+        VehicleMake make = getMakeOrThrow(id);
+        makeRepository.delete(make);
+        vehicleCatalogService.refreshCache();
+    }
+
+    private void applyMake(VehicleMake make, VehicleMakeRequest request) {
+        make.setName(request.getName().trim());
+        make.setSlug(blankToNull(request.getSlug()));
+        make.setLogoUrl(blankToNull(request.getLogoUrl()));
+        make.setAdCount(request.getAdCount() != null ? request.getAdCount() : 0);
+        make.setPopular(Boolean.TRUE.equals(request.getPopular()));
+        make.setSortOrder(request.getSortOrder() != null ? request.getSortOrder() : 0);
+    }
+
+    private VehicleMake getMakeOrThrow(Long id) {
+        return makeRepository.findById(id).orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+
+    // ─────────────────────────────────────────────
+    // MODEL GROUPS
+    // ─────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public Page<VehicleModelGroupAdminResponse> getModelGroups(Long makeId, Pageable pageable) {
+        return modelGroupRepository.findByMakeId(makeId, pageable).map(VehicleModelGroupAdminResponse::from);
+    }
+
+    public VehicleModelGroupAdminResponse createModelGroup(VehicleModelGroupRequest request) {
+        VehicleModelGroup group = new VehicleModelGroup();
+        applyModelGroup(group, request);
+        VehicleModelGroup saved = modelGroupRepository.save(group);
+        vehicleCatalogService.refreshCache();
+        return VehicleModelGroupAdminResponse.from(saved);
+    }
+
+    public VehicleModelGroupAdminResponse updateModelGroup(Long id, VehicleModelGroupRequest request) {
+        VehicleModelGroup group = getModelGroupOrThrow(id);
+        applyModelGroup(group, request);
+        VehicleModelGroup saved = modelGroupRepository.save(group);
+        vehicleCatalogService.refreshCache();
+        return VehicleModelGroupAdminResponse.from(saved);
+    }
+
+    public void deleteModelGroup(Long id) {
+        VehicleModelGroup group = getModelGroupOrThrow(id);
+        modelGroupRepository.delete(group);
+        vehicleCatalogService.refreshCache();
+    }
+
+    private void applyModelGroup(VehicleModelGroup group, VehicleModelGroupRequest request) {
+        group.setMake(getMakeOrThrow(request.getMakeId()));
+        group.setName(request.getName().trim());
+    }
+
+    private VehicleModelGroup getModelGroupOrThrow(Long id) {
+        return modelGroupRepository.findById(id).orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+
+    // ─────────────────────────────────────────────
+    // MODELS
+    // ─────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public Page<VehicleModelAdminResponse> getModels(Long makeId, String search, Pageable pageable) {
+        Page<VehicleModel> page = StringUtils.hasText(search)
+                ? modelRepository.findByMakeIdAndNameContainingIgnoreCase(makeId, search.trim(), pageable)
+                : modelRepository.findByMakeId(makeId, pageable);
+        return page.map(VehicleModelAdminResponse::from);
+    }
+
+    @Transactional(readOnly = true)
+    public VehicleModelAdminResponse getModel(Long id) {
+        return VehicleModelAdminResponse.from(getModelOrThrow(id));
+    }
+
+    public VehicleModelAdminResponse createModel(VehicleModelRequest request) {
+        VehicleModel model = new VehicleModel();
+        applyModel(model, request);
+        VehicleModel saved = modelRepository.save(model);
+        vehicleCatalogService.refreshCache();
+        return VehicleModelAdminResponse.from(saved);
+    }
+
+    public VehicleModelAdminResponse updateModel(Long id, VehicleModelRequest request) {
+        VehicleModel model = getModelOrThrow(id);
+        applyModel(model, request);
+        VehicleModel saved = modelRepository.save(model);
+        vehicleCatalogService.refreshCache();
+        return VehicleModelAdminResponse.from(saved);
+    }
+
+    public void deleteModel(Long id) {
+        VehicleModel model = getModelOrThrow(id);
+        modelRepository.delete(model);
+        vehicleCatalogService.refreshCache();
+    }
+
+    private void applyModel(VehicleModel model, VehicleModelRequest request) {
+        model.setMake(getMakeOrThrow(request.getMakeId()));
+        model.setModelGroup(request.getModelGroupId() != null ? getModelGroupOrThrow(request.getModelGroupId()) : null);
+        model.setName(request.getName().trim());
+    }
+
+    private VehicleModel getModelOrThrow(Long id) {
+        return modelRepository.findById(id).orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+
+    // ─────────────────────────────────────────────
+    // GENERATIONS
+    // ─────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public Page<VehicleGenerationAdminResponse> getGenerations(Long modelId, Pageable pageable) {
+        return generationRepository.findByModelId(modelId, pageable).map(VehicleGenerationAdminResponse::from);
+    }
+
+    @Transactional(readOnly = true)
+    public VehicleGenerationAdminResponse getGeneration(Long id) {
+        return VehicleGenerationAdminResponse.from(getGenerationOrThrow(id));
+    }
+
+    public VehicleGenerationAdminResponse createGeneration(VehicleGenerationRequest request) {
+        VehicleGeneration generation = new VehicleGeneration();
+        applyGeneration(generation, request);
+        VehicleGeneration saved = generationRepository.save(generation);
+        vehicleCatalogService.refreshCache();
+        return VehicleGenerationAdminResponse.from(saved);
+    }
+
+    public VehicleGenerationAdminResponse updateGeneration(Long id, VehicleGenerationRequest request) {
+        VehicleGeneration generation = getGenerationOrThrow(id);
+        applyGeneration(generation, request);
+        VehicleGeneration saved = generationRepository.save(generation);
+        vehicleCatalogService.refreshCache();
+        return VehicleGenerationAdminResponse.from(saved);
+    }
+
+    public void deleteGeneration(Long id) {
+        VehicleGeneration generation = getGenerationOrThrow(id);
+        generationRepository.delete(generation);
+        vehicleCatalogService.refreshCache();
+    }
+
+    private void applyGeneration(VehicleGeneration generation, VehicleGenerationRequest request) {
+        generation.setModel(getModelOrThrow(request.getModelId()));
+        generation.setName(blankToNull(request.getName()));
+        generation.setYearsLabel(blankToNull(request.getYearsLabel()));
+        generation.setYearFrom(request.getYearFrom());
+        generation.setYearTo(request.getYearTo());
+        generation.setPhotoUrl(blankToNull(request.getPhotoUrl()));
+        generation.setThumbnailUrl(blankToNull(request.getThumbnailUrl()));
+    }
+
+    private VehicleGeneration getGenerationOrThrow(Long id) {
+        return generationRepository.findById(id).orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+
+    // ─────────────────────────────────────────────
+    // CATEGORIES
+    // ─────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public Page<VehicleCategoryAdminResponse> getCategories(String search, Pageable pageable) {
+        Page<VehicleCategory> page = StringUtils.hasText(search)
+                ? categoryRepository.findByNameContainingIgnoreCase(search.trim(), pageable)
+                : categoryRepository.findAll(pageable);
+        return page.map(VehicleCategoryAdminResponse::from);
+    }
+
+    public VehicleCategoryAdminResponse createCategory(VehicleCategoryRequest request) {
+        VehicleCategory category = new VehicleCategory();
+        applyCategory(category, request);
+        VehicleCategory saved = categoryRepository.save(category);
+        vehicleCatalogService.refreshCache();
+        return VehicleCategoryAdminResponse.from(saved);
+    }
+
+    public VehicleCategoryAdminResponse updateCategory(Long id, VehicleCategoryRequest request) {
+        VehicleCategory category = getCategoryOrThrow(id);
+        applyCategory(category, request);
+        VehicleCategory saved = categoryRepository.save(category);
+        vehicleCatalogService.refreshCache();
+        return VehicleCategoryAdminResponse.from(saved);
+    }
+
+    public void deleteCategory(Long id) {
+        VehicleCategory category = getCategoryOrThrow(id);
+        categoryRepository.delete(category);
+        vehicleCatalogService.refreshCache();
+    }
+
+    private void applyCategory(VehicleCategory category, VehicleCategoryRequest request) {
+        category.setName(request.getName().trim());
+        category.setIconUrl(blankToNull(request.getIconUrl()));
+    }
+
+    private VehicleCategory getCategoryOrThrow(Long id) {
+        return categoryRepository.findById(id).orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+
+    // ─────────────────────────────────────────────
+    // REFERENCE OPTIONS (transmissions, gears, markets, extras, seat options, fuel types, colors)
+    // ─────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public Page<VehicleReferenceOptionAdminResponse> getReferenceOptions(
+            VehicleReferenceOptionType type, String search, Pageable pageable
+    ) {
+        Page<VehicleReferenceOption> page = StringUtils.hasText(search)
+                ? referenceOptionRepository.findByOptionTypeAndNameContainingIgnoreCase(type, search.trim(), pageable)
+                : referenceOptionRepository.findByOptionType(type, pageable);
+        return page.map(o -> VehicleReferenceOptionAdminResponse.from(o, objectMapper));
+    }
+
+    public VehicleReferenceOptionAdminResponse createReferenceOption(VehicleReferenceOptionRequest request) {
+        VehicleReferenceOption option = new VehicleReferenceOption();
+        applyReferenceOption(option, request);
+        VehicleReferenceOption saved = referenceOptionRepository.save(option);
+        vehicleCatalogService.refreshCache();
+        return VehicleReferenceOptionAdminResponse.from(saved, objectMapper);
+    }
+
+    public VehicleReferenceOptionAdminResponse updateReferenceOption(Long id, VehicleReferenceOptionRequest request) {
+        VehicleReferenceOption option = getReferenceOptionOrThrow(id);
+        applyReferenceOption(option, request);
+        VehicleReferenceOption saved = referenceOptionRepository.save(option);
+        vehicleCatalogService.refreshCache();
+        return VehicleReferenceOptionAdminResponse.from(saved, objectMapper);
+    }
+
+    public void deleteReferenceOption(Long id) {
+        VehicleReferenceOption option = getReferenceOptionOrThrow(id);
+        referenceOptionRepository.delete(option);
+        vehicleCatalogService.refreshCache();
+    }
+
+    private void applyReferenceOption(VehicleReferenceOption option, VehicleReferenceOptionRequest request) {
+        option.setOptionType(request.getOptionType());
+        option.setName(request.getName().trim());
+        option.setHex(blankToNull(request.getHex()));
+        option.setSortOrder(request.getSortOrder() != null ? request.getSortOrder() : 0);
+        try {
+            option.setDependentFields(
+                    request.getDependentFields() == null || request.getDependentFields().isEmpty()
+                            ? null
+                            : objectMapper.writeValueAsString(request.getDependentFields())
+            );
+        } catch (Exception ex) {
+            option.setDependentFields(null);
+        }
+    }
+
+    private VehicleReferenceOption getReferenceOptionOrThrow(Long id) {
+        return referenceOptionRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+
+    // ─────────────────────────────────────────────
+    // MODIFICATIONS
+    // ─────────────────────────────────────────────
+
+    @Transactional(readOnly = true)
+    public Page<VehicleModificationAdminResponse> getModifications(Long generationId, Pageable pageable) {
+        return modificationRepository.findByGenerationId(generationId, pageable)
+                .map(VehicleModificationAdminResponse::from);
+    }
+
+    @Transactional(readOnly = true)
+    public VehicleModificationAdminResponse getModification(Long id) {
+        return VehicleModificationAdminResponse.from(getModificationOrThrow(id));
+    }
+
+    public VehicleModificationAdminResponse createModification(VehicleModificationRequest request) {
+        VehicleModification mod = new VehicleModification();
+        applyModification(mod, request);
+        VehicleModification saved = modificationRepository.save(mod);
+        vehicleCatalogService.refreshCache();
+        return VehicleModificationAdminResponse.from(saved);
+    }
+
+    public VehicleModificationAdminResponse updateModification(Long id, VehicleModificationRequest request) {
+        VehicleModification mod = getModificationOrThrow(id);
+        applyModification(mod, request);
+        VehicleModification saved = modificationRepository.save(mod);
+        vehicleCatalogService.refreshCache();
+        return VehicleModificationAdminResponse.from(saved);
+    }
+
+    public void deleteModification(Long id) {
+        VehicleModification mod = getModificationOrThrow(id);
+        modificationRepository.delete(mod);
+        vehicleCatalogService.refreshCache();
+    }
+
+    private void applyModification(VehicleModification mod, VehicleModificationRequest request) {
+        mod.setGeneration(getGenerationOrThrow(request.getGenerationId()));
+        mod.setCategory(request.getCategoryId() != null ? getCategoryOrThrow(request.getCategoryId()) : null);
+        mod.setOptionName(blankToNull(request.getOptionName()));
+        mod.setFuelTypeOption(resolveOption(request.getFuelTypeOptionId()));
+        mod.setGearOption(resolveOption(request.getGearOptionId()));
+        mod.setTransmissionOption(resolveOption(request.getTransmissionOptionId()));
+        mod.setEngineCapacityLiters(request.getEngineCapacityLiters());
+        mod.setEngineVolumeCc(request.getEngineVolumeCc());
+        mod.setPowerHp(request.getPowerHp());
+        mod.setSeats(request.getSeats());
+        mod.setDoors(request.getDoors());
+        mod.setPhotoUrl(blankToNull(request.getPhotoUrl()));
+        mod.setThumbnailUrl(blankToNull(request.getThumbnailUrl()));
+    }
+
+    private VehicleReferenceOption resolveOption(Long id) {
+        return id == null ? null : getReferenceOptionOrThrow(id);
+    }
+
+    private VehicleModification getModificationOrThrow(Long id) {
+        return modificationRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+
+    private static String blankToNull(String value) {
+        return StringUtils.hasText(value) ? value.trim() : null;
+    }
+}

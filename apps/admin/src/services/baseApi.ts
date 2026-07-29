@@ -26,6 +26,7 @@ export const baseApi = createApi({
     'AiSettings',
     'AiUsage',
     'AiEvents',
+    'VehicleCatalog',
   ],
   endpoints: () => ({}),
 });

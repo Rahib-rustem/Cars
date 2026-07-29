@@ -774,3 +774,112 @@ export interface DealerVerificationRequestDto {
 export interface BulkActionResult {
   affected: number;
 }
+
+// ─────────────────────────────────────────────
+// Vehicle catalog (admin)
+// ─────────────────────────────────────────────
+
+export type VehicleReferenceOptionType =
+  | 'TRANSMISSION'
+  | 'GEAR'
+  | 'MARKET'
+  | 'EXTRA'
+  | 'SEAT_OPTION'
+  | 'FUEL_TYPE'
+  | 'COLOR';
+
+export interface VehicleMakeAdmin {
+  id: number;
+  legacySourceId: string | null;
+  name: string;
+  slug: string | null;
+  logoUrl: string | null;
+  adCount: number;
+  popular: boolean;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface VehicleModelGroupAdmin {
+  id: number;
+  legacySourceId: string | null;
+  makeId: number;
+  makeName: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface VehicleModelAdmin {
+  id: number;
+  legacySourceId: string | null;
+  makeId: number;
+  makeName: string;
+  modelGroupId: number | null;
+  modelGroupName: string | null;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface VehicleGenerationAdmin {
+  id: number;
+  legacySourceId: string | null;
+  modelId: number;
+  modelName: string;
+  name: string | null;
+  yearsLabel: string | null;
+  yearFrom: number | null;
+  yearTo: number | null;
+  photoUrl: string | null;
+  thumbnailUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface VehicleCategoryAdmin {
+  id: number;
+  legacySourceId: string | null;
+  name: string;
+  iconUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface VehicleReferenceOptionAdmin {
+  id: number;
+  legacySourceId: string | null;
+  optionType: VehicleReferenceOptionType;
+  name: string;
+  hex: string | null;
+  dependentFields: string[];
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface VehicleModificationAdmin {
+  id: number;
+  legacySourceId: string | null;
+  generationId: number;
+  generationName: string | null;
+  categoryId: number | null;
+  categoryName: string | null;
+  optionName: string | null;
+  fuelTypeOptionId: number | null;
+  fuelTypeName: string | null;
+  gearOptionId: number | null;
+  gearName: string | null;
+  transmissionOptionId: number | null;
+  transmissionName: string | null;
+  engineCapacityLiters: number | null;
+  engineVolumeCc: number | null;
+  powerHp: number | null;
+  seats: number | null;
+  doors: number | null;
+  photoUrl: string | null;
+  thumbnailUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
