@@ -1,5 +1,5 @@
 """
-Shared turbo.az listing aggregation and enum mapping for catalog fetch scripts.
+Shared external source listing aggregation and enum mapping for catalog fetch scripts.
 Mirrors backend TurboAzFuelMapper / TurboAzTransmissionMapper / TurboAzVariantClient.
 """
 
@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-USER_AGENT = "CarsAzCatalogFetcher/1.0 (+local dev; respects turbo.az ToS)"
+USER_AGENT = "CarsAzCatalogFetcher/1.0 (+local dev; respects external source ToS)"
 AUTOS_URL = "https://turbo.az/api/v2/autos"
 MAX_PAGES = 10
 

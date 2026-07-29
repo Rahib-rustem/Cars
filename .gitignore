@@ -6,9 +6,9 @@ dist
 .env
 .env.local
 .env.*.local
-scripts/.turbo-cookies
+scripts/.external-catalog-cookies
 scripts/.venv
-**/.turbo-cookies
+**/.external-catalog-cookies
 data/uploads/
 backend/data/uploads/
 backend/target/

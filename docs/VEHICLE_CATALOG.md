@@ -42,7 +42,7 @@ Marka → Model → İl → Vəziyyət → Ban növü → Nəsil → Mühərrik 
 
 ### Source A — Catalog metadata (makes, models, meta)
 
-**Script:** `scripts/fetch-turbo-az-catalog.py` *(temporary import name)*  
+**Script:** `scripts/fetch-external-catalog.py`  
 **Output:** `vehicle-catalog.json`
 
 | Field | Description |
@@ -58,7 +58,7 @@ Marka → Model → İl → Vəziyyət → Ban növü → Nəsil → Mühərrik 
 
 ### Source B — Generations & modifications — **primary for smart cascade**
 
-**Script:** `scripts/fetch-turbo-az-autocatalog.py` *(temporary import name)*  
+**Script:** `scripts/fetch-external-autocatalog.py`  
 **Output:** `vehicle-generations/{makeId}.json` (per-make shards)
 
 Per generation:
@@ -69,7 +69,7 @@ Per generation:
 
 ### Source C — Listing aggregation (legacy fallback)
 
-**Script:** `scripts/fetch-turbo-az-model-specs.py` *(temporary import name)*  
+**Script:** `scripts/fetch-external-model-specs.py`  
 **Output:** `vehicle-model-specs.json`
 
 Used when generation shards have **no** tree for a model. Fetched for makes with active listings (`npm run catalog:fetch:specs`).
@@ -325,10 +325,10 @@ npm run catalog:coverage                   # coverage summary
 ### Autocatalog fetch options
 
 ```bash
-python3 scripts/fetch-turbo-az-autocatalog.py --resume            # continue checkpoint
-python3 scripts/fetch-turbo-az-autocatalog.py --make-id 1       # single make
-python3 scripts/fetch-turbo-az-autocatalog.py --delay 0.4         # seconds between makes
-python3 scripts/fetch-turbo-az-autocatalog.py --discover-delay 0.08  # seconds between discovery requests
+python3 scripts/fetch-external-autocatalog.py --resume            # continue checkpoint
+python3 scripts/fetch-external-autocatalog.py --make-id 1       # single make
+python3 scripts/fetch-external-autocatalog.py --delay 0.4         # seconds between makes
+python3 scripts/fetch-external-autocatalog.py --discover-delay 0.08  # seconds between discovery requests
 ```
 
 **Scale (without discovery):** ~364 HTTP requests (one per make), ~3–4 minutes with 0.35s delay.
@@ -385,9 +385,9 @@ Priority: **generation shards → stored specs → optional live external sync**
 
 | Area | Path |
 |------|------|
-| Fetch — catalog | `scripts/fetch-turbo-az-catalog.py` *(temporary)* |
-| Fetch — generations | `scripts/fetch-turbo-az-autocatalog.py` *(temporary)* |
-| Fetch — legacy specs | `scripts/fetch-turbo-az-model-specs.py` *(temporary)* |
+| Fetch — catalog | `scripts/fetch-external-catalog.py` |
+| Fetch — generations | `scripts/fetch-external-autocatalog.py` |
+| Fetch — legacy specs | `scripts/fetch-external-model-specs.py` |
 | Backend service | `backend/.../VehicleCatalogService.java` |
 | External clients | `backend/.../ExternalCatalog*.java` |
 | API controller | `backend/.../VehicleCatalogController.java` |

@@ -3,7 +3,7 @@
 Audit vehicle-generations shards against vehicle-catalog.json.
 
 Finds gaps without mutating data. Use this before any fill/import so we only
-add missing models — never overwrite existing turbo.az trees.
+add missing models — never overwrite existing external source trees.
 
 Usage:
   python3 scripts/audit-vehicle-generation-gaps.py
@@ -24,7 +24,7 @@ from typing import Any
 DEFAULT_CATALOG = Path("backend/src/main/resources/data/vehicle-catalog.json")
 DEFAULT_GEN_DIR = Path("backend/src/main/resources/data/vehicle-generations")
 
-# turbo.az popular order — fill these first when gaps exist.
+# external source popular order — fill these first when gaps exist.
 POPULAR_MAKE_IDS = {"4", "1", "23", "8", "3", "5", "41", "2", "29", "163", "7", "20"}
 
 

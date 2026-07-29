@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Diff (and optionally sync) the local vehicle catalog against turbo.az.
+Diff (and optionally sync) the local vehicle catalog against external source.
 
 Costs exactly ONE polite HTTP request — /api/v2/properties?property=make embeds
 every make with its model groups and models, so the whole make+model comparison
@@ -11,7 +11,7 @@ Usage (from repo root):
   npm run catalog:sync           # diff + refresh vehicle-catalog.json + insert new rows into DB
 
 Sync updates two places:
-  1. backend/src/main/resources/data/vehicle-catalog.json  (via fetch-turbo-az-catalog.py)
+  1. backend/src/main/resources/data/vehicle-catalog.json  (via fetch-external-catalog.py)
   2. Postgres vehicle_makes / vehicle_model_groups / vehicle_models — INSERTs only:
      rows the admin already edited are never touched, deletions on turbo side are
      never propagated (existing listings may reference them).
@@ -40,7 +40,7 @@ from shutil import which
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "backend" / "src" / "main" / "resources" / "data" / "vehicle-catalog.json"
 PROPERTIES_URL = "https://turbo.az/api/v2/properties?property=make"
-USER_AGENT = "CarsAzCatalogFetcher/1.0 (+local dev; respects turbo.az ToS)"
+USER_AGENT = "CarsAzCatalogFetcher/1.0 (+local dev; respects external source ToS)"
 
 
 def load_dotenv_local() -> None:
@@ -112,7 +112,7 @@ def diff() -> tuple[bool, dict]:
     n_live = sum(len(v["models"]) for v in live_makes.values())
     n_local = sum(len(local_models_of(m)) for m in local_makes.values())
 
-    print(f"turbo.az: {len(live_makes)} marka / {n_live} model  |  lokal: {len(local_makes)} marka / {n_local} model")
+    print(f"external source: {len(live_makes)} marka / {n_live} model  |  lokal: {len(local_makes)} marka / {n_local} model")
     print(f"  çatışmayan marka: {len(missing_makes)}, model: {n_missing}")
     for mid, v in list(missing_makes.items())[:20]:
         print(f"    + marka {mid}: {v['name']} ({len(v['models'])} model)")
@@ -195,7 +195,7 @@ def sync_db() -> None:
 
 def sanitize_logos(previous: dict) -> None:
     """
-    fetch-turbo-az-catalog.py brings back raw turbo.azstatic.com logo URLs, but our logos
+    fetch-external-catalog.py brings back raw turbo.azstatic.com logo URLs, but our logos
     are self-hosted (catalog/logos/… keys, see migrate-catalog-media.py). Restore the
     previous self-hosted URL for every existing make and blank out competitor URLs for
     brand-new makes — a turbo domain must never reach the JSON, DB or public API.
@@ -235,20 +235,20 @@ def main() -> int:
 
     load_dotenv_local()
 
-    print("→ turbo.az ilə müqayisə (1 sorğu)…")
+    print("→ external source ilə müqayisə (1 sorğu)…")
     drift, _ = diff()
 
     if not drift:
-        print("✓ Drift yoxdur — kataloq turbo.az ilə sinxrondur")
+        print("✓ Drift yoxdur — kataloq external source ilə sinxrondur")
         return 0
 
     if not args.sync:
         print("✗ Drift tapıldı — sinxronlaşdırmaq üçün: npm run catalog:sync")
         return 1
 
-    print("→ vehicle-catalog.json yenilənir (fetch-turbo-az-catalog.py)…")
+    print("→ vehicle-catalog.json yenilənir (fetch-external-catalog.py)…")
     previous = json.loads(CATALOG.read_text(encoding="utf-8"))
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "fetch-turbo-az-catalog.py")],
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "fetch-external-catalog.py")],
                    cwd=ROOT, check=True)
     sanitize_logos(previous)
     print("→ Yeni sətirlər Postgres-ə yazılır…")

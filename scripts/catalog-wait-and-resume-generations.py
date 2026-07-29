@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wait for turbo.az rate-limit cooldown, then resume generations fetch."""
+"""Wait for external source rate-limit cooldown, then resume generations fetch."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FETCH_SCRIPT = ROOT / "scripts/fetch-turbo-az-autocatalog.py"
+FETCH_SCRIPT = ROOT / "scripts/fetch-external-autocatalog.py"
 PROBE_URL = "https://turbo.az/autocatalog?make=1&model=111"
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -46,7 +46,7 @@ def main() -> int:
 
     fetch_args = [
         sys.executable,
-        str(ROOT / "scripts/fetch-turbo-az-autocatalog.py"),
+        str(ROOT / "scripts/fetch-external-autocatalog.py"),
         "--discover-workers", "1",
         "--discover-delay", "0.15",
         "--delay", "0.8",
@@ -54,7 +54,7 @@ def main() -> int:
 
     for attempt in range(1, max_attempts + 1):
         if turbo_available():
-            print("turbo.az reachable — starting Mercedes fetch first", flush=True)
+            print("external source reachable — starting Mercedes fetch first", flush=True)
             merc = subprocess.call(
                 [*fetch_args, "--make-id", "4", "--force-refetch", "--multi-seed", "--max-seeds", "120"],
                 cwd=ROOT,
@@ -67,7 +67,7 @@ def main() -> int:
                 cwd=ROOT,
             )
 
-        print(f"[{attempt}/{max_attempts}] turbo.az blocked — wait {wait_sec}s (do NOT fetch now)", flush=True)
+        print(f"[{attempt}/{max_attempts}] external source blocked — wait {wait_sec}s (do NOT fetch now)", flush=True)
         time.sleep(wait_sec)
 
     print("Timed out waiting for turbo.az", file=sys.stderr)

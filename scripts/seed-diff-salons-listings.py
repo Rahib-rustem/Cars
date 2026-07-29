@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Create DIFFERENT turbo.az-style salons (not BAIC) and import real turbo.az listings.
+Create DIFFERENT external source-style salons (not BAIC) and import real external source listings.
 
 Usage:
-  python3 scripts/seed-diff-salons-turbo-listings.py --html-dir /tmp/turbo-listings
-  python3 scripts/seed-diff-salons-turbo-listings.py --urls URL1 URL2 ...
+  python3 scripts/seed-diff-salons-listings.py --html-dir /tmp/turbo-listings
+  python3 scripts/seed-diff-salons-listings.py --urls URL1 URL2 ...
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-TURBO_IMPORT = ROOT / "scripts" / "import-turbo-az.py"
+TURBO_IMPORT = ROOT / "scripts" / "import-external-listings.py"
 
 
 def load_turbo_module():
@@ -272,7 +272,7 @@ def import_listings(
             continue
         print(f"  {listing.make} {listing.model} {listing.year} — {listing.price_azn} AZN")
         try:
-            photos = turbo.upload_images(api, listing, delay, listing.turbo_id)
+            photos = turbo.upload_images(api, listing, delay, listing.source_id)
             payload = turbo.listing_to_payload(listing, photos)
             payload.update({k: v for k, v in flags.items() if v is not None})
             created = api.create_car(payload)

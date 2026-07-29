@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Pre-fetch valid engine/fuel/HP/transmission/body-type combos from turbo.az listings
+Pre-fetch valid engine/fuel/HP/transmission/body-type combos from external source listings
 and store them in vehicle-model-specs.json for offline use at runtime.
 
 Source: GET https://turbo.az/api/v2/autos?q[make][]=&q[model][]=
 
-Only stores data observed in real turbo.az ads (same rules as backend TurboAzVariantClient).
+Only stores data observed in real external source ads (same rules as backend TurboAzVariantClient).
 
 Usage:
-  python3 scripts/fetch-turbo-az-model-specs.py
-  python3 scripts/fetch-turbo-az-model-specs.py --popular-only --max-models 50
-  python3 scripts/fetch-turbo-az-model-specs.py --make-id 8 --make-id 4
+  python3 scripts/fetch-external-model-specs.py
+  python3 scripts/fetch-external-model-specs.py --popular-only --max-models 50
+  python3 scripts/fetch-external-model-specs.py --make-id 8 --make-id 4
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from turbo_az_spec_utils import fetch_model_specs_with_delay, listing_count
+from external_spec_utils import fetch_model_specs_with_delay, listing_count
 
 DEFAULT_CATALOG = Path("backend/src/main/resources/data/vehicle-catalog.json")
 DEFAULT_OUTPUT = Path("backend/src/main/resources/data/vehicle-model-specs.json")
@@ -63,7 +63,7 @@ def iter_models(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch turbo.az model specs into JSON")
+    parser = argparse.ArgumentParser(description="Fetch external source model specs into JSON")
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--popular-only", action="store_true", default=True)

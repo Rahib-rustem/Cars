@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Seed REAL turbo.az salons (Berlin Avto, Eurocar) with real logos/covers
+Seed REAL external source salons (Berlin Avto, Eurocar) with real logos/covers
 and their real listings with photos.
 
 Usage:
   set -a && source .env.local && set +a
-  python3 scripts/seed-real-turbo-salons.py
+  python3 scripts/seed-real-salons.py
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "scripts" / "data" / "real-turbo"
-TURBO_IMPORT = ROOT / "scripts" / "import-turbo-az.py"
+TURBO_IMPORT = ROOT / "scripts" / "import-external-listings.py"
 
 
 def load_turbo_module():
@@ -107,7 +107,7 @@ class SeedApi(turbo.ApiClient):
 
 
 def scraped_to_html(data: dict[str, Any]) -> str:
-    """Build minimal HTML that import-turbo-az.parse_listing understands."""
+    """Build minimal HTML that import-external source.parse_listing understands."""
     meta = data.get("meta") or {}
     props = data.get("props") or {}
     if isinstance(props, list):
@@ -239,7 +239,7 @@ def import_salon_listings(
         print(f"    {listing.make} {listing.model} {listing.year} — {listing.price_azn} AZN")
         flags = badge_flags[idx % len(badge_flags)]
         try:
-            photos = turbo.upload_images(api, listing, delay, listing.turbo_id)
+            photos = turbo.upload_images(api, listing, delay, listing.source_id)
             payload = turbo.listing_to_payload(listing, photos)
             payload["dealerId"] = dealer_id
             payload.update(flags)
@@ -273,7 +273,7 @@ def main() -> int:
     print(f"Logging in as {email}...")
     api.login(email, password)
 
-    print("\nCreating real turbo.az salons...")
+    print("\nCreating real external source salons...")
     created_salons: list[dict[str, Any]] = []
     for salon in salons_cfg:
         created_salons.append(ensure_salon(api, salon))

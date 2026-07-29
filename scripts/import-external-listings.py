@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Import sample elanlar from turbo.az into the local Avtoline backend (dev/testing only).
+Import sample elanlar from external source into the local Avtoline backend (dev/testing only).
 
 Scrapes public listing pages (specs, extras, seller name, phones via /show_phones),
 downloads photos, uploads via /api/media/presign, creates listings via /api/admin/cars,
@@ -9,13 +9,13 @@ and optionally auto-approves them.
 Usage:
   export CARS_ADMIN_EMAIL=you@example.com
   export CARS_ADMIN_PASSWORD=your-password
-  python3 scripts/import-turbo-az.py --limit 50 --pages 8 --delete-existing
+  python3 scripts/import-external-listings.py --limit 50 --pages 8 --delete-existing
 
 Options:
-  --dry-run           Parse turbo.az only; do not call the API
+  --dry-run           Parse external source only; do not call the API
   --limit N           Number of listings to import (default: 5)
   --max-images N      Photos per listing (default: 25, max 25; min 3 required by API)
-  --page-start N      First turbo.az page to scrape (default: 1)
+  --page-start N      First external source page to scrape (default: 1)
   --pages N           How many index pages to scan (default: 2)
   --delay SEC         Pause between HTTP requests (default: 1.2)
   --skip-approve      Leave listings in PENDING moderation
@@ -25,7 +25,7 @@ Options:
 
 Requires: pip install Pillow (image normalize + S3 confirm flow)
 
-Respect turbo.az terms of service — use only for local development seed data.
+Respect external source terms of service — use only for local development seed data.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ def ensure_pillow() -> None:
         ) from None
 
 USER_AGENT = "CarsAzDevImporter/1.0 (+local dev seed script)"
-TURBO_BASE = "https://turbo.az"
+SOURCE_BASE = "https://turbo.az"
 DEFAULT_API_BASE = "http://localhost:8080"
 DEFAULT_USD_TO_AZN = Decimal("1.7")
 
@@ -156,9 +156,9 @@ DRIVETRAIN_MAP = {
 
 
 @dataclass
-class TurboListing:
+class SourceListing:
     url: str
-    turbo_id: str
+    source_id: str
     make: str
     model: str
     year: int
@@ -404,7 +404,7 @@ def normalize_image(content: bytes, content_type: str) -> tuple[bytes, str]:
 
         from PIL import Image
     except ImportError:
-        # Turbo full photos are usually valid JPEG ≥640px; proceed without re-encode.
+        # external source full photos are usually valid JPEG ≥640px; proceed without re-encode.
         return content, content_type or "image/jpeg"
 
     image = Image.open(BytesIO(content))
@@ -463,17 +463,17 @@ def fetch_phones(listing_path: str, delay: float) -> list[str]:
     query = urllib.parse.urlencode(
         {
             "trigger_button": "main",
-            "source_link": f"{TURBO_BASE}{listing_path}",
+            "source_link": f"{SOURCE_BASE}{listing_path}",
         }
     )
-    url = f"{TURBO_BASE}{listing_path}/show_phones?{query}"
+    url = f"{SOURCE_BASE}{listing_path}/show_phones?{query}"
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": USER_AGENT,
             "Accept": "application/json, text/javascript, */*; q=0.01",
             "X-Requested-With": "XMLHttpRequest",
-            "Referer": f"{TURBO_BASE}{listing_path}",
+            "Referer": f"{SOURCE_BASE}{listing_path}",
         },
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
@@ -673,13 +673,13 @@ def collect_listing_urls(pages: range, delay: float) -> list[str]:
     seen_ids: set[str] = set()
     urls: list[str] = []
     for page in pages:
-        page_url = f"{TURBO_BASE}/autos" if page == 1 else f"{TURBO_BASE}/autos?page={page}"
+        page_url = f"{SOURCE_BASE}/autos" if page == 1 else f"{SOURCE_BASE}/autos?page={page}"
         html = fetch_html(page_url, delay)
-        for path, turbo_id in LISTING_LINK_RE.findall(html):
-            if turbo_id in seen_ids or path.endswith("/bookmarks"):
+        for path, source_id in LISTING_LINK_RE.findall(html):
+            if source_id in seen_ids or path.endswith("/bookmarks"):
                 continue
-            seen_ids.add(turbo_id)
-            urls.append(f"{TURBO_BASE}{path}")
+            seen_ids.add(source_id)
+            urls.append(f"{SOURCE_BASE}{path}")
     return urls
 
 
@@ -726,11 +726,11 @@ def parse_listing(
     delay: float,
     *,
     private_only: bool = True,
-) -> TurboListing:
+) -> SourceListing:
     id_match = re.search(r"/autos/(\d+)-", url)
     if not id_match:
         raise ValueError(f"Could not parse turbo id from URL: {url}")
-    turbo_id = id_match.group(1)
+    source_id = id_match.group(1)
     listing_path = urllib.parse.urlparse(url).path
     meta = parse_meta(html)
     props = parse_properties(html)
@@ -801,9 +801,9 @@ def parse_listing(
     contact_phone = phones[0]
     contact_name = parse_contact_name(html)
 
-    return TurboListing(
+    return SourceListing(
         url=url,
-        turbo_id=turbo_id,
+        source_id=source_id,
         make=make,
         model=model,
         year=year,
@@ -834,9 +834,9 @@ def parse_listing(
 
 def upload_images(
     api: ApiClient,
-    listing: TurboListing,
+    listing: SourceListing,
     delay: float,
-    turbo_id: str,
+    source_id: str,
 ) -> list[str]:
     public_urls: list[str] = []
     for index, image_url in enumerate(listing.image_urls, start=1):
@@ -849,7 +849,7 @@ def upload_images(
         except (RuntimeError, ValueError, OSError) as exc:
             print(f"    skipped photo {index} ({exc})")
             continue
-        filename = f"turbo-{turbo_id}-{index}.jpg"
+        filename = f"src-{source_id}-{index}.jpg"
         presign = api.presign(filename, content_type, len(content))
         api.upload(presign["uploadUrl"], content, content_type)
         try:
@@ -864,7 +864,7 @@ def upload_images(
     return public_urls
 
 
-def listing_to_payload(listing: TurboListing, image_urls: list[str]) -> dict[str, Any]:
+def listing_to_payload(listing: SourceListing, image_urls: list[str]) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "make": listing.make,
         "model": listing.model,
@@ -908,7 +908,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=5, help="Number of listings to import")
     parser.add_argument("--max-images", type=int, default=25, help="Photos per listing")
-    parser.add_argument("--page-start", type=int, default=1, help="First turbo.az page")
+    parser.add_argument("--page-start", type=int, default=1, help="First external source page")
     parser.add_argument("--pages", type=int, default=2, help="How many index pages to scan")
     parser.add_argument("--delay", type=float, default=1.2, help="Delay between HTTP requests")
     parser.add_argument("--api-base", default=os.getenv("CARS_API_URL", DEFAULT_API_BASE))
@@ -936,7 +936,7 @@ def main() -> int:
         parser.error("--limit must be at least 1")
 
     pages = range(args.page_start, args.page_start + args.pages)
-    print(f"Scanning turbo.az pages {pages.start}..{pages.stop - 1}...")
+    print(f"Scanning external source pages {pages.start}..{pages.stop - 1}...")
     listing_urls = collect_listing_urls(pages, args.delay)
     if not listing_urls:
         print("No listing URLs found.", file=sys.stderr)
@@ -1002,9 +1002,9 @@ def main() -> int:
             continue
 
         assert api is not None
-        print(f"\nImporting turbo #{listing.turbo_id}: {listing.make} {listing.model}")
+        print(f"\nImporting listing #{listing.source_id}: {listing.make} {listing.model}")
         try:
-            uploaded_urls = upload_images(api, listing, args.delay, listing.turbo_id)
+            uploaded_urls = upload_images(api, listing, args.delay, listing.source_id)
             payload = listing_to_payload(listing, uploaded_urls)
             created = api.create_car(payload)
             car_id = created.get("id") or created.get("carId")

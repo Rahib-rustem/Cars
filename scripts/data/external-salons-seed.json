@@ -1,6 +1,6 @@
 [
   {
-    "turboPath": "/avtosalonlar/avtosalon-xezer",
+    "sourcePath": "/avtosalonlar/avtosalon-xezer",
     "companyName": "111 Xəzər",
     "description": "\"111 Xəzər\" avtosalonu 16 il fəaliyyət göstərir. Salonun əsas məqsədi bütün insanlara yaxşı avtomobil satmaq və halal pul qazanmaqdır.",
     "address": "Bakı ş., Xətai r., Babək pr., 11 məhəllə 23/63",
@@ -9,7 +9,7 @@
     "offersTradeIn": true
   },
   {
-    "turboPath": "/avtosalonlar/importer-autonova-car",
+    "sourcePath": "/avtosalonlar/importer-autonova-car",
     "companyName": "Autonova Car",
     "description": "\"Autonova Car\" MMC — premium xidmət, tam hüquqi zəmanət və yüksək keyfiyyətlə minlərlə müştərinin etibar etdiyi avtomobil sifarişi.",
     "address": "Yasamal r., İsmayıl bəy Qutqaşınlı küç., Altes Plaza, blok A, mərtəbə 6",
@@ -18,7 +18,7 @@
     "offersWarranty": true
   },
   {
-    "turboPath": "/avtosalonlar/avtosalon-otokoc-azerbaijan",
+    "sourcePath": "/avtosalonlar/avtosalon-otokoc-azerbaijan",
     "companyName": "Otokoç Azerbaijan",
     "description": "\"Otokoç Azərbaycan\" MMC hüquqi və fiziki şəxslərə öz balansında olan, rəsmi servisdən alınmış və orijinal yürüşə malik avtomobillər təklif edir.",
     "address": "Bakı ş., Xətai r., Xocalı pr., 37 (Dəmirçi Plaza)",
@@ -28,7 +28,7 @@
     "offersWarranty": true
   },
   {
-    "turboPath": "/avtosalonlar/seres-azerbaijan",
+    "sourcePath": "/avtosalonlar/seres-azerbaijan",
     "companyName": "Seres Azərbaycan",
     "description": "Volt Group — SERES avtomobillərinin Azərbaycanda rəsmi distribütoru. 4 il və ya 100 000 km rəsmi zəmanət.",
     "address": "Badamdar qəs., Badamdar şosesi, 1c",
@@ -38,7 +38,7 @@
     "offersTestDrive": true
   },
   {
-    "turboPath": "/avtosalonlar/avtosalon-automall",
+    "sourcePath": "/avtosalonlar/avtosalon-automall",
     "companyName": "Auto Mall",
     "description": "Biz işimizi şəffaflıq və etibar əsasında qururuq ki, yeni avtomobilin alışı yalnız xoş təəssüratlar bəxş etsin.",
     "address": "Bakı ş., Badamdar qəs., Maşın bazarı",
@@ -47,7 +47,7 @@
     "offersTradeIn": true
   },
   {
-    "turboPath": "/avtosalonlar/avtosalon-123-avto",
+    "sourcePath": "/avtosalonlar/avtosalon-123-avto",
     "companyName": "123 Avto",
     "description": "Novxanının ilk bağlı avtosalonu — geniş çeşid və peşəkar personal.",
     "address": "Binəqədi-Novxanı şossesi",
@@ -56,7 +56,7 @@
     "offersTradeIn": true
   },
   {
-    "turboPath": "/avtosalonlar/avtosalon-kinetic-electro-cars",
+    "sourcePath": "/avtosalonlar/avtosalon-kinetic-electro-cars",
     "companyName": "Kinetic Electro Cars",
     "description": "Ən müasir hibrid və elektrik avtomobillərinin satışı və sifarişlə çatdırılması.",
     "address": "Bakı ş., Xətai r., Babək pr. 22/20",
@@ -65,7 +65,7 @@
     "offersWarranty": true
   },
   {
-    "turboPath": "/avtosalonlar/avtosalon-okean",
+    "sourcePath": "/avtosalonlar/avtosalon-okean",
     "companyName": "Okean",
     "description": "\"Okean Avto 2011\" MMC — 30% ilkin ödənişlə 36 ayadək manat ilə daxili kredit; sürətli rəsmiləşdirmə.",
     "address": "Bakı ş., Xətai r., Babək pr., 21",
@@ -75,7 +75,7 @@
     "offersWarranty": true
   },
   {
-    "turboPath": "/avtosalonlar/avtosalon-az-car-motors",
+    "sourcePath": "/avtosalonlar/avtosalon-az-car-motors",
     "companyName": "AzCar Motors",
     "description": "Zərif şəhər avtomobillərindən tutmuş güclü idman avtomobillərinə qədər geniş kolleksiya.",
     "address": "Bakı ş., Nərimanov r., Azadlıq pr., 116",
@@ -85,7 +85,7 @@
     "offersTestDrive": true
   },
   {
-    "turboPath": "/avtosalonlar/avtosalon-030-avto",
+    "sourcePath": "/avtosalonlar/avtosalon-030-avto",
     "companyName": "030 Avto",
     "description": "Avtosalon \"030 Avto\" 2005-ci ildən fəaliyyət göstərir və daima müştəri məmnuniyyəti üçün çalışır.",
     "address": "Bakı ş., Nizami r., Babək pr., 29A",

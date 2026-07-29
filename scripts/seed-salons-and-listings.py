@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """
-Seed turbo.az-style salons + badge test listings into local Avtoline (dev only).
+Seed external source-style salons + badge test listings into local Avtoline (dev only).
 
-Sources salon metadata from scripts/data/turbo-salons-seed.json
+Sources salon metadata from scripts/data/external-salons-seed.json
 (collected from https://turbo.az/avtosalonlar for local QA).
 
 Usage:
   export CARS_ADMIN_EMAIL=...
   export CARS_ADMIN_PASSWORD=...
-  python3 scripts/seed-turbo-salons-and-listings.py
+  python3 scripts/seed-salons-and-listings.py
 
   # Only create/activate salons
-  python3 scripts/seed-turbo-salons-and-listings.py --salons-only --limit 5
+  python3 scripts/seed-salons-and-listings.py --salons-only --limit 5
 
   # Only create badge listings (uses existing ACTIVE salons)
-  python3 scripts/seed-turbo-salons-and-listings.py --listings-only
+  python3 scripts/seed-salons-and-listings.py --listings-only
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from typing import Any
 USER_AGENT = "CarsAzDevImporter/1.0 (+local salon seed)"
 DEFAULT_API_BASE = "http://localhost:8080"
 ROOT = Path(__file__).resolve().parents[1]
-SEED_JSON = ROOT / "scripts" / "data" / "turbo-salons-seed.json"
+SEED_JSON = ROOT / "scripts" / "data" / "external-salons-seed.json"
 DEFAULT_PASSWORD = "SalonSeed123!"
 
 # Reuse existing media already in our bucket (no turbo image download needed)

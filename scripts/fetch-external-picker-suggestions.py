@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build per-make suggested model lists from turbo.az picker API for listing form."""
+"""Build per-make suggested model lists from external source picker API for listing form."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "backend/src/main/resources/data/vehicle-catalog.json"
 OUT = ROOT / "backend/src/main/resources/data/vehicle-picker-suggestions.json"
 
-# turbo.az curated order for Mercedes (from listing form UI)
+# external source curated order for Mercedes (from listing form UI)
 HARDCODED: dict[str, list[str]] = {
     "4": [
         "E-Class", "C-Class", "Vito", "S-Class", "190", "ML-Class", "GL-Class",
@@ -92,7 +92,7 @@ def main() -> int:
 
     payload = {
         "version": 1,
-        "source": "turbo.az-makes-models",
+        "source": "external source-makes-models",
         "makeCount": len(out),
         "suggestions": out,
         "errors": errors,

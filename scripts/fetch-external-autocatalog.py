@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Fetch per-make generation/modification trees from turbo.az autocatalog SSR pages.
+Fetch per-make generation/modification trees from external source autocatalog SSR pages.
 
-turbo.az embeds only ONE default modification per category in the base HTML.
+external source embeds only ONE default modification per category in the base HTML.
 Additional fuel/transmission variants require query params:
   fuel_type={id}&transmission={id}
 
@@ -10,9 +10,9 @@ Writes one JSON shard per make:
   backend/src/main/resources/data/vehicle-generations/{makeId}.json
 
 Usage:
-  python3 scripts/fetch-turbo-az-autocatalog.py
-  python3 scripts/fetch-turbo-az-autocatalog.py --make-id 1
-  python3 scripts/fetch-turbo-az-autocatalog.py --resume
+  python3 scripts/fetch-external-autocatalog.py
+  python3 scripts/fetch-external-autocatalog.py --make-id 1
+  python3 scripts/fetch-external-autocatalog.py --resume
 """
 
 from __future__ import annotations
@@ -44,10 +44,10 @@ STATUS_RATE_LIMIT = "skipped_rate_limit"
 STATUS_FAILED = "failed"
 STATUS_IN_PROGRESS = "in_progress"
 
-# Popular makes in turbo.az UI order — Mercedes first for data quality checks.
+# Popular makes in external source UI order — Mercedes first for data quality checks.
 POPULAR_MAKE_ORDER = ["4", "1", "23", "8", "3", "5", "41", "2", "29", "163", "7", "20"]
 
-# Extra seed models per make (turbo.az autocatalog tree varies by seed model_id).
+# Extra seed models per make (external source autocatalog tree varies by seed model_id).
 MAKE_MODEL_PREFIXES: dict[str, list[str]] = {
     "4": [
         "A ", "C ", "E ", "S ", "GLA", "GLB", "GLC", "GLE", "GLS", "GL ",
@@ -125,7 +125,7 @@ def apply_request_auth(*, cookie_file: Path | None = None) -> None:
     REQUEST_HEADERS["User-Agent"] = os.environ.get("TURBO_USER_AGENT", USER_AGENT).strip() or USER_AGENT
     if cookie:
         REQUEST_HEADERS["Cookie"] = cookie
-        print("Using browser Cookie header for turbo.az requests", flush=True)
+        print("Using browser Cookie header for external source requests", flush=True)
     else:
         REQUEST_HEADERS.pop("Cookie", None)
 
@@ -439,7 +439,7 @@ def discover_modifications_for_target(
     discover_delay: float,
     discover_workers: int,
 ) -> list[dict[str, Any]]:
-    """Fetch all modification variants turbo.az exposes via fuel/transmission params."""
+    """Fetch all modification variants external source exposes via fuel/transmission params."""
     seen: dict[str, dict[str, Any]] = {}
     lock = threading.Lock()
     combos = discovery_param_combos(fuel_ids, trans_ids)
@@ -887,7 +887,7 @@ def iter_makes(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch turbo.az autocatalog generation trees")
+    parser = argparse.ArgumentParser(description="Fetch external source autocatalog generation trees")
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--popular-only", action="store_true")

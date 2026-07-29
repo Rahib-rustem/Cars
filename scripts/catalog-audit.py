@@ -4,14 +4,14 @@ Automated catalog parity audit — verify our data/logic without manual UI testi
 
 Checks:
   1. Group category merge integrity (C-Class bug class)
-  2. Picker model list vs turbo.az API
+  2. Picker model list vs external source API
   3. Regression cases (known make/model/year expectations)
   4. Optional: live backend API profile vs expected categories
 
 Usage:
   python3 scripts/catalog-audit.py
   python3 scripts/catalog-audit.py --api http://localhost:8080
-  python3 scripts/catalog-audit.py --live          # also compare picker with turbo.az
+  python3 scripts/catalog-audit.py --live          # also compare picker with external source
   python3 scripts/catalog-audit.py --report /tmp/catalog-audit.json
 """
 
@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "backend/src/main/resources/data"
 REGRESSION = ROOT / "backend/src/test/resources/catalog-regression-cases.json"
 
-TURBO_PICKER = "https://turbo.az/api/v2/makes/{make_id}/models"
+SOURCE_PICKER = "https://turbo.az/api/v2/makes/{make_id}/models"
 DEFAULT_API = "http://localhost:8080/api/vehicle"
 
 
@@ -173,8 +173,8 @@ def audit_group_merge(catalog: dict, gen_dir: Path) -> dict:
     }
 
 
-def fetch_turbo_picker(make_id: str) -> list[str]:
-    url = TURBO_PICKER.format(make_id=make_id)
+def fetch_source_picker(make_id: str) -> list[str]:
+    url = SOURCE_PICKER.format(make_id=make_id)
     req = urllib.request.Request(
         url,
         headers={
@@ -198,7 +198,7 @@ def audit_picker_live(catalog: dict, limit: int | None = None) -> dict:
     for make in makes:
         make_id = str(make["id"])
         try:
-            turbo_names = fetch_turbo_picker(make_id)
+            source_names = fetch_source_picker(make_id)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as ex:
             mismatches.append({"make": make["name"], "makeId": make_id, "error": str(ex)})
             continue
@@ -215,10 +215,10 @@ def audit_picker_live(catalog: dict, limit: int | None = None) -> dict:
                 for m in group.get("models") or []:
                     built.append(m["name"])
 
-        turbo_set = set(turbo_names)
+        source_set = set(source_names)
         built_set = set(built)
-        missing = sorted(turbo_set - built_set)
-        extra = sorted(built_set - turbo_set)
+        missing = sorted(source_set - built_set)
+        extra = sorted(built_set - source_set)
         if missing or extra:
             mismatches.append({
                 "make": make["name"],
@@ -428,7 +428,7 @@ def audit_api_profiles(catalog: dict, gen_dir: Path, api_base: str, sample_group
 def main() -> int:
     parser = argparse.ArgumentParser(description="Catalog parity audit")
     parser.add_argument("--api", default=None, help=f"Backend API base (default: try {DEFAULT_API})")
-    parser.add_argument("--live", action="store_true", help="Compare picker lists with turbo.az (slow)")
+    parser.add_argument("--live", action="store_true", help="Compare picker lists with external source (slow)")
     parser.add_argument("--live-limit", type=int, default=None, help="Limit makes for live picker check")
     parser.add_argument("--report", default=None, help="Write JSON report to path")
     args = parser.parse_args()
@@ -482,7 +482,7 @@ def main() -> int:
     if args.live:
         live = audit_picker_live(catalog, args.live_limit)
         report["sections"]["pickerLive"] = live
-        print(f"\n4. Picker vs turbo.az live")
+        print(f"\n4. Picker vs external source live")
         print(f"   Makes checked: {live['checkedMakes']}, mismatches: {len(live['mismatches'])}")
         for mm in live["mismatches"][:10]:
             if mm.get("error"):
@@ -490,7 +490,7 @@ def main() -> int:
             else:
                 print(f"   - {mm['make']}: missing={mm.get('missingCount')}, extra={mm.get('extraCount')}")
     else:
-        print("\n4. Picker vs turbo.az — SKIPPED (pass --live to enable)")
+        print("\n4. Picker vs external source — SKIPPED (pass --live to enable)")
 
     failures_total = (
         len(reg["failures"])

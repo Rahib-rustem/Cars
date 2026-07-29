@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Fetch vehicle catalog (makes, models, colors, categories) from turbo.az public API
+Fetch vehicle catalog (makes, models, colors, categories) from external source public API
 and write a normalized JSON file for Avtoline.
 
 Source: GET https://turbo.az/api/v2/properties?property=make
 
 Usage:
-  python3 scripts/fetch-turbo-az-catalog.py
-  python3 scripts/fetch-turbo-az-catalog.py --output backend/src/main/resources/data/vehicle-catalog.json
+  python3 scripts/fetch-external-catalog.py
+  python3 scripts/fetch-external-catalog.py --output backend/src/main/resources/data/vehicle-catalog.json
 """
 
 from __future__ import annotations
@@ -20,14 +20,14 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any
 
-TURBO_PROPERTIES_URL = "https://turbo.az/api/v2/properties?property=make"
+SOURCE_PROPERTIES_URL = "https://turbo.az/api/v2/properties?property=make"
 DEFAULT_OUTPUT = "backend/src/main/resources/data/vehicle-catalog.json"
-USER_AGENT = "CarsAzCatalogFetcher/1.0 (+local dev; respects turbo.az ToS)"
+USER_AGENT = "CarsAzCatalogFetcher/1.0 (+local dev; respects external source ToS)"
 
 
 def fetch_catalog() -> dict[str, Any]:
     req = urllib.request.Request(
-        TURBO_PROPERTIES_URL,
+        SOURCE_PROPERTIES_URL,
         headers={
             "User-Agent": USER_AGENT,
             "Accept": "application/json",
@@ -176,11 +176,11 @@ def build_catalog(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch turbo.az vehicle catalog")
+    parser = argparse.ArgumentParser(description="Fetch external source vehicle catalog")
     parser.add_argument("--output", default=DEFAULT_OUTPUT)
     args = parser.parse_args()
 
-    print(f"Fetching {TURBO_PROPERTIES_URL} ...")
+    print(f"Fetching {SOURCE_PROPERTIES_URL} ...")
     try:
         payload = fetch_catalog()
     except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:

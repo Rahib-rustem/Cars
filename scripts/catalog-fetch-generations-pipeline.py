@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FETCH = ROOT / "scripts/fetch-turbo-az-autocatalog.py"
+FETCH = ROOT / "scripts/fetch-external-autocatalog.py"
 
 SLOW = [
     "--discover-workers", "1",

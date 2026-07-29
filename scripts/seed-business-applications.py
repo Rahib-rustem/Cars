@@ -46,7 +46,7 @@ MINI_PDF = (
     b"trailer<< /Size 4 /Root 1 0 R >>\nstartxref\n190\n%%EOF\n"
 )
 
-# Real / turbo.az-style showrooms (including previous seeded salons).
+# Real / external source-style showrooms (including previous seeded salons).
 SHOWROOMS: list[dict[str, Any]] = [
     {
         "phone": "+994501201101",

@@ -4,7 +4,7 @@ import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 export const carsApi = {
   async getBySlug(slug: string): Promise<Car | null> {
     try {
-      // Pure id, or turbo-style leading id (39-mercedes-...), or legacy trailing id
+      // Pure id, or leading-id slug (39-mercedes-...), or legacy trailing id
       const leadingId = slug.match(/^(\d+)(?:-|$)/)?.[1];
       const trailingId = !leadingId ? slug.match(/-(\d+)$/)?.[1] : undefined;
       const idHint = leadingId ?? trailingId;
