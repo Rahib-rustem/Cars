@@ -169,7 +169,9 @@ const nextConfig: NextConfig = {
     // Dev: local Spring. Staging/prod without domain proxy: set API_PROXY_TARGET
     // (e.g. http://cars-backend-env....elasticbeanstalk.com — no trailing /api).
     const apiProxyTarget = (
-      isDev ? 'http://localhost:8080' : process.env.API_PROXY_TARGET?.trim() || ''
+      isDev
+        ? process.env.API_PROXY_TARGET?.trim() || 'http://localhost:8080'
+        : process.env.API_PROXY_TARGET?.trim() || ''
     ).replace(/\/$/, '');
     if (apiProxyTarget) {
       rewrites.push({
