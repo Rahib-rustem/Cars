@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.function.UnaryOperator;
 
 @Data
 @Builder
@@ -37,7 +38,7 @@ public class VehicleModificationAdminResponse {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public static VehicleModificationAdminResponse from(VehicleModification mod) {
+    public static VehicleModificationAdminResponse from(VehicleModification mod, UnaryOperator<String> mediaUrl) {
         return VehicleModificationAdminResponse.builder()
                 .id(mod.getId())
                 .legacySourceId(mod.getLegacySourceId())
@@ -57,8 +58,8 @@ public class VehicleModificationAdminResponse {
                 .powerHp(mod.getPowerHp())
                 .seats(mod.getSeats())
                 .doors(mod.getDoors())
-                .photoUrl(mod.getPhotoUrl())
-                .thumbnailUrl(mod.getThumbnailUrl())
+                .photoUrl(mediaUrl.apply(mod.getPhotoUrl()))
+                .thumbnailUrl(mediaUrl.apply(mod.getThumbnailUrl()))
                 .createdAt(mod.getCreatedAt())
                 .updatedAt(mod.getUpdatedAt())
                 .build();

@@ -202,12 +202,22 @@ public class VehicleCatalogService {
                 groupEntry.setModels(toModelEntries(modelsByGroupId.getOrDefault(dbGroup.getId(), List.of())));
                 groupEntries.add(groupEntry);
             }
-            makeEntry.setModelGroups(groupEntries);
 
             List<VehicleModel> ungrouped = modelsByMakeId.getOrDefault(dbMake.getId(), List.of()).stream()
                     .filter(m -> m.getModelGroup() == null)
                     .toList();
             makeEntry.setModels(toModelEntries(ungrouped));
+
+            // The source JSON always wraps every model in a modelGroup — real ones for grouped
+            // models, and a blank id/name pseudo-group for ungrouped ones. Several existing
+            // algorithms (e.g. the picker-models cascade) only ever read modelGroups, so
+            // ungrouped models need this same pseudo-group to stay visible to them.
+            if (!ungrouped.isEmpty()) {
+                VehicleModelGroupEntry pseudoGroup = new VehicleModelGroupEntry();
+                pseudoGroup.setModels(toModelEntries(ungrouped));
+                groupEntries.add(pseudoGroup);
+            }
+            makeEntry.setModelGroups(groupEntries);
 
             makeEntries.add(makeEntry);
         }
@@ -1429,7 +1439,8 @@ public class VehicleCatalogService {
      * With AWS: {@code https://{bucket}.s3.{region}.amazonaws.com/uploads/catalog/…}
      * Without AWS: {@code {MEDIA_LOCAL_PUBLIC_URL}/catalog/…}
      */
-    private String resolveCatalogMediaUrl(String url) {
+    /** Public for the admin catalog module, which stores/returns the same relative media keys. */
+    public String resolveCatalogMediaUrl(String url) {
         if (!StringUtils.hasText(url)) {
             return url;
         }

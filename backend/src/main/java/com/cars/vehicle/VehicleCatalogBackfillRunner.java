@@ -268,17 +268,18 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
         return byId;
     }
 
+    /**
+     * Source data lists every model twice: once in the make's flat {@code models[]} (a
+     * deduplicated union), and again nested under its real or pseudo (blank id/name)
+     * {@code modelGroups[]} entry. Groups must be processed FIRST so a model's real group wins;
+     * the flat-list pass then only fills in models that never appeared under any group.
+     */
     private Map<String, VehicleModel> backfillModels(
             VehicleMake make,
             VehicleMakeEntry makeEntry,
             Map<String, VehicleModelGroup> groupsByLegacyId
     ) {
         Map<String, VehicleModel> byId = new LinkedHashMap<>();
-        if (makeEntry.getModels() != null) {
-            for (VehicleModelEntry entry : makeEntry.getModels()) {
-                upsertModel(entry, make, null, byId);
-            }
-        }
         if (makeEntry.getModelGroups() != null) {
             for (VehicleModelGroupEntry groupEntry : makeEntry.getModelGroups()) {
                 VehicleModelGroup group = groupsByLegacyId.get(groupEntry.getId());
@@ -288,6 +289,11 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
                 for (VehicleModelEntry entry : groupEntry.getModels()) {
                     upsertModel(entry, make, group, byId);
                 }
+            }
+        }
+        if (makeEntry.getModels() != null) {
+            for (VehicleModelEntry entry : makeEntry.getModels()) {
+                upsertModel(entry, make, null, byId);
             }
         }
         return byId;

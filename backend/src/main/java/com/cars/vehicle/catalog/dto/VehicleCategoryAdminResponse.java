@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.function.UnaryOperator;
 
 @Data
 @Builder
@@ -20,12 +21,12 @@ public class VehicleCategoryAdminResponse {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public static VehicleCategoryAdminResponse from(VehicleCategory category) {
+    public static VehicleCategoryAdminResponse from(VehicleCategory category, UnaryOperator<String> mediaUrl) {
         return VehicleCategoryAdminResponse.builder()
                 .id(category.getId())
                 .legacySourceId(category.getLegacySourceId())
                 .name(category.getName())
-                .iconUrl(category.getIconUrl())
+                .iconUrl(mediaUrl.apply(category.getIconUrl()))
                 .createdAt(category.getCreatedAt())
                 .updatedAt(category.getUpdatedAt())
                 .build();

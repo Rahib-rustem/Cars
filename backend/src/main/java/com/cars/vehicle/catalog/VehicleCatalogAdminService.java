@@ -25,6 +25,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.util.function.UnaryOperator;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -45,6 +47,11 @@ public class VehicleCatalogAdminService {
         vehicleCatalogService.refreshCache();
     }
 
+    /** Resolves relative catalog/… media keys to absolute URLs, same as the public API. */
+    private UnaryOperator<String> mediaUrl() {
+        return vehicleCatalogService::resolveCatalogMediaUrl;
+    }
+
     // ─────────────────────────────────────────────
     // MAKES
     // ─────────────────────────────────────────────
@@ -54,12 +61,12 @@ public class VehicleCatalogAdminService {
         Page<VehicleMake> page = StringUtils.hasText(search)
                 ? makeRepository.findByNameContainingIgnoreCase(search.trim(), pageable)
                 : makeRepository.findAll(pageable);
-        return page.map(VehicleMakeAdminResponse::from);
+        return page.map(m -> VehicleMakeAdminResponse.from(m, mediaUrl()));
     }
 
     @Transactional(readOnly = true)
     public VehicleMakeAdminResponse getMake(Long id) {
-        return VehicleMakeAdminResponse.from(getMakeOrThrow(id));
+        return VehicleMakeAdminResponse.from(getMakeOrThrow(id), mediaUrl());
     }
 
     public VehicleMakeAdminResponse createMake(VehicleMakeRequest request) {
@@ -67,7 +74,7 @@ public class VehicleCatalogAdminService {
         applyMake(make, request);
         VehicleMake saved = makeRepository.save(make);
         vehicleCatalogService.refreshCache();
-        return VehicleMakeAdminResponse.from(saved);
+        return VehicleMakeAdminResponse.from(saved, mediaUrl());
     }
 
     public VehicleMakeAdminResponse updateMake(Long id, VehicleMakeRequest request) {
@@ -75,7 +82,7 @@ public class VehicleCatalogAdminService {
         applyMake(make, request);
         VehicleMake saved = makeRepository.save(make);
         vehicleCatalogService.refreshCache();
-        return VehicleMakeAdminResponse.from(saved);
+        return VehicleMakeAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteMake(Long id) {
@@ -192,12 +199,13 @@ public class VehicleCatalogAdminService {
 
     @Transactional(readOnly = true)
     public Page<VehicleGenerationAdminResponse> getGenerations(Long modelId, Pageable pageable) {
-        return generationRepository.findByModelId(modelId, pageable).map(VehicleGenerationAdminResponse::from);
+        return generationRepository.findByModelId(modelId, pageable)
+                .map(g -> VehicleGenerationAdminResponse.from(g, mediaUrl()));
     }
 
     @Transactional(readOnly = true)
     public VehicleGenerationAdminResponse getGeneration(Long id) {
-        return VehicleGenerationAdminResponse.from(getGenerationOrThrow(id));
+        return VehicleGenerationAdminResponse.from(getGenerationOrThrow(id), mediaUrl());
     }
 
     public VehicleGenerationAdminResponse createGeneration(VehicleGenerationRequest request) {
@@ -205,7 +213,7 @@ public class VehicleCatalogAdminService {
         applyGeneration(generation, request);
         VehicleGeneration saved = generationRepository.save(generation);
         vehicleCatalogService.refreshCache();
-        return VehicleGenerationAdminResponse.from(saved);
+        return VehicleGenerationAdminResponse.from(saved, mediaUrl());
     }
 
     public VehicleGenerationAdminResponse updateGeneration(Long id, VehicleGenerationRequest request) {
@@ -213,7 +221,7 @@ public class VehicleCatalogAdminService {
         applyGeneration(generation, request);
         VehicleGeneration saved = generationRepository.save(generation);
         vehicleCatalogService.refreshCache();
-        return VehicleGenerationAdminResponse.from(saved);
+        return VehicleGenerationAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteGeneration(Long id) {
@@ -245,7 +253,7 @@ public class VehicleCatalogAdminService {
         Page<VehicleCategory> page = StringUtils.hasText(search)
                 ? categoryRepository.findByNameContainingIgnoreCase(search.trim(), pageable)
                 : categoryRepository.findAll(pageable);
-        return page.map(VehicleCategoryAdminResponse::from);
+        return page.map(c -> VehicleCategoryAdminResponse.from(c, mediaUrl()));
     }
 
     public VehicleCategoryAdminResponse createCategory(VehicleCategoryRequest request) {
@@ -253,7 +261,7 @@ public class VehicleCatalogAdminService {
         applyCategory(category, request);
         VehicleCategory saved = categoryRepository.save(category);
         vehicleCatalogService.refreshCache();
-        return VehicleCategoryAdminResponse.from(saved);
+        return VehicleCategoryAdminResponse.from(saved, mediaUrl());
     }
 
     public VehicleCategoryAdminResponse updateCategory(Long id, VehicleCategoryRequest request) {
@@ -261,7 +269,7 @@ public class VehicleCatalogAdminService {
         applyCategory(category, request);
         VehicleCategory saved = categoryRepository.save(category);
         vehicleCatalogService.refreshCache();
-        return VehicleCategoryAdminResponse.from(saved);
+        return VehicleCategoryAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteCategory(Long id) {
@@ -343,12 +351,12 @@ public class VehicleCatalogAdminService {
     @Transactional(readOnly = true)
     public Page<VehicleModificationAdminResponse> getModifications(Long generationId, Pageable pageable) {
         return modificationRepository.findByGenerationId(generationId, pageable)
-                .map(VehicleModificationAdminResponse::from);
+                .map(m -> VehicleModificationAdminResponse.from(m, mediaUrl()));
     }
 
     @Transactional(readOnly = true)
     public VehicleModificationAdminResponse getModification(Long id) {
-        return VehicleModificationAdminResponse.from(getModificationOrThrow(id));
+        return VehicleModificationAdminResponse.from(getModificationOrThrow(id), mediaUrl());
     }
 
     public VehicleModificationAdminResponse createModification(VehicleModificationRequest request) {
@@ -356,7 +364,7 @@ public class VehicleCatalogAdminService {
         applyModification(mod, request);
         VehicleModification saved = modificationRepository.save(mod);
         vehicleCatalogService.refreshCache();
-        return VehicleModificationAdminResponse.from(saved);
+        return VehicleModificationAdminResponse.from(saved, mediaUrl());
     }
 
     public VehicleModificationAdminResponse updateModification(Long id, VehicleModificationRequest request) {
@@ -364,7 +372,7 @@ public class VehicleCatalogAdminService {
         applyModification(mod, request);
         VehicleModification saved = modificationRepository.save(mod);
         vehicleCatalogService.refreshCache();
-        return VehicleModificationAdminResponse.from(saved);
+        return VehicleModificationAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteModification(Long id) {

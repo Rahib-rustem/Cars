@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.function.UnaryOperator;
 
 @Data
 @Builder
@@ -24,13 +25,14 @@ public class VehicleMakeAdminResponse {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public static VehicleMakeAdminResponse from(VehicleMake make) {
+    /** mediaUrl resolves the relative catalog/logos/… key into an absolute URL — same as the public API. */
+    public static VehicleMakeAdminResponse from(VehicleMake make, UnaryOperator<String> mediaUrl) {
         return VehicleMakeAdminResponse.builder()
                 .id(make.getId())
                 .legacySourceId(make.getLegacySourceId())
                 .name(make.getName())
                 .slug(make.getSlug())
-                .logoUrl(make.getLogoUrl())
+                .logoUrl(mediaUrl.apply(make.getLogoUrl()))
                 .adCount(make.getAdCount())
                 .popular(make.getPopular())
                 .sortOrder(make.getSortOrder())

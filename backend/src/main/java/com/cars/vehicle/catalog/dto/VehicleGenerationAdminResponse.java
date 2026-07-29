@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.function.UnaryOperator;
 
 @Data
 @Builder
@@ -26,7 +27,7 @@ public class VehicleGenerationAdminResponse {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public static VehicleGenerationAdminResponse from(VehicleGeneration generation) {
+    public static VehicleGenerationAdminResponse from(VehicleGeneration generation, UnaryOperator<String> mediaUrl) {
         return VehicleGenerationAdminResponse.builder()
                 .id(generation.getId())
                 .legacySourceId(generation.getLegacySourceId())
@@ -36,8 +37,8 @@ public class VehicleGenerationAdminResponse {
                 .yearsLabel(generation.getYearsLabel())
                 .yearFrom(generation.getYearFrom())
                 .yearTo(generation.getYearTo())
-                .photoUrl(generation.getPhotoUrl())
-                .thumbnailUrl(generation.getThumbnailUrl())
+                .photoUrl(mediaUrl.apply(generation.getPhotoUrl()))
+                .thumbnailUrl(mediaUrl.apply(generation.getThumbnailUrl()))
                 .createdAt(generation.getCreatedAt())
                 .updatedAt(generation.getUpdatedAt())
                 .build();
