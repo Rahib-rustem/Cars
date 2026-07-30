@@ -8,15 +8,9 @@
 
 ## 🔴 Təcili — növbəti deploy-dan əvvəl/zamanı
 
-- [ ] **Production secrets-i əvəzləyin** (AWS Console → Elastic Beanstalk → environment →
-  Configuration → Software → Environment properties):
-  - `JWT_SECRET`
-  - `ADMIN_BOOTSTRAP_SECRET`
-  - `REVALIDATE_SECRET`
-  - Güclü, təsadüfi dəyərlər lazımdırsa: `openssl rand -base64 48` (JWT) / `openssl rand -base64 32` (digərləri).
-    Bu sessiyada artıq nümunə dəyərlər generasiya edilib (chat tarixçəsində) — istəsəniz onları
-    istifadə edin, YALNIZ bu üçü üçün, başqa heç yerdə istifadə olunmayıblar.
-  - Dəyişiklikdən sonra environment-i restart edin ki, tətbiq olunsun.
+- [x] ~~Production secrets-i əvəzləyin~~ — müzakirə edildi, saxlanılır: repo private-dir və yalnız
+  bir nəfərin (sahibinin) çatışı var, ona görə hazırkı risk qəbul edilə bilər hesab edildi. Fikir
+  dəyişsə, güclü dəyərlər üçün: `openssl rand -base64 48` (JWT) / `openssl rand -base64 32` (digər).
 
 - [ ] **Bu sessiyanın commit-lərini production-a deploy edin.** Xüsusilə vacib olan:
   `V55__fix_deprecated_gemini_model_default.sql` — bu, real Gemini API-də təsdiqlənmiş bir bug-ı
