@@ -1458,6 +1458,9 @@ const az = {
   'page.lastUpdated':     'Son yenilənmə',
   'page.notFound.title':  'Səhifə tapılmadı',
   'page.notFound.subtitle': 'Axtardığınız səhifə mövcud deyil və ya köçürülüb.',
+  'page.error.title':     'Nəsə səhv getdi',
+  'page.error.subtitle':  'Səhifəni yükləyərkən xəta baş verdi. Yenidən cəhd edin və ya ana səhifəyə qayıdın.',
+  'page.error.digest':    'Xəta kodu',
 
   ...errorMessagesAz,
 };

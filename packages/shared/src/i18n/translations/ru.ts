@@ -1437,6 +1437,9 @@ const ru: TranslationDictionary = {
   'page.lastUpdated':     'Последнее обновление',
   'page.notFound.title':  'Страница не найдена',
   'page.notFound.subtitle': 'Запрашиваемая страница не существует или была перемещена.',
+  'page.error.title':     'Что-то пошло не так',
+  'page.error.subtitle':  'При загрузке страницы произошла ошибка. Попробуйте снова или вернитесь на главную.',
+  'page.error.digest':    'Код ошибки',
 
   ...errorMessagesRu,
 };

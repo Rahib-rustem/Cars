@@ -1438,6 +1438,9 @@ const en: TranslationDictionary = {
   'page.lastUpdated':     'Last updated',
   'page.notFound.title':  'Page not found',
   'page.notFound.subtitle': 'The page you are looking for does not exist or has been moved.',
+  'page.error.title':     'Something went wrong',
+  'page.error.subtitle':  'An error occurred while loading this page. Try again or head back home.',
+  'page.error.digest':    'Error code',
 
   ...errorMessagesEn,
 };
