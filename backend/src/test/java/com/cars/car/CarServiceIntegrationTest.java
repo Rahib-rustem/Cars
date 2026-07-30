@@ -1,0 +1,216 @@
+package com.cars.car;
+
+import com.cars.common.ApiException;
+import com.cars.common.ErrorCode;
+import com.cars.user.Role;
+import com.cars.user.User;
+import com.cars.user.UserRepository;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Integration coverage for the listing lifecycle against a live database: create → (approve) →
+ * edit → sold/delete, plus the ownership and business-rule gates around each transition.
+ * ListingModerationService is mocked out — its async rule-check auto-rejects photo-less
+ * listings behind the tests' back (nondeterministic status flips); the moderation pipeline
+ * has its own dedicated coverage. Everything else (abuse guard, notifications, slug
+ * generation) runs for real. Not @Transactional — the create path registers afterCommit
+ * hooks, so tests commit for real and clean up precisely.
+ */
+@SpringBootTest
+class CarServiceIntegrationTest {
+
+    @Autowired private CarService carService;
+    @Autowired private CarRepository carRepository;
+    @Autowired private UserRepository userRepository;
+    @Autowired private JdbcTemplate jdbcTemplate;
+
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    private com.cars.ai.ListingModerationService listingModerationService;
+
+    private final List<Long> createdUserIds = new ArrayList<>();
+    private final List<Long> createdCarIds = new ArrayList<>();
+
+    @AfterEach
+    void cleanUp() {
+        // Owner-scoped (not id-tracked) so listings created inside assertThrows lambdas —
+        // whose responses are discarded — are removed too.
+        for (Long userId : createdUserIds) {
+            jdbcTemplate.update(
+                    "DELETE FROM car_media WHERE car_id IN (SELECT id FROM cars WHERE owner_id = ?)", userId);
+            jdbcTemplate.update("DELETE FROM cars WHERE owner_id = ?", userId);
+            jdbcTemplate.update("DELETE FROM notifications WHERE user_id = ?", userId);
+            jdbcTemplate.update("DELETE FROM users WHERE id = ?", userId);
+        }
+        createdCarIds.clear();
+        createdUserIds.clear();
+    }
+
+    private User newBuyer() {
+        User user = userRepository.save(User.builder()
+                .email("cartest-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("Car")
+                .lastName("Tester")
+                .phone("+99451" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                .role(Role.BUYER)
+                .build());
+        createdUserIds.add(user.getId());
+        return user;
+    }
+
+    /** Unique year+mileage per call so ListingAbuseGuard's near-duplicate check never trips. */
+    private CreateCarRequest validRequest() {
+        CreateCarRequest request = new CreateCarRequest();
+        request.setMake("Toyota");
+        request.setModel("Camry");
+        request.setYear(2015 + ThreadLocalRandom.current().nextInt(10));
+        request.setPrice(BigDecimal.valueOf(20000 + ThreadLocalRandom.current().nextInt(10000)));
+        request.setMileage(ThreadLocalRandom.current().nextInt(1000, 200000));
+        request.setColor("Ağ");
+        request.setFuelType(FuelType.GASOLINE);
+        request.setTransmission(Transmission.AUTOMATIC);
+        request.setCondition(CarCondition.USED);
+        request.setLocation("Bakı");
+        request.setContactName("Car Tester");
+        request.setContactPhone("+994511234567");
+        return request;
+    }
+
+    private CarResponse create(User seller, CreateCarRequest request) {
+        CarResponse created = carService.createCar(request, seller.getId());
+        createdCarIds.add(created.getId());
+        return created;
+    }
+
+    // ─── Create ─────────────────────────────────────────────────────────────
+
+    @Test
+    void createCar_startsPendingReview_withIdPrefixedSlug() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+
+        assertEquals(CarStatus.PENDING_REVIEW, created.getStatus());
+        assertNotNull(created.getSlug());
+        assertTrue(created.getSlug().contains(String.valueOf(created.getId())),
+                "slug must embed the listing id: " + created.getSlug());
+    }
+
+    @Test
+    void createCar_newConditionWithDamageFlags_rejected() {
+        User seller = newBuyer();
+        CreateCarRequest request = validRequest();
+        request.setCondition(CarCondition.NEW);
+        request.setHasHit(true);
+
+        ApiException ex = assertThrows(ApiException.class, () -> create(seller, request));
+        assertEquals(ErrorCode.LISTING_NEW_CONDITION_CONFLICT, ex.getErrorCode());
+    }
+
+    @Test
+    void createCar_byOrder_rejectedWhileFeatureFlagOff() {
+        User seller = newBuyer();
+        CreateCarRequest request = validRequest();
+        request.setAvailableByOrder(true);
+
+        ApiException ex = assertThrows(ApiException.class, () -> create(seller, request));
+        assertEquals(ErrorCode.LISTING_ORDER_DISABLED, ex.getErrorCode());
+    }
+
+    @Test
+    void createCar_sameCarTwice_duplicateGuardTrips() {
+        User seller = newBuyer();
+        CreateCarRequest request = validRequest();
+        create(seller, request);
+
+        ApiException ex = assertThrows(ApiException.class, () -> create(seller, request));
+        assertEquals(ErrorCode.LISTING_DUPLICATE, ex.getErrorCode());
+    }
+
+    // ─── Visibility ─────────────────────────────────────────────────────────
+
+    @Test
+    void getCarById_pendingListing_hiddenFromPublic_visibleToOwner() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+
+        ApiException ex = assertThrows(ApiException.class, () -> carService.getCarById(created.getId()));
+        assertEquals(ErrorCode.CAR_NOT_FOUND, ex.getErrorCode());
+
+        CarResponse ownerView = carService.getCarById(created.getId(), seller);
+        assertEquals(created.getId(), ownerView.getId());
+    }
+
+    // ─── Update ─────────────────────────────────────────────────────────────
+
+    @Test
+    void updateCar_byNonOwner_forbidden() {
+        User seller = newBuyer();
+        User stranger = newBuyer();
+        CarResponse created = create(seller, validRequest());
+
+        ApiException ex = assertThrows(
+                ApiException.class,
+                () -> carService.updateCar(created.getId(), validRequest(), stranger.getId()));
+        assertEquals(ErrorCode.LISTING_NOT_OWNED, ex.getErrorCode());
+    }
+
+    @Test
+    void updateCar_afterApproval_resetsToPendingReview() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+
+        CreateCarRequest edit = validRequest();
+        edit.setPrice(BigDecimal.valueOf(99999));
+        CarResponse updated = carService.updateCar(created.getId(), edit, seller.getId());
+
+        assertEquals(CarStatus.PENDING_REVIEW, updated.getStatus());
+        assertEquals(0, BigDecimal.valueOf(99999).compareTo(updated.getPrice()));
+    }
+
+    // ─── Sold / delete ──────────────────────────────────────────────────────
+
+    @Test
+    void markAsSold_owner_setsSold_nonOwner_forbidden() {
+        User seller = newBuyer();
+        User stranger = newBuyer();
+        CarResponse created = create(seller, validRequest());
+
+        ApiException ex = assertThrows(
+                ApiException.class,
+                () -> carService.markAsSold(created.getId(), stranger.getId()));
+        assertEquals(ErrorCode.LISTING_NOT_OWNED, ex.getErrorCode());
+
+        CarResponse sold = carService.markAsSold(created.getId(), seller.getId());
+        assertEquals(CarStatus.SOLD, sold.getStatus());
+    }
+
+    @Test
+    void deleteCar_nonOwner_forbidden_owner_deletes() {
+        User seller = newBuyer();
+        User stranger = newBuyer();
+        CarResponse created = create(seller, validRequest());
+
+        ApiException ex = assertThrows(
+                ApiException.class,
+                () -> carService.deleteCar(created.getId(), stranger.getId(), false));
+        assertEquals(ErrorCode.LISTING_NOT_OWNED, ex.getErrorCode());
+
+        carService.deleteCar(created.getId(), seller.getId(), false);
+        assertTrue(carRepository.findById(created.getId()).isEmpty());
+    }
+}
