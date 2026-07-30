@@ -142,8 +142,11 @@ public class SecurityConfig {
                 // metadata (git commit, branch, build time) — not sensitive, useful to confirm
                 // what's actually deployed. Everything else under /actuator is already off by
                 // the exposure list in application.properties; deny it here too in prod as
-                // defense in depth.
+                // defense in depth. The /api/actuator/* pair is PublicHealthController — same
+                // data, reachable through the public domain's /api proxy, which the plain
+                // /actuator/* path (below) isn't.
                 auth.requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll();
+                auth.requestMatchers("/api/actuator/health", "/api/actuator/info").permitAll();
                 if (prod) {
                     auth.requestMatchers("/actuator/**").denyAll();
                 }
