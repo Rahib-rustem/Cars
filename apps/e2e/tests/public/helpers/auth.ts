@@ -7,14 +7,20 @@ import type { Page } from '@playwright/test';
  * which echoes the OTP digits back in the /otp/send response instead of sending a real SMS.
  * Uses page.request so the session cookies land in the same browser context as `page`.
  */
+async function csrfHeaders(page: Page): Promise<Record<string, string>> {
+  const res = await page.request.get('/api/auth/csrf');
+  const { headerName, token } = await res.json();
+  return { [headerName]: token };
+}
+
 export async function authenticateBuyer(page: Page): Promise<{ phone: string }> {
   const phone = `+99450${Math.floor(1000000 + Math.random() * 8999999)}`;
 
-  const csrfRes = await page.request.get('/api/auth/csrf');
-  const { headerName, token } = await csrfRes.json();
-
+  // Fetch a fresh CSRF token right before each mutating call — Spring Security's
+  // BREACH-protection XOR-masks a new token representation on every /csrf response, and a
+  // token captured earlier (especially across a session change, e.g. otp/verify) can fail.
   const sendRes = await page.request.post('/api/auth/otp/send', {
-    headers: { [headerName]: token },
+    headers: await csrfHeaders(page),
     data: { phone },
   });
   if (!sendRes.ok()) {
@@ -28,7 +34,7 @@ export async function authenticateBuyer(page: Page): Promise<{ phone: string }> 
   }
 
   const verifyRes = await page.request.post('/api/auth/otp/verify', {
-    headers: { [headerName]: token },
+    headers: await csrfHeaders(page),
     data: { phone, code },
   });
   if (!verifyRes.ok()) {

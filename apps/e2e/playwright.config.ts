@@ -6,6 +6,8 @@ const repoRoot = path.resolve(rootDir, '../..');
 
 const PUBLIC_URL = process.env.E2E_PUBLIC_URL ?? 'http://localhost:3000';
 const ADMIN_URL = process.env.E2E_ADMIN_URL ?? 'http://localhost:3001';
+const PUBLIC_PORT = new URL(PUBLIC_URL).port || '3000';
+const ADMIN_PORT = new URL(ADMIN_URL).port || '3001';
 
 export default defineConfig({
   testDir: path.resolve(rootDir, 'tests'),
@@ -33,16 +35,18 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'npm run dev --workspace=@cars/public',
-      cwd: repoRoot,
+      // Explicit -p: if the reuse check below finds nothing on PUBLIC_PORT, this must launch
+      // on that exact port, never fall back to the app's own default and risk colliding with
+      // a real dev server already using it.
+      command: `npx next dev -p ${PUBLIC_PORT}`,
+      cwd: path.resolve(repoRoot, 'apps/public'),
       url: PUBLIC_URL,
       reuseExistingServer: true,
       timeout: 120_000,
-      env: { PORT: '3000' },
     },
     {
-      command: 'npm run dev --workspace=@cars/admin',
-      cwd: repoRoot,
+      command: `npx vite --port ${ADMIN_PORT} --strictPort`,
+      cwd: path.resolve(repoRoot, 'apps/admin'),
       url: ADMIN_URL,
       reuseExistingServer: true,
       timeout: 120_000,

@@ -68,8 +68,18 @@ Specs:
 - `tests/public/create-listing.spec.ts` — full buyer happy path: API OTP login → picker
   cascade (make→model→year→body→generation→fuel→drivetrain→transmission→color→market) →
   price/mileage/city → 3-photo presigned upload → contact → publish → result modal.
+- `tests/public/favorites.spec.ts` — anonymous visitor favorites a listing, persists in
+  localStorage across a reload (no login required — `FavoritesContext`'s "local" mode).
+- `tests/public/inquiry.spec.ts` — authenticated buyer sends a message to the seller from
+  the listing detail page and sees it appear in the thread.
 - `tests/admin/vehicle-catalog-crud.spec.ts` — admin bootstrap/login via API, then
   create → edit → delete a make through the real UI.
+
+`tests/public/helpers/fixtures.ts`'s `createActiveListing()` backs the favorites/inquiry
+specs: bootstraps/logs in an admin over the API, uploads 3 real photos through the actual
+presign→PUT→confirm flow, and creates the car via `POST /api/admin/cars` (admin-created
+listings skip the moderation queue and go straight to ACTIVE — no dependency on the buyer
+create-listing flow or AI moderation).
 
 CI runs these in the `e2e` job (boots the backend on the runner, uploads the Playwright
 HTML report as an artifact on failure).
@@ -79,6 +89,16 @@ Auth helpers worth knowing before writing new specs:
   `auth_user` localStorage entry (or a UI login). `tests/public/helpers/auth.ts` handles both.
 - Admin app: hydrates purely from session cookies; API login is sufficient.
 - Buyer routes: use `/elanlar/yarat` — `/dashboard/*` is AuthGuard-gated to DEALER/ADMIN.
+- **CSRF**: fetch a fresh token from `GET /api/auth/csrf` immediately before *every* mutating
+  call, not once and reused. Spring Security's BREACH-protection XOR-masks a new token
+  representation on each `/csrf` response, and a token captured earlier — especially one
+  spanning a session change like `/otp/verify` or `/admin/register` — intermittently fails
+  validation on a later call. Both `helpers/auth.ts` and `helpers/fixtures.ts` do this via a
+  small `csrfHeaders(page)` helper; copy that pattern rather than hoisting one token.
+- Server-rendered pages (e.g. the car detail page) fetch data via `serverApiGet`, which reads
+  `NEXT_PUBLIC_API_URL` — a *separate* env var from the client-side `/api` rewrite
+  (`API_PROXY_TARGET`). When pointing the public dev server at a non-default backend port,
+  set both, or SSR pages will silently 404 while client-fetched pages work fine.
 
 ---
 
