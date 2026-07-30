@@ -50,12 +50,18 @@ export function BuyerAccountView() {
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
+  /** Count suffix only where the summary actually has the number — never fabricate one. */
+  function withCount(label: string, count?: number): string {
+    return count != null ? `${label} (${count})` : label;
+  }
+
   const FILTER_OPTIONS: FilterOption<MyListingsFilter>[] = [
-    { value: MyListingsFilter.ALL, label: t('common.all') },
-    { value: MyListingsFilter.ACTIVE, label: t('status.active') },
-    { value: MyListingsFilter.PENDING_REVIEW, label: t('status.pending') },
+    { value: MyListingsFilter.ALL, label: withCount(t('common.all'), summary?.totalListings) },
+    { value: MyListingsFilter.ACTIVE, label: withCount(t('status.active'), summary?.activeListings) },
+    { value: MyListingsFilter.PENDING_REVIEW, label: withCount(t('status.pending'), summary?.pendingListings) },
     { value: MyListingsFilter.REJECTED, label: t('status.rejected') },
     { value: MyListingsFilter.SOLD, label: t('status.sold') },
+    { value: MyListingsFilter.ARCHIVED, label: t('status.archived') },
   ];
 
   // Guards against out-of-order responses (e.g. React StrictMode's dev-mode double-invoke,
@@ -122,11 +128,16 @@ export function BuyerAccountView() {
       }
     >
       <div className="space-y-4">
-        <FilterPills
-          options={FILTER_OPTIONS}
-          value={filter}
-          onChange={(v) => setFilter(v as MyListingsFilter)}
-        />
+        <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-gray-50/70 px-3 py-2.5">
+          <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-gray-400">
+            {t('car.status')}
+          </span>
+          <FilterPills
+            options={FILTER_OPTIONS}
+            value={filter}
+            onChange={(v) => setFilter(v as MyListingsFilter)}
+          />
+        </div>
 
         {errorMessage ? <Alert variant="error">{errorMessage}</Alert> : null}
 
@@ -135,7 +146,7 @@ export function BuyerAccountView() {
         ) : !page || page.empty ? (
           <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/60 px-6 py-14">
             <EmptyState
-              icon="🚗"
+              icon={<CarIcon size={44} strokeWidth={1} />}
               title={t('account.noListings.title')}
               description={t('account.noListings.desc')}
               action={
