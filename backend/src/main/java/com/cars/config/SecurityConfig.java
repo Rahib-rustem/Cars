@@ -138,6 +138,13 @@ public class SecurityConfig {
                 }
                 auth.requestMatchers("/ws/**").permitAll();
                 auth.requestMatchers("/api/admin/**").hasRole("ADMIN");
+                // Load balancer / EB health checks hit this without credentials. Everything else
+                // under /actuator is already off by the exposure list in application.properties;
+                // deny it here too in prod as defense in depth.
+                auth.requestMatchers("/actuator/health", "/actuator/health/**").permitAll();
+                if (prod) {
+                    auth.requestMatchers("/actuator/**").denyAll();
+                }
                 auth.anyRequest().authenticated();
             })
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
