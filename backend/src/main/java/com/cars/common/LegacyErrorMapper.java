@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 final class LegacyErrorMapper {
 
     private static final Pattern ROLE_DELETE_ASSIGNED = Pattern.compile(
-            "Cannot delete role because it is assigned to (\\d+) admin user\\(s)(?:: (.+))?"
+            "Cannot delete role because it is assigned to (\\d+) admin user\\(s\\)(?:: (.+))?"
     );
 
     private LegacyErrorMapper() {}

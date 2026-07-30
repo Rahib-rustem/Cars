@@ -55,6 +55,6 @@ public class AccountDeletionGuard {
                     .ifPresent(ignored -> reasons.add(AccountDeleteBlockReason.SALON_REVIEW));
         }
 
-        return EnumSet.copyOf(reasons);
+        return reasons.isEmpty() ? EnumSet.noneOf(AccountDeleteBlockReason.class) : EnumSet.copyOf(reasons);
     }
 }
