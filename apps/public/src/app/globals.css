@@ -6,6 +6,9 @@
   html {
     @apply antialiased;
     -webkit-font-smoothing: antialiased;
+    /* Reserve the scrollbar's width up front — otherwise centered content (header included)
+       shifts sideways every time the page grows past the fold and the scrollbar appears. */
+    scrollbar-gutter: stable;
   }
 
   body {

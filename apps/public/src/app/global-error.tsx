@@ -52,6 +52,10 @@ export default function GlobalError({
           >
             Yenidən cəhd et
           </button>
+          {/* Plain <a>, not next/link: the whole app tree (including router context) may be
+              what's broken here, so a full page reload is the one navigation that's guaranteed
+              to work. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/"
             className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
