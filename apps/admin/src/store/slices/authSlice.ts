@@ -78,4 +78,5 @@ export const selectAuthLoading     = (s: AuthSliceState) => s.auth.isLoading;
 export const selectIsAuthenticated = (s: AuthSliceState) =>
   s.auth.sessionAuthenticated && !!s.auth.user;
 export const selectIsSuperAdmin    = (s: AuthSliceState) => s.auth.user?.isSuperAdmin ?? false;
-export const selectPermissions     = (s: AuthSliceState) => s.auth.user?.permissions ?? [];
+const EMPTY_PERMISSIONS: string[] = [];
+export const selectPermissions     = (s: AuthSliceState) => s.auth.user?.permissions ?? EMPTY_PERMISSIONS;

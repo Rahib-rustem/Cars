@@ -18,7 +18,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
     "type-check": "turbo type-check",
     "test": "turbo test",
-    "test:e2e": "npm run test --workspace=@cars/e2e",
+    "test:e2e": "npm run e2e --workspace=@cars/e2e",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
     "db:logs": "docker compose logs -f postgres",

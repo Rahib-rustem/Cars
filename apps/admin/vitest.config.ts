@@ -16,7 +16,5 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: [path.resolve(rootDir, './vitest.setup.ts')],
-    // No admin component tests yet — don't fail CI on an empty suite.
-    passWithNoTests: true,
   },
 });
