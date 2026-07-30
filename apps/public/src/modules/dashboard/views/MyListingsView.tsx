@@ -106,7 +106,7 @@ export function MyListingsView() {
         <ListingRowsSkeleton rows={6} />
       ) : !page || page.empty ? (
         <EmptyState
-          icon="🚗"
+          icon={<CarIcon size={44} strokeWidth={1} />}
           title={t('common.noResults')}
           description={t('admin.cars.empty.desc')}
         />

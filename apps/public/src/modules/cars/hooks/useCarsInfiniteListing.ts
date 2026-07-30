@@ -25,6 +25,9 @@ export function useCarsInfiniteListing({
   const [hasMore, setHasMore] = useState(!initialPage.last);
   const [status, setStatus] = useState<LoadStatus>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  // Distinguishes "the first page happened to be partial" from "the user actually scrolled
+  // for more" — the X/Y progress indicator should only appear once the latter is true.
+  const [hasLoadedMore, setHasLoadedMore] = useState(false);
   const pageRef = useRef(initialPage.number);
   const hasMoreRef = useRef(!initialPage.last);
   const statusRef = useRef<LoadStatus>('idle');
@@ -58,6 +61,7 @@ export function useCarsInfiniteListing({
       hasMoreRef.current = stillHasMore;
       statusRef.current = 'idle';
       setStatus('idle');
+      setHasLoadedMore(true);
     } catch (err: unknown) {
       statusRef.current = 'error';
       setStatus('error');
@@ -82,5 +86,6 @@ export function useCarsInfiniteListing({
     skeletonCount,
     totalElements,
     loadedCount: cars.length,
+    hasLoadedMore,
   };
 }

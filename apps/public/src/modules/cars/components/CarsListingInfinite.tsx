@@ -26,6 +26,7 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
     skeletonCount,
     totalElements,
     loadedCount,
+    hasLoadedMore,
   } = useCarsInfiniteListing({
     initialPage,
     filterParams,
@@ -51,7 +52,7 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
         <p className="text-sm text-gray-500 tabular-nums">
           {t('car.found.count', { count: String(totalElements) })}
         </p>
-        {hasMore && loadedCount < totalElements && (
+        {hasLoadedMore && hasMore && loadedCount < totalElements && (
           <p
             className="text-xs text-gray-400 tabular-nums"
             aria-live="polite"

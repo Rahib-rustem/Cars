@@ -283,7 +283,7 @@ export function PrimaryFilterFields({
             />
           </div>
 
-          <div className="flex min-w-0 gap-1.5">
+          <div className="flex min-w-0 gap-1.5 border-l border-gray-200 pl-2">
             <FilterChipToggle
               size="md"
               spread

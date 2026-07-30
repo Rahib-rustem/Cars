@@ -554,16 +554,20 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
               )}
             </div>
 
-            {activeCount > 0 && (
-              <Button
-                type="button"
-                variant="link"
-                onClick={reset}
-                className="h-auto px-0 text-xs font-semibold text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline"
-              >
-                {t('listing.filters.reset')}
-              </Button>
-            )}
+            {/* Always rendered (never conditionally mounted) so its width never changes the
+                row's wrap point — toggling it in/out was shoving the advanced panel below
+                down every time a filter was set or cleared. */}
+            <Button
+              type="button"
+              variant="link"
+              onClick={reset}
+              className={cn(
+                'h-auto px-0 text-xs font-semibold text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline',
+                activeCount === 0 && 'invisible',
+              )}
+            >
+              {t('listing.filters.reset')}
+            </Button>
           </div>
 
           {advancedOpen && (
