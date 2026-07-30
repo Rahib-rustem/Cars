@@ -13,7 +13,7 @@
 mvn -f backend/pom.xml test
 ```
 
-64 tests. Notable regression suites added alongside real bugs they pin down:
+108 tests. Notable regression / integration suites, roughly in the order they were added:
 
 | Test | Guards against |
 |---|---|
@@ -21,6 +21,11 @@ mvn -f backend/pom.xml test
 | `VehicleGenerationRepositoryTest` | Generation `legacy_source_id` reuse across models — identity is the composite `(model_id, legacy_source_id)` |
 | `SeoServiceTest` | Footer popular-makes ordered by listing count instead of curated catalog rank; `LADA` vs `LADA (VAZ)` fuzzy-match |
 | `CarServiceMediaTest` | Re-saving a listing re-watermarking its unchanged photos (watermark idempotency) |
+| `AuthFlowIntegrationTest` | OTP send/verify round trip (V54 column-width regression), used-code replay, per-phone rate limit, password login, refresh-token rotation + reuse-detection, admin bootstrap gate closing after the first admin — also caught and fixed a real bug: the OTP wrong-attempt counter was never persisted, since the same-tx increment rolled back with the unauthorized throw |
+| `CarServiceIntegrationTest` | Listing create→approve→edit (resets to pending)→sold/delete, ownership checks, near-duplicate/VIN guard, NEW-condition vs damage-flag conflict |
+| `MediaServiceValidationTest` | Presign type/size limits; confirmUpload trust boundary — foreign-host URLs, path traversal, cross-user folder access, content-sniffed fake images, min-dimension gate |
+| `ListingModerationPipelineTest` | Hard rules reject before any AI call; AI reject/approve/review applied correctly; only TRUSTED + high-confidence APPROVE auto-publishes; both AI providers down never auto-decides |
+| `CarSpecificationTest` | Filter predicates composing with AND (not OR); ACTIVE-only default visibility; SOLD never leaking through |
 
 CI runs these in the `backend` job against a `postgres:16-alpine` service container.
 
@@ -33,10 +38,11 @@ npx vitest --config apps/public/vitest.config.ts   # watch mode
 ```
 
 - Config: `apps/{public,admin}/vitest.config.ts` (jsdom, globals, jest-dom matchers).
-- `apps/admin` currently has no component tests — its config sets `passWithNoTests: true`
-  so the pipeline stays green until the first test lands. Remove that flag when one does.
 - Coverage so far: `FilterSuggestInput` (make-logo resolution, clear button, scoped model
-  suggestions, controlled-value pick flow).
+  suggestions, controlled-value pick flow) in public; `PermissionGate` (super-admin bypass,
+  exact/array permission matching, logged-out denial) in admin — which also caught a real
+  bug: `selectPermissions` returned a fresh `[]` on every call when no user was set,
+  breaking Redux selector memoization.
 
 CI runs these in the `frontend-tests` job.
 
@@ -76,21 +82,30 @@ Auth helpers worth knowing before writing new specs:
 
 ---
 
+## Lint
+
+```bash
+npm run lint   # turbo, both apps
+```
+
+Flat configs: `apps/public/eslint.config.mjs` (Next's `core-web-vitals`/`typescript` configs
+bridged via `@eslint/eslintrc`'s `FlatCompat`, since `eslint-config-next` doesn't ship a
+native flat export yet) and `apps/admin/eslint.config.js` (`typescript-eslint` recommended +
+`eslint-plugin-react-hooks` — pinned to `5.2.0`, not the `7.x` "React Compiler" line, which
+assumes React 19 semantics this React-18 codebase doesn't follow and flags the app's
+deliberate always-latest-ref pattern as errors). Both configs set
+`@typescript-eslint/no-unused-vars` to ignore `_`-prefixed names, matching the codebase's
+existing destructure-and-discard convention (`const { x: _x, ...rest } = props`). CI runs
+this in the `lint` job. Remaining output is a handful of `react-hooks/exhaustive-deps`
+warnings (non-blocking) — each is a hook that intentionally narrows its dependency array to
+avoid re-triggering on every parent-object change; left as warnings, not silenced.
+
 ## Known follow-ups (documented, deliberately not silently "fixed")
 
-1. **`npm run lint` is broken in both apps** (pre-dates the testing work):
-   `apps/admin` has no `eslint.config.js` (ESLint 9 flat-config required);
-   `apps/public` uses deprecated `next lint`, which now stops on an interactive prompt.
-   Fix = add flat configs and migrate public to the ESLint CLI. Until then there is no
-   `lint` job in CI.
-2. **Email/SES**: `EMAIL_ENABLED=false` everywhere; prod SES configuration
+1. **Email/SES**: `EMAIL_ENABLED=false` everywhere; prod SES configuration
    (verified sender/domain, region) has never been exercised end-to-end.
-3. **Redis**: `REDIS_ENABLED=false`; single-instance in-memory fallbacks are fine today,
+2. **Redis**: `REDIS_ENABLED=false`; single-instance in-memory fallbacks are fine today,
    but rate-limiting/websocket fan-out need Redis before running multiple backend instances.
-4. **`ORDER_LISTINGS_ENABLED=false`**: the by-order listing flow is feature-flagged off;
+3. **`ORDER_LISTINGS_ENABLED=false`**: the by-order listing flow is feature-flagged off;
    its code paths are untested and should get coverage before the flag is ever enabled.
-5. **Admin component tests**: none yet (see `passWithNoTests` note above).
-6. **OTP regression coverage**: the V54 bug (hash-at-rest broke the VARCHAR(6) `otp_codes.code`
-   column, breaking all OTP logins) is currently only covered indirectly by the create-listing
-   e2e spec; a fast backend integration test for `/auth/otp/send` + `verify` would catch this
-   class of bug without needing the e2e stack.
+4. **Inquiry (buyer↔seller chat) and favorites**: no automated coverage yet, backend or e2e.
