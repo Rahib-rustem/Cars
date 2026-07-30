@@ -47,7 +47,11 @@ public class GeminiModerationClient {
         if (!isConfigured()) {
             return PolicyModerationResult.unavailable("gemini_flash", "Gemini API key yoxdur");
         }
-        String model = aiSettingsService.get("gemini_model", "gemini-2.5-flash");
+        // "-latest" alias, not a dated snapshot — Google retires dated model IDs for new
+        // projects (confirmed live: gemini-2.5-flash now 404s "no longer available to new
+        // users"). Any environment whose ai_settings table has no gemini_model row falls
+        // through to this default, so it needs to keep working on its own.
+        String model = aiSettingsService.get("gemini_model", "gemini-flash-latest");
         long start = System.currentTimeMillis();
         try {
             List<CarMedia> media = car.getMedia() == null ? List.of() : car.getMedia();

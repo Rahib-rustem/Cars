@@ -13,7 +13,7 @@
 mvn -f backend/pom.xml test
 ```
 
-126 tests. Notable regression / integration suites, roughly in the order they were added:
+125 tests. Notable regression / integration suites, roughly in the order they were added:
 
 | Test | Guards against |
 |---|---|
