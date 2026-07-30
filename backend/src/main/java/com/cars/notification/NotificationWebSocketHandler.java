@@ -64,12 +64,11 @@ public class NotificationWebSocketHandler extends TextWebSocketHandler {
     }
 
     /**
-     * Send a notification payload to all sessions of a given username.
+     * Send a notification payload to all sessions of a given username on THIS instance only.
+     * Callers that need delivery regardless of which instance holds the session should go
+     * through {@link NotificationRelay} instead — it's this instance's local half.
      */
     public void sendToUser(String username, Object payload) {
-        Set<WebSocketSession> sessions = sessionsByUsername.get(username);
-        if (sessions == null || sessions.isEmpty()) return;
-
         String json;
         try {
             json = objectMapper.writeValueAsString(payload);
@@ -77,6 +76,13 @@ public class NotificationWebSocketHandler extends TextWebSocketHandler {
             log.error("Failed to serialize WS payload for user={}", username, e);
             return;
         }
+        sendRawToUser(username, json);
+    }
+
+    /** Same as {@link #sendToUser}, but for a payload that's already serialized JSON. */
+    public void sendRawToUser(String username, String json) {
+        Set<WebSocketSession> sessions = sessionsByUsername.get(username);
+        if (sessions == null || sessions.isEmpty()) return;
 
         TextMessage message = new TextMessage(json);
         sessions.removeIf(session -> {

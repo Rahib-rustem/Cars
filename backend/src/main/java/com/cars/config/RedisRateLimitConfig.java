@@ -6,11 +6,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.connection.RedisPassword;
 import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.listener.RedisMessageListenerContainer;
 
+/** Shared Redis infra (connection, template, pub/sub container) plus the rate-limit store itself. */
 @Configuration
 @ConditionalOnProperty(name = "app.redis.enabled", havingValue = "true")
 public class RedisRateLimitConfig {
@@ -36,5 +39,13 @@ public class RedisRateLimitConfig {
     @Bean
     public RateLimitStore rateLimitStore(StringRedisTemplate stringRedisTemplate) {
         return new RedisRateLimitStore(stringRedisTemplate);
+    }
+
+    /** Pub/sub container backing RedisNotificationRelay — fans WS notifications out across instances. */
+    @Bean
+    public RedisMessageListenerContainer redisMessageListenerContainer(RedisConnectionFactory connectionFactory) {
+        RedisMessageListenerContainer container = new RedisMessageListenerContainer();
+        container.setConnectionFactory(connectionFactory);
+        return container;
     }
 }

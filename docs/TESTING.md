@@ -13,7 +13,7 @@
 mvn -f backend/pom.xml test
 ```
 
-121 tests. Notable regression / integration suites, roughly in the order they were added:
+126 tests. Notable regression / integration suites, roughly in the order they were added:
 
 | Test | Guards against |
 |---|---|
@@ -28,6 +28,9 @@ mvn -f backend/pom.xml test
 | `CarSpecificationTest` | Filter predicates composing with AND (not OR); ACTIVE-only default visibility; SOLD never leaking through |
 | `AdminModerationServiceTest` | The manual admin approve/reject/archive/delete queue — status transitions, rejection reason persistence/clearing, `ai_moderation_events` audit row (stage=ADMIN) |
 | `InquiryServiceTest` | Thread creation vs reuse on a second message, seller-reply read/unread flip, cross-role authorization (only the buyer or the listing's seller may read/post), seller can't message their own listing |
+| `AccountServiceTest` | `GET /api/account/summary` for a plain user with no blocking listings/applications/reviews — the common case, not an edge case — used to 500 (`EnumSet.copyOf()` on an empty collection) |
+| `LegacyErrorMapperTest` | Forces the class to load and exercises its regex — a malformed pattern there previously broke class init permanently for the JVM's lifetime, turning every `IllegalArgumentException` anywhere in the app into a raw 500 |
+| `RedisNotificationRelayTest` | WebSocket notification delivered via Redis pub/sub reaches a session that only exists on a *different* simulated backend instance — the cross-instance fan-out `NotificationRelay` exists to fix |
 
 CI runs these in the `backend` job against a `postgres:16-alpine` service container.
 
@@ -151,8 +154,14 @@ avoid re-triggering on every parent-object change; left as warnings, not silence
 
 1. **Email/SES**: `EMAIL_ENABLED=false` everywhere; prod SES configuration
    (verified sender/domain, region) has never been exercised end-to-end.
-2. **Redis**: `REDIS_ENABLED=false`; single-instance in-memory fallbacks are fine today,
-   but rate-limiting/websocket fan-out need Redis before running multiple backend instances.
+2. **Redis**: `REDIS_ENABLED=false` locally, `true` by default on the prod profile.
+   Rate limiting (`RateLimitStore`) and WebSocket notification delivery
+   (`NotificationRelay`) both have a Redis-backed implementation that fans out across
+   instances, gated behind the same flag — no further work needed before scaling the
+   backend past one instance, just turn it on and point it at a real Redis (e.g.
+   ElastiCache). `RedisNotificationRelayTest` proves the WS fan-out against a real Redis:
+   a notification published from one simulated instance reaches a session only open on
+   another.
 3. **`ORDER_LISTINGS_ENABLED=false`**: the by-order listing flow is feature-flagged off;
    its code paths are untested and should get coverage before the flag is ever enabled.
 4. **Real AI provider integration** (Gemini/OpenAI actual API calls): `ListingModerationPipelineTest`

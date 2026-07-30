@@ -26,7 +26,7 @@ public class NotificationService {
     private final NotificationRepository notificationRepository;
     private final UserRepository userRepository;
     private final AdminPermissionService adminPermissionService;
-    private final NotificationWebSocketHandler wsHandler;
+    private final NotificationRelay notificationRelay;
 
     // ─────────────────────────────────────────────
     // Send helpers — called from other services
@@ -51,7 +51,7 @@ public class NotificationService {
         notification = notificationRepository.save(notification);
 
         // Push via WebSocket (non-blocking — if user is offline, they get it on next open)
-        wsHandler.sendToUser(user.getEmail(), NotificationDto.from(notification));
+        notificationRelay.publish(user.getEmail(), NotificationDto.from(notification));
         return notification;
     }
 
