@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button, Badge, FilterPills, EmptyState, Alert, ListingRowsSkeleton } from '@/design-system';
@@ -47,7 +47,13 @@ export function MyListingsView() {
     { value: MyListingsFilter.ARCHIVED, label: t('status.archived') },
   ];
 
+  // Guards against out-of-order responses (e.g. React StrictMode's dev-mode double-invoke,
+  // or a fast delete-then-reload) letting a stale earlier call's response overwrite fresher
+  // state — only the most recently *initiated* call is allowed to commit its result.
+  const loadGen = useRef(0);
+
   const load = useCallback(() => {
+    const gen = ++loadGen.current;
     setLoading(true);
     setErrorMessage('');
     const params: Record<string, string> = {
@@ -57,9 +63,18 @@ export function MyListingsView() {
     };
     if (filter) params.status = filter;
     dashboardApi.getMyListings(params)
-      .then(setPage)
-      .catch((err: unknown) => setErrorMessage(getApiErrorMessage(err, t('common.error'), t)))
-      .finally(() => setLoading(false));
+      .then((p) => {
+        if (loadGen.current !== gen) return;
+        setPage(p);
+      })
+      .catch((err: unknown) => {
+        if (loadGen.current !== gen) return;
+        setErrorMessage(getApiErrorMessage(err, t('common.error'), t));
+      })
+      .finally(() => {
+        if (loadGen.current !== gen) return;
+        setLoading(false);
+      });
   }, [filter, pageNum, t]);
 
   useEffect(() => {

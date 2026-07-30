@@ -13,7 +13,7 @@ async function csrfHeaders(page: Page): Promise<Record<string, string>> {
   return { [headerName]: token };
 }
 
-export async function authenticateBuyer(page: Page): Promise<{ phone: string }> {
+export async function authenticateBuyer(page: Page): Promise<{ phone: string; userId: number }> {
   const phone = `+99450${Math.floor(1000000 + Math.random() * 8999999)}`;
 
   // Fetch a fresh CSRF token right before each mutating call — Spring Security's
@@ -64,5 +64,5 @@ export async function authenticateBuyer(page: Page): Promise<{ phone: string }> 
     },
   );
 
-  return { phone };
+  return { phone, userId: auth.userId };
 }

@@ -13,7 +13,7 @@
 mvn -f backend/pom.xml test
 ```
 
-108 tests. Notable regression / integration suites, roughly in the order they were added:
+121 tests. Notable regression / integration suites, roughly in the order they were added:
 
 | Test | Guards against |
 |---|---|
@@ -26,6 +26,8 @@ mvn -f backend/pom.xml test
 | `MediaServiceValidationTest` | Presign type/size limits; confirmUpload trust boundary — foreign-host URLs, path traversal, cross-user folder access, content-sniffed fake images, min-dimension gate |
 | `ListingModerationPipelineTest` | Hard rules reject before any AI call; AI reject/approve/review applied correctly; only TRUSTED + high-confidence APPROVE auto-publishes; both AI providers down never auto-decides |
 | `CarSpecificationTest` | Filter predicates composing with AND (not OR); ACTIVE-only default visibility; SOLD never leaking through |
+| `AdminModerationServiceTest` | The manual admin approve/reject/archive/delete queue — status transitions, rejection reason persistence/clearing, `ai_moderation_events` audit row (stage=ADMIN) |
+| `InquiryServiceTest` | Thread creation vs reuse on a second message, seller-reply read/unread flip, cross-role authorization (only the buyer or the listing's seller may read/post), seller can't message their own listing |
 
 CI runs these in the `backend` job against a `postgres:16-alpine` service container.
 
@@ -68,6 +70,10 @@ Specs:
 - `tests/public/create-listing.spec.ts` — full buyer happy path: API OTP login → picker
   cascade (make→model→year→body→generation→fuel→drivetrain→transmission→color→market) →
   price/mileage/city → 3-photo presigned upload → contact → publish → result modal.
+- `tests/public/edit-listing.spec.ts` — owner edits their own listing (price change);
+  confirms the edit resets status to PENDING_REVIEW rather than silently staying live.
+- `tests/public/delete-listing.spec.ts` — owner deletes their own listing from `/account`;
+  found and fixed a real bug (see below).
 - `tests/public/favorites.spec.ts` — anonymous visitor favorites a listing, persists in
   localStorage across a reload (no login required — `FavoritesContext`'s "local" mode).
 - `tests/public/inquiry.spec.ts` — authenticated buyer sends a message to the seller from
@@ -79,10 +85,31 @@ Specs:
 specs: bootstraps/logs in an admin over the API, uploads 3 real photos through the actual
 presign→PUT→confirm flow, and creates the car via `POST /api/admin/cars` (admin-created
 listings skip the moderation queue and go straight to ACTIVE — no dependency on the buyer
-create-listing flow or AI moderation).
+create-listing flow or AI moderation). `tests/public/helpers/createListingFlow.ts` holds the
+shared picker-cascade driver (`fillAndPublishListing`) reused by create/edit/delete specs, plus
+`getMyLatestListingId()` (buyers list their own listings via `/api/account/listings` —
+`/api/dashboard/listings` is DEALER-only, a real gap: buyers have no delete UI under
+`/dashboard`, only under `/account`, via a completely separate component/endpoint pair).
+
+**Real bug found via delete-listing.spec.ts**: `BuyerAccountView` and `MyListingsView`'s list
+reload had no request-cancellation guard. Under React's dev-mode double-effect invocation (or
+any two overlapping reloads — e.g. a fast delete-then-reload), an earlier, now-stale request
+could resolve *after* a newer one and silently overwrite fresh state with stale data — the
+deleted listing would reappear. Fixed both with a generation-counter guard (same pattern
+already used in `AuthContext.tsx`'s `bootGen`): only the most recently *initiated* load is
+allowed to commit its result. This is a real defensive-programming gap, not e2e-only — it can
+happen in production too (any two closely-timed reloads racing), just harder to trigger without
+`next dev`'s double-invoke amplifying the window.
 
 CI runs these in the `e2e` job (boots the backend on the runner, uploads the Playwright
 HTML report as an artifact on failure).
+
+**Known flakiness source (not a bug)**: `delete-listing.spec.ts` occasionally needs longer
+than default timeouts when running very late in a long full-suite run on a loaded machine —
+traced at the network level to `next dev` cold-compiling the `/account` route on first visit,
+not a logic race (confirmed: the reload resolves in ~50ms once compiled). Given a 15s timeout.
+CI's runner isn't fighting a dozen other local dev processes for CPU, so this is unlikely to
+reproduce there, but if it ever does, that's the explanation to reach for first.
 
 Auth helpers worth knowing before writing new specs:
 - Public app: session cookies alone are **not** enough — `AuthContext` only trusts a cached
@@ -128,4 +155,8 @@ avoid re-triggering on every parent-object change; left as warnings, not silence
    but rate-limiting/websocket fan-out need Redis before running multiple backend instances.
 3. **`ORDER_LISTINGS_ENABLED=false`**: the by-order listing flow is feature-flagged off;
    its code paths are untested and should get coverage before the flag is ever enabled.
-4. **Inquiry (buyer↔seller chat) and favorites**: no automated coverage yet, backend or e2e.
+4. **Real AI provider integration** (Gemini/OpenAI actual API calls): `ListingModerationPipelineTest`
+   mocks the AI clients — this tests our handling of their responses, not the providers
+   themselves. No test exercises a real API call (would need live keys and costs money).
+5. **Dealer-specific flows**: business application review/approval, dealer verification,
+   salon setup, brand authorizations — no automated coverage yet.

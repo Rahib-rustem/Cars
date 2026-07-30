@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Button,
@@ -58,7 +58,13 @@ export function BuyerAccountView() {
     { value: MyListingsFilter.SOLD, label: t('status.sold') },
   ];
 
+  // Guards against out-of-order responses (e.g. React StrictMode's dev-mode double-invoke,
+  // or a fast delete-then-reload) letting a stale earlier call's response overwrite fresher
+  // state — only the most recently *initiated* call is allowed to commit its result.
+  const loadGen = useRef(0);
+
   const loadListings = useCallback(() => {
+    const gen = ++loadGen.current;
     setLoading(true);
     setErrorMessage('');
     const params: Record<string, string> = {
@@ -70,11 +76,18 @@ export function BuyerAccountView() {
 
     Promise.all([accountApi.getSummary(), accountApi.getListings(params)])
       .then(([s, p]) => {
+        if (loadGen.current !== gen) return;
         setSummary(s);
         setPage(p);
       })
-      .catch((err: unknown) => setErrorMessage(getApiErrorMessage(err, t('common.error'), t)))
-      .finally(() => setLoading(false));
+      .catch((err: unknown) => {
+        if (loadGen.current !== gen) return;
+        setErrorMessage(getApiErrorMessage(err, t('common.error'), t));
+      })
+      .finally(() => {
+        if (loadGen.current !== gen) return;
+        setLoading(false);
+      });
   }, [filter, pageNum, t]);
 
   useEffect(() => {

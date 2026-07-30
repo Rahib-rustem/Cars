@@ -17,7 +17,10 @@ async function csrfHeaders(page: Page): Promise<Record<string, string>> {
   return { [headerName]: token };
 }
 
-export async function createActiveListing(page: Page): Promise<{ id: number; slug: string }> {
+export async function createActiveListing(
+  page: Page,
+  options: { ownerId?: number } = {},
+): Promise<{ id: number; slug: string }> {
   const status = await page.request.get('/api/auth/admin/setup-status');
   const { registrationAllowed } = await status.json();
   if (registrationAllowed) {
@@ -99,6 +102,7 @@ export async function createActiveListing(page: Page): Promise<{ id: number; slu
       contactName: 'Fixture Seller',
       contactPhone: '+994551234567',
       imageUrls,
+      ...(options.ownerId ? { userId: options.ownerId } : {}),
     },
   });
   if (!carRes.ok()) {

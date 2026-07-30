@@ -1,0 +1,102 @@
+import path from 'node:path';
+import { expect, type Page } from '@playwright/test';
+
+const FIXTURES = path.resolve(__dirname, '../../fixtures');
+// 960x720 (min edge must be ≥640 — packages/shared/src/media/constants.ts) with a
+// high-frequency block-noise pattern so the blur/sharpness probe accepts them too.
+export const CREATE_LISTING_PHOTOS = [1, 2, 3].map((i) => path.join(FIXTURES, `car-${i}-hires.jpg`));
+
+/** Accessible name of a SelectedChip's clear button — see ListingDetailsForm.tsx SelectedChip. */
+const CLEAR_SELECTION_LABEL = 'Seçimi ləğv et';
+
+/**
+ * Cascading vehicle fields (year/body/generation/fuelType/…) sometimes auto-select
+ * themselves after a short delay when there's exactly one option (see
+ * useAutoSelectSingleOption.ts). So for each step we first wait for *either* the
+ * picker or the resulting "selected chip" to show up, and only click a picker option
+ * if the field isn't already filled.
+ */
+async function pickFirstOption(page: Page, sectionId: string) {
+  const section = page.locator(`#listing-section-${sectionId}`);
+  await section.first().waitFor({ state: 'visible', timeout: 15000 });
+
+  const alreadySelected = section.getByRole('button', { name: CLEAR_SELECTION_LABEL });
+  if (await alreadySelected.count()) return;
+
+  const option = section.locator('button').first();
+  await option.waitFor({ state: 'visible' });
+  await option.click();
+}
+
+/** Modification step only renders when the chosen generation has modification-level data. */
+async function maybePickModification(page: Page) {
+  const section = page.locator('#listing-section-modification');
+  try {
+    await section.first().waitFor({ state: 'attached', timeout: 5000 });
+  } catch {
+    return;
+  }
+  await pickFirstOption(page, 'modification');
+}
+
+/**
+ * Drives the full public create-listing form (make→model→year→body→generation→fuel→
+ * drivetrain→transmission→[modification]→color→market→price/mileage→city→3 photos→contact)
+ * and publishes it. Assumes the caller already navigated to /elanlar/yarat and is
+ * authenticated. Ends with the success modal dismissed — the listing is PENDING_REVIEW.
+ */
+export async function fillAndPublishListing(page: Page): Promise<void> {
+  await page.getByPlaceholder('Marka axtar...').fill('Toyota');
+  await page.getByRole('button', { name: 'Toyota', exact: true }).click();
+
+  await pickFirstOption(page, 'model');
+  await pickFirstOption(page, 'year');
+  await pickFirstOption(page, 'body');
+  await pickFirstOption(page, 'generation');
+  await pickFirstOption(page, 'fuelType');
+  await pickFirstOption(page, 'drivetrain');
+  await pickFirstOption(page, 'transmission');
+  await maybePickModification(page);
+
+  await pickFirstOption(page, 'color');
+  await pickFirstOption(page, 'market');
+
+  // Price + mileage — the only two inputMode="numeric" inputs on the page.
+  const numericInputs = page.locator('input[inputmode="numeric"]');
+  await numericInputs.nth(0).fill('25000'); // price
+  await numericInputs.nth(1).fill('50000'); // mileage (km) — keeps condition = USED
+
+  await page.locator('#listing-section-location').getByRole('button', { name: 'Şəhər seçin' }).click();
+  await page.getByRole('button', { name: 'Bakı', exact: true }).first().click();
+
+  const fileInput = page.locator('input[type="file"][accept="image/jpeg,image/png,image/webp"]');
+  await fileInput.setInputFiles(CREATE_LISTING_PHOTOS);
+  await expect(page.locator('#listing-section-photos img')).toHaveCount(3, { timeout: 30000 });
+  await expect(page.getByText('Yüklənir…')).toHaveCount(0, { timeout: 30000 });
+
+  await page.getByLabel('Adınız *').fill('Test Buyer');
+  await page.getByLabel('Mobil nömrə *').fill('0501234567');
+
+  await page.getByRole('button', { name: 'Elan yayımla' }).first().click();
+
+  await expect(page.getByRole('heading', { name: 'Elan yaradıldı' })).toBeVisible({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Anladım' }).click();
+}
+
+/**
+ * Most-recently-created listing for the currently authenticated user. /api/dashboard/listings
+ * is DEALER-only (@PreAuthorize hasRole('DEALER') on the whole controller) — buyers use the
+ * separate /api/account/listings endpoint (BuyerAccountView, not MyListingsView).
+ */
+export async function getMyLatestListingId(page: Page): Promise<number> {
+  const res = await page.request.get('/api/account/listings?size=1&page=0&sort=createdAt,desc');
+  if (!res.ok()) {
+    throw new Error(`Fetching my listings failed (${res.status()}): ${await res.text()}`);
+  }
+  const body = await res.json();
+  const first = body.content?.[0];
+  if (!first) {
+    throw new Error('No listings found for the current user.');
+  }
+  return first.id;
+}
