@@ -138,10 +138,12 @@ public class SecurityConfig {
                 }
                 auth.requestMatchers("/ws/**").permitAll();
                 auth.requestMatchers("/api/admin/**").hasRole("ADMIN");
-                // Load balancer / EB health checks hit this without credentials. Everything else
-                // under /actuator is already off by the exposure list in application.properties;
-                // deny it here too in prod as defense in depth.
-                auth.requestMatchers("/actuator/health", "/actuator/health/**").permitAll();
+                // Load balancer / EB health checks hit this without credentials. /info is build
+                // metadata (git commit, branch, build time) — not sensitive, useful to confirm
+                // what's actually deployed. Everything else under /actuator is already off by
+                // the exposure list in application.properties; deny it here too in prod as
+                // defense in depth.
+                auth.requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll();
                 if (prod) {
                     auth.requestMatchers("/actuator/**").denyAll();
                 }
