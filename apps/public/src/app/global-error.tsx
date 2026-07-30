@@ -23,6 +23,18 @@ export default function GlobalError({
     console.error(error);
   }, [error]);
 
+  if (process.env.NODE_ENV !== 'production') {
+    return (
+      <html lang="az">
+        <body className="bg-gray-50">
+          <pre className="overflow-auto whitespace-pre-wrap p-6 font-mono text-sm text-red-700">
+            {error.stack ?? error.message}
+          </pre>
+        </body>
+      </html>
+    );
+  }
+
   return (
     <html lang="az">
       <body className="flex min-h-screen flex-col items-center justify-center gap-3 bg-gray-50 px-4 text-center font-sans">

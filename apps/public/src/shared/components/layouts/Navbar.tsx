@@ -89,7 +89,11 @@ export function Navbar() {
         <nav className="ml-auto flex items-center gap-1.5 sm:gap-2" aria-label={t('nav.primary')}>
           <LocaleSwitcher />
 
-          {user && <NotificationBell />}
+          {/* authHint (cookie-based, available on first render) instead of `user` (resolves
+              async after mount) — otherwise the bell mounts a beat late on every refresh and
+              shifts LocaleSwitcher's neighbor into place, same flash `showAccount` already
+              avoids for the avatar button below. */}
+          {showAccount && <NotificationBell />}
 
           <Button
             variant="ghost"

@@ -32,7 +32,15 @@ export default function Error({
     <>
       <Navbar />
       <main className="flex-1">
-        <ErrorView reset={reset} digest={error.digest} />
+        {process.env.NODE_ENV === 'production' ? (
+          <ErrorView reset={reset} digest={error.digest} />
+        ) : (
+          // Dev: skip the friendly copy and show the raw error — Next's own dev overlay
+          // already covers this on top, but this stays visible once that's dismissed.
+          <pre className="overflow-auto whitespace-pre-wrap p-6 font-mono text-sm text-red-700">
+            {error.stack ?? error.message}
+          </pre>
+        )}
       </main>
       <footer className="border-t border-gray-100 bg-white py-6 text-center text-xs text-gray-400">
         {t('footer.copyright', { year: String(new Date().getFullYear()) })}
