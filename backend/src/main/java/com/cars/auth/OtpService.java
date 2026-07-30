@@ -31,6 +31,7 @@ public class OtpService {
     private final Environment environment;
     private final OtpIpRateLimiter otpIpRateLimiter;
     private final RefreshTokenService refreshTokenService;
+    private final org.springframework.transaction.support.TransactionTemplate requiresNewTx;
 
     public OtpService(
             OtpRepository otpRepository,
@@ -39,6 +40,7 @@ public class OtpService {
             Environment environment,
             OtpIpRateLimiter otpIpRateLimiter,
             RefreshTokenService refreshTokenService,
+            org.springframework.transaction.PlatformTransactionManager transactionManager,
             @Autowired(required = false) SnsClient snsClient
     ) {
         this.otpRepository = otpRepository;
@@ -47,6 +49,9 @@ public class OtpService {
         this.environment = environment;
         this.otpIpRateLimiter = otpIpRateLimiter;
         this.refreshTokenService = refreshTokenService;
+        this.requiresNewTx = new org.springframework.transaction.support.TransactionTemplate(transactionManager);
+        this.requiresNewTx.setPropagationBehavior(
+                org.springframework.transaction.TransactionDefinition.PROPAGATION_REQUIRES_NEW);
         this.snsClient = snsClient;
     }
 
@@ -124,13 +129,16 @@ public class OtpService {
                 .findFirstByPhoneAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(phone, LocalDateTime.now())
                 .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_OTP_EXPIRED));
 
-        otp.setAttempts(otp.getAttempts() + 1);
-        if (otp.getAttempts() > maxAttempts) {
+        // otp.attempts only ever holds committed failures: the increment below runs in a
+        // REQUIRES_NEW tx precisely because the unauthorized throw rolls this tx back —
+        // a same-tx save would be undone with it, silently disabling brute-force protection.
+        if (otp.getAttempts() >= maxAttempts) {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_LIMIT_EXCEEDED);
         }
 
         if (!constantTimeEquals(otp.getCode(), RefreshTokenService.hash(code))) {
-            otpRepository.save(otp);
+            Long otpId = otp.getId();
+            requiresNewTx.executeWithoutResult(status -> otpRepository.incrementAttempts(otpId));
             throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_INVALID);
         }
 

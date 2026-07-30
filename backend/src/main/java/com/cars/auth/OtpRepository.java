@@ -20,6 +20,11 @@ public interface OtpRepository extends JpaRepository<OtpCode, Long> {
     @Query("SELECT COUNT(o) FROM OtpCode o WHERE o.phone = :phone AND o.createdAt >= :since")
     long countRecentByPhone(@Param("phone") String phone, @Param("since") LocalDateTime since);
 
+    /** Runs in a REQUIRES_NEW tx from OtpService so the count survives the verify rollback. */
+    @Modifying
+    @Query("UPDATE OtpCode o SET o.attempts = o.attempts + 1 WHERE o.id = :id")
+    void incrementAttempts(@Param("id") Long id);
+
     // Cleanup expired/used codes
     @Modifying
     @Query("DELETE FROM OtpCode o WHERE o.expiresAt < :now OR o.used = true")
