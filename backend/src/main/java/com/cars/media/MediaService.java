@@ -109,6 +109,9 @@ public class MediaService {
     @Value("${app.media.local.public-url:http://localhost:8080/media/files}")
     private String localPublicUrl;
 
+    @Value("${app.media.cdn-base-url:}")
+    private String cdnBaseUrl;
+
     public MediaService(
             CarRepository carRepository,
             CarMediaRepository carMediaRepository,
@@ -741,7 +744,14 @@ public class MediaService {
         if (!awsEnabled) {
             return localPublicUrl + "/" + s3Key.replaceFirst("^uploads/", "");
         }
+        if (cdnBaseUrl != null && !cdnBaseUrl.isBlank()) {
+            return stripTrailingSlash(cdnBaseUrl) + "/" + s3Key;
+        }
         return String.format("https://%s.s3.%s.amazonaws.com/%s", bucketName, region, s3Key);
+    }
+
+    private static String stripTrailingSlash(String url) {
+        return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
     }
 
     /**
@@ -784,6 +794,12 @@ public class MediaService {
         if (url == null) return "";
         if (!awsEnabled && url.startsWith(localPublicUrl)) {
             return url.substring(localPublicUrl.length() + 1);
+        }
+        if (cdnBaseUrl != null && !cdnBaseUrl.isBlank()) {
+            String cdnPrefix = stripTrailingSlash(cdnBaseUrl) + "/";
+            if (url.startsWith(cdnPrefix)) {
+                return url.substring(cdnPrefix.length());
+            }
         }
         String prefix = String.format("https://%s.s3.%s.amazonaws.com/", bucketName, region);
         if (url.startsWith(prefix)) {
@@ -833,6 +849,9 @@ public class MediaService {
     private boolean isOurStorageUrl(String url) {
         if (!awsEnabled) {
             return url.startsWith(localPublicUrl + "/") || url.startsWith(localPublicUrl);
+        }
+        if (cdnBaseUrl != null && !cdnBaseUrl.isBlank() && url.startsWith(stripTrailingSlash(cdnBaseUrl) + "/")) {
+            return true;
         }
         if (bucketName == null || bucketName.isBlank() || region == null || region.isBlank()) {
             return false;
