@@ -83,6 +83,15 @@ function buildProductionCsp(): string {
     process.env.NEXT_PUBLIC_MEDIA_BASE_URL ||
     ''
   ).trim();
+  // Listing photos/videos + dealer logos — set on the backend as MEDIA_CDN_BASE_URL; the
+  // frontend needs its own copy since this file only sees env vars from ITS OWN build/deploy,
+  // not the backend's. Happens to share an origin with catalogBase today (same CloudFront
+  // distribution), but kept as its own var so that's not a silent assumption.
+  const mediaCdnBase = (
+    process.env.MEDIA_CDN_BASE_URL ||
+    process.env.NEXT_PUBLIC_MEDIA_CDN_BASE_URL ||
+    ''
+  ).trim();
 
   const mediaHosts = new Set<string>(['https://*.amazonaws.com']);
   if (bucket) {
@@ -92,6 +101,13 @@ function buildProductionCsp(): string {
   if (catalogBase) {
     try {
       mediaHosts.add(new URL(catalogBase).origin);
+    } catch {
+      /* ignore invalid */
+    }
+  }
+  if (mediaCdnBase) {
+    try {
+      mediaHosts.add(new URL(mediaCdnBase).origin);
     } catch {
       /* ignore invalid */
     }
