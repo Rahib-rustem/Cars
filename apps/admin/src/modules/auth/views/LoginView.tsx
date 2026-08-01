@@ -9,11 +9,15 @@ import {
   useLazyEnsureCsrfQuery,
 } from '@/services/endpoints/auth/authApi';
 import { Button, Input, Card, CardBody, Alert } from '@cars/ui/components';
+import { Checkbox } from '@cars/ui/data-table';
+import { EyeIcon, EyeOffIcon } from '@cars/ui/icons';
 import { AsyncStatus } from '@cars/types';
 import { t } from '@/shared/utils/t';
 import { getFirstAccessibleAdminPath, canAccessAdminPath } from '@/shared/config/adminNav';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { AvtolineLogo } from '@cars/ui/brand';
+
+const REMEMBERED_EMAIL_KEY = 'admin_remembered_email';
 
 interface FormState {
   email: string;
@@ -29,9 +33,12 @@ export function LoginView() {
   const [login]    = useLoginMutation();
   const [ensureCsrf] = useLazyEnsureCsrfQuery();
   const { data: setup } = useGetAdminSetupStatusQuery();
-  const [form, setForm]     = useState<FormState>({ email: '', password: '' });
+  const rememberedEmail = useState(() => localStorage.getItem(REMEMBERED_EMAIL_KEY) ?? '')[0];
+  const [form, setForm]     = useState<FormState>({ email: rememberedEmail, password: '' });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
+  const [rememberMe, setRememberMe]         = useState(!!rememberedEmail);
+  const [showPassword, setShowPassword]     = useState(false);
 
   function validate(): boolean {
     const next: FieldErrors = {};
@@ -56,6 +63,11 @@ export function LoginView() {
         setErrors({ general: t('auth.error.invalid.credentials') });
         setStatus(AsyncStatus.ERROR);
         return;
+      }
+      if (rememberMe) {
+        localStorage.setItem(REMEMBERED_EMAIL_KEY, form.email.trim());
+      } else {
+        localStorage.removeItem(REMEMBERED_EMAIL_KEY);
       }
       dispatch(setCredentials(data));
       const from = (location.state as { from?: { pathname: string } })?.from?.pathname;
@@ -102,21 +114,38 @@ export function LoginView() {
               />
               <Input
                 label={t('auth.password')}
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 value={form.password}
                 onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
                 error={errors.password}
                 disabled={isLoading}
+                rightIcon={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((s) => !s)}
+                    className="pointer-events-auto text-gray-400 hover:text-gray-600"
+                    aria-label={showPassword ? t('auth.password.hide') : t('auth.password.show')}
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <EyeOffIcon size={18} /> : <EyeIcon size={18} />}
+                  </button>
+                }
               />
-              <p className="-mt-1 text-right text-sm">
+              <div className="-mt-1 flex items-center justify-between text-sm">
+                <Checkbox
+                  label={t('auth.rememberMe')}
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  disabled={isLoading}
+                />
                 <Link
                   to="/forgot-password"
                   className="font-medium text-primary-600 hover:text-primary-700"
                 >
                   {t('auth.forgot.password')}
                 </Link>
-              </p>
+              </div>
               {errors.general && <Alert variant="error">{errors.general}</Alert>}
               <Button type="submit" isLoading={isLoading} className="w-full">
                 {t('action.login')}
