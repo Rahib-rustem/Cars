@@ -18,6 +18,7 @@
 10. [Coverage Report](#10-coverage-report)
 11. [Fallback Behaviour](#11-fallback-behaviour)
 12. [Operational Notes](#12-operational-notes)
+13. [Future: Vehicle Kind Categories (Minik / Yük / Motosiklet)](#13-future-vehicle-kind-categories-minik--yük--motosiklet)
 
 ---
 
@@ -155,6 +156,20 @@ The model exists in the properties list but has **no generation/modification tre
 ### 4.4 Legacy specs scope
 
 `vehicle-model-specs.json` covers makes with active listings (models with zero ads are skipped). Generation shards are primary; specs are a secondary fallback.
+
+### 4.5 Mixed passenger/commercial brands (`kind` filter side-effect) — investigated 2026-08-01
+
+`normalize_model()` in `fetch-external-catalog.py` keeps only `kind == "cars"` entries and drops `kind == "commercial"` (trucks, vans). This is an intentional MVP scope decision (passenger cars only), not a bug — but it has a confusing side-effect: a make whose real lineup is dominated by commercial vehicles still appears in the make picker if it happens to have even one stray `kind: "cars"` model, showing a near-empty, surprising model list for a brand associated with something else entirely (e.g. selecting **KamAz** — a Russian heavy-truck maker with 29 real truck models on the source site, all filtered out — shows exactly one model: **Kama-1**, a genuine small electric city car, correctly rendered but easy to mistake for a data bug).
+
+Audited against the live source API (`https://turbo.az/api/v2/properties?property=make`) on 2026-08-01:
+
+- **364 makes stored vs 557 live** — the 193 missing makes are all correctly excluded (zero `kind: "cars"` models each). No real passenger-car makes are being silently dropped.
+- **7 makes** are "mixed" (real lineup dominated by commercial, but 1+ stray `cars` model survives): KamAz, Iveco, ZIL, Cengo, JMC, Piaggio, Tazzari. Of these:
+  - **KamAz, Iveco, Cengo, Piaggio, Tazzari** — their surviving `cars` model(s) have **0 active listings** on the source site (Kama-1, Iveco Massif, Cengo NL-LC4+2, Piaggio Vespa 400, Tazzari Zero). Real, legitimate vehicles, just no current market activity.
+  - **JMC, ZIL** — have real currently-active listings under their `cars` models (JMC: 9 active across Grand Avenue/Vigus Plus; ZIL: 2 active across 111/4104) — genuinely in-use passenger models.
+- GAZ and FAW were also flagged by the commercial-vs-cars ratio heuristic but have 30 and 24 real passenger models respectively — not actually confusing, no action needed.
+
+**Decision:** leave the catalog as-is. Every one of these models is a real vehicle, not corrupted/fabricated data — removing any of them (even the 0-activity ones) would mean deleting a legitimate make/model a real seller could still want to list under. Do not prune makes based on this audit; only worth reconsidering if it starts causing real user confusion in practice.
 
 ---
 
@@ -394,6 +409,16 @@ Priority: **generation shards → stored specs → optional live external sync**
 | Frontend flow | `apps/public/.../VehicleProgressiveFlow.tsx` |
 | Make picker | `apps/public/.../MakePicker.tsx` |
 | Types | `packages/types/src/vehicle.ts` |
+
+---
+
+## 13. Future: Vehicle Kind Categories (Minik / Yük / Motosiklet)
+
+Not implemented — captured here so the idea isn't lost. Source: 2026-08-01 discussion, prompted by §4.5.
+
+**Idea:** instead of silently dropping `kind: "commercial"` (and, if ever fetched, motorcycle) models, show top-level category tabs matching the source site's own split — **Minik avtomobilləri** (cars, active today), **Yük avtomobilləri** (commercial/trucks), **Motosikletlər** (motorcycles). The non-car tabs render greyed-out/disabled with a "tezliklə" (coming soon) label rather than being hidden entirely, so users searching for a truck brand see *why* it's limited instead of assuming the platform is broken or the brand is missing.
+
+**Not scoped yet:** whether this is a UI-only teaser (tabs exist, disabled) or requires re-fetching `kind: "commercial"` data now so it's ready the moment the tab is enabled; DB schema impact for a `vehicle_kind` field (relevant if the planned JSON→DB catalog migration lands first); whether motorcycles need their own source data entirely (the current fetch only distinguishes `cars` vs `commercial`).
 
 ---
 
