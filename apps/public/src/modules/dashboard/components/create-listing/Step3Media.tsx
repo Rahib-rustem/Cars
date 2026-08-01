@@ -7,6 +7,7 @@ import { CheckIcon } from '@cars/ui/icons';
 import { ListingMediaGallery } from '@cars/ui/listing-media';
 import {
   LISTING_MEDIA,
+  cropImageFileToAspectRatio,
   listingImageErrorKey,
   listingVideoErrorKey,
   validateListingImageFile,
@@ -36,6 +37,10 @@ function isBlobUrl(url: string) {
 
 /** Cosmetic: keep tile spinner visible long enough to read as “processing”. */
 const MIN_TILE_LOADER_MS = 550;
+
+/** Matches CarCard's `aspect-[3/2]` thumbnail box — every uploaded photo is silently
+ * center-cropped to this shape so the card never has to guess how to fit a mismatched photo. */
+const CARD_ASPECT_RATIO = 3 / 2;
 
 function waitAtLeast(startedAt: number, minMs: number) {
   const left = minMs - (Date.now() - startedAt);
@@ -173,27 +178,44 @@ export function Step3Media({
         continue;
       }
 
+      // Silent auto-crop to the card's aspect ratio — runs after validation (which must see
+      // the original dimensions), before anything gets previewed or uploaded. Swap the preview
+      // blob too, so what the user sees during the spinner already matches the final framing.
+      const croppedFile = await cropImageFileToAspectRatio(file, CARD_ASPECT_RATIO);
+      let activeBlob = blob;
+      if (croppedFile !== file) {
+        const croppedBlob = URL.createObjectURL(croppedFile);
+        const swapped = imageUrlsRef.current.map((u) => (u === blob ? croppedBlob : u));
+        imageUrlsRef.current = swapped;
+        flushSync(() => {
+          onChange({ imageUrls: swapped });
+          setUploadingUrls((prev) => prev.map((u) => (u === blob ? croppedBlob : u)));
+        });
+        URL.revokeObjectURL(blob);
+        activeBlob = croppedBlob;
+      }
+
       if (!isAuthenticated) {
-        acceptedGuestFiles.push(file);
+        acceptedGuestFiles.push(croppedFile);
         await waitAtLeast(startedAt, MIN_TILE_LOADER_MS);
-        clearTileLoader(blob);
+        clearTileLoader(activeBlob);
         continue;
       }
 
       try {
-        const remote = await uploadFileViaPresign(file, 'IMAGE');
-        const replaced = imageUrlsRef.current.map((u) => (u === blob ? remote : u));
+        const remote = await uploadFileViaPresign(croppedFile, 'IMAGE');
+        const replaced = imageUrlsRef.current.map((u) => (u === activeBlob ? remote : u));
         imageUrlsRef.current = replaced;
         // Keep spinner on the same tile after blob → remote swap.
         flushSync(() => {
           onChange({ imageUrls: replaced });
-          setUploadingUrls((prev) => prev.map((u) => (u === blob ? remote : u)));
+          setUploadingUrls((prev) => prev.map((u) => (u === activeBlob ? remote : u)));
         });
-        URL.revokeObjectURL(blob);
+        URL.revokeObjectURL(activeBlob);
         await waitAtLeast(startedAt, MIN_TILE_LOADER_MS);
         clearTileLoader(remote);
       } catch (err: unknown) {
-        removeBlobFromForm(blob);
+        removeBlobFromForm(activeBlob);
         setError(getApiErrorMessage(err, t('listing.media.uploadFailed'), t));
       }
     }
