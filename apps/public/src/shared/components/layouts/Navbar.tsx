@@ -9,7 +9,7 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
-import { HeartIcon, LogoutIcon, MenuIcon, UserIcon, XIcon } from '@cars/ui/icons';
+import { HeartIcon, LogoutIcon, MenuIcon, PlusIcon, UserIcon, XIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
 import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
@@ -108,7 +108,23 @@ export function Navbar() {
           </Button>
 
           <Button size="sm" asChild className="hidden sm:inline-flex">
-            <Link href={postHref}>{t('nav.post')}</Link>
+            <Link href={postHref}>
+              <span className="flex h-4 w-4 items-center justify-center rounded-full border border-white/50">
+                <PlusIcon size={11} />
+              </span>
+              {t('nav.post')}
+            </Link>
+          </Button>
+
+          <Button
+            size="icon"
+            asChild
+            className="rounded-full sm:hidden"
+            aria-label={t('nav.post')}
+          >
+            <Link href={postHref}>
+              <PlusIcon size={18} />
+            </Link>
           </Button>
 
           {showAccount ? (
@@ -162,7 +178,7 @@ export function Navbar() {
               </Button>
             )
           ) : (
-            <Button variant="ghost" size="sm" asChild>
+            <Button variant="secondary" size="sm" asChild className="hidden sm:inline-flex">
               <Link href="/login">{t('nav.login')}</Link>
             </Button>
           )}
@@ -183,6 +199,16 @@ export function Navbar() {
       {menuOpen && (
         <nav className="border-t border-gray-100 bg-white px-4 py-3 md:hidden">
           <div className="flex flex-col gap-1">
+            {!showAccount && (
+              <Button
+                asChild
+                variant="secondary"
+                className="mb-1 h-auto w-full justify-start gap-2 px-2 py-2.5 text-sm"
+                onClick={() => setMenuOpen(false)}
+              >
+                <Link href="/login">{t('nav.login')}</Link>
+              </Button>
+            )}
             <Link
               href="/account/favorites"
               className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
@@ -190,13 +216,6 @@ export function Navbar() {
             >
               <HeartIcon size={16} />
               {t('favorites.title')}
-            </Link>
-            <Link
-              href={postHref}
-              className="rounded-lg px-2 py-2.5 text-sm font-semibold text-primary-700 hover:bg-primary-50"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t('nav.post')}
             </Link>
             {showAccount ? (
               user ? (
@@ -240,15 +259,7 @@ export function Navbar() {
                   {t('nav.dashboard')}
                 </Link>
               )
-            ) : (
-              <Link
-                href="/login"
-                className="rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
-                onClick={() => setMenuOpen(false)}
-              >
-                {t('nav.login')}
-              </Link>
-            )}
+            ) : null}
           </div>
         </nav>
       )}
