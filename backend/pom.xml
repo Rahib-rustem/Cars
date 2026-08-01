@@ -125,13 +125,6 @@
             <version>${aws.sdk.version}</version>
         </dependency>
 
-        <!-- AWS SES (for transactional email) -->
-        <dependency>
-            <groupId>software.amazon.awssdk</groupId>
-            <artifactId>ses</artifactId>
-            <version>${aws.sdk.version}</version>
-        </dependency>
-
         <!-- SpringDoc OpenAPI (Swagger UI) -->
         <dependency>
             <groupId>org.springdoc</groupId>

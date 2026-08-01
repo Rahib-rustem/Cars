@@ -1,0 +1,126 @@
+# Bildiriş Strategiyası — SMS / Email / In-App
+
+> Bu sənəd 2026-07-31 tarixli müzakirə zamanı qəbul edilmiş qərarları qeyd edir: hansı hadisə
+> hansı kanaldan gedir, niyə, və hələ görülməmiş işlər. Kod hələ tətbiq edilməyib — bu, qərar
+> sənədidir (bax: aşağıdakı TODO bölməsi).
+
+---
+
+## 1. Auth — dəyişən və dəyişməyən
+
+- **Buyer login/qeydiyyat**: SMS OTP (mövcud, dəyişmir — `docs/AUTH.md` §2). Password heç vaxt
+  olmayıb, ona görə "parolu unutdum" axını buyer üçün lazım deyil və yoxdur.
+- **Dealer/Admin login**: email + password + reset **saxlanılır, dəyişmir** (`docs/AUTH.md` §3–4).
+  Bu sənəddəki qərarlar yalnız buyer/seller-tərəfli bildirişlərə aiddir — dealer/admin auth-a
+  toxunmur.
+
+## 2. Kanal seçimi prinsipi
+
+| Kanal | Nə vaxt | Qeyd |
+|---|---|---|
+| **In-app** (WebSocket + `notifications` cədvəli) | Həmişə, hər hadisə üçün | Pulsuz, kontakt məlumatından asılı deyil, artıq tam işləkdir (`docs/REALTIME.md`) |
+| **Email** | Elanın nəticəsi (təsdiq/rədd) — yalnız `emailVerified=true` olanlara | Ucuz (~$0.0001/email), amma hər userdə yoxdur |
+| **SMS** | Yalnız OTP login/qeydiyyat | Bahalı (AZ-da ~€0.12–0.25/mesaj — aşağıya bax), yalnız kritik yolda |
+
+## 3. Elan (Listing) Bildirişləri — Qərar
+
+| Hadisə | Kanal | Səbəb |
+|---|---|---|
+| Elan yaradıldı / edit olundu (PENDING_REVIEW-a düşdü) | in-app yalnız | İstifadəçi bunu birbaşa UI-da görür, ayrıca bildirişə ehtiyac yoxdur |
+| Elan təsdiqləndi (ACTIVE) | in-app + email (varsa) | Nəticə — istifadəçi appdan uzaqda ola bilər |
+| Elan rədd edildi (REJECTED) | in-app + email (varsa) | Səbəblə birgə, sual veriləcək hadisədir |
+| "Əlavə yoxlamadadır" (`listingNeedsManualReview`) | in-app yalnız | Ara status, nəticə deyil |
+
+**Kod tərəfi**: Edit eyni pipeline-ı işlədir (`CarService.updateCar` → `moderateAfterSubmitAsync` →
+`ListingModerationService`), yəni `NotificationService.carApproved()` və `carRejected()`-ə email
+əlavə etsək, həm create, həm edit ssenarisini avtomatik örtür — ayrıca kod lazım deyil.
+
+**SMS bu axın üçün işlədilmir** — email-i olmayan istifadəçi yalnız in-app bildiriş alır, əlavə
+SMS xərci yoxdur. (Elan bildirişləri OTP-dən fərqli olaraq blocking/kritik deyil.)
+
+## 4. Email — məcburi yoxsa optional?
+
+**Qərar: optional.** Elan yaradarkən email tələb olunmur; istifadəçi istəyə bağlı profilə daxil
+olub özü əlavə edə bilər.
+
+**Səbəb**:
+- Login-i OTP-yə keçirmə məqsədi email-i olmayanları da buraxmaq idi — elan yaradanda email-i
+  məcburi etmək elə həmin insanları platformanın əsas dəyər-yaradan addımında bloklayar.
+- Məcburi sahə → fake/don't-care email-lər (form keçmək üçün) → bounce → ZeptoMail/SES sender
+  reputasiyası zədələnir → HƏTTA real email-i olanlara da çatan mesajlar spam-a düşməyə başlaya
+  bilər. Optional + yalnız `emailVerified=true`-ya göndərmək bu riski aradan qaldırır.
+
+**Boşluq (TODO)**: `User.emailVerified` sahəsi DB-də var, amma onu `true` edən heç bir
+email-verifikasiya axını (göndər + təsdiqlə) yoxdur. `AccountService`-də email dəyişəndə sadəcə
+`emailVerified=false` qoyulur, sonrası yoxdur. Bu tikilməyincə, profilə əlavə edilən email-lər
+heç vaxt "doğrulanmış" sayılmayacaq və göndəriş qaydası (`emailVerified` gate) onları əməli
+olaraq susdurar.
+
+### 4.1 Email verifikasiyası — qərar (2026-07-31)
+
+- **Mexanizm**: link yox, **6 rəqəmli kod** — `OtpService`-dəki phone-OTP pattern-i ilə eynidir
+  (kod DB-də hash-lənmiş saxlanır, expiry, max attempts). Fərqli infrastruktur qurmaq əvəzinə
+  mövcud OTP mexanizmasını email üçün də təkrarlamaq (ayrı cədvəl/servis, eyni məntiq).
+  Kod ZeptoMail ilə göndərilir.
+- **Profil UX**: email sahəsi boşdursa, profil səhifəsində sarı (warning-tipli, bloklamayan) info
+  bannerı: *"Email əlavə et ki, elan bildirişlərini (təsdiq/rədd) anında al"*. Sadəcə nudge —
+  bağlana bilən, hesabı bloklamır.
+- **Elan yaradıldıqdan sonra qısa qeyd**: email yoxdursa/verify olunmayıbsa, istifadəçiyə
+  görəcəyi bir yerdə (elan yaradılma təsdiq ekranı və ya bannerda) qısa not: *"Email
+  əlavə etməmisiniz — elanınızın nəticəsi barədə yalnız tətbiqdaxili bildiriş alacaqsınız."*
+
+## 5. SMS provider
+
+**Status: seçilməyib, araşdırma davam edir.**
+
+AZ-a real bağlantısı olan namizədlər (Azercell/Bakcell/Nar birbaşa dəstəyi elan edilib):
+Vonage, Messaggio, D7 Networks, EasySendSMS. AWS SNS hazırda OTP üçün işlədilir, amma AZ üçün
+rəsmi sənədləşmiş dəstəyi yoxdur — **prod-a buraxmadan əvvəl real nömrələrə test göndərişi
+lazımdır**.
+
+### Qiymət arayışı (2026)
+
+| Operator | ~Qiymət/SMS |
+|---|---|
+| Bakcell | €0.12 |
+| Nar Mobile | €0.12–0.25 |
+| Azercell | €0.19–0.25 |
+| Fonex/Naxtel | €0.20–0.25 |
+
+Azərbaycan hərfləri (ə, ğ, ş, ç, ö, ü) SMS-i Unicode kodlaşdırmaya keçirir → limit 160-dan
+70 hərfə düşür → uzun mətn 2-3 hissəyə bölünüb 2-3x qiymətə düşə bilər. OTP mətni qısa
+saxlanmalıdır (rəqəm + 1 cümlə).
+
+### Email qiyməti (müqayisə üçün)
+
+Amazon SES: $0.10/1000 email. Zoho ZeptoMail: bənzər səviyyədə, limitsiz (Zoho Mail — adi
+mailbox — transactional göndəriş üçün Zoho tərəfindən tövsiyə olunmur, ZeptoMail ayrıca məhsuldur).
+
+## 6. Email provider
+
+**Zoho Mail** — komandanın öz poçtu üçün (info@, support@), alınıb, konfiqurasiya ediləcək.
+**Zoho ZeptoMail** — tətbiqin avtomatik göndərdiyi bütün email-lər üçün (bu sənəddəki hadisələr).
+İkisi qarışdırılmamalıdır — Zoho Mail-i SMTP ilə tətbiqə bağlamaq həcm artanda hesabı risk altına
+qoyar.
+
+**Kod tərəfi (2026-07-31 tamamlandı)**: `EmailService` artıq AWS SES yox, ZeptoMail-in REST
+API-si (`POST https://api.zeptomail.com/v1.1/email`, `Authorization: Zoho-enczapikey <token>`)
+üzərindən işləyir. `SesClient` bean-i və `ses` Maven asılılığı silindi. Qalan iş: ZeptoMail
+hesabı/domeni doğrulanıb `ZEPTOMAIL_TOKEN` env-ə qoyulanda faktiki göndəriş başlayacaq — token
+boşdursa (indiki hal), kod dev-dəki kimi email-i log-a yazır, sistem sınmır.
+
+---
+
+## TODO — hələ görülməyib
+
+- [x] ~~`EmailService`-i SES-dən ZeptoMail-ə keçir~~ — kod tərəfi tamamlandı (2026-07-31),
+  `SesClient`/`ses` asılılığı silindi. Qalan: ZeptoMail hesabı/domeni doğrulanıb `ZEPTOMAIL_TOKEN`
+  təyin edilsin (§6).
+- [ ] SMS provider seçimi (AWS SNS-i AZ nömrələrinə real test et, yoxsa Vonage/Messaggio-ya keç)
+- [ ] Email verifikasiya axını tik: 6 rəqəmli kod (phone-OTP pattern-i ilə eyni), ZeptoMail ilə
+  göndər — §4.1
+- [ ] Profildə email-boş-warning bannerı + elan yaradılma ekranında qısa xəbərdarlıq notu — §4.1
+- [ ] `NotificationService.carApproved()` / `carRejected()`-ə email trigger əlavə et
+  (yalnız `emailVerified=true` olanlara)
+- [ ] `EmailService`-i tək `sendPasswordResetEmail` metodundan generic
+  `send(templateKey, to, vars)` formasına keçir

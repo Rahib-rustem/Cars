@@ -16,7 +16,7 @@
 8. [Elastic Beanstalk — Backend Deployment](#8-elastic-beanstalk--backend-deployment)
 9. [Route 53 — Custom Domain](#9-route-53--custom-domain)
 10. [ACM — SSL Certificate (HTTPS)](#10-acm--ssl-certificate-https)
-11. [SES — Email Notifications](#11-ses--email-notifications)
+11. [Email — Zoho ZeptoMail (not AWS)](#11-email--zoho-zeptomail-not-aws)
 12. [Secrets Manager — Secure Config](#12-secrets-manager--secure-config)
 13. [CloudWatch — Monitoring & Alerts](#13-cloudwatch--monitoring--alerts)
 14. [Cost Management](#14-cost-management)
@@ -366,20 +366,18 @@ Free SSL certificates from AWS — never use HTTP in production.
 
 ---
 
-## 11. SES — Email Notifications
+## 11. Email — Zoho ZeptoMail (not AWS)
 
-SES (Simple Email Service) sends emails for: new inquiries, listing approved/rejected, registration.
+Email is **not** sent via AWS — decided against SES in favor of Zoho ZeptoMail (see
+`docs/NOTIFICATIONS.md` for the full reasoning: cost, deliverability, and that Zoho Mail
+the mailbox product and ZeptoMail the transactional-send product are separate things).
 
-- [ ] Go to SES → Verify your domain
-- [ ] Add DNS TXT records for verification and DKIM
-- [ ] Start in Sandbox mode (can only send to verified emails — fine for development)
-- [ ] Request production access when ready to send to all users (submit support request)
-- [ ] Create email templates for:
-  - Welcome email
-  - New inquiry notification (to dealer)
-  - Listing approved / rejected (to dealer)
-  - Password reset
-- [ ] Cost: First 62,000 emails/month free when sent from EC2
+- [ ] Create a ZeptoMail Mail Agent, verify the sending domain (DNS TXT/DKIM records)
+- [ ] Generate a send-mail token → set `ZEPTOMAIL_TOKEN` (backend `EmailService` uses it directly,
+  no AWS SDK involved)
+- [ ] Confirm `EMAIL_FROM` / `EMAIL_FROM_NAME` match the verified domain/sender identity
+- [ ] See `docs/NOTIFICATIONS.md` for which events actually send email (listing approved/rejected)
+  vs. in-app only
 
 ---
 
@@ -450,7 +448,6 @@ CloudWatch collects logs and metrics so you know when something goes wrong.
 | RDS | 750 hrs db.t3.micro / month |
 | S3 | 5GB storage, 20K GET requests, 2K PUT requests |
 | CloudFront | 1TB data transfer, 10M requests |
-| SES | 62,000 emails from EC2 |
 
 ---
 
@@ -512,8 +509,7 @@ CloudWatch collects logs and metrics so you know when something goes wrong.
 - [ ] Set up CloudWatch alarms (CPU, memory, errors)
 - [ ] Enable CloudTrail
 - [ ] Store secrets in Secrets Manager
-- [ ] Configure SES for email notifications
-- [ ] Request SES production access (out of sandbox)
+- [ ] Configure ZeptoMail (`ZEPTOMAIL_TOKEN`) — see §11, not AWS
 - [ ] Run security checklist before go-live
 
 ---

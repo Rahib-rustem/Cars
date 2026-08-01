@@ -11,7 +11,6 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.sns.SnsClient;
-import software.amazon.awssdk.services.ses.SesClient;
 
 @Configuration
 @ConditionalOnProperty(name = "app.aws.enabled", havingValue = "true")
@@ -55,11 +54,6 @@ public class S3Config {
     @Bean
     public SnsClient snsClient() {
         return buildAwsClient(SnsClient.builder()).build();
-    }
-
-    @Bean
-    public SesClient sesClient() {
-        return buildAwsClient(SesClient.builder()).build();
     }
 
     private <B extends software.amazon.awssdk.awscore.client.builder.AwsClientBuilder<B, ?>> B buildAwsClient(B builder) {
