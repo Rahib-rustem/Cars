@@ -22,8 +22,8 @@ export function FavoriteButton({ carId, size = 'md', className, onChanged }: Fav
   const [busy, setBusy] = useState(false);
 
   const favorited = loaded && isFavorited(carId);
-  const iconSize = size === 'sm' ? 14 : 16;
-  const btnSize = size === 'sm' ? 'h-7 w-7' : 'h-8 w-8';
+  const iconSize = size === 'sm' ? 12 : 16;
+  const btnSize = size === 'sm' ? 'h-6 w-6' : 'h-8 w-8';
 
   async function handleClick(e: React.MouseEvent) {
     e.preventDefault();

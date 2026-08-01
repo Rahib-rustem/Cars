@@ -273,20 +273,20 @@ export function ListingCardFeatureIcons({
             key={key}
             aria-label={label}
             className={cn(
-              'group/badge relative inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
+              'group/badge relative inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full',
               CARD_ICON_SURFACE[key],
             )}
           >
             {key === 'creditAvailable' ? (
-              <span className="text-[10px] font-bold leading-none" aria-hidden>
+              <span className="text-[9px] font-bold leading-none" aria-hidden>
                 %
               </span>
             ) : key === 'vinVerified' ? (
-              <span className="text-[8px] font-bold leading-none tracking-tight" aria-hidden>
+              <span className="text-[7px] font-bold leading-none tracking-tight" aria-hidden>
                 VIN
               </span>
             ) : (
-              <Icon size={12} strokeWidth={2.5} aria-hidden />
+              <Icon size={10} strokeWidth={2.5} aria-hidden />
             )}
             <BadgeTooltip label={label} />
           </span>
