@@ -17,7 +17,7 @@ export function CarCardSkeleton({ className, style }: CarCardSkeletonProps) {
       style={style}
       aria-hidden
     >
-      <div className="relative aspect-[3/2] shrink-0 bg-gray-100">
+      <div className="relative aspect-[4/3] shrink-0 bg-gray-100">
         <Skeleton className="absolute inset-0 rounded-none" />
         <Skeleton className="absolute left-2 top-2 h-6 w-6 rounded-full" />
         <Skeleton className="absolute right-2 top-2 h-7 w-7 rounded-full" />

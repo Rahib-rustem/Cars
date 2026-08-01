@@ -33,7 +33,7 @@ export function CarPhotoGallery({ items, alt }: CarPhotoGalleryProps) {
         scrollRight: t('listing.gallery.scrollRight'),
         video: t('listing.media.previewVideo'),
       }}
-      renderImage={({ src, alt: imageAlt, className, fill, priority, sizes, loading }) => (
+      renderImage={({ src, alt: imageAlt, className, fill, priority, sizes, loading, onLoad }) => (
         <ListingImage
           src={src}
           alt={imageAlt}
@@ -42,6 +42,7 @@ export function CarPhotoGallery({ items, alt }: CarPhotoGalleryProps) {
           priority={priority}
           sizes={sizes}
           loading={loading}
+          onLoad={onLoad}
         />
       )}
     />

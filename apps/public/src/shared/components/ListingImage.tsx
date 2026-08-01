@@ -24,6 +24,7 @@ export function ListingImage({
   priority,
   loading,
   fetchPriority,
+  onLoad,
   ...props
 }: ListingImageProps) {
   const useNativeImg =
@@ -40,6 +41,7 @@ export function ListingImage({
         loading={priority ? 'eager' : loading}
         fetchPriority={fetchPriority ?? (priority ? 'high' : 'auto')}
         decoding="async"
+        onLoad={onLoad}
       />
     );
   }
@@ -55,6 +57,7 @@ export function ListingImage({
       priority={priority}
       loading={loading}
       fetchPriority={fetchPriority ?? (priority ? 'high' : undefined)}
+      onLoad={onLoad}
       {...props}
     />
   );

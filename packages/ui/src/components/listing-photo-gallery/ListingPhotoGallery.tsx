@@ -33,6 +33,7 @@ export interface GalleryImageRenderProps {
   priority?: boolean;
   sizes?: string;
   loading?: 'lazy' | 'eager';
+  onLoad?: (event: React.SyntheticEvent<HTMLImageElement>) => void;
 }
 
 export interface ListingPhotoGalleryProps {
@@ -57,15 +58,25 @@ const DEFAULT_LABELS: ListingPhotoGalleryLabels = {
   video: 'Video',
 };
 
-function DefaultImage({ src, alt, className, loading }: GalleryImageRenderProps) {
+function DefaultImage({ src, alt, className, loading, onLoad }: GalleryImageRenderProps) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} className={className} loading={loading} decoding="async" />
+    <img src={src} alt={alt} className={className} loading={loading} decoding="async" onLoad={onLoad} />
   );
 }
 
 function isVideoItem(item: ListingPhotoGalleryItem) {
   return item.kind === 'video';
+}
+
+/** Fallback hero box shape before the active photo's own size is known, and the clamp range for
+ * it after — matches turbo.az's approach of sizing the box to each photo instead of cropping. */
+const FALLBACK_BOX_RATIO = 16 / 10;
+const MIN_BOX_RATIO = 0.55;
+const MAX_BOX_RATIO = 2;
+
+function clampBoxRatio(ratio: number) {
+  return Math.min(Math.max(ratio, MIN_BOX_RATIO), MAX_BOX_RATIO);
 }
 
 function useAdjacentPreload(photos: ListingPhotoGalleryItem[], index: number) {
@@ -89,6 +100,7 @@ interface GalleryMediaProps {
   priority?: boolean;
   sizes?: string;
   loading?: 'lazy' | 'eager';
+  onLoad?: (event: React.SyntheticEvent<HTMLImageElement>) => void;
   renderImage: (props: GalleryImageRenderProps) => React.ReactNode;
 }
 
@@ -101,6 +113,7 @@ function GalleryMedia({
   priority,
   sizes,
   loading,
+  onLoad,
   renderImage,
 }: GalleryMediaProps) {
   if (isVideoItem(item)) {
@@ -128,6 +141,7 @@ function GalleryMedia({
     priority,
     sizes,
     loading,
+    onLoad,
   });
 }
 
@@ -474,12 +488,25 @@ function GalleryLightbox({
         </button>
       </div>
 
-      <div className="relative min-h-0 flex-1">
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        {!isVideoItem(active) && (
+          <div aria-hidden className="absolute inset-0">
+            <GalleryMedia
+              item={active}
+              alt=""
+              active
+              fill
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-3xl"
+              loading="eager"
+              renderImage={renderImage}
+            />
+          </div>
+        )}
         <GalleryMedia
           item={active}
           alt={`${alt} — ${index + 1}`}
           active
-          className="mx-auto h-full max-h-[calc(100dvh-11rem)] w-full object-contain px-4"
+          className="relative mx-auto h-full max-h-[calc(100dvh-11rem)] w-full object-contain px-4"
           loading="eager"
           priority
           renderImage={renderImage}
@@ -547,6 +574,18 @@ export function ListingPhotoGallery({
   const active = photos[displayIndex];
   const showControls = photos.length > 1;
 
+  const [photoRatios, setPhotoRatios] = React.useState<Record<string | number, number>>({});
+  const handlePhotoLoad = React.useCallback(
+    (photoId: string | number, event: React.SyntheticEvent<HTMLImageElement>) => {
+      const img = event.currentTarget;
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      const ratio = img.naturalWidth / img.naturalHeight;
+      setPhotoRatios((prev) => (prev[photoId] === ratio ? prev : { ...prev, [photoId]: ratio }));
+    },
+    [],
+  );
+  const activeBoxRatio = clampBoxRatio(photoRatios[active?.id] ?? FALLBACK_BOX_RATIO);
+
   const goTo = React.useCallback(
     (next: number) => {
       if (!photos.length) return;
@@ -600,30 +639,69 @@ export function ListingPhotoGallery({
         onMouseLeave={() => setHovered(false)}
       >
         <div className="group relative" {...swipe}>
-          {/* Media clipped here; focus rings use inset so they are never cut off */}
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gray-950">
-            {photos.map((photo, photoIndex) => (
+          {/* Outer frame: always full-width, fixed height — arrows/counter/expand pin to ITS
+              edges so they never move. A full-bleed blurred backdrop fills it edge to edge. */}
+          <div
+            className="relative w-full overflow-hidden rounded-2xl bg-gray-950"
+            style={{ height: 'clamp(320px, 34vw, 480px)' }}
+          >
+            {photos.map((photo, photoIndex) =>
+              isVideoItem(photo) ? null : (
+                <div
+                  key={`backdrop-${photo.id}`}
+                  aria-hidden
+                  className={cn(
+                    'absolute inset-0 overflow-hidden transition-opacity duration-300 motion-reduce:transition-none',
+                    photoIndex === displayIndex ? 'opacity-100' : 'opacity-0',
+                  )}
+                >
+                  <GalleryMedia
+                    item={photo}
+                    alt=""
+                    active={photoIndex === displayIndex}
+                    fill
+                    className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl"
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    loading={photoIndex === 0 ? 'eager' : 'lazy'}
+                    renderImage={renderImage}
+                  />
+                </div>
+              ),
+            )}
+
+            {/* Inner frame: centered, sized to the active photo's own aspect ratio (clamped) so
+                a portrait photo gets a narrower box instead of shrinking to a sliver inside a
+                fixed-wide one — matches how turbo.az sizes its own hero frame per photo. */}
+            <div className="absolute inset-0 flex items-center justify-center">
               <div
-                key={photo.id}
-                aria-hidden={photoIndex !== displayIndex}
-                className={cn(
-                  'absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none',
-                  photoIndex === displayIndex ? 'opacity-100' : 'pointer-events-none opacity-0',
-                )}
+                className="relative h-full w-fit max-w-full overflow-hidden transition-[aspect-ratio] duration-200"
+                style={{ aspectRatio: activeBoxRatio }}
               >
-                <GalleryMedia
-                  item={photo}
-                  alt={`${alt} — ${photoIndex + 1}`}
-                  active={photoIndex === displayIndex}
-                  fill
-                  className="absolute inset-0 h-full w-full object-cover"
-                  priority={photoIndex === 0}
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                  loading={photoIndex === 0 ? 'eager' : 'lazy'}
-                  renderImage={renderImage}
-                />
+                {photos.map((photo, photoIndex) => (
+                  <div
+                    key={photo.id}
+                    aria-hidden={photoIndex !== displayIndex}
+                    className={cn(
+                      'absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none',
+                      photoIndex === displayIndex ? 'opacity-100' : 'pointer-events-none opacity-0',
+                    )}
+                  >
+                    <GalleryMedia
+                      item={photo}
+                      alt={`${alt} — ${photoIndex + 1}`}
+                      active={photoIndex === displayIndex}
+                      fill
+                      className="absolute inset-0 h-full w-full object-cover"
+                      priority={photoIndex === 0}
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      loading={photoIndex === 0 ? 'eager' : 'lazy'}
+                      onLoad={(e) => handlePhotoLoad(photo.id, e)}
+                      renderImage={renderImage}
+                    />
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
 
             {!isVideoItem(active) && (
               <button

@@ -90,35 +90,19 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
       </div>
 
       <Link href={href} className="flex h-full min-h-0 flex-col">
-        <div className="relative aspect-[3/2] shrink-0 bg-gray-100">
+        <div className="relative aspect-[4/3] shrink-0 bg-gray-100">
           <div className="absolute inset-0 overflow-hidden rounded-t-lg">
             {imageUrl ? (
-              <>
-                {/* Blurred backdrop — fills the fixed 3:2 box with the photo's own colors so a
-                    source photo that isn't already 3:2 (any older upload, or an odd crop) never
-                    has to be cropped to fit; the sharp foreground below always shows the whole
-                    car. A no-op visually once every photo is upload-time-cropped to 3:2 — cover
-                    and contain render identically when the aspect ratio already matches. */}
-                <ListingImage
-                  src={imageUrl}
-                  alt=""
-                  aria-hidden
-                  fill
-                  loading={priority ? undefined : 'lazy'}
-                  className="scale-125 object-cover opacity-60 blur-2xl"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                />
-                <ListingImage
-                  src={imageUrl}
-                  alt={`${title} ${car.year}`}
-                  fill
-                  priority={priority}
-                  // next/image sets loading/fetchPriority when priority is true — don't override.
-                  loading={priority ? undefined : 'lazy'}
-                  className="object-contain"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                />
-              </>
+              <ListingImage
+                src={imageUrl}
+                alt={`${title} ${car.year}`}
+                fill
+                priority={priority}
+                // next/image sets loading/fetchPriority when priority is true — don't override.
+                loading={priority ? undefined : 'lazy'}
+                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
             ) : (
               <div className="flex h-full items-center justify-center text-gray-300">
                 <CarIcon size={40} strokeWidth={1} />

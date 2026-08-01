@@ -299,19 +299,17 @@ public class MediaService {
         g.drawImage(src, 0, 0, null);
 
         int shortEdge = Math.min(src.getWidth(), src.getHeight());
-        int fontSize = Math.max(14, shortEdge / 16);
-        g.setFont(new Font("SansSerif", Font.BOLD, fontSize));
+        int fontSize = Math.max(12, shortEdge / 22);
+        g.setFont(new Font("SansSerif", Font.PLAIN, fontSize));
         FontMetrics fm = g.getFontMetrics();
         int textWidth = fm.stringWidth(WATERMARK_TEXT);
 
         g.rotate(-Math.toRadians(28), src.getWidth() / 2.0, src.getHeight() / 2.0);
-        int stepX = textWidth + fontSize * 5;
-        int stepY = fontSize * 6;
+        int stepX = textWidth + fontSize * 9;
+        int stepY = fontSize * 11;
         for (int y = -src.getHeight(); y < src.getHeight() * 2; y += stepY) {
             for (int x = -src.getWidth(); x < src.getWidth() * 2; x += stepX) {
-                g.setColor(new Color(0, 0, 0, 45));
-                g.drawString(WATERMARK_TEXT, x + 1, y + 1);
-                g.setColor(new Color(255, 255, 255, 95));
+                g.setColor(new Color(255, 255, 255, 40));
                 g.drawString(WATERMARK_TEXT, x, y);
             }
         }

@@ -398,7 +398,9 @@ def encode_turbo_image_url(url: str) -> str:
 
 
 def normalize_image(content: bytes, content_type: str) -> tuple[bytes, str]:
-    """Re-encode to JPEG and enforce listing media edge limits (640–9000 px)."""
+    """Re-encode to JPEG and enforce listing media edge limits (640–9000 px). Never crops —
+    the original framing is preserved; display-time layout (blur-backdrop card, adaptive-ratio
+    detail hero) adapts to whatever shape the source photo actually is."""
     try:
         from io import BytesIO
 
@@ -976,7 +978,11 @@ def main() -> int:
         if not args.dry_run and imported >= args.limit:
             break
         print(f"\nParsing {url}")
-        html = fetch_html(url, args.delay)
+        try:
+            html = fetch_html(url, args.delay)
+        except (urllib.error.URLError, urllib.error.HTTPError) as exc:
+            print(f"  skipped: {exc}")
+            continue
         try:
             listing = parse_listing(
                 url,
