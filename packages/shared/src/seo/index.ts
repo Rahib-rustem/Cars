@@ -4,6 +4,7 @@ export {
   SITE_LOCALE,
   SITE_LANGUAGE,
   SITE_SUPPORT_EMAIL,
+  SITE_COMPLAINTS_EMAIL,
   absoluteUrl,
   DEFAULT_OG_IMAGE_PATH,
   defaultOgImage,

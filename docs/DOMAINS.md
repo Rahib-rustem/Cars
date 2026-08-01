@@ -38,6 +38,17 @@ EMAIL_FROM=noreply@avtoline.az
 
 `VITE_*` is compile-time — rebuild admin after changing `VITE_API_URL`.
 
+## Contact & mailbox addresses
+
+Four `@avtoline.az` inboxes are provisioned. Status as of 2026-08-01:
+
+| Address | Purpose | Wired where |
+|---------|---------|-------------|
+| `noreply@avtoline.az` | Transactional sender (password reset, etc.) | `EMAIL_FROM` env var → `app.email.from` → `EmailService.java` (ZeptoMail `from.address`). Already live. |
+| `support@avtoline.az` | General public support inbox | `SITE_SUPPORT_EMAIL` (`packages/shared/src/seo/site.ts`) → footer, static info pages (About/FAQ/Legal/Help), contact page's "Email" channel, legal-page contact/privacy/appeal/support paragraphs (all locales). CMS rebrand filters (`sanitizePublicContent.ts`, `ContentBrandCopy.java`) normalize any stray legacy address in stored CMS rows to this one. |
+| `complaints@avtoline.az` | Listing reports / abuse | `SITE_COMPLAINTS_EMAIL` (`packages/shared/src/seo/site.ts`) → the "Report a listing" mailto button (`ReportListingButton.tsx`) and the FAQ/Help "Report abuse" paragraphs (all locales). |
+| `businesses@avtoline.az` | Dealer / business inquiries | **Not wired anywhere yet** — the dealer/showroom program is paused (`PUBLIC_SHOWROOM_PROGRAM_ENABLED=false`), so its help page and contact channel are hidden from the public site regardless of which address is in the copy. Existing paused-content still says `dealers@avtoline.az`; swap it for `businesses@avtoline.az` when the showroom program is re-enabled and that content goes public again. |
+
 ## Reverse proxy sketch
 
 Terminate TLS at the load balancer / nginx, then:

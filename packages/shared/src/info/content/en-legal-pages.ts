@@ -78,8 +78,8 @@ export const termsEn: LegalPageContent = {
       title: '6. Contact',
       variant: 'section',
       paragraphs: [
-        '6.1. Agreement questions: support.avtoline@gmail.com',
-        '6.2. Privacy matters: support.avtoline@gmail.com (subject: Privacy)',
+        '6.1. Agreement questions: support@avtoline.az',
+        '6.2. Privacy matters: support@avtoline.az (subject: Privacy)',
       ],
     },
   ],
@@ -104,7 +104,7 @@ export const privacyEn: LegalPageContent = {
       paragraphs: [
         '1.1. This Privacy Policy is part of the Avtoline Terms of Use.',
         '1.2. It explains when personal data is collected, why it is used, and how it is protected.',
-        '1.3. Request deletion or correction from your account profile (Personal info). Remove active listings first if any. For other questions, email support.avtoline@gmail.com.',
+        '1.3. Request deletion or correction from your account profile (Personal info). Remove active listings first if any. For other questions, email support@avtoline.az.',
       ],
     },
     {
@@ -261,7 +261,7 @@ export const postingRulesEn: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '7.1. Disrespect toward moderators, fake pricing, stolen photos, or systematic violations may lead to blocking.',
-        '7.2. Appeals: support.avtoline@gmail.com',
+        '7.2. Appeals: support@avtoline.az',
       ],
     },
     {
@@ -269,7 +269,7 @@ export const postingRulesEn: LegalPageContent = {
       title: '8. Support',
       variant: 'section',
       paragraphs: [
-        '8.1. Support and moderation: support.avtoline@gmail.com (business days, 09:00–18:00 UTC+4).',
+        '8.1. Support and moderation: support@avtoline.az (business days, 09:00–18:00 UTC+4).',
         '8.2. Include the listing number or your mobile number in your message.',
       ],
     },

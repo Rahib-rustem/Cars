@@ -112,7 +112,7 @@ function walk(value: unknown): unknown {
     // Scrub dealer lexicon even inside mailto / mixed email lines
     if (/dealers@/i.test(value)) {
       return scrubPausedDealerCopy(
-        value.replace(/dealers@[a-z0-9.-]+/gi, 'support.avtoline@gmail.com'),
+        value.replace(/dealers@[a-z0-9.-]+/gi, 'support@avtoline.az'),
       );
     }
     if (value.startsWith('mailto:') || (value.includes('@') && !/diler|dealer|дилер/i.test(value))) {

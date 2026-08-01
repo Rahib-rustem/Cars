@@ -40,7 +40,7 @@ const ru: InfoPageContentMap = {
     },
     hero: { title: 'Связаться с нами', subtitle: '' },
     channels: [
-      { id: 'email', label: 'Email', value: 'support.avtoline@gmail.com', href: 'mailto:support.avtoline@gmail.com', hint: 'Общие вопросы и поддержка' },
+      { id: 'email', label: 'Email', value: 'support@avtoline.az', href: 'mailto:support@avtoline.az', hint: 'Общие вопросы и поддержка' },
       { id: 'hours', label: 'Часы работы', value: 'Пн – Пт, 09:00 – 18:00' },
     ],
     topicsTitle: 'Популярные темы',
@@ -105,7 +105,7 @@ const ru: InfoPageContentMap = {
       { id: 'essential', title: '2. Обязательные cookies', paragraphs: ['Необходимы для работы:'], bullets: ['Сессия входа', 'Выбор языка (az / en / ru)', 'Безопасность аккаунта и форм'] },
       { id: 'analytics', title: '3. Аналитика', paragraphs: ['Агрегированная статистика для улучшения продукта. Данные не продаются для рекламных профилей.'] },
       { id: 'manage', title: '4. Управление', paragraphs: ['Можно удалить или заблокировать cookies в браузере. Отключение обязательных cookies может нарушить вход.'] },
-      { id: 'contact', title: '5. Контакты', paragraphs: ['Вопросы: support.avtoline@gmail.com'] },
+      { id: 'contact', title: '5. Контакты', paragraphs: ['Вопросы: support@avtoline.az'] },
     ],
   },
 
@@ -118,7 +118,7 @@ const ru: InfoPageContentMap = {
       { id: 'payment', title: '2. Оплата', paragraphs: ['Чтобы избежать мошенничества:'], bullets: ['Не платите до осмотра и проверки документов', 'Избегайте переводов на неизвестные счета', 'Требуйте договор и счёт', 'Проверяйте личность при наличных'] },
       { id: 'documents', title: '3. Документы', paragraphs: ['Перед покупкой проверьте:'], bullets: ['Свидетельство регистрации — VIN', 'Собственник совпадает с продавцом', 'Обременения и повреждения', 'История VIN при возможности'] },
       { id: 'scams', title: '4. Признаки мошенничества', paragraphs: ['Будьте осторожны если:'], bullets: ['Срочно требуют предоплату', 'Плохие или чужие фото', 'Продавец избегает встречи', 'Цена сильно ниже рынка'] },
-      { id: 'report', title: '5. Сообщить о нарушении', paragraphs: ['При подозрительном объявлении напишите на support.avtoline@gmail.com с URL объявления и кратким описанием (тема: «Жалоба»). Мы рассмотрим как можно скорее.'] },
+      { id: 'report', title: '5. Сообщить о нарушении', paragraphs: ['При подозрительном объявлении напишите на complaints@avtoline.az с URL объявления и кратким описанием (тема: «Жалоба»). Мы рассмотрим как можно скорее.'] },
     ],
   },
 

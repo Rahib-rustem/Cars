@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/design-system';
-import { absoluteUrl, SITE_SUPPORT_EMAIL } from '@cars/shared/seo';
+import { absoluteUrl, SITE_COMPLAINTS_EMAIL } from '@cars/shared/seo';
 import { AlertIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { localizeHref } from '@/shared/i18n/localizeHref';
@@ -19,7 +19,7 @@ export function ReportListingButton({ slug, className }: ReportListingButtonProp
 
   return (
     <Button variant="secondary" size="sm" className={className} asChild>
-      <a href={`mailto:${SITE_SUPPORT_EMAIL}?subject=${subject}&body=${body}`}>
+      <a href={`mailto:${SITE_COMPLAINTS_EMAIL}?subject=${subject}&body=${body}`}>
         <AlertIcon size={16} />
         {t('listing.report.action')}
       </a>

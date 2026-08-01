@@ -78,8 +78,8 @@ export const termsRu: LegalPageContent = {
       title: '6. Контакты',
       variant: 'section',
       paragraphs: [
-        '6.1. По соглашению: support.avtoline@gmail.com',
-        '6.2. По конфиденциальности: support.avtoline@gmail.com (тема: Конфиденциальность)',
+        '6.1. По соглашению: support@avtoline.az',
+        '6.2. По конфиденциальности: support@avtoline.az (тема: Конфиденциальность)',
       ],
     },
   ],
@@ -104,7 +104,7 @@ export const privacyRu: LegalPageContent = {
       paragraphs: [
         '1.1. Настоящая Политика — часть Условий использования Avtoline.',
         '1.2. Описывает, когда собираются данные, зачем используются и как защищаются.',
-        '1.3. Удаление или исправление данных — в профиле аккаунта (раздел «Личные данные»). При наличии активных объявлений сначала удалите их. По другим вопросам: support.avtoline@gmail.com.',
+        '1.3. Удаление или исправление данных — в профиле аккаунта (раздел «Личные данные»). При наличии активных объявлений сначала удалите их. По другим вопросам: support@avtoline.az.',
       ],
     },
     {
@@ -260,7 +260,7 @@ export const postingRulesRu: LegalPageContent = {
       variant: 'section',
       paragraphs: [
         '7.1. Неуважение к модераторам, ложная цена, чужие фото — блокировка.',
-        '7.2. Апелляция: support.avtoline@gmail.com',
+        '7.2. Апелляция: support@avtoline.az',
       ],
     },
     {
@@ -268,7 +268,7 @@ export const postingRulesRu: LegalPageContent = {
       title: '8. Поддержка',
       variant: 'section',
       paragraphs: [
-        '8.1. Поддержка и модерация: support.avtoline@gmail.com (будни, 09:00–18:00 UTC+4).',
+        '8.1. Поддержка и модерация: support@avtoline.az (будни, 09:00–18:00 UTC+4).',
         '8.2. Укажите номер объявления или мобильный номер.',
       ],
     },

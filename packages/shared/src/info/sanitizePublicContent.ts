@@ -17,19 +17,15 @@ export function isPublicInfoPageId(pageId: InfoPageId): boolean {
   return !HIDDEN_PUBLIC_INFO_PAGE_IDS.has(pageId);
 }
 
-/** Temporary public support inbox until branded mail is live. */
-const TEMP_SUPPORT_EMAIL = 'support.avtoline@gmail.com';
-
-/** Legacy product name / premature branded inbox still present in some CMS rows. */
+/** Legacy product name / stale inboxes still present in some CMS rows. */
 export function rebrandLegacyProductCopy<T>(value: T): T {
   const raw = JSON.stringify(value);
-  if (!/cars\.az|support@avtoline\.az|abuse@avtoline\.az/i.test(raw)) return value;
+  if (!/cars\.az|abuse@avtoline\.az/i.test(raw)) return value;
 
   const next = raw
-    .replace(/support@avtoline\.az/gi, TEMP_SUPPORT_EMAIL)
-    .replace(/support@cars\.az/gi, TEMP_SUPPORT_EMAIL)
-    .replace(/abuse@avtoline\.az/gi, TEMP_SUPPORT_EMAIL)
-    .replace(/abuse@cars\.az/gi, TEMP_SUPPORT_EMAIL)
+    .replace(/support@cars\.az/gi, 'support@avtoline.az')
+    .replace(/abuse@avtoline\.az/gi, 'complaints@avtoline.az')
+    .replace(/abuse@cars\.az/gi, 'complaints@avtoline.az')
     .replace(/dealers@cars\.az/gi, 'dealers@avtoline.az')
     .replace(/@cars\.az\b/gi, '@avtoline.az')
     .replace(/Cars\.az/g, 'Avtoline')

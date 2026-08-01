@@ -1253,7 +1253,7 @@ const ru: TranslationDictionary = {
   'admin.content.channelLabel': 'Название канала',
   'admin.content.channelLabelHint': 'напр. Email, Мобильный номер',
   'admin.content.channelValue': 'Отображаемое значение',
-  'admin.content.channelValueHint': 'напр. support.avtoline@gmail.com',
+  'admin.content.channelValueHint': 'напр. support@avtoline.az',
   'admin.content.channelHref': 'Ссылка (href)',
   'admin.content.channelHrefHint': 'напр. mailto:… или tel:… — необязательно',
   'admin.content.channelN': 'Канал {{n}}',

@@ -1254,7 +1254,7 @@ const en: TranslationDictionary = {
   'admin.content.channelLabel': 'Channel name',
   'admin.content.channelLabelHint': 'e.g. Email, Mobile number',
   'admin.content.channelValue': 'Display value',
-  'admin.content.channelValueHint': 'e.g. support.avtoline@gmail.com',
+  'admin.content.channelValueHint': 'e.g. support@avtoline.az',
   'admin.content.channelHref': 'Link (href)',
   'admin.content.channelHrefHint': 'e.g. mailto:… or tel:… — optional',
   'admin.content.channelN': 'Channel {{n}}',

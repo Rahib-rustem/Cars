@@ -1269,7 +1269,7 @@ const az = {
   'admin.content.channelLabel': 'Kanal adı',
   'admin.content.channelLabelHint': 'məs. Email, Mobil nömrə',
   'admin.content.channelValue': 'Göstərilən dəyər',
-  'admin.content.channelValueHint': 'məs. support.avtoline@gmail.com',
+  'admin.content.channelValueHint': 'məs. support@avtoline.az',
   'admin.content.channelHref': 'Link (href)',
   'admin.content.channelHrefHint': 'məs. mailto:… və ya tel:… — boş buraxıla bilər',
   'admin.content.channelN': 'Kanal {{n}}',

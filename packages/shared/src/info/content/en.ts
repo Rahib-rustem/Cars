@@ -43,7 +43,7 @@ const en: InfoPageContentMap = {
       subtitle: '',
     },
     channels: [
-      { id: 'email', label: 'Email', value: 'support.avtoline@gmail.com', href: 'mailto:support.avtoline@gmail.com', hint: 'General questions and support' },
+      { id: 'email', label: 'Email', value: 'support@avtoline.az', href: 'mailto:support@avtoline.az', hint: 'General questions and support' },
       { id: 'hours', label: 'Business hours', value: 'Mon – Fri, 09:00 – 18:00' },
     ],
     topicsTitle: 'Popular topics',
@@ -108,7 +108,7 @@ const en: InfoPageContentMap = {
       { id: 'essential', title: '2. Essential cookies', paragraphs: ['Required for the platform:'], bullets: ['Sign-in session', 'Language preference (az / en / ru)', 'Account and form security'] },
       { id: 'analytics', title: '3. Analytics', paragraphs: ['Aggregate usage stats may be collected to improve the product. We do not sell data for ad profiling.'] },
       { id: 'manage', title: '4. Managing cookies', paragraphs: ['You can block or delete cookies in browser settings. Disabling essential cookies may break sign-in and other features.'] },
-      { id: 'contact', title: '5. Contact', paragraphs: ['Questions: support.avtoline@gmail.com'] },
+      { id: 'contact', title: '5. Contact', paragraphs: ['Questions: support@avtoline.az'] },
     ],
   },
 
@@ -127,7 +127,7 @@ const en: InfoPageContentMap = {
       { id: 'payment', title: '2. Payments', paragraphs: ['To avoid fraud:'], bullets: ['Never pay before seeing the car and documents', 'Avoid unknown transfer requests or "reservation" fees', 'Request official sale contract and invoice', 'Verify identity for cash payments'] },
       { id: 'documents', title: '3. Documents', paragraphs: ['Before buying check:'], bullets: ['Registration certificate — VIN match', 'Ownership matches seller', 'Liens, damage, or legal issues', 'VIN history when available'] },
       { id: 'scams', title: '4. Scam signals', paragraphs: ['Watch for:'], bullets: ['Urgent payment or deposit demands', 'Low-quality or copied photos', 'Seller avoids meeting', 'Price far below market without explanation'] },
-      { id: 'report', title: '5. Report abuse', paragraphs: ['For suspicious listings, email support.avtoline@gmail.com with the listing URL and a short description (subject: “Report”). We review reports as quickly as possible.'] },
+      { id: 'report', title: '5. Report abuse', paragraphs: ['For suspicious listings, email complaints@avtoline.az with the listing URL and a short description (subject: “Report”). We review reports as quickly as possible.'] },
     ],
   },
 

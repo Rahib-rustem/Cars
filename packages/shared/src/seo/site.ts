@@ -16,7 +16,10 @@ export const SITE_LOCALE = 'az_AZ';
 export const SITE_LANGUAGE = 'az';
 
 /** Public support inbox (shown in footer / contact). */
-export const SITE_SUPPORT_EMAIL = 'support.avtoline@gmail.com';
+export const SITE_SUPPORT_EMAIL = 'support@avtoline.az';
+
+/** Listing report / abuse inbox (used by the "report a listing" flow). */
+export const SITE_COMPLAINTS_EMAIL = 'complaints@avtoline.az';
 
 /** Build absolute URL from a path segment */
 export function absoluteUrl(path: string): string {

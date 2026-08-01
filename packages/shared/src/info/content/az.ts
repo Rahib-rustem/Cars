@@ -60,8 +60,8 @@ const az: InfoPageContentMap = {
       {
         id: 'email',
         label: 'E-poçt',
-        value: 'support.avtoline@gmail.com',
-        href: 'mailto:support.avtoline@gmail.com',
+        value: 'support@avtoline.az',
+        href: 'mailto:support@avtoline.az',
         hint: 'Ümumi suallar və dəstək',
       },
       {
@@ -222,7 +222,7 @@ const az: InfoPageContentMap = {
       {
         id: 'contact',
         title: '5. Əlaqə',
-        paragraphs: ['Suallar: support.avtoline@gmail.com'],
+        paragraphs: ['Suallar: support@avtoline.az'],
       },
     ],
   },
@@ -288,7 +288,7 @@ const az: InfoPageContentMap = {
         id: 'report',
         title: '5. Pozuntu bildirin',
         paragraphs: [
-          'Şübhəli elan görsəniz, elan linkini və qısa təsvirini support.avtoline@gmail.com ünvanına göndərin (mövzuda «Pozuntu» yazın). Mümkün qədər tez araşdırırıq.',
+          'Şübhəli elan görsəniz, elan linkini və qısa təsvirini complaints@avtoline.az ünvanına göndərin (mövzuda «Pozuntu» yazın). Mümkün qədər tez araşdırırıq.',
         ],
       },
     ],

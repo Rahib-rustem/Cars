@@ -24,7 +24,6 @@ final class ContentBrandCopy {
         String text = content.toString();
         String lower = text.toLowerCase();
         boolean needsBrand = lower.contains("cars.az")
-                || lower.contains("support@avtoline.az")
                 || lower.contains("abuse@avtoline.az");
         boolean needsDealerScrub = lower.contains("diler")
                 || lower.contains("dealer")
@@ -32,20 +31,18 @@ final class ContentBrandCopy {
         if (!needsBrand && !needsDealerScrub) {
             return content;
         }
-        // Temporary support inbox until @avtoline.az mail is provisioned.
         String next = text
-                .replace("support@avtoline.az", "support.avtoline@gmail.com")
-                .replace("support@cars.az", "support.avtoline@gmail.com")
-                .replace("abuse@avtoline.az", "support.avtoline@gmail.com")
-                .replace("abuse@cars.az", "support.avtoline@gmail.com")
-                .replace("dealers@cars.az", "support.avtoline@gmail.com")
-                .replace("dealers@avtoline.az", "support.avtoline@gmail.com")
-                .replace("Support@cars.az", "support.avtoline@gmail.com")
+                .replace("support@cars.az", "support@avtoline.az")
+                .replace("abuse@avtoline.az", "complaints@avtoline.az")
+                .replace("abuse@cars.az", "complaints@avtoline.az")
+                .replace("dealers@cars.az", "dealers@avtoline.az")
+                .replace("Support@cars.az", "support@avtoline.az")
                 .replace("Cars.az", "Avtoline")
                 .replace("cars.az", "Avtoline")
                 .replace("CARS.AZ", "Avtoline");
 
-        next = DEALERS_EMAIL.matcher(next).replaceAll("support.avtoline@gmail.com");
+        // Dealer/business inbox not public yet — showroom program is paused.
+        next = DEALERS_EMAIL.matcher(next).replaceAll("support@avtoline.az");
         next = scrubDealerLexicon(next);
 
         try {
