@@ -143,8 +143,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     <>
       <JsonLd data={[carListingSchema(car)]} />
 
-      <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <article className="mx-auto max-w-7xl px-4 pt-4 pb-8 sm:px-6">
+        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <Breadcrumbs
             items={crumbItems}
             ariaLabel={t('nav.breadcrumb')}

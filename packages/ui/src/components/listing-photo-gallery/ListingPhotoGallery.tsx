@@ -385,7 +385,7 @@ function ThumbnailStrip({
                   'relative block overflow-hidden',
                   isLightbox
                     ? 'h-14 w-14 rounded-[5px] sm:h-16 sm:w-16'
-                    : 'h-14 w-14 rounded-lg sm:h-16 sm:w-16',
+                    : 'h-12 w-12 rounded-lg sm:h-14 sm:w-14',
                 )}
               >
                 <GalleryThumbnail
