@@ -174,7 +174,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
         </header>
 
         <div className="grid gap-8 lg:grid-cols-3">
-          <div className="space-y-6 lg:col-span-2">
+          <div className="lg:col-span-2">
             {galleryItems.length > 0 ? (
               <div className={cn('relative', isSold && '[&_img]:grayscale [&_video]:grayscale')}>
                 <CarPhotoGallery
@@ -194,39 +194,13 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 {isSold && <SoldListingStamp stamp={t('car.sold.stamp')} />}
               </div>
             )}
-
-            <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-specs-heading">
-              <h2 id="car-specs-heading" className="mb-4 font-semibold text-gray-900">{t('car.specs')}</h2>
-              <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                {specs.map((s) => (
-                  <div key={s.label}>
-                    <dt className="text-xs text-gray-500">{s.label}</dt>
-                    <dd className="mt-0.5 break-words font-medium text-gray-900">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            {!isEmptyHtml(car.description ?? '') && (
-              <CarDescriptionSection html={car.description!} />
-            )}
-
-            {extras.length > 0 && (
-              <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-extras-heading">
-                <h2 id="car-extras-heading" className="mb-3 font-semibold text-gray-900">{t('car.extras')}</h2>
-                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {extras.map((item) => (
-                    <li key={item} className="flex gap-2 text-sm text-gray-700">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-500" aria-hidden />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
           </div>
 
-          <aside className="space-y-4 lg:sticky lg:top-3 lg:self-start">
+          {/* Right after the gallery in DOM order (not last) so mobile — which has no
+              lg:grid-cols-3, so the grid falls back to one stacked column — shows contact
+              info right below the photos instead of at the very bottom of the page. On
+              desktop it takes the 3rd column and spans both content rows. */}
+          <aside className="space-y-4 lg:row-span-2 lg:sticky lg:top-3 lg:self-start">
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
               <div className="flex items-center justify-between gap-3">
                 <p
@@ -297,6 +271,38 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               />
             )}
           </aside>
+
+          <div className="space-y-6 lg:col-span-2">
+            <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-specs-heading">
+              <h2 id="car-specs-heading" className="mb-4 font-semibold text-gray-900">{t('car.specs')}</h2>
+              <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {specs.map((s) => (
+                  <div key={s.label}>
+                    <dt className="text-xs text-gray-500">{s.label}</dt>
+                    <dd className="mt-0.5 break-words font-medium text-gray-900">{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            {!isEmptyHtml(car.description ?? '') && (
+              <CarDescriptionSection html={car.description!} />
+            )}
+
+            {extras.length > 0 && (
+              <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-extras-heading">
+                <h2 id="car-extras-heading" className="mb-3 font-semibold text-gray-900">{t('car.extras')}</h2>
+                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {extras.map((item) => (
+                    <li key={item} className="flex gap-2 text-sm text-gray-700">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-500" aria-hidden />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
         </div>
 
         <SimilarListings car={car} />

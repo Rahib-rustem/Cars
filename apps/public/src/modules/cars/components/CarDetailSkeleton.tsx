@@ -17,7 +17,7 @@ export function CarDetailSkeleton() {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
+        <div className="lg:col-span-2">
           <div
             className="space-y-3"
             style={{
@@ -36,7 +36,37 @@ export function CarDetailSkeleton() {
               ))}
             </div>
           </div>
+        </div>
 
+        {/* Same order as the real page: contact card comes right after the gallery in
+            DOM order, so mobile's single-column fallback shows it before specs/description. */}
+        <aside className="space-y-4 lg:row-span-2 lg:sticky lg:top-3 lg:self-start">
+          <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
+            <div className="flex items-center justify-between gap-3">
+              <Skeleton className="h-8 w-32" />
+              <div className="flex shrink-0 items-center gap-2">
+                <Skeleton className="h-9 w-9 rounded-full" />
+                <Skeleton className="h-9 w-24 rounded-full" />
+              </div>
+            </div>
+            <Skeleton className="mt-3 h-4 w-24" />
+            <div className="mt-4 space-y-2 border-t border-gray-100 pt-4">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-full" />
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-card">
+            <Skeleton className="h-4 w-16" />
+            <Skeleton className="mt-2 h-5 w-28" />
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <Skeleton className="h-10 rounded-xl" />
+              <Skeleton className="h-10 rounded-xl" />
+            </div>
+          </div>
+        </aside>
+
+        <div className="space-y-6 lg:col-span-2">
           <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
             <Skeleton className="mb-5 h-6 w-44" />
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -70,32 +100,6 @@ export function CarDetailSkeleton() {
             </div>
           </section>
         </div>
-
-        <aside className="space-y-4 lg:sticky lg:top-3 lg:self-start">
-          <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
-            <div className="flex items-center justify-between gap-3">
-              <Skeleton className="h-8 w-32" />
-              <div className="flex shrink-0 items-center gap-2">
-                <Skeleton className="h-9 w-9 rounded-full" />
-                <Skeleton className="h-9 w-24 rounded-full" />
-              </div>
-            </div>
-            <Skeleton className="mt-3 h-4 w-24" />
-            <div className="mt-4 space-y-2 border-t border-gray-100 pt-4">
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-full" />
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-card">
-            <Skeleton className="h-4 w-16" />
-            <Skeleton className="mt-2 h-5 w-28" />
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <Skeleton className="h-10 rounded-xl" />
-              <Skeleton className="h-10 rounded-xl" />
-            </div>
-          </div>
-        </aside>
       </div>
     </article>
   );
