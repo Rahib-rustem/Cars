@@ -9,4 +9,5 @@ import java.util.List;
 public interface CarMediaRepository extends JpaRepository<CarMedia, Long> {
     List<CarMedia> findByCarIdOrderByDisplayOrderAsc(Long carId);
     void deleteByCarId(Long carId);
+    List<CarMedia> findByMediaTypeAndWidthIsNull(MediaType mediaType);
 }

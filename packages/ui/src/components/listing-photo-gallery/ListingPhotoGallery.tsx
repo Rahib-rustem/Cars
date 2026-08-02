@@ -11,6 +11,12 @@ export interface ListingPhotoGalleryItem {
   kind?: 'image' | 'video';
   /** Optional poster frame for video thumbnails */
   posterUrl?: string;
+  /** Natural pixel size, known at upload time — lets the hero frame size itself
+   * to the right aspect ratio on first render instead of waiting for the image
+   * to actually download (see `handlePhotoLoad`, which still runs as a fallback
+   * for photos predating this field). */
+  width?: number;
+  height?: number;
 }
 
 export interface ListingPhotoGalleryLabels {
@@ -44,7 +50,11 @@ export interface ListingPhotoGalleryProps {
   className?: string;
 }
 
-const INLINE_VISIBLE_THUMBS = 7;
+/** Used only for the first paint, before the strip's real width is measured —
+ * matches MAX_VISIBLE_THUMBS below so wide/many-photo listings (the common
+ * case) render at their final size immediately, no visible resize jump. */
+const FALLBACK_VISIBLE_THUMBS = 12;
+const THUMB_GAP_PX = 8;
 
 const DEFAULT_LABELS: ListingPhotoGalleryLabels = {
   previous: 'Previous',
@@ -204,6 +214,45 @@ function useSwipe(onSwipeLeft: () => void, onSwipeRight: () => void, enabled: bo
   };
 }
 
+/** Nominal thumbnail size just to pick a thumbnail *count* — actual width is
+ * flexed (see the `flex-1` thumbnails below) so the row always fills the
+ * strip's real width edge to edge, with no leftover gap after the last one. */
+const NOMINAL_THUMB_PX = 44;
+/** Hard ceiling so a long photo set never squeezes thumbnails into thin
+ * slivers — extras fold into the "+N" overflow tile instead. */
+const MAX_VISIBLE_THUMBS = 12;
+
+/**
+ * How many thumbnails to show so the row spans edge to edge (matching the
+ * hero image above it) instead of a hardcoded count leaving a gap.
+ */
+function useResponsiveThumbCount(
+  containerRef: React.RefObject<HTMLDivElement | null>,
+  enabled: boolean,
+) {
+  const [count, setCount] = React.useState<number | null>(null);
+
+  React.useEffect(() => {
+    if (!enabled) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    const recompute = () => {
+      const containerWidth = container.clientWidth;
+      if (!containerWidth) return;
+      const fit = Math.round((containerWidth + THUMB_GAP_PX) / (NOMINAL_THUMB_PX + THUMB_GAP_PX));
+      setCount(Math.min(MAX_VISIBLE_THUMBS, Math.max(1, fit)));
+    };
+
+    recompute();
+    const observer = new ResizeObserver(recompute);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [containerRef, enabled]);
+
+  return count;
+}
+
 function useThumbScroll() {
   const stripRef = React.useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = React.useState(false);
@@ -263,7 +312,9 @@ function ThumbnailStrip({
 }: ThumbnailStripProps) {
   const { stripRef, canScrollLeft, canScrollRight, scrollBy, update } = useThumbScroll();
   const isLightbox = variant === 'lightbox';
-  const inlineOverflow = !isLightbox && photos.length > INLINE_VISIBLE_THUMBS;
+  const measuredCount = useResponsiveThumbCount(stripRef, !isLightbox);
+  const visibleCount = measuredCount ?? FALLBACK_VISIBLE_THUMBS;
+  const inlineOverflow = !isLightbox && photos.length > visibleCount;
   const visibleThumbs = React.useMemo(() => {
     if (isLightbox || !inlineOverflow) {
       return photos.map((photo, photoIndex) => ({
@@ -272,7 +323,7 @@ function ThumbnailStrip({
         extraCount: 0,
       }));
     }
-    const baseCount = INLINE_VISIBLE_THUMBS - 1;
+    const baseCount = Math.max(1, visibleCount - 1);
     return [
       ...photos.slice(0, baseCount).map((photo, photoIndex) => ({
         photo,
@@ -282,10 +333,10 @@ function ThumbnailStrip({
       {
         photo: photos[baseCount],
         photoIndex: baseCount,
-        extraCount: photos.length - INLINE_VISIBLE_THUMBS,
+        extraCount: photos.length - baseCount - 1,
       },
     ];
-  }, [inlineOverflow, isLightbox, photos]);
+  }, [inlineOverflow, isLightbox, photos, visibleCount]);
 
   React.useEffect(() => {
     if (!isLightbox) return;
@@ -369,15 +420,16 @@ function ThumbnailStrip({
               onMouseEnter={() => onPreview?.(photoIndex)}
               onFocus={() => onPreview?.(photoIndex)}
               className={cn(
-                'relative shrink-0 transition focus:outline-none focus-visible:outline-none',
+                'relative transition focus:outline-none focus-visible:outline-none',
                 isLightbox
                   ? cn(
-                      'rounded-lg p-[3px]',
+                      'shrink-0 rounded-lg p-[3px]',
                       active ? 'bg-white' : 'bg-transparent opacity-55 hover:opacity-100 focus-visible:opacity-100',
                     )
-                  : active
-                    ? 'opacity-100'
-                    : 'opacity-70 hover:opacity-100 focus-visible:opacity-100',
+                  : cn(
+                      'min-w-0 flex-1',
+                      active ? 'opacity-100' : 'opacity-70 hover:opacity-100 focus-visible:opacity-100',
+                    ),
               )}
             >
               <span
@@ -385,7 +437,7 @@ function ThumbnailStrip({
                   'relative block overflow-hidden',
                   isLightbox
                     ? 'h-14 w-14 rounded-[5px] sm:h-16 sm:w-16'
-                    : 'h-12 w-12 rounded-lg sm:h-14 sm:w-14',
+                    : 'h-12 w-full rounded-lg sm:h-14',
                 )}
               >
                 <GalleryThumbnail
@@ -584,7 +636,9 @@ export function ListingPhotoGallery({
     },
     [],
   );
-  const activeBoxRatio = clampBoxRatio(photoRatios[active?.id] ?? FALLBACK_BOX_RATIO);
+  const serverRatio =
+    active?.width && active?.height ? active.width / active.height : undefined;
+  const activeBoxRatio = clampBoxRatio(photoRatios[active?.id] ?? serverRatio ?? FALLBACK_BOX_RATIO);
 
   const goTo = React.useCallback(
     (next: number) => {
@@ -638,12 +692,22 @@ export function ListingPhotoGallery({
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
+        {/* Shared width cap (typical-photo 3:2) for BOTH the hero frame and the thumbnail
+            strip below it, so the strip always matches the photo's actual width instead of
+            stretching to the full column — matches turbo.az. */}
+        <div
+          className="space-y-3"
+          style={{
+            ['--hero-h' as string]: 'clamp(320px, 34vw, 480px)',
+            width: 'min(100%, calc(var(--hero-h) * 1.5))',
+          }}
+        >
         <div className="group relative" {...swipe}>
-          {/* Outer frame: always full-width, fixed height — arrows/counter/expand pin to ITS
-              edges so they never move. A full-bleed blurred backdrop fills it edge to edge. */}
+          {/* Outer frame: fixed height — full width of the shared-cap wrapper above.
+              Arrows/counter/expand pin to ITS edges so they never move between photos. */}
           <div
             className="relative w-full overflow-hidden rounded-2xl bg-gray-950"
-            style={{ height: 'clamp(320px, 34vw, 480px)' }}
+            style={{ height: 'var(--hero-h)' }}
           >
             {photos.map((photo, photoIndex) =>
               isVideoItem(photo) ? null : (
@@ -768,6 +832,7 @@ export function ListingPhotoGallery({
             renderImage={renderImage}
           />
         )}
+        </div>
       </div>
 
       <GalleryLightbox

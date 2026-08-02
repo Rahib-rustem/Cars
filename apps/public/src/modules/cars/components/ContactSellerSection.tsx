@@ -1,8 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Button, ChatPanelSkeleton } from '@/design-system';
-import { MailIcon, PhoneIcon } from '@cars/ui/icons';
+import { LocationIcon, MailIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -21,6 +22,8 @@ interface Props {
   dealerVerified?: boolean | null;
   dealerId?: number | null;
   ownerId?: number | null;
+  location?: string | null;
+  locationHref?: string | null;
 }
 
 function obfuscatePhone(phone: string): string {
@@ -37,6 +40,8 @@ export function ContactSellerSection({
   dealerVerified,
   dealerId,
   ownerId,
+  location,
+  locationHref,
 }: Props) {
   const { t } = useI18n();
   const { user, isAuthenticated, login } = useAuth();
@@ -158,20 +163,37 @@ export function ContactSellerSection({
   if (!composerOpen) {
     return (
       <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-card">
-        {roleLabel ? <p className="text-xs text-gray-500">{roleLabel}</p> : null}
-        <p className={roleLabel ? 'mt-0.5 text-base font-semibold text-gray-900' : 'text-base font-semibold text-gray-900'}>
-          {name}
-        </p>
-        {sellerPhone ? (
-          <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50 px-3 py-3">
-            <div className="flex min-w-0 items-center gap-2 text-sm text-gray-800">
-              <PhoneIcon size={16} className="shrink-0 text-primary-600" />
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500">
+              <UserIcon size={18} />
+            </span>
+            <div className="min-w-0">
+              {roleLabel ? <p className="text-xs text-gray-500">{roleLabel}</p> : null}
+              <p className="truncate text-base font-semibold text-gray-900">{name}</p>
+              {location ? (
+                <div className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
+                  <LocationIcon size={12} className="shrink-0" />
+                  {locationHref ? (
+                    <Link href={locationHref} className="truncate hover:text-primary-600 hover:underline">
+                      {location}
+                    </Link>
+                  ) : (
+                    <span className="truncate">{location}</span>
+                  )}
+                </div>
+              ) : null}
+            </div>
+          </div>
+          {sellerPhone ? (
+            <div className="flex shrink-0 items-center gap-1.5 text-sm text-gray-800">
+              <PhoneIcon size={14} className="shrink-0 text-primary-600" />
               <span className="font-medium tabular-nums">
                 {phoneRevealed ? sellerPhone : obfuscatePhone(sellerPhone)}
               </span>
             </div>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
         <div className={sellerPhone ? 'mt-4 grid grid-cols-2 gap-2' : 'mt-4'}>
           {sellerPhone ? (
             phoneRevealed ? (

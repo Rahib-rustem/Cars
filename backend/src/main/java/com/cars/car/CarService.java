@@ -527,17 +527,22 @@ public class CarService {
     }
 
     private void attachMedia(Car car, java.util.List<String> imageUrls, String videoUrl) {
-        attachMedia(car, imageUrls, videoUrl, java.util.Set.of());
+        attachMedia(car, imageUrls, videoUrl, java.util.Map.of());
     }
 
     /**
-     * @param alreadyWatermarkedUrls URLs already attached to this car before this call (edit-save
-     *                                resubmitting unchanged photos) — skip re-watermarking those.
+     * @param previousMediaByUrl media already attached to this car before this call (edit-save
+     *                           resubmitting unchanged photos), keyed by URL — skip re-watermarking
+     *                           those and carry over their already-known dimensions instead of
+     *                           re-probing them.
      */
     // Package-private (not private) so the watermark-idempotency exclusion logic can be unit
     // tested directly with mocked collaborators, without exercising the full listing pipeline.
     void attachMedia(
-            Car car, java.util.List<String> imageUrls, String videoUrl, java.util.Set<String> alreadyWatermarkedUrls
+            Car car,
+            java.util.List<String> imageUrls,
+            String videoUrl,
+            java.util.Map<String, CarMedia> previousMediaByUrl
     ) {
         // Keep the in-memory collection in sync: findById within the same transaction returns
         // the cached entity, so moderation would otherwise see an empty media list.
@@ -546,8 +551,16 @@ public class CarService {
             for (int i = 0; i < imageUrls.size(); i++) {
                 String url = imageUrls.get(i);
                 mediaService.assertSafeStoredMedia(url, "IMAGE");
-                if (!alreadyWatermarkedUrls.contains(url)) {
-                    mediaService.watermarkImage(url);
+                CarMedia previous = previousMediaByUrl.get(url);
+                Integer width;
+                Integer height;
+                if (previous != null) {
+                    width = previous.getWidth();
+                    height = previous.getHeight();
+                } else {
+                    var dimensions = mediaService.watermarkImage(url);
+                    width = dimensions != null ? dimensions.width() : null;
+                    height = dimensions != null ? dimensions.height() : null;
                 }
                 CarMedia media = CarMedia.builder()
                         .url(url)
@@ -555,6 +568,8 @@ public class CarService {
                         .mediaType(MediaType.IMAGE)
                         .isPrimary(i == 0)
                         .displayOrder(i)
+                        .width(width)
+                        .height(height)
                         .car(car)
                         .build();
                 car.getMedia().add(carMediaRepository.save(media));
@@ -578,13 +593,13 @@ public class CarService {
         if (imageUrls == null && (videoUrl == null || videoUrl.isBlank())) {
             return;
         }
-        java.util.Set<String> previousImageUrls = car.getMedia().stream()
+        java.util.Map<String, CarMedia> previousMediaByUrl = car.getMedia().stream()
                 .filter(m -> m.getMediaType() == MediaType.IMAGE)
-                .map(CarMedia::getUrl)
-                .collect(java.util.stream.Collectors.toSet());
+                .collect(java.util.stream.Collectors.toMap(
+                        CarMedia::getUrl, java.util.function.Function.identity(), (a, b) -> a));
         carMediaRepository.deleteByCarId(car.getId());
         car.getMedia().clear();
-        attachMedia(car, imageUrls, videoUrl, previousImageUrls);
+        attachMedia(car, imageUrls, videoUrl, previousMediaByUrl);
     }
 
     /** Public catalogue detail — only live (or sold) listings. */

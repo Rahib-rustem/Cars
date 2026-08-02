@@ -169,6 +169,9 @@ export interface CarMediaItem {
   mediaType: MediaType;
   isPrimary: boolean;
   displayOrder: number;
+  /** Natural pixel size, known at upload time. Absent for rows predating this field. */
+  width?: number;
+  height?: number;
 }
 
 // ─────────────────────────────────────────────

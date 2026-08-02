@@ -90,6 +90,8 @@ public class CarResponse {
         private MediaType mediaType;
         private boolean isPrimary;
         private Integer displayOrder;
+        private Integer width;
+        private Integer height;
     }
 
     public static CarResponse from(Car car) {
@@ -111,6 +113,8 @@ public class CarResponse {
                         .mediaType(m.getMediaType())
                         .isPrimary(m.isPrimary())
                         .displayOrder(m.getDisplayOrder())
+                        .width(m.getWidth())
+                        .height(m.getHeight())
                         .build())
                 .toList();
 

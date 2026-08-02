@@ -1,5 +1,4 @@
 import { notFound, redirect } from 'next/navigation';
-import Link from 'next/link';
 import type { Car } from '@cars/types';
 import { formatPrice, formatMileage, formatDateTime, formatListingTitle, fuelTypeKey, transmissionTypeKey, conditionTypeKey, carListingSlug } from '@cars/shared';
 import {
@@ -72,7 +71,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     const images: CarPhotoGalleryItem[] = car.media
       .filter((m) => m.mediaType === 'IMAGE')
       .sort((a, b) => a.displayOrder - b.displayOrder)
-      .map((m) => ({ id: m.id, url: m.url, kind: 'image' as const }));
+      .map((m) => ({ id: m.id, url: m.url, kind: 'image' as const, width: m.width, height: m.height }));
 
     if (images.length === 0 && car.primaryImageUrl) {
       images.push({ id: 0, url: car.primaryImageUrl, kind: 'image' });
@@ -125,7 +124,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     car.doors       ? { label: t('car.doors'),  value: car.doors } : null,
     car.seats       ? { label: t('car.seats'),  value: car.seats } : null,
     marketLabel     ? { label: t('car.market'), value: marketLabel } : null,
-    car.country     ? { label: t('car.country'), value: car.country } : null,
     car.vin         ? { label: t('car.vin'),    value: car.vin } : null,
   ].filter(Boolean) as { label: string; value: string | number }[];
 
@@ -255,14 +253,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </p>
 
               <div className="mt-4 space-y-2 border-t border-gray-100 pt-4 text-sm">
-                {cityPath ? (
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-gray-500">{t('car.location')}</span>
-                    <Link href={cityPath} className="font-medium text-gray-900 hover:text-primary-600 hover:underline">
-                      {car.location}
-                    </Link>
-                  </div>
-                ) : null}
                 {car.createdAt ? (
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-gray-500">{t('car.publishedAt')}</span>
@@ -302,6 +292,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 dealerVerified={car.dealerVerified}
                 dealerId={car.dealerId}
                 ownerId={car.ownerId}
+                location={car.location}
+                locationHref={cityPath}
               />
             )}
           </aside>

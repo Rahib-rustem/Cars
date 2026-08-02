@@ -218,50 +218,33 @@ public class MediaService {
     private static final String WATERMARK_TEXT = "Avtoline.az";
 
     /**
-     * Stamps the platform mark onto a listing photo already sitting in storage.
+     * Stamps the platform mark onto a listing photo already sitting in storage, and returns
+     * its natural pixel size (read from the same decode, no extra fetch) so the caller can
+     * store it — lets the frontend size the display frame before the image itself downloads.
      * Best-effort: only ever called on freshly-attached (never-before-seen) listing photo
      * URLs, so re-editing a listing without changing photos never re-stamps an already
      * watermarked image. Never throws — a watermark failure must not block saving a listing.
+     * Returns null (skip, dimensions unknown) on any failure.
      */
-    public void watermarkImage(String publicUrl) {
+    public MediaImageProbe.Dimensions watermarkImage(String publicUrl) {
         try {
             String relativeKey = requireOurRelativeKey(publicUrl);
             String objectKey = toObjectKey(relativeKey);
 
-            byte[] original;
-            String contentType;
-            if (awsEnabled) {
-                if (s3Client == null) {
-                    return;
-                }
-                ResponseBytes<GetObjectResponse> resp = s3Client.getObjectAsBytes(
-                        GetObjectRequest.builder().bucket(bucketName).key(objectKey).build());
-                original = resp.asByteArray();
-                contentType = resp.response().contentType();
-            } else {
-                Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
-                Path root = Paths.get(localStoragePath).normalize().toAbsolutePath();
-                if (!target.toAbsolutePath().startsWith(root) || !Files.isRegularFile(target)) {
-                    return;
-                }
-                original = Files.readAllBytes(target);
-                contentType = null;
+            StoredImage stored = fetchStoredImage(relativeKey, objectKey);
+            if (stored == null) {
+                return null;
             }
 
-            if (!StringUtils.hasText(contentType) || !ALLOWED_IMAGE_TYPES.contains(contentType)) {
-                contentType = MediaMagicBytes.sniffImageContentType(original);
-            }
-            if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
-                return;
-            }
-
-            BufferedImage src = ImageIO.read(new ByteArrayInputStream(original));
+            BufferedImage src = ImageIO.read(new ByteArrayInputStream(stored.bytes()));
             if (src == null) {
-                return;
+                return null;
             }
+            MediaImageProbe.Dimensions dimensions =
+                    new MediaImageProbe.Dimensions(src.getWidth(), src.getHeight());
             BufferedImage watermarked = drawTiledWatermark(src);
 
-            boolean asPng = "image/png".equals(contentType);
+            boolean asPng = "image/png".equals(stored.contentType());
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             if (asPng) {
                 ImageIO.write(watermarked, "png", out);
@@ -282,9 +265,90 @@ public class MediaService {
                 Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
                 Files.write(target, stamped);
             }
+            return dimensions;
         } catch (Exception e) {
             log.warn("Watermark skipped for {}: {}", publicUrl, e.getMessage());
+            return null;
         }
+    }
+
+    /**
+     * Read-only dimension probe for a photo already sitting in storage — no re-watermark, no
+     * write. Used to backfill {@code width}/{@code height} on rows that predate those columns
+     * (see CarMediaDimensionsBackfillRunner). Never throws; returns null on any failure.
+     */
+    public MediaImageProbe.Dimensions probeDimensions(String publicUrl) {
+        try {
+            String relativeKey = requireOurRelativeKey(publicUrl);
+            String objectKey = toObjectKey(relativeKey);
+
+            StoredImage stored = fetchStoredImage(relativeKey, objectKey);
+            if (stored == null) {
+                return null;
+            }
+            BufferedImage src = ImageIO.read(new ByteArrayInputStream(stored.bytes()));
+            if (src == null) {
+                return null;
+            }
+            return new MediaImageProbe.Dimensions(src.getWidth(), src.getHeight());
+        } catch (Exception e) {
+            log.warn("Dimension probe skipped for {}: {}", publicUrl, e.getMessage());
+            return null;
+        }
+    }
+
+    private record StoredImage(byte[] bytes, String contentType) {}
+
+    private StoredImage fetchStoredImage(String relativeKey, String objectKey) throws IOException {
+        byte[] original;
+        String contentType;
+        if (awsEnabled) {
+            if (s3Client == null) {
+                return null;
+            }
+            ResponseBytes<GetObjectResponse> resp = s3Client.getObjectAsBytes(
+                    GetObjectRequest.builder().bucket(bucketName).key(objectKey).build());
+            original = resp.asByteArray();
+            contentType = resp.response().contentType();
+        } else {
+            Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
+            Path root = Paths.get(localStoragePath).normalize().toAbsolutePath();
+            if (!target.toAbsolutePath().startsWith(root) || !Files.isRegularFile(target)) {
+                return null;
+            }
+            original = Files.readAllBytes(target);
+            contentType = null;
+        }
+
+        if (!StringUtils.hasText(contentType) || !ALLOWED_IMAGE_TYPES.contains(contentType)) {
+            contentType = MediaMagicBytes.sniffImageContentType(original);
+        }
+        if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
+            return null;
+        }
+        return new StoredImage(original, contentType);
+    }
+
+    /**
+     * Startup/idempotent: backfills {@code width}/{@code height} on IMAGE rows saved before
+     * those columns existed, so every listing benefits from server-known dimensions, not just
+     * ones re-saved going forward. Safe on every boot — only touches rows still missing a size.
+     * @return number of rows updated
+     */
+    @Transactional
+    public int backfillMediaDimensions() {
+        int updated = 0;
+        for (CarMedia media : carMediaRepository.findByMediaTypeAndWidthIsNull(MediaType.IMAGE)) {
+            MediaImageProbe.Dimensions dimensions = probeDimensions(media.getUrl());
+            if (dimensions == null) {
+                continue;
+            }
+            media.setWidth(dimensions.width());
+            media.setHeight(dimensions.height());
+            carMediaRepository.save(media);
+            updated++;
+        }
+        return updated;
     }
 
     /**

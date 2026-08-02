@@ -43,6 +43,12 @@ public class CarMedia {
     private Long fileSizeBytes;
     private String contentType;
 
+    /** Natural pixel size — lets the frontend size the display frame before
+     * the image itself has downloaded. Null for rows created before this
+     * column existed. */
+    private Integer width;
+    private Integer height;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id", nullable = false)
     private Car car;

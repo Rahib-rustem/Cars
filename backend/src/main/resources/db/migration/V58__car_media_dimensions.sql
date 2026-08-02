@@ -1,0 +1,3 @@
+ALTER TABLE car_media
+    ADD COLUMN width  INTEGER NULL,
+    ADD COLUMN height INTEGER NULL;

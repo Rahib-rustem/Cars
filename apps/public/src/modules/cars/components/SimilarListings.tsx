@@ -57,7 +57,7 @@ export async function SimilarListings({ car }: SimilarListingsProps) {
     : makeHubPath(car.make);
 
   return (
-    <section className="mt-12 border-t border-gray-100 pt-10">
+    <section className="mt-8 border-t border-gray-100 pt-6">
       <div className="mb-6 flex items-end justify-between gap-4">
         <h2 className="text-xl font-bold text-gray-900">{t('car.similar')}</h2>
         <Link
