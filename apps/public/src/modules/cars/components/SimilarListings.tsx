@@ -68,7 +68,7 @@ export async function SimilarListings({ car }: SimilarListingsProps) {
         </Link>
       </div>
 
-      <ul className="grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4">
         {cars.map((item) => (
           <li key={item.id} className="min-w-0 h-full">
             <CarCard car={item} />

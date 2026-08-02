@@ -10,7 +10,7 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { CarIcon } from '@cars/ui/icons';
+import { CarIcon, EyeIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
@@ -142,13 +142,13 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
       <JsonLd data={[carListingSchema(car)]} />
 
       <article className="mx-auto max-w-7xl px-4 pt-4 pb-8 sm:px-6">
-        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-3 flex items-center justify-between gap-2">
           <Breadcrumbs
             items={crumbItems}
             ariaLabel={t('nav.breadcrumb')}
             className="mb-0"
           />
-          <ListingIdChip listingId={car.id} className="sm:shrink-0" />
+          <ListingIdChip listingId={car.id} className="shrink-0" />
         </div>
 
         {isSold && (
@@ -207,6 +207,10 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </dl>
             </section>
 
+            {!isEmptyHtml(car.description ?? '') && (
+              <CarDescriptionSection html={car.description!} />
+            )}
+
             {extras.length > 0 && (
               <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-extras-heading">
                 <h2 id="car-extras-heading" className="mb-3 font-semibold text-gray-900">{t('car.extras')}</h2>
@@ -220,35 +224,31 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 </ul>
               </section>
             )}
-
-            {!isEmptyHtml(car.description ?? '') && (
-              <CarDescriptionSection html={car.description!} />
-            )}
           </div>
 
           <aside className="space-y-4 lg:sticky lg:top-3 lg:self-start">
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
-              <ListingDetailActions
-                carId={car.id}
-                slug={canonicalSlug}
-                title={`${car.year} ${car.make} ${car.model}`}
-              />
-
-              <div className="mt-4">
+              <div className="flex items-center justify-between gap-3">
                 <p
                   className={cn(
-                    'text-3xl font-bold',
+                    'min-w-0 truncate text-xl font-bold sm:text-2xl',
                     isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
                   )}
                 >
                   {formatPrice(car.price, priceCurrency)}
                 </p>
-                {isSold ? (
-                  <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
-                ) : null}
+                <ListingDetailActions
+                  carId={car.id}
+                  slug={canonicalSlug}
+                  title={`${car.year} ${car.make} ${car.model}`}
+                />
               </div>
+              {isSold ? (
+                <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
+              ) : null}
 
-              <p className="mt-3 text-xs text-gray-400">
+              <p className="mt-3 flex items-center gap-1 text-xs text-gray-400">
+                <EyeIcon size={14} className="shrink-0" />
                 {t('car.views.count', { count: String(car.viewCount) })}
               </p>
 
