@@ -84,6 +84,8 @@ export async function FooterChrome() {
               <li key={link.href}>
                 <Link
                   href={withLocale(locale, link.href)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm text-gray-600 transition-colors hover:text-primary-600"
                 >
                   {t(link.labelKey)}

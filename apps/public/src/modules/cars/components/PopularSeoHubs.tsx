@@ -30,6 +30,8 @@ export async function PopularSeoHubs() {
             <li key={entry.path}>
               <Link
                 href={withLocale(locale, entry.path)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-sm text-gray-600 transition-colors hover:text-primary-600"
               >
                 {entry.name}

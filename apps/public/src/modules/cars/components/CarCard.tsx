@@ -86,10 +86,10 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
     >
       {/* Favorite sits outside the link — avoids nested interactive controls */}
       <div className="absolute right-2 top-2 z-10">
-        <FavoriteButton carId={car.id} size="sm" onChanged={onFavoriteChange} />
+        <FavoriteButton carId={car.id} size="sm" variant="overlay" onChanged={onFavoriteChange} />
       </div>
 
-      <Link href={href} className="flex h-full min-h-0 flex-col">
+      <Link href={href} target="_blank" rel="noopener noreferrer" className="flex h-full min-h-0 flex-col">
         <div className="relative aspect-[4/3] shrink-0 bg-gray-100">
           <div className="absolute inset-0 overflow-hidden rounded-t-lg">
             {imageUrl ? (
