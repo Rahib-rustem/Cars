@@ -13,7 +13,7 @@ export function CarDetailSkeleton() {
       </div>
 
       <div className="mb-6">
-        <Skeleton className="h-8 w-[min(34rem,90%)] sm:h-9" />
+        <Skeleton className="h-7 w-[min(34rem,90%)] sm:h-8" />
       </div>
 
       <div className="grid gap-8 lg:grid-cols-3">
@@ -22,15 +22,17 @@ export function CarDetailSkeleton() {
             className="space-y-3"
             style={{
               ['--hero-h' as string]: 'clamp(320px, 34vw, 480px)',
-              width: 'min(100%, calc(var(--hero-h) * 1.5))',
+              width: 'min(100%, calc(var(--hero-h) * 1.5), 640px)',
             }}
           >
             <div style={{ height: 'var(--hero-h)' }}>
               <Skeleton className="h-full w-full rounded-2xl" />
             </div>
             <div className="flex gap-2">
-              {Array.from({ length: 12 }, (_, i) => (
-                <Skeleton key={i} className="h-12 min-w-0 flex-1 rounded-lg sm:h-14" />
+              {Array.from({ length: 10 }, (_, i) => (
+                <div key={i} className="min-w-0 flex-1" style={{ maxWidth: 84 }}>
+                  <Skeleton className="h-12 w-full rounded-lg sm:h-14" />
+                </div>
               ))}
             </div>
           </div>

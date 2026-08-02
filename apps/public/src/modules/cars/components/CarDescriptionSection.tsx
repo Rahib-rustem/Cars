@@ -1,24 +1,36 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '@/design-system';
-import { RichTextViewer, plainTextFromHtml } from '@cars/ui/rich-text-editor';
+import { RichTextViewer } from '@cars/ui/rich-text-editor';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface CarDescriptionSectionProps {
   html: string;
 }
 
-const COLLAPSED_TEXT_LIMIT = 340;
+/** Collapsed height target (~6 lines). Content taller than this by more than
+ * COLLAPSE_TOLERANCE_PX gets a "read more" affordance — anything closer just
+ * renders in full, so we never collapse text that barely needed it. Measured
+ * against the real rendered height (scrollHeight), not a character-count
+ * guess, since bullet-heavy descriptions wrap very differently than prose. */
+const COLLAPSED_HEIGHT_PX = 152;
+const COLLAPSE_TOLERANCE_PX = 32;
+const FADE_HEIGHT_PX = 32;
 
 export function CarDescriptionSection({ html }: CarDescriptionSectionProps) {
   const { t } = useI18n();
   const [expanded, setExpanded] = useState(false);
+  const [shouldCollapse, setShouldCollapse] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
 
-  const shouldCollapse = useMemo(
-    () => plainTextFromHtml(html).length > COLLAPSED_TEXT_LIMIT,
-    [html],
-  );
+  useLayoutEffect(() => {
+    const el = contentRef.current;
+    if (!el) return;
+    setShouldCollapse(el.scrollHeight > COLLAPSED_HEIGHT_PX + COLLAPSE_TOLERANCE_PX);
+  }, [html]);
+
+  const collapsed = shouldCollapse && !expanded;
 
   return (
     <section
@@ -30,14 +42,19 @@ export function CarDescriptionSection({ html }: CarDescriptionSectionProps) {
       </h2>
 
       <div className="relative">
-        <div className={!expanded && shouldCollapse ? 'max-h-40 overflow-hidden' : undefined}>
+        <div
+          ref={contentRef}
+          className={collapsed ? 'overflow-hidden' : undefined}
+          style={collapsed ? { maxHeight: COLLAPSED_HEIGHT_PX } : undefined}
+        >
           <RichTextViewer html={html} />
         </div>
 
-        {!expanded && shouldCollapse ? (
+        {collapsed ? (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/95 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-white to-transparent"
+            style={{ height: FADE_HEIGHT_PX }}
           />
         ) : null}
       </div>
@@ -46,7 +63,7 @@ export function CarDescriptionSection({ html }: CarDescriptionSectionProps) {
         <Button
           type="button"
           variant="ghost"
-          className="mt-3 px-0 text-primary-600 hover:bg-transparent hover:text-primary-700"
+          className="mt-2 px-0 text-primary-600 hover:bg-transparent hover:text-primary-700"
           onClick={() => setExpanded((value) => !value)}
         >
           {expanded ? t('car.description.showLess') : t('car.description.showMore')}

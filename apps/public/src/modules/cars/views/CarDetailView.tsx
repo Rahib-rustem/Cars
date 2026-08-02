@@ -168,7 +168,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
             )}
             <ListingDetailBadges car={car} />
           </div>
-          <h1 className="mt-3 text-2xl font-bold text-gray-900 sm:text-3xl">
+          <h1 className="mt-3 text-xl font-bold text-gray-900 sm:text-2xl">
             {listingTitle}
           </h1>
         </header>

@@ -51,9 +51,10 @@ export interface ListingPhotoGalleryProps {
 }
 
 /** Used only for the first paint, before the strip's real width is measured —
- * matches MAX_VISIBLE_THUMBS below so wide/many-photo listings (the common
- * case) render at their final size immediately, no visible resize jump. */
-const FALLBACK_VISIBLE_THUMBS = 12;
+ * matches how many MIN_THUMB_PX-sized tiles fit the 640px-capped hero width,
+ * so the common case renders at its final size immediately, no visible
+ * resize jump. */
+const FALLBACK_VISIBLE_THUMBS = 10;
 const THUMB_GAP_PX = 8;
 
 const DEFAULT_LABELS: ListingPhotoGalleryLabels = {
@@ -214,17 +215,22 @@ function useSwipe(onSwipeLeft: () => void, onSwipeRight: () => void, enabled: bo
   };
 }
 
-/** Nominal thumbnail size just to pick a thumbnail *count* — actual width is
- * flexed (see the `flex-1` thumbnails below) so the row always fills the
- * strip's real width edge to edge, with no leftover gap after the last one. */
-const NOMINAL_THUMB_PX = 44;
-/** Hard ceiling so a long photo set never squeezes thumbnails into thin
- * slivers — extras fold into the "+N" overflow tile instead. */
-const MAX_VISIBLE_THUMBS = 12;
+/** Thumbnails flex to fill the strip edge to edge (matching the hero above),
+ * but are bounded to a [MIN_THUMB_PX, MAX_THUMB_PX] range so neither extreme
+ * looks wrong: few photos stop growing at MAX_THUMB_PX instead of stretching
+ * into huge tiles, and many photos stop being handed out once the count would
+ * push tiles below MIN_THUMB_PX — the rest fold into the "+N" tile instead.
+ * Whatever count IS visible always flexes to fill the row exactly, no gap. */
+const MIN_THUMB_PX = 56;
+const MAX_THUMB_PX = 84;
+/** Sanity ceiling so an extreme photo count doesn't tile forever on very wide
+ * screens — in practice `useResponsiveThumbCount` almost always caps sooner. */
+const MAX_VISIBLE_THUMBS = 14;
 
 /**
- * How many thumbnails to show so the row spans edge to edge (matching the
- * hero image above it) instead of a hardcoded count leaving a gap.
+ * How many thumbnails to show so the row spans edge to edge without any tile
+ * dropping below MIN_THUMB_PX — the count adapts to available space, the
+ * tiles themselves flex (see `flex-1` below) within a bounded size range.
  */
 function useResponsiveThumbCount(
   containerRef: React.RefObject<HTMLDivElement | null>,
@@ -240,7 +246,7 @@ function useResponsiveThumbCount(
     const recompute = () => {
       const containerWidth = container.clientWidth;
       if (!containerWidth) return;
-      const fit = Math.round((containerWidth + THUMB_GAP_PX) / (NOMINAL_THUMB_PX + THUMB_GAP_PX));
+      const fit = Math.floor((containerWidth + THUMB_GAP_PX) / (MIN_THUMB_PX + THUMB_GAP_PX));
       setCount(Math.min(MAX_VISIBLE_THUMBS, Math.max(1, fit)));
     };
 
@@ -431,6 +437,7 @@ function ThumbnailStrip({
                       active ? 'opacity-100' : 'opacity-70 hover:opacity-100 focus-visible:opacity-100',
                     ),
               )}
+              style={!isLightbox ? { maxWidth: MAX_THUMB_PX } : undefined}
             >
               <span
                 className={cn(
@@ -699,7 +706,7 @@ export function ListingPhotoGallery({
           className="space-y-3"
           style={{
             ['--hero-h' as string]: 'clamp(320px, 34vw, 480px)',
-            width: 'min(100%, calc(var(--hero-h) * 1.5))',
+            width: 'min(100%, calc(var(--hero-h) * 1.5), 640px)',
           }}
         >
         <div className="group relative" {...swipe}>
