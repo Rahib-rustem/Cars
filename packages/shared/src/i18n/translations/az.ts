@@ -103,6 +103,8 @@ const az = {
   'auth.name.last':  'Soyad',
 
   // ── Auth — OTP ────────────────────────────────────────────────
+  'auth.quickLogin.title':  'Davam etmək üçün daxil olun',
+  'auth.quickLogin.hint':   'Mobil nömrənizi daxil edin — SMS kodu göndərəcəyik.',
   'auth.otp.send':          'Kod al',
   'auth.otp.confirm':       'Təsdiq et',
   'auth.otp.verify':        'Kodu təsdiq et',
@@ -483,8 +485,11 @@ const az = {
   'listing.filters.mobileTitle':      'Filtrlər',
   'listing.filters.showResults':      'Elanları göstər',
   'listing.report.action':            'Elanı şikayət et',
-  'listing.report.emailSubject':      'Pozuntu',
-  'listing.report.emailBody':         'Şübhəli elan haqqında qısa qeyd yazın:',
+  'listing.report.placeholder':       'Problemi qısaca izah edin...',
+  'listing.report.messageRequired':   'Zəhmət olmasa qısa izahat yazın',
+  'listing.report.submit':            'Göndər',
+  'listing.report.successTitle':      'Şikayətiniz göndərildi',
+  'listing.report.successHint':       'Təşəkkür edirik, ən qısa zamanda araşdıracağıq.',
   'listing.filters.reset':            'Sıfırla',
   'listing.filters.conditionAll':     'Hamısı',
   'listing.filters.conditionNew':     'Yeni',

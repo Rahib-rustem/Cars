@@ -2,7 +2,9 @@
 
 import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
 import { ShareListingButton } from './ShareListingButton';
-import { ReportListingButton } from './ReportListingButton';
+// TODO: re-enable once SMS/OTP is production-ready — the report flow's guest
+// path depends on it. See ReportListingButton / ReportListingModal.
+// import { ReportListingButton } from './ReportListingButton';
 
 interface ListingDetailActionsProps {
   carId: number;
@@ -15,7 +17,7 @@ export function ListingDetailActions({ carId, slug, title }: ListingDetailAction
     <div className="mt-4 flex flex-wrap items-center gap-2">
       <FavoriteButton carId={carId} />
       <ShareListingButton title={title} slug={slug} />
-      <ReportListingButton slug={slug} />
+      {/* <ReportListingButton carId={carId} /> */}
     </div>
   );
 }

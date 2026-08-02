@@ -9,6 +9,7 @@ import com.cars.car.CarRepository;
 import com.cars.car.CarService;
 import com.cars.dealer.ImporterApplicationRepository;
 import com.cars.inquiry.InquiryRepository;
+import com.cars.report.ListingReportRepository;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,7 @@ public class UserDataDeletionService {
     private final CarRepository carRepository;
     private final CarService carService;
     private final InquiryRepository inquiryRepository;
+    private final ListingReportRepository listingReportRepository;
     private final ImporterApplicationRepository importerApplicationRepository;
     private final OtpRepository otpRepository;
     private final PasswordResetTokenRepository passwordResetTokenRepository;
@@ -45,6 +47,7 @@ public class UserDataDeletionService {
         otpRepository.deleteByPhone(phone);
         passwordResetTokenRepository.deleteByUser_Id(userId);
         inquiryRepository.deleteByBuyerId(userId);
+        listingReportRepository.deleteByReporterId(userId);
         aiModerationEventRepository.deleteByUserId(userId);
         aiUsageLogRepository.deleteByUserId(userId);
         importerApplicationRepository.deleteByUserId(userId);
