@@ -15,3 +15,5 @@ backend/target/
 apps/e2e/test-results/
 apps/e2e/playwright-report/
 apps/e2e/.auth/
+
+.DS_Store
