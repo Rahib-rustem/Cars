@@ -213,7 +213,7 @@ public class AdminService {
     public void deleteCar(Long id) {
         Car car = getCarOrThrow(id);
         frontendRevalidateService.revalidateCarListing(car);
-        carRepository.delete(car);
+        carService.deleteCarAsAdmin(id);
     }
 
     @Transactional
@@ -238,7 +238,7 @@ public class AdminService {
             Car car = carRepository.findById(id).orElse(null);
             if (car != null) {
                 frontendRevalidateService.revalidateCarListing(car);
-                carRepository.delete(car);
+                carService.deleteCarAsAdmin(id);
                 count++;
             }
         }

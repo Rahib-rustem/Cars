@@ -451,10 +451,21 @@ public class CarService {
         }
     }
 
+    /** Deletes every stored (S3/local) media object for a listing — best-effort, called by
+     * every path that permanently removes a car row, so none of them orphan storage. */
+    private void purgeStoredMedia(Long carId) {
+        for (CarMedia media : carMediaRepository.findByCarIdOrderByDisplayOrderAsc(carId)) {
+            if (media.getS3Key() != null && !media.getS3Key().isBlank()) {
+                mediaService.deleteStoredObject(media.getS3Key());
+            }
+        }
+    }
+
     @Transactional
     public void deleteCarAsAdmin(Long id) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
+        purgeStoredMedia(id);
         carRepository.delete(car);
     }
 
@@ -467,6 +478,7 @@ public class CarService {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
 
+        purgeStoredMedia(id);
         carRepository.delete(car);
     }
 
@@ -478,11 +490,7 @@ public class CarService {
             return;
         }
         frontendRevalidateService.revalidateCarListing(car);
-        for (CarMedia media : carMediaRepository.findByCarIdOrderByDisplayOrderAsc(carId)) {
-            if (media.getS3Key() != null && !media.getS3Key().isBlank()) {
-                mediaService.deleteStoredObject(media.getS3Key());
-            }
-        }
+        purgeStoredMedia(carId);
         carRepository.delete(car);
     }
 
