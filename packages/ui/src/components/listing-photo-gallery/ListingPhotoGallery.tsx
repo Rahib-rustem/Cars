@@ -54,8 +54,10 @@ export interface ListingPhotoGalleryProps {
  * matches how many MIN_THUMB_PX-sized tiles fit the 640px-capped hero width,
  * so the common case renders at its final size immediately, no visible
  * resize jump. */
-const FALLBACK_VISIBLE_THUMBS = 10;
-const THUMB_GAP_PX = 8;
+const FALLBACK_VISIBLE_THUMBS = 9;
+/** Matches the inline strip's `gap-0.5` — turbo.az packs its thumbnails with
+ * almost no gap, tighter than the lightbox strip's `gap-2`. */
+const THUMB_GAP_PX = 2;
 
 const DEFAULT_LABELS: ListingPhotoGalleryLabels = {
   previous: 'Previous',
@@ -221,7 +223,8 @@ function useSwipe(onSwipeLeft: () => void, onSwipeRight: () => void, enabled: bo
  * into huge tiles, and many photos stop being handed out once the count would
  * push tiles below MIN_THUMB_PX — the rest fold into the "+N" tile instead.
  * Whatever count IS visible always flexes to fill the row exactly, no gap. */
-const MIN_THUMB_PX = 56;
+/** Matches turbo.az's own measured minimum thumbnail width. */
+const MIN_THUMB_PX = 69.33;
 const MAX_THUMB_PX = 84;
 /** Sanity ceiling so an extreme photo count doesn't tile forever on very wide
  * screens — in practice `useResponsiveThumbCount` almost always caps sooner. */
@@ -397,10 +400,10 @@ function ThumbnailStrip({
         role="tablist"
         aria-label={labels.thumbnails}
         className={cn(
-          'flex gap-2 py-0.5',
+          'flex py-0.5',
           isLightbox
-            ? 'overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
-            : 'overflow-hidden',
+            ? 'gap-2 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+            : 'gap-0.5 overflow-hidden',
         )}
       >
         {visibleThumbs.map(({ photo, photoIndex, extraCount }) => {

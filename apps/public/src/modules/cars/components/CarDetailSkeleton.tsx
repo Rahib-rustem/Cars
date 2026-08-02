@@ -28,8 +28,8 @@ export function CarDetailSkeleton() {
             <div style={{ height: 'var(--hero-h)' }}>
               <Skeleton className="h-full w-full rounded-2xl" />
             </div>
-            <div className="flex gap-2">
-              {Array.from({ length: 10 }, (_, i) => (
+            <div className="flex gap-0.5">
+              {Array.from({ length: 9 }, (_, i) => (
                 <div key={i} className="min-w-0 flex-1" style={{ maxWidth: 84 }}>
                   <Skeleton className="h-12 w-full rounded-lg sm:h-14" />
                 </div>
