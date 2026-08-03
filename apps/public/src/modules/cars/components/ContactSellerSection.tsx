@@ -44,7 +44,13 @@ export function ContactSellerSection({
   locationHref,
 }: Props) {
   const { t } = useI18n();
-  const { user, isAuthenticated, isLoading: authLoading, login } = useAuth();
+  const { user, isAuthenticated, authHint, login } = useAuth();
+  // True only for the brief window where a session is expected (cookie hint, from SSR or a
+  // prior login) but the cached profile hasn't been restored into `user` yet — that restore
+  // is synchronous (useLayoutEffect, before paint), so this resolves immediately once it
+  // runs. Gating on the full network-validated isLoading instead would wait for the /auth/me
+  // round-trip, which is slower — that's what caused the visible empty-then-filled gap here.
+  const authPending = authHint && !user;
   const [draft, setDraft] = useState('');
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
@@ -152,10 +158,9 @@ export function ContactSellerSection({
     await sendMessage(pendingMessage || draft);
   }
 
-  // Wait for the auth bootstrap to settle before committing to a render — otherwise this
-  // briefly renders the guest contact card (isOwnListing reads false until `user` resolves),
-  // then unmounts once ownership is confirmed, reading as the section "flashing" on load.
-  if (authLoading) {
+  // See authPending comment above — avoids rendering the guest contact card before we
+  // actually know whether this viewer is the owner.
+  if (authPending) {
     return null;
   }
 

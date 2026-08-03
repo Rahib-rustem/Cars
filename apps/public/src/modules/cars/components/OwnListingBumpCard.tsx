@@ -15,7 +15,7 @@ interface OwnListingBumpCardProps {
 /** Shows the bump control on a listing's own detail page, but only to whoever owns it —
  * same ownership check as ContactSellerSection (which hides itself for the same case). */
 export function OwnListingBumpCard({ carId, createdAt, bumpedAt, dealerId, ownerId }: OwnListingBumpCardProps) {
-  const { user, isLoading: authLoading } = useAuth();
+  const { user, authHint } = useAuth();
   const [currentBumpedAt, setCurrentBumpedAt] = useState(bumpedAt);
 
   const isOwnListing =
@@ -23,9 +23,11 @@ export function OwnListingBumpCard({ carId, createdAt, bumpedAt, dealerId, owner
     ((dealerId != null && user?.dealerId != null && user.dealerId === dealerId) ||
       (ownerId != null && user?.id === ownerId));
 
-  // Same auth-bootstrap guard as ContactSellerSection — avoids popping in right after the
-  // page settles (and, together with that guard, avoids the two cards swapping visibly).
-  if (authLoading || !isOwnListing) return null;
+  // See the matching comment in ContactSellerSection — gates on the cached-profile restore
+  // (synchronous, pre-paint) rather than full network-validated isLoading (which is slower
+  // and was leaving a visible empty gap where this card should be right after the skeleton).
+  const authPending = authHint && !user;
+  if (authPending || !isOwnListing) return null;
 
   return (
     <BumpListingButton
