@@ -22,6 +22,7 @@ public class InquiryResponse {
     private boolean read;
     private boolean canSend;
     private boolean awaitingYourReply;
+    private InquirySender viewerRole;
     private Long carId;
     private String carTitle;
     private String carSlug;
@@ -52,9 +53,10 @@ public class InquiryResponse {
                 .contactName(contact.name())
                 .contactEmail(contact.email())
                 .contactPhone(contact.phone())
-                .read(inquiry.isRead())
+                .read(readForViewer(inquiry, viewerRole))
                 .canSend(true)
                 .awaitingYourReply(awaitingYourReply)
+                .viewerRole(viewerRole)
                 .carId(carMeta.id())
                 .carTitle(carMeta.title())
                 .carSlug(carMeta.slug())
@@ -77,9 +79,10 @@ public class InquiryResponse {
                 .contactName(contact.name())
                 .contactEmail(contact.email())
                 .contactPhone(contact.phone())
-                .read(inquiry.isRead())
+                .read(readForViewer(inquiry, viewerRole))
                 .canSend(true)
                 .awaitingYourReply(awaitingYourReply)
+                .viewerRole(viewerRole)
                 .carId(carMeta.id())
                 .carTitle(carMeta.title())
                 .carSlug(carMeta.slug())
@@ -88,6 +91,11 @@ public class InquiryResponse {
                 .lastMessageAt(inquiry.getLastMessageAt())
                 .messages(List.of())
                 .build();
+    }
+
+    /** Each side has its own unread flag — seller uses `read`, buyer uses `buyerRead`. */
+    private static boolean readForViewer(Inquiry inquiry, InquirySender viewerRole) {
+        return viewerRole == InquirySender.SELLER ? inquiry.isRead() : inquiry.isBuyerRead();
     }
 
     /** Seller sees buyer contact; buyer sees listing seller. */

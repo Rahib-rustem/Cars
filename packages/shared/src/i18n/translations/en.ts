@@ -735,6 +735,7 @@ const en: TranslationDictionary = {
   'inquiry.day.yesterday': 'Yesterday',
   'inquiry.inbox.subtitle': 'Professional messaging with buyers',
   'inquiry.inbox.buyerSubtitle': 'Your conversations with sellers',
+  'inquiry.inbox.myInboxSubtitle': 'All conversations about your listings',
   'inquiry.inbox.empty':   'No inquiries yet',
   'inquiry.inbox.conversations': 'Conversations',
   'inquiry.selectConversation': 'Select a conversation',

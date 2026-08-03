@@ -499,6 +499,7 @@ export interface Inquiry {
   read: boolean;
   canSend?: boolean;
   awaitingYourReply?: boolean;
+  viewerRole?: InquirySender;
   carId: number;
   carTitle?: string;
   carSlug?: string;

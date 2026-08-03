@@ -74,11 +74,11 @@ public class NotificationService {
                 Map.of("carId", carId, "reason", reason));
     }
 
-    public void inquiryReceived(Long dealerUserId, Long inquiryId, String carTitle) {
-        send(dealerUserId, NotificationType.INFO, NotificationCategory.INQUIRY_RECEIVED,
+    public void inquiryReceived(Long sellerUserId, Long inquiryId, String carTitle) {
+        send(sellerUserId, NotificationType.INFO, NotificationCategory.INQUIRY_RECEIVED,
                 "Yeni sorğu",
                 "\"" + carTitle + "\" elanınıza yeni sorğu var.",
-                "/dashboard/inquiries",
+                sellerInquiriesLink(sellerUserId),
                 Map.of("inquiryId", inquiryId));
     }
 
@@ -191,6 +191,14 @@ public class NotificationService {
                 .filter(u -> u.getRole() == Role.DEALER)
                 .map(u -> "/dashboard/listings")
                 .orElse("/account");
+    }
+
+    /** Dealers manage inquiries from their dashboard; private sellers from /account/inquiries. */
+    private String sellerInquiriesLink(Long userId) {
+        return userRepository.findById(userId)
+                .filter(u -> u.getRole() == Role.DEALER)
+                .map(u -> "/dashboard/inquiries")
+                .orElse("/account/inquiries");
     }
 
     private boolean canModerate(User admin) {

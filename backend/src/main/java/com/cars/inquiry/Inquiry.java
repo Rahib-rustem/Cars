@@ -42,6 +42,11 @@ public class Inquiry {
     @Builder.Default
     private boolean read = false;
 
+    /** Mirror of `read` for the buyer side — unread for the buyer (last message from seller). */
+    @Column(name = "buyer_read", nullable = false)
+    @Builder.Default
+    private boolean buyerRead = true;
+
     @Column(name = "last_message_at")
     private LocalDateTime lastMessageAt;
 

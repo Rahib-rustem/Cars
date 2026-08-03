@@ -130,12 +130,39 @@ class InquiryServiceTest {
         User buyer = newUser("buyer");
         Car car = newActiveListing(seller);
         Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam", buyer);
+        assertTrue(thread.isBuyerRead(), "buyer's own message is read for them");
 
         Inquiry replied = inquiryService.postMessage(thread.getId(), "Bəli, satılır", seller);
 
         assertEquals(2, replied.getMessages().size());
         assertEquals(InquirySender.SELLER, replied.getMessages().get(1).getSender());
         assertTrue(replied.isRead(), "read flips true once the seller (owner) has responded");
+        assertFalse(replied.isBuyerRead(), "seller's reply is unread for the buyer until they open it");
+    }
+
+    @Test
+    void buyerRead_symmetricWithSellerRead_perParticipant() {
+        User seller = newUser("seller2");
+        User buyer = newUser("buyer2");
+        Car car = newActiveListing(seller);
+        Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam", buyer);
+        assertFalse(thread.isRead(), "unread for seller — buyer just wrote");
+        assertTrue(thread.isBuyerRead(), "read for buyer — it's their own message");
+
+        // Seller opens it without replying.
+        Inquiry sellerViewed = inquiryService.markAsRead(thread.getId(), seller);
+        assertTrue(sellerViewed.isRead());
+        assertTrue(sellerViewed.isBuyerRead(), "unaffected by the seller marking their own side read");
+
+        // Seller replies.
+        Inquiry replied = inquiryService.postMessage(thread.getId(), "Salam, bəli satılır", seller);
+        assertTrue(replied.isRead());
+        assertFalse(replied.isBuyerRead(), "new seller message is unread for the buyer again");
+
+        // Buyer opens it without replying.
+        Inquiry buyerViewed = inquiryService.markAsRead(thread.getId(), buyer);
+        assertTrue(buyerViewed.isBuyerRead());
+        assertTrue(buyerViewed.isRead(), "unaffected by the buyer marking their own side read");
     }
 
     @Test
@@ -165,18 +192,93 @@ class InquiryServiceTest {
     }
 
     @Test
-    void markAsRead_onlyByOwningSeller() {
+    void getOwnerInquiries_returnsOnlyInquiriesOnThatOwnersListings() {
         User seller = newUser("seller");
+        User otherSeller = newUser("otherSeller");
         User buyer = newUser("buyer");
+        Car car = newActiveListing(seller);
+        Car otherCar = newActiveListing(otherSeller);
+
+        inquiryService.postAsBuyer(car.getId(), "Salam, satılırmı?", buyer);
+        inquiryService.postAsBuyer(otherCar.getId(), "Bu da satılırmı?", buyer);
+
+        var page = inquiryService.getOwnerInquiries(seller.getId(), org.springframework.data.domain.PageRequest.of(0, 20));
+
+        assertEquals(1, page.getTotalElements());
+        assertEquals(car.getId(), page.getContent().get(0).getCar().getId());
+    }
+
+    @Test
+    void getMyInquiries_combinesSentAndReceivedInOneList() {
+        User me = newUser("me");
+        User otherSeller = newUser("otherSeller");
+        User otherBuyer = newUser("otherBuyer");
+        Car myCar = newActiveListing(me);
+        Car theirCar = newActiveListing(otherSeller);
+
+        // I sent this one (as buyer on someone else's car)
+        inquiryService.postAsBuyer(theirCar.getId(), "Salam, satılırmı?", me);
+        // I received this one (as owner of my own car)
+        inquiryService.postAsBuyer(myCar.getId(), "Bu maşın hələ satılırmı?", otherBuyer);
+
+        var page = inquiryService.getMyInquiries(me.getId(), org.springframework.data.domain.PageRequest.of(0, 20));
+
+        assertEquals(2, page.getTotalElements());
+    }
+
+    @Test
+    void countAwaitingMyReply_countsBothDirections() {
+        User me = newUser("me2");
+        User otherSeller = newUser("otherSeller2");
+        User otherBuyer = newUser("otherBuyer2");
+        Car myCar = newActiveListing(me);
+        Car theirCar = newActiveListing(otherSeller);
+
+        // Received: buyer wrote to me, awaiting my reply as seller
+        inquiryService.postAsBuyer(myCar.getId(), "Salam", otherBuyer);
+        assertEquals(1, inquiryService.countAwaitingMyReply(me.getId()));
+
+        // Sent: I wrote to another seller, awaiting their reply — not mine
+        Inquiry sent = inquiryService.postAsBuyer(theirCar.getId(), "Salam", me);
+        assertEquals(1, inquiryService.countAwaitingMyReply(me.getId()));
+
+        // That seller replies — now it's awaiting my reply too
+        inquiryService.postMessage(sent.getId(), "Bəli", otherSeller);
+        assertEquals(2, inquiryService.countAwaitingMyReply(me.getId()));
+    }
+
+    @Test
+    void countAwaitingMyReply_sellerSide_clearsOnMarkAsRead_evenWithoutReplying() {
+        User me = newUser("me3");
+        User buyer = newUser("buyer3");
+        Car myCar = newActiveListing(me);
+
+        Inquiry received = inquiryService.postAsBuyer(myCar.getId(), "Salam", buyer);
+        assertEquals(1, inquiryService.countAwaitingMyReply(me.getId()));
+
+        // Opening the thread marks it read without sending a reply — must clear the count.
+        inquiryService.markAsRead(received.getId(), me);
+        assertEquals(0, inquiryService.countAwaitingMyReply(me.getId()));
+    }
+
+    @Test
+    void markAsRead_byParticipants_deniedForStrangers() {
+        User seller = newUser("seller3");
+        User buyer = newUser("buyer4");
+        User stranger = newUser("stranger2");
         Car car = newActiveListing(seller);
         Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam", buyer);
         assertFalse(thread.isRead());
 
         ApiException ex = assertThrows(ApiException.class,
-                () -> inquiryService.markAsRead(thread.getId(), buyer));
+                () -> inquiryService.markAsRead(thread.getId(), stranger));
         assertEquals(ErrorCode.AUTH_FORBIDDEN, ex.getErrorCode());
 
-        Inquiry marked = inquiryService.markAsRead(thread.getId(), seller);
-        assertTrue(marked.isRead());
+        // Buyer marking their own (already-read) side is a legitimate no-op, not forbidden.
+        Inquiry buyerMarked = inquiryService.markAsRead(thread.getId(), buyer);
+        assertTrue(buyerMarked.isBuyerRead());
+
+        Inquiry sellerMarked = inquiryService.markAsRead(thread.getId(), seller);
+        assertTrue(sellerMarked.isRead());
     }
 }

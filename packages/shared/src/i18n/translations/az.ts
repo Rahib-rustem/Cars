@@ -746,6 +746,7 @@ const az = {
   'inquiry.day.yesterday': 'Dünən',
   'inquiry.inbox.subtitle': 'Alıcılarla peşəkar yazışma',
   'inquiry.inbox.buyerSubtitle': 'Satıcılarla yazışmalarınız',
+  'inquiry.inbox.myInboxSubtitle': 'Elanlarınızla bağlı bütün yazışmalar',
   'inquiry.inbox.empty':   'Hələ heç bir sorğu yoxdur',
   'inquiry.inbox.conversations': 'Söhbətlər',
   'inquiry.selectConversation': 'Söhbət seçin',

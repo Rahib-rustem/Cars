@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { ChatBubbleIcon, HeartIcon, ListIcon, UserIcon } from '@cars/ui/icons';
+import { useInquiriesUnread } from '../contexts/InquiriesUnreadContext';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 interface NavItem {
@@ -25,6 +26,7 @@ const TABS: NavItem[] = [
 export function AccountTabs() {
   const pathname = usePathname();
   const { t } = useI18n();
+  const { unreadCount } = useInquiriesUnread();
 
   return (
     <nav
@@ -33,6 +35,7 @@ export function AccountTabs() {
     >
       {TABS.map(({ href, labelKey, Icon, exact }) => {
         const isActive = exact ? pathname === href : pathname.startsWith(href);
+        const showBadge = href === '/account/inquiries' && unreadCount > 0;
         return (
           <Link
             key={href}
@@ -44,7 +47,14 @@ export function AccountTabs() {
                 : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
             )}
           >
-            <Icon size={16} className={isActive ? 'text-primary-600' : 'text-gray-400'} />
+            <span className="relative">
+              <Icon size={16} className={isActive ? 'text-primary-600' : 'text-gray-400'} />
+              {showBadge && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-semibold leading-none text-white">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
+            </span>
             {t(labelKey)}
           </Link>
         );

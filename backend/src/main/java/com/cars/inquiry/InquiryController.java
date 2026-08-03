@@ -99,7 +99,10 @@ public class InquiryController {
             @PathVariable Long id,
             @AuthenticationPrincipal User user
     ) {
-        return ResponseEntity.ok(
-                InquiryResponse.from(inquiryService.markAsRead(id, user), InquirySender.SELLER));
+        Inquiry thread = inquiryService.markAsRead(id, user);
+        InquirySender role = thread.getBuyer() != null && thread.getBuyer().getId().equals(user.getId())
+                ? InquirySender.BUYER
+                : InquirySender.SELLER;
+        return ResponseEntity.ok(InquiryResponse.from(thread, role));
     }
 }

@@ -1,10 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   EmptyState,
   Alert,
-  Button,
   InquiriesLayoutSkeleton,
 } from '@/design-system';
 import { ChatBubbleIcon, CarIcon } from '@cars/ui/icons';
@@ -13,21 +13,47 @@ import { formatTime } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { InquiryChatPanel } from '@/shared/components/InquiryChatPanel';
 import { ListingImage } from '@/shared/components/ListingImage';
+import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll';
 import { AccountShell } from '../components/AccountShell';
+import { useInquiriesUnread } from '../contexts/InquiriesUnreadContext';
 import { inquiriesApi, type RichInquiry } from '../services/inquiriesApi';
 import { AsyncStatus } from '@cars/types';
-import type { Page } from '@cars/types';
 
 const POLL_MS = 12_000;
+const PAGE_SIZE = 30;
+
+interface PageInfo {
+  number: number;
+  totalPages: number;
+  last: boolean;
+}
+
+/** Merges a freshly-fetched page 0 into the accumulated list: updates fields on items
+ * already loaded (read state, latest message, …), prepends anything new, and keeps
+ * whatever was loaded further down via infinite scroll — a plain replace would otherwise
+ * throw away pages 2+ every time the 12s poll refreshes the top of the list. */
+function mergeLatest(existing: RichInquiry[], fresh: RichInquiry[]): RichInquiry[] {
+  const byId = new Map(existing.map((i) => [i.id, i]));
+  for (const inq of fresh) {
+    byId.set(inq.id, inq);
+  }
+  return Array.from(byId.values()).sort((a, b) => {
+    const aTime = new Date(a.lastMessageAt ?? a.createdAt).getTime();
+    const bTime = new Date(b.lastMessageAt ?? b.createdAt).getTime();
+    return bTime - aTime;
+  });
+}
 
 export function BuyerInquiriesView() {
   const { t, locale } = useI18n();
   const localeTag = locale === 'en' ? 'en-GB' : locale === 'ru' ? 'ru-RU' : 'az-AZ';
-  const [page, setPage] = useState<Page<RichInquiry> | null>(null);
-  const [pageNum, setPageNum] = useState(0);
+  const { decrementLocal } = useInquiriesUnread();
+  const [items, setItems] = useState<RichInquiry[]>([]);
+  const [pageInfo, setPageInfo] = useState<PageInfo | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [threads, setThreads] = useState<Record<number, RichInquiry>>({});
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [loadingThread, setLoadingThread] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [draft, setDraft] = useState('');
@@ -39,16 +65,13 @@ export function BuyerInquiriesView() {
       if (!silent) setLoading(true);
       setErrorMessage('');
       inquiriesApi
-        .getBuyerInquiries({
-          size: '30',
-          page: String(pageNum),
-          sort: 'lastMessageAt,desc',
-        })
+        .getMyInquiries({ size: String(PAGE_SIZE), page: '0', sort: 'lastMessageAt,desc' })
         .then((data) => {
-          setPage(data);
+          setItems((prev) => (silent ? mergeLatest(prev, data.content) : data.content));
+          setPageInfo({ number: data.number, totalPages: data.totalPages, last: data.last });
           setSelectedId((prev) => {
             if (prev && data.content.some((i) => i.id === prev)) return prev;
-            if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
+            if (!silent && typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
               return data.content[0]?.id ?? null;
             }
             return prev;
@@ -61,8 +84,35 @@ export function BuyerInquiriesView() {
           if (!silent) setLoading(false);
         });
     },
-    [pageNum, t],
+    [t],
   );
+
+  const loadMore = useCallback(async () => {
+    if (!pageInfo || pageInfo.last) return;
+    setLoadingMore(true);
+    try {
+      const data = await inquiriesApi.getMyInquiries({
+        size: String(PAGE_SIZE),
+        page: String(pageInfo.number + 1),
+        sort: 'lastMessageAt,desc',
+      });
+      setItems((prev) => {
+        const seen = new Set(prev.map((i) => i.id));
+        return [...prev, ...data.content.filter((i) => !seen.has(i.id))];
+      });
+      setPageInfo({ number: data.number, totalPages: data.totalPages, last: data.last });
+    } catch {
+      // silent — the sentinel just stays in place and retries on next scroll/poll
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [pageInfo]);
+
+  const hasMore = pageInfo != null && !pageInfo.last;
+  const sentinelRef = useInfiniteScroll({
+    enabled: hasMore && !loading && !loadingMore,
+    onLoadMore: loadMore,
+  });
 
   useEffect(() => {
     load();
@@ -78,7 +128,7 @@ export function BuyerInquiriesView() {
     };
   }, [load]);
 
-  const selectedPreview = page?.content.find((i) => i.id === selectedId) ?? null;
+  const selectedPreview = items.find((i) => i.id === selectedId) ?? null;
   const selectedThread = selectedId != null ? threads[selectedId] : null;
 
   useEffect(() => {
@@ -93,8 +143,15 @@ export function BuyerInquiriesView() {
       if (!silent) setLoadingThread(true);
       inquiriesApi
         .getThread(selectedId)
-        .then((full) => {
-          if (!cancelled) setThreads((prev) => ({ ...prev, [selectedId]: full }));
+        .then(async (full) => {
+          if (cancelled) return;
+          setThreads((prev) => ({ ...prev, [selectedId]: full }));
+          if (!full.read) {
+            await inquiriesApi.markRead(selectedId).catch(() => null);
+            if (cancelled) return;
+            decrementLocal();
+            setItems((prev) => prev.map((i) => (i.id === selectedId ? { ...i, read: true } : i)));
+          }
         })
         .catch((err: unknown) => {
           if (!cancelled && !silent) {
@@ -112,7 +169,7 @@ export function BuyerInquiriesView() {
       cancelled = true;
       window.clearInterval(poll);
     };
-  }, [selectedId, t]);
+  }, [selectedId, t, decrementLocal]);
 
   async function handleSend() {
     if (selectedId == null) return;
@@ -126,21 +183,13 @@ export function BuyerInquiriesView() {
     try {
       const updated = await inquiriesApi.postMessage(selectedId, text);
       setThreads((prev) => ({ ...prev, [selectedId]: updated }));
-      setPage((prev) => {
-        if (!prev) return prev;
-        return {
-          ...prev,
-          content: prev.content.map((i) =>
-            i.id === selectedId
-              ? {
-                  ...i,
-                  message: updated.message,
-                  lastMessageAt: updated.lastMessageAt,
-                }
-              : i,
-          ),
-        };
-      });
+      setItems((prev) =>
+        prev.map((i) =>
+          i.id === selectedId
+            ? { ...i, message: updated.message, lastMessageAt: updated.lastMessageAt }
+            : i,
+        ),
+      );
       setDraft('');
       setSendStatus(AsyncStatus.SUCCESS);
     } catch (err: unknown) {
@@ -152,7 +201,7 @@ export function BuyerInquiriesView() {
   return (
     <AccountShell
       title={t('account.inquiries')}
-      subtitle={t('inquiry.inbox.buyerSubtitle')}
+      subtitle={t('inquiry.inbox.myInboxSubtitle')}
       headerClassName={selectedId != null ? 'hidden lg:flex' : undefined}
     >
       <div className="flex min-h-0 flex-1 flex-col gap-4">
@@ -160,7 +209,7 @@ export function BuyerInquiriesView() {
 
         {loading ? (
           <InquiriesLayoutSkeleton />
-        ) : !page || page.empty ? (
+        ) : items.length === 0 ? (
           <EmptyState icon="💬" title={t('common.noResults')} description={t('inquiry.inbox.empty')} />
         ) : (
           <div className="grid h-[min(55vh,32rem)] min-h-0 grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:grid-cols-[22rem_minmax(0,1fr)]">
@@ -173,89 +222,80 @@ export function BuyerInquiriesView() {
                 <p className="text-sm font-semibold text-gray-900">{t('inquiry.inbox.conversations')}</p>
               </div>
               <ul className="min-h-0 flex-1 overflow-y-auto">
-                {page.content.map((inq) => {
+                {items.map((inq) => {
                   const active = selectedId === inq.id;
-                  const label = inq.contactName.trim() || t('inquiry.role.seller');
+                  const counterpartRole = inq.viewerRole === 'SELLER' ? 'inquiry.role.buyer' : 'inquiry.role.seller';
+                  const label = inq.contactName.trim() || t(counterpartRole);
                   const initials = label.slice(0, 2).toUpperCase() || '?';
                   return (
                     <li key={inq.id} className="border-b border-gray-100">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        onClick={() => setSelectedId(inq.id)}
-                        className={`h-auto w-full justify-start rounded-none px-3 py-3 text-left ${
-                          active ? 'bg-gray-100 hover:bg-gray-100' : ''
-                        }`}
-                      >
-                        <div className="flex w-full items-center gap-3">
-                          <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-semibold text-gray-600">
+                      <div className={`flex w-full items-center gap-3 px-3 py-3 ${active ? 'bg-gray-100' : ''}`}>
+                        {/* Not overflow-hidden — the unread dot sits partly outside the
+                            circle's bounds and would get clipped otherwise. */}
+                        <div className="relative shrink-0">
+                          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-200 text-sm font-semibold text-gray-600">
                             {initials}
-                            {inq.awaitingYourReply && (
-                              <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-primary-600" />
-                            )}
                           </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-baseline justify-between gap-2">
-                              <span className="truncate text-[16px] font-medium text-gray-900">{label}</span>
-                              <time
-                                className={`shrink-0 text-[11px] tabular-nums ${
-                                  inq.awaitingYourReply ? 'font-semibold text-primary-600' : 'text-gray-400'
-                                }`}
-                              >
-                                {formatTime(inq.lastMessageAt ?? inq.createdAt, localeTag)}
-                              </time>
-                            </div>
-                            <div className="mt-0.5 flex min-w-0 items-center gap-2">
-                              <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-md bg-gray-100 ring-1 ring-gray-200">
-                                {inq.carImageUrl ? (
-                                  <ListingImage
-                                    src={inq.carImageUrl}
-                                    alt={inq.carTitle}
-                                    fill
-                                    className="object-cover"
-                                    sizes="32px"
-                                  />
-                                ) : (
-                                  <span className="flex h-full w-full items-center justify-center text-gray-400">
-                                    <CarIcon size={14} />
-                                  </span>
-                                )}
-                              </span>
-                              <p className="min-w-0 flex-1 truncate text-[13px] font-medium text-gray-700">
-                                {inq.carTitle}
-                              </p>
-                            </div>
-                            <p className="mt-0.5 truncate text-[13px] text-gray-500">{inq.message}</p>
-                          </div>
+                          {!inq.read && (
+                            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-primary-600" />
+                          )}
                         </div>
-                      </Button>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedId(inq.id)}
+                          className="min-w-0 flex-1 text-left"
+                        >
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="truncate text-[16px] font-medium text-gray-900">{label}</span>
+                            <time
+                              className={`shrink-0 text-[11px] tabular-nums ${
+                                !inq.read ? 'font-semibold text-primary-600' : 'text-gray-400'
+                              }`}
+                            >
+                              {formatTime(inq.lastMessageAt ?? inq.createdAt, localeTag)}
+                            </time>
+                          </div>
+                          <p className="mt-0.5 truncate text-[13px] font-medium text-gray-700">{inq.carTitle}</p>
+                          <p className="mt-0.5 truncate text-[13px] text-gray-500">{inq.message}</p>
+                        </button>
+                        {/* Car thumbnail sits outside the select-conversation button — avoids
+                            nested interactive controls (Link inside button). */}
+                        <Link
+                          href={`/elanlar/${inq.carSlug}`}
+                          aria-label={inq.carTitle}
+                          className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-gray-100 ring-1 ring-gray-200"
+                        >
+                          {inq.carImageUrl ? (
+                            <ListingImage
+                              src={inq.carImageUrl}
+                              alt={inq.carTitle}
+                              fill
+                              className="object-cover"
+                              sizes="44px"
+                            />
+                          ) : (
+                            <span className="flex h-full w-full items-center justify-center text-gray-400">
+                              <CarIcon size={16} />
+                            </span>
+                          )}
+                        </Link>
+                      </div>
                     </li>
                   );
                 })}
+
+                {hasMore && (
+                  <li aria-hidden>
+                    <div ref={sentinelRef} className="h-px w-full" />
+                  </li>
+                )}
+
+                {loadingMore && (
+                  <li className="flex items-center justify-center py-3">
+                    <span className="text-xs text-gray-400">{t('common.loading')}</span>
+                  </li>
+                )}
               </ul>
-              {page.totalPages > 1 && (
-                <div className="flex shrink-0 items-center justify-between gap-2 border-t border-gray-100 px-3 py-2 text-xs text-gray-500">
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    disabled={page.first}
-                    onClick={() => setPageNum((p) => p - 1)}
-                  >
-                    {t('common.previous')}
-                  </Button>
-                  <span>
-                    {page.number + 1}/{page.totalPages}
-                  </span>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    disabled={page.last}
-                    onClick={() => setPageNum((p) => p + 1)}
-                  >
-                    {t('common.next')}
-                  </Button>
-                </div>
-              )}
             </aside>
 
             <section
@@ -271,13 +311,18 @@ export function BuyerInquiriesView() {
                     <ChatBubbleIcon size={28} />
                   </div>
                   <p className="text-base font-medium text-gray-700">{t('inquiry.selectConversation')}</p>
-                  <p className="max-w-xs text-sm text-gray-400">{t('inquiry.selectConversation.buyerHint')}</p>
+                  <p className="max-w-xs text-sm text-gray-400">{t('inquiry.selectConversation.hint')}</p>
                 </div>
               ) : (
                 <InquiryChatPanel
-                  viewer="BUYER"
-                  counterpartName={selectedPreview.contactName.trim() || t('inquiry.role.seller')}
-                  counterpartRole={t('inquiry.role.seller')}
+                  viewer={selectedPreview.viewerRole ?? 'BUYER'}
+                  counterpartName={
+                    selectedPreview.contactName.trim() ||
+                    t(selectedPreview.viewerRole === 'SELLER' ? 'inquiry.role.buyer' : 'inquiry.role.seller')
+                  }
+                  counterpartRole={t(
+                    selectedPreview.viewerRole === 'SELLER' ? 'inquiry.role.buyer' : 'inquiry.role.seller',
+                  )}
                   listingHref={`/elanlar/${selectedPreview.carSlug}`}
                   listingLabel={selectedPreview.carTitle}
                   messages={selectedThread?.messages ?? []}
@@ -289,6 +334,7 @@ export function BuyerInquiriesView() {
                   loading={loadingThread || !selectedThread}
                   phone={selectedPreview.contactPhone}
                   email={selectedPreview.contactEmail}
+                  unread={!selectedPreview.read}
                   onBack={() => setSelectedId(null)}
                   variant="page"
                   className="absolute inset-0 h-auto max-h-none min-h-0"

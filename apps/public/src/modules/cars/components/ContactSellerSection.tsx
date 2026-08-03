@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Button, ChatPanelSkeleton } from '@/design-system';
+import { Button, ChatPanelSkeleton, cn } from '@/design-system';
 import { LocationIcon, MailIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -24,6 +24,10 @@ interface Props {
   ownerId?: number | null;
   location?: string | null;
   locationHref?: string | null;
+  /** Renders without its own card wrapper — for composing inside a parent card (e.g. merged
+   * with the price section). Only applies to the default collapsed view; once a chat opens it
+   * always gets its own full card, since that view needs the extra room regardless. */
+  embedded?: boolean;
 }
 
 function obfuscatePhone(phone: string): string {
@@ -42,6 +46,7 @@ export function ContactSellerSection({
   ownerId,
   location,
   locationHref,
+  embedded = false,
 }: Props) {
   const { t } = useI18n();
   const { user, isAuthenticated, authHint, login } = useAuth();
@@ -60,7 +65,6 @@ export function ContactSellerSection({
   const [loadingThread, setLoadingThread] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
   const [phoneRevealed, setPhoneRevealed] = useState(false);
-  const openedRef = useRef(false);
 
   const isOwnListing =
     Boolean(user) &&
@@ -104,13 +108,15 @@ export function ContactSellerSection({
   const messages = thread?.messages ?? [];
   const name = sellerName?.trim() || t('car.seller.private');
   const roleLabel = showSellerRole ? t('car.seller') : '';
+  const hasUnreadReply = Boolean(thread && !thread.read);
 
-  useEffect(() => {
-    if (messages.length > 0 && !openedRef.current) {
-      openedRef.current = true;
-      setComposerOpen(true);
+  function openComposer() {
+    setComposerOpen(true);
+    if (thread?.id != null && !thread.read) {
+      setThread((prev) => (prev ? { ...prev, read: true } : prev));
+      apiClient.patch(`/inquiries/${thread.id}/read`).catch(() => null);
     }
-  }, [messages.length]);
+  }
 
   async function sendMessage(text: string) {
     setStatus(AsyncStatus.LOADING);
@@ -174,7 +180,13 @@ export function ContactSellerSection({
 
   if (!composerOpen) {
     return (
-      <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-card">
+      <div
+        className={cn(
+          embedded
+            ? 'mt-4 border-t border-gray-100 pt-4'
+            : 'rounded-2xl border border-gray-100 bg-white p-5 shadow-card',
+        )}
+      >
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500">
@@ -228,11 +240,14 @@ export function ContactSellerSection({
           <Button
             type="button"
             size="md"
-            className={sellerPhone ? 'whitespace-nowrap px-3' : 'w-full whitespace-nowrap'}
-            onClick={() => setComposerOpen(true)}
+            className={cn('relative', sellerPhone ? 'whitespace-nowrap px-3' : 'w-full whitespace-nowrap')}
+            onClick={openComposer}
           >
             <MailIcon size={16} className="mr-2" />
             {t('inquiry.message')}
+            {hasUnreadReply && (
+              <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500" />
+            )}
           </Button>
         </div>
       </div>

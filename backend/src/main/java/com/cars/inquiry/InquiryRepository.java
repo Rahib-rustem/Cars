@@ -15,8 +15,29 @@ import java.util.Optional;
 public interface InquiryRepository extends JpaRepository<Inquiry, Long> {
     Page<Inquiry> findByCarDealerId(Long dealerId, Pageable pageable);
 
+    /** Incoming inquiries for a private (non-dealer) seller's own listings — the
+     * BUYER-role equivalent of findByCarDealerId, for individual sellers. */
+    @EntityGraph(attributePaths = {"car", "car.dealer", "car.dealer.user", "car.owner", "car.media"})
+    Page<Inquiry> findByCarOwnerId(Long ownerId, Pageable pageable);
+
     @EntityGraph(attributePaths = {"car", "car.dealer", "car.dealer.user", "car.owner", "car.media"})
     Page<Inquiry> findByBuyerId(Long buyerId, Pageable pageable);
+
+    /** Unified "my messages" for a user — threads where they're the buyer, plus threads on
+     * listings they privately own. Dealer-owned cars have no car.owner, so no double counting
+     * with findByCarDealerId (dealers keep their own dashboard inbox). */
+    @EntityGraph(attributePaths = {"car", "car.dealer", "car.dealer.user", "car.owner", "car.media"})
+    @Query("SELECT i FROM Inquiry i LEFT JOIN i.car c LEFT JOIN c.owner o " +
+            "WHERE i.buyer.id = :userId OR o.id = :userId")
+    Page<Inquiry> findMyInquiries(@Param("userId") Long userId, Pageable pageable);
+
+    /** Threads with something new for this user to see — each side tracks its own unread
+     * flag (buyerRead / read), cleared independently by markAsRead when that participant
+     * opens the thread. */
+    @Query("SELECT COUNT(i) FROM Inquiry i LEFT JOIN i.car c LEFT JOIN c.owner o " +
+            "WHERE (i.buyer.id = :userId AND i.buyerRead = false) " +
+            "OR (o.id = :userId AND i.read = false)")
+    long countAwaitingReplyByUserId(@Param("userId") Long userId);
     Page<Inquiry> findByCarDealerIdAndRead(Long dealerId, boolean read, Pageable pageable);
     long countByCarDealerIdAndReadFalse(Long dealerId);
     long countByCarDealerIdAndCreatedAtAfter(Long dealerId, java.time.LocalDateTime after);

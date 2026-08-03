@@ -84,20 +84,51 @@ public class InquiryService {
         return thread;
     }
 
+    /** Marks the caller's own half of the thread read — buyer and seller each track their own
+     * unread state (`buyerRead` / `read`) independently, so either participant may call this
+     * for their own side. Non-participants are forbidden. */
     @Transactional
     public Inquiry markAsRead(Long id, User user) {
         Inquiry inquiry = inquiryRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.INQUIRY_NOT_FOUND, "id", id));
-        if (user == null || inquiry.getCar() == null || !inquiry.getCar().isOwnedBy(user.getId())) {
+        if (user == null) {
             throw ApiErrors.forbidden(ErrorCode.AUTH_FORBIDDEN);
         }
-        inquiry.setRead(true);
+        boolean isBuyer = inquiry.getBuyer() != null && inquiry.getBuyer().getId().equals(user.getId());
+        boolean isSeller = inquiry.getCar() != null && inquiry.getCar().isOwnedBy(user.getId());
+        if (!isBuyer && !isSeller) {
+            throw ApiErrors.forbidden(ErrorCode.AUTH_FORBIDDEN);
+        }
+        if (isSeller) {
+            inquiry.setRead(true);
+        }
+        if (isBuyer) {
+            inquiry.setBuyerRead(true);
+        }
         inquiryRepository.save(inquiry);
         return reloadWithMessages(inquiry.getId());
     }
 
     public Page<Inquiry> getDealerInquiries(Long dealerId, Pageable pageable) {
         return inquiryRepository.findByCarDealerId(dealerId, pageable);
+    }
+
+    /** Incoming inquiries on a private seller's own (non-dealer) listings. */
+    @Transactional(readOnly = true)
+    public Page<Inquiry> getOwnerInquiries(Long ownerId, Pageable pageable) {
+        return inquiryRepository.findByCarOwnerId(ownerId, pageable);
+    }
+
+    /** Unified inbox: everything the user sent as a buyer plus everything received on their
+     * own (non-dealer) listings, in one chronological list. */
+    @Transactional(readOnly = true)
+    public Page<Inquiry> getMyInquiries(Long userId, Pageable pageable) {
+        return inquiryRepository.findMyInquiries(userId, pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public long countAwaitingMyReply(Long userId) {
+        return inquiryRepository.countAwaitingReplyByUserId(userId);
     }
 
     @Transactional(readOnly = true)
@@ -119,6 +150,7 @@ public class InquiryService {
                 .car(car)
                 .buyer(buyer)
                 .read(false)
+                .buyerRead(true)
                 .lastMessageAt(now)
                 .lastSender(InquirySender.BUYER)
                 .build();
@@ -148,8 +180,10 @@ public class InquiryService {
         thread.setMessage(text);
         thread.setLastMessageAt(now);
         thread.setLastSender(sender);
-        // Seller unread when buyer writes; clear when seller writes
+        // Each side's own unread flag: writing marks your own side read and the other
+        // party's side unread — symmetric for buyer and seller.
         thread.setRead(sender == InquirySender.SELLER);
+        thread.setBuyerRead(sender == InquirySender.BUYER);
         inquiryRepository.save(thread);
 
         var car = thread.getCar();
