@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Button, ChatPanelSkeleton, cn } from '@/design-system';
+import { Button, ChatPanelSkeleton, Skeleton, cn } from '@/design-system';
 import { LocationIcon, MailIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -164,17 +164,40 @@ export function ContactSellerSection({
     await sendMessage(pendingMessage || draft);
   }
 
-  // See authPending comment above — avoids rendering the guest contact card before we
-  // actually know whether this viewer is the owner.
+  // See authPending comment above — we don't yet know whether this viewer is the owner
+  // (who should see nothing here), so a same-shaped skeleton avoids two competing flashes:
+  // an empty gap that suddenly fills in for guests, or a fully-drawn card that then
+  // vanishes for the owner. Either way it resolves within one hydration pass.
   if (authPending) {
-    return null;
+    return (
+      <div className={cn(embedded ? 'mt-4 border-t border-gray-100 pt-4' : 'rounded-2xl border border-gray-100 bg-white p-5 shadow-card')}>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
+            <div>
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="mt-1.5 h-3 w-16" />
+            </div>
+          </div>
+          <Skeleton className="h-5 w-28" />
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <Skeleton className="h-10 rounded-lg" />
+          <Skeleton className="h-10 rounded-lg" />
+        </div>
+      </div>
+    );
   }
 
   if (isOwnListing) {
     return null;
   }
 
-  if (loadingThread && isAuthenticated) {
+  // Only while the composer is actually open — `loadingThread` also runs silently in the
+  // background on mount (to check for an existing thread) and again on every poll tick;
+  // gating on it alone made the collapsed card flip to this skeleton and back on every
+  // load, which read as the whole section flashing open-then-closed.
+  if (composerOpen && loadingThread) {
     return <ChatPanelSkeleton className="rounded-2xl" />;
   }
 

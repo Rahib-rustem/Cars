@@ -192,8 +192,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
           </h1>
         </header>
 
-        <div className="grid gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+        <div className="grid gap-8 lg:grid-cols-7">
+          <div className="lg:col-span-4">
             {galleryItems.length > 0 ? (
               <div className={cn('relative', isSold && '[&_img]:grayscale [&_video]:grayscale')}>
                 <CarPhotoGallery
@@ -219,7 +219,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               lg:grid-cols-3, so the grid falls back to one stacked column — shows contact
               info right below the photos instead of at the very bottom of the page. On
               desktop it takes the 3rd column and spans both content rows. */}
-          <aside className="space-y-4 lg:row-span-2 lg:sticky lg:top-3 lg:self-start">
+          <aside className="space-y-4 lg:col-span-3 lg:row-span-2 lg:sticky lg:top-3 lg:self-start">
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
               <div className="flex items-center justify-between gap-3">
                 <p
@@ -268,6 +268,25 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   ))}
                 </div>
               ) : null}
+
+              {/* Merged into this same card (not a separate box) — the seller/contact block
+                  supplies its own top divider, and disappears together with it when the
+                  viewer is the listing's own owner (see ContactSellerSection's embedded mode). */}
+              {!isSold && (
+                <ContactSellerSection
+                  listingId={car.id}
+                  sellerName={sellerName}
+                  showSellerRole={false}
+                  sellerPhone={sellerPhone}
+                  dealerSlug={car.dealerSlug}
+                  dealerVerified={car.dealerVerified}
+                  dealerId={car.dealerId}
+                  ownerId={car.ownerId}
+                  location={car.location}
+                  locationHref={cityPath}
+                  embedded
+                />
+              )}
             </div>
 
             {isSold ? (
@@ -275,20 +294,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 <p className="font-semibold text-slate-900">{t('status.sold')}</p>
                 <p className="mt-1">{t('car.sold.hint')}</p>
               </div>
-            ) : (
-              <ContactSellerSection
-                listingId={car.id}
-                sellerName={sellerName}
-                showSellerRole={false}
-                sellerPhone={sellerPhone}
-                dealerSlug={car.dealerSlug}
-                dealerVerified={car.dealerVerified}
-                dealerId={car.dealerId}
-                ownerId={car.ownerId}
-                location={car.location}
-                locationHref={cityPath}
-              />
-            )}
+            ) : null}
 
             {!isSold && (
               <OwnListingBumpCard
@@ -299,20 +305,21 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 ownerId={car.ownerId}
               />
             )}
-          </aside>
 
-          <div className="space-y-6 lg:col-span-2">
             <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-specs-heading">
-              <h2 id="car-specs-heading" className="mb-4 font-semibold text-gray-900">{t('car.specs')}</h2>
-              <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              <h2 id="car-specs-heading" className="mb-3 font-semibold text-gray-900">{t('car.specs')}</h2>
+              <dl className="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
                 {specs.map((s) => (
                   <div key={s.label}>
                     <dt className="text-xs text-gray-500">{s.label}</dt>
-                    <dd className="mt-0.5 break-words font-medium text-gray-900">{s.value}</dd>
+                    <dd className="mt-0.5 truncate font-medium text-gray-900">{s.value}</dd>
                   </div>
                 ))}
               </dl>
             </section>
+          </aside>
+
+          <div className="space-y-6 lg:col-span-4">
 
             {!isEmptyHtml(car.description ?? '') && (
               <CarDescriptionSection html={car.description!} />

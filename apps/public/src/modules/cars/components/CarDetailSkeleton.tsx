@@ -16,8 +16,8 @@ export function CarDetailSkeleton() {
         <Skeleton className="h-7 w-[min(34rem,90%)] sm:h-8" />
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid gap-8 lg:grid-cols-7">
+        <div className="lg:col-span-4">
           <div
             className="space-y-3"
             style={{
@@ -38,10 +38,11 @@ export function CarDetailSkeleton() {
           </div>
         </div>
 
-        {/* Same order as the real page: contact card comes right after the gallery in
-            DOM order, so mobile's single-column fallback shows it before specs/description. */}
-        <aside className="space-y-4 lg:row-span-2 lg:sticky lg:top-3 lg:self-start">
+        {/* Same order as the real page: this card comes right after the gallery in DOM
+            order, so mobile's single-column fallback shows it before description/extras. */}
+        <aside className="space-y-4 lg:col-span-3 lg:row-span-2 lg:sticky lg:top-3 lg:self-start">
           <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
+            {/* price row */}
             <div className="flex items-center justify-between gap-3">
               <Skeleton className="h-8 w-32" />
               <div className="flex shrink-0 items-center gap-2">
@@ -49,36 +50,45 @@ export function CarDetailSkeleton() {
                 <Skeleton className="h-9 w-24 rounded-full" />
               </div>
             </div>
+            {/* view count */}
             <Skeleton className="mt-3 h-4 w-24" />
+            {/* published date */}
             <div className="mt-4 space-y-2 border-t border-gray-100 pt-4">
               <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-full" />
+            </div>
+            {/* contact composer (collapsed) — avatar, name, location, phone chip, message button */}
+            <div className="mt-4 border-t border-gray-100 pt-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
+                  <div>
+                    <Skeleton className="h-4 w-24" />
+                    <Skeleton className="mt-1.5 h-3 w-16" />
+                  </div>
+                </div>
+                <Skeleton className="h-5 w-28" />
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <Skeleton className="h-10 rounded-lg" />
+                <Skeleton className="h-10 rounded-lg" />
+              </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-card">
-            <Skeleton className="h-4 w-16" />
-            <Skeleton className="mt-2 h-5 w-28" />
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <Skeleton className="h-10 rounded-xl" />
-              <Skeleton className="h-10 rounded-xl" />
-            </div>
-          </div>
-        </aside>
-
-        <div className="space-y-6 lg:col-span-2">
           <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
-            <Skeleton className="mb-5 h-6 w-44" />
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-              {Array.from({ length: 12 }, (_, i) => (
+            <Skeleton className="mb-3 h-5 w-40" />
+            <dl className="grid grid-cols-3 gap-x-4 gap-y-3">
+              {Array.from({ length: 18 }, (_, i) => (
                 <div key={i}>
-                  <Skeleton className="h-3 w-20" />
-                  <Skeleton className="mt-2 h-5 w-24" />
+                  <Skeleton className="h-3 w-14" />
+                  <Skeleton className="mt-1.5 h-4 w-16" />
                 </div>
               ))}
-            </div>
+            </dl>
           </section>
+        </aside>
 
+        <div className="space-y-6 lg:col-span-4">
           <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
             <Skeleton className="mb-4 h-6 w-20" />
             <Skeleton className="h-4 w-full" />

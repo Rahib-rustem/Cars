@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Skeleton } from '@/design-system';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { BumpListingButton } from '@/shared/components/BumpListingButton';
 
@@ -26,8 +27,22 @@ export function OwnListingBumpCard({ carId, createdAt, bumpedAt, dealerId, owner
   // See the matching comment in ContactSellerSection — gates on the cached-profile restore
   // (synchronous, pre-paint) rather than full network-validated isLoading (which is slower
   // and was leaving a visible empty gap where this card should be right after the skeleton).
+  // While pending we don't yet know if this viewer owns the listing, so a same-shaped
+  // skeleton avoids a bare card popping in fully-formed once resolved.
   const authPending = authHint && !user;
-  if (authPending || !isOwnListing) return null;
+  if (authPending) {
+    return (
+      <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-card">
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-4 w-4 rounded" />
+          <Skeleton className="h-4 w-32" />
+        </div>
+        <Skeleton className="mt-2 h-3 w-full" />
+        <Skeleton className="mt-3 h-9 w-full rounded-lg" />
+      </div>
+    );
+  }
+  if (!isOwnListing) return null;
 
   return (
     <BumpListingButton
