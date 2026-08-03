@@ -34,7 +34,9 @@ import argparse
 import http.cookiejar
 import json
 import os
+import random
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -69,7 +71,10 @@ META_RE = re.compile(
 )
 PROPERTY_RE = re.compile(
     r'product-properties__i-name">(?P<name>[^<]+)</span>'
-    r'<span class="product-properties__i-value">(?P<value>[^<]+)</span>',
+    # Value is usually plain text, but some fields (seat count observed so far) wrap
+    # it in an extra nested span (source's own i18n-fallback markup) — match up to
+    # the value span's real close (</span></div>) and strip any inner tags after.
+    r'<span class="product-properties__i-value">(?P<value>.*?)</span>\s*</div>',
     re.IGNORECASE,
 )
 LISTING_LINK_RE = re.compile(r'href="(/autos/(\d+)-[^"/]+)"')
@@ -154,6 +159,94 @@ DRIVETRAIN_MAP = {
     "tam": "Tam",
 }
 
+# legacy_source_id values for vehicle_reference_options(option_type='MARKET') — matches
+# source's own "Hansı bazar üçün yığılıb" dropdown 1:1, see docs/VEHICLE_CATALOG.md.
+MARKET_NAME_TO_ID = {
+    "amerika": "1",
+    "avropa": "2",
+    "yaponiya": "4",
+    "koreya": "5",
+    "dubay": "6",
+    "rəsmi diler": "7",
+    "resmi diler": "7",
+    "rusiya": "8",
+    "digər": "9",
+    "diger": "9",
+    "çin": "42",
+    "cin": "42",
+}
+
+SEED_FIRST_NAMES = [
+    "Elvin", "Kamran", "Vüsal", "Orxan", "Tural", "Rəşad", "Anar", "Elşən",
+    "Nicat", "Emin", "Ruslan", "Fərid", "Kənan", "Murad", "Samir", "Vüqar",
+    "Aysel", "Günel", "Leyla", "Nərmin", "Səbinə", "Türkan", "Xəyalə", "Zeynəb",
+]
+SEED_LAST_NAMES = [
+    "Məmmədov", "Əliyev", "Hüseynov", "Quliyev", "İsmayılov", "Rəhimov",
+    "Abbasov", "Cəfərov", "Nəbiyev", "Vəliyev", "Səfərov", "Hacıyev",
+    "Məmmədova", "Əliyeva", "Hüseynova", "Quliyeva", "Rəhimova", "Vəliyeva",
+]
+SEED_MOBILE_PREFIXES = ["50", "51", "55", "70", "77", "99"]
+
+
+def sql_escape(value: str) -> str:
+    return value.replace("'", "''")
+
+
+def run_psql(sql: str) -> str:
+    """Direct DB write for things the admin REST API doesn't expose (owning-user creation
+    and car->owner linking). Local dev only — same pattern as seed-real-salons.py."""
+    env = os.environ.copy()
+    env["PGPASSWORD"] = os.getenv("DB_PASSWORD", "postgres")
+    result = subprocess.run(
+        [
+            "psql",
+            "-h", os.getenv("DB_HOST", "localhost"),
+            "-U", os.getenv("DB_USERNAME", "postgres"),
+            "-d", os.getenv("DB_NAME", "carsdb"),
+            "-t", "-A",
+            "-c", sql,
+        ],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr or result.stdout)
+    return result.stdout.strip()
+
+
+_used_seed_phones: set[str] = set()
+
+
+def random_seed_identity() -> tuple[str, str, str, str]:
+    """Returns (first_name, last_name, phone, email) — unique within this run."""
+    while True:
+        first = random.choice(SEED_FIRST_NAMES)
+        last = random.choice(SEED_LAST_NAMES)
+        phone = f"+994{random.choice(SEED_MOBILE_PREFIXES)}{random.randint(0, 9_999_999):07d}"
+        if phone not in _used_seed_phones:
+            _used_seed_phones.add(phone)
+            email = f"seed-{phone.lstrip('+')}@avtoline-import.local"
+            return first, last, phone, email
+
+
+def create_seed_user(first_name: str, last_name: str, phone: str, email: str) -> int:
+    """Real BUYER account per imported listing (random name/phone) — same shape as an
+    OTP-registered user (empty password, phone_verified=true, no login-by-password)."""
+    sql = f"""
+    INSERT INTO users (first_name, last_name, email, password, phone, role, enabled, phone_verified, created_at, updated_at)
+    VALUES ('{sql_escape(first_name)}', '{sql_escape(last_name)}', '{sql_escape(email)}', '', '{sql_escape(phone)}', 'BUYER', true, true, NOW(), NOW())
+    RETURNING id;
+    """
+    # psql -t still prints a trailing "INSERT 0 1" status line after the RETURNING value —
+    # the id is always the first line.
+    return int(run_psql(sql).splitlines()[0])
+
+
+def link_car_owner(car_id: int, user_id: int) -> None:
+    run_psql(f"UPDATE cars SET owner_id = {int(user_id)} WHERE id = {int(car_id)};")
+
 
 @dataclass
 class SourceListing:
@@ -177,7 +270,9 @@ class SourceListing:
     engine_size: int | None = None
     horsepower: int | None = None
     seats: int | None = None
+    doors: int | None = None
     drivetrain: str | None = None
+    market_id: str | None = None
     extras: list[str] = field(default_factory=list)
     credit_available: bool = False
     barter_possible: bool = False
@@ -508,7 +603,8 @@ def parse_properties(html: str) -> dict[str, str]:
     props: dict[str, str] = {}
     for match in PROPERTY_RE.finditer(html):
         name = re.sub(r"\s+", " ", match.group("name")).strip()
-        value = re.sub(r"\s+", " ", match.group("value")).strip()
+        value = re.sub(r"<[^>]+>", "", match.group("value"))
+        value = re.sub(r"\s+", " ", value).strip()
         props[name] = value
     return props
 
@@ -606,6 +702,21 @@ def map_drivetrain(raw: str | None) -> str | None:
         return None
     key = raw.strip().lower()
     return DRIVETRAIN_MAP.get(key, raw.strip())
+
+
+def map_market(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    return MARKET_NAME_TO_ID.get(raw.strip().lower())
+
+
+def parse_doors(body_type: str | None) -> int | None:
+    """Source bakes door count into the body-type text (e.g. "SUV, 5 qapı") rather
+    than exposing it as its own labeled property."""
+    if not body_type:
+        return None
+    match = re.search(r"(\d+)\s*qap", body_type)
+    return int(match.group(1)) if match else None
 
 
 def map_extras(names: list[str]) -> list[str]:
@@ -824,7 +935,9 @@ def parse_listing(
         engine_size=engine_size,
         horsepower=horsepower,
         seats=seats,
+        doors=parse_doors(props.get("Ban növü")),
         drivetrain=map_drivetrain(props.get("Ötürücü")),
+        market_id=map_market(props.get("Hansı bazar üçün yığılıb")),
         extras=extras_names,
         credit_available=bool(LABEL_LOAN_RE.search(html)),
         barter_possible=bool(LABEL_BARTER_RE.search(html)),
@@ -895,8 +1008,12 @@ def listing_to_payload(listing: SourceListing, image_urls: list[str]) -> dict[st
         payload["horsepower"] = listing.horsepower
     if listing.seats:
         payload["seats"] = listing.seats
+    if listing.doors:
+        payload["doors"] = listing.doors
     if listing.drivetrain:
         payload["drivetrain"] = listing.drivetrain
+    if listing.market_id:
+        payload["marketId"] = listing.market_id
     if listing.extras:
         payload["extras"] = listing.extras
     if listing.has_hit is not None:
@@ -995,11 +1112,19 @@ def main() -> int:
         except (ValueError, urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError) as exc:
             print(f"  skipped: {exc}")
             continue
+
+        # Real (synthetic) owner per listing instead of the scraped seller's actual name/phone
+        # — random identity, a real `users` row, contact fields kept in sync with it.
+        seed_first, seed_last, seed_phone, seed_email = random_seed_identity()
+        listing.contact_name = f"{seed_first} {seed_last}"
+        listing.contact_phone = seed_phone
+
         extras_preview = ", ".join(listing.extras[:4]) if listing.extras else "—"
         print(
             f"  {listing.make} {listing.model} ({listing.year}) — "
             f"{listing.price_azn} AZN, {len(listing.image_urls)} photos, "
-            f"{listing.location}, {listing.contact_name}, {listing.contact_phone}"
+            f"{listing.location}, {listing.contact_name}, {listing.contact_phone}, "
+            f"doors={listing.doors}, marketId={listing.market_id}"
             f"{f', extras: {extras_preview}' if listing.extras else ''}"
         )
 
@@ -1017,6 +1142,10 @@ def main() -> int:
             if car_id is None and isinstance(created.get("car"), dict):
                 car_id = created["car"].get("id")
             print(f"  created car id={car_id} contact={listing.contact_name} {listing.contact_phone}")
+            if car_id is not None:
+                user_id = create_seed_user(seed_first, seed_last, seed_phone, seed_email)
+                link_car_owner(int(car_id), user_id)
+                print(f"  owner: user id={user_id} ({listing.contact_name}, {seed_phone})")
             if not args.skip_approve and car_id is not None:
                 api.approve_car(int(car_id))
                 print("  approved")
