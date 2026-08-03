@@ -104,6 +104,10 @@ public class Car {
     @Builder.Default
     private Integer viewCount = 0;
 
+    /** Last time the owner "bumped" this listing to the top of search results. Null if
+     * never bumped — eligibility is computed from max(createdAt, bumpedAt) + 24h. */
+    private LocalDateTime bumpedAt;
+
     // Listing condition badges (set by dealer)
     private Boolean isOfficial       = false;
     private Boolean hasShowroom      = false;

@@ -100,8 +100,22 @@ public class CarService {
         }
         requirePubliclyVisible(car);
         ensureCanonicalSlug(car);
-        carRepository.incrementViewCount(car.getId());
+        // View counting happens via a separate client-fired call (recordView) instead of
+        // here — this fetch is cached server-side for up to 60s (see serverApiGet), so
+        // counting on every call to this method would silently stop working (and did)
+        // whenever the cache serves a repeat visit without re-hitting the backend at all.
         return toDetailResponse(car);
+    }
+
+    /** Fire-and-forget view counter, called by the client on mount — decoupled from the
+     * cached page fetch above so every real page view counts, not just cache misses. */
+    @Transactional
+    public void recordView(Long id) {
+        Car car = carRepository.findById(id).orElse(null);
+        if (car == null || !isPubliclyVisible(car.getStatus())) {
+            return;
+        }
+        carRepository.incrementViewCount(id);
     }
 
     @Transactional
@@ -127,11 +141,17 @@ public class CarService {
                 && Boolean.TRUE.equals(car.getAvailableByOrder())) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
         }
-        if (isPubliclyVisible(car.getStatus()) && !privileged) {
+        boolean viewCounted = isPubliclyVisible(car.getStatus()) && !privileged;
+        if (viewCounted) {
             carRepository.incrementViewCount(id);
         }
         ensureCanonicalSlug(car);
-        return toDetailResponse(car);
+        // Same bulk-UPDATE staleness as getCarBySlug — see comment there.
+        CarResponse response = toDetailResponse(car);
+        if (viewCounted) {
+            response.setViewCount(car.getViewCount() + 1);
+        }
+        return response;
     }
 
     private CarResponse toDetailResponse(Car car) {
@@ -514,6 +534,38 @@ public class CarService {
         }
 
         car.setStatus(CarStatus.SOLD);
+        Car saved = carRepository.save(car);
+        frontendRevalidateService.revalidateCarListing(saved);
+        return CarResponse.from(saved);
+    }
+
+    private static final java.time.Duration BUMP_COOLDOWN = java.time.Duration.ofHours(24);
+
+    /** Owner-only "push to top" — free, rate-limited to once per rolling 24h window since
+     * whichever is later: the listing's creation, or its last bump. */
+    @Transactional
+    public CarResponse bumpListing(Long id, Long userId) {
+        Car car = carRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
+
+        if (!car.isOwnedBy(userId)) {
+            throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
+        }
+        // Only a live, searchable listing is worth pushing to the top — not sold/pending/rejected.
+        if (car.getStatus() != CarStatus.ACTIVE) {
+            throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
+        }
+
+        java.time.LocalDateTime anchor = car.getBumpedAt() != null ? car.getBumpedAt() : car.getCreatedAt();
+        java.time.LocalDateTime nextEligibleAt = anchor.plus(BUMP_COOLDOWN);
+        if (java.time.LocalDateTime.now().isBefore(nextEligibleAt)) {
+            throw ApiErrors.of(
+                    ErrorCode.LISTING_BUMP_NOT_ELIGIBLE,
+                    org.springframework.http.HttpStatus.TOO_MANY_REQUESTS,
+                    java.util.Map.of("nextEligibleAt", nextEligibleAt.toString()));
+        }
+
+        car.setBumpedAt(java.time.LocalDateTime.now());
         Car saved = carRepository.save(car);
         frontendRevalidateService.revalidateCarListing(saved);
         return CarResponse.from(saved);

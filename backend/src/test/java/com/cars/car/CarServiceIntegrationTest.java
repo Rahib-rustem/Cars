@@ -18,6 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -180,6 +181,130 @@ class CarServiceIntegrationTest {
 
         assertEquals(CarStatus.PENDING_REVIEW, updated.getStatus());
         assertEquals(0, BigDecimal.valueOf(99999).compareTo(updated.getPrice()));
+    }
+
+    @Test
+    void getCarBySlug_isReadOnly_doesNotIncrementViewCount() {
+        // View counting moved to the separate recordView() call (fired client-side, not tied
+        // to this — cached — read path) so a cached repeat fetch doesn't silently stop counting.
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+
+        carService.getCarBySlug(created.getSlug());
+        carService.getCarBySlug(created.getSlug());
+
+        assertEquals(0, carRepository.findById(created.getId()).orElseThrow().getViewCount());
+    }
+
+    @Test
+    void recordView_incrementsPersistedViewCount() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+
+        carService.recordView(created.getId());
+        carService.recordView(created.getId());
+
+        assertEquals(2, carRepository.findById(created.getId()).orElseThrow().getViewCount());
+    }
+
+    @Test
+    void recordView_pendingListing_notCounted() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+
+        carService.recordView(created.getId());
+
+        assertEquals(0, carRepository.findById(created.getId()).orElseThrow().getViewCount());
+    }
+
+    // ─── Bump ───────────────────────────────────────────────────────────────
+
+    /** Car#createdAt is @Column(updatable = false) — JPA silently ignores a setter-based
+     * change, so backdating for tests has to go around Hibernate via raw SQL. */
+    private void backdateCreatedAt(Long carId, long hoursAgo) {
+        jdbcTemplate.update(
+                "UPDATE cars SET created_at = ? WHERE id = ?",
+                java.time.LocalDateTime.now().minusHours(hoursAgo), carId);
+    }
+
+    @Test
+    void bumpListing_freshlyCreatedListing_notYetEligible() {
+        // Matches the stated rule exactly: the *first* bump also waits the full 24h from
+        // creation — a listing can't be created and immediately bumped to the top.
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        assertNull(created.getBumpedAt());
+
+        ApiException ex = assertThrows(
+                ApiException.class, () -> carService.bumpListing(created.getId(), seller.getId()));
+        assertEquals(ErrorCode.LISTING_BUMP_NOT_ELIGIBLE, ex.getErrorCode());
+    }
+
+    @Test
+    void bumpListing_createdOver24hAgo_succeeds() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(created.getId(), 25);
+
+        CarResponse bumped = carService.bumpListing(created.getId(), seller.getId());
+
+        assertNotNull(bumped.getBumpedAt());
+        assertNotNull(carRepository.findById(created.getId()).orElseThrow().getBumpedAt());
+    }
+
+    @Test
+    void bumpListing_byNonOwner_forbidden() {
+        User seller = newBuyer();
+        User stranger = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(created.getId(), 25);
+
+        ApiException ex = assertThrows(
+                ApiException.class, () -> carService.bumpListing(created.getId(), stranger.getId()));
+        assertEquals(ErrorCode.LISTING_NOT_OWNED, ex.getErrorCode());
+    }
+
+    @Test
+    void bumpListing_pendingListing_forbidden() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        backdateCreatedAt(created.getId(), 25);
+
+        ApiException ex = assertThrows(
+                ApiException.class, () -> carService.bumpListing(created.getId(), seller.getId()));
+        assertEquals(ErrorCode.LISTING_NOT_OWNED, ex.getErrorCode());
+    }
+
+    @Test
+    void bumpListing_beforeCooldownElapsed_rejected() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(created.getId(), 25);
+        carService.bumpListing(created.getId(), seller.getId());
+
+        ApiException ex = assertThrows(
+                ApiException.class, () -> carService.bumpListing(created.getId(), seller.getId()));
+        assertEquals(ErrorCode.LISTING_BUMP_NOT_ELIGIBLE, ex.getErrorCode());
+    }
+
+    @Test
+    void bumpListing_cooldownElapsed_succeedsAgain() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+
+        Car car = carRepository.findById(created.getId()).orElseThrow();
+        car.setBumpedAt(java.time.LocalDateTime.now().minusHours(25));
+        carRepository.save(car);
+
+        CarResponse bumped = carService.bumpListing(created.getId(), seller.getId());
+        assertTrue(bumped.getBumpedAt().isAfter(car.getBumpedAt()));
     }
 
     // ─── Sold / delete ──────────────────────────────────────────────────────

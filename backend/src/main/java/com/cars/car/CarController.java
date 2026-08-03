@@ -75,6 +75,14 @@ public class CarController {
         return ResponseEntity.ok(carService.getCarBySlug(slug));
     }
 
+    /** Fire-and-forget — called client-side on mount so the view counter isn't tied to the
+     * (cached) detail-page fetch. Public, best-effort; no response body. */
+    @PostMapping("/{id}/view")
+    public ResponseEntity<Void> recordView(@PathVariable Long id) {
+        carService.recordView(id);
+        return ResponseEntity.noContent().build();
+    }
+
     /** Advisory only: price anomalies are sent to moderation, never blocked here. */
     @PostMapping("/price-assessment")
     public ResponseEntity<PriceOutlierService.PriceOutlierAssessment> assessPrice(
@@ -128,6 +136,15 @@ public class CarController {
             @AuthenticationPrincipal User user
     ) {
         return ResponseEntity.ok(carService.markAsSold(id, user.getId()));
+    }
+
+    @PostMapping("/{id}/bump")
+    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
+    public ResponseEntity<CarResponse> bump(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(carService.bumpListing(id, user.getId()));
     }
 
     @PatchMapping("/{id}/status")

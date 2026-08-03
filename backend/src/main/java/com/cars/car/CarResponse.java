@@ -46,6 +46,7 @@ public class CarResponse {
     private String contactPhone;
     private String contactEmail;
     private Integer viewCount;
+    private LocalDateTime bumpedAt;
 
     // Listing condition badges
     private Boolean isOfficial;
@@ -150,6 +151,7 @@ public class CarResponse {
                 .contactPhone(car.getContactPhone())
                 .contactEmail(car.getContactEmail())
                 .viewCount(car.getViewCount())
+                .bumpedAt(car.getBumpedAt())
                 .isOfficial(car.getIsOfficial())
                 .hasShowroom(car.getHasShowroom())
                 .vinVerified(car.getVinVerified())

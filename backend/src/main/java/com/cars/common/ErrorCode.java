@@ -88,6 +88,8 @@ public enum ErrorCode {
     LISTING_PENDING_LIMIT("listing.pending_limit"),
     /** Same seller already has a near-duplicate listing (make/model/year/mileage or VIN) */
     LISTING_DUPLICATE("listing.duplicate"),
+    /** Bump cooldown (24h since creation or last bump) hasn't elapsed yet */
+    LISTING_BUMP_NOT_ELIGIBLE("listing.bump_not_eligible"),
     MEDIA_UNSUPPORTED_TYPE("media.unsupported_type"),
     MEDIA_VIDEO_TOO_LARGE("media.video_too_large"),
     MEDIA_IMAGE_TOO_LARGE("media.image_too_large"),

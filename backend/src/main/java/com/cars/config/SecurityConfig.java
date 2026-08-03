@@ -83,7 +83,9 @@ public class SecurityConfig {
             .csrf(csrf -> csrf
                     .csrfTokenRepository(csrfRepo)
                     .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
-                    .ignoringRequestMatchers("/ws/**")
+                    // Low-stakes fire-and-forget view counter — anonymous visitors may not
+                    // have a CSRF cookie yet on a cold first visit; not worth the fragility.
+                    .ignoringRequestMatchers("/ws/**", "/api/cars/*/view")
             )
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -118,6 +120,7 @@ public class SecurityConfig {
                 auth.requestMatchers("/api/auth/me").authenticated();
                 auth.requestMatchers("/api/auth/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cars", "/api/cars/**").permitAll();
+                auth.requestMatchers(HttpMethod.POST, "/api/cars/*/view").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cities", "/api/cities/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/vehicle/**").permitAll();
                 auth.requestMatchers("/api/dealers/me/importer-application").hasAnyRole("BUYER", "DEALER");
