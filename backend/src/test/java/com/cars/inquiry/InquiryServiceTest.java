@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -280,5 +281,33 @@ class InquiryServiceTest {
 
         Inquiry sellerMarked = inquiryService.markAsRead(thread.getId(), seller);
         assertTrue(sellerMarked.isRead());
+    }
+
+    @Test
+    @Transactional // keeps the Hibernate session open so InquiryResponse.from() can touch car.media
+    void sellerSeesBuyersCurrentName_notTheSnapshotFromWhenTheyFirstMessaged() {
+        User seller = newUser("seller4");
+        User buyer = userRepository.save(User.builder()
+                .email("nameless-buyer-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("")
+                .lastName("")
+                .phone("+99457" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                .role(Role.BUYER)
+                .build());
+        createdUserIds.add(buyer.getId());
+        Car car = newActiveListing(seller);
+
+        Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam, satılırmı?", buyer);
+        InquiryResponse beforeName = InquiryResponse.from(thread, InquirySender.SELLER);
+        assertEquals(buyer.getPhone(), beforeName.getContactName(), "no name yet — falls back to phone");
+
+        buyer.setFirstName("Kamran");
+        buyer.setLastName("Hüseynov");
+        userRepository.save(buyer);
+
+        Inquiry reloaded = inquiryService.getThreadForParticipant(thread.getId(), seller);
+        InquiryResponse afterName = InquiryResponse.from(reloaded, InquirySender.SELLER);
+        assertEquals("Kamran Hüseynov", afterName.getContactName(), "must reflect the buyer's current profile, not the stale snapshot");
     }
 }

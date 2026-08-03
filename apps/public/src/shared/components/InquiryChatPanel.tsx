@@ -66,6 +66,11 @@ export function InquiryChatPanel({
 }: InquiryChatPanelProps) {
   const { t } = useI18n();
   const [phoneRevealed, setPhoneRevealed] = useState(false);
+  // When the counterpart has no name on file, counterpartName already falls back to their
+  // (unobfuscated) phone number — repeating it in the phone row would just show the same
+  // number twice. The reveal/call button still needs to work either way, so only the
+  // duplicate number text is suppressed, not the whole row.
+  const showPhoneNumber = Boolean(phone) && phone !== counterpartName;
 
   return (
     <div
@@ -126,12 +131,14 @@ export function InquiryChatPanel({
 
         {phone && (
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-gray-800">
-              <PhoneIcon size={16} className="shrink-0 text-primary-600" />
-              <span className="font-medium tabular-nums">
-                {phoneRevealed ? phone : obfuscatePhone(phone)}
-              </span>
-            </div>
+            {showPhoneNumber && (
+              <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-gray-800">
+                <PhoneIcon size={16} className="shrink-0 text-primary-600" />
+                <span className="font-medium tabular-nums">
+                  {phoneRevealed ? phone : obfuscatePhone(phone)}
+                </span>
+              </div>
+            )}
             {phoneRevealed ? (
               <Button size="sm" asChild>
                 <a href={`tel:${phone}`}>{t('car.contact.call')}</a>

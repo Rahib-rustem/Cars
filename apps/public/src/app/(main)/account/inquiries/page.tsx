@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { AuthGuard } from '@/shared/components/guards/AuthGuard';
 import { BuyerInquiriesView } from '@/modules/account/views/BuyerInquiriesView';
+import { InquiriesLayoutSkeleton } from '@/design-system';
 import { getServerT } from '@/shared/i18n/getServerT';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,5 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function AccountInquiriesPage() {
-  return <BuyerInquiriesView />;
+  return (
+    <AuthGuard roles={['BUYER', 'DEALER', 'ADMIN']} fallback={<InquiriesLayoutSkeleton />}>
+      <BuyerInquiriesView />
+    </AuthGuard>
+  );
 }

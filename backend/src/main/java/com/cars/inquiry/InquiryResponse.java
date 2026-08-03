@@ -3,8 +3,10 @@ package com.cars.inquiry;
 import com.cars.car.Car;
 import com.cars.media.CarMedia;
 import com.cars.media.MediaType;
+import com.cars.user.User;
 import lombok.Builder;
 import lombok.Data;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.Collections;
@@ -120,11 +122,45 @@ public class InquiryResponse {
                     phone
             );
         }
+        // Live from the buyer's current profile, not the name/email/phone snapshot taken
+        // when the thread was created — otherwise a later profile edit (e.g. adding a
+        // name after messaging with none set) never reaches sellers already on the thread.
+        User buyer = inquiry.getBuyer();
+        if (buyer != null) {
+            return new ContactMeta(
+                    buyerDisplayName(buyer),
+                    StringUtils.hasText(buyer.getEmail()) ? buyer.getEmail().trim() : inquiry.getContactEmail(),
+                    StringUtils.hasText(buyer.getPhone()) ? buyer.getPhone().trim() : inquiry.getContactPhone()
+            );
+        }
         return new ContactMeta(
                 inquiry.getContactName(),
                 inquiry.getContactEmail(),
                 inquiry.getContactPhone()
         );
+    }
+
+    /** Name if set, else the phone number, else the email — same fallback order used when
+     * the thread's initial snapshot was taken (see InquiryService#buildContactName). */
+    private static String buyerDisplayName(User buyer) {
+        StringBuilder name = new StringBuilder();
+        if (StringUtils.hasText(buyer.getFirstName())) {
+            name.append(buyer.getFirstName().trim());
+        }
+        if (StringUtils.hasText(buyer.getLastName())) {
+            if (!name.isEmpty()) name.append(' ');
+            name.append(buyer.getLastName().trim());
+        }
+        if (!name.isEmpty()) {
+            return name.toString();
+        }
+        if (StringUtils.hasText(buyer.getPhone())) {
+            return buyer.getPhone().trim();
+        }
+        if (StringUtils.hasText(buyer.getEmail())) {
+            return buyer.getEmail().trim();
+        }
+        return "";
     }
 
     private static CarMeta carMeta(Car car) {

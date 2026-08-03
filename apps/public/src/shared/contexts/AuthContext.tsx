@@ -9,6 +9,7 @@ import React, {
   useEffect,
   useRef,
 } from 'react';
+import axios from 'axios';
 import type { AuthResponse, Role } from '@cars/types';
 import { storage } from '@cars/shared';
 import { AUTH_HINT_COOKIE, AUTH_USER_KEY } from '@/shared/auth/constants';
@@ -155,12 +156,20 @@ export function AuthProvider({
         setUser(authUser);
         setAuthHint(true);
         setAuthHintCookie(true);
-      } catch {
+      } catch (err: unknown) {
         if (cancelled || bootGen.current !== gen) return;
-        storage.remove(AUTH_USER_KEY);
-        setUser(null);
-        setAuthHint(false);
-        setAuthHintCookie(false);
+        // Only a confirmed 401/403 means the session is actually gone. A timeout, network
+        // error, or 5xx is inconclusive — the HttpOnly cookie may well still be valid (the
+        // backend could just be briefly slow/unreachable) — so leave the cached session
+        // alone rather than flashing the header to "logged out" while API calls the user
+        // makes on this same page keep succeeding against the real cookie underneath.
+        const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+        if (status === 401 || status === 403) {
+          storage.remove(AUTH_USER_KEY);
+          setUser(null);
+          setAuthHint(false);
+          setAuthHintCookie(false);
+        }
       } finally {
         if (!cancelled && bootGen.current === gen) {
           setIsLoading(false);
