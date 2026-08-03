@@ -44,7 +44,7 @@ export function ContactSellerSection({
   locationHref,
 }: Props) {
   const { t } = useI18n();
-  const { user, isAuthenticated, login } = useAuth();
+  const { user, isAuthenticated, isLoading: authLoading, login } = useAuth();
   const [draft, setDraft] = useState('');
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
@@ -150,6 +150,13 @@ export function ContactSellerSection({
     login(response);
     setShowOtpModal(false);
     await sendMessage(pendingMessage || draft);
+  }
+
+  // Wait for the auth bootstrap to settle before committing to a render — otherwise this
+  // briefly renders the guest contact card (isOwnListing reads false until `user` resolves),
+  // then unmounts once ownership is confirmed, reading as the section "flashing" on load.
+  if (authLoading) {
+    return null;
   }
 
   if (isOwnListing) {
