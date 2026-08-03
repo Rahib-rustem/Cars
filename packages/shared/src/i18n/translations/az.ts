@@ -530,6 +530,7 @@ const az = {
   'listing.filters.sellerDealers':    'Avtosalonlar',
   'listing.filters.sellerPrivate':    'Şəxsi',
   'listing.filters.market':           'Hansı bazar üçün',
+  'listing.filters.id':               'Elan № ilə axtar',
   'listing.filters.upToPrice':        '≤ {{price}} ₼',
   'listing.filters.fromYear':         '{{year}}+',
   'listing.filters.advanced':         'Ətraflı filtrlər',

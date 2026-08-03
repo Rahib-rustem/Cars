@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { VehicleMeta } from '@cars/types';
-import { Button, FloatingLabelSelect, Input, cn } from '@/design-system';
+import { Button, FloatingLabelInput, FloatingLabelSelect, Input, cn } from '@/design-system';
 import { TRANSMISSION_LABELS, transmissionTypeKey } from '@cars/shared';
 import type { Transmission } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -179,6 +179,13 @@ function AdvancedFiltersPanel({
       <section className="py-2.5">
         <SectionTitle>{t('listing.filters.sectionTech')}</SectionTitle>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+          <FloatingLabelInput
+            type="number"
+            aria-label={t('listing.filters.id')}
+            label={t('listing.filters.id')}
+            value={values.id ?? ''}
+            onChange={(e) => set('id', e.target.value)}
+          />
           <FloatingLabelSelect
             aria-label={t('car.transmission')}
             label={t('car.transmission')}

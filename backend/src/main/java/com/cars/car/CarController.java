@@ -25,6 +25,7 @@ public class CarController {
 
     @GetMapping
     public ResponseEntity<Page<CarResponse>> getCars(
+            @RequestParam(required = false) Long id,
             @RequestParam(required = false) String make,
             @RequestParam(required = false) String model,
             @RequestParam(required = false) Integer yearMin,
@@ -59,6 +60,7 @@ public class CarController {
             @PageableDefault(size = 12, sort = "createdAt") Pageable pageable
     ) {
         return ResponseEntity.ok(carService.getCars(
+                id,
                 make, model, yearMin, yearMax, priceMin, priceMax,
                 mileageMin, mileageMax,
                 fuelType, transmission, condition, bodyType, location,

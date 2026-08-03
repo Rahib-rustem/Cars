@@ -57,6 +57,7 @@ public class CarService {
 
     @Transactional(readOnly = true)
     public Page<CarResponse> getCars(
+            Long id,
             String make, String model, Integer yearMin, Integer yearMax,
             BigDecimal priceMin, BigDecimal priceMax,
             Integer mileageMin, Integer mileageMax,
@@ -74,6 +75,7 @@ public class CarService {
     ) {
         Boolean orderFilter = orderListingsEnabled ? availableByOrder : Boolean.FALSE;
         Specification<Car> spec = CarSpecification.filter(
+                id,
                 make, model, yearMin, yearMax, priceMin, priceMax,
                 mileageMin, mileageMax,
                 fuelType, transmission, condition, bodyType, location,

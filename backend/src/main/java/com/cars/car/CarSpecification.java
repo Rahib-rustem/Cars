@@ -11,6 +11,7 @@ import java.util.List;
 public class CarSpecification {
 
     public static Specification<Car> filter(
+            Long id,
             String make,
             String model,
             Integer yearMin,
@@ -50,6 +51,9 @@ public class CarSpecification {
             CarStatus effectiveStatus = status != null ? status : CarStatus.ACTIVE;
             predicates.add(cb.equal(root.get("status"), effectiveStatus));
 
+            if (id != null) {
+                predicates.add(cb.equal(root.get("id"), id));
+            }
             if (StringUtils.hasText(make)) {
                 predicates.add(cb.like(cb.lower(root.get("make")), "%" + make.toLowerCase() + "%"));
             }

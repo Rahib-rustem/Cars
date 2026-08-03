@@ -87,11 +87,12 @@ class CarSpecificationTest {
     }
 
     /**
-     * All 32 CarSpecification.filter() params, named, defaulting to "no filter" — every test
+     * All 33 CarSpecification.filter() params, named, defaulting to "no filter" — every test
      * builds one of these and overrides only the fields it cares about, so positional-argument
-     * mistakes (a very real risk with a 32-arg method) aren't possible.
+     * mistakes (a very real risk with a 33-arg method) aren't possible.
      */
     private static final class Filters {
+        Long id;
         String make, model, bodyType, location, color, drivetrain, marketId, sellerType;
         Integer yearMin, yearMax, mileageMin, mileageMax, engineSizeMin, engineSizeMax,
                 horsepowerMin, horsepowerMax, seats, doors;
@@ -105,6 +106,7 @@ class CarSpecificationTest {
 
         Specification<Car> build() {
             return CarSpecification.filter(
+                    id,
                     make, model, yearMin, yearMax, priceMin, priceMax, mileageMin, mileageMax,
                     fuelType, transmission, condition, bodyType, location,
                     availableByOrder, creditAvailable, barterPossible, color, drivetrain,
@@ -188,5 +190,30 @@ class CarSpecificationTest {
         f.mileageMin = 0;
         f.mileageMax = 30000;
         assertEquals(Set.of(dieselExpensiveActive), search(f.build()), "only the 20k-mileage X5 fits ≤30k");
+    }
+
+    // ─── Exact ID lookup ─────────────────────────────────────────────────────
+
+    @Test
+    void idFilter_matchesOnlyThatListing() {
+        Filters f = new Filters();
+        f.id = petrolCheapActive;
+        assertEquals(Set.of(petrolCheapActive), search(f.build()));
+    }
+
+    @Test
+    void idFilter_combinesWithDefaultStatus_pendingIdReturnsNothing() {
+        // The default status filter is ACTIVE only, so an id filter for a PENDING_REVIEW
+        // listing must return empty rather than bypassing the status predicate.
+        Filters f = new Filters();
+        f.id = petrolMidPending;
+        assertTrue(search(f.build()).isEmpty(), "id filter must still respect the default ACTIVE-only status");
+    }
+
+    @Test
+    void idFilter_nonExistentId_returnsEmpty() {
+        Filters f = new Filters();
+        f.id = -1L;
+        assertTrue(search(f.build()).isEmpty());
     }
 }

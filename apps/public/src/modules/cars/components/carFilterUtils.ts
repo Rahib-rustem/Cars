@@ -57,6 +57,7 @@ export const POPULAR_MAKES_FALLBACK = [
 ] as const;
 
 const FILTER_KEYS = [
+  'id',
   'make',
   'model',
   'yearMin',
@@ -133,6 +134,7 @@ export interface ActiveFilterChip {
 export function getActiveFilterChips(
   values: CarFilterValues,
   labels: {
+    id: string;
     make: string;
     model: string;
     year: string;
@@ -169,6 +171,7 @@ export function getActiveFilterChips(
 ): ActiveFilterChip[] {
   const chips: ActiveFilterChip[] = [];
 
+  if (values.id) chips.push({ key: 'id', label: `${labels.id}: ${values.id}` });
   if (values.make) chips.push({ key: 'make', label: `${labels.make}: ${values.make}` });
   if (values.model) chips.push({ key: 'model', label: `${labels.model}: ${values.model}` });
   if (values.yearMin || values.yearMax) {
@@ -315,6 +318,7 @@ export function normalizeFilterParams(
 }
 
 export const ADVANCED_FILTER_KEYS = [
+  'id',
   'mileageMin',
   'mileageMax',
   'transmission',

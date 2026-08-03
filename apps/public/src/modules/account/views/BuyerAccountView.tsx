@@ -119,13 +119,6 @@ export function BuyerAccountView() {
             })
           : t('account.listings.subtitle')
       }
-      action={
-        <Link href="/elanlar/yarat">
-          <Button leftIcon={<PlusIcon size={16} />} className="w-full sm:w-auto">
-            {t('nav.post')}
-          </Button>
-        </Link>
-      }
     >
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2.5 rounded-xl bg-gray-50/70 px-3 py-2.5">

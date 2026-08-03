@@ -507,6 +507,7 @@ const ru: TranslationDictionary = {
   'listing.filters.sellerDealers':    'Автосалоны',
   'listing.filters.sellerPrivate':    'Частные',
   'listing.filters.market':           'Для какого рынка',
+  'listing.filters.id':               'Поиск по № объявления',
   'listing.filters.upToPrice':        '≤ {{price}} ₼',
   'listing.filters.fromYear':         '{{year}}+',
   'listing.filters.advanced':         'Расширенные фильтры',

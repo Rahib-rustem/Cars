@@ -521,6 +521,7 @@ const en: TranslationDictionary = {
   'listing.filters.sellerDealers':    'Showrooms',
   'listing.filters.sellerPrivate':    'Private',
   'listing.filters.market':           'Market version',
+  'listing.filters.id':               'Search by listing ID',
   'listing.filters.upToPrice':        '≤ {{price}} AZN',
   'listing.filters.fromYear':         '{{year}}+',
   'listing.filters.advanced':         'Advanced filters',
