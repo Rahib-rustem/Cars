@@ -58,6 +58,7 @@ export const ERROR_I18N_KEYS = {
   'listing.create_rate_limit': 'error.listing.create_rate_limit',
   'listing.pending_limit': 'error.listing.pending_limit',
   'listing.duplicate': 'error.listing.duplicate',
+  'listing.bump_not_eligible': 'error.listing.bump_not_eligible',
   'media.unsupported_type': 'error.media.unsupported_type',
   'media.video_too_large': 'error.media.video_too_large',
   'media.image_too_large': 'error.media.image_too_large',

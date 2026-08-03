@@ -123,6 +123,27 @@ export function formatListingTitle(
   return parts.filter(Boolean).join(', ');
 }
 
+const BUMP_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
+export interface ListingBumpEligibility {
+  eligible: boolean;
+  /** When the listing can next be bumped — always present, even when `eligible` is true
+   * (equals "now or earlier" in that case), so callers can format it uniformly. */
+  nextEligibleAt: Date;
+}
+
+/** Mirrors the backend's CarService#bumpListing rule: once per rolling 24h window since
+ * whichever is later, the listing's creation or its last bump. Pure — safe to call on
+ * every render (e.g. to decide a button's disabled state and countdown text). */
+export function getListingBumpEligibility(
+  car: { createdAt: string; bumpedAt: string | null },
+  now: Date = new Date(),
+): ListingBumpEligibility {
+  const anchor = car.bumpedAt ? new Date(car.bumpedAt) : new Date(car.createdAt);
+  const nextEligibleAt = new Date(anchor.getTime() + BUMP_COOLDOWN_MS);
+  return { eligible: now >= nextEligibleAt, nextEligibleAt };
+}
+
 /** Strip grouping from a formatted number input. */
 export function parseGroupedDigits(value: string): string {
   return value.replace(/\D/g, '');

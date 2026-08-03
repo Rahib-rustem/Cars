@@ -10,6 +10,7 @@ import { formatPrice, formatMileage, formatShortDate, carListingSlug } from '@ca
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
 import { ListingActionsMenu } from '../components/ListingActionsMenu';
+import { BumpListingButton } from '@/shared/components/BumpListingButton';
 import { MyListingsFilter } from '@cars/types';
 import type { Car, Page } from '@cars/types';
 import type { FilterOption } from '@/design-system';
@@ -147,8 +148,17 @@ export function MyListingsView() {
                   {car.status === 'REJECTED' && car.rejectionReason && (
                     <p className="mt-1 text-xs text-red-500">{car.rejectionReason}</p>
                   )}
-                  <div className="relative z-20 mt-2">
+                  <div className="relative z-20 mt-2 flex flex-wrap items-center gap-3">
                     <ListingActionsMenu id={car.id} status={car.status} onDone={load} />
+                    {car.status === 'ACTIVE' && (
+                      <BumpListingButton
+                        carId={car.id}
+                        createdAt={car.createdAt}
+                        bumpedAt={car.bumpedAt}
+                        onBumped={load}
+                        variant="inline"
+                      />
+                    )}
                   </div>
                 </div>
               </li>

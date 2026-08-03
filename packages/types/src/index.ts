@@ -216,6 +216,8 @@ export interface Car {
   contactPhone: string | null;
   contactEmail: string | null;
   viewCount: number;
+  /** Last "push to top" timestamp — null if never bumped. See car.bump.* i18n keys. */
+  bumpedAt: string | null;
 
   // Listing badges
   isOfficial: boolean;

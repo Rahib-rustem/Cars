@@ -16,12 +16,14 @@ import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { ContactSellerSection } from '../components/ContactSellerSection';
+import { OwnListingBumpCard } from '../components/OwnListingBumpCard';
 import { CarDescriptionSection } from '../components/CarDescriptionSection';
 import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
 import { ListingDetailActions } from '../components/ListingDetailActions';
 import { ListingIdChip } from '../components/ListingIdChip';
 import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
+import { ViewCountBeacon } from '../components/ViewCountBeacon';
 import { carsApi } from '../services/carsApi';
 
 
@@ -33,8 +35,17 @@ function resolveSellerPhone(car: Car): string | null {
   return car.contactPhone ?? car.dealerPhone ?? car.ownerPhone ?? null;
 }
 
+/** First name only — full "Firstname Lastname" reads as unnecessary/formal on the detail
+ * page. Doesn't apply to dealerName, which is a company name, not a person's. */
+function firstNameOnly(fullName: string): string {
+  return fullName.trim().split(/\s+/)[0] ?? fullName;
+}
+
 function resolveSellerName(car: Car, fallback: string): string {
-  return car.contactName?.trim() || car.dealerName || car.ownerName || fallback;
+  if (car.contactName?.trim()) return firstNameOnly(car.contactName);
+  if (car.dealerName) return car.dealerName;
+  if (car.ownerName) return firstNameOnly(car.ownerName);
+  return fallback;
 }
 
 function hpLabel(hp: number, unit: string): string {
@@ -105,22 +116,29 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
         : null,
   ].filter(Boolean) as string[];
 
+  const engineSummary = [
+    car.engineSize ? `${car.engineSize / 1000} L` : null,
+    car.horsepower ? hpLabel(car.horsepower, t('car.hp.unit')) : null,
+    t(fuelTypeKey(car.fuelType)),
+  ]
+    .filter(Boolean)
+    .join(' / ');
+
   const specs = [
+    car.location    ? { label: t('car.location'), value: car.location } : null,
     { label: t('car.year'),         value: car.year },
-    { label: t('car.mileage'),      value: formatMileage(car.mileage, locale, car.mileageUnit ?? 'km') },
-    { label: t('car.fuel'),         value: t(fuelTypeKey(car.fuelType)) },
-    { label: t('car.transmission'), value: t(transmissionTypeKey(car.transmission)) },
-    { label: t('car.condition'),    value: t(conditionTypeKey(car.condition)) },
-    car.hasHit      ? { label: t('car.condition.hasHit'), value: t('common.yes') } : null,
-    car.painted     ? { label: t('car.condition.painted'), value: t('common.yes') } : null,
-    car.forParts    ? { label: t('car.condition.forParts'), value: t('common.yes') } : null,
     car.bodyType    ? { label: t('car.body'), value: car.bodyType } : null,
+    car.color       ? { label: t('car.color'),  value: car.color } : null,
+    { label: t('car.engine'), value: engineSummary },
+    { label: t('car.mileage'),      value: formatMileage(car.mileage, locale, car.mileageUnit ?? 'km') },
+    { label: t('car.transmission'), value: t(transmissionTypeKey(car.transmission)) },
+    car.drivetrain  ? { label: t('car.drivetrain'), value: car.drivetrain } : null,
+    { label: t('car.condition'),    value: t(conditionTypeKey(car.condition)) },
+    { label: t('car.condition.hasHit'),   value: car.hasHit ? t('common.yes') : t('common.no') },
+    { label: t('car.condition.painted'),  value: car.painted ? t('common.yes') : t('common.no') },
+    { label: t('car.condition.forParts'), value: car.forParts ? t('common.yes') : t('common.no') },
     generationLabel ? { label: t('car.generation'), value: generationLabel } : null,
     modificationLabel ? { label: t('car.modification'), value: modificationLabel } : null,
-    car.drivetrain  ? { label: t('car.drivetrain'), value: car.drivetrain } : null,
-    car.engineSize  ? { label: t('car.engine'), value: `${car.engineSize / 1000}L` } : null,
-    car.horsepower  ? { label: t('car.hp'), value: hpLabel(car.horsepower, t('car.hp.unit')) } : null,
-    car.color       ? { label: t('car.color'),  value: car.color } : null,
     car.doors       ? { label: t('car.doors'),  value: car.doors } : null,
     car.seats       ? { label: t('car.seats'),  value: car.seats } : null,
     marketLabel     ? { label: t('car.market'), value: marketLabel } : null,
@@ -140,6 +158,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   return (
     <>
       <JsonLd data={[carListingSchema(car)]} />
+      <ViewCountBeacon carId={car.id} />
 
       <article className="mx-auto max-w-7xl px-4 pt-4 pb-8 sm:px-6">
         <div className="mb-3 flex items-center justify-between gap-2">
@@ -268,6 +287,16 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 ownerId={car.ownerId}
                 location={car.location}
                 locationHref={cityPath}
+              />
+            )}
+
+            {!isSold && (
+              <OwnListingBumpCard
+                carId={car.id}
+                createdAt={car.createdAt}
+                bumpedAt={car.bumpedAt}
+                dealerId={car.dealerId}
+                ownerId={car.ownerId}
               />
             )}
           </aside>
