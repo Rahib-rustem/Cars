@@ -520,7 +520,13 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
             onToggleBarter={toggleBarter}
             trailing={
               advancedOpen ? undefined : (
-                <Button type="submit" size="md" leftIcon={<SearchIcon size={16} />} className="h-10 w-full">
+                <Button
+                  type="submit"
+                  variant="secondary"
+                  size="md"
+                  leftIcon={<SearchIcon size={16} />}
+                  className="h-10 w-full border-primary-200 text-primary-700 hover:bg-primary-50"
+                >
                   {t('action.search')}
                   {activeCount > 0 ? ` · ${activeCount}` : ''}
                 </Button>
@@ -588,9 +594,10 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
                     </Button>
                     <Button
                       type="submit"
+                      variant="secondary"
                       size="md"
                       leftIcon={<SearchIcon size={16} />}
-                      className="h-10 min-w-[9.5rem]"
+                      className="h-10 min-w-[9.5rem] border-primary-200 text-primary-700 hover:bg-primary-50"
                       onClick={() => setAdvancedOpen(false)}
                     >
                       {t('action.search')}

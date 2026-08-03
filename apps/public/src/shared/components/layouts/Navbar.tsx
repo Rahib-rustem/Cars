@@ -107,9 +107,14 @@ export function Navbar() {
             </Link>
           </Button>
 
-          <Button size="sm" asChild className="hidden sm:inline-flex">
+          <Button
+            variant="ghost"
+            size="sm"
+            asChild
+            className="hidden border border-primary-200 text-gray-700 hover:bg-primary-50 sm:inline-flex"
+          >
             <Link href={postHref}>
-              <span className="flex h-4 w-4 items-center justify-center rounded-full border border-white/50">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-600 text-white">
                 <PlusIcon size={11} />
               </span>
               {t('nav.post')}
