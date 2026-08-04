@@ -85,11 +85,17 @@ public class CarService {
                 hasHit, painted, forParts, vinVerified, doors,
                 CarStatus.ACTIVE
         );
-        return carRepository.findAll(spec, pageable).map(CarResponse::from);
+        return carRepository.findAll(spec, pageable)
+                .map(car -> CarResponse.from(car).maskContactPhones());
     }
 
     @Transactional
     public CarResponse getCarBySlug(String slug) {
+        return getCarBySlug(slug, null);
+    }
+
+    @Transactional
+    public CarResponse getCarBySlug(String slug, User viewer) {
         Car car = carRepository.findBySlug(slug).orElse(null);
         if (car == null) {
             Long idFromSlug = slugService.extractCarIdFromSlug(slug);
@@ -102,11 +108,39 @@ public class CarService {
         }
         requirePubliclyVisible(car);
         ensureCanonicalSlug(car);
+        boolean privileged = viewer != null
+                && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
         // View counting happens via a separate client-fired call (recordView) instead of
         // here — this fetch is cached server-side for up to 60s (see serverApiGet), so
         // counting on every call to this method would silently stop working (and did)
         // whenever the cache serves a repeat visit without re-hitting the backend at all.
-        return toDetailResponse(car);
+        return toDetailResponse(car, privileged);
+    }
+
+    /** Real, unmasked phone for the "Göstər"/reveal button — same fallback order as the
+     * frontend's old client-side resolveSellerPhone() (listing snapshot, then dealer, then
+     * private-owner). Rate limiting against bulk harvesting lives at the caller
+     * (CarController + ContactRevealRateLimiter), not here — this method only enforces that
+     * the listing itself is visible to this viewer. */
+    @Transactional(readOnly = true)
+    public String revealContactPhone(Long id, User viewer) {
+        Car car = carRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
+        boolean privileged = viewer != null
+                && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
+        if (!isPubliclyVisible(car.getStatus()) && !privileged) {
+            throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
+        }
+        if (car.getContactPhone() != null && !car.getContactPhone().isBlank()) {
+            return car.getContactPhone();
+        }
+        if (car.getDealer() != null && car.getDealer().getPhone() != null) {
+            return car.getDealer().getPhone();
+        }
+        if (car.getOwner() != null) {
+            return car.getOwner().getPhone();
+        }
+        return null;
     }
 
     /** Fire-and-forget view counter, called by the client on mount — decoupled from the
@@ -149,15 +183,18 @@ public class CarService {
         }
         ensureCanonicalSlug(car);
         // Same bulk-UPDATE staleness as getCarBySlug — see comment there.
-        CarResponse response = toDetailResponse(car);
+        CarResponse response = toDetailResponse(car, privileged);
         if (viewCounted) {
             response.setViewCount(car.getViewCount() + 1);
         }
         return response;
     }
 
-    private CarResponse toDetailResponse(Car car) {
+    private CarResponse toDetailResponse(Car car, boolean privileged) {
         CarResponse response = CarResponse.from(car);
+        if (!privileged) {
+            response.maskContactPhones();
+        }
         ListingCatalogDisplay labels = vehicleCatalogService.resolveListingCatalogDisplay(
                 car.getMake(),
                 car.getModel(),
@@ -573,11 +610,25 @@ public class CarService {
         return CarResponse.from(saved);
     }
 
-    /** Public dealer profile — never expose non-public statuses regardless of the requested filter. */
+    /** Public dealer profile — never expose non-public statuses regardless of the requested filter.
+     * Phones masked; anonymous visitors browsing a dealer's storefront get the same reveal-on-demand
+     * treatment as any other public listing view. */
     @Transactional(readOnly = true)
     public Page<CarResponse> getDealerCars(Long dealerId, CarStatus status, Pageable pageable) {
         CarStatus effective = status != null && isPubliclyVisible(status) ? status : CarStatus.ACTIVE;
-        return carRepository.findByDealerIdAndStatus(dealerId, effective, pageable).map(CarResponse::from);
+        return carRepository.findByDealerIdAndStatus(dealerId, effective, pageable)
+                .map(car -> CarResponse.from(car).maskContactPhones());
+    }
+
+    /** Dealer's own "my listings" dashboard — real phone, they own this data. Same
+     * any-status-included shape as getOwnerCars (their dashboard needs to show
+     * PENDING_REVIEW/REJECTED too, not just what's publicly visible). */
+    @Transactional(readOnly = true)
+    public Page<CarResponse> getMyDealerCars(Long dealerId, CarStatus status, Pageable pageable) {
+        if (status != null) {
+            return carRepository.findByDealerIdAndStatus(dealerId, status, pageable).map(CarResponse::from);
+        }
+        return carRepository.findByDealerId(dealerId, pageable).map(CarResponse::from);
     }
 
     @Transactional(readOnly = true)

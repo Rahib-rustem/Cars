@@ -40,6 +40,16 @@ export interface InquiryChatPanelProps {
   variant?: 'page' | 'card';
   /** Focus the message textarea when the panel mounts. */
   autoFocusComposer?: boolean;
+  /** When provided, `phone` is treated as already server-masked (or, once `phoneRevealed` is
+   * true, already the real number swapped in by the caller) and this panel defers revealing
+   * to the caller instead of un-masking client-side, which would be a no-op — the real number
+   * was never sent to the browser in the first place. Omit for contexts where `phone` is
+   * already the real number (e.g. an established authenticated inquiry thread), which keeps
+   * the original self-contained reveal-on-click behavior. */
+  onRevealPhone?: () => void;
+  revealingPhone?: boolean;
+  /** Only meaningful alongside onRevealPhone — has the caller already fetched the real number? */
+  phoneRevealed?: boolean;
 }
 
 export function InquiryChatPanel({
@@ -63,9 +73,17 @@ export function InquiryChatPanel({
   className = '',
   variant = 'card',
   autoFocusComposer = false,
+  onRevealPhone,
+  revealingPhone = false,
+  phoneRevealed: phoneRevealedProp,
 }: InquiryChatPanelProps) {
   const { t } = useI18n();
-  const [phoneRevealed, setPhoneRevealed] = useState(false);
+  const [localPhoneRevealed, setLocalPhoneRevealed] = useState(false);
+  const externallyManaged = Boolean(onRevealPhone);
+  const phoneRevealed = externallyManaged ? Boolean(phoneRevealedProp) : localPhoneRevealed;
+  // Externally managed: the caller already decides what string `phone` holds (masked or real)
+  // — this panel never re-masks it. Self-contained mode keeps the original client-side toggle.
+  const displayedPhone = externallyManaged || !phone ? phone : (phoneRevealed ? phone : obfuscatePhone(phone));
   // When the counterpart has no name on file, counterpartName already falls back to their
   // (unobfuscated) phone number — repeating it in the phone row would just show the same
   // number twice. The reveal/call button still needs to work either way, so only the
@@ -134,9 +152,7 @@ export function InquiryChatPanel({
             {showPhoneNumber && (
               <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-gray-800">
                 <PhoneIcon size={16} className="shrink-0 text-primary-600" />
-                <span className="font-medium tabular-nums">
-                  {phoneRevealed ? phone : obfuscatePhone(phone)}
-                </span>
+                <span className="font-medium tabular-nums">{displayedPhone}</span>
               </div>
             )}
             {phoneRevealed ? (
@@ -144,7 +160,12 @@ export function InquiryChatPanel({
                 <a href={`tel:${phone}`}>{t('car.contact.call')}</a>
               </Button>
             ) : (
-              <Button size="sm" variant="secondary" onClick={() => setPhoneRevealed(true)}>
+              <Button
+                size="sm"
+                variant="secondary"
+                isLoading={revealingPhone}
+                onClick={() => (externallyManaged ? onRevealPhone?.() : setLocalPhoneRevealed(true))}
+              >
                 {t('car.contact.showPhone')}
               </Button>
             )}

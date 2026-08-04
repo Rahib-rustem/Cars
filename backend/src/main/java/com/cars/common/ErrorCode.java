@@ -84,6 +84,7 @@ public enum ErrorCode {
     LISTING_NEW_CONDITION_CONFLICT("listing.new_condition_conflict"),
     /** Too many listing creates in the hourly/daily window */
     LISTING_CREATE_RATE_LIMIT("listing.create_rate_limit"),
+    CONTACT_REVEAL_RATE_LIMIT("car.contact_reveal_rate_limit"),
     /** Too many listings still pending moderation */
     LISTING_PENDING_LIMIT("listing.pending_limit"),
     /** Same seller already has a near-duplicate listing (make/model/year/mileage or VIN) */

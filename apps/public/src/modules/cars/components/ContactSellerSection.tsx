@@ -30,11 +30,6 @@ interface Props {
   embedded?: boolean;
 }
 
-function obfuscatePhone(phone: string): string {
-  if (phone.length <= 6) return '••••••';
-  return `${phone.slice(0, 4)}${'•'.repeat(Math.max(phone.length - 7, 3))}${phone.slice(-3)}`;
-}
-
 export function ContactSellerSection({
   listingId,
   sellerName,
@@ -64,7 +59,26 @@ export function ContactSellerSection({
   const [thread, setThread] = useState<Inquiry | null>(null);
   const [loadingThread, setLoadingThread] = useState(false);
   const [composerOpen, setComposerOpen] = useState(false);
-  const [phoneRevealed, setPhoneRevealed] = useState(false);
+  // The real number is never sent to the browser up front — `sellerPhone` is a masked string
+  // (server-side, see CarResponse#maskContactPhones). Clicking "Göstər" fetches the real one
+  // on demand from the rate-limited reveal endpoint; nothing is un-masked client-side anymore.
+  const [revealedPhone, setRevealedPhone] = useState<string | null>(null);
+  const [revealingPhone, setRevealingPhone] = useState(false);
+  const [phoneError, setPhoneError] = useState('');
+  const displayPhone = revealedPhone ?? sellerPhone;
+
+  async function handleRevealPhone() {
+    setRevealingPhone(true);
+    setPhoneError('');
+    try {
+      const res = await apiClient.get<{ phone: string }>(`/cars/${listingId}/contact-phone`);
+      setRevealedPhone(res.data.phone || sellerPhone || '');
+    } catch (err: unknown) {
+      setPhoneError(getApiErrorMessage(err, t('common.error'), t));
+    } finally {
+      setRevealingPhone(false);
+    }
+  }
 
   const isOwnListing =
     Boolean(user) &&
@@ -232,27 +246,27 @@ export function ContactSellerSection({
               ) : null}
             </div>
           </div>
-          {sellerPhone ? (
+          {displayPhone ? (
             <div className="flex shrink-0 items-center gap-1.5 text-sm text-gray-800">
               <PhoneIcon size={14} className="shrink-0 text-primary-600" />
-              <span className="font-medium tabular-nums">
-                {phoneRevealed ? sellerPhone : obfuscatePhone(sellerPhone)}
-              </span>
+              <span className="font-medium tabular-nums">{displayPhone}</span>
             </div>
           ) : null}
         </div>
-        <div className={sellerPhone ? 'mt-4 grid grid-cols-2 gap-2' : 'mt-4'}>
-          {sellerPhone ? (
-            phoneRevealed ? (
+        {phoneError && <p className="mt-2 text-xs text-red-600">{phoneError}</p>}
+        <div className={displayPhone ? 'mt-4 grid grid-cols-2 gap-2' : 'mt-4'}>
+          {displayPhone ? (
+            revealedPhone ? (
               <Button size="md" variant="secondary" className="whitespace-nowrap" asChild>
-                <a href={`tel:${sellerPhone}`}>{t('car.contact.call')}</a>
+                <a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a>
               </Button>
             ) : (
               <Button
                 size="md"
                 variant="secondary"
                 className="whitespace-nowrap px-3"
-                onClick={() => setPhoneRevealed(true)}
+                isLoading={revealingPhone}
+                onClick={handleRevealPhone}
               >
                 {t('car.contact.showPhone')}
               </Button>
@@ -289,7 +303,10 @@ export function ContactSellerSection({
         onSend={handleSend}
         sending={status === AsyncStatus.LOADING}
         error={error || undefined}
-        phone={sellerPhone}
+        phone={displayPhone}
+        onRevealPhone={handleRevealPhone}
+        revealingPhone={revealingPhone}
+        phoneRevealed={Boolean(revealedPhone)}
         dealerSlug={dealerSlug}
         dealerVerified={dealerVerified}
         emptyHint={t('inquiry.startHint')}

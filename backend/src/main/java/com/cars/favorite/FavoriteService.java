@@ -31,7 +31,7 @@ public class FavoriteService {
     public Page<CarResponse> getFavorites(User user, Pageable pageable) {
         requireUser(user);
         return favoriteRepository.findByUserId(user.getId(), pageable)
-                .map(f -> CarResponse.from(f.getCar()));
+                .map(f -> CarResponse.from(f.getCar()).maskContactPhones());
     }
 
     @Transactional(readOnly = true)

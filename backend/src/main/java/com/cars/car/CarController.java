@@ -1,7 +1,11 @@
 package com.cars.car;
 
 import com.cars.ai.PriceOutlierService;
+import com.cars.common.ApiErrors;
+import com.cars.common.ClientIp;
+import com.cars.common.ErrorCode;
 import com.cars.user.User;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -14,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/cars")
@@ -22,6 +27,7 @@ public class CarController {
 
     private final CarService carService;
     private final PriceOutlierService priceOutlierService;
+    private final ContactRevealRateLimiter contactRevealRateLimiter;
 
     @GetMapping
     public ResponseEntity<Page<CarResponse>> getCars(
@@ -73,8 +79,30 @@ public class CarController {
     }
 
     @GetMapping("/slug/{slug}")
-    public ResponseEntity<CarResponse> getCarBySlug(@PathVariable String slug) {
-        return ResponseEntity.ok(carService.getCarBySlug(slug));
+    public ResponseEntity<CarResponse> getCarBySlug(
+            @PathVariable String slug,
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(carService.getCarBySlug(slug, user));
+    }
+
+    /** Real phone number, on demand — everywhere else (list/detail/dealer-profile responses)
+     * ships a masked string (see CarResponse#maskContactPhones). Public — matches the existing
+     * no-login-required "Göstər" button — but IP-throttled, since this is the one call that
+     * can actually be looped to harvest contact info at scale. */
+    @GetMapping("/{id}/contact-phone")
+    public ResponseEntity<Map<String, String>> revealContactPhone(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User user,
+            HttpServletRequest request
+    ) {
+        String clientIp = ClientIp.from(request);
+        if (contactRevealRateLimiter.isBlocked(clientIp)) {
+            throw ApiErrors.tooManyRequests(ErrorCode.CONTACT_REVEAL_RATE_LIMIT);
+        }
+        String phone = carService.revealContactPhone(id, user);
+        contactRevealRateLimiter.recordReveal(clientIp);
+        return ResponseEntity.ok(Map.of("phone", phone == null ? "" : phone));
     }
 
     /** Fire-and-forget — called client-side on mount so the view counter isn't tied to the

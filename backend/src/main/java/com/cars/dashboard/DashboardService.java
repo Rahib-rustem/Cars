@@ -51,7 +51,7 @@ public class DashboardService {
 
     public Page<CarResponse> getMyListings(Long userId, CarStatus status, Pageable pageable) {
         Dealer dealer = dealerService.getDealerByUserId(userId);
-        return carService.getDealerCars(dealer.getId(), status, pageable);
+        return carService.getMyDealerCars(dealer.getId(), status, pageable);
     }
 
     @Transactional(readOnly = true)

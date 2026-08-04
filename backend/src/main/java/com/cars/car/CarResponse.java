@@ -182,6 +182,19 @@ public class CarResponse {
                 .build();
     }
 
+    /** Masks every raw phone field in place — call at any boundary an anonymous or
+     * non-owner viewer can reach (public list/detail lookups), never on the owner/admin/
+     * dealer-self paths (create/update/"my listings"), which need the real number. The
+     * real value is only ever handed out again via CarController's rate-limited reveal
+     * endpoint. See docs/SEO_TODO.md's anti-scraping audit (2026-08-04) for why this exists —
+     * contact info was previously shipped in full to every anonymous request. */
+    public CarResponse maskContactPhones() {
+        this.contactPhone = PhoneMask.mask(this.contactPhone);
+        this.dealerPhone = PhoneMask.mask(this.dealerPhone);
+        this.ownerPhone = PhoneMask.mask(this.ownerPhone);
+        return this;
+    }
+
     private static java.util.List<String> deserializeExtras(String raw) {
         if (raw == null || raw.isBlank()) {
             return java.util.List.of();
