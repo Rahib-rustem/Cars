@@ -1,10 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { VehicleModel, VehiclePickerModel } from '@cars/types';
 import { Button, ChipGridSkeleton, Input, cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
+
+// Matches useAutoSelectSingleOption's pace — a beat so the user sees the model
+// list appear before it self-selects, rather than it looking like nothing happened.
+const AUTO_SELECT_DELAY_MS = 480;
 
 interface Props {
   makeId: string;
@@ -35,6 +39,8 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
       setLoading(false);
     }
   }, [makeId]);
+  const loadModelsRef = useRef(loadModels);
+  loadModelsRef.current = loadModels;
 
   useEffect(() => {
     setQuery('');
@@ -42,10 +48,26 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
     void loadModels('');
   }, [makeId, loadModels]);
 
+  // Deliberately NOT depending on `loadModels` here — it's recreated whenever `makeId`
+  // changes, which would re-fire this debounce for the *same* (still-empty) query and
+  // duplicate the fetch the effect above already made, flashing the loading skeleton
+  // twice for one make selection. This should react only to the user actually typing.
   useEffect(() => {
-    const timer = setTimeout(() => void loadModels(query), 200);
+    const timer = setTimeout(() => void loadModelsRef.current(query), 200);
     return () => clearTimeout(timer);
-  }, [query, loadModels]);
+  }, [query]);
+
+  // If this make only has one model at all (unfiltered — `!query`), pick it automatically
+  // instead of making the user click the single chip. Matches useAutoSelectSingleOption's
+  // behavior for year/body/generation/etc. one step earlier in the same cascade.
+  const onSelectRef = useRef(onSelect);
+  onSelectRef.current = onSelect;
+  useEffect(() => {
+    if (modelId || loading || query.trim() || models.length !== 1) return;
+    const only = models[0];
+    const timer = window.setTimeout(() => onSelectRef.current(only), AUTO_SELECT_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [modelId, loading, query, models]);
 
   const visibleModels = useMemo(() => {
     if (query.trim() || showAll) {

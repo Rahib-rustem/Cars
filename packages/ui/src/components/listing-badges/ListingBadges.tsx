@@ -18,7 +18,7 @@ import {
   BadgeCheckIcon,
   BuildingIcon,
   CalendarIcon,
-  DollarIcon,
+  PercentIcon,
   RefreshIcon,
   ShieldIcon,
 } from '../icons';
@@ -30,7 +30,7 @@ const BADGE_ICON_COMPONENTS = {
   vinVerified: ShieldIcon,
   availableByOrder: CalendarIcon,
   barterPossible: RefreshIcon,
-  creditAvailable: DollarIcon,
+  creditAvailable: PercentIcon,
 } as const;
 
 export interface ListingBadgePickerProps {

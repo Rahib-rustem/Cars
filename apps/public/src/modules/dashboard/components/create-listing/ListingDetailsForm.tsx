@@ -9,11 +9,8 @@ import type {
   VehicleOption,
 } from '@cars/types';
 import { Button, cn } from '@/design-system';
-import { ListingBadgePicker } from '@cars/ui/listing-badges';
-import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 import type { ListingFormState } from './listingFormSchema';
 import { resetVehicleCascadeFields } from './listingFormSchema';
@@ -26,14 +23,11 @@ import { GenerationPicker } from './GenerationPicker';
 import { ChipPicker } from './ChipPicker';
 import { ExtrasPicker } from './ExtrasPicker';
 import { ModificationPicker } from './ModificationPicker';
-import { CityGridPicker } from './CityGridPicker';
 import { EngineSpecCascade } from './EngineSpecCascade';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { useAutoSelectSingleOption } from './useAutoSelectSingleOption';
 import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
 import { bodyCategoryIconUrl } from './bodyCategoryIcons';
-import { PriceCurrencyField } from './PriceCurrencyField';
-import { MileageUnitField } from './MileageUnitField';
 import { VehicleConditionFields } from './VehicleConditionFields';
 
 interface Props {
@@ -44,7 +38,7 @@ interface Props {
   onChange: (patch: Partial<ListingFormState>) => void;
 }
 
-type SectionId =
+export type SectionId =
   | 'make'
   | 'model'
   | 'year'
@@ -63,7 +57,7 @@ type SectionId =
   | 'location'
   | 'vin';
 
-function sectionDomId(id: SectionId): string {
+export function sectionDomId(id: SectionId): string {
   return `listing-section-${id}`;
 }
 
@@ -182,7 +176,7 @@ function FieldError({ message }: { message: string }) {
   );
 }
 
-function FormGroup({
+export function FormGroup({
   title,
   children,
   error,
@@ -209,7 +203,7 @@ function FormGroup({
   );
 }
 
-function FormSection({
+export function FormSection({
   id,
   label,
   error,
@@ -300,14 +294,9 @@ function SelectedChip({
   );
 }
 
-function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): string {
-  return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
-}
-
 /** Single-page vehicle + specs form — Summary + Active cascade through color. */
 export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChange }: Props) {
   const { t } = useI18n();
-  const orderListingEligible = useOrderListingEligible(form.make);
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [baseProfile, setBaseProfile] = useState<VehicleModelProfile | null>(null);
   const [fetchedBodyCategories, setFetchedBodyCategories] = useState<VehicleOption[]>([]);
@@ -386,12 +375,6 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
       cancelled = true;
     };
   }, [form.makeId, form.modelId, form.model, hasCascade, profile?.categories?.length]);
-
-  useEffect(() => {
-    if (!orderListingEligible && form.availableByOrder) {
-      onChange({ availableByOrder: false });
-    }
-  }, [orderListingEligible, form.availableByOrder, onChange]);
 
   useAutoSelectSingleOption({
     form,
@@ -1115,64 +1098,6 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
         </FormGroup>
       )}
 
-      {showListingSpecs && (
-        <FormGroup title={t('listing.create.group.listing')}>
-          <div id="listing-section-price" className="scroll-mt-28 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormSection id="price" label="" bare>
-              <PriceCurrencyField
-                price={form.price}
-                currency={form.priceCurrency}
-                error={err('price')}
-                onPriceChange={(price) => onChange({ price })}
-                onCurrencyChange={(priceCurrency) => onChange({ priceCurrency })}
-              />
-            </FormSection>
-
-            <FormSection id="mileage" label="" bare hideErrorMessage>
-              <MileageUnitField
-                mileageKm={form.mileage}
-                unit={form.mileageUnit}
-                error={err('mileage')}
-                onMileageKmChange={(mileage) => onChange({ mileage })}
-                onUnitChange={(mileageUnit) => onChange({ mileageUnit })}
-              />
-            </FormSection>
-          </div>
-
-          <FormSection id="location" label={t('car.location')} error={err('location')} hideErrorMessage>
-            <CityGridPicker
-              value={form.location}
-              onChange={(location) => onChange({ location })}
-              error={err('location')}
-            />
-          </FormSection>
-
-          <ListingBadgePicker
-            title={t('car.listingBadges')}
-            value={{
-              isOfficial: form.isOfficial,
-              hasShowroom: form.hasShowroom,
-              vinVerified: false,
-              availableByOrder: form.availableByOrder,
-              barterPossible: form.barterPossible,
-              creditAvailable: form.creditAvailable,
-            }}
-            onChange={(patch) => {
-              const { creditRate: _rate, vinVerified: _ignored, ...rest } = patch;
-              onChange({
-                ...rest,
-                vinVerified: false,
-              });
-            }}
-            getLabel={(key) => badgeLabel(key, t)}
-            hiddenKeys={
-              orderListingEligible
-                ? ['vinVerified']
-                : ['availableByOrder', 'vinVerified']
-            }
-          />
-        </FormGroup>
-      )}
     </div>
   );
 }

@@ -23,6 +23,7 @@ import {
   type ListingFormState,
 } from '../components/create-listing/listingFormSchema';
 import { ListingDetailsForm } from '../components/create-listing/ListingDetailsForm';
+import { ListingPriceLocationSection } from '../components/create-listing/ListingPriceLocationSection';
 import { ListingContactFields } from '../components/create-listing/ListingContactFields';
 import { useVehicleCascadeProfile } from '../components/create-listing/useVehicleCascadeProfile';
 import { Step3Media } from '../components/create-listing/Step3Media';
@@ -317,6 +318,10 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
               onPendingVideoChange={setPendingVideo}
             />
           </div>
+        )}
+
+        {sectionsUnlocked && (
+          <ListingPriceLocationSection form={form} errors={fieldErrors} onChange={patch} />
         )}
 
         {sectionsUnlocked && (
