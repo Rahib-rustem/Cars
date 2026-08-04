@@ -8,6 +8,7 @@ import com.cars.inquiry.Inquiry;
 import com.cars.inquiry.InquiryResponse;
 import com.cars.inquiry.InquiryService;
 import com.cars.inquiry.InquirySender;
+import com.cars.telegram.TelegramService;
 import com.cars.user.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,7 @@ public class AccountController {
 
     private final AccountService accountService;
     private final InquiryService inquiryService;
+    private final TelegramService telegramService;
 
     @GetMapping("/summary")
     public ResponseEntity<AccountSummaryResponse> summary(@AuthenticationPrincipal User user) {
@@ -73,6 +75,19 @@ public class AccountController {
         return inquiry.getBuyer() != null && inquiry.getBuyer().getId().equals(user.getId())
                 ? InquirySender.BUYER
                 : InquirySender.SELLER;
+    }
+
+    /** Whether this user has linked Telegram (OTP delivery prefers it when linked) and the
+     * deep link to start linking if not. See docs/TELEGRAM.md. */
+    @GetMapping("/telegram/status")
+    public ResponseEntity<Map<String, Object>> telegramStatus(@AuthenticationPrincipal User user) {
+        boolean enabled = telegramService.isEnabled();
+        boolean linked = user.getTelegramChatId() != null;
+        return ResponseEntity.ok(Map.of(
+                "enabled", enabled,
+                "linked", linked,
+                "linkUrl", enabled ? telegramService.linkUrl() : ""
+        ));
     }
 
     @DeleteMapping

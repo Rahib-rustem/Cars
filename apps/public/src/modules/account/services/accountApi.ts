@@ -20,9 +20,19 @@ function hideSyntheticEmail(summary: AccountSummary): AccountSummary {
     : summary;
 }
 
+export interface TelegramStatus {
+  enabled: boolean;
+  linked: boolean;
+  linkUrl: string;
+}
+
 export const accountApi = {
   getSummary(): Promise<AccountSummary> {
     return apiClient.get<AccountSummary>('/account/summary').then((r) => hideSyntheticEmail(r.data));
+  },
+
+  getTelegramStatus(): Promise<TelegramStatus> {
+    return apiClient.get<TelegramStatus>('/account/telegram/status').then((r) => r.data);
   },
 
   updateProfile(data: {

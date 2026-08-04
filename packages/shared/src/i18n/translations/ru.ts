@@ -801,6 +801,10 @@ const ru: TranslationDictionary = {
   'account.workingHours':   'Часы работы',
   'account.workingHours.placeholder': '09:00–18:00',
   'account.profileSaved':   'Профиль обновлён',
+  'account.telegram.title':     'Telegram',
+  'account.telegram.hint':      'Получайте коды подтверждения через Telegram — бесплатно и быстро.',
+  'account.telegram.connected': 'Подключено — коды приходят сюда.',
+  'account.telegram.connect':   'Подключить',
   'account.delete.title': 'Удалить аккаунт',
   'account.delete.description':
     'Ваш аккаунт и персональные данные будут удалены. Это действие нельзя отменить.',

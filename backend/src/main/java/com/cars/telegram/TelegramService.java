@@ -1,0 +1,120 @@
+package com.cars.telegram;
+
+import com.cars.user.User;
+import com.cars.user.UserRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestClient;
+
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * Thin wrapper around the Telegram Bot API. See docs/TELEGRAM.md — OTP prefers this channel
+ * for users who've linked their account, falling back to SMS otherwise (never the reverse:
+ * a Telegram failure must not surface as an error to the caller, just a "try SMS instead").
+ */
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class TelegramService {
+
+    private final UserRepository userRepository;
+
+    @Value("${app.telegram.bot-token:}")
+    private String botToken;
+
+    @Value("${app.telegram.bot-username:}")
+    private String botUsername;
+
+    public boolean isEnabled() {
+        return !botToken.isBlank();
+    }
+
+    public String botUsername() {
+        return botUsername;
+    }
+
+    /** Deep link that opens a chat with the bot and fires its /start handler. */
+    public String linkUrl() {
+        return "https://t.me/" + botUsername + "?start=link";
+    }
+
+    /** @return true if Telegram accepted the message — false (never throws) on any failure,
+     * so callers can fall back to another channel without special-casing exceptions. */
+    public boolean sendMessage(String chatId, String text) {
+        if (!isEnabled()) return false;
+        try {
+            RestClient.builder()
+                    .baseUrl("https://api.telegram.org/bot" + botToken)
+                    .build()
+                    .post()
+                    .uri("/sendMessage")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(Map.of("chat_id", chatId, "text", text))
+                    .retrieve()
+                    .toBodilessEntity();
+            return true;
+        } catch (Exception e) {
+            log.warn("Telegram sendMessage failed for chat {}: {}", chatId, e.getMessage());
+            return false;
+        }
+    }
+
+    /** Prompts the user to share their phone via Telegram's native contact button — the only
+     * way we can link a chat_id to a phone number without asking them to type it. */
+    public boolean sendContactRequest(String chatId, String text) {
+        if (!isEnabled()) return false;
+        try {
+            Map<String, Object> keyboardButton = Map.of(
+                    "text", "📱 Nömrəni paylaş",
+                    "request_contact", true
+            );
+            Map<String, Object> replyMarkup = Map.of(
+                    "keyboard", new Object[][]{{keyboardButton}},
+                    "resize_keyboard", true,
+                    "one_time_keyboard", true
+            );
+            RestClient.builder()
+                    .baseUrl("https://api.telegram.org/bot" + botToken)
+                    .build()
+                    .post()
+                    .uri("/sendMessage")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(Map.of("chat_id", chatId, "text", text, "reply_markup", replyMarkup))
+                    .retrieve()
+                    .toBodilessEntity();
+            return true;
+        } catch (Exception e) {
+            log.warn("Telegram sendContactRequest failed for chat {}: {}", chatId, e.getMessage());
+            return false;
+        }
+    }
+
+    /** Links a shared Telegram contact to the matching user account by phone number.
+     * @return true if a matching user was found and linked. */
+    @Transactional
+    public boolean linkChatToPhone(Long chatId, String rawPhone) {
+        String normalized = normalizePhone(rawPhone);
+        Optional<User> match = userRepository.findByPhone(normalized);
+        if (match.isEmpty()) {
+            log.info("Telegram contact share for unknown phone (chat {})", chatId);
+            return false;
+        }
+        User user = match.get();
+        user.setTelegramChatId(String.valueOf(chatId));
+        userRepository.save(user);
+        return true;
+    }
+
+    /** Telegram sends contact numbers as digits only (no leading +); our stored format
+     * always has one — strip everything but digits, then re-add it, so both shapes match. */
+    static String normalizePhone(String raw) {
+        String digits = raw.replaceAll("[^0-9]", "");
+        return "+" + digits;
+    }
+}

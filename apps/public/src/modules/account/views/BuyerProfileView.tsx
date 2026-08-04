@@ -5,12 +5,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { z } from 'zod';
 import { Alert, Button, Input, AccountFormSkeleton } from '@/design-system';
-import { PhoneIcon, UserIcon } from '@cars/ui/icons';
+import { BadgeCheckIcon, PhoneIcon, SendIcon, UserIcon } from '@cars/ui/icons';
 import { useConfirm, useToast } from '@cars/ui/overlays';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
-import { accountApi, type AccountSummary } from '../services/accountApi';
+import { accountApi, type AccountSummary, type TelegramStatus } from '../services/accountApi';
 import { AccountShell } from '../components/AccountShell';
 import { isValidOptionalEmail } from '@/modules/dashboard/components/create-listing/listingFormSchema';
 import { formatAzPhoneDisplay } from '@/shared/utils/azPhone';
@@ -34,6 +34,7 @@ export function BuyerProfileView() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [deleteStatus, setDeleteStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [deleteError, setDeleteError] = useState('');
+  const [telegram, setTelegram] = useState<TelegramStatus | null>(null);
 
   useEffect(() => {
     setLoading(true);
@@ -62,14 +63,26 @@ export function BuyerProfileView() {
         });
     }
 
-    function onVisible() {
-      if (document.visibilityState === 'visible') refreshSummary();
+    // Linking happens in a separate Telegram tab — re-check on focus so returning here
+    // reflects it without a manual reload.
+    function refreshTelegram() {
+      accountApi.getTelegramStatus().then(setTelegram).catch(() => null);
     }
 
+    function onVisible() {
+      if (document.visibilityState === 'visible') {
+        refreshSummary();
+        refreshTelegram();
+      }
+    }
+
+    refreshTelegram();
     window.addEventListener('focus', refreshSummary);
+    window.addEventListener('focus', refreshTelegram);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       window.removeEventListener('focus', refreshSummary);
+      window.removeEventListener('focus', refreshTelegram);
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, []);
@@ -248,6 +261,37 @@ export function BuyerProfileView() {
             </div>
           </form>
         </section>
+
+        {telegram?.enabled ? (
+          <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div className="flex items-center justify-between gap-4 p-5 sm:p-6">
+              <div className="flex min-w-0 items-center gap-4">
+                <span
+                  className={
+                    telegram.linked
+                      ? 'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600'
+                      : 'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gray-100 text-gray-500'
+                  }
+                >
+                  {telegram.linked ? <BadgeCheckIcon size={22} /> : <SendIcon size={20} />}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-gray-900">{t('account.telegram.title')}</p>
+                  <p className="mt-0.5 text-sm text-gray-500">
+                    {telegram.linked ? t('account.telegram.connected') : t('account.telegram.hint')}
+                  </p>
+                </div>
+              </div>
+              {!telegram.linked && (
+                <Button asChild variant="secondary" className="shrink-0">
+                  <a href={telegram.linkUrl} target="_blank" rel="noopener noreferrer">
+                    {t('account.telegram.connect')}
+                  </a>
+                </Button>
+              )}
+            </div>
+          </section>
+        ) : null}
 
         <section className="overflow-hidden rounded-2xl border border-red-200 bg-white shadow-sm">
           <div className="border-b border-red-100 px-5 py-4 sm:px-6">

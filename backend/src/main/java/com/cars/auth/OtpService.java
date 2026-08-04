@@ -4,6 +4,7 @@ import com.cars.auth.dto.AuthResponse;
 import com.cars.auth.dto.OtpSendResponse;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import com.cars.telegram.TelegramService;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
@@ -18,7 +19,6 @@ import software.amazon.awssdk.services.sns.model.PublishRequest;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
-import java.util.Optional;
 
 @Service
 @Slf4j
@@ -31,6 +31,7 @@ public class OtpService {
     private final Environment environment;
     private final OtpIpRateLimiter otpIpRateLimiter;
     private final RefreshTokenService refreshTokenService;
+    private final TelegramService telegramService;
     private final org.springframework.transaction.support.TransactionTemplate requiresNewTx;
 
     public OtpService(
@@ -40,6 +41,7 @@ public class OtpService {
             Environment environment,
             OtpIpRateLimiter otpIpRateLimiter,
             RefreshTokenService refreshTokenService,
+            TelegramService telegramService,
             org.springframework.transaction.PlatformTransactionManager transactionManager,
             @Autowired(required = false) SnsClient snsClient
     ) {
@@ -49,6 +51,7 @@ public class OtpService {
         this.environment = environment;
         this.otpIpRateLimiter = otpIpRateLimiter;
         this.refreshTokenService = refreshTokenService;
+        this.telegramService = telegramService;
         this.requiresNewTx = new org.springframework.transaction.support.TransactionTemplate(transactionManager);
         this.requiresNewTx.setPropagationBehavior(
                 org.springframework.transaction.TransactionDefinition.PROPAGATION_REQUIRES_NEW);
@@ -99,7 +102,7 @@ public class OtpService {
         otpRepository.save(otp);
         otpIpRateLimiter.recordSend(clientIp);
 
-        sendSms(phone, code);
+        sendCode(phone, code);
         log.info("OTP sent to {}", maskPhone(phone));
 
         OtpSendResponse.OtpSendResponseBuilder response = OtpSendResponse.builder()
@@ -203,6 +206,23 @@ public class OtpService {
     private String maskPhone(String phone) {
         if (phone.length() <= 4) return "****";
         return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 2);
+    }
+
+    /** Telegram first if this phone has linked a chat, SMS otherwise — see docs/TELEGRAM.md.
+     * A Telegram send failure (bot blocked, network hiccup, …) falls through to SMS rather
+     * than failing the whole request; only a fully unavailable SMS channel throws. */
+    private void sendCode(String phone, String code) {
+        String chatId = userRepository.findByPhone(phone)
+                .map(User::getTelegramChatId)
+                .orElse(null);
+        if (chatId != null && telegramService.isEnabled()) {
+            String text = "Avtoline - Doğrulama kodu: " + code + ". 5 dəqiqə ərzində etibarlıdır.";
+            if (telegramService.sendMessage(chatId, text)) {
+                return;
+            }
+            log.warn("Telegram OTP send failed for {}, falling back to SMS", maskPhone(phone));
+        }
+        sendSms(phone, code);
     }
 
     private void sendSms(String phone, String code) {

@@ -815,6 +815,10 @@ const en: TranslationDictionary = {
   'account.workingHours':   'Working hours',
   'account.workingHours.placeholder': '09:00–18:00',
   'account.profileSaved':   'Profile updated',
+  'account.telegram.title':     'Telegram',
+  'account.telegram.hint':      'Get verification codes via Telegram — free and fast.',
+  'account.telegram.connected': 'Connected — codes are sent here.',
+  'account.telegram.connect':   'Connect',
   'account.delete.title': 'Delete account',
   'account.delete.description':
     'Your account and personal data will be deleted. This cannot be undone.',

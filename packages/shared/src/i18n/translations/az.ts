@@ -827,6 +827,10 @@ const az = {
   'account.workingHours':   'İş saatları',
   'account.workingHours.placeholder': '09:00–18:00',
   'account.profileSaved':   'Profil yeniləndi',
+  'account.telegram.title':     'Telegram',
+  'account.telegram.hint':      'Doğrulama kodlarını Telegram vasitəsilə pulsuz və sürətli alın.',
+  'account.telegram.connected': 'Bağlıdır — doğrulama kodları buraya göndərilir.',
+  'account.telegram.connect':   'Bağla',
   'account.delete.title': 'Hesabı sil',
   'account.delete.description':
     'Hesabınız və şəxsi məlumatlarınız silinəcək. Bu əməliyyat geri qaytarıla bilməz.',

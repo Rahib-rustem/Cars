@@ -40,6 +40,11 @@ public class User {
     @Column(nullable = false)
     private String phone;
 
+    /** Set once the user links Telegram (shares contact via the bot) — OTP prefers this
+     * channel when present, falling back to SMS otherwise. See docs/TELEGRAM.md. */
+    @Column(name = "telegram_chat_id", length = 64, unique = true)
+    private String telegramChatId;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
