@@ -115,15 +115,22 @@ function buildProductionCsp(): string {
 
   const media = [...mediaHosts].join(' ');
 
+  // Only widen the CSP for Google Analytics when it's actually configured.
+  const gaEnabled = !!process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const gaScriptHosts = gaEnabled ? 'https://www.googletagmanager.com' : '';
+  const gaConnectHosts = gaEnabled
+    ? 'https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com'
+    : '';
+
   return [
     "default-src 'self'",
     // Next.js still emits some inline bootstrapping; drop unsafe-eval (prod only).
-    "script-src 'self' 'unsafe-inline'",
+    `script-src 'self' 'unsafe-inline' ${gaScriptHosts}`.trim(),
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${media}`,
     "font-src 'self' data:",
     // API is same-origin (/api proxy); S3 for direct PUT; WS same-origin.
-    `connect-src 'self' ${media}`,
+    `connect-src 'self' ${media} ${gaConnectHosts}`.trim(),
     `media-src 'self' blob: ${media}`,
     "worker-src 'self' blob:",
     "object-src 'none'",
