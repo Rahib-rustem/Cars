@@ -20,6 +20,8 @@
 - [x] `V61__user_telegram_chat_id.sql` — `users.telegram_chat_id` sütunu
 - [x] `User.java`-ya `telegramChatId` sahəsi
 - [x] `TelegramService.java` — `sendMessage`, `sendContactRequest`, `linkChatToPhone`, `normalizePhone`
+- [x] `linkChatToPhone` — nömrə ilə hesab yoxdursa, avtomatik `BUYER` hesabı yaradıb bağlayır
+      (SMS işləməyən mühitlərdə tamam yeni istifadəçilər üçün yeganə qeydiyyat yoludur)
 - [x] `TelegramWebhookController.java` — `POST /api/telegram/webhook` (`/start` + contact linking,
       forward-edilmiş kontakt kartlarına qarşı sender/contact uyğunluq yoxlaması daxil)
 - [x] `AccountController`-ə `GET /api/account/telegram/status` (`enabled`/`linked`/`linkUrl`)
@@ -36,8 +38,9 @@
 
 ## ⚪ Deploy (production-a çıxanda)
 
-- [ ] Real domen/HTTPS hazır olduqda `setWebhook` API çağırışı (`docs/TELEGRAM.md` bölmə 3)
-- [ ] `TELEGRAM_BOT_TOKEN`/`TELEGRAM_BOT_USERNAME` prod env-ə əlavə et
+- [x] Real domen/HTTPS hazır olduqda `setWebhook` API çağırışı (`docs/TELEGRAM.md` bölmə 3)
+- [x] `TELEGRAM_BOT_TOKEN`/`TELEGRAM_BOT_USERNAME` prod env-ə əlavə et
 - [ ] Prod-da webhook-un işlədiyini real hesabla yenidən yoxla (lokal polling testi prod
       webhook-un düzgün konfiqurasiya olunacağına zəmanət vermir — URL/HTTPS sertifikatı
-      ayrıca yoxlanmalıdır)
+      ayrıca yoxlanmalıdır) — create-or-link düzəlişi deploy edildikdən sonra
+      `+994708346669` ilə yenidən yoxlanılmalıdır

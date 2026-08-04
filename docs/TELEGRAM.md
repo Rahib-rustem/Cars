@@ -36,6 +36,12 @@ SMS-ə fallback:
 Heç bir user kilidlənmir — Telegram bağlamayan istifadəçilər eynən indiki kimi SMS alır
 (SMS_ENABLED aktiv olduğu mühitlərdə).
 
+**Qeyd — hesab avtomatik yaradılır:** 4-cü addımda, əgər paylaşılan nömrə ilə heç bir hesab
+yoxdursa, `TelegramService#linkChatToPhone` `OtpService#verifyOtp`-un "ilk təsdiqlənmiş əlaqə
+hesabı yaradır" konvensiyasını təkrarlayaraq yeni `BUYER` hesabı yaradır (`phoneVerified=true`)
+və ona bağlanır — yalnız MÖVCUD hesabı bağlamaqla məhdudlaşmır. Bu, production-da SMS
+işləmədiyi müddətdə tamam yeni istifadəçilərin də qeydiyyatdan keçə bilməsi üçün vacibdir.
+
 ---
 
 ## 2. Data modeli

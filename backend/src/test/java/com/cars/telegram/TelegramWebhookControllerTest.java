@@ -48,7 +48,7 @@ class TelegramWebhookControllerTest {
 
     @Test
     void contactShare_ownNumber_links() throws Exception {
-        when(telegramService.linkChatToPhone(222L, "994501234567")).thenReturn(true);
+        when(telegramService.linkChatToPhone(222L, "994501234567")).thenReturn(42L);
         String body = """
                 {
                   "update_id": 2,

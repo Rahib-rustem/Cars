@@ -55,10 +55,8 @@ public class TelegramWebhookController {
                     "Xəta: yalnız öz nömrənizi paylaşa bilərsiniz.");
             return;
         }
-        boolean linked = telegramService.linkChatToPhone(chatId, contact.getPhoneNumber());
-        String reply = linked
-                ? "✅ Hesabınız təsdiqləndi! Bundan sonra doğrulama kodları buraya göndəriləcək."
-                : "Bu nömrə ilə Avtoline hesabı tapılmadı.";
-        telegramService.sendMessage(String.valueOf(chatId), reply);
+        telegramService.linkChatToPhone(chatId, contact.getPhoneNumber());
+        telegramService.sendMessage(String.valueOf(chatId),
+                "✅ Hesabınız təsdiqləndi! Bundan sonra doğrulama kodları buraya göndəriləcək.");
     }
 }

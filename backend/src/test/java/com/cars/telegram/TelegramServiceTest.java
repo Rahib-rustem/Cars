@@ -13,7 +13,8 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Covers phone-number normalization and the contact-share → chat_id linking flow — the two
@@ -70,16 +71,45 @@ class TelegramServiceTest {
         // Telegram's own shape for this phone: digits only, no +.
         String telegramFormat = phone.substring(1);
 
-        boolean linked = telegramService.linkChatToPhone(123456789L, telegramFormat);
+        Long linkedUserId = telegramService.linkChatToPhone(123456789L, telegramFormat);
 
-        assertTrue(linked);
+        assertEquals(user.getId(), linkedUserId, "must link the existing account, not create a new one");
         User reloaded = userRepository.findById(user.getId()).orElseThrow();
         assertEquals("123456789", reloaded.getTelegramChatId());
     }
 
     @Test
-    void linkChatToPhone_noMatchingUser_returnsFalseWithoutThrowing() {
-        boolean linked = telegramService.linkChatToPhone(999L, "994500000000");
-        assertFalse(linked);
+    void linkChatToPhone_noMatchingUser_createsAccountAndLinksIt() {
+        // Mirrors OtpService#verifyOtp's "first verified contact creates the account"
+        // convention — sharing a phone via Telegram must work the same for brand-new
+        // numbers as it does for ones that already have an account, since this is the
+        // only channel available when SMS is down.
+        String phone = "+99450" + (2000000 + ThreadLocalRandom.current().nextInt(7000000));
+        String telegramFormat = phone.substring(1);
+
+        Long userId = telegramService.linkChatToPhone(777L, telegramFormat);
+        createdUserIds.add(userId);
+
+        assertNotNull(userId);
+        User created = userRepository.findById(userId).orElseThrow();
+        assertEquals(phone, created.getPhone());
+        assertEquals(Role.BUYER, created.getRole());
+        assertTrue(created.getPhoneVerified());
+        assertEquals("777", created.getTelegramChatId());
+    }
+
+    @Test
+    void linkChatToPhone_secondShareForSamePhone_reusesSameAccount() {
+        String phone = "+99450" + (3000000 + ThreadLocalRandom.current().nextInt(6000000));
+        String telegramFormat = phone.substring(1);
+
+        Long firstLink = telegramService.linkChatToPhone(111L, telegramFormat);
+        createdUserIds.add(firstLink);
+        Long secondLink = telegramService.linkChatToPhone(222L, telegramFormat);
+
+        assertEquals(firstLink, secondLink, "must not create a duplicate account for the same phone");
+        User reloaded = userRepository.findById(firstLink).orElseThrow();
+        assertEquals("222", reloaded.getTelegramChatId(), "chat_id moves to whichever chat shared most recently");
+        assertNotEquals("111", reloaded.getTelegramChatId());
     }
 }

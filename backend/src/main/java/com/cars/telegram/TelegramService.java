@@ -1,5 +1,6 @@
 package com.cars.telegram;
 
+import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
 
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * Thin wrapper around the Telegram Bot API. See docs/TELEGRAM.md — OTP prefers this channel
@@ -95,20 +95,29 @@ public class TelegramService {
         }
     }
 
-    /** Links a shared Telegram contact to the matching user account by phone number.
-     * @return true if a matching user was found and linked. */
+    /** Links a shared Telegram contact to the matching user account by phone number — same
+     * "first verified contact creates the account" convention as OtpService#verifyOtp uses
+     * for SMS, so sharing a phone here works identically whether or not that phone has ever
+     * touched the site before. Telegram already proved phone ownership (native contact
+     * share, self-share enforced by the caller), same trust level as a verified SMS code.
+     * @return the linked/created user's id. */
     @Transactional
-    public boolean linkChatToPhone(Long chatId, String rawPhone) {
+    public Long linkChatToPhone(Long chatId, String rawPhone) {
         String normalized = normalizePhone(rawPhone);
-        Optional<User> match = userRepository.findByPhone(normalized);
-        if (match.isEmpty()) {
-            log.info("Telegram contact share for unknown phone (chat {})", chatId);
-            return false;
-        }
-        User user = match.get();
+        User user = userRepository.findByPhone(normalized).orElseGet(() -> userRepository.save(
+                User.builder()
+                        .phone(normalized)
+                        .email(normalized + "@otp.placeholder")
+                        .password("")
+                        .firstName("")
+                        .lastName("")
+                        .role(Role.BUYER)
+                        .phoneVerified(true)
+                        .build()
+        ));
         user.setTelegramChatId(String.valueOf(chatId));
         userRepository.save(user);
-        return true;
+        return user.getId();
     }
 
     /** Telegram sends contact numbers as digits only (no leading +); our stored format
