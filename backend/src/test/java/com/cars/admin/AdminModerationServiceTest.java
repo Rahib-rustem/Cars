@@ -1,5 +1,6 @@
 package com.cars.admin;
 
+import com.cars.ai.AiModerationEvent;
 import com.cars.ai.AiModerationEventRepository;
 import com.cars.ai.ModerationDecision;
 import com.cars.ai.ModerationStage;
@@ -17,8 +18,10 @@ import com.cars.user.UserRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -26,6 +29,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -44,6 +48,9 @@ class AdminModerationServiceTest {
     @Autowired private UserRepository userRepository;
     @Autowired private AiModerationEventRepository aiModerationEventRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
+
+    @Value("${app.listing.abuse.max-strikes:5}")
+    private int maxStrikes;
 
     private final List<Long> createdUserIds = new ArrayList<>();
 
@@ -150,5 +157,86 @@ class AdminModerationServiceTest {
     void moderationAction_onMissingCar_notFound() {
         ApiException ex = assertThrows(ApiException.class, () -> adminService.approveCar(-1L));
         assertEquals(ErrorCode.CAR_NOT_FOUND, ex.getErrorCode());
+    }
+
+    /** Seeds an AI-stage event (not ADMIN) with the given reason codes, as the async AI
+     * moderation pass would have logged before routing the listing to the admin queue. */
+    private void seedAiSuggestedCodes(Car car, User seller, String... codes) {
+        String json = "[" + String.join(",", java.util.Arrays.stream(codes).map(c -> "\"" + c + "\"").toArray(String[]::new)) + "]";
+        aiModerationEventRepository.save(AiModerationEvent.builder()
+                .carId(car.getId())
+                .userId(seller.getId())
+                .stage(ModerationStage.SAFETY)
+                .decision(ModerationDecision.REJECT)
+                .provider("test-ai")
+                .reasonCodes(json)
+                .build());
+    }
+
+    @Test
+    void reject_withoutAnyAiSuggestedAbuseCode_neverAccumulatesAStrike() {
+        // Admin rejecting for an ordinary reason (price, missing info, etc.) — no AI event at
+        // all — must never move the seller toward auto-disable, no matter how many times.
+        User seller = newSeller();
+        for (int i = 0; i < maxStrikes + 2; i++) {
+            adminService.rejectCar(newPendingListing(seller).getId(), "Qiymət qeyri-realdır");
+        }
+        assertTrue(userRepository.findById(seller.getId()).orElseThrow().isEnabled());
+    }
+
+    @Test
+    void reject_aiAutoRejectAlone_neverDisablesTheAccount() {
+        // The AI pipeline's own automatic reject (ListingModerationService#reject) no longer
+        // calls the abuse guard directly — only a human admin's reject does. Seeding AI events
+        // with abuse-worthy codes but never having an admin act on them must leave the account
+        // untouched, however many the AI logs.
+        User seller = newSeller();
+        for (int i = 0; i < maxStrikes + 2; i++) {
+            seedAiSuggestedCodes(newPendingListing(seller), seller, "SCAM");
+        }
+        assertTrue(userRepository.findById(seller.getId()).orElseThrow().isEnabled());
+    }
+
+    @Test
+    @Transactional
+    void reject_adminConfirmingAiAbuseCode_accumulatesStrikes_andDisablesAfterMaxStrikes() {
+        User seller = newSeller();
+        for (int i = 0; i < maxStrikes - 1; i++) {
+            Car car = newPendingListing(seller);
+            seedAiSuggestedCodes(car, seller, "SCAM");
+            adminService.rejectCar(car.getId(), "Skam elandır");
+            assertTrue(userRepository.findById(seller.getId()).orElseThrow().isEnabled(),
+                    "must stay enabled before reaching max-strikes (attempt " + (i + 1) + ")");
+        }
+
+        Car finalCar = newPendingListing(seller);
+        seedAiSuggestedCodes(finalCar, seller, "SCAM");
+        adminService.rejectCar(finalCar.getId(), "Skam elandır");
+
+        User disabled = userRepository.findById(seller.getId()).orElseThrow();
+        assertFalse(disabled.isEnabled());
+        assertTrue(Boolean.TRUE.equals(disabled.getDisabled()));
+    }
+
+    @Test
+    @Transactional
+    void toggleUserEnabled_reenable_alsoClearsTheDisabledFlag() {
+        // Regression: re-enabling used to only flip `enabled`, leaving `disabled=true` in
+        // place — ListingAbuseGuard#assertCanCreate checks both, so an admin "reinstated" user
+        // stayed silently blocked from creating listings despite the admin UI showing them as
+        // active again.
+        User seller = newSeller();
+        for (int i = 0; i < maxStrikes; i++) {
+            Car car = newPendingListing(seller);
+            seedAiSuggestedCodes(car, seller, "NSFW");
+            adminService.rejectCar(car.getId(), "Uyğunsuz məzmun");
+        }
+        assertFalse(userRepository.findById(seller.getId()).orElseThrow().isEnabled());
+
+        adminService.toggleUserEnabled(seller.getId(), true);
+
+        User reenabled = userRepository.findById(seller.getId()).orElseThrow();
+        assertTrue(reenabled.isEnabled());
+        assertFalse(Boolean.TRUE.equals(reenabled.getDisabled()));
     }
 }

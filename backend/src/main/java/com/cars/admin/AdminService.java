@@ -53,6 +53,8 @@ public class AdminService {
     private final AiModerationEventRepository aiModerationEventRepository;
     private final RefreshTokenService refreshTokenService;
     private final UserDataDeletionService userDataDeletionService;
+    private final ListingAbuseGuard listingAbuseGuard;
+    private final com.fasterxml.jackson.databind.ObjectMapper objectMapper;
 
     // ─────────────────────────────────────────────
     // CARS
@@ -180,6 +182,9 @@ public class AdminService {
     @Transactional
     public AdminCarResponse rejectCar(Long id, String reason) {
         Car car = getCarOrThrow(id);
+        // Read before saving our own ADMIN-stage event below, or that event would itself be
+        // the "latest" row and mask whatever the AI pass had actually suggested.
+        List<String> aiSuggestedCodes = latestAiReasonCodes(id);
         car.setStatus(CarStatus.REJECTED);
         car.setRejectionReason(reason);
         Car saved = carRepository.save(car);
@@ -195,9 +200,32 @@ public class AdminService {
         if (seller != null) {
             notificationService.carRejected(seller.getId(), car.getId(),
                     car.getMake() + " " + car.getModel(), reason);
+            // Abuse strikes only accumulate on a *human* reject — an AI auto-reject alone
+            // never counts (ListingModerationService#reject), since AI misreads a legitimate
+            // photo/listing often enough that disabling an account on its say-so alone would
+            // hit real sellers. Reuse whichever abuse-category codes the AI pass had already
+            // suggested for this car (if any) — admin choosing to reject it is what confirms
+            // the classification; a reject for an unrelated reason (price, duplicate, etc.)
+            // still carries no codes and stays a no-op in ListingAbuseGuard#isStrikeWorthy.
+            listingAbuseGuard.onModerationReject(seller, aiSuggestedCodes);
         }
         frontendRevalidateService.revalidateCarListing(saved);
         return AdminCarResponse.from(saved);
+    }
+
+    private List<String> latestAiReasonCodes(Long carId) {
+        return aiModerationEventRepository.findByCarIdOrderByCreatedAtDesc(carId, Pageable.ofSize(1))
+                .stream()
+                .findFirst()
+                .map(AiModerationEvent::getReasonCodes)
+                .map(json -> {
+                    try {
+                        return objectMapper.<List<String>>readValue(json, new com.fasterxml.jackson.core.type.TypeReference<List<String>>() {});
+                    } catch (Exception e) {
+                        return List.<String>of();
+                    }
+                })
+                .orElse(List.of());
     }
 
     @Transactional
@@ -474,6 +502,12 @@ public class AdminService {
         user.setEnabled(enabled);
         if (!enabled) {
             refreshTokenService.revokeAllForUser(user.getId());
+        } else {
+            // ListingAbuseGuard's auto-disable (3 abuse strikes) sets both `enabled=false`
+            // and `disabled=true`; re-enabling here must clear both, or an admin "reinstate"
+            // silently does nothing — the user stays blocked from creating listings since
+            // ListingAbuseGuard#assertCanCreate checks `disabled` independently of `enabled`.
+            user.setDisabled(false);
         }
         return AdminUserResponse.from(userRepository.save(user));
     }

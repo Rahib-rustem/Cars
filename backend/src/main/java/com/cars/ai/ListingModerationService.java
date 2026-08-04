@@ -3,7 +3,6 @@ package com.cars.ai;
 import com.cars.car.Car;
 import com.cars.car.CarRepository;
 import com.cars.car.CarStatus;
-import com.cars.car.ListingAbuseGuard;
 import com.cars.content.FrontendRevalidateService;
 import com.cars.notification.NotificationService;
 import com.cars.user.ListingTrust;
@@ -36,7 +35,6 @@ public class ListingModerationService {
     private final AiUsageService aiUsageService;
     private final NotificationService notificationService;
     private final FrontendRevalidateService frontendRevalidateService;
-    private final ListingAbuseGuard listingAbuseGuard;
     private final ObjectMapper objectMapper;
 
     @Value("${app.ai.moderation.enabled:true}")
@@ -205,6 +203,13 @@ public class ListingModerationService {
                 policy.rawJson(), RejectionReasons.LOG_AI_APPROVED_AWAITING_ADMIN);
     }
 
+    /**
+     * Does NOT record an abuse strike — this is a fully automatic AI decision, no human has
+     * looked at it yet. Strikes only accumulate from a human admin's own reject (see
+     * AdminService#rejectCar), which reuses this event's stored reasonCodes if the admin
+     * confirms it. An unreviewed AI false-positive (e.g. a legitimate photo misread as
+     * "SCREENSHOT") must never by itself count toward disabling a real seller's account.
+     */
     private Car reject(Car car, String provider, String reason, BigDecimal confidence,
                        List<String> codes, String rawJson) {
         String userFacing = RejectionReasons.sanitizeUserFacing(reason);
@@ -220,7 +225,6 @@ public class ListingModerationService {
         if (seller != null) {
             notificationService.carRejected(seller.getId(), saved.getId(),
                     saved.getMake() + " " + saved.getModel(), userFacing);
-            listingAbuseGuard.onModerationReject(seller, codes);
         }
         return saved;
     }
