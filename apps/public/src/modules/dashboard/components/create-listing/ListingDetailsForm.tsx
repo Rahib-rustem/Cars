@@ -299,6 +299,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
   const { t } = useI18n();
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [baseProfile, setBaseProfile] = useState<VehicleModelProfile | null>(null);
+  const [baseProfileLoading, setBaseProfileLoading] = useState(false);
   const [fetchedBodyCategories, setFetchedBodyCategories] = useState<VehicleOption[]>([]);
   const [makeLogoUrl, setMakeLogoUrl] = useState<string | null>(null);
 
@@ -332,12 +333,15 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
   useEffect(() => {
     if (!form.makeId || !form.modelId) {
       setBaseProfile(null);
+      setBaseProfileLoading(false);
       return;
     }
+    setBaseProfileLoading(true);
     vehicleCatalogApi
       .modelProfile(form.makeId, form.modelId, { modelName: form.model })
       .then((res) => setBaseProfile(res.data))
-      .catch(() => setBaseProfile(null));
+      .catch(() => setBaseProfile(null))
+      .finally(() => setBaseProfileLoading(false));
   }, [form.makeId, form.modelId, form.model]);
 
   const profile = cascadeProfile ?? baseProfile;
@@ -661,9 +665,9 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
             <ModelYearMenu
               makeId={form.makeId}
               modelId={form.modelId}
-              modelName={form.model}
               value={form.year}
               fallbackYears={yearOptions}
+              loading={baseProfileLoading}
               onChange={(patch) => {
                 onChange({ ...patch, ...resetVehicleCascadeFields() });
               }}

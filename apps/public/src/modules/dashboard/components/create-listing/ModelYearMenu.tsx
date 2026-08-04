@@ -1,18 +1,20 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, cn, ChipGridSkeleton } from '@/design-system';
 import { CalendarIcon, ChevronDownIcon, CheckIcon } from '@cars/ui/icons';
 import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
 
 interface Props {
   makeId: string;
   modelId: string;
-  modelName: string;
   value: string;
   fallbackYears: number[];
+  /** True while the parent's own model-profile fetch (which `fallbackYears` is derived
+   * from) is still in flight — drives the skeleton here instead of this component doing
+   * its own redundant fetch of the same data. */
+  loading?: boolean;
   onChange: (patch: { year: string }) => void;
   error?: string;
   autoOpen?: boolean;
@@ -22,9 +24,9 @@ interface Props {
 export function ModelYearMenu({
   makeId,
   modelId,
-  modelName,
   value,
   fallbackYears,
+  loading = false,
   onChange,
   error,
   autoOpen = false,
@@ -33,31 +35,9 @@ export function ModelYearMenu({
   const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
-  const [years, setYears] = useState<number[]>([]);
-  const [loading, setLoading] = useState(false);
+  const years = useMemo(() => [...fallbackYears].sort((a, b) => b - a), [fallbackYears]);
 
   const disabled = !makeId || !modelId;
-
-  const loadYears = useCallback(async () => {
-    if (!makeId || !modelId) {
-      setYears([]);
-      return;
-    }
-    setLoading(true);
-    try {
-      const res = await vehicleCatalogApi.modelProfile(makeId, modelId, { modelName });
-      const modelYears = res.data.years?.length ? res.data.years : fallbackYears;
-      setYears([...modelYears].sort((a, b) => b - a));
-    } catch {
-      setYears([...fallbackYears].sort((a, b) => b - a));
-    } finally {
-      setLoading(false);
-    }
-  }, [makeId, modelId, modelName, fallbackYears]);
-
-  useEffect(() => {
-    void loadYears();
-  }, [loadYears]);
 
   useEffect(() => {
     if (autoOpen && !disabled) setOpen(true);
