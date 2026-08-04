@@ -23,11 +23,24 @@ export interface BreadcrumbItem {
   path: string;
 }
 
+/** Rolling window, recomputed on every render — listings have no explicit expiry, so this
+ * just keeps `priceValidUntil` always in the future rather than claiming a fixed date. Google's
+ * product-snippet guidance recommends it; a stale past date can void snippet eligibility. */
+function priceValidUntil(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + 90);
+  return d.toISOString().slice(0, 10);
+}
+
 export function carListingSchema(car: Car) {
   const name = `${car.year} ${car.make} ${car.model}`;
   const images = car.media
     .filter((m) => m.mediaType === 'IMAGE')
     .map((m) => m.url);
+  const itemCondition =
+    car.condition === 'NEW'
+      ? 'https://schema.org/NewCondition'
+      : 'https://schema.org/UsedCondition';
 
   return compact({
     '@context': 'https://schema.org',
@@ -47,15 +60,16 @@ export function carListingSchema(car: Car) {
     color: car.color,
     numberOfDoors: car.doors ?? undefined,
     bodyType: car.bodyType ?? undefined,
-    itemCondition:
-      car.condition === 'NEW'
-        ? 'https://schema.org/NewCondition'
-        : 'https://schema.org/UsedCondition',
+    // schema.org allows itemCondition on Product too, but Google's Product-snippet guidance
+    // lists it as an Offer property — keeping it on both is the safest bet for eligibility.
+    itemCondition,
     image: images.length > 0 ? images : car.primaryImageUrl ?? undefined,
     offers: {
       '@type': 'Offer',
       price: car.price,
       priceCurrency: car.priceCurrency ?? 'AZN',
+      priceValidUntil: priceValidUntil(),
+      itemCondition,
       availability:
         car.status === 'ACTIVE'
           ? 'https://schema.org/InStock'

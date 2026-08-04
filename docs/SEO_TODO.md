@@ -1,11 +1,35 @@
 # SEO — Açıq Tapşırıqlar
 
-> 2026-08-02 dərin auditdən sonra. Arxitektura/necə-işləyir üçün bax `docs/SEO.md` — bu sənəd
-> yalnız **nə çatışmır, nə edilməlidir** siyahısıdır, prioritet sırası ilə.
+> 2026-08-02 dərin auditdən sonra, 2026-08-04-də Google-un rəsmi sənədləri (Search Central) və
+> cari (2026) AI-axtarış vəziyyəti üzrə əlavə tədqiqatla yenilənib. Arxitektura/necə-işləyir üçün
+> bax `docs/SEO.md` — bu sənəd yalnız **nə çatışmır, nə edilməlidir** siyahısıdır, prioritet
+> sırası ilə.
 >
 > Ümumi nəticə: əsas SEO infrastrukturu (sitemap, robots.txt, JSON-LD, canonical, hreflang, şəkil
 > optimizasiyası) artıq peşəkar səviyyədədir. Aşağıdakılar təkmilləşdirmə/boşluqlardır, sıfırdan
 > qurulacaq bir şey deyil.
+
+## 2026-08-04 tədqiqatının nəticələri
+
+- **Google "Vehicle Listing" strukturlaşdırılmış datasını tam ləğv edib** (2025-07-31 deprecated,
+  2025-09-09 Rich Results Test-dən silinib, 2026-01-dan Search Console API dəstəyi kəsiləcək —
+  mənbə: [Google Search Central](https://developers.google.com/search/blog/2025/11/update-on-our-efforts)).
+  Bizim kod artıq düzgün yoldadır — `Car`/`Offer` (schema.org `Product` ailəsi), köhnəlmiş
+  `VehicleListing` tipi heç vaxt istifadə olunmayıb. Aşağıdakı "Rich Results Test ilə
+  təsdiqlənməyib" bəndi bununla aydınlaşdı və bağlandı.
+- **`offers.priceValidUntil` və `offers.itemCondition` əlavə edildi** — Google-un rəsmi Product
+  snippet sənədinə görə tövsiyə olunan sahələr idi, yox idi. Düzəldildi
+  (`packages/shared/src/seo/structured-data.ts`).
+- **AI axtarış motorları (ChatGPT, Perplexity, Gemini) JavaScript icra etmir, yalnız ilk HTML-i
+  oxuyur** — yoxlanıldı: elan detalı səhifəsi (`CarDetailView.tsx`) artıq tam server component-dir,
+  qiymət/spesifikasiya/təsvir ilk HTML-də var. Əlavə iş lazım deyil, təsdiqləndi.
+- **`robots.txt`-də AI botları (GPTBot, PerplexityBot, ClaudeBot, Google-Extended) üçün ayrıca
+  qayda yoxdur** — biznes qərarı tələb edir (təlim botlarını bloklamaq / sitat botlarını buraxmaq
+  strategiyası), istifadəçi ilə müzakirə edilib, hələlik təxirə salınıb (aşağıda 🟡-də saxlanılır).
+- **`llms.txt` tövsiyə edilmir** — Google-un öz nümayəndəsi (Gary Illyes, 2025-07) rəsmən təsdiq
+  edib ki, Google bunu oxumur və oxumağı planlaşdırmır; digər böyük AI şirkətləri də (OpenAI,
+  Anthropic, Meta) rəsmən dəstəkləmir. Sənaye ölçmələrinə görə tətbiq edən saytların 8/9-da heç bir
+  trafik dəyişikliyi olmayıb. Prioritet siyahısından çıxarıldı.
 
 ---
 
@@ -16,6 +40,8 @@
   səhifə tipinin konversiyaya apardığını, axtarış sorğusu performansını ölçmək mümkün deyil —
   GSC tək başına yalnız sorğu/impression datası verir, sayt-daxili davranışı yox. Google Tag
   Manager (və ya birbaşa GA4) root layout-a əlavə edilməlidir.
+  **Status (2026-08-04): istifadəçinin hələ GA4/GTM hesabı yoxdur — əvvəlcə hesab yaradılmalıdır,
+  ID əldə ediləndən sonra kod tərəfi (root layout-a inteqrasiya) 15 dəqiqəlik işdir.**
 - [ ] **`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` prod-da təyin olunubmu, təsdiqlənməyib.** Kod
   tərəfi hazırdır (`apps/public/src/app/layout.tsx`) — dəyər boşdursa, verification meta teqi
   heç render olunmur (sistemi sındırmır, sadəcə səssiz boşluqdur). Real deploy env-də yoxlayın.
@@ -37,12 +63,11 @@
   kompensasiya edir, amma sıfır-mətn elanlar mindən çox oxşar (məs. "2018 Toyota Camry")
   elanla birlikdə near-duplicate-content riskini artırır. Ya minimum simvol tələbi (create-
   listing formunda validasiya), ya da AI-generasiya təklifi (aşağı prioritetli, ayrı feature).
-- [ ] **JSON-LD `Car` sxem tipi Google-un Rich Results Test-i ilə təsdiqlənməyib.** Hazırkı
-  seçim schema.org `Car` (`Product` alt-tipi) + `Offer` — tam və düzgün doldurulub
-  (`structured-data.ts`), amma Google-un vasitə elanları üçün rich-snippet uyğunluğu bəzən
-  `Vehicle`/`Product` kombinasiyasını üstün tutur. Real URL ilə
-  [Rich Results Test](https://search.google.com/test/rich-results)-də yoxlanmalıdır (sadəcə bir
-  klik, kod dəyişikliyi lazım olmaya da bilər).
+- [ ] **`robots.txt`-də AI botları üçün ayrıca qayda əlavə edilsin.** GPTBot/CCBot (təlim) vs.
+  OAI-SearchBot/PerplexityBot/Claude-SearchBot (axtarış/sitat) vs. Google-Extended (Gemini
+  təlimi) — hazırda hamısı `userAgent: '*'` altında eyni cür rəftar görür. Biznes qərarı
+  gözlənilir (istifadəçi ilə müzakirə edilib, 2026-08-04, hələlik təxirə salınıb): təlim
+  botlarını bloklamaq, axtarış botlarını buraxmaq tövsiyə olunur, amma son qərar istifadəçidədir.
 
 ---
 
