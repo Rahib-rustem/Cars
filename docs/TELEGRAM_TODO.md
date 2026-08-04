@@ -3,9 +3,9 @@
 > Arxitektura/necə-işləyir üçün bax `docs/TELEGRAM.md`. Bu sənəd yalnız **nə edilməlidir**
 > siyahısıdır, ardıcıllıqla.
 >
-> **Status (2026-08-04):** lokal olaraq tam işləyir və real Telegram hesabı ilə uçdan-uca
-> yoxlanılıb — bot yaradıldı, `/start` → nömrə paylaşma → hesab bağlandı → real OTP kodu
-> Telegram-a çatdı. Qalan yeganə iş production deploy-udur (aşağıda ⚪).
+> **Status (2026-08-04):** production-da deploy edilib və `+994708346669` ilə tam uçdan-uca
+> yoxlanılıb — `/start` → nömrə paylaşma → hesab (yoxdursa avtomatik yaradılıb) bağlandı →
+> real OTP kodu login zamanı Telegram-a çatdı. Qalan iş yoxdur.
 
 ---
 
@@ -40,7 +40,5 @@
 
 - [x] Real domen/HTTPS hazır olduqda `setWebhook` API çağırışı (`docs/TELEGRAM.md` bölmə 3)
 - [x] `TELEGRAM_BOT_TOKEN`/`TELEGRAM_BOT_USERNAME` prod env-ə əlavə et
-- [ ] Prod-da webhook-un işlədiyini real hesabla yenidən yoxla (lokal polling testi prod
-      webhook-un düzgün konfiqurasiya olunacağına zəmanət vermir — URL/HTTPS sertifikatı
-      ayrıca yoxlanmalıdır) — create-or-link düzəlişi deploy edildikdən sonra
-      `+994708346669` ilə yenidən yoxlanılmalıdır
+- [x] Prod-da webhook-un işlədiyini real hesabla yenidən yoxla — `+994708346669` ilə
+      create-or-link düzəlişindən sonra təsdiqləndi ("✅ Hesabınız təsdiqləndi!")
