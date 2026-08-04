@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import { AuthProvider } from '@/shared/contexts/AuthContext';
 import { FavoritesProvider } from '@/shared/contexts/FavoritesContext';
@@ -92,6 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale();
   const dictionary = await loadLocaleDictionary(locale);
   const mediaOrigin = mediaPreconnectOrigin();
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
@@ -102,6 +104,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </head>
       ) : null}
       <body className={`${inter.className} min-h-screen flex flex-col`} suppressHydrationWarning>
+        {gaId ? (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gaId}');
+              `}
+            </Script>
+          </>
+        ) : null}
         <ChunkLoadRecovery />
         <I18nProvider initialLocale={locale} initialDictionary={dictionary}>
           <OverlaysProvider>
