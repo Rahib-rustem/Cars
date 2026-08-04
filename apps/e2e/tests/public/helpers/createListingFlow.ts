@@ -40,12 +40,14 @@ async function maybePickModification(page: Page) {
 }
 
 /**
- * Drives the full public create-listing form (make→model→year→body→generation→fuel→
- * drivetrain→transmission→[modification]→color→market→price/mileage→city→3 photos→contact)
- * and publishes it. Assumes the caller already navigated to /elanlar/yarat and is
- * authenticated. Ends with the success modal dismissed — the listing is PENDING_REVIEW.
+ * Drives the picker cascade + price/mileage/city — everything before the media step.
+ * Shared by the happy-path flow below and by tests that need a valid vehicle/price/location
+ * but want to exercise media/contact validation on their own (invalid VIN, bad phone, etc.).
  */
-export async function fillAndPublishListing(page: Page): Promise<void> {
+export async function fillVehicleDetailsUpToMedia(
+  page: Page,
+  opts: { price?: string; mileage?: string } = {},
+): Promise<void> {
   await page.getByPlaceholder('Marka axtar...').fill('Toyota');
   await page.getByRole('button', { name: 'Toyota', exact: true }).click();
 
@@ -63,11 +65,21 @@ export async function fillAndPublishListing(page: Page): Promise<void> {
 
   // Price + mileage — the only two inputMode="numeric" inputs on the page.
   const numericInputs = page.locator('input[inputmode="numeric"]');
-  await numericInputs.nth(0).fill('25000'); // price
-  await numericInputs.nth(1).fill('50000'); // mileage (km) — keeps condition = USED
+  await numericInputs.nth(0).fill(opts.price ?? '25000');
+  await numericInputs.nth(1).fill(opts.mileage ?? '50000'); // keeps condition = USED by default
 
   await page.locator('#listing-section-location').getByRole('button', { name: 'Şəhər seçin' }).click();
   await page.getByRole('button', { name: 'Bakı', exact: true }).first().click();
+}
+
+/**
+ * Drives the full public create-listing form (make→model→year→body→generation→fuel→
+ * drivetrain→transmission→[modification]→color→market→price/mileage→city→3 photos→contact)
+ * and publishes it. Assumes the caller already navigated to /elanlar/yarat and is
+ * authenticated. Ends with the success modal dismissed — the listing is PENDING_REVIEW.
+ */
+export async function fillAndPublishListing(page: Page): Promise<void> {
+  await fillVehicleDetailsUpToMedia(page);
 
   const fileInput = page.locator('input[type="file"][accept="image/jpeg,image/png,image/webp"]');
   await fileInput.setInputFiles(CREATE_LISTING_PHOTOS);
