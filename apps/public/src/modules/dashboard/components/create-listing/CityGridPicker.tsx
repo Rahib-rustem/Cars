@@ -157,7 +157,7 @@ export function CityGridPicker({ value, onChange, error }: Props) {
                         className={cn(
                           'h-auto rounded-full border px-3 py-1.5 text-sm font-medium shadow-none',
                           active
-                            ? 'border-primary-300 bg-primary-50 text-primary-700 hover:bg-primary-50'
+                            ? 'border-primary-500 bg-primary-50 text-primary-700 hover:bg-primary-50'
                             : 'border-gray-200 bg-white text-gray-700 hover:border-primary-200',
                         )}
                       >

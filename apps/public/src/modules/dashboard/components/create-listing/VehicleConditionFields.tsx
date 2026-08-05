@@ -49,7 +49,7 @@ export function VehicleConditionFields({ form, errors, onChange, className }: Pr
               aria-pressed={checked}
               onClick={() => onChange({ [key]: !checked })}
               className={cn(
-                '!h-auto w-full items-start justify-between gap-3 rounded-xl border-2 px-4 py-3 text-left shadow-none whitespace-normal',
+                '!h-auto w-full items-start justify-between gap-3 rounded-xl border px-4 py-3 text-left shadow-none whitespace-normal',
                 checked
                   ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
                   : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40',

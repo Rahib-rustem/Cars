@@ -38,10 +38,9 @@ import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
 
 interface CreateListingViewProps {
   successPath?: string;
-  wideMediaStep?: boolean;
 }
 
-export function CreateListingView({ successPath, wideMediaStep = false }: CreateListingViewProps) {
+export function CreateListingView({ successPath }: CreateListingViewProps) {
   const router = useRouter();
   const { t } = useI18n();
   const { user, login, isAuthenticated, isLoading: authLoading, patchUser } = useAuth();
@@ -264,7 +263,7 @@ export function CreateListingView({ successPath, wideMediaStep = false }: Create
       <div
         className={cn(
           'mx-auto w-full space-y-8',
-          wideMediaStep ? 'max-w-5xl' : 'max-w-4xl',
+          'max-w-2xl',
           sectionsUnlocked && 'pb-28 sm:pb-0',
         )}
       >

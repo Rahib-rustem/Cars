@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function PublicCreateListingPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
-      <CreateListingView wideMediaStep />
+    <div className="mx-auto max-w-2xl px-4 py-10">
+      <CreateListingView />
     </div>
   );
 }

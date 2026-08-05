@@ -106,6 +106,9 @@ export function Navbar() {
               </Link>
             </Button>
 
+            {/* border-primary-200 is deliberate here, not an inconsistency: every other
+                border in the header (divider, avatar, dropdowns) is neutral gray-200/100 —
+                this pill is the one CTA that's meant to visually announce itself. */}
             <Button
               variant="ghost"
               size="sm"

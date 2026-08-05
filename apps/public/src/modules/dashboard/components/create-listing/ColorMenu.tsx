@@ -38,7 +38,7 @@ function ColorGrid({
   onChange: (color: string) => void;
 }) {
   return (
-    <div className="grid grid-cols-4 gap-1 sm:grid-cols-5 md:grid-cols-7">
+    <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-7">
       {colors.map((color) => {
         const active = value === color.name;
         const light = isLightColor(color.hex);
@@ -51,13 +51,17 @@ function ColorGrid({
             aria-pressed={active}
             onClick={() => onChange(color.name)}
             className={cn(
-              'group h-auto flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 font-normal shadow-none',
-              active ? 'bg-primary-50 hover:bg-primary-50' : 'hover:bg-gray-50',
+              // Card-chip family (see packages/ui/Button.tsx border convention comment) —
+              // matches every other selectable chip in the create-listing flow.
+              'group h-auto flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 font-normal shadow-none',
+              active
+                ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
+                : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
             )}
           >
             <span
               className={cn(
-                'flex h-10 w-10 items-center justify-center rounded-full border shadow-sm transition-all duration-150',
+                'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border shadow-sm transition-all duration-150',
                 light ? 'border-gray-300' : 'border-black/10',
                 active
                   ? 'ring-2 ring-primary-600 ring-offset-2'
@@ -71,7 +75,7 @@ function ColorGrid({
             </span>
             <span
               className={cn(
-                'max-w-full truncate text-[11px] leading-tight',
+                'line-clamp-2 max-w-full text-center text-[11px] leading-tight break-words',
                 active ? 'font-semibold text-primary-700' : 'text-gray-600',
               )}
             >

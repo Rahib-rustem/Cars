@@ -35,7 +35,7 @@ export function ExtrasPicker({ options, value, onChange }: Props) {
             className={cn(
               'h-auto rounded-full border px-4 py-2.5 text-sm font-medium shadow-none',
               selected
-                ? 'border-primary-500 bg-primary-500 text-white shadow-sm hover:bg-primary-500 hover:text-white'
+                ? 'border-primary-500 bg-primary-50 text-primary-700 hover:bg-primary-50'
                 : 'border-gray-200 bg-white text-gray-800 hover:border-primary-300',
             )}
           >

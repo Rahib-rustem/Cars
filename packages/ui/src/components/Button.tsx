@@ -3,6 +3,21 @@ import * as React from 'react';
 import { cn } from '../cn';
 import { Spinner } from './Spinner';
 
+/**
+ * Border color convention: gray-200 (see `secondary` below) is the default for any
+ * bordered/structural element (buttons, cards, dividers, dropdowns). A primary-tinted
+ * border is reserved for the rare element that should visually announce itself as an
+ * accent/CTA — apply it as a one-off className override, not a new variant, so it stays
+ * intentional rather than becoming a second default.
+ *
+ * Selectable-chip states (variant="ghost" + custom className, e.g. create-listing pickers)
+ * follow one of two families — pick by what the chip visually is, don't mix:
+ *   - Card chip (rich content: logo/image/description, one clear "this is chosen" moment):
+ *     border-2, rest border-gray-100, hover:border-primary-200, selected border-primary-500.
+ *   - Pill/trigger chip (plain text tag or a dropdown/select trigger):
+ *     border (1px), rest border-gray-200, hover:border-primary-300, selected border-primary-500.
+ * Selected is always border-primary-500 in both families — never a lighter primary shade.
+ */
 const buttonVariants = cva(
   'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none',
   {
