@@ -11,11 +11,12 @@ import { Spinner } from './Spinner';
  * intentional rather than becoming a second default.
  *
  * Selectable-chip states (variant="ghost" + custom className, e.g. create-listing pickers)
- * follow one of two families — pick by what the chip visually is, don't mix:
+ * follow one of two families — both rounded-xl, pick by what the chip visually is, don't mix:
  *   - Card chip (rich content: logo/image/description, one clear "this is chosen" moment):
  *     border-2, rest border-gray-100, hover:border-primary-200, selected border-primary-500.
- *   - Pill/trigger chip (plain text tag or a dropdown/select trigger):
- *     border (1px), rest border-gray-200, hover:border-primary-300, selected border-primary-500.
+ *   - Plain-text chip (a single label, no media — ChipPicker/ExtrasPicker):
+ *     border (1px), rest border-gray-200, hover:border-primary-300, selected border-primary-500
+ *     + text-primary-700.
  * Selected is always border-primary-500 in both families — never a lighter primary shade.
  */
 const buttonVariants = cva(

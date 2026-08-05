@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FuelType, Transmission, VehicleVariant } from '@cars/types';
 import { Button, cn, Input, SpecFieldsSkeleton } from '@/design-system';
 import { CheckIcon } from '@cars/ui/icons';
@@ -12,6 +12,9 @@ import { ChipPicker } from './ChipPicker';
 import type { ListingFormState } from './listingFormSchema';
 
 type SpecPatch = Partial<Pick<ListingFormState, 'fuelType' | 'engineSize' | 'horsepower' | 'transmission'>>;
+
+/** Matches useAutoSelectSingleOption's delay — same "sees it, then it selects" feel. */
+const AUTO_SELECT_DELAY_MS = 480;
 
 interface Props {
   makeId: string;
@@ -251,6 +254,67 @@ export function EngineSpecCascade({
   const needsEngine = engineOptions.length > 0;
   const needsHp = hpOptions.length > 0;
   const needsTransmission = transmissionOptions.length > 0;
+
+  // Auto-fill the next unlocked field when it has exactly one option — mirrors
+  // useAutoSelectSingleOption, which only covers the generation/cascade catalog path.
+  // Models without generation data (variants-only, e.g. no "nəsil" entry) render this
+  // component instead, and previously required a manual click even with a single choice.
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    if (!smartMode) return;
+
+    const timer = window.setTimeout(() => {
+      if (!fuelType) {
+        if (fuelOptions.length === 1) {
+          onChangeRef.current({
+            fuelType: fuelOptions[0].key as FuelType,
+            engineSize: '',
+            horsepower: '',
+            transmission: '',
+          });
+        }
+        return;
+      }
+      if (needsEngine && !engineValue) {
+        if (engineOptions.length === 1) {
+          onChangeRef.current({
+            engineSize: ccToLiters(Number(engineOptions[0].key)),
+            horsepower: '',
+            transmission: '',
+          });
+        }
+        return;
+      }
+      if (needsHp && !horsepower) {
+        if (hpOptions.length === 1) {
+          onChangeRef.current({ horsepower: hpOptions[0].key, transmission: '' });
+        }
+        return;
+      }
+      if (needsTransmission && !transmission) {
+        if (transmissionOptions.length === 1) {
+          onChangeRef.current({ transmission: transmissionOptions[0].key as Transmission });
+        }
+      }
+    }, AUTO_SELECT_DELAY_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    smartMode,
+    fuelType,
+    fuelOptions,
+    needsEngine,
+    engineValue,
+    engineOptions,
+    needsHp,
+    horsepower,
+    hpOptions,
+    needsTransmission,
+    transmission,
+    transmissionOptions,
+  ]);
 
   const legacyFuelOptions = useMemo(
     () => getFuelOptions(t).map((o) => ({ id: o.value, name: o.label })),

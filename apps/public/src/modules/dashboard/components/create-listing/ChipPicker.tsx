@@ -9,7 +9,7 @@ interface Props {
   onChange: (option: VehicleOption) => void;
 }
 
-/** Soft tiles matching MakePicker — same family as other cascade pickers. */
+/** Same border/radius treatment as ExtrasPicker — used for market, fuel, drivetrain, transmission. */
 export function ChipPicker({ options, value, onChange }: Props) {
   if (options.length === 0) {
     return <p className="text-sm text-gray-500">—</p>;
@@ -26,10 +26,10 @@ export function ChipPicker({ options, value, onChange }: Props) {
             variant="ghost"
             onClick={() => onChange(option)}
             className={cn(
-              'h-auto rounded-xl border-2 px-4 py-2.5 text-sm font-medium shadow-none',
+              'h-auto rounded-xl border px-4 py-2.5 text-sm font-medium shadow-none',
               selected
-                ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
-                : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40',
+                ? 'border-primary-500 bg-primary-50 text-primary-700 hover:bg-primary-50'
+                : 'border-gray-200 bg-white text-gray-800 hover:border-primary-300',
             )}
           >
             {option.name}
