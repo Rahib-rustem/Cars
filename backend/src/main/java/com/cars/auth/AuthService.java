@@ -8,6 +8,7 @@ import com.cars.common.ErrorCode;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerRepository;
 import com.cars.email.EmailService;
+import com.cars.telegram.TelegramService;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
@@ -42,6 +43,7 @@ public class AuthService {
     private final LoginRateLimiter loginRateLimiter;
     private final RefreshTokenService refreshTokenService;
     private final Environment environment;
+    private final TelegramService telegramService;
 
     @Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
@@ -217,14 +219,34 @@ public class AuthService {
         resetTokenRepository.save(resetToken);
 
         String resetUrl = buildResetUrl(clientApp, token);
-        emailService.sendPasswordResetEmail(user.getEmail(), resetUrl);
+        sendResetLink(user, resetUrl);
         return buildForgotPasswordResponse(resetUrl);
+    }
+
+    /** Telegram preferred (if linked + enabled), falls back to email — mirrors OTP delivery. */
+    private void sendResetLink(User user, String resetUrl) {
+        String chatId = user.getTelegramChatId();
+        if (chatId != null && telegramService.isEnabled()) {
+            String text = "Avtoline — Şifrə sıfırlama sorğusu.\n\n"
+                    + "Aşağıdakı linkə klik edərək yeni şifrə təyin edin (1 saat ərzində etibarlıdır):\n\n"
+                    + resetUrl + "\n\n"
+                    + "Bu sorğunu siz göndərməmisinizsə, bu mesajı nəzərə almayın.";
+            if (telegramService.sendMessage(chatId, text)) {
+                return;
+            }
+            log.warn("Telegram password-reset send failed for userId={}, falling back to email", user.getId());
+        }
+        emailService.sendPasswordResetEmail(user.getEmail(), resetUrl);
     }
 
     private ForgotPasswordResponse buildForgotPasswordResponse(String resetUrl) {
         ForgotPasswordResponse.ForgotPasswordResponseBuilder response = ForgotPasswordResponse.builder()
                 .message("If an account exists, a reset link has been sent");
-        if (!emailEnabled) {
+        // app.email.enabled can be false in prod for reasons unrelated to security (e.g. SMTP
+        // creds not set up yet) — never let that alone leak a live reset token in the response.
+        // Gate on the profile too, so a misconfigured toggle can't turn into an account-takeover
+        // vector (anyone who knows an email could skip email verification entirely).
+        if (!emailEnabled && !environment.matchesProfiles("prod")) {
             response.devResetUrl(resetUrl);
         }
         return response.build();
