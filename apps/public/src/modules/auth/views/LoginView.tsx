@@ -8,7 +8,7 @@ export function LoginView() {
   const { t } = useI18n();
 
   return (
-    <div className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center px-4 py-10">
+    <div className="flex min-h-[calc(100dvh-3.5rem)] items-start justify-center px-4 py-6 sm:items-center sm:py-10">
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
           <h1 className="text-xl font-semibold text-gray-900">{t('auth.login.title')}</h1>

@@ -2,14 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { stripLocalePrefix } from '@cars/shared/seo/localeUrl';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
-import { HeartIcon, MenuIcon, PlusIcon, UserIcon, XIcon } from '@cars/ui/icons';
+import { HeartIcon, LoginIcon, PlusIcon, UserIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
 import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
@@ -38,7 +38,7 @@ function displayPhone(phone: string | null | undefined): string | null {
   return formatAzPhoneDisplay(phone) || null;
 }
 
-function UserAvatarButton() {
+function UserAvatarButton({ icon = <UserIcon size={18} /> }: { icon?: ReactNode }) {
   return (
     <span
       className={cn(
@@ -46,7 +46,7 @@ function UserAvatarButton() {
         'bg-primary-50 text-primary-700 transition hover:border-primary-200 hover:bg-primary-100',
       )}
     >
-      <UserIcon size={18} />
+      {icon}
     </span>
   );
 }
@@ -56,7 +56,6 @@ export function Navbar() {
   const pathname = usePathname();
   const { user, authHint, logout } = useAuth();
   const { t, locale } = useI18n();
-  const [menuOpen, setMenuOpen] = useState(false);
   const homeHref = localizeHref(locale, '/');
   const postHref = localizeHref(locale, '/elanlar/yarat');
   const showAccount = !!user || authHint;
@@ -86,26 +85,20 @@ export function Navbar() {
           <AvtolineLogo />
         </Link>
 
-        <nav className="ml-auto flex items-center gap-2.5 sm:gap-3" aria-label={t('nav.primary')}>
-          {/* Locale + notifications grouped tightly ("info" cluster) — a wider gap
-              separates them from the post/account ("action") cluster below, so the
-              bell reads as belonging next to the language switcher, not the plus button. */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <LocaleSwitcher />
+        <LocaleSwitcher />
 
-            {/* authHint (cookie-based, available on first render) instead of `user` (resolves
-                async after mount) — otherwise the bell mounts a beat late on every refresh and
-                shifts LocaleSwitcher's neighbor into place, same flash `showAccount` already
-                avoids for the avatar button below. */}
-            {showAccount && <NotificationBell />}
-          </div>
+        <nav className="ml-auto flex items-center gap-2.5 sm:gap-3" aria-label={t('nav.primary')}>
+          {/* authHint (cookie-based, available on first render) instead of `user` (resolves
+              async after mount) — otherwise the bell mounts a beat late on every refresh,
+              same flash `showAccount` already avoids for the avatar button below. */}
+          {showAccount && <NotificationBell />}
 
           <div className="flex items-center gap-1.5 sm:gap-2">
             <Button
               variant="ghost"
               size="icon"
               asChild
-              className="hidden text-gray-600 sm:inline-flex"
+              className="text-gray-600"
               aria-label={t('favorites.title')}
             >
               <Link href="/account/favorites">
@@ -189,64 +182,29 @@ export function Navbar() {
                 </Button>
               )
             ) : (
-              <Button variant="secondary" size="sm" asChild className="hidden sm:inline-flex">
-                <Link href="/login">{t('nav.login')}</Link>
-              </Button>
+              <>
+                <Button variant="secondary" size="sm" asChild className="hidden sm:inline-flex">
+                  <Link href="/login">{t('nav.login')}</Link>
+                </Button>
+                {/* Mobile: same slot/size as the avatar states above (no layout shift on
+                    login), but a distinct login glyph — a person icon here would read as
+                    "already logged in", which is misleading before the user has signed in. */}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  asChild
+                  className="rounded-full p-0 sm:hidden"
+                  aria-label={t('nav.login')}
+                >
+                  <Link href="/login">
+                    <UserAvatarButton icon={<LoginIcon size={18} />} />
+                  </Link>
+                </Button>
+              </>
             )}
           </div>
-
-          {!user && (
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-label={t('nav.menu')}
-              aria-expanded={menuOpen}
-              className="md:hidden"
-            >
-              {menuOpen ? <XIcon size={20} /> : <MenuIcon size={20} />}
-            </Button>
-          )}
         </nav>
       </div>
-
-      {/* Logged in: the avatar's DropdownMenu above is the sole mobile trigger
-          (dashboard/favorites/logout already live there) — this panel only
-          serves logged-out / pending-auth-hint visitors. */}
-      {menuOpen && !user && (
-        <nav className="border-t border-gray-100 bg-white px-4 py-3 md:hidden">
-          <div className="flex flex-col gap-1">
-            {!showAccount && (
-              <Button
-                asChild
-                variant="secondary"
-                className="mb-1 h-auto w-full justify-start gap-2 px-2 py-2.5 text-sm"
-                onClick={() => setMenuOpen(false)}
-              >
-                <Link href="/login">{t('nav.login')}</Link>
-              </Button>
-            )}
-            <Link
-              href="/account/favorites"
-              className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
-              onClick={() => setMenuOpen(false)}
-            >
-              <HeartIcon size={16} />
-              {t('favorites.title')}
-            </Link>
-            {showAccount && (
-              <Link
-                href={cabinetHref}
-                className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
-                onClick={() => setMenuOpen(false)}
-              >
-                <UserIcon size={16} />
-                {t('nav.dashboard')}
-              </Link>
-            )}
-          </div>
-        </nav>
-      )}
     </header>
   );
 }
