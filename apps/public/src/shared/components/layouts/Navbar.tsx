@@ -9,7 +9,7 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
-import { HeartIcon, LogoutIcon, MenuIcon, PlusIcon, UserIcon, XIcon } from '@cars/ui/icons';
+import { HeartIcon, MenuIcon, PlusIcon, UserIcon, XIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
 import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
@@ -86,122 +86,134 @@ export function Navbar() {
           <AvtolineLogo />
         </Link>
 
-        <nav className="ml-auto flex items-center gap-1.5 sm:gap-2" aria-label={t('nav.primary')}>
-          <LocaleSwitcher />
+        <nav className="ml-auto flex items-center gap-2.5 sm:gap-3" aria-label={t('nav.primary')}>
+          {/* Locale + notifications grouped tightly ("info" cluster) — a wider gap
+              separates them from the post/account ("action") cluster below, so the
+              bell reads as belonging next to the language switcher, not the plus button. */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <LocaleSwitcher />
 
-          {/* authHint (cookie-based, available on first render) instead of `user` (resolves
-              async after mount) — otherwise the bell mounts a beat late on every refresh and
-              shifts LocaleSwitcher's neighbor into place, same flash `showAccount` already
-              avoids for the avatar button below. */}
-          {showAccount && <NotificationBell />}
+            {/* authHint (cookie-based, available on first render) instead of `user` (resolves
+                async after mount) — otherwise the bell mounts a beat late on every refresh and
+                shifts LocaleSwitcher's neighbor into place, same flash `showAccount` already
+                avoids for the avatar button below. */}
+            {showAccount && <NotificationBell />}
+          </div>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            asChild
-            className="hidden text-gray-600 sm:inline-flex"
-            aria-label={t('favorites.title')}
-          >
-            <Link href="/account/favorites">
-              <HeartIcon size={18} />
-            </Link>
-          </Button>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              asChild
+              className="hidden text-gray-600 sm:inline-flex"
+              aria-label={t('favorites.title')}
+            >
+              <Link href="/account/favorites">
+                <HeartIcon size={18} />
+              </Link>
+            </Button>
 
-          <Button
-            variant="ghost"
-            size="sm"
-            asChild
-            className="hidden border border-primary-200 text-gray-700 hover:bg-primary-50 sm:inline-flex"
-          >
-            <Link href={postHref}>
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-600 text-white">
-                <PlusIcon size={11} />
-              </span>
-              {t('nav.post')}
-            </Link>
-          </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="hidden border border-primary-200 text-gray-700 hover:bg-primary-50 sm:inline-flex"
+            >
+              <Link href={postHref}>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-600 text-white">
+                  <PlusIcon size={11} />
+                </span>
+                {t('nav.post')}
+              </Link>
+            </Button>
 
-          <Button
-            size="icon"
-            asChild
-            className="rounded-full sm:hidden"
-            aria-label={t('nav.post')}
-          >
-            <Link href={postHref}>
-              <PlusIcon size={18} />
-            </Link>
-          </Button>
+            <Button
+              size="icon"
+              asChild
+              className="h-8 w-8 rounded-full sm:hidden"
+              aria-label={t('nav.post')}
+            >
+              <Link href={postHref}>
+                <PlusIcon size={16} />
+              </Link>
+            </Button>
 
-          {showAccount ? (
-            user ? (
-              <DropdownMenu
-                align="right"
-                showChevron={false}
-                ariaLabel={t('nav.userMenu')}
-                trigger={<UserAvatarButton />}
-                header={
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
-                      {menuLabel}
-                    </p>
-                    <p className={menuTitleClass} title={menuTitle}>
-                      {menuTitle}
-                    </p>
-                  </div>
-                }
-                items={[
-                  {
-                    key: 'cabinet',
-                    label: t('nav.dashboard'),
-                    onClick: () => router.push(cabinetHref),
-                  },
-                  {
-                    key: 'favorites',
-                    label: t('favorites.title'),
-                    onClick: () => router.push('/account/favorites'),
-                  },
-                  {
-                    key: 'logout',
-                    label: t('nav.logout'),
-                    variant: 'danger',
-                    onClick: logout,
-                  },
-                ]}
-              />
+            {showAccount ? (
+              user ? (
+                <DropdownMenu
+                  align="right"
+                  showChevron={false}
+                  ariaLabel={t('nav.userMenu')}
+                  trigger={<UserAvatarButton />}
+                  header={
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                        {menuLabel}
+                      </p>
+                      <p className={menuTitleClass} title={menuTitle}>
+                        {menuTitle}
+                      </p>
+                    </div>
+                  }
+                  items={[
+                    {
+                      key: 'cabinet',
+                      label: t('nav.dashboard'),
+                      onClick: () => router.push(cabinetHref),
+                    },
+                    {
+                      key: 'favorites',
+                      label: t('favorites.title'),
+                      onClick: () => router.push('/account/favorites'),
+                    },
+                    {
+                      key: 'logout',
+                      label: t('nav.logout'),
+                      variant: 'danger',
+                      onClick: logout,
+                    },
+                  ]}
+                />
+              ) : (
+                /* Session hint before /auth/me — keep avatar chrome, but navigable */
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  asChild
+                  className="rounded-full p-0"
+                  aria-label={t('nav.userMenu')}
+                >
+                  <Link href={cabinetHref}>
+                    <UserAvatarButton />
+                  </Link>
+                </Button>
+              )
             ) : (
-              /* Session hint before /auth/me — keep avatar chrome, but navigable */
-              <Button
-                variant="ghost"
-                size="icon"
-                asChild
-                className="rounded-full p-0"
-                aria-label={t('nav.userMenu')}
-              >
-                <Link href={cabinetHref}>
-                  <UserAvatarButton />
-                </Link>
+              <Button variant="secondary" size="sm" asChild className="hidden sm:inline-flex">
+                <Link href="/login">{t('nav.login')}</Link>
               </Button>
-            )
-          ) : (
-            <Button variant="secondary" size="sm" asChild className="hidden sm:inline-flex">
-              <Link href="/login">{t('nav.login')}</Link>
+            )}
+          </div>
+
+          {!user && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={t('nav.menu')}
+              aria-expanded={menuOpen}
+              className="md:hidden"
+            >
+              {menuOpen ? <XIcon size={20} /> : <MenuIcon size={20} />}
             </Button>
           )}
-
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={t('nav.menu')}
-            aria-expanded={menuOpen}
-            className="md:hidden"
-          >
-            {menuOpen ? <XIcon size={20} /> : <MenuIcon size={20} />}
-          </Button>
         </nav>
       </div>
 
-      {menuOpen && (
+      {/* Logged in: the avatar's DropdownMenu above is the sole mobile trigger
+          (dashboard/favorites/logout already live there) — this panel only
+          serves logged-out / pending-auth-hint visitors. */}
+      {menuOpen && !user && (
         <nav className="border-t border-gray-100 bg-white px-4 py-3 md:hidden">
           <div className="flex flex-col gap-1">
             {!showAccount && (
@@ -222,49 +234,16 @@ export function Navbar() {
               <HeartIcon size={16} />
               {t('favorites.title')}
             </Link>
-            {showAccount ? (
-              user ? (
-                <>
-                  <p className="px-2 py-1.5 text-xs text-gray-500">
-                    <span className="block uppercase tracking-wide text-gray-400">{menuLabel}</span>
-                    <span
-                      className="mt-0.5 block truncate font-medium text-gray-800"
-                    >
-                      {menuTitle}
-                    </span>
-                  </p>
-                  <Link
-                    href={cabinetHref}
-                    className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <UserIcon size={16} />
-                    {t('nav.dashboard')}
-                  </Link>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    className="h-auto w-full justify-start gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-600"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      logout();
-                    }}
-                  >
-                    <LogoutIcon size={16} />
-                    {t('nav.logout')}
-                  </Button>
-                </>
-              ) : (
-                <Link
-                  href={cabinetHref}
-                  className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <UserIcon size={16} />
-                  {t('nav.dashboard')}
-                </Link>
-              )
-            ) : null}
+            {showAccount && (
+              <Link
+                href={cabinetHref}
+                className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
+                onClick={() => setMenuOpen(false)}
+              >
+                <UserIcon size={16} />
+                {t('nav.dashboard')}
+              </Link>
+            )}
           </div>
         </nav>
       )}
