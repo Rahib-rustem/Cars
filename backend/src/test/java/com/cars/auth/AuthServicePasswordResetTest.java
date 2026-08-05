@@ -104,6 +104,19 @@ class AuthServicePasswordResetTest {
     }
 
     @Test
+    void forgotPassword_adminClient_alwaysEmail_evenIfTelegramLinked() {
+        ReflectionTestUtils.setField(authService, "emailEnabled", true);
+        ReflectionTestUtils.setField(authService, "frontendUrl", "http://localhost:3000");
+        ReflectionTestUtils.setField(authService, "adminFrontendUrl", "http://localhost:3001");
+        primeUser("chat-123");
+
+        authService.forgotPassword("user@example.com", "admin");
+
+        verify(emailService).sendPasswordResetEmail(anyString(), anyString());
+        verify(telegramService, never()).sendMessage(anyString(), anyString());
+    }
+
+    @Test
     void forgotPassword_telegramSendFails_fallsBackToEmail() {
         ReflectionTestUtils.setField(authService, "emailEnabled", true);
         ReflectionTestUtils.setField(authService, "frontendUrl", "http://localhost:3000");

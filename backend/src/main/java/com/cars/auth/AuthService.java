@@ -219,13 +219,18 @@ public class AuthService {
         resetTokenRepository.save(resetToken);
 
         String resetUrl = buildResetUrl(clientApp, token);
-        sendResetLink(user, resetUrl);
+        sendResetLink(user, resetUrl, clientApp);
         return buildForgotPasswordResponse(resetUrl);
     }
 
-    /** Telegram preferred (if linked + enabled), falls back to email — mirrors OTP delivery. */
-    private void sendResetLink(User user, String resetUrl) {
-        String chatId = user.getTelegramChatId();
+    /**
+     * Telegram preferred (if linked + enabled), falls back to email — mirrors OTP delivery.
+     * Admin accounts are identified by email/password, not phone, so admin resets always go
+     * to email even if that admin's phone happens to be Telegram-linked from a buyer account.
+     */
+    private void sendResetLink(User user, String resetUrl, String clientApp) {
+        boolean isAdminClient = "admin".equalsIgnoreCase(clientApp != null ? clientApp.trim() : "");
+        String chatId = isAdminClient ? null : user.getTelegramChatId();
         if (chatId != null && telegramService.isEnabled()) {
             String text = "Avtoline — Şifrə sıfırlama sorğusu.\n\n"
                     + "Aşağıdakı linkə klik edərək yeni şifrə təyin edin (1 saat ərzində etibarlıdır):\n\n"
