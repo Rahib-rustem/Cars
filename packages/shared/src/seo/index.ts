@@ -26,6 +26,7 @@ export {
   PATH_LAW,
   PATH_ORDER_TIPS,
   PATH_COOKIES,
+  PATH_RESOURCES,
   PATH_SHOWROOMS,
   listingPath,
   catalogPath,

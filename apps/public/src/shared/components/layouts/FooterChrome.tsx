@@ -15,7 +15,8 @@ interface FooterLink {
     | 'footer.law'
     | 'footer.postingRules'
     | 'footer.cookies'
-    | 'footer.safety';
+    | 'footer.safety'
+    | 'footer.resources';
 }
 
 const FOOTER_GROUPS: {
@@ -44,6 +45,7 @@ const FOOTER_GROUPS: {
     links: [
       { href: '/haqqimizda', labelKey: 'footer.about' },
       { href: '/elaqe', labelKey: 'footer.contact' },
+      { href: '/sehifeler/resurslar', labelKey: 'footer.resources' },
     ],
   },
 ];
