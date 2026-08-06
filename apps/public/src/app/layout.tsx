@@ -18,19 +18,56 @@ import { defaultOgImage, getSiteUrl, SITE_NAME } from '@cars/shared/seo';
 /**
  * One Inter instance only — two Inter() calls made Next preload both CSS sets
  * (unused subset files → Chrome "preloaded but not used" warnings).
- * preload:false: subsets still load via @font-face when glyphs are needed; no unused <link preload>.
+ * preload:true is safe here since this is the site's only font instance, used
+ * on every page via --font-inter (font-sans) — measured (Lighthouse) as the
+ * fix for a real CLS regression: without preload, the font is discovered only
+ * after CSS parse, arrives late, and reflows the page (footer text reflow).
  */
 const inter = Inter({
   subsets: ['latin', 'latin-ext', 'cyrillic'],
   display: 'swap',
   variable: '--font-inter',
-  preload: false,
+  preload: true,
 });
 
 const OG_LOCALE: Record<string, string> = {
   az: 'az_AZ',
   en: 'en_US',
   ru: 'ru_RU',
+};
+
+/** Real Azerbaijani-market search intent per locale, not literal translations of each other. */
+const KEYWORDS_BY_LOCALE: Record<string, string[]> = {
+  az: [
+    'avtomobil elanları',
+    'maşın satışı',
+    'ikinci əl avtomobil',
+    'yeni və işlənmiş avtomobil',
+    'avtomobil bazarı Azərbaycan',
+    'Bakıda avtomobil satışı',
+    'avtomobil almaq və satmaq',
+    'kredit ilə avtomobil',
+    'Avtoline',
+  ],
+  ru: [
+    'объявления об автомобилях',
+    'купить автомобиль',
+    'продажа автомобилей',
+    'автомобильный рынок Азербайджан',
+    'автомобили в Баку',
+    'новые и б/у автомобили',
+    'купля-продажа авто',
+    'Avtoline',
+  ],
+  en: [
+    'car listings Azerbaijan',
+    'buy a car in Baku',
+    'used cars for sale',
+    'new and used cars',
+    'Azerbaijan car marketplace',
+    'sell your car online',
+    'Avtoline',
+  ],
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,7 +83,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${SITE_NAME}`,
     },
     description: t('home.meta.description'),
-    keywords: ['avto', 'avtomobil', 'maşın', 'satış', 'azerbaijan', 'baku', 'avtoline'],
+    keywords: KEYWORDS_BY_LOCALE[locale] ?? KEYWORDS_BY_LOCALE.az,
     applicationName: SITE_NAME,
     manifest: '/manifest.webmanifest',
     openGraph: {
