@@ -1,18 +1,20 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Button, Input, Alert } from '@/design-system';
 import { EyeIcon, EyeOffIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoginRedirect } from '@/shared/hooks/useLoginRedirect';
+import { localizeHref } from '@/shared/i18n/localizeHref';
 import { authApi } from '../services/authApi';
 import { AsyncStatus } from '@cars/types';
 
 export function DealerLoginForm() {
   const { login } = useAuth();
-  const { t }     = useI18n();
+  const { t, locale } = useI18n();
   const redirectTo = useLoginRedirect('/dashboard');
 
   const [email, setEmail]       = useState('');
@@ -78,9 +80,9 @@ export function DealerLoginForm() {
       </Button>
 
       <div className="flex items-center justify-between text-sm">
-        <a href="/forgot-password" className="text-primary-600 hover:underline">
+        <Link href={localizeHref(locale, '/forgot-password')} className="text-primary-600 hover:underline">
           {t('auth.forgot.password')}
-        </a>
+        </Link>
       </div>
     </form>
   );
