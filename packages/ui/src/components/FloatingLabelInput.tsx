@@ -72,8 +72,8 @@ export const FloatingLabelInput = React.forwardRef<HTMLInputElement, FloatingLab
             rightIcon && 'max-w-[calc(100%-2.75rem)]',
             leftIcon && 'left-8',
             'origin-left transition-all duration-200 ease-out',
-            // Resting: centered like a placeholder
-            'top-1/2 -translate-y-1/2 text-sm text-gray-400',
+            // Resting: centered like a placeholder (gray-500, not -400 — WCAG AA contrast on white)
+            'top-1/2 -translate-y-1/2 text-sm text-gray-500',
             // Floated: on the top border
             'peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:bg-white',
             'peer-focus:text-[10px] peer-focus:font-semibold peer-focus:tracking-wide peer-focus:text-primary-700',

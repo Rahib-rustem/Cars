@@ -15,6 +15,7 @@ export function floatingLabelTextClassName(
           'top-0 -translate-y-1/2 bg-white text-[10px] font-semibold tracking-wide',
           error ? 'text-red-600' : accent ? 'text-primary-700' : 'text-gray-600',
         )
-      : 'top-1/2 -translate-y-1/2 text-sm text-gray-400',
+      // gray-500, not -400 — the resting label reads as placeholder text and must hit WCAG AA (4.5:1) on white.
+      : 'top-1/2 -translate-y-1/2 text-sm text-gray-500',
   );
 }

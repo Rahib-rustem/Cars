@@ -75,7 +75,7 @@ export async function FooterChrome() {
       {FOOTER_GROUPS.map((group, idx) => (
         <div key={group.titleKey ?? `browse-${idx}`}>
           {group.titleKey && (
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+            <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
               {t(group.titleKey)}
             </p>
           )}

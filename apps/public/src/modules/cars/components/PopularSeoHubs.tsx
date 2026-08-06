@@ -22,7 +22,7 @@ export async function PopularSeoHubs() {
   return (
     <div className="mt-10 border-t border-gray-100 pt-8">
       <section aria-labelledby="seo-popular-makes">
-        <h2 id="seo-popular-makes" className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+        <h2 id="seo-popular-makes" className="text-xs font-semibold uppercase tracking-wide text-gray-500">
           {t('seo.hub.popularMakes')}
         </h2>
         <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-2">

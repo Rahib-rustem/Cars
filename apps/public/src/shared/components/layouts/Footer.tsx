@@ -19,7 +19,7 @@ export async function Footer() {
         <Suspense fallback={null}>
           <FooterSeoHubs />
         </Suspense>
-        <div className="mt-10 border-t border-gray-100 pt-6 text-center text-sm text-gray-400">
+        <div className="mt-10 border-t border-gray-100 pt-6 text-center text-sm text-gray-500">
           {t('footer.copyright', { year: String(year) })}
         </div>
       </div>

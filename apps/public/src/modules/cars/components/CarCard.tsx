@@ -134,18 +134,18 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
             {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
           </p>
 
-          <h3
+          <h2
             className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"
             title={title}
           >
             {title}
-          </h3>
+          </h2>
 
           <p className="mt-1 truncate text-xs leading-snug text-gray-900" title={specs}>
             {specs}
           </p>
 
-          <p className="mt-1.5 truncate text-[11px] leading-snug text-gray-400">
+          <p className="mt-1.5 truncate text-[11px] leading-snug text-gray-500">
             {place ? <span>{place}</span> : null}
             {place && when ? <span aria-hidden>, </span> : null}
             {car.createdAt && when ? (
