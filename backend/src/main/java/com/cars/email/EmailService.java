@@ -2,6 +2,7 @@ package com.cars.email;
 
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import jakarta.annotation.PostConstruct;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +29,19 @@ public class EmailService {
 
     @Value("${spring.mail.username:}")
     private String smtpUsername;
+
+    @Value("${spring.mail.host:__unset__}")
+    private String smtpHostDebug;
+
+    @Value("${SMTP_USERNAME:__unset__}")
+    private String smtpUsernameRawEnvDebug;
+
+    /** One-time boot log — pins down exactly what Spring resolved, no guessing from prod. */
+    @PostConstruct
+    void logResolvedMailConfig() {
+        log.info("[EmailService boot] emailEnabled={} spring.mail.host={} spring.mail.username.blank={} raw-env-SMTP_USERNAME-seen={}",
+                emailEnabled, smtpHostDebug, smtpUsername.isBlank(), !"__unset__".equals(smtpUsernameRawEnvDebug));
+    }
 
     public void sendPasswordResetEmail(String toEmail, String resetUrl) {
         String subject = "Avtoline — Şifrə sıfırlama";
