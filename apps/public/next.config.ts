@@ -46,6 +46,8 @@ const azPathRedirects = [
   { source: '/dealers', destination: '/avtosalonlar', permanent: true },
   { source: '/dealers/:slug', destination: '/avtosalonlar/:slug', permanent: true },
   { source: '/pages/resources', destination: '/sehifeler/resurslar', permanent: true },
+  { source: '/blog', destination: '/bloq', permanent: true },
+  { source: '/blog/:slug', destination: '/bloq/:slug', permanent: true },
 ] as const;
 
 const azPathRewrites = [
@@ -68,6 +70,8 @@ const azPathRewrites = [
   { source: '/sehifeler/sifarish-meslehetleri', destination: '/pages/order-recommendations' },
   { source: '/huquqi/kukiler', destination: '/legal/cookies' },
   { source: '/sehifeler/resurslar', destination: '/pages/resources' },
+  { source: '/bloq', destination: '/blog' },
+  { source: '/bloq/:slug', destination: '/blog/:slug' },
 ] as const;
 
 const isDev = process.env.NODE_ENV === 'development';

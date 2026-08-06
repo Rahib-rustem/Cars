@@ -27,6 +27,8 @@ export {
   PATH_ORDER_TIPS,
   PATH_COOKIES,
   PATH_RESOURCES,
+  PATH_BLOG,
+  blogPostPath,
   PATH_SHOWROOMS,
   listingPath,
   catalogPath,
@@ -61,6 +63,7 @@ export {
   faqPageSchema,
   carItemListSchema,
   collectionPageSchema,
+  articleSchema,
   type BreadcrumbItem,
 } from './structured-data';
 

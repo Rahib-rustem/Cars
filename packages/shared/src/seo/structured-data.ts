@@ -210,3 +210,25 @@ export function collectionPageSchema(name: string, path: string, description?: s
     },
   });
 }
+
+export function articleSchema(params: {
+  title: string;
+  description: string;
+  path: string;
+  publishedAt: string;
+}) {
+  return compact({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: params.title,
+    description: params.description,
+    datePublished: params.publishedAt,
+    url: absoluteUrl(params.path),
+    author: { '@type': 'Organization', name: SITE_NAME },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/og-default.jpg') },
+    },
+  });
+}

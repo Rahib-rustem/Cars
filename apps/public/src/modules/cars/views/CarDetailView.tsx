@@ -24,6 +24,7 @@ import { ListingDetailActions } from '../components/ListingDetailActions';
 import { ListingIdChip } from '../components/ListingIdChip';
 import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
 import { ViewCountBeacon } from '../components/ViewCountBeacon';
+import { VinLookupRow } from '../components/VinLookupRow';
 import { carsApi } from '../services/carsApi';
 
 
@@ -142,7 +143,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     car.doors       ? { label: t('car.doors'),  value: car.doors } : null,
     car.seats       ? { label: t('car.seats'),  value: car.seats } : null,
     marketLabel     ? { label: t('car.market'), value: marketLabel } : null,
-    car.vin         ? { label: t('car.vin'),    value: car.vin } : null,
   ].filter(Boolean) as { label: string; value: string | number }[];
 
   const makePath = withLocale(locale, makeHubPath(car.make));
@@ -324,6 +324,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
             {!isEmptyHtml(car.description ?? '') && (
               <CarDescriptionSection html={car.description!} />
             )}
+
+            {car.vin && <VinLookupRow vin={car.vin} />}
 
             {extras.length > 0 && (
               <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-extras-heading">

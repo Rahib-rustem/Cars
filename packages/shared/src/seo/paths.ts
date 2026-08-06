@@ -35,6 +35,11 @@ export const PATH_LAW = '/sehifeler/qanunlar';
 export const PATH_ORDER_TIPS = '/sehifeler/sifarish-meslehetleri';
 export const PATH_COOKIES = '/huquqi/kukiler';
 export const PATH_RESOURCES = '/sehifeler/resurslar';
+export const PATH_BLOG = '/bloq';
+
+export function blogPostPath(slug: string): string {
+  return `${PATH_BLOG}/${slug}`;
+}
 
 /** Showroom (paused) */
 export const PATH_SHOWROOMS = '/avtosalonlar';
