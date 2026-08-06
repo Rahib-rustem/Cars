@@ -1,4 +1,5 @@
 import type { Car, Page, SeoLandingEntry } from '@cars/types';
+import { formatPrice } from '@cars/shared';
 import {
   carItemListSchema,
   collectionPageSchema,
@@ -21,6 +22,14 @@ interface CatalogHubViewProps {
   h1: string;
 }
 
+/** Real min price observed on the current page of listings — never invented/estimated. */
+function cheapestListedPrice(cars: Car[]): { price: number; currency: string } | null {
+  const priced = cars.filter((c) => typeof c.price === 'number' && c.price > 0);
+  if (priced.length === 0) return null;
+  const cheapest = priced.reduce((min, c) => (c.price < min.price ? c : min));
+  return { price: cheapest.price, currency: cheapest.priceCurrency ?? 'AZN' };
+}
+
 export async function CatalogHubView({
   hub,
   carsPage,
@@ -31,6 +40,25 @@ export async function CatalogHubView({
   const locale = await getLocale();
   const t = await getServerT(locale);
   const localizedBase = withLocale(locale, basePath);
+
+  const introKey = hub.modelName
+    ? 'seo.hub.model.intro'
+    : hub.makeName
+      ? 'seo.hub.make.intro'
+      : 'seo.hub.city.intro';
+  const introParams = {
+    make: hub.makeName ?? '',
+    model: hub.modelName ?? '',
+    city: hub.name,
+    count: String(hub.count),
+  };
+  const cheapest = cheapestListedPrice(carsPage.content);
+  const intro = [
+    t(introKey, introParams),
+    cheapest ? t('seo.hub.priceFrom', { price: formatPrice(cheapest.price, cheapest.currency) }) : null,
+  ]
+    .filter(Boolean)
+    .join(' ');
   const localizedCrumbs = breadcrumbs.map((c) => ({
     label: c.name,
     href: withLocale(locale, c.path),
@@ -61,6 +89,7 @@ export async function CatalogHubView({
           <p className="mt-1 text-sm text-gray-500 tabular-nums">
             {t('car.found.count', { count: String(hub.count) })}
           </p>
+          {intro && <p className="mt-2 max-w-3xl text-sm text-gray-600">{intro}</p>}
         </header>
 
         <section aria-label={h1}>

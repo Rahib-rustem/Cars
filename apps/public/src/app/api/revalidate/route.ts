@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { timingSafeEqual } from 'crypto';
 import { SUPPORTED_LOCALES } from '@cars/shared/i18n/runtime';
 import { stripLocalePrefix, withLocale } from '@cars/shared/seo/localeUrl';
+import { getSiteUrl } from '@cars/shared/seo';
 
 /**
  * Map public paths → App Router filesystem paths + all locale variants.
@@ -49,6 +50,35 @@ function expandRevalidatePaths(path: string): string[] {
   return Array.from(paths);
 }
 
+/**
+ * Best-effort push to IndexNow (Bing/Yandex — Google does not participate).
+ * Never throws: a failed ping must not fail the revalidate response itself.
+ */
+async function pingIndexNow(paths: string[]): Promise<void> {
+  const key = process.env.INDEXNOW_KEY?.trim();
+  if (!key || paths.length === 0) return;
+
+  const siteUrl = getSiteUrl();
+  let host: string;
+  try {
+    host = new URL(siteUrl).host;
+  } catch {
+    return;
+  }
+  const urlList = paths.map((p) => new URL(p, siteUrl).toString());
+
+  try {
+    await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host, key, keyLocation: `${siteUrl}/${key}.txt`, urlList }),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch (err) {
+    console.warn('IndexNow ping failed:', err);
+  }
+}
+
 function secretsMatch(provided: string | null, expected: string | undefined): boolean {
   if (!provided || !expected) return false;
   const a = Buffer.from(provided);
@@ -90,6 +120,8 @@ export async function POST(request: NextRequest) {
   for (const tag of tags) {
     revalidateTag(tag);
   }
+
+  await pingIndexNow(paths);
 
   return NextResponse.json({
     ok: true,

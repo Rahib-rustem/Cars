@@ -12,7 +12,7 @@ export function createT(dict: TranslationDictionary) {
     let value: string = dict[key] ?? key;
     if (replacements) {
       for (const [k, v] of Object.entries(replacements)) {
-        value = value.replace(`{{${k}}}`, v);
+        value = value.replaceAll(`{{${k}}}`, v);
       }
     }
     return value;
