@@ -31,7 +31,7 @@ export function ConnectedRange({
 }) {
   return (
     <div
-      className="flex rounded-lg border border-gray-200 bg-white focus-within:border-primary-600 focus-within:ring-2 focus-within:ring-primary-600"
+      className="flex rounded-lg border border-gray-200 bg-white focus-within:border-primary-600 focus-within:ring-1 focus-within:ring-primary-600/40"
       role="group"
       aria-label={groupLabel}
     >

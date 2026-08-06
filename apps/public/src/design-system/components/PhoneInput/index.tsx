@@ -49,7 +49,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && <label className="text-sm font-medium text-gray-700">{label}</label>}
-        <div className="flex h-10 overflow-hidden rounded-lg border border-gray-200 focus-within:border-primary-600 focus-within:ring-2 focus-within:ring-primary-600">
+        <div className="flex h-10 overflow-hidden rounded-lg border border-gray-200 focus-within:border-primary-600 focus-within:ring-1 focus-within:ring-primary-600/40">
           <span className="flex items-center border-r border-gray-200 bg-gray-50 px-3 text-sm font-medium text-gray-600 select-none">
             🇦🇿 +994
           </span>

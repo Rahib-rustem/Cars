@@ -114,7 +114,7 @@ export function RichTextEditor({
       <div
         className={cn(
           'overflow-hidden rounded-lg border bg-white transition-colors',
-          'focus-within:border-primary-600 focus-within:ring-2 focus-within:ring-primary-600',
+          'focus-within:border-primary-600 focus-within:ring-1 focus-within:ring-primary-600/40',
           error ? 'border-red-400' : 'border-gray-200',
           disabled && 'opacity-60',
           // Placeholder (Tiptap)

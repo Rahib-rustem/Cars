@@ -57,7 +57,7 @@ export function ColorSelect({
         onClick={() => setOpen((v) => !v)}
         className={cn(
           'flex h-10 w-full items-center gap-2 rounded-lg border bg-white px-3 text-sm transition-colors',
-          'focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600',
+          'focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600/40',
           floatingLabel && floated ? 'pb-1.5 pt-3' : '',
           open ? 'border-primary-600' : 'border-gray-200 hover:border-gray-300',
           selected ? 'text-gray-900' : floatingLabel ? 'text-transparent' : 'text-gray-500',

@@ -58,7 +58,7 @@ export function ColorPicker({
           placeholder={placeholder}
           className={cn(
             'h-10 min-w-0 flex-1 rounded-lg border bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400',
-            'transition-colors focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600',
+            'transition-colors focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600/40',
             error ? 'border-red-400' : 'border-gray-200',
           )}
         />

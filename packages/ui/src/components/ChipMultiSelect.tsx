@@ -161,7 +161,7 @@ export function ChipMultiSelect({
       <div
         className={cn(
           'flex min-h-10 w-full cursor-text flex-wrap items-center gap-1.5 rounded-lg border bg-white px-2.5 py-1.5',
-          'transition-colors focus-within:border-primary-600 focus-within:ring-2 focus-within:ring-primary-600',
+          'transition-colors focus-within:border-primary-600 focus-within:ring-1 focus-within:ring-primary-600/40',
           error ? 'border-red-400' : 'border-gray-200',
           disabled && 'cursor-not-allowed bg-gray-50 opacity-60',
         )}

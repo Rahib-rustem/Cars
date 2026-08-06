@@ -71,7 +71,7 @@ export function OtpInput({ length = 6, value, onChange, disabled, error }: OtpIn
               : 'border-gray-200 bg-white text-gray-900',
             error && 'border-red-400 bg-red-50',
             disabled && 'cursor-not-allowed opacity-50',
-            'focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20',
+            'focus:border-primary-600 focus:ring-1 focus:ring-primary-600/40',
           )}
         />
       ))}
