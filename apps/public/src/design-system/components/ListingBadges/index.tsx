@@ -54,12 +54,13 @@ interface DetailBadgesProps {
   >;
 }
 
-/** Inline badges shown on car detail page header */
+/** Inline badges shown on car detail page header — forParts renders separately, in the
+ *  sidebar next to price/contact (see CarDetailView), not mixed in with feature badges. */
 export function ListingDetailBadges({ car }: DetailBadgesProps) {
   const { t } = useI18n();
   return (
     <ListingFeatureBadges
-      car={{ ...car, barterPossible: false, creditAvailable: false, creditRate: null }}
+      car={{ ...car, barterPossible: false, creditAvailable: false, creditRate: null, forParts: false }}
       getLabel={listingBadgeLabelResolver(t)}
       requireVerifiedDealerForShowroom
     />

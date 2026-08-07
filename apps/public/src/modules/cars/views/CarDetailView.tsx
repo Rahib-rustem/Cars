@@ -10,7 +10,7 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { CarIcon, EyeIcon } from '@cars/ui/icons';
+import { AlertIcon, CarIcon, EyeIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
@@ -240,10 +240,18 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
               ) : null}
 
-              <p className="mt-3 flex items-center gap-1 text-xs text-gray-400">
-                <EyeIcon size={14} className="shrink-0" />
-                {t('car.views.count', { count: String(car.viewCount) })}
-              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p className="flex items-center gap-1 text-xs text-gray-400">
+                  <EyeIcon size={14} className="shrink-0" />
+                  {t('car.views.count', { count: String(car.viewCount) })}
+                </p>
+                {car.forParts && (
+                  <p className="flex items-center gap-1 text-xs font-medium text-red-600">
+                    <AlertIcon size={14} className="shrink-0" />
+                    {t('badge.accidentDamaged')}
+                  </p>
+                )}
+              </div>
 
               <div className="mt-4 space-y-2 border-t border-gray-100 pt-4 text-sm">
                 {car.createdAt ? (
