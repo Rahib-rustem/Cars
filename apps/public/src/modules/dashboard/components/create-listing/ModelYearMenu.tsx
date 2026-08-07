@@ -119,7 +119,7 @@ export function ModelYearMenu({
         className={cn(
           'flex h-11 w-full items-center justify-between gap-2 rounded-xl border bg-white px-4 text-left text-sm font-normal shadow-none',
           disabled && 'cursor-not-allowed bg-gray-50 text-gray-400',
-          error ? 'border-red-400' : 'border-gray-200',
+          'border-gray-200',
         )}
       >
         <span className={cn('truncate', value ? 'text-gray-900' : 'text-gray-400')}>

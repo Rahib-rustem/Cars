@@ -203,10 +203,7 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
       }}
       placeholder={t('listing.make.search')}
       error={embedded ? error : undefined}
-      className={cn(
-        'h-11 rounded-xl px-4',
-        !embedded && error && 'border-red-400',
-      )}
+      className="h-11 rounded-xl px-4"
     />
   );
 

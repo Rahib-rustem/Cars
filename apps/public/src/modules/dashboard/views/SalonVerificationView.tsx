@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Alert,
   Button,
@@ -11,8 +12,9 @@ import {
   SalonVerificationSkeleton,
   Textarea,
   Badge,
+  cn,
 } from '@/design-system';
-import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon, PhoneIcon } from '@cars/ui/icons';
+import { BadgeCheckIcon, BuildingIcon } from '@cars/ui/icons';
 import { FileUpload } from '@cars/ui/file-upload';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { AsyncStatus, type DealerSalon, type SalonProfileData } from '@cars/types';
@@ -21,8 +23,9 @@ import type { TranslationKey } from '@cars/shared/i18n';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { validateImageFile } from '@cars/shared/media';
-import { ListingImage } from '@/shared/components/ListingImage';
-import { DealerCoverSlider } from '@/modules/dealers/components/DealerCoverSlider';
+import { SalonPreviewCard } from '@/modules/dealers/components/SalonPreviewCard';
+import { writeSalonPreviewDraft } from '@/modules/dashboard/services/salonPreviewDraft';
+import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 
 const MAX_COVERS = 5;
 
@@ -120,6 +123,7 @@ function firstMissingRequiredKey(form: FormState): TranslationKey | null {
 
 export function SalonVerificationView() {
   const { t } = useI18n();
+  const router = useRouter();
 
   const [loading, setLoading] = useState(true);
   const [salon, setSalon] = useState<DealerSalon | null>(null);
@@ -147,8 +151,6 @@ export function SalonVerificationView() {
   const rejected = salon?.profileChangeStatus === 'REJECTED';
   const ready = salon?.salonStatus === 'READY';
   const active = salon?.salonStatus === 'ACTIVE';
-  /** After admin approval (READY/ACTIVE) status is always green */
-  const approved = Boolean(salon?.verified) || ready || active;
   const canEdit = salon?.canEdit !== false && !pendingReview;
   const busy = mediaBusy || actionStatus === AsyncStatus.LOADING;
 
@@ -184,22 +186,41 @@ export function SalonVerificationView() {
     }
   }
 
-  /** Persist logo/covers immediately so admin review sees them without a separate Save click. */
-  async function persistMediaDraft(patch: Partial<Pick<FormState, 'logoUrl' | 'coverPhotoUrls'>>) {
-    const nextForm = { ...form, ...patch };
-    setForm(nextForm);
-    if (!canEdit) return;
-    setMediaBusy(true);
-    setActionError('');
-    try {
-      const saved = await dashboardApi.saveSalonDraft(toPayload(nextForm));
-      setSalon(saved);
-      setForm(fromProfile(saved.pending ?? saved.published, saved.published?.companyName ?? ''));
-    } catch (err: unknown) {
-      setActionError(getApiErrorMessage(err, t('common.error'), t));
-    } finally {
-      setMediaBusy(false);
-    }
+  /** Stage logo/cover changes locally only — persisted when the dealer saves/submits the form. */
+  function setMediaField(patch: Partial<Pick<FormState, 'logoUrl' | 'coverPhotoUrls'>>) {
+    setForm((prev) => ({ ...prev, ...patch }));
+  }
+
+  /** Resolves what the public page will show — published data where live, falling back to the draft form. */
+  function resolvePreviewData() {
+    return {
+      coverUrls: resolveCoverUrls(salon?.published).length
+        ? resolveCoverUrls(salon?.published)
+        : form.coverPhotoUrls,
+      logoUrl: salon?.published?.logoUrl || form.logoUrl,
+      companyName: salon?.published?.companyName || form.companyName,
+      address: salon?.published?.address || form.address,
+      city: salon?.published?.city || form.city,
+      phone: salon?.published?.phone || form.phone,
+      workingHours: salon?.published?.workingHours || form.workingHours,
+      description: salon?.published?.description || form.description,
+      verified: salon?.verified,
+    };
+  }
+
+  /** Stash the in-progress draft (not yet saved) so the standalone preview route can render it. */
+  function openPreview() {
+    writeSalonPreviewDraft({
+      companyName: form.companyName,
+      description: form.description,
+      logoUrl: form.logoUrl,
+      coverPhotoUrls: form.coverPhotoUrls,
+      address: form.address,
+      city: form.city,
+      phone: form.phone,
+      workingHours: form.workingHours,
+    });
+    router.push('/dashboard/verification/preview');
   }
 
   async function runAction(kind: SalonAction, fn: () => Promise<DealerSalon>) {
@@ -232,10 +253,28 @@ export function SalonVerificationView() {
       {loadError && <Alert variant="error">{loadError}</Alert>}
 
       {salon && (
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant={approved ? 'green' : pendingReview ? 'orange' : 'gray'}>
-            {t(`dash.salon.status.${salon.salonStatus}`)}
-          </Badge>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2">
+            <span
+              className={cn(
+                'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full',
+                salon.verified ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-100 text-gray-400',
+              )}
+            >
+              <BadgeCheckIcon size={18} />
+            </span>
+            <div>
+              <p
+                className={cn(
+                  'text-sm font-semibold',
+                  salon.verified ? 'text-emerald-700' : 'text-gray-500',
+                )}
+              >
+                {salon.verified ? t('dash.salon.verifyBadge.verified') : t('dash.salon.verifyBadge.notVerified')}
+              </p>
+              <p className="text-xs text-gray-400">{t(`dash.salon.status.${salon.salonStatus}`)}</p>
+            </div>
+          </div>
           {salon.profileChangeStatus === 'PENDING' && (
             <Badge variant="orange">{t('dash.salon.profilePending')}</Badge>
           )}
@@ -250,7 +289,9 @@ export function SalonVerificationView() {
             </span>
             <div className="flex-1">
               <p className="font-semibold text-gray-900">{t('dash.salon.active.title')}</p>
-              <p className="mt-1 text-sm text-gray-600">{t('dash.salon.active.desc')}</p>
+              <p className="mt-1 text-sm text-gray-600">
+                {t(PUBLIC_SHOWROOM_PROGRAM_ENABLED ? 'dash.salon.active.desc' : 'dash.salon.active.descPending')}
+              </p>
               {salon?.canDeactivate && (
                 <Button
                   className="mt-3"
@@ -276,73 +317,7 @@ export function SalonVerificationView() {
               <p className="mt-1 text-sm text-gray-600">{t('dash.salon.ready.desc')}</p>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-gray-200">
-              <p className="border-b border-gray-100 bg-gray-50 px-3 py-2 text-xs font-medium uppercase tracking-wide text-gray-500">
-                {t('dash.salon.preview.title')}
-              </p>
-              <div className="relative h-36 bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50 sm:h-44">
-                <DealerCoverSlider
-                  urls={resolveCoverUrls(salon?.published).length
-                    ? resolveCoverUrls(salon?.published)
-                    : form.coverPhotoUrls}
-                  alt={salon?.published?.companyName ?? form.companyName}
-                  labels={{
-                    previous: t('common.previous'),
-                    next: t('common.next'),
-                    photoOf: t('listing.gallery.photoOf'),
-                  }}
-                />
-              </div>
-              <div className="relative px-4 pb-4">
-                <div className="relative z-10 -mt-10 flex items-end gap-3">
-                  <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-[3px] border-white bg-white shadow-md">
-                    {(salon?.published?.logoUrl || form.logoUrl) ? (
-                      <ListingImage
-                        src={salon?.published?.logoUrl || form.logoUrl}
-                        alt={salon?.published?.companyName ?? form.companyName}
-                        fill
-                        className="object-contain p-1.5"
-                        sizes="80px"
-                      />
-                    ) : (
-                      <BuildingIcon size={32} className="text-gray-300" />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1 pb-0.5">
-                    <p className="truncate text-lg font-bold text-gray-900">
-                      {salon?.published?.companyName || form.companyName}
-                    </p>
-                    <p className="text-xs text-gray-500">{t('dash.salon.preview.hint')}</p>
-                  </div>
-                </div>
-                <div className="mt-3 space-y-2 text-sm text-gray-700">
-                  {(salon?.published?.address || form.address || salon?.published?.city || form.city) && (
-                    <p className="flex items-start gap-2">
-                      <LocationIcon size={16} className="mt-0.5 shrink-0 text-primary-500" />
-                      <span>
-                        {[salon?.published?.address || form.address, salon?.published?.city || form.city]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </span>
-                    </p>
-                  )}
-                  {(salon?.published?.phone || form.phone) && (
-                    <p className="flex items-center gap-2">
-                      <PhoneIcon size={16} className="shrink-0 text-primary-500" />
-                      <span>{salon?.published?.phone || form.phone}</span>
-                    </p>
-                  )}
-                  {(salon?.published?.workingHours || form.workingHours) && (
-                    <p className="flex items-start gap-2">
-                      <ClockIcon size={16} className="mt-0.5 shrink-0 text-primary-500" />
-                      <span className="whitespace-pre-wrap">
-                        {salon?.published?.workingHours || form.workingHours}
-                      </span>
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
+            <SalonPreviewCard data={resolvePreviewData()} />
 
             {salon?.canActivate ? (
               <Button
@@ -429,7 +404,18 @@ export function SalonVerificationView() {
               runAction('submit', () => dashboardApi.submitSalon(toPayload(form)));
             }}
           >
-            <p className="text-sm text-gray-600">{t('dash.salon.form.intro')}</p>
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-sm text-gray-600">{t('dash.salon.form.intro')}</p>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="shrink-0"
+                onClick={openPreview}
+              >
+                {t('dash.salon.preview.show')}
+              </Button>
+            </div>
 
             <section className="space-y-4">
               <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
@@ -439,6 +425,28 @@ export function SalonVerificationView() {
                 label={t('dash.salon.form.companyName')}
                 value={form.companyName}
                 onChange={(e) => setField('companyName', e.target.value)}
+                required
+                disabled={!canEdit}
+              />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Input
+                  label={t('dash.verify.form.taxId')}
+                  value={form.taxId}
+                  onChange={(e) => setField('taxId', e.target.value)}
+                  disabled={!canEdit}
+                />
+                <Input
+                  label={t('dash.verify.form.regNo')}
+                  value={form.businessRegNo}
+                  onChange={(e) => setField('businessRegNo', e.target.value)}
+                  disabled={!canEdit}
+                />
+              </div>
+              <Textarea
+                label={t('dash.salon.form.description')}
+                value={form.description}
+                onChange={(e) => setField('description', e.target.value)}
+                rows={4}
                 required
                 disabled={!canEdit}
               />
@@ -488,14 +496,6 @@ export function SalonVerificationView() {
                 placeholder={t('common.placeholder.url')}
                 disabled={!canEdit}
               />
-              <Textarea
-                label={t('dash.salon.form.description')}
-                value={form.description}
-                onChange={(e) => setField('description', e.target.value)}
-                rows={4}
-                required
-                disabled={!canEdit}
-              />
             </section>
 
             <section className="space-y-4">
@@ -512,7 +512,7 @@ export function SalonVerificationView() {
                     variant="avatar"
                     value={form.logoUrl}
                     onChange={(v) => {
-                      void persistMediaDraft({
+                      setMediaField({
                         logoUrl: typeof v === 'string' ? v : v[0] ?? '',
                       });
                     }}
@@ -546,7 +546,7 @@ export function SalonVerificationView() {
                     maxFiles={MAX_COVERS}
                     value={form.coverPhotoUrls}
                     onChange={(v) => {
-                      void persistMediaDraft({
+                      setMediaField({
                         coverPhotoUrls: Array.isArray(v) ? v : v ? [v] : [],
                       });
                     }}
@@ -597,26 +597,6 @@ export function SalonVerificationView() {
                   label={t('dealer.testDrive')}
                   checked={form.offersTestDrive}
                   onChange={setBool('offersTestDrive')}
-                  disabled={!canEdit}
-                />
-              </div>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
-                {t('dash.salon.section.documents')}
-              </h2>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  label={t('dash.verify.form.taxId')}
-                  value={form.taxId}
-                  onChange={(e) => setField('taxId', e.target.value)}
-                  disabled={!canEdit}
-                />
-                <Input
-                  label={t('dash.verify.form.regNo')}
-                  value={form.businessRegNo}
-                  onChange={(e) => setField('businessRegNo', e.target.value)}
                   disabled={!canEdit}
                 />
               </div>

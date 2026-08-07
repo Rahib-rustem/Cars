@@ -184,7 +184,8 @@ public class ImporterApplicationService {
 
     /**
      * After business approval, showroom dealers open salon profile with company fields
-     * already filled. Logo / cover / description are completed on /dashboard/verification.
+     * (and the "Haqqında" text as a starting description) already filled. Logo / cover
+     * photos are completed on /dashboard/verification.
      */
     private void seedShowroomProfileFromApplication(Dealer dealer, ImporterApplication application, User user) {
         if (application.getCity() != null && !application.getCity().isBlank()) {
@@ -198,6 +199,10 @@ public class ImporterApplicationService {
         }
         if ((dealer.getPhone() == null || dealer.getPhone().isBlank()) && user.getPhone() != null) {
             dealer.setPhone(user.getPhone());
+        }
+        if (application.getNotes() != null && !application.getNotes().isBlank()
+                && (dealer.getDescription() == null || dealer.getDescription().isBlank())) {
+            dealer.setDescription(application.getNotes().trim());
         }
         SalonStatus status = dealer.getSalonStatus() != null ? dealer.getSalonStatus() : SalonStatus.NONE;
         if (status == SalonStatus.NONE) {

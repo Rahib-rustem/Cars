@@ -12,17 +12,14 @@ import {
 import type {
   AdminDealer,
   AdminSalonReview,
-  DealerListFilter,
+  DealerBusinessType,
   SalonProfileData,
 } from '@cars/types';
-import { DealerListFilter as DLF } from '@cars/types';
 import {
   Button,
   Badge,
-  FilterPills,
   Tabs,
   Input,
-  type FilterOption,
 } from '@cars/ui/components';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
 import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
@@ -48,18 +45,6 @@ import { DealerFormModal } from '@/modules/dealers/components/DealerFormModal';
 import { BrandAuthorizationsModal } from '@/modules/dealers/components/BrandAuthorizationsModal';
 import { displayEmail } from '@/shared/utils/otpEmail';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-
-const FILTER_OPTIONS: FilterOption<DealerListFilter>[] = [
-  { value: DLF.ALL, label: t('common.all') },
-  { value: DLF.SHOWROOM, label: t('admin.dealers.businessType.showroom') },
-  { value: DLF.IMPORTER, label: t('admin.dealers.businessType.importer') },
-];
-
-function filterToParams(filter: DealerListFilter): Record<string, unknown> {
-  if (filter === DLF.SHOWROOM) return { businessType: 'SHOWROOM' };
-  if (filter === DLF.IMPORTER) return { businessType: 'IMPORTER' };
-  return {};
-}
 
 function isSalonPending(d: Pick<AdminDealer, 'salonStatus' | 'profileChangeStatus'>): boolean {
   return d.salonStatus === 'PENDING_REVIEW' || d.profileChangeStatus === 'PENDING';
@@ -518,11 +503,16 @@ function reviewFromDealer(d: AdminDealer): AdminSalonReview {
   };
 }
 
-function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
+function DealersTab({
+  onEdit,
+  businessType,
+}: {
+  onEdit: (dealer: AdminDealer) => void;
+  businessType: DealerBusinessType;
+}) {
   const { hasPermission } = usePermissions();
   const canUpdate = hasPermission('dealers.update');
   const { markDealerAsSeen, markSalonReviewAsSeen } = useSidebarPendingCounts();
-  const [filter, setFilter] = useState<DealerListFilter>(DLF.ALL);
   const table = useServerTable(20);
   const [verifyDealer] = useVerifyDealerMutation();
   const [disableDealer] = useDisableDealerMutation();
@@ -542,7 +532,10 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
   const [detail, setDetail] = useState<AdminSalonReview | null>(null);
   const [brandAuthorizationDealerId, setBrandAuthorizationDealerId] = useState<number | null>(null);
   const [seenTick, setSeenTick] = useState(0);
-  const unseenDealerIds = useMemo(() => new Set(getUnseenDealerIds()), [seenTick]);
+  const unseenDealerIds = useMemo(
+    () => new Set(getUnseenDealerIds(businessType)),
+    [seenTick, businessType],
+  );
 
   useEffect(() => {
     const onChange = () => setSeenTick((n) => n + 1);
@@ -551,23 +544,19 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
   }, []);
 
   function viewDealer(d: AdminDealer) {
-    markDealerAsSeen(d.id);
+    markDealerAsSeen(d.id, businessType);
     setSeenTick((n) => n + 1);
     onEdit(d);
   }
 
   function viewBrandAuth(dealerId: number) {
-    markDealerAsSeen(dealerId);
+    markDealerAsSeen(dealerId, businessType);
     setSeenTick((n) => n + 1);
     setBrandAuthorizationDealerId(dealerId);
   }
 
-  useEffect(() => {
-    table.setPage(0);
-  }, [filter, table.setPage]);
-
   const { data: page, isLoading, isFetching } = useGetDealersQuery(
-    { ...table.queryParams, ...filterToParams(filter) },
+    { ...table.queryParams, businessType },
     { refetchOnMountOrArgChange: true },
   );
 
@@ -594,15 +583,6 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
         label: t('auth.email'),
         sortable: true,
         render: (d) => displayEmail(d.email) ?? d.phone ?? '—',
-      },
-      {
-        key: 'businessType',
-        label: t('admin.dealers.businessType'),
-        render: (d) => (
-          <Badge variant={d.businessType === 'IMPORTER' ? 'blue' : 'gray'}>
-            {t(d.businessType === 'IMPORTER' ? 'admin.dealers.businessType.importer' : 'admin.dealers.businessType.showroom')}
-          </Badge>
-        ),
       },
       {
         key: 'activeCarsCount',
@@ -655,7 +635,7 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
   }
 
   async function openReview(d: AdminDealer) {
-    markDealerAsSeen(d.id);
+    markDealerAsSeen(d.id, businessType);
     markSalonReviewAsSeen(d.id);
     setSeenTick((n) => n + 1);
     try {
@@ -735,17 +715,12 @@ function DealersTab({ onEdit }: { onEdit: (dealer: AdminDealer) => void }) {
 
   return (
     <div className="space-y-4">
-      <FilterPills
-        options={FILTER_OPTIONS}
-        value={filter}
-        onChange={(v) => setFilter(v as DealerListFilter)}
-      />
       <DataTable
         columns={columns}
         data={page?.content ?? []}
         labels={getTableLabels()}
         loading={isLoading || isFetching}
-        storageKey="admin-dealers"
+        storageKey={businessType === 'IMPORTER' ? 'admin-importers' : 'admin-dealers'}
         selectable
         serverSide
         searchValue={table.search}
@@ -1024,33 +999,38 @@ function SalonReviewsTab() {
   );
 }
 
-export function DealersView() {
+export function DealersView({ businessType }: { businessType: DealerBusinessType }) {
   const { hasPermission } = usePermissions();
   const canCreate = hasPermission('dealers.create');
+  const showSalonTabs = businessType === 'SHOWROOM';
   const [tab, setTab] = useState('dealers');
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<AdminDealer | null>(null);
 
+  const title = businessType === 'IMPORTER' ? t('admin.importers.title') : t('admin.dealers.title');
+
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">{t('admin.dealers.title')}</h1>
-        {tab === 'dealers' && canCreate && (
+        <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
+        {(!showSalonTabs || tab === 'dealers') && canCreate && (
           <Button onClick={() => setCreating(true)}>{t('admin.dealers.create')}</Button>
         )}
       </div>
 
-      <Tabs
-        tabs={[
-          { key: 'dealers', label: t('admin.dealers.tab.all') },
-          { key: 'verification', label: t('admin.dealers.tab.salonReviews') },
-        ]}
-        active={tab}
-        onChange={setTab}
-      />
+      {showSalonTabs && (
+        <Tabs
+          tabs={[
+            { key: 'dealers', label: t('admin.dealers.tab.all') },
+            { key: 'verification', label: t('admin.dealers.tab.salonReviews') },
+          ]}
+          active={tab}
+          onChange={setTab}
+        />
+      )}
 
-      {tab === 'dealers' ? (
-        <DealersTab onEdit={setEditing} />
+      {!showSalonTabs || tab === 'dealers' ? (
+        <DealersTab onEdit={setEditing} businessType={businessType} />
       ) : (
         <SalonReviewsTab />
       )}

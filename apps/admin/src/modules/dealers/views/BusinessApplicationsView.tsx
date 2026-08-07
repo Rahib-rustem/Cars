@@ -267,7 +267,7 @@ export function BusinessApplicationsView() {
     try {
       markBusinessAppSeen(id);
       const saved = await approve(id).unwrap();
-      if (saved.dealerId != null) queueNewDealer(saved.dealerId);
+      if (saved.dealerId != null) queueNewDealer(saved.dealerId, saved.businessType);
       toast.success(t('importer.status.approved'));
       setDetail(null);
     } catch (error) {

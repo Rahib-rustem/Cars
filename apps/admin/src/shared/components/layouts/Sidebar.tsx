@@ -25,7 +25,13 @@ const CONTENT_GROUPS: ContentNavGroup[] = ['company', 'help', 'legal'];
 export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
   const { isSuperAdmin } = useAuth();
   const { hasPermission, loading } = usePermissions();
-  const { pendingModeration, unseenBusinessApplications, unseenSalonReviews } = useSidebarPendingCounts();
+  const {
+    pendingModeration,
+    unseenBusinessApplications,
+    unseenSalonReviews,
+    unseenShowroomDealers,
+    unseenImporterDealers,
+  } = useSidebarPendingCounts();
   const location = useLocation();
   const onContentSection = isContentAdminPath(location.pathname);
   const [contentOpen, setContentOpen] = useState(onContentSection);
@@ -90,9 +96,16 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
                   {unseenBusinessApplications > 99 ? '99+' : unseenBusinessApplications}
                 </span>
               )}
-              {to === '/avtosalonlar' && unseenSalonReviews > 0 && (
+              {to === '/avtosalonlar' && unseenSalonReviews + unseenShowroomDealers > 0 && (
                 <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
-                  {unseenSalonReviews > 99 ? '99+' : unseenSalonReviews}
+                  {unseenSalonReviews + unseenShowroomDealers > 99
+                    ? '99+'
+                    : unseenSalonReviews + unseenShowroomDealers}
+                </span>
+              )}
+              {to === '/idxalcilar' && unseenImporterDealers > 0 && (
+                <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
+                  {unseenImporterDealers > 99 ? '99+' : unseenImporterDealers}
                 </span>
               )}
             </NavLink>

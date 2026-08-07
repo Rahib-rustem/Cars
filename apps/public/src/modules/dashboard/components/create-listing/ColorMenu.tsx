@@ -123,7 +123,7 @@ export function ColorMenu({ colors, value, onChange, error, embedded = false }: 
         aria-expanded={open}
         className={cn(
           'flex h-11 w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 text-left text-sm font-normal shadow-none hover:border-gray-300',
-          error ? 'border-red-400' : 'border-gray-200',
+          'border-gray-200',
         )}
       >
         <span className="flex min-w-0 items-center gap-3">

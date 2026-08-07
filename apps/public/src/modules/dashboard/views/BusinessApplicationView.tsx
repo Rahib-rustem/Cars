@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Alert, Button, Card, CardBody, Input, Tabs, Textarea } from '@/design-system';
+import { Alert, Button, Card, CardBody, FormPageSkeleton, Input, Tabs, Textarea } from '@/design-system';
 import { FileUpload } from '@cars/ui/file-upload';
 import { CheckCircleIcon, ClockIcon, XCircleIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -75,7 +75,9 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   const [documents, setDocuments] = useState<string[]>([]);
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [justSubmitted, setJustSubmitted] = useState(false);
+  const [initialLoading, setInitialLoading] = useState(true);
 
   useEffect(() => {
     dashboardApi.getImporterApplication()
@@ -94,7 +96,8 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
           setDocuments(current.documents);
         }
       })
-      .catch((err: unknown) => setError(getApiErrorMessage(err, t('common.error'), t)));
+      .catch((err: unknown) => setError(getApiErrorMessage(err, t('common.error'), t)))
+      .finally(() => setInitialLoading(false));
   }, [t, fixedType]);
 
   // After admin approval, refresh JWT/session so dashboard access works without re-login.
@@ -118,19 +121,33 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   const rejected = application?.status === 'REJECTED';
   const locked = pending || approved;
 
+  function validate(): Record<string, string> {
+    const required = t('common.fieldRequired');
+    const errors: Record<string, string> = {};
+    if (!companyName.trim()) errors.companyName = required;
+    if (!taxId.trim()) errors.taxId = required;
+    if (!city.trim()) errors.city = required;
+    if (!contactPersonName.trim()) errors.contactPersonName = required;
+    if (!isImporter && !address.trim()) errors.address = required;
+    if (isImporter && makes.length === 0) errors.makes = required;
+    if (documents.length === 0) errors.documents = required;
+    return errors;
+  }
+
   async function submit() {
-    if (
-      !companyName.trim()
-      || !taxId.trim()
-      || !city.trim()
-      || !contactPersonName.trim()
-      || documents.length === 0
-      || (isImporter && makes.length === 0)
-      || (!isImporter && !address.trim())
-    ) {
-      setError(t('importer.validation.required'));
+    const errors = validate();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      // Focus/scroll to the first invalid field so the user isn't left guessing
+      // which one, especially when it's below the fold.
+      requestAnimationFrame(() => {
+        const firstInvalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+        firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalid?.focus();
+      });
       return;
     }
+    setFieldErrors({});
     setStatus(AsyncStatus.LOADING);
     setError('');
     setJustSubmitted(false);
@@ -161,6 +178,10 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
     if (!validation.ok) throw new Error(t('importer.documents.error.type'));
     const mediaType = file.type === 'application/pdf' ? 'DOCUMENT' : 'IMAGE';
     return uploadFileViaPresign(file, mediaType);
+  }
+
+  if (initialLoading) {
+    return <FormPageSkeleton sections={1} />;
   }
 
   return (
@@ -243,48 +264,75 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
               </p>
             </div>
           )}
-          <Input
-            label={t('importer.companyName')}
-            value={companyName}
-            onChange={(event) => setCompanyName(event.target.value)}
-            disabled={locked}
-          />
-          <Input
-            label={t('importer.taxId')}
-            value={taxId}
-            onChange={(event) => setTaxId(event.target.value)}
-            disabled={locked}
-          />
-          <Input
-            label={t('importer.city')}
-            value={city}
-            onChange={(event) => setCity(event.target.value)}
-            disabled={locked}
-          />
-          <div className="space-y-1">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Input
-              label={t('importer.address')}
-              value={address}
-              onChange={(event) => setAddress(event.target.value)}
+              label={t('importer.companyName')}
+              value={companyName}
+              onChange={(event) => {
+                setCompanyName(event.target.value);
+                setFieldErrors((prev) => ({ ...prev, companyName: '' }));
+              }}
               disabled={locked}
+              required
+              error={fieldErrors.companyName}
             />
-            {!isImporter ? (
-              <p className="text-xs text-gray-500">{t('importer.addressHint')}</p>
-            ) : null}
+            <Input
+              label={t('importer.taxId')}
+              value={taxId}
+              onChange={(event) => {
+                setTaxId(event.target.value);
+                setFieldErrors((prev) => ({ ...prev, taxId: '' }));
+              }}
+              disabled={locked}
+              required
+              error={fieldErrors.taxId}
+            />
+            <Input
+              label={t('importer.city')}
+              value={city}
+              onChange={(event) => {
+                setCity(event.target.value);
+                setFieldErrors((prev) => ({ ...prev, city: '' }));
+              }}
+              disabled={locked}
+              required
+              error={fieldErrors.city}
+            />
+            <div className="space-y-1">
+              <Input
+                label={t('importer.address')}
+                value={address}
+                onChange={(event) => {
+                  setAddress(event.target.value);
+                  setFieldErrors((prev) => ({ ...prev, address: '' }));
+                }}
+                disabled={locked}
+                required={!isImporter}
+                error={fieldErrors.address}
+              />
+              {!isImporter ? (
+                <p className="text-xs text-gray-500">{t('importer.addressHint')}</p>
+              ) : null}
+            </div>
+            <Input
+              label={t('importer.website')}
+              value={website}
+              onChange={(event) => setWebsite(event.target.value)}
+              disabled={locked}
+              placeholder={t('common.placeholder.url')}
+            />
+            <Input
+              label={t('importer.contactPerson')}
+              value={contactPersonName}
+              onChange={(event) => {
+                setContactPersonName(event.target.value);
+                setFieldErrors((prev) => ({ ...prev, contactPersonName: '' }));
+              }}
+              disabled={locked}
+              required
+              error={fieldErrors.contactPersonName}
+            />
           </div>
-          <Input
-            label={t('importer.website')}
-            value={website}
-            onChange={(event) => setWebsite(event.target.value)}
-            disabled={locked}
-            placeholder={t('common.placeholder.url')}
-          />
-          <Input
-            label={t('importer.contactPerson')}
-            value={contactPersonName}
-            onChange={(event) => setContactPersonName(event.target.value)}
-            disabled={locked}
-          />
           <div className="space-y-1">
             <Textarea
               label={t('importer.notes')}
@@ -296,17 +344,33 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
             <p className="text-xs text-gray-500">{t('importer.notesHint')}</p>
           </div>
           {isImporter && (
-            <MakeMultiChipPicker value={makes} onChange={setMakes} disabled={locked} />
+            <div className="space-y-1">
+              <MakeMultiChipPicker
+                value={makes}
+                onChange={(value) => {
+                  setMakes(value);
+                  setFieldErrors((prev) => ({ ...prev, makes: '' }));
+                }}
+                disabled={locked}
+              />
+              {fieldErrors.makes ? <p className="text-xs text-red-600">{fieldErrors.makes}</p> : null}
+            </div>
           )}
           <div className="space-y-2">
-            <p className="text-sm font-medium text-gray-700">{t('importer.documents')}</p>
+            <p className="text-sm font-medium text-gray-700">
+              {t('importer.documents')}
+              <span className="ml-1 text-red-500">*</span>
+            </p>
             <p className="text-xs text-gray-500">{t('importer.documentsHint')}</p>
             <FileUpload
               multiple
               maxFiles={8}
               accept="image/jpeg,image/png,image/webp,application/pdf"
               value={documents}
-              onChange={(value) => setDocuments(Array.isArray(value) ? value : value ? [value] : [])}
+              onChange={(value) => {
+                setDocuments(Array.isArray(value) ? value : value ? [value] : []);
+                setFieldErrors((prev) => ({ ...prev, documents: '' }));
+              }}
               onUploadFile={uploadDocument}
               onImportUrl={(url) => importMediaFromUrl(url)}
               disabled={locked}
@@ -323,6 +387,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
               }}
               onError={setError}
             />
+            {fieldErrors.documents ? <p className="text-xs text-red-600">{fieldErrors.documents}</p> : null}
           </div>
           {!locked && (
             <Button type="button" onClick={() => void submit()} isLoading={status === AsyncStatus.LOADING}>

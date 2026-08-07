@@ -107,12 +107,19 @@ public class NotificationService {
                 Map.of("reason", reason));
     }
 
+    /**
+     * Importer approval is final (verified immediately) — SUCCESS/green. Showroom approval only
+     * opens the salon-profile step (still unverified, salonStatus=DRAFT), so it's framed as
+     * in-progress — WARNING/amber — rather than a completed confirmation. The real "confirmed"
+     * notification for showrooms is {@link #dealerVerified}, sent once admin approves the salon
+     * profile itself.
+     */
     public void businessApplicationApproved(Long userId, String companyName, boolean importer) {
-        String title = "Biznes müraciətiniz təsdiqləndi";
+        String title = importer ? "Biznes müraciətiniz təsdiqləndi" : "Biznes müraciətiniz qəbul edildi";
         String message = importer
                 ? "\"" + companyName + "\" üçün idxalçı statusu aktivləşdirildi. İdarəetmə panelindən sifarişlə elan yerləşdirə bilərsiniz."
-                : "\"" + companyName + "\" üçün avtosalon statusu aktivləşdirildi. Növbəti addım — salon profilinizi tamamlayın.";
-        send(userId, NotificationType.SUCCESS, NotificationCategory.BUSINESS_APPROVED,
+                : "\"" + companyName + "\" üçün müraciətiniz qəbul edilib və icra prosesindədir. Salon profilinizi tamamlayaraq təsdiqə göndərin.";
+        send(userId, importer ? NotificationType.SUCCESS : NotificationType.WARNING, NotificationCategory.BUSINESS_APPROVED,
                 title,
                 message,
                 "/account/business",

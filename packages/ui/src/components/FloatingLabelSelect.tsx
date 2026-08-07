@@ -65,7 +65,7 @@ export const FloatingLabelSelect = React.forwardRef<HTMLSelectElement, FloatingL
             'transition-colors focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600/40',
             floated ? 'pt-2.5' : 'pt-0',
             !hasValue && 'text-transparent',
-            error ? 'border-red-400' : 'border-gray-200',
+            'border-gray-200',
             className,
           )}
           {...props}

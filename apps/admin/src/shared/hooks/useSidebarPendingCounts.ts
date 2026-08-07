@@ -1,12 +1,17 @@
 import { useCallback, useEffect } from 'react';
+import type { DealerBusinessType } from '@cars/types';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   setPendingModeration,
   setUnseenBusinessApplications,
   setUnseenSalonReviews,
+  setUnseenShowroomDealers,
+  setUnseenImporterDealers,
   selectPendingModeration,
   selectUnseenBusinessApplications,
   selectUnseenSalonReviews,
+  selectUnseenShowroomDealers,
+  selectUnseenImporterDealers,
 } from '@/store/slices/sidebarSlice';
 import { useGetModerationCountQuery } from '@/services/endpoints/cars/carsApi';
 import {
@@ -19,6 +24,7 @@ import {
   ADMIN_UNSEEN_CHANGED_EVENT,
   countUnseenBusinessApplications,
   countUnseenSalonReviews,
+  countUnseenDealers,
   enqueueUnseenDealer,
   markBusinessApplicationSeen,
   markDealerSeen,
@@ -38,6 +44,8 @@ export function useSidebarPendingCounts() {
   const pendingModeration = useAppSelector(selectPendingModeration);
   const unseenBusinessApplications = useAppSelector(selectUnseenBusinessApplications);
   const unseenSalonReviews = useAppSelector(selectUnseenSalonReviews);
+  const unseenShowroomDealers = useAppSelector(selectUnseenShowroomDealers);
+  const unseenImporterDealers = useAppSelector(selectUnseenImporterDealers);
 
   const { data: apiCount } = useGetModerationCountQuery(undefined, {
     skip: !isAuthenticated || !canSeeModeration,
@@ -61,6 +69,8 @@ export function useSidebarPendingCounts() {
     dispatch(setUnseenSalonReviews(
       countUnseenSalonReviews(salonPending?.ids ?? []),
     ));
+    dispatch(setUnseenShowroomDealers(countUnseenDealers('SHOWROOM')));
+    dispatch(setUnseenImporterDealers(countUnseenDealers('IMPORTER')));
   }, [businessPending?.ids, salonPending?.ids, dispatch]);
 
   useEffect(() => {
@@ -83,22 +93,24 @@ export function useSidebarPendingCounts() {
     markBusinessApplicationSeen(id);
   }, []);
 
-  const markDealerAsSeen = useCallback((dealerId: number) => {
-    markDealerSeen(dealerId);
+  const markDealerAsSeen = useCallback((dealerId: number, businessType: DealerBusinessType) => {
+    markDealerSeen(dealerId, businessType);
   }, []);
 
   const markSalonReviewAsSeen = useCallback((dealerId: number) => {
     markSalonReviewSeen(dealerId);
   }, []);
 
-  const queueNewDealer = useCallback((dealerId: number) => {
-    enqueueUnseenDealer(dealerId);
+  const queueNewDealer = useCallback((dealerId: number, businessType: DealerBusinessType) => {
+    enqueueUnseenDealer(dealerId, businessType);
   }, []);
 
   return {
     pendingModeration,
     unseenBusinessApplications,
     unseenSalonReviews,
+    unseenShowroomDealers,
+    unseenImporterDealers,
     markBusinessAppSeen,
     markDealerAsSeen,
     markSalonReviewAsSeen,

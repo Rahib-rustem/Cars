@@ -182,7 +182,7 @@ export function SearchableSelect({
             'flex min-h-10 w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 text-left text-sm',
             'transition-colors focus:outline-none focus:ring-1 focus:ring-primary-600/40 focus:border-primary-600',
             floatingLabel ? (floated ? 'pb-1.5 pt-3' : 'py-2') : 'py-2',
-            error ? 'border-red-400' : 'border-gray-200',
+            'border-gray-200',
             disabled && 'cursor-not-allowed bg-gray-50 opacity-60',
           )}
         >

@@ -98,11 +98,9 @@ export function CityGridPicker({ value, onChange, error }: Props) {
         aria-invalid={Boolean(error) || undefined}
         className={cn(
           'h-11 w-full justify-start gap-2 rounded-xl border bg-white px-3 text-left font-normal shadow-none',
-          error
-            ? 'border-red-400 focus-visible:ring-red-200'
-            : open
-              ? 'border-primary-500 ring-2 ring-primary-500/20'
-              : 'border-gray-200 hover:border-primary-300',
+          open
+            ? 'border-primary-500 ring-2 ring-primary-500/20'
+            : 'border-gray-200 hover:border-primary-300',
         )}
       >
         <LocationIcon size={16} className="shrink-0 text-gray-400" />
