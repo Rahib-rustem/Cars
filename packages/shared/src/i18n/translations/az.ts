@@ -331,6 +331,7 @@ const az = {
   'badge.order':    'Sifarişlə',
   'badge.credit':   'Kreditlə',
   'badge.barter':   'Barter mümkündür',
+  'badge.accidentDamaged': 'Qəzalı',
 
   // ── Car status ────────────────────────────────────────────────
   'status.pending':  'Yoxlanılır',

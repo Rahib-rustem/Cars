@@ -324,6 +324,7 @@ const en: TranslationDictionary = {
   'badge.order':    'By order',
   'badge.credit':   'On credit',
   'badge.barter':   'Trade-in possible',
+  'badge.accidentDamaged': 'Accident-damaged',
 
   'status.pending':  'Pending review',
   'status.active':   'Active',

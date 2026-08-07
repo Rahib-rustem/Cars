@@ -15,6 +15,7 @@ import { Badge } from '../Badge';
 import { Checkbox } from '../Checkbox';
 import { Input } from '../Input';
 import {
+  AlertIcon,
   BadgeCheckIcon,
   BuildingIcon,
   CalendarIcon,
@@ -31,6 +32,7 @@ const BADGE_ICON_COMPONENTS = {
   availableByOrder: CalendarIcon,
   barterPossible: RefreshIcon,
   creditAvailable: PercentIcon,
+  forParts: AlertIcon,
 } as const;
 
 export interface ListingBadgePickerProps {
@@ -181,7 +183,7 @@ export function ListingFeatureBadges({
 /** Compact markers on cards — commercial status badges remain text for clarity. */
 const CARD_ICON_KEYS = ['barterPossible', 'creditAvailable', 'vinVerified'] as const satisfies readonly ListingBadgeKey[];
 
-const CARD_TEXT_KEYS = ['isOfficial', 'hasShowroom', 'availableByOrder'] as const satisfies readonly ListingBadgeKey[];
+const CARD_TEXT_KEYS = ['forParts', 'isOfficial', 'hasShowroom', 'availableByOrder'] as const satisfies readonly ListingBadgeKey[];
 
 const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
   barterPossible: 'bg-emerald-500 text-white',
@@ -190,6 +192,7 @@ const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
 };
 
 const CARD_TEXT_SURFACE: Record<(typeof CARD_TEXT_KEYS)[number], string> = {
+  forParts: 'bg-red-600 text-white',
   isOfficial: 'bg-emerald-700 text-white',
   hasShowroom: 'bg-emerald-600 text-white',
   availableByOrder: 'bg-violet-600 text-white',

@@ -310,6 +310,7 @@ const ru: TranslationDictionary = {
   'badge.order':    'На заказ',
   'badge.credit':   'В кредит',
   'badge.barter':   'Возможен обмен',
+  'badge.accidentDamaged': 'Аварийный',
 
   'status.pending':  'На проверке',
   'status.active':   'Активно',

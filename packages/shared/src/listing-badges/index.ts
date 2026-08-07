@@ -21,7 +21,8 @@ export type ListingBadgeKey =
   | 'vinVerified'
   | 'availableByOrder'
   | 'barterPossible'
-  | 'creditAvailable';
+  | 'creditAvailable'
+  | 'forParts';
 
 export const LISTING_BADGE_KEYS: ListingBadgeKey[] = [
   'isOfficial',
@@ -30,6 +31,7 @@ export const LISTING_BADGE_KEYS: ListingBadgeKey[] = [
   'availableByOrder',
   'barterPossible',
   'creditAvailable',
+  'forParts',
 ];
 
 /** Keys dealers can toggle on a listing — Salon comes from verification, not a checkbox. */
@@ -59,6 +61,7 @@ export interface ListingBadgeValues {
   creditAvailable?: boolean;
   creditRate?: number | null;
   dealerVerified?: boolean | null;
+  forParts?: boolean;
 }
 
 /** i18n keys for badge labels (badge.official, etc.) */
@@ -69,6 +72,7 @@ export const LISTING_BADGE_LABEL_KEYS: Record<ListingBadgeKey, string> = {
   availableByOrder: 'badge.order',
   barterPossible: 'badge.barter',
   creditAvailable: 'badge.credit',
+  forParts: 'badge.accidentDamaged',
 };
 
 export const LISTING_BADGE_VARIANTS: Record<ListingBadgeKey, ListingBadgeVariant> = {
@@ -78,6 +82,7 @@ export const LISTING_BADGE_VARIANTS: Record<ListingBadgeKey, ListingBadgeVariant
   availableByOrder: 'primary',
   barterPossible: 'blue',
   creditAvailable: 'orange',
+  forParts: 'red',
 };
 
 export function activeListingBadgeKeys(car: ListingBadgeValues): ListingBadgeKey[] {

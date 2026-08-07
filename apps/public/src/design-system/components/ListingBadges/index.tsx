@@ -19,6 +19,7 @@ interface ListingBadgesProps {
     | 'creditAvailable'
     | 'creditRate'
     | 'dealerVerified'
+    | 'forParts'
   >;
   display?: 'all' | 'icons' | 'text';
   className?: string;
@@ -49,6 +50,7 @@ interface DetailBadgesProps {
     | 'creditAvailable'
     | 'creditRate'
     | 'dealerVerified'
+    | 'forParts'
   >;
 }
 
