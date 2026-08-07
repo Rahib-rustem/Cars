@@ -11,7 +11,7 @@ import { useSalonCompanyName } from '../hooks/useSalonCompanyName';
 import { dashboardApi } from '../services/dashboardApi';
 import type { DealerBusinessType } from '@cars/types';
 import {
-  BarChartIcon, CarIcon, ChatBubbleIcon, UserIcon, PlusIcon,
+  BadgeCheckIcon, BarChartIcon, CarIcon, ChatBubbleIcon, UserIcon, PlusIcon,
 } from '@cars/ui/icons';
 import type { ComponentType, SVGProps } from 'react';
 
@@ -30,8 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard', labelKey: 'dash.overview', Icon: BarChartIcon, exact: true },
   { href: '/dashboard/listings', labelKey: 'dash.listings', Icon: CarIcon },
   { href: '/dashboard/inquiries', labelKey: 'dash.inquiries', Icon: ChatBubbleIcon },
-  // Salon profile temporarily disabled with Salon/Official badges
-  // { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon, forType: 'SHOWROOM' },
+  { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon, forType: 'SHOWROOM' },
   { href: '/dashboard/account', labelKey: 'dash.account', Icon: UserIcon },
 ];
 
