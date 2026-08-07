@@ -48,7 +48,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'h-10 w-full rounded-lg border bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400',
+              // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
+              'h-10 w-full rounded-lg border bg-white px-3 text-base text-gray-900 placeholder:text-gray-400 sm:text-sm',
               'transition-colors focus:outline-none focus:ring-1 focus:ring-primary-600/40 focus:ring-offset-0 focus:border-primary-600',
               error ? 'border-red-400' : 'border-gray-200',
               leftIcon && 'pl-10',

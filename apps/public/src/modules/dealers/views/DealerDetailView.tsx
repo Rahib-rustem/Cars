@@ -75,7 +75,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
     <>
       <JsonLd data={[dealerSchema(dealer)]} />
 
-      <div className="min-h-screen bg-gray-50 pb-12">
+      <div className="min-h-dvh bg-gray-50 pb-12">
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
           <Breadcrumbs
             items={crumbItems}

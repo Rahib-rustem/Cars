@@ -28,7 +28,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   }, [mounted, isLoading, user]);
 
   const shell = (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-dvh bg-gray-50">
       <header className="sticky top-0 z-20 border-b border-gray-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-lg items-center gap-3 px-4">
           <Button asChild variant="ghost" size="sm" className="-ml-2 shrink-0">
@@ -60,7 +60,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
   if (isLoading || user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+      <div className="flex min-h-dvh items-center justify-center bg-gray-50 px-4">
         <AuthCardSkeleton />
       </div>
     );

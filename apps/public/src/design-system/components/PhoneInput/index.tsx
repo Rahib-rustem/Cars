@@ -62,7 +62,8 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             onChange={handleChange}
             placeholder={placeholder}
             className={cn(
-              'flex-1 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none',
+              // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
+              'flex-1 bg-white px-3 text-base text-gray-900 placeholder:text-gray-400 focus:outline-none sm:text-sm',
               className,
             )}
             aria-invalid={!!error}

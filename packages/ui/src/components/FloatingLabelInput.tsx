@@ -48,7 +48,8 @@ export const FloatingLabelInput = React.forwardRef<HTMLInputElement, FloatingLab
           defaultValue={defaultValue}
           placeholder=" "
           className={cn(
-            'peer h-10 w-full bg-transparent px-2.5 pt-2.5 text-sm text-gray-900',
+            // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
+            'peer h-10 w-full bg-transparent px-2.5 pt-2.5 text-base text-gray-900 sm:text-sm',
             rightIcon && 'pr-10',
             leftIcon && 'pl-8',
             'rounded-lg border border-gray-200 placeholder-transparent',

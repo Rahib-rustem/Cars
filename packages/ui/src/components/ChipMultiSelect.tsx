@@ -200,7 +200,8 @@ export function ChipMultiSelect({
           placeholder={selectedOptions.length === 0 ? placeholder : ''}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
-          className="min-w-[8rem] flex-1 border-0 bg-transparent py-1 text-sm text-gray-900 outline-none placeholder:text-gray-400"
+          // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
+          className="min-w-[8rem] flex-1 border-0 bg-transparent py-1 text-base text-gray-900 outline-none placeholder:text-gray-400 sm:text-sm"
           aria-autocomplete="list"
           aria-expanded={showSuggestions}
           role="combobox"

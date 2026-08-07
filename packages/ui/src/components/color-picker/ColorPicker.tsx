@@ -57,7 +57,8 @@ export function ColorPicker({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           className={cn(
-            'h-10 min-w-0 flex-1 rounded-lg border bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400',
+            // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
+            'h-10 min-w-0 flex-1 rounded-lg border bg-white px-3 text-base text-gray-900 placeholder:text-gray-400 sm:text-sm',
             'transition-colors focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600/40',
             error ? 'border-red-400' : 'border-gray-200',
           )}

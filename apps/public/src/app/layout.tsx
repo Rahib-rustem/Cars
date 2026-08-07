@@ -140,7 +140,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <link rel="dns-prefetch" href={mediaOrigin} />
         </head>
       ) : null}
-      <body className={`${inter.className} min-h-screen flex flex-col`} suppressHydrationWarning>
+      {/* min-h-dvh not min-h-screen: 100vh is static and doesn't track the real visible
+          viewport on mobile — opening the keyboard or the address bar hiding/showing left
+          the body's min-height stale, causing a visible grow/shrink + scrollbar flicker on
+          any touch. dvh recalculates live. */}
+      <body className={`${inter.className} min-h-dvh flex flex-col`} suppressHydrationWarning>
         {gaId ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />

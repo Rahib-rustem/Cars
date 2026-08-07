@@ -245,7 +245,8 @@ export function SearchableSelect({
                   onChange={(e) => setSearch(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={searchPlaceholder}
-                  className="h-9 w-full rounded-md border border-gray-200 bg-white pl-8 pr-3 text-sm focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600/40"
+                  // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
+                  className="h-9 w-full rounded-md border border-gray-200 bg-white pl-8 pr-3 text-base focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600/40 sm:text-sm"
                 />
               </div>
             </div>

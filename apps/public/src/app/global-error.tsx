@@ -37,7 +37,7 @@ export default function GlobalError({
 
   return (
     <html lang="az">
-      <body className="flex min-h-screen flex-col items-center justify-center gap-3 bg-gray-50 px-4 text-center font-sans">
+      <body className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-gray-50 px-4 text-center font-sans">
         <p className="text-lg font-bold text-gray-900">{SITE_NAME}</p>
         <p className="text-6xl font-bold text-gray-200">500</p>
         <h1 className="text-xl font-bold text-gray-900">Nəsə səhv getdi</h1>
