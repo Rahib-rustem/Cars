@@ -31,7 +31,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const canonical = absoluteUrl(withLocale(locale, canonicalPath));
 
   return {
-    title,
+    // No explicit `title` here — the root layout's title.default already equals
+    // this exact string. Setting it again as a plain string here would trigger
+    // the root's title.template ("%s | Avtoline"), duplicating the brand name.
     description,
     alternates: {
       canonical,
