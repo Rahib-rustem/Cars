@@ -1,73 +1,88 @@
 # SEO — Açıq Tapşırıqlar
 
-> 2026-08-02 dərin auditdən sonra, 2026-08-04-də Google-un rəsmi sənədləri (Search Central) və
-> cari (2026) AI-axtarış vəziyyəti üzrə əlavə tədqiqatla yenilənib. Arxitektura/necə-işləyir üçün
-> bax `docs/SEO.md` — bu sənəd yalnız **nə çatışmır, nə edilməlidir** siyahısıdır, prioritet
-> sırası ilə.
+> 2026-08-02 dərin auditdən sonra, 2026-08-04-də əlavə tədqiqatla, və **2026-08-06/07-də** böyük
+> bir tətbiq mərhələsi ilə yenilənib (aşağıda ✅ **Bu mərhələdə edildi** bölməsinə bax).
+> Arxitektura/necə-işləyir üçün bax `docs/SEO.md` — bu sənəd yalnız **nə çatışmır, nə edilməlidir**
+> siyahısıdır, prioritet sırası ilə.
 >
 > Ümumi nəticə: əsas SEO infrastrukturu (sitemap, robots.txt, JSON-LD, canonical, hreflang, şəkil
-> optimizasiyası) artıq peşəkar səviyyədədir. Aşağıdakılar təkmilləşdirmə/boşluqlardır, sıfırdan
-> qurulacaq bir şey deyil.
+> optimizasiyası, analytics, hub-page məzmunu, blog) artıq peşəkar səviyyədədir. Qalan maddələr
+> ya xarici proseslərdir (Google-un öz crawl/index tempi), ya da aşağı prioritetli təkmilləşdirmələrdir.
 
-## 2026-08-04 tədqiqatının nəticələri
+---
 
-- **Google "Vehicle Listing" strukturlaşdırılmış datasını tam ləğv edib** (2025-07-31 deprecated,
-  2025-09-09 Rich Results Test-dən silinib, 2026-01-dan Search Console API dəstəyi kəsiləcək —
-  mənbə: [Google Search Central](https://developers.google.com/search/blog/2025/11/update-on-our-efforts)).
-  Bizim kod artıq düzgün yoldadır — `Car`/`Offer` (schema.org `Product` ailəsi), köhnəlmiş
-  `VehicleListing` tipi heç vaxt istifadə olunmayıb. Aşağıdakı "Rich Results Test ilə
-  təsdiqlənməyib" bəndi bununla aydınlaşdı və bağlandı.
-- **`offers.priceValidUntil` və `offers.itemCondition` əlavə edildi** — Google-un rəsmi Product
-  snippet sənədinə görə tövsiyə olunan sahələr idi, yox idi. Düzəldildi
-  (`packages/shared/src/seo/structured-data.ts`).
-- **AI axtarış motorları (ChatGPT, Perplexity, Gemini) JavaScript icra etmir, yalnız ilk HTML-i
-  oxuyur** — yoxlanıldı: elan detalı səhifəsi (`CarDetailView.tsx`) artıq tam server component-dir,
-  qiymət/spesifikasiya/təsvir ilk HTML-də var. Əlavə iş lazım deyil, təsdiqləndi.
-- **`robots.txt`-də AI botları (GPTBot, PerplexityBot, ClaudeBot, Google-Extended) üçün ayrıca
-  qayda yoxdur** — biznes qərarı tələb edir (təlim botlarını bloklamaq / sitat botlarını buraxmaq
-  strategiyası), istifadəçi ilə müzakirə edilib, hələlik təxirə salınıb (aşağıda 🟡-də saxlanılır).
-- **`llms.txt` tövsiyə edilmir** — Google-un öz nümayəndəsi (Gary Illyes, 2025-07) rəsmən təsdiq
-  edib ki, Google bunu oxumur və oxumağı planlaşdırmır; digər böyük AI şirkətləri də (OpenAI,
-  Anthropic, Meta) rəsmən dəstəkləmir. Sənaye ölçmələrinə görə tətbiq edən saytların 8/9-da heç bir
-  trafik dəyişikliyi olmayıb. Prioritet siyahısından çıxarıldı.
+## ✅ 2026-08-06/07 mərhələsində edildi
+
+- **`NEXT_PUBLIC_SITE_URL` prod env-də səhv idi** (`placeholder.amplifyapp.com`) — `robots.txt`-in
+  `Sitemap:`/`Host:` sətirləri səhv domenə işarə edirdi, Google sitemap-ı tapa bilmirdi. Env
+  dəyişəni düzəldildi, real domenə (`https://avtoline.az`) yönləndirildi, canlıda təsdiqləndi.
+  Search Console-da sitemap.xml indi "Sitemap index processed successfully" statusundadır.
+- **Ana səhifənin `<title>`-də brend adı təkrarlanırdı**: "Avtoline — Avtomobil alqı-satqısı |
+  Avtoline" (Google-un öz indekslənmiş nəticəsində aşkarlandı). Səbəb: `page.tsx` root layout-un
+  `title.default`-i ilə eyni mətni yenidən `title` kimi qaytarırdı, bu da layout-un
+  `title.template`-ni tətikləyirdi. Düzəldildi (`app/(main)/(catalog)/page.tsx`).
+- **Analytics/GTM əlavə olundu** — GA4 (`NEXT_PUBLIC_GA_MEASUREMENT_ID`), `root layout.tsx`-də
+  `gtag` inteqrasiyası. Əvvəlki 🔴 "ən vacib" bənd bağlandı.
+- **`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` prod-da təsdiqləndi** — canlı meta teqi mövcuddur və
+  düzgün dəyərlə doldurulub (əvvəlki audit-dən qalan açıq sual bağlandı).
+- **AI botları üçün `robots.txt` qaydası artıq mövcuddur** (`app/robots.ts`) —
+  GPTBot/CCBot/Google-Extended (təlim botları) bloklanıb, axtarış/sitat botları (OAI-SearchBot,
+  PerplexityBot və s.) `*` qaydası altında açıqdır. Əvvəlki 🟡 bənd bağlandı.
+- **Hub səhifələrində (marka/model/şəhər) "thin content" problemi həll olundu** —
+  `CatalogHubView.tsx` indi real elan sayı və cari ən ucuz qiymətə əsaslanan unikal, dinamik
+  paraqraf göstərir (uydurma statistika yoxdur — mövcud elan datasından hesablanır). Əvvəlki 🟡
+  bənd bağlandı.
+- **i18n interpolyasiya bug-ı tapıldı və düzəldildi**: eyni `{{placeholder}}` mətndə iki dəfə
+  keçəndə yalnız birincisi əvəz olunurdu (`String.replace` → `replaceAll`, iki paralel
+  implementasiyada — `packages/shared/src/i18n/index.ts` və `runtime.ts`).
+- **IndexNow protokolu əlavə olundu** (Bing/Yandex fast-crawl push — **Google bu protokola
+  qoşulmayıb**, ona görə Google-a birbaşa təsiri yoxdur). Mövcud `/api/revalidate` hook-una
+  calaşdırılıb, backend dəyişikliyi tələb olunmayıb.
+- **Blog bölməsi əlavə olundu** (`/bloq`) — fayl-əsaslı məzmun (CMS/admin panel yoxdur, bilərəkdən),
+  4 real məqalə (uydurma statistika olmadan), tam SEO (canonical, hreflang, `Article` JSON-LD),
+  build zamanı statik prerender olunur.
+- **VIN yoxlama sətri** elan detalı səhifəsinə əlavə olundu (kopyala + Google-da axtar) — VIN
+  daha əvvəl darısqal 3-sütunlu spec grid-də kəsilirdi (truncate), indi ayrıca, tam-enli sətirdə.
+- **Meta keywords lokallaşdırıldı** — tək, dil-neytral ingiliscə siyahı əvəzinə hər lokal üçün
+  real bazar terminləri (`layout.tsx`). Qeyd: Google `<meta keywords>`-i 2009-dan bəri rankinq
+  üçün istifadə etmir — bu, Bing kimi digər axtarış sistemləri üçün kiçik, əlavə fayda idi.
+- **"Xarici resurslar" səhifəsi** (`/sehifeler/resurslar`) — directory backlink mübadilələri
+  (məs. AAMAX) üçün, tək səhifədə cəmlənmiş, hər səhifədə təkrarlanan link əvəzinə.
 
 ---
 
 ## 🔴 Ən vacib
 
-- [ ] **Analytics/GTM tamamilə yoxdur.** Kodda `gtag`/`GTM`/`dataLayer`/`GoogleAnalytics` üçün
-  heç bir iz tapılmadı (`apps/public/src` üzrə tam axtarış). Bunsuz real üzvi trafiki, hansı
-  səhifə tipinin konversiyaya apardığını, axtarış sorğusu performansını ölçmək mümkün deyil —
-  GSC tək başına yalnız sorğu/impression datası verir, sayt-daxili davranışı yox. Google Tag
-  Manager (və ya birbaşa GA4) root layout-a əlavə edilməlidir.
-  **Status (2026-08-04): istifadəçinin hələ GA4/GTM hesabı yoxdur — əvvəlcə hesab yaradılmalıdır,
-  ID əldə ediləndən sonra kod tərəfi (root layout-a inteqrasiya) 15 dəqiqəlik işdir.**
-- [ ] **`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` prod-da təyin olunubmu, təsdiqlənməyib.** Kod
-  tərəfi hazırdır (`apps/public/src/app/layout.tsx`) — dəyər boşdursa, verification meta teqi
-  heç render olunmur (sistemi sındırmır, sadəcə səssiz boşluqdur). Real deploy env-də yoxlayın.
-- [ ] **Web Vitals / RUM ölçülmür.** `useReportWebVitals` və ya bənzəri inteqrasiya yoxdur —
+- [ ] **Web Vitals / RUM ölçülmür.** `useReportWebVitals` və ya bənzəri inteqrasiya hələ yoxdur —
   Core Web Vitals konfiqurasiyası güclüdür (font, image, cache), amma real istifadəçi datası
-  olmadan bunun işlədiyini sübut etmək mümkün deyil. Analytics həllilə birlikdə edilə bilər.
+  olmadan bunun işlədiyini sübut etmək mümkün deyil. **Qeyd (2026-08-07):** Search Console-un öz
+  Core Web Vitals hesabatı yoxlanıldı — "Not enough usage data" göstərir, yəni hazırda kifayət
+  qədər real trafik yoxdur ki, bu ölçü nəticə versin. Trafik artana qədər aşağı prioritetlidir.
+- [ ] **TTFB (server response time) qeyri-sabitdir** (960ms–3.5san arası ölçüldü, real Lighthouse
+  testləri ilə). Kök səbəb tapıldı: root layout-da `cookies()` çağırışı bütün saytı dinamik
+  render rejiminə salır (statik səhifələr belə keşlənmir). Peşəkar həll (CDN keş seqmentasiyası
+  və ya Next.js PPR) araşdırıldı — PPR hazırkı stable Next.js-də mövcud deyil (yalnız canary),
+  CDN seqmentasiyası isə yeni infrastruktur + DNS keçidi tələb edir. **Qərar: təxirə salınıb** —
+  Search Console-da real istifadəçi datası (CrUX) kifayət qədər trafik toplayanda yenidən
+  qiymətləndirilməli, hazırda sırf sintetik test balı üçün bu riski götürmək dəyməz.
 
 ---
 
-## 🟡 Orta prioritet (kod var, məzmun/qərar tələb edir)
+## 🟡 Orta prioritet
 
-- [ ] **Marka/model/şəhər hub səhifələrində demək olar sıfır unikal mətn var.**
-  `CatalogHubView.tsx` yalnız başlıq + say + elan grid-i göstərir. Miqyas artdıqca (onlarla
-  marka × yüzlərlə model × şəhərlər) bu səhifələr bir-birindən demək olar yalnız "hazırda hansı
-  elanlar var"la fərqlənir — Google-un "thin content" qiymətləndirməsinə düşmə riski var.
-  Həll: hər hub üçün qısa unikal paraqraf (marka haqqında, modelin texniki xülasəsi, şəhər üzrə
-  bazar qeydi) — CMS-dən idarə oluna bilər, kodlaşdırmaq lazım deyil, məzmun yazılmalıdır.
 - [ ] **Elan yaradarkən minimum təsvir (description) tələbi yoxdur.** Spec cədvəli yaxşı
   kompensasiya edir, amma sıfır-mətn elanlar mindən çox oxşar (məs. "2018 Toyota Camry")
   elanla birlikdə near-duplicate-content riskini artırır. Ya minimum simvol tələbi (create-
   listing formunda validasiya), ya da AI-generasiya təklifi (aşağı prioritetli, ayrı feature).
-- [ ] **`robots.txt`-də AI botları üçün ayrıca qayda əlavə edilsin.** GPTBot/CCBot (təlim) vs.
-  OAI-SearchBot/PerplexityBot/Claude-SearchBot (axtarış/sitat) vs. Google-Extended (Gemini
-  təlimi) — hazırda hamısı `userAgent: '*'` altında eyni cür rəftar görür. Biznes qərarı
-  gözlənilir (istifadəçi ilə müzakirə edilib, 2026-08-04, hələlik təxirə salınıb): təlim
-  botlarını bloklamaq, axtarış botlarını buraxmaq tövsiyə olunur, amma son qərar istifadəçidədir.
+- [ ] **Google Business Profile** — yaradıldı, doğrulama gözlənilir (Google-un öz prosesi,
+  bizim əlimizdə deyil). Doğrulandıqdan sonra yerli axtarışlarda (Maps/local pack) görünmə
+  başlayacaq.
+- [ ] **Backlink strategiyası davam edir** — pulsuz yerli kataloqlar (GoMap.az, AzerbaijanYP.com,
+  Startup.az) istifadəçi tərəfindən qeydiyyata alınır. Diler tərəfdaşlıq nişanı (backlink
+  mənbəyi) **bilərəkdən qurulmayıb** — real diler danışıqları başlamayana qədər istifadəsiz
+  infrastruktur qurmaq mənasızdır.
+- [ ] **Blog məzmunu davam etdirilməlidir** — hazırda 4 məqalə var (`modules/blog/data/posts.ts`
+  massivinə yeni obyekt əlavə etməklə genişlənir, CMS/admin lazım deyil).
 
 ---
 
@@ -85,17 +100,37 @@
 - [ ] CSP-də `script-src 'self' 'unsafe-inline'` var (JSON-LD inline script-lər üçün, kodda
   qeyd olunub: "until nonces"). Nonce-based CSP-yə keçid təhlükəsizliyi artırar, SEO-ya birbaşa
   təsiri yoxdur, amma eyni faylda olduğu üçün qeyd edirəm.
+- [ ] `packages/ui/src/components/homepage/WhyUs.tsx` hazırda **heç bir yerdə istifadə
+  olunmur** (About səhifəsindən çıxarıldı, redundant idi). Silinsin, ya da uyğun yerə (məs. ana
+  səhifə) köçürülsün — qərar gözlənilir.
+
+---
+
+## 🔵 Google indeksləməsi — cari status (2026-08-07)
+
+- Sitemap Search Console-da **submit olunub, "Success"** statusundadır.
+- 3 alt-sitemap (`pages.xml`, `hubs.xml`, `listings/0`) Search Console-da hələ "Couldn't fetch"
+  göstərir — server tərəfində bu fayllar 200/düzgün XML qaytarır (birbaşa yoxlanıldı, Googlebot
+  user-agent ilə də), status köhnə (env-bug düzəlməzdən əvvəlki) cəhddən qalma məlumatdır.
+  Google-un növbəti crawl keçidini gözləyir, 1-2 gün.
+- Yalnız ana səhifə indekslənib (`site:avtoline.az` — qeyri-etibarlı ölçü, amma Search
+  Console-un öz "Page indexing" hesabatı da hələ "processing" idi). Sitemap düzəlişi çox təzə
+  olduğu üçün bu, gözlənilən haldır.
+- Manual "Request Indexing" (URL Inspection alətilə) statik səhifələr üçün istifadəçi tərəfindən
+  davam etdirilir (gündəlik kvota məhdudiyyəti var, ~10-12 URL/gün).
 
 ---
 
 ## ✅ Artıq peşəkar səviyyədədir (arayış üçün)
 
 - Sitemap: index + pages/hubs/listings shard-ları, hər elanın şəkli ilə, 3 dildə (`sitemapXml.ts`)
-- robots.txt: düzgün disallow/sitemap referansı, filtr URL-ləri noindex ilə (disallow yox — düzgün seçim)
+- robots.txt: düzgün disallow/sitemap referansı, filtr URL-ləri noindex ilə, AI-təlim botları bloklanıb
 - Metadata: hər səhifə tipi üçün unikal başlıq/təsvir (`packages/shared/src/seo/metadata.ts`)
-- JSON-LD: `Car`+`Offer`, `BreadcrumbList`, `Organization`, `WebSite`, `FAQPage`, `ItemList`, `CollectionPage`
+- JSON-LD: `Car`+`Offer`, `BreadcrumbList`, `Organization`, `WebSite`, `FAQPage`, `ItemList`, `CollectionPage`, `Article`
 - Canonical: query-parametrli filtr URL-ləri hub path-lərinə və ya `noindex`-ə düzgün yönləndirilir
 - hreflang: az/en/ru + x-default, bütün indekslənən səhifə tiplərində düzgün işləyir
-- Hub səhifələri (marka/model/şəhər): real, boş-inventarsız-gate edilmiş route-lardır (thin-content riski yalnız MƏZMUN səviyyəsindədir, texniki qat sağlamdır)
+- Hub səhifələri (marka/model/şəhər): real, unikal-məzmunlu, boş-inventarsız-gate edilmiş route-lar
 - Şəkillər: `next/image`, təsviri `alt` mətni, ilk 4 kart üçün `priority`/`fetchPriority=high`
-- Core Web Vitals: font optimizasiyası, AVIF/WebP, uzunmüddətli keşləmə — hamısı qurulub
+- Core Web Vitals (lab): font preload düzəldildi (CLS 0.241→0), keşləmə, AVIF/WebP
+- Analytics: GA4 quraşdırılıb, Search Console doğrulanıb
+- Blog: `/bloq`, fayl-əsaslı, SEO-tam, genişlənə bilən
