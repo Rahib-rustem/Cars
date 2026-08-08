@@ -51,7 +51,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
               'h-10 w-full rounded-lg border bg-white px-3 text-base text-gray-900 placeholder:text-gray-400 sm:text-sm',
               'transition-colors focus:outline-none focus:ring-1 focus:ring-primary-600/40 focus:ring-offset-0 focus:border-primary-600',
-              'border-gray-200',
+              'border-gray-200 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500',
               leftIcon && 'pl-10',
               rightIcon && 'pr-10',
               className

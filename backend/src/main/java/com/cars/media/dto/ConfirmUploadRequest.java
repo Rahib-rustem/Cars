@@ -14,6 +14,6 @@ public class ConfirmUploadRequest {
     private String publicUrl;
 
     @NotBlank(message = ValidationMessages.REQUIRED)
-    @Pattern(regexp = "^(?i)(IMAGE|VIDEO|DOCUMENT)$", message = ValidationMessages.PATTERN)
+    @Pattern(regexp = "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO)$", message = ValidationMessages.PATTERN)
     private String mediaType;
 }

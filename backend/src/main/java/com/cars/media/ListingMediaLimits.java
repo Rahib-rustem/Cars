@@ -14,6 +14,8 @@ public final class ListingMediaLimits {
 
     public static final int MIN_IMAGE_EDGE_PX = 640;
     public static final int MAX_IMAGE_EDGE_PX = 10_000;
+    /** Business logos are legitimately small (brand marks, favicons) — don't hold them to listing-photo size. */
+    public static final int MIN_LOGO_EDGE_PX = 120;
 
     public static final int MIN_VIDEO_SECONDS = 5;
     public static final int MAX_VIDEO_SECONDS = 90;

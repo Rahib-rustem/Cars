@@ -441,6 +441,7 @@ export interface SalonProfileData {
   coverPhotoUrls?: string[] | null;
   website?: string | null;
   address?: string | null;
+  addresses?: string[] | null;
   city?: string | null;
   phone?: string | null;
   whatsapp?: string | null;

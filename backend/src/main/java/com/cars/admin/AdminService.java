@@ -402,7 +402,11 @@ public class AdminService {
         if (request.getWebsite() != null) {
             dealer.setWebsite(blankToNull(request.getWebsite()));
         }
-        if (request.getAddress() != null) {
+        if (request.getAddresses() != null) {
+            var addresses = DealerSalonResponse.resolveAddressList(request.getAddresses(), null);
+            dealer.setAddresses(addresses);
+            dealer.setAddress(addresses.isEmpty() ? null : addresses.get(0));
+        } else if (request.getAddress() != null) {
             dealer.setAddress(blankToNull(request.getAddress()));
         }
         if (request.getDescription() != null) {

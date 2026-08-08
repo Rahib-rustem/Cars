@@ -48,6 +48,6 @@ public class MediaPresignController {
             @Valid @RequestBody ImportUrlRequest request,
             @AuthenticationPrincipal User user
     ) {
-        return ResponseEntity.ok(mediaService.importFromUrl(user.getId(), request.getUrl()));
+        return ResponseEntity.ok(mediaService.importFromUrl(user.getId(), request.getUrl(), request.getMediaType()));
     }
 }

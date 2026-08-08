@@ -7,6 +7,8 @@ public enum NotificationCategory {
     INQUIRY_RECEIVED,
     INQUIRY_REPLIED,
     DEALER_VERIFIED,
+    /** Dealer: a subsequent salon profile edit was approved (already verified — not a first verification) */
+    DEALER_PROFILE_CHANGE_APPROVED,
     DEALER_VERIFICATION_REJECTED,
     DEALER_DISABLED,
     SYSTEM,

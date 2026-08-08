@@ -79,8 +79,18 @@ public class DealerSalonResponse {
         return pending;
     }
 
+    public static List<String> resolveAddresses(Dealer dealer) {
+        List<String> addresses = dealer.getAddresses();
+        if (addresses != null && !addresses.isEmpty()) {
+            return addresses;
+        }
+        String single = dealer.getAddress();
+        return (single != null && !single.isBlank()) ? List.of(single) : List.of();
+    }
+
     public static SalonProfileData publishedFrom(Dealer dealer) {
         List<String> covers = resolveCoverUrls(dealer.getCoverPhotoUrls(), dealer.getCoverPhotoUrl());
+        List<String> addresses = resolveAddresses(dealer);
         return SalonProfileData.builder()
                 .companyName(dealer.getCompanyName())
                 .description(dealer.getDescription())
@@ -89,8 +99,13 @@ public class DealerSalonResponse {
                 .coverPhotoUrls(covers)
                 .website(dealer.getWebsite())
                 .address(dealer.getAddress())
+                .addresses(addresses)
                 .city(dealer.getCity())
-                .phone(dealer.getPhone())
+                // Optional extra salon number; a customer-facing profile always shows *some*
+                // phone, so fall back to the dealer's own account (login) number.
+                .phone(hasText(dealer.getPhone())
+                        ? dealer.getPhone()
+                        : (dealer.getUser() != null ? dealer.getUser().getPhone() : null))
                 .whatsapp(dealer.getWhatsapp())
                 .workingHours(dealer.getWorkingHours())
                 .offersFinancing(Boolean.TRUE.equals(dealer.getOffersFinancing()))
@@ -102,11 +117,13 @@ public class DealerSalonResponse {
 
     public static boolean isProfileComplete(SalonProfileData profile) {
         if (profile == null) return false;
+        boolean hasAddress = (profile.getAddresses() != null && !profile.getAddresses().isEmpty())
+                || hasText(profile.getAddress());
+        // Phone/WhatsApp are optional extra contact numbers — see publishedFrom()'s
+        // login-phone fallback — so completeness doesn't require them.
         return hasText(profile.getCompanyName())
-                && hasText(profile.getAddress())
+                && hasAddress
                 && hasText(profile.getCity())
-                && hasText(profile.getPhone())
-                && hasText(profile.getWhatsapp())
                 && hasText(profile.getWorkingHours())
                 && hasText(profile.getDescription())
                 && hasText(profile.getLogoUrl())
@@ -119,6 +136,22 @@ public class DealerSalonResponse {
             for (String url : urls) {
                 if (url != null && !url.isBlank() && !out.contains(url.trim())) {
                     out.add(url.trim());
+                }
+            }
+        }
+        if (out.isEmpty() && primary != null && !primary.isBlank()) {
+            out.add(primary.trim());
+        }
+        return out;
+    }
+
+    /** Branch locations — same de-dupe/fallback shape as {@link #resolveCoverUrls}. */
+    public static List<String> resolveAddressList(List<String> addresses, String primary) {
+        List<String> out = new ArrayList<>();
+        if (addresses != null) {
+            for (String address : addresses) {
+                if (address != null && !address.isBlank() && !out.contains(address.trim())) {
+                    out.add(address.trim());
                 }
             }
         }

@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   useGetDealersQuery,
-  useVerifyDealerMutation,
   useDisableDealerMutation,
   useDeleteDealerMutation,
   useGetSalonReviewsQuery,
@@ -26,11 +25,9 @@ import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import {
   BanIcon,
   BadgeCheckIcon,
-  CheckIcon,
   EditIcon,
   EyeIcon,
   TrashIcon,
-  XCircleIcon,
 } from '@cars/ui/icons';
 import { formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
@@ -514,7 +511,6 @@ function DealersTab({
   const canUpdate = hasPermission('dealers.update');
   const { markDealerAsSeen, markSalonReviewAsSeen } = useSidebarPendingCounts();
   const table = useServerTable(20);
-  const [verifyDealer] = useVerifyDealerMutation();
   const [disableDealer] = useDisableDealerMutation();
   const [deleteDealer] = useDeleteDealerMutation();
   const [approve] = useApproveSalonReviewMutation();
@@ -559,6 +555,17 @@ function DealersTab({
     { ...table.queryParams, businessType },
     { refetchOnMountOrArgChange: true },
   );
+
+  // Row dots stay visible the whole time this list is open; leaving the page marks
+  // everything currently shown as seen, so the sidebar badge clears for next time.
+  const pageRef = useRef(page);
+  pageRef.current = page;
+  useEffect(() => {
+    return () => {
+      pageRef.current?.content.forEach((d) => markDealerAsSeen(d.id, businessType));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [businessType]);
 
   const columns = useMemo<DataTableColumn<AdminDealer>[]>(
     () => [
@@ -678,15 +685,6 @@ function DealersTab({
     }
   }
 
-  async function handleVerify(d: AdminDealer) {
-    try {
-      await verifyDealer({ id: d.id, tier: 'TIER_2' }).unwrap();
-      toast.success(t('toast.dealers.verified'));
-    } catch (err) {
-      toast.error(getApiErrorMessage(err, t('common.error'), t));
-    }
-  }
-
   async function handleDisable(id: number) {
     try {
       await disableDealer(id).unwrap();
@@ -749,34 +747,13 @@ function DealersTab({
               </PermissionGate>
               {pending && (
                 <PermissionGate permission="dealers.update">
-                  <IconAction title={t('admin.salon.review')} onClick={() => openReview(d)}>
-                    <EyeIcon size={16} />
-                  </IconAction>
                   <IconAction
-                    title={t('action.reject')}
-                    onClick={() => { setRejectTarget(d.id); setRejectReason(''); }}
-                    isLoading={loadingId === d.id}
-                  >
-                    <XCircleIcon size={16} />
-                  </IconAction>
-                  <IconAction
-                    title={
-                      d.profileChangeStatus === 'PENDING'
-                        ? t('admin.salon.approveChange')
-                        : t('action.approve')
-                    }
+                    title={t('admin.salon.review')}
                     variant="primary"
-                    onClick={() => handleApprove(d.id)}
+                    onClick={() => openReview(d)}
                     isLoading={loadingId === d.id}
                   >
-                    <CheckIcon size={16} />
-                  </IconAction>
-                </PermissionGate>
-              )}
-              {!d.verified && !pending && (
-                <PermissionGate permission="dealers.update">
-                  <IconAction title={t('action.verify')} variant="primary" onClick={() => handleVerify(d)}>
-                    <BadgeCheckIcon size={16} />
+                    <EyeIcon size={16} />
                   </IconAction>
                 </PermissionGate>
               )}
@@ -945,31 +922,14 @@ function SalonReviewsTab() {
             <div className="flex flex-nowrap items-center gap-1">
               <IconAction
                 title={t('admin.salon.review')}
+                variant="primary"
                 onClick={() => {
                   markSalonReviewAsSeen(r.dealerId);
                   setDetail(r);
                 }}
+                isLoading={loadingId === r.dealerId}
               >
                 <EyeIcon size={16} />
-              </IconAction>
-              <IconAction
-                title={t('action.reject')}
-                onClick={() => { setRejectTarget(r.dealerId); setRejectReason(''); }}
-                isLoading={loadingId === r.dealerId}
-              >
-                <XCircleIcon size={16} />
-              </IconAction>
-              <IconAction
-                title={
-                  r.kind === 'PROFILE_CHANGE'
-                    ? t('admin.salon.approveChange')
-                    : t('action.approve')
-                }
-                variant="primary"
-                onClick={() => handleApprove(r.dealerId)}
-                isLoading={loadingId === r.dealerId}
-              >
-                <CheckIcon size={16} />
               </IconAction>
             </div>
           </PermissionGate>

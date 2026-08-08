@@ -183,6 +183,7 @@ export interface AdminUpdateDealerPayload {
   city?: string;
   website?: string;
   address?: string;
+  addresses?: string[];
   description?: string;
   logoUrl?: string;
   coverPhotoUrl?: string;

@@ -23,7 +23,10 @@ public class SalonProfileData {
     @Builder.Default
     private List<String> coverPhotoUrls = new ArrayList<>();
     private String website;
+    /** Primary/first location — mirrors addresses[0] for list cards & legacy clients. */
     private String address;
+    @Builder.Default
+    private List<String> addresses = new ArrayList<>();
     private String city;
     private String phone;
     private String whatsapp;

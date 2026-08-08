@@ -38,6 +38,20 @@ export interface FileUploadProps {
   labels: FileUploadLabels;
   className?: string;
   onError?: (message: string) => void;
+  /**
+   * Stage picked files as local blob previews only — the real upload runs when the parent
+   * calls the imperative `flush()` handle (e.g. on form submit), not on file pick.
+   */
+  deferUpload?: boolean;
+}
+
+export interface FileUploadHandle {
+  /**
+   * Uploads any locally-staged files, replacing their blob preview with the real hosted URL.
+   * Returns the resulting value directly — don't rely on `onChange`/state having landed yet.
+   */
+  flush: () => Promise<string | string[]>;
+  hasPending: () => boolean;
 }
 
 type PendingPreview = { id: string; src: string };
@@ -65,28 +79,35 @@ function fileLabelFromUrl(url: string): string {
   }
 }
 
-export function FileUpload({
-  value,
-  onChange,
-  onUploadFile,
-  onImportUrl,
-  multiple = false,
-  maxFiles = 1,
-  accept = 'image/jpeg,image/png,image/webp',
-  variant = 'default',
-  disabled = false,
-  labels,
-  className,
-  onError,
-}: FileUploadProps) {
+function FileUploadInner(
+  {
+    value,
+    onChange,
+    onUploadFile,
+    onImportUrl,
+    multiple = false,
+    maxFiles = 1,
+    accept = 'image/jpeg,image/png,image/webp',
+    variant = 'default',
+    disabled = false,
+    labels,
+    className,
+    onError,
+    deferUpload = false,
+  }: FileUploadProps,
+  ref: React.ForwardedRef<FileUploadHandle>,
+) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const urlsRef = React.useRef<string[]>([]);
+  const pendingFilesRef = React.useRef<Map<string, File>>(new Map());
+  const pendingRef = React.useRef<PendingPreview[]>([]);
   const [dragging, setDragging] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [urlDraft, setUrlDraft] = React.useState('');
   const [showUrl, setShowUrl] = React.useState(false);
   /** Local-only previews while a remote URL is being uploaded as a File */
   const [pending, setPending] = React.useState<PendingPreview[]>([]);
+  pendingRef.current = pending;
 
   const urls = asList(value);
   urlsRef.current = urls;
@@ -94,6 +115,46 @@ export function FileUpload({
   const atMax = displayUrls.length >= maxFiles;
   const canAdd = !disabled && !busy && !atMax;
   const hasFiles = displayUrls.length > 0;
+
+  // Deferred blob previews must not leak if the form is closed/unmounted before submit.
+  React.useEffect(() => {
+    return () => {
+      pendingFilesRef.current.forEach((_file, id) => {
+        const match = pendingRef.current.find((p) => p.id === id);
+        if (match?.src.startsWith('blob:')) URL.revokeObjectURL(match.src);
+      });
+    };
+  }, []);
+
+  React.useImperativeHandle(ref, () => ({
+    hasPending: () => pendingFilesRef.current.size > 0,
+    async flush() {
+      if (pendingFilesRef.current.size === 0) {
+        return multiple ? urlsRef.current : (urlsRef.current[0] ?? '');
+      }
+      const entries = [...pendingFilesRef.current.entries()];
+      setBusy(true);
+      try {
+        const uploaded: { id: string; url: string }[] = [];
+        for (const [id, file] of entries) {
+          const url = await onUploadFile(file);
+          uploaded.push({ id, url });
+        }
+        const uploadedIds = new Set(uploaded.map((u) => u.id));
+        setPending((prev) => {
+          prev.filter((p) => uploadedIds.has(p.id)).forEach((p) => URL.revokeObjectURL(p.src));
+          return prev.filter((p) => !uploadedIds.has(p.id));
+        });
+        uploaded.forEach(({ id }) => pendingFilesRef.current.delete(id));
+        const next = [...urlsRef.current, ...uploaded.map((u) => u.url)];
+        commit(next);
+        return multiple ? next.slice(0, maxFiles) : (next[0] ?? '');
+      } finally {
+        setBusy(false);
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [onUploadFile]);
 
   function commit(next: string[]) {
     if (multiple) onChange(next.slice(0, maxFiles));
@@ -107,6 +168,17 @@ export function FileUpload({
     }
     const list = Array.from(files).slice(0, maxFiles - displayUrls.length);
     if (!list.length) return;
+
+    if (deferUpload) {
+      const newPending: PendingPreview[] = list.map((file) => {
+        const id = `pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        pendingFilesRef.current.set(id, file);
+        return { id, src: URL.createObjectURL(file) };
+      });
+      setPending((prev) => [...prev, ...newPending]);
+      if (inputRef.current) inputRef.current.value = '';
+      return;
+    }
 
     setBusy(true);
     try {
@@ -174,6 +246,11 @@ export function FileUpload({
       return;
     }
     const pendingIndex = index - urls.length;
+    const removed = pending[pendingIndex];
+    if (removed) {
+      pendingFilesRef.current.delete(removed.id);
+      if (removed.src.startsWith('blob:')) URL.revokeObjectURL(removed.src);
+    }
     setPending((prev) => prev.filter((_, i) => i !== pendingIndex));
   }
 
@@ -347,3 +424,5 @@ export function FileUpload({
     </div>
   );
 }
+
+export const FileUpload = React.forwardRef<FileUploadHandle, FileUploadProps>(FileUploadInner);

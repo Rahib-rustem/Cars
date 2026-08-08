@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Alert, Button, SalonVerificationSkeleton } from '@/design-system';
 import { ArrowLeftIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useAuth } from '@/shared/contexts/AuthContext';
 import type { DealerSalon } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
@@ -20,6 +21,7 @@ function resolveCoverUrls(p?: { coverPhotoUrl?: string | null; coverPhotoUrls?: 
 
 export function SalonPreviewView() {
   const { t } = useI18n();
+  const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [salon, setSalon] = useState<DealerSalon | null>(null);
   const [loadError, setLoadError] = useState('');
@@ -58,7 +60,7 @@ export function SalonPreviewView() {
         companyName: draft.companyName,
         address: draft.address,
         city: draft.city,
-        phone: draft.phone,
+        phone: draft.phone || user?.phone,
         workingHours: draft.workingHours,
         description: draft.description,
         verified: salon?.verified,
@@ -69,7 +71,7 @@ export function SalonPreviewView() {
         companyName: source?.companyName,
         address: source?.address,
         city: source?.city,
-        phone: source?.phone,
+        phone: source?.phone || user?.phone,
         verified: salon?.verified,
         workingHours: source?.workingHours,
         description: source?.description,
@@ -78,7 +80,7 @@ export function SalonPreviewView() {
   const isLive = salon?.salonStatus === 'ACTIVE';
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
+    <div className="space-y-4">
       <Link
         href="/dashboard/verification"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900"

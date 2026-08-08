@@ -109,12 +109,14 @@ export const dashboardApi = {
   },
 
   submitBusinessApplication(data: {
+    firstName: string;
+    lastName: string;
+    email: string;
     companyName: string;
     taxId: string;
     city: string;
     address?: string;
     website?: string;
-    contactPersonName: string;
     notes?: string;
     businessType: DealerBusinessType;
     makes: string[];

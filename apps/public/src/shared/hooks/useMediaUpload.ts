@@ -24,7 +24,7 @@ function readCsrfToken(): string | null {
 
 export async function uploadFileViaPresign(
   file: File,
-  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT',
+  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO',
 ): Promise<string> {
   const { data } = await apiClient.post<PresignedResponse>('/media/presign', {
     filename: file.name,
@@ -59,9 +59,13 @@ export async function uploadFileViaPresign(
 }
 
 /** Backend downloads the remote file and stores it in our S3/local storage. */
-export async function importMediaFromUrl(sourceUrl: string): Promise<string> {
+export async function importMediaFromUrl(
+  sourceUrl: string,
+  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO' = 'IMAGE',
+): Promise<string> {
   const { data } = await apiClient.post<PresignedResponse>('/media/import-url', {
     url: sourceUrl,
+    mediaType,
   });
   return data.publicUrl;
 }

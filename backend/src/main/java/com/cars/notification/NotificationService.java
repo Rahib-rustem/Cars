@@ -99,6 +99,15 @@ public class NotificationService {
                 null);
     }
 
+    /** Unlike {@link #dealerVerified}, this fires for an already-verified dealer's edit — no "your account is verified" claim. */
+    public void dealerProfileChangeApproved(Long userId, String companyName) {
+        send(userId, NotificationType.SUCCESS, NotificationCategory.DEALER_PROFILE_CHANGE_APPROVED,
+                "Dəyişikliklər təsdiqləndi",
+                "\"" + companyName + "\" üçün yeni dəyişikliklər təsdiqlənərək dərc edildi.",
+                "/dashboard",
+                null);
+    }
+
     public void dealerVerificationRejected(Long userId, String reason) {
         send(userId, NotificationType.ERROR, NotificationCategory.DEALER_VERIFICATION_REJECTED,
                 "Doğrulama sorğunuz imtina edildi",

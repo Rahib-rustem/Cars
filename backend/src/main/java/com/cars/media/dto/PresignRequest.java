@@ -17,7 +17,7 @@ public class PresignRequest {
     private String contentType;
 
     @NotBlank(message = ValidationMessages.REQUIRED)
-    @Pattern(regexp = "^(?i)(IMAGE|VIDEO|DOCUMENT)$", message = ValidationMessages.PATTERN)
+    @Pattern(regexp = "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO)$", message = ValidationMessages.PATTERN)
     private String mediaType;
 
     @NotNull(message = ValidationMessages.REQUIRED)

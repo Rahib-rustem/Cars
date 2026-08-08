@@ -15,6 +15,16 @@ export {
 } from './FloatingLabelSelect';
 export { Textarea, type TextareaProps } from './Textarea';
 export { Select, type SelectProps } from './Select';
+export {
+  AddressChipInput,
+  type AddressChipInputProps,
+  type AddressChipInputLabels,
+} from './AddressChipInput';
+export {
+  WorkingHoursPicker,
+  type WorkingHoursPickerProps,
+  type WorkingHoursPickerLabels,
+} from './WorkingHoursPicker';
 export { Badge, type BadgeProps } from './Badge';
 export { Card, CardHeader, CardBody, CardFooter } from './Card';
 export { Spinner } from './Spinner';

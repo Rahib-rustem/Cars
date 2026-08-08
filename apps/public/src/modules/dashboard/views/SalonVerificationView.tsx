@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   Alert,
@@ -15,15 +15,17 @@ import {
   cn,
 } from '@/design-system';
 import { BadgeCheckIcon, BuildingIcon } from '@cars/ui/icons';
-import { FileUpload } from '@cars/ui/file-upload';
+import { FileUpload, type FileUploadHandle } from '@cars/ui/file-upload';
+import { AddressChipInput, WorkingHoursPicker } from '@cars/ui/components';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useAuth } from '@/shared/contexts/AuthContext';
 import { AsyncStatus, type DealerSalon, type SalonProfileData } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { validateImageFile } from '@cars/shared/media';
-import { SalonPreviewCard } from '@/modules/dealers/components/SalonPreviewCard';
+import { CityGridPicker } from '@/modules/dashboard/components/create-listing/CityGridPicker';
 import { writeSalonPreviewDraft } from '@/modules/dashboard/services/salonPreviewDraft';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 
@@ -38,6 +40,7 @@ type FormState = {
   coverPhotoUrls: string[];
   website: string;
   address: string;
+  addresses: string[];
   city: string;
   phone: string;
   whatsapp: string;
@@ -60,14 +63,25 @@ function resolveCoverUrls(p?: SalonProfileData | null): string[] {
   return single ? [single] : [];
 }
 
+function resolveAddresses(p?: SalonProfileData | null): string[] {
+  const fromList = (p?.addresses ?? [])
+    .map((a) => a?.trim())
+    .filter((a): a is string => Boolean(a));
+  if (fromList.length > 0) return [...new Set(fromList)];
+  const single = p?.address?.trim();
+  return single ? [single] : [];
+}
+
 function fromProfile(p?: SalonProfileData | null, fallbackName = ''): FormState {
+  const addresses = resolveAddresses(p);
   return {
     companyName: p?.companyName ?? fallbackName,
     description: p?.description ?? '',
     logoUrl: p?.logoUrl ?? '',
     coverPhotoUrls: resolveCoverUrls(p),
     website: p?.website ?? '',
-    address: p?.address ?? '',
+    address: addresses[0] ?? '',
+    addresses,
     city: p?.city ?? '',
     phone: p?.phone ?? '',
     whatsapp: p?.whatsapp ?? '',
@@ -84,6 +98,7 @@ function fromProfile(p?: SalonProfileData | null, fallbackName = ''): FormState 
 
 function toPayload(form: FormState) {
   const covers = form.coverPhotoUrls.filter(Boolean);
+  const addresses = form.addresses.filter(Boolean);
   return {
     companyName: form.companyName.trim() || undefined,
     description: form.description.trim() || undefined,
@@ -91,7 +106,8 @@ function toPayload(form: FormState) {
     coverPhotoUrl: covers[0] || undefined,
     coverPhotoUrls: covers,
     website: form.website.trim() || undefined,
-    address: form.address.trim() || undefined,
+    address: addresses[0] || undefined,
+    addresses,
     city: form.city.trim() || undefined,
     phone: form.phone.trim() || undefined,
     whatsapp: form.whatsapp.trim() || undefined,
@@ -107,22 +123,49 @@ function toPayload(form: FormState) {
   };
 }
 
+/**
+ * Returns an i18n error key per missing required field (not just the first), so the whole
+ * form lights up at once instead of a one-at-a-time reveal across repeated submit attempts.
+ * Logo/cover may be staged (picked but not yet uploaded) — `hasPendingLogo`/`hasPendingCover`
+ * count those as present, since the actual upload only runs on submit.
+ */
+function validateSalonFields(
+  form: FormState,
+  hasPendingLogo = false,
+  hasPendingCover = false,
+): Partial<Record<keyof FormState, TranslationKey>> {
+  const errors: Partial<Record<keyof FormState, TranslationKey>> = {};
+  if (!form.companyName.trim()) errors.companyName = 'error.salon.company_required';
+  if (form.addresses.filter(Boolean).length === 0) errors.addresses = 'error.salon.address_required';
+  if (!form.city.trim()) errors.city = 'error.salon.city_required';
+  if (!form.workingHours.trim()) errors.workingHours = 'error.salon.hours_required';
+  if (!form.description.trim()) errors.description = 'error.salon.description_required';
+  if (!form.logoUrl.trim() && !hasPendingLogo) errors.logoUrl = 'error.salon.logo_required';
+  if (form.coverPhotoUrls.length === 0 && !hasPendingCover) errors.coverPhotoUrls = 'error.salon.cover_required';
+  return errors;
+}
+
 /** Returns i18n error key for first missing required field, or null if complete. */
-function firstMissingRequiredKey(form: FormState): TranslationKey | null {
+function firstMissingRequiredKey(
+  form: FormState,
+  hasPendingLogo = false,
+  hasPendingCover = false,
+): TranslationKey | null {
   if (!form.companyName.trim()) return 'error.salon.company_required';
-  if (!form.address.trim()) return 'error.salon.address_required';
+  if (form.addresses.filter(Boolean).length === 0) return 'error.salon.address_required';
   if (!form.city.trim()) return 'error.salon.city_required';
   if (!form.phone.trim()) return 'error.salon.phone_required';
   if (!form.whatsapp.trim()) return 'error.salon.whatsapp_required';
   if (!form.workingHours.trim()) return 'error.salon.hours_required';
   if (!form.description.trim()) return 'error.salon.description_required';
-  if (!form.logoUrl.trim()) return 'error.salon.logo_required';
-  if (form.coverPhotoUrls.length === 0) return 'error.salon.cover_required';
+  if (!form.logoUrl.trim() && !hasPendingLogo) return 'error.salon.logo_required';
+  if (form.coverPhotoUrls.length === 0 && !hasPendingCover) return 'error.salon.cover_required';
   return null;
 }
 
 export function SalonVerificationView() {
   const { t } = useI18n();
+  const { user } = useAuth();
   const router = useRouter();
 
   const [loading, setLoading] = useState(true);
@@ -132,7 +175,10 @@ export function SalonVerificationView() {
   const [actionStatus, setActionStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [actionKind, setActionKind] = useState<SalonAction | null>(null);
   const [actionError, setActionError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof FormState, TranslationKey>>>({});
   const [mediaBusy, setMediaBusy] = useState(false);
+  const logoUploadRef = useRef<FileUploadHandle>(null);
+  const coverUploadRef = useRef<FileUploadHandle>(null);
 
   useEffect(() => {
     dashboardApi
@@ -156,13 +202,14 @@ export function SalonVerificationView() {
 
   function setField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
+    if (fieldErrors[key]) setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
   }
 
   function setBool(key: 'offersFinancing' | 'offersTradeIn' | 'offersWarranty' | 'offersTestDrive') {
     return (e: { target: { checked: boolean } }) => setField(key, e.target.checked);
   }
 
-  async function handleUploadFile(file: File): Promise<string> {
+  async function handleUploadFile(file: File, mediaType: 'IMAGE' | 'LOGO' = 'IMAGE'): Promise<string> {
     const check = validateImageFile(file);
     if (!check.ok) {
       throw new Error(t('dash.verify.error.image'));
@@ -170,17 +217,17 @@ export function SalonVerificationView() {
     setMediaBusy(true);
     setActionError('');
     try {
-      return await uploadFileViaPresign(file, 'IMAGE');
+      return await uploadFileViaPresign(file, mediaType);
     } finally {
       setMediaBusy(false);
     }
   }
 
-  async function handleImportUrl(url: string): Promise<string> {
+  async function handleImportUrl(url: string, mediaType: 'IMAGE' | 'LOGO' = 'IMAGE'): Promise<string> {
     setMediaBusy(true);
     setActionError('');
     try {
-      return await importMediaFromUrl(url);
+      return await importMediaFromUrl(url, mediaType);
     } finally {
       setMediaBusy(false);
     }
@@ -191,21 +238,17 @@ export function SalonVerificationView() {
     setForm((prev) => ({ ...prev, ...patch }));
   }
 
-  /** Resolves what the public page will show — published data where live, falling back to the draft form. */
-  function resolvePreviewData() {
-    return {
-      coverUrls: resolveCoverUrls(salon?.published).length
-        ? resolveCoverUrls(salon?.published)
-        : form.coverPhotoUrls,
-      logoUrl: salon?.published?.logoUrl || form.logoUrl,
-      companyName: salon?.published?.companyName || form.companyName,
-      address: salon?.published?.address || form.address,
-      city: salon?.published?.city || form.city,
-      phone: salon?.published?.phone || form.phone,
-      workingHours: salon?.published?.workingHours || form.workingHours,
-      description: salon?.published?.description || form.description,
-      verified: salon?.verified,
-    };
+  /** Uploads any locally-staged logo/cover files, then builds the payload from the real URLs. */
+  async function buildPayloadWithFlush() {
+    const [logoUrl, coverPhotoUrls] = await Promise.all([
+      logoUploadRef.current?.flush() ?? form.logoUrl,
+      coverUploadRef.current?.flush() ?? form.coverPhotoUrls,
+    ]);
+    return toPayload({
+      ...form,
+      logoUrl: typeof logoUrl === 'string' ? logoUrl : form.logoUrl,
+      coverPhotoUrls: Array.isArray(coverPhotoUrls) ? coverPhotoUrls : form.coverPhotoUrls,
+    });
   }
 
   /** Stash the in-progress draft (not yet saved) so the standalone preview route can render it. */
@@ -272,7 +315,6 @@ export function SalonVerificationView() {
               >
                 {salon.verified ? t('dash.salon.verifyBadge.verified') : t('dash.salon.verifyBadge.notVerified')}
               </p>
-              <p className="text-xs text-gray-400">{t(`dash.salon.status.${salon.salonStatus}`)}</p>
             </div>
           </div>
           {salon.profileChangeStatus === 'PENDING' && (
@@ -317,8 +359,6 @@ export function SalonVerificationView() {
               <p className="mt-1 text-sm text-gray-600">{t('dash.salon.ready.desc')}</p>
             </div>
 
-            <SalonPreviewCard data={resolvePreviewData()} />
-
             {salon?.canActivate ? (
               <Button
                 size="sm"
@@ -328,7 +368,9 @@ export function SalonVerificationView() {
                   const missing = firstMissingRequiredKey({
                     ...form,
                     companyName: salon.published?.companyName ?? form.companyName,
-                    address: salon.published?.address ?? form.address,
+                    addresses: resolveAddresses(salon.published).length
+                      ? resolveAddresses(salon.published)
+                      : form.addresses,
                     city: salon.published?.city ?? form.city,
                     phone: salon.published?.phone ?? form.phone,
                     whatsapp: salon.published?.whatsapp ?? form.whatsapp,
@@ -396,12 +438,23 @@ export function SalonVerificationView() {
             onSubmit={(e) => {
               e.preventDefault();
               if (busy) return;
-              const missing = firstMissingRequiredKey(form);
-              if (missing) {
-                setActionError(t(missing));
+              const errors = validateSalonFields(
+                form,
+                logoUploadRef.current?.hasPending(),
+                coverUploadRef.current?.hasPending(),
+              );
+              if (Object.keys(errors).length > 0) {
+                setFieldErrors(errors);
+                setActionError('');
+                requestAnimationFrame(() => {
+                  const firstInvalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+                  firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  firstInvalid?.focus();
+                });
                 return;
               }
-              runAction('submit', () => dashboardApi.submitSalon(toPayload(form)));
+              setFieldErrors({});
+              runAction('submit', async () => dashboardApi.submitSalon(await buildPayloadWithFlush()));
             }}
           >
             <div className="flex items-start justify-between gap-3">
@@ -424,69 +477,90 @@ export function SalonVerificationView() {
               <Input
                 label={t('dash.salon.form.companyName')}
                 value={form.companyName}
+                error={fieldErrors.companyName && t(fieldErrors.companyName)}
                 onChange={(e) => setField('companyName', e.target.value)}
                 required
                 disabled={!canEdit}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  label={t('dash.verify.form.taxId')}
-                  value={form.taxId}
-                  onChange={(e) => setField('taxId', e.target.value)}
-                  disabled={!canEdit}
-                />
-                <Input
-                  label={t('dash.verify.form.regNo')}
-                  value={form.businessRegNo}
-                  onChange={(e) => setField('businessRegNo', e.target.value)}
-                  disabled={!canEdit}
-                />
-              </div>
+              <Input
+                label={t('dash.verify.form.taxId')}
+                value={form.taxId}
+                onChange={(e) => setField('taxId', e.target.value)}
+                disabled={!canEdit}
+              />
               <Textarea
                 label={t('dash.salon.form.description')}
                 value={form.description}
+                error={fieldErrors.description && t(fieldErrors.description)}
                 onChange={(e) => setField('description', e.target.value)}
                 rows={4}
                 required
                 disabled={!canEdit}
               />
-              <Textarea
-                label={t('dash.verify.form.address')}
-                value={form.address}
-                onChange={(e) => setField('address', e.target.value)}
-                placeholder={t('dash.verify.form.addressPlaceholder')}
-                rows={3}
-                required
-                disabled={!canEdit}
-              />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  label={t('dealer.city')}
-                  value={form.city}
-                  onChange={(e) => setField('city', e.target.value)}
-                  required
+              <div className="flex flex-col gap-1.5">
+                <label className="text-sm font-medium text-gray-700">
+                  {t('dash.verify.form.address')} <span className="text-red-500">*</span>
+                </label>
+                <p className="text-xs text-gray-500">{t('dash.salon.form.addressHint')}</p>
+                <AddressChipInput
+                  value={form.addresses}
+                  onChange={(addresses) => {
+                    setForm((prev) => ({ ...prev, addresses, address: addresses[0] ?? '' }));
+                    if (fieldErrors.addresses) setFieldErrors((prev) => ({ ...prev, addresses: undefined }));
+                  }}
+                  placeholder={t('dash.verify.form.addressPlaceholder')}
                   disabled={!canEdit}
+                  error={fieldErrors.addresses && t(fieldErrors.addresses)}
+                  labels={{ add: t('action.add'), remove: t('action.delete') }}
                 />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-sm font-medium text-gray-700">{t('dash.salon.loginPhone')}</label>
+                <div className="flex h-11 items-center rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-600">
+                  {user?.phone || '—'}
+                </div>
+                <p className="text-xs text-gray-500">{t('dash.salon.loginPhoneHint')}</p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-sm font-medium text-gray-700">
+                    {t('dealer.city')} <span className="text-red-500">*</span>
+                  </label>
+                  <CityGridPicker
+                    value={form.city}
+                    onChange={(city) => setField('city', city)}
+                    error={fieldErrors.city && t(fieldErrors.city)}
+                  />
+                </div>
                 <Input
                   label={t('dash.salon.form.phone')}
                   value={form.phone}
+                  error={fieldErrors.phone && t(fieldErrors.phone)}
                   onChange={(e) => setField('phone', e.target.value)}
-                  required
                   disabled={!canEdit}
                 />
                 <Input
                   label={t('dealer.whatsapp')}
                   value={form.whatsapp}
+                  error={fieldErrors.whatsapp && t(fieldErrors.whatsapp)}
                   onChange={(e) => setField('whatsapp', e.target.value)}
-                  required
                   disabled={!canEdit}
                 />
-                <Input
-                  label={t('dash.salon.form.hours')}
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-sm font-medium text-gray-700">
+                  {t('dash.salon.form.hours')} <span className="text-red-500">*</span>
+                </label>
+                <WorkingHoursPicker
                   value={form.workingHours}
-                  onChange={(e) => setField('workingHours', e.target.value)}
-                  required
+                  onChange={(v) => setField('workingHours', v)}
                   disabled={!canEdit}
+                  error={fieldErrors.workingHours && t(fieldErrors.workingHours)}
+                  labels={{
+                    from: t('dash.salon.form.hoursFrom'),
+                    to: t('dash.salon.form.hoursTo'),
+                    select: t('dash.salon.form.hoursSelect'),
+                  }}
                 />
               </div>
               <Input
@@ -509,6 +583,8 @@ export function SalonVerificationView() {
                     <span className="ml-1 text-red-500">*</span>
                   </p>
                   <FileUpload
+                    ref={logoUploadRef}
+                    deferUpload
                     variant="avatar"
                     value={form.logoUrl}
                     onChange={(v) => {
@@ -516,8 +592,8 @@ export function SalonVerificationView() {
                         logoUrl: typeof v === 'string' ? v : v[0] ?? '',
                       });
                     }}
-                    onUploadFile={handleUploadFile}
-                    onImportUrl={handleImportUrl}
+                    onUploadFile={(file) => handleUploadFile(file, 'LOGO')}
+                    onImportUrl={(url) => handleImportUrl(url, 'LOGO')}
                     maxFiles={1}
                     disabled={!canEdit}
                     labels={{
@@ -533,6 +609,9 @@ export function SalonVerificationView() {
                     }}
                     onError={(msg) => setActionError(msg)}
                   />
+                  {fieldErrors.logoUrl && (
+                    <p aria-invalid="true" className="text-xs text-red-600">{t(fieldErrors.logoUrl)}</p>
+                  )}
                 </div>
                 <div className="space-y-2">
                   <p className="text-sm font-medium text-gray-700">
@@ -541,6 +620,8 @@ export function SalonVerificationView() {
                   </p>
                   <p className="text-xs text-gray-500">{t('dash.salon.form.coverHint')}</p>
                   <FileUpload
+                    ref={coverUploadRef}
+                    deferUpload
                     variant="cover"
                     multiple
                     maxFiles={MAX_COVERS}
@@ -566,6 +647,9 @@ export function SalonVerificationView() {
                     }}
                     onError={(msg) => setActionError(msg)}
                   />
+                  {fieldErrors.coverPhotoUrls && (
+                    <p aria-invalid="true" className="text-xs text-red-600">{t(fieldErrors.coverPhotoUrls)}</p>
+                  )}
                 </div>
               </div>
             </section>
@@ -614,7 +698,7 @@ export function SalonVerificationView() {
                   variant="secondary"
                   disabled={busy}
                   isLoading={actionKind === 'draft'}
-                  onClick={() => runAction('draft', () => dashboardApi.saveSalonDraft(toPayload(form)))}
+                  onClick={() => runAction('draft', async () => dashboardApi.saveSalonDraft(await buildPayloadWithFlush()))}
                 >
                   {t('dash.salon.saveDraft')}
                 </Button>

@@ -41,6 +41,8 @@ public class AdminUpdateDealerRequest {
     @Size(max = 500, message = ValidationMessages.SIZE_MAX)
     private String address;
 
+    private List<@Size(max = 500, message = ValidationMessages.SIZE_MAX) String> addresses;
+
     @Size(max = 4000, message = ValidationMessages.SIZE_MAX)
     private String description;
 

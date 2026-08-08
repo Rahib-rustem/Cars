@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Alert, Button, Card, CardBody, FormPageSkeleton, Input, Tabs, Textarea } from '@/design-system';
+import { Alert, Button, Card, CardBody, Input, Skeleton, Tabs, Textarea } from '@/design-system';
 import { FileUpload } from '@cars/ui/file-upload';
 import { CheckCircleIcon, ClockIcon, XCircleIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -14,6 +14,7 @@ import { getApiErrorMessage } from '@cars/shared/errors';
 import { validateBusinessDocumentFile } from '@cars/shared/media';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { MakeMultiChipPicker } from '../components/MakeMultiChipPicker';
+import { displayEmail } from '@/shared/utils/otpEmail';
 
 interface BusinessApplicationViewProps {
   embedded?: boolean;
@@ -59,9 +60,45 @@ function StatusPanel({
   );
 }
 
+/** Mirrors the real form's shape (tabs, 3 paired rows, notes, upload) — no title when embedded. */
+function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
+  return (
+    <div className="mx-auto max-w-2xl space-y-6" aria-busy="true" aria-live="polite">
+      {!embedded && (
+        <div className="space-y-2">
+          <Skeleton className="h-8 w-56" />
+          <Skeleton className="h-4 w-72 max-w-full" />
+        </div>
+      )}
+      <Card>
+        <CardBody className="space-y-5">
+          <div className="flex gap-2">
+            <Skeleton className="h-9 w-28 rounded-full" />
+            <Skeleton className="h-9 w-28 rounded-full" />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Skeleton className="h-11 w-full rounded-xl" />
+            <Skeleton className="h-11 w-full rounded-xl" />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Skeleton className="h-11 w-full rounded-xl" />
+            <Skeleton className="h-11 w-full rounded-xl" />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Skeleton className="h-11 w-full rounded-xl" />
+            <Skeleton className="h-11 w-full rounded-xl" />
+          </div>
+          <Skeleton className="h-28 w-full rounded-xl" />
+          <Skeleton className="h-32 w-full rounded-xl" />
+        </CardBody>
+      </Card>
+    </div>
+  );
+}
+
 export function BusinessApplicationView({ embedded = false, fixedType }: BusinessApplicationViewProps) {
   const { t } = useI18n();
-  const { user, login } = useAuth();
+  const { user, login, patchUser } = useAuth();
   const [application, setApplication] = useState<ImporterApplication | null>(null);
   const [businessType, setBusinessType] = useState<DealerBusinessType>(fixedType ?? 'SHOWROOM');
   const [companyName, setCompanyName] = useState('');
@@ -69,7 +106,9 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   const [city, setCity] = useState('');
   const [address, setAddress] = useState('');
   const [website, setWebsite] = useState('');
-  const [contactPersonName, setContactPersonName] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
   const [makes, setMakes] = useState<string[]>([]);
   const [documents, setDocuments] = useState<string[]>([]);
@@ -78,6 +117,14 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [justSubmitted, setJustSubmitted] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
+
+  // Name/email live on the account, not the application — prefill from whatever's on
+  // the session already (real values after a first submit, blank for a fresh OTP signup).
+  useEffect(() => {
+    setFirstName(user?.firstName ?? '');
+    setLastName(user?.lastName ?? '');
+    setEmail(displayEmail(user?.email) ?? '');
+  }, [user?.firstName, user?.lastName, user?.email]);
 
   useEffect(() => {
     dashboardApi.getImporterApplication()
@@ -90,7 +137,6 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
           setCity(current.city ?? '');
           setAddress(current.address ?? '');
           setWebsite(current.website ?? '');
-          setContactPersonName(current.contactPersonName ?? '');
           setNotes(current.notes ?? '');
           setMakes(current.makes);
           setDocuments(current.documents);
@@ -124,10 +170,12 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   function validate(): Record<string, string> {
     const required = t('common.fieldRequired');
     const errors: Record<string, string> = {};
+    if (!firstName.trim()) errors.firstName = required;
+    if (!lastName.trim()) errors.lastName = required;
+    if (!email.trim()) errors.email = required;
     if (!companyName.trim()) errors.companyName = required;
     if (!taxId.trim()) errors.taxId = required;
     if (!city.trim()) errors.city = required;
-    if (!contactPersonName.trim()) errors.contactPersonName = required;
     if (!isImporter && !address.trim()) errors.address = required;
     if (isImporter && makes.length === 0) errors.makes = required;
     if (documents.length === 0) errors.documents = required;
@@ -153,12 +201,14 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
     setJustSubmitted(false);
     try {
       const saved = await dashboardApi.submitBusinessApplication({
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        email: email.trim(),
         companyName: companyName.trim(),
         taxId: taxId.trim(),
         city: city.trim(),
         address: address.trim() || undefined,
         website: website.trim() || undefined,
-        contactPersonName: contactPersonName.trim(),
         notes: notes.trim() || undefined,
         businessType,
         makes: isImporter ? makes : [],
@@ -167,6 +217,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
       setApplication(saved);
       setJustSubmitted(true);
       setStatus(AsyncStatus.SUCCESS);
+      patchUser({ firstName: firstName.trim(), lastName: lastName.trim(), email: email.trim() });
     } catch (err: unknown) {
       setError(getApiErrorMessage(err, t('common.error'), t));
       setStatus(AsyncStatus.ERROR);
@@ -181,7 +232,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   }
 
   if (initialLoading) {
-    return <FormPageSkeleton sections={1} />;
+    return <BusinessApplicationSkeleton embedded={embedded} />;
   }
 
   return (
@@ -288,6 +339,18 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
               error={fieldErrors.taxId}
             />
             <Input
+              label={t('auth.email')}
+              type="email"
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                setFieldErrors((prev) => ({ ...prev, email: '' }));
+              }}
+              disabled={locked}
+              required
+              error={fieldErrors.email}
+            />
+            <Input
               label={t('importer.city')}
               value={city}
               onChange={(event) => {
@@ -320,17 +383,6 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
               onChange={(event) => setWebsite(event.target.value)}
               disabled={locked}
               placeholder={t('common.placeholder.url')}
-            />
-            <Input
-              label={t('importer.contactPerson')}
-              value={contactPersonName}
-              onChange={(event) => {
-                setContactPersonName(event.target.value);
-                setFieldErrors((prev) => ({ ...prev, contactPersonName: '' }));
-              }}
-              disabled={locked}
-              required
-              error={fieldErrors.contactPersonName}
             />
           </div>
           <div className="space-y-1">
@@ -388,6 +440,33 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
               onError={setError}
             />
             {fieldErrors.documents ? <p className="text-xs text-red-600">{fieldErrors.documents}</p> : null}
+          </div>
+          <div className="space-y-3 border-t border-gray-100 pt-4">
+            <h3 className="text-sm font-semibold text-gray-900">{t('business.contactPerson')}</h3>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input
+                label={t('auth.name.first')}
+                value={firstName}
+                onChange={(event) => {
+                  setFirstName(event.target.value);
+                  setFieldErrors((prev) => ({ ...prev, firstName: '' }));
+                }}
+                disabled={locked}
+                required
+                error={fieldErrors.firstName}
+              />
+              <Input
+                label={t('auth.name.last')}
+                value={lastName}
+                onChange={(event) => {
+                  setLastName(event.target.value);
+                  setFieldErrors((prev) => ({ ...prev, lastName: '' }));
+                }}
+                disabled={locked}
+                required
+                error={fieldErrors.lastName}
+              />
+            </div>
           </div>
           {!locked && (
             <Button type="button" onClick={() => void submit()} isLoading={status === AsyncStatus.LOADING}>

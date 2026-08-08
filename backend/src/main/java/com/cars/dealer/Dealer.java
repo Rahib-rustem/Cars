@@ -37,7 +37,15 @@ public class Dealer {
 
     private String logoUrl;
     private String website;
+    /** Primary/first location — mirrors addresses[0] for list cards & legacy clients. */
     private String address;
+
+    /** Branch locations for salons with more than one address. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "addresses", columnDefinition = "jsonb")
+    @Builder.Default
+    private List<String> addresses = new ArrayList<>();
+
     private String city;
     private String country;
     private String phone;

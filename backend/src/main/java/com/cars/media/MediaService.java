@@ -11,6 +11,7 @@ import com.cars.media.dto.PresignResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -59,6 +60,7 @@ import java.time.Duration;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -405,7 +407,7 @@ public class MediaService {
      * Download a remote image and store it in S3 / local storage.
      * Never persist the source URL — always re-host the bytes.
      */
-    public PresignResponse importFromUrl(Long userId, String rawUrl) {
+    public PresignResponse importFromUrl(Long userId, String rawUrl, String mediaType) {
         URI uri = parsePublicHttpUrl(rawUrl);
         assertUrlSafe(uri);
 
@@ -430,12 +432,7 @@ public class MediaService {
 
         try {
             MediaImageProbe.Dimensions dim = MediaImageProbe.readDimensions(bytes, contentType);
-            int minEdge = Math.min(dim.width(), dim.height());
-            int maxEdge = Math.max(dim.width(), dim.height());
-            if (minEdge < ListingMediaLimits.MIN_IMAGE_EDGE_PX
-                    || maxEdge > ListingMediaLimits.MAX_IMAGE_EDGE_PX) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_DIMENSIONS);
-            }
+            assertImageDimensionsWithinRange(dim, minEdgePxFor(mediaType));
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
@@ -763,7 +760,7 @@ public class MediaService {
                 assertVideoDuration(temp);
             } else if (ALLOWED_IMAGE_TYPES.contains(sniffed)) {
                 assertSizeWithinLimit(size, "IMAGE", MAX_IMAGE_BYTES);
-                assertImageDimensions(temp, sniffed);
+                assertImageDimensions(temp, sniffed, ListingMediaLimits.MIN_IMAGE_EDGE_PX);
                 assertImageQuality(temp);
             } else if (ALLOWED_DOCUMENT_TYPES.contains(sniffed)) {
                 assertSizeWithinLimit(size, "DOCUMENT", MAX_DOCUMENT_BYTES);
@@ -1015,8 +1012,11 @@ public class MediaService {
 
             if ("VIDEO".equals(kind)) {
                 assertVideoDuration(materialised);
+            } else if ("LOGO".equals(kind)) {
+                // Logos are small brand marks, not photos — skip the blur/framing/screenshot heuristics.
+                assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
             } else if (!"DOCUMENT".equals(kind)) {
-                assertImageDimensions(materialised, sniffed);
+                assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
                 assertImageQuality(materialised);
             }
         } finally {
@@ -1043,21 +1043,34 @@ public class MediaService {
         }
     }
 
-    private void assertImageDimensions(Path path, String contentType) {
+    private void assertImageDimensions(Path path, String contentType, int minEdgePx) {
         try {
             MediaImageProbe.Dimensions dim = MediaImageProbe.readDimensions(path, contentType);
-            int minEdge = Math.min(dim.width(), dim.height());
-            int maxEdge = Math.max(dim.width(), dim.height());
-            if (minEdge < ListingMediaLimits.MIN_IMAGE_EDGE_PX
-                    || maxEdge > ListingMediaLimits.MAX_IMAGE_EDGE_PX) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_DIMENSIONS);
-            }
+            assertImageDimensionsWithinRange(dim, minEdgePx);
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
             log.debug("Image dimension probe failed: {}", e.toString());
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
+    }
+
+    /** Reports the actual detected size and the required range so the user knows exactly what failed. */
+    private void assertImageDimensionsWithinRange(MediaImageProbe.Dimensions dim, int minEdgePx) {
+        int minEdge = Math.min(dim.width(), dim.height());
+        int maxEdge = Math.max(dim.width(), dim.height());
+        if (minEdge < minEdgePx || maxEdge > ListingMediaLimits.MAX_IMAGE_EDGE_PX) {
+            throw ApiErrors.of(ErrorCode.MEDIA_IMAGE_DIMENSIONS, HttpStatus.BAD_REQUEST, Map.of(
+                    "width", dim.width(),
+                    "height", dim.height(),
+                    "min", minEdgePx,
+                    "max", ListingMediaLimits.MAX_IMAGE_EDGE_PX
+            ));
+        }
+    }
+
+    private static int minEdgePxFor(String kind) {
+        return "LOGO".equals(kind) ? ListingMediaLimits.MIN_LOGO_EDGE_PX : ListingMediaLimits.MIN_IMAGE_EDGE_PX;
     }
 
     private void assertImageQuality(Path path) {

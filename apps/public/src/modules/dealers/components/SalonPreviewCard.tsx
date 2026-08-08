@@ -17,14 +17,14 @@ export interface SalonPreviewData {
   verified?: boolean;
 }
 
-/** How the public salon page will look, given a resolved (draft or published) profile. */
+/** Mirrors the real public salon page (DealerDetailView) so the preview matches 1:1. */
 export function SalonPreviewCard({ data }: { data: SalonPreviewData }) {
   const { t } = useI18n();
   const { coverUrls, logoUrl, companyName, address, city, phone, workingHours, description, verified } = data;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200">
-      <div className="relative h-36 bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50 sm:h-44">
+    <article className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="relative h-44 bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50 sm:h-56 lg:h-64">
         <DealerCoverSlider
           urls={coverUrls}
           alt={companyName ?? ''}
@@ -35,61 +35,99 @@ export function SalonPreviewCard({ data }: { data: SalonPreviewData }) {
           }}
         />
       </div>
-      <div className="relative px-4 pb-4">
-        <div className="relative z-10 -mt-10 flex items-end gap-3">
-          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-[3px] border-white bg-white shadow-md">
+
+      <div className="px-4 sm:px-6 lg:px-8">
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-5">
+          <div className="relative z-10 -mt-12 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border-[3px] border-white bg-white shadow-lg sm:-mt-16 sm:h-28 sm:w-28">
             {logoUrl ? (
               <ListingImage
                 src={logoUrl}
                 alt={companyName ?? ''}
                 fill
-                className="object-contain p-1.5"
-                sizes="80px"
+                className="object-contain p-2"
+                sizes="112px"
               />
             ) : (
-              <BuildingIcon size={32} className="text-gray-300" />
+              <BuildingIcon size={40} className="text-gray-300" />
             )}
           </div>
-          <div className="min-w-0 flex-1 pb-0.5">
-            <div className="flex items-center gap-1.5">
-              <p className="truncate text-lg font-bold text-gray-900">
+          <div className="min-w-0 flex-1 pt-1 sm:pb-0.5 sm:pt-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="truncate text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
                 {companyName || t('dash.salon.form.companyName')}
-              </p>
+              </h2>
               {verified && (
                 <span
                   className="inline-flex shrink-0 text-emerald-600"
                   title={t('dealer.verified')}
                   aria-label={t('dealer.verified')}
                 >
-                  <BadgeCheckIcon size={18} />
+                  <BadgeCheckIcon size={24} />
                 </span>
               )}
             </div>
-            <p className="text-xs text-gray-500">{t('dash.salon.preview.hint')}</p>
+            <p className="mt-2 text-sm text-gray-500">{t('dash.salon.preview.hint')}</p>
           </div>
         </div>
-        <div className="mt-3 space-y-2 text-sm text-gray-700">
-          {(address || city) && (
-            <p className="flex items-start gap-2">
-              <LocationIcon size={16} className="mt-0.5 shrink-0 text-primary-500" />
-              <span>{[address, city].filter(Boolean).join(' · ')}</span>
-            </p>
-          )}
-          {phone && (
-            <p className="flex items-center gap-2">
-              <PhoneIcon size={16} className="shrink-0 text-primary-500" />
-              <span>{phone}</span>
-            </p>
-          )}
-          {workingHours && (
-            <p className="flex items-start gap-2">
-              <ClockIcon size={16} className="mt-0.5 shrink-0 text-primary-500" />
-              <span className="whitespace-pre-wrap">{workingHours}</span>
-            </p>
-          )}
-          {description && <p className="whitespace-pre-wrap text-gray-600">{description}</p>}
-        </div>
       </div>
-    </div>
+
+      <div className="mt-6 space-y-5 px-4 pb-6 sm:px-6 lg:px-8 lg:pb-8">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {(address || city) && (
+            <div className="flex items-start gap-3 rounded-lg bg-gray-50 px-3.5 py-3">
+              <LocationIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
+              <div className="min-w-0">
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                  {t('dealer.location')}
+                </p>
+                {address && (
+                  <p className="mt-0.5 text-sm font-medium leading-snug text-gray-800">{address}</p>
+                )}
+                {city && (
+                  <p className={`text-sm text-gray-500 ${address ? 'mt-0.5' : 'mt-0.5 font-medium text-gray-800'}`}>
+                    {city}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {phone && (
+            <div className="flex items-start gap-3 rounded-lg bg-gray-50 px-3.5 py-3">
+              <PhoneIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
+              <div className="min-w-0">
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                  {t('dash.salon.form.phone')}
+                </p>
+                <p className="mt-0.5 text-sm font-medium leading-snug text-gray-800">{phone}</p>
+              </div>
+            </div>
+          )}
+
+          {workingHours && (
+            <div className="flex items-start gap-3 rounded-lg bg-gray-50 px-3.5 py-3 sm:col-span-2">
+              <ClockIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
+              <div className="min-w-0">
+                <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                  {t('account.workingHours')}
+                </p>
+                <p className="mt-0.5 whitespace-pre-wrap text-sm font-medium leading-snug text-gray-800">
+                  {workingHours}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {description && (
+          <div className="border-t border-gray-100 pt-5">
+            <h3 className="text-sm font-semibold text-gray-900">{t('dealer.about')}</h3>
+            <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-gray-600 sm:text-[15px]">
+              {description}
+            </p>
+          </div>
+        )}
+      </div>
+    </article>
   );
 }

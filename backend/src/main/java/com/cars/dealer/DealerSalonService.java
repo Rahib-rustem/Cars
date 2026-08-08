@@ -251,7 +251,7 @@ public class DealerSalonService {
             if (saved.getSalonStatus() == SalonStatus.ACTIVE) {
                 carRepository.markShowroomForDealer(saved.getId());
             }
-            notificationService.dealerVerified(saved.getUser().getId(), saved.getCompanyName());
+            notificationService.dealerProfileChangeApproved(saved.getUser().getId(), saved.getCompanyName());
             return toSalonResponse(saved);
         }
 
@@ -290,6 +290,7 @@ public class DealerSalonService {
      */
     @Transactional
     public void adminMarkReady(Dealer dealer, User admin, DealerTier tier, boolean activateImmediately) {
+        requireCompleteProfile(DealerSalonResponse.publishedFrom(dealer));
         dealer.setVerified(true);
         dealer.setTier(tier != null ? tier : DealerTier.TIER_2);
         dealer.setVerifiedAt(LocalDateTime.now());
@@ -327,7 +328,12 @@ public class DealerSalonService {
             dealer.setCoverPhotoUrl(covers.isEmpty() ? null : covers.get(0));
         }
         if (p.getWebsite() != null) dealer.setWebsite(blankToNull(p.getWebsite()));
-        if (p.getAddress() != null) dealer.setAddress(blankToNull(p.getAddress()));
+        if (p.getAddresses() != null && !p.getAddresses().isEmpty()) {
+            dealer.setAddresses(p.getAddresses());
+            dealer.setAddress(blankToNull(p.getAddresses().get(0)));
+        } else if (p.getAddress() != null) {
+            dealer.setAddress(blankToNull(p.getAddress()));
+        }
         if (p.getCity() != null) dealer.setCity(blankToNull(p.getCity()));
         if (p.getPhone() != null) dealer.setPhone(blankToNull(p.getPhone()));
         if (p.getWhatsapp() != null) dealer.setWhatsapp(blankToNull(p.getWhatsapp()));
@@ -379,6 +385,15 @@ public class DealerSalonService {
             covers = DealerSalonResponse.resolveCoverUrls(base.getCoverPhotoUrls(), base.getCoverPhotoUrl());
         }
 
+        List<String> addresses;
+        if (request.getAddresses() != null) {
+            addresses = DealerSalonResponse.resolveAddressList(request.getAddresses(), null);
+        } else if (request.getAddress() != null) {
+            addresses = DealerSalonResponse.resolveAddressList(null, request.getAddress());
+        } else {
+            addresses = DealerSalonResponse.resolveAddressList(base.getAddresses(), base.getAddress());
+        }
+
         SalonProfileData.SalonProfileDataBuilder b = SalonProfileData.builder()
                 .companyName(coalesce(request.getCompanyName(), base.getCompanyName(), dealer.getCompanyName()))
                 .description(coalesce(request.getDescription(), base.getDescription()))
@@ -386,7 +401,8 @@ public class DealerSalonService {
                 .coverPhotoUrl(covers.isEmpty() ? null : covers.get(0))
                 .coverPhotoUrls(new ArrayList<>(covers))
                 .website(coalesce(request.getWebsite(), base.getWebsite()))
-                .address(coalesce(request.getAddress(), base.getAddress()))
+                .address(addresses.isEmpty() ? null : addresses.get(0))
+                .addresses(new ArrayList<>(addresses))
                 .city(coalesce(request.getCity(), base.getCity()))
                 .phone(coalesce(request.getPhone(), base.getPhone()))
                 .whatsapp(coalesce(request.getWhatsapp(), base.getWhatsapp()))
@@ -488,18 +504,17 @@ public class DealerSalonService {
         if (profile.getCompanyName() == null || profile.getCompanyName().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_COMPANY_REQUIRED);
         }
-        if (profile.getAddress() == null || profile.getAddress().isBlank()) {
+        boolean hasAddress = (profile.getAddresses() != null && !profile.getAddresses().isEmpty())
+                || (profile.getAddress() != null && !profile.getAddress().isBlank());
+        if (!hasAddress) {
             throw ApiErrors.badRequest(ErrorCode.SALON_ADDRESS_REQUIRED);
         }
         if (profile.getCity() == null || profile.getCity().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_CITY_REQUIRED);
         }
-        if (profile.getPhone() == null || profile.getPhone().isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_PHONE_REQUIRED);
-        }
-        if (profile.getWhatsapp() == null || profile.getWhatsapp().isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_WHATSAPP_REQUIRED);
-        }
+        // Phone/WhatsApp here are optional extra contact numbers — the dealer's login
+        // phone is always shown too (see DealerSalonResponse.publishedFrom), so a salon
+        // is never contactless even without filling these in.
         if (profile.getWorkingHours() == null || profile.getWorkingHours().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_HOURS_REQUIRED);
         }

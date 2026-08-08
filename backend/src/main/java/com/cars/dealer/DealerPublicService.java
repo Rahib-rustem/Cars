@@ -66,7 +66,11 @@ public class DealerPublicService {
                 .address(dealer.getAddress())
                 .city(dealer.getCity())
                 .country(dealer.getCountry())
-                .phone(dealer.getPhone())
+                // Optional extra salon number; fall back to the dealer's own account
+                // (login) number so a public profile is never contactless.
+                .phone(dealer.getPhone() != null && !dealer.getPhone().isBlank()
+                        ? dealer.getPhone()
+                        : (dealer.getUser() != null ? dealer.getUser().getPhone() : null))
                 .whatsapp(dealer.getWhatsapp())
                 .workingHours(dealer.getWorkingHours())
                 .slug(dealer.getSlug())

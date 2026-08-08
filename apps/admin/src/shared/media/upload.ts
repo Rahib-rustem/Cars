@@ -23,7 +23,10 @@ function mutatingHeaders(): Record<string, string> {
   return headers;
 }
 
-export async function uploadFileViaPresign(file: File, mediaType: 'IMAGE' | 'VIDEO' = 'IMAGE'): Promise<string> {
+export async function uploadFileViaPresign(
+  file: File,
+  mediaType: 'IMAGE' | 'VIDEO' | 'LOGO' = 'IMAGE',
+): Promise<string> {
   const presignRes = await fetch(`${API_URL}/media/presign`, {
     method: 'POST',
     credentials: 'include',
@@ -67,12 +70,15 @@ export async function uploadFileViaPresign(file: File, mediaType: 'IMAGE' | 'VID
 }
 
 /** Backend downloads the remote file and stores it in our S3/local storage. */
-export async function importMediaFromUrl(sourceUrl: string): Promise<string> {
+export async function importMediaFromUrl(
+  sourceUrl: string,
+  mediaType: 'IMAGE' | 'VIDEO' | 'LOGO' = 'IMAGE',
+): Promise<string> {
   const res = await fetch(`${API_URL}/media/import-url`, {
     method: 'POST',
     credentials: 'include',
     headers: mutatingHeaders(),
-    body: JSON.stringify({ url: sourceUrl }),
+    body: JSON.stringify({ url: sourceUrl, mediaType }),
   });
   if (!res.ok) throw new Error('import failed');
   const data = (await res.json()) as PresignedResponse;

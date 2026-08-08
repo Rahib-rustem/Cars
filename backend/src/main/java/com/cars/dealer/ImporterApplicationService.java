@@ -42,6 +42,20 @@ public class ImporterApplicationService {
     @Transactional
     public ImporterApplicationResponse submit(Long userId, ImporterApplicationRequest request) {
         User user = requireUser(userId);
+
+        // Name/email belong on the account, not the application — a business applicant needs
+        // real contact info on file, not the blank/placeholder defaults from OTP-only signup.
+        user.setFirstName(request.firstName().trim());
+        user.setLastName(request.lastName().trim());
+        String email = request.email().trim().toLowerCase();
+        if (!email.equals(user.getEmail())) {
+            if (userRepository.existsByEmail(email)) {
+                throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
+            }
+            user.setEmail(email);
+        }
+        userRepository.save(user);
+
         DealerBusinessType businessType = request.businessType() != null
                 ? request.businessType()
                 : DealerBusinessType.IMPORTER;
@@ -67,7 +81,7 @@ public class ImporterApplicationService {
         application.setCity(request.city().trim());
         application.setAddress(trimToNull(request.address()));
         application.setWebsite(trimToNull(request.website()));
-        application.setContactPersonName(request.contactPersonName().trim());
+        application.setContactPersonName(trimToNull((user.getFirstName() + " " + user.getLastName()).trim()));
         application.setNotes(trimToNull(request.notes()));
         application.setMakes(makes);
         application.setDocuments(request.documents().stream().map(String::trim).distinct().toList());
@@ -197,9 +211,8 @@ public class ImporterApplicationService {
         if (application.getWebsite() != null && !application.getWebsite().isBlank()) {
             dealer.setWebsite(application.getWebsite().trim());
         }
-        if ((dealer.getPhone() == null || dealer.getPhone().isBlank()) && user.getPhone() != null) {
-            dealer.setPhone(user.getPhone());
-        }
+        // Dealer.phone is an optional *extra* salon contact number — deliberately left unseeded
+        // so it doesn't look like a second, editable copy of the account's login phone.
         if (application.getNotes() != null && !application.getNotes().isBlank()
                 && (dealer.getDescription() == null || dealer.getDescription().isBlank())) {
             dealer.setDescription(application.getNotes().trim());

@@ -1,15 +1,28 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { AuthGuard } from '@/shared/components/guards/AuthGuard';
 import { DashboardSidebar } from '@/modules/dashboard/components/DashboardSidebar';
 import { Button } from '@/design-system';
 import { MenuIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
+// Routes that render full-width, without the dashboard sidebar (e.g. a live-page preview).
+const FULL_BLEED_ROUTES = ['/dashboard/verification/preview'];
+
 function DashboardLayoutShell({ children }: { children: React.ReactNode }) {
   const { t } = useI18n();
+  const pathname = usePathname();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  if (FULL_BLEED_ROUTES.includes(pathname)) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">

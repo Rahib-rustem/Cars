@@ -29,6 +29,8 @@ public class SalonProfileRequest {
     @Size(max = 500, message = ValidationMessages.SIZE_MAX)
     private String address;
 
+    private List<@Size(max = 500, message = ValidationMessages.SIZE_MAX) String> addresses;
+
     @Size(max = 100, message = ValidationMessages.SIZE_MAX)
     private String city;
 
