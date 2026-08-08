@@ -144,6 +144,14 @@ public class AdminController {
         return ResponseEntity.ok(adminService.getDealer(id));
     }
 
+    /** The importer/business application this dealer was created from — importers have no salon profile, so this is the only record of what they submitted. */
+    @GetMapping("/dealers/{id}/application")
+    @RequirePermission("dealers.read")
+    public ResponseEntity<ImporterApplicationResponse> getDealerApplication(@PathVariable Long id) {
+        ImporterApplicationResponse response = adminService.getDealerApplication(id);
+        return response == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(response);
+    }
+
     @PostMapping("/dealers")
     @RequirePermission("dealers.create")
     public ResponseEntity<AdminDealerResponse> createDealer(@Valid @RequestBody AdminCreateDealerRequest request) {

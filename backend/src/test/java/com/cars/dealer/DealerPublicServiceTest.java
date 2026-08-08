@@ -1,0 +1,126 @@
+package com.cars.dealer;
+
+import com.cars.common.ApiException;
+import com.cars.common.ErrorCode;
+import com.cars.dealer.dto.DealerPublicResponse;
+import com.cars.user.Role;
+import com.cars.user.User;
+import com.cars.user.UserRepository;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+/**
+ * The buyer-facing salon page — same login-phone-fallback / no-email-fallback contract as
+ * DealerSalonResponseTest, but on the actual public-listing code path (a separate mapping, so a
+ * fix in one doesn't guarantee the other stays correct). Also pins that an inactive salon
+ * (salonStatus != ACTIVE — includes importers, who never activate a salon) is simply not found.
+ */
+@SpringBootTest
+class DealerPublicServiceTest {
+
+    @Autowired private DealerPublicService dealerPublicService;
+    @Autowired private UserRepository userRepository;
+    @Autowired private DealerRepository dealerRepository;
+    @Autowired private JdbcTemplate jdbcTemplate;
+
+    private final List<Long> createdUserIds = new ArrayList<>();
+
+    @AfterEach
+    void cleanUp() {
+        for (Long userId : createdUserIds) {
+            jdbcTemplate.update("DELETE FROM dealers WHERE user_id = ?", userId);
+            jdbcTemplate.update("DELETE FROM users WHERE id = ?", userId);
+        }
+        createdUserIds.clear();
+    }
+
+    private User newUser(String label, String phone) {
+        User user = userRepository.save(User.builder()
+                .email("dealerpublictest-" + label + "-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("Test")
+                .lastName(label)
+                .phone(phone)
+                .role(Role.DEALER)
+                .build());
+        createdUserIds.add(user.getId());
+        return user;
+    }
+
+    private Dealer newActiveDealer(String label, User user, String salonPhone, String salonEmail) {
+        return dealerRepository.save(Dealer.builder()
+                .companyName("Public Test Salon " + label)
+                .user(user)
+                .slug("public-test-salon-" + label + "-" + System.nanoTime())
+                .salonStatus(SalonStatus.ACTIVE)
+                .phone(salonPhone)
+                .email(salonEmail)
+                .build());
+    }
+
+    @Test
+    void getPublicBySlug_phoneFallsBackToLoginPhone_whenSalonPhoneBlank() {
+        User user = newUser("phonefallback", "+994501112233");
+        Dealer dealer = newActiveDealer("a", user, null, null);
+
+        DealerPublicResponse response = dealerPublicService.getPublicBySlug(dealer.getSlug());
+
+        assertEquals("+994501112233", response.getPhone());
+    }
+
+    @Test
+    void getPublicBySlug_contactEmail_neverFallsBackToLoginEmail() {
+        User user = newUser("emailfallback", "+994501112244");
+        Dealer dealer = newActiveDealer("b", user, null, null);
+
+        DealerPublicResponse response = dealerPublicService.getPublicBySlug(dealer.getSlug());
+
+        assertNull(response.getContactEmail(), "must never leak the dealer's personal login email to the public page");
+    }
+
+    @Test
+    void getPublicBySlug_contactEmail_usesSalonEmail_whenSet() {
+        User user = newUser("emailset", "+994501112255");
+        Dealer dealer = newActiveDealer("c", user, null, "info@publictest.az");
+
+        DealerPublicResponse response = dealerPublicService.getPublicBySlug(dealer.getSlug());
+
+        assertEquals("info@publictest.az", response.getContactEmail());
+    }
+
+    @Test
+    void getPublicBySlug_inactiveSalon_notFound() {
+        User user = newUser("inactive", "+994501112266");
+        Dealer dealer = dealerRepository.save(Dealer.builder()
+                .companyName("Inactive Salon")
+                .user(user)
+                .slug("inactive-salon-" + System.nanoTime())
+                .salonStatus(SalonStatus.DRAFT)
+                .build());
+
+        ApiException ex = assertThrows(ApiException.class, () -> dealerPublicService.getPublicBySlug(dealer.getSlug()));
+        assertEquals(ErrorCode.DEALER_NOT_FOUND, ex.getErrorCode());
+    }
+
+    @Test
+    void getPublicDealers_listView_neverIncludesContactEmail() {
+        User user = newUser("listview", "+994501112277");
+        newActiveDealer("d", user, null, "info@listview.az");
+
+        var page = dealerPublicService.getPublicDealers(null, PageRequest.of(0, 50));
+
+        boolean anyLeaked = page.getContent().stream().anyMatch(d -> d.getContactEmail() != null);
+        assertEquals(false, anyLeaked, "the list endpoint must never expose contact email — only the detail endpoint does");
+    }
+}

@@ -8,6 +8,8 @@ import com.cars.car.FuelType;
 import com.cars.car.Transmission;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
+import com.cars.dealer.Dealer;
+import com.cars.dealer.DealerRepository;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
@@ -40,6 +42,7 @@ class InquiryServiceTest {
     @Autowired private InquiryService inquiryService;
     @Autowired private CarRepository carRepository;
     @Autowired private UserRepository userRepository;
+    @Autowired private DealerRepository dealerRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
 
     private final List<Long> createdUserIds = new ArrayList<>();
@@ -54,7 +57,8 @@ class InquiryServiceTest {
                     "DELETE FROM inquiries WHERE buyer_id = ? OR car_id IN (SELECT id FROM cars WHERE owner_id = ?)",
                     userId, userId);
             jdbcTemplate.update("DELETE FROM notifications WHERE user_id = ?", userId);
-            jdbcTemplate.update("DELETE FROM cars WHERE owner_id = ?", userId);
+            jdbcTemplate.update("DELETE FROM cars WHERE owner_id = ? OR dealer_id IN (SELECT id FROM dealers WHERE user_id = ?)", userId, userId);
+            jdbcTemplate.update("DELETE FROM dealers WHERE user_id = ?", userId);
             jdbcTemplate.update("DELETE FROM users WHERE id = ?", userId);
         }
         createdUserIds.clear();
@@ -309,5 +313,72 @@ class InquiryServiceTest {
         Inquiry reloaded = inquiryService.getThreadForParticipant(thread.getId(), seller);
         InquiryResponse afterName = InquiryResponse.from(reloaded, InquirySender.SELLER);
         assertEquals("Kamran Hüseynov", afterName.getContactName(), "must reflect the buyer's current profile, not the stale snapshot");
+    }
+
+    private Car newDealerListing(Dealer dealer) {
+        return carRepository.save(Car.builder()
+                .make("BMW").model("X5").year(2020)
+                .price(BigDecimal.valueOf(55000)).mileage(40000).color("Qara")
+                .fuelType(FuelType.GASOLINE).transmission(Transmission.AUTOMATIC)
+                .condition(CarCondition.USED).location("Bakı")
+                .contactPhone("+994551234567")
+                .dealer(dealer)
+                .status(CarStatus.ACTIVE)
+                .isOfficial(false).hasShowroom(false).vinVerified(false)
+                .availableByOrder(false).creditAvailable(false).barterPossible(false)
+                .hasHit(false).painted(false).forParts(false)
+                .build());
+    }
+
+    @Test
+    @Transactional // keeps the Hibernate session open so InquiryResponse.from() can touch car.dealer.user
+    void buyerViewingDealerListing_seesSalonEmail_neverThePersonalLoginEmail() {
+        User dealerUser = userRepository.save(User.builder()
+                .email("dealer-personal-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("Rauf")
+                .lastName("Dealer")
+                .phone("+99457" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                .role(Role.DEALER)
+                .build());
+        createdUserIds.add(dealerUser.getId());
+        Dealer dealer = dealerRepository.save(Dealer.builder()
+                .companyName("Test Inquiry Salon")
+                .user(dealerUser)
+                .email("info@inquirysalon.az")
+                .build());
+        Car car = newDealerListing(dealer);
+        User buyer = newUser("dealerbuyer");
+
+        Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam, satılırmı?", buyer);
+        InquiryResponse buyerView = InquiryResponse.from(thread, InquirySender.BUYER);
+
+        assertEquals("info@inquirysalon.az", buyerView.getContactEmail(),
+                "buyer must see the salon's own email — never the dealer's personal login email");
+    }
+
+    @Test
+    @Transactional
+    void buyerViewingDealerListing_withNoSalonEmailSet_showsNoEmail_notThePersonalOne() {
+        User dealerUser = userRepository.save(User.builder()
+                .email("dealer-personal2-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("Kamil")
+                .lastName("Dealer")
+                .phone("+99457" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                .role(Role.DEALER)
+                .build());
+        createdUserIds.add(dealerUser.getId());
+        Dealer dealer = dealerRepository.save(Dealer.builder()
+                .companyName("Emailless Salon")
+                .user(dealerUser)
+                .build());
+        Car car = newDealerListing(dealer);
+        User buyer = newUser("dealerbuyer2");
+
+        Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam, satılırmı?", buyer);
+        InquiryResponse buyerView = InquiryResponse.from(thread, InquirySender.BUYER);
+
+        assertEquals("", buyerView.getContactEmail(), "no salon email set — must stay blank, not fall back to the dealer's personal email");
     }
 }

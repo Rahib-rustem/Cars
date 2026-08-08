@@ -55,7 +55,8 @@
     "catalog:check": "python3 scripts/sync-external-catalog.py",
     "catalog:sync": "python3 scripts/sync-external-catalog.py --sync",
     "content:export-seed": "tsx scripts/export-content-seed.ts",
-    "content:sync": "python3 scripts/sync-content-seed.py"
+    "content:sync": "python3 scripts/sync-content-seed.py",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.0",
@@ -66,6 +67,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.2.3",
     "eslint": "^9.17.0",
+    "husky": "^9.1.7",
     "jsdom": "^25.0.1",
     "prettier": "^3.4.2",
     "tsx": "^4.23.1",

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   useGetImporterApplicationsQuery,
   useApproveImporterApplicationMutation,
@@ -9,33 +9,15 @@ import { Badge, Button } from '@cars/ui/components';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
 import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import { CheckIcon, EyeIcon, XCircleIcon } from '@cars/ui/icons';
-import { formatDateTime, formatShortDate } from '@cars/shared';
+import { formatShortDate } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { IconAction } from '@/shared/components/IconAction';
-import { displayEmail } from '@/shared/utils/otpEmail';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { useSidebarPendingCounts } from '@/shared/hooks/useSidebarPendingCounts';
 import { ADMIN_UNSEEN_CHANGED_EVENT, getSeenBusinessApplicationIds } from '@/shared/utils/adminUnseen';
-
-function isPdfUrl(url: string): boolean {
-  try {
-    const path = new URL(url, 'http://localhost').pathname.toLowerCase();
-    return path.endsWith('.pdf');
-  } catch {
-    return url.toLowerCase().split('?')[0].endsWith('.pdf');
-  }
-}
-
-function Field({ label, value }: { label: string; value: ReactNode }) {
-  return (
-    <div>
-      <p className="text-xs text-gray-500">{label}</p>
-      <div className="mt-0.5 text-sm font-medium text-gray-900">{value || '—'}</div>
-    </div>
-  );
-}
+import { ImporterApplicationSummary } from '../components/ImporterApplicationSummary';
 
 function BusinessApplicationDetailModal({
   detail,
@@ -50,7 +32,6 @@ function BusinessApplicationDetailModal({
   onApprove: (id: number) => void;
   onReject: (id: number) => void;
 }) {
-  const email = displayEmail(detail.applicantEmail);
   const approving = loadingAction?.id === detail.id && loadingAction.action === 'approve';
   const rejecting = loadingAction?.id === detail.id && loadingAction.action === 'reject';
   const busy = approving || rejecting;
@@ -67,91 +48,7 @@ function BusinessApplicationDetailModal({
           {t('admin.business.verifyHint')}
         </div>
 
-        <div>
-          <h3 className="mb-2 text-sm font-semibold text-gray-900">{t('admin.business.section.company')}</h3>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label={t('importer.companyName')} value={detail.companyName} />
-            <Field
-              label={t('importer.taxId')}
-              value={<span className="font-mono tracking-wide">{detail.taxId ?? '—'}</span>}
-            />
-            <Field
-              label={t('admin.dealers.businessType')}
-              value={(
-                <Badge variant={detail.businessType === 'IMPORTER' ? 'blue' : 'gray'}>
-                  {t(detail.businessType === 'IMPORTER' ? 'admin.dealers.businessType.importer' : 'admin.dealers.businessType.showroom')}
-                </Badge>
-              )}
-            />
-            <Field label={t('importer.city')} value={detail.city} />
-            <Field label={t('importer.address')} value={detail.address} />
-            <Field
-              label={t('importer.website')}
-              value={detail.website ? (
-                <a href={detail.website} target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">
-                  {detail.website}
-                </a>
-              ) : null}
-            />
-            {detail.makes.length > 0 && (
-              <Field label={t('importer.makes')} value={detail.makes.join(', ')} />
-            )}
-            <Field label={t('admin.business.submittedAt')} value={formatDateTime(detail.createdAt)} />
-          </div>
-        </div>
-
-        <div>
-          <h3 className="mb-2 text-sm font-semibold text-gray-900">{t('admin.business.section.contact')}</h3>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label={t('importer.contactPerson')} value={detail.contactPersonName} />
-            <Field label={t('admin.business.applicant')} value={detail.applicantName} />
-            <Field label={t('admin.business.accountPhone')} value={detail.applicantPhone} />
-            <Field label={t('admin.business.accountEmail')} value={email} />
-          </div>
-        </div>
-
-        {detail.notes?.trim() ? (
-          <div>
-            <h3 className="mb-2 text-sm font-semibold text-gray-900">{t('admin.business.section.notes')}</h3>
-            <p className="whitespace-pre-wrap rounded-lg border border-gray-100 bg-gray-50 px-3 py-2 text-sm text-gray-800">
-              {detail.notes}
-            </p>
-          </div>
-        ) : null}
-
-        <div>
-          <h3 className="mb-2 text-sm font-semibold text-gray-900">{t('admin.business.section.documents')}</h3>
-          <div className="flex flex-wrap gap-2">
-            {detail.documents.map((url, index) => (
-              <a
-                key={url}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={t('admin.business.document', { index: String(index + 1) })}
-                className="group relative h-16 w-16 overflow-hidden rounded-md border border-gray-200 bg-gray-50 transition hover:border-primary-400"
-              >
-                {isPdfUrl(url) ? (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-0.5 px-1 text-center">
-                    <span className="text-[10px] font-semibold text-primary-700">{t('admin.business.pdf')}</span>
-                    <span className="text-[9px] text-gray-500">{index + 1}</span>
-                  </div>
-                ) : (
-                  <>
-                    <img
-                      src={url}
-                      alt={t('admin.business.document', { index: String(index + 1) })}
-                      className="h-full w-full object-cover"
-                    />
-                    <span className="absolute bottom-0.5 right-0.5 rounded bg-black/60 px-1 text-[9px] font-medium text-white">
-                      {index + 1}
-                    </span>
-                  </>
-                )}
-              </a>
-            ))}
-          </div>
-        </div>
+        <ImporterApplicationSummary detail={detail} />
 
         <div className="flex justify-end gap-2 border-t border-gray-100 pt-3">
           <Button variant="ghost" onClick={onClose} disabled={busy}>

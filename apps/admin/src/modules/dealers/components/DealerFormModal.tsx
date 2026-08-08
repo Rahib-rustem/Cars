@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   useCreateDealerMutation,
+  useGetDealerApplicationQuery,
   useGetDealerQuery,
   useUpdateDealerMutation,
   useVerifyDealerMutation,
@@ -10,6 +11,7 @@ import {
 import type { AdminDealer, SalonProfileData } from '@cars/types';
 import { displayEmail } from '@/shared/utils/otpEmail';
 import { Alert, Button, Input, PageLoader, Textarea, AddressChipInput, WorkingHoursPicker } from '@cars/ui/components';
+import { ImporterApplicationSummary } from './ImporterApplicationSummary';
 import { Checkbox } from '@cars/ui/data-table';
 import { FileUpload, type FileUploadHandle } from '@cars/ui/file-upload';
 import { Modal, useToast } from '@cars/ui/overlays';
@@ -44,6 +46,33 @@ function ServiceToggle({
         {label}
       </span>
     </label>
+  );
+}
+
+/** Importers have no salon profile to edit — this shows the business application they were approved from instead, read-only. */
+function ImporterApplicationSection({ dealerId }: { dealerId: number }) {
+  const { data, isFetching } = useGetDealerApplicationQuery(dealerId);
+
+  if (isFetching && !data) {
+    return (
+      <section className="space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+          {t('admin.business.section.company')}
+        </h3>
+        <PageLoader />
+      </section>
+    );
+  }
+
+  if (!data) return null;
+
+  return (
+    <section className="space-y-3">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+        {t('admin.business.applicationId', { id: String(data.id) })}
+      </h3>
+      <ImporterApplicationSummary detail={data} />
+    </section>
   );
 }
 
@@ -445,7 +474,11 @@ export function DealerFormModal({ dealer, onClose }: Props) {
           )}
         </section>
 
-        {isEdit && (
+        {isEdit && source?.businessType === 'IMPORTER' && (
+          <ImporterApplicationSection dealerId={source.id} />
+        )}
+
+        {isEdit && source?.businessType === 'SHOWROOM' && (
           <>
             <section className="space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
@@ -491,7 +524,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                   onChange={(e) => setField('whatsapp', e.target.value)}
                 />
                 <Input
-                  label={t('dash.salon.form.email')}
+                  label={t('admin.dealers.salonEmail')}
                   type="email"
                   value={form.salonEmail}
                   error={fieldErrors.salonEmail}
@@ -615,7 +648,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
         <div className="flex justify-end gap-2 border-t border-gray-100 pt-4">
           <Button type="button" variant="secondary" onClick={onClose}>{t('action.cancel')}</Button>
           <Button type="submit" isLoading={creating || updating}>{t('common.save')}</Button>
-          {isEdit && source && !source.verified
+          {isEdit && source && source.businessType === 'SHOWROOM' && !source.verified
             && source.salonStatus !== 'PENDING_REVIEW' && source.profileChangeStatus !== 'PENDING' && (
             <Button type="button" isLoading={verifying} disabled={updating} onClick={handleVerifyClick}>
               {t('action.verify')}

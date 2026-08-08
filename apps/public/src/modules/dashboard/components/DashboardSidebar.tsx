@@ -124,7 +124,7 @@ export function DashboardSidebar({ mobileOpen = false, onMobileClose }: Dashboar
 
   return (
     <>
-      <aside className="hidden w-56 shrink-0 flex-col lg:flex">
+      <aside className="hidden w-56 shrink-0 flex-col lg:sticky lg:top-24 lg:flex lg:self-start">
         <SidebarContent />
       </aside>
 

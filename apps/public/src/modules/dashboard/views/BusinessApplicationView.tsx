@@ -328,18 +328,6 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
               error={fieldErrors.taxId}
             />
             <Input
-              label={t('auth.email')}
-              type="email"
-              value={email}
-              onChange={(event) => {
-                setEmail(event.target.value);
-                setFieldErrors((prev) => ({ ...prev, email: '' }));
-              }}
-              disabled={locked}
-              required
-              error={fieldErrors.email}
-            />
-            <Input
               label={t('importer.website')}
               value={website}
               onChange={(event) => setWebsite(event.target.value)}
@@ -432,6 +420,18 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
                 disabled={locked}
                 required
                 error={fieldErrors.lastName}
+              />
+              <Input
+                label={t('auth.email')}
+                type="email"
+                value={email}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  setFieldErrors((prev) => ({ ...prev, email: '' }));
+                }}
+                disabled={locked}
+                required
+                error={fieldErrors.email}
               />
             </div>
           </div>

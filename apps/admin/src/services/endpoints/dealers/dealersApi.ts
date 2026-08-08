@@ -145,6 +145,12 @@ export const dealersApi = baseApi.injectEndpoints({
       query: (id) => `/admin/dealers/${id}`,
       providesTags: (_r, _e, id) => [{ type: 'Dealers', id }],
     }),
+    /** Importers have no salon profile — this is the business application they were approved from. 204 (no application on file) resolves to null. */
+    getDealerApplication: builder.query<ImporterApplication | null, number>({
+      query: (id) => `/admin/dealers/${id}/application`,
+      transformResponse: (response: ImporterApplication | undefined | '') => response || null,
+      providesTags: (_r, _e, id) => [{ type: 'Dealers', id }],
+    }),
     createDealer: builder.mutation<AdminDealer, AdminCreateDealerPayload>({
       query: (body) => ({ url: '/admin/dealers', method: 'POST', body }),
       invalidatesTags: ['Dealers', 'Statistics'],
@@ -205,6 +211,7 @@ export const {
   useGetDealersQuery,
   useGetDealerQuery,
   useLazyGetDealerQuery,
+  useGetDealerApplicationQuery,
   useVerifyDealerMutation,
   useDisableDealerMutation,
   useGetDealerBrandAuthorizationsQuery,

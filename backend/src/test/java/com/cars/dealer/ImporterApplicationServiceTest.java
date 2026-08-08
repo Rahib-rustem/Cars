@@ -1,0 +1,246 @@
+package com.cars.dealer;
+
+import com.cars.common.ApiException;
+import com.cars.common.ErrorCode;
+import com.cars.dealer.dto.ImporterApplicationRequest;
+import com.cars.dealer.dto.ImporterApplicationResponse;
+import com.cars.user.Role;
+import com.cars.user.User;
+import com.cars.user.UserRepository;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Coverage for the business application → dealer pipeline, in particular the two branches that
+ * diverge sharply on approval: an IMPORTER is auto-verified with no salon profile at all (they
+ * have no physical showroom to review), while a SHOWROOM stays unverified and gets its salon
+ * profile pre-seeded from the application, pending the separate salon review. Also covers that
+ * city/address are no longer collected on this first-step request (moved to the salon profile
+ * step) and that "notes" (About the company) persists correctly.
+ */
+@SpringBootTest
+class ImporterApplicationServiceTest {
+
+    @Autowired private ImporterApplicationService importerApplicationService;
+    @Autowired private UserRepository userRepository;
+    @Autowired private DealerRepository dealerRepository;
+    @Autowired private DealerBrandAuthorizationRepository authorizationRepository;
+    @Autowired private DealerVerificationRepository verificationRepository;
+    @Autowired private JdbcTemplate jdbcTemplate;
+
+    private final List<Long> createdUserIds = new ArrayList<>();
+
+    @AfterEach
+    void cleanUp() {
+        for (Long userId : createdUserIds) {
+            jdbcTemplate.update("DELETE FROM dealer_brand_authorizations WHERE dealer_id IN (SELECT id FROM dealers WHERE user_id = ?)", userId);
+            jdbcTemplate.update("DELETE FROM dealer_verification_requests WHERE dealer_id IN (SELECT id FROM dealers WHERE user_id = ?)", userId);
+            jdbcTemplate.update("DELETE FROM importer_applications WHERE user_id = ? OR reviewed_by = ?", userId, userId);
+            jdbcTemplate.update("DELETE FROM dealers WHERE user_id = ?", userId);
+            jdbcTemplate.update("DELETE FROM notifications WHERE user_id = ?", userId);
+            jdbcTemplate.update("DELETE FROM users WHERE id = ?", userId);
+        }
+        createdUserIds.clear();
+    }
+
+    private User newBuyer(String label) {
+        User user = userRepository.save(User.builder()
+                .email("importertest-" + label + "-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("")
+                .lastName("")
+                .phone("+99450" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                .role(Role.BUYER)
+                .build());
+        createdUserIds.add(user.getId());
+        return user;
+    }
+
+    private User newAdmin(String label) {
+        User user = userRepository.save(User.builder()
+                .email("importertest-admin-" + label + "-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("Admin")
+                .lastName(label)
+                .phone("+99451" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                .role(Role.ADMIN)
+                .build());
+        createdUserIds.add(user.getId());
+        return user;
+    }
+
+    private ImporterApplicationRequest importerRequest(String email, List<String> makes) {
+        return new ImporterApplicationRequest(
+                "Elnur", "Test", email,
+                "Test Import MMC", "1234567", null, "https://test.az",
+                "Almaniyadan avtomobil idxal edirik.",
+                DealerBusinessType.IMPORTER, makes, List.of("https://example.com/doc.pdf"));
+    }
+
+    private ImporterApplicationRequest showroomRequest(String email) {
+        return new ImporterApplicationRequest(
+                "Rauf", "Test", email,
+                "Test Showroom MMC", "7654321", null, "https://showroom.az",
+                "Bakıda premium avtomobil satışı.",
+                DealerBusinessType.SHOWROOM, List.of(), List.of("https://example.com/doc.pdf"));
+    }
+
+    @Test
+    void submit_doesNotCollectCityOrAddress_anymore() {
+        User buyer = newBuyer("nolocation");
+
+        ImporterApplicationResponse response = importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW")));
+
+        assertNull(response.city(), "city is no longer part of the first-step request");
+        assertNull(response.address(), "address is no longer part of the first-step request");
+        assertEquals("Almaniyadan avtomobil idxal edirik.", response.notes());
+    }
+
+    @Test
+    void submit_syncsFirstLastNameAndEmail_ontoTheAccount() {
+        User buyer = newBuyer("syncnames");
+        String newEmail = "synced-" + System.nanoTime() + "@example.com";
+
+        importerApplicationService.submit(buyer.getId(), importerRequest(newEmail, List.of("BMW")));
+
+        User reloaded = userRepository.findById(buyer.getId()).orElseThrow();
+        assertEquals("Elnur", reloaded.getFirstName());
+        assertEquals("Test", reloaded.getLastName());
+        assertEquals(newEmail, reloaded.getEmail());
+    }
+
+    @Test
+    void submit_withEmailAlreadyUsedByAnotherAccount_rejected() {
+        User existing = newBuyer("taken");
+        User applicant = newBuyer("applicant");
+
+        ApiException ex = assertThrows(ApiException.class, () -> importerApplicationService.submit(
+                applicant.getId(), importerRequest(existing.getEmail(), List.of("BMW"))));
+
+        assertEquals(ErrorCode.AUTH_EMAIL_IN_USE, ex.getErrorCode());
+    }
+
+    @Test
+    void submit_importerWithNoMakes_rejected() {
+        User buyer = newBuyer("nomakes");
+
+        ApiException ex = assertThrows(ApiException.class, () -> importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of())));
+
+        assertEquals(ErrorCode.VALIDATION_REQUIRED, ex.getErrorCode());
+    }
+
+    @Test
+    void submit_showroomWithNoAddress_noLongerRejected_atThisStep() {
+        User buyer = newBuyer("showroomnoaddr");
+
+        ImporterApplicationResponse response = importerApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail()));
+
+        assertEquals(ImporterApplicationStatus.PENDING, response.status());
+    }
+
+    @Test
+    void submit_secondSubmitWhilePending_reusesSameApplication() {
+        User buyer = newBuyer("resubmit");
+
+        ImporterApplicationResponse first = importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW")));
+        ImporterApplicationResponse second = importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW", "Audi")));
+
+        assertEquals(first.id(), second.id(), "a still-pending application must be updated in place, not duplicated");
+        assertEquals(List.of("BMW", "Audi"), second.makes());
+    }
+
+    @Test
+    void approve_importer_autoVerifies_grantsMakes_noSalonProfile() {
+        User buyer = newBuyer("importerapprove");
+        User admin = newAdmin("a1");
+        ImporterApplicationResponse submitted = importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW", "Mercedes-Benz")));
+
+        importerApplicationService.approve(submitted.id(), admin);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertTrue(dealer.isVerified(), "importers are auto-verified — no salon to review");
+        assertEquals(DealerBusinessType.IMPORTER, dealer.getBusinessType());
+        assertEquals(SalonStatus.NONE, dealer.getSalonStatus(), "importers never get a salon profile seeded");
+        assertNull(dealer.getWebsite(), "salon fields must stay unseeded for importers");
+
+        List<DealerBrandAuthorization> auths = authorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId());
+        assertEquals(2, auths.size());
+        assertTrue(auths.stream().allMatch(a -> a.getStatus() == DealerBrandAuthorizationStatus.ACTIVE));
+
+        User reloadedUser = userRepository.findById(buyer.getId()).orElseThrow();
+        assertEquals(Role.DEALER, reloadedUser.getRole(), "role must be promoted from BUYER to DEALER on approval");
+    }
+
+    @Test
+    void approve_showroom_staysUnverified_seedsSalonProfileAndVerificationDocs() {
+        User buyer = newBuyer("showroomapprove");
+        User admin = newAdmin("a2");
+        ImporterApplicationResponse submitted = importerApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail()));
+
+        importerApplicationService.approve(submitted.id(), admin);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertFalse(dealer.isVerified(), "showrooms stay unverified — they go through the separate salon review pipeline");
+        assertEquals(DealerBusinessType.SHOWROOM, dealer.getBusinessType());
+        assertEquals(SalonStatus.DRAFT, dealer.getSalonStatus());
+        assertEquals("https://showroom.az", dealer.getWebsite(), "website is pre-seeded from the application");
+        assertEquals("Bakıda premium avtomobil satışı.", dealer.getDescription(), "notes seed the initial salon description");
+
+        DealerVerificationRequest verification = verificationRepository
+                .findFirstByDealerIdOrderByCreatedAtDesc(dealer.getId()).orElseThrow();
+        assertEquals("7654321", verification.getTaxId());
+        assertEquals(List.of("https://example.com/doc.pdf"), verification.getDocuments());
+    }
+
+    @Test
+    void reject_setsStatusAndReviewNote() {
+        User buyer = newBuyer("reject");
+        User admin = newAdmin("a3");
+        ImporterApplicationResponse submitted = importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW")));
+
+        ImporterApplicationResponse rejected = importerApplicationService.reject(submitted.id(), "Sənədlər natamamdır", admin);
+
+        assertEquals(ImporterApplicationStatus.REJECTED, rejected.status());
+        assertEquals("Sənədlər natamamdır", rejected.reviewNote());
+    }
+
+    @Test
+    void getForDealer_returnsNull_whenNoApplicationExists() {
+        User buyer = newBuyer("noapp");
+
+        assertNull(importerApplicationService.getForDealer(buyer.getId()));
+    }
+
+    @Test
+    void getForDealer_returnsMostRecentApplication() {
+        User buyer = newBuyer("latestapp");
+        importerApplicationService.submit(buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW")));
+
+        ImporterApplicationResponse latest = importerApplicationService.getForDealer(buyer.getId());
+
+        assertNotNull(latest);
+        assertEquals("Test Import MMC", latest.companyName());
+    }
+}
