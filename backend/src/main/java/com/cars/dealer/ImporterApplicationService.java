@@ -65,10 +65,6 @@ public class ImporterApplicationService {
         if (businessType == DealerBusinessType.IMPORTER && makes.isEmpty()) {
             throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
         }
-        if (businessType == DealerBusinessType.SHOWROOM
-                && (request.address() == null || request.address().isBlank())) {
-            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
-        }
         ImporterApplication application = importerApplicationRepository
                 .findFirstByUserIdOrderByCreatedAtDesc(userId)
                 .filter(current -> current.getStatus() == ImporterApplicationStatus.PENDING)
@@ -78,8 +74,8 @@ public class ImporterApplicationService {
         application.setCompanyName(request.companyName().trim());
         application.setTaxId(trimToNull(request.taxId()));
         application.setBusinessRegNo(trimToNull(request.businessRegNo()));
-        application.setCity(request.city().trim());
-        application.setAddress(trimToNull(request.address()));
+        // City/address are no longer collected here — the dealer sets them on the salon
+        // profile (second step) instead, so they're only ever entered once.
         application.setWebsite(trimToNull(request.website()));
         application.setContactPersonName(trimToNull((user.getFirstName() + " " + user.getLastName()).trim()));
         application.setNotes(trimToNull(request.notes()));

@@ -1,6 +1,7 @@
 package com.cars.dealer.dto;
 
 import com.cars.common.ValidationMessages;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -36,6 +37,10 @@ public class SalonProfileRequest {
 
     @Size(max = 30, message = ValidationMessages.SIZE_MAX)
     private String phone;
+
+    @Email(message = ValidationMessages.EMAIL)
+    @Size(max = 255, message = ValidationMessages.SIZE_MAX)
+    private String email;
 
     @Size(max = 30, message = ValidationMessages.SIZE_MAX)
     private String whatsapp;

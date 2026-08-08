@@ -82,9 +82,8 @@ public class DealerPublicService {
                 .offersTestDrive(Boolean.TRUE.equals(dealer.getOffersTestDrive()))
                 .createdAt(dealer.getCreatedAt())
                 .activeListingCount(activeCount)
-                .contactEmail(detail && dealer.getUser() != null
-                        ? dealer.getUser().getEmail()
-                        : null)
+                // Salon's own public email — never the dealer's personal account login email.
+                .contactEmail(detail ? dealer.getEmail() : null)
                 .build();
     }
 }

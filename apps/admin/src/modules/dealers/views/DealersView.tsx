@@ -280,6 +280,11 @@ function SalonReviewDetailModal({
                 pending={pending?.phone}
               />
               <DiffField
+                label={t('dash.salon.form.email')}
+                published={published?.email}
+                pending={pending?.email}
+              />
+              <DiffField
                 label={t('dash.salon.form.description')}
                 published={published?.description}
                 pending={pending?.description}
@@ -357,6 +362,10 @@ function SalonReviewDetailModal({
                 <div>
                   <p className="font-medium text-gray-700">{t('dealer.whatsapp')}</p>
                   <p className="text-gray-600">{pending?.whatsapp ?? '—'}</p>
+                </div>
+                <div>
+                  <p className="font-medium text-gray-700">{t('dash.salon.form.email')}</p>
+                  <p className="text-gray-600">{pending?.email ?? '—'}</p>
                 </div>
                 <div>
                   <p className="font-medium text-gray-700">{t('account.workingHours')}</p>

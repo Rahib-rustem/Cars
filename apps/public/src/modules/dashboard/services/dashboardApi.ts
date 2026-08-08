@@ -114,10 +114,9 @@ export const dashboardApi = {
     email: string;
     companyName: string;
     taxId: string;
-    city: string;
-    address?: string;
     website?: string;
-    notes?: string;
+    /** "About the company" — required, so admin knows who they're approving. */
+    notes: string;
     businessType: DealerBusinessType;
     makes: string[];
     documents: string[];

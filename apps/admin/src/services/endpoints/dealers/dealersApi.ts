@@ -189,6 +189,7 @@ export interface AdminUpdateDealerPayload {
   coverPhotoUrl?: string;
   coverPhotoUrls?: string[];
   salonPhone?: string;
+  salonEmail?: string;
   whatsapp?: string;
   workingHours?: string;
   offersFinancing?: boolean;

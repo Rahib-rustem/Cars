@@ -336,6 +336,7 @@ public class DealerSalonService {
         }
         if (p.getCity() != null) dealer.setCity(blankToNull(p.getCity()));
         if (p.getPhone() != null) dealer.setPhone(blankToNull(p.getPhone()));
+        if (p.getEmail() != null) dealer.setEmail(blankToNull(p.getEmail()));
         if (p.getWhatsapp() != null) dealer.setWhatsapp(blankToNull(p.getWhatsapp()));
         if (p.getWorkingHours() != null) dealer.setWorkingHours(blankToNull(p.getWorkingHours()));
         if (p.getOffersFinancing() != null) dealer.setOffersFinancing(p.getOffersFinancing());
@@ -405,6 +406,7 @@ public class DealerSalonService {
                 .addresses(new ArrayList<>(addresses))
                 .city(coalesce(request.getCity(), base.getCity()))
                 .phone(coalesce(request.getPhone(), base.getPhone()))
+                .email(coalesce(request.getEmail(), base.getEmail()))
                 .whatsapp(coalesce(request.getWhatsapp(), base.getWhatsapp()))
                 .workingHours(coalesce(request.getWorkingHours(), base.getWorkingHours()))
                 .offersFinancing(request.getOffersFinancing() != null

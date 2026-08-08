@@ -106,6 +106,9 @@ public class DealerSalonResponse {
                 .phone(hasText(dealer.getPhone())
                         ? dealer.getPhone()
                         : (dealer.getUser() != null ? dealer.getUser().getPhone() : null))
+                // Unlike phone, deliberately NO fallback to the account's login email — that's
+                // the dealer's personal inbox and must never leak to a public profile.
+                .email(dealer.getEmail())
                 .whatsapp(dealer.getWhatsapp())
                 .workingHours(dealer.getWorkingHours())
                 .offersFinancing(Boolean.TRUE.equals(dealer.getOffersFinancing()))

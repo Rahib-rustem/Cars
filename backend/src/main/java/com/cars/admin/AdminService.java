@@ -429,6 +429,9 @@ public class AdminService {
         if (request.getSalonPhone() != null) {
             dealer.setPhone(blankToNull(request.getSalonPhone()));
         }
+        if (request.getSalonEmail() != null) {
+            dealer.setEmail(blankToNull(request.getSalonEmail()));
+        }
         if (request.getWhatsapp() != null) {
             dealer.setWhatsapp(blankToNull(request.getWhatsapp()));
         }

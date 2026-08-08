@@ -67,6 +67,7 @@ interface FormState {
   logoUrl: string;
   coverPhotoUrls: string[];
   salonPhone: string;
+  salonEmail: string;
   whatsapp: string;
   workingHours: string;
   offersFinancing: boolean;
@@ -93,6 +94,7 @@ const EMPTY: FormState = {
   logoUrl: '',
   coverPhotoUrls: [],
   salonPhone: '',
+  salonEmail: '',
   whatsapp: '',
   workingHours: '',
   offersFinancing: false,
@@ -158,6 +160,7 @@ function dealerToForm(d: AdminDealer): FormState {
     logoUrl: (profile?.logoUrl ?? d.logoUrl) ?? '',
     coverPhotoUrls: resolveCovers(d),
     salonPhone: (profile?.phone ?? d.phone) ?? '',
+    salonEmail: profile?.email ?? '',
     whatsapp: profile?.whatsapp ?? '',
     workingHours: profile?.workingHours ?? '',
     offersFinancing: Boolean(profile?.offersFinancing),
@@ -250,6 +253,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
       coverPhotoUrl: covers[0] || undefined,
       coverPhotoUrls: covers,
       salonPhone: form.salonPhone.trim() || undefined,
+      salonEmail: form.salonEmail.trim() || undefined,
       whatsapp: form.whatsapp.trim() || undefined,
       workingHours: form.workingHours.trim() || undefined,
       offersFinancing: form.offersFinancing,
@@ -422,20 +426,6 @@ export function DealerFormModal({ dealer, onClose }: Props) {
               <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                 {t('dash.salon.section.basic')}
               </h3>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <CitySelect
-                  label={t('admin.dealers.city')}
-                  value={form.city}
-                  onChange={(city) => setField('city', city)}
-                  loadCities={loadCities}
-                  placeholder={t('admin.dealers.selectCity')}
-                  searchPlaceholder={t('action.search')}
-                  emptyMessage={t('listing.filters.suggestEmpty')}
-                  loadFailedMessage={t('admin.cars.citiesLoadError')}
-                  error={fieldErrors.city}
-                />
-                <Input label={t('dealer.website')} value={form.website} onChange={(e) => setField('website', e.target.value)} />
-              </div>
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-medium text-gray-700">
                   {t('admin.verification.address')} <span className="text-red-500">*</span>
@@ -451,6 +441,18 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                 />
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
+                <CitySelect
+                  label={t('admin.dealers.city')}
+                  value={form.city}
+                  onChange={(city) => setField('city', city)}
+                  loadCities={loadCities}
+                  placeholder={t('admin.dealers.selectCity')}
+                  searchPlaceholder={t('action.search')}
+                  emptyMessage={t('listing.filters.suggestEmpty')}
+                  loadFailedMessage={t('admin.cars.citiesLoadError')}
+                  error={fieldErrors.city}
+                />
+                <Input label={t('dealer.website')} value={form.website} onChange={(e) => setField('website', e.target.value)} />
                 <Input
                   label={t('admin.dealers.salonPhone')}
                   value={form.salonPhone}
@@ -463,21 +465,29 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                   error={fieldErrors.whatsapp}
                   onChange={(e) => setField('whatsapp', e.target.value)}
                 />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-gray-700">
-                  {t('account.workingHours')} <span className="text-red-500">*</span>
-                </label>
-                <WorkingHoursPicker
-                  value={form.workingHours}
-                  onChange={(v) => setField('workingHours', v)}
-                  error={fieldErrors.workingHours}
-                  labels={{
-                    from: t('dash.salon.form.hoursFrom'),
-                    to: t('dash.salon.form.hoursTo'),
-                    select: t('dash.salon.form.hoursSelect'),
-                  }}
+                <Input
+                  label={t('dash.salon.form.email')}
+                  type="email"
+                  value={form.salonEmail}
+                  error={fieldErrors.salonEmail}
+                  hint={t('dash.salon.form.emailHint')}
+                  onChange={(e) => setField('salonEmail', e.target.value)}
                 />
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-sm font-medium text-gray-700">
+                    {t('account.workingHours')} <span className="text-red-500">*</span>
+                  </label>
+                  <WorkingHoursPicker
+                    value={form.workingHours}
+                    onChange={(v) => setField('workingHours', v)}
+                    error={fieldErrors.workingHours}
+                    labels={{
+                      from: t('dash.salon.form.hoursFrom'),
+                      to: t('dash.salon.form.hoursTo'),
+                      select: t('dash.salon.form.hoursSelect'),
+                    }}
+                  />
+                </div>
               </div>
               <Textarea
                 label={t('dash.salon.form.description')}

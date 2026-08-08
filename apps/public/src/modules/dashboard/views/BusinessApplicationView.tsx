@@ -60,7 +60,7 @@ function StatusPanel({
   );
 }
 
-/** Mirrors the real form's shape (tabs, 3 paired rows, notes, upload) — no title when embedded. */
+/** Mirrors the real form's shape (tabs, 2 paired rows, notes, upload) — no title when embedded. */
 function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
   return (
     <div className="mx-auto max-w-2xl space-y-6" aria-busy="true" aria-live="polite">
@@ -75,10 +75,6 @@ function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
           <div className="flex gap-2">
             <Skeleton className="h-9 w-28 rounded-full" />
             <Skeleton className="h-9 w-28 rounded-full" />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Skeleton className="h-11 w-full rounded-xl" />
-            <Skeleton className="h-11 w-full rounded-xl" />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Skeleton className="h-11 w-full rounded-xl" />
@@ -103,8 +99,6 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   const [businessType, setBusinessType] = useState<DealerBusinessType>(fixedType ?? 'SHOWROOM');
   const [companyName, setCompanyName] = useState('');
   const [taxId, setTaxId] = useState('');
-  const [city, setCity] = useState('');
-  const [address, setAddress] = useState('');
   const [website, setWebsite] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -134,8 +128,6 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
           setBusinessType(fixedType ?? current.businessType);
           setCompanyName(current.companyName);
           setTaxId(current.taxId ?? '');
-          setCity(current.city ?? '');
-          setAddress(current.address ?? '');
           setWebsite(current.website ?? '');
           setNotes(current.notes ?? '');
           setMakes(current.makes);
@@ -175,8 +167,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
     if (!email.trim()) errors.email = required;
     if (!companyName.trim()) errors.companyName = required;
     if (!taxId.trim()) errors.taxId = required;
-    if (!city.trim()) errors.city = required;
-    if (!isImporter && !address.trim()) errors.address = required;
+    if (!notes.trim()) errors.notes = required;
     if (isImporter && makes.length === 0) errors.makes = required;
     if (documents.length === 0) errors.documents = required;
     return errors;
@@ -206,10 +197,8 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
         email: email.trim(),
         companyName: companyName.trim(),
         taxId: taxId.trim(),
-        city: city.trim(),
-        address: address.trim() || undefined,
         website: website.trim() || undefined,
-        notes: notes.trim() || undefined,
+        notes: notes.trim(),
         businessType,
         makes: isImporter ? makes : [],
         documents,
@@ -351,33 +340,6 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
               error={fieldErrors.email}
             />
             <Input
-              label={t('importer.city')}
-              value={city}
-              onChange={(event) => {
-                setCity(event.target.value);
-                setFieldErrors((prev) => ({ ...prev, city: '' }));
-              }}
-              disabled={locked}
-              required
-              error={fieldErrors.city}
-            />
-            <div className="space-y-1">
-              <Input
-                label={t('importer.address')}
-                value={address}
-                onChange={(event) => {
-                  setAddress(event.target.value);
-                  setFieldErrors((prev) => ({ ...prev, address: '' }));
-                }}
-                disabled={locked}
-                required={!isImporter}
-                error={fieldErrors.address}
-              />
-              {!isImporter ? (
-                <p className="text-xs text-gray-500">{t('importer.addressHint')}</p>
-              ) : null}
-            </div>
-            <Input
               label={t('importer.website')}
               value={website}
               onChange={(event) => setWebsite(event.target.value)}
@@ -389,8 +351,13 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
             <Textarea
               label={t('importer.notes')}
               value={notes}
-              onChange={(event) => setNotes(event.target.value)}
+              onChange={(event) => {
+                setNotes(event.target.value);
+                setFieldErrors((prev) => ({ ...prev, notes: '' }));
+              }}
               disabled={locked}
+              required
+              error={fieldErrors.notes}
               rows={3}
             />
             <p className="text-xs text-gray-500">{t('importer.notesHint')}</p>

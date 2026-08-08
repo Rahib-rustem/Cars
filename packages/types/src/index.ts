@@ -444,6 +444,8 @@ export interface SalonProfileData {
   addresses?: string[] | null;
   city?: string | null;
   phone?: string | null;
+  /** Public salon contact email — distinct from the dealer's account login email. */
+  email?: string | null;
   whatsapp?: string | null;
   workingHours?: string | null;
   offersFinancing?: boolean | null;

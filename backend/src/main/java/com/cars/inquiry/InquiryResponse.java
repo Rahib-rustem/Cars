@@ -108,10 +108,9 @@ public class InquiryResponse {
             String phone = null;
             String email = null;
             if (car != null && car.getDealer() != null) {
+                // Salon's own public email — never the dealer's personal account login email.
                 phone = car.getDealer().getPhone();
-                if (car.getDealer().getUser() != null) {
-                    email = car.getDealer().getUser().getEmail();
-                }
+                email = car.getDealer().getEmail();
             } else if (car != null && car.getOwner() != null) {
                 phone = car.getOwner().getPhone();
                 email = car.getOwner().getEmail();

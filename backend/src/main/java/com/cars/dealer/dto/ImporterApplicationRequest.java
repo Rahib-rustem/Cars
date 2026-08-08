@@ -15,10 +15,9 @@ public record ImporterApplicationRequest(
         @NotBlank @Size(max = 200) String companyName,
         @NotBlank @Size(max = 50) String taxId,
         @Size(max = 100) String businessRegNo,
-        @NotBlank @Size(max = 100) String city,
-        @Size(max = 500) String address,
         @Size(max = 300) String website,
-        @Size(max = 2000) String notes,
+        /** "About the company" — who they are, so admin knows what they're approving. City/address come later, on the salon profile. */
+        @NotBlank @Size(max = 2000) String notes,
         /** SHOWROOM or IMPORTER; defaults to IMPORTER when absent. */
         DealerBusinessType businessType,
         /** Required for IMPORTER (per-make order authorization); optional for SHOWROOM. */

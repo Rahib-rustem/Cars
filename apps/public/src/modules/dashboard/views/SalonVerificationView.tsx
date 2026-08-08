@@ -26,6 +26,7 @@ import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { validateImageFile } from '@cars/shared/media';
 import { CityGridPicker } from '@/modules/dashboard/components/create-listing/CityGridPicker';
+import { isValidOptionalEmail } from '@/modules/dashboard/components/create-listing/listingFormSchema';
 import { writeSalonPreviewDraft } from '@/modules/dashboard/services/salonPreviewDraft';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 
@@ -43,6 +44,7 @@ type FormState = {
   addresses: string[];
   city: string;
   phone: string;
+  email: string;
   whatsapp: string;
   workingHours: string;
   businessRegNo: string;
@@ -84,6 +86,7 @@ function fromProfile(p?: SalonProfileData | null, fallbackName = ''): FormState 
     addresses,
     city: p?.city ?? '',
     phone: p?.phone ?? '',
+    email: p?.email ?? '',
     whatsapp: p?.whatsapp ?? '',
     workingHours: p?.workingHours ?? '',
     businessRegNo: p?.businessRegNo ?? '',
@@ -110,6 +113,7 @@ function toPayload(form: FormState) {
     addresses,
     city: form.city.trim() || undefined,
     phone: form.phone.trim() || undefined,
+    email: form.email.trim() || undefined,
     whatsapp: form.whatsapp.trim() || undefined,
     workingHours: form.workingHours.trim() || undefined,
     businessRegNo: form.businessRegNo.trim() || undefined,
@@ -140,6 +144,7 @@ function validateSalonFields(
   if (!form.city.trim()) errors.city = 'error.salon.city_required';
   if (!form.workingHours.trim()) errors.workingHours = 'error.salon.hours_required';
   if (!form.description.trim()) errors.description = 'error.salon.description_required';
+  if (!isValidOptionalEmail(form.email)) errors.email = 'error.salon.email_invalid';
   if (!form.logoUrl.trim() && !hasPendingLogo) errors.logoUrl = 'error.salon.logo_required';
   if (form.coverPhotoUrls.length === 0 && !hasPendingCover) errors.coverPhotoUrls = 'error.salon.cover_required';
   return errors;
@@ -474,20 +479,22 @@ export function SalonVerificationView() {
               <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
                 {t('dash.salon.section.basic')}
               </h2>
-              <Input
-                label={t('dash.salon.form.companyName')}
-                value={form.companyName}
-                error={fieldErrors.companyName && t(fieldErrors.companyName)}
-                onChange={(e) => setField('companyName', e.target.value)}
-                required
-                disabled={!canEdit}
-              />
-              <Input
-                label={t('dash.verify.form.taxId')}
-                value={form.taxId}
-                onChange={(e) => setField('taxId', e.target.value)}
-                disabled={!canEdit}
-              />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Input
+                  label={t('dash.salon.form.companyName')}
+                  value={form.companyName}
+                  error={fieldErrors.companyName && t(fieldErrors.companyName)}
+                  onChange={(e) => setField('companyName', e.target.value)}
+                  required
+                  disabled={!canEdit}
+                />
+                <Input
+                  label={t('dash.verify.form.taxId')}
+                  value={form.taxId}
+                  onChange={(e) => setField('taxId', e.target.value)}
+                  disabled={!canEdit}
+                />
+              </div>
               <Textarea
                 label={t('dash.salon.form.description')}
                 value={form.description}
@@ -533,6 +540,13 @@ export function SalonVerificationView() {
                   />
                 </div>
                 <Input
+                  label={t('dash.salon.form.website')}
+                  value={form.website}
+                  onChange={(e) => setField('website', e.target.value)}
+                  placeholder={t('common.placeholder.url')}
+                  disabled={!canEdit}
+                />
+                <Input
                   label={t('dash.salon.form.phone')}
                   value={form.phone}
                   error={fieldErrors.phone && t(fieldErrors.phone)}
@@ -546,30 +560,32 @@ export function SalonVerificationView() {
                   onChange={(e) => setField('whatsapp', e.target.value)}
                   disabled={!canEdit}
                 />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-gray-700">
-                  {t('dash.salon.form.hours')} <span className="text-red-500">*</span>
-                </label>
-                <WorkingHoursPicker
-                  value={form.workingHours}
-                  onChange={(v) => setField('workingHours', v)}
+                <Input
+                  label={t('dash.salon.form.email')}
+                  type="email"
+                  value={form.email}
+                  error={fieldErrors.email && t(fieldErrors.email)}
+                  onChange={(e) => setField('email', e.target.value)}
+                  hint={t('dash.salon.form.emailHint')}
                   disabled={!canEdit}
-                  error={fieldErrors.workingHours && t(fieldErrors.workingHours)}
-                  labels={{
-                    from: t('dash.salon.form.hoursFrom'),
-                    to: t('dash.salon.form.hoursTo'),
-                    select: t('dash.salon.form.hoursSelect'),
-                  }}
                 />
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-sm font-medium text-gray-700">
+                    {t('dash.salon.form.hours')} <span className="text-red-500">*</span>
+                  </label>
+                  <WorkingHoursPicker
+                    value={form.workingHours}
+                    onChange={(v) => setField('workingHours', v)}
+                    disabled={!canEdit}
+                    error={fieldErrors.workingHours && t(fieldErrors.workingHours)}
+                    labels={{
+                      from: t('dash.salon.form.hoursFrom'),
+                      to: t('dash.salon.form.hoursTo'),
+                      select: t('dash.salon.form.hoursSelect'),
+                    }}
+                  />
+                </div>
               </div>
-              <Input
-                label={t('dash.salon.form.website')}
-                value={form.website}
-                onChange={(e) => setField('website', e.target.value)}
-                placeholder={t('common.placeholder.url')}
-                disabled={!canEdit}
-              />
             </section>
 
             <section className="space-y-4">

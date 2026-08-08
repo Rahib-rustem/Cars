@@ -57,6 +57,9 @@ public class AdminUpdateDealerRequest {
     @Size(max = 30, message = ValidationMessages.SIZE_MAX)
     private String salonPhone;
 
+    @Email(message = ValidationMessages.EMAIL)
+    private String salonEmail;
+
     @Size(max = 30, message = ValidationMessages.SIZE_MAX)
     private String whatsapp;
 

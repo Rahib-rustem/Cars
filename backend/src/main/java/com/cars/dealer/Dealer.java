@@ -49,6 +49,8 @@ public class Dealer {
     private String city;
     private String country;
     private String phone;
+    /** Optional public salon contact email — distinct from the account's login email (User.email). */
+    private String email;
 
     @Column(nullable = false)
     @Builder.Default

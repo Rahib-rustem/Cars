@@ -29,6 +29,8 @@ public class SalonProfileData {
     private List<String> addresses = new ArrayList<>();
     private String city;
     private String phone;
+    /** Public salon contact email — distinct from the dealer's account login email. */
+    private String email;
     private String whatsapp;
     private String workingHours;
     private Boolean offersFinancing;
