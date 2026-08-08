@@ -22,6 +22,31 @@ import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/media/upload';
 import { validateImageFile } from '@cars/shared/media';
 
+/** A whole clickable card reads as a real choice — a bare checkbox+label row doesn't, for a business capability picker. */
+function ServiceToggle({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label
+      className={cn(
+        'flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors',
+        checked ? 'border-primary-300 bg-primary-50/60' : 'border-gray-200 bg-white hover:border-gray-300',
+      )}
+    >
+      <Checkbox checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span className={cn('text-sm font-medium', checked ? 'text-primary-800' : 'text-gray-700')}>
+        {label}
+      </span>
+    </label>
+  );
+}
+
 /** Backend requireCompleteProfile() throws one code at a time — map each to its form field. */
 const SALON_ERROR_FIELD_MAP: Partial<Record<string, keyof FormState>> = {
   'salon.company_required': 'companyName',
@@ -503,45 +528,47 @@ export function DealerFormModal({ dealer, onClose }: Props) {
               <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                 {t('dash.salon.section.media')}
               </h3>
-              <div>
-                <p className="mb-2 text-sm font-medium text-gray-700">
-                  {t('dash.salon.form.logo')} <span className="text-red-500">*</span>
-                </p>
-                <FileUpload
-                  ref={logoUploadRef}
-                  deferUpload
-                  variant="avatar"
-                  value={form.logoUrl}
-                  onChange={(v) => setField('logoUrl', typeof v === 'string' ? v : v[0] ?? '')}
-                  onUploadFile={(file) => handleUploadFile(file, 'LOGO')}
-                  onImportUrl={(url) => handleImportUrl(url, 'LOGO')}
-                  maxFiles={1}
-                  labels={labels}
-                  onError={(msg) => setError(msg)}
-                />
-                {fieldErrors.logoUrl && <p className="mt-1 text-xs text-red-600">{fieldErrors.logoUrl}</p>}
-              </div>
-              <div>
-                <p className="mb-2 text-sm font-medium text-gray-700">
-                  {t('dash.salon.form.cover')} <span className="text-red-500">*</span>
-                </p>
-                <p className="mb-2 text-xs text-gray-500">{t('dash.salon.form.coverHint')}</p>
-                <FileUpload
-                  ref={coverUploadRef}
-                  deferUpload
-                  variant="cover"
-                  multiple
-                  maxFiles={5}
-                  value={form.coverPhotoUrls}
-                  onChange={(v) => setField('coverPhotoUrls', Array.isArray(v) ? v : v ? [v] : [])}
-                  onUploadFile={handleUploadFile}
-                  onImportUrl={handleImportUrl}
-                  labels={labels}
-                  onError={(msg) => setError(msg)}
-                />
-                {fieldErrors.coverPhotoUrls && (
-                  <p className="mt-1 text-xs text-red-600">{fieldErrors.coverPhotoUrls}</p>
-                )}
+              <div className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-gray-50/60 p-4 sm:flex-row">
+                <div className="space-y-2">
+                  <p className="text-sm font-medium text-gray-700">
+                    {t('dash.salon.form.logo')} <span className="text-red-500">*</span>
+                  </p>
+                  <FileUpload
+                    ref={logoUploadRef}
+                    deferUpload
+                    variant="avatar"
+                    value={form.logoUrl}
+                    onChange={(v) => setField('logoUrl', typeof v === 'string' ? v : v[0] ?? '')}
+                    onUploadFile={(file) => handleUploadFile(file, 'LOGO')}
+                    onImportUrl={(url) => handleImportUrl(url, 'LOGO')}
+                    maxFiles={1}
+                    labels={labels}
+                    onError={(msg) => setError(msg)}
+                  />
+                  {fieldErrors.logoUrl && <p className="mt-1 text-xs text-red-600">{fieldErrors.logoUrl}</p>}
+                </div>
+                <div className="min-w-0 flex-1 space-y-2 border-t border-gray-200 pt-4 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
+                  <p className="text-sm font-medium text-gray-700">
+                    {t('dash.salon.form.cover')} <span className="text-red-500">*</span>
+                  </p>
+                  <p className="text-xs text-gray-500">{t('dash.salon.form.coverHint')}</p>
+                  <FileUpload
+                    ref={coverUploadRef}
+                    deferUpload
+                    variant="cover"
+                    multiple
+                    maxFiles={5}
+                    value={form.coverPhotoUrls}
+                    onChange={(v) => setField('coverPhotoUrls', Array.isArray(v) ? v : v ? [v] : [])}
+                    onUploadFile={handleUploadFile}
+                    onImportUrl={handleImportUrl}
+                    labels={labels}
+                    onError={(msg) => setError(msg)}
+                  />
+                  {fieldErrors.coverPhotoUrls && (
+                    <p className="mt-1 text-xs text-red-600">{fieldErrors.coverPhotoUrls}</p>
+                  )}
+                </div>
               </div>
             </section>
 
@@ -549,11 +576,11 @@ export function DealerFormModal({ dealer, onClose }: Props) {
               <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                 {t('dash.salon.section.services')}
               </h3>
-              <div className="grid gap-2 sm:grid-cols-2">
-                <Checkbox label={t('dealer.finance')} checked={form.offersFinancing} onChange={(e) => setField('offersFinancing', e.target.checked)} />
-                <Checkbox label={t('dealer.tradeIn')} checked={form.offersTradeIn} onChange={(e) => setField('offersTradeIn', e.target.checked)} />
-                <Checkbox label={t('dealer.warranty')} checked={form.offersWarranty} onChange={(e) => setField('offersWarranty', e.target.checked)} />
-                <Checkbox label={t('dealer.testDrive')} checked={form.offersTestDrive} onChange={(e) => setField('offersTestDrive', e.target.checked)} />
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <ServiceToggle label={t('dealer.finance')} checked={form.offersFinancing} onChange={(v) => setField('offersFinancing', v)} />
+                <ServiceToggle label={t('dealer.tradeIn')} checked={form.offersTradeIn} onChange={(v) => setField('offersTradeIn', v)} />
+                <ServiceToggle label={t('dealer.warranty')} checked={form.offersWarranty} onChange={(v) => setField('offersWarranty', v)} />
+                <ServiceToggle label={t('dealer.testDrive')} checked={form.offersTestDrive} onChange={(v) => setField('offersTestDrive', v)} />
               </div>
             </section>
 

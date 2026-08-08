@@ -258,6 +258,11 @@ function FileUploadInner(
     if (canAdd) inputRef.current?.click();
   };
 
+  // Logo/cover get a large, obvious dropzone when empty — a thin pill reads as an
+  // afterthought for what's often the first thing filled in on a business profile.
+  // Once something's uploaded it shrinks to the compact "add more" pill below.
+  const bigEmptyState = (variant === 'avatar' || variant === 'cover') && !hasFiles;
+
   const addZone = (
     <div
       role="button"
@@ -291,8 +296,13 @@ function FileUploadInner(
         }
       }}
       className={cn(
-        'flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-dashed px-2.5 text-xs transition',
-        variant === 'avatar' && !hasFiles && 'h-20 w-20 flex-col justify-center px-1',
+        'flex cursor-pointer items-center transition',
+        bigEmptyState
+          ? cn(
+              'flex-col justify-center gap-2 rounded-2xl border-2 border-dashed text-center',
+              variant === 'avatar' ? 'h-32 w-32 p-3' : 'h-40 w-full p-4',
+            )
+          : 'h-9 gap-1.5 rounded-md border border-dashed px-2.5 text-xs',
         dragging
           ? 'border-primary-500 bg-primary-50 text-primary-700'
           : 'border-gray-300 bg-gray-50 text-gray-600 hover:border-primary-400 hover:bg-primary-50/50',
@@ -301,6 +311,19 @@ function FileUploadInner(
     >
       {busy ? (
         <span className="font-medium">{labels.uploading}</span>
+      ) : bigEmptyState ? (
+        <>
+          <span
+            className={cn(
+              'flex shrink-0 items-center justify-center rounded-full bg-white text-primary-600 shadow-sm',
+              variant === 'avatar' ? 'h-10 w-10' : 'h-12 w-12',
+            )}
+          >
+            <UploadIcon size={variant === 'avatar' ? 18 : 20} />
+          </span>
+          <span className="text-sm font-semibold text-primary-600">{labels.browse}</span>
+          <span className="line-clamp-2 px-1 text-xs text-gray-400">{labels.dropHint}</span>
+        </>
       ) : (
         <>
           <UploadIcon size={14} className="shrink-0 text-gray-400" />
@@ -332,7 +355,7 @@ function FileUploadInner(
         <div
           className={cn(
             'grid gap-1.5',
-            variant === 'avatar' && 'max-w-[5rem] grid-cols-1',
+            variant === 'avatar' && 'max-w-32 grid-cols-1',
             variant === 'cover' && 'grid-cols-3 sm:grid-cols-4',
             (variant === 'default' || variant === 'compact') && 'grid-cols-3 sm:grid-cols-4',
           )}
@@ -341,10 +364,10 @@ function FileUploadInner(
             <div
               key={`${url}-${index}`}
               className={cn(
-                'group relative overflow-hidden rounded-md border border-gray-200 bg-gray-50',
-                variant === 'avatar' && 'aspect-square',
-                variant === 'cover' && 'aspect-[16/10]',
-                (variant === 'default' || variant === 'compact') && 'aspect-[4/3]',
+                'group relative overflow-hidden border border-gray-200 bg-gray-50',
+                variant === 'avatar' && 'aspect-square rounded-2xl',
+                variant === 'cover' && 'aspect-[16/10] rounded-md',
+                (variant === 'default' || variant === 'compact') && 'aspect-[4/3] rounded-md',
                 index >= urls.length && 'ring-1 ring-primary-300',
               )}
             >

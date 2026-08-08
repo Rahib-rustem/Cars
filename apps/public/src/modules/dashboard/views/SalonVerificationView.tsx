@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   Alert,
@@ -14,7 +14,14 @@ import {
   Badge,
   cn,
 } from '@/design-system';
-import { BadgeCheckIcon, BuildingIcon } from '@cars/ui/icons';
+import {
+  BadgeCheckIcon,
+  BuildingIcon,
+  ImageIcon,
+  InfoIcon,
+  LocationIcon,
+  SparkleIcon,
+} from '@cars/ui/icons';
 import { FileUpload, type FileUploadHandle } from '@cars/ui/file-upload';
 import { AddressChipInput, WorkingHoursPicker } from '@cars/ui/components';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -168,6 +175,53 @@ function firstMissingRequiredKey(
   return null;
 }
 
+/** Icon + title (+ optional hint) — same shape for every section so the long form reads as clear steps, not a wall of inputs. */
+function SectionHeading({ icon, title, hint }: { icon: ReactNode; title: string; hint?: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <h2 className="text-sm font-semibold text-gray-900">{title}</h2>
+        {hint && <p className="mt-0.5 text-xs text-gray-500">{hint}</p>}
+      </div>
+    </div>
+  );
+}
+
+/** A whole clickable card reads as a real choice — a bare checkbox+label row doesn't, for a business capability picker. */
+function ServiceToggle({
+  label,
+  checked,
+  onChange,
+  disabled,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <label
+      className={cn(
+        'flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors',
+        checked ? 'border-primary-300 bg-primary-50/60' : 'border-gray-200 bg-white hover:border-gray-300',
+        disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
+      )}
+    >
+      <Checkbox
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        disabled={disabled}
+      />
+      <span className={cn('text-sm font-medium', checked ? 'text-primary-800' : 'text-gray-700')}>
+        {label}
+      </span>
+    </label>
+  );
+}
+
 export function SalonVerificationView() {
   const { t } = useI18n();
   const { user } = useAuth();
@@ -208,10 +262,6 @@ export function SalonVerificationView() {
   function setField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
     if (fieldErrors[key]) setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
-  }
-
-  function setBool(key: 'offersFinancing' | 'offersTradeIn' | 'offersWarranty' | 'offersTestDrive') {
-    return (e: { target: { checked: boolean } }) => setField(key, e.target.checked);
   }
 
   async function handleUploadFile(file: File, mediaType: 'IMAGE' | 'LOGO' = 'IMAGE'): Promise<string> {
@@ -476,9 +526,11 @@ export function SalonVerificationView() {
             </div>
 
             <section className="space-y-4">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
-                {t('dash.salon.section.basic')}
-              </h2>
+              <SectionHeading
+                icon={<BuildingIcon size={18} />}
+                title={t('dash.salon.section.basic')}
+                hint={t('dash.salon.section.basicHint')}
+              />
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input
                   label={t('dash.salon.form.companyName')}
@@ -495,6 +547,94 @@ export function SalonVerificationView() {
                   disabled={!canEdit}
                 />
               </div>
+            </section>
+
+            <section className="space-y-4 border-t border-gray-100 pt-6">
+              <SectionHeading
+                icon={<ImageIcon size={18} />}
+                title={t('dash.salon.section.media')}
+                hint={t('dash.salon.section.mediaHint')}
+              />
+              <div className="flex flex-col gap-5 rounded-2xl border border-gray-200 bg-gray-50/60 p-4 sm:flex-row sm:p-5">
+                <div className="space-y-2">
+                  <p className="text-sm font-medium text-gray-700">
+                    {t('dash.salon.form.logo')}
+                    <span className="ml-1 text-red-500">*</span>
+                  </p>
+                  <FileUpload
+                    ref={logoUploadRef}
+                    deferUpload
+                    variant="avatar"
+                    value={form.logoUrl}
+                    onChange={(v) => {
+                      setMediaField({
+                        logoUrl: typeof v === 'string' ? v : v[0] ?? '',
+                      });
+                    }}
+                    onUploadFile={(file) => handleUploadFile(file, 'LOGO')}
+                    onImportUrl={(url) => handleImportUrl(url, 'LOGO')}
+                    maxFiles={1}
+                    disabled={!canEdit}
+                    labels={{
+                      dropHint: t('fileUpload.dropHint'),
+                      browse: t('fileUpload.browse'),
+                      orPasteUrl: t('fileUpload.orPasteUrl'),
+                      urlPlaceholder: t('fileUpload.urlPlaceholder'),
+                      addUrl: t('fileUpload.addUrl'),
+                      uploading: t('fileUpload.uploading'),
+                      remove: t('action.delete'),
+                      maxReached: t('fileUpload.maxReached'),
+                      invalidUrl: t('fileUpload.invalidUrl'),
+                    }}
+                    onError={(msg) => setActionError(msg)}
+                  />
+                  {fieldErrors.logoUrl && (
+                    <p aria-invalid="true" className="text-xs text-red-600">{t(fieldErrors.logoUrl)}</p>
+                  )}
+                </div>
+                <div className="min-w-0 flex-1 space-y-2 border-t border-gray-200 pt-5 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+                  <p className="text-sm font-medium text-gray-700">
+                    {t('dash.salon.form.cover')}
+                    <span className="ml-1 text-red-500">*</span>
+                  </p>
+                  <p className="text-xs text-gray-500">{t('dash.salon.form.coverHint')}</p>
+                  <FileUpload
+                    ref={coverUploadRef}
+                    deferUpload
+                    variant="cover"
+                    multiple
+                    maxFiles={MAX_COVERS}
+                    value={form.coverPhotoUrls}
+                    onChange={(v) => {
+                      setMediaField({
+                        coverPhotoUrls: Array.isArray(v) ? v : v ? [v] : [],
+                      });
+                    }}
+                    onUploadFile={handleUploadFile}
+                    onImportUrl={handleImportUrl}
+                    disabled={!canEdit}
+                    labels={{
+                      dropHint: t('fileUpload.dropHint'),
+                      browse: t('fileUpload.browse'),
+                      orPasteUrl: t('fileUpload.orPasteUrl'),
+                      urlPlaceholder: t('fileUpload.urlPlaceholder'),
+                      addUrl: t('fileUpload.addUrl'),
+                      uploading: t('fileUpload.uploading'),
+                      remove: t('action.delete'),
+                      maxReached: t('fileUpload.maxReached'),
+                      invalidUrl: t('fileUpload.invalidUrl'),
+                    }}
+                    onError={(msg) => setActionError(msg)}
+                  />
+                  {fieldErrors.coverPhotoUrls && (
+                    <p aria-invalid="true" className="text-xs text-red-600">{t(fieldErrors.coverPhotoUrls)}</p>
+                  )}
+                </div>
+              </div>
+            </section>
+
+            <section className="space-y-4 border-t border-gray-100 pt-6">
+              <SectionHeading icon={<InfoIcon size={18} />} title={t('dash.salon.section.about')} hint={t('dash.salon.section.aboutHint')} />
               <Textarea
                 label={t('dash.salon.form.description')}
                 value={form.description}
@@ -503,6 +643,14 @@ export function SalonVerificationView() {
                 rows={4}
                 required
                 disabled={!canEdit}
+              />
+            </section>
+
+            <section className="space-y-4 border-t border-gray-100 pt-6">
+              <SectionHeading
+                icon={<LocationIcon size={18} />}
+                title={t('dash.salon.section.contact')}
+                hint={t('dash.salon.section.contactHint')}
               />
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-medium text-gray-700">
@@ -588,115 +736,35 @@ export function SalonVerificationView() {
               </div>
             </section>
 
-            <section className="space-y-4">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
-                {t('dash.salon.section.media')}
-              </h2>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <p className="text-sm font-medium text-gray-700">
-                    {t('dash.salon.form.logo')}
-                    <span className="ml-1 text-red-500">*</span>
-                  </p>
-                  <FileUpload
-                    ref={logoUploadRef}
-                    deferUpload
-                    variant="avatar"
-                    value={form.logoUrl}
-                    onChange={(v) => {
-                      setMediaField({
-                        logoUrl: typeof v === 'string' ? v : v[0] ?? '',
-                      });
-                    }}
-                    onUploadFile={(file) => handleUploadFile(file, 'LOGO')}
-                    onImportUrl={(url) => handleImportUrl(url, 'LOGO')}
-                    maxFiles={1}
-                    disabled={!canEdit}
-                    labels={{
-                      dropHint: t('fileUpload.dropHint'),
-                      browse: t('fileUpload.browse'),
-                      orPasteUrl: t('fileUpload.orPasteUrl'),
-                      urlPlaceholder: t('fileUpload.urlPlaceholder'),
-                      addUrl: t('fileUpload.addUrl'),
-                      uploading: t('fileUpload.uploading'),
-                      remove: t('action.delete'),
-                      maxReached: t('fileUpload.maxReached'),
-                      invalidUrl: t('fileUpload.invalidUrl'),
-                    }}
-                    onError={(msg) => setActionError(msg)}
-                  />
-                  {fieldErrors.logoUrl && (
-                    <p aria-invalid="true" className="text-xs text-red-600">{t(fieldErrors.logoUrl)}</p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  <p className="text-sm font-medium text-gray-700">
-                    {t('dash.salon.form.cover')}
-                    <span className="ml-1 text-red-500">*</span>
-                  </p>
-                  <p className="text-xs text-gray-500">{t('dash.salon.form.coverHint')}</p>
-                  <FileUpload
-                    ref={coverUploadRef}
-                    deferUpload
-                    variant="cover"
-                    multiple
-                    maxFiles={MAX_COVERS}
-                    value={form.coverPhotoUrls}
-                    onChange={(v) => {
-                      setMediaField({
-                        coverPhotoUrls: Array.isArray(v) ? v : v ? [v] : [],
-                      });
-                    }}
-                    onUploadFile={handleUploadFile}
-                    onImportUrl={handleImportUrl}
-                    disabled={!canEdit}
-                    labels={{
-                      dropHint: t('fileUpload.dropHint'),
-                      browse: t('fileUpload.browse'),
-                      orPasteUrl: t('fileUpload.orPasteUrl'),
-                      urlPlaceholder: t('fileUpload.urlPlaceholder'),
-                      addUrl: t('fileUpload.addUrl'),
-                      uploading: t('fileUpload.uploading'),
-                      remove: t('action.delete'),
-                      maxReached: t('fileUpload.maxReached'),
-                      invalidUrl: t('fileUpload.invalidUrl'),
-                    }}
-                    onError={(msg) => setActionError(msg)}
-                  />
-                  {fieldErrors.coverPhotoUrls && (
-                    <p aria-invalid="true" className="text-xs text-red-600">{t(fieldErrors.coverPhotoUrls)}</p>
-                  )}
-                </div>
-              </div>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
-                {t('dash.salon.section.services')}
-              </h2>
-              <div className="grid gap-2 sm:grid-cols-2">
-                <Checkbox
+            <section className="space-y-4 border-t border-gray-100 pt-6">
+              <SectionHeading
+                icon={<SparkleIcon size={18} />}
+                title={t('dash.salon.section.services')}
+                hint={t('dash.salon.section.servicesHint')}
+              />
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <ServiceToggle
                   label={t('dealer.finance')}
                   checked={form.offersFinancing}
-                  onChange={setBool('offersFinancing')}
+                  onChange={(v) => setField('offersFinancing', v)}
                   disabled={!canEdit}
                 />
-                <Checkbox
+                <ServiceToggle
                   label={t('dealer.tradeIn')}
                   checked={form.offersTradeIn}
-                  onChange={setBool('offersTradeIn')}
+                  onChange={(v) => setField('offersTradeIn', v)}
                   disabled={!canEdit}
                 />
-                <Checkbox
+                <ServiceToggle
                   label={t('dealer.warranty')}
                   checked={form.offersWarranty}
-                  onChange={setBool('offersWarranty')}
+                  onChange={(v) => setField('offersWarranty', v)}
                   disabled={!canEdit}
                 />
-                <Checkbox
+                <ServiceToggle
                   label={t('dealer.testDrive')}
                   checked={form.offersTestDrive}
-                  onChange={setBool('offersTestDrive')}
+                  onChange={(v) => setField('offersTestDrive', v)}
                   disabled={!canEdit}
                 />
               </div>

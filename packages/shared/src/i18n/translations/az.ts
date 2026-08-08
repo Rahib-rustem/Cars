@@ -960,8 +960,15 @@ const az = {
   'dash.salon.form.changeCover': 'Cover dəyiş',
   'dash.salon.uploading': 'Yüklənir…',
   'dash.salon.section.basic': 'Əsas məlumat',
+  'dash.salon.section.basicHint': 'Şirkətinizin rəsmi adı və VÖEN',
   'dash.salon.section.media': 'Loqo və cover',
+  'dash.salon.section.mediaHint': 'Müştərilərin profildə ilk gördüyü şəkillər',
+  'dash.salon.section.about': 'Haqqında',
+  'dash.salon.section.aboutHint': 'Salonunuzu bir neçə cümlə ilə tanıdın',
+  'dash.salon.section.contact': 'Əlaqə və yerləşmə',
+  'dash.salon.section.contactHint': 'Müştərilər sizi harda tapsın, necə əlaqə saxlasın',
   'dash.salon.section.services': 'Xidmətlər',
+  'dash.salon.section.servicesHint': 'Müştərilərə təklif etdiyiniz xidmətləri seçin',
   'dash.salon.section.documents': 'Sənədlər və fotolar',
 
   // ── Admin ─────────────────────────────────────────────────────
