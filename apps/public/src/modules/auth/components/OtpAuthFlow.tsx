@@ -13,6 +13,11 @@ import { authApi } from '../services/authApi';
 import { OtpInput } from './OtpInput';
 import { OtpStep, type AuthResponse } from '@cars/types';
 
+// Same value as the backend's TELEGRAM_BOT_USERNAME — see .env.local. The bot accepts any
+// /start + self contact-share with no token needed (TelegramWebhookController), so this can be
+// a plain static link: no backend call required to build it.
+const TELEGRAM_BOT_USERNAME = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME;
+
 interface Props {
   onSuccess: (response: AuthResponse) => void | Promise<void>;
   disabled?: boolean;
@@ -123,6 +128,22 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
             </Button>
           )}
         </div>
+
+        {/* devCode means this is a dev/local backend (code already shown above) — the
+         * Telegram fallback only matters where real delivery is uncertain. */}
+        {!devCode && TELEGRAM_BOT_USERNAME && (
+          <p className="text-center text-xs text-gray-400">
+            {t('auth.otp.telegramFallback')}{' '}
+            <a
+              href={`https://t.me/${TELEGRAM_BOT_USERNAME}?start=otp`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary-600 hover:underline"
+            >
+              {t('auth.otp.telegramFallback.link')}
+            </a>
+          </p>
+        )}
 
         <Button
           variant="link"

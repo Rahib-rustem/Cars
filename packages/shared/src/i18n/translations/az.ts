@@ -123,6 +123,8 @@ const az = {
   'auth.otp.change.phone':  '← Nömrəni dəyişdir',
   'auth.otp.auto.register': 'Hesabınız yoxdursa, kod göndərildiyi zaman avtomatik yaradılır',
   'auth.otp.devCode':       'Yerli rejim: kod — {{code}}',
+  'auth.otp.telegramFallback': 'Kod gəlmədi?',
+  'auth.otp.telegramFallback.link': 'Telegram ilə əldə edin',
 
   // ── Auth — errors ─────────────────────────────────────────────
   'auth.error.invalid.credentials': 'Email və ya şifrə yanlışdır',

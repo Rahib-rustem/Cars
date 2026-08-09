@@ -120,6 +120,8 @@ const en: TranslationDictionary = {
   'auth.otp.change.phone':  '← Change mobile number',
   'auth.otp.auto.register': 'If you don\'t have an account, one will be created automatically',
   'auth.otp.devCode':       'Local mode: your code is {{code}}',
+  'auth.otp.telegramFallback': "Didn't get the code?",
+  'auth.otp.telegramFallback.link': 'Get it via Telegram',
 
   'auth.error.invalid.credentials': 'Invalid email or password',
   'auth.error.generic':             'Login failed. Please try again.',

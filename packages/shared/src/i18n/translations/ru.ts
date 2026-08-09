@@ -106,6 +106,8 @@ const ru: TranslationDictionary = {
   'auth.otp.change.phone':  '← Изменить номер',
   'auth.otp.auto.register': 'Если у вас нет аккаунта, он будет создан автоматически',
   'auth.otp.devCode':       'Локальный режим: код — {{code}}',
+  'auth.otp.telegramFallback': 'Код не пришёл?',
+  'auth.otp.telegramFallback.link': 'Получить через Telegram',
 
   'auth.error.invalid.credentials': 'Неверный email или пароль',
   'auth.error.generic':             'Ошибка входа. Попробуйте ещё раз.',
