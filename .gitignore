@@ -10,6 +10,9 @@ scripts/.external-catalog-cookies
 scripts/.venv
 scripts/__pycache__
 **/.external-catalog-cookies
+# Raw scraped third-party (turbo.az) sample data — local QA only, never a build input.
+scripts/data/real-listings/
+scripts/data/external-salons-seed.json
 data/uploads/
 backend/data/uploads/
 backend/target/
