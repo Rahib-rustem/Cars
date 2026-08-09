@@ -12,6 +12,7 @@ scripts/__pycache__
 **/.external-catalog-cookies
 # Raw scraped third-party (turbo.az) sample data — local QA only, never a build input.
 scripts/data/real-listings/
+scripts/data/qa-real-photos/
 scripts/data/external-salons-seed.json
 scripts/data/.qa-dealer-importer-state.json
 data/uploads/

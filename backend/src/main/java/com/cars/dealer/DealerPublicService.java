@@ -44,8 +44,15 @@ public class DealerPublicService {
         return toPublicResponse(dealer, true);
     }
 
+    /** SHOWROOM needs a live salon (isSalonActive) — that's the whole public-page concept for
+     * them. IMPORTER has no salon lifecycle at all; a verified importer's minimal profile page
+     * (name + their listings, no address/hours/logo required) is gated on the generic
+     * dealer.verified flag instead, set true on business application approval. */
     private void requireActive(Dealer dealer) {
-        if (!dealer.isSalonActive()) {
+        boolean visible = dealer.getBusinessType() == DealerBusinessType.IMPORTER
+                ? dealer.isVerified()
+                : dealer.isSalonActive();
+        if (!visible) {
             throw ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "id", dealer.getId());
         }
     }
@@ -58,6 +65,7 @@ public class DealerPublicService {
         return DealerPublicResponse.builder()
                 .id(dealer.getId())
                 .companyName(dealer.getCompanyName())
+                .businessType(dealer.getBusinessType())
                 .description(dealer.getDescription())
                 .logoUrl(dealer.getLogoUrl())
                 .coverPhotoUrl(covers.isEmpty() ? null : covers.get(0))
@@ -74,7 +82,9 @@ public class DealerPublicService {
                 .whatsapp(dealer.getWhatsapp())
                 .workingHours(dealer.getWorkingHours())
                 .slug(dealer.getSlug())
-                .verified(dealer.isSalonActive())
+                .verified(dealer.getBusinessType() == DealerBusinessType.IMPORTER
+                        ? dealer.isVerified()
+                        : dealer.isSalonActive())
                 .tier(dealer.getTier())
                 .offersFinancing(Boolean.TRUE.equals(dealer.getOffersFinancing()))
                 .offersTradeIn(Boolean.TRUE.equals(dealer.getOffersTradeIn()))

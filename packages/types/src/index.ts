@@ -330,6 +330,7 @@ export interface CarFilterParams {
 export interface Dealer {
   id: number;
   companyName: string;
+  businessType: DealerBusinessType;
   description: string | null;
   logoUrl: string | null;
   coverPhotoUrl: string | null;

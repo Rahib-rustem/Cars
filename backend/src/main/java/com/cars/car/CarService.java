@@ -265,9 +265,9 @@ public class CarService {
             CarStatus status,
             boolean notifyReview
     ) {
-        boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
+        boolean byOrder = effectiveAvailableByOrder(request, dealer);
         validateConditionFlags(request);
-        validateByOrderListing(request, dealer);
+        validateByOrderListing(request, dealer, byOrder);
         String contactName = trimToNull(request.getContactName());
         if (contactName != null) {
             PersonNameGuard.assertClean(contactName);
@@ -377,10 +377,10 @@ public class CarService {
     }
 
     private CarResponse applyCarUpdate(Car car, CreateCarRequest request) {
-        boolean byOrder = Boolean.TRUE.equals(request.getAvailableByOrder());
         Dealer dealer = car.getDealer();
+        boolean byOrder = effectiveAvailableByOrder(request, dealer);
         validateConditionFlags(request);
-        validateByOrderListing(request, dealer);
+        validateByOrderListing(request, dealer, byOrder);
 
         car.setMake(request.getMake());
         car.setModel(request.getModel());
@@ -469,8 +469,17 @@ public class CarService {
                 );
     }
 
-    private void validateByOrderListing(CreateCarRequest request, Dealer dealer) {
-        if (!Boolean.TRUE.equals(request.getAvailableByOrder())) {
+    /** An Importer's whole business is order-based — every listing it creates is Sifarişlə,
+     * with no plain/unbadged option (unlike a Salon, where it's a genuine per-listing choice).
+     * Forcing this here (not just in the frontend form) means the rule holds even for direct
+     * API calls or an out-of-date client. */
+    private static boolean effectiveAvailableByOrder(CreateCarRequest request, Dealer dealer) {
+        return Boolean.TRUE.equals(request.getAvailableByOrder())
+                || (dealer != null && dealer.getBusinessType() == DealerBusinessType.IMPORTER);
+    }
+
+    private void validateByOrderListing(CreateCarRequest request, Dealer dealer, boolean byOrder) {
+        if (!byOrder) {
             return;
         }
         if (!orderListingsEnabled) {

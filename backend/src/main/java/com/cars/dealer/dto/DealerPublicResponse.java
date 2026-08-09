@@ -1,5 +1,6 @@
 package com.cars.dealer.dto;
 
+import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.DealerTier;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,6 +17,9 @@ import java.util.List;
 public class DealerPublicResponse {
     private Long id;
     private String companyName;
+    /** SHOWROOM vs IMPORTER — frontend needs this so an importer's minimal profile page never
+     * labels itself "Avtosalon" (breadcrumb, etc.); see docs/DEALERS.md §1. */
+    private DealerBusinessType businessType;
     private String description;
     private String logoUrl;
     private String coverPhotoUrl;

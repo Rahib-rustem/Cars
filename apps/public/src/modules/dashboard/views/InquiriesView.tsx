@@ -8,7 +8,7 @@ import {
   Button,
   InquiriesLayoutSkeleton,
 } from '@/design-system';
-import { ChatBubbleIcon, CarIcon } from '@cars/ui/icons';
+import { ChatBubbleIcon, CarIcon, UserIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatTime } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
@@ -213,8 +213,12 @@ export function InquiriesView() {
             <ul className="min-h-0 flex-1 overflow-y-auto">
               {page.content.map((inq) => {
                 const active = selectedId === inq.id;
-                const initials =
-                  inq.contactName.trim().slice(0, 2).toUpperCase() || '?';
+                const trimmedName = inq.contactName.trim();
+                // Some buyer accounts have no display name yet (phone-only OTP signup) — their
+                // contactName snapshot is the raw phone number. "+9" initials from that read as
+                // meaningless/robotic, so fall back to a plain person icon instead.
+                const isPhoneLike = /^\+?\d/.test(trimmedName);
+                const initials = !isPhoneLike ? trimmedName.slice(0, 2).toUpperCase() || '?' : null;
                 return (
                   <li key={inq.id} className="border-b border-gray-100">
                     <Button
@@ -226,7 +230,7 @@ export function InquiriesView() {
                       }`}
                     >
                       <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-semibold text-gray-600">
-                        {initials}
+                        {initials ?? <UserIcon size={20} />}
                         {!inq.read && (
                           <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-primary-600" />
                         )}
@@ -244,25 +248,29 @@ export function InquiriesView() {
                             {formatTime(inq.lastMessageAt ?? inq.createdAt, localeTag)}
                           </time>
                         </div>
+                        {/* Car photo trails the title (not a second avatar next to the buyer's
+                            name) — it previously sat first in reading order, right under the
+                            person avatar, which read as "the car sent this message" rather than
+                            a buyer asking about it. */}
                         <div className="mt-0.5 flex min-w-0 items-center gap-2">
-                          <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-md bg-gray-100 ring-1 ring-gray-200">
+                          <p className="min-w-0 flex-1 truncate text-[13px] font-medium text-gray-700">
+                            {inq.carTitle}
+                          </p>
+                          <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-md bg-gray-100 ring-1 ring-gray-200">
                             {inq.carImageUrl ? (
                               <ListingImage
                                 src={inq.carImageUrl}
                                 alt={inq.carTitle}
                                 fill
                                 className="object-cover"
-                                sizes="32px"
+                                sizes="24px"
                               />
                             ) : (
                               <span className="flex h-full w-full items-center justify-center text-gray-400">
-                                <CarIcon size={14} />
+                                <CarIcon size={12} />
                               </span>
                             )}
                           </span>
-                          <p className="min-w-0 flex-1 truncate text-[13px] font-medium text-gray-700">
-                            {inq.carTitle}
-                          </p>
                         </div>
                         <p className="mt-0.5 truncate text-[13px] text-gray-500">{inq.message}</p>
                       </div>

@@ -122,6 +122,12 @@ export function ContactSellerSection({
   const messages = thread?.messages ?? [];
   const name = sellerName?.trim() || t('car.seller.private');
   const roleLabel = showSellerRole ? t('car.seller') : '';
+  // Dealer listings already show the company's identity via SalonInfoCard right above this
+  // section — repeating it here (person icon + the same company name again, since contactName
+  // for a dealer is usually just the company/shop name, not a distinct human) read as two
+  // different things both claiming to be "the seller". Skip the identity row for dealer
+  // listings; phone/message actions still need it, so it's collapsed rather than removed.
+  const showIdentityRow = dealerId == null;
   const hasUnreadReply = Boolean(thread && !thread.read);
 
   function openComposer() {
@@ -224,28 +230,30 @@ export function ContactSellerSection({
             : 'rounded-2xl border border-gray-100 bg-white p-5 shadow-card',
         )}
       >
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500">
-              <UserIcon size={18} />
-            </span>
-            <div className="min-w-0">
-              {roleLabel ? <p className="text-xs text-gray-500">{roleLabel}</p> : null}
-              <p className="truncate text-base font-semibold text-gray-900">{name}</p>
-              {location ? (
-                <div className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
-                  <LocationIcon size={12} className="shrink-0" />
-                  {locationHref ? (
-                    <Link href={locationHref} className="truncate hover:text-primary-600 hover:underline">
-                      {location}
-                    </Link>
-                  ) : (
-                    <span className="truncate">{location}</span>
-                  )}
-                </div>
-              ) : null}
+        <div className={cn('flex items-center gap-3', showIdentityRow ? 'justify-between' : 'justify-end')}>
+          {showIdentityRow && (
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500">
+                <UserIcon size={18} />
+              </span>
+              <div className="min-w-0">
+                {roleLabel ? <p className="text-xs text-gray-500">{roleLabel}</p> : null}
+                <p className="truncate text-base font-semibold text-gray-900">{name}</p>
+                {location ? (
+                  <div className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
+                    <LocationIcon size={12} className="shrink-0" />
+                    {locationHref ? (
+                      <Link href={locationHref} className="truncate hover:text-primary-600 hover:underline">
+                        {location}
+                      </Link>
+                    ) : (
+                      <span className="truncate">{location}</span>
+                    )}
+                  </div>
+                ) : null}
+              </div>
             </div>
-          </div>
+          )}
           {displayPhone ? (
             <div className="flex shrink-0 items-center gap-1.5 text-sm text-gray-800">
               <PhoneIcon size={14} className="shrink-0 text-primary-600" />

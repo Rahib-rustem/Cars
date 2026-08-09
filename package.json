@@ -29,6 +29,7 @@
     "seed:salons": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/seed-real-salons.py \"$@\"' bash",
     "seed:business-apps": "python3 scripts/seed-business-applications.py --reset-dealers",
     "qa:dealer-importer": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/qa-dealer-importer-e2e.py \"$@\"' bash",
+    "qa:real-business": "python3 scripts/prep-qa-real-photos.py && npm run e2e --workspace=@cars/e2e -- real-business-flow && bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/qa-real-business-listings.py'",
     "import:autowini": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py \"$@\"' bash",
     "import:autowini:dry": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py --dry-run --limit 3 \"$@\"' bash",
     "catalog:fetch": "python3 scripts/fetch-external-catalog.py",

@@ -15,6 +15,7 @@ import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { CascadeSpecFields } from './CascadeSpecFields';
 import { EngineSpecCascade } from './EngineSpecCascade';
 import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
+import { useDealerBusinessType } from '@/modules/dashboard/hooks/useDealerBusinessType';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { PriceCurrencyField } from './PriceCurrencyField';
 import { MileageUnitField } from './MileageUnitField';
@@ -50,6 +51,11 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
   const { t } = useI18n();
   const { user } = useAuth();
   const orderListingEligible = useOrderListingEligible(form.make);
+  const businessType = useDealerBusinessType();
+  // An Importer's whole business is order-based — every listing is Sifarişlə, no plain option
+  // (unlike a Salon, a genuine per-listing choice). Backend enforces this too — see
+  // CarService.effectiveAvailableByOrder.
+  const isImporter = businessType === 'IMPORTER';
   const loadCities = useLoadCities();
   const [priceAssessment, setPriceAssessment] = useState<PriceAssessment | null>(null);
   const { profile, loading: profileLoading } = useVehicleCascadeProfile(form);
@@ -66,10 +72,14 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
   );
 
   useEffect(() => {
+    if (isImporter) {
+      if (!form.availableByOrder) onChange({ availableByOrder: true });
+      return;
+    }
     if (!orderListingEligible && form.availableByOrder) {
       onChange({ availableByOrder: false });
     }
-  }, [orderListingEligible, form.availableByOrder, onChange]);
+  }, [isImporter, orderListingEligible, form.availableByOrder, onChange]);
 
   useEffect(() => {
     const price = Number(form.price);
@@ -225,6 +235,8 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
         />
       )}
 
+      {isImporter && <Alert variant="info">{t('listing.importer.orderForced')}</Alert>}
+
       <ListingBadgePicker
         title={t('car.listingBadges')}
         value={{
@@ -244,7 +256,9 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
         }}
         getLabel={(key) => badgeLabel(key, t)}
         hiddenKeys={
-          orderListingEligible ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
+          isImporter || !orderListingEligible
+            ? ['availableByOrder', 'vinVerified']
+            : ['vinVerified']
         }
       />
 

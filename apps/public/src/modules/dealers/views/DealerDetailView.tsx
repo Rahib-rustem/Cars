@@ -58,9 +58,13 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
   const dealerPath = dealer.slug
     ? `/avtosalonlar/${dealer.slug}`
     : `/avtosalonlar/${dealer.id}`;
+  // Importers have no salon catalog to be "part of" (no browse/list page) — the middle
+  // "Avtosalonlar" crumb would incorrectly label them as a showroom, so it's omitted.
   const crumbItems = [
     { label: t('nav.home'), href: withLocale(locale, '/') },
-    { label: t('dealers.page.title'), href: withLocale(locale, '/avtosalonlar') },
+    ...(dealer.businessType === 'IMPORTER'
+      ? []
+      : [{ label: t('dealers.page.title'), href: withLocale(locale, '/avtosalonlar') }]),
     { label: dealer.companyName, href: withLocale(locale, dealerPath) },
   ];
 

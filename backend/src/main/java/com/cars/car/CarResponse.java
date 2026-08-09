@@ -169,6 +169,12 @@ public class CarResponse {
                 .dealerId(car.getDealer() != null ? car.getDealer().getId() : null)
                 .dealerName(car.getDealer() != null ? car.getDealer().getCompanyName() : null)
                 .dealerSlug(car.getDealer() != null ? car.getDealer().getSlug() : null)
+                // Narrow, salon-only meaning — the Salon badge system (isSalonBadgeActive in
+                // packages/shared/src/listing-badges) keys directly off this field. Do NOT widen
+                // it to "any verified business" here — that leaked the Salon badge onto importer
+                // listings once already (2026-08-09). A verified importer's own clickable info
+                // card on the listing detail page is driven by DealerPublicResponse.verified
+                // (businessType-aware, a separate DTO) instead — see CarDetailView.tsx.
                 .dealerVerified(car.getDealer() != null ? car.getDealer().isSalonActive() : null)
                 .dealerPhone(car.getDealer() != null ? car.getDealer().getPhone() : null)
                 .ownerId(car.getOwner() != null ? car.getOwner().getId() : null)

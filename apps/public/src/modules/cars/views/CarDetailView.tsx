@@ -25,7 +25,9 @@ import { ListingIdChip } from '../components/ListingIdChip';
 import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
 import { ViewCountBeacon } from '../components/ViewCountBeacon';
 import { VinLookupRow } from '../components/VinLookupRow';
+import { SalonInfoCard } from '../components/SalonInfoCard';
 import { carsApi } from '../services/carsApi';
+import { getDealer } from '@/modules/dealers/views/DealerDetailView';
 
 
 export async function getCar(slug: string): Promise<Car | null> {
@@ -71,6 +73,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   }
 
   const isSold = car.status === 'SOLD';
+  // dealerSlug alone isn't enough to decide (it doesn't tell us if THIS business type is
+  // publicly visible) — getDealer() itself 404s→null for anything DealerPublicService's
+  // requireActive() rejects (unverified importer, deactivated/pending salon), so its result
+  // is the single source of truth for whether the info card renders. Do NOT gate this on
+  // car.dealerVerified — that field is narrowly salon-only (see CarResponse.java).
+  const salonDealer = car.dealerSlug ? await getDealer(car.dealerSlug) : null;
   const sellerName = resolveSellerName(car, t('car.seller.private'));
   const sellerPhone = resolveSellerPhone(car);
   const priceCurrency = car.priceCurrency ?? 'AZN';
@@ -179,15 +187,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
         )}
 
         <header className="mb-6">
-          <div className="flex flex-wrap items-center gap-2">
-            {isSold && (
-              <Badge variant="gray" className="border-slate-300 bg-slate-900 text-white">
-                {t('status.sold')}
-              </Badge>
-            )}
-            <ListingDetailBadges car={car} />
-          </div>
-          <h1 className="mt-3 text-xl font-bold text-gray-900 sm:text-2xl">
+          {isSold && (
+            <Badge variant="gray" className="mb-2 border-slate-300 bg-slate-900 text-white">
+              {t('status.sold')}
+            </Badge>
+          )}
+          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
             {listingTitle}
           </h1>
         </header>
@@ -220,6 +225,19 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               info right below the photos instead of at the very bottom of the page. On
               desktop it takes the 3rd column and spans both content rows. */}
           <aside className="space-y-4 lg:col-span-3 lg:row-span-2 lg:sticky lg:top-3 lg:self-start">
+            {salonDealer && (
+              <SalonInfoCard
+                dealer={{
+                  slug: salonDealer.slug || String(salonDealer.id),
+                  companyName: salonDealer.companyName,
+                  logoUrl: salonDealer.logoUrl,
+                  address: salonDealer.address,
+                  city: salonDealer.city,
+                }}
+                t={t}
+              />
+            )}
+
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
               <div className="flex items-center justify-between gap-3">
                 <p
@@ -239,6 +257,10 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               {isSold ? (
                 <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
               ) : null}
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <ListingDetailBadges car={car} />
+              </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <p className="flex items-center gap-1 text-xs text-gray-400">
