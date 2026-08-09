@@ -268,10 +268,14 @@ public class CarService {
         boolean byOrder = effectiveAvailableByOrder(request, dealer);
         validateConditionFlags(request);
         validateByOrderListing(request, dealer, byOrder);
-        String contactName = trimToNull(request.getContactName());
-        if (contactName != null) {
+        // A dealer's displayed name/phone are its verified identity, not free-text fields the
+        // form happens to prefill — letting them be edited per-listing would let a listing show
+        // a different (or fake) name/number than the actual verified salon/importer behind it.
+        String contactName = dealer != null ? dealer.getCompanyName() : trimToNull(request.getContactName());
+        if (dealer == null && contactName != null) {
             PersonNameGuard.assertClean(contactName);
         }
+        String contactPhone = dealer != null ? resolveDealerContactPhone(dealer) : trimToNull(request.getContactPhone());
         // Salon and Sifarişlə are mutually exclusive labels
         boolean salonBadge = !byOrder && (Boolean.TRUE.equals(request.getHasShowroom())
                 || (dealer != null && dealer.isSalonActive()));
@@ -303,7 +307,7 @@ public class CarService {
                 .location(request.getLocation())
                 .country(request.getCountry())
                 .contactName(contactName)
-                .contactPhone(trimToNull(request.getContactPhone()))
+                .contactPhone(contactPhone)
                 .contactEmail(trimToNull(request.getContactEmail()))
                 .isOfficial(isOfficialDealerListing(dealer, request.getMake()))
                 .hasShowroom(salonBadge)
@@ -326,7 +330,11 @@ public class CarService {
         car = carRepository.save(car);
         attachMedia(car, request.getImageUrls(), request.getVideoUrl());
         car = carRepository.findById(car.getId()).orElse(car);
-        syncSellerContactName(owner != null ? owner : (dealer != null ? dealer.getUser() : null), contactName);
+        // Only for a private seller — a dealer's own User.firstName/lastName must never be
+        // overwritten with fragments of its company name.
+        if (dealer == null) {
+            syncSellerContactName(owner, contactName);
+        }
         if (notifyReview) {
             // Return immediately as pending; AI moderation runs async.
             // Approve/reject outcomes are delivered via notifications only.
@@ -407,13 +415,15 @@ public class CarService {
         car.setVin(normalizeVin(request.getVin()));
         car.setLocation(request.getLocation());
         car.setCountry(request.getCountry());
-        String nextContactName = trimToNull(request.getContactName());
-        if (nextContactName != null) {
+        String nextContactName = dealer != null ? dealer.getCompanyName() : trimToNull(request.getContactName());
+        if (dealer == null && nextContactName != null) {
             PersonNameGuard.assertClean(nextContactName);
         }
         car.setContactName(nextContactName);
-        syncSellerContactName(car.getSellerUser(), nextContactName);
-        car.setContactPhone(trimToNull(request.getContactPhone()));
+        if (dealer == null) {
+            syncSellerContactName(car.getSellerUser(), nextContactName);
+        }
+        car.setContactPhone(dealer != null ? resolveDealerContactPhone(dealer) : trimToNull(request.getContactPhone()));
         car.setContactEmail(trimToNull(request.getContactEmail()));
         car.setIsOfficial(isOfficialDealerListing(dealer, request.getMake()));
         // Salon label never coexists with Sifarişlə
@@ -499,6 +509,17 @@ public class CarService {
         if (request.getImageUrls() == null || request.getImageUrls().size() < 7) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_MIN_PHOTOS);
         }
+    }
+
+    /** dealers.phone (business contact) when set, else the dealer's own login phone — covers
+     * Importer dealers, which currently have no profile step to set a separate business phone
+     * (dealers.phone stays blank for them until that's built). */
+    private static String resolveDealerContactPhone(Dealer dealer) {
+        String phone = trimToNull(dealer.getPhone());
+        if (phone != null) {
+            return phone;
+        }
+        return dealer.getUser() != null ? trimToNull(dealer.getUser().getPhone()) : null;
     }
 
     private static boolean isEligibleOrderBusiness(Dealer dealer) {

@@ -267,6 +267,7 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
         errors={errors}
         onChange={onChange}
         verifiedPhone={user?.phone}
+        dealerLocked={user?.role === 'DEALER'}
       />
     </div>
   );

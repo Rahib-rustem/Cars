@@ -197,6 +197,7 @@ const ru: TranslationDictionary = {
   'car.currency.EUR': 'EUR',
   'listing.contact.title': 'Контактные данные',
   'listing.contact.name': 'Ваше имя',
+  'listing.contact.name.dealerLocked': 'Название компании дилера нельзя изменить для отдельного объявления.',
   'listing.contact.email': 'E-mail',
   'listing.contact.phone': 'Мобильный номер',
   'listing.contact.phone.placeholder': '050 123 45 67',

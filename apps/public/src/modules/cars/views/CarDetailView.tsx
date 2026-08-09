@@ -45,8 +45,10 @@ function firstNameOnly(fullName: string): string {
 }
 
 function resolveSellerName(car: Car, fallback: string): string {
-  if (car.contactName?.trim()) return firstNameOnly(car.contactName);
+  // Dealer listings first, and never firstNameOnly()'d — contactName is the dealer's company
+  // name here (backend forces it to match dealerName), not a person's first+last name.
   if (car.dealerName) return car.dealerName;
+  if (car.contactName?.trim()) return firstNameOnly(car.contactName);
   if (car.ownerName) return firstNameOnly(car.ownerName);
   return fallback;
 }

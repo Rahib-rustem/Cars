@@ -217,6 +217,7 @@ const az = {
   'car.currency.EUR': 'EUR',
   'listing.contact.title': 'Əlaqə məlumatları',
   'listing.contact.name': 'Adınız',
+  'listing.contact.name.dealerLocked': 'Salon/İdxalçı adı elan üzrə dəyişdirilə bilmir.',
   'listing.contact.email': 'E-mail',
   'listing.contact.phone': 'Mobil nömrə',
   'listing.contact.phone.placeholder': '050 123 45 67',

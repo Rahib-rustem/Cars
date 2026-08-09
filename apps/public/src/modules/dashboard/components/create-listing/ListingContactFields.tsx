@@ -16,6 +16,10 @@ interface Props {
   className?: string;
   /** Show verified check when phone matches authenticated account phone. */
   verifiedPhone?: string | null;
+  /** Dealer listings show the verified company name + phone here — never free-text fields the
+   * dealer could swap per listing (backend forces both server-side either way; this just keeps
+   * the form honest about it instead of showing inputs that look editable but aren't). */
+  dealerLocked?: boolean;
 }
 
 /** Listing contact — name + phone only (email lives optionally in cabinet profile). */
@@ -25,6 +29,7 @@ export function ListingContactFields({
   onChange,
   className,
   verifiedPhone,
+  dealerLocked = false,
 }: Props) {
   const { t } = useI18n();
   const phoneVerified =
@@ -50,6 +55,8 @@ export function ListingContactFields({
               : undefined
         }
         autoComplete="name"
+        disabled={dealerLocked}
+        hint={dealerLocked ? t('listing.contact.name.dealerLocked') : undefined}
       />
 
       <div className="relative">
@@ -60,14 +67,17 @@ export function ListingContactFields({
           autoComplete="tel-national"
           placeholder={t('listing.contact.phone.placeholder')}
           hint={
-            errors.includes('contactPhone') || !t('listing.contact.phone.hint')
-              ? undefined
-              : t('listing.contact.phone.hint')
+            dealerLocked
+              ? t('listing.contact.name.dealerLocked')
+              : errors.includes('contactPhone') || !t('listing.contact.phone.hint')
+                ? undefined
+                : t('listing.contact.phone.hint')
           }
           value={formatAzPhoneDisplay(form.contactPhone)}
           onChange={(e) => onChange({ contactPhone: parseAzPhoneInput(e.target.value) })}
           error={errors.includes('contactPhone') ? t('listing.validation.contactPhone') : undefined}
-          className={phoneVerified ? 'pr-9' : undefined}
+          className={cn(phoneVerified && 'pr-9')}
+          disabled={dealerLocked}
         />
         {phoneVerified ? (
           <span

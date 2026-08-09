@@ -211,6 +211,7 @@ const en: TranslationDictionary = {
   'car.currency.EUR': 'EUR',
   'listing.contact.title': 'Contact information',
   'listing.contact.name': 'Your name',
+  'listing.contact.name.dealerLocked': "A dealer's company name can't be changed per listing.",
   'listing.contact.email': 'E-mail',
   'listing.contact.phone': 'Mobile number',
   'listing.contact.phone.placeholder': '050 123 45 67',

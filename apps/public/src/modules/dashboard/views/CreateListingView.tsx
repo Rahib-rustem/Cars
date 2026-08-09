@@ -346,6 +346,7 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
               errors={fieldErrors}
               onChange={patch}
               verifiedPhone={user?.phone}
+              dealerLocked={user?.role === 'DEALER'}
             />
           </div>
         )}
