@@ -1,0 +1,551 @@
+# Avtoline — Master Sənəd (Platforma Vəziyyəti, Tech Stack, TODO)
+
+> **Bu sənəd nədir:** `docs/` qovluğundakı bütün digər sənədlərin (24 fayl) və `tasks/README.md`-in
+> **yekunu**. Məqsəd — layihə haqqında hər şeyi (tech stack, arxitektura, nə edilib, nə qalıb, niyə)
+> TƏK yerdə, sual yaratmayacaq dəqiqliklə qeyd etmək.
+>
+> **Metodologiya:** Aşağıdakı hər fakt kod/DB/config-dən birbaşa yoxlanılıb (`package.json`,
+> `pom.xml`, `grep` ilə real istifadə, `psql`, git tarixçəsi) — köhnə sənədlərin sözünə etibar
+> edilməyib. Nəticədə bir sıra köhnə sənəd özü **səhv/köhnəlmiş** çıxdı — bunlar §14-də açıq
+> qeyd olunub, gizlədilməyib.
+>
+> **Tarix:** 2026-08-08. Bu sənəd statik-dir — kod dəyişdikcə köhnəlməyə başlayacaq (məhz bu
+> problemi §14 sənədləşdirir). Böyük struktur dəyişikliyindən sonra yenidən doğrulanmalıdır.
+
+---
+
+## İçindəkilər
+
+0. [Platformaya ümumi baxış](#0-platformaya-ümumi-baxış)
+1. [Tech Stack — dəqiq versiyalarla](#1-tech-stack--dəqiq-versiyalarla)
+2. [Monorepo strukturu (real)](#2-monorepo-strukturu-real)
+3. [Backend arxitekturası](#3-backend-arxitekturası)
+4. [Frontend arxitekturası](#4-frontend-arxitekturası)
+5. [Auth sistemi (real)](#5-auth-sistemi-real)
+6. [Dealer / Salon / İdxalçı sistemi](#6-dealer--salon--idxalçı-sistemi)
+7. [Bildirişlər](#7-bildirişlər)
+8. [Media / S3](#8-media--s3)
+9. [Vehicle Catalog](#9-vehicle-catalog)
+10. [SEO](#10-seo)
+11. [Testing & CI/CD](#11-testing--cicd)
+12. [İnfrastruktur / Deploy (AWS)](#12-infrastruktur--deploy-aws)
+13. [Feature flag-lər (deaktiv məhsullar)](#13-feature-flag-lər-deaktiv-məhsullar)
+14. [Sənədlərin doğruluq auditi](#14-sənədlərin-doğruluq-auditi)
+15. [TODO tracker — görülüb / qalıb / səbəb](#15-todo-tracker--görülüb--qalıb--səbəb)
+16. [Bütün docs/ indeksi](#16-bütün-docs-indeksi)
+
+---
+
+## 0. Platformaya ümumi baxış
+
+**Avtoline.az** — Azərbaycanda avtomobil elanları bazarı (marketplace). Alıcı/satıcı eyni
+istifadəçi ola bilər (fərdi elan), üstəlik iki səviyyəli biznes hesabı var: **Avtosalon**
+(showroom, öz profil səhifəsi ilə) və **İdxalçı** (importer, profil səhifəsi yoxdur — bax §6).
+
+Üç ayrı deploy-edilə bilən tətbiq, bir monorepo-da:
+
+| Tətbiq | Nə | Kimin üçün |
+|---|---|---|
+| `backend` | Spring Boot REST API | Bütün klientlər |
+| `apps/public` | Next.js sayt | Alıcı/satıcı (buyer/seller), dealer, hamı |
+| `apps/admin` | Vite SPA | Daxili admin panel |
+
+---
+
+## 1. Tech Stack — dəqiq versiyalarla
+
+> Bu bölmə xüsusi olaraq **sual yaratmayacaq dərəcədə dəqiq** hazırlanıb — hər versiya
+> `package.json`/`pom.xml`-dən birbaşa oxunub, təxmin edilməyib.
+
+### 1.1 Backend
+
+| Komponent | Versiya | Mənbə |
+|---|---|---|
+| Java | **21** (`java.version` property) | `backend/pom.xml` |
+| Spring Boot | **3.5.3** (parent BOM) | `backend/pom.xml` |
+| Build tool | Maven | `backend/pom.xml` |
+| PostgreSQL sürücü | `org.postgresql:postgresql` (Spring Boot BOM-dan versiya) | — |
+| Flyway | `flyway-core` + `flyway-database-postgresql` (BOM-dan versiya) | Miqrasiyalar `V1`…`V6x+` |
+| JWT | `io.jsonwebtoken` (jjwt) **0.12.6** | `pom.xml` |
+| AWS SDK (Java v2) | **2.28.0** — yalnız `s3` və `sns` modulları | `pom.xml` |
+| WebSocket | `spring-boot-starter-websocket` | Bildiriş push kanalı |
+| Redis client | `spring-boot-starter-data-redis` — **opsional**, `REDIS_ENABLED` flag-ı ilə açılır | Rate-limit + WS fan-out |
+| HTML sanitizer | `owasp-java-html-sanitizer` **20240325.1** | Elan təsviri təmizlənməsi |
+| OpenAPI/Swagger | `springdoc-openapi-starter-webmvc-ui` **2.8.9** | `/swagger-ui` |
+| Lombok | Spring Boot BOM-dan versiya | Annotation processor |
+| git-commit-id plugin | **9.0.1** | `/actuator/info`-a commit/branch yazır |
+
+**Lokal maşında quraşdırılmış JDK 24-dür (`java -version`)** — bu layihənin tələb etdiyi versiya
+deyil, sadəcə bu maşındakı default JDK; Maven `java.version=21` tələbini gözləyir, IDE/Maven
+toolchain 21-ə uyğun JDK istifadə etməlidir. Qarışıqlıq yaratmasın deyə ayrıca qeyd olunur.
+
+### 1.2 Verilənlər bazası
+
+| Komponent | Versiya | Mənbə |
+|---|---|---|
+| PostgreSQL (lokal dev, `docker-compose.yml`) | **postgres:16-alpine** | `docker-compose.yml` |
+| PostgreSQL (CI) | **postgres:16-alpine** | `.github/workflows/ci.yml` |
+| Redis (lokal dev, opsional) | **redis:7-alpine** | `docker-compose.yml` |
+
+> Qeyd: bu maşında Homebrew ilə `psql 17.7` quraşdırılıb — layihənin pinlədiyi versiya **16**-dır
+> (compose + CI). 17 ilə 16 arasında bu layihə üçün funksional fərq gözlənilmir, amma "rəsmi"
+> versiya CI/compose-dakı 16-dır.
+
+### 1.3 Monorepo / tooling (kök səviyyə)
+
+| Komponent | Versiya | Mənbə |
+|---|---|---|
+| Node.js (minimum) | **>=20.0.0** (`engines`) | kök `package.json` |
+| Node.js (CI-də faktiki) | **20** | `.github/workflows/ci.yml` |
+| Node.js (bu maşında) | 22.0.0 | `node -v` — minimuma uyğun, problem yoxdur |
+| npm (pinlənmiş) | **10.9.2** (`packageManager`) | kök `package.json` |
+| Turborepo | **^2.3.3** | kök `package.json` |
+| TypeScript | **^5.7.2** (bütün paket/app-larda eyni) | hər `package.json` |
+| ESLint | **^9.17.0** (flat config) | kök `package.json` |
+| Prettier | **^3.4.2** | kök `package.json` |
+| Vitest | **^2.1.9** | kök `package.json` |
+| husky (git hook-lar) | **^9.1.7** | kök `package.json`, bu sessiyada əlavə edildi |
+
+### 1.4 `apps/public` (Next.js sayt)
+
+| Komponent | Versiya | Qeyd |
+|---|---|---|
+| Next.js | **^15.1.3** (App Router) | |
+| React / React DOM | **^18.3.1** | **React 19 deyil** — qəsdən (aşağıda izah) |
+| Tailwind CSS | **^3.4.17** | |
+| axios | **^1.7.9** | `@cars/api-client` vasitəsilə |
+| framer-motion | **^11.16.0** | |
+| class-variance-authority / clsx / tailwind-merge | 0.7.1 / 2.1.1 / 2.6.0 | UI variant helper-ləri |
+
+**Quraşdırılıb, amma kod bazasında SIFIR real istifadəsi olan asılılıqlar** (bu, gələcək
+qarışıqlığın qarşısını almaq üçün açıq qeyd olunur — `grep -rl` ilə təsdiqlənib):
+
+| Paket | Versiya | Faktiki vəziyyət |
+|---|---|---|
+| `next-auth` | ^4.24.11 | **0 istifadə.** Real auth — `AuthContext.tsx`/`useAuth()` adlı, əl ilə yazılmış cookie+JWT+CSRF sistemi (bax §5). `next-auth` heç import edilmir. |
+| `react-hook-form` | ^7.54.2 | **0 istifadə.** Bütün formalar əl ilə `useState` + xüsusi validator funksiyaları ilə yazılıb (məs. `isValidOptionalEmail`). |
+| `@hookform/resolvers` | ^3.10.0 | **0 istifadə** (react-hook-form istifadə olunmadığı üçün). |
+| `zod` | ^3.24.1 | **Cəmi 1 fayl** istifadə edir: `BuyerProfileView.tsx`. Layihənin standart validasiya yanaşması DEYİL — istisnadır. |
+
+Bu 4 paket ya keçmişdə planlaşdırılıb sonra fikir dəyişdirilib, ya da gələcək üçün saxlanılıb —
+hazırda "ölü asılılıq" statusundadır. Silinməsi ayrı qərar tələb edir (§15-də TODO kimi qeyd
+olunub), bu sənəd sadəcə **faktı** qeydə alır.
+
+### 1.5 `apps/admin` (Vite SPA)
+
+| Komponent | Versiya | Qeyd |
+|---|---|---|
+| Vite | **^6.0.7** (kök `overrides` ilə də pinlənib) | |
+| React / React DOM | **^18.3.1** | Public ilə eyni versiya |
+| React Router | **^7.1.1** | |
+| Redux Toolkit | **^2.4.0** | |
+| react-redux | **^9.2.0** | |
+| **RTK Query** | Redux Toolkit-in bir hissəsi | **Bütün API çağırışları bununla** — `services/endpoints/*Api.ts`, `baseApi.injectEndpoints()` pattern-i. `ADMIN_ARCHITECTURE.md`-nin təsvir etdiyi "sadə Axios `api/` qovluğu" pattern-i **köhnəlib**, real kod bu deyil (bax §14). |
+| recharts | **^2.15.0** | Dashboard qrafikləri |
+| Tailwind CSS | **^3.4.17** | |
+| eslint-plugin-react-hooks | **5.2.0** (qəsdən 7.x yox) | React Compiler qaydaları React 19 üçündür, bu layihə React 18-dədir |
+| `zod` / `react-hook-form` / `@hookform/resolvers` | eyni versiyalar | **0 istifadə** — public ilə eyni vəziyyət |
+
+**Niyə React 18, React 19 yox:** `TESTING.md`-də qeyd olunub — `eslint-plugin-react-hooks` 7.x
+xətti React 19 semantikasını güman edir və bu kodun qəsdən istifadə etdiyi
+"always-latest-ref" pattern-ini səhv kimi işarələyir. Ona görə 18 saxlanılıb, plugin isə 5.2.0-da
+sabitlənib.
+
+### 1.6 Paylaşılan paketlər (`packages/*`)
+
+| Paket | Əsas asılılıqlar |
+|---|---|
+| `@cars/types` | Yalnız TypeScript interfeys/enum-lar, runtime asılılığı yoxdur |
+| `@cars/shared` | i18n (az/en/ru), SEO helper-ləri, format funksiyaları — runtime asılılığı yoxdur |
+| `@cars/api-client` | `axios ^1.7.9` üzərində nazik factory |
+| `@cars/ui` | `@dnd-kit/core` + `@dnd-kit/sortable` **^6.3.1 / ^10.0.0** (media sürükləyib-buraxma sıralaması), `@tiptap/*` **^2.11.5** (rich-text editor, elan təsviri redaktoru) |
+
+> `@dnd-kit`/Tiptap-ın burada olması vacibdir: `MEDIA.md` sənədi TUS resumable upload + AWS
+> Lambda/MediaConvert HLS video pipeline-ı təsvir edir — bunların **heç biri kodda yoxdur**.
+> Real media yüklənməsi: birbaşa presigned S3 PUT + sadə `<video>` tag. Detallı bax §8 və §14.
+
+### 1.7 Test stack-ı
+
+| Layer | Alət |
+|---|---|
+| Backend unit/integration | JUnit 5 (`spring-boot-starter-test`) + Mockito + `spring-security-test`, çoxu `@SpringBootTest` real lokal Postgres-ə qarşı (**Testcontainers YOXDUR** — `BACKEND.md`-nin iddiasının əksinə, bax §14) |
+| Frontend unit | Vitest 2.1.9 + Testing Library + jsdom |
+| E2E | Playwright, ayrıca `apps/e2e` workspace-i, `chromium` |
+
+### 1.8 CI/CD
+
+GitHub Actions, `.github/workflows/ci.yml`, 5 job: `typecheck`, `lint`, `frontend-tests`,
+`backend` (postgres:16-alpine service), `e2e` (backend+typecheck-dən sonra, öz postgres service
+container-i + backend-i runner üzərində qaldırır). Node 20, Java 21 (temurin) hər yerdə.
+
+**Lokal `git push` gate-i (bu sessiyada əlavə edildi):** `.husky/pre-push` — `type-check` →
+`lint` → `test` (frontend, vitest) → `mvn test` (backend) ardıcıllığı ilə, hər biri uğursuz
+olarsa push dayanır. `npm install` zamanı `"prepare": "husky"` script-i hook-u avtomatik
+quraşdırır. **E2E bura daxil deyil** (uzun çəkir — production CI-də qalır, məhsuldar iş axınını
+yavaşlatmasın deyə local gate-ə salınmayıb — bu, sizin əvvəlki seçiminizdir: "Tam dəst
+(typecheck+lint+frontend test+backend test), E2E xaric").
+
+---
+
+## 2. Monorepo strukturu (real)
+
+`docs/MONOREPO.md` layihənin **başlanğıcında yazılmış planlaşdırma sənədidir** — bir çox detalı
+(paket adları, TODO checklist-i) artıq tamamlanıb və köhnəlib, amma **struktur təsviri özü
+düzgündür** (apps/packages ayrımı, Turborepo, `@cars/*` scope-u) — real kodla üst-üstə düşür.
+
+```
+cars/
+├── apps/
+│   ├── public/     ← Next.js 15 sayt (backend YOX, "api/" adlı qovluq yoxdur)
+│   ├── admin/      ← Vite + React admin panel
+│   └── e2e/        ← Playwright E2E test workspace (MONOREPO.md-də adı belə çəkilmir)
+├── backend/        ← Spring Boot (kök səviyyədə, apps/ altında DEYİL)
+├── packages/
+│   ├── types/, api-client/, shared/, ui/   (4 paket — MONOREPO.md-dəki 5-ci "design-system" paketi AYRI paket kimi mövcud deyil, tokenlər @cars/ui daxilindədir)
+├── docs/
+├── tasks/           ← Faza-əsaslı ilkin tapşırıq planı (bax §16)
+├── scripts/         ← Python/bash import, catalog fetch, media migration skriptləri
+└── infra/aws/       ← S3 CORS/policy JSON-ları
+```
+
+**Ən önəmli fərq:** backend `apps/api/` altında DEYİL, kök səviyyəli `backend/` qovluğundadır.
+`MONOREPO.md`, `BACKEND.md` və `FRONTEND.md` üçünün də `apps/api/` yazması köhnə plandır, real
+struktur deyil.
+
+---
+
+## 3. Backend arxitekturası
+
+`docs/BACKEND.md` ümumi paket-təşkili/konvensiya baxımından faydalıdır, amma iki konkret iddiası
+yanlışdır: (1) `frontend/` qovluğu (real: `apps/public`, `apps/admin`), (2) Testcontainers
+istifadəsi (real: bütün `@SpringBootTest` suite-ləri real lokal Postgres-ə qoşulur, heç bir
+`@Testcontainers`/`@Container` annotasiyası kodda yoxdur).
+
+Əsas modullar (paket adları ilə): `auth`, `user`, `car` (elanlar), `dealer` (Salon + İdxalçı —
+bax §6), `admin`, `inquiry` (mesajlaşma), `notification`, `media`, `vehicle` (katalog),
+`seo`, `moderation` (AI + admin moderasiya pipeline-ı), `content` (CMS-vari statik səhifələr).
+
+---
+
+## 4. Frontend arxitekturası
+
+### 4.1 `apps/public`
+
+`docs/FRONTEND.md` köhnəlib — NextAuth.js, TanStack Query, React Hook Form + Zod, shadcn-ui
+iddia edir. Real stack: xüsusi `useAuth()`/`AuthContext.tsx`, xüsusi `useI18n()`, əl ilə
+`useState` formaları + xüsusi validator-lar, `packages/ui`-dəki daxili komponentlər (shadcn-ui
+DEYİL). Detallar §1.4-də.
+
+### 4.2 `apps/admin`
+
+`docs/ADMIN_ARCHITECTURE.md` "sadə Axios `api/` qovluğu" pattern-i təsvir edir. Real: **RTK
+Query** — hər domain üçün `src/services/endpoints/{domain}/xApi.ts`, `baseApi.injectEndpoints()`
+ilə genişlənən vahid API slice-ı. Modul strukturu (`modules/`, `pages/` incə wrapper-lər)
+sənədlə üst-üstə düşür, sadəcə data-fetching qatı fərqlidir.
+
+---
+
+## 5. Auth sistemi (real)
+
+`docs/AUTH.md` §2-4-ün SMS OTP (alıcı) / email+parol (dealer/admin) təsviri **düzgündür**, amma
+sənəd bir neçə yerdə köhnəlib:
+
+- **NextAuth.js iddiası yanlışdır** — public app-da NextAuth heç import edilmir (bax §1.4).
+  Real: `AuthContext.tsx` + `useAuth()` — cookie-based JWT (`ACCESS_TOKEN` HttpOnly) + oxuna bilən
+  `XSRF-TOKEN` cookie, hər mutasiya çağırışından əvvəl `GET /api/auth/csrf`-dən təzə token
+  alınır (Spring Security-nin BREACH-qorunması hər dəfə yeni XOR-maskalanmış token verir —
+  köhnə token tutulub təkrar istifadə edilsə, xüsusən sessiya dəyişən bir addımdan (OTP verify,
+  admin register) sonra, arabir rədd olunur).
+- **Telegram OTP tam yoxdur AUTH.md-də** — `docs/TELEGRAM.md`-də tam təsvir olunub və **canlıda
+  işləkdir** (real nömrə: `+994708346669`, bax `docs/TELEGRAM_TODO.md` — tamamlanmış statusda).
+  SMS-ə əlavə/paralel kanal, contact-share axını ilə, uğursuz olarsa SMS-ə fallback.
+
+Auth-un üç fərqli "kimlik" qatı bir-birindən ayrıdır (bu sessiyada `DEALERS.md`-də tam
+sənədləşdirilib):
+1. **Login kimliyi** (`User.phone`/`User.email`) — hər zaman read-only, dəyişməz sayılır.
+2. **Dealer/Salon kontakt məlumatı** (`Dealer.phone`/`Dealer.email`) — `Dealer.phone` boşdursa
+   login telefonuna fallback edir (3 fərqli oxuma nöqtəsində); `Dealer.email` **heç vaxt**
+   login email-inə fallback etmir — bu, qəsdən yaradılmış asimmetriyadır (şəxsi email-in ictimai
+   səhifədə sızmaması üçün).
+
+---
+
+## 6. Dealer / Salon / İdxalçı sistemi
+
+Bu, bu sessiyanın ən böyük iş hissəsidir və **tam, ayrıca sənədləşdirilib**:
+👉 **[`docs/DEALERS.md`](./DEALERS.md)** (2026-08-08 tarixində tam yenidən yazılıb, DB/kod
+qarşısında doğrulanıb — 410 sətir, 12 bölmə: data modeli, identiklik qaydaları, tətbiq axını,
+Salon profil state machine-i, admin səthləri, tam API cədvəli, bildiriş cədvəli, frontend fayl
+xəritəsi, test örtüyü, əhatə xaricində olanlar).
+
+**Qısa xülasə (tam təfərrüat üçün yuxarıdakı linkə keçin):**
+
+- Bir `Dealer` sətri, `businessType` sahəsi ilə iki qola ayrılır: `SHOWROOM` (Avtosalon) və
+  `IMPORTER` (İdxalçı).
+- **Avtosalon**: tam Salon profili (ünvan, iş saatları, loqo/üz şəkli, xidmətlər) qurur, ictimai
+  profil səhifəsi olur, admin tərəfindən "Doğrulanıb" statusuna keçirilə bilər.
+- **İdxalçı**: heç bir Salon profili YOXDUR (qəsdən — "İdxaladçını çox sıxmayaq" qərarına görə).
+  Təsdiqlənən kimi avtomatik verified olur, ictimai profil səhifəsi yoxdur (slug-a getsə 404).
+- Admin-in "İdxalçılar" cədvəlində bir sətrə klikləyəndə **artıq Salon redaktə formu açılmır** —
+  bu sessiyada tapılan real bug (`DealerFormModal.tsx`-də `businessType` yoxlaması olmadan bütün
+  Salon bölmələri göstərilirdi) düzəldilib: indi `IMPORTER` üçün yalnız orijinal ərizənin
+  read-only görünüşü göstərilir (yeni `GET /admin/dealers/{id}/application` endpoint-i +
+  `ImporterApplicationSummary` paylaşılan komponenti).
+
+---
+
+## 7. Bildirişlər
+
+`docs/NOTIFICATIONS.md` — **2026-07-31 tarixli qərar sənədi**, in-app (WebSocket) + email +
+SMS + Telegram arasındakı kanal seçimi qaydalarını əhatə edir. Əsas qərarlar:
+
+| Kanal | Nə vaxt |
+|---|---|
+| In-app (WebSocket + `notifications` cədvəli) | Hər zaman, pulsuz |
+| Email | Yalnız elan nəticəsi (təsdiq/rədd), yalnız `emailVerified=true` |
+| SMS | Yalnız OTP login |
+
+**Açıq qalan boşluq:** `User.emailVerified`-i `true` edən heç bir email-verifikasiya axını
+(göndər+təsdiqlə) qurulmayıb — email sahəsi profildə optional-dır, amma "doğrulanmış" statusuna
+keçmə mexanizmi yoxdur. Bax §15 TODO-2.
+
+Real-time çatdırılma (`docs/REALTIME.md`) — WebSocket gateway + JWT handshake + Redis-based
+cross-instance fan-out (`RedisNotificationRelayTest` real Redis-ə qarşı təsdiqlənib). Sənəddəki
+kod nümunələri konseptual/illüstrativdir, amma arxitektur təsviri (WebSocket seçimi, mesaj
+protokolu, reconnect strategiyası) real sistemlə uyğundur.
+
+---
+
+## 8. Media / S3
+
+`docs/MEDIA.md` — **əsasən köhnə/xəyali plan sənədidir.** TUS resumable upload protokolu, AWS
+Lambda + MediaConvert HLS video transcoding pipeline-ı təsvir edir. Bu sessiyada toxunulan real
+kodda (`MediaService.java`, `FileUpload.tsx`) bunların **heç biri yoxdur**:
+
+| MEDIA.md-nin iddiası | Real vəziyyət |
+|---|---|
+| TUS resumable upload | Birbaşa presigned S3 `PUT`, tek-mərhələli |
+| Lambda/MediaConvert HLS video | Video birbaşa S3-ə yüklənir, orijinal fayl kimi saxlanılır |
+| Ayrı `ImageUploader`/`VideoUploader` komponenti | Vahid `FileUpload.tsx` komponenti |
+| Sürükləyib-sıralama | **Var, təsdiqlənib** — `@cars/ui`-də `@dnd-kit` (bax §1.6) |
+
+> **Vacib xəbərdarlıq (mövcud memory qeydinə uyğun):** elan foto/video ölçü/keyfiyyət
+> qaydaları (`ListingMediaLimits` və s.) **toxunulmaz sayılır** — bu sənəd yalnız MEDIA.md-nin
+> köhnəlmiş hissələrini qeyd edir, real validasiya qaydalarını dəyişdirmək təklifi deyil.
+
+Yerli test üçün: `docs/S3-LOCAL-TEST.md` — dəqiq və işlək skript axını (`npm run
+s3:setup-dev`/`s3:verify`), `eu-central-1` dev bucket. **Diqqət:** production `.env` faylında
+`AWS_REGION=eu-north-1` yazılıb — dev sənədindəki `eu-central-1` ilə **fərqli region**, bu
+qəsdəndir (ayrı dev/prod bucket-lər), qarışdırılmamalıdır.
+
+---
+
+## 9. Vehicle Catalog
+
+`docs/VEHICLE_CATALOG.md` — **dəqiq və cari**, ən son 2026-08-01 tarixli audit daxil olmaqla.
+Əsas rəqəmlər (son doğrulama 2026-07-12, canlı ədədlər üçün `npm run catalog:coverage`
+işlədilməlidir): 364 marka, 5,761 model, 358 nəsil şardı, 9,748 nəsil, 13,100 modifikasiya.
+Smart cascade axını: Marka→Model→İl→Vəziyyət→Ban→Nəsil→Mühərrik→Ötürücü→Sürətlər
+qutusu→Modifikasiya→Yer sayı→Rəng→Bazar.
+
+---
+
+## 10. SEO
+
+`docs/SEO.md` — **dəqiq və cari**, `SEO_TODO.md` (2026-08-06/07 tarixli, geniş "done" siyahısı
+ilə) ilə üst-üstə düşür. Showroom/AI marketinq bağlı olduğu üçün `/dealers`, `/avtosalonlar`
+səhifələri evə yönləndirir (§13-dəki flag-lərə bağlı).
+
+---
+
+## 11. Testing & CI/CD
+
+`docs/TESTING.md` **əsasən dəqiqdir**, amma bir neçə ədəd bu sessiya ilə köhnəlib:
+
+| TESTING.md-nin dediyi | Real (bu gün doğrulanıb) |
+|---|---|
+| "125 tests" (backend) | **226 test** (39 test faylı) — bu sessiyada 47 yeni test əlavə olundu (dealer/salon/importer sistemi üçün, bax §6) |
+| E2E spec siyahısında 7 fayl | **10 fayl** mövcuddur — 3-ü sənədə əlavə edilməyib: `create-listing-comprehensive.spec.ts`, `contact-phone-reveal.spec.ts`, `create-listing-edge-cases.spec.ts` |
+| "Dealer-spesifik axınların avtomatik test örtüyü yoxdur" (§ Known follow-ups) | **Artıq VAR** — bu sessiyada tam örtük yazıldı (bax §6, §15) |
+
+Qalan hissə (backend test siyahısı, e2e auth helper-ləri, lint konfiqurasiyası, "Known
+follow-ups" 1-4) **dəqiq və günceldir**, dəyişməyib.
+
+Test piramidası: JUnit (backend, real Postgres-ə qarşı) → Vitest (frontend unit, hələ ki cəmi 2
+fayl — `FilterSuggestInput`, `PermissionGate`) → Playwright (e2e, 10 spec, öz workspace-i).
+
+Pre-push gate detalı §1.8-də.
+
+---
+
+## 12. İnfrastruktur / Deploy (AWS)
+
+`docs/AWS.md` ümumi "necə qurmalı" bələdçisidir (generic how-to) — konfiqurasiya nümunələri
+faydalıdır, amma "artıq edilib" statusunu göstərmir. **Faktiki canlı vəziyyət üçün mötəbər mənbə
+`docs/PROD_READINESS_TODO.md`-dir** (2026-07-30, davamlı yenilənən audit sənədi):
+
+| Komponent | Status |
+|---|---|
+| `avtoline.az` domeni, Route53 + ACM | ✅ Canlı |
+| `media.avtoline.az` — S3 + CloudFront | ✅ Canlı, CDN `d3tw27p17am0kc.cloudfront.net` |
+| Public app (`apps/public`) hosting | ✅ AWS Amplify-a bağlanıb (`avtoline.az`/`www`) |
+| Admin app (`admin.avtoline.az`) | ⚪ Addımlar verilib, **təsdiq gözlənilir** (bağlı olub-olmadığı dəqiq deyil) |
+| Backend hosting | AWS Elastic Beanstalk (`/actuator/health`-in "EB health check" üçün olması bunu göstərir — `docs/AWS.md` §8 EB bələdçisi ilə uyğundur) |
+| RDS avtomatik backup, CloudWatch alarm, Secrets Manager, admin WAF | ⚪ Statusu bilinmir — açıq sual olaraq qalır |
+
+Domain/routing detalları üçün `docs/DOMAINS.md` — **dəqiq və cari**.
+
+---
+
+## 13. Feature flag-lər (deaktiv məhsullar)
+
+`packages/shared/src/product/flags.ts` — 3 flag, üçü də **`false`**:
+
+```typescript
+PUBLIC_SHOWROOM_PROGRAM_ENABLED = false   // Salon vitrini/kataloq/onboarding UX
+PUBLIC_ORDER_LISTINGS_ENABLED = false     // "Sifarişlə" (by-order) elan axını
+PUBLIC_AI_FEATURES_ENABLED = false        // Alıcıya görünən AI qiymət analizi/smart search
+```
+
+Bu flag-lər söndürülü olsa da, §6-dakı Salon/İdxalçı **application pipeline-ı** (ərizə→admin
+təsdiq→profil qurma) işlək qalır — flag-lər yalnız ictimai vitrin/marketinq görünüşünü gizlədir,
+ərizə axınını bloklamır (`DashboardSidebar.tsx`-də flag söndürüldükdə belə nav item-in düzgün
+deqradasiya etdiyi təsdiqlənib).
+
+"Rəsmi" (`OFFICIAL_REPRESENTATIVE`) nişanı bunlardan **tam ayrıdır** — admin-in tək-tək elana
+verdiyi ayrı bir icazədir (`DealerBrandAuthorization`), bu flag-lərə bağlı deyil.
+
+---
+
+## 14. Sənədlərin doğruluq auditi
+
+Hər `docs/*.md` faylı kodla üzbəüz yoxlanıldı. Nəticə:
+
+| Sənəd | Status | Qeyd |
+|---|---|---|
+| `PRODUCT_STRATEGY.md` | 🟢 Cari | |
+| `PROD_READINESS_TODO.md` | 🟢 Cari | Ən mötəbər infra mənbəyi |
+| `SEO_TODO.md` | 🟢 Cari | |
+| `TELEGRAM_TODO.md` | 🟢 Cari, tam bitmiş | |
+| `AI.md` | 🟢 Cari | |
+| `DOMAINS.md` | 🟢 Cari | |
+| `I18N.md` | 🟢 Cari | |
+| `VEHICLE_CATALOG.md` | 🟢 Cari | |
+| `SEO.md` | 🟢 Cari | |
+| `NOTIFICATIONS.md` | 🟢 Cari (qərar sənədi, TODO-ları §15-ə köçürülüb) | |
+| `TELEGRAM.md` | 🟢 Cari | |
+| `BEST_PRACTICES.md` | 🟢 Əsasən cari (generic stil bələdçisi) | |
+| `S3-LOCAL-TEST.md` | 🟢 Cari | Region fərqi §8-də izah olunub |
+| `DEALERS.md` | 🟢 Bu sessiyada tam yenidən yazılıb, DB/kod qarşısında doğrulanıb | Hələ commit edilməyib |
+| `TESTING.md` | 🟡 Əsasən cari, rəqəmlər köhnəlib | Bax §11 |
+| `MONOREPO.md` | 🟡 Struktur konsepti düzgün, detallar köhnəlib | Bax §2 |
+| `ADMIN_ARCHITECTURE.md` | 🟡 Qismən köhnəlib | RTK Query, Axios yox — bax §4.2 |
+| `AUTH.md` | 🟡 Qismən köhnəlib | NextAuth iddiası yanlış, Telegram yoxdur — bax §5 |
+| `AWS.md` | 🟡 Generic bələdçi, "edilib" statusunu göstərmir | PROD_READINESS_TODO.md-yə istinad et |
+| `FRONTEND.md` | 🔴 Köhnəlib | NextAuth/TanStack/RHF+Zod/shadcn iddiaları yanlış — bax §4.1 |
+| `BACKEND.md` | 🔴 Qismən köhnəlib | `frontend/` qovluğu yoxdur, Testcontainers yoxdur |
+| `MEDIA.md` | 🔴 Əsasən xəyali/plan sənədi | TUS/Lambda/HLS yoxdur — bax §8 |
+| `README.md` (kök) | 🔴 Köhnəlib | `frontend/` qovluğu, NextAuth, "Phase 1 MVP" checklist-i tam işarəsiz (əslində tikilib) |
+| `LIMITS.md` | 🔴 §6-sı yanlış | `dealer_overrides` DB cədvəli var, amma **sıfır Java kodu** — heç bir entity/repository/service/admin UI yoxdur, tam passiv |
+| `DESIGN_SYSTEM.md` | ⚪ Cross-check edilməyib | Sonrakı auditdə yoxlanmalıdır |
+| `REALTIME.md` | 🟡 Arxitektura düzgün, kod nümunələri illüstrativ | Bax §7 |
+
+**Legend:** 🟢 kodla tam uyğun · 🟡 qismən köhnəlmiş, əsas struktur düzgün · 🔴 əhəmiyyətli
+hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
+
+---
+
+## 15. TODO tracker — görülüb / qalıb / səbəb
+
+### 15.1 Bu sessiyada TAM görülüb
+
+| # | İş | Səbəb / kontekst |
+|---|---|---|
+| 1 | Login telefon read-only, Salon telefon/whatsapp optional | Şəxsi və biznes əlaqə məlumatlarının qarışmaması |
+| 2 | Biznes ərizə formunda email → "Əlaqədar şəxs" bölməsinə köçürüldü | UX qruplaşdırması |
+| 3 | Salon preview tam-en, dashboard sidebar-sız, real profilə bənzər dizayn | Admin-in gördüyü preview real nəticəyə uyğun olmalıdır |
+| 4 | Təkrarlanan "Hazır" alt-yazısı silindi ("Təsdiqlənib" nişanının altında) | Lazımsız təkrar |
+| 5 | Account səhifəsindən lazımsız "Contact" bölməsi silindi | Account = yalnız hesab/username, Salon = ayrı (§6) |
+| 6 | Forma sıxlığı: yan-yana cütləşmə, ensiz/dar sütun stack-i düzəldildi | Standing rule (memory-ə yazılıb: `feedback-form-layout-density`) |
+| 7 | Admin: İdxalçı redaktə modalında Salon UI-si göstərilirdi (real bug) | `businessType` yoxlaması yox idi — düzəldildi (§6) |
+| 8 | Admin İdxalçı görünüşü: orijinal ərizə tam göstərilir | Yeni endpoint + paylaşılan komponent (§6) |
+| 9 | `.husky/pre-push` gate-i quraşdırıldı | "Testlər keçmədən push olmasın" tələbi (§1.8) |
+| 10 | Dealer/Salon/İdxalçı sisteminə 47 yeni backend test (226-a çatdı) | "Bütün case-lər test edilməlidir" tələbi |
+| 11 | `docs/DEALERS.md` tam yenidən yazıldı, DB/kod qarşısında doğrulanıb | Köhnə sənəd tam xəyali idi |
+| 12 | Bu sənəd (`docs/MASTER.md`) | Sizin bu tapşırığınız |
+
+### 15.2 Açıq — sizin qərarınız/əlinizlə (`PROD_READINESS_TODO.md`-dən, hələ dəyişməyib)
+
+| # | İş | Status |
+|---|---|---|
+| TODO-1 | SMS provider seçimi (AWS SNS AZ-da rəsmi dəstəklənmir, real test lazımdır) | Seçilməyib |
+| TODO-2 | ZeptoMail domeni doğrulanmayıb (`ZEPTOMAIL_TOKEN` boşdur) | Kod hazır, token gözlənilir |
+| TODO-3 | Email-verifikasiya axını (6 rəqəmli kod, OTP pattern-i ilə eyni) tikilməyib | Dizayn hazır (`NOTIFICATIONS.md` §4.1), kod yazılmayıb |
+| TODO-4 | Lokal `.env.local`-dəki `JWT_SECRET` qısadır | Yalnız local mühit, prod-a aid deyil |
+
+### 15.3 Qərar tələb edir (kod hazırdır, sadəcə seçim lazımdır)
+
+| # | İş | Status |
+|---|---|---|
+| TODO-5 | Frontend error monitoring (Sentry və s.) | Backend-də var, frontend-də yoxdur |
+| TODO-6 | Redis-i prod-da aktivləşdirmək (2+ instance-a keçmədən əvvəl) | Kod hazırdır (`RedisNotificationRelayTest`-lə təsdiqlənib), sadəcə `REDIS_ENABLED=true` + real Redis |
+| TODO-7 | S3 bucket adı `cars-media-dev` → `cars-media-prod` | Razılaşdırılıb, təxirə salınıb |
+| TODO-8 | `admin.avtoline.az` bağlantısı təsdiqlənməlidir | Addımlar verilib (§12) |
+| TODO-9 | RDS backup / CloudWatch alarm / Secrets Manager / admin WAF | Statusu bilinmir |
+
+### 15.4 Bu sessiyada aşkarlanan, hələ qərar verilməmiş yeni maddələr
+
+| # | İş | Səbəb |
+|---|---|---|
+| TODO-10 | `next-auth`, `react-hook-form`, `@hookform/resolvers` — public/admin-də 0 istifadəçili ölü asılılıqlar | Silinməsi bundle ölçüsünü azaldar, amma silinmə qərarı ayrıca verilməlidir (§1.4-1.5) |
+| TODO-11 | `docs/DEALERS.md`-in yenidən yazılışı hələ commit edilməyib | Sizin təsdiqinizi gözləyir |
+| TODO-12 | Köhnə/xəyali sənədlərin (README.md, FRONTEND.md, BACKEND.md, MEDIA.md, MONOREPO.md, LIMITS.md §6, ADMIN_ARCHITECTURE.md, AUTH.md) real koda uyğun yenilənməsi | §14-də tapılıb, hələ düzəldilməyib — böyük iş, ayrıca tapşırıq kimi planlaşdırılmalıdır |
+| TODO-13 | `TESTING.md`-in test rəqəmləri (125→226) və e2e spec siyahısı yenilənməlidir | §11-də tapılıb |
+| TODO-14 | `dealer_overrides` DB cədvəli — sıfır Java kodu, tam passiv | Ya kodla tamamlanmalı, ya cədvəl silinməli, ya sənəddən "gələcək fikir" kimi işarələnməli |
+
+### 15.5 Aşağı prioritet / indi lazım deyil (razılaşdırılıb)
+
+- `ORDER_LISTINGS_ENABLED=false` — sifarişlə elan axını test edilməyib, açılmazdan əvvəl yoxlanmalı.
+- `NotificationService.carApproved()`/`carRejected()`-ə email trigger — email-verifikasiya axını bitəndən sonra mənalıdır.
+- `EmailService`-i generic `send(templateKey, to, vars)` formasına keçirmək.
+- §13-dəki flag-lər (Showroom vitrini, Sifarişlə, AI marketinq) — məhsul qərarı ilə bağlıdır, bu sənədin əhatəsində deyil.
+
+---
+
+## 16. Bütün docs/ indeksi
+
+| Sənəd | Mövzu | Status (§14) |
+|---|---|---|
+| [`DEALERS.md`](./DEALERS.md) | Dealer/Salon/İdxalçı tam arxitekturası | 🟢 (commit gözləyir) |
+| [`PRODUCT_STRATEGY.md`](./PRODUCT_STRATEGY.md) | Məhsul strategiyası, hansı flag niyə söndürülüb | 🟢 |
+| [`PROD_READINESS_TODO.md`](./PROD_READINESS_TODO.md) | Canlıya çıxmazdan əvvəl açıq işlər | 🟢 |
+| [`SEO_TODO.md`](./SEO_TODO.md) | SEO iş tarixçəsi/statusu | 🟢 |
+| [`TELEGRAM_TODO.md`](./TELEGRAM_TODO.md) | Telegram OTP — tamamlanmış | 🟢 |
+| [`AI.md`](./AI.md) | Moderasiya AI pipeline-ı | 🟢 |
+| [`DOMAINS.md`](./DOMAINS.md) | Domain/env/CSP topologiyası | 🟢 |
+| [`I18N.md`](./I18N.md) | az/en/ru tərcümə sistemi | 🟢 |
+| [`VEHICLE_CATALOG.md`](./VEHICLE_CATALOG.md) | Marka/model/nəsil kataloqu | 🟢 |
+| [`SEO.md`](./SEO.md) | SEO strategiyası/implementasiyası | 🟢 |
+| [`NOTIFICATIONS.md`](./NOTIFICATIONS.md) | Bildiriş kanal qərarları | 🟢 |
+| [`TELEGRAM.md`](./TELEGRAM.md) | Telegram OTP texniki detalı | 🟢 |
+| [`BEST_PRACTICES.md`](./BEST_PRACTICES.md) | Ümumi kod stili | 🟢 |
+| [`S3-LOCAL-TEST.md`](./S3-LOCAL-TEST.md) | Lokal S3 test qurulumu | 🟢 |
+| [`TESTING.md`](./TESTING.md) | Test qatları, necə işə salmaq | 🟡 rəqəmlər köhnəlib |
+| [`MONOREPO.md`](./MONOREPO.md) | Monorepo strukturu | 🟡 detallar köhnəlib |
+| [`ADMIN_ARCHITECTURE.md`](./ADMIN_ARCHITECTURE.md) | Admin panel strukturu | 🟡 data-fetching qatı köhnəlib |
+| [`AUTH.md`](./AUTH.md) | Auth axını | 🟡 NextAuth iddiası yanlış |
+| [`AWS.md`](./AWS.md) | AWS necə qurmalı (generic) | 🟡 status göstərmir |
+| [`REALTIME.md`](./REALTIME.md) | WebSocket bildiriş arxitekturası | 🟡 kod nümunələri illüstrativ |
+| [`FRONTEND.md`](./FRONTEND.md) | Public app stack təsviri | 🔴 köhnəlib |
+| [`BACKEND.md`](./BACKEND.md) | Backend konvensiyaları | 🔴 qismən köhnəlib |
+| [`MEDIA.md`](./MEDIA.md) | Media upload pipeline-ı | 🔴 əsasən xəyali |
+| [`LIMITS.md`](./LIMITS.md) | Elan limitləri, override sistemi | 🔴 §6 yanlış |
+| [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) | Dizayn token-ləri | ⚪ doğrulanmayıb |
+| [`../README.md`](../README.md) | Layihə giriş sənədi | 🔴 köhnəlib |
+| [`../tasks/README.md`](../tasks/README.md) | İlkin faza-əsaslı tapşırıq planı | ⚪ tarixi arxiv, aktiv işə istinad üçün deyil |
+
+---
+
+*Bu sənəd `docs/DEALERS.md` ilə birlikdə oxunmalıdır (dealer/salon/importer üçün tam detal
+ordadır, burada təkrarlanmayıb). Növbəti böyük struktur dəyişikliyindən sonra §14/§15
+yenilənməlidir.*
