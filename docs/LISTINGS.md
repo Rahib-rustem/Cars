@@ -19,7 +19,7 @@
 | Əlaqə | `contactName`, `contactPhone`, `contactEmail` — **hesab profilindən fərqli ola bilər** |
 | **Görüntü** | `viewCount` (default 0) |
 | **Bump** | `bumpedAt` (nullable) — uyğunluq `max(createdAt, bumpedAt) + 24saat` ilə hesablanır |
-| Nişanlar | `isOfficial`, `hasShowroom`, `vinVerified`, `availableByOrder`, `creditAvailable`, `creditRate`, `barterPossible` |
+| Nişanlar | `isOfficial`, `hasShowroom`, `vinVerified`, `availableByOrder`, `creditAvailable`, `creditRate`, `barterPossible` — **`hasShowroom` (Salon) və `availableByOrder` (Sifarişlə) qarşılıqlı-istisnadır, bax aşağı** |
 | Tarixçə | `hasHit`, `painted`, `forParts` |
 | **Qiymət intellekti** | `priceBadge`, `estimatedFairPrice`, `priceBadgeUpdatedAt` — **"gecə hesablanır" şərhi var, AMMA heç bir scheduled job onları çağırmır (bax §9) — hazırda ölü sütunlardır** |
 | SEO/moderasiya | `slug` (unikal), `rejectionReason` |
@@ -33,6 +33,17 @@
 
 **Silmə: HARD DELETE.** `CarStatus`-da `DELETED` yoxdur — `deleteCar`/`deleteCarAsAdmin` sətri
 tam DB-dən silir (əvvəlcə media obyektlərini S3/local-dan təmizləyir).
+
+> **Salon vs Sifarişlə — qarşılıqlı istisna (2026-08-09 real-data QA-da təsdiqlənib, bax
+> `QA_REAL_DATA_FINDINGS.md`):** `CarService.java`-da HƏM yaratma (`saveNewCar`), HƏM redaktə
+> (`applyCarUpdate`) yolunda eyni şərhlə (`"Salon and Sifarişlə are mutually exclusive labels"`)
+> tətbiq olunub — `availableByOrder=true` olan istənilən elanda `hasShowroom` **məcburi
+> `false`** qoyulur, dealer-in salonu aktiv olsa belə. Bu, admin-create/update yolunu da əhatə
+> edir, heç bir bypass yoxdur. Eligibility tərəfi isə simmetrikdir —
+> `isEligibleOrderBusiness(dealer)` = `businessType==IMPORTER` **VƏ YA** `dealer.isSalonActive()`
+> — yəni admin aktiv Salon dealer-inə də konkret marka üçün `ORDER_LISTING` icazəsi verə bilər
+> (bax `DEALERS.md` "Rəsmi"/brand-authorization bölməsi); sadəcə O KONKRET elanda Salon nişanı
+> gizlənir, dealer-in digər elanlarında qalır.
 
 ---
 

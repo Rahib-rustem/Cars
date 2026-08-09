@@ -28,6 +28,7 @@
     "import:listings:dry": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a; PY=scripts/.venv/bin/python3; if [ ! -x \"$PY\" ]; then python3 -m venv scripts/.venv && scripts/.venv/bin/pip install -q Pillow; fi; PYTHONUNBUFFERED=1 \"$PY\" scripts/import-external-listings.py --dry-run --limit 3 \"$@\"' bash",
     "seed:salons": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/seed-real-salons.py \"$@\"' bash",
     "seed:business-apps": "python3 scripts/seed-business-applications.py --reset-dealers",
+    "qa:dealer-importer": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/qa-dealer-importer-e2e.py \"$@\"' bash",
     "import:autowini": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py \"$@\"' bash",
     "import:autowini:dry": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && python3 scripts/import-autowini.py --dry-run --limit 3 \"$@\"' bash",
     "catalog:fetch": "python3 scripts/fetch-external-catalog.py",

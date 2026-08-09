@@ -330,7 +330,7 @@ ilk dəfə tam sənədləşdirildi — hər biri kod/DB qarşısında doğrulanm
 
 | Sənəd | Flow | Əsas nüanslar |
 |---|---|---|
-| [`LISTINGS.md`](./LISTINGS.md) | Elan yaratma→AI+admin moderasiya→status→bump→görüntü→telefon reveal→qiymət | `priceBadge` ölü sütundur (heç bir scheduled job yoxdur); görüntü beacon-unda rate-limit yoxdur; `PATCH /cars/{id}/status` nəzarətsiz arxa qapıdır |
+| [`LISTINGS.md`](./LISTINGS.md) | Elan yaratma→AI+admin moderasiya→status→bump→görüntü→telefon reveal→qiymət | `priceBadge` ölü sütundur (heç bir scheduled job yoxdur); görüntü beacon-unda rate-limit yoxdur; `PATCH /cars/{id}/status` nəzarətsiz arxa qapıdır; Salon+Sifarişlə nişanları qəsdən qarşılıqlı-istisnadır (real-data QA ilə təsdiqlənib, bax `QA_REAL_DATA_FINDINGS.md`) |
 | [`ADMIN.md`](./ADMIN.md) | İcazə/rol sistemi, əl ilə moderasiya növbəsi, istifadəçi idarəsi, statistika, ilk-admin bootstrap-ı | Bootstrap qapısı bir dəfədən sonra əbədi bağlanır |
 | [`INQUIRY.md`](./INQUIRY.md) | Alıcı-satıcı mesajlaşması | `canSend` sahəsi və `INQUIRY_AWAITING_REPLY` xəta kodu ölü kod-dur |
 | [`FAVORITES.md`](./FAVORITES.md) | Sevimlilər | Anonim istifadəçi üçün tam `localStorage`-based, backend-siz rejim; giriş edəndə avtomatik sinxronizasiya |
@@ -585,6 +585,19 @@ hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 | TODO-20 | Hesab silinəndə (`purgeUserData`) istifadəçinin **satıcı** kimi iştirak etdiyi inquiry thread-ləri üçün açıq silmə addımı görünmür (yalnız alıcı-thread-ləri açıq silinir) | `ACCOUNT.md` §5 — kod-səviyyəli aydınlaşdırma tələb edir |
 | TODO-21 | `location`/`dashboard` modulları üçün ayrıca sənəd yoxdur (kiçik olduqları üçün böyük sənədlərə fold edilib) | §3-də qeyd olunub — lazım gələrsə ayrıca sənəd açıla bilər |
 
+### 16.5b Bu sessiyada aşkarlanan yeni maddələr (real-data QA-dan, 2026-08-09 — bax `QA_REAL_DATA_FINDINGS.md`)
+
+| # | İş | Səbəb |
+|---|---|---|
+| TODO-22 | Telefon validasiyası (`^\+?[0-9]{7,15}$`, OTP endpoint-lərində) real AZ mobil operator prefikslərini (050/051/055/070/077/099, ölkə kodu ilə/onsuz) yoxlamır — istənilən 7-15 rəqəm qəbul olunur | İstifadəçi qeydi, real formatların gücləndirilməsi lazımdır |
+| TODO-23 | `DealerTier` (`TIER_1`/`TIER_2`) — admin salon-review təsdiqləyəndə avtomatik `TIER_2`-yə keçir, amma heç bir yerdə davranış fərqi yaratmır (`findByTier()` istifadə olunmur) | `dealer_overrides`-ə bənzər, kiçik miqyaslı dormant sahə |
+
+**Müsbət təsdiqlər (bug DEYİL, sadəcə qeyd):** real-data QA sessiyası (7 mərhələ: real
+salon+idxalçı ərizələri, admin təsdiq/rədd, real loqo/cover idxalı, real elan idxalı, çox-alıcılı
+mesajlaşma, bildirişlər, "Sifarişlə" flag-inin admin daxil hər kəsə bağlı olması) **heç bir
+kritik bug tapmadı** — bax `QA_REAL_DATA_FINDINGS.md` tam nəticə üçün. Təkrar doğrulama üçün:
+`npm run qa:dealer-importer -- --phase all`.
+
 ### 16.6 Aşağı prioritet / indi lazım deyil (razılaşdırılıb)
 
 - `ORDER_LISTINGS_ENABLED=false` — sifarişlə elan axını test edilməyib, açılmazdan əvvəl yoxlanmalı.
@@ -634,6 +647,7 @@ hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 | [`../README.md`](../README.md) | Layihə giriş sənədi | 🔴 köhnəlib |
 | [`../tasks/README.md`](../tasks/README.md) | İlkin faza-əsaslı tapşırıq planı | ⚪ tarixi arxiv, aktiv işə istinad üçün deyil |
 | [`MOBILE_APP_TODO.md`](./MOBILE_APP_TODO.md) | Gələcək mobil app (Flutter) planlaşdırması | 📋 Planlaşdırma — kod hələ yoxdur, başlama tarixi təyin edilməyib |
+| [`QA_REAL_DATA_FINDINGS.md`](./QA_REAL_DATA_FINDINGS.md) | Real-data (turbo.az) Dealer+İmporter E2E QA nəticələri, 2026-08-09 | 🟢 Yeni — bax `scripts/qa-dealer-importer-e2e.py` |
 
 ---
 
