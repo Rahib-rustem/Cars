@@ -9,18 +9,21 @@ import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkelet
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { ListingImage } from '@/shared/components/ListingImage';
-import { dealersApi } from '../services/dealersApi';
+import { serverApiGet } from '@/shared/libs/api/server';
 import { DealerContactCard } from '../components/DealerContactCard';
 import { DealerCoverSlider } from '../components/DealerCoverSlider';
 import { DealerListingGrid } from '../components/DealerListingGrid';
 
-
+/**
+ * `dealersApi` (in ../services/dealersApi.ts) wraps the browser-only `apiClient`
+ * (relative `/api` baseURL, resolved by the browser/Next rewrite) — it has no host to
+ * resolve against from a server component, so it silently fails here. Use `serverApiGet`
+ * (absolute NEXT_PUBLIC_API_URL) instead, matching every other SSR data-fetch in this app.
+ */
 export async function getDealer(slug: string): Promise<DealerPublic | null> {
   try {
     const isId = /^\d+$/.test(slug);
-    return isId
-      ? await dealersApi.getById(Number(slug))
-      : await dealersApi.getBySlug(slug);
+    return await serverApiGet<DealerPublic>(isId ? `/dealers/${slug}` : `/dealers/slug/${slug}`);
   } catch {
     return null;
   }

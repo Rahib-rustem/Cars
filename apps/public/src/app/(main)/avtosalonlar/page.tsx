@@ -1,11 +1,23 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { DealersListView } from '@/modules/dealers/views/DealersListView';
+import { absoluteUrl } from '@cars/shared/seo';
+import { getServerT } from '@/shared/i18n/getServerT';
 
-/** Avtosalonlar catalog temporarily disabled in the public app. */
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerT();
+  return {
+    title: t('dealers.page.title'),
+    description: t('dealers.page.desc'),
+    alternates: { canonical: absoluteUrl('/avtosalonlar') },
+    robots: { index: true, follow: true },
+  };
+}
 
-export default function AvtosalonlarRedirectPage() {
-  redirect('/');
+interface PageProps {
+  searchParams: Promise<Record<string, string>>;
+}
+
+export default async function AvtosalonlarPage({ searchParams }: PageProps) {
+  const params = await searchParams;
+  return <DealersListView searchParams={params} />;
 }

@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { dealersApi } from '../services/dealersApi';
+import { serverApiGet } from '@/shared/libs/api/server';
 import { DealerCard, DealerCardSkeleton } from '../components/DealerCard';
 import { Button, EmptyState, Input, Select } from '@/design-system';
 import { getServerT } from '@/shared/i18n/getServerT';
@@ -27,7 +27,7 @@ function hrefFor(page: number, search: string, sort: string) {
   if (search) params.set('search', search);
   if (sort && sort !== 'name_asc') params.set('sort', sort);
   const q = params.toString();
-  return q ? `/dealers?${q}` : '/avtosalonlar';
+  return q ? `/avtosalonlar?${q}` : '/avtosalonlar';
 }
 
 async function DealersGrid({
@@ -47,12 +47,13 @@ async function DealersGrid({
   };
 
   try {
-    result = await dealersApi.getAll({
-      page,
-      size: 12,
+    const qs = new URLSearchParams({
+      page: String(page),
+      size: '12',
       sort: buildSort(sort),
       ...(search ? { search } : {}),
     });
+    result = await serverApiGet<Page<DealerPublic>>(`/dealers?${qs.toString()}`);
   } catch { /* empty */ }
 
   if (result.empty) {

@@ -1,4 +1,4 @@
-import { apiClient } from '@/shared/libs/api';
+import { serverApiGet } from '@/shared/libs/api/server';
 import type { Car, Page } from '@cars/types';
 import { EmptyState } from '@/design-system';
 import { getServerT } from '@/shared/i18n/getServerT';
@@ -20,10 +20,13 @@ export async function DealerListingGrid({ dealerId, page = 0 }: Props) {
   };
 
   try {
-    const res = await apiClient.get<Page<Car>>(`/cars/dealer/${dealerId}`, {
-      params: { status: 'ACTIVE', page, size: 12, sort: 'createdAt,desc' },
+    const qs = new URLSearchParams({
+      status: 'ACTIVE',
+      page: String(page),
+      size: '12',
+      sort: 'createdAt,desc',
     });
-    result = res.data;
+    result = await serverApiGet<Page<Car>>(`/cars/dealer/${dealerId}?${qs.toString()}`);
   } catch { /* empty state below */ }
 
   if (result.empty) {
