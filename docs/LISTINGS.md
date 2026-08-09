@@ -1,0 +1,264 @@
+# Listings — Elan Həyat Dövrü (Yaratma → Moderasiya → Status → Bump/Görüntü/Telefon)
+
+> Kodla doğrulanıb: `backend/src/main/java/com/cars/car/`, `backend/src/main/java/com/cars/ai/`,
+> Flyway `V1`, `V2`, `V13`, `V23`, `V24`, `V52`, `V59`, testlər:
+> `CarSpecificationTest`, `CarServiceIntegrationTest`, `CarServiceMediaTest`,
+> `ListingModerationPipelineTest`, `MediaServiceValidationTest`, `MediaServiceCdnUrlTest`,
+> `AdminModerationServiceTest`. Admin-tərəfli əl ilə moderasiya əməliyyatları üçün bax
+> [`ADMIN.md`](./ADMIN.md) §2. AI provayder detalları üçün bax [`AI.md`](./AI.md).
+
+---
+
+## 1. Data modeli (`Car` entity, `cars` cədvəli)
+
+| Qrup | Sahələr |
+|---|---|
+| Əsas | `make`, `model`, `year`, `price`, `priceCurrency` (default `AZN`), `mileage`, `mileageUnit` (default `km`, həmişə km kimi saxlanılır), `color`, `fuelType`, `transmission`, `condition` |
+| Status | `status` (default `PENDING_REVIEW`) |
+| Spesifikasiya | `bodyType`, `engineSize`, `horsepower`, `doors`, `seats`, `generationId`, `modificationId`, `drivetrain`, `marketId`, `extras`, `description`, `vin`, `location`, `country` |
+| Əlaqə | `contactName`, `contactPhone`, `contactEmail` — **hesab profilindən fərqli ola bilər** |
+| **Görüntü** | `viewCount` (default 0) |
+| **Bump** | `bumpedAt` (nullable) — uyğunluq `max(createdAt, bumpedAt) + 24saat` ilə hesablanır |
+| Nişanlar | `isOfficial`, `hasShowroom`, `vinVerified`, `availableByOrder`, `creditAvailable`, `creditRate`, `barterPossible` |
+| Tarixçə | `hasHit`, `painted`, `forParts` |
+| **Qiymət intellekti** | `priceBadge`, `estimatedFairPrice`, `priceBadgeUpdatedAt` — **"gecə hesablanır" şərhi var, AMMA heç bir scheduled job onları çağırmır (bax §9) — hazırda ölü sütunlardır** |
+| SEO/moderasiya | `slug` (unikal), `rejectionReason` |
+| **Moderasiya audit** | `moderationDecision`, `moderationProvider`, `moderationConfidence`, `moderationCheckedAt`, `moderationRawJson` (jsonb) |
+| Əlaqələr | `dealer` (opsional), `owner` (fərdi satıcı), `media` (cascade ALL), `inquiries` (cascade ALL) |
+
+**Miqrasiya tarixçəsi:** `V1` (əsas cədvəl) → `V2` (nişanlar, `slug`, `rejection_reason`) → `V13`
+(kataloq sahələri) → `V23` (moderasiya audit + `ai_moderation_events` cədvəli +
+`users.listing_trust`) → `V24` (valyuta/vəziyyət/əlaqə) → `V52` (mileage vahidi) → `V59`
+(`bumped_at`, bu sessiyada əlavə edilib).
+
+**Silmə: HARD DELETE.** `CarStatus`-da `DELETED` yoxdur — `deleteCar`/`deleteCarAsAdmin` sətri
+tam DB-dən silir (əvvəlcə media obyektlərini S3/local-dan təmizləyir).
+
+---
+
+## 2. Status state machine
+
+`CarStatus`: `PENDING_REVIEW` · `ACTIVE` · `SOLD` · `REJECTED` · `ARCHIVED`
+
+| Keçid | Necə | Kim |
+|---|---|---|
+| (yeni) → `PENDING_REVIEW` | Adi yaratma | İstifadəçi/dealer |
+| (yeni) → `ACTIVE` birbaşa | Admin-created (`POST /admin/cars`) — **moderasiyanı keçir** | Admin |
+| istənilən → `PENDING_REVIEW` | **Hər edit statusu sıfırlayır**, yenidən moderasiyaya göndərir | Sahib/admin |
+| `PENDING_REVIEW` → `ACTIVE` | AI trust-gate keçəndə avtomatik, ya da admin "Təsdiqlə" | AI/Admin |
+| `PENDING_REVIEW` → `REJECTED` | AI rədd edir, ya da admin "Rədd et" (səbəb məcburidir) | AI/Admin |
+| `ACTIVE`/istənilən → `SOLD` | Yalnız sahib | Sahib |
+| istənilən → `ARCHIVED` | Yalnız admin | Admin |
+| istənilən → silinib | Hard delete, sahib və ya admin | Sahib/Admin |
+
+**Diqqət — nəzarətsiz "arxa qapı":** `PATCH /api/cars/{id}/status` (yalnız `ADMIN`) status-u
+**heç bir keçid yoxlaması olmadan** istənilən dəyərə qoyur (məs. `ACTIVE→PENDING_REVIEW` birbaşa
+mümkündür) — yuxarıdakı "rəsmi" `approve`/`reject`/`archive` endpoint-lərindən tam ayrı, paralel
+bir yoldur. Qarışıqlıq yaratmasın deyə açıq qeyd olunur.
+
+---
+
+## 3. Yaratma axını
+
+`POST /api/cars` (`DEALER`/`BUYER`/`ADMIN`) → `CreateCarRequest` validasiyası (make/model/il
+1900–2030/qiymət>0/kilometraj≥0/rəng/yanacaq/sürətlər qutusu/vəziyyət/əlaqə adı/telefon
+`+994XXXXXXXXX`/`ListingMediaLimits.MIN_IMAGES`–`MAX_IMAGES` arası şəkil məcburidir) →
+`CarService.saveNewCar`:
+
+1. Vəziyyət bayraqlarının uyğunluğu yoxlanılır (NEW vəziyyətdə `hasHit`/`painted`/`forParts`
+   ola bilməz).
+2. Sətir saxlanılır, slug yaradılır, yeni şəkillər watermark-lanır.
+3. `notifyReview=true`-dursa (adi yaratma/edit üçün belədir, admin-yaratma üçün yox) →
+   satıcıya "nəzərdən keçirilir" bildirişi, sonra **transaction commit-dən SONRA**
+   (`TransactionSynchronization.afterCommit`) async moderasiya planlaşdırılır.
+4. Moderasiya `@Async("moderationExecutor")` ilə tam ayrı thread-də işləyir — sorğu dərhal
+   `PENDING_REVIEW` ilə qayıdır, nəticə yalnız bildirişlə çatdırılır.
+
+---
+
+## 4. Moderasiya pipeline-ı (`ListingModerationService.moderateAfterSubmit`)
+
+Ardıcıl mərhələlər (hər biri `ai_moderation_events` cədvəlinə bir audit sətri yazır —
+`stage`+`decision`+provider+xərc/latency+səbəb kodları):
+
+**Mərhələ 1 — Sərt qaydalar (`ListingRuleChecker`)** — AI aktiv olub-olmamasından asılı olmayaraq
+həmişə işləyir. Uğursuz olarsa **birbaşa RƏDD** (heç vaxt avto-təsdiq): min şəkil (3 adi/7
+sifarişlə), max şəkil (20 fərdi/48 dealer), max video (1), qiymət aralığı (0–5,000,000 AZN),
+kataloq (make/model/il), il aralığı (1950–bu il+1), kilometraj, spesifikasiya, rəng, yer,
+telefon, təsvirdə əlaqə/link aşkarlanması, "ilkin ödəniş" dilində qiymət.
+
+**Mərhələ 1b — Qiymət kənarlaşması (`PriceOutlierService`)** — heç vaxt avto-rədd etmir, sadəcə
+`REVIEW`-a göndərir (median × 0.35–3.00 aralığından kənar, zədəli/rənglənmişdə aralıq 0.10-a
+qədər daralır; ən azı 5 müqayisə lazımdır, olmasa keçilir).
+
+**Mərhələ 2 — Təhlükəsizlik (OpenAI Moderation, `omni-moderation-latest`, pulsuz)** — mətn
+yoxlanılır (make+model+yer+təsvir). `flagged=true` → dərhal RƏDD, **Policy mərhələsi tam
+keçilir**. Açar konfiqurasiya olunmayıbsa sakitcə keçilir.
+
+**Mərhələ 3 — Policy (Gemini əsas, OpenAI fallback)**:
+- Əsas: Gemini (`gemini-flash-latest`) — şəkillər (6-yə qədər, hər biri ≤1.5MB) + video (≤8MB)
+  göndərilir. Brend uyğunsuzluğu, ekran görüntüsü/watermark/əlaqəsiz media, bulanıqlıq yoxlanılır.
+- Gemini mövcud deyilsə **və** `openai_fallback_enabled=true` (default true) → OpenAI
+  `gpt-4o-mini` — **YALNIZ MƏTN, şəkil/video görmür**, prompt-da açıq deyilib "heç vaxt APPROVE
+  qaytarma".
+- **Hər iki AI provayder aşağı olarsa** → `PENDING_REVIEW`-da qalır, `FAILED` statusu ilə —
+  heç vaxt avto-qərar vermir (test: `bothAiProvidersDown_staysPendingNeverAutoDecides`).
+- Video varsa amma yoxlana bilməyibsə, APPROVE nəticəsi `REVIEW`-a düşürülür (`VIDEO_UNVERIFIED`).
+
+**Mərhələ 4 — Etibar qapısı (yalnız AI APPROVE olanda)**: avto-dərc üçün İKİSİ də lazımdır:
+`moderation_auto_publish_trusted=true` (default true) **VƏ** satıcının `listingTrust=TRUSTED`.
+İkisi də doğrudursa → `ACTIVE`. Əks halda AI təsdiq edib olsa da admin növbəsində gözləyir.
+
+**AI söndürülübsə** (`app.ai.moderation.enabled=false` və ya `ai_settings.ai_moderation_enabled`
+DB-də false) — qaydalar yenə işləyir, AI tam keçilir, **həmişə** `REVIEW`-a (admin növbəsinə)
+göndərilir, heç vaxt avto-dərc etmir.
+
+**Vacib qayda:** AI-nin avto-rəddi heç vaxt abuse-strike sayılmır — yalnız insan admin AI-nin
+təklif etdiyi kodu təsdiqləyərək rədd etsə say artır (bax `ADMIN.md` §2 və §10 aşağıda).
+
+---
+
+## 5. Bump (pulsuz gündəlik yuxarı çəkmə)
+
+`POST /api/cars/{id}/bump` — yalnız sahib, yalnız `ACTIVE` statuslu elan. Cooldown: **24 saat**,
+`max(createdAt, bumpedAt) + 24h`-dan hesablanır (yeni elan dərhal bump edilə bilməz — anchor
+`createdAt`-dır). Uyğun deyilsə `429 LISTING_BUMP_NOT_ELIGIBLE`, cavabda `nextEligibleAt`.
+Uğurlu olduqda `bumpedAt=indi`, frontend cache revalidasiya olunur.
+
+---
+
+## 6. Görüntü sayğacı
+
+`POST /api/cars/{id}/view` — **tam açıq, autentifikasiyasız, rate-limit YOXDUR** (contact-reveal-dən
+fərqli olaraq). Yalnız `ACTIVE`/`SOLD` elanlar üçün artır (bulk `UPDATE`, entity-ni refresh
+etmir). Ayrıca `getCarById` da (owner/admin olmayan görüntüləyici üçün) sayır; `getCarBySlug`
+**saymır** (60 saniyəlik server cache-i olduğu üçün, əks halda az sayılardı).
+
+---
+
+## 7. Telefon reveal
+
+`GET /api/cars/{id}/contact-phone` — açıq, IP-based rate-limit: `app.contact-reveal.ip-max`
+(default **30**) / `app.contact-reveal.ip-window-minutes` (default **10**) — bütün elanlar üzrə
+ümumi, elan-spesifik deyil. Fallback ardıcıllığı: elanın öz `contactPhone`-u → dealer telefonu →
+sahibin telefonu. `PhoneMask` maskalama məntiqi frontend-in `obfuscatePhone()`-u ilə **eynidir**
+(≤6 rəqəm → tam maska; əks halda ilk 4 + `•` + son 3).
+
+---
+
+## 8. Qiymət qiymətləndirməsi
+
+`POST /api/cars/price-assessment` — açıq, tövsiyə xarakterlidir, elanı bloklamır. Median × 0.35–3.0
+aralığından kənara çıxanda `outlier=true` qaytarır (§4-dəki eyni `PriceOutlierService`).
+
+**Frontend-də UI göstərilmir:** `PUBLIC_AI_FEATURES_ENABLED=false` olduğu üçün
+`Step2Specs.tsx`-dəki AI-təklif paneli gizlədilib (endpoint özü işləkdir, sadəcə UI söndürülüb).
+
+**§1-dəki `priceBadge`/`estimatedFairPrice` ilə QARIŞDIRILMASIN** — bu tamam fərqli, canlı işləyən
+bir advisory endpoint-dir; `priceBadge` isə (gecə hesablanmalı olan, amma heç bir scheduled job-u
+olmayan) ayrı, ölü xüsusiyyətdir.
+
+---
+
+## 9. Sui-istifadə qoruması (`ListingAbuseGuard`)
+
+**Yaratmadan əvvəl** (`assertCanCreate`): hesab söndürülübsə (403), saatda ≤5/gündə ≤10 yeni elan
+(429), eyni anda ≤5 gözləyən elan (429), **eyni satıcının** VIN təkrarı və ya
+make+model+il+kilometraj təkrarı (409 `LISTING_DUPLICATE` — **yalnız eyni satıcı daxilində**,
+fərqli satıcılar arası VIN yoxlaması YOXDUR).
+
+**Admin rəddindən sonra** (`onModerationReject`, yalnız insan admin rəddi zamanı çağırılır):
+sabit "strike" kod siyahısı (SAFETY_FLAGGED, NSFW, SCAM, STOLEN, FAKE_PHOTOS, WATERMARK və s.) —
+forma səhvləri (min şəkil, brend uyğunsuzluğu, qiymət) strike sayılmır. `app.listing.abuse.max-strikes`
+(default 3) 48 saat pəncərəsində dolarsa hesab söndürülür (`enabled=false`, `disabled=true`) və
+bütün refresh token-lər ləğv edilir. Adminlər özləri strike-dan azaddır.
+
+---
+
+## 10. Axtarış/filtr (`CarSpecification`)
+
+Bütün filtrlər **AND** ilə birləşir (OR yoxdur). **Status filtri verilməzsə default `ACTIVE`**
+— ictimai axtarış (`GET /api/cars`) həmişə yalnız `ACTIVE` görür, başqa status heç vaxt sızmır.
+Dəstəklənən filtrlər: make/model (LIKE), il/qiymət/kilometraj aralığı, yanacaq/sürətlər
+qutusu/vəziyyət (dəqiq), ban növü (prefiks-LIKE), yer, kredit/barter/rəsmi/sürücülük bayraqları,
+rəng/ötürücü (LIKE), mühərrik/güc aralığı, yer sayı/qapı (dəqiq), bazar, satıcı tipi
+(dealer/private), əlavələr (çox-LIKE), hasHit/painted/forParts (üç-halli: true/false-və-ya-null).
+
+---
+
+## 11. Slug
+
+`CarSlugIdPrefixMigrator` — **hər tətbiq açılışında** işləyir (bir dəfəlik miqrasiya deyil,
+idempotent yoxlama), köhnə `make-model-il-id` formatını `id-make-model-il`-ə çevirir. Səhvlər
+loglanır, açılışı dayandırmır. Oxşar, tənbəl (lazy) versiyası hər oxuma zamanı da işləyir
+(`ensureCanonicalSlug`).
+
+---
+
+## 12. Frontend fayl xəritəsi
+
+**Elan yaratma** (`apps/public/src/modules/dashboard/`): `views/CreateListingView.tsx` (əsas
+konteyner) + `components/create-listing/` altında `Step2Specs.tsx`, `Step3Media.tsx`,
+`Step4Review.tsx`, `ListingDetailsForm.tsx`, `ListingContactFields.tsx`,
+`ListingPriceLocationSection.tsx`, `VehicleConditionFields.tsx`, `PublishOtpModal.tsx`,
+`ListingResultModal.tsx`. Kataloq-kaskad pikerləri (bax `VEHICLE_CATALOG.md`): `MakePicker.tsx`,
+`ModelPickerPanel.tsx`, `GenerationPicker.tsx`, `ModificationPicker.tsx`,
+`useVehicleCascadeProfile.ts` və s.
+
+**Elan görüntüləmə** (`apps/public/src/modules/cars/`): `views/CarDetailView.tsx`,
+`views/CarsListView.tsx`, `views/CatalogHubView.tsx`, `components/ContactSellerSection.tsx`.
+
+---
+
+## 13. Test örtüyü
+
+| Test | Nəyi sübut edir |
+|---|---|
+| `CarSpecificationTest` | Filtrlərin AND ilə düzgün birləşməsi, qeyri-ACTIVE-in sızmaması |
+| `CarServiceIntegrationTest` | Tam yaşam dövrü: yarat→(təsdiq)→redaktə→satılıb/sil, sahiblik qaydaları |
+| `CarServiceMediaTest` | Watermark idempotentliyi — dəyişməyən şəkillər təkrar damğalanmır |
+| `ListingModerationPipelineTest` | Hər mərhələnin qərarının sətrə tətbiqi (mock AI, real qaydalar) |
+| `MediaServiceValidationTest` | Presign tip/ölçü, path-traversal, sahiblik yoxlamaları |
+| `MediaServiceCdnUrlTest` | CDN vs köhnə S3 URL-lərinin eyni açara uzlaşması |
+| `AdminModerationServiceTest` | Admin əl ilə moderasiya (bax `ADMIN.md`) |
+
+**Test olunmayan/bilinməyən:** `ListingAbuseGuard`-ın yaratmadan-əvvəl qapıları,
+`ContactRevealRateLimiter`, `PhoneMask`, `PriceOutlierService`, `CarSlugIdPrefixMigrator` üçün
+ayrıca test faylı tapılmadı — yalnız `CarServiceIntegrationTest`/`AdminModerationServiceTest`
+daxilində dolayı əhatə var.
+
+---
+
+## 14. REST API
+
+| Metod | Path | Auth | Təyinat |
+|---|---|---|---|
+| GET | `/api/cars` | açıq | Axtarış/siyahı (həmişə ACTIVE-only) |
+| GET | `/api/cars/slug/{slug}` | açıq (+ opsional principal) | Slug ilə detal |
+| GET | `/api/cars/{id}` | açıq (+ opsional principal) | ID ilə detal |
+| GET | `/api/cars/{id}/contact-phone` | açıq, IP rate-limit | Telefonu aç |
+| POST | `/api/cars/{id}/view` | açıq | Görüntü sayğacı (beacon) |
+| POST | `/api/cars/price-assessment` | açıq | Qiymət kənarlaşması yoxlaması |
+| POST | `/api/cars` | `DEALER`/`BUYER`/`ADMIN` | Elan yarat |
+| PUT | `/api/cars/{id}` | eyni, sahib | Redaktə (→ `PENDING_REVIEW`) |
+| DELETE | `/api/cars/{id}` | eyni, sahib/admin | Hard delete |
+| PATCH | `/api/cars/{id}/sold` | eyni, sahib | → `SOLD` |
+| POST | `/api/cars/{id}/bump` | eyni, sahib | Pulsuz gündəlik bump |
+| PATCH | `/api/cars/{id}/status` | `ADMIN` | **Nəzarətsiz** raw status override |
+| GET | `/api/cars/dealer/{dealerId}` | açıq | Dealer-in ictimai vitrini |
+
+Admin-tərəfli `approve`/`reject`/`archive`/bulk/CRUD endpoint-ləri üçün bax
+[`ADMIN.md`](./ADMIN.md) §2.
+
+---
+
+## 15. Bilinən boşluqlar (açıq qeyd olunur, gizlədilmir)
+
+1. `priceBadge`/`estimatedFairPrice`/`priceBadgeUpdatedAt` və
+   `findCarsNeedingPriceBadgeUpdate()` sorğusu mövcuddur, amma **heç bir `@Scheduled` job onları
+   çağırmır** — "gecə hesablanır" şərhi hazırda gerçək deyil.
+2. Görüntü sayğacı beacon-unda **heç bir rate-limit yoxdur** — istənilən qədər tez-tez
+   çağırıla bilər.
+3. `PATCH /api/cars/{id}/status` keçid qaydası yoxlamadan istənilən statusa keçirir — "rəsmi"
+   approve/reject/archive yoluna paralel, nəzarətsiz arxa qapı.
+4. Sui-istifadə eyni-satıcı-daxili yoxlanılır, fərqli satıcılar arası VIN təkrarı aşkarlanmır.

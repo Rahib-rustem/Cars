@@ -1,16 +1,18 @@
 # Avtoline — Master Sənəd (Platforma Vəziyyəti, Tech Stack, TODO)
 
-> **Bu sənəd nədir:** `docs/` qovluğundakı bütün digər sənədlərin (24 fayl) və `tasks/README.md`-in
+> **Bu sənəd nədir:** `docs/` qovluğundakı bütün digər sənədlərin (31 fayl) və `tasks/README.md`-in
 > **yekunu**. Məqsəd — layihə haqqında hər şeyi (tech stack, arxitektura, nə edilib, nə qalıb, niyə)
 > TƏK yerdə, sual yaratmayacaq dəqiqliklə qeyd etmək.
 >
 > **Metodologiya:** Aşağıdakı hər fakt kod/DB/config-dən birbaşa yoxlanılıb (`package.json`,
 > `pom.xml`, `grep` ilə real istifadə, `psql`, git tarixçəsi) — köhnə sənədlərin sözünə etibar
-> edilməyib. Nəticədə bir sıra köhnə sənəd özü **səhv/köhnəlmiş** çıxdı — bunlar §14-də açıq
+> edilməyib. Nəticədə bir sıra köhnə sənəd özü **səhv/köhnəlmiş** çıxdı — bunlar §15-də açıq
 > qeyd olunub, gizlədilməyib.
 >
-> **Tarix:** 2026-08-08. Bu sənəd statik-dir — kod dəyişdikcə köhnəlməyə başlayacaq (məhz bu
-> problemi §14 sənədləşdirir). Böyük struktur dəyişikliyindən sonra yenidən doğrulanmalıdır.
+> **Tarix:** 2026-08-09. Bu sənəd statik-dir — kod dəyişdikcə köhnəlməyə başlayacaq (məhz bu
+> problemi §15 sənədləşdirir). Böyük struktur dəyişikliyindən sonra yenidən doğrulanmalıdır.
+> **Standing qayda:** hər flow-un kodu dəyişəndə, onun sənədi də EYNİ dəyişiklikdə yenilənməlidir
+> — bax memory `feedback-docs-code-sync`.
 
 ---
 
@@ -23,16 +25,17 @@
 4. [Frontend arxitekturası](#4-frontend-arxitekturası)
 5. [Auth sistemi (real)](#5-auth-sistemi-real)
 6. [Dealer / Salon / İdxalçı sistemi](#6-dealer--salon--idxalçı-sistemi)
-7. [Bildirişlər](#7-bildirişlər)
-8. [Media / S3](#8-media--s3)
-9. [Vehicle Catalog](#9-vehicle-catalog)
-10. [SEO](#10-seo)
-11. [Testing & CI/CD](#11-testing--cicd)
-12. [İnfrastruktur / Deploy (AWS)](#12-infrastruktur--deploy-aws)
-13. [Feature flag-lər (deaktiv məhsullar)](#13-feature-flag-lər-deaktiv-məhsullar)
-14. [Sənədlərin doğruluq auditi](#14-sənədlərin-doğruluq-auditi)
-15. [TODO tracker — görülüb / qalıb / səbəb](#15-todo-tracker--görülüb--qalıb--səbəb)
-16. [Bütün docs/ indeksi](#16-bütün-docs-indeksi)
+7. [Digər biznes flow-ları (Listings, Admin, Inquiry, Favorites, Account, Reports, Content)](#7-digər-biznes-flow-ları)
+8. [Bildirişlər](#8-bildirişlər)
+9. [Media / S3](#9-media--s3)
+10. [Vehicle Catalog](#10-vehicle-catalog)
+11. [SEO](#11-seo)
+12. [Testing & CI/CD](#12-testing--cicd)
+13. [İnfrastruktur / Deploy (AWS)](#13-infrastruktur--deploy-aws)
+14. [Feature flag-lər (deaktiv məhsullar)](#14-feature-flag-lər-deaktiv-məhsullar)
+15. [Sənədlərin doğruluq auditi](#15-sənədlərin-doğruluq-auditi)
+16. [TODO tracker — görülüb / qalıb / səbəb](#16-todo-tracker--görülüb--qalıb--səbəb)
+17. [Bütün docs/ indeksi](#17-bütün-docs-indeksi)
 
 ---
 
@@ -128,7 +131,7 @@ qarışıqlığın qarşısını almaq üçün açıq qeyd olunur — `grep -rl`
 | `zod` | ^3.24.1 | **Cəmi 1 fayl** istifadə edir: `BuyerProfileView.tsx`. Layihənin standart validasiya yanaşması DEYİL — istisnadır. |
 
 Bu 4 paket ya keçmişdə planlaşdırılıb sonra fikir dəyişdirilib, ya da gələcək üçün saxlanılıb —
-hazırda "ölü asılılıq" statusundadır. Silinməsi ayrı qərar tələb edir (§15-də TODO kimi qeyd
+hazırda "ölü asılılıq" statusundadır. Silinməsi ayrı qərar tələb edir (§16-da TODO kimi qeyd
 olunub), bu sənəd sadəcə **faktı** qeydə alır.
 
 ### 1.5 `apps/admin` (Vite SPA)
@@ -140,7 +143,7 @@ olunub), bu sənəd sadəcə **faktı** qeydə alır.
 | React Router | **^7.1.1** | |
 | Redux Toolkit | **^2.4.0** | |
 | react-redux | **^9.2.0** | |
-| **RTK Query** | Redux Toolkit-in bir hissəsi | **Bütün API çağırışları bununla** — `services/endpoints/*Api.ts`, `baseApi.injectEndpoints()` pattern-i. `ADMIN_ARCHITECTURE.md`-nin təsvir etdiyi "sadə Axios `api/` qovluğu" pattern-i **köhnəlib**, real kod bu deyil (bax §14). |
+| **RTK Query** | Redux Toolkit-in bir hissəsi | **Bütün API çağırışları bununla** — `services/endpoints/*Api.ts`, `baseApi.injectEndpoints()` pattern-i. `ADMIN_ARCHITECTURE.md`-nin təsvir etdiyi "sadə Axios `api/` qovluğu" pattern-i **köhnəlib**, real kod bu deyil (bax §15). |
 | recharts | **^2.15.0** | Dashboard qrafikləri |
 | Tailwind CSS | **^3.4.17** | |
 | eslint-plugin-react-hooks | **5.2.0** (qəsdən 7.x yox) | React Compiler qaydaları React 19 üçündür, bu layihə React 18-dədir |
@@ -162,13 +165,13 @@ sabitlənib.
 
 > `@dnd-kit`/Tiptap-ın burada olması vacibdir: `MEDIA.md` sənədi TUS resumable upload + AWS
 > Lambda/MediaConvert HLS video pipeline-ı təsvir edir — bunların **heç biri kodda yoxdur**.
-> Real media yüklənməsi: birbaşa presigned S3 PUT + sadə `<video>` tag. Detallı bax §8 və §14.
+> Real media yüklənməsi: birbaşa presigned S3 PUT + sadə `<video>` tag. Detallı bax §9 və §15.
 
 ### 1.7 Test stack-ı
 
 | Layer | Alət |
 |---|---|
-| Backend unit/integration | JUnit 5 (`spring-boot-starter-test`) + Mockito + `spring-security-test`, çoxu `@SpringBootTest` real lokal Postgres-ə qarşı (**Testcontainers YOXDUR** — `BACKEND.md`-nin iddiasının əksinə, bax §14) |
+| Backend unit/integration | JUnit 5 (`spring-boot-starter-test`) + Mockito + `spring-security-test`, çoxu `@SpringBootTest` real lokal Postgres-ə qarşı (**Testcontainers YOXDUR** — `BACKEND.md`-nin iddiasının əksinə, bax §15) |
 | Frontend unit | Vitest 2.1.9 + Testing Library + jsdom |
 | E2E | Playwright, ayrıca `apps/e2e` workspace-i, `chromium` |
 
@@ -203,7 +206,7 @@ cars/
 ├── packages/
 │   ├── types/, api-client/, shared/, ui/   (4 paket — MONOREPO.md-dəki 5-ci "design-system" paketi AYRI paket kimi mövcud deyil, tokenlər @cars/ui daxilindədir)
 ├── docs/
-├── tasks/           ← Faza-əsaslı ilkin tapşırıq planı (bax §16)
+├── tasks/           ← Faza-əsaslı ilkin tapşırıq planı (bax §17)
 ├── scripts/         ← Python/bash import, catalog fetch, media migration skriptləri
 └── infra/aws/       ← S3 CORS/policy JSON-ları
 ```
@@ -221,9 +224,33 @@ yanlışdır: (1) `frontend/` qovluğu (real: `apps/public`, `apps/admin`), (2) 
 istifadəsi (real: bütün `@SpringBootTest` suite-ləri real lokal Postgres-ə qoşulur, heç bir
 `@Testcontainers`/`@Container` annotasiyası kodda yoxdur).
 
-Əsas modullar (paket adları ilə): `auth`, `user`, `car` (elanlar), `dealer` (Salon + İdxalçı —
-bax §6), `admin`, `inquiry` (mesajlaşma), `notification`, `media`, `vehicle` (katalog),
-`seo`, `moderation` (AI + admin moderasiya pipeline-ı), `content` (CMS-vari statik səhifələr).
+**Tam DB sxemi** (34 cədvəl, hər sütun/relasiya bir-bir) — canlı DB-dən doğrulanıb:
+👉 **[`docs/DATABASE.md`](./DATABASE.md)**.
+
+**Bütün backend modulları** (paket adı → hansı sənəddə əhatə olunub):
+
+| Modul | Sənəd |
+|---|---|
+| `auth` | `AUTH.md` (§15-də qismən köhnəlmiş qeyd olunub) |
+| `user` | `AUTH.md` + `ACCOUNT.md` daxilində |
+| `car` (elanlar) | [`LISTINGS.md`](./LISTINGS.md) |
+| `dealer` (Salon+İdxalçı) | [`DEALERS.md`](./DEALERS.md) |
+| `admin` | [`ADMIN.md`](./ADMIN.md) |
+| `inquiry` (mesajlaşma) | [`INQUIRY.md`](./INQUIRY.md) |
+| `favorite` | [`FAVORITES.md`](./FAVORITES.md) |
+| `account` | [`ACCOUNT.md`](./ACCOUNT.md) |
+| `report` | [`REPORTS.md`](./REPORTS.md) |
+| `content` | [`CONTENT.md`](./CONTENT.md) |
+| `notification` | `NOTIFICATIONS.md` + `REALTIME.md` |
+| `media` | `MEDIA.md` (köhnəlmiş — bax §9) |
+| `vehicle` (kataloq) | `VEHICLE_CATALOG.md` |
+| `seo` | `SEO.md` |
+| `ai` (moderasiya) | `AI.md` + `LISTINGS.md` §4 |
+| `telegram` | `TELEGRAM.md` |
+| `email` | `NOTIFICATIONS.md` §6 |
+| `location` (City) | ayrıca sənədi yoxdur — kiçik reference-data modulu, `LISTINGS.md`-in filtr sahələrində istifadə olunur |
+| `dashboard` (dealer statistikası) | ayrıca sənədi yoxdur — `DEALERS.md`-in dealer-özü-üçün statistika API-si, kiçik modul |
+| `common`, `config` | **flow sənədi deyil** — xəta idarəetməsi/security config kimi cross-cutting infrastruktur, `BACKEND.md`-nin yenilənməsinə aiddir (§16 TODO-12) |
 
 ---
 
@@ -268,6 +295,8 @@ sənədləşdirilib):
    login email-inə fallback etmir — bu, qəsdən yaradılmış asimmetriyadır (şəxsi email-in ictimai
    səhifədə sızmaması üçün).
 
+**`admin`-in icazə/rol/bootstrap sistemi** ayrıca sənədləşdirilib — bax [`ADMIN.md`](./ADMIN.md) §1-4.
+
 ---
 
 ## 6. Dealer / Salon / İdxalçı sistemi
@@ -294,7 +323,28 @@ xəritəsi, test örtüyü, əhatə xaricində olanlar).
 
 ---
 
-## 7. Bildirişlər
+## 7. Digər biznes flow-ları
+
+Dealer/Salon/İdxalçı-dan başqa, kodda mövcud olan digər 7 əsas biznes flow-u da bu sessiyada
+ilk dəfə tam sənədləşdirildi — hər biri kod/DB qarşısında doğrulanmış, ayrıca fayl:
+
+| Sənəd | Flow | Əsas nüanslar |
+|---|---|---|
+| [`LISTINGS.md`](./LISTINGS.md) | Elan yaratma→AI+admin moderasiya→status→bump→görüntü→telefon reveal→qiymət | `priceBadge` ölü sütundur (heç bir scheduled job yoxdur); görüntü beacon-unda rate-limit yoxdur; `PATCH /cars/{id}/status` nəzarətsiz arxa qapıdır |
+| [`ADMIN.md`](./ADMIN.md) | İcazə/rol sistemi, əl ilə moderasiya növbəsi, istifadəçi idarəsi, statistika, ilk-admin bootstrap-ı | Bootstrap qapısı bir dəfədən sonra əbədi bağlanır |
+| [`INQUIRY.md`](./INQUIRY.md) | Alıcı-satıcı mesajlaşması | `canSend` sahəsi və `INQUIRY_AWAITING_REPLY` xəta kodu ölü kod-dur |
+| [`FAVORITES.md`](./FAVORITES.md) | Sevimlilər | Anonim istifadəçi üçün tam `localStorage`-based, backend-siz rejim; giriş edəndə avtomatik sinxronizasiya |
+| [`ACCOUNT.md`](./ACCOUNT.md) | Hesab özəti/profil/silmə | Silmə **hard delete**-dir (anonimləşdirmə deyil); 4 bloklama səbəbi var |
+| [`REPORTS.md`](./REPORTS.md) | Elan şikayəti | Backend hazırdır, amma ictimai düymə hələ şərh halında (SMS/OTP-ni gözləyir); admin baxış axını **gələcək tapşırıq** kimi qeyd olunub (bax §16 TODO-15) |
+| [`CONTENT.md`](./CONTENT.md) | CMS statik səhifələr + platform ayarları + frontend revalidasiya | Draft/Published state machine, hər oxumada canlı brend-sanitasiyası (`ContentBrandCopy`) |
+
+**Ümumi tapılan nümunə — sıfır backend test örtüyü olan modullar:** `favorite`, `report`,
+`content` üçün **heç bir** avtomatik backend test tapılmadı (`account` üçün cəmi 1 test var).
+Bu, standing "strict test coverage" qaydasına görə açıq boşluqdur — bax §16.
+
+---
+
+## 8. Bildirişlər
 
 `docs/NOTIFICATIONS.md` — **2026-07-31 tarixli qərar sənədi**, in-app (WebSocket) + email +
 SMS + Telegram arasındakı kanal seçimi qaydalarını əhatə edir. Əsas qərarlar:
@@ -307,16 +357,19 @@ SMS + Telegram arasındakı kanal seçimi qaydalarını əhatə edir. Əsas qər
 
 **Açıq qalan boşluq:** `User.emailVerified`-i `true` edən heç bir email-verifikasiya axını
 (göndər+təsdiqlə) qurulmayıb — email sahəsi profildə optional-dır, amma "doğrulanmış" statusuna
-keçmə mexanizmi yoxdur. Bax §15 TODO-2.
+keçmə mexanizmi yoxdur. Bax §16 TODO-2.
 
 Real-time çatdırılma (`docs/REALTIME.md`) — WebSocket gateway + JWT handshake + Redis-based
 cross-instance fan-out (`RedisNotificationRelayTest` real Redis-ə qarşı təsdiqlənib). Sənəddəki
 kod nümunələri konseptual/illüstrativdir, amma arxitektur təsviri (WebSocket seçimi, mesaj
 protokolu, reconnect strategiyası) real sistemlə uyğundur.
 
+Inquiry-spesifik bildiriş şablonları (`inquiryReceived`/`inquiryReplied`) üçün bax
+[`INQUIRY.md`](./INQUIRY.md) §4.
+
 ---
 
-## 8. Media / S3
+## 9. Media / S3
 
 `docs/MEDIA.md` — **əsasən köhnə/xəyali plan sənədidir.** TUS resumable upload protokolu, AWS
 Lambda + MediaConvert HLS video transcoding pipeline-ı təsvir edir. Bu sessiyada toxunulan real
@@ -340,7 +393,7 @@ qəsdəndir (ayrı dev/prod bucket-lər), qarışdırılmamalıdır.
 
 ---
 
-## 9. Vehicle Catalog
+## 10. Vehicle Catalog
 
 `docs/VEHICLE_CATALOG.md` — **dəqiq və cari**, ən son 2026-08-01 tarixli audit daxil olmaqla.
 Əsas rəqəmlər (son doğrulama 2026-07-12, canlı ədədlər üçün `npm run catalog:coverage`
@@ -350,15 +403,16 @@ qutusu→Modifikasiya→Yer sayı→Rəng→Bazar.
 
 ---
 
-## 10. SEO
+## 11. SEO
 
 `docs/SEO.md` — **dəqiq və cari**, `SEO_TODO.md` (2026-08-06/07 tarixli, geniş "done" siyahısı
 ilə) ilə üst-üstə düşür. Showroom/AI marketinq bağlı olduğu üçün `/dealers`, `/avtosalonlar`
-səhifələri evə yönləndirir (§13-dəki flag-lərə bağlı).
+səhifələri evə yönləndirir (§14-dəki flag-lərə bağlı). Backend→frontend on-demand revalidasiya
+kontraktının həm elan, həm CMS-səhifə tərəfi üçün bax [`CONTENT.md`](./CONTENT.md) §4.
 
 ---
 
-## 11. Testing & CI/CD
+## 12. Testing & CI/CD
 
 `docs/TESTING.md` **əsasən dəqiqdir**, amma bir neçə ədəd bu sessiya ilə köhnəlib:
 
@@ -366,10 +420,14 @@ səhifələri evə yönləndirir (§13-dəki flag-lərə bağlı).
 |---|---|
 | "125 tests" (backend) | **226 test** (39 test faylı) — bu sessiyada 47 yeni test əlavə olundu (dealer/salon/importer sistemi üçün, bax §6) |
 | E2E spec siyahısında 7 fayl | **10 fayl** mövcuddur — 3-ü sənədə əlavə edilməyib: `create-listing-comprehensive.spec.ts`, `contact-phone-reveal.spec.ts`, `create-listing-edge-cases.spec.ts` |
-| "Dealer-spesifik axınların avtomatik test örtüyü yoxdur" (§ Known follow-ups) | **Artıq VAR** — bu sessiyada tam örtük yazıldı (bax §6, §15) |
+| "Dealer-spesifik axınların avtomatik test örtüyü yoxdur" (§ Known follow-ups) | **Artıq VAR** — bu sessiyada tam örtük yazıldı (bax §6, §16) |
 
 Qalan hissə (backend test siyahısı, e2e auth helper-ləri, lint konfiqurasiyası, "Known
 follow-ups" 1-4) **dəqiq və günceldir**, dəyişməyib.
+
+**Bu sessiyanın §7-dəki 7 yeni sənədi tapdığı əlavə test-örtüyü boşluqları** (TESTING.md-də hələ
+qeyd olunmayıb): `favorite`, `report`, `content` modullarında **sıfır** backend test; `account`-da
+cəmi 1 test (`/summary` üzrə).
 
 Test piramidası: JUnit (backend, real Postgres-ə qarşı) → Vitest (frontend unit, hələ ki cəmi 2
 fayl — `FilterSuggestInput`, `PermissionGate`) → Playwright (e2e, 10 spec, öz workspace-i).
@@ -378,7 +436,7 @@ Pre-push gate detalı §1.8-də.
 
 ---
 
-## 12. İnfrastruktur / Deploy (AWS)
+## 13. İnfrastruktur / Deploy (AWS)
 
 `docs/AWS.md` ümumi "necə qurmalı" bələdçisidir (generic how-to) — konfiqurasiya nümunələri
 faydalıdır, amma "artıq edilib" statusunu göstərmir. **Faktiki canlı vəziyyət üçün mötəbər mənbə
@@ -397,7 +455,7 @@ Domain/routing detalları üçün `docs/DOMAINS.md` — **dəqiq və cari**.
 
 ---
 
-## 13. Feature flag-lər (deaktiv məhsullar)
+## 14. Feature flag-lər (deaktiv məhsullar)
 
 `packages/shared/src/product/flags.ts` — 3 flag, üçü də **`false`**:
 
@@ -415,14 +473,26 @@ deqradasiya etdiyi təsdiqlənib).
 "Rəsmi" (`OFFICIAL_REPRESENTATIVE`) nişanı bunlardan **tam ayrıdır** — admin-in tək-tək elana
 verdiyi ayrı bir icazədir (`DealerBrandAuthorization`), bu flag-lərə bağlı deyil.
 
+`PUBLIC_AI_FEATURES_ENABLED=false` həm də `LISTINGS.md` §8-dəki qiymət-təklif panelini gizlədir
+— backend endpoint-i (`POST /cars/price-assessment`) özü işləkdir, sadəcə UI söndürülüb.
+
 ---
 
-## 14. Sənədlərin doğruluq auditi
+## 15. Sənədlərin doğruluq auditi
 
 Hər `docs/*.md` faylı kodla üzbəüz yoxlanıldı. Nəticə:
 
 | Sənəd | Status | Qeyd |
 |---|---|---|
+| `DEALERS.md` | 🟢 Bu sessiyada tam yenidən yazılıb, DB/kod qarşısında doğrulanıb | |
+| `DATABASE.md` | 🟢 Bu sessiyada ilk dəfə yazılıb, canlı DB-dən (`\d` çıxışı) doğrulanıb | Yeni — tam sxem, 34 cədvəl |
+| `LISTINGS.md` | 🟢 Bu sessiyada ilk dəfə yazılıb, kod/DB qarşısında doğrulanıb | Yeni — bax §7 |
+| `ADMIN.md` | 🟢 Bu sessiyada ilk dəfə yazılıb, kod/DB qarşısında doğrulanıb | Yeni — bax §7 |
+| `INQUIRY.md` | 🟢 Bu sessiyada ilk dəfə yazılıb, kod/DB qarşısında doğrulanıb | Yeni — bax §7 |
+| `FAVORITES.md` | 🟢 Bu sessiyada ilk dəfə yazılıb, kod/DB qarşısında doğrulanıb | Yeni — bax §7 |
+| `ACCOUNT.md` | 🟢 Bu sessiyada ilk dəfə yazılıb, kod/DB qarşısında doğrulanıb | Yeni — bax §7 |
+| `REPORTS.md` | 🟢 Bu sessiyada ilk dəfə yazılıb, kod/DB qarşısında doğrulanıb | Yeni — bax §7 |
+| `CONTENT.md` | 🟢 Bu sessiyada ilk dəfə yazılıb, kod/DB qarşısında doğrulanıb | Yeni — bax §7 |
 | `PRODUCT_STRATEGY.md` | 🟢 Cari | |
 | `PROD_READINESS_TODO.md` | 🟢 Cari | Ən mötəbər infra mənbəyi |
 | `SEO_TODO.md` | 🟢 Cari | |
@@ -432,32 +502,31 @@ Hər `docs/*.md` faylı kodla üzbəüz yoxlanıldı. Nəticə:
 | `I18N.md` | 🟢 Cari | |
 | `VEHICLE_CATALOG.md` | 🟢 Cari | |
 | `SEO.md` | 🟢 Cari | |
-| `NOTIFICATIONS.md` | 🟢 Cari (qərar sənədi, TODO-ları §15-ə köçürülüb) | |
+| `NOTIFICATIONS.md` | 🟢 Cari (qərar sənədi, TODO-ları §16-ya köçürülüb) | |
 | `TELEGRAM.md` | 🟢 Cari | |
 | `BEST_PRACTICES.md` | 🟢 Əsasən cari (generic stil bələdçisi) | |
-| `S3-LOCAL-TEST.md` | 🟢 Cari | Region fərqi §8-də izah olunub |
-| `DEALERS.md` | 🟢 Bu sessiyada tam yenidən yazılıb, DB/kod qarşısında doğrulanıb | Hələ commit edilməyib |
-| `TESTING.md` | 🟡 Əsasən cari, rəqəmlər köhnəlib | Bax §11 |
+| `S3-LOCAL-TEST.md` | 🟢 Cari | Region fərqi §9-da izah olunub |
+| `TESTING.md` | 🟡 Əsasən cari, rəqəmlər köhnəlib | Bax §12 |
 | `MONOREPO.md` | 🟡 Struktur konsepti düzgün, detallar köhnəlib | Bax §2 |
 | `ADMIN_ARCHITECTURE.md` | 🟡 Qismən köhnəlib | RTK Query, Axios yox — bax §4.2 |
 | `AUTH.md` | 🟡 Qismən köhnəlib | NextAuth iddiası yanlış, Telegram yoxdur — bax §5 |
 | `AWS.md` | 🟡 Generic bələdçi, "edilib" statusunu göstərmir | PROD_READINESS_TODO.md-yə istinad et |
 | `FRONTEND.md` | 🔴 Köhnəlib | NextAuth/TanStack/RHF+Zod/shadcn iddiaları yanlış — bax §4.1 |
 | `BACKEND.md` | 🔴 Qismən köhnəlib | `frontend/` qovluğu yoxdur, Testcontainers yoxdur |
-| `MEDIA.md` | 🔴 Əsasən xəyali/plan sənədi | TUS/Lambda/HLS yoxdur — bax §8 |
+| `MEDIA.md` | 🔴 Əsasən xəyali/plan sənədi | TUS/Lambda/HLS yoxdur — bax §9 |
 | `README.md` (kök) | 🔴 Köhnəlib | `frontend/` qovluğu, NextAuth, "Phase 1 MVP" checklist-i tam işarəsiz (əslində tikilib) |
 | `LIMITS.md` | 🔴 §6-sı yanlış | `dealer_overrides` DB cədvəli var, amma **sıfır Java kodu** — heç bir entity/repository/service/admin UI yoxdur, tam passiv |
 | `DESIGN_SYSTEM.md` | ⚪ Cross-check edilməyib | Sonrakı auditdə yoxlanmalıdır |
-| `REALTIME.md` | 🟡 Arxitektura düzgün, kod nümunələri illüstrativ | Bax §7 |
+| `REALTIME.md` | 🟡 Arxitektura düzgün, kod nümunələri illüstrativ | Bax §8 |
 
 **Legend:** 🟢 kodla tam uyğun · 🟡 qismən köhnəlmiş, əsas struktur düzgün · 🔴 əhəmiyyətli
 hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 
 ---
 
-## 15. TODO tracker — görülüb / qalıb / səbəb
+## 16. TODO tracker — görülüb / qalıb / səbəb
 
-### 15.1 Bu sessiyada TAM görülüb
+### 16.1 Bu sessiyada TAM görülüb
 
 | # | İş | Səbəb / kontekst |
 |---|---|---|
@@ -473,8 +542,9 @@ hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 | 10 | Dealer/Salon/İdxalçı sisteminə 47 yeni backend test (226-a çatdı) | "Bütün case-lər test edilməlidir" tələbi |
 | 11 | `docs/DEALERS.md` tam yenidən yazıldı, DB/kod qarşısında doğrulanıb | Köhnə sənəd tam xəyali idi |
 | 12 | Bu sənəd (`docs/MASTER.md`) | Sizin bu tapşırığınız |
+| 13 | 7 yeni flow sənədi yazıldı: `LISTINGS.md`, `ADMIN.md`, `INQUIRY.md`, `FAVORITES.md`, `ACCOUNT.md`, `REPORTS.md`, `CONTENT.md` | "Koda nə mövcudursa hamısının sənədi olmalıdır" tələbi (§7) |
 
-### 15.2 Açıq — sizin qərarınız/əlinizlə (`PROD_READINESS_TODO.md`-dən, hələ dəyişməyib)
+### 16.2 Açıq — sizin qərarınız/əlinizlə (`PROD_READINESS_TODO.md`-dən, hələ dəyişməyib)
 
 | # | İş | Status |
 |---|---|---|
@@ -483,40 +553,60 @@ hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 | TODO-3 | Email-verifikasiya axını (6 rəqəmli kod, OTP pattern-i ilə eyni) tikilməyib | Dizayn hazır (`NOTIFICATIONS.md` §4.1), kod yazılmayıb |
 | TODO-4 | Lokal `.env.local`-dəki `JWT_SECRET` qısadır | Yalnız local mühit, prod-a aid deyil |
 
-### 15.3 Qərar tələb edir (kod hazırdır, sadəcə seçim lazımdır)
+### 16.3 Qərar tələb edir (kod hazırdır, sadəcə seçim lazımdır)
 
 | # | İş | Status |
 |---|---|---|
 | TODO-5 | Frontend error monitoring (Sentry və s.) | Backend-də var, frontend-də yoxdur |
 | TODO-6 | Redis-i prod-da aktivləşdirmək (2+ instance-a keçmədən əvvəl) | Kod hazırdır (`RedisNotificationRelayTest`-lə təsdiqlənib), sadəcə `REDIS_ENABLED=true` + real Redis |
 | TODO-7 | S3 bucket adı `cars-media-dev` → `cars-media-prod` | Razılaşdırılıb, təxirə salınıb |
-| TODO-8 | `admin.avtoline.az` bağlantısı təsdiqlənməlidir | Addımlar verilib (§12) |
+| TODO-8 | `admin.avtoline.az` bağlantısı təsdiqlənməlidir | Addımlar verilib (§13) |
 | TODO-9 | RDS backup / CloudWatch alarm / Secrets Manager / admin WAF | Statusu bilinmir |
 
-### 15.4 Bu sessiyada aşkarlanan, hələ qərar verilməmiş yeni maddələr
+### 16.4 Bu sessiyada aşkarlanan, hələ qərar verilməmiş maddələr (Dealer araşdırmasından)
 
 | # | İş | Səbəb |
 |---|---|---|
 | TODO-10 | `next-auth`, `react-hook-form`, `@hookform/resolvers` — public/admin-də 0 istifadəçili ölü asılılıqlar | Silinməsi bundle ölçüsünü azaldar, amma silinmə qərarı ayrıca verilməlidir (§1.4-1.5) |
-| TODO-11 | `docs/DEALERS.md`-in yenidən yazılışı hələ commit edilməyib | Sizin təsdiqinizi gözləyir |
-| TODO-12 | Köhnə/xəyali sənədlərin (README.md, FRONTEND.md, BACKEND.md, MEDIA.md, MONOREPO.md, LIMITS.md §6, ADMIN_ARCHITECTURE.md, AUTH.md) real koda uyğun yenilənməsi | §14-də tapılıb, hələ düzəldilməyib — böyük iş, ayrıca tapşırıq kimi planlaşdırılmalıdır |
-| TODO-13 | `TESTING.md`-in test rəqəmləri (125→226) və e2e spec siyahısı yenilənməlidir | §11-də tapılıb |
+| TODO-11 | `docs/DEALERS.md`-in yenidən yazılışı commit edilib (`4a0dd2c`) | ✅ Tamamlandı |
+| TODO-12 | Köhnə/xəyali sənədlərin (README.md, FRONTEND.md, BACKEND.md, MEDIA.md, MONOREPO.md, LIMITS.md §6, ADMIN_ARCHITECTURE.md, AUTH.md) real koda uyğun yenilənməsi | §15-də tapılıb, hələ düzəldilməyib — böyük iş, ayrıca tapşırıq kimi planlaşdırılmalıdır |
+| TODO-13 | `TESTING.md`-in test rəqəmləri (125→226) və e2e spec siyahısı yenilənməlidir | §12-də tapılıb |
 | TODO-14 | `dealer_overrides` DB cədvəli — sıfır Java kodu, tam passiv | Ya kodla tamamlanmalı, ya cədvəl silinməli, ya sənəddən "gələcək fikir" kimi işarələnməli |
 
-### 15.5 Aşağı prioritet / indi lazım deyil (razılaşdırılıb)
+### 16.5 Bu sessiyada aşkarlanan yeni maddələr (§7-dəki 7 flow araşdırmasından)
+
+| # | İş | Səbəb |
+|---|---|---|
+| TODO-15 | **Gələcək tapşırıq (təcili DEYİL):** Elan şikayətlərinə (Reports) admin baxış axını qurulmalıdır — `ReportListingButton` hazırda ictimai səhifədə şərh halındadır (SMS/OTP production-a hazır olmasını gözləyir, TODO-1), ona görə istifadəçi hələ şikayət göndərə bilmir. **Düymə geri açılmazdan ƏVVƏL** bu tapşırıq bitməlidir, əks halda eyni səssiz boşluq (şikayət heç kimə görünməz) yenidən yaranar | `REPORTS.md` §4, §6 |
+| TODO-16 | `favorite`, `report`, `content` modullarında sıfır backend test; `account`-da cəmi 1 test | `feedback-strict-test-coverage` standing qaydasına görə boşluq |
+| TODO-17 | `Car.priceBadge`/`estimatedFairPrice` — "gecə hesablanır" şərhi var, heç bir `@Scheduled` job yoxdur, ölü sütunlardır | `LISTINGS.md` §1, §8 — ya iş qurulmalı, ya sahələr silinməli |
+| TODO-18 | Elan görüntü-sayğacı beacon-unda (`POST /cars/{id}/view`) heç bir rate-limit yoxdur | `LISTINGS.md` §6 |
+| TODO-19 | `PATCH /api/cars/{id}/status` keçid-yoxlamasız, "rəsmi" approve/reject/archive-a paralel nəzarətsiz yol | `LISTINGS.md` §2, §14 |
+| TODO-20 | Hesab silinəndə (`purgeUserData`) istifadəçinin **satıcı** kimi iştirak etdiyi inquiry thread-ləri üçün açıq silmə addımı görünmür (yalnız alıcı-thread-ləri açıq silinir) | `ACCOUNT.md` §5 — kod-səviyyəli aydınlaşdırma tələb edir |
+| TODO-21 | `location`/`dashboard` modulları üçün ayrıca sənəd yoxdur (kiçik olduqları üçün böyük sənədlərə fold edilib) | §3-də qeyd olunub — lazım gələrsə ayrıca sənəd açıla bilər |
+
+### 16.6 Aşağı prioritet / indi lazım deyil (razılaşdırılıb)
 
 - `ORDER_LISTINGS_ENABLED=false` — sifarişlə elan axını test edilməyib, açılmazdan əvvəl yoxlanmalı.
 - `NotificationService.carApproved()`/`carRejected()`-ə email trigger — email-verifikasiya axını bitəndən sonra mənalıdır.
 - `EmailService`-i generic `send(templateKey, to, vars)` formasına keçirmək.
-- §13-dəki flag-lər (Showroom vitrini, Sifarişlə, AI marketinq) — məhsul qərarı ilə bağlıdır, bu sənədin əhatəsində deyil.
+- §14-dəki flag-lər (Showroom vitrini, Sifarişlə, AI marketinq) — məhsul qərarı ilə bağlıdır, bu sənədin əhatəsində deyil.
 
 ---
 
-## 16. Bütün docs/ indeksi
+## 17. Bütün docs/ indeksi
 
-| Sənəd | Mövzu | Status (§14) |
+| Sənəd | Mövzu | Status (§15) |
 |---|---|---|
-| [`DEALERS.md`](./DEALERS.md) | Dealer/Salon/İdxalçı tam arxitekturası | 🟢 (commit gözləyir) |
+| [`DEALERS.md`](./DEALERS.md) | Dealer/Salon/İdxalçı tam arxitekturası | 🟢 |
+| [`DATABASE.md`](./DATABASE.md) | Tam DB sxemi — 34 cədvəl, hər sütun/relasiya | 🟢 Yeni |
+| [`LISTINGS.md`](./LISTINGS.md) | Elan həyat dövrü, moderasiya, bump, görüntü, telefon reveal | 🟢 Yeni |
+| [`ADMIN.md`](./ADMIN.md) | İcazə/rol sistemi, moderasiya növbəsi, istifadəçi idarəsi, statistika | 🟢 Yeni |
+| [`INQUIRY.md`](./INQUIRY.md) | Alıcı-satıcı mesajlaşması | 🟢 Yeni |
+| [`FAVORITES.md`](./FAVORITES.md) | Sevimlilər (anonim + server rejimi) | 🟢 Yeni |
+| [`ACCOUNT.md`](./ACCOUNT.md) | Hesab özəti/profil/silmə | 🟢 Yeni |
+| [`REPORTS.md`](./REPORTS.md) | Elan şikayəti (düymə şərh halında, gələcək TODO §16-15) | 🟢 Yeni |
+| [`CONTENT.md`](./CONTENT.md) | CMS statik səhifələr, platform ayarları | 🟢 Yeni |
 | [`PRODUCT_STRATEGY.md`](./PRODUCT_STRATEGY.md) | Məhsul strategiyası, hansı flag niyə söndürülüb | 🟢 |
 | [`PROD_READINESS_TODO.md`](./PROD_READINESS_TODO.md) | Canlıya çıxmazdan əvvəl açıq işlər | 🟢 |
 | [`SEO_TODO.md`](./SEO_TODO.md) | SEO iş tarixçəsi/statusu | 🟢 |
@@ -546,6 +636,7 @@ hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 
 ---
 
-*Bu sənəd `docs/DEALERS.md` ilə birlikdə oxunmalıdır (dealer/salon/importer üçün tam detal
-ordadır, burada təkrarlanmayıb). Növbəti böyük struktur dəyişikliyindən sonra §14/§15
-yenilənməlidir.*
+*Bu sənəd `docs/DEALERS.md` və §7-dəki 7 yeni flow sənədi ilə birlikdə oxunmalıdır — hər flow-un
+tam detalı öz sənədindədir, burada təkrarlanmayıb. Növbəti böyük struktur dəyişikliyindən sonra
+§15/§16 yenilənməlidir. Standing qayda: hər flow dəyişəndə onun sənədi EYNİ dəyişiklikdə
+yenilənməlidir (memory `feedback-docs-code-sync`).*
