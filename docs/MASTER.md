@@ -633,6 +633,7 @@ hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 | [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) | Dizayn token-ləri | ⚪ doğrulanmayıb |
 | [`../README.md`](../README.md) | Layihə giriş sənədi | 🔴 köhnəlib |
 | [`../tasks/README.md`](../tasks/README.md) | İlkin faza-əsaslı tapşırıq planı | ⚪ tarixi arxiv, aktiv işə istinad üçün deyil |
+| [`MOBILE_APP_TODO.md`](./MOBILE_APP_TODO.md) | Gələcək mobil app (Flutter) planlaşdırması | 📋 Planlaşdırma — kod hələ yoxdur, başlama tarixi təyin edilməyib |
 
 ---
 
