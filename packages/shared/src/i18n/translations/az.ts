@@ -426,6 +426,8 @@ const az = {
   'listing.media.videoEmpty':       'Boş və ya zədələnmiş video faylı',
   'listing.media.videoDuration':    'Video 5–90 saniyə arasında olmalıdır',
   'listing.media.uploadFailed':     'Yükləmə uğursuz oldu. Yenidən cəhd edin.',
+  'listing.media.uploadFailedNetwork': 'İnternet bağlantısı kəsildi. Bağlantınızı yoxlayıb yenidən cəhd edin.',
+  'listing.media.uploadFailedServer':  'Server xətası baş verdi. Bir neçə dəqiqədən sonra yenidən cəhd edin.',
   'listing.media.guide.photoTitle':       'Şəkil təlimatı',
   'listing.media.guide.photoSubtitle':    'Professional elan üçün bu tövsiyələrə əməl edin',
   'listing.media.guide.photoMinRequired': 'Minimum 3 şəkil mütləqdir: ön görünüş, arxa görünüş və salonun ön paneli',

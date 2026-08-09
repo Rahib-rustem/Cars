@@ -417,6 +417,8 @@ const en: TranslationDictionary = {
   'listing.media.videoEmpty':       'Empty or corrupted video file',
   'listing.media.videoDuration':    'Video must be between 5 and 90 seconds',
   'listing.media.uploadFailed':     'Upload failed. Please try again.',
+  'listing.media.uploadFailedNetwork': 'Connection lost. Check your internet and try again.',
+  'listing.media.uploadFailedServer':  'A server error occurred. Try again in a few minutes.',
   'listing.media.guide.photoTitle':       'Photo guidelines',
   'listing.media.guide.photoSubtitle':    'Follow these tips for a professional listing',
   'listing.media.guide.photoMinRequired': 'Minimum 3 photos required: front, rear, and dashboard/interior',

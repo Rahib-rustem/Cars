@@ -8,6 +8,8 @@ import {
   validateListingImageFile,
   validateListingVideoFile,
 } from '@cars/shared/media';
+import { getApiErrorMessage } from '@cars/shared/errors';
+import type { TranslationKey } from '@cars/shared/i18n';
 import { apiClient } from '@/shared/libs/api';
 
 interface PresignedResponse {
@@ -22,6 +24,77 @@ function readCsrfToken(): string | null {
   return decodeURIComponent(match.slice('XSRF-TOKEN='.length));
 }
 
+/** Thrown by the S3/local PUT step — carries enough detail (status, kind) to actually diagnose
+ * a failure afterward, unlike a bare Error('Upload failed') which left zero trace of why a
+ * user's upload failed (a real report: generic error, no way to tell what went wrong). */
+export class MediaPutError extends Error {
+  constructor(public kind: 'network' | 'server', public status: number, public statusText: string) {
+    super(`Media PUT failed (${kind}): ${status} ${statusText}`);
+    this.name = 'MediaPutError';
+  }
+}
+
+async function putFile(uploadUrl: string, file: File, isLocalApiUpload: boolean): Promise<Response> {
+  const headers: Record<string, string> = { 'Content-Type': file.type };
+  return fetch(uploadUrl, {
+    method: 'PUT',
+    body: file,
+    headers: isLocalApiUpload
+      ? {
+          ...headers,
+          ...(readCsrfToken() ? { 'X-XSRF-TOKEN': readCsrfToken()! } : {}),
+        }
+      : headers,
+    credentials: isLocalApiUpload ? 'include' : 'omit',
+  });
+}
+
+const PUT_RETRY_DELAYS_MS = [500, 1500];
+
+/** A dropped connection mid-upload (common on mobile) is the most likely real cause behind a
+ * bare "upload failed" — retry transient failures (network error or 5xx) before giving up. A
+ * 4xx means the presigned URL/request itself is wrong; retrying won't fix that. */
+async function putFileWithRetry(uploadUrl: string, file: File, isLocalApiUpload: boolean): Promise<void> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= PUT_RETRY_DELAYS_MS.length; attempt++) {
+    try {
+      const res = await putFile(uploadUrl, file, isLocalApiUpload);
+      if (res.ok) return;
+      if (res.status < 500) {
+        throw new MediaPutError('server', res.status, res.statusText);
+      }
+      lastError = new MediaPutError('server', res.status, res.statusText);
+    } catch (err: unknown) {
+      // fetch() itself throwing (not a Response at all) means the connection dropped —
+      // offline, DNS failure, CORS block, timeout — genuinely different from a server 5xx.
+      lastError = err instanceof MediaPutError ? err : new MediaPutError('network', 0, String(err));
+    }
+    if (attempt < PUT_RETRY_DELAYS_MS.length) {
+      console.warn(`[media-upload] PUT attempt ${attempt + 1} failed, retrying:`, lastError);
+      await new Promise((resolve) => window.setTimeout(resolve, PUT_RETRY_DELAYS_MS[attempt]));
+    }
+  }
+  console.error('[media-upload] PUT failed after retries:', lastError);
+  throw lastError instanceof Error ? lastError : new Error('Upload failed');
+}
+
+/** Resolves a user-facing message for any upload failure — distinguishing a dropped
+ * connection, a server-side problem, and a specific backend validation error (watermark,
+ * dimensions, etc., which already carries its own translated message) instead of collapsing
+ * everything into one generic string that gives the user (and us, after the fact) no signal. */
+export function resolveMediaUploadErrorMessage(
+  err: unknown,
+  fallback: string,
+  t: (key: TranslationKey, replacements?: Record<string, string>) => string,
+): string {
+  if (err instanceof MediaPutError) {
+    return err.kind === 'network'
+      ? t('listing.media.uploadFailedNetwork')
+      : t('listing.media.uploadFailedServer');
+  }
+  return getApiErrorMessage(err, fallback, t);
+}
+
 export async function uploadFileViaPresign(
   file: File,
   mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO',
@@ -33,22 +106,10 @@ export async function uploadFileViaPresign(
     fileSize: file.size,
   });
 
-  const headers: Record<string, string> = { 'Content-Type': file.type };
   // Local media PUT goes through our API — send cookies + CSRF (not Bearer).
   const isLocalApiUpload =
     data.uploadUrl.includes('/api/media/local/') || data.uploadUrl.startsWith('/api/media/local/');
-  const res = await fetch(data.uploadUrl, {
-    method: 'PUT',
-    body: file,
-    headers: isLocalApiUpload
-      ? {
-          ...headers,
-          ...(readCsrfToken() ? { 'X-XSRF-TOKEN': readCsrfToken()! } : {}),
-        }
-      : headers,
-    credentials: isLocalApiUpload ? 'include' : 'omit',
-  });
-  if (!res.ok) throw new Error('Upload failed');
+  await putFileWithRetry(data.uploadUrl, file, isLocalApiUpload);
 
   // Server re-checks size + magic bytes (S3 PUT can ignore signed Content-Type).
   await apiClient.post('/media/confirm', {

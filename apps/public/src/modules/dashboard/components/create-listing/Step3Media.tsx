@@ -9,6 +9,7 @@ import {
   LISTING_MEDIA,
   listingImageErrorKey,
   listingVideoErrorKey,
+  resizeImageIfNeeded,
   validateListingImageFile,
   validateListingVideoFile,
   type ListingImageErrorKey,
@@ -16,8 +17,7 @@ import {
 } from '@cars/shared/media';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { getApiErrorMessage } from '@cars/shared/errors';
-import { uploadFileViaPresign, useMediaUpload } from '@/shared/hooks/useMediaUpload';
+import { resolveMediaUploadErrorMessage, uploadFileViaPresign, useMediaUpload } from '@/shared/hooks/useMediaUpload';
 import type { ListingFormState } from './listingFormSchema';
 
 interface Props {
@@ -61,7 +61,7 @@ export function Step3Media({
   imageUrlsRef.current = form.imageUrls;
 
   const { uploading, progress, error, uploadVideo, clearError, setError } = useMediaUpload(
-    (err) => getApiErrorMessage(err, t('listing.media.uploadFailed'), t),
+    (err) => resolveMediaUploadErrorMessage(err, t('listing.media.uploadFailed'), t),
   );
 
   const labels = useMemo(
@@ -164,8 +164,12 @@ export function Step3Media({
 
     const acceptedGuestFiles: File[] = [];
 
-    for (const { file, blob } of prepared) {
+    for (const { file: rawFile, blob } of prepared) {
       const startedAt = Date.now();
+      // A source photo (e.g. saved off turbo.az, or a modern phone's full-res JPEG) landing
+      // above the size limit is common and otherwise perfectly fine — shrink it to fit instead
+      // of rejecting a normal, in-focus photo outright.
+      const file = await resizeImageIfNeeded(rawFile, { maxBytes: LISTING_MEDIA.maxImageBytes });
       const check = await validateListingImageFile(file);
       if (!check.ok) {
         removeBlobFromForm(blob);
@@ -194,7 +198,7 @@ export function Step3Media({
         clearTileLoader(remote);
       } catch (err: unknown) {
         removeBlobFromForm(blob);
-        setError(getApiErrorMessage(err, t('listing.media.uploadFailed'), t));
+        setError(resolveMediaUploadErrorMessage(err, t('listing.media.uploadFailed'), t));
       }
     }
 

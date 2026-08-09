@@ -403,6 +403,8 @@ const ru: TranslationDictionary = {
   'listing.media.videoEmpty':       'Пустой или повреждённый видеофайл',
   'listing.media.videoDuration':    'Длительность видео должна быть от 5 до 90 секунд',
   'listing.media.uploadFailed':     'Ошибка загрузки. Попробуйте снова.',
+  'listing.media.uploadFailedNetwork': 'Соединение потеряно. Проверьте интернет и повторите попытку.',
+  'listing.media.uploadFailedServer':  'Произошла ошибка сервера. Повторите попытку через несколько минут.',
   'listing.media.guide.photoTitle':       'Требования к фото',
   'listing.media.guide.photoSubtitle':    'Следуйте этим правилам для профессионального объявления',
   'listing.media.guide.photoMinRequired': 'Минимум 3 фото: спереди, сзади и панель приборов/салон',
