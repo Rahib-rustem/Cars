@@ -98,7 +98,8 @@ export function MyListingsView() {
       return;
     }
     seenLatestRef.current = latestNotificationId;
-    if (notifications[0]?.category === 'MODERATION') {
+    const category = notifications[0]?.category;
+    if (category === 'CAR_APPROVED' || category === 'CAR_REJECTED') {
       load();
     }
   }, [latestNotificationId, notifications, load]);
