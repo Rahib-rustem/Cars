@@ -32,9 +32,21 @@ export interface RealDataManifest {
   importer: RealCompany;
 }
 
-export function loadManifest(): RealDataManifest {
-  const p = process.env.QA_REAL_DATA_MANIFEST
+function manifestPath(): string {
+  return process.env.QA_REAL_DATA_MANIFEST
     ?? `${__dirname}/../../../../../scripts/data/qa-real-photos/manifest.json`;
+}
+
+/** The manifest is gitignored (real turbo.az data must never reach the repo) and CI never runs
+ * prep-qa-real-photos.py, so these tests are only ever runnable locally via `npm run
+ * qa:real-business` — call this at the top of a describe block so CI reports "skipped", not a
+ * hard failure, for a file that was never meant to run there. */
+export function manifestExists(): boolean {
+  return fs.existsSync(manifestPath());
+}
+
+export function loadManifest(): RealDataManifest {
+  const p = manifestPath();
   if (!fs.existsSync(p)) {
     throw new Error(
       `Real-data manifest not found at ${p}. Run: python3 scripts/prep-qa-real-photos.py`,

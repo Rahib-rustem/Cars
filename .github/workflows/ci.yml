@@ -119,6 +119,11 @@ jobs:
       AI_MODERATION_ENABLED: 'false'
       EMAIL_ENABLED: 'false'
       REDIS_ENABLED: 'false'
+      # The whole suite runs from one IP against one backend process, so the per-IP OTP send
+      # cap (default 10 / 10min, correct for real users) accumulates across every test file and
+      # starts 409-ing OTP-based logins partway through a full run — not a real rate-limit bug,
+      # just a CI-scale mismatch with a prod-tuned default.
+      OTP_IP_MAX_SENDS: '100'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

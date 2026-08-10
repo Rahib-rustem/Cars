@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { loginAsAdmin } from './helpers/adminAuth';
 import {
   loadManifest,
+  manifestExists,
   testPhone,
   authenticateAs,
   submitBusinessApplication,
@@ -33,6 +34,7 @@ import {
  * production). Run manually via `npm run qa:real-business`, not part of the default `npm run e2e`.
  */
 test.describe('real business application flow', () => {
+  test.skip(!manifestExists(), 'Real-data manifest not found — run `npm run qa:real-business` locally (never available in CI, data is gitignored)');
   test.setTimeout(10 * 60 * 1000);
 
   test('Avtosalon: application -> admin approval -> salon profile -> Sifarişlə eligibility -> real listings', async ({ page, browser }) => {
@@ -117,6 +119,7 @@ test.describe('real business application flow', () => {
 });
 
 test.describe('real business application flow — sanity', () => {
+  test.skip(!manifestExists(), 'Real-data manifest not found — run `npm run qa:real-business` locally (never available in CI, data is gitignored)');
   test('manifest loads and has real photos on disk', () => {
     const manifest = loadManifest();
     for (const key of ['showroom', 'importer'] as const) {
