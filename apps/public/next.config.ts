@@ -164,6 +164,9 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       { protocol: 'https', hostname: '**.amazonaws.com', pathname: '/**' },
+      // Media URLs are rewritten to this CDN host in prod (see V56 migration) — without this,
+      // next/image rejects every listing/dealer photo whose URL already points here.
+      { protocol: 'https', hostname: 'media.avtoline.az', pathname: '/**' },
       { protocol: 'http', hostname: 'localhost', port: '8080', pathname: '/media/files/**' },
       { protocol: 'http', hostname: '127.0.0.1', port: '8080', pathname: '/media/files/**' },
     ],
