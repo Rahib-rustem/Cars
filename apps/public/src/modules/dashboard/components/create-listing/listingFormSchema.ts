@@ -1,6 +1,7 @@
 import type { CreateCarRequest, FuelType, Transmission, CarCondition, PriceCurrency } from '@cars/types';
 import { LISTING_MEDIA } from '@cars/shared/media';
 import { containsProfanePersonName } from '@cars/shared';
+import { getUploadedImageDimensions } from '@/shared/hooks/useMediaUpload';
 
 /** Shape of the multi-step form state — all fields optional until submitted */
 export interface ListingFormState {
@@ -125,6 +126,12 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     forParts: f.forParts,
     imageUrls: f.imageUrls.length > 0 ? f.imageUrls : undefined,
     videoUrl:  f.videoUrl || undefined,
+    imageDimensions: f.imageUrls
+      .map((url) => {
+        const dim = getUploadedImageDimensions(url);
+        return dim ? { url, width: dim.width, height: dim.height } : null;
+      })
+      .filter((d): d is { url: string; width: number; height: number } => d !== null),
   };
 }
 

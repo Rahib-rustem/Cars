@@ -299,6 +299,10 @@ export interface CreateCarRequest {
   /** Pre-uploaded S3 URLs — backend attaches as CarMediaItem rows */
   imageUrls?: string[];
   videoUrl?: string;
+  /** Dimensions /media/confirm already returned for each image — lets attachMedia skip
+   * re-fetching + re-decoding the same file just to learn its size. Optional: omitted by
+   * callers that don't have them (falls back to a one-time server-side probe). */
+  imageDimensions?: { url: string; width?: number; height?: number }[];
 }
 
 export interface CarFilterParams {

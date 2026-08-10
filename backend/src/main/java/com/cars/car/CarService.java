@@ -328,7 +328,7 @@ public class CarService {
         car = carRepository.save(car);
         car.setSlug(slugService.generateCarSlug(car.getMake(), car.getModel(), car.getYear(), car.getId()));
         car = carRepository.save(car);
-        attachMedia(car, request.getImageUrls(), request.getVideoUrl());
+        attachMedia(car, request.getImageUrls(), request.getVideoUrl(), request.getImageDimensions());
         car = carRepository.findById(car.getId()).orElse(car);
         // Only for a private seller — a dealer's own User.firstName/lastName must never be
         // overwritten with fragments of its company name.
@@ -449,7 +449,7 @@ public class CarService {
         car.setStatus(CarStatus.PENDING_REVIEW);
 
         car = carRepository.save(car);
-        replaceMedia(car, request.getImageUrls(), request.getVideoUrl());
+        replaceMedia(car, request.getImageUrls(), request.getVideoUrl(), request.getImageDimensions());
         car = carRepository.findById(car.getId()).orElse(car);
         notificationService.listingSubmittedForSeller(car);
         scheduleAsyncModeration(car.getId());
@@ -669,11 +669,20 @@ public class CarService {
         return carRepository.findByOwnerId(ownerId, pageable).map(CarResponse::from);
     }
 
-    private void attachMedia(Car car, java.util.List<String> imageUrls, String videoUrl) {
-        attachMedia(car, imageUrls, videoUrl, java.util.Map.of());
+    private void attachMedia(
+            Car car,
+            java.util.List<String> imageUrls,
+            String videoUrl,
+            java.util.List<CreateCarRequest.ImageDimension> imageDimensions
+    ) {
+        attachMedia(car, imageUrls, videoUrl, imageDimensions, java.util.Map.of());
     }
 
     /**
+     * @param imageDimensions dimensions the frontend already read from each image's
+     *                        /media/confirm response, keyed by URL — the fast path. Falls back
+     *                        to MediaService.probeDimensions (a one-time read, no watermark)
+     *                        for any URL not covered, e.g. admin/script-created listings.
      * @param previousMediaByUrl media already attached to this car before this call (edit-save
      *                           resubmitting unchanged photos), keyed by URL — skip re-watermarking
      *                           those and carry over their already-known dimensions instead of
@@ -685,15 +694,23 @@ public class CarService {
             Car car,
             java.util.List<String> imageUrls,
             String videoUrl,
+            java.util.List<CreateCarRequest.ImageDimension> imageDimensions,
             java.util.Map<String, CarMedia> previousMediaByUrl
     ) {
+        java.util.Map<String, CreateCarRequest.ImageDimension> dimensionsByUrl = imageDimensions == null
+                ? java.util.Map.of()
+                : imageDimensions.stream().collect(java.util.stream.Collectors.toMap(
+                        CreateCarRequest.ImageDimension::url, d -> d, (a, b) -> a));
         // Keep the in-memory collection in sync: findById within the same transaction returns
         // the cached entity, so moderation would otherwise see an empty media list.
         if (imageUrls != null && !imageUrls.isEmpty()) {
             imageUrls = imageUrls.stream().distinct().toList();
             for (int i = 0; i < imageUrls.size(); i++) {
                 String url = imageUrls.get(i);
-                mediaService.assertSafeStoredMedia(url, "IMAGE");
+                // Cheap path/ownership check only — /media/confirm already fully validated this
+                // exact object moments ago; re-downloading + re-analyzing it here was the real
+                // cause of a reported publish timeout (nothing about it can have changed since).
+                mediaService.assertOwnedStorageUrl(url);
                 CarMedia previous = previousMediaByUrl.get(url);
                 Integer width;
                 Integer height;
@@ -701,9 +718,17 @@ public class CarService {
                     width = previous.getWidth();
                     height = previous.getHeight();
                 } else {
-                    var dimensions = mediaService.watermarkImage(url);
-                    width = dimensions != null ? dimensions.width() : null;
-                    height = dimensions != null ? dimensions.height() : null;
+                    CreateCarRequest.ImageDimension provided = dimensionsByUrl.get(url);
+                    if (provided != null && provided.width() != null && provided.height() != null) {
+                        width = provided.width();
+                        height = provided.height();
+                    } else {
+                        var dim = mediaService.probeDimensions(url);
+                        width = dim != null ? dim.width() : null;
+                        height = dim != null ? dim.height() : null;
+                    }
+                    // Watermark in the background — the listing doesn't need to wait for it.
+                    mediaService.watermarkImageAsync(url);
                 }
                 CarMedia media = CarMedia.builder()
                         .url(url)
@@ -719,7 +744,7 @@ public class CarService {
             }
         }
         if (videoUrl != null && !videoUrl.isBlank()) {
-            mediaService.assertSafeStoredMedia(videoUrl, "VIDEO");
+            mediaService.assertOwnedStorageUrl(videoUrl);
             CarMedia video = CarMedia.builder()
                     .url(videoUrl)
                     .s3Key(mediaService.extractS3Key(videoUrl))
@@ -732,7 +757,12 @@ public class CarService {
         }
     }
 
-    private void replaceMedia(Car car, java.util.List<String> imageUrls, String videoUrl) {
+    private void replaceMedia(
+            Car car,
+            java.util.List<String> imageUrls,
+            String videoUrl,
+            java.util.List<CreateCarRequest.ImageDimension> imageDimensions
+    ) {
         if (imageUrls == null && (videoUrl == null || videoUrl.isBlank())) {
             return;
         }
@@ -742,7 +772,7 @@ public class CarService {
                         CarMedia::getUrl, java.util.function.Function.identity(), (a, b) -> a));
         carMediaRepository.deleteByCarId(car.getId());
         car.getMedia().clear();
-        attachMedia(car, imageUrls, videoUrl, previousMediaByUrl);
+        attachMedia(car, imageUrls, videoUrl, imageDimensions, previousMediaByUrl);
     }
 
     /** Public catalogue detail — only live (or sold) listings. */

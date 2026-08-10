@@ -15,6 +15,18 @@ import { apiClient } from '@/shared/libs/api';
 interface PresignedResponse {
   uploadUrl: string;
   publicUrl: string;
+  width?: number;
+  height?: number;
+}
+
+/** Dimensions /media/confirm already read for an image, keyed by its public URL — lets the
+ * create-listing submit pass them straight to the backend instead of the server re-fetching +
+ * re-decoding the same file a second time (see CarService.attachMedia). Module-level cache is
+ * fine here: it only ever grows by a page's own uploads and is scoped to that page load. */
+const uploadedImageDimensions = new Map<string, { width: number; height: number }>();
+
+export function getUploadedImageDimensions(url: string): { width: number; height: number } | undefined {
+  return uploadedImageDimensions.get(url);
 }
 
 function readCsrfToken(): string | null {
@@ -111,11 +123,17 @@ export async function uploadFileViaPresign(
     data.uploadUrl.includes('/api/media/local/') || data.uploadUrl.startsWith('/api/media/local/');
   await putFileWithRetry(data.uploadUrl, file, isLocalApiUpload);
 
-  // Server re-checks size + magic bytes (S3 PUT can ignore signed Content-Type).
-  await apiClient.post('/media/confirm', {
+  // Server re-checks size + magic bytes (S3 PUT can ignore signed Content-Type) and, for
+  // images, returns the dimensions it just decoded — cache them so the eventual create/update
+  // listing call can pass them straight through instead of the server re-fetching this same
+  // file a second time (see CarService.attachMedia).
+  const { data: confirmed } = await apiClient.post<PresignedResponse>('/media/confirm', {
     publicUrl: data.publicUrl,
     mediaType,
   });
+  if (confirmed.width != null && confirmed.height != null) {
+    uploadedImageDimensions.set(data.publicUrl, { width: confirmed.width, height: confirmed.height });
+  }
   return data.publicUrl;
 }
 
@@ -131,18 +149,24 @@ export async function importMediaFromUrl(
   return data.publicUrl;
 }
 
-/** Upload guest-selected files after OTP login. */
+/** Upload guest-selected files after OTP login. Images upload concurrently — this whole call
+ * sits behind the OTP modal (see CreateListingView.publishListing), and uploading one at a
+ * time for several photos could push the total past the client request timeout on a slow
+ * connection (a real report traced to exactly this). */
 export async function uploadPendingMedia(
   images: File[],
   video: File | null,
   onProgress?: (message: string) => void,
 ): Promise<{ imageUrls: string[]; videoUrl: string }> {
-  const imageUrls: string[] = [];
-
-  for (let i = 0; i < images.length; i++) {
-    onProgress?.(`${i + 1}/${images.length}`);
-    imageUrls.push(await uploadFileViaPresign(images[i], 'IMAGE'));
-  }
+  let completed = 0;
+  const imageUrls = await Promise.all(
+    images.map(async (image) => {
+      const url = await uploadFileViaPresign(image, 'IMAGE');
+      completed += 1;
+      onProgress?.(`${completed}/${images.length}`);
+      return url;
+    }),
+  );
 
   let videoUrl = '';
   if (video) {

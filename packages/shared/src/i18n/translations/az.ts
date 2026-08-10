@@ -1436,6 +1436,7 @@ const az = {
   // ── Common ────────────────────────────────────────────────────
   'common.loading':  'Yüklənir...',
   'common.error':    'Xəta baş verdi',
+  'common.error.network': 'Sorğu vaxtı bitdi və ya internet bağlantısı kəsildi. Yenidən cəhd edin.',
   'common.fieldRequired': 'Bu sahə tələb olunur',
   'common.noResults':'Nəticə tapılmadı',
   'common.endOfList': 'Bütün elanlar göstərildi',

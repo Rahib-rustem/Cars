@@ -104,4 +104,12 @@ public class CreateCarRequest {
     private java.util.List<@NotBlank(message = ValidationMessages.REQUIRED) String> imageUrls;
 
     private String videoUrl;
+
+    /** Optional — dimensions the frontend already has from each image's /media/confirm
+     * response. When provided for a given URL, CarService.attachMedia skips re-fetching +
+     * re-decoding that file just to learn its size. Callers that don't send this (admin/API
+     * scripts) fall back to the old on-demand probe — this is purely a fast path. */
+    private java.util.List<ImageDimension> imageDimensions;
+
+    public record ImageDimension(String url, Integer width, Integer height) {}
 }

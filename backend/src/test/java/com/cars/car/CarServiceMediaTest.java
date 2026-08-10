@@ -38,7 +38,7 @@ class CarServiceMediaTest {
                 carMediaRepository, mediaService, null, null, null, null, null, null
         );
         when(carMediaRepository.save(any(CarMedia.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(mediaService.watermarkImage(any())).thenReturn(new MediaImageProbe.Dimensions(800, 600));
+        when(mediaService.probeDimensions(any())).thenReturn(new MediaImageProbe.Dimensions(800, 600));
     }
 
     @Test
@@ -48,10 +48,10 @@ class CarServiceMediaTest {
         String newUrl = "http://localhost:8080/media/files/1/photos/new.jpg";
         CarMedia existingMedia = CarMedia.builder().url(existingUrl).width(400).height(300).build();
 
-        carService.attachMedia(car, List.of(existingUrl, newUrl), null, Map.of(existingUrl, existingMedia));
+        carService.attachMedia(car, List.of(existingUrl, newUrl), null, List.of(), Map.of(existingUrl, existingMedia));
 
-        verify(mediaService, never()).watermarkImage(existingUrl);
-        verify(mediaService, times(1)).watermarkImage(newUrl);
+        verify(mediaService, never()).watermarkImageAsync(existingUrl);
+        verify(mediaService, times(1)).watermarkImageAsync(newUrl);
     }
 
     @Test
@@ -60,9 +60,22 @@ class CarServiceMediaTest {
         String urlA = "http://localhost:8080/media/files/2/photos/a.jpg";
         String urlB = "http://localhost:8080/media/files/2/photos/b.jpg";
 
-        carService.attachMedia(car, List.of(urlA, urlB), null, Map.of());
+        carService.attachMedia(car, List.of(urlA, urlB), null, List.of(), Map.of());
 
-        verify(mediaService, times(1)).watermarkImage(urlA);
-        verify(mediaService, times(1)).watermarkImage(urlB);
+        verify(mediaService, times(1)).watermarkImageAsync(urlA);
+        verify(mediaService, times(1)).watermarkImageAsync(urlB);
+    }
+
+    @Test
+    void attachMedia_usesProvidedDimensionsInsteadOfProbing() {
+        Car car = Car.builder().id(3L).build();
+        String url = "http://localhost:8080/media/files/3/photos/a.jpg";
+
+        carService.attachMedia(
+                car, List.of(url), null,
+                List.of(new CreateCarRequest.ImageDimension(url, 1280, 960)), Map.of());
+
+        verify(mediaService, never()).probeDimensions(url);
+        verify(mediaService, times(1)).watermarkImageAsync(url);
     }
 }

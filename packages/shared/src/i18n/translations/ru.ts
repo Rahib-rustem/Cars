@@ -1419,6 +1419,7 @@ const ru: TranslationDictionary = {
 
   'common.loading':  'Загрузка...',
   'common.error':    'Произошла ошибка',
+  'common.error.network': 'Истекло время ожидания или пропало соединение. Повторите попытку.',
   'common.fieldRequired': 'Это поле обязательно',
   'common.noResults':'Результаты не найдены',
   'common.endOfList': 'Все объявления показаны',

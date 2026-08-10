@@ -8,7 +8,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { cn } from '@/design-system';
 import { AsyncStatus, type AuthResponse, type Car } from '@cars/types';
-import { getApiErrorMessage } from '@cars/shared/errors';
+import { getApiErrorMessage, isNetworkOrTimeoutError } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
 import { accountApi } from '@/modules/account/services/accountApi';
 import { splitDisplayName } from '@cars/shared';
@@ -246,8 +246,14 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
       setResultDestination(destination);
       setSubmitResult(created);
     } catch (err: unknown) {
-      setSubmitError(getApiErrorMessage(err, t('common.error'), t));
+      setSubmitError(
+        isNetworkOrTimeoutError(err) ? t('common.error.network') : getApiErrorMessage(err, t('common.error'), t),
+      );
       setSubmitStatus(AsyncStatus.ERROR);
+      // Real report: this could fail while the OTP modal was still open (a slow multi-image
+      // publish can outlast the OTP flow) — it only ever closed on success, so the user was
+      // left staring at a stale OTP screen with the actual error hidden behind it.
+      setShowOtpGate(false);
     }
   }
 

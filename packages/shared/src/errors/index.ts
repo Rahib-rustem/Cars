@@ -3,6 +3,7 @@ export {
   extractApiErrorBody,
   getApiErrorMessage,
   isBackendUnavailableError,
+  isNetworkOrTimeoutError,
   mapApiErrorBody,
   mapValidationErrors,
   type ApiErrorBody,

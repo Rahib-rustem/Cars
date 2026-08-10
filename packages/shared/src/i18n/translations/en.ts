@@ -1420,6 +1420,7 @@ const en: TranslationDictionary = {
 
   'common.loading':  'Loading...',
   'common.error':    'Something went wrong',
+  'common.error.network': 'The request timed out or the connection was lost. Please try again.',
   'common.fieldRequired': 'This field is required',
   'common.noResults':'No results found',
   'common.endOfList': 'All listings shown',

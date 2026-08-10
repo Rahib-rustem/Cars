@@ -241,6 +241,18 @@ export function mapValidationErrors<TKey extends string = string>(
   );
 }
 
+/** Axios-shaped network/timeout failure — no response ever came back, so there's nothing for
+ * extractApiErrorBody to read (unlike isBackendUnavailableError, which is for the RTK-Query
+ * error shape used in the admin app). A real report traced to exactly this: a slow multi-image
+ * publish request hit the client-side timeout, and the generic fallback gave no hint that it
+ * was a connectivity issue rather than a real server rejection. */
+export function isNetworkOrTimeoutError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const err = error as { code?: string; message?: string; response?: unknown };
+  if (err.code === 'ECONNABORTED' || err.code === 'ERR_NETWORK') return true;
+  return !err.response && typeof err.message === 'string' && /network|timeout/i.test(err.message);
+}
+
 export function isBackendUnavailableError(error: unknown): boolean {
   if (!error || typeof error !== 'object' || !('status' in error)) {
     return false;

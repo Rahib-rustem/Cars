@@ -196,8 +196,9 @@ public class MediaService {
      */
     public PresignResponse confirmUpload(Long userId, String publicUrl, String mediaType) {
         String relativeKey = requireOwnedRelativeKey(userId, publicUrl);
+        MediaImageProbe.Dimensions dim;
         try {
-            validateStoredObject(relativeKey, mediaType);
+            dim = validateStoredObject(relativeKey, mediaType);
         } catch (ApiException ex) {
             deleteStoredObjectQuietly(toObjectKey(relativeKey));
             throw ex;
@@ -205,16 +206,17 @@ public class MediaService {
         return PresignResponse.builder()
                 .uploadUrl(publicUrl)
                 .publicUrl(publicUrl)
+                .width(dim != null ? dim.width() : null)
+                .height(dim != null ? dim.height() : null)
                 .build();
     }
 
-    /**
-     * Validate an already-uploaded object before attaching it to a listing.
-     * Ownership may be any platform user folder (admin can upload for a seller listing).
-     */
-    public void assertSafeStoredMedia(String publicUrl, String mediaType) {
-        String relativeKey = requireOurRelativeKey(publicUrl);
-        validateStoredObject(relativeKey, mediaType);
+    /** Cheap ownership/path check only — ensures a URL is genuinely one of our storage objects
+     * before attaching it to a listing, without re-downloading + re-analyzing content that
+     * /media/confirm already validated at upload time (that content can't have changed since —
+     * nothing in this app allows overwriting an existing object's key). */
+    public void assertOwnedStorageUrl(String publicUrl) {
+        requireOurRelativeKey(publicUrl);
     }
 
     private static final String WATERMARK_TEXT = "Avtoline.az";
@@ -272,6 +274,18 @@ public class MediaService {
             log.warn("Watermark skipped for {}: {}", publicUrl, e.getMessage());
             return null;
         }
+    }
+
+    /** Fire-and-forget wrapper — watermarking used to run synchronously inside the
+     * create/update-listing request (a full S3 fetch + decode + re-encode + S3 put per photo,
+     * on top of what /media/confirm already did moments earlier), which was a real, reported
+     * cause of the publish request occasionally blowing past the client timeout. Dimensions no
+     * longer come from this call — CarService gets them from confirm's response (or the
+     * probeDimensions fallback below) before this ever runs, so a slow/failed watermark here
+     * only delays the visible watermark, never the listing itself. */
+    @org.springframework.scheduling.annotation.Async("moderationExecutor")
+    public void watermarkImageAsync(String publicUrl) {
+        watermarkImage(publicUrl);
     }
 
     /**
@@ -937,7 +951,10 @@ public class MediaService {
         return "uploads/" + relativeKey;
     }
 
-    private void validateStoredObject(String relativeKey, String mediaType) {
+    /** Returns the decoded pixel dimensions for an image/logo (null for video/document, or if
+     * validation didn't reach the decode step) — callers that need them (confirmUpload) get
+     * them straight from this same read, no second fetch+decode required. */
+    private MediaImageProbe.Dimensions validateStoredObject(String relativeKey, String mediaType) {
         String kind = mediaType != null ? mediaType.trim().toUpperCase(Locale.ROOT) : "IMAGE";
         long maxBytes = switch (kind) {
             case "VIDEO" -> MAX_VIDEO_BYTES;
@@ -967,7 +984,7 @@ public class MediaService {
                         if (!matchesExpectedMedia(kind, sniffed)) {
                             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
                         }
-                        return;
+                        return null;
                     }
 
                     temp = Files.createTempFile("media-validate-", ".bin");
@@ -1012,13 +1029,16 @@ public class MediaService {
 
             if ("VIDEO".equals(kind)) {
                 assertVideoDuration(materialised);
+                return null;
             } else if ("LOGO".equals(kind)) {
                 // Logos are small brand marks, not photos — skip the blur/framing/screenshot heuristics.
-                assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
+                return assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
             } else if (!"DOCUMENT".equals(kind)) {
-                assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
+                MediaImageProbe.Dimensions dim = assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
                 assertImageQuality(materialised);
+                return dim;
             }
+            return null;
         } finally {
             if (temp != null) {
                 try {
@@ -1043,10 +1063,11 @@ public class MediaService {
         }
     }
 
-    private void assertImageDimensions(Path path, String contentType, int minEdgePx) {
+    private MediaImageProbe.Dimensions assertImageDimensions(Path path, String contentType, int minEdgePx) {
         try {
             MediaImageProbe.Dimensions dim = MediaImageProbe.readDimensions(path, contentType);
             assertImageDimensionsWithinRange(dim, minEdgePx);
+            return dim;
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
