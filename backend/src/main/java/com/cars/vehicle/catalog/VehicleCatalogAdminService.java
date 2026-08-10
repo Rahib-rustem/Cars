@@ -2,6 +2,7 @@ package com.cars.vehicle.catalog;
 
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import com.cars.vehicle.VehicleCatalogChangeRelay;
 import com.cars.vehicle.VehicleCatalogService;
 import com.cars.vehicle.catalog.dto.VehicleCategoryAdminResponse;
 import com.cars.vehicle.catalog.dto.VehicleCategoryRequest;
@@ -40,11 +41,12 @@ public class VehicleCatalogAdminService {
     private final VehicleCategoryRepository categoryRepository;
     private final VehicleReferenceOptionRepository referenceOptionRepository;
     private final VehicleCatalogService vehicleCatalogService;
+    private final VehicleCatalogChangeRelay vehicleCatalogChangeRelay;
     private final ObjectMapper objectMapper;
 
     /** Out-of-band cache reload — see VehicleCatalogAdminController#refreshCache. */
     public void refreshCache() {
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
     }
 
     /** Resolves relative catalog/… media keys to absolute URLs, same as the public API. */
@@ -73,7 +75,7 @@ public class VehicleCatalogAdminService {
         VehicleMake make = new VehicleMake();
         applyMake(make, request);
         VehicleMake saved = makeRepository.save(make);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleMakeAdminResponse.from(saved, mediaUrl());
     }
 
@@ -81,14 +83,14 @@ public class VehicleCatalogAdminService {
         VehicleMake make = getMakeOrThrow(id);
         applyMake(make, request);
         VehicleMake saved = makeRepository.save(make);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleMakeAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteMake(Long id) {
         VehicleMake make = getMakeOrThrow(id);
         makeRepository.delete(make);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
     }
 
     private void applyMake(VehicleMake make, VehicleMakeRequest request) {
@@ -117,7 +119,7 @@ public class VehicleCatalogAdminService {
         VehicleModelGroup group = new VehicleModelGroup();
         applyModelGroup(group, request);
         VehicleModelGroup saved = modelGroupRepository.save(group);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleModelGroupAdminResponse.from(saved);
     }
 
@@ -125,14 +127,14 @@ public class VehicleCatalogAdminService {
         VehicleModelGroup group = getModelGroupOrThrow(id);
         applyModelGroup(group, request);
         VehicleModelGroup saved = modelGroupRepository.save(group);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleModelGroupAdminResponse.from(saved);
     }
 
     public void deleteModelGroup(Long id) {
         VehicleModelGroup group = getModelGroupOrThrow(id);
         modelGroupRepository.delete(group);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
     }
 
     private void applyModelGroup(VehicleModelGroup group, VehicleModelGroupRequest request) {
@@ -165,7 +167,7 @@ public class VehicleCatalogAdminService {
         VehicleModel model = new VehicleModel();
         applyModel(model, request);
         VehicleModel saved = modelRepository.save(model);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleModelAdminResponse.from(saved);
     }
 
@@ -173,14 +175,14 @@ public class VehicleCatalogAdminService {
         VehicleModel model = getModelOrThrow(id);
         applyModel(model, request);
         VehicleModel saved = modelRepository.save(model);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleModelAdminResponse.from(saved);
     }
 
     public void deleteModel(Long id) {
         VehicleModel model = getModelOrThrow(id);
         modelRepository.delete(model);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
     }
 
     private void applyModel(VehicleModel model, VehicleModelRequest request) {
@@ -212,7 +214,7 @@ public class VehicleCatalogAdminService {
         VehicleGeneration generation = new VehicleGeneration();
         applyGeneration(generation, request);
         VehicleGeneration saved = generationRepository.save(generation);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleGenerationAdminResponse.from(saved, mediaUrl());
     }
 
@@ -220,14 +222,14 @@ public class VehicleCatalogAdminService {
         VehicleGeneration generation = getGenerationOrThrow(id);
         applyGeneration(generation, request);
         VehicleGeneration saved = generationRepository.save(generation);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleGenerationAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteGeneration(Long id) {
         VehicleGeneration generation = getGenerationOrThrow(id);
         generationRepository.delete(generation);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
     }
 
     private void applyGeneration(VehicleGeneration generation, VehicleGenerationRequest request) {
@@ -260,7 +262,7 @@ public class VehicleCatalogAdminService {
         VehicleCategory category = new VehicleCategory();
         applyCategory(category, request);
         VehicleCategory saved = categoryRepository.save(category);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleCategoryAdminResponse.from(saved, mediaUrl());
     }
 
@@ -268,14 +270,14 @@ public class VehicleCatalogAdminService {
         VehicleCategory category = getCategoryOrThrow(id);
         applyCategory(category, request);
         VehicleCategory saved = categoryRepository.save(category);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleCategoryAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteCategory(Long id) {
         VehicleCategory category = getCategoryOrThrow(id);
         categoryRepository.delete(category);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
     }
 
     private void applyCategory(VehicleCategory category, VehicleCategoryRequest request) {
@@ -305,7 +307,7 @@ public class VehicleCatalogAdminService {
         VehicleReferenceOption option = new VehicleReferenceOption();
         applyReferenceOption(option, request);
         VehicleReferenceOption saved = referenceOptionRepository.save(option);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleReferenceOptionAdminResponse.from(saved, objectMapper);
     }
 
@@ -313,14 +315,14 @@ public class VehicleCatalogAdminService {
         VehicleReferenceOption option = getReferenceOptionOrThrow(id);
         applyReferenceOption(option, request);
         VehicleReferenceOption saved = referenceOptionRepository.save(option);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleReferenceOptionAdminResponse.from(saved, objectMapper);
     }
 
     public void deleteReferenceOption(Long id) {
         VehicleReferenceOption option = getReferenceOptionOrThrow(id);
         referenceOptionRepository.delete(option);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
     }
 
     private void applyReferenceOption(VehicleReferenceOption option, VehicleReferenceOptionRequest request) {
@@ -363,7 +365,7 @@ public class VehicleCatalogAdminService {
         VehicleModification mod = new VehicleModification();
         applyModification(mod, request);
         VehicleModification saved = modificationRepository.save(mod);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleModificationAdminResponse.from(saved, mediaUrl());
     }
 
@@ -371,14 +373,14 @@ public class VehicleCatalogAdminService {
         VehicleModification mod = getModificationOrThrow(id);
         applyModification(mod, request);
         VehicleModification saved = modificationRepository.save(mod);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
         return VehicleModificationAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteModification(Long id) {
         VehicleModification mod = getModificationOrThrow(id);
         modificationRepository.delete(mod);
-        vehicleCatalogService.refreshCache();
+        vehicleCatalogChangeRelay.publish();
     }
 
     private void applyModification(VehicleModification mod, VehicleModificationRequest request) {
