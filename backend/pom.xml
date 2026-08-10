@@ -129,6 +129,16 @@
             <version>${aws.sdk.version}</version>
         </dependency>
 
+        <!-- WebP decode support for javax.imageio — the JDK ships no WebP reader, and the
+             frontend re-encodes oversized listing photos to WebP client-side before upload
+             (see resizeImageIfNeeded), so MediaImageQualityProbe's ImageIO.read() needs this
+             to decode those files for the blur/frame/screenshot checks. -->
+        <dependency>
+            <groupId>com.twelvemonkeys.imageio</groupId>
+            <artifactId>imageio-webp</artifactId>
+            <version>3.13.1</version>
+        </dependency>
+
         <!-- SpringDoc OpenAPI (Swagger UI) -->
         <dependency>
             <groupId>org.springdoc</groupId>
