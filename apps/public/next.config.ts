@@ -124,9 +124,10 @@ function buildProductionCsp(): string {
   // CloudFront domain fronting the backend for the WebSocket handshake (Amplify itself can't
   // proxy a WS Upgrade) — connect-src must explicitly allow it or the browser silently blocks
   // the connection before it ever hits the network (no entry in DevTools, just a CSP violation
-  // in the console). https:// here also covers wss:// per the Fetch spec's scheme upgrade.
+  // in the console). Confirmed live: browsers do NOT treat an https:// source as covering
+  // wss:// here despite what the Fetch spec's scheme-upgrade note suggests — list both explicitly.
   const wsHost = process.env.NEXT_PUBLIC_WS_HOST?.trim();
-  const wsConnectHost = wsHost ? `https://${wsHost}` : '';
+  const wsConnectHost = wsHost ? `https://${wsHost} wss://${wsHost}` : '';
 
   // Only widen the CSP for Google Analytics when it's actually configured.
   const gaEnabled = !!process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
