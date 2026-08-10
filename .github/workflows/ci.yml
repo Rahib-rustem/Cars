@@ -48,6 +48,8 @@ jobs:
     runs-on: ubuntu-latest
     # Several @SpringBootTest suites boot the full context (Flyway + JPA), so they need a
     # real Postgres — without this service they fail to connect on a bare CI runner.
+    # RedisNotificationRelayTest likewise needs a real Redis at localhost:6379 (its default) —
+    # without this service it fails with RedisConnectionFailureException.
     services:
       postgres:
         image: postgres:16-alpine
@@ -59,6 +61,15 @@ jobs:
           - 5432:5432
         options: >-
           --health-cmd "pg_isready -U postgres -d carsdb"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
