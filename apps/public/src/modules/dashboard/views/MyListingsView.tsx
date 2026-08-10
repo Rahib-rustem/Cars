@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Button, Badge, FilterPills, EmptyState, Alert, ListingRowsSkeleton } from '@/design-system';
 import { CarIcon, PlusIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useNotifications } from '@/shared/contexts/NotificationsContext';
 import { formatPrice, formatMileage, formatShortDate, carListingSlug } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
@@ -85,6 +86,22 @@ export function MyListingsView() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // A moderation decision (approve/reject) lands as a WS-pushed notification, but this list's
+  // own data is fetched separately — without this, the status badge (Pending → Rejected/Active)
+  // only updates on the next full page load, even though the notification bell updates live.
+  const { items: notifications } = useNotifications();
+  const latestNotificationId = notifications[0]?.id;
+  const seenLatestRef = useRef(latestNotificationId);
+  useEffect(() => {
+    if (latestNotificationId === undefined || latestNotificationId === seenLatestRef.current) {
+      return;
+    }
+    seenLatestRef.current = latestNotificationId;
+    if (notifications[0]?.category === 'MODERATION') {
+      load();
+    }
+  }, [latestNotificationId, notifications, load]);
 
   return (
     <div className="space-y-5">

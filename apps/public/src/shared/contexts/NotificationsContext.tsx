@@ -18,6 +18,11 @@ import { useWebSocket, type WebSocketMessage } from '@/shared/hooks/useWebSocket
 
 const LAST_SEEN_KEY = 'public_notifications_last_seen';
 
+/** A notification landing the instant its underlying event happens reads as "it was already
+ * there", not as something that just arrived — delaying the live push a few seconds makes it
+ * register as a real-time event instead. Only applies to WS pushes, never the initial list load. */
+const LIVE_PUSH_DELAY_MS = 7_000;
+
 /** Dev: hit Spring directly (Next does not proxy WS); cookie auth works as-is (host-bound, not
  * port-bound). Prod: NEXT_PUBLIC_WS_HOST points at a CloudFront domain fronting the backend
  * (Amplify itself can't proxy a WebSocket upgrade) — that's a different origin than the page, so
@@ -100,7 +105,8 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     const raw = message as unknown as Record<string, unknown>;
 
     if (typeof raw.id === 'string' && typeof raw.title === 'string' && raw.category) {
-      pushNotification(normalizeNotification(raw));
+      const notification = normalizeNotification(raw);
+      window.setTimeout(() => pushNotification(notification), LIVE_PUSH_DELAY_MS);
       return;
     }
 
@@ -108,10 +114,13 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
       switch (message.type) {
         case 'notification': {
           const payload = message.data.notification;
-          if (isNotificationPayload(payload)) pushNotification(payload);
-          if (typeof message.data.unreadCount === 'number') {
-            setUnreadCount(message.data.unreadCount);
-          }
+          const unreadCount = message.data.unreadCount;
+          window.setTimeout(() => {
+            if (isNotificationPayload(payload)) pushNotification(payload);
+            if (typeof unreadCount === 'number') {
+              setUnreadCount(unreadCount);
+            }
+          }, LIVE_PUSH_DELAY_MS);
           break;
         }
         case 'notification_read': {
