@@ -450,7 +450,8 @@ public class MediaService {
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            log.warn("Failed to decode imported image from {}: {}", rawUrl, e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
         }
 
         String ext = extensionFromFilename(null, contentType);
@@ -784,7 +785,8 @@ public class MediaService {
         } catch (ApiException e) {
             throw e;
         } catch (IOException e) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            log.warn("Failed to read uploaded multipart file to a temp file: {}", e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
         } finally {
             if (temp != null) {
                 try {
@@ -997,9 +999,10 @@ public class MediaService {
                         throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
                     }
                     log.warn("S3 validate failed for key={}: {}", objectKey, e.awsErrorDetails());
-                    throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
                 } catch (IOException e) {
-                    throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+                    log.warn("Failed to download S3 object key={} for validation: {}", objectKey, e.toString());
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
                 }
             } else {
                 Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
@@ -1010,7 +1013,8 @@ public class MediaService {
                 try {
                     assertSizeWithinLimit(Files.size(target), kind, maxBytes);
                 } catch (IOException e) {
-                    throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+                    log.warn("Failed to read local media file size at {}: {}", target, e.toString());
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
                 }
                 materialised = target;
             }
@@ -1019,7 +1023,8 @@ public class MediaService {
             try (InputStream in = Files.newInputStream(materialised)) {
                 header = in.readNBytes(64);
             } catch (IOException e) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+                log.warn("Failed to read header bytes from {} for validation: {}", materialised, e.toString());
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
             }
 
             String sniffed = sniffContentType(header);
@@ -1071,8 +1076,8 @@ public class MediaService {
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
-            log.debug("Image dimension probe failed: {}", e.toString());
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            log.warn("Image dimension probe failed for {}: {}", path, e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
         }
     }
 
@@ -1108,8 +1113,8 @@ public class MediaService {
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
-            log.debug("Image quality probe failed: {}", e.toString());
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            log.warn("Image quality probe failed for {}: {}", path, e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_PROBE_FAILED);
         }
     }
 
@@ -1123,8 +1128,8 @@ public class MediaService {
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
-            log.debug("Video duration probe failed: {}", e.toString());
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            log.warn("Video duration probe failed for {}: {}", path, e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_PROBE_FAILED);
         }
     }
 
@@ -1147,7 +1152,8 @@ public class MediaService {
         try (ResponseInputStream<GetObjectResponse> stream = s3Client.getObject(get)) {
             return stream.readNBytes(64);
         } catch (IOException e) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+            log.warn("Failed to read S3 header bytes for key={}: {}", objectKey, e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
         }
     }
 

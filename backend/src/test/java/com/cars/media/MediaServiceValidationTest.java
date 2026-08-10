@@ -161,6 +161,38 @@ class MediaServiceValidationTest {
         }
     }
 
+    /**
+     * Regression for the WebP production incident: a file whose magic bytes genuinely match the
+     * declared/expected type (so content-sniffing passes) but that a decoder can't actually
+     * decode must be reported as a decode failure, not misfiled as MEDIA_UNSUPPORTED_TYPE — the
+     * mislabeling that hid the real "no WebP reader on the classpath" cause for a long time.
+     */
+    @Test
+    void confirm_corruptImageBytes_reportedAsDecodeFailure_notUnsupportedType() throws Exception {
+        String fileName = "e2e-corrupt-" + ThreadLocalRandom.current().nextInt(1_000_000) + ".jpg";
+        String relative = TEST_USER_ID + "/photos/" + fileName;
+        Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
+        Files.createDirectories(stored.getParent());
+        try {
+            // Real JPEG magic bytes (FF D8 FF) so content-sniffing/type-matching passes, but no
+            // valid JPEG stream behind them — any decoder must fail to read pixel dimensions.
+            byte[] fakeJpeg = new byte[256];
+            fakeJpeg[0] = (byte) 0xFF;
+            fakeJpeg[1] = (byte) 0xD8;
+            fakeJpeg[2] = (byte) 0xFF;
+            for (int i = 3; i < fakeJpeg.length; i++) {
+                fakeJpeg[i] = (byte) (i * 37);
+            }
+            Files.write(stored, fakeJpeg);
+
+            ApiException ex = assertThrows(ApiException.class,
+                    () -> mediaService.confirmUpload(TEST_USER_ID, localPublicUrl + "/" + relative, "IMAGE"));
+            assertEquals(ErrorCode.MEDIA_DECODE_FAILED, ex.getErrorCode());
+        } finally {
+            Files.deleteIfExists(stored);
+        }
+    }
+
     private static void writeNoisyJpeg(File target, int width, int height) throws Exception {
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         for (int y = 0; y < height; y++) {

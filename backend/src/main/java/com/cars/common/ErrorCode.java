@@ -92,6 +92,14 @@ public enum ErrorCode {
     /** Bump cooldown (24h since creation or last bump) hasn't elapsed yet */
     LISTING_BUMP_NOT_ELIGIBLE("listing.bump_not_eligible"),
     MEDIA_UNSUPPORTED_TYPE("media.unsupported_type"),
+    /** The file's declared/sniffed type is fine, but decoding it (reading pixel dimensions)
+     * threw — corrupt bytes, truncated upload, or a codec our decoder doesn't support. */
+    MEDIA_DECODE_FAILED("media.decode_failed"),
+    /** We couldn't even read the bytes back from where they're stored (S3 permission/network
+     * error, local disk read failure) — nothing about the file itself is known to be wrong. */
+    MEDIA_STORAGE_READ_FAILED("media.storage_read_failed"),
+    /** Decoded fine, but the quality/duration heuristic probe itself threw unexpectedly. */
+    MEDIA_PROBE_FAILED("media.probe_failed"),
     MEDIA_VIDEO_TOO_LARGE("media.video_too_large"),
     MEDIA_IMAGE_TOO_LARGE("media.image_too_large"),
     MEDIA_IMAGE_DIMENSIONS("media.image_dimensions"),
