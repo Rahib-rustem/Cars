@@ -29,11 +29,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * A Showroom (active salon) is free to mark any listing Sifarişlə, on any make, with no
- * per-brand admin gate — that gate only makes business sense for an Importer, which really is
- * restricted to the specific brands it's approved to import. Own SpringBootTest with the
- * feature flag forced on, separate from CarServiceIntegrationTest (which relies on the default
- * off-flag behaviour for its own coverage).
+ * Both a Showroom and an Importer are restricted to the specific makes they're admin-approved
+ * for (a per-brand ORDER_LISTING authorization, submitted on the business application — required
+ * for an Importer, optional for a Showroom — and auto-granted on approval). Own SpringBootTest
+ * with the feature flag forced on, separate from CarServiceIntegrationTest (which relies on the
+ * default off-flag behaviour for its own coverage).
  */
 @SpringBootTest(properties = "app.product.order-listings-enabled=true")
 class CarServiceOrderListingIntegrationTest {
@@ -125,21 +125,32 @@ class CarServiceOrderListingIntegrationTest {
     }
 
     @Test
-    void activeShowroom_canMarkAnyMakeAsOrderListing_noPerBrandAuthorizationNeeded() {
+    void activeShowroom_withApprovedMake_canMarkThatMakeAsOrderListing() {
+        User user = newDealerUser();
+        Dealer dealer = newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        grantOrderListingAuthorization(dealer, "Hyundai");
+
+        CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
+
+        assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()));
+    }
+
+    @Test
+    void activeShowroom_withoutApprovedMake_cannotMarkAsOrderListing() {
         User user = newDealerUser();
         newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
         // Deliberately never granted a DealerBrandAuthorization for this make.
 
-        CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
-
-        assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()),
-                "Showroom's own choice to mark this listing Sifarişlə must be honoured");
+        ApiException ex = assertThrows(ApiException.class,
+                () -> carService.createCar(orderRequest("Hyundai"), user.getId()));
+        assertEquals(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED, ex.getErrorCode());
     }
 
     @Test
-    void inactiveShowroom_cannotMarkAsOrderListing() {
+    void inactiveShowroom_cannotMarkAsOrderListing_evenWithAnApprovedMake() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.NONE);
+        Dealer dealer = newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.NONE);
+        grantOrderListingAuthorization(dealer, "Hyundai");
 
         ApiException ex = assertThrows(ApiException.class,
                 () -> carService.createCar(orderRequest("Hyundai"), user.getId()));
@@ -156,7 +167,7 @@ class CarServiceOrderListingIntegrationTest {
         CarResponse approved = carService.createCar(orderRequest("Kia"), user.getId());
         assertTrue(Boolean.TRUE.equals(approved.getAvailableByOrder()));
 
-        // Unapproved make: an Importer does NOT get the Showroom's free-choice treatment.
+        // Unapproved make: rejected, exactly like an unapproved Showroom make.
         ApiException ex = assertThrows(ApiException.class,
                 () -> carService.createCar(orderRequest("Hyundai"), user.getId()));
         assertEquals(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED, ex.getErrorCode());

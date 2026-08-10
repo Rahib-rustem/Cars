@@ -274,6 +274,7 @@ const az = {
   'importer.makes': 'Sifarişlə satdığınız markalar',
   'importer.makesHint': 'Marka adını yazın — uyğun nəticələr avtomatik görünəcək.',
   'importer.makesSearchPlaceholder': 'Marka yazın…',
+  'business.makesOptionalHint': 'İstəyə bağlı — seçdiyiniz markalar üçün admin təsdiqindən sonra elan yaradarkən "Sifarişlə" seçimi görünəcək. Seçməsəniz, sadəcə "Salon" kimi elan paylaşa bilərsiniz.',
   'importer.documents': 'Sənədlər',
   'importer.documentsHint': 'VÖEN şəhadətnaməsi və ya şirkəti təsdiqləyən sənədi yükləyin (şəkil və ya PDF, max 10 MB).',
   'importer.documents.error.type': 'Yalnız şəkil (JPEG/PNG/WebP) və ya PDF qəbul olunur',

@@ -140,22 +140,24 @@ public class ImporterApplicationService {
             userRepository.save(user);
         }
 
-        if (businessType == DealerBusinessType.IMPORTER) {
-            for (String make : application.getMakes()) {
-                DealerBrandAuthorization authorization = authorizationRepository
-                        .findByDealerIdAndMakeIgnoreCaseAndAuthorizationType(
-                                dealer.getId(), make, DealerBrandAuthorizationType.ORDER_LISTING
-                        )
-                        .orElseGet(DealerBrandAuthorization::new);
-                authorization.setDealer(dealer);
-                authorization.setMake(make);
-                authorization.setAuthorizationType(DealerBrandAuthorizationType.ORDER_LISTING);
-                authorization.setDocuments(String.join("\n", application.getDocuments()));
-                authorization.setStatus(DealerBrandAuthorizationStatus.ACTIVE);
-                authorization.setReviewedBy(admin);
-                authorization.setReviewedAt(LocalDateTime.now());
-                authorizationRepository.save(authorization);
-            }
+        // Auto-grant ORDER_LISTING for every submitted make, for either business type — an
+        // Importer requires this list (validated at submit); a Showroom's list is optional
+        // (see BusinessApplicationView's makesOptionalHint), so this loop is simply a no-op
+        // when they chose not to submit any.
+        for (String make : application.getMakes()) {
+            DealerBrandAuthorization authorization = authorizationRepository
+                    .findByDealerIdAndMakeIgnoreCaseAndAuthorizationType(
+                            dealer.getId(), make, DealerBrandAuthorizationType.ORDER_LISTING
+                    )
+                    .orElseGet(DealerBrandAuthorization::new);
+            authorization.setDealer(dealer);
+            authorization.setMake(make);
+            authorization.setAuthorizationType(DealerBrandAuthorizationType.ORDER_LISTING);
+            authorization.setDocuments(String.join("\n", application.getDocuments()));
+            authorization.setStatus(DealerBrandAuthorizationStatus.ACTIVE);
+            authorization.setReviewedBy(admin);
+            authorization.setReviewedAt(LocalDateTime.now());
+            authorizationRepository.save(authorization);
         }
 
         application.setStatus(ImporterApplicationStatus.APPROVED);

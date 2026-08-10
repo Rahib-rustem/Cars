@@ -268,6 +268,7 @@ const en: TranslationDictionary = {
   'importer.makes': 'Makes you sell by order',
   'importer.makesHint': 'Type a make name — matching results appear automatically.',
   'importer.makesSearchPlaceholder': 'Type a make…',
+  'business.makesOptionalHint': 'Optional — once admin-approved, these makes will show a "Sifarişlə" option when you create a listing. Skip this to only list as "Salon".',
   'importer.documents': 'Documents',
   'importer.documentsHint': 'Upload your VÖEN certificate or company verification document (image or PDF, max 10 MB).',
   'importer.documents.error.type': 'Only images (JPEG/PNG/WebP) or PDF are accepted',

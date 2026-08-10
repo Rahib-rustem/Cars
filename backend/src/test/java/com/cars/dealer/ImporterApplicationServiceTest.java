@@ -92,11 +92,18 @@ class ImporterApplicationServiceTest {
     }
 
     private ImporterApplicationRequest showroomRequest(String email) {
+        return showroomRequest(email, List.of());
+    }
+
+    /** A Showroom's makes list is optional (see BusinessApplicationView's makesOptionalHint) —
+     * unlike an Importer, submitting it is not required, but if submitted, approval grants the
+     * same ORDER_LISTING authorization either way. */
+    private ImporterApplicationRequest showroomRequest(String email, List<String> makes) {
         return new ImporterApplicationRequest(
                 "Rauf", "Test", email,
                 "Test Showroom MMC", "7654321", null, "https://showroom.az",
                 "Bakıda premium avtomobil satışı.",
-                DealerBusinessType.SHOWROOM, List.of(), List.of("https://example.com/doc.pdf"));
+                DealerBusinessType.SHOWROOM, makes, List.of("https://example.com/doc.pdf"));
     }
 
     @Test
@@ -211,6 +218,23 @@ class ImporterApplicationServiceTest {
                 .findFirstByDealerIdOrderByCreatedAtDesc(dealer.getId()).orElseThrow();
         assertEquals("7654321", verification.getTaxId());
         assertEquals(List.of("https://example.com/doc.pdf"), verification.getDocuments());
+    }
+
+    @Test
+    void approve_showroomWithSubmittedMakes_alsoGrantsOrderListingAuthorization() {
+        User buyer = newBuyer("showroommakes");
+        User admin = newAdmin("a2b");
+        ImporterApplicationResponse submitted = importerApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail(), List.of("Hyundai", "Kia")));
+
+        importerApplicationService.approve(submitted.id(), admin);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        List<DealerBrandAuthorization> auths = authorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId());
+        assertEquals(2, auths.size(), "a Showroom's submitted makes are granted the same as an Importer's");
+        assertTrue(auths.stream().allMatch(a ->
+                a.getAuthorizationType() == DealerBrandAuthorizationType.ORDER_LISTING
+                        && a.getStatus() == DealerBrandAuthorizationStatus.ACTIVE));
     }
 
     @Test

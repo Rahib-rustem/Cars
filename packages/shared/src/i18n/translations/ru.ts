@@ -254,6 +254,7 @@ const ru: TranslationDictionary = {
   'importer.makes': 'Марки, которые продаёте на заказ',
   'importer.makesHint': 'Введите название марки — подходящие варианты появятся автоматически.',
   'importer.makesSearchPlaceholder': 'Введите марку…',
+  'business.makesOptionalHint': 'Необязательно — после одобрения админом для этих марок при создании объявления появится опция "Sifarişlə". Можно не выбирать и публиковать только как "Salon".',
   'importer.documents': 'Документы',
   'importer.documentsHint': 'Загрузите свидетельство VÖEN или документ, подтверждающий компанию (изображение или PDF, макс. 10 МБ).',
   'importer.documents.error.type': 'Принимаются только изображения (JPEG/PNG/WebP) или PDF',

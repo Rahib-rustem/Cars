@@ -200,7 +200,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
         website: website.trim() || undefined,
         notes: notes.trim(),
         businessType,
-        makes: isImporter ? makes : [],
+        makes,
         documents,
       });
       setApplication(saved);
@@ -350,19 +350,20 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
             />
             <p className="text-xs text-gray-500">{t('importer.notesHint')}</p>
           </div>
-          {isImporter && (
-            <div className="space-y-1">
-              <MakeMultiChipPicker
-                value={makes}
-                onChange={(value) => {
-                  setMakes(value);
-                  setFieldErrors((prev) => ({ ...prev, makes: '' }));
-                }}
-                disabled={locked}
-              />
-              {fieldErrors.makes ? <p className="text-xs text-red-600">{fieldErrors.makes}</p> : null}
-            </div>
-          )}
+          <div className="space-y-1">
+            <MakeMultiChipPicker
+              value={makes}
+              onChange={(value) => {
+                setMakes(value);
+                setFieldErrors((prev) => ({ ...prev, makes: '' }));
+              }}
+              disabled={locked}
+            />
+            {!isImporter && (
+              <p className="text-xs text-gray-500">{t('business.makesOptionalHint')}</p>
+            )}
+            {fieldErrors.makes ? <p className="text-xs text-red-600">{fieldErrors.makes}</p> : null}
+          </div>
           <div className="space-y-2">
             <p className="text-sm font-medium text-gray-700">
               {t('importer.documents')}

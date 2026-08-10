@@ -66,10 +66,12 @@
 ## ⚪ Aşağı prioritet / indi lazım deyil (razılaşdıq, xatırlatma üçün)
 
 - [x] ~~`ORDER_LISTINGS_ENABLED=false`~~ — biznes qərarı ilə aktivləşdirilir (2026-08-10).
-  Avtosalon üçün Sifarişlə artıq admin-in marka-marka təsdiqindən asılı deyil — aktiv salon
-  istənilən elanı özü Sifarişlə/Salon seçə bilir (turbo.az kimi); İdxalçı əvvəlki kimi yalnız
-  təsdiqlənmiş markalarla məhduddur. Backend env-də `ORDER_LISTINGS_ENABLED=true` qoyulmalıdır
-  (`PUBLIC_ORDER_LISTINGS_ENABLED` frontend flag-ı artıq `true`-dur, 2026-08-09-dan).
+  Avtosalon İDXALÇI ilə tam simmetrikdir: biznes müraciətində (istəyə bağlı, İdxalçı üçün isə
+  məcburi) marka seçir, admin müraciəti təsdiqləyəndə seçilmiş markalar üçün avtomatik
+  `ORDER_LISTING` icazəsi yaranır. Elan yaradarkən "Sifarişlə" checkbox-u YALNIZ təsdiqlənmiş
+  markalar üçün görünür (marka səviyyəsində, model səviyyəsində yox — geniş müzakirədən sonra
+  qərar). Backend env-də `ORDER_LISTINGS_ENABLED=true` qoyulmalıdır (`PUBLIC_ORDER_LISTINGS_ENABLED`
+  frontend flag-ı artıq `true`-dur, 2026-08-09-dan).
 - [ ] Dealer-spesifik axınların avtomatik test örtüyü yoxdur — proses hələ aktiv olmadığı üçün
   indi lazım deyil.
 - [ ] `NotificationService.carApproved()`/`carRejected()`-ə email trigger əlavə et (yalnız
