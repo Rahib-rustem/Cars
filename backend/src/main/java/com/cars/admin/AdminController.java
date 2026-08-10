@@ -111,10 +111,11 @@ public class AdminController {
     @GetMapping("/moderation/queue")
     @RequirePermission("moderation.read")
     public ResponseEntity<Page<AdminCarResponse>> getModerationQueue(
+            @RequestParam(required = false) CarStatus status,
             @RequestParam(required = false) String search,
             @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
     ) {
-        return ResponseEntity.ok(adminService.getModerationQueue(search, pageable));
+        return ResponseEntity.ok(adminService.getModerationQueue(status, search, pageable));
     }
 
     @GetMapping("/moderation/count")

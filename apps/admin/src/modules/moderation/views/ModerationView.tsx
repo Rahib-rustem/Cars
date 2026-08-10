@@ -1,13 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   useGetModerationQueueQuery,
   useApproveCarMutation,
   useRejectCarMutation,
 } from '@/services/endpoints/cars/carsApi';
-import type { AdminCar } from '@cars/types';
+import type { AdminCar, CarStatus } from '@cars/types';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
-import { Button, Badge, EmptyState, Card, CardBody, ModerationCardsSkeleton } from '@cars/ui/components';
+import { Button, Badge, EmptyState, Card, CardBody, ModerationCardsSkeleton, FilterPills, type FilterOption } from '@cars/ui/components';
 import { ListingFeatureBadges } from '@cars/ui/listing-badges';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
 import { CheckIcon, EyeIcon, XCircleIcon } from '@cars/ui/icons';
@@ -34,6 +34,14 @@ function badgeLabel(key: ListingBadgeKey): string {
   return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
 }
 
+const STATUS_OPTIONS: FilterOption<CarStatus>[] = [
+  { value: 'PENDING_REVIEW', label: t('status.pending') },
+  { value: 'ACTIVE', label: t('status.active') },
+  { value: 'REJECTED', label: t('status.rejected') },
+  { value: 'ARCHIVED', label: t('status.archived') },
+  { value: 'SOLD', label: t('status.sold') },
+];
+
 function sellerLabel(car: AdminCar): string {
   if (car.dealerName) {
     return car.dealerVerified ? `${car.dealerName} ✓` : car.dealerName;
@@ -44,7 +52,21 @@ function sellerLabel(car: AdminCar): string {
 export function ModerationView() {
   const table = useServerTable(20);
   const toast = useToast();
-  const { data: page, isLoading, isFetching } = useGetModerationQueueQuery(table.queryParams);
+  const [status, setStatus] = useState<CarStatus>('PENDING_REVIEW');
+
+  useEffect(() => {
+    table.setPage(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
+
+  const {
+    data: page,
+    isLoading,
+    isFetching,
+  } = useGetModerationQueueQuery(
+    { ...table.queryParams, status },
+    { refetchOnMountOrArgChange: true },
+  );
   const [approveCar] = useApproveCarMutation();
   const [rejectCar] = useRejectCarMutation();
   const [viewMode, setViewMode] = useState<ViewMode>('cards');
@@ -145,8 +167,10 @@ export function ModerationView() {
         <h1 className="text-2xl font-bold text-gray-900">{t('admin.mod.title')}</h1>
         <div className="flex items-center gap-2">
           {page && (
-            <Badge variant="orange">
-              {t('admin.mod.waiting', { count: String(page.totalElements) })}
+            <Badge variant={status === 'PENDING_REVIEW' ? 'orange' : 'gray'}>
+              {status === 'PENDING_REVIEW'
+                ? t('admin.mod.waiting', { count: String(page.totalElements) })
+                : t('common.total', { count: String(page.totalElements) })}
             </Badge>
           )}
           <Button
@@ -166,6 +190,8 @@ export function ModerationView() {
         </div>
       </div>
 
+      <FilterPills options={STATUS_OPTIONS} value={status} onChange={(v) => setStatus(v as CarStatus)} />
+
       {viewMode === 'table' ? (
         <DataTable
           columns={columns}
@@ -173,7 +199,7 @@ export function ModerationView() {
           labels={getTableLabels()}
           loading={loading}
           emptyIcon="✅"
-          emptyDescription={t('admin.mod.empty.desc')}
+          emptyDescription={status === 'PENDING_REVIEW' ? t('admin.mod.empty.desc') : t('common.noResults')}
           storageKey="admin-moderation"
           serverSide
           searchValue={table.search}
@@ -211,7 +237,11 @@ export function ModerationView() {
       ) : loading ? (
         <ModerationCardsSkeleton />
       ) : empty ? (
-        <EmptyState icon="✅" title={t('admin.mod.empty')} description={t('admin.mod.empty.desc')} />
+        <EmptyState
+          icon="✅"
+          title={status === 'PENDING_REVIEW' ? t('admin.mod.empty') : t('common.noResults')}
+          description={status === 'PENDING_REVIEW' ? t('admin.mod.empty.desc') : undefined}
+        />
       ) : (
         <>
           <div className="space-y-3">

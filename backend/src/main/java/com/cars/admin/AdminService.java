@@ -275,9 +275,13 @@ public class AdminService {
         return new BulkActionResponse(count);
     }
 
-    public Page<AdminCarResponse> getModerationQueue(String search, Pageable pageable) {
+    /** Defaults to PENDING_REVIEW (the actual "queue" to work through) when no status is
+     * requested — but the admin can switch to any other status (Approved/Rejected/Archived/Sold)
+     * to see how a past decision landed, e.g. a listing that got auto-rejected by AI moderation
+     * and never showed up anywhere else in the admin UI. */
+    public Page<AdminCarResponse> getModerationQueue(CarStatus status, String search, Pageable pageable) {
         Pageable sorted = AdminPageUtils.remapSort(pageable, CAR_SORT);
-        Specification<Car> spec = AdminSpecifications.cars(CarStatus.PENDING_REVIEW, search);
+        Specification<Car> spec = AdminSpecifications.cars(status != null ? status : CarStatus.PENDING_REVIEW, search);
         return carRepository.findAll(spec, sorted).map(AdminCarResponse::from);
     }
 

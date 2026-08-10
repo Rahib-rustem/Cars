@@ -14,6 +14,7 @@ export interface CarsQueryParams {
 }
 
 export interface ModerationQueryParams {
+  status?: CarStatus;
   page?: number;
   size?: number;
   search?: string;

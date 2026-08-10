@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -131,6 +132,35 @@ class AdminModerationServiceTest {
 
         assertEquals(CarStatus.ACTIVE, response.getStatus());
         assertNull(response.getRejectionReason());
+    }
+
+    @Test
+    @Transactional
+    void getModerationQueue_filtersByStatus_soRejectedListingsAreFindable() {
+        User seller = newSeller();
+        Car pending = newPendingListing(seller);
+        Car rejected = newPendingListing(seller);
+        adminService.rejectCar(rejected.getId(), "Marka/model uyğun gəlmir");
+
+        var pendingPage = adminService.getModerationQueue(CarStatus.PENDING_REVIEW, null, PageRequest.of(0, 20));
+        assertTrue(pendingPage.getContent().stream().anyMatch(c -> c.getId().equals(pending.getId())));
+        assertFalse(pendingPage.getContent().stream().anyMatch(c -> c.getId().equals(rejected.getId())),
+                "a rejected listing must not still show up under the pending filter");
+
+        var rejectedPage = adminService.getModerationQueue(CarStatus.REJECTED, null, PageRequest.of(0, 20));
+        assertTrue(rejectedPage.getContent().stream().anyMatch(c -> c.getId().equals(rejected.getId())),
+                "switching the filter to REJECTED must surface the listing that previously had nowhere to be seen");
+        assertFalse(rejectedPage.getContent().stream().anyMatch(c -> c.getId().equals(pending.getId())));
+    }
+
+    @Test
+    @Transactional
+    void getModerationQueue_defaultsToPendingReview_whenNoStatusRequested() {
+        Car pending = newPendingListing(newSeller());
+
+        var page = adminService.getModerationQueue(null, null, PageRequest.of(0, 20));
+
+        assertTrue(page.getContent().stream().anyMatch(c -> c.getId().equals(pending.getId())));
     }
 
     @Test
