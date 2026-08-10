@@ -97,13 +97,18 @@ export function useWebSocket({
     let resolvedUrl: string;
     try {
       resolvedUrl = typeof urlRef.current === 'function' ? await urlRef.current() : urlRef.current;
-    } catch {
+    } catch (err) {
+      console.error('[useWebSocket] URL provider threw, cannot connect:', err);
       resolvedUrl = '';
     }
 
     // Something else (a newer connect(), a disable, an unmount) moved on while we awaited.
-    if (token !== connectTokenRef.current || !enabledRef.current) return;
+    if (token !== connectTokenRef.current || !enabledRef.current) {
+      console.warn('[useWebSocket] connect() superseded/disabled during URL resolution, skipping');
+      return;
+    }
     if (!resolvedUrl) {
+      console.warn('[useWebSocket] URL provider returned empty string, cannot connect');
       setIsConnecting(false);
       return;
     }

@@ -37,7 +37,8 @@ async function buildWsUrl(): Promise<string> {
   try {
     const { data } = await apiClient.post<{ ticket: string }>('/auth/ws-ticket');
     return `${protocol}//${wsHost}/ws/notifications?ticket=${encodeURIComponent(data.ticket)}`;
-  } catch {
+  } catch (err) {
+    console.error('[notifications] Failed to obtain WS ticket:', err);
     return '';
   }
 }
