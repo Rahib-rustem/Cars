@@ -121,6 +121,13 @@ function buildProductionCsp(): string {
 
   const media = [...mediaHosts].join(' ');
 
+  // CloudFront domain fronting the backend for the WebSocket handshake (Amplify itself can't
+  // proxy a WS Upgrade) — connect-src must explicitly allow it or the browser silently blocks
+  // the connection before it ever hits the network (no entry in DevTools, just a CSP violation
+  // in the console). https:// here also covers wss:// per the Fetch spec's scheme upgrade.
+  const wsHost = process.env.NEXT_PUBLIC_WS_HOST?.trim();
+  const wsConnectHost = wsHost ? `https://${wsHost}` : '';
+
   // Only widen the CSP for Google Analytics when it's actually configured.
   const gaEnabled = !!process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
   const gaScriptHosts = gaEnabled ? 'https://www.googletagmanager.com' : '';
@@ -135,8 +142,8 @@ function buildProductionCsp(): string {
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${media}`,
     "font-src 'self' data:",
-    // API is same-origin (/api proxy); S3 for direct PUT; WS same-origin.
-    `connect-src 'self' ${media} ${gaConnectHosts}`.trim(),
+    // API is same-origin (/api proxy); S3 for direct PUT; WS via the CloudFront host above.
+    `connect-src 'self' ${media} ${wsConnectHost} ${gaConnectHosts}`.trim(),
     `media-src 'self' blob: ${media}`,
     "worker-src 'self' blob:",
     "object-src 'none'",
