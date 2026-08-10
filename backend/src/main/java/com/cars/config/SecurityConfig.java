@@ -118,7 +118,7 @@ public class SecurityConfig {
                                 "/api/auth/admin/setup-status", "/api/auth/admin/register")
                         .permitAll();
                 auth.requestMatchers("/api/auth/logout", "/api/auth/refresh").permitAll();
-                auth.requestMatchers("/api/auth/me").authenticated();
+                auth.requestMatchers("/api/auth/me", "/api/auth/ws-ticket").authenticated();
                 auth.requestMatchers("/api/auth/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cars", "/api/cars/**").permitAll();
                 auth.requestMatchers(HttpMethod.POST, "/api/cars/*/view").permitAll();

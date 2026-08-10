@@ -38,6 +38,11 @@ public class CarResponse {
     private String marketId;
     private String marketName;
     private java.util.List<String> extras;
+    /** Raw catalog codes (e.g. "AC", "ABS") — never overwritten by withCatalogDisplay, unlike
+     * {@link #extras} which becomes display names for the public detail page. The edit form
+     * needs codes to match ExtrasPicker's option ids; using {@code extras} there left every
+     * checkbox unchecked on reload even though the selection was saved correctly. */
+    private java.util.List<String> extraCodes;
     private String description;
     private String vin;
     private String location;
@@ -143,6 +148,7 @@ public class CarResponse {
                 .drivetrain(car.getDrivetrain())
                 .marketId(car.getMarketId())
                 .extras(deserializeExtras(car.getExtras()))
+                .extraCodes(deserializeExtras(car.getExtras()))
                 .description(car.getDescription())
                 .vin(car.getVin())
                 .location(car.getLocation())

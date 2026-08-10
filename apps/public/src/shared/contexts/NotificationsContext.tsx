@@ -13,18 +13,33 @@ import {
 import type { Notification } from '@cars/types';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { notificationsApi } from '@/shared/services/notificationsApi';
+import { apiClient } from '@/shared/libs/api';
 import { useWebSocket, type WebSocketMessage } from '@/shared/hooks/useWebSocket';
 
 const LAST_SEEN_KEY = 'public_notifications_last_seen';
 
-/** Cookie auth: ACCESS_TOKEN is sent automatically on handshake (no query token). */
-function buildWsUrl(): string {
+/** Dev: hit Spring directly (Next does not proxy WS); cookie auth works as-is (host-bound, not
+ * port-bound). Prod: NEXT_PUBLIC_WS_HOST points at a CloudFront domain fronting the backend
+ * (Amplify itself can't proxy a WebSocket upgrade) — that's a different origin than the page, so
+ * the same-site cookie won't be sent; fetch a short-lived single-use ticket over the existing
+ * (cookie-authenticated) /api proxy first and carry it in the query string instead. */
+async function buildWsUrl(): Promise<string> {
   if (typeof window === 'undefined') return '';
   const isDev = process.env.NODE_ENV === 'development';
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  // Dev: hit Spring directly (Next does not proxy WS). Cookies are host-bound, not port-bound.
-  const host = isDev ? 'localhost:8080' : window.location.host;
-  return `${protocol}//${host}/ws/notifications`;
+  if (isDev) {
+    return `${protocol}//localhost:8080/ws/notifications`;
+  }
+  const wsHost = process.env.NEXT_PUBLIC_WS_HOST;
+  if (!wsHost) {
+    return `${protocol}//${window.location.host}/ws/notifications`;
+  }
+  try {
+    const { data } = await apiClient.post<{ ticket: string }>('/auth/ws-ticket');
+    return `${protocol}//${wsHost}/ws/notifications?ticket=${encodeURIComponent(data.ticket)}`;
+  } catch {
+    return '';
+  }
 }
 
 function normalizeNotification(raw: Record<string, unknown>): Notification {
@@ -136,11 +151,9 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     } catch { /* noop */ }
   }, []);
 
-  const wsUrl = useMemo(() => (isAuthenticated ? buildWsUrl() : ''), [isAuthenticated]);
-
   const ws = useWebSocket({
-    url: wsUrl,
-    enabled: isAuthenticated && !!wsUrl,
+    url: buildWsUrl,
+    enabled: isAuthenticated,
     onMessage: handleMessage,
     onOpen: handleOpen,
   });

@@ -33,6 +33,14 @@ export const authApi = baseApi.injectEndpoints({
       query: () => '/auth/me',
       providesTags: ['Auth'],
     }),
+    /** Short-lived, single-use ticket for the WebSocket handshake when it goes to a different
+     * origin than the page (see useNotificationWebSocket's buildWsUrl). */
+    wsTicket: builder.mutation<{ ticket: string }, void>({
+      query: () => ({
+        url: '/auth/ws-ticket',
+        method: 'POST',
+      }),
+    }),
     checkIsAdmin: builder.query<{ isAdmin: boolean }, void>({
       query: () => '/admin/me/is-admin',
     }),
@@ -79,4 +87,5 @@ export const {
   useForgotPasswordMutation,
   useLazyValidateResetTokenQuery,
   useResetPasswordMutation,
+  useWsTicketMutation,
 } = authApi;

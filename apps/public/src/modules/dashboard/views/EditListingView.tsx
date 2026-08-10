@@ -52,7 +52,7 @@ function carToForm(car: Car): ListingFormState {
     modificationId: car.modificationId ?? '',
     marketId: car.marketId ?? '',
     marketName: '',
-    extras: car.extras ?? [],
+    extras: car.extraCodes ?? [],
     color: car.color,
     price: String(car.price),
     priceCurrency: car.priceCurrency ?? 'AZN',

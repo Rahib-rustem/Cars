@@ -1,6 +1,8 @@
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import type { Notification } from '@cars/types';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { store } from '@/store';
+import { authApi } from '@/services/endpoints/auth/authApi';
 import {
   addNotification,
   markRead,
@@ -15,11 +17,22 @@ import { useWebSocket, type WebSocketMessage } from './useWebSocket';
 
 const LAST_SEEN_KEY = 'admin_notifications_last_seen';
 
-/** Cookie auth: ACCESS_TOKEN sent on handshake (dev Vite proxies /ws). */
-function buildWsUrl(): string {
+/** VITE_WS_HOST unset (default): same-origin dev proxy — cookie auth works as-is.
+ * VITE_WS_HOST set (prod, e.g. a CloudFront domain fronting the backend): the browser won't
+ * send our same-site cookie cross-origin, so we fetch a short-lived single-use ticket over the
+ * existing (cookie-authenticated) /api proxy first and carry it in the query string instead. */
+async function buildWsUrl(): Promise<string> {
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const host = import.meta.env.VITE_WS_HOST ?? window.location.host;
-  return `${protocol}//${host}/ws/notifications`;
+  const wsHost = import.meta.env.VITE_WS_HOST as string | undefined;
+  if (!wsHost) {
+    return `${protocol}//${window.location.host}/ws/notifications`;
+  }
+  try {
+    const result = await store.dispatch(authApi.endpoints.wsTicket.initiate()).unwrap();
+    return `${protocol}//${wsHost}/ws/notifications?ticket=${encodeURIComponent(result.ticket)}`;
+  } catch {
+    return '';
+  }
 }
 
 function isNotificationPayload(value: unknown): value is Notification {
@@ -66,11 +79,6 @@ export function useNotificationWebSocket(options: Options = {}) {
   const dispatch = useAppDispatch();
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const sendRef = useRef<(msg: WebSocketMessage) => void>(() => {});
-
-  const wsUrl = useMemo(
-    () => (isAuthenticated ? buildWsUrl() : ''),
-    [isAuthenticated],
-  );
 
   const pushNotification = useCallback((notification: Notification) => {
     dispatch(addNotification(notification));
@@ -134,8 +142,8 @@ export function useNotificationWebSocket(options: Options = {}) {
   }, []);
 
   const ws = useWebSocket({
-    url: wsUrl,
-    enabled: enabled && isAuthenticated && !!wsUrl,
+    url: buildWsUrl,
+    enabled: enabled && isAuthenticated,
     onMessage: handleMessage,
     onOpen: handleOpen,
   });

@@ -204,6 +204,9 @@ export interface Car {
   marketId: string | null;
   marketName?: string | null;
   extras: string[] | null;
+  /** Raw catalog codes, unaffected by display-name resolution — use this to prefill an edit
+   * form's ExtrasPicker (which matches by code), not `extras` (display names for readonly UI). */
+  extraCodes?: string[] | null;
   engineSize: number | null;
   horsepower: number | null;
   doors: number | null;

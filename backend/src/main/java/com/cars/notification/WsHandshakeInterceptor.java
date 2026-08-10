@@ -12,12 +12,17 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.WebSocketHandler;
 import org.springframework.web.socket.server.HandshakeInterceptor;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.util.List;
 import java.util.Map;
 
 /**
- * Authenticates WebSocket handshakes via HttpOnly ACCESS_TOKEN cookie only.
- * Query {@code ?token=} is intentionally not accepted (leaks via logs/Referer).
+ * Authenticates WebSocket handshakes via HttpOnly ACCESS_TOKEN cookie, falling back to a
+ * short-lived {@code ?ticket=} (see WsTicketStore) when the handshake arrives cross-origin —
+ * e.g. through the CloudFront domain fronting the backend for WS, where the browser won't send
+ * our same-site cookie. A raw JWT is still never accepted via query string (leaks via
+ * logs/Referer); a ticket is single-use and worthless a few seconds after issue.
  */
 @Component
 @RequiredArgsConstructor
@@ -26,6 +31,7 @@ public class WsHandshakeInterceptor implements HandshakeInterceptor {
     private final JwtUtil jwtUtil;
     private final AuthCookieService authCookieService;
     private final UserRepository userRepository;
+    private final WsTicketStore wsTicketStore;
 
     @Override
     public boolean beforeHandshake(
@@ -39,19 +45,35 @@ public class WsHandshakeInterceptor implements HandshakeInterceptor {
         }
 
         String token = authCookieService.readAccessToken(servletRequest.getServletRequest());
-        if (token == null) {
+        if (token != null) {
+            authenticateByToken(token, attributes);
             return true;
         }
 
+        String ticket = firstQueryParam(request, "ticket");
+        if (ticket != null) {
+            WsTicketStore.Ticket resolved = wsTicketStore.consume(ticket);
+            if (resolved != null) {
+                User user = userRepository.findById(resolved.userId()).orElse(null);
+                if (user != null && user.isEnabled()) {
+                    attributes.put("username", resolved.username());
+                    attributes.put("userId", user.getId());
+                }
+            }
+        }
+        return true;
+    }
+
+    private void authenticateByToken(String token, Map<String, Object> attributes) {
         try {
             String username = jwtUtil.extractUsername(token);
             if (username == null) {
-                return true;
+                return;
             }
 
             User user = userRepository.findByEmail(username).orElse(null);
             if (user == null || !user.isEnabled()) {
-                return true;
+                return;
             }
 
             UserDetails principal = org.springframework.security.core.userdetails.User
@@ -64,7 +86,7 @@ public class WsHandshakeInterceptor implements HandshakeInterceptor {
                     .build();
 
             if (!jwtUtil.isTokenValid(token, principal)) {
-                return true;
+                return;
             }
 
             attributes.put("username", username);
@@ -72,7 +94,14 @@ public class WsHandshakeInterceptor implements HandshakeInterceptor {
         } catch (Exception ignored) {
             // Unauthenticated connections are allowed; they receive no user notifications.
         }
-        return true;
+    }
+
+    private static String firstQueryParam(ServerHttpRequest request, String name) {
+        List<String> values = UriComponentsBuilder.fromUri(request.getURI())
+                .build()
+                .getQueryParams()
+                .get(name);
+        return values == null || values.isEmpty() ? null : values.get(0);
     }
 
     @Override

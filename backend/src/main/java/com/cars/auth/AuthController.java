@@ -4,6 +4,7 @@ import com.cars.auth.dto.*;
 import com.cars.common.ApiErrors;
 import com.cars.common.ClientIp;
 import com.cars.common.ErrorCode;
+import com.cars.notification.WsTicketStore;
 import com.cars.user.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -24,6 +25,7 @@ public class AuthController {
     private final AuthService authService;
     private final OtpService otpService;
     private final AuthCookieService authCookieService;
+    private final WsTicketStore wsTicketStore;
 
     @GetMapping("/csrf")
     public ResponseEntity<Map<String, String>> csrf(CsrfToken csrfToken) {
@@ -91,6 +93,21 @@ public class AuthController {
         AuthSession session = authService.me(user);
         authCookieService.setAccessToken(response, session.accessToken());
         return ResponseEntity.ok(session.body());
+    }
+
+    /**
+     * Short-lived ticket for the WebSocket handshake when it arrives on a different origin than
+     * the page (CloudFront in front of the backend for WS — see WsHandshakeInterceptor). Issued
+     * over the existing same-origin, cookie-authenticated /api proxy; the ticket itself carries
+     * no long-lived power (single use, ~30s) so leaking it is low-risk unlike a raw token.
+     */
+    @PostMapping("/ws-ticket")
+    public ResponseEntity<Map<String, String>> wsTicket(@AuthenticationPrincipal User user) {
+        if (user == null) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
+        String ticket = wsTicketStore.issue(user.getId(), user.getEmail());
+        return ResponseEntity.ok(Map.of("ticket", ticket));
     }
 
     @PostMapping("/forgot-password")
