@@ -14,6 +14,7 @@ import {
 import { CarIcon, PlusIcon, EyeIcon } from '@cars/ui/icons';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useNotifications } from '@/shared/contexts/NotificationsContext';
 import { formatPrice, formatMileage, formatShortDate, carListingSlug } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { accountApi, type AccountSummary } from '../services/accountApi';
@@ -103,6 +104,23 @@ export function BuyerAccountView() {
   useEffect(() => {
     loadListings();
   }, [loadListings]);
+
+  // A moderation decision (approve/reject) lands as a WS-pushed notification, but this list's
+  // own data is fetched separately — without this, the status badge (Pending → Rejected/Active)
+  // only updates on the next full page load, even though the notification bell updates live.
+  const { items: notifications } = useNotifications();
+  const latestNotificationId = notifications[0]?.id;
+  const seenLatestRef = useRef(latestNotificationId);
+  useEffect(() => {
+    if (latestNotificationId === undefined || latestNotificationId === seenLatestRef.current) {
+      return;
+    }
+    seenLatestRef.current = latestNotificationId;
+    const category = notifications[0]?.category;
+    if (category === 'CAR_APPROVED' || category === 'CAR_REJECTED') {
+      loadListings();
+    }
+  }, [latestNotificationId, notifications, loadListings]);
 
   if (loading && !page) return <BuyerAccountSkeleton />;
   if (errorMessage && !page) return <Alert variant="error">{errorMessage}</Alert>;
