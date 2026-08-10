@@ -40,6 +40,11 @@
   təxirə salınıb. İstənilən vaxt, sakit vaxtda: yeni bucket, `aws s3 sync` ilə köçürmə,
   CloudFront origin-i yeniləmək, sonra `AWS_S3_BUCKET` env dəyişəni.
 
+- [ ] **EB deploy gözləyir — backend audit düzəlişləri.** Kod commit + push edilib
+  (`5601c12` MediaService error-kod bölünməsi, `8e5e0b9` vehicle catalog cache Redis fan-out),
+  228→234 test yaşıl, amma EB-yə hələ deploy edilməyib. `mvn clean package -DskipTests` +
+  EB Console → "Upload and deploy". Təxirə salınıb, siz hazır olanda.
+
 ---
 
 ## 🟢 AWS infrastruktur — icra statusu
@@ -60,8 +65,11 @@
 
 ## ⚪ Aşağı prioritet / indi lazım deyil (razılaşdıq, xatırlatma üçün)
 
-- [ ] `ORDER_LISTINGS_ENABLED=false` — sifarişlə elan axını test edilməyib, açmazdan əvvəl
-  yoxlanmalıdır. Hazırda deaktivdir, problem yoxdur.
+- [x] ~~`ORDER_LISTINGS_ENABLED=false`~~ — biznes qərarı ilə aktivləşdirilir (2026-08-10).
+  Avtosalon üçün Sifarişlə artıq admin-in marka-marka təsdiqindən asılı deyil — aktiv salon
+  istənilən elanı özü Sifarişlə/Salon seçə bilir (turbo.az kimi); İdxalçı əvvəlki kimi yalnız
+  təsdiqlənmiş markalarla məhduddur. Backend env-də `ORDER_LISTINGS_ENABLED=true` qoyulmalıdır
+  (`PUBLIC_ORDER_LISTINGS_ENABLED` frontend flag-ı artıq `true`-dur, 2026-08-09-dan).
 - [ ] Dealer-spesifik axınların avtomatik test örtüyü yoxdur — proses hələ aktiv olmadığı üçün
   indi lazım deyil.
 - [ ] `NotificationService.carApproved()`/`carRejected()`-ə email trigger əlavə et (yalnız

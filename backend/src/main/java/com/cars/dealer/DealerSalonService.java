@@ -8,6 +8,7 @@ import com.cars.dealer.dto.AdminSalonReviewResponse;
 import com.cars.dealer.dto.DealerSalonResponse;
 import com.cars.dealer.dto.DealerVerificationStatusResponse;
 import com.cars.dealer.dto.DealerVerificationSubmitRequest;
+import com.cars.dealer.dto.OrderListingEligibilityResponse;
 import com.cars.dealer.dto.SalonProfileRequest;
 import com.cars.notification.NotificationService;
 import com.cars.user.User;
@@ -37,17 +38,23 @@ public class DealerSalonService {
         return toSalonResponse(requireDealer(userId));
     }
 
+    /** Salon vs. Sifarişlə is a Showroom's own free per-listing choice (no per-brand admin
+     * gate — see CarService#validateByOrderListing); an Importer is still restricted to the
+     * specific brands it's approved to import. */
     @Transactional(readOnly = true)
-    public List<String> getOrderEligibleMakes(Long userId) {
+    public OrderListingEligibilityResponse getOrderEligibility(Long userId) {
         Dealer dealer = requireDealer(userId);
-        if (dealer.getBusinessType() != DealerBusinessType.IMPORTER && !dealer.isSalonActive()) {
-            return List.of();
+        if (dealer.getBusinessType() != DealerBusinessType.IMPORTER) {
+            return dealer.isSalonActive()
+                    ? OrderListingEligibilityResponse.allMakes()
+                    : OrderListingEligibilityResponse.none();
         }
-        return dealerBrandAuthorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId()).stream()
+        List<String> makes = dealerBrandAuthorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId()).stream()
                 .filter(authorization -> authorization.getStatus() == DealerBrandAuthorizationStatus.ACTIVE)
                 .filter(authorization -> authorization.getAuthorizationType() == DealerBrandAuthorizationType.ORDER_LISTING)
                 .map(DealerBrandAuthorization::getMake)
                 .toList();
+        return OrderListingEligibilityResponse.restrictedTo(makes);
     }
 
     @Transactional

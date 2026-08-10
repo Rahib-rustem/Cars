@@ -6,6 +6,7 @@ import com.cars.dealer.dto.DealerVerificationStatusResponse;
 import com.cars.dealer.dto.DealerVerificationSubmitRequest;
 import com.cars.dealer.dto.ImporterApplicationRequest;
 import com.cars.dealer.dto.ImporterApplicationResponse;
+import com.cars.dealer.dto.OrderListingEligibilityResponse;
 import com.cars.dealer.dto.SalonProfileRequest;
 import com.cars.user.User;
 import jakarta.validation.Valid;
@@ -55,8 +56,10 @@ public class DealerController {
 
     @GetMapping("/me/order-eligible-makes")
     @PreAuthorize("hasRole('DEALER')")
-    public ResponseEntity<java.util.List<String>> getOrderEligibleMakes(@AuthenticationPrincipal User user) {
-        return ResponseEntity.ok(dealerSalonService.getOrderEligibleMakes(user.getId()));
+    public ResponseEntity<OrderListingEligibilityResponse> getOrderEligibleMakes(
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(dealerSalonService.getOrderEligibility(user.getId()));
     }
 
     @GetMapping("/me/importer-application")

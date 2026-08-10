@@ -67,6 +67,13 @@ export type DealerBusinessType = 'SHOWROOM' | 'IMPORTER';
 export type DealerBrandAuthorizationType = 'OFFICIAL_REPRESENTATIVE' | 'ORDER_LISTING';
 export type ImporterApplicationStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
+/** A Showroom's Salon-vs-Sifarişlə is its own free per-listing choice (allMakesEligible=true,
+ * makes always empty); an Importer stays restricted to its approved-brands list. */
+export interface OrderListingEligibility {
+  allMakesEligible: boolean;
+  makes: string[];
+}
+
 export type SalonStatus = 'NONE' | 'DRAFT' | 'PENDING_REVIEW' | 'READY' | 'ACTIVE';
 
 export type ProfileChangeStatus = 'NONE' | 'PENDING' | 'REJECTED';

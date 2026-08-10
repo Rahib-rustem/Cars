@@ -5,6 +5,7 @@ import type {
   DealerVerificationRequest, DealerVerificationStatus,
   DealerSalon, SalonProfileData,
   ImporterApplication, DealerBusinessType,
+  OrderListingEligibility,
 } from '@cars/types';
 import type { DealerStats } from '@cars/types';
 
@@ -96,8 +97,8 @@ export const dashboardApi = {
     return salonRequest;
   },
 
-  getOrderEligibleMakes(): Promise<string[]> {
-    return apiClient.get<string[]>('/dealers/me/order-eligible-makes').then((r) => r.data);
+  getOrderEligibleMakes(): Promise<OrderListingEligibility> {
+    return apiClient.get<OrderListingEligibility>('/dealers/me/order-eligible-makes').then((r) => r.data);
   },
 
   getImporterApplication(): Promise<ImporterApplication | null> {

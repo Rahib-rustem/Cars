@@ -495,9 +495,14 @@ public class CarService {
         if (!orderListingsEnabled) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_DISABLED);
         }
-        if (dealer == null || request.getMake() == null
-                || !isEligibleOrderBusiness(dealer)
-                || !dealerBrandAuthorizationRepository
+        if (dealer == null || request.getMake() == null || !isEligibleOrderBusiness(dealer)) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED);
+        }
+        // A Showroom is free to mark any listing as Sifarişlə — Salon vs. Sifarişlə is its own
+        // per-listing choice (turbo.az-style), not gated per brand. An Importer is legitimately
+        // restricted to the specific brands it's approved to import, so that gate stays.
+        if (dealer.getBusinessType() == DealerBusinessType.IMPORTER
+                && !dealerBrandAuthorizationRepository
                 .existsByDealerIdAndMakeIgnoreCaseAndAuthorizationTypeAndStatus(
                         dealer.getId(),
                         request.getMake().trim(),
