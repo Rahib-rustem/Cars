@@ -35,6 +35,7 @@ public class FrontendRevalidateService {
             Map.entry("safety", "/komek/alici-tehlukesizliyi"),
             Map.entry("posting-rules", "/sehifeler/qaydalar"),
             Map.entry("dealers-help", "/komek/avtosalonlar"),
+            Map.entry("importer-help", "/komek/idxalcilar"),
             Map.entry("law", "/sehifeler/qanunlar"),
             Map.entry("order-recommendations", "/sehifeler/sifarish-meslehetleri")
     );

@@ -135,15 +135,23 @@ const en: InfoPageContentMap = {
 
   'dealers-help': {
     type: 'legal',
-    meta: { title: 'Dealer Guide — Avtoline', description: 'Dealer registration, salon verification, badges, limits, and profile tips.' },
-    hero: { title: 'Dealer & salon guide', subtitle: 'Register, get verified, and reach more buyers.' },
+    meta: { title: 'Dealer Guide — Avtoline', description: 'The advantages of Dealer status and how to build your business on Avtoline.' },
+    hero: { title: 'Dealer guide', subtitle: 'Put your brand forward on Avtoline with verified Dealer status.' },
     sections: [
-      { id: 'tiers', title: '1. Dealer tiers', paragraphs: ['Two main tiers:'], bullets: ['Regular dealer — instant signup, 5 active listings, basic profile', 'Verified salon — document review, Salon badge, 50 listings, full profile & analytics'] },
-      { id: 'register', title: '2. Registration', paragraphs: ['Sign up with company name, email, password, and phone. Verify email to unlock the dashboard.'] },
-      { id: 'verification', title: '3. Verification', paragraphs: ['Dashboard → Settings → Apply for verification:'], bullets: ['Tax ID and business registration', 'Showroom address and city', '1–5 showroom photos (min 800px wide)', 'Business license (PDF or image)', 'Optional: brand authorization for Official badge'] },
-      { id: 'badges', title: '4. Badges', paragraphs: ['Badges on profile and listings:'], bullets: ['Salon — verified business', 'Official — brand authorization approved', 'On credit — per listing with interest rate', 'Phone verified — SMS-confirmed number'] },
-      { id: 'profile', title: '5. Profile optimization', paragraphs: ['Verified salons can add cover photo, logo, services, map, and hours. Complete profiles build trust.'] },
-      { id: 'support', title: '6. Support', paragraphs: ['Dealer questions: dealers@avtoline.az'] },
+      { id: 'benefits', title: '1. Advantages', paragraphs: ['Verified Dealer status gives you:'], bullets: ['A verified "Salon" badge that builds buyer trust', 'A dedicated business dashboard and a branded profile page', 'Additional "Order listing" rights for your approved brands', 'The option to also obtain official representative status'] },
+      { id: 'apply', title: '2. Application', paragraphs: ['Apply by choosing "Dealer" under Account → Business. Once approved, activate your profile from the dashboard to earn the "Salon" badge.'] },
+      { id: 'support', title: '3. Support', paragraphs: ['Business questions: businesses@avtoline.az'] },
+    ],
+  },
+
+  'importer-help': {
+    type: 'legal',
+    meta: { title: 'Importer Guide — Avtoline', description: 'The advantages of Importer status and how to build your business on Avtoline.' },
+    hero: { title: 'Importer guide', subtitle: 'Become an official sales channel for the brands you import on order.' },
+    sections: [
+      { id: 'benefits', title: '1. Advantages', paragraphs: ['Importer status gives you:'], bullets: ['All listings for your approved brands automatically marked "Order listing"', 'Full dashboard access and business status', 'The option to also obtain official representative status'] },
+      { id: 'apply', title: '2. Application', paragraphs: ['Apply by choosing "Importer" under Account → Business. Once approved, dashboard access opens right away.'] },
+      { id: 'support', title: '3. Support', paragraphs: ['Business questions: businesses@avtoline.az'] },
     ],
   },
 

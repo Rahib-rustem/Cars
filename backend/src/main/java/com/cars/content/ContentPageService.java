@@ -22,7 +22,7 @@ public class ContentPageService {
 
     private static final Set<String> VALID_PAGE_IDS = Set.of(
             "about", "contact", "faq", "terms", "privacy", "cookies",
-            "safety", "posting-rules", "dealers-help", "law", "order-recommendations"
+            "safety", "posting-rules", "dealers-help", "importer-help", "law", "order-recommendations"
     );
 
     private static final Set<String> VALID_LOCALES = Set.of("az", "en", "ru");
@@ -37,6 +37,7 @@ public class ContentPageService {
             Map.entry("safety", "/komek/alici-tehlukesizliyi"),
             Map.entry("posting-rules", "/sehifeler/qaydalar"),
             Map.entry("dealers-help", "/komek/avtosalonlar"),
+            Map.entry("importer-help", "/komek/idxalcilar"),
             Map.entry("law", "/sehifeler/qanunlar"),
             Map.entry("order-recommendations", "/sehifeler/sifarish-meslehetleri")
     );
@@ -86,8 +87,6 @@ public class ContentPageService {
     @Transactional(readOnly = true)
     public List<ContentSitemapEntry> sitemapEntries() {
         return contentPageRepository.findAllByStatusOrderByPageIdAscLocaleAsc(ContentPageStatus.PUBLISHED).stream()
-                // Showroom onboarding guide is temporarily off the public site.
-                .filter(page -> !"dealers-help".equals(page.getPageId()))
                 .map(page -> ContentSitemapEntry.builder()
                         .pageId(page.getPageId())
                         .locale(page.getLocale())

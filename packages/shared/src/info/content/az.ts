@@ -299,65 +299,72 @@ const az: InfoPageContentMap = {
   'dealers-help': {
     type: 'legal',
     meta: {
-      title: 'Diler və salon bələdçisi — Avtoline',
-      description:
-        'Diler qeydiyyatı, salon doğrulaması, nişanlar, limitlər və profil optimallaşdırması.',
+      title: 'Diller təlimatı — Avtoline',
+      description: 'Diller statusunun üstünlükləri və Avtoline-də biznesinizi necə qurmaq olar.',
     },
     hero: {
-      title: 'Diler və salon bələdçisi',
-      subtitle: 'Salonunuzu qurun, doğrulayın və daha çox alıcı cəlb edin.',
+      title: 'Diller təlimatı',
+      subtitle: 'Doğrulanmış Diller statusu ilə brendinizi Avtoline-də önə çıxarın.',
     },
     sections: [
       {
-        id: 'tiers',
-        title: '1. Diler səviyyələri',
-        paragraphs: ['İki əsas səviyyə mövcuddur:'],
+        id: 'benefits',
+        title: '1. Üstünlüklər',
+        paragraphs: ['Doğrulanmış Diller statusu sizə aşağıdakıları təmin edir:'],
         bullets: [
-          'Adi diler — dərhal qeydiyyat, 5 aktiv elan, əsas profil',
-          'Doğrulanmış salon — sənəd təsdiqi, «Salon» nişanı, 50 aktiv elan, tam profil və analitika',
+          'Doğrulanmış «Salon» nişanı ilə artan alıcı etimadı',
+          'Fərdi biznes paneli və brendinizə uyğun profil səhifəsi',
+          'Təsdiqlənmiş markalarınız üzrə «Sifarişlə» formatında əlavə elan imkanı',
+          'Tələb olunarsa, rəsmi nümayəndəlik statusu əldə etmək imkanı',
         ],
       },
       {
-        id: 'register',
-        title: '2. Qeydiyyat',
+        id: 'apply',
+        title: '2. Müraciət',
         paragraphs: [
-          'Şirkət adı, e-poçt, şifrə və mobil nömrə ilə qeydiyyatdan keçin. E-poçtu təsdiqlədikdən sonra kabinet açılır və elan yerləşdirə bilərsiniz.',
-        ],
-      },
-      {
-        id: 'verification',
-        title: '3. Salon doğrulaması',
-        paragraphs: ['Kabinet → Parametrlər → «Salon doğrulaması üçün müraciət»:'],
-        bullets: [
-          'VÖEN və biznes qeydiyyat nömrəsi',
-          'Salon ünvanı və şəhər',
-          '1–5 salon şəkli (min. 800px en)',
-          'Biznes lisenziyası (PDF və ya şəkil)',
-          'İsteğe bağlı: rəsmi distribütor sənədi («Rəsmi» nişanı üçün)',
-        ],
-      },
-      {
-        id: 'badges',
-        title: '4. Nişanlar',
-        paragraphs: ['Profilinizdə və elanlarınızda görünən nişanlar:'],
-        bullets: [
-          'Salon — doğrulanmış biznes',
-          'Rəsmi — brend autorizasiyası təsdiqlənib',
-          'Kreditlə — elan səviyyəsində, faiz dərəcəsi göstərilir',
-          'Mobil nömrə təsdiqlənib — SMS ilə yoxlanmış nömrə',
-        ],
-      },
-      {
-        id: 'profile',
-        title: '5. Profil optimallaşdırması',
-        paragraphs: [
-          'Doğrulanmış salonlar üz qabığı şəkli, loqo, xidmətlər, xəritə və iş saatları əlavə edə bilər. Tam profil alıcı etimadını artırır.',
+          'Hesabım → Biznes bölməsindən «Diller» seçərək müraciət edə bilərsiniz. Müraciətiniz təsdiqləndikdən sonra idarəetmə panelindən profilinizi aktivləşdirməklə «Salon» nişanı qazanırsınız.',
         ],
       },
       {
         id: 'support',
-        title: '6. Dəstək',
-        paragraphs: ['Diler sualları üçün: dealers@avtoline.az'],
+        title: '3. Dəstək',
+        paragraphs: ['Biznes sualları üçün: businesses@avtoline.az'],
+      },
+    ],
+  },
+
+  'importer-help': {
+    type: 'legal',
+    meta: {
+      title: 'İdxalçı təlimatı — Avtoline',
+      description: 'İdxalçı statusunun üstünlükləri və Avtoline-də biznesinizi necə qurmaq olar.',
+    },
+    hero: {
+      title: 'İdxalçı təlimatı',
+      subtitle: 'Sifarişlə idxal etdiyiniz markalar üzrə rəsmi satış kanalına çevrilin.',
+    },
+    sections: [
+      {
+        id: 'benefits',
+        title: '1. Üstünlüklər',
+        paragraphs: ['İdxalçı statusu sizə aşağıdakıları təmin edir:'],
+        bullets: [
+          'Təsdiqlənmiş markalarınız üzrə bütün elanların avtomatik «Sifarişlə» formatında yerləşməsi',
+          'İdarəetmə panelinə tam giriş və biznes statusu',
+          'Tələb olunarsa, rəsmi nümayəndəlik statusu əldə etmək imkanı',
+        ],
+      },
+      {
+        id: 'apply',
+        title: '2. Müraciət',
+        paragraphs: [
+          'Hesabım → Biznes bölməsindən «İdxalçı» seçərək müraciət edə bilərsiniz. Müraciətiniz təsdiqləndikdən sonra idarəetmə panelinə giriş açılır.',
+        ],
+      },
+      {
+        id: 'support',
+        title: '3. Dəstək',
+        paragraphs: ['Biznes sualları üçün: businesses@avtoline.az'],
       },
     ],
   },

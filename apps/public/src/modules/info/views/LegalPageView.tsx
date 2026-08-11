@@ -9,7 +9,14 @@ import { StaticPageShell } from '../components/StaticPageShell';
 interface LegalPageViewProps {
   pageId: Extract<
     InfoPageId,
-    'terms' | 'privacy' | 'cookies' | 'safety' | 'posting-rules' | 'dealers-help' | 'order-recommendations'
+    | 'terms'
+    | 'privacy'
+    | 'cookies'
+    | 'safety'
+    | 'posting-rules'
+    | 'dealers-help'
+    | 'importer-help'
+    | 'order-recommendations'
   >;
   initialContent?: InfoPageContent;
 }

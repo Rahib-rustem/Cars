@@ -21,6 +21,9 @@ export const SITE_SUPPORT_EMAIL = 'support@avtoline.az';
 /** Listing report / abuse inbox (used by the "report a listing" flow). */
 export const SITE_COMPLAINTS_EMAIL = 'complaints@avtoline.az';
 
+/** Dealer / importer business inquiries (shown in footer + dealers-help page). */
+export const SITE_BUSINESS_EMAIL = 'businesses@avtoline.az';
+
 /** Build absolute URL from a path segment */
 export function absoluteUrl(path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;

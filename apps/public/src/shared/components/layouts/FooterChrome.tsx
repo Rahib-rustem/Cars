@@ -1,6 +1,12 @@
 import Link from 'next/link';
 import { AvtolineLogo } from '@cars/ui/brand';
-import { SITE_SUPPORT_EMAIL, withLocale } from '@cars/shared/seo';
+import {
+  SITE_SUPPORT_EMAIL,
+  SITE_BUSINESS_EMAIL,
+  PATH_DEALERS_HELP,
+  PATH_IMPORTER_HELP,
+  withLocale,
+} from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 
@@ -17,11 +23,14 @@ interface FooterLink {
     | 'footer.cookies'
     | 'footer.safety'
     | 'footer.resources'
-    | 'footer.blog';
+    | 'footer.blog'
+    | 'footer.dealersHelp'
+    | 'footer.importerHelp'
+    | 'footer.businessApply';
 }
 
 const FOOTER_GROUPS: {
-  titleKey: 'footer.company' | 'footer.legal' | 'footer.help' | null;
+  titleKey: 'footer.company' | 'footer.legal' | 'footer.help' | 'footer.corporate' | null;
   links: FooterLink[];
 }[] = [
   {
@@ -50,6 +59,14 @@ const FOOTER_GROUPS: {
       { href: '/sehifeler/resurslar', labelKey: 'footer.resources' },
     ],
   },
+  {
+    titleKey: 'footer.corporate',
+    links: [
+      { href: PATH_DEALERS_HELP, labelKey: 'footer.dealersHelp' },
+      { href: PATH_IMPORTER_HELP, labelKey: 'footer.importerHelp' },
+      { href: '/account/business', labelKey: 'footer.businessApply' },
+    ],
+  },
 ];
 
 /** Static footer chrome — RSC, no client hydration. */
@@ -58,7 +75,7 @@ export async function FooterChrome() {
   const locale = await getLocale();
 
   return (
-    <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+    <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
       <div className="lg:col-span-2">
         <Link
           href={withLocale(locale, '/')}
@@ -97,6 +114,17 @@ export async function FooterChrome() {
               </li>
             ))}
           </ul>
+          {group.titleKey === 'footer.corporate' && (
+            <p className="mt-2.5 text-sm text-gray-600">
+              {t('footer.business')}:{' '}
+              <a
+                href={`mailto:${SITE_BUSINESS_EMAIL}`}
+                className="font-medium hover:text-primary-600"
+              >
+                {SITE_BUSINESS_EMAIL}
+              </a>
+            </p>
+          )}
         </div>
       ))}
     </div>

@@ -28,6 +28,7 @@ export const PATH_CONTACT = '/elaqe';
 export const PATH_FAQ = '/komek/tez-tez-verilen-suallar';
 export const PATH_SAFETY = '/komek/alici-tehlukesizliyi';
 export const PATH_DEALERS_HELP = '/komek/avtosalonlar';
+export const PATH_IMPORTER_HELP = '/komek/idxalcilar';
 export const PATH_TERMS = '/sehifeler/istifade-shertleri';
 export const PATH_PRIVACY = '/sehifeler/mexfilik';
 export const PATH_RULES = '/sehifeler/qaydalar';

@@ -1,0 +1,39 @@
+{
+  "type": "legal",
+  "meta": {
+    "title": "Importer Guide — Avtoline",
+    "description": "The advantages of Importer status and how to build your business on Avtoline."
+  },
+  "hero": {
+    "title": "Importer guide",
+    "subtitle": "Become an official sales channel for the brands you import on order."
+  },
+  "sections": [
+    {
+      "id": "benefits",
+      "title": "1. Advantages",
+      "paragraphs": [
+        "Importer status gives you:"
+      ],
+      "bullets": [
+        "All listings for your approved brands automatically marked \"Order listing\"",
+        "Full dashboard access and business status",
+        "The option to also obtain official representative status"
+      ]
+    },
+    {
+      "id": "apply",
+      "title": "2. Application",
+      "paragraphs": [
+        "Apply by choosing \"Importer\" under Account → Business. Once approved, dashboard access opens right away."
+      ]
+    },
+    {
+      "id": "support",
+      "title": "3. Support",
+      "paragraphs": [
+        "Business questions: businesses@avtoline.az"
+      ]
+    }
+  ]
+}

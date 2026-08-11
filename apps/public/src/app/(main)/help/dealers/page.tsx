@@ -1,11 +1,12 @@
-import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { LegalPageView } from '@/modules/info/views/LegalPageView';
+import { infoPageMetadata } from '@/modules/info/lib/metadata';
+import { loadInfoPage } from '@/modules/info/lib/loadInfoPage';
 
-/** Showroom / dealer onboarding guide temporarily disabled in the public app. */
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata() {
+  return infoPageMetadata('dealers-help');
+}
 
-export default function DealersHelpPage() {
-  redirect('/');
+export default async function DealersHelpPage() {
+  const { content } = await loadInfoPage('dealers-help');
+  return <LegalPageView pageId="dealers-help" initialContent={content} />;
 }
