@@ -116,6 +116,11 @@ jobs:
       - name: Resolve mobile dependencies
         working-directory: apps/mobile
         run: flutter pub get
+      - name: Enable KVM acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
       - name: Run Android integration smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -125,6 +130,8 @@ jobs:
           cores: 2
           ram-size: 2048M
           heap-size: 512M
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 300
           disable-animations: true
           working-directory: apps/mobile
           script: flutter test integration_test/app_smoke_test.dart --flavor dev
