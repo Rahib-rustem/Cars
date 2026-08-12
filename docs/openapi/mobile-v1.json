@@ -12,8 +12,42 @@
   "tags" : [ {
     "name" : "Mobile auth",
     "description" : "Native OTP and Bearer-token session lifecycle"
+  }, {
+    "name" : "Mobile devices",
+    "description" : "Authenticated push subscription lifecycle"
   } ],
   "paths" : {
+    "/api/mobile/v1/devices" : {
+      "post" : {
+        "tags" : [ "Mobile devices" ],
+        "operationId" : "register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RegisterDeviceRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeviceRegistrationResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/auth/refresh" : {
       "post" : {
         "tags" : [ "Mobile auth" ],
@@ -173,10 +207,86 @@
           "mobileBearerAuth" : [ ]
         } ]
       }
+    },
+    "/api/mobile/v1/devices/{deviceId}" : {
+      "delete" : {
+        "tags" : [ "Mobile devices" ],
+        "operationId" : "revoke",
+        "parameters" : [ {
+          "name" : "deviceId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "maxLength" : 128,
+            "minLength" : 1,
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
     }
   },
   "components" : {
     "schemas" : {
+      "RegisterDeviceRequest" : {
+        "required" : [ "appVersion", "deviceId", "locale", "platform", "pushToken" ],
+        "type" : "object",
+        "properties" : {
+          "deviceId" : {
+            "maxLength" : 128,
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "platform" : {
+            "minLength" : 1,
+            "pattern" : "IOS|ANDROID",
+            "type" : "string"
+          },
+          "pushToken" : {
+            "maxLength" : 4096,
+            "minLength" : 20,
+            "type" : "string"
+          },
+          "locale" : {
+            "minLength" : 1,
+            "pattern" : "az|en|ru",
+            "type" : "string"
+          },
+          "appVersion" : {
+            "maxLength" : 32,
+            "minLength" : 1,
+            "type" : "string"
+          }
+        }
+      },
+      "DeviceRegistrationResponse" : {
+        "type" : "object",
+        "properties" : {
+          "deviceId" : {
+            "type" : "string"
+          },
+          "platform" : {
+            "type" : "string"
+          },
+          "locale" : {
+            "type" : "string"
+          },
+          "appVersion" : {
+            "type" : "string"
+          },
+          "registeredAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
       "MobileRefreshRequest" : {
         "required" : [ "refreshToken" ],
         "type" : "object",

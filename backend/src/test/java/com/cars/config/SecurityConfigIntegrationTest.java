@@ -60,6 +60,14 @@ class SecurityConfigIntegrationTest {
     }
 
     @Test
+    void mobileDeviceRegistration_rejectsAnonymousUsers() throws Exception {
+        mockMvc.perform(post("/api/mobile/v1/devices")
+                        .contentType("application/json")
+                        .content("{}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void mobileProtectedEndpoint_acceptsBearer_butWebEndpointDoesNot() throws Exception {
         User user = userRepository.save(User.builder()
                 .email("mobile-security-" + System.nanoTime() + "@example.com")
