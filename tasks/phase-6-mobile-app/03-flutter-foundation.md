@@ -8,7 +8,7 @@
 - [ ] `dev`, `staging`, `production` flavor-ları və ayrı app adları konfiqurasiya edilsin.
 - [x] Feature-first qovluqlar və dependency qaydaları qurulsun.
 - [x] Typed router, seçilmiş state management və DI vahid pattern ilə əlavə edilsin.
-- [ ] Generated API client repository/data qatının arxasına yerləşdirilsin.
+- [x] Generated API client repository/data qatının arxasına yerləşdirilsin.
 - [x] Secure storage, redacted logging, error mapping və network reachability qurulsun.
 - [ ] AZ/RU/EN localization, theme və design token-lər qurulsun.
 - [ ] CI format/analyze/test/build/secret scan job-ları əlavə edilsin.

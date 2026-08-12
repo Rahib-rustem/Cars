@@ -32,6 +32,14 @@ dart run build_runner build
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for dependency boundaries.
 
+The API package is generated from the backend contract. From the repository root run:
+
+```bash
+scripts/generate-mobile-api.sh
+```
+
+Never modify `packages/avtoline_mobile_api` by hand.
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.

@@ -1,0 +1,116 @@
+import 'package:avtoline_mobile_api/src/model/auth_response.dart';
+import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
+import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_otp_verify_request.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_refresh_request.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_token_response.dart';
+import 'package:avtoline_mobile_api/src/model/otp_request.dart';
+import 'package:avtoline_mobile_api/src/model/otp_send_response.dart';
+import 'package:avtoline_mobile_api/src/model/presign_request.dart';
+import 'package:avtoline_mobile_api/src/model/presign_response.dart';
+import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
+
+final _regList = RegExp(r'^List<(.*)>$');
+final _regSet = RegExp(r'^Set<(.*)>$');
+final _regMap = RegExp(r'^Map<String,(.*)>$');
+
+ReturnType deserialize<ReturnType, BaseType>(
+  dynamic value,
+  String targetType, {
+  bool growable = true,
+}) {
+  switch (targetType) {
+    case 'String':
+      return '$value' as ReturnType;
+    case 'int':
+      return (value is int ? value : int.parse('$value')) as ReturnType;
+    case 'bool':
+      if (value is bool) {
+        return value as ReturnType;
+      }
+      final valueString = '$value'.toLowerCase();
+      return (valueString == 'true' || valueString == '1') as ReturnType;
+    case 'double':
+      return (value is double ? value : double.parse('$value')) as ReturnType;
+    case 'AuthResponse':
+      return AuthResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'ConfirmUploadRequest':
+      return ConfirmUploadRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DeviceRegistrationResponse':
+      return DeviceRegistrationResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MobileAppConfigResponse':
+      return MobileAppConfigResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MobileOtpVerifyRequest':
+      return MobileOtpVerifyRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MobileRefreshRequest':
+      return MobileRefreshRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MobileTokenResponse':
+      return MobileTokenResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'OtpRequest':
+      return OtpRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'OtpSendResponse':
+      return OtpSendResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PresignRequest':
+      return PresignRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PresignResponse':
+      return PresignResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'RegisterDeviceRequest':
+      return RegisterDeviceRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    default:
+      RegExpMatch? match;
+
+      if (value is List && (match = _regList.firstMatch(targetType)) != null) {
+        targetType = match![1]!; // ignore: parameter_assignments
+        return value
+                .map<BaseType>(
+                  (dynamic v) => deserialize<BaseType, BaseType>(
+                    v,
+                    targetType,
+                    growable: growable,
+                  ),
+                )
+                .toList(growable: growable)
+            as ReturnType;
+      }
+      if (value is Set && (match = _regSet.firstMatch(targetType)) != null) {
+        targetType = match![1]!; // ignore: parameter_assignments
+        return value
+                .map<BaseType>(
+                  (dynamic v) => deserialize<BaseType, BaseType>(
+                    v,
+                    targetType,
+                    growable: growable,
+                  ),
+                )
+                .toSet()
+            as ReturnType;
+      }
+      if (value is Map && (match = _regMap.firstMatch(targetType)) != null) {
+        targetType = match![1]!.trim(); // ignore: parameter_assignments
+        return Map<String, BaseType>.fromIterables(
+              value.keys as Iterable<String>,
+              value.values.map(
+                (dynamic v) => deserialize<BaseType, BaseType>(
+                  v,
+                  targetType,
+                  growable: growable,
+                ),
+              ),
+            )
+            as ReturnType;
+      }
+      break;
+  }
+  throw Exception('Cannot deserialize');
+}

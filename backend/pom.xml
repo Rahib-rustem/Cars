@@ -234,6 +234,8 @@
                             <inputSpec>${project.basedir}/../docs/openapi/mobile-v1.json</inputSpec>
                             <generatorName>dart-dio</generatorName>
                             <output>${project.build.directory}/generated-mobile-api</output>
+                            <cleanupOutput>true</cleanupOutput>
+                            <templateDirectory>${project.basedir}/../tools/openapi-templates/dart-dio</templateDirectory>
                             <skipValidateSpec>false</skipValidateSpec>
                             <configOptions>
                                 <pubName>avtoline_mobile_api</pubName>

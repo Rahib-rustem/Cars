@@ -19,6 +19,8 @@ data ------------------------> domain
 - `presentation` uses application providers; widgets never call Dio/generated clients directly.
 - `core` contains cross-cutting infrastructure only. Business rules stay inside features.
 - Cross-feature imports go through the owning feature's public application/domain API.
+- Generated OpenAPI types are restricted to feature `data` implementations. Domain and
+  presentation layers use app-owned models and repository interfaces.
 
 Riverpod is both state management and dependency injection. `go_router` typed routes are the
 single navigation mechanism. Introducing another pattern requires a new ADR.
@@ -30,3 +32,10 @@ single navigation mechanism. Introducing another pattern requires a new ADR.
   uses Android Keystore or iOS Keychain through `flutter_secure_storage`.
 - HTTP logs contain method, path, and status only. Query values, headers, and bodies are excluded.
 - Transport exceptions are converted to typed `AppFailure` values before reaching presentation.
+
+## Generated API package
+
+`packages/avtoline_mobile_api` is generated from `docs/openapi/mobile-v1.json`. Do not edit it
+manually. Run `scripts/generate-mobile-api.sh` from the repository root; the command validates
+the backend contract, replaces the package, generates serializers, formats it, and fails if any
+step is incompatible.
