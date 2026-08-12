@@ -21,5 +21,20 @@
   "catalogClearFilter": "Təmizlə",
   "catalogPriceOnRequest": "Qiymət razılaşma ilə",
   "catalogMileage": "{value} km",
-  "@catalogMileage": {"placeholders": {"value": {"type": "String"}}}
+  "@catalogMileage": {"placeholders": {"value": {"type": "String"}}},
+  "detailTitle": "Elan detalları",
+  "detailDescription": "Təsvir",
+  "detailSpecifications": "Xüsusiyyətlər",
+  "detailSeller": "Satıcı",
+  "detailVerifiedDealer": "Təsdiqlənmiş diler",
+  "detailYear": "Buraxılış ili",
+  "detailMileage": "Yürüş",
+  "detailFuel": "Yanacaq",
+  "detailTransmission": "Sürətlər qutusu",
+  "detailBodyType": "Ban növü",
+  "detailEngine": "Mühərrik",
+  "detailHorsepower": "At gücü",
+  "detailColor": "Rəng",
+  "detailLocation": "Məkan",
+  "detailNoDescription": "Təsvir əlavə edilməyib"
 }

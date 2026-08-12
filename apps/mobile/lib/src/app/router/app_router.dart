@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/home/presentation/home_screen.dart';
-import '../../features/catalog/presentation/catalog_screen.dart';
+import 'package:avtoline_mobile/src/features/home/presentation/home_screen.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -30,5 +31,17 @@ class CatalogRoute extends GoRouteData with $CatalogRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const CatalogScreen();
+  }
+}
+
+@TypedGoRoute<CatalogDetailRoute>(path: '/catalog/:listingId')
+class CatalogDetailRoute extends GoRouteData with $CatalogDetailRoute {
+  const CatalogDetailRoute({required this.listingId});
+
+  final int listingId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return CatalogDetailScreen(listingId: listingId);
   }
 }

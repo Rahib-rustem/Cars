@@ -1,10 +1,10 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
-import '../../../core/errors/failure_mapper.dart';
-import '../../../core/result/result.dart';
-import '../domain/app_config.dart';
-import '../domain/app_config_repository.dart';
-import 'app_config_remote_data_source.dart';
+import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/bootstrap/domain/app_config.dart';
+import 'package:avtoline_mobile/src/features/bootstrap/domain/app_config_repository.dart';
+import 'package:avtoline_mobile/src/features/bootstrap/data/app_config_remote_data_source.dart';
 
 final class AppConfigRepositoryImpl implements AppConfigRepository {
   const AppConfigRepositoryImpl(this._remote, this._failureMapper);

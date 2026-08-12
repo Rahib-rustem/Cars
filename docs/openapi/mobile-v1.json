@@ -355,7 +355,7 @@
             "content" : {
               "*/*" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/MobileCatalogListingResponse"
+                  "$ref" : "#/components/schemas/MobileCatalogDetailResponse"
                 }
               }
             }
@@ -754,6 +754,120 @@
           },
           "hasNextPage" : {
             "type" : "boolean"
+          }
+        }
+      },
+      "MobileCatalogDetailResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "make" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "mileage" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "mileageUnit" : {
+            "type" : "string"
+          },
+          "color" : {
+            "type" : "string"
+          },
+          "fuelType" : {
+            "type" : "string"
+          },
+          "transmission" : {
+            "type" : "string"
+          },
+          "condition" : {
+            "type" : "string"
+          },
+          "bodyType" : {
+            "type" : "string"
+          },
+          "engineSize" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "horsepower" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "drivetrain" : {
+            "type" : "string"
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "dealerName" : {
+            "type" : "string"
+          },
+          "dealerSlug" : {
+            "type" : "string"
+          },
+          "dealerVerified" : {
+            "type" : "boolean"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "media" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MobileCatalogMediaResponse"
+            }
+          }
+        }
+      },
+      "MobileCatalogMediaResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "url" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string",
+            "enum" : [ "IMAGE", "VIDEO" ]
+          },
+          "primary" : {
+            "type" : "boolean"
+          },
+          "displayOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "width" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "height" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },

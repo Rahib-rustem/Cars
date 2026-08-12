@@ -21,5 +21,20 @@
   "catalogClearFilter": "Clear",
   "catalogPriceOnRequest": "Price on request",
   "catalogMileage": "{value} km",
-  "@catalogMileage": {"placeholders": {"value": {"type": "String"}}}
+  "@catalogMileage": {"placeholders": {"value": {"type": "String"}}},
+  "detailTitle": "Listing details",
+  "detailDescription": "Description",
+  "detailSpecifications": "Specifications",
+  "detailSeller": "Seller",
+  "detailVerifiedDealer": "Verified dealer",
+  "detailYear": "Model year",
+  "detailMileage": "Mileage",
+  "detailFuel": "Fuel",
+  "detailTransmission": "Transmission",
+  "detailBodyType": "Body type",
+  "detailEngine": "Engine",
+  "detailHorsepower": "Horsepower",
+  "detailColor": "Color",
+  "detailLocation": "Location",
+  "detailNoDescription": "No description provided"
 }

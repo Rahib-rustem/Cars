@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'design_tokens.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 
 abstract final class AppTheme {
   static ThemeData light() => _theme(Brightness.light, AppColors.brand);

@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../core/errors/app_failure.dart';
-import '../../../core/result/result.dart';
-import '../domain/catalog_filter.dart';
-import '../domain/catalog_page.dart';
-import '../domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 
 final class CatalogController extends ChangeNotifier {
   CatalogController(this._repository);

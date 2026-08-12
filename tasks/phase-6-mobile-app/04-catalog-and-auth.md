@@ -6,7 +6,7 @@
 
 - [x] Home/katalog, filter, pagination və listing detail repository-ləri yazılsın.
 - [x] Loading, skeleton, empty, retry, offline və partial-data vəziyyətləri hazırlansın.
-- [ ] Şəkil cache-i memory/disk limitləri ilə qurulsun; video lifecycle idarə edilsin.
+- [x] Şəkil cache-i memory/disk limitləri ilə qurulsun; video lifecycle idarə edilsin.
 - [ ] Telefon reveal və share/deep-link davranışı test edilsin.
 
 ## Auth

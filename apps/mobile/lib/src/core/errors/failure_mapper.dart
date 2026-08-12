@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import 'app_failure.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 
 final class FailureMapper {
   const FailureMapper();

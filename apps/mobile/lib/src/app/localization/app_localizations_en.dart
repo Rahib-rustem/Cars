@@ -73,4 +73,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String catalogMileage(String value) {
     return '$value km';
   }
+
+  @override
+  String get detailTitle => 'Listing details';
+
+  @override
+  String get detailDescription => 'Description';
+
+  @override
+  String get detailSpecifications => 'Specifications';
+
+  @override
+  String get detailSeller => 'Seller';
+
+  @override
+  String get detailVerifiedDealer => 'Verified dealer';
+
+  @override
+  String get detailYear => 'Model year';
+
+  @override
+  String get detailMileage => 'Mileage';
+
+  @override
+  String get detailFuel => 'Fuel';
+
+  @override
+  String get detailTransmission => 'Transmission';
+
+  @override
+  String get detailBodyType => 'Body type';
+
+  @override
+  String get detailEngine => 'Engine';
+
+  @override
+  String get detailHorsepower => 'Horsepower';
+
+  @override
+  String get detailColor => 'Color';
+
+  @override
+  String get detailLocation => 'Location';
+
+  @override
+  String get detailNoDescription => 'No description provided';
 }

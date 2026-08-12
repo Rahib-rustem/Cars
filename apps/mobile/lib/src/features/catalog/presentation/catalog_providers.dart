@@ -1,11 +1,11 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/errors/failure_mapper.dart';
-import '../../../core/network/network_providers.dart';
-import '../data/catalog_remote_data_source.dart';
-import '../data/catalog_repository_impl.dart';
-import '../domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
+import 'package:avtoline_mobile/src/core/network/network_providers.dart';
+import 'package:avtoline_mobile/src/features/catalog/data/catalog_remote_data_source.dart';
+import 'package:avtoline_mobile/src/features/catalog/data/catalog_repository_impl.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 
 final catalogApiProvider = Provider<MobileCatalogControllerApi>((ref) {
   return MobileCatalogControllerApi(ref.watch(dioProvider));

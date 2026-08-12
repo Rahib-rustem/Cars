@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/localization/localization.dart';
-import '../../../../app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 
 class CatalogMessage extends StatelessWidget {
   const CatalogMessage({

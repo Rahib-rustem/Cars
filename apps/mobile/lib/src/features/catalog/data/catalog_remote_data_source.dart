@@ -1,6 +1,6 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
-import '../domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 
 abstract interface class CatalogRemoteDataSource {
   Future<MobileCatalogPageResponse> getListings({
@@ -9,7 +9,7 @@ abstract interface class CatalogRemoteDataSource {
     required int size,
   });
 
-  Future<MobileCatalogListingResponse> getListing(int id);
+  Future<MobileCatalogDetailResponse> getListing(int id);
 }
 
 final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
@@ -39,7 +39,7 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
   }
 
   @override
-  Future<MobileCatalogListingResponse> getListing(int id) async {
+  Future<MobileCatalogDetailResponse> getListing(int id) async {
     final response = await _api.listing(id: id);
     final data = response.data;
     if (data == null) throw const FormatException('Empty listing response');

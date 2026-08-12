@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/localization/localization.dart';
-import '../../../app/router/app_router.dart';
-import '../../../app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/router/app_router.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

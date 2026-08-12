@@ -3,6 +3,7 @@ import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
@@ -120,7 +121,7 @@ final class _FakeCatalogRepository implements CatalogRepository {
   int callCount = 0;
 
   @override
-  Future<Result<CatalogListing>> getListing(int id) {
+  Future<Result<CatalogDetail>> getListing(int id) {
     throw UnimplementedError();
   }
 

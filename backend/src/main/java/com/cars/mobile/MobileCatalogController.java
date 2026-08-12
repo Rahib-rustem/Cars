@@ -55,7 +55,7 @@ public class MobileCatalogController {
     }
 
     @GetMapping("/listings/{id}")
-    public ResponseEntity<MobileCatalogListingResponse> listing(@PathVariable Long id) {
-        return ResponseEntity.ok(MobileCatalogListingResponse.from(carService.getCarById(id)));
+    public ResponseEntity<MobileCatalogDetailResponse> listing(@PathVariable Long id) {
+        return ResponseEntity.ok(MobileCatalogDetailResponse.from(carService.getCarById(id)));
     }
 }

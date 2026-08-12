@@ -1,5 +1,5 @@
-import '../../../core/result/result.dart';
-import 'app_config.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/bootstrap/domain/app_config.dart';
 
 abstract interface class AppConfigRepository {
   Future<Result<AppConfig>> fetch({

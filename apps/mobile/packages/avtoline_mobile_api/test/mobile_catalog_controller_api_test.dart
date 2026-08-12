@@ -6,7 +6,7 @@ void main() {
   final instance = AvtolineMobileApi().getMobileCatalogControllerApi();
 
   group(MobileCatalogControllerApi, () {
-    //Future<MobileCatalogListingResponse> listing(int id) async
+    //Future<MobileCatalogDetailResponse> listing(int id) async
     test('test listing', () async {
       // TODO
     });

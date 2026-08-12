@@ -74,4 +74,49 @@ class AppLocalizationsAz extends AppLocalizations {
   String catalogMileage(String value) {
     return '$value km';
   }
+
+  @override
+  String get detailTitle => 'Elan detalları';
+
+  @override
+  String get detailDescription => 'Təsvir';
+
+  @override
+  String get detailSpecifications => 'Xüsusiyyətlər';
+
+  @override
+  String get detailSeller => 'Satıcı';
+
+  @override
+  String get detailVerifiedDealer => 'Təsdiqlənmiş diler';
+
+  @override
+  String get detailYear => 'Buraxılış ili';
+
+  @override
+  String get detailMileage => 'Yürüş';
+
+  @override
+  String get detailFuel => 'Yanacaq';
+
+  @override
+  String get detailTransmission => 'Sürətlər qutusu';
+
+  @override
+  String get detailBodyType => 'Ban növü';
+
+  @override
+  String get detailEngine => 'Mühərrik';
+
+  @override
+  String get detailHorsepower => 'At gücü';
+
+  @override
+  String get detailColor => 'Rəng';
+
+  @override
+  String get detailLocation => 'Məkan';
+
+  @override
+  String get detailNoDescription => 'Təsvir əlavə edilməyib';
 }

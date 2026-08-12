@@ -1,4 +1,4 @@
-import 'catalog_listing.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 
 final class CatalogPage {
   const CatalogPage({

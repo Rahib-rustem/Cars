@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../app/localization/localization.dart';
-import '../../../../app/theme/design_tokens.dart';
-import '../../domain/catalog_listing.dart';
+import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 
 class CatalogListingCard extends StatelessWidget {
   const CatalogListingCard({required this.listing, this.onTap, super.key});
@@ -26,7 +27,10 @@ class CatalogListingCard extends StatelessWidget {
             SizedBox(
               width: 136,
               height: double.infinity,
-              child: CatalogListingImage(url: listing.primaryImageUrl),
+              child: AppNetworkImage(
+                url: listing.primaryImageUrl,
+                memoryWidth: 360,
+              ),
             ),
             Expanded(
               child: Padding(
@@ -76,26 +80,4 @@ class CatalogListingCard extends StatelessWidget {
         ).format(listing.mileage),
       ),
   ].join(' · ');
-}
-
-class CatalogListingImage extends StatelessWidget {
-  const CatalogListingImage({this.url, super.key});
-
-  final String? url;
-
-  @override
-  Widget build(BuildContext context) {
-    final placeholder = ColoredBox(
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
-      child: const Center(child: Icon(Icons.directions_car_outlined, size: 40)),
-    );
-    if (url == null || url!.isEmpty) return placeholder;
-    return Image.network(
-      url!,
-      fit: BoxFit.cover,
-      errorBuilder: (context, error, stackTrace) => placeholder,
-      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) =>
-          frame == null && !wasSynchronouslyLoaded ? placeholder : child,
-    );
-  }
 }

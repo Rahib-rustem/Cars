@@ -21,5 +21,20 @@
   "catalogClearFilter": "Очистить",
   "catalogPriceOnRequest": "Цена по запросу",
   "catalogMileage": "{value} км",
-  "@catalogMileage": {"placeholders": {"value": {"type": "String"}}}
+  "@catalogMileage": {"placeholders": {"value": {"type": "String"}}},
+  "detailTitle": "Детали объявления",
+  "detailDescription": "Описание",
+  "detailSpecifications": "Характеристики",
+  "detailSeller": "Продавец",
+  "detailVerifiedDealer": "Проверенный дилер",
+  "detailYear": "Год выпуска",
+  "detailMileage": "Пробег",
+  "detailFuel": "Топливо",
+  "detailTransmission": "Коробка передач",
+  "detailBodyType": "Тип кузова",
+  "detailEngine": "Двигатель",
+  "detailHorsepower": "Мощность",
+  "detailColor": "Цвет",
+  "detailLocation": "Местоположение",
+  "detailNoDescription": "Описание не добавлено"
 }

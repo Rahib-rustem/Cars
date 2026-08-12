@@ -225,6 +225,96 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'{value} km'**
   String catalogMileage(String value);
+
+  /// No description provided for @detailTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan detalları'**
+  String get detailTitle;
+
+  /// No description provided for @detailDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsvir'**
+  String get detailDescription;
+
+  /// No description provided for @detailSpecifications.
+  ///
+  /// In az, this message translates to:
+  /// **'Xüsusiyyətlər'**
+  String get detailSpecifications;
+
+  /// No description provided for @detailSeller.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıcı'**
+  String get detailSeller;
+
+  /// No description provided for @detailVerifiedDealer.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiqlənmiş diler'**
+  String get detailVerifiedDealer;
+
+  /// No description provided for @detailYear.
+  ///
+  /// In az, this message translates to:
+  /// **'Buraxılış ili'**
+  String get detailYear;
+
+  /// No description provided for @detailMileage.
+  ///
+  /// In az, this message translates to:
+  /// **'Yürüş'**
+  String get detailMileage;
+
+  /// No description provided for @detailFuel.
+  ///
+  /// In az, this message translates to:
+  /// **'Yanacaq'**
+  String get detailFuel;
+
+  /// No description provided for @detailTransmission.
+  ///
+  /// In az, this message translates to:
+  /// **'Sürətlər qutusu'**
+  String get detailTransmission;
+
+  /// No description provided for @detailBodyType.
+  ///
+  /// In az, this message translates to:
+  /// **'Ban növü'**
+  String get detailBodyType;
+
+  /// No description provided for @detailEngine.
+  ///
+  /// In az, this message translates to:
+  /// **'Mühərrik'**
+  String get detailEngine;
+
+  /// No description provided for @detailHorsepower.
+  ///
+  /// In az, this message translates to:
+  /// **'At gücü'**
+  String get detailHorsepower;
+
+  /// No description provided for @detailColor.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəng'**
+  String get detailColor;
+
+  /// No description provided for @detailLocation.
+  ///
+  /// In az, this message translates to:
+  /// **'Məkan'**
+  String get detailLocation;
+
+  /// No description provided for @detailNoDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsvir əlavə edilməyib'**
+  String get detailNoDescription;
 }
 
 class _AppLocalizationsDelegate

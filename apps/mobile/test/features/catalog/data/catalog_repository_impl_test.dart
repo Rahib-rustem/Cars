@@ -3,7 +3,9 @@ import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/data/catalog_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/catalog/data/catalog_repository_impl.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_media.dart';
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -63,7 +65,7 @@ void main() {
 
     test('rejects malformed listing without an id', () async {
       final remote = _FakeCatalogRemote(
-        detail: MobileCatalogListingResponse(make: 'BMW'),
+        detail: MobileCatalogDetailResponse(make: 'BMW'),
       );
       final repository = CatalogRepositoryImpl(remote, const FailureMapper());
 
@@ -72,6 +74,41 @@ void main() {
       expect(result, isA<Failure>());
       expect((result as Failure).failure, isA<UnexpectedFailure>());
     });
+
+    test('maps and orders safe detail media', () async {
+      final remote = _FakeCatalogRemote(
+        detail: MobileCatalogDetailResponse(
+          id: 42,
+          make: 'BMW',
+          model: 'X5',
+          media: [
+            MobileCatalogMediaResponse(
+              id: 2,
+              url: 'https://cdn.example/video.mp4',
+              type: MobileCatalogMediaResponseTypeEnum.VIDEO,
+              displayOrder: 2,
+            ),
+            MobileCatalogMediaResponse(
+              id: 1,
+              url: 'https://cdn.example/image.webp',
+              type: MobileCatalogMediaResponseTypeEnum.IMAGE,
+              displayOrder: 1,
+              primary: true,
+            ),
+            MobileCatalogMediaResponse(id: 3, url: ''),
+          ],
+        ),
+      );
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.getListing(42);
+
+      expect(result, isA<Success>());
+      final detail = (result as Success<CatalogDetail>).value;
+      expect(detail.media.map((item) => item.id), [1, 2]);
+      expect(detail.media.first.isPrimary, isTrue);
+      expect(detail.media.last.type, CatalogMediaType.video);
+    });
   });
 }
 
@@ -79,15 +116,15 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
   _FakeCatalogRemote({this.page, this.detail, this.error});
 
   final MobileCatalogPageResponse? page;
-  final MobileCatalogListingResponse? detail;
+  final MobileCatalogDetailResponse? detail;
   final Object? error;
   CatalogFilter lastFilter = const CatalogFilter();
 
   @override
-  Future<MobileCatalogListingResponse> getListing(int id) async {
+  Future<MobileCatalogDetailResponse> getListing(int id) async {
     if (error case final error?) throw error;
     return detail ??
-        MobileCatalogListingResponse(id: id, make: 'BMW', model: 'X5');
+        MobileCatalogDetailResponse(id: id, make: 'BMW', model: 'X5');
   }
 
   @override

@@ -1,4 +1,4 @@
-import '../errors/app_failure.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 
 sealed class Result<T> {
   const Result();

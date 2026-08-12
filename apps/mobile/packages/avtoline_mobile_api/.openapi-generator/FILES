@@ -10,7 +10,9 @@ doc/MobileAppConfigResponse.md
 doc/MobileAuthApi.md
 doc/MobileBootstrapApi.md
 doc/MobileCatalogControllerApi.md
+doc/MobileCatalogDetailResponse.md
 doc/MobileCatalogListingResponse.md
+doc/MobileCatalogMediaResponse.md
 doc/MobileCatalogPageResponse.md
 doc/MobileDevicesApi.md
 doc/MobileMediaApi.md
@@ -39,7 +41,9 @@ lib/src/model/auth_response.dart
 lib/src/model/confirm_upload_request.dart
 lib/src/model/device_registration_response.dart
 lib/src/model/mobile_app_config_response.dart
+lib/src/model/mobile_catalog_detail_response.dart
 lib/src/model/mobile_catalog_listing_response.dart
+lib/src/model/mobile_catalog_media_response.dart
 lib/src/model/mobile_catalog_page_response.dart
 lib/src/model/mobile_otp_verify_request.dart
 lib/src/model/mobile_refresh_request.dart
@@ -57,7 +61,9 @@ test/mobile_app_config_response_test.dart
 test/mobile_auth_api_test.dart
 test/mobile_bootstrap_api_test.dart
 test/mobile_catalog_controller_api_test.dart
+test/mobile_catalog_detail_response_test.dart
 test/mobile_catalog_listing_response_test.dart
+test/mobile_catalog_media_response_test.dart
 test/mobile_catalog_page_response_test.dart
 test/mobile_devices_api_test.dart
 test/mobile_media_api_test.dart

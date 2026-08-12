@@ -1,7 +1,7 @@
-import '../../../core/result/result.dart';
-import 'catalog_filter.dart';
-import 'catalog_listing.dart';
-import 'catalog_page.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 
 abstract interface class CatalogRepository {
   Future<Result<CatalogPage>> getListings({
@@ -10,5 +10,5 @@ abstract interface class CatalogRepository {
     int size = 20,
   });
 
-  Future<Result<CatalogListing>> getListing(int id);
+  Future<Result<CatalogDetail>> getListing(int id);
 }

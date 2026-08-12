@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/localization/localization.dart';
-import '../../../../app/theme/design_tokens.dart';
-import '../../domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 
 class CatalogFilterSheet extends StatefulWidget {
   const CatalogFilterSheet({required this.initial, super.key});

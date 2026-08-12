@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/config/environment_provider.dart';
-import 'localization/app_localizations.dart';
-import 'router/app_router.dart';
-import 'theme/app_theme.dart';
+import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/app/router/app_router.dart';
+import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 
 class AvtolineApp extends ConsumerWidget {
   const AvtolineApp({super.key});

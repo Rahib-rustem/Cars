@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import '../auth/token_store.dart';
+import 'package:avtoline_mobile/src/core/auth/token_store.dart';
 
 final class AccessTokenInterceptor extends Interceptor {
   AccessTokenInterceptor(this._tokenStore);

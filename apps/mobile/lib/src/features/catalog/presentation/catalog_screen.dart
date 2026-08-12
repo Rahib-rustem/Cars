@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/localization/localization.dart';
-import '../../../app/theme/design_tokens.dart';
-import '../../../core/errors/app_failure.dart';
-import '../domain/catalog_filter.dart';
-import 'catalog_controller.dart';
-import 'catalog_providers.dart';
-import 'widgets/catalog_feedback.dart';
-import 'widgets/catalog_filter_sheet.dart';
-import 'widgets/catalog_listing_card.dart';
+import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/router/app_router.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_controller.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_sheet.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
   const CatalogScreen({super.key});
@@ -112,8 +113,12 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                     crossAxisSpacing: AppSpacing.md,
                     mainAxisExtent: 148,
                   ),
-                  itemBuilder: (context, index) =>
-                      CatalogListingCard(listing: catalog.items[index]),
+                  itemBuilder: (context, index) => CatalogListingCard(
+                    listing: catalog.items[index],
+                    onTap: () => CatalogDetailRoute(
+                      listingId: catalog.items[index].id,
+                    ).push(context),
+                  ),
                 );
               },
             ),

@@ -74,4 +74,49 @@ class AppLocalizationsRu extends AppLocalizations {
   String catalogMileage(String value) {
     return '$value км';
   }
+
+  @override
+  String get detailTitle => 'Детали объявления';
+
+  @override
+  String get detailDescription => 'Описание';
+
+  @override
+  String get detailSpecifications => 'Характеристики';
+
+  @override
+  String get detailSeller => 'Продавец';
+
+  @override
+  String get detailVerifiedDealer => 'Проверенный дилер';
+
+  @override
+  String get detailYear => 'Год выпуска';
+
+  @override
+  String get detailMileage => 'Пробег';
+
+  @override
+  String get detailFuel => 'Топливо';
+
+  @override
+  String get detailTransmission => 'Коробка передач';
+
+  @override
+  String get detailBodyType => 'Тип кузова';
+
+  @override
+  String get detailEngine => 'Двигатель';
+
+  @override
+  String get detailHorsepower => 'Мощность';
+
+  @override
+  String get detailColor => 'Цвет';
+
+  @override
+  String get detailLocation => 'Местоположение';
+
+  @override
+  String get detailNoDescription => 'Описание не добавлено';
 }

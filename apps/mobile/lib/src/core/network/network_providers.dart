@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:logging/logging.dart';
 
-import '../auth/token_store.dart';
-import '../config/environment_provider.dart';
-import '../logging/safe_log_interceptor.dart';
-import 'access_token_interceptor.dart';
-import 'network_monitor.dart';
+import 'package:avtoline_mobile/src/core/auth/token_store.dart';
+import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/core/logging/safe_log_interceptor.dart';
+import 'package:avtoline_mobile/src/core/network/access_token_interceptor.dart';
+import 'package:avtoline_mobile/src/core/network/network_monitor.dart';
 
 final accessTokenStoreProvider = Provider<AccessTokenStore>((ref) {
   return AccessTokenStore();

@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'package:avtoline_mobile_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:avtoline_mobile_api/src/model/mobile_catalog_listing_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 
 class MobileCatalogControllerApi {
@@ -29,9 +29,9 @@ class MobileCatalogControllerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [MobileCatalogListingResponse] as data
+  /// Returns a [Future] containing a [Response] with a [MobileCatalogDetailResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<MobileCatalogListingResponse>> listing({
+  Future<Response<MobileCatalogDetailResponse>> listing({
     required int id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -61,16 +61,16 @@ class MobileCatalogControllerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    MobileCatalogListingResponse? _responseData;
+    MobileCatalogDetailResponse? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              MobileCatalogListingResponse,
-              MobileCatalogListingResponse
-            >(rawData, 'MobileCatalogListingResponse', growable: true);
+              MobileCatalogDetailResponse,
+              MobileCatalogDetailResponse
+            >(rawData, 'MobileCatalogDetailResponse', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -81,7 +81,7 @@ class MobileCatalogControllerApi {
       );
     }
 
-    return Response<MobileCatalogListingResponse>(
+    return Response<MobileCatalogDetailResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

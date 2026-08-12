@@ -1,0 +1,156 @@
+import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_controller.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_detail_sections.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+class CatalogDetailScreen extends ConsumerStatefulWidget {
+  const CatalogDetailScreen({required this.listingId, super.key});
+
+  final int listingId;
+
+  @override
+  ConsumerState<CatalogDetailScreen> createState() =>
+      _CatalogDetailScreenState();
+}
+
+class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
+  late final CatalogDetailController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = CatalogDetailController(
+      ref.read(catalogRepositoryProvider),
+      widget.listingId,
+    )..addListener(_refresh);
+    Future<void>.microtask(_controller.load);
+  }
+
+  @override
+  void dispose() {
+    _controller
+      ..removeListener(_refresh)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(context.l10n.detailTitle)),
+      body: SafeArea(child: _body()),
+    );
+  }
+
+  Widget _body() {
+    if (_controller.loading) return const CatalogSkeleton();
+    if (_controller.failure case final failure?) {
+      return CatalogMessage(
+        icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,
+        title: failure is NetworkFailure
+            ? context.l10n.catalogOfflineTitle
+            : context.l10n.catalogErrorTitle,
+        actionLabel: context.l10n.catalogRetry,
+        onAction: _controller.load,
+      );
+    }
+    final detail = _controller.detail;
+    if (detail == null) return const SizedBox.shrink();
+    return RefreshIndicator(
+      onRefresh: _controller.load,
+      child: CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverToBoxAdapter(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppSizes.contentMaxWidth,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: _DetailContent(detail: detail),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DetailContent extends StatelessWidget {
+  const _DetailContent({required this.detail});
+
+  final CatalogDetail detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final price = detail.price == null
+        ? context.l10n.catalogPriceOnRequest
+        : '${NumberFormat.decimalPattern(context.l10n.localeName).format(detail.price)} ${detail.currency ?? ''}'
+              .trim();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CatalogMediaGallery(media: detail.media),
+        const SizedBox(height: AppSpacing.lg),
+        Text(detail.title, style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          price,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            color: Theme.of(context).colorScheme.primary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        CatalogDetailSpecifications(detail: detail),
+        const SizedBox(height: AppSpacing.lg),
+        CatalogDetailSection(
+          title: context.l10n.detailDescription,
+          child: Text(
+            detail.description?.trim().isNotEmpty ?? false
+                ? detail.description!.trim()
+                : context.l10n.detailNoDescription,
+          ),
+        ),
+        if (detail.dealerName?.isNotEmpty ?? false) ...[
+          const SizedBox(height: AppSpacing.lg),
+          CatalogDetailSection(
+            title: context.l10n.detailSeller,
+            child: Row(
+              children: [
+                Flexible(child: Text(detail.dealerName!)),
+                if (detail.dealerVerified) ...[
+                  const SizedBox(width: AppSpacing.xs),
+                  Tooltip(
+                    message: context.l10n.detailVerifiedDealer,
+                    child: Icon(
+                      Icons.verified,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.xxl),
+      ],
+    );
+  }
+}

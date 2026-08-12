@@ -2,7 +2,9 @@ import 'package:avtoline_mobile_api/src/model/auth_response.dart';
 import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_listing_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_catalog_media_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_otp_verify_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_refresh_request.dart';
@@ -46,10 +48,16 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'MobileAppConfigResponse':
       return MobileAppConfigResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'MobileCatalogDetailResponse':
+      return MobileCatalogDetailResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'MobileCatalogListingResponse':
       return MobileCatalogListingResponse.fromJson(
             value as Map<String, dynamic>,
           )
+          as ReturnType;
+    case 'MobileCatalogMediaResponse':
+      return MobileCatalogMediaResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MobileCatalogPageResponse':
       return MobileCatalogPageResponse.fromJson(value as Map<String, dynamic>)

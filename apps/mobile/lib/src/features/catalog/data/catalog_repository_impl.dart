@@ -1,12 +1,14 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
-import '../../../core/errors/failure_mapper.dart';
-import '../../../core/result/result.dart';
-import '../domain/catalog_filter.dart';
-import '../domain/catalog_listing.dart';
-import '../domain/catalog_page.dart';
-import '../domain/catalog_repository.dart';
-import 'catalog_remote_data_source.dart';
+import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_media.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/catalog/data/catalog_remote_data_source.dart';
 
 final class CatalogRepositoryImpl implements CatalogRepository {
   const CatalogRepositoryImpl(this._remote, this._failureMapper);
@@ -41,12 +43,62 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   }
 
   @override
-  Future<Result<CatalogListing>> getListing(int id) async {
+  Future<Result<CatalogDetail>> getListing(int id) async {
     try {
-      return Success(_mapListing(await _remote.getListing(id)));
+      return Success(_mapDetail(await _remote.getListing(id)));
     } on Object catch (error) {
       return Failure(_failureMapper.from(error));
     }
+  }
+
+  CatalogDetail _mapDetail(MobileCatalogDetailResponse source) {
+    final id = source.id;
+    if (id == null) throw const FormatException('Listing id is missing');
+    final media =
+        (source.media ?? const [])
+            .where((item) => item.id != null && (item.url?.isNotEmpty ?? false))
+            .map(
+              (item) => CatalogMedia(
+                id: item.id!,
+                url: item.url!,
+                type: item.type == MobileCatalogMediaResponseTypeEnum.VIDEO
+                    ? CatalogMediaType.video
+                    : CatalogMediaType.image,
+                isPrimary: item.primary ?? false,
+                displayOrder: item.displayOrder ?? 0,
+                width: item.width,
+                height: item.height,
+              ),
+            )
+            .toList()
+          ..sort(
+            (left, right) => left.displayOrder.compareTo(right.displayOrder),
+          );
+    return CatalogDetail(
+      id: id,
+      make: source.make?.trim() ?? '',
+      model: source.model?.trim() ?? '',
+      media: media,
+      year: source.year,
+      price: source.price,
+      currency: source.priceCurrency?.value,
+      mileage: source.mileage,
+      mileageUnit: source.mileageUnit,
+      color: source.color,
+      fuelType: source.fuelType,
+      transmission: source.transmission,
+      condition: source.condition,
+      bodyType: source.bodyType,
+      engineSize: source.engineSize,
+      horsepower: source.horsepower,
+      drivetrain: source.drivetrain,
+      location: source.location,
+      description: source.description,
+      dealerName: source.dealerName,
+      dealerSlug: source.dealerSlug,
+      dealerVerified: source.dealerVerified ?? false,
+      slug: source.slug,
+    );
   }
 
   CatalogListing _mapListing(MobileCatalogListingResponse source) {
