@@ -103,13 +103,13 @@ Android debug build + iOS simulator build
 
 Task board: [`../tasks/phase-6-mobile-app/README.md`](../tasks/phase-6-mobile-app/README.md).
 
+Qəbul edilmiş qərarlar: [`adr/mobile/README.md`](./adr/mobile/README.md). API baseline:
+[`MOBILE_API_CONTRACT.md`](./MOBILE_API_CONTRACT.md).
+Security/data flows: [`MOBILE_DATA_FLOWS.md`](./MOBILE_DATA_FLOWS.md).
+
 ## 8. Açıq qərarlar
 
-- Minimum iOS və Android versiyaları.
-- Bundle ID/package name.
-- State management və navigation paketləri.
 - Analytics/crash provider və data residency tələbləri.
-- CMS səhifələrinin native və ya in-app web təqdimatı.
-- MVP-də biznes hesablarının dəqiq imkanları.
+- Push provider layihələrinin environment ayrılığı və credential ownership-i.
 
 Bu qərarlar task icrası zamanı səssiz fərziyyə ilə bağlanmır; ADR yazılıb təsdiqlənir.

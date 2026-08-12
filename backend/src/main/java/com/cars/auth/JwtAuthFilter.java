@@ -34,7 +34,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
 
-        final String token = authCookieService.readAccessToken(request);
+        final String token = resolveToken(request);
         if (token == null) {
             filterChain.doFilter(request, response);
             return;
@@ -89,5 +89,22 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         SecurityContextHolder.getContext().setAuthentication(authToken);
 
         filterChain.doFilter(request, response);
+    }
+
+    /**
+     * Browser sessions remain cookie-only. Bearer tokens are accepted exclusively on the
+     * versioned native API boundary so adding mobile support cannot silently weaken the web
+     * cookie + CSRF contract.
+     */
+    private String resolveToken(HttpServletRequest request) {
+        if (request.getRequestURI().startsWith("/api/mobile/")) {
+            String authorization = request.getHeader("Authorization");
+            if (authorization != null && authorization.startsWith("Bearer ")) {
+                String bearer = authorization.substring("Bearer ".length()).trim();
+                return bearer.isEmpty() ? null : bearer;
+            }
+            return null;
+        }
+        return authCookieService.readAccessToken(request);
     }
 }

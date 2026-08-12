@@ -86,7 +86,7 @@ public class SecurityConfig {
                     // Low-stakes fire-and-forget view counter — anonymous visitors may not
                     // have a CSRF cookie yet on a cold first visit; not worth the fragility.
                     // Telegram calls its webhook directly — it has no session/CSRF cookie at all.
-                    .ignoringRequestMatchers("/ws/**", "/api/cars/*/view", "/api/telegram/webhook")
+                    .ignoringRequestMatchers("/ws/**", "/api/cars/*/view", "/api/telegram/webhook", "/api/mobile/**")
             )
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -121,6 +121,13 @@ public class SecurityConfig {
                 auth.requestMatchers("/api/auth/me", "/api/auth/ws-ticket").authenticated();
                 // Fail closed: adding a new auth endpoint must include an explicit access rule.
                 auth.requestMatchers("/api/auth/**").denyAll();
+                auth.requestMatchers("/api/mobile/v1/auth/otp/send", "/api/mobile/v1/auth/otp/verify",
+                                "/api/mobile/v1/auth/refresh", "/api/mobile/v1/auth/logout")
+                        .permitAll();
+                auth.requestMatchers("/api/mobile/v1/auth/me", "/api/mobile/v1/auth/logout-all")
+                        .authenticated();
+                // Fail closed: every future mobile endpoint needs an explicit rule.
+                auth.requestMatchers("/api/mobile/**").denyAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cars", "/api/cars/**").permitAll();
                 auth.requestMatchers(HttpMethod.POST, "/api/cars/*/view").permitAll();
                 auth.requestMatchers("/api/telegram/webhook").permitAll();

@@ -42,6 +42,7 @@ Production hosts: `avtoline.az` (public), `avtoline.az/api` (API), `admin.avtoli
 | [`docs/AI.md`](./docs/AI.md) | AI features, cost map, fallback chains, admin control panel, budget rules |
 | [`docs/AUTH.md`](./docs/AUTH.md) | Auth flows — buyer phone OTP, dealer email/password, admin, JWT, security |
 | [`docs/MOBILE_APP_TODO.md`](./docs/MOBILE_APP_TODO.md) | Flutter mobile architecture, quality gates, and phased execution plan |
+| [`docs/MOBILE_API_CONTRACT.md`](./docs/MOBILE_API_CONTRACT.md) | Native API baseline, auth gaps, and contract-test matrix |
 | [`docs/DEALERS.md`](./docs/DEALERS.md) | Dealer tiers, verification flow, profile pages, dashboard, admin management |
 | [`docs/LIMITS.md`](./docs/LIMITS.md) | Free tier limits, enforcement rules, admin overrides, future paid tiers |
 

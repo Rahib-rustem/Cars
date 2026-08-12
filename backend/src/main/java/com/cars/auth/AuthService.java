@@ -181,6 +181,11 @@ public class AuthService {
     }
 
     @Transactional
+    public void logoutAll(Long userId) {
+        refreshTokenService.revokeAllForUser(userId);
+    }
+
+    @Transactional
     public ForgotPasswordResponse forgotPassword(String email, String clientApp) {
         Optional<User> userOpt = userRepository.findByEmail(email.trim());
         if (userOpt.isEmpty()) {
