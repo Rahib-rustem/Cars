@@ -129,6 +129,7 @@ public class SecurityConfig {
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/devices", "/api/mobile/v1/devices/**")
                         .authenticated();
+                auth.requestMatchers("/api/mobile/v1/media/**").authenticated();
                 // Fail closed: every future mobile endpoint needs an explicit rule.
                 auth.requestMatchers("/api/mobile/**").denyAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cars", "/api/cars/**").permitAll();

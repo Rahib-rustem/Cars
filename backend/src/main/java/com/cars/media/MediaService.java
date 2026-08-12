@@ -450,7 +450,8 @@ public class MediaService {
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
-            log.warn("Failed to decode imported image from {}: {}", rawUrl, e.toString());
+            // Imported URLs may contain signed query parameters; never copy them into logs.
+            log.warn("Failed to decode imported image: {}", e.toString());
             throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
         }
 

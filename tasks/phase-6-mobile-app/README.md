@@ -6,7 +6,7 @@
 | Sıra | Status | Task | Prerequisite |
 |---|---|---|---|
 | 1 | `[x]` | [Qərarlar və API contract](./01-decisions-and-contracts.md) | Product approval |
-| 2 | `[~]` | [Backend mobile readiness](./02-backend-mobile-readiness.md) | Task 1 |
+| 2 | `[x]` | [Backend mobile readiness](./02-backend-mobile-readiness.md) | Task 1 |
 | 3 | `[ ]` | [Flutter foundation](./03-flutter-foundation.md) | Task 2 contract tests |
 | 4 | `[ ]` | [Catalog və auth](./04-catalog-and-auth.md) | Task 3 |
 | 5 | `[ ]` | [User features](./05-user-features.md) | Task 4 |

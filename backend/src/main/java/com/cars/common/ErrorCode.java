@@ -20,6 +20,7 @@ public enum ErrorCode {
     AUTH_OTP_LIMIT_EXCEEDED("auth.otp_limit_exceeded"),
     AUTH_OTP_RATE_LIMIT("auth.otp_rate_limit"),
     AUTH_LOGIN_RATE_LIMIT("auth.login_rate_limit"),
+    MOBILE_DEVICE_RATE_LIMIT("mobile.device_rate_limit"),
     AUTH_REFRESH_INVALID("auth.refresh_invalid"),
     AUTH_REFRESH_EXPIRED("auth.refresh_expired"),
     AUTH_REFRESH_REUSED("auth.refresh_reused"),

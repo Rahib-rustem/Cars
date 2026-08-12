@@ -274,6 +274,19 @@ class AuthFlowIntegrationTest {
         assertEquals(ErrorCode.AUTH_REFRESH_INVALID, ex.getErrorCode());
     }
 
+    @Test
+    void refresh_expiredToken_rejected() {
+        User user = createUser("Str0ngPass!", true);
+        String refreshToken = refreshTokenService.issue(user);
+        jdbcTemplate.update(
+                "UPDATE refresh_tokens SET expires_at = CURRENT_TIMESTAMP - INTERVAL '1 second' WHERE token_hash = ?",
+                RefreshTokenService.hash(refreshToken));
+
+        ApiException expired = assertThrows(ApiException.class,
+                () -> refreshTokenService.rotate(refreshToken));
+        assertEquals(ErrorCode.AUTH_REFRESH_EXPIRED, expired.getErrorCode());
+    }
+
     // ─── Admin bootstrap gate ───────────────────────────────────────────────
 
     @Test

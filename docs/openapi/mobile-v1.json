@@ -13,6 +13,9 @@
     "name" : "Mobile auth",
     "description" : "Native OTP and Bearer-token session lifecycle"
   }, {
+    "name" : "Mobile media",
+    "description" : "Authenticated presign, direct PUT, and confirmation contract"
+  }, {
     "name" : "Mobile devices",
     "description" : "Authenticated push subscription lifecycle"
   }, {
@@ -20,6 +23,68 @@
     "description" : "Version gate and maintenance state before authentication"
   } ],
   "paths" : {
+    "/api/mobile/v1/media/presign" : {
+      "post" : {
+        "tags" : [ "Mobile media" ],
+        "operationId" : "presign",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PresignRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PresignResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/media/confirm" : {
+      "post" : {
+        "tags" : [ "Mobile media" ],
+        "operationId" : "confirm",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ConfirmUploadRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PresignResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/devices" : {
       "post" : {
         "tags" : [ "Mobile devices" ],
@@ -273,6 +338,64 @@
   },
   "components" : {
     "schemas" : {
+      "PresignRequest" : {
+        "required" : [ "contentType", "fileSize", "filename", "mediaType" ],
+        "type" : "object",
+        "properties" : {
+          "filename" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "contentType" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "mediaType" : {
+            "minLength" : 1,
+            "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO)$",
+            "type" : "string"
+          },
+          "fileSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "PresignResponse" : {
+        "type" : "object",
+        "properties" : {
+          "uploadUrl" : {
+            "type" : "string"
+          },
+          "publicUrl" : {
+            "type" : "string"
+          },
+          "width" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "height" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ConfirmUploadRequest" : {
+        "required" : [ "mediaType", "publicUrl" ],
+        "type" : "object",
+        "properties" : {
+          "publicUrl" : {
+            "maxLength" : 2000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "mediaType" : {
+            "minLength" : 1,
+            "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO)$",
+            "type" : "string"
+          }
+        }
+      },
       "RegisterDeviceRequest" : {
         "required" : [ "appVersion", "deviceId", "locale", "platform", "pushToken" ],
         "type" : "object",
