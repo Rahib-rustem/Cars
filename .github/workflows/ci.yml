@@ -72,6 +72,8 @@ jobs:
       - name: Resolve mobile dependencies
         working-directory: apps/mobile
         run: flutter pub get
+      - name: Audit mobile dependency health
+        run: dart scripts/audit-mobile-dependencies.dart
       - name: Verify generated localization and routes
         working-directory: apps/mobile
         run: |

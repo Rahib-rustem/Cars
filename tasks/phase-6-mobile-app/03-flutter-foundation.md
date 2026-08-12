@@ -19,4 +19,4 @@
 - [ ] Unit, widget və integration test nümunələri CI-də keçir.
 - [ ] Secret repository, artifact və loglara düşmür.
 - [ ] Android debug və iOS simulator build uğurludur.
-- [ ] Dependency license və maintenance review sənədləşdirilib.
+- [x] Dependency license və maintenance review sənədləşdirilib.
