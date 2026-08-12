@@ -97,6 +97,25 @@ jobs:
       - name: Build Android development APK
         working-directory: apps/mobile
         run: flutter build apk --debug --flavor dev --target lib/main_dev.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avtoline-mobile-dev-apk
+          path: apps/mobile/build/app/outputs/flutter-apk/app-dev-debug.apk
+          retention-days: 7
+
+  mobile-integration:
+    name: Android integration smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.44.9'
+          cache: true
+      - name: Resolve mobile dependencies
+        working-directory: apps/mobile
+        run: flutter pub get
       - name: Run Android integration smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -106,15 +125,9 @@ jobs:
           cores: 2
           ram-size: 2048M
           heap-size: 512M
-          disk-size: 2G
           disable-animations: true
           working-directory: apps/mobile
           script: flutter test integration_test/app_smoke_test.dart --flavor dev
-      - uses: actions/upload-artifact@v4
-        with:
-          name: avtoline-mobile-dev-apk
-          path: apps/mobile/build/app/outputs/flutter-apk/app-dev-debug.apk
-          retention-days: 7
 
   mobile-api-drift:
     name: Mobile OpenAPI generated-client drift
