@@ -137,4 +137,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get detailPhoneRateLimited =>
       'Слишком много запросов. Повторите попытку позже.';
+
+  @override
+  String get detailShare => 'Поделиться объявлением';
+
+  @override
+  String get detailShareError => 'Не удалось открыть меню «Поделиться».';
 }

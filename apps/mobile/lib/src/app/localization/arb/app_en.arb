@@ -42,5 +42,7 @@
   "@detailCallPhone": {"placeholders": {"phone": {"type": "String"}}},
   "detailPhoneError": "Unable to show the phone number.",
   "detailPhoneCallError": "Unable to open the phone dialer.",
-  "detailPhoneRateLimited": "Too many requests. Please try again later."
+  "detailPhoneRateLimited": "Too many requests. Please try again later.",
+  "detailShare": "Share listing",
+  "detailShareError": "Unable to open the share sheet."
 }

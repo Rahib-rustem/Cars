@@ -17,5 +17,9 @@ void main() {
     expect(AppEnvironment.production.apiBaseUri.scheme, 'https');
     expect(AppEnvironment.production.apiBaseUri.host, 'avtoline.az');
     expect(AppEnvironment.production.apiBaseUri.path, '/api/mobile/v1');
+    expect(
+      AppEnvironment.production.publicSiteUri.toString(),
+      'https://avtoline.az',
+    );
   });
 }

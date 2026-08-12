@@ -7,6 +7,7 @@ final class AppEnvironment {
     required this.flavor,
     required this.appName,
     required this.apiBaseUri,
+    required this.publicSiteUri,
   });
 
   static AppEnvironment get development => AppEnvironment._(
@@ -17,23 +18,27 @@ final class AppEnvironment {
           ? 'http://10.0.2.2:8080/api/mobile/v1'
           : 'http://127.0.0.1:8080/api/mobile/v1',
     ),
+    publicSiteUri: Uri.parse('https://avtoline.az'),
   );
 
   static final staging = AppEnvironment._(
     flavor: AppFlavor.staging,
     appName: 'Avtoline Staging',
     apiBaseUri: Uri.parse('https://staging.avtoline.az/api/mobile/v1'),
+    publicSiteUri: Uri.parse('https://staging.avtoline.az'),
   );
 
   static final production = AppEnvironment._(
     flavor: AppFlavor.production,
     appName: 'Avtoline',
     apiBaseUri: Uri.parse('https://avtoline.az/api/mobile/v1'),
+    publicSiteUri: Uri.parse('https://avtoline.az'),
   );
 
   final AppFlavor flavor;
   final String appName;
   final Uri apiBaseUri;
+  final Uri publicSiteUri;
 
   bool get isProduction => flavor == AppFlavor.production;
 }

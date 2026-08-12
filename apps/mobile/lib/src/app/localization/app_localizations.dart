@@ -345,6 +345,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın.'**
   String get detailPhoneRateLimited;
+
+  /// No description provided for @detailShare.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı paylaş'**
+  String get detailShare;
+
+  /// No description provided for @detailShareError.
+  ///
+  /// In az, this message translates to:
+  /// **'Paylaşma panelini açmaq mümkün olmadı.'**
+  String get detailShareError;
 }
 
 class _AppLocalizationsDelegate

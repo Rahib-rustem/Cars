@@ -137,4 +137,10 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get detailPhoneRateLimited =>
       'Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın.';
+
+  @override
+  String get detailShare => 'Elanı paylaş';
+
+  @override
+  String get detailShareError => 'Paylaşma panelini açmaq mümkün olmadı.';
 }

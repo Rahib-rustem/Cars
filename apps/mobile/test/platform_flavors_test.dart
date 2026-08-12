@@ -35,4 +35,18 @@ void main() {
       expect(scheme, contains('buildConfiguration = "Release-$flavor"'));
     }
   });
+
+  test('mobile platforms declare verified Avtoline listing links', () {
+    final androidManifest = File(
+      'android/app/src/main/AndroidManifest.xml',
+    ).readAsStringSync();
+    final iosEntitlements = File(
+      'ios/Runner/Runner.entitlements',
+    ).readAsStringSync();
+
+    expect(androidManifest, contains('android:autoVerify="true"'));
+    expect(androidManifest, contains('android:host="avtoline.az"'));
+    expect(androidManifest, contains('android:pathPrefix="/elanlar/"'));
+    expect(iosEntitlements, contains('applinks:avtoline.az'));
+  });
 }

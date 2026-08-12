@@ -2,14 +2,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/features/home/presentation/home_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link.dart';
 
 part 'app_router.g.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final router = GoRouter(routes: $appRoutes);
+  final links = CatalogListingLink(
+    ref.watch(appEnvironmentProvider).publicSiteUri,
+  );
+  final router = GoRouter(
+    routes: [
+      ...$appRoutes,
+      GoRoute(
+        path: '/elanlar/:listingSlug',
+        redirect: (context, state) {
+          final id = links.listingIdFrom(
+            links.publicSiteUri.replace(path: state.uri.path),
+          );
+          return id == null
+              ? const CatalogRoute().location
+              : CatalogDetailRoute(listingId: id).location;
+        },
+      ),
+    ],
+  );
   ref.onDispose(router.dispose);
   return router;
 });

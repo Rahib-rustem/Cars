@@ -2,6 +2,9 @@ import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
+import 'package:avtoline_mobile/src/core/platform/content_sharer.dart';
+import 'package:avtoline_mobile/src/core/config/app_environment.dart';
+import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
@@ -34,6 +37,7 @@ void main() {
       dealerVerified: true,
     );
     final phoneDialer = _FakePhoneDialer();
+    final sharer = _FakeContentSharer();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -42,6 +46,8 @@ void main() {
             _DetailRepository(detail),
           ),
           phoneDialerProvider.overrideWithValue(phoneDialer),
+          contentSharerProvider.overrideWithValue(sharer),
+          appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
         ],
         child: MaterialApp(
           locale: const Locale('az'),
@@ -66,8 +72,25 @@ void main() {
     await tester.tap(find.text('+994501234567 nömrəsinə zəng et'));
     await tester.pump();
     expect(phoneDialer.calls, ['+994501234567']);
+
+    await tester.tap(find.byTooltip('Elanı paylaş'));
+    await tester.pump();
+    expect(
+      sharer.uri.toString(),
+      'https://avtoline.az/elanlar/42-mercedes-benz-gle-450-4matic-2025',
+    );
     expect(tester.takeException(), isNull);
   });
+}
+
+final class _FakeContentSharer implements ContentSharer {
+  Uri? uri;
+
+  @override
+  Future<bool> share({required String title, required Uri uri}) async {
+    this.uri = uri;
+    return true;
+  }
 }
 
 final class _FakePhoneDialer implements PhoneDialer {

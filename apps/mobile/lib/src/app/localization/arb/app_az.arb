@@ -42,5 +42,7 @@
   "@detailCallPhone": {"placeholders": {"phone": {"type": "String"}}},
   "detailPhoneError": "Telefon nömrəsini göstərmək mümkün olmadı.",
   "detailPhoneCallError": "Zəng ekranını açmaq mümkün olmadı.",
-  "detailPhoneRateLimited": "Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın."
+  "detailPhoneRateLimited": "Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın.",
+  "detailShare": "Elanı paylaş",
+  "detailShareError": "Paylaşma panelini açmaq mümkün olmadı."
 }

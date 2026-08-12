@@ -136,4 +136,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get detailPhoneRateLimited =>
       'Too many requests. Please try again later.';
+
+  @override
+  String get detailShare => 'Share listing';
+
+  @override
+  String get detailShareError => 'Unable to open the share sheet.';
 }

@@ -42,5 +42,7 @@
   "@detailCallPhone": {"placeholders": {"phone": {"type": "String"}}},
   "detailPhoneError": "Не удалось показать номер телефона.",
   "detailPhoneCallError": "Не удалось открыть экран вызова.",
-  "detailPhoneRateLimited": "Слишком много запросов. Повторите попытку позже."
+  "detailPhoneRateLimited": "Слишком много запросов. Повторите попытку позже.",
+  "detailShare": "Поделиться объявлением",
+  "detailShareError": "Не удалось открыть меню «Поделиться»."
 }

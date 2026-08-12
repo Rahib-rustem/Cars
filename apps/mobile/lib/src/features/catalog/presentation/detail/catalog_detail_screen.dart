@@ -2,10 +2,14 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
+import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/core/platform/content_sharer.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_controller.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_share_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_detail_sections.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
@@ -52,7 +56,19 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.detailTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.detailTitle),
+        actions: [
+          if (_controller.detail case final detail?)
+            CatalogShareAction(
+              detail: detail,
+              linkBuilder: CatalogListingLink(
+                ref.read(appEnvironmentProvider).publicSiteUri,
+              ),
+              sharer: ref.read(contentSharerProvider),
+            ),
+        ],
+      ),
       body: SafeArea(child: _body()),
     );
   }

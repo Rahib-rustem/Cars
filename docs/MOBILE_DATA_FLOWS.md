@@ -45,6 +45,19 @@ Universal/App Link yalnız allowlist edilmiş route-lara çevrilir. Auth tələb
 əvvəl session bootstrap-dan keçir; uğurlu auth-dan sonra pending destination bir dəfə açılır.
 Naməlum route, xarici redirect və arbitrary URL tətbiq daxilində icra edilmir.
 
+Elan linkləri yalnız canonical `https://avtoline.az/elanlar/{id-slug}` formatında paylaşılır.
+Mobil tətbiq həmin host və path-i allowlist edib typed katalog detal route-na çevirir. Platform
+association-ın production-da tamamlanması üçün aşağıdakı credential-lar release prosesində daxil
+edilməlidir; repository-yə təxmini və ya saxta dəyər yazılmır:
+
+- iOS: Apple Developer Team ID ilə `https://avtoline.az/.well-known/apple-app-site-association`;
+- Android: production app-signing SHA-256 fingerprint-i ilə
+  `https://avtoline.az/.well-known/assetlinks.json`.
+
+Hər iki fayl HTTPS üzərindən redirect olmadan və düzgün `application/json` content type ilə
+xidmət edilməli, store signing tamamlandıqdan sonra real cihazda cold-start və foreground link
+ssenariləri yoxlanmalıdır.
+
 ## 4. Analytics və crash reporting
 
 ```text
