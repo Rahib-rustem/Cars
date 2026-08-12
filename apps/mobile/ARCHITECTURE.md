@@ -39,3 +39,10 @@ single navigation mechanism. Introducing another pattern requires a new ADR.
 manually. Run `scripts/generate-mobile-api.sh` from the repository root; the command validates
 the backend contract, replaces the package, generates serializers, formats it, and fails if any
 step is incompatible.
+
+## UI foundation
+
+- User-facing copy is defined in ARB files with Azerbaijani as the fallback locale and matching
+  Russian and English keys.
+- Colors, spacing, radii, and component dimensions come from `app/theme/design_tokens.dart`.
+- `AppTheme` owns Material 3 light/dark themes; feature widgets do not create ad-hoc themes.

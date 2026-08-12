@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/config/environment_provider.dart';
+import 'localization/app_localizations.dart';
 import 'router/app_router.dart';
+import 'theme/app_theme.dart';
 
 class AvtolineApp extends ConsumerWidget {
   const AvtolineApp({super.key});
@@ -14,12 +16,26 @@ class AvtolineApp extends ConsumerWidget {
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: !environment.isProduction,
-      title: environment.appName,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0B57D0)),
-        useMaterial3: true,
-      ),
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: _resolveLocale,
       routerConfig: router,
     );
+  }
+
+  Locale _resolveLocale(
+    List<Locale>? preferredLocales,
+    Iterable<Locale> supportedLocales,
+  ) {
+    for (final preferred in preferredLocales ?? const <Locale>[]) {
+      for (final supported in supportedLocales) {
+        if (preferred.languageCode == supported.languageCode) return supported;
+      }
+    }
+    return const Locale('az');
   }
 }
