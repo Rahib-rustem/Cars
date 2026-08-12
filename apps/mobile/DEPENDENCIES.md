@@ -21,7 +21,7 @@ in `pubspec.lock` and must be committed.
 | `flutter_riverpod` | 3.4.2 | State management and DI | MIT | Current and actively maintained; upgraded during this review. |
 | `go_router` | 17.5.0 | Typed navigation runtime | BSD-style | Current; maintained by the Flutter team. |
 | `dio` | 5.11.0 | HTTP transport | MIT | Current and actively maintained. |
-| `flutter_secure_storage` | 11.0.0 | Platform-backed secret storage | BSD 3-Clause | Current and actively maintained. |
+| `flutter_secure_storage` | 10.3.1 | Platform-backed secret storage | BSD 3-Clause | Latest stable version compatible with the pinned Flutter/Android SDK toolchain; 11.0.0 requires compile SDK 37. |
 | `connectivity_plus` | 7.3.1 | Network reachability signal | BSD 3-Clause | Current; maintained by Flutter Community. |
 | `logging` | 1.3.0 | Structured application logging | BSD 3-Clause | Stable and maintained by the Dart team. |
 | `intl` | 0.20.2 | Localization support | BSD 3-Clause | Latest resolvable version; Flutter 3.44.9 pins this version. |
