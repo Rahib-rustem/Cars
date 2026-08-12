@@ -30,7 +30,9 @@ final networkMonitorProvider = Provider<NetworkMonitor>((ref) {
 
 final dioProvider = Provider<Dio>((ref) {
   final environment = ref.watch(appEnvironmentProvider);
-  final baseUrl = environment.apiBaseUri.toString();
+  // Generated OpenAPI operations contain the full `/api/mobile/v1/...` path.
+  // Keep Dio at the origin boundary to avoid duplicating the API prefix.
+  final baseUrl = environment.apiBaseUri.origin;
   final dio = Dio(
     BaseOptions(
       baseUrl: baseUrl.endsWith('/') ? baseUrl : '$baseUrl/',

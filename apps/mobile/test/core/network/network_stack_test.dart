@@ -7,10 +7,32 @@ import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/logging/safe_log_interceptor.dart';
 import 'package:avtoline_mobile/src/core/network/access_token_interceptor.dart';
 import 'package:dio/dio.dart';
+import 'package:avtoline_mobile/src/core/config/app_environment.dart';
+import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/core/network/network_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
 
 void main() {
+  test('generated API paths are resolved once from the backend origin', () {
+    final container = ProviderContainer(
+      overrides: [
+        appEnvironmentProvider.overrideWithValue(AppEnvironment.production),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final dio = container.read(dioProvider);
+
+    expect(dio.options.baseUrl, 'https://avtoline.az/');
+    expect(
+      Uri.parse(
+        dio.options.baseUrl,
+      ).resolve('/api/mobile/v1/catalog/listings').toString(),
+      'https://avtoline.az/api/mobile/v1/catalog/listings',
+    );
+  });
   group('mobile network stack', () {
     test(
       'access token remains in memory and is attached as Bearer auth',
