@@ -1,0 +1,71 @@
+import 'package:test/test.dart';
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+
+// tests for MobileCatalogListingResponse
+void main() {
+  final MobileCatalogListingResponse?
+  instance = /* MobileCatalogListingResponse(...) */ null;
+  // TODO add properties to the entity
+
+  group(MobileCatalogListingResponse, () {
+    // int id
+    test('to test the property `id`', () async {
+      // TODO
+    });
+
+    // String make
+    test('to test the property `make`', () async {
+      // TODO
+    });
+
+    // String model
+    test('to test the property `model`', () async {
+      // TODO
+    });
+
+    // int year
+    test('to test the property `year`', () async {
+      // TODO
+    });
+
+    // num price
+    test('to test the property `price`', () async {
+      // TODO
+    });
+
+    // String priceCurrency
+    test('to test the property `priceCurrency`', () async {
+      // TODO
+    });
+
+    // int mileage
+    test('to test the property `mileage`', () async {
+      // TODO
+    });
+
+    // String location
+    test('to test the property `location`', () async {
+      // TODO
+    });
+
+    // String primaryImageUrl
+    test('to test the property `primaryImageUrl`', () async {
+      // TODO
+    });
+
+    // String dealerName
+    test('to test the property `dealerName`', () async {
+      // TODO
+    });
+
+    // String slug
+    test('to test the property `slug`', () async {
+      // TODO
+    });
+
+    // String description
+    test('to test the property `description`', () async {
+      // TODO
+    });
+  });
+}

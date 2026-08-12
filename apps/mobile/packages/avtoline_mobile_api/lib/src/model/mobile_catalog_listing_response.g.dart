@@ -1,0 +1,242 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'mobile_catalog_listing_response.dart';
+
+// **************************************************************************
+// CopyWithGenerator
+// **************************************************************************
+
+abstract class _$MobileCatalogListingResponseCWProxy {
+  MobileCatalogListingResponse id(int? id);
+
+  MobileCatalogListingResponse make(String? make);
+
+  MobileCatalogListingResponse model(String? model);
+
+  MobileCatalogListingResponse year(int? year);
+
+  MobileCatalogListingResponse price(num? price);
+
+  MobileCatalogListingResponse priceCurrency(
+    MobileCatalogListingResponsePriceCurrencyEnum? priceCurrency,
+  );
+
+  MobileCatalogListingResponse mileage(int? mileage);
+
+  MobileCatalogListingResponse location(String? location);
+
+  MobileCatalogListingResponse primaryImageUrl(String? primaryImageUrl);
+
+  MobileCatalogListingResponse dealerName(String? dealerName);
+
+  MobileCatalogListingResponse slug(String? slug);
+
+  MobileCatalogListingResponse description(String? description);
+
+  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  ///
+  /// Usage
+  /// ```dart
+  /// MobileCatalogListingResponse(...).copyWith(id: 12, name: "My name")
+  /// ````
+  MobileCatalogListingResponse call({
+    int? id,
+    String? make,
+    String? model,
+    int? year,
+    num? price,
+    MobileCatalogListingResponsePriceCurrencyEnum? priceCurrency,
+    int? mileage,
+    String? location,
+    String? primaryImageUrl,
+    String? dealerName,
+    String? slug,
+    String? description,
+  });
+}
+
+/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMobileCatalogListingResponse.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMobileCatalogListingResponse.copyWith.fieldName(...)`
+class _$MobileCatalogListingResponseCWProxyImpl
+    implements _$MobileCatalogListingResponseCWProxy {
+  const _$MobileCatalogListingResponseCWProxyImpl(this._value);
+
+  final MobileCatalogListingResponse _value;
+
+  @override
+  MobileCatalogListingResponse id(int? id) => this(id: id);
+
+  @override
+  MobileCatalogListingResponse make(String? make) => this(make: make);
+
+  @override
+  MobileCatalogListingResponse model(String? model) => this(model: model);
+
+  @override
+  MobileCatalogListingResponse year(int? year) => this(year: year);
+
+  @override
+  MobileCatalogListingResponse price(num? price) => this(price: price);
+
+  @override
+  MobileCatalogListingResponse priceCurrency(
+    MobileCatalogListingResponsePriceCurrencyEnum? priceCurrency,
+  ) => this(priceCurrency: priceCurrency);
+
+  @override
+  MobileCatalogListingResponse mileage(int? mileage) => this(mileage: mileage);
+
+  @override
+  MobileCatalogListingResponse location(String? location) =>
+      this(location: location);
+
+  @override
+  MobileCatalogListingResponse primaryImageUrl(String? primaryImageUrl) =>
+      this(primaryImageUrl: primaryImageUrl);
+
+  @override
+  MobileCatalogListingResponse dealerName(String? dealerName) =>
+      this(dealerName: dealerName);
+
+  @override
+  MobileCatalogListingResponse slug(String? slug) => this(slug: slug);
+
+  @override
+  MobileCatalogListingResponse description(String? description) =>
+      this(description: description);
+
+  @override
+  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  ///
+  /// Usage
+  /// ```dart
+  /// MobileCatalogListingResponse(...).copyWith(id: 12, name: "My name")
+  /// ````
+  MobileCatalogListingResponse call({
+    Object? id = const $CopyWithPlaceholder(),
+    Object? make = const $CopyWithPlaceholder(),
+    Object? model = const $CopyWithPlaceholder(),
+    Object? year = const $CopyWithPlaceholder(),
+    Object? price = const $CopyWithPlaceholder(),
+    Object? priceCurrency = const $CopyWithPlaceholder(),
+    Object? mileage = const $CopyWithPlaceholder(),
+    Object? location = const $CopyWithPlaceholder(),
+    Object? primaryImageUrl = const $CopyWithPlaceholder(),
+    Object? dealerName = const $CopyWithPlaceholder(),
+    Object? slug = const $CopyWithPlaceholder(),
+    Object? description = const $CopyWithPlaceholder(),
+  }) {
+    return MobileCatalogListingResponse(
+      id: id == const $CopyWithPlaceholder()
+          ? _value.id
+          // ignore: cast_nullable_to_non_nullable
+          : id as int?,
+      make: make == const $CopyWithPlaceholder()
+          ? _value.make
+          // ignore: cast_nullable_to_non_nullable
+          : make as String?,
+      model: model == const $CopyWithPlaceholder()
+          ? _value.model
+          // ignore: cast_nullable_to_non_nullable
+          : model as String?,
+      year: year == const $CopyWithPlaceholder()
+          ? _value.year
+          // ignore: cast_nullable_to_non_nullable
+          : year as int?,
+      price: price == const $CopyWithPlaceholder()
+          ? _value.price
+          // ignore: cast_nullable_to_non_nullable
+          : price as num?,
+      priceCurrency: priceCurrency == const $CopyWithPlaceholder()
+          ? _value.priceCurrency
+          // ignore: cast_nullable_to_non_nullable
+          : priceCurrency as MobileCatalogListingResponsePriceCurrencyEnum?,
+      mileage: mileage == const $CopyWithPlaceholder()
+          ? _value.mileage
+          // ignore: cast_nullable_to_non_nullable
+          : mileage as int?,
+      location: location == const $CopyWithPlaceholder()
+          ? _value.location
+          // ignore: cast_nullable_to_non_nullable
+          : location as String?,
+      primaryImageUrl: primaryImageUrl == const $CopyWithPlaceholder()
+          ? _value.primaryImageUrl
+          // ignore: cast_nullable_to_non_nullable
+          : primaryImageUrl as String?,
+      dealerName: dealerName == const $CopyWithPlaceholder()
+          ? _value.dealerName
+          // ignore: cast_nullable_to_non_nullable
+          : dealerName as String?,
+      slug: slug == const $CopyWithPlaceholder()
+          ? _value.slug
+          // ignore: cast_nullable_to_non_nullable
+          : slug as String?,
+      description: description == const $CopyWithPlaceholder()
+          ? _value.description
+          // ignore: cast_nullable_to_non_nullable
+          : description as String?,
+    );
+  }
+}
+
+extension $MobileCatalogListingResponseCopyWith
+    on MobileCatalogListingResponse {
+  /// Returns a callable class that can be used as follows: `instanceOfMobileCatalogListingResponse.copyWith(...)` or like so:`instanceOfMobileCatalogListingResponse.copyWith.fieldName(...)`.
+  // ignore: library_private_types_in_public_api
+  _$MobileCatalogListingResponseCWProxy get copyWith =>
+      _$MobileCatalogListingResponseCWProxyImpl(this);
+}
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+MobileCatalogListingResponse _$MobileCatalogListingResponseFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('MobileCatalogListingResponse', json, ($checkedConvert) {
+  final val = MobileCatalogListingResponse(
+    id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
+    make: $checkedConvert('make', (v) => v as String?),
+    model: $checkedConvert('model', (v) => v as String?),
+    year: $checkedConvert('year', (v) => (v as num?)?.toInt()),
+    price: $checkedConvert('price', (v) => v as num?),
+    priceCurrency: $checkedConvert(
+      'priceCurrency',
+      (v) => $enumDecodeNullable(
+        _$MobileCatalogListingResponsePriceCurrencyEnumEnumMap,
+        v,
+      ),
+    ),
+    mileage: $checkedConvert('mileage', (v) => (v as num?)?.toInt()),
+    location: $checkedConvert('location', (v) => v as String?),
+    primaryImageUrl: $checkedConvert('primaryImageUrl', (v) => v as String?),
+    dealerName: $checkedConvert('dealerName', (v) => v as String?),
+    slug: $checkedConvert('slug', (v) => v as String?),
+    description: $checkedConvert('description', (v) => v as String?),
+  );
+  return val;
+});
+
+Map<String, dynamic> _$MobileCatalogListingResponseToJson(
+  MobileCatalogListingResponse instance,
+) => <String, dynamic>{
+  'id': ?instance.id,
+  'make': ?instance.make,
+  'model': ?instance.model,
+  'year': ?instance.year,
+  'price': ?instance.price,
+  'priceCurrency':
+      ?_$MobileCatalogListingResponsePriceCurrencyEnumEnumMap[instance
+          .priceCurrency],
+  'mileage': ?instance.mileage,
+  'location': ?instance.location,
+  'primaryImageUrl': ?instance.primaryImageUrl,
+  'dealerName': ?instance.dealerName,
+  'slug': ?instance.slug,
+  'description': ?instance.description,
+};
+
+const _$MobileCatalogListingResponsePriceCurrencyEnumEnumMap = {
+  MobileCatalogListingResponsePriceCurrencyEnum.AZN: 'AZN',
+  MobileCatalogListingResponsePriceCurrencyEnum.USD: 'USD',
+  MobileCatalogListingResponsePriceCurrencyEnum.EUR: 'EUR',
+};

@@ -147,6 +147,14 @@ class SecurityConfigIntegrationTest {
     }
 
     @Test
+    void mobileCatalog_isAvailableBeforeAuthentication() throws Exception {
+        mockMvc.perform(get("/api/mobile/v1/catalog/listings")
+                        .param("page", "0")
+                        .param("size", "20"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
     void unknownMobileEndpoint_failsClosed() throws Exception {
         mockMvc.perform(get("/api/mobile/v1/future-sensitive-endpoint"))
                 .andExpect(status().isUnauthorized());

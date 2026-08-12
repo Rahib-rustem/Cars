@@ -125,6 +125,7 @@ public class SecurityConfig {
                                 "/api/mobile/v1/auth/refresh", "/api/mobile/v1/auth/logout",
                                 "/api/mobile/v1/app-config")
                         .permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/catalog/**").permitAll();
                 auth.requestMatchers("/api/mobile/v1/auth/me", "/api/mobile/v1/auth/logout-all")
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/devices", "/api/mobile/v1/devices/**")
