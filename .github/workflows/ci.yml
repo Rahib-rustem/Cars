@@ -102,7 +102,11 @@ jobs:
         with:
           api-level: 35
           arch: x86_64
-          profile: pixel_6
+          profile: Nexus 5X
+          cores: 2
+          ram-size: 2048M
+          heap-size: 512M
+          disk-size: 2G
           disable-animations: true
           working-directory: apps/mobile
           script: flutter test integration_test/app_smoke_test.dart --flavor dev
