@@ -15,5 +15,10 @@ void main() {
     test('test listings', () async {
       // TODO
     });
+
+    //Future<MobileContactPhoneResponse> revealContactPhone(int id) async
+    test('test revealContactPhone', () async {
+      // TODO
+    });
   });
 }

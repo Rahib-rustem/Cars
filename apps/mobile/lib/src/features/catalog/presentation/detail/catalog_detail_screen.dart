@@ -1,10 +1,13 @@
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_controller.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_detail_sections.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:flutter/material.dart';
@@ -81,7 +84,11 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),
-                  child: _DetailContent(detail: detail),
+                  child: _DetailContent(
+                    detail: detail,
+                    repository: ref.read(catalogRepositoryProvider),
+                    phoneDialer: ref.read(phoneDialerProvider),
+                  ),
                 ),
               ),
             ),
@@ -93,9 +100,15 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
 }
 
 class _DetailContent extends StatelessWidget {
-  const _DetailContent({required this.detail});
+  const _DetailContent({
+    required this.detail,
+    required this.repository,
+    required this.phoneDialer,
+  });
 
   final CatalogDetail detail;
+  final CatalogRepository repository;
+  final PhoneDialer phoneDialer;
 
   @override
   Widget build(BuildContext context) {
@@ -116,6 +129,12 @@ class _DetailContent extends StatelessWidget {
             color: Theme.of(context).colorScheme.primary,
             fontWeight: FontWeight.w700,
           ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        CatalogContactActions(
+          listingId: detail.id,
+          repository: repository,
+          phoneDialer: phoneDialer,
         ),
         const SizedBox(height: AppSpacing.lg),
         CatalogDetailSpecifications(detail: detail),

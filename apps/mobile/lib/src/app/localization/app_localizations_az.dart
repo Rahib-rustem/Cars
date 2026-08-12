@@ -119,4 +119,22 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailNoDescription => 'Təsvir əlavə edilməyib';
+
+  @override
+  String get detailRevealPhone => 'Telefonu göstər';
+
+  @override
+  String detailCallPhone(String phone) {
+    return '$phone nömrəsinə zəng et';
+  }
+
+  @override
+  String get detailPhoneError => 'Telefon nömrəsini göstərmək mümkün olmadı.';
+
+  @override
+  String get detailPhoneCallError => 'Zəng ekranını açmaq mümkün olmadı.';
+
+  @override
+  String get detailPhoneRateLimited =>
+      'Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın.';
 }

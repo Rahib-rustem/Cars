@@ -1,6 +1,7 @@
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
@@ -32,6 +33,7 @@ void main() {
       dealerName: 'Avtoline Motors',
       dealerVerified: true,
     );
+    final phoneDialer = _FakePhoneDialer();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -39,6 +41,7 @@ void main() {
           catalogRepositoryProvider.overrideWithValue(
             _DetailRepository(detail),
           ),
+          phoneDialerProvider.overrideWithValue(phoneDialer),
         ],
         child: MaterialApp(
           locale: const Locale('az'),
@@ -54,8 +57,27 @@ void main() {
     expect(find.text('Mercedes-Benz GLE 450 4MATIC'), findsOneWidget);
     expect(find.text('125.000 AZN'), findsOneWidget);
     expect(find.text('Xüsusiyyətlər'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Telefonu göstər'));
+    await tester.tap(find.text('Telefonu göstər'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('+994501234567 nömrəsinə zəng et'), findsOneWidget);
+    await tester.tap(find.text('+994501234567 nömrəsinə zəng et'));
+    await tester.pump();
+    expect(phoneDialer.calls, ['+994501234567']);
     expect(tester.takeException(), isNull);
   });
+}
+
+final class _FakePhoneDialer implements PhoneDialer {
+  final List<String> calls = [];
+
+  @override
+  Future<bool> call(String phone) async {
+    calls.add(phone);
+    return true;
+  }
 }
 
 final class _DetailRepository implements CatalogRepository {
@@ -65,6 +87,10 @@ final class _DetailRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) async => Success(detail);
+
+  @override
+  Future<Result<String>> revealContactPhone(int id) async =>
+      const Success('+994501234567');
 
   @override
   Future<Result<CatalogPage>> getListings({

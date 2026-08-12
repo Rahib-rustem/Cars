@@ -36,5 +36,11 @@
   "detailHorsepower": "At gücü",
   "detailColor": "Rəng",
   "detailLocation": "Məkan",
-  "detailNoDescription": "Təsvir əlavə edilməyib"
+  "detailNoDescription": "Təsvir əlavə edilməyib",
+  "detailRevealPhone": "Telefonu göstər",
+  "detailCallPhone": "{phone} nömrəsinə zəng et",
+  "@detailCallPhone": {"placeholders": {"phone": {"type": "String"}}},
+  "detailPhoneError": "Telefon nömrəsini göstərmək mümkün olmadı.",
+  "detailPhoneCallError": "Zəng ekranını açmaq mümkün olmadı.",
+  "detailPhoneRateLimited": "Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın."
 }

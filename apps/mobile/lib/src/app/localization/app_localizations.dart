@@ -315,6 +315,36 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Təsvir əlavə edilməyib'**
   String get detailNoDescription;
+
+  /// No description provided for @detailRevealPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefonu göstər'**
+  String get detailRevealPhone;
+
+  /// No description provided for @detailCallPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'{phone} nömrəsinə zəng et'**
+  String detailCallPhone(String phone);
+
+  /// No description provided for @detailPhoneError.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon nömrəsini göstərmək mümkün olmadı.'**
+  String get detailPhoneError;
+
+  /// No description provided for @detailPhoneCallError.
+  ///
+  /// In az, this message translates to:
+  /// **'Zəng ekranını açmaq mümkün olmadı.'**
+  String get detailPhoneCallError;
+
+  /// No description provided for @detailPhoneRateLimited.
+  ///
+  /// In az, this message translates to:
+  /// **'Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın.'**
+  String get detailPhoneRateLimited;
 }
 
 class _AppLocalizationsDelegate

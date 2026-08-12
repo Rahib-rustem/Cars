@@ -36,5 +36,11 @@
   "detailHorsepower": "Horsepower",
   "detailColor": "Color",
   "detailLocation": "Location",
-  "detailNoDescription": "No description provided"
+  "detailNoDescription": "No description provided",
+  "detailRevealPhone": "Show phone",
+  "detailCallPhone": "Call {phone}",
+  "@detailCallPhone": {"placeholders": {"phone": {"type": "String"}}},
+  "detailPhoneError": "Unable to show the phone number.",
+  "detailPhoneCallError": "Unable to open the phone dialer.",
+  "detailPhoneRateLimited": "Too many requests. Please try again later."
 }

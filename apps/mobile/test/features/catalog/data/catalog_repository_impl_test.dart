@@ -109,14 +109,27 @@ void main() {
       expect(detail.media.first.isPrimary, isTrue);
       expect(detail.media.last.type, CatalogMediaType.video);
     });
+
+    test('reveals and normalizes a generated contact phone', () async {
+      final remote = _FakeCatalogRemote(
+        phone: MobileContactPhoneResponse(phone: ' +994501234567 '),
+      );
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.revealContactPhone(42);
+
+      expect(result, isA<Success<String>>());
+      expect((result as Success<String>).value, '+994501234567');
+    });
   });
 }
 
 final class _FakeCatalogRemote implements CatalogRemoteDataSource {
-  _FakeCatalogRemote({this.page, this.detail, this.error});
+  _FakeCatalogRemote({this.page, this.detail, this.phone, this.error});
 
   final MobileCatalogPageResponse? page;
   final MobileCatalogDetailResponse? detail;
+  final MobileContactPhoneResponse? phone;
   final Object? error;
   CatalogFilter lastFilter = const CatalogFilter();
 
@@ -136,5 +149,11 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
     lastFilter = filter;
     if (error case final error?) throw error;
     return this.page ?? MobileCatalogPageResponse(items: const []);
+  }
+
+  @override
+  Future<MobileContactPhoneResponse> revealContactPhone(int id) async {
+    if (error case final error?) throw error;
+    return phone ?? MobileContactPhoneResponse(phone: '+994501234567');
   }
 }

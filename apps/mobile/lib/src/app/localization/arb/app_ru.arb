@@ -36,5 +36,11 @@
   "detailHorsepower": "Мощность",
   "detailColor": "Цвет",
   "detailLocation": "Местоположение",
-  "detailNoDescription": "Описание не добавлено"
+  "detailNoDescription": "Описание не добавлено",
+  "detailRevealPhone": "Показать телефон",
+  "detailCallPhone": "Позвонить по номеру {phone}",
+  "@detailCallPhone": {"placeholders": {"phone": {"type": "String"}}},
+  "detailPhoneError": "Не удалось показать номер телефона.",
+  "detailPhoneCallError": "Не удалось открыть экран вызова.",
+  "detailPhoneRateLimited": "Слишком много запросов. Повторите попытку позже."
 }

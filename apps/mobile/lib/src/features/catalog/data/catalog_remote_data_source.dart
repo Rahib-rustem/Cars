@@ -10,6 +10,8 @@ abstract interface class CatalogRemoteDataSource {
   });
 
   Future<MobileCatalogDetailResponse> getListing(int id);
+
+  Future<MobileContactPhoneResponse> revealContactPhone(int id);
 }
 
 final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
@@ -43,6 +45,14 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
     final response = await _api.listing(id: id);
     final data = response.data;
     if (data == null) throw const FormatException('Empty listing response');
+    return data;
+  }
+
+  @override
+  Future<MobileContactPhoneResponse> revealContactPhone(int id) async {
+    final response = await _api.revealContactPhone(id: id);
+    final data = response.data;
+    if (data == null) throw const FormatException('Empty phone response');
     return data;
   }
 }

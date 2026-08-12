@@ -126,6 +126,11 @@ final class _FakeCatalogRepository implements CatalogRepository {
   }
 
   @override
+  Future<Result<String>> revealContactPhone(int id) {
+    throw UnimplementedError();
+  }
+
+  @override
   Future<Result<CatalogPage>> getListings({
     CatalogFilter filter = const CatalogFilter(),
     int page = 0,

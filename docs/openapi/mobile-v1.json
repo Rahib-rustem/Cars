@@ -363,6 +363,33 @@
         }
       }
     },
+    "/api/mobile/v1/catalog/listings/{id}/contact-phone" : {
+      "get" : {
+        "tags" : [ "mobile-catalog-controller" ],
+        "operationId" : "revealContactPhone",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MobileContactPhoneResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/mobile/v1/auth/me" : {
       "get" : {
         "tags" : [ "Mobile auth" ],
@@ -868,6 +895,14 @@
           "height" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "MobileContactPhoneResponse" : {
+        "type" : "object",
+        "properties" : {
+          "phone" : {
+            "type" : "string"
           }
         }
       },

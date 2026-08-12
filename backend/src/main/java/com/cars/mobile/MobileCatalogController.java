@@ -1,10 +1,14 @@
 package com.cars.mobile;
 
 import com.cars.car.CarService;
+import com.cars.car.ContactPhoneRevealService;
+import com.cars.user.User;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,6 +25,7 @@ public class MobileCatalogController {
     private static final int MAX_PAGE_SIZE = 50;
 
     private final CarService carService;
+    private final ContactPhoneRevealService contactPhoneRevealService;
 
     @GetMapping("/listings")
     public ResponseEntity<MobileCatalogPageResponse> listings(
@@ -57,5 +62,16 @@ public class MobileCatalogController {
     @GetMapping("/listings/{id}")
     public ResponseEntity<MobileCatalogDetailResponse> listing(@PathVariable Long id) {
         return ResponseEntity.ok(MobileCatalogDetailResponse.from(carService.getCarById(id)));
+    }
+
+    @GetMapping("/listings/{id}/contact-phone")
+    public ResponseEntity<MobileContactPhoneResponse> revealContactPhone(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User user,
+            HttpServletRequest request
+    ) {
+        return ResponseEntity.ok(new MobileContactPhoneResponse(
+                contactPhoneRevealService.reveal(id, user, request)
+        ));
     }
 }

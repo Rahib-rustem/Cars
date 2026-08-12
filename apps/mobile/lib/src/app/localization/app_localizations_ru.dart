@@ -119,4 +119,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailNoDescription => 'Описание не добавлено';
+
+  @override
+  String get detailRevealPhone => 'Показать телефон';
+
+  @override
+  String detailCallPhone(String phone) {
+    return 'Позвонить по номеру $phone';
+  }
+
+  @override
+  String get detailPhoneError => 'Не удалось показать номер телефона.';
+
+  @override
+  String get detailPhoneCallError => 'Не удалось открыть экран вызова.';
+
+  @override
+  String get detailPhoneRateLimited =>
+      'Слишком много запросов. Повторите попытку позже.';
 }

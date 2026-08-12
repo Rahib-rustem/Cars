@@ -11,4 +11,6 @@ abstract interface class CatalogRepository {
   });
 
   Future<Result<CatalogDetail>> getListing(int id);
+
+  Future<Result<String>> revealContactPhone(int id);
 }

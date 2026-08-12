@@ -1,9 +1,6 @@
 package com.cars.car;
 
 import com.cars.ai.PriceOutlierService;
-import com.cars.common.ApiErrors;
-import com.cars.common.ClientIp;
-import com.cars.common.ErrorCode;
 import com.cars.user.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -27,7 +24,7 @@ public class CarController {
 
     private final CarService carService;
     private final PriceOutlierService priceOutlierService;
-    private final ContactRevealRateLimiter contactRevealRateLimiter;
+    private final ContactPhoneRevealService contactPhoneRevealService;
 
     @GetMapping
     public ResponseEntity<Page<CarResponse>> getCars(
@@ -96,13 +93,9 @@ public class CarController {
             @AuthenticationPrincipal User user,
             HttpServletRequest request
     ) {
-        String clientIp = ClientIp.from(request);
-        if (contactRevealRateLimiter.isBlocked(clientIp)) {
-            throw ApiErrors.tooManyRequests(ErrorCode.CONTACT_REVEAL_RATE_LIMIT);
-        }
-        String phone = carService.revealContactPhone(id, user);
-        contactRevealRateLimiter.recordReveal(clientIp);
-        return ResponseEntity.ok(Map.of("phone", phone == null ? "" : phone));
+        return ResponseEntity.ok(Map.of(
+                "phone", contactPhoneRevealService.reveal(id, user, request)
+        ));
     }
 
     /** Fire-and-forget — called client-side on mount so the view counter isn't tied to the

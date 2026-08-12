@@ -118,4 +118,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailNoDescription => 'No description provided';
+
+  @override
+  String get detailRevealPhone => 'Show phone';
+
+  @override
+  String detailCallPhone(String phone) {
+    return 'Call $phone';
+  }
+
+  @override
+  String get detailPhoneError => 'Unable to show the phone number.';
+
+  @override
+  String get detailPhoneCallError => 'Unable to open the phone dialer.';
+
+  @override
+  String get detailPhoneRateLimited =>
+      'Too many requests. Please try again later.';
 }

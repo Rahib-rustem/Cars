@@ -51,6 +51,19 @@ final class CatalogRepositoryImpl implements CatalogRepository {
     }
   }
 
+  @override
+  Future<Result<String>> revealContactPhone(int id) async {
+    try {
+      final phone = (await _remote.revealContactPhone(id)).phone?.trim();
+      if (phone == null || phone.isEmpty) {
+        throw const FormatException('Listing phone is missing');
+      }
+      return Success(phone);
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
   CatalogDetail _mapDetail(MobileCatalogDetailResponse source) {
     final id = source.id;
     if (id == null) throw const FormatException('Listing id is missing');
