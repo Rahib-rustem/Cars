@@ -22,3 +22,11 @@ data ------------------------> domain
 
 Riverpod is both state management and dependency injection. `go_router` typed routes are the
 single navigation mechanism. Introducing another pattern requires a new ADR.
+
+## Security boundaries
+
+- Access tokens live only in `AccessTokenStore` memory and are never persisted.
+- Refresh tokens are accessed only through `RefreshTokenStore`; the production implementation
+  uses Android Keystore or iOS Keychain through `flutter_secure_storage`.
+- HTTP logs contain method, path, and status only. Query values, headers, and bodies are excluded.
+- Transport exceptions are converted to typed `AppFailure` values before reaching presentation.
