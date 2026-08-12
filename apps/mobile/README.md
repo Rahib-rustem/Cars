@@ -11,6 +11,27 @@ Flutter application for the Avtoline marketplace.
 The Flutter version is pinned in `.fvmrc`. Use that version through FVM when it
 is available, or install the exact stable SDK version directly.
 
+## Run
+
+```bash
+flutter run --flavor dev -t lib/main_dev.dart
+flutter run --flavor staging -t lib/main_staging.dart
+flutter run --flavor production -t lib/main_production.dart
+```
+
+Android application IDs are `az.avtoline.app.dev`, `az.avtoline.app.staging`, and
+`az.avtoline.app`. iOS schemes will be added after the local Xcode toolchain is complete.
+The development URL targets Android Emulator host alias `10.0.2.2`; an iOS simulator
+development override will be configured together with the iOS schemes.
+
+Generate typed routes after route changes:
+
+```bash
+dart run build_runner build
+```
+
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for dependency boundaries.
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
