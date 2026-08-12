@@ -25,6 +25,7 @@
 | 3 | `phase-3-backend/` | Admin endpoints, WebSocket, media, statistics | Nothing (parallel with Phase 2) |
 | 4 | `phase-4-public-app/` | Next.js public site, SEO, all modules | Phases 2 + 3 |
 | 5 | `phase-5-admin-panel/` | React admin SPA, permissions, all modules | Phases 2 + 3 |
+| 6 | `phase-6-mobile-app/` | Flutter iOS/Android app, backend readiness, release | Current backend/public baseline + approved mobile contracts |
 
 Phases 2 and 3 can run in parallel — design system doesn't depend on backend changes.
 
@@ -86,6 +87,23 @@ Phases 2 and 3 can run in parallel — design system doesn't depend on backend c
 
 ---
 
+## Phase 6 — Flutter Mobile App
+
+> This is the active mobile plan. Tasks are strict quality gates and must be completed in order.
+
+| File | Summary |
+|---|---|
+| [`README.md`](./phase-6-mobile-app/README.md) | Ordered Flutter mobile task board |
+| [`01-decisions-and-contracts.md`](./phase-6-mobile-app/01-decisions-and-contracts.md) | ADRs, MVP scope, API and data contracts |
+| [`02-backend-mobile-readiness.md`](./phase-6-mobile-app/02-backend-mobile-readiness.md) | Bearer auth, OpenAPI, devices and version policy |
+| [`03-flutter-foundation.md`](./phase-6-mobile-app/03-flutter-foundation.md) | Flavors, architecture, security and CI foundation |
+| [`04-catalog-and-auth.md`](./phase-6-mobile-app/04-catalog-and-auth.md) | Native catalog and session lifecycle |
+| [`05-user-features.md`](./phase-6-mobile-app/05-user-features.md) | Favorites, inquiries, profile and account deletion |
+| [`06-listing-and-business.md`](./phase-6-mobile-app/06-listing-and-business.md) | Media, listings, Showroom and Importer flows |
+| [`07-release-and-operations.md`](./phase-6-mobile-app/07-release-and-operations.md) | Push, observability, stores and rollout |
+
+---
+
 ## Related Docs
 
 All architecture documentation lives in `docs/`. Read these before starting each phase:
@@ -97,4 +115,5 @@ All architecture documentation lives in `docs/`. Read these before starting each
 | Phase 3 | `docs/BACKEND.md`, `docs/REALTIME.md`, `docs/MEDIA.md` |
 | Phase 4 | `docs/FRONTEND.md`, `docs/SEO.md`, `docs/I18N.md` |
 | Phase 5 | `docs/ADMIN_ARCHITECTURE.md`, `docs/REALTIME.md` |
+| Phase 6 | `docs/MOBILE_APP_TODO.md`, `docs/AUTH.md`, `docs/LISTINGS.md`, `docs/MEDIA.md`, `docs/NOTIFICATIONS.md` |
 | All | `docs/BEST_PRACTICES.md`, `docs/AWS.md` |

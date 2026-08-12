@@ -819,29 +819,30 @@ Push to main branch
 
 ---
 
-## 17. Mobile App (Future)
+## 17. Mobile App (Flutter — Planned)
 
 ### Phase 1: PWA (Start Here — Free)
 The Next.js web app can work like an app on any smartphone. No app store needed. Users can install it from their browser.
 
-### Phase 2: React Native
-When you want a true native app experience:
-- **Expo** (recommended) — simplifies React Native development
-- Reuse all your TypeScript types from the web app
-- Reuse API client (`lib/api/`) exactly
-- Share business logic
-- Native push notifications, camera, GPS
+### Phase 2: Flutter
+
+The native iOS/Android application will use **Flutter + Dart**. This decision is final. Flutter
+does not directly reuse the TypeScript packages; models and the API client must be generated
+from the backend OpenAPI contract. Implementation must follow `docs/MOBILE_APP_TODO.md` and the
+ordered tasks under `tasks/phase-6-mobile-app/`.
 
 ### Code Sharing Strategy
 ```
-packages/
-├── api/         ← Shared API types and functions (web + mobile)
-├── types/       ← Shared TypeScript types
-└── utils/       ← Shared utility functions
+backend OpenAPI contract
+├── TypeScript consumers (web/admin)
+└── generated Dart client (mobile)
 
-frontend/        ← Next.js web
-mobile/          ← React Native / Expo
+apps/public/     ← Next.js web
+apps/mobile/     ← Flutter (planned; not an npm package)
 ```
+
+Do not begin mobile implementation from the historical TODO list below; that list describes the
+web scaffold and is retained only as legacy project context.
 
 ---
 

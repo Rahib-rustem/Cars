@@ -1,141 +1,115 @@
-# Mobile App — Planlaşdırma və TODO (Gələcək İş, Hələ Başlanmayıb)
+# Avtoline Mobile — Flutter Master Plan
 
-> **Status: 📋 PLANLAŞDIRMA SƏNƏDİ.** Bu sənəd `docs/`-dakı digər sənədlərdən fərqli olaraq
-> **mövcud kodu təsvir etmir** — heç bir `apps/mobile/` qovluğu, Flutter layihəsi və ya mobil
-> kod hələ yaradılmayıb. Məqsəd — iş başlayanda addım-addım izlənə bilən bir yol xəritəsi
-> qoymaq, ilkin qərarları qeydə almaq. **Nə vaxt başlanacağı hələ təyin edilməyib** (2026-08-09
-> tarixli qərar: "hələ indi başlamırıq, gələcəkdə başlayacayıq").
->
-> Kodla təsdiqlənmiş `docs/*.md` sənədlərinin əksinə, bu sənədin heç bir hissəsi "yoxlanılıb"
-> statusunda deyil — hamısı qərar/plandır, dəyişə bilər.
+> Status: planlaşdırma. Mobil kod hələ yaradılmayıb. Framework qərarı qətidir:
+> **Flutter + Dart**. Mobil iş yalnız `tasks/phase-6-mobile-app/` ardıcıllığı ilə aparılır.
 
----
+## 1. Dəyişməz prinsiplər
 
-## 0. İlkin qərarlar (2026-08-09 tarixli müzakirədən)
+- Bir task tam test və review olunmadan növbəti task başlanmır.
+- Backend müqaviləsi təxmin edilmir; real controller/DTO və generasiya olunan OpenAPI əsasdır.
+- Auth tokenləri log, analytics, crash report və plain storage-a düşmür.
+- Hər feature AZ/RU/EN, accessibility, loading/empty/error/offline vəziyyətləri ilə tamamlanır.
+- UI mobil-first və Avtoline dizayn sistemi ilə uyğun hazırlanır; platforma konvensiyaları pozulmur.
+- Generated kod əl ilə redaktə edilmir. Domen və təqdimat qatları generated API qatından ayrılır.
+- Yeni dependency yalnız əsaslandırma, aktiv maintenance və security yoxlamasından sonra əlavə olunur.
+- Heç bir secret, keystore, provisioning profile və service credential Git-ə daxil edilmir.
+- Task yalnız acceptance criteria, avtomatlaşdırılmış testlər və sənəd yenilənməsi keçdikdə `[x]` olur.
 
-| Sual | Qərar | Status |
+## 2. Hədəf arxitektura
+
+```text
+apps/mobile/
+├── lib/
+│   ├── app/              # bootstrap, router, theme, localization
+│   ├── core/             # network, auth, errors, storage, observability
+│   ├── api_generated/    # OpenAPI-dən yaranan kod
+│   ├── features/         # feature-first presentation/domain/data qatları
+│   └── shared/           # ümumi widget və modellər
+├── test/                 # unit + widget
+├── integration_test/     # kritik real flow-lar
+├── android/
+└── ios/
+```
+
+Arxitektura qaydası: feature-first, dependency inversion, immutable modellər, typed routing,
+mərkəzləşdirilmiş error mapping və repository sərhədi. State management seçimi ilk task-da ADR
+ilə təsdiqlənir; tətbiqin müxtəlif hissələrində fərqli yanaşmalar qarışdırılmır.
+
+## 3. Məhsul sərhədi
+
+MVP aşağıdakı ardıcıllıqla qurulur:
+
+1. Anonim katalog, axtarış, filtr və elan detalı.
+2. SMS OTP auth və təhlükəsiz session lifecycle.
+3. Seçilmişlər, telefon göstərmə və inquiry/mesajlaşma.
+4. Hesab və profil, hesabın tətbiqdən silinməsi.
+5. Elan yaratma/redaktə, kamera/qalereya və media upload.
+6. Avtosalon/İdxalçı üçün mövcud elanların və inquiry-lərin idarəsi.
+
+Admin panel mobil tətbiqin əhatəsinə daxil deyil. CMS məlumat səhifələri native görünüş və ya
+təhlükəsiz in-app web görünüşü barədə ayrıca qərardan sonra əlavə olunur.
+
+## 4. Backend-dən əvvəl həll ediləcək müqavilələr
+
+- Native auth üçün Bearer access token və rotating refresh token endpoint-ləri.
+- Refresh token-in Keychain/Android Keystore-backed secure storage-da saxlanması.
+- Cookie/CSRF web axınının dəyişmədən qalması; native auth üçün ayrıca təhlükəsizlik sərhədi.
+- OpenAPI artifact generasiyası və breaking-change CI yoxlaması.
+- `user_devices`/`push_subscriptions`: bir istifadəçiyə çox cihaz, token rotation və revoke.
+- Minimum app version, maintenance mode və backward-compatible API siyasəti.
+- Media presign → PUT → confirm axınının mobil contract testləri.
+
+## 5. Environment və buraxılış
+
+- Ayrı `dev`, `staging`, `production` flavors və bundle/package identifikatorları.
+- Production build yalnız qorunan CI environment-dən imzalanır.
+- Android Play App Signing; lokal upload key təhlükəsiz backup olunur.
+- iOS signing və provisioning materialları repository-dən kənarda saxlanılır.
+- TestFlight və Play Internal Testing keçmədən production buraxılış yoxdur.
+- Privacy/data-safety formaları real SDK və toplanan məlumatlarla uyğun olmalıdır.
+
+## 6. Keyfiyyət qapıları
+
+Hər task üçün məcburidir:
+
+```text
+dart format --set-exit-if-changed .
+flutter analyze --fatal-infos --fatal-warnings
+flutter test --coverage
+kritik flow üçün integration_test
+dependency və secret scan
+Android debug build + iOS simulator build
+```
+
+Əlavə qəbul meyarları:
+
+- kritik domen məntiqi unit testlərlə örtülür;
+- əsas ekranlarda widget/golden test tətbiq olunur;
+- auth, media və migration flow-larında integration test məcburidir;
+- crash-free launch, şəbəkə kəsilməsi və expired-session ssenariləri yoxlanır;
+- minimum touch target, screen reader label, dynamic text və contrast yoxlanır.
+
+## 7. İcra sırası
+
+| Sıra | Task sənədi | Nəticə |
 |---|---|---|
-| Framework | **Flutter + Dart** | Seçilib (alternativ: React Native — trade-off §1-də) |
-| Repo yerləşməsi | Eyni monorepo, `apps/mobile/` (tək Flutter layihəsi, `ios/`+`android/` Flutter-in öz daxili qovluqlarıdır) | Seçilib |
-| Başlama tarixi | Hələ təyin edilməyib | Açıq |
-| Minimum OS versiyaları (iOS/Android) | Hələ qərar verilməyib | Açıq |
-| Bundle ID / package name (məs. `az.avtoline.app`) | Hələ qərar verilməyib | Açıq |
-| MVP-də hansı flow-lar olacaq | Hələ dəqiqləşdirilməyib (təklif §3-də) | Açıq |
+| 1 | `01-decisions-and-contracts.md` | ADR-lər, MVP sərhədi, API contract |
+| 2 | `02-backend-mobile-readiness.md` | Native auth, devices, OpenAPI, version policy |
+| 3 | `03-flutter-foundation.md` | Flutter scaffold, flavors, core architecture |
+| 4 | `04-catalog-and-auth.md` | Read-only katalog və tam session lifecycle |
+| 5 | `05-user-features.md` | Favorites, inquiry, profil və hesab silmə |
+| 6 | `06-listing-and-business.md` | Media, elan idarəsi, Avtosalon/İdxalçı |
+| 7 | `07-release-and-operations.md` | Push, observability, store və rollout |
 
----
+Task board: [`../tasks/phase-6-mobile-app/README.md`](../tasks/phase-6-mobile-app/README.md).
 
-## 1. Flutter vs React Native — qeyd olunmuş trade-off
+## 8. Açıq qərarlar
 
-**Flutter (seçilmiş istiqamət):** tək Dart kod bazası, yüksək performans, native-yə yaxın hiss —
-amma `packages/types`/`packages/shared`-dəki mövcud TypeScript kodu ilə **heç bir paylaşım
-yoxdur** (Dart tamam ayrı runtime/dil). Tip uyğunluğu saxlamaq üçün backend DTO-larından
-Dart model codegen (məs. OpenAPI spesifikasiyasından) ayrıca qurulmalı olacaq.
+- Minimum iOS və Android versiyaları.
+- Bundle ID/package name.
+- State management və navigation paketləri.
+- Analytics/crash provider və data residency tələbləri.
+- CMS səhifələrinin native və ya in-app web təqdimatı.
+- MVP-də biznes hesablarının dəqiq imkanları.
 
-**React Native (baxılmayan alternativ):** komandanın hazırkı React/TypeScript təcrübəsinə daha
-yaxındır, nəzəri olaraq `packages/shared`-dəki təmiz (React-siz) funksiyaları (format, validator)
-paylaşmaq mümkün olardı — amma performans/native-hiss Flutter qədər deyil.
-
-**Qərar Flutter-dədir — 2026-08-09-da performans/etibarlılıq baxımından yenidən müzakirə edilib
-və TƏSDİQLƏNİB.** Əsas əsaslandırma: sadə marketplace tipli tətbiq (ağır qrafika/oyun deyil)
-üçün yaxşı qurulmuş Flutter ilə RN "New Architecture" arasında son-istifadəçi səviyyəsində
-performans fərqi əhəmiyyətsizdir; Flutter-in hər iki platformada eyni piksel-mükəmməl görünüşü
-üstünlük kimi seçilib (komandanın RN-ə uyğun React/TS təcrübəsi olsa da). Bu bölmə arxiv üçün
-saxlanılır — gələcəkdə yenidən baxılarsa buradan başlanmalıdır.
-
----
-
-## 2. Mərhələ 0 — Texniki qərarlar (kod yazılmazdan əvvəl)
-
-- [ ] Minimum dəstəklənən iOS/Android versiyaları təyin edilsin
-- [ ] Bundle ID / package name seçilsin (domain-ə uyğun, məs. `az.avtoline.app` və ya
-      `com.avtoline.app`)
-- [ ] State management yanaşması seçilsin (Riverpod/Bloc/Provider — Flutter ekosistemində)
-- [ ] Backend DTO-larından Dart model generasiyası üçün alət seçilsin (OpenAPI codegen və ya əl
-      ilə saxlanılan paralel `models/` qovluğu)
-- [ ] `apps/mobile/` adı kök `package.json`-un `workspaces` massivinə **əlavə edilməməlidir**
-      (Flutter npm workspace deyil) — yalnız fiziki qovluq kimi əlavə olunacaq, sənədləşdirilsin
-      ki, gələcək inkişafçı "niyə workspace-də deyil" sualı verməsin
-
----
-
-## 3. Mərhələ 1 — Backend hazırlığı (mobil üçün uyğunlaşdırma)
-
-Hazırkı backend veb-birinci dizayn edilib (`docs/AUTH.md`) — mobil üçün bir neçə nöqtə əvvəlcədən
-düşünülməlidir:
-
-- [ ] **Auth**: hazırkı sistem cookie-based JWT (`ACCESS_TOKEN` HttpOnly) + `XSRF-TOKEN`
-      CSRF-dir (bax `MASTER.md` §5) — native mobil HTTP client-lər (Dart `http`/`dio`)
-      cookie-ni avtomatik idarə etmir. Ya mobil üçün ayrıca **Bearer token** rejimi açılmalı
-      (backend-də JWT infrastrukturu onsuz da var, sadəcə cookie-siz çıxış forması lazımdır),
-      ya da Dart tərəfində cookie-jar inteqrasiyası qurulmalıdır. **Qərar tələb edir.**
-- [ ] **Push bildirişlər**: hazırkı in-app bildiriş sistemi WebSocket-based-dir (`REALTIME.md`)
-      — tətbiq arxa planda/bağlı olanda işləməyəcək. Real push (FCM — Android, APNs — iOS)
-      inteqrasiyası lazımdır: `users` cədvəlinə push-token sahəsi (`DATABASE.md`-ə uyğun formada),
-      `NotificationService`-ə yeni kanal əlavə olunmalı (bax `NOTIFICATIONS.md`-in kanal-seçimi
-      pattern-i — eyni prinsiplə).
-- [ ] **API versiyalaşdırma**: mobil app store review-dan keçdikdən sonra backend-i dərhal
-      dəyişmək riskli ola bilər (köhnə app versiyaları bir müddət canlıda qalır) — breaking
-      change-lərə qarşı strategiya (API versiyalama və ya geriyə-uyğun dizayn) qərarlaşdırılmalı.
-- [ ] **Media upload**: mobil kamera/qalereya-dan foto/video yükləmə axını (`MEDIA.md`-in real,
-      sadə presigned-S3-PUT modelinə uyğun ola bilər — `LISTINGS.md` §12-dəki yaratma axınının
-      Dart qarşılığı).
-
----
-
-## 4. Mərhələ 2 — MVP əhatəsi (təklif, dəqiqləşdirilməli)
-
-Backend-in artıq mövcud olduğu flow-lardan (bax `docs/MASTER.md` §3-dəki modul cədvəli) MVP
-üçün prioritet sırası təklifi:
-
-1. [ ] Auth (SMS OTP login — `AUTH.md`)
-2. [ ] Elan siyahısı/axtarış/filtr (`LISTINGS.md` §10)
-3. [ ] Elan detalı + telefon reveal (`LISTINGS.md` §7)
-4. [ ] Favorites (`FAVORITES.md`)
-5. [ ] Inquiry/mesajlaşma (`INQUIRY.md`)
-6. [ ] Elan yaratma (foto/video daxil, `LISTINGS.md` §3)
-7. [ ] Hesab/profil (`ACCOUNT.md`)
-
-Dealer/Salon/İdxalçı (`DEALERS.md`), admin panel (`ADMIN.md`), CMS səhifələri (`CONTENT.md`) —
-MVP-dən sonrakı mərhələ üçün namizəd, ilkin buraxılışda tələb olunmaya bilər (qərar tələb edir).
-
----
-
-## 5. Mərhələ 3 — Platform-spesifik hazırlıq
-
-- [ ] Apple Developer Program hesabı (App Store Connect üçün)
-- [ ] Google Play Console hesabı
-- [ ] iOS sertifikatları/provisioning profile-ları
-- [ ] Android keystore (imzalama açarı) — **təhlükəsiz saxlanılmalıdır, itirilməsi tətbiqin
-      yenilənə bilməməsinə səbəb olar**
-- [ ] Store metadata: Azərbaycan dilində təsvir, skrinşotlar, ikon, gizlilik siyasəti səhifəsi
-      (mövcud `docs/CONTENT.md`-dəki `privacy`/`terms` CMS səhifələrinə keçid ola bilər)
-
----
-
-## 6. Mərhələ 4 — CI/CD
-
-- [ ] Flutter üçün build/test job-u (`.github/workflows/`-ə yeni fayl, ya da mövcud
-      `ci.yml`-ə əlavə — Node/Java job-larından tam asılı olmayan, ayrı runner tələb edir)
-- [ ] Store submission avtomatlaşdırması üçün alət seçimi (Fastlane / Codemagic / GitHub
-      Actions native)
-- [ ] Test strategiyası: Flutter-in öz `flutter test` (widget/unit) + inteqrasiya testləri —
-      bu layihənin `TESTING.md`-dəki JUnit/Vitest/Playwright üç-qatlı modelinə paralel, dördüncü
-      bir qat kimi düşünülməlidir
-
----
-
-## 7. Mərhələ 5 — Buraxılış
-
-- [ ] TestFlight (iOS) / Internal Testing (Android) daxili sınaq
-- [ ] Store review prosesi (hər ikisinin öz gözləmə müddəti/qaydaları var)
-- [ ] Production buraxılış
-- [ ] Buraxılışdan sonra: bu sənəd "planlaşdırma" statusundan çıxıb, real
-      `docs/MOBILE.md`/`docs/MOBILE_ARCHITECTURE.md` kimi **kodla doğrulanmış** sənədə
-      çevrilməlidir — məhz bu sessiyanın kəşf etdiyi "sənəd plan olaraq qalıb, kod dəyişib,
-      sənəd köhnəlib" probleminin təkrarlanmaması üçün (bax memory `feedback-docs-code-sync`).
-
----
-
-*Bu sənəd `docs/MASTER.md` §17 indeksinə əlavə olunub. İş başlayanda hər mərhələ öz alt-tapşırıqları
-ilə genişləndirilməli, tamamlanan maddələr `[x]`-ə çevrilməlidir — `tasks/README.md`-dəki
-faza-əsaslı format nümunə ola bilər.*
+Bu qərarlar task icrası zamanı səssiz fərziyyə ilə bağlanmır; ADR yazılıb təsdiqlənir.

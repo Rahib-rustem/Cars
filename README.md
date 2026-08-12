@@ -12,7 +12,7 @@ Production hosts: `avtoline.az` (public), `avtoline.az/api` (API), `admin.avtoli
 |---|---|---|
 | **Backend** | Spring Boot 3.5 (Java 21) | REST API, business logic, auth |
 | **Frontend Web** | Next.js 15 (TypeScript) | SSR web app, SEO, UI |
-| **Mobile** | PWA first → React Native later | Mobile experience |
+| **Mobile** | Flutter + Dart (planned) | Native iOS/Android app; see `docs/MOBILE_APP_TODO.md` |
 | **Database** | PostgreSQL 16 (AWS RDS) | Relational data |
 | **File Storage** | AWS S3 + CloudFront | Images and videos |
 | **Auth** | JWT (Spring Security) | Stateless authentication |
@@ -41,6 +41,7 @@ Production hosts: `avtoline.az` (public), `avtoline.az/api` (API), `admin.avtoli
 | [`docs/I18N.md`](./docs/I18N.md) | Internationalization — English, Azerbaijani, Russian support |
 | [`docs/AI.md`](./docs/AI.md) | AI features, cost map, fallback chains, admin control panel, budget rules |
 | [`docs/AUTH.md`](./docs/AUTH.md) | Auth flows — buyer phone OTP, dealer email/password, admin, JWT, security |
+| [`docs/MOBILE_APP_TODO.md`](./docs/MOBILE_APP_TODO.md) | Flutter mobile architecture, quality gates, and phased execution plan |
 | [`docs/DEALERS.md`](./docs/DEALERS.md) | Dealer tiers, verification flow, profile pages, dashboard, admin management |
 | [`docs/LIMITS.md`](./docs/LIMITS.md) | Free tier limits, enforcement rules, admin overrides, future paid tiers |
 
