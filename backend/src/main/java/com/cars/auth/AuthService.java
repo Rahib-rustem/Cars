@@ -170,7 +170,6 @@ public class AuthService {
         return buildAuthSession(user, dealerId, false);
     }
 
-    @Transactional
     public AuthSession refresh(String rawRefreshToken) {
         return refreshTokenService.rotate(rawRefreshToken);
     }

@@ -5,8 +5,8 @@
 ## Auth və security
 
 - [x] Cookie auth-a toxunmadan native Bearer auth contract-ı əlavə edilsin.
-- [ ] OTP/login access + rotating refresh token qaytarsın; raw token DB/log-da saxlanmasın.
-- [ ] Refresh reuse, revoke-one-device, revoke-all və disabled-user testləri yazılsın.
+- [x] OTP/login access + rotating refresh token qaytarsın; raw token DB/log-da saxlanmasın.
+- [x] Refresh reuse, revoke-one-device, revoke-all və disabled-user testləri yazılsın.
 - [ ] Native endpoint-lər üçün CSRF və CORS davranışı security review-dan keçsin.
 - [ ] Rate limit device/user/IP səviyyəsində test edilsin.
 

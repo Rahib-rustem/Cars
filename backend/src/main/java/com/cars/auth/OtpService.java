@@ -128,6 +128,11 @@ public class OtpService {
 
     @Transactional
     public AuthSession verifyOtp(String phone, String code) {
+        return verifyOtp(phone, code, RefreshTokenContext.web());
+    }
+
+    @Transactional
+    public AuthSession verifyOtp(String phone, String code, RefreshTokenContext tokenContext) {
         OtpCode otp = otpRepository
                 .findFirstByPhoneAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(phone, LocalDateTime.now())
                 .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_OTP_EXPIRED));
@@ -182,7 +187,7 @@ public class OtpService {
                 .phone(user.getPhone())
                 .role(user.getRole())
                 .build();
-        return new AuthSession(body, accessToken, refreshTokenService.issue(user));
+        return new AuthSession(body, accessToken, refreshTokenService.issue(user, tokenContext));
     }
 
     // ─────────────────────────────────────────────
@@ -234,7 +239,8 @@ public class OtpService {
                         smsEnabled, snsClient != null);
                 throw ApiErrors.serviceUnavailable(ErrorCode.SMS_UNAVAILABLE);
             }
-            log.info("[DEV] OTP for {}: {}", maskPhone(phone), code);
+            log.info("[DEV] OTP delivery skipped for {}; local response exposure remains separately gated",
+                    maskPhone(phone));
             return;
         }
         try {

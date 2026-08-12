@@ -6,10 +6,7 @@ import com.cars.common.ErrorCode;
 import com.cars.user.User;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.support.TransactionTemplate;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -26,29 +23,40 @@ public class RefreshTokenService {
 
     private final RefreshTokenRepository refreshTokenRepository;
     private final JwtUtil jwtUtil;
-    private final TransactionTemplate requiresNewTx;
 
     @Value("${app.jwt.refresh-expiration-ms:2592000000}")
     private long refreshExpirationMs;
 
     public RefreshTokenService(
             RefreshTokenRepository refreshTokenRepository,
-            JwtUtil jwtUtil,
-            PlatformTransactionManager transactionManager
+            JwtUtil jwtUtil
     ) {
         this.refreshTokenRepository = refreshTokenRepository;
         this.jwtUtil = jwtUtil;
-        this.requiresNewTx = new TransactionTemplate(transactionManager);
-        this.requiresNewTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
     /** Issue a new opaque refresh token for the user (does not revoke existing sessions). */
     @Transactional
     public String issue(User user) {
+        return issue(user, RefreshTokenContext.web());
+    }
+
+    @Transactional
+    public String issue(User user, RefreshTokenContext context) {
+        if (context.clientType() == RefreshTokenContext.ClientType.MOBILE
+                && context.deviceId() != null) {
+            refreshTokenRepository.revokeActiveForUserDevice(
+                    user.getId(), context.deviceId(), LocalDateTime.now());
+        }
         String raw = generateRawToken();
         refreshTokenRepository.save(RefreshToken.builder()
                 .user(user)
                 .tokenHash(hash(raw))
+                .sessionId(context.sessionId())
+                .clientType(context.clientType())
+                .deviceId(context.deviceId())
+                .platform(context.platform())
+                .appVersion(context.appVersion())
                 .expiresAt(LocalDateTime.now().plusSeconds(refreshExpirationMs / 1000))
                 .build());
         return raw;
@@ -57,21 +65,20 @@ public class RefreshTokenService {
     /**
      * Validate + rotate refresh token. Reuse of a revoked token revokes all sessions for that user.
      */
-    @Transactional
+    @Transactional(noRollbackFor = com.cars.common.ApiException.class)
     public AuthSession rotate(String rawRefreshToken) {
         if (rawRefreshToken == null || rawRefreshToken.isBlank()) {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_REFRESH_INVALID);
         }
 
         String hash = hash(rawRefreshToken);
-        RefreshToken existing = refreshTokenRepository.findByTokenHash(hash)
+        RefreshToken existing = refreshTokenRepository.findByTokenHashForUpdate(hash)
                 .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_REFRESH_INVALID));
 
         if (existing.getRevokedAt() != null) {
-            // Commit revoke-all in a nested TX — the unauthorized throw must not roll it back.
-            Long userId = existing.getUser().getId();
-            requiresNewTx.executeWithoutResult(status ->
-                    refreshTokenRepository.revokeAllActiveForUser(userId, LocalDateTime.now()));
+            // noRollbackFor commits this theft response before the unauthorized error escapes.
+            // Other devices remain signed in; only the compromised rotation chain is killed.
+            refreshTokenRepository.revokeActiveSession(existing.getSessionId(), LocalDateTime.now());
             throw ApiErrors.unauthorized(ErrorCode.AUTH_REFRESH_REUSED);
         }
         if (existing.getExpiresAt().isBefore(LocalDateTime.now())) {
@@ -80,14 +87,18 @@ public class RefreshTokenService {
 
         User user = existing.getUser();
         if (!user.isEnabled()) {
-            Long userId = user.getId();
-            requiresNewTx.executeWithoutResult(status ->
-                    refreshTokenRepository.revokeAllActiveForUser(userId, LocalDateTime.now()));
+            refreshTokenRepository.revokeAllActiveForUser(user.getId(), LocalDateTime.now());
             throw ApiErrors.unauthorized(ErrorCode.AUTH_ACCOUNT_DISABLED);
         }
 
         existing.setRevokedAt(LocalDateTime.now());
-        String newRefresh = issue(user);
+        RefreshTokenContext context = new RefreshTokenContext(
+                existing.getSessionId(),
+                existing.getClientType(),
+                existing.getDeviceId(),
+                existing.getPlatform(),
+                existing.getAppVersion());
+        String newRefresh = issue(user, context.nextGeneration());
 
         String password = user.getPassword() != null && !user.getPassword().isBlank()
                 ? user.getPassword()
@@ -116,11 +127,9 @@ public class RefreshTokenService {
     @Transactional
     public void revoke(String rawRefreshToken) {
         if (rawRefreshToken == null || rawRefreshToken.isBlank()) return;
-        refreshTokenRepository.findByTokenHash(hash(rawRefreshToken)).ifPresent(token -> {
-            if (token.getRevokedAt() == null) {
-                token.setRevokedAt(LocalDateTime.now());
-            }
-        });
+        refreshTokenRepository.findByTokenHashForUpdate(hash(rawRefreshToken))
+                .ifPresent(token -> refreshTokenRepository.revokeActiveSession(
+                        token.getSessionId(), LocalDateTime.now()));
     }
 
     @Transactional

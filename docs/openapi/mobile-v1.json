@@ -50,7 +50,7 @@
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/OtpVerifyRequest"
+                "$ref" : "#/components/schemas/MobileOtpVerifyRequest"
               }
             }
           },
@@ -250,8 +250,8 @@
           }
         }
       },
-      "OtpVerifyRequest" : {
-        "required" : [ "code", "phone" ],
+      "MobileOtpVerifyRequest" : {
+        "required" : [ "appVersion", "code", "deviceId", "phone", "platform" ],
         "type" : "object",
         "properties" : {
           "phone" : {
@@ -262,6 +262,21 @@
           "code" : {
             "maxLength" : 6,
             "minLength" : 6,
+            "type" : "string"
+          },
+          "deviceId" : {
+            "maxLength" : 128,
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "platform" : {
+            "minLength" : 1,
+            "pattern" : "IOS|ANDROID",
+            "type" : "string"
+          },
+          "appVersion" : {
+            "maxLength" : 32,
+            "minLength" : 1,
             "type" : "string"
           }
         }

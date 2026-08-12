@@ -5,7 +5,7 @@ import com.cars.auth.dto.MobileRefreshRequest;
 import com.cars.auth.dto.MobileTokenResponse;
 import com.cars.auth.dto.OtpRequest;
 import com.cars.auth.dto.OtpSendResponse;
-import com.cars.auth.dto.OtpVerifyRequest;
+import com.cars.auth.dto.MobileOtpVerifyRequest;
 import com.cars.common.ApiErrors;
 import com.cars.common.ClientIp;
 import com.cars.common.ErrorCode;
@@ -52,8 +52,11 @@ public class MobileAuthController {
     }
 
     @PostMapping("/otp/verify")
-    public ResponseEntity<MobileTokenResponse> verifyOtp(@Valid @RequestBody OtpVerifyRequest request) {
-        return ResponseEntity.ok(toTokenResponse(otpService.verifyOtp(request.getPhone(), request.getCode())));
+    public ResponseEntity<MobileTokenResponse> verifyOtp(@Valid @RequestBody MobileOtpVerifyRequest request) {
+        RefreshTokenContext context = RefreshTokenContext.mobile(
+                request.getDeviceId(), request.getPlatform(), request.getAppVersion());
+        return ResponseEntity.ok(toTokenResponse(
+                otpService.verifyOtp(request.getPhone(), request.getCode(), context)));
     }
 
     @PostMapping("/refresh")

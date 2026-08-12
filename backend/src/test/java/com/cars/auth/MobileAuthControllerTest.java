@@ -43,11 +43,16 @@ class MobileAuthControllerTest {
 
     @Test
     void otpVerify_returnsNativeTokenEnvelope_withoutAuthCookies() throws Exception {
-        when(otpService.verifyOtp("+994501234567", "123456")).thenReturn(session());
+        when(otpService.verifyOtp(
+                org.mockito.ArgumentMatchers.eq("+994501234567"),
+                org.mockito.ArgumentMatchers.eq("123456"),
+                any(RefreshTokenContext.class))).thenReturn(session());
 
         mockMvc.perform(post("/api/mobile/v1/auth/otp/verify")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"phone\":\"+994501234567\",\"code\":\"123456\"}"))
+                        .content("{\"phone\":\"+994501234567\",\"code\":\"123456\"," +
+                                "\"deviceId\":\"test-device-1\",\"platform\":\"IOS\"," +
+                                "\"appVersion\":\"1.0.0\"}"))
                 .andExpect(status().isOk())
                 .andExpect(cookie().doesNotExist(AuthCookieService.ACCESS_TOKEN_COOKIE))
                 .andExpect(cookie().doesNotExist(AuthCookieService.REFRESH_TOKEN_COOKIE))

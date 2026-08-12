@@ -183,22 +183,89 @@ class AuthFlowIntegrationTest {
     // ─── Refresh token rotation ─────────────────────────────────────────────
 
     @Test
-    void refresh_rotatesToken_and_reuseRevokesWholeFamily() {
+    void refresh_rotatesToken_and_reuseRevokesOnlyCompromisedSessionFamily() {
         User user = createUser("Str0ngPass!", true);
         String first = refreshTokenService.issue(user);
+        String otherDevice = refreshTokenService.issue(user);
 
         AuthSession rotated = refreshTokenService.rotate(first);
         String second = rotated.refreshToken();
         assertNotNull(second);
         assertNotEquals(first, second);
 
-        // Replaying the already-rotated token is theft-signal: it must be rejected AND kill
-        // every live session of that user, including the freshly issued one.
+        // Replaying the already-rotated token is a theft signal: reject it and kill the
+        // compromised device family, while preserving the user's other device session.
         ApiException reuse = assertThrows(ApiException.class, () -> refreshTokenService.rotate(first));
         assertEquals(ErrorCode.AUTH_REFRESH_REUSED, reuse.getErrorCode());
 
         ApiException collateral = assertThrows(ApiException.class, () -> refreshTokenService.rotate(second));
         assertEquals(ErrorCode.AUTH_REFRESH_REUSED, collateral.getErrorCode());
+
+        assertNotNull(refreshTokenService.rotate(otherDevice).refreshToken());
+    }
+
+    @Test
+    void refresh_disabledAccount_revokesAllDeviceSessions() {
+        User user = createUser("Str0ngPass!", true);
+        String firstDevice = refreshTokenService.issue(user);
+        String secondDevice = refreshTokenService.issue(user);
+
+        user.setEnabled(false);
+        userRepository.saveAndFlush(user);
+
+        ApiException disabled = assertThrows(ApiException.class,
+                () -> refreshTokenService.rotate(firstDevice));
+        assertEquals(ErrorCode.AUTH_ACCOUNT_DISABLED, disabled.getErrorCode());
+
+        ApiException revoked = assertThrows(ApiException.class,
+                () -> refreshTokenService.rotate(secondDevice));
+        assertEquals(ErrorCode.AUTH_REFRESH_REUSED, revoked.getErrorCode());
+    }
+
+    @Test
+    void mobileReLogin_replacesExistingSessionForSameDevice_only() {
+        User user = createUser("Str0ngPass!", true);
+        String oldSession = refreshTokenService.issue(user,
+                RefreshTokenContext.mobile("ios-device-a", "IOS", "1.0.0"));
+        String otherDevice = refreshTokenService.issue(user,
+                RefreshTokenContext.mobile("android-device-b", "ANDROID", "1.0.0"));
+        String replacement = refreshTokenService.issue(user,
+                RefreshTokenContext.mobile("ios-device-a", "IOS", "1.1.0"));
+
+        ApiException replaced = assertThrows(ApiException.class,
+                () -> refreshTokenService.rotate(oldSession));
+        assertEquals(ErrorCode.AUTH_REFRESH_REUSED, replaced.getErrorCode());
+        assertNotNull(refreshTokenService.rotate(replacement).refreshToken());
+        assertNotNull(refreshTokenService.rotate(otherDevice).refreshToken());
+    }
+
+    @Test
+    void logoutWithRotatedToken_revokesItsWholeSessionFamily() {
+        User user = createUser("Str0ngPass!", true);
+        String first = refreshTokenService.issue(user);
+        String current = refreshTokenService.rotate(first).refreshToken();
+
+        refreshTokenService.revoke(first);
+
+        ApiException revoked = assertThrows(ApiException.class,
+                () -> refreshTokenService.rotate(current));
+        assertEquals(ErrorCode.AUTH_REFRESH_REUSED, revoked.getErrorCode());
+    }
+
+    @Test
+    void logoutAll_revokesEveryDeviceSession() {
+        User user = createUser("Str0ngPass!", true);
+        String ios = refreshTokenService.issue(user,
+                RefreshTokenContext.mobile("ios-device", "IOS", "1.0.0"));
+        String android = refreshTokenService.issue(user,
+                RefreshTokenContext.mobile("android-device", "ANDROID", "1.0.0"));
+
+        refreshTokenService.revokeAllForUser(user.getId());
+
+        assertEquals(ErrorCode.AUTH_REFRESH_REUSED,
+                assertThrows(ApiException.class, () -> refreshTokenService.rotate(ios)).getErrorCode());
+        assertEquals(ErrorCode.AUTH_REFRESH_REUSED,
+                assertThrows(ApiException.class, () -> refreshTokenService.rotate(android)).getErrorCode());
     }
 
     @Test
