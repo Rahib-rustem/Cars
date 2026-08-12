@@ -133,7 +133,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogFilter.
   ///
   /// In az, this message translates to:
-  /// **'Filter'**
+  /// **'Filtr'**
   String get catalogFilter;
 
   /// No description provided for @catalogEmptyTitle.

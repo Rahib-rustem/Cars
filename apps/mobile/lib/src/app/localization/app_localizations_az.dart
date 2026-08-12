@@ -24,7 +24,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogTitle => 'Avtomobillər';
 
   @override
-  String get catalogFilter => 'Filter';
+  String get catalogFilter => 'Filtr';
 
   @override
   String get catalogEmptyTitle => 'Uyğun elan tapılmadı';

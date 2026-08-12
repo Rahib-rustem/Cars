@@ -65,7 +65,7 @@ void main() {
     await _pumpCatalog(tester, repository);
     expect(find.text('Uyğun elan tapılmadı'), findsOneWidget);
 
-    await tester.tap(find.text('Filter').last);
+    await tester.tap(find.text('Filtr').last);
     await tester.pumpAndSettle();
     expect(find.text('Marka'), findsOneWidget);
     expect(find.text('Tətbiq et'), findsOneWidget);
