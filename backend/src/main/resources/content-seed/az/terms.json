@@ -22,9 +22,24 @@
         "1.2.3. İstifadəçi — Platformaya daxil olan və ya elanlara baxan hər bir şəxs.",
         "1.2.4. Satıcı — Platformada avtomobil elanı yerləşdirən istifadəçi.",
         "1.2.5. Kabinet — istifadəçinin şəxsi paneli (elanlar, sorğular, parametrlər).",
+        "1.2.6. Biznes hesabı — Operatorun yoxlamasından keçmiş Avtosalon və ya İdxalçı statuslu hesab.",
+        "1.2.7. Avtosalon — fiziki satış ünvanı və şirkət məlumatları təsdiqlənmiş avtomobil satışı biznesi.",
+        "1.2.8. İdxalçı — avtomobilləri sifariş əsasında gətirən və təsdiqlənmiş markalar üzrə «Sifarişlə» elan yerləşdirən biznes.",
         "1.3. Platformadan istifadə Azərbaycan Respublikasının qanunvericiliyinə və bu razılaşmaya tabedir.",
         "1.4. Xidmət ictimai oferta kimi təqdim olunur; istifadə şərtlərinin qəbulu qeydiyyat və ya SMS kodu ilə təsdiq zamanı baş verir.",
         "1.5. Operator razılaşmaya dəyişiklik edə bilər; yenilənmiş versiya saytda dərc olunduqdan sonra tətbiq edilir."
+      ]
+    },
+    {
+      "id": "business-accounts",
+      "title": "4. Biznes hesabları",
+      "variant": "section",
+      "paragraphs": [
+        "4.1. Avtosalon və İdxalçı statusu üçün təqdim edilən şirkət məlumatları, VÖEN və təsdiq sənədləri düzgün və aktual olmalıdır.",
+        "4.2. Biznes statusunun təsdiqi rəsmi nümayəndəlik statusu demək deyil. Rəsmi nümayəndəlik yalnız ayrıca təsdiqləyici sənədlər yoxlanıldıqdan sonra göstərilə bilər.",
+        "4.3. İdxalçı hesabından yaradılan elanlar «Sifarişlə» kimi göstərilir və yalnız təsdiqlənmiş markalar üzrə yerləşdirilə bilər.",
+        "4.4. Operator yanlış, vaxtı keçmiş və ya yanıltıcı biznes məlumatlarına görə statusu dayandıra və ya ləğv edə bilər.",
+        "4.5. Biznes müraciətləri ilə bağlı əlaqə ünvanı: businesses@avtoline.az."
       ]
     },
     {
@@ -52,30 +67,30 @@
     },
     {
       "id": "prohibited",
-      "title": "4. Qadağan olunmuş davranış",
+      "title": "5. Qadağan olunmuş davranış",
       "variant": "section",
       "paragraphs": [
-        "4.1. Aşağıdakılar qəti qadağandır: dolandırıcılıq və fişinq; həddindən artıq sorğu və sorğu limitlərinin pozulması; başqasının şəkil və məlumatlarından icazəsiz istifadə; zərərli proqram və sistemə hücum; qanunları və üçüncü şəxs hüquqlarını pozan məzmun.",
-        "4.2. Platformanın adından çıxış edərək istifadəçiləri kənar ödənişə yönləndirmək qadağandır."
+        "5.1. Aşağıdakılar qəti qadağandır: dolandırıcılıq və fişinq; həddindən artıq sorğu və sorğu limitlərinin pozulması; başqasının şəkil və məlumatlarından icazəsiz istifadə; zərərli proqram və sistemə hücum; qanunları və üçüncü şəxs hüquqlarını pozan məzmun.",
+        "5.2. Platformanın adından çıxış edərək istifadəçiləri kənar ödənişə yönləndirmək qadağandır."
       ]
     },
     {
       "id": "liability",
-      "title": "5. Məsuliyyət",
+      "title": "6. Məsuliyyət",
       "variant": "section",
       "paragraphs": [
-        "5.1. Operator elan məzmununa, istifadəçilər arası danışıqlara və üçüncü tərəf xidmətlərinə görə zaminlik vermir.",
-        "5.2. Platforma «olduğu kimi» təqdim olunur; planlı və ya plansız texniki fasilələr mümkündür.",
-        "5.3. Məsuliyyət qanunvericiliyin icazə verdiyi həddə məhdudlaşdırılır."
+        "6.1. Operator elan məzmununa, istifadəçilər arası danışıqlara və üçüncü tərəf xidmətlərinə görə zaminlik vermir.",
+        "6.2. Platforma «olduğu kimi» təqdim olunur; planlı və ya plansız texniki fasilələr mümkündür.",
+        "6.3. Məsuliyyət qanunvericiliyin icazə verdiyi həddə məhdudlaşdırılır."
       ]
     },
     {
       "id": "contact",
-      "title": "6. Əlaqə",
+      "title": "7. Əlaqə",
       "variant": "section",
       "paragraphs": [
-        "6.1. Razılaşma ilə bağlı suallar: support@avtoline.az",
-        "6.2. Məxfilik məsələləri: support@avtoline.az (mövzu: Məxfilik)"
+        "7.1. Razılaşma ilə bağlı suallar: support@avtoline.az",
+        "7.2. Məxfilik məsələləri: support@avtoline.az (mövzu: Məxfilik)"
       ]
     }
   ]

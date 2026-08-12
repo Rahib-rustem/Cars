@@ -28,7 +28,8 @@
         "2.1. Hesab məlumatları: mobil nömrə (SMS təsdiqi), istəyə bağlı e-poçt.",
         "2.2. Elan məlumatları: şəkillər, video, avtomobil göstəriciləri, qiymət, şəhər.",
         "2.3. Xidmət məlumatları: IP ünvanı, brauzer tipi, sessiya, dil seçimi, kukilər.",
-        "2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular."
+        "2.4. İstifadə statistikası: baxışlar, favoritlər, sorğular.",
+        "2.5. Biznes müraciəti məlumatları: şirkət adı, VÖEN, ünvan, veb-sayt, əlaqədar şəxs, fəaliyyət göstərilən markalar və təqdim edilən təsdiq sənədləri."
       ]
     },
     {
@@ -39,7 +40,8 @@
         "3.1. Hesab yaradılması və SMS kodu ilə təsdiq.",
         "3.2. Elanların dərci, axtarışda göstərilməsi və moderasiyası.",
         "3.3. Alıcı-satıcı sorğularının çatdırılması.",
-        "3.4. Dəstək, təhlükəsizlik və platformanın təkmilləşdirilməsi."
+        "3.4. Dəstək, təhlükəsizlik və platformanın təkmilləşdirilməsi.",
+        "3.5. Avtosalon və İdxalçı müraciətlərinin yoxlanılması, biznes statusunun idarə olunması və yanlış təqdimatın qarşısının alınması."
       ]
     },
     {

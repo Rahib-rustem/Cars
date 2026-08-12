@@ -57,6 +57,27 @@
       ]
     },
     {
+      "id": "business",
+      "title": "For showrooms and importers",
+      "items": [
+        {
+          "id": "business-apply",
+          "question": "How do I apply for a business account?",
+          "answer": "Sign in and open Account → Business. Choose “Showroom” or “Importer”, then submit your company details and the required documents. You can track the application from the same section."
+        },
+        {
+          "id": "business-types",
+          "question": "What is the difference between Showroom and Importer accounts?",
+          "answer": "A Showroom account is for businesses with a physical sales location and showroom profile. An Importer account is for businesses bringing vehicles to order; listings for approved makes are marked “By order”."
+        },
+        {
+          "id": "business-cost",
+          "question": "Is a business application paid?",
+          "answer": "No. Applying and business verification are free. For business questions, email businesses@avtoline.az."
+        }
+      ]
+    },
+    {
       "id": "account",
       "title": "Account & privacy",
       "items": [

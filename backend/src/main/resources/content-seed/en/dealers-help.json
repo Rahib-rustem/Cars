@@ -1,32 +1,32 @@
 {
   "type": "legal",
   "meta": {
-    "title": "Dealer Guide — Avtoline",
-    "description": "The advantages of Dealer status and how to build your business on Avtoline."
+    "title": "For showrooms — Avtoline",
+    "description": "Showroom business account features and the application process on Avtoline."
   },
   "hero": {
-    "title": "Dealer guide",
-    "subtitle": "Put your brand forward on Avtoline with verified Dealer status."
+    "title": "For showrooms",
+    "subtitle": "Present your vehicles professionally with a verified business profile."
   },
   "sections": [
     {
       "id": "benefits",
       "title": "1. Advantages",
       "paragraphs": [
-        "Verified Dealer status gives you:"
+        "A verified Showroom account gives you:"
       ],
       "bullets": [
-        "A verified \"Salon\" badge that builds buyer trust",
-        "A dedicated business dashboard and a branded profile page",
-        "Additional \"Order listing\" rights for your approved brands",
-        "The option to also obtain official representative status"
+        "A verified “Salon” badge that builds buyer trust",
+        "A dedicated business dashboard and branded profile page",
+        "Consistent company and contact details across listings",
+        "Official representative status when supported by verified documents"
       ]
     },
     {
       "id": "apply",
       "title": "2. Application",
       "paragraphs": [
-        "Apply by choosing \"Dealer\" under Account → Business. Once approved, activate your profile from the dashboard to earn the \"Salon\" badge."
+        "Choose “Showroom” under Account → Business and submit your company details and documents. Once verified, your business status is activated and you can complete your showroom profile from the dashboard."
       ]
     },
     {

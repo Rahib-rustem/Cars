@@ -28,7 +28,9 @@
         "1.3. Eyni anda moderasiya gözləməsində (yoxlanılmamış) ən çox 5 elan ola bilər. Limit dolubsa, mövcud elanlar yoxlanılana qədər gözləyin.",
         "1.4. Eyni avtomobil üçün eyni vaxtda bir neçə aktiv elan saxlanıla bilməz.",
         "1.5. Satılmış və ya artıq mövcud olmayan avtomobil üçün aktiv elan saxlanılmamalıdır.",
-        "1.6. Bir elanda göstərilən avtomobil məlumatını sonradan tamamilə başqa avtomobilə dəyişmək qadağandır — yeni elan yaradın."
+        "1.6. Bir elanda göstərilən avtomobil məlumatını sonradan tamamilə başqa avtomobilə dəyişmək qadağandır — yeni elan yaradın.",
+        "1.7. İdxalçı hesabından yaradılan elanlar avtomatik «Sifarişlə» kimi göstərilir və yalnız hesab üçün təsdiqlənmiş markalar üzrə yerləşdirilə bilər.",
+        "1.8. Avtosalon və İdxalçı elanlarında şirkət adı və əlaqə məlumatları təsdiqlənmiş biznes profilinə uyğun olmalıdır."
       ]
     },
     {

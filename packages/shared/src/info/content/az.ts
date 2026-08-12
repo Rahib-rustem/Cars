@@ -147,6 +147,27 @@ const az: InfoPageContentMap = {
         ],
       },
       {
+        id: 'business',
+        title: 'Avtosalon və idxalçılar üçün',
+        items: [
+          {
+            id: 'business-apply',
+            question: 'Biznes hesabına necə müraciət edə bilərəm?',
+            answer: 'Hesabınıza daxil olun, Hesabım → Biznes bölməsindən «Avtosalon» və ya «İdxalçı» növünü seçin, şirkət məlumatlarını və tələb olunan sənədləri təqdim edin. Müraciətin vəziyyətini eyni bölmədən izləyə bilərsiniz.',
+          },
+          {
+            id: 'business-types',
+            question: 'Avtosalon və İdxalçı hesablarının fərqi nədir?',
+            answer: 'Avtosalon hesabı fiziki satış ünvanı və salon profili olan bizneslər üçündür. İdxalçı hesabı avtomobilləri əvvəlcədən sifariş əsasında gətirən bizneslər üçündür və təsdiqlənmiş markalar üzrə elanlar «Sifarişlə» göstərilir.',
+          },
+          {
+            id: 'business-cost',
+            question: 'Biznes hesabına müraciət ödənişlidirmi?',
+            answer: 'Xeyr. Müraciət və biznes hesabının yoxlanılması pulsuzdur. Biznes sualları üçün businesses@avtoline.az ünvanına yaza bilərsiniz.',
+          },
+        ],
+      },
+      {
         id: 'account',
         title: 'Hesab və məxfilik',
         items: [
@@ -299,30 +320,30 @@ const az: InfoPageContentMap = {
   'dealers-help': {
     type: 'legal',
     meta: {
-      title: 'Diller təlimatı — Avtoline',
-      description: 'Diller statusunun üstünlükləri və Avtoline-də biznesinizi necə qurmaq olar.',
+      title: 'Avtosalonlar üçün — Avtoline',
+      description: 'Avtosalon biznes hesabının imkanları və Avtoline-də müraciət prosesi.',
     },
     hero: {
-      title: 'Diller təlimatı',
-      subtitle: 'Doğrulanmış Diller statusu ilə brendinizi Avtoline-də önə çıxarın.',
+      title: 'Avtosalonlar üçün',
+      subtitle: 'Doğrulanmış biznes profili ilə avtomobillərinizi peşəkar şəkildə təqdim edin.',
     },
     sections: [
       {
         id: 'benefits',
         title: '1. Üstünlüklər',
-        paragraphs: ['Doğrulanmış Diller statusu sizə aşağıdakıları təmin edir:'],
+        paragraphs: ['Təsdiqlənmiş Avtosalon hesabı sizə aşağıdakı imkanları təqdim edir:'],
         bullets: [
           'Doğrulanmış «Salon» nişanı ilə artan alıcı etimadı',
           'Fərdi biznes paneli və brendinizə uyğun profil səhifəsi',
-          'Təsdiqlənmiş markalarınız üzrə «Sifarişlə» formatında əlavə elan imkanı',
-          'Tələb olunarsa, rəsmi nümayəndəlik statusu əldə etmək imkanı',
+          'Elanların vahid şirkət adı və əlaqə məlumatları ilə idarə olunması',
+          'Sənədlə təsdiq edildikdə rəsmi nümayəndəlik statusunun göstərilməsi',
         ],
       },
       {
         id: 'apply',
         title: '2. Müraciət',
         paragraphs: [
-          'Hesabım → Biznes bölməsindən «Diller» seçərək müraciət edə bilərsiniz. Müraciətiniz təsdiqləndikdən sonra idarəetmə panelindən profilinizi aktivləşdirməklə «Salon» nişanı qazanırsınız.',
+          'Hesabım → Biznes bölməsindən «Avtosalon» seçərək müraciət edin. Şirkət məlumatlarınız və sənədləriniz yoxlanıldıqdan sonra biznes statusu aktivləşdirilir. Daha sonra salon profilinizi idarəetmə panelindən tamamlaya bilərsiniz.',
         ],
       },
       {
@@ -341,7 +362,7 @@ const az: InfoPageContentMap = {
     },
     hero: {
       title: 'İdxalçı təlimatı',
-      subtitle: 'Sifarişlə idxal etdiyiniz markalar üzrə rəsmi satış kanalına çevrilin.',
+      subtitle: 'Sifariş əsasında gətirdiyiniz avtomobilləri şəffaf və düzgün statusla təqdim edin.',
     },
     sections: [
       {
@@ -351,7 +372,7 @@ const az: InfoPageContentMap = {
         bullets: [
           'Təsdiqlənmiş markalarınız üzrə bütün elanların avtomatik «Sifarişlə» formatında yerləşməsi',
           'İdarəetmə panelinə tam giriş və biznes statusu',
-          'Tələb olunarsa, rəsmi nümayəndəlik statusu əldə etmək imkanı',
+          'Şirkət məlumatlarının yoxlanılması ilə alıcılar üçün daha şəffaf təqdimat',
         ],
       },
       {

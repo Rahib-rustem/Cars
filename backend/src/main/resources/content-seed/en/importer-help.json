@@ -5,8 +5,8 @@
     "description": "The advantages of Importer status and how to build your business on Avtoline."
   },
   "hero": {
-    "title": "Importer guide",
-    "subtitle": "Become an official sales channel for the brands you import on order."
+    "title": "For importers",
+    "subtitle": "Present vehicles you bring to order with a clear and accurate status."
   },
   "sections": [
     {
@@ -16,9 +16,9 @@
         "Importer status gives you:"
       ],
       "bullets": [
-        "All listings for your approved brands automatically marked \"Order listing\"",
+        "All listings for your approved makes automatically marked “By order”",
         "Full dashboard access and business status",
-        "The option to also obtain official representative status"
+        "A verified company identity for greater buyer transparency"
       ]
     },
     {

@@ -84,6 +84,15 @@ const en: InfoPageContentMap = {
         ],
       },
       {
+        id: 'business',
+        title: 'For showrooms and importers',
+        items: [
+          { id: 'business-apply', question: 'How do I apply for a business account?', answer: 'Sign in and open Account → Business. Choose “Showroom” or “Importer”, then submit your company details and the required documents. You can track the application from the same section.' },
+          { id: 'business-types', question: 'What is the difference between Showroom and Importer accounts?', answer: 'A Showroom account is for businesses with a physical sales location and showroom profile. An Importer account is for businesses bringing vehicles to order; listings for approved makes are marked “By order”.' },
+          { id: 'business-cost', question: 'Is a business application paid?', answer: 'No. Applying and business verification are free. For business questions, email businesses@avtoline.az.' },
+        ],
+      },
+      {
         id: 'account',
         title: 'Account & privacy',
         items: [
@@ -135,11 +144,11 @@ const en: InfoPageContentMap = {
 
   'dealers-help': {
     type: 'legal',
-    meta: { title: 'Dealer Guide — Avtoline', description: 'The advantages of Dealer status and how to build your business on Avtoline.' },
-    hero: { title: 'Dealer guide', subtitle: 'Put your brand forward on Avtoline with verified Dealer status.' },
+    meta: { title: 'For showrooms — Avtoline', description: 'Showroom business account features and the application process on Avtoline.' },
+    hero: { title: 'For showrooms', subtitle: 'Present your vehicles professionally with a verified business profile.' },
     sections: [
-      { id: 'benefits', title: '1. Advantages', paragraphs: ['Verified Dealer status gives you:'], bullets: ['A verified "Salon" badge that builds buyer trust', 'A dedicated business dashboard and a branded profile page', 'Additional "Order listing" rights for your approved brands', 'The option to also obtain official representative status'] },
-      { id: 'apply', title: '2. Application', paragraphs: ['Apply by choosing "Dealer" under Account → Business. Once approved, activate your profile from the dashboard to earn the "Salon" badge.'] },
+      { id: 'benefits', title: '1. Advantages', paragraphs: ['A verified Showroom account gives you:'], bullets: ['A verified “Salon” badge that builds buyer trust', 'A dedicated business dashboard and branded profile page', 'Consistent company and contact details across listings', 'Official representative status when supported by verified documents'] },
+      { id: 'apply', title: '2. Application', paragraphs: ['Choose “Showroom” under Account → Business and submit your company details and documents. Once verified, your business status is activated and you can complete your showroom profile from the dashboard.'] },
       { id: 'support', title: '3. Support', paragraphs: ['Business questions: businesses@avtoline.az'] },
     ],
   },
@@ -147,9 +156,9 @@ const en: InfoPageContentMap = {
   'importer-help': {
     type: 'legal',
     meta: { title: 'Importer Guide — Avtoline', description: 'The advantages of Importer status and how to build your business on Avtoline.' },
-    hero: { title: 'Importer guide', subtitle: 'Become an official sales channel for the brands you import on order.' },
+    hero: { title: 'For importers', subtitle: 'Present vehicles you bring to order with a clear and accurate status.' },
     sections: [
-      { id: 'benefits', title: '1. Advantages', paragraphs: ['Importer status gives you:'], bullets: ['All listings for your approved brands automatically marked "Order listing"', 'Full dashboard access and business status', 'The option to also obtain official representative status'] },
+      { id: 'benefits', title: '1. Advantages', paragraphs: ['Importer status gives you:'], bullets: ['All listings for your approved makes automatically marked “By order”', 'Full dashboard access and business status', 'A verified company identity for greater buyer transparency'] },
       { id: 'apply', title: '2. Application', paragraphs: ['Apply by choosing "Importer" under Account → Business. Once approved, dashboard access opens right away.'] },
       { id: 'support', title: '3. Support', paragraphs: ['Business questions: businesses@avtoline.az'] },
     ],

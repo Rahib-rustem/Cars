@@ -33,6 +33,7 @@ export function LegalPageView({ pageId, initialContent }: LegalPageViewProps) {
       subtitle={content.hero.subtitle}
       lastUpdated={content.hero.lastUpdated}
       document
+      hideSupport={pageId === 'dealers-help' || pageId === 'importer-help'}
     >
       <LegalDocument
         sections={content.sections}
