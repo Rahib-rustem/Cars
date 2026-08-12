@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/catalog/presentation/catalog_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -19,5 +20,15 @@ class HomeRoute extends GoRouteData with $HomeRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const HomeScreen();
+  }
+}
+
+@TypedGoRoute<CatalogRoute>(path: '/catalog')
+class CatalogRoute extends GoRouteData with $CatalogRoute {
+  const CatalogRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const CatalogScreen();
   }
 }

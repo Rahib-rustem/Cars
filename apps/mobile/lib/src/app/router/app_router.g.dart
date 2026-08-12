@@ -6,7 +6,7 @@ part of 'app_router.dart';
 // GoRouterGenerator
 // **************************************************************************
 
-List<RouteBase> get $appRoutes => [$homeRoute];
+List<RouteBase> get $appRoutes => [$homeRoute, $catalogRoute];
 
 RouteBase get $homeRoute => GoRouteData.$route(
   path: '/',
@@ -19,6 +19,32 @@ mixin $HomeRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $catalogRoute => GoRouteData.$route(
+  path: '/catalog',
+  hasOverriddenOnExit: false,
+  factory: $CatalogRoute._fromState,
+);
+
+mixin $CatalogRoute on GoRouteData {
+  static CatalogRoute _fromState(GoRouterState state) => const CatalogRoute();
+
+  @override
+  String get location => GoRouteData.$location('/catalog');
 
   @override
   void go(BuildContext context) => context.go(location);

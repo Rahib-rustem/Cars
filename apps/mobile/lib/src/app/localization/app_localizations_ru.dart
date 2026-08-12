@@ -20,4 +20,58 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get browseListings => 'Смотреть объявления';
+
+  @override
+  String get catalogTitle => 'Автомобили';
+
+  @override
+  String get catalogFilter => 'Фильтр';
+
+  @override
+  String get catalogEmptyTitle => 'Подходящих объявлений нет';
+
+  @override
+  String get catalogEmptyDescription => 'Измените фильтры и попробуйте снова.';
+
+  @override
+  String get catalogErrorTitle => 'Не удалось загрузить объявления';
+
+  @override
+  String get catalogOfflineTitle => 'Нет подключения к интернету';
+
+  @override
+  String get catalogRetry => 'Повторить';
+
+  @override
+  String get catalogLoadMore => 'Показать ещё';
+
+  @override
+  String get catalogPartialError =>
+      'Новые объявления не загрузились. Показываем текущие результаты.';
+
+  @override
+  String get catalogMake => 'Марка';
+
+  @override
+  String get catalogModel => 'Модель';
+
+  @override
+  String get catalogMinYear => 'Минимальный год';
+
+  @override
+  String get catalogMaxPrice => 'Максимальная цена';
+
+  @override
+  String get catalogApplyFilter => 'Применить';
+
+  @override
+  String get catalogClearFilter => 'Очистить';
+
+  @override
+  String get catalogPriceOnRequest => 'Цена по запросу';
+
+  @override
+  String catalogMileage(String value) {
+    return '$value км';
+  }
 }

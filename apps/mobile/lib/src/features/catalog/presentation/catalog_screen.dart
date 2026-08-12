@@ -1,0 +1,146 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../app/localization/localization.dart';
+import '../../../app/theme/design_tokens.dart';
+import '../../../core/errors/app_failure.dart';
+import '../domain/catalog_filter.dart';
+import 'catalog_controller.dart';
+import 'catalog_providers.dart';
+import 'widgets/catalog_feedback.dart';
+import 'widgets/catalog_filter_sheet.dart';
+import 'widgets/catalog_listing_card.dart';
+
+class CatalogScreen extends ConsumerStatefulWidget {
+  const CatalogScreen({super.key});
+
+  @override
+  ConsumerState<CatalogScreen> createState() => _CatalogScreenState();
+}
+
+class _CatalogScreenState extends ConsumerState<CatalogScreen> {
+  late final CatalogController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = CatalogController(ref.read(catalogRepositoryProvider))
+      ..addListener(_refresh);
+    Future<void>.microtask(_controller.loadFirstPage);
+  }
+
+  @override
+  void dispose() {
+    _controller
+      ..removeListener(_refresh)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _openFilters() async {
+    final next = await showModalBottomSheet<CatalogFilter>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) => CatalogFilterSheet(initial: _controller.filter),
+    );
+    if (next != null) await _controller.applyFilter(next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(context.l10n.catalogTitle),
+        actions: [
+          IconButton(
+            tooltip: context.l10n.catalogFilter,
+            onPressed: _openFilters,
+            icon: const Icon(Icons.tune),
+          ),
+        ],
+      ),
+      body: SafeArea(child: _body()),
+    );
+  }
+
+  Widget _body() {
+    if (_controller.loading) return const CatalogSkeleton();
+    if (_controller.failure case final failure?) {
+      return CatalogMessage(
+        icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,
+        title: failure is NetworkFailure
+            ? context.l10n.catalogOfflineTitle
+            : context.l10n.catalogErrorTitle,
+        actionLabel: context.l10n.catalogRetry,
+        onAction: _controller.loadFirstPage,
+      );
+    }
+    final catalog = _controller.catalog;
+    if (catalog == null || catalog.items.isEmpty) {
+      return CatalogMessage(
+        icon: Icons.directions_car_outlined,
+        title: context.l10n.catalogEmptyTitle,
+        description: context.l10n.catalogEmptyDescription,
+        actionLabel: context.l10n.catalogFilter,
+        onAction: _openFilters,
+      );
+    }
+    return RefreshIndicator(
+      onRefresh: _controller.loadFirstPage,
+      child: CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          if (_controller.partialFailure)
+            SliverToBoxAdapter(
+              child: CatalogPartialFailureBanner(onRetry: _controller.loadMore),
+            ),
+          SliverPadding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            sliver: SliverLayoutBuilder(
+              builder: (context, constraints) {
+                final columns = constraints.crossAxisExtent >= 600 ? 2 : 1;
+                return SliverGrid.builder(
+                  itemCount: catalog.items.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    mainAxisSpacing: AppSpacing.md,
+                    crossAxisSpacing: AppSpacing.md,
+                    mainAxisExtent: 148,
+                  ),
+                  itemBuilder: (context, index) =>
+                      CatalogListingCard(listing: catalog.items[index]),
+                );
+              },
+            ),
+          ),
+          if (catalog.hasNextPage) SliverToBoxAdapter(child: _loadMoreButton()),
+        ],
+      ),
+    );
+  }
+
+  Widget _loadMoreButton() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        0,
+        AppSpacing.md,
+        AppSpacing.lg,
+      ),
+      child: FilledButton.tonal(
+        onPressed: _controller.loadingMore ? null : _controller.loadMore,
+        child: _controller.loadingMore
+            ? const SizedBox.square(
+                dimension: 22,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Text(context.l10n.catalogLoadMore),
+      ),
+    );
+  }
+}

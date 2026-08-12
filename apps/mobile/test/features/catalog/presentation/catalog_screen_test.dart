@@ -1,0 +1,137 @@
+import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('renders catalog cards without overflow at 320px', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final repository = _FakeCatalogRepository([
+      const Success(
+        CatalogPage(
+          items: [
+            CatalogListing(
+              id: 1,
+              make: 'Mercedes-Benz',
+              model: 'GLE 450 4MATIC',
+              year: 2025,
+              price: 125000,
+              currency: 'AZN',
+              mileage: 12000,
+            ),
+          ],
+          page: 0,
+          totalPages: 1,
+          totalItems: 1,
+          hasNextPage: false,
+        ),
+      ),
+    ]);
+
+    await _pumpCatalog(tester, repository);
+
+    expect(find.text('Mercedes-Benz GLE 450 4MATIC'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('shows localized empty state and opens filters', (tester) async {
+    final repository = _FakeCatalogRepository([
+      const Success(
+        CatalogPage(
+          items: [],
+          page: 0,
+          totalPages: 0,
+          totalItems: 0,
+          hasNextPage: false,
+        ),
+      ),
+    ]);
+
+    await _pumpCatalog(tester, repository);
+    expect(find.text('Uyğun elan tapılmadı'), findsOneWidget);
+
+    await tester.tap(find.text('Filter').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Marka'), findsOneWidget);
+    expect(find.text('Tətbiq et'), findsOneWidget);
+  });
+
+  testWidgets('offline state retries successfully', (tester) async {
+    final repository = _FakeCatalogRepository([
+      const Failure(NetworkFailure()),
+      const Success(
+        CatalogPage(
+          items: [],
+          page: 0,
+          totalPages: 0,
+          totalItems: 0,
+          hasNextPage: false,
+        ),
+      ),
+    ]);
+
+    await _pumpCatalog(tester, repository);
+    expect(find.text('İnternet bağlantısı yoxdur'), findsOneWidget);
+
+    await tester.tap(find.text('Yenidən yoxla'));
+    await tester.pumpAndSettle();
+    expect(find.text('Uyğun elan tapılmadı'), findsOneWidget);
+    expect(repository.callCount, 2);
+  });
+}
+
+Future<void> _pumpCatalog(
+  WidgetTester tester,
+  CatalogRepository repository,
+) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [catalogRepositoryProvider.overrideWithValue(repository)],
+      child: MaterialApp(
+        locale: const Locale('az'),
+        theme: AppTheme.light(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const CatalogScreen(),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+final class _FakeCatalogRepository implements CatalogRepository {
+  _FakeCatalogRepository(this._results);
+
+  final List<Result<CatalogPage>> _results;
+  int callCount = 0;
+
+  @override
+  Future<Result<CatalogListing>> getListing(int id) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<Result<CatalogPage>> getListings({
+    CatalogFilter filter = const CatalogFilter(),
+    int page = 0,
+    int size = 20,
+  }) async {
+    final index = callCount.clamp(0, _results.length - 1);
+    callCount += 1;
+    return _results[index];
+  }
+}

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/localization/localization.dart';
+import '../../../app/router/app_router.dart';
 import '../../../app/theme/design_tokens.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -35,7 +36,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   FilledButton(
-                    onPressed: () {},
+                    onPressed: () => const CatalogRoute().go(context),
                     child: Text(context.l10n.browseListings),
                   ),
                 ],

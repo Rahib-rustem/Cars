@@ -123,6 +123,108 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Elanlara bax'**
   String get browseListings;
+
+  /// No description provided for @catalogTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobillər'**
+  String get catalogTitle;
+
+  /// No description provided for @catalogFilter.
+  ///
+  /// In az, this message translates to:
+  /// **'Filter'**
+  String get catalogFilter;
+
+  /// No description provided for @catalogEmptyTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Uyğun elan tapılmadı'**
+  String get catalogEmptyTitle;
+
+  /// No description provided for @catalogEmptyDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Filterləri dəyişərək yenidən yoxlayın.'**
+  String get catalogEmptyDescription;
+
+  /// No description provided for @catalogErrorTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanları yükləmək mümkün olmadı'**
+  String get catalogErrorTitle;
+
+  /// No description provided for @catalogOfflineTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'İnternet bağlantısı yoxdur'**
+  String get catalogOfflineTitle;
+
+  /// No description provided for @catalogRetry.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən yoxla'**
+  String get catalogRetry;
+
+  /// No description provided for @catalogLoadMore.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha çox göstər'**
+  String get catalogLoadMore;
+
+  /// No description provided for @catalogPartialError.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni elanlar yüklənmədi. Mövcud nəticələri göstəririk.'**
+  String get catalogPartialError;
+
+  /// No description provided for @catalogMake.
+  ///
+  /// In az, this message translates to:
+  /// **'Marka'**
+  String get catalogMake;
+
+  /// No description provided for @catalogModel.
+  ///
+  /// In az, this message translates to:
+  /// **'Model'**
+  String get catalogModel;
+
+  /// No description provided for @catalogMinYear.
+  ///
+  /// In az, this message translates to:
+  /// **'Minimum il'**
+  String get catalogMinYear;
+
+  /// No description provided for @catalogMaxPrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Maksimum qiymət'**
+  String get catalogMaxPrice;
+
+  /// No description provided for @catalogApplyFilter.
+  ///
+  /// In az, this message translates to:
+  /// **'Tətbiq et'**
+  String get catalogApplyFilter;
+
+  /// No description provided for @catalogClearFilter.
+  ///
+  /// In az, this message translates to:
+  /// **'Təmizlə'**
+  String get catalogClearFilter;
+
+  /// No description provided for @catalogPriceOnRequest.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət razılaşma ilə'**
+  String get catalogPriceOnRequest;
+
+  /// No description provided for @catalogMileage.
+  ///
+  /// In az, this message translates to:
+  /// **'{value} km'**
+  String catalogMileage(String value);
 }
 
 class _AppLocalizationsDelegate
