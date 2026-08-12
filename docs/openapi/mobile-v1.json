@@ -15,6 +15,9 @@
   }, {
     "name" : "Mobile devices",
     "description" : "Authenticated push subscription lifecycle"
+  }, {
+    "name" : "Mobile bootstrap",
+    "description" : "Version gate and maintenance state before authentication"
   } ],
   "paths" : {
     "/api/mobile/v1/devices" : {
@@ -206,6 +209,41 @@
         "security" : [ {
           "mobileBearerAuth" : [ ]
         } ]
+      }
+    },
+    "/api/mobile/v1/app-config" : {
+      "get" : {
+        "tags" : [ "Mobile bootstrap" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "platform",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "pattern" : "IOS|ANDROID",
+            "type" : "string"
+          }
+        }, {
+          "name" : "appVersion",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "pattern" : "[0-9]+\\.[0-9]+\\.[0-9]+",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MobileAppConfigResponse"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/mobile/v1/devices/{deviceId}" : {
@@ -409,6 +447,29 @@
             "type" : "string"
           },
           "code" : {
+            "type" : "string"
+          }
+        }
+      },
+      "MobileAppConfigResponse" : {
+        "type" : "object",
+        "properties" : {
+          "platform" : {
+            "type" : "string"
+          },
+          "minimumSupportedVersion" : {
+            "type" : "string"
+          },
+          "updateRequired" : {
+            "type" : "boolean"
+          },
+          "maintenance" : {
+            "type" : "boolean"
+          },
+          "maintenanceMessage" : {
+            "type" : "string"
+          },
+          "storeUrl" : {
             "type" : "string"
           }
         }

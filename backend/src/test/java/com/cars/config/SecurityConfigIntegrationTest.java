@@ -105,6 +105,14 @@ class SecurityConfigIntegrationTest {
     }
 
     @Test
+    void mobileAppConfig_isAvailableBeforeAuthentication() throws Exception {
+        mockMvc.perform(get("/api/mobile/v1/app-config")
+                        .param("platform", "IOS")
+                        .param("appVersion", "1.0.0"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
     void unknownMobileEndpoint_failsClosed() throws Exception {
         mockMvc.perform(get("/api/mobile/v1/future-sensitive-endpoint"))
                 .andExpect(status().isUnauthorized());

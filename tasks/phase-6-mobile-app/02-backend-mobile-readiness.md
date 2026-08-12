@@ -16,7 +16,7 @@
 - [x] Flutter client generation reproducible command-la təmin edilsin.
 - [x] `push_subscriptions` modeli multi-device, platform, locale, app version və revoke dəstəkləsin.
 - [x] Device register/refresh/delete endpoint-ləri authorization testləri ilə yazılsın.
-- [ ] Minimum supported app version və maintenance response contract-ı əlavə edilsin.
+- [x] Minimum supported app version və maintenance response contract-ı əlavə edilsin.
 - [ ] Presign/PUT/confirm media flow-u contract testlə təsdiqlənsin.
 
 ## Acceptance criteria

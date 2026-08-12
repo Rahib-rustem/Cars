@@ -122,7 +122,8 @@ public class SecurityConfig {
                 // Fail closed: adding a new auth endpoint must include an explicit access rule.
                 auth.requestMatchers("/api/auth/**").denyAll();
                 auth.requestMatchers("/api/mobile/v1/auth/otp/send", "/api/mobile/v1/auth/otp/verify",
-                                "/api/mobile/v1/auth/refresh", "/api/mobile/v1/auth/logout")
+                                "/api/mobile/v1/auth/refresh", "/api/mobile/v1/auth/logout",
+                                "/api/mobile/v1/app-config")
                         .permitAll();
                 auth.requestMatchers("/api/mobile/v1/auth/me", "/api/mobile/v1/auth/logout-all")
                         .authenticated();
