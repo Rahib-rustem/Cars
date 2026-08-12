@@ -54,7 +54,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn -f backend/pom.xml test
+      - name: Test backend and verify generated mobile API client
+        run: mvn -f backend/pom.xml verify
 
   e2e:
     name: E2E tests

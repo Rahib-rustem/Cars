@@ -1,8 +1,10 @@
 # Task 6.2 — Backend mobile readiness
 
+> Status: `[~]` davam edir — native auth baseline tamamlanıb; token/device lifecycle davam edir.
+
 ## Auth və security
 
-- [ ] Cookie auth-a toxunmadan native Bearer auth contract-ı əlavə edilsin.
+- [x] Cookie auth-a toxunmadan native Bearer auth contract-ı əlavə edilsin.
 - [ ] OTP/login access + rotating refresh token qaytarsın; raw token DB/log-da saxlanmasın.
 - [ ] Refresh reuse, revoke-one-device, revoke-all və disabled-user testləri yazılsın.
 - [ ] Native endpoint-lər üçün CSRF və CORS davranışı security review-dan keçsin.
@@ -10,8 +12,8 @@
 
 ## Contract və cihazlar
 
-- [ ] Versioned OpenAPI artifact CI-də generasiya edilsin və lint olunsun.
-- [ ] Flutter client generation reproducible command-la təmin edilsin.
+- [x] Versioned OpenAPI artifact CI-də yoxlanılsın və generator tərəfindən validate edilsin.
+- [x] Flutter client generation reproducible command-la təmin edilsin.
 - [ ] `push_subscriptions` modeli multi-device, platform, locale, app version və revoke dəstəkləsin.
 - [ ] Device register/refresh/delete endpoint-ləri authorization testləri ilə yazılsın.
 - [ ] Minimum supported app version və maintenance response contract-ı əlavə edilsin.

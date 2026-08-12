@@ -9,7 +9,10 @@ import com.cars.auth.dto.OtpVerifyRequest;
 import com.cars.common.ApiErrors;
 import com.cars.common.ClientIp;
 import com.cars.common.ErrorCode;
+import com.cars.config.MobileOpenApiConfig;
 import com.cars.user.User;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +34,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/mobile/v1/auth")
 @RequiredArgsConstructor
+@Tag(name = "Mobile auth", description = "Native OTP and Bearer-token session lifecycle")
 public class MobileAuthController {
 
     private final AuthService authService;
@@ -64,6 +68,7 @@ public class MobileAuthController {
     }
 
     @PostMapping("/logout-all")
+    @SecurityRequirement(name = MobileOpenApiConfig.BEARER_SCHEME)
     public ResponseEntity<Map<String, String>> logoutAll(@AuthenticationPrincipal User user) {
         User authenticated = requireUser(user);
         authService.logoutAll(authenticated.getId());
@@ -71,6 +76,7 @@ public class MobileAuthController {
     }
 
     @GetMapping("/me")
+    @SecurityRequirement(name = MobileOpenApiConfig.BEARER_SCHEME)
     public ResponseEntity<AuthResponse> me(@AuthenticationPrincipal User user) {
         return ResponseEntity.ok(authService.me(requireUser(user)).body());
     }
