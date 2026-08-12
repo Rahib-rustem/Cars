@@ -130,6 +130,23 @@ jobs:
       - name: Fail on generated contract or client drift
         run: git diff --exit-code -- docs/openapi/mobile-v1.json apps/mobile/packages/avtoline_mobile_api
 
+  mobile-ios:
+    name: Flutter iOS simulator build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.44.9'
+          cache: true
+      - name: Resolve mobile dependencies
+        working-directory: apps/mobile
+        run: flutter pub get
+      - name: Build iOS development simulator app
+        working-directory: apps/mobile
+        run: flutter build ios --simulator --debug --flavor dev --target lib/main_dev.dart
+
   secret-scan:
     name: Secret scan
     runs-on: ubuntu-latest

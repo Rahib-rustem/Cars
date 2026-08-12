@@ -20,9 +20,17 @@ flutter run --flavor production -t lib/main_production.dart
 ```
 
 Android application IDs are `az.avtoline.app.dev`, `az.avtoline.app.staging`, and
-`az.avtoline.app`. iOS schemes will be added after the local Xcode toolchain is complete.
-The development URL targets Android Emulator host alias `10.0.2.2`; an iOS simulator
-development override will be configured together with the iOS schemes.
+`az.avtoline.app`. iOS uses matching `dev`, `staging`, and `production` schemes and bundle IDs.
+The development URL targets Android Emulator host alias `10.0.2.2` and iOS simulator loopback
+`127.0.0.1`.
+
+Regenerate the iOS flavor project after a Flutter scaffold migration:
+
+```bash
+cd apps/mobile/ios
+bundle install
+bundle exec ruby ../../../scripts/configure-mobile-ios-flavors.rb
+```
 
 Generate typed routes after route changes:
 

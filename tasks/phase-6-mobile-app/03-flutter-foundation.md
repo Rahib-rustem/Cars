@@ -5,7 +5,7 @@
 ## Scaffold
 
 - [x] `apps/mobile/` stabil Flutter SDK ilə yaradılsın; SDK versiyası pin edilsin.
-- [ ] `dev`, `staging`, `production` flavor-ları və ayrı app adları konfiqurasiya edilsin.
+- [x] `dev`, `staging`, `production` flavor-ları və ayrı app adları konfiqurasiya edilsin.
 - [x] Feature-first qovluqlar və dependency qaydaları qurulsun.
 - [x] Typed router, seçilmiş state management və DI vahid pattern ilə əlavə edilsin.
 - [x] Generated API client repository/data qatının arxasına yerləşdirilsin.

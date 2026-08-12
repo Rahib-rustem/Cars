@@ -46,3 +46,10 @@ step is incompatible.
   Russian and English keys.
 - Colors, spacing, radii, and component dimensions come from `app/theme/design_tokens.dart`.
 - `AppTheme` owns Material 3 light/dark themes; feature widgets do not create ad-hoc themes.
+
+## Platform environments
+
+- Android and iOS expose `dev`, `staging`, and `production` build variants with matching IDs.
+- Development loopback is platform-aware: Android Emulator uses `10.0.2.2`; iOS Simulator uses
+  `127.0.0.1`. Staging and production remain HTTPS-only.
+- Minimum supported build targets follow ADR-0003: Android API 28 and iOS 15.

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 enum AppFlavor { development, staging, production }
 
 final class AppEnvironment {
@@ -7,10 +9,14 @@ final class AppEnvironment {
     required this.apiBaseUri,
   });
 
-  static final development = AppEnvironment._(
+  static AppEnvironment get development => AppEnvironment._(
     flavor: AppFlavor.development,
     appName: 'Avtoline Dev',
-    apiBaseUri: Uri.parse('http://10.0.2.2:8080/api/mobile/v1'),
+    apiBaseUri: Uri.parse(
+      defaultTargetPlatform == TargetPlatform.android
+          ? 'http://10.0.2.2:8080/api/mobile/v1'
+          : 'http://127.0.0.1:8080/api/mobile/v1',
+    ),
   );
 
   static final staging = AppEnvironment._(
