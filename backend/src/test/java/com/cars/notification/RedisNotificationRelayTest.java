@@ -10,6 +10,10 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.listener.RedisMessageListenerContainer;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
+import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.utility.DockerImageName;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -29,15 +33,20 @@ import static org.mockito.Mockito.when;
  * the user simply never gets the live push (the DB row is still saved, so it's not lost, just
  * not real-time). Requires a real Redis reachable at REDIS_HOST:REDIS_PORT (default localhost:6379).
  */
+@Testcontainers
 class RedisNotificationRelayTest {
+
+    @Container
+    private static final GenericContainer<?> REDIS = new GenericContainer<>(DockerImageName.parse("redis:7-alpine"))
+            .withExposedPorts(6379);
 
     private static LettuceConnectionFactory connectionFactory;
 
     @BeforeAll
     static void startConnection() {
-        String host = System.getenv().getOrDefault("REDIS_HOST", "localhost");
-        int port = Integer.parseInt(System.getenv().getOrDefault("REDIS_PORT", "6379"));
-        connectionFactory = new LettuceConnectionFactory(new RedisStandaloneConfiguration(host, port));
+        connectionFactory = new LettuceConnectionFactory(
+                new RedisStandaloneConfiguration(REDIS.getHost(), REDIS.getMappedPort(6379))
+        );
         connectionFactory.afterPropertiesSet();
     }
 

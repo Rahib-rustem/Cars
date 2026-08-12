@@ -66,38 +66,31 @@ See [`tasks/README.md`](./tasks/README.md) for the full overview and dependency 
 
 ```
 cars/
-├── backend/                  ← Spring Boot (Java 21, Maven)
-│   ├── src/
-│   │   ├── main/java/com/cars/
-│   │   │   ├── auth/         ← JWT auth, login, register
-│   │   │   ├── car/          ← Car listings CRUD + search
-│   │   │   ├── media/        ← S3 image/video upload
-│   │   │   ├── dealer/       ← Dealer profiles
-│   │   │   ├── inquiry/      ← Buyer → Dealer messages
-│   │   │   ├── user/         ← User management
-│   │   │   ├── admin/        ← Admin panel API
-│   │   │   ├── config/       ← Security, S3, CORS, JPA
-│   │   │   └── common/       ← Exception handling, utils
-│   │   └── resources/
-│   │       ├── db/migration/ ← Flyway SQL migrations
-│   │       └── application.properties
-│   └── pom.xml
-│
-├── frontend/                 ← Next.js 15 (TypeScript)
-│   ├── src/
-│   │   ├── app/              ← Next.js App Router pages
-│   │   ├── components/       ← Reusable UI components
-│   │   ├── lib/              ← API client, utils, auth
-│   │   ├── hooks/            ← Custom React hooks
-│   │   └── types/            ← TypeScript type definitions
-│   └── package.json
-│
-└── docs/                     ← All documentation
-    ├── AWS.md
-    ├── BACKEND.md
-    ├── FRONTEND.md
-    └── BEST_PRACTICES.md
+├── apps/
+│   ├── public/               ← Next.js 15 public marketplace
+│   ├── admin/                ← Vite + React admin panel
+│   └── e2e/                  ← Playwright end-to-end tests
+├── backend/                  ← Spring Boot 3.5 (Java 21, Maven)
+│   └── src/
+│       ├── main/java/com/cars/ ← Domain modules and REST API
+│       ├── main/resources/     ← Config, catalog data, Flyway migrations
+│       └── test/               ← Unit and integration tests
+├── packages/
+│   ├── api-client/           ← Shared API client primitives
+│   ├── shared/               ← Shared runtime utilities and i18n
+│   ├── types/                ← Cross-app TypeScript contracts
+│   └── ui/                   ← Shared UI components
+├── docs/                     ← Architecture and operations documentation
+├── scripts/                  ← Catalog, seed, import and QA tooling
+├── tasks/                    ← Delivery task board
+├── docker-compose.yml        ← Local infrastructure
+├── package.json              ← npm workspaces and root commands
+└── turbo.json                ← Monorepo task pipeline
 ```
+
+> The feature lists below describe product scope and roadmap. For current implementation
+> status and dependency order, use [`tasks/README.md`](./tasks/README.md) and the automated
+> test suites as the source of truth.
 
 ---
 

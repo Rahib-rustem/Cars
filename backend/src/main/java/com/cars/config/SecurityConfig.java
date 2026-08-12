@@ -119,7 +119,8 @@ public class SecurityConfig {
                         .permitAll();
                 auth.requestMatchers("/api/auth/logout", "/api/auth/refresh").permitAll();
                 auth.requestMatchers("/api/auth/me", "/api/auth/ws-ticket").authenticated();
-                auth.requestMatchers("/api/auth/**").permitAll();
+                // Fail closed: adding a new auth endpoint must include an explicit access rule.
+                auth.requestMatchers("/api/auth/**").denyAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cars", "/api/cars/**").permitAll();
                 auth.requestMatchers(HttpMethod.POST, "/api/cars/*/view").permitAll();
                 auth.requestMatchers("/api/telegram/webhook").permitAll();

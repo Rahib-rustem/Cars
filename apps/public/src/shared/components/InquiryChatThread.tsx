@@ -20,6 +20,7 @@ export function InquiryChatThread({ messages, viewer, className = '' }: Props) {
   const { t, locale } = useI18n();
   const bottomRef = useRef<HTMLDivElement>(null);
   const localeTag = locale === 'en' ? 'en-GB' : locale === 'ru' ? 'ru-RU' : 'az-AZ';
+  const lastMessageId = messages.at(-1)?.id;
 
   useEffect(() => {
     const el = bottomRef.current;
@@ -28,7 +29,7 @@ export function InquiryChatThread({ messages, viewer, className = '' }: Props) {
     if (scroller instanceof HTMLElement) {
       scroller.scrollTop = scroller.scrollHeight;
     }
-  }, [messages.length, messages[messages.length - 1]?.id]);
+  }, [messages.length, lastMessageId]);
 
   const rows = useMemo(() => {
     const todayKey = dayKey(new Date().toISOString());

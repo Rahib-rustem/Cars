@@ -66,6 +66,7 @@ export function CarsView() {
   const [editing, setEditing] = useState<AdminCar | null>(null);
   const [viewingId, setViewingId] = useState<number | null>(null);
   const table = useServerTable(20);
+  const { setPage } = table;
   const [bulkArchive, { isLoading: archiving }] = useBulkArchiveCarsMutation();
   const [bulkDelete, { isLoading: deleting }] = useBulkDeleteCarsMutation();
   const [archiveCar] = useArchiveCarMutation();
@@ -74,8 +75,8 @@ export function CarsView() {
   const toast = useToast();
 
   useEffect(() => {
-    table.setPage(0);
-  }, [status, table.setPage]);
+    setPage(0);
+  }, [status, setPage]);
 
   const {
     data: page,

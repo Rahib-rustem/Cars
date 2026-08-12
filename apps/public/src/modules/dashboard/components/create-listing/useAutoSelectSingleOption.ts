@@ -33,14 +33,16 @@ export function useAutoSelectSingleOption({
   onChange,
 }: Params) {
   const onChangeRef = useRef(onChange);
+  const formRef = useRef(form);
   onChangeRef.current = onChange;
+  formRef.current = form;
 
   useEffect(() => {
-    if (!form.modelId) return;
+    if (!formRef.current.modelId) return;
 
     const timer = window.setTimeout(() => {
       const patch = nextSingleAutoSelect({
-        form,
+        form: formRef.current,
         profile,
         yearOptions,
         bodyCategories,

@@ -85,8 +85,8 @@ export function BusinessApplicationsView() {
   const [reject] = useRejectImporterApplicationMutation();
   const [loadingAction, setLoadingAction] = useState<{ id: number; action: 'approve' | 'reject' } | null>(null);
   const [detail, setDetail] = useState<ImporterApplication | null>(null);
-  const [seenTick, setSeenTick] = useState(0);
-  const seenIds = useMemo(() => getSeenBusinessApplicationIds(), [seenTick]);
+  const [, setSeenTick] = useState(0);
+  const seenIds = getSeenBusinessApplicationIds();
 
   useEffect(() => {
     const onChange = () => setSeenTick((n) => n + 1);

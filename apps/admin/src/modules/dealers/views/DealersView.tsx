@@ -537,10 +537,11 @@ function DealersTab({
   const [detail, setDetail] = useState<AdminSalonReview | null>(null);
   const [brandAuthorizationDealerId, setBrandAuthorizationDealerId] = useState<number | null>(null);
   const [seenTick, setSeenTick] = useState(0);
-  const unseenDealerIds = useMemo(
-    () => new Set(getUnseenDealerIds(businessType)),
-    [seenTick, businessType],
-  );
+  const unseenDealerIds = useMemo(() => {
+    // The custom storage event increments this version so memoized table columns refresh.
+    void seenTick;
+    return new Set(getUnseenDealerIds(businessType));
+  }, [seenTick, businessType]);
 
   useEffect(() => {
     const onChange = () => setSeenTick((n) => n + 1);

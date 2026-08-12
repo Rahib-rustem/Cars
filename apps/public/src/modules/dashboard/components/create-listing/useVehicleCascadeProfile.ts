@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { VehicleModelProfile } from '@cars/types';
 import type { ListingFormState } from './listingFormSchema';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -27,9 +27,12 @@ function buildProfileParams(form: ListingFormState, upTo: 'year' | 'generation' 
 export function useVehicleCascadeProfile(form: ListingFormState) {
   const [profile, setProfile] = useState<VehicleModelProfile | null>(null);
   const [loading, setLoading] = useState(false);
+  const formRef = useRef(form);
+  formRef.current = form;
 
   useEffect(() => {
-    if (!form.makeId || !form.modelId) {
+    const currentForm = formRef.current;
+    if (!currentForm.makeId || !currentForm.modelId) {
       setProfile(null);
       return;
     }
@@ -37,7 +40,11 @@ export function useVehicleCascadeProfile(form: ListingFormState) {
     let cancelled = false;
     setLoading(true);
     vehicleCatalogApi
-      .modelProfile(form.makeId, form.modelId, buildProfileParams(form, 'transmission'))
+      .modelProfile(
+        currentForm.makeId,
+        currentForm.modelId,
+        buildProfileParams(currentForm, 'transmission'),
+      )
       .then((res) => {
         if (!cancelled) setProfile(res.data);
       })
