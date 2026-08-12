@@ -1,5 +1,7 @@
 # Task 6.4 — Katalog və auth
 
+> Status: `[~]` davam edir — Task 6.3 CI qəbulu tamamlanıb.
+
 ## Katalog
 
 - [ ] Home/katalog, filter, pagination və listing detail repository-ləri yazılsın.

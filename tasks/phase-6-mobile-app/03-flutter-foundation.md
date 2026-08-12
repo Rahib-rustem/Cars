@@ -1,6 +1,6 @@
 # Task 6.3 — Flutter foundation
 
-> Status: `[~]` davam edir — Flutter scaffold və SDK pin tamamlanıb.
+> Status: `[x]` tamamlandı — 2026-08-12. Bütün qəbul yoxlamaları GitHub Actions-da keçib.
 
 ## Scaffold
 
@@ -16,7 +16,7 @@
 ## Testlər və qəbul
 
 - [x] App üç flavor-da düzgün API base URL göstərmədən istifadə edir.
-- [ ] Unit, widget və integration test nümunələri CI-də keçir.
-- [ ] Secret repository, artifact və loglara düşmür.
-- [ ] Android debug və iOS simulator build uğurludur.
+- [x] Unit, widget və integration test nümunələri CI-də keçir.
+- [x] Secret repository, artifact və loglara düşmür.
+- [x] Android debug və iOS simulator build uğurludur.
 - [x] Dependency license və maintenance review sənədləşdirilib.
