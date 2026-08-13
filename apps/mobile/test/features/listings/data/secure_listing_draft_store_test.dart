@@ -1,0 +1,63 @@
+import 'dart:convert';
+
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:avtoline_mobile/src/features/listings/data/secure_listing_draft_store.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    FlutterSecureStorage.setMockInitialValues({});
+  });
+
+  test('round-trips an owner-scoped versioned draft', () async {
+    const storage = FlutterSecureStorage();
+    final store = SecureListingDraftStore(
+      storage,
+      clock: () => DateTime.utc(2026, 8, 13),
+    );
+    const draft = ListingDraft(
+      makeId: 'bmw',
+      makeName: 'BMW',
+      modelId: 'x5',
+      modelName: 'X5',
+      year: 2024,
+    );
+
+    await store.write(42, draft);
+    final restored = await store.read(42);
+
+    expect(restored?.makeId, 'bmw');
+    expect(restored?.modelId, 'x5');
+    expect(restored?.year, 2024);
+    expect(await store.read(7), isNull);
+  });
+
+  test('deletes incompatible draft schema instead of guessing', () async {
+    const storage = FlutterSecureStorage();
+    FlutterSecureStorage.setMockInitialValues({
+      'listing_draft_v1_owner_42': jsonEncode({
+        'schemaVersion': SecureListingDraftStore.schemaVersion + 1,
+        'draft': <String, Object?>{'makeId': 'bmw'},
+      }),
+    });
+    final store = SecureListingDraftStore(storage);
+
+    expect(await store.read(42), isNull);
+    expect(await storage.read(key: 'listing_draft_v1_owner_42'), isNull);
+  });
+
+  test('deletes corrupted draft without surfacing a startup failure', () async {
+    const storage = FlutterSecureStorage();
+    FlutterSecureStorage.setMockInitialValues({
+      'listing_draft_v1_owner_42': '{not-json',
+    });
+    final store = SecureListingDraftStore(storage);
+
+    expect(await store.read(42), isNull);
+    expect(await storage.read(key: 'listing_draft_v1_owner_42'), isNull);
+  });
+}
