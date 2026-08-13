@@ -1,0 +1,137 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
+
+void main() {
+  const bmw = ListingCatalogOption(id: 'bmw', name: 'BMW');
+  const audi = ListingCatalogOption(id: 'audi', name: 'Audi');
+  const x5 = ListingCatalogOption(id: 'x5', name: 'X5');
+  const a6 = ListingCatalogOption(id: 'a6', name: 'A6');
+
+  test('restores a valid draft through the server catalog', () async {
+    final drafts = _MemoryDraftStore(
+      const ListingDraft(
+        makeId: 'bmw',
+        makeName: 'BMW',
+        modelId: 'x5',
+        modelName: 'X5',
+        year: 2024,
+      ),
+    );
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: _Catalog(
+        makes: const [bmw],
+        models: const {
+          'bmw': [x5],
+        },
+      ),
+      drafts: drafts,
+    );
+
+    await controller.initialize();
+
+    expect(controller.draft.modelName, 'X5');
+    expect(controller.canContinueVehicleStep, isTrue);
+  });
+
+  test(
+    'make change clears stale model and persists the dependency reset',
+    () async {
+      final drafts = _MemoryDraftStore();
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: _Catalog(
+          makes: const [bmw, audi],
+          models: const {
+            'bmw': [x5],
+            'audi': [a6],
+          },
+        ),
+        drafts: drafts,
+      );
+      await controller.initialize();
+      await controller.selectMake(bmw);
+      await controller.selectModel(x5);
+
+      await controller.selectMake(audi);
+
+      expect(controller.draft.makeId, 'audi');
+      expect(controller.draft.modelId, isNull);
+      expect(drafts.value?.modelId, isNull);
+      expect(controller.models, const [a6]);
+    },
+  );
+
+  test('late model response cannot overwrite the latest make', () async {
+    final catalog = _DeferredCatalog();
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: catalog,
+      drafts: _MemoryDraftStore(),
+    );
+    await controller.initialize();
+
+    final first = controller.selectMake(bmw);
+    final second = controller.selectMake(audi);
+    catalog.audi.complete(const Success([a6]));
+    await second;
+    catalog.bmw.complete(const Success([x5]));
+    await first;
+
+    expect(controller.draft.makeId, 'audi');
+    expect(controller.models, const [a6]);
+  });
+}
+
+final class _MemoryDraftStore implements ListingDraftStore {
+  _MemoryDraftStore([this.value]);
+
+  ListingDraft? value;
+
+  @override
+  Future<void> clear(int ownerId) async => value = null;
+
+  @override
+  Future<ListingDraft?> read(int ownerId) async => value;
+
+  @override
+  Future<void> write(int ownerId, ListingDraft draft) async => value = draft;
+}
+
+final class _Catalog implements ListingCatalogRepository {
+  const _Catalog({required this.makes, required this.models});
+
+  final List<ListingCatalogOption> makes;
+  final Map<String, List<ListingCatalogOption>> models;
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes() async => Success(makes);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
+      Success(models[makeId] ?? const []);
+}
+
+final class _DeferredCatalog implements ListingCatalogRepository {
+  final bmw = Completer<Result<List<ListingCatalogOption>>>();
+  final audi = Completer<Result<List<ListingCatalogOption>>>();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+      const Success([bmwOption, audiOption]);
+
+  static const bmwOption = ListingCatalogOption(id: 'bmw', name: 'BMW');
+  static const audiOption = ListingCatalogOption(id: 'audi', name: 'Audi');
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) =>
+      makeId == 'bmw' ? bmw.future : audi.future;
+}

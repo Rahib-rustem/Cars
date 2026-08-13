@@ -1,3 +1,5 @@
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+
 final class ListingDraft {
   const ListingDraft({
     this.listingId,
@@ -25,17 +27,32 @@ final class ListingDraft {
     String? modelId,
     String? modelName,
     int? year,
+    bool clearMake = false,
     bool clearModel = false,
+    bool clearYear = false,
   }) {
     return ListingDraft(
       listingId: listingId ?? this.listingId,
-      makeId: makeId ?? this.makeId,
-      makeName: makeName ?? this.makeName,
-      modelId: clearModel ? null : modelId ?? this.modelId,
-      modelName: clearModel ? null : modelName ?? this.modelName,
-      year: year ?? this.year,
+      makeId: clearMake ? null : makeId ?? this.makeId,
+      makeName: clearMake ? null : makeName ?? this.makeName,
+      modelId: clearMake || clearModel ? null : modelId ?? this.modelId,
+      modelName: clearMake || clearModel ? null : modelName ?? this.modelName,
+      year: clearYear ? null : year ?? this.year,
     );
   }
+
+  ListingDraft selectMake(ListingCatalogOption? option) => copyWith(
+    makeId: option?.id,
+    makeName: option?.name,
+    clearMake: option == null,
+    clearModel: true,
+  );
+
+  ListingDraft selectModel(ListingCatalogOption? option) => copyWith(
+    modelId: option?.id,
+    modelName: option?.name,
+    clearModel: option == null,
+  );
 
   Map<String, Object?> toJson() => {
     'listingId': listingId,
