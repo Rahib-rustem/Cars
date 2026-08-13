@@ -7,6 +7,8 @@ abstract interface class ListingCatalogRemoteDataSource {
 
   Future<List<VehiclePickerModelResponse>> getModels(String makeId);
 
+  Future<VehicleMetaResponse> getMeta();
+
   Future<VehicleModelProfileResponse> getProfile(
     ListingVehicleProfileQuery query,
   );
@@ -25,6 +27,13 @@ final class ApiListingCatalogRemoteDataSource
   @override
   Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
       (await _api.pickerModels(makeId: makeId)).data ?? const [];
+
+  @override
+  Future<VehicleMetaResponse> getMeta() async {
+    final data = (await _api.meta()).data;
+    if (data == null) throw const FormatException('Empty vehicle metadata');
+    return data;
+  }
 
   @override
   Future<VehicleModelProfileResponse> getProfile(

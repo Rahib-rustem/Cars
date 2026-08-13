@@ -1,5 +1,6 @@
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingDraft {
@@ -12,6 +13,7 @@ final class ListingDraft {
     this.year,
     this.vehicle = const ListingVehicleSelection(),
     this.commercial = const ListingCommercialDetails(),
+    this.contact = const ListingContactDetails(),
   });
 
   final int? listingId;
@@ -22,6 +24,7 @@ final class ListingDraft {
   final int? year;
   final ListingVehicleSelection vehicle;
   final ListingCommercialDetails commercial;
+  final ListingContactDetails contact;
 
   bool get isEmpty =>
       listingId == null && makeId == null && modelId == null && year == null;
@@ -39,6 +42,7 @@ final class ListingDraft {
     ListingVehicleSelection? vehicle,
     bool clearVehicle = false,
     ListingCommercialDetails? commercial,
+    ListingContactDetails? contact,
   }) {
     return ListingDraft(
       listingId: listingId ?? this.listingId,
@@ -51,6 +55,7 @@ final class ListingDraft {
           ? const ListingVehicleSelection()
           : vehicle ?? this.vehicle,
       commercial: commercial ?? this.commercial,
+      contact: contact ?? this.contact,
     );
   }
 
@@ -78,6 +83,7 @@ final class ListingDraft {
     'year': year,
     'vehicle': vehicle.toJson(),
     'commercial': commercial.toJson(),
+    'contact': contact.toJson(),
   };
 
   factory ListingDraft.fromJson(Map<String, Object?> json) {
@@ -99,6 +105,12 @@ final class ListingDraft {
           value,
         ),
         _ => const ListingCommercialDetails(),
+      },
+      contact: switch (json['contact']) {
+        final Map<String, Object?> value => ListingContactDetails.fromJson(
+          value,
+        ),
+        _ => const ListingContactDetails(),
       },
     );
   }

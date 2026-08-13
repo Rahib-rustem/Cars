@@ -139,6 +139,10 @@ final class _Catalog implements ListingCatalogRepository {
   final Map<String, List<ListingCatalogOption>> models;
 
   @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([]);
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async => Success(makes);
 
   @override
@@ -154,6 +158,10 @@ final class _Catalog implements ListingCatalogRepository {
 final class _DeferredCatalog implements ListingCatalogRepository {
   final bmw = Completer<Result<List<ListingCatalogOption>>>();
   final audi = Completer<Result<List<ListingCatalogOption>>>();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([]);
 
   @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async =>
@@ -174,6 +182,10 @@ final class _DeferredCatalog implements ListingCatalogRepository {
 
 final class _CascadeCatalog implements ListingCatalogRepository {
   const _CascadeCatalog();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([]);
 
   @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async =>

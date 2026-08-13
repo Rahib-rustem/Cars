@@ -35,6 +35,9 @@ final class _Remote implements ListingCatalogRemoteDataSource {
       const [];
 
   @override
+  Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();
+
+  @override
   Future<VehicleModelProfileResponse> getProfile(
     ListingVehicleProfileQuery query,
   ) async {

@@ -7,6 +7,8 @@ abstract interface class ListingCatalogRepository {
 
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId);
 
+  Future<Result<List<ListingCatalogOption>>> getColors();
+
   Future<Result<ListingVehicleProfile>> getProfile(
     ListingVehicleProfileQuery query,
   );

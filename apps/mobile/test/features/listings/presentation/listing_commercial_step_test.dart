@@ -53,6 +53,10 @@ final class _Catalog implements ListingCatalogRepository {
   const _Catalog();
 
   @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([]);
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async =>
       const Success([]);
 

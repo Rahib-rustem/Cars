@@ -22,6 +22,12 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
   );
 
   @override
+  Future<Result<List<ListingCatalogOption>>> getColors() => _load(
+    () async => (await _remote.getMeta()).colors ?? const [],
+    (item) => (id: item.id, name: item.name),
+  );
+
+  @override
   Future<Result<ListingVehicleProfile>> getProfile(
     ListingVehicleProfileQuery query,
   ) async {

@@ -5,6 +5,7 @@ import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
@@ -29,6 +30,7 @@ final class ListingFormController extends ChangeNotifier {
   ListingDraft draft = const ListingDraft();
   List<ListingCatalogOption> makes = const [];
   List<ListingCatalogOption> models = const [];
+  List<ListingCatalogOption> colors = const [];
   ListingVehicleProfile profile = const ListingVehicleProfile();
   AppFailure? failure;
   bool loadingMakes = false;
@@ -47,8 +49,16 @@ final class ListingFormController extends ChangeNotifier {
 
   bool get canContinueCommercialStep => draft.commercial.isValid;
 
+  bool get canContinueContactStep => draft.contact.isValid;
+
   Future<void> updateCommercial(ListingCommercialDetails value) async {
     draft = draft.copyWith(commercial: value);
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  Future<void> updateContact(ListingContactDetails value) async {
+    draft = draft.copyWith(contact: value);
     await _persistDraft();
     notifyListeners();
   }
@@ -71,6 +81,27 @@ final class ListingFormController extends ChangeNotifier {
         failure = nextFailure;
     }
     loadingMakes = false;
+    notifyListeners();
+
+    final colorsResult = await _catalog.getColors();
+    switch (colorsResult) {
+      case Success(value: final loaded):
+        colors = loaded;
+        if (!_contains(loaded, draft.contact.colorId)) {
+          draft = draft.copyWith(
+            contact: ListingContactDetails(
+              contactName: draft.contact.contactName,
+              contactPhone: draft.contact.contactPhone,
+              contactEmail: draft.contact.contactEmail,
+              location: draft.contact.location,
+              description: draft.contact.description,
+            ),
+          );
+          await _persistDraft();
+        }
+      case Failure(failure: final nextFailure):
+        failure = nextFailure;
+    }
     notifyListeners();
 
     if (draft.makeId != null) await _loadModels(draft.makeId!);
