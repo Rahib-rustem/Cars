@@ -7,6 +7,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_opt
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_step.dart';
 
@@ -56,6 +57,11 @@ final class _Catalog implements ListingCatalogRepository {
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
       const Success([ListingCatalogOption(id: 'x5', name: 'X5')]);
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => const Success(ListingVehicleProfile());
 }
 
 final class _Drafts implements ListingDraftStore {

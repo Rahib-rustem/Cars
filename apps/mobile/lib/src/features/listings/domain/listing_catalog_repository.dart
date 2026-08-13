@@ -1,8 +1,13 @@
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
 
 abstract interface class ListingCatalogRepository {
   Future<Result<List<ListingCatalogOption>>> getMakes();
 
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId);
+
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  );
 }

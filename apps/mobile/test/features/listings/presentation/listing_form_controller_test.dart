@@ -7,6 +7,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_opt
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 
 void main() {
@@ -118,6 +119,11 @@ final class _Catalog implements ListingCatalogRepository {
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
       Success(models[makeId] ?? const []);
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => const Success(ListingVehicleProfile());
 }
 
 final class _DeferredCatalog implements ListingCatalogRepository {
@@ -134,4 +140,9 @@ final class _DeferredCatalog implements ListingCatalogRepository {
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) =>
       makeId == 'bmw' ? bmw.future : audi.future;
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => const Success(ListingVehicleProfile());
 }
