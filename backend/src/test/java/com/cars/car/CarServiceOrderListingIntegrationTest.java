@@ -13,6 +13,8 @@ import com.cars.dealer.SalonStatus;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
+import com.cars.mobile.MobileListingPolicyResponse;
+import com.cars.mobile.MobileListingPolicyService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,6 +45,7 @@ class CarServiceOrderListingIntegrationTest {
     @Autowired private DealerRepository dealerRepository;
     @Autowired private DealerBrandAuthorizationRepository brandAuthorizationRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
+    @Autowired private MobileListingPolicyService mobileListingPolicyService;
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean
     private com.cars.ai.ListingModerationService listingModerationService;
@@ -73,6 +76,19 @@ class CarServiceOrderListingIntegrationTest {
                 .lastName("Tester")
                 .phone("+99451" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
                 .role(Role.DEALER)
+                .build());
+        createdUserIds.add(user.getId());
+        return user;
+    }
+
+    private User newBuyer() {
+        User user = userRepository.save(User.builder()
+                .email("order-buyer-test-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("Personal")
+                .lastName("Seller")
+                .phone("+99450" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                .role(Role.BUYER)
                 .build());
         createdUserIds.add(user.getId());
         return user;
@@ -171,5 +187,41 @@ class CarServiceOrderListingIntegrationTest {
         ApiException ex = assertThrows(ApiException.class,
                 () -> carService.createCar(orderRequest("Hyundai"), user.getId()));
         assertEquals(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED, ex.getErrorCode());
+    }
+
+    @Test
+    void buyer_showroom_importer_matrix_matchesMobilePolicyAndServerEnforcement() {
+        User buyer = newBuyer();
+        MobileListingPolicyResponse buyerPolicy = mobileListingPolicyService.getPolicy(buyer);
+        assertEquals(MobileListingPolicyResponse.SellerType.PERSONAL, buyerPolicy.sellerType());
+        assertTrue(buyerPolicy.listingCreationAllowed());
+        assertTrue(buyerPolicy.eligibleOrderMakes().isEmpty());
+        ApiException buyerOrderError = assertThrows(ApiException.class,
+                () -> carService.createCar(orderRequest("Kia"), buyer.getId()));
+        assertEquals(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED, buyerOrderError.getErrorCode());
+
+        User showroomUser = newDealerUser();
+        Dealer showroom = newDealer(showroomUser, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        grantOrderListingAuthorization(showroom, "Hyundai");
+        User persistedShowroom = userRepository.findById(showroomUser.getId()).orElseThrow();
+        MobileListingPolicyResponse showroomPolicy = mobileListingPolicyService.getPolicy(persistedShowroom);
+        assertEquals(MobileListingPolicyResponse.SellerType.SHOWROOM, showroomPolicy.sellerType());
+        assertEquals(List.of("Hyundai"), showroomPolicy.eligibleOrderMakes());
+        assertTrue(Boolean.TRUE.equals(
+                carService.createCar(orderRequest("Hyundai"), showroomUser.getId()).getAvailableByOrder()));
+
+        User importerUser = newDealerUser();
+        Dealer importer = newDealer(importerUser, DealerBusinessType.IMPORTER, SalonStatus.NONE);
+        grantOrderListingAuthorization(importer, "Kia");
+        User persistedImporter = userRepository.findById(importerUser.getId()).orElseThrow();
+        MobileListingPolicyResponse importerPolicy = mobileListingPolicyService.getPolicy(persistedImporter);
+        assertEquals(MobileListingPolicyResponse.SellerType.IMPORTER, importerPolicy.sellerType());
+        assertTrue(importerPolicy.orderListingRequired());
+        assertEquals(List.of("Kia"), importerPolicy.eligibleOrderMakes());
+
+        CreateCarRequest importerRequest = orderRequest("Kia");
+        importerRequest.setAvailableByOrder(false);
+        assertTrue(Boolean.TRUE.equals(
+                carService.createCar(importerRequest, importerUser.getId()).getAvailableByOrder()));
     }
 }
