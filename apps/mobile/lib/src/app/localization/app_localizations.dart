@@ -357,6 +357,126 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Paylaşma panelini açmaq mümkün olmadı.'**
   String get detailShareError;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In az, this message translates to:
+  /// **'Daxil ol'**
+  String get authSignIn;
+
+  /// No description provided for @authTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesaba giriş'**
+  String get authTitle;
+
+  /// No description provided for @authPhoneHeadline.
+  ///
+  /// In az, this message translates to:
+  /// **'Mobil nömrənizi daxil edin'**
+  String get authPhoneHeadline;
+
+  /// No description provided for @authCodeHeadline.
+  ///
+  /// In az, this message translates to:
+  /// **'SMS kodunu təsdiqləyin'**
+  String get authCodeHeadline;
+
+  /// No description provided for @authDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabınıza təhlükəsiz giriş üçün birdəfəlik SMS kodu göndərəcəyik.'**
+  String get authDescription;
+
+  /// No description provided for @authPhoneLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Mobil nömrə'**
+  String get authPhoneLabel;
+
+  /// No description provided for @authPhoneInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Düzgün mobil nömrə daxil edin.'**
+  String get authPhoneInvalid;
+
+  /// No description provided for @authSendCode.
+  ///
+  /// In az, this message translates to:
+  /// **'Kodu göndər'**
+  String get authSendCode;
+
+  /// No description provided for @authCodeSent.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod {phone} nömrəsinə göndərildi.'**
+  String authCodeSent(String phone);
+
+  /// No description provided for @authChangePhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Nömrəni dəyiş'**
+  String get authChangePhone;
+
+  /// No description provided for @authResendCode.
+  ///
+  /// In az, this message translates to:
+  /// **'Kodu yenidən göndər'**
+  String get authResendCode;
+
+  /// No description provided for @authCodeLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'6 rəqəmli kod'**
+  String get authCodeLabel;
+
+  /// No description provided for @authCodeInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'6 rəqəmli kodu tam daxil edin.'**
+  String get authCodeInvalid;
+
+  /// No description provided for @authVerify.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiqlə'**
+  String get authVerify;
+
+  /// No description provided for @authOtpInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod yanlışdır. Yenidən yoxlayın.'**
+  String get authOtpInvalid;
+
+  /// No description provided for @authOtpExpired.
+  ///
+  /// In az, this message translates to:
+  /// **'Kodun vaxtı keçib. Yeni kod tələb edin.'**
+  String get authOtpExpired;
+
+  /// No description provided for @authOtpLimit.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod cəhdlərinin limiti bitib. Yeni kod tələb edin.'**
+  String get authOtpLimit;
+
+  /// No description provided for @authOtpRateLimit.
+  ///
+  /// In az, this message translates to:
+  /// **'Çox sayda sorğu göndərildi. Bir qədər gözləyin.'**
+  String get authOtpRateLimit;
+
+  /// No description provided for @authUnexpectedError.
+  ///
+  /// In az, this message translates to:
+  /// **'Giriş zamanı xəta baş verdi. Yenidən yoxlayın.'**
+  String get authUnexpectedError;
+
+  /// No description provided for @authDismiss.
+  ///
+  /// In az, this message translates to:
+  /// **'Bağla'**
+  String get authDismiss;
 }
 
 class _AppLocalizationsDelegate

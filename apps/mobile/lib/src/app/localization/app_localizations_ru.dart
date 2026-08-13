@@ -143,4 +143,67 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailShareError => 'Не удалось открыть меню «Поделиться».';
+
+  @override
+  String get authSignIn => 'Войти';
+
+  @override
+  String get authTitle => 'Вход в аккаунт';
+
+  @override
+  String get authPhoneHeadline => 'Введите номер телефона';
+
+  @override
+  String get authCodeHeadline => 'Подтвердите SMS-код';
+
+  @override
+  String get authDescription =>
+      'Мы отправим одноразовый SMS-код для безопасного входа в аккаунт.';
+
+  @override
+  String get authPhoneLabel => 'Номер телефона';
+
+  @override
+  String get authPhoneInvalid => 'Введите корректный номер телефона.';
+
+  @override
+  String get authSendCode => 'Отправить код';
+
+  @override
+  String authCodeSent(String phone) {
+    return 'Код отправлен на номер $phone.';
+  }
+
+  @override
+  String get authChangePhone => 'Изменить номер';
+
+  @override
+  String get authResendCode => 'Отправить код повторно';
+
+  @override
+  String get authCodeLabel => '6-значный код';
+
+  @override
+  String get authCodeInvalid => 'Введите полный 6-значный код.';
+
+  @override
+  String get authVerify => 'Подтвердить';
+
+  @override
+  String get authOtpInvalid => 'Неверный код. Проверьте и повторите.';
+
+  @override
+  String get authOtpExpired => 'Срок действия кода истёк. Запросите новый.';
+
+  @override
+  String get authOtpLimit => 'Лимит попыток исчерпан. Запросите новый код.';
+
+  @override
+  String get authOtpRateLimit => 'Слишком много запросов. Подождите немного.';
+
+  @override
+  String get authUnexpectedError => 'Не удалось войти. Повторите попытку.';
+
+  @override
+  String get authDismiss => 'Закрыть';
 }

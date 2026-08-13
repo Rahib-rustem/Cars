@@ -7,6 +7,7 @@ import 'package:avtoline_mobile/src/features/home/presentation/home_screen.dart'
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/otp/otp_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -64,4 +65,12 @@ class CatalogDetailRoute extends GoRouteData with $CatalogDetailRoute {
   Widget build(BuildContext context, GoRouterState state) {
     return CatalogDetailScreen(listingId: listingId);
   }
+}
+
+@TypedGoRoute<OtpRoute>(path: '/auth/otp')
+class OtpRoute extends GoRouteData with $OtpRoute {
+  const OtpRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const OtpScreen();
 }

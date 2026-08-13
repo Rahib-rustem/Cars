@@ -7,12 +7,12 @@
 - [x] Home/katalog, filter, pagination və listing detail repository-ləri yazılsın.
 - [x] Loading, skeleton, empty, retry, offline və partial-data vəziyyətləri hazırlansın.
 - [x] Şəkil cache-i memory/disk limitləri ilə qurulsun; video lifecycle idarə edilsin.
-- [ ] Telefon reveal və share/deep-link davranışı test edilsin.
+- [x] Telefon reveal və share/deep-link davranışı test edilsin.
 
 ## Auth
 
-- [ ] SMS OTP send/verify UX-i rate-limit və expiry mesajları ilə yazılsın.
-- [ ] Access token yalnız memory-də, refresh token secure storage-da saxlanılsın.
+- [x] SMS OTP send/verify UX-i rate-limit və expiry mesajları ilə yazılsın.
+- [x] Access token yalnız memory-də, refresh token secure storage-da saxlanılsın.
 - [ ] Single-flight refresh və concurrent 401 replay təhlükəsiz qurulsun.
 - [ ] Logout, revoke, expired refresh və disabled account axınları yazılsın.
 - [ ] App restart/background/foreground session testləri əlavə edilsin.

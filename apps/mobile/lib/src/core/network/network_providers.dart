@@ -14,14 +14,17 @@ final accessTokenStoreProvider = Provider<AccessTokenStore>((ref) {
   return AccessTokenStore();
 });
 
-final refreshTokenStoreProvider = Provider<RefreshTokenStore>((ref) {
-  const storage = FlutterSecureStorage(
+final secureStorageProvider = Provider<FlutterSecureStorage>((ref) {
+  return const FlutterSecureStorage(
     aOptions: AndroidOptions(),
     iOptions: IOSOptions(
       accessibility: KeychainAccessibility.first_unlock_this_device,
     ),
   );
-  return SecureRefreshTokenStore(storage);
+});
+
+final refreshTokenStoreProvider = Provider<RefreshTokenStore>((ref) {
+  return SecureRefreshTokenStore(ref.watch(secureStorageProvider));
 });
 
 final networkMonitorProvider = Provider<NetworkMonitor>((ref) {

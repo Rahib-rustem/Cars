@@ -143,4 +143,70 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailShareError => 'Paylaşma panelini açmaq mümkün olmadı.';
+
+  @override
+  String get authSignIn => 'Daxil ol';
+
+  @override
+  String get authTitle => 'Hesaba giriş';
+
+  @override
+  String get authPhoneHeadline => 'Mobil nömrənizi daxil edin';
+
+  @override
+  String get authCodeHeadline => 'SMS kodunu təsdiqləyin';
+
+  @override
+  String get authDescription =>
+      'Hesabınıza təhlükəsiz giriş üçün birdəfəlik SMS kodu göndərəcəyik.';
+
+  @override
+  String get authPhoneLabel => 'Mobil nömrə';
+
+  @override
+  String get authPhoneInvalid => 'Düzgün mobil nömrə daxil edin.';
+
+  @override
+  String get authSendCode => 'Kodu göndər';
+
+  @override
+  String authCodeSent(String phone) {
+    return 'Kod $phone nömrəsinə göndərildi.';
+  }
+
+  @override
+  String get authChangePhone => 'Nömrəni dəyiş';
+
+  @override
+  String get authResendCode => 'Kodu yenidən göndər';
+
+  @override
+  String get authCodeLabel => '6 rəqəmli kod';
+
+  @override
+  String get authCodeInvalid => '6 rəqəmli kodu tam daxil edin.';
+
+  @override
+  String get authVerify => 'Təsdiqlə';
+
+  @override
+  String get authOtpInvalid => 'Kod yanlışdır. Yenidən yoxlayın.';
+
+  @override
+  String get authOtpExpired => 'Kodun vaxtı keçib. Yeni kod tələb edin.';
+
+  @override
+  String get authOtpLimit =>
+      'Kod cəhdlərinin limiti bitib. Yeni kod tələb edin.';
+
+  @override
+  String get authOtpRateLimit =>
+      'Çox sayda sorğu göndərildi. Bir qədər gözləyin.';
+
+  @override
+  String get authUnexpectedError =>
+      'Giriş zamanı xəta baş verdi. Yenidən yoxlayın.';
+
+  @override
+  String get authDismiss => 'Bağla';
 }

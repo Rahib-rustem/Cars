@@ -1,0 +1,49 @@
+import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/otp/widgets/otp_code_form.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/otp/widgets/otp_phone_form.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('phone and code forms render at 320px without overflow', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      _app(OtpPhoneForm(loading: false, onSubmit: (_) {})),
+    );
+    expect(find.text('Mobil nömrə'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(
+      _app(
+        OtpCodeForm(
+          phone: '+994501234567',
+          loading: false,
+          onSubmit: (_) {},
+          onEditPhone: () {},
+          onResend: () {},
+        ),
+      ),
+    );
+    expect(find.text('6 rəqəmli kod'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}
+
+Widget _app(Widget child) => MaterialApp(
+  locale: const Locale('az'),
+  theme: AppTheme.light(),
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: Scaffold(
+    body: SafeArea(
+      child: Padding(padding: const EdgeInsets.all(16), child: child),
+    ),
+  ),
+);

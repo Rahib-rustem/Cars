@@ -39,6 +39,11 @@ class HomeScreen extends StatelessWidget {
                     onPressed: () => const CatalogRoute().go(context),
                     child: Text(context.l10n.browseListings),
                   ),
+                  const SizedBox(height: AppSpacing.sm),
+                  OutlinedButton(
+                    onPressed: () => const OtpRoute().go(context),
+                    child: Text(context.l10n.authSignIn),
+                  ),
                 ],
               ),
             ),

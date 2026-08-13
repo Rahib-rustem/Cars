@@ -142,4 +142,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailShareError => 'Unable to open the share sheet.';
+
+  @override
+  String get authSignIn => 'Sign in';
+
+  @override
+  String get authTitle => 'Sign in';
+
+  @override
+  String get authPhoneHeadline => 'Enter your mobile number';
+
+  @override
+  String get authCodeHeadline => 'Verify the SMS code';
+
+  @override
+  String get authDescription =>
+      'We will send a one-time SMS code for secure access to your account.';
+
+  @override
+  String get authPhoneLabel => 'Mobile number';
+
+  @override
+  String get authPhoneInvalid => 'Enter a valid mobile number.';
+
+  @override
+  String get authSendCode => 'Send code';
+
+  @override
+  String authCodeSent(String phone) {
+    return 'A code was sent to $phone.';
+  }
+
+  @override
+  String get authChangePhone => 'Change number';
+
+  @override
+  String get authResendCode => 'Resend code';
+
+  @override
+  String get authCodeLabel => '6-digit code';
+
+  @override
+  String get authCodeInvalid => 'Enter the complete 6-digit code.';
+
+  @override
+  String get authVerify => 'Verify';
+
+  @override
+  String get authOtpInvalid => 'The code is incorrect. Check and try again.';
+
+  @override
+  String get authOtpExpired => 'The code has expired. Request a new one.';
+
+  @override
+  String get authOtpLimit =>
+      'The attempt limit was reached. Request a new code.';
+
+  @override
+  String get authOtpRateLimit =>
+      'Too many requests. Please wait before trying again.';
+
+  @override
+  String get authUnexpectedError => 'Sign-in failed. Please try again.';
+
+  @override
+  String get authDismiss => 'Dismiss';
 }
