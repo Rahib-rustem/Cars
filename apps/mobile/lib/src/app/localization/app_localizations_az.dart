@@ -377,6 +377,16 @@ class AppLocalizationsAz extends AppLocalizations {
   String get notificationsEnable => 'Bildirişləri aktiv et';
 
   @override
+  String get notificationsEnabled => 'Bildirişlər aktivdir';
+
+  @override
+  String get notificationsDenied =>
+      'Bildirişlər sistem tənzimləmələrində bloklanıb.';
+
+  @override
+  String get notificationsOpenSettings => 'Tənzimləmələri aç';
+
+  @override
   String get telemetryConsentTitle => 'Diaqnostika məlumatlarını paylaş';
 
   @override

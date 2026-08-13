@@ -51,15 +51,28 @@ public class InquiryService {
 
     @Transactional
     public Inquiry postMessage(Long inquiryId, String body, User user) {
+        return postMessage(inquiryId, body, user, null);
+    }
+
+    @Transactional
+    public Inquiry postMessage(Long inquiryId, String body, User user, String submissionKey) {
         if (user == null) {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
+        if (submissionKey != null) {
+            InquiryMessage existing = inquiryMessageRepository
+                    .findByMobileSubmissionUserIdAndMobileSubmissionKey(user.getId(), submissionKey)
+                    .orElse(null);
+            if (existing != null) {
+                return reloadWithMessages(existing.getInquiry().getId());
+            }
         }
         String text = requireBody(body);
         Inquiry thread = inquiryRepository.findById(inquiryId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.INQUIRY_NOT_FOUND, "id", inquiryId));
 
         InquirySender role = resolveSenderRole(thread, user);
-        appendMessage(thread, role, text);
+        appendMessage(thread, role, text, user.getId(), submissionKey);
         return reloadWithMessages(thread.getId());
     }
 
@@ -183,13 +196,29 @@ public class InquiryService {
     }
 
     private void appendMessage(Inquiry thread, InquirySender sender, String text) {
+        appendMessage(thread, sender, text, null, null);
+    }
+
+    private void appendMessage(
+            Inquiry thread,
+            InquirySender sender,
+            String text,
+            Long submissionUserId,
+            String submissionKey
+    ) {
         LocalDateTime now = LocalDateTime.now();
         InquiryMessage msg = InquiryMessage.builder()
                 .inquiry(thread)
                 .sender(sender)
                 .body(text)
+                .mobileSubmissionUserId(submissionUserId)
+                .mobileSubmissionKey(submissionKey)
                 .build();
-        inquiryMessageRepository.save(msg);
+        if (submissionKey == null) {
+            inquiryMessageRepository.save(msg);
+        } else {
+            inquiryMessageRepository.saveAndFlush(msg);
+        }
 
         thread.setMessage(text);
         thread.setLastMessageAt(now);

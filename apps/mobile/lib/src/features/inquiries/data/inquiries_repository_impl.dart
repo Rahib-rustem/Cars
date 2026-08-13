@@ -28,8 +28,13 @@ final class InquiriesRepositoryImpl implements InquiriesRepository {
       _guard(() async => _thread(await _remote.detail(id)));
 
   @override
-  Future<Result<InquiryThread>> sendMessage(int id, String message) =>
-      _guard(() async => _thread(await _remote.send(id, message.trim())));
+  Future<Result<InquiryThread>> sendMessage(
+    int id,
+    String message,
+    String submissionKey,
+  ) => _guard(
+    () async => _thread(await _remote.send(id, message.trim(), submissionKey)),
+  );
 
   @override
   Future<Result<InquiryThread>> createInquiry(int listingId, String message) =>

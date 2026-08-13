@@ -31,7 +31,7 @@ void main() {
       // TODO
     });
 
-    //Future<InquiryResponse> send(int id, SendInquiryRequest sendInquiryRequest) async
+    //Future<InquiryResponse> send(int id, String idempotencyKey, SendInquiryRequest sendInquiryRequest) async
     test('test send', () async {
       // TODO
     });

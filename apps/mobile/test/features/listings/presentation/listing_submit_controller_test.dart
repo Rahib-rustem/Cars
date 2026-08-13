@@ -125,6 +125,8 @@ final class _Drafts implements ListingDraftStore {
   @override
   Future<void> clear(int ownerId, {int? listingId}) async => cleared = true;
   @override
+  Future<void> clearAllForOwner(int ownerId) async => cleared = true;
+  @override
   Future<ListingDraft?> read(int ownerId, {int? listingId}) async => null;
   @override
   Future<void> write(int ownerId, ListingDraft draft, {int? listingId}) async {}

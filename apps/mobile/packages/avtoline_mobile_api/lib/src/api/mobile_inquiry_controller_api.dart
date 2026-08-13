@@ -422,6 +422,7 @@ class MobileInquiryControllerApi {
   ///
   /// Parameters:
   /// * [id]
+  /// * [idempotencyKey]
   /// * [sendInquiryRequest]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -434,6 +435,7 @@ class MobileInquiryControllerApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<InquiryResponse>> send({
     required int id,
+    required String idempotencyKey,
     required SendInquiryRequest sendInquiryRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -450,7 +452,10 @@ class MobileInquiryControllerApi {
     );
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        ...?headers,
+      },
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,

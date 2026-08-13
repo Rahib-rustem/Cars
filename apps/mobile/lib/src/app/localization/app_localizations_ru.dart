@@ -381,6 +381,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notificationsEnable => 'Включить уведомления';
 
   @override
+  String get notificationsEnabled => 'Уведомления включены';
+
+  @override
+  String get notificationsDenied =>
+      'Уведомления заблокированы в настройках системы.';
+
+  @override
+  String get notificationsOpenSettings => 'Открыть настройки';
+
+  @override
   String get telemetryConsentTitle => 'Отправлять диагностику';
 
   @override

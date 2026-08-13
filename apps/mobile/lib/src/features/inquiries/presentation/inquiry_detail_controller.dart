@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -6,14 +9,18 @@ import 'package:avtoline_mobile/src/features/inquiries/domain/inquiries_reposito
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
 
 final class InquiryDetailController extends ChangeNotifier {
-  InquiryDetailController(this._repository, this.id);
+  InquiryDetailController(this._repository, this.id, {Random? random})
+    : _random = random ?? Random.secure();
   final InquiriesRepository _repository;
   final int id;
+  final Random _random;
 
   InquiryThread? thread;
   AppFailure? failure;
   bool loading = false;
   bool sending = false;
+  String? _pendingBody;
+  String? _pendingSubmissionKey;
 
   Future<void> load() async {
     if (loading) return;
@@ -38,11 +45,14 @@ final class InquiryDetailController extends ChangeNotifier {
     sending = true;
     failure = null;
     notifyListeners();
-    final result = await _repository.sendMessage(id, text);
+    final submissionKey = _submissionKeyFor(text);
+    final result = await _repository.sendMessage(id, text, submissionKey);
     sending = false;
     switch (result) {
       case Success(value: final value):
         thread = value;
+        _pendingBody = null;
+        _pendingSubmissionKey = null;
         notifyListeners();
         return true;
       case Failure(failure: final value):
@@ -50,6 +60,25 @@ final class InquiryDetailController extends ChangeNotifier {
         notifyListeners();
         return false;
     }
+  }
+
+  /// Reuses the same idempotency key while the user retries the same
+  /// message (e.g. after a timeout), so a retry can't create a duplicate
+  /// message server-side. A new message gets a fresh key.
+  String _submissionKeyFor(String text) {
+    final pendingKey = _pendingSubmissionKey;
+    if (_pendingBody == text && pendingKey != null) {
+      return pendingKey;
+    }
+    final key = _newSubmissionKey();
+    _pendingBody = text;
+    _pendingSubmissionKey = key;
+    return key;
+  }
+
+  String _newSubmissionKey() {
+    final bytes = List<int>.generate(24, (_) => _random.nextInt(256));
+    return base64UrlEncode(bytes).replaceAll('=', '');
   }
 
   Future<void> _markRead() async {

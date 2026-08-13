@@ -132,4 +132,28 @@ void main() {
     expect((await store.read(42))?.makeName, 'BMW');
     expect((await store.read(42, listingId: 7))?.makeName, 'Audi');
   });
+
+  test(
+    'clearAllForOwner removes every current and legacy draft key for that owner only',
+    () async {
+      const storage = FlutterSecureStorage();
+      FlutterSecureStorage.setMockInitialValues({
+        'listing_draft_v8_owner_42_create': '{}',
+        'listing_draft_v8_owner_42_edit_7': '{}',
+        'listing_draft_v3_owner_42': '{}',
+        'listing_draft_v8_owner_99_create': '{}',
+      });
+      final store = SecureListingDraftStore(storage);
+
+      await store.clearAllForOwner(42);
+
+      expect(await storage.read(key: 'listing_draft_v8_owner_42_create'), isNull);
+      expect(await storage.read(key: 'listing_draft_v8_owner_42_edit_7'), isNull);
+      expect(await storage.read(key: 'listing_draft_v3_owner_42'), isNull);
+      expect(
+        await storage.read(key: 'listing_draft_v8_owner_99_create'),
+        isNotNull,
+      );
+    },
+  );
 }

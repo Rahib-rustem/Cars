@@ -9,6 +9,9 @@ import 'package:avtoline_mobile/src/features/profile/presentation/profile_provid
 import 'package:avtoline_mobile/src/features/profile/presentation/widgets/profile_form.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/widgets/account_deletion_card.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
+import 'package:avtoline_mobile/src/core/telemetry/telemetry_providers.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -44,7 +47,7 @@ class ProfileScreen extends ConsumerWidget {
                   deleting: controller.deleting,
                   onSendCode: controller.sendDeletionOtp,
                   onDelete: controller.deleteAccount,
-                  onDeleted: () => _finishDeletion(context, ref),
+                  onDeleted: () => _finishDeletion(context, ref, profile.id),
                 ),
               ] else
                 _LoadError(onRetry: controller.load),
@@ -62,7 +65,14 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _finishDeletion(BuildContext context, WidgetRef ref) async {
+  Future<void> _finishDeletion(
+    BuildContext context,
+    WidgetRef ref,
+    int ownerId,
+  ) async {
+    await ref.read(pushLifecycleCoordinatorProvider).revoke();
+    await ref.read(listingDraftStoreProvider).clearAllForOwner(ownerId);
+    await ref.read(telemetryConsentStoreProvider).clear();
     await ref.read(sessionControllerProvider).accountDeleted();
     if (context.mounted) const HomeRoute().go(context);
   }

@@ -5,6 +5,8 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/notifications/application/push_lifecycle_coordinator.dart';
+import 'package:avtoline_mobile/src/features/notifications/domain/push_permission.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 
@@ -84,11 +86,8 @@ class HomeScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    OutlinedButton.icon(
-                      onPressed: () =>
-                          ref.read(pushLifecycleCoordinatorProvider).enable(),
-                      icon: const Icon(Icons.notifications_outlined),
-                      label: Text(context.l10n.notificationsEnable),
+                    _PushPermissionStatus(
+                      coordinator: ref.read(pushLifecycleCoordinatorProvider),
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     OutlinedButton(
@@ -115,4 +114,48 @@ class HomeScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _PushPermissionStatus extends ConsumerWidget {
+  const _PushPermissionStatus({required this.coordinator});
+
+  final PushLifecycleCoordinator coordinator;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ValueListenableBuilder<PushPermission?>(
+        valueListenable: coordinator.status,
+        builder: (context, permission, _) => switch (permission) {
+          PushPermission.authorized || PushPermission.provisional => Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.notifications_active_outlined,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Text(context.l10n.notificationsEnabled),
+            ],
+          ),
+          PushPermission.denied => Column(
+            children: [
+              Text(
+                context.l10n.notificationsDenied,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              OutlinedButton.icon(
+                onPressed: () => ref.read(appSettingsLauncherProvider).open(),
+                icon: const Icon(Icons.settings_outlined),
+                label: Text(context.l10n.notificationsOpenSettings),
+              ),
+            ],
+          ),
+          PushPermission.notDetermined || null => OutlinedButton.icon(
+            onPressed: () => coordinator.enable(),
+            icon: const Icon(Icons.notifications_outlined),
+            label: Text(context.l10n.notificationsEnable),
+          ),
+        },
+      );
 }

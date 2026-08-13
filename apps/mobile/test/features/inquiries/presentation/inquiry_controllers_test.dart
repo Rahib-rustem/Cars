@@ -64,11 +64,50 @@ void main() {
     final first = controller.send(' Salam ');
     expect(controller.sending, isTrue);
     expect(await controller.send('duplicate'), isFalse);
-    expect(repository.sent, [(1, 'Salam')]);
+    expect(repository.sent, hasLength(1));
+    expect(repository.sent.single.$1, 1);
+    expect(repository.sent.single.$2, 'Salam');
     pending.complete(const Failure(NetworkFailure()));
 
     expect(await first, isFalse);
     expect(controller.failure, isA<NetworkFailure>());
+  });
+
+  test(
+    'retrying the same message after a failure reuses the idempotency key',
+    (() async {
+      var callCount = 0;
+      final repository =
+          _InquiriesRepository(detail: const Success(_readThread1))
+            ..sendResultOverride = () {
+              callCount++;
+              return callCount == 1
+                  ? const Failure(NetworkFailure())
+                  : const Success(_readThread1);
+            };
+      final controller = InquiryDetailController(repository, 1);
+      await controller.load();
+
+      expect(await controller.send('Salam'), isFalse);
+      expect(await controller.send('Salam'), isTrue);
+
+      expect(repository.sent, hasLength(2));
+      expect(repository.sent[0].$3, repository.sent[1].$3);
+    }),
+  );
+
+  test('sending a different message after success uses a fresh key', () async {
+    final repository = _InquiriesRepository(
+      detail: const Success(_readThread1),
+    );
+    final controller = InquiryDetailController(repository, 1);
+    await controller.load();
+
+    expect(await controller.send('Salam'), isTrue);
+    expect(await controller.send('Necəsən'), isTrue);
+
+    expect(repository.sent, hasLength(2));
+    expect(repository.sent[0].$3, isNot(repository.sent[1].$3));
   });
 }
 
@@ -108,8 +147,9 @@ final class _InquiriesRepository implements InquiriesRepository {
   final Result<InquiryThread> detail;
   final Result<InquiryThread> marked;
   final Completer<Result<InquiryThread>>? pendingSend;
+  Result<InquiryThread> Function()? sendResultOverride;
   final List<int> markedIds = [];
-  final List<(int, String)> sent = [];
+  final List<(int, String, String)> sent = [];
   int pageIndex = 0;
 
   @override
@@ -126,8 +166,15 @@ final class _InquiriesRepository implements InquiriesRepository {
   }
 
   @override
-  Future<Result<InquiryThread>> sendMessage(int id, String message) {
-    sent.add((id, message));
+  Future<Result<InquiryThread>> sendMessage(
+    int id,
+    String message,
+    String submissionKey,
+  ) {
+    sent.add((id, message, submissionKey));
+    if (sendResultOverride case final override?) {
+      return Future.value(override());
+    }
     return pendingSend?.future ?? Future.value(const Success(_readThread1));
   }
 

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/notifications/data/push_messaging_gateway.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/push_device_repository.dart';
@@ -28,6 +30,10 @@ final class PushLifecycleCoordinator {
   bool _ready = false;
   bool _syncing = false;
 
+  /// Last known OS permission state, for UI branching (granted/denied/not
+  /// yet asked). Null until the first [sync] completes.
+  final ValueNotifier<PushPermission?> status = ValueNotifier(null);
+
   Future<void> start() async {
     if (_ready || !await _messaging.initialize()) return;
     _ready = true;
@@ -46,6 +52,7 @@ final class PushLifecycleCoordinator {
       if (permission == PushPermission.notDetermined && requestPermission) {
         permission = await _messaging.requestPermission();
       }
+      status.value = permission;
       if (permission != PushPermission.authorized &&
           permission != PushPermission.provisional) {
         return;
@@ -84,5 +91,6 @@ final class PushLifecycleCoordinator {
   Future<void> dispose() async {
     _session.removeListener(_sessionChanged);
     await _refreshSubscription?.cancel();
+    status.dispose();
   }
 }

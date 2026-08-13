@@ -73,6 +73,8 @@ final class _Consent implements TelemetryConsentStore {
   Future<bool> read() async => value;
   @override
   Future<void> write(bool enabled) async => value = enabled;
+  @override
+  Future<void> clear() async => value = false;
 }
 
 final class _Backend implements TelemetryBackend {

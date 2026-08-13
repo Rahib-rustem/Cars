@@ -1,5 +1,7 @@
 package com.cars.mobile;
 
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.inquiry.Inquiry;
 import com.cars.inquiry.InquiryResponse;
 import com.cars.inquiry.InquiryService;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,6 +33,7 @@ public class MobileInquiryController {
     private static final int MAX_PAGE_SIZE = 50;
 
     private final InquiryService inquiryService;
+    private final MobileInquirySubmissionService submissionService;
     private final WsTicketStore wsTicketStore;
 
     @GetMapping
@@ -73,10 +77,14 @@ public class MobileInquiryController {
     @PostMapping("/{id}/messages")
     public ResponseEntity<InquiryResponse> send(
             @PathVariable Long id,
+            @RequestHeader("Idempotency-Key") String submissionKey,
             @Valid @RequestBody SendInquiryRequest request,
             @AuthenticationPrincipal User user
     ) {
-        Inquiry inquiry = inquiryService.postMessage(id, request.getMessage(), user);
+        if (!submissionKey.matches("^[A-Za-z0-9_-]{16,64}$")) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_FAILED);
+        }
+        Inquiry inquiry = submissionService.send(id, request.getMessage(), user, submissionKey);
         return ResponseEntity.ok(InquiryResponse.from(inquiry, inquiryService.viewerRole(inquiry, user)));
     }
 

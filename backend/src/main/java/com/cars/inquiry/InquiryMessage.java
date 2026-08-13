@@ -32,6 +32,12 @@ public class InquiryMessage {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String body;
 
+    @Column(name = "mobile_submission_key", length = 64)
+    private String mobileSubmissionKey;
+
+    @Column(name = "mobile_submission_user_id")
+    private Long mobileSubmissionUserId;
+
     @CreatedDate
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

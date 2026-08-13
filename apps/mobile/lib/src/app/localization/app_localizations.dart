@@ -784,6 +784,24 @@ abstract class AppLocalizations {
   /// **'Bildirişləri aktiv et'**
   String get notificationsEnable;
 
+  /// No description provided for @notificationsEnabled.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişlər aktivdir'**
+  String get notificationsEnabled;
+
+  /// No description provided for @notificationsDenied.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişlər sistem tənzimləmələrində bloklanıb.'**
+  String get notificationsDenied;
+
+  /// No description provided for @notificationsOpenSettings.
+  ///
+  /// In az, this message translates to:
+  /// **'Tənzimləmələri aç'**
+  String get notificationsOpenSettings;
+
   /// No description provided for @telemetryConsentTitle.
   ///
   /// In az, this message translates to:

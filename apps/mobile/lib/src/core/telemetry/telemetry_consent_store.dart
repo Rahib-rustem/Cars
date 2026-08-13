@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 abstract interface class TelemetryConsentStore {
   Future<bool> read();
   Future<void> write(bool enabled);
+  Future<void> clear();
 }
 
 final class SecureTelemetryConsentStore implements TelemetryConsentStore {
@@ -16,4 +17,7 @@ final class SecureTelemetryConsentStore implements TelemetryConsentStore {
   @override
   Future<void> write(bool enabled) =>
       _storage.write(key: _key, value: enabled.toString());
+
+  @override
+  Future<void> clear() => _storage.delete(key: _key);
 }

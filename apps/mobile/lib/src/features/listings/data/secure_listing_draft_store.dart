@@ -66,6 +66,23 @@ final class SecureListingDraftStore implements ListingDraftStore {
   Future<void> clear(int ownerId, {int? listingId}) =>
       _storage.delete(key: _key(ownerId, listingId));
 
+  @override
+  Future<void> clearAllForOwner(int ownerId) async {
+    final ownerPrefixes = [
+      '$_keyPrefix${ownerId}_',
+      for (final legacy in _legacyKeyPrefixes) '$legacy${ownerId}_',
+    ];
+    final ownerExactKeys = {
+      for (final legacy in _legacyKeyPrefixes) '$legacy$ownerId',
+    };
+    final keys = (await _storage.readAll()).keys.toList();
+    for (final key in keys) {
+      if (ownerExactKeys.contains(key) || ownerPrefixes.any(key.startsWith)) {
+        await _storage.delete(key: key);
+      }
+    }
+  }
+
   static String _key(int ownerId, int? listingId) =>
       '$_keyPrefix${ownerId}_${listingId == null ? 'create' : 'edit_$listingId'}';
 }

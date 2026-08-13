@@ -18,6 +18,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,6 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class InquiryServiceTest {
 
     @Autowired private InquiryService inquiryService;
+    @Autowired private InquiryMessageRepository inquiryMessageRepository;
     @Autowired private CarRepository carRepository;
     @Autowired private UserRepository userRepository;
     @Autowired private DealerRepository dealerRepository;
@@ -169,6 +171,61 @@ class InquiryServiceTest {
         Inquiry buyerViewed = inquiryService.markAsRead(thread.getId(), buyer);
         assertTrue(buyerViewed.isBuyerRead());
         assertTrue(buyerViewed.isRead(), "unaffected by the buyer marking their own side read");
+    }
+
+    @Test
+    void postMessage_withSubmissionKey_isIdempotentOnRetry() {
+        User seller = newUser("seller");
+        User buyer = newUser("buyer");
+        Car car = newActiveListing(seller);
+        Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam", buyer);
+
+        Inquiry first = inquiryService.postMessage(
+                thread.getId(), "Bəli, satılır", seller, "retry-key-0001");
+        Inquiry retried = inquiryService.postMessage(
+                thread.getId(), "Bəli, satılır", seller, "retry-key-0001");
+
+        assertEquals(2, first.getMessages().size(), "buyer's opener plus the seller's first reply");
+        assertEquals(
+                2, retried.getMessages().size(), "retry with the same key must not append a second message");
+    }
+
+    @Test
+    void postMessage_withDifferentSubmissionKeys_appendsSeparateMessages() {
+        User seller = newUser("seller");
+        User buyer = newUser("buyer");
+        Car car = newActiveListing(seller);
+        Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam", buyer);
+
+        inquiryService.postMessage(thread.getId(), "Bəli, satılır", seller, "key-a");
+        Inquiry second = inquiryService.postMessage(thread.getId(), "Başqa mesaj", seller, "key-b");
+
+        assertEquals(3, second.getMessages().size());
+    }
+
+    @Test
+    void inquiryMessageRepository_rejectsDuplicateSubmissionKeyForSameUser() {
+        User seller = newUser("seller");
+        User buyer = newUser("buyer");
+        Car car = newActiveListing(seller);
+        Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam", buyer);
+
+        inquiryMessageRepository.saveAndFlush(InquiryMessage.builder()
+                .inquiry(thread)
+                .sender(InquirySender.SELLER)
+                .body("first")
+                .mobileSubmissionUserId(seller.getId())
+                .mobileSubmissionKey("race-key")
+                .build());
+
+        assertThrows(DataIntegrityViolationException.class, () -> inquiryMessageRepository.saveAndFlush(
+                InquiryMessage.builder()
+                        .inquiry(thread)
+                        .sender(InquirySender.SELLER)
+                        .body("second")
+                        .mobileSubmissionUserId(seller.getId())
+                        .mobileSubmissionKey("race-key")
+                        .build()));
     }
 
     @Test

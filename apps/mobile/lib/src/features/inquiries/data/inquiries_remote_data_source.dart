@@ -6,7 +6,7 @@ abstract interface class InquiriesRemoteDataSource {
     required int size,
   });
   Future<InquiryResponse> detail(int id);
-  Future<InquiryResponse> send(int id, String message);
+  Future<InquiryResponse> send(int id, String message, String submissionKey);
   Future<InquiryResponse> create(int listingId, String message);
   Future<InquiryResponse> markRead(int id);
   Future<int> unreadCount();
@@ -29,9 +29,14 @@ final class ApiInquiriesRemoteDataSource implements InquiriesRemoteDataSource {
       _require((await _api.detail(id: id)).data, 'inquiry detail');
 
   @override
-  Future<InquiryResponse> send(int id, String message) async => _require(
+  Future<InquiryResponse> send(
+    int id,
+    String message,
+    String submissionKey,
+  ) async => _require(
     (await _api.send(
       id: id,
+      idempotencyKey: submissionKey,
       sendInquiryRequest: SendInquiryRequest(message: message),
     )).data,
     'inquiry send',

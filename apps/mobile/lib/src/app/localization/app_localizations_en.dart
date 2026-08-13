@@ -379,6 +379,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsEnable => 'Enable notifications';
 
   @override
+  String get notificationsEnabled => 'Notifications are enabled';
+
+  @override
+  String get notificationsDenied =>
+      'Notifications are blocked in system settings.';
+
+  @override
+  String get notificationsOpenSettings => 'Open settings';
+
+  @override
   String get telemetryConsentTitle => 'Share diagnostics';
 
   @override

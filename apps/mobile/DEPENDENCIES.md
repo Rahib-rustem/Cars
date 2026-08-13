@@ -1,6 +1,6 @@
 # Mobile dependency policy and review
 
-Last reviewed: 2026-08-12
+Last reviewed: 2026-08-13
 
 ## Decision
 
@@ -29,6 +29,7 @@ in `pubspec.lock` and must be committed.
 | `flutter_lints` | 6.0.0 | Static-analysis baseline | BSD-style | Current; maintained by the Flutter team. |
 | `build_runner` | 2.15.1 | Code generation | BSD 3-Clause | Latest resolvable version; 2.16.0 requires `meta` newer than Flutter 3.44.9 permits. |
 | `go_router_builder` | 4.4.0 | Typed route generation | BSD-style | Current; maintained by the Flutter team. |
+| `permission_handler` | 13.0.1 | Cross-platform OS settings redirect for the denied push-notification state | MIT | Current; verified publisher (baseflow.com), actively maintained, no open advisories at review time. |
 
 SDK packages (`flutter`, `flutter_localizations`, `flutter_test`, and
 `integration_test`) follow the pinned Flutter 3.44.9 toolchain.

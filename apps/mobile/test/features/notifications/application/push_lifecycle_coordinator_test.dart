@@ -68,6 +68,34 @@ void main() {
 
     expect(devices.revocations, 1);
   });
+
+  test(
+    'status reflects not-determined until permission is requested',
+    () async {
+      session.authenticated(const AuthUser(id: 1, phone: '+994501111111'));
+      await coordinator.start();
+
+      expect(coordinator.status.value, PushPermission.notDetermined);
+    },
+  );
+
+  test('status reflects denied without registering a token', () async {
+    messaging.currentPermission = PushPermission.denied;
+    session.authenticated(const AuthUser(id: 1, phone: '+994501111111'));
+    await coordinator.start();
+    await coordinator.enable();
+
+    expect(coordinator.status.value, PushPermission.denied);
+    expect(devices.registrations, isEmpty);
+  });
+
+  test('status reflects authorized after a successful enable', () async {
+    session.authenticated(const AuthUser(id: 1, phone: '+994501111111'));
+    await coordinator.start();
+    await coordinator.enable();
+
+    expect(coordinator.status.value, PushPermission.authorized);
+  });
 }
 
 final class _Messaging implements PushMessagingGateway {
