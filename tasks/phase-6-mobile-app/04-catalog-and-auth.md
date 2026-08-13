@@ -13,7 +13,7 @@
 
 - [x] SMS OTP send/verify UX-i rate-limit və expiry mesajları ilə yazılsın.
 - [x] Access token yalnız memory-də, refresh token secure storage-da saxlanılsın.
-- [ ] Single-flight refresh və concurrent 401 replay təhlükəsiz qurulsun.
+- [x] Single-flight refresh və concurrent 401 replay təhlükəsiz qurulsun.
 - [ ] Logout, revoke, expired refresh və disabled account axınları yazılsın.
 - [ ] App restart/background/foreground session testləri əlavə edilsin.
 

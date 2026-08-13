@@ -1,7 +1,6 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:avtoline_mobile/src/core/auth/session_store.dart';
 import 'package:avtoline_mobile/src/core/device/app_device_provider.dart';
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/network/network_providers.dart';
@@ -15,13 +14,6 @@ final mobileAuthApiProvider = Provider<MobileAuthApi>(
 
 final authRemoteDataSourceProvider = Provider<AuthRemoteDataSource>(
   (ref) => ApiAuthRemoteDataSource(ref.watch(mobileAuthApiProvider)),
-);
-
-final sessionStoreProvider = Provider<SessionStore>(
-  (ref) => SessionStore(
-    ref.watch(accessTokenStoreProvider),
-    ref.watch(refreshTokenStoreProvider),
-  ),
 );
 
 final authRepositoryProvider = Provider<AuthRepository>(
