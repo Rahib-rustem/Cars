@@ -134,6 +134,12 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
   CatalogFilter lastFilter = const CatalogFilter();
 
   @override
+  Future<List<VehicleMakeResponse>> getMakes() async => const [];
+
+  @override
+  Future<List<VehicleModelResponse>> getModels(String makeId) async => const [];
+
+  @override
   Future<MobileCatalogDetailResponse> getListing(int id) async {
     if (error case final error?) throw error;
     return detail ??

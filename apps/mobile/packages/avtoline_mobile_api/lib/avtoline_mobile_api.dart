@@ -31,3 +31,5 @@ export 'package:avtoline_mobile_api/src/model/otp_send_response.dart';
 export 'package:avtoline_mobile_api/src/model/presign_request.dart';
 export 'package:avtoline_mobile_api/src/model/presign_response.dart';
 export 'package:avtoline_mobile_api/src/model/register_device_request.dart';
+export 'package:avtoline_mobile_api/src/model/vehicle_make_response.dart';
+export 'package:avtoline_mobile_api/src/model/vehicle_model_response.dart';

@@ -15,6 +15,8 @@ import 'package:avtoline_mobile_api/src/model/otp_send_response.dart';
 import 'package:avtoline_mobile_api/src/model/presign_request.dart';
 import 'package:avtoline_mobile_api/src/model/presign_response.dart';
 import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_make_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_model_response.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -88,6 +90,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'RegisterDeviceRequest':
       return RegisterDeviceRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehicleMakeResponse':
+      return VehicleMakeResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehicleModelResponse':
+      return VehicleModelResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     default:
       RegExpMatch? match;

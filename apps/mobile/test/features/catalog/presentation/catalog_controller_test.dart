@@ -5,6 +5,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart'
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -91,6 +92,13 @@ final class _QueuedCatalogRepository implements CatalogRepository {
   final List<int> pages = [];
   final List<CatalogFilter> filters = [];
   int _index = 0;
+
+  @override
+  Future<Result<List<VehicleOption>>> getMakes() async => const Success([]);
+
+  @override
+  Future<Result<List<VehicleOption>>> getModels(String makeId) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) {

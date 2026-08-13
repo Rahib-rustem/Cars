@@ -16,6 +16,16 @@ void main() {
       // TODO
     });
 
+    //Future<List<VehicleMakeResponse>> makes({ String q, int limit }) async
+    test('test makes', () async {
+      // TODO
+    });
+
+    //Future<List<VehicleModelResponse>> models(String makeId, { String q, int limit }) async
+    test('test models', () async {
+      // TODO
+    });
+
     //Future<MobileContactPhoneResponse> revealContactPhone(int id) async
     test('test revealContactPhone', () async {
       // TODO

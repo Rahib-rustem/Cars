@@ -25,6 +25,28 @@ class VehicleCatalogControllerTest {
     }
 
     @Test
+    void mobileCatalog_returnsMakesAndCascadingModels() throws Exception {
+        String makeId = mockMvc.perform(get("/api/mobile/v1/catalog/makes").param("q", "toyota"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").exists())
+                .andExpect(jsonPath("$[0].name").exists())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        String id = new com.fasterxml.jackson.databind.ObjectMapper()
+                .readTree(makeId)
+                .get(0)
+                .get("id")
+                .asText();
+
+        mockMvc.perform(get("/api/mobile/v1/catalog/makes/{makeId}/models", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").exists())
+                .andExpect(jsonPath("$[0].name").exists());
+    }
+
+    @Test
     void meta_returnsColorsAndYears() throws Exception {
         mockMvc.perform(get("/api/vehicle/meta"))
                 .andExpect(status().isOk())

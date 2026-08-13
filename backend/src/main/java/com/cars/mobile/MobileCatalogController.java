@@ -3,6 +3,9 @@ package com.cars.mobile;
 import com.cars.car.CarService;
 import com.cars.car.ContactPhoneRevealService;
 import com.cars.user.User;
+import com.cars.vehicle.VehicleCatalogService;
+import com.cars.vehicle.dto.VehicleMakeResponse;
+import com.cars.vehicle.dto.VehicleModelResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
@@ -16,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/mobile/v1/catalog")
@@ -26,6 +30,24 @@ public class MobileCatalogController {
 
     private final CarService carService;
     private final ContactPhoneRevealService contactPhoneRevealService;
+    private final VehicleCatalogService vehicleCatalogService;
+
+    @GetMapping("/makes")
+    public ResponseEntity<List<VehicleMakeResponse>> makes(
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) Integer limit
+    ) {
+        return ResponseEntity.ok(vehicleCatalogService.searchMakes(q, limit, false));
+    }
+
+    @GetMapping("/makes/{makeId}/models")
+    public ResponseEntity<List<VehicleModelResponse>> models(
+            @PathVariable String makeId,
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) Integer limit
+    ) {
+        return ResponseEntity.ok(vehicleCatalogService.modelsForMake(makeId, q, limit));
+    }
 
     @GetMapping("/listings")
     public ResponseEntity<MobileCatalogPageResponse> listings(

@@ -9,6 +9,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart'
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 import 'package:flutter/material.dart';
@@ -107,6 +108,13 @@ final class _DetailRepository implements CatalogRepository {
   const _DetailRepository(this.detail);
 
   final CatalogDetail detail;
+
+  @override
+  Future<Result<List<VehicleOption>>> getMakes() async => const Success([]);
+
+  @override
+  Future<Result<List<VehicleOption>>> getModels(String makeId) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) async => Success(detail);

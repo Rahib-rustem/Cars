@@ -25,6 +25,8 @@ doc/OtpSendResponse.md
 doc/PresignRequest.md
 doc/PresignResponse.md
 doc/RegisterDeviceRequest.md
+doc/VehicleMakeResponse.md
+doc/VehicleModelResponse.md
 lib/avtoline_mobile_api.dart
 lib/src/api.dart
 lib/src/api/mobile_auth_api.dart
@@ -55,6 +57,8 @@ lib/src/model/otp_send_response.dart
 lib/src/model/presign_request.dart
 lib/src/model/presign_response.dart
 lib/src/model/register_device_request.dart
+lib/src/model/vehicle_make_response.dart
+lib/src/model/vehicle_model_response.dart
 pubspec.yaml
 test/auth_response_test.dart
 test/confirm_upload_request_test.dart
@@ -78,3 +82,5 @@ test/otp_send_response_test.dart
 test/presign_request_test.dart
 test/presign_response_test.dart
 test/register_device_request_test.dart
+test/vehicle_make_response_test.dart
+test/vehicle_model_response_test.dart

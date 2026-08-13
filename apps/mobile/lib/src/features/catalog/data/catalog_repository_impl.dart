@@ -8,6 +8,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_media.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/data/catalog_remote_data_source.dart';
 
 final class CatalogRepositoryImpl implements CatalogRepository {
@@ -59,6 +60,30 @@ final class CatalogRepositoryImpl implements CatalogRepository {
         throw const FormatException('Listing phone is missing');
       }
       return Success(phone);
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  @override
+  Future<Result<List<VehicleOption>>> getMakes() => _options(
+    () => _remote.getMakes(),
+    (item) => VehicleOption(id: item.id!, name: item.name!),
+  );
+
+  @override
+  Future<Result<List<VehicleOption>>> getModels(String makeId) => _options(
+    () => _remote.getModels(makeId),
+    (item) => VehicleOption(id: item.id!, name: item.name!),
+  );
+
+  Future<Result<List<VehicleOption>>> _options<T>(
+    Future<List<T>> Function() load,
+    VehicleOption Function(T item) map,
+  ) async {
+    try {
+      final options = (await load()).map(map).toList();
+      return Success(options);
     } on Object catch (error) {
       return Failure(_failureMapper.from(error));
     }

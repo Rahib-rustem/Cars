@@ -255,6 +255,87 @@
         } ]
       }
     },
+    "/api/mobile/v1/catalog/makes" : {
+      "get" : {
+        "tags" : [ "mobile-catalog-controller" ],
+        "operationId" : "makes",
+        "parameters" : [ {
+          "name" : "q",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/VehicleMakeResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/catalog/makes/{makeId}/models" : {
+      "get" : {
+        "tags" : [ "mobile-catalog-controller" ],
+        "operationId" : "models",
+        "parameters" : [ {
+          "name" : "makeId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "q",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/VehicleModelResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/mobile/v1/catalog/listings" : {
       "get" : {
         "tags" : [ "mobile-catalog-controller" ],
@@ -705,6 +786,38 @@
             "type" : "string"
           },
           "code" : {
+            "type" : "string"
+          }
+        }
+      },
+      "VehicleMakeResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "modelCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "popular" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "VehicleModelResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
             "type" : "string"
           }
         }
