@@ -5,6 +5,7 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -83,8 +84,20 @@ class HomeScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: AppSpacing.sm),
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          ref.read(pushLifecycleCoordinatorProvider).enable(),
+                      icon: const Icon(Icons.notifications_outlined),
+                      label: Text(context.l10n.notificationsEnable),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
                     OutlinedButton(
-                      onPressed: () => session.logout(),
+                      onPressed: () async {
+                        await ref
+                            .read(pushLifecycleCoordinatorProvider)
+                            .revoke();
+                        await session.logout();
+                      },
                       child: Text(context.l10n.authLogout),
                     ),
                   ] else if (session.status == SessionStatus.restoring)

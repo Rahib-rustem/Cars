@@ -374,6 +374,9 @@ class AppLocalizationsAz extends AppLocalizations {
       'Bildiriş funksiyası aktiv olduqda Firebase cihaz identifikatoru və push tokeni hesab və elan bildirişlərinin çatdırılması üçün emal edə bilər.';
 
   @override
+  String get notificationsEnable => 'Bildirişləri aktiv et';
+
+  @override
   String get legalDataStorage =>
       'Giriş tokenləri cihazın təhlükəsiz yaddaşında saxlanılır; kataloq şəkilləri və ictimai məlumatlar performans üçün müvəqqəti keşlənə bilər.';
 

@@ -8,6 +8,7 @@ import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/notifications/application/notification_navigation_coordinator.dart';
 import 'package:avtoline_mobile/src/features/notifications/data/push_open_source.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 
 class AvtolineApp extends ConsumerStatefulWidget {
   const AvtolineApp({super.key});
@@ -30,6 +31,7 @@ class _AvtolineAppState extends ConsumerState<AvtolineApp>
   Future<void> _restoreAndStartNotifications() async {
     final session = ref.read(sessionControllerProvider);
     await session.restore();
+    await ref.read(pushLifecycleCoordinatorProvider).start();
     final source = await FirebasePushOpenSource.create();
     if (!mounted || source == null) return;
     final coordinator = NotificationNavigationCoordinator(

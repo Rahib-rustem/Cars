@@ -376,6 +376,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'When notifications are enabled, Firebase may process a device identifier and push token to deliver account and listing notifications.';
 
   @override
+  String get notificationsEnable => 'Enable notifications';
+
+  @override
   String get legalDataStorage =>
       'Sign-in tokens are stored in secure device storage; catalog images and public data may be cached temporarily for performance.';
 

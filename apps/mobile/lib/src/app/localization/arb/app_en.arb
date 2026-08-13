@@ -118,6 +118,7 @@
   "legalDataAccount": "Your phone number is used for authentication; the name and email you provide support profile and contact features.",
   "legalDataActivity": "Favorites, messages, and listing activity are synchronized with your account.",
   "legalDataPush": "When notifications are enabled, Firebase may process a device identifier and push token to deliver account and listing notifications.",
+  "notificationsEnable": "Enable notifications",
   "legalDataStorage": "Sign-in tokens are stored in secure device storage; catalog images and public data may be cached temporarily for performance.",
   "legalCanonicalNotice": "The complete and current legal documents are published on the Avtoline website. The links below always open that canonical source.",
   "authLegalConsent": "By continuing, you accept the Terms of use and acknowledge the Privacy policy.",

@@ -778,6 +778,12 @@ abstract class AppLocalizations {
   /// **'Bildiriş funksiyası aktiv olduqda Firebase cihaz identifikatoru və push tokeni hesab və elan bildirişlərinin çatdırılması üçün emal edə bilər.'**
   String get legalDataPush;
 
+  /// No description provided for @notificationsEnable.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişləri aktiv et'**
+  String get notificationsEnable;
+
   /// No description provided for @legalDataStorage.
   ///
   /// In az, this message translates to:

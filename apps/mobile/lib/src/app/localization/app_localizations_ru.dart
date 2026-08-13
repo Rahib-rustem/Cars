@@ -378,6 +378,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Когда уведомления активны, Firebase может обрабатывать идентификатор устройства и push-токен для доставки уведомлений аккаунта и объявлений.';
 
   @override
+  String get notificationsEnable => 'Включить уведомления';
+
+  @override
   String get legalDataStorage =>
       'Токены входа хранятся в защищённом хранилище устройства; изображения каталога и публичные данные могут временно кешироваться.';
 
