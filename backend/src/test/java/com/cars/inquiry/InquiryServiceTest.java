@@ -10,6 +10,7 @@ import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerRepository;
+import com.cars.dealer.DealerBusinessType;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
@@ -380,5 +381,38 @@ class InquiryServiceTest {
         InquiryResponse buyerView = InquiryResponse.from(thread, InquirySender.BUYER);
 
         assertEquals("", buyerView.getContactEmail(), "no salon email set — must stay blank, not fall back to the dealer's personal email");
+    }
+
+    @Test
+    void showroomAndImporter_canManageInquiriesOnlyForTheirOwnListings() {
+        for (DealerBusinessType businessType : DealerBusinessType.values()) {
+            User businessUser = userRepository.save(User.builder()
+                    .email("inquiry-business-" + businessType + "-" + System.nanoTime() + "@example.com")
+                    .password("")
+                    .firstName(businessType.name())
+                    .lastName("Business")
+                    .phone("+99457" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                    .role(Role.DEALER)
+                    .build());
+            createdUserIds.add(businessUser.getId());
+            Dealer dealer = dealerRepository.save(Dealer.builder()
+                    .companyName(businessType + " Inquiry Business")
+                    .businessType(businessType)
+                    .user(businessUser)
+                    .build());
+            Car car = newDealerListing(dealer);
+            User buyer = newUser("buyer-" + businessType);
+            User stranger = newUser("stranger-" + businessType);
+
+            Inquiry thread = inquiryService.postAsBuyer(car.getId(), "Salam", buyer);
+            Inquiry reply = inquiryService.postMessage(thread.getId(), "Buyurun", businessUser);
+
+            assertEquals(InquirySender.SELLER, reply.getLastSender());
+            assertEquals(thread.getId(),
+                    inquiryService.getThreadForParticipant(thread.getId(), businessUser).getId());
+            ApiException error = assertThrows(ApiException.class,
+                    () -> inquiryService.postMessage(thread.getId(), "Unauthorized", stranger));
+            assertEquals(ErrorCode.AUTH_FORBIDDEN, error.getErrorCode());
+        }
     }
 }
