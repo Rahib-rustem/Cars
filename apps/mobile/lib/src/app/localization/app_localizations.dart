@@ -1179,6 +1179,54 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Dəyişiklikləri göndər'**
   String get listingUpdate;
+
+  /// No description provided for @managedListingMarkSold.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıldı kimi işarələ'**
+  String get managedListingMarkSold;
+
+  /// No description provided for @managedListingDelete.
+  ///
+  /// In az, this message translates to:
+  /// **'Sil'**
+  String get managedListingDelete;
+
+  /// No description provided for @managedListingSoldConfirmTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan satılıb?'**
+  String get managedListingSoldConfirmTitle;
+
+  /// No description provided for @managedListingSoldConfirmBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan satıldı kimi işarələnəcək və aktiv axtarış nəticələrindən çıxarılacaq.'**
+  String get managedListingSoldConfirmBody;
+
+  /// No description provided for @managedListingDeleteConfirmTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı silmək?'**
+  String get managedListingDeleteConfirmTitle;
+
+  /// No description provided for @managedListingDeleteConfirmBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu əməliyyat geri qaytarılmır.'**
+  String get managedListingDeleteConfirmBody;
+
+  /// No description provided for @managedListingCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get managedListingCancel;
+
+  /// No description provided for @managedListingActionError.
+  ///
+  /// In az, this message translates to:
+  /// **'Əməliyyat baş tutmadı. Yenidən cəhd edin.'**
+  String get managedListingActionError;
 }
 
 class _AppLocalizationsDelegate

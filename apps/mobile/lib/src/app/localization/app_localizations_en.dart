@@ -588,4 +588,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingUpdate => 'Submit changes';
+
+  @override
+  String get managedListingMarkSold => 'Mark as sold';
+
+  @override
+  String get managedListingDelete => 'Delete';
+
+  @override
+  String get managedListingSoldConfirmTitle => 'Has the vehicle been sold?';
+
+  @override
+  String get managedListingSoldConfirmBody =>
+      'The listing will be marked as sold and removed from active search results.';
+
+  @override
+  String get managedListingDeleteConfirmTitle => 'Delete listing?';
+
+  @override
+  String get managedListingDeleteConfirmBody => 'This action cannot be undone.';
+
+  @override
+  String get managedListingCancel => 'Cancel';
+
+  @override
+  String get managedListingActionError =>
+      'The action could not be completed. Try again.';
 }

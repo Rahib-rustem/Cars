@@ -7,6 +7,7 @@ import com.cars.car.CreateCarRequest;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.config.MobileOpenApiConfig;
+import com.cars.user.Role;
 import com.cars.user.User;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -17,7 +18,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -89,6 +92,24 @@ public class MobileListingController {
             @Valid @RequestBody CreateCarRequest request
     ) {
         return ResponseEntity.ok(carService.updateCar(id, request, requireUser(user).getId()));
+    }
+
+    @PatchMapping("/{id}/sold")
+    public ResponseEntity<CarResponse> markSold(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(carService.markAsSold(id, requireUser(user).getId()));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteListing(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id
+    ) {
+        User authenticated = requireUser(user);
+        carService.deleteCar(id, authenticated.getId(), authenticated.getRole() == Role.ADMIN);
+        return ResponseEntity.noContent().build();
     }
 
     private static User requireUser(User user) {

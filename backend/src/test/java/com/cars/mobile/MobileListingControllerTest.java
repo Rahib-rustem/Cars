@@ -73,4 +73,15 @@ class MobileListingControllerTest {
         );
         assertEquals(ErrorCode.VALIDATION_FAILED, error.getErrorCode());
     }
+
+    @Test
+    void ownerManagementDelegatesToSharedOwnershipBoundary() {
+        var sold = CarResponse.builder().id(99L).build();
+        when(carService.markAsSold(99L, buyer.getId())).thenReturn(sold);
+
+        assertEquals(sold, controller.markSold(buyer, 99L).getBody());
+        assertEquals(204, controller.deleteListing(buyer, 99L).getStatusCode().value());
+        verify(carService).markAsSold(99L, buyer.getId());
+        verify(carService).deleteCar(99L, buyer.getId(), false);
+    }
 }

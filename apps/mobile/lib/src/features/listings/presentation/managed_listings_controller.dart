@@ -4,11 +4,13 @@ import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_management_repository.dart';
 
 final class ManagedListingsController extends ChangeNotifier {
-  ManagedListingsController(this._repository);
+  ManagedListingsController(this._repository, this._management);
 
   final ListingRepository _repository;
+  final ListingManagementRepository _management;
   int _revision = 0;
   bool _disposed = false;
 
@@ -20,6 +22,7 @@ final class ManagedListingsController extends ChangeNotifier {
   bool loadingMore = false;
   bool partialFailure = false;
   AppFailure? failure;
+  int? actionListingId;
 
   Future<void> load() async {
     final revision = ++_revision;
@@ -62,6 +65,34 @@ final class ManagedListingsController extends ChangeNotifier {
         partialFailure = true;
     }
     _notify();
+  }
+
+  Future<bool> markSold(int listingId) =>
+      _runAction(listingId, () => _management.markSold(listingId));
+
+  Future<bool> delete(int listingId) =>
+      _runAction(listingId, () => _management.delete(listingId));
+
+  Future<bool> _runAction(
+    int listingId,
+    Future<Result<void>> Function() operation,
+  ) async {
+    if (actionListingId != null) return false;
+    actionListingId = listingId;
+    failure = null;
+    _notify();
+    final result = await operation();
+    if (_disposed) return false;
+    actionListingId = null;
+    switch (result) {
+      case Success():
+        await load();
+        return true;
+      case Failure(failure: final nextFailure):
+        failure = nextFailure;
+        _notify();
+        return false;
+    }
   }
 
   void _notify() {

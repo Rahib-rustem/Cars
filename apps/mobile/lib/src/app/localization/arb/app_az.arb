@@ -186,5 +186,13 @@
   "managedListingsLoadMore": "Daha çox göstər",
   "managedListingsLoadError": "Elanlar yüklənmədi. Yenidən cəhd edin.",
   "listingEditTitle": "Elanı redaktə et",
-  "listingUpdate": "Dəyişiklikləri göndər"
+  "listingUpdate": "Dəyişiklikləri göndər",
+  "managedListingMarkSold": "Satıldı kimi işarələ",
+  "managedListingDelete": "Sil",
+  "managedListingSoldConfirmTitle": "Elan satılıb?",
+  "managedListingSoldConfirmBody": "Elan satıldı kimi işarələnəcək və aktiv axtarış nəticələrindən çıxarılacaq.",
+  "managedListingDeleteConfirmTitle": "Elanı silmək?",
+  "managedListingDeleteConfirmBody": "Bu əməliyyat geri qaytarılmır.",
+  "managedListingCancel": "Ləğv et",
+  "managedListingActionError": "Əməliyyat baş tutmadı. Yenidən cəhd edin."
 }

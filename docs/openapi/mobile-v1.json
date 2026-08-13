@@ -10,11 +10,11 @@
     "description" : "Generated server url"
   } ],
   "tags" : [ {
-    "name" : "Mobile auth",
-    "description" : "Native OTP and Bearer-token session lifecycle"
-  }, {
     "name" : "Mobile listings",
     "description" : "Authenticated listing authoring and management"
+  }, {
+    "name" : "Mobile auth",
+    "description" : "Native OTP and Bearer-token session lifecycle"
   }, {
     "name" : "Mobile media",
     "description" : "Authenticated presign, direct PUT, and confirmation contract"
@@ -90,6 +90,27 @@
                 }
               }
             }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      },
+      "delete" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "deleteListing",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
           }
         },
         "security" : [ {
@@ -643,6 +664,36 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/OtpSendResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/listings/{id}/sold" : {
+      "patch" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "markSold",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CarResponse"
                 }
               }
             }

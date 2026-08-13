@@ -7,10 +7,20 @@ import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 
 class ManagedListingCard extends StatelessWidget {
-  const ManagedListingCard({required this.listing, this.onEdit, super.key});
+  const ManagedListingCard({
+    required this.listing,
+    this.onEdit,
+    this.onMarkSold,
+    this.onDelete,
+    this.busy = false,
+    super.key,
+  });
 
   final ManagedListing listing;
   final VoidCallback? onEdit;
+  final VoidCallback? onMarkSold;
+  final VoidCallback? onDelete;
+  final bool busy;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -70,15 +80,39 @@ class ManagedListingCard extends StatelessWidget {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ],
-          if (onEdit != null)
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton.icon(
-                onPressed: onEdit,
-                icon: const Icon(Icons.edit_outlined),
-                label: Text(context.l10n.managedListingEdit),
-              ),
+          if (onEdit != null || onMarkSold != null || onDelete != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
+              children: [
+                if (onEdit != null)
+                  TextButton.icon(
+                    onPressed: busy ? null : onEdit,
+                    icon: const Icon(Icons.edit_outlined),
+                    label: Text(context.l10n.managedListingEdit),
+                  ),
+                if (onMarkSold != null)
+                  TextButton.icon(
+                    onPressed: busy ? null : onMarkSold,
+                    icon: const Icon(Icons.sell_outlined),
+                    label: Text(context.l10n.managedListingMarkSold),
+                  ),
+                if (onDelete != null)
+                  TextButton.icon(
+                    onPressed: busy ? null : onDelete,
+                    icon: busy
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.delete_outline),
+                    label: Text(context.l10n.managedListingDelete),
+                  ),
+              ],
             ),
+          ],
         ],
       ),
     ),

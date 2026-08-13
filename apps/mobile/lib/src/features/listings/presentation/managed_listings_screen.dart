@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/managed_listing_card.dart';
@@ -79,10 +80,15 @@ class ManagedListingsScreen extends ConsumerWidget {
           final listing = controller.items[index - 1];
           return ManagedListingCard(
             listing: listing,
+            busy: controller.actionListingId == listing.id,
             onEdit: () async {
               await EditListingRoute(listingId: listing.id).push<void>(context);
               await controller.load();
             },
+            onMarkSold: listing.status == ManagedListingStatus.active
+                ? () => _markSold(context, controller, listing.id)
+                : null,
+            onDelete: () => _delete(context, controller, listing.id),
           );
         }
         if (controller.partialFailure) {
@@ -102,6 +108,76 @@ class ManagedListingsScreen extends ConsumerWidget {
               : Text(context.l10n.managedListingsLoadMore),
         );
       },
+    );
+  }
+
+  Future<void> _markSold(
+    BuildContext context,
+    ManagedListingsController controller,
+    int listingId,
+  ) async {
+    final confirmed = await _confirm(
+      context,
+      title: context.l10n.managedListingSoldConfirmTitle,
+      body: context.l10n.managedListingSoldConfirmBody,
+      action: context.l10n.managedListingMarkSold,
+    );
+    if (!confirmed) return;
+    final succeeded = await controller.markSold(listingId);
+    if (!succeeded && context.mounted) _showActionError(context);
+  }
+
+  Future<void> _delete(
+    BuildContext context,
+    ManagedListingsController controller,
+    int listingId,
+  ) async {
+    final confirmed = await _confirm(
+      context,
+      title: context.l10n.managedListingDeleteConfirmTitle,
+      body: context.l10n.managedListingDeleteConfirmBody,
+      action: context.l10n.managedListingDelete,
+      destructive: true,
+    );
+    if (!confirmed) return;
+    final succeeded = await controller.delete(listingId);
+    if (!succeeded && context.mounted) _showActionError(context);
+  }
+
+  Future<bool> _confirm(
+    BuildContext context, {
+    required String title,
+    required String body,
+    required String action,
+    bool destructive = false,
+  }) async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(title),
+          content: Text(body),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(context.l10n.managedListingCancel),
+            ),
+            FilledButton(
+              style: destructive
+                  ? FilledButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.error,
+                    )
+                  : null,
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(action),
+            ),
+          ],
+        ),
+      ) ??
+      false;
+
+  void _showActionError(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.managedListingActionError)),
     );
   }
 }

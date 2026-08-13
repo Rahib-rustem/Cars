@@ -1,0 +1,29 @@
+import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/listings/data/listing_management_remote_data_source.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_management_repository.dart';
+
+final class ListingManagementRepositoryImpl
+    implements ListingManagementRepository {
+  const ListingManagementRepositoryImpl(this._remote, this._failureMapper);
+
+  final ListingManagementRemoteDataSource _remote;
+  final FailureMapper _failureMapper;
+
+  @override
+  Future<Result<void>> markSold(int listingId) =>
+      _run(() => _remote.markSold(listingId));
+
+  @override
+  Future<Result<void>> delete(int listingId) =>
+      _run(() => _remote.delete(listingId));
+
+  Future<Result<void>> _run(Future<void> Function() operation) async {
+    try {
+      await operation();
+      return const Success(null);
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+}

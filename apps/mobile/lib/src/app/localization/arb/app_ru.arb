@@ -186,5 +186,13 @@
   "managedListingsLoadMore": "Показать ещё",
   "managedListingsLoadError": "Не удалось загрузить объявления. Повторите попытку.",
   "listingEditTitle": "Редактировать объявление",
-  "listingUpdate": "Отправить изменения"
+  "listingUpdate": "Отправить изменения",
+  "managedListingMarkSold": "Отметить как проданное",
+  "managedListingDelete": "Удалить",
+  "managedListingSoldConfirmTitle": "Автомобиль продан?",
+  "managedListingSoldConfirmBody": "Объявление будет отмечено как проданное и скрыто из активных результатов поиска.",
+  "managedListingDeleteConfirmTitle": "Удалить объявление?",
+  "managedListingDeleteConfirmBody": "Это действие нельзя отменить.",
+  "managedListingCancel": "Отмена",
+  "managedListingActionError": "Не удалось выполнить действие. Попробуйте ещё раз."
 }

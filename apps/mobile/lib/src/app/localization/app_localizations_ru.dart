@@ -590,4 +590,30 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingUpdate => 'Отправить изменения';
+
+  @override
+  String get managedListingMarkSold => 'Отметить как проданное';
+
+  @override
+  String get managedListingDelete => 'Удалить';
+
+  @override
+  String get managedListingSoldConfirmTitle => 'Автомобиль продан?';
+
+  @override
+  String get managedListingSoldConfirmBody =>
+      'Объявление будет отмечено как проданное и скрыто из активных результатов поиска.';
+
+  @override
+  String get managedListingDeleteConfirmTitle => 'Удалить объявление?';
+
+  @override
+  String get managedListingDeleteConfirmBody => 'Это действие нельзя отменить.';
+
+  @override
+  String get managedListingCancel => 'Отмена';
+
+  @override
+  String get managedListingActionError =>
+      'Не удалось выполнить действие. Попробуйте ещё раз.';
 }

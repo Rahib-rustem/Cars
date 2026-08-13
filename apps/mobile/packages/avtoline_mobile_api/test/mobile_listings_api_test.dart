@@ -11,8 +11,18 @@ void main() {
       // TODO
     });
 
+    //Future deleteListing(int id) async
+    test('test deleteListing', () async {
+      // TODO
+    });
+
     //Future<CarResponse> listingForEditing(int id) async
     test('test listingForEditing', () async {
+      // TODO
+    });
+
+    //Future<CarResponse> markSold(int id) async
+    test('test markSold', () async {
       // TODO
     });
 

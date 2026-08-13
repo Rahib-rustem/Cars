@@ -587,4 +587,31 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingUpdate => 'Dəyişiklikləri göndər';
+
+  @override
+  String get managedListingMarkSold => 'Satıldı kimi işarələ';
+
+  @override
+  String get managedListingDelete => 'Sil';
+
+  @override
+  String get managedListingSoldConfirmTitle => 'Elan satılıb?';
+
+  @override
+  String get managedListingSoldConfirmBody =>
+      'Elan satıldı kimi işarələnəcək və aktiv axtarış nəticələrindən çıxarılacaq.';
+
+  @override
+  String get managedListingDeleteConfirmTitle => 'Elanı silmək?';
+
+  @override
+  String get managedListingDeleteConfirmBody =>
+      'Bu əməliyyat geri qaytarılmır.';
+
+  @override
+  String get managedListingCancel => 'Ləğv et';
+
+  @override
+  String get managedListingActionError =>
+      'Əməliyyat baş tutmadı. Yenidən cəhd edin.';
 }
