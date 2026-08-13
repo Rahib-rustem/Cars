@@ -384,4 +384,24 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get authLegalConsent =>
       'Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.';
+
+  @override
+  String get listingCreateTitle => 'Elan yerləşdir';
+
+  @override
+  String get listingVehicleStepTitle => 'Avtomobili seçin';
+
+  @override
+  String get listingVehicleStepDescription =>
+      'Dəqiq məlumat üçün marka və modeli Avtoline kataloqundan seçin.';
+
+  @override
+  String get listingYear => 'Buraxılış ili';
+
+  @override
+  String get listingContinue => 'Davam et';
+
+  @override
+  String get listingSignInRequired =>
+      'Elan yerləşdirmək üçün hesabınıza daxil olun.';
 }

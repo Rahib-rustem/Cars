@@ -1,0 +1,72 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_step.dart';
+
+void main() {
+  testWidgets('vehicle step renders and selects catalog values at 320px', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    await controller.initialize();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('az'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: ListingVehicleStep(controller: controller)),
+      ),
+    );
+
+    await tester.tap(find.text('Marka'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('BMW').last);
+    await tester.pumpAndSettle();
+
+    expect(controller.draft.makeId, 'bmw');
+    expect(find.byType(ListingVehicleStep), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}
+
+final class _Catalog implements ListingCatalogRepository {
+  const _Catalog();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+      const Success([ListingCatalogOption(id: 'bmw', name: 'BMW')]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
+      const Success([ListingCatalogOption(id: 'x5', name: 'X5')]);
+}
+
+final class _Drafts implements ListingDraftStore {
+  ListingDraft? value;
+
+  @override
+  Future<void> clear(int ownerId) async => value = null;
+
+  @override
+  Future<ListingDraft?> read(int ownerId) async => value;
+
+  @override
+  Future<void> write(int ownerId, ListingDraft draft) async => value = draft;
+}

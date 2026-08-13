@@ -386,4 +386,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authLegalConsent =>
       'By continuing, you accept the Terms of use and acknowledge the Privacy policy.';
+
+  @override
+  String get listingCreateTitle => 'Create listing';
+
+  @override
+  String get listingVehicleStepTitle => 'Select the vehicle';
+
+  @override
+  String get listingVehicleStepDescription =>
+      'Choose the make and model from the Avtoline catalog for accurate listing data.';
+
+  @override
+  String get listingYear => 'Model year';
+
+  @override
+  String get listingContinue => 'Continue';
+
+  @override
+  String get listingSignInRequired => 'Sign in to create a listing.';
 }

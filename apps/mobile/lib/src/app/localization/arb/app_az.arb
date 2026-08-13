@@ -120,5 +120,11 @@
   "legalDataPush": "Bildiriş funksiyası aktiv olduqda Firebase cihaz identifikatoru və push tokeni hesab və elan bildirişlərinin çatdırılması üçün emal edə bilər.",
   "legalDataStorage": "Giriş tokenləri cihazın təhlükəsiz yaddaşında saxlanılır; kataloq şəkilləri və ictimai məlumatlar performans üçün müvəqqəti keşlənə bilər.",
   "legalCanonicalNotice": "Tam və aktual hüquqi mətnlər Avtoline saytında yayımlanır. Aşağıdakı keçidlər həmişə həmin əsas mənbəni açır.",
-  "authLegalConsent": "Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz."
+  "authLegalConsent": "Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.",
+  "listingCreateTitle": "Elan yerləşdir",
+  "listingVehicleStepTitle": "Avtomobili seçin",
+  "listingVehicleStepDescription": "Dəqiq məlumat üçün marka və modeli Avtoline kataloqundan seçin.",
+  "listingYear": "Buraxılış ili",
+  "listingContinue": "Davam et",
+  "listingSignInRequired": "Elan yerləşdirmək üçün hesabınıza daxil olun."
 }

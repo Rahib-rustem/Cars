@@ -51,6 +51,13 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   if (session.status == SessionStatus.authenticated) ...[
+                    FilledButton.icon(
+                      onPressed: () =>
+                          const CreateListingRoute().push<void>(context),
+                      icon: const Icon(Icons.add_circle_outline),
+                      label: Text(context.l10n.listingCreateTitle),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
                     OutlinedButton.icon(
                       onPressed: () =>
                           const InquiriesRoute().push<void>(context),

@@ -795,6 +795,42 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.'**
   String get authLegalConsent;
+
+  /// No description provided for @listingCreateTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yerləşdir'**
+  String get listingCreateTitle;
+
+  /// No description provided for @listingVehicleStepTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobili seçin'**
+  String get listingVehicleStepTitle;
+
+  /// No description provided for @listingVehicleStepDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəqiq məlumat üçün marka və modeli Avtoline kataloqundan seçin.'**
+  String get listingVehicleStepDescription;
+
+  /// No description provided for @listingYear.
+  ///
+  /// In az, this message translates to:
+  /// **'Buraxılış ili'**
+  String get listingYear;
+
+  /// No description provided for @listingContinue.
+  ///
+  /// In az, this message translates to:
+  /// **'Davam et'**
+  String get listingContinue;
+
+  /// No description provided for @listingSignInRequired.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yerləşdirmək üçün hesabınıza daxil olun.'**
+  String get listingSignInRequired;
 }
 
 class _AppLocalizationsDelegate

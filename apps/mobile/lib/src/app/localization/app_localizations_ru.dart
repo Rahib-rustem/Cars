@@ -388,4 +388,23 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get authLegalConsent =>
       'Продолжая, вы принимаете Условия использования и подтверждаете ознакомление с Политикой конфиденциальности.';
+
+  @override
+  String get listingCreateTitle => 'Разместить объявление';
+
+  @override
+  String get listingVehicleStepTitle => 'Выберите автомобиль';
+
+  @override
+  String get listingVehicleStepDescription =>
+      'Для точных данных выберите марку и модель из каталога Avtoline.';
+
+  @override
+  String get listingYear => 'Год выпуска';
+
+  @override
+  String get listingContinue => 'Продолжить';
+
+  @override
+  String get listingSignInRequired => 'Войдите, чтобы разместить объявление.';
 }
