@@ -194,5 +194,13 @@
   "managedListingDeleteConfirmTitle": "Удалить объявление?",
   "managedListingDeleteConfirmBody": "Это действие нельзя отменить.",
   "managedListingCancel": "Отмена",
-  "managedListingActionError": "Не удалось выполнить действие. Попробуйте ещё раз."
+  "managedListingActionError": "Не удалось выполнить действие. Попробуйте ещё раз.",
+  "listingAvailableByOrder": "Под заказ",
+  "listingAvailableByOrderDescription": "У вас есть разрешение предлагать эту марку под заказ.",
+  "listingOrderRequiredTitle": "Объявление импортёра — Под заказ",
+  "listingOrderRequiredDescription": "Объявления импортёра публикуются под заказ и только для одобренных марок.",
+  "listingMediaMinimumDescription": "Добавьте минимум {count} фото и загрузите все файлы.",
+  "@listingMediaMinimumDescription": {"placeholders": {"count": {"type": "int"}}},
+  "listingPolicyLoadError": "Не удалось загрузить правила публикации. Проверьте подключение и повторите попытку.",
+  "listingPolicyCreationBlocked": "Публикация объявлений импортёра сейчас недоступна. Проверьте одобренные марки и доступность услуги «Под заказ»."
 }

@@ -40,6 +40,10 @@ final class ListingMediaCoordinator extends ChangeNotifier {
   ListingMediaAddFailure? addFailure;
   bool picking = false;
 
+  int get minimumImages => _form.minimumImages;
+
+  bool get readyForSubmit => uploads.readyForSubmitWithMinimum(minimumImages);
+
   Future<void> initialize() async {
     await _form.initialize();
     uploads.restore(_form.draft.media);

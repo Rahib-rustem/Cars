@@ -37,6 +37,21 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
 
     final scope = (ownerId: user.id, listingId: widget.listingId);
     final controller = ref.watch(listingFormControllerProvider(scope));
+    if (controller.failure != null && controller.makes.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: Text(_title(context))),
+        body: Center(child: Text(context.l10n.listingPolicyLoadError)),
+      );
+    }
+    if (!controller.policy.listingCreationAllowed && widget.listingId == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(_title(context))),
+        body: Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Center(child: Text(context.l10n.listingPolicyCreationBlocked)),
+        ),
+      );
+    }
     return Scaffold(
       appBar: AppBar(title: Text(_title(context))),
       body: SafeArea(
@@ -70,6 +85,7 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                 submit: ref.watch(listingSubmitControllerProvider(scope)),
                 onBack: () => setState(() => _step = 3),
                 onSuccess: () => Navigator.of(context).pop(),
+                minimumImages: controller.minimumImages,
               ),
             },
           ),

@@ -1227,6 +1227,48 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Əməliyyat baş tutmadı. Yenidən cəhd edin.'**
   String get managedListingActionError;
+
+  /// No description provided for @listingAvailableByOrder.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişlə'**
+  String get listingAvailableByOrder;
+
+  /// No description provided for @listingAvailableByOrderDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu marka üzrə sifarişlə satış icazəniz var.'**
+  String get listingAvailableByOrderDescription;
+
+  /// No description provided for @listingOrderRequiredTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'İdxalçı elanı — Sifarişlə'**
+  String get listingOrderRequiredTitle;
+
+  /// No description provided for @listingOrderRequiredDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'İdxalçı elanları yalnız təsdiqlənmiş markalar üzrə və sifarişlə yerləşdirilir.'**
+  String get listingOrderRequiredDescription;
+
+  /// No description provided for @listingMediaMinimumDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Minimum {count} şəkil əlavə edib bütün faylları yükləyin.'**
+  String listingMediaMinimumDescription(int count);
+
+  /// No description provided for @listingPolicyLoadError.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yerləşdirmə qaydaları yüklənmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin.'**
+  String get listingPolicyLoadError;
+
+  /// No description provided for @listingPolicyCreationBlocked.
+  ///
+  /// In az, this message translates to:
+  /// **'İdxalçı elanlarının yerləşdirilməsi hazırda mümkün deyil. Təsdiqlənmiş markalarınızı və Sifarişlə xidmətinin aktivliyini yoxlayın.'**
+  String get listingPolicyCreationBlocked;
 }
 
 class _AppLocalizationsDelegate

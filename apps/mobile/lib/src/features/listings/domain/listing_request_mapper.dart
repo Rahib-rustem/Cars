@@ -8,7 +8,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset
 final class ListingRequestMapper {
   const ListingRequestMapper();
 
-  CreateCarRequest map(ListingDraft draft) {
+  CreateCarRequest map(ListingDraft draft, {int minimumImages = 3}) {
     final fuelType = mapListingFuelType(draft.vehicle.fuelTypeName);
     final transmission = mapListingTransmission(draft.vehicle.transmissionName);
     if (!draft.commercial.isValid ||
@@ -26,7 +26,7 @@ final class ListingRequestMapper {
     final videos = draft.media
         .where((item) => item.asset.type == ListingMediaType.video)
         .toList();
-    if (images.length < ListingMediaAsset.minimumImages ||
+    if (images.length < minimumImages ||
         images.any((item) => item.publicUrl == null) ||
         videos.any((item) => item.publicUrl == null)) {
       throw const FormatException('Listing media is incomplete');
@@ -77,6 +77,7 @@ final class ListingRequestMapper {
             ),
           )
           .toList(),
+      availableByOrder: commercial.availableByOrder,
     );
   }
 

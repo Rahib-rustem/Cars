@@ -614,4 +614,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get managedListingActionError =>
       'The action could not be completed. Try again.';
+
+  @override
+  String get listingAvailableByOrder => 'Available by order';
+
+  @override
+  String get listingAvailableByOrderDescription =>
+      'You are authorized to offer this make by order.';
+
+  @override
+  String get listingOrderRequiredTitle => 'Importer listing — By order';
+
+  @override
+  String get listingOrderRequiredDescription =>
+      'Importer listings are published by order and only for approved makes.';
+
+  @override
+  String listingMediaMinimumDescription(int count) {
+    return 'Add at least $count images and upload every file.';
+  }
+
+  @override
+  String get listingPolicyLoadError =>
+      'Listing rules could not be loaded. Check your connection and try again.';
+
+  @override
+  String get listingPolicyCreationBlocked =>
+      'Importer listing creation is currently unavailable. Check your approved makes and whether the By order service is active.';
 }

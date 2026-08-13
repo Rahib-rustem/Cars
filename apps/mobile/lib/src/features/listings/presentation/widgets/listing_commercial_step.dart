@@ -140,6 +140,24 @@ class _ListingCommercialStepState extends State<ListingCommercialStep> {
             }
           },
         ),
+        if (widget.controller.policy.orderListingRequired) ...[
+          const SizedBox(height: AppSpacing.md),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.local_shipping_outlined),
+            title: Text(context.l10n.listingOrderRequiredTitle),
+            subtitle: Text(context.l10n.listingOrderRequiredDescription),
+          ),
+        ] else if (widget.controller.canSelectOrderListing) ...[
+          const SizedBox(height: AppSpacing.md),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            value: details.availableByOrder,
+            title: Text(context.l10n.listingAvailableByOrder),
+            subtitle: Text(context.l10n.listingAvailableByOrderDescription),
+            onChanged: widget.controller.setAvailableByOrder,
+          ),
+        ],
         const SizedBox(height: AppSpacing.xl),
         Row(
           children: [

@@ -53,7 +53,10 @@ final class ListingMediaController extends ChangeNotifier {
   int get videoCount =>
       _items.where((item) => item.asset.type == ListingMediaType.video).length;
   bool get readyForSubmit =>
-      imageCount >= ListingMediaAsset.minimumImages &&
+      readyForSubmitWithMinimum(ListingMediaAsset.minimumImages);
+
+  bool readyForSubmitWithMinimum(int minimumImages) =>
+      imageCount >= minimumImages &&
       _items.every((item) => item.status == ListingMediaUploadStatus.uploaded);
 
   List<ListingMediaDraftItem> get draftItems => _items

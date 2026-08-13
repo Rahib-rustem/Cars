@@ -614,4 +614,31 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get managedListingActionError =>
       'Əməliyyat baş tutmadı. Yenidən cəhd edin.';
+
+  @override
+  String get listingAvailableByOrder => 'Sifarişlə';
+
+  @override
+  String get listingAvailableByOrderDescription =>
+      'Bu marka üzrə sifarişlə satış icazəniz var.';
+
+  @override
+  String get listingOrderRequiredTitle => 'İdxalçı elanı — Sifarişlə';
+
+  @override
+  String get listingOrderRequiredDescription =>
+      'İdxalçı elanları yalnız təsdiqlənmiş markalar üzrə və sifarişlə yerləşdirilir.';
+
+  @override
+  String listingMediaMinimumDescription(int count) {
+    return 'Minimum $count şəkil əlavə edib bütün faylları yükləyin.';
+  }
+
+  @override
+  String get listingPolicyLoadError =>
+      'Elan yerləşdirmə qaydaları yüklənmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin.';
+
+  @override
+  String get listingPolicyCreationBlocked =>
+      'İdxalçı elanlarının yerləşdirilməsi hazırda mümkün deyil. Təsdiqlənmiş markalarınızı və Sifarişlə xidmətinin aktivliyini yoxlayın.';
 }

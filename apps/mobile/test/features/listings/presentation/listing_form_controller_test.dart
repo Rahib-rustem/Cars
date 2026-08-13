@@ -13,6 +13,8 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_sel
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repository.dart';
 
 void main() {
   const bmw = ListingCatalogOption(id: 'bmw', name: 'BMW');
@@ -149,6 +151,83 @@ void main() {
       expect(drafts.value?.vehicle.categoryId, isNull);
     },
   );
+
+  test('importer sees only approved makes and order mode is forced', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: _Catalog(
+        makes: const [bmw, audi],
+        models: const {
+          'bmw': [x5],
+          'audi': [a6],
+        },
+      ),
+      drafts: _MemoryDraftStore(),
+      policyRepository: const _PolicyRepository(
+        ListingPolicy(
+          sellerType: ListingSellerType.importer,
+          listingCreationAllowed: true,
+          orderListingsEnabled: true,
+          orderListingRequired: true,
+          regularMinimumImages: 3,
+          orderMinimumImages: 7,
+          eligibleOrderMakes: ['BMW'],
+        ),
+      ),
+    );
+
+    await controller.initialize();
+
+    expect(controller.makes, const [bmw]);
+    expect(controller.draft.commercial.availableByOrder, isTrue);
+    expect(controller.minimumImages, 7);
+  });
+
+  test('showroom order selection follows selected approved make', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: _Catalog(
+        makes: const [bmw, audi],
+        models: const {
+          'bmw': [x5],
+          'audi': [a6],
+        },
+      ),
+      drafts: _MemoryDraftStore(),
+      policyRepository: const _PolicyRepository(
+        ListingPolicy(
+          sellerType: ListingSellerType.showroom,
+          listingCreationAllowed: true,
+          orderListingsEnabled: true,
+          orderListingRequired: false,
+          regularMinimumImages: 3,
+          orderMinimumImages: 7,
+          eligibleOrderMakes: ['BMW'],
+        ),
+      ),
+    );
+    await controller.initialize();
+    await controller.selectMake(bmw);
+    await controller.setAvailableByOrder(true);
+
+    expect(controller.canSelectOrderListing, isTrue);
+    expect(controller.draft.commercial.availableByOrder, isTrue);
+
+    await controller.selectMake(audi);
+
+    expect(controller.canSelectOrderListing, isFalse);
+    expect(controller.draft.commercial.availableByOrder, isFalse);
+    expect(controller.minimumImages, 3);
+  });
+}
+
+final class _PolicyRepository implements ListingPolicyRepository {
+  const _PolicyRepository(this.value);
+
+  final ListingPolicy value;
+
+  @override
+  Future<Result<ListingPolicy>> getPolicy() async => Success(value);
 }
 
 final class _MemoryDraftStore implements ListingDraftStore {

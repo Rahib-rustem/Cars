@@ -48,6 +48,36 @@ void main() {
     expect(request.contactName, 'Rahib');
     expect(request.fuelType.value, 'GASOLINE');
     expect(request.transmission.value, 'AUTOMATIC');
+    expect(request.availableByOrder, isFalse);
+  });
+
+  test('maps by-order flag and enforces server-provided photo minimum', () {
+    final draft = ListingDraft(
+      makeName: 'BMW',
+      modelName: 'X5',
+      year: 2024,
+      vehicle: const ListingVehicleSelection(
+        fuelTypeName: 'Benzin',
+        transmissionName: 'Avtomat (AT)',
+      ),
+      commercial: const ListingCommercialDetails(
+        price: '45000',
+        mileage: '0',
+        condition: ListingCondition.newVehicle,
+        availableByOrder: true,
+      ),
+      contact: const ListingContactDetails(
+        colorName: 'Qara',
+        contactName: 'Rahib',
+        contactPhone: '+994501112233',
+      ),
+      media: [_image('1'), _image('2'), _image('3')],
+    );
+
+    expect(
+      () => const ListingRequestMapper().map(draft, minimumImages: 7),
+      throwsFormatException,
+    );
   });
 
   test('rejects fewer than three confirmed images', () {

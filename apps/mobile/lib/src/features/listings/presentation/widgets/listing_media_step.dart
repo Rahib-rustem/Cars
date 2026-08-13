@@ -29,7 +29,11 @@ class ListingMediaStep extends StatelessWidget {
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(context.l10n.listingMediaDescription),
+        Text(
+          context.l10n.listingMediaMinimumDescription(
+            coordinator.minimumImages,
+          ),
+        ),
         const SizedBox(height: AppSpacing.md),
         Wrap(
           spacing: AppSpacing.sm,
@@ -122,7 +126,7 @@ class ListingMediaStep extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: FilledButton(
-                onPressed: uploads.readyForSubmit ? onContinue : null,
+                onPressed: coordinator.readyForSubmit ? onContinue : null,
                 child: Text(context.l10n.listingContinue),
               ),
             ),

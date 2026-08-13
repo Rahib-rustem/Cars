@@ -16,6 +16,8 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_value_mapper.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repository.dart';
 
 final class ListingFormController extends ChangeNotifier {
   ListingFormController({
@@ -23,14 +25,16 @@ final class ListingFormController extends ChangeNotifier {
     required ListingCatalogRepository catalog,
     required ListingDraftStore drafts,
     ListingRepository? listings,
+    ListingPolicyRepository? policyRepository,
     int? listingId,
-  }) : this._(ownerId, catalog, drafts, listings, listingId);
+  }) : this._(ownerId, catalog, drafts, listings, policyRepository, listingId);
 
   ListingFormController._(
     this._ownerId,
     this._catalog,
     this._drafts,
     this._listings,
+    this._policyRepository,
     this._listingId,
   );
 
@@ -41,6 +45,7 @@ final class ListingFormController extends ChangeNotifier {
   final ListingCatalogRepository _catalog;
   final ListingDraftStore _drafts;
   final ListingRepository? _listings;
+  final ListingPolicyRepository? _policyRepository;
   final int? _listingId;
 
   ListingDraft draft = const ListingDraft();
@@ -48,6 +53,7 @@ final class ListingFormController extends ChangeNotifier {
   List<ListingCatalogOption> models = const [];
   List<ListingCatalogOption> colors = const [];
   ListingVehicleProfile profile = const ListingVehicleProfile();
+  ListingPolicy policy = ListingPolicy.personal;
   AppFailure? failure;
   bool loadingMakes = false;
   bool loadingModels = false;
@@ -91,6 +97,16 @@ final class ListingFormController extends ChangeNotifier {
   Future<void> initialize() => _initialization ??= _initialize();
 
   Future<void> _initialize() async {
+    if (_policyRepository != null) {
+      switch (await _policyRepository.getPolicy()) {
+        case Success(value: final loaded):
+          policy = loaded;
+        case Failure(failure: final nextFailure):
+          failure = nextFailure;
+          notifyListeners();
+          return;
+      }
+    }
     final stored = await _drafts.read(_ownerId, listingId: _listingId);
     if (stored != null) {
       draft = stored;
@@ -109,15 +125,23 @@ final class ListingFormController extends ChangeNotifier {
       draft = draft.copyWith(submissionKey: _newSubmissionKey());
       await _persistDraft();
     }
+    if (policy.orderListingRequired && !draft.commercial.availableByOrder) {
+      draft = draft.copyWith(
+        commercial: draft.commercial.copyWith(availableByOrder: true),
+      );
+      await _persistDraft();
+    }
     loadingMakes = true;
     notifyListeners();
 
     final result = await _catalog.getMakes();
     switch (result) {
       case Success(value: final loaded):
-        makes = loaded;
+        makes = policy.sellerType == ListingSellerType.importer
+            ? loaded.where((item) => policy.isOrderEligible(item.name)).toList()
+            : loaded;
         failure = null;
-        if (!_contains(loaded, draft.makeId)) {
+        if (!_contains(makes, draft.makeId)) {
           draft = draft.copyWith(clearMake: true);
           await _persistDraft();
         }
@@ -170,9 +194,30 @@ final class ListingFormController extends ChangeNotifier {
     profile = const ListingVehicleProfile();
     failure = null;
     draft = draft.selectMake(make);
+    if (!policy.orderListingRequired &&
+        !policy.isOrderEligible(make?.name) &&
+        draft.commercial.availableByOrder) {
+      draft = draft.copyWith(
+        commercial: draft.commercial.copyWith(availableByOrder: false),
+      );
+    }
     await _persistDraft();
     notifyListeners();
     if (make != null) await _loadModels(make.id);
+  }
+
+  bool get canSelectOrderListing =>
+      policy.orderListingsEnabled &&
+      !policy.orderListingRequired &&
+      policy.isOrderEligible(draft.makeName);
+
+  int get minimumImages =>
+      policy.minimumImages(availableByOrder: draft.commercial.availableByOrder);
+
+  Future<void> setAvailableByOrder(bool value) async {
+    if (policy.orderListingRequired) value = true;
+    if (value && !canSelectOrderListing && !policy.orderListingRequired) return;
+    await updateCommercial(draft.commercial.copyWith(availableByOrder: value));
   }
 
   Future<void> selectModel(ListingCatalogOption? model) async {

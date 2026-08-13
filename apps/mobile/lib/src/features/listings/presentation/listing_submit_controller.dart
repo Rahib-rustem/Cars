@@ -36,16 +36,19 @@ final class ListingSubmitController extends ChangeNotifier {
   int? listingId;
   AppFailure? failure;
 
-  Future<bool> submit(ListingDraft draft) =>
-      _submission ??= _submit(draft).whenComplete(() => _submission = null);
+  Future<bool> submit(ListingDraft draft, {int minimumImages = 3}) =>
+      _submission ??= _submit(
+        draft,
+        minimumImages,
+      ).whenComplete(() => _submission = null);
 
-  Future<bool> _submit(ListingDraft draft) async {
+  Future<bool> _submit(ListingDraft draft, int minimumImages) async {
     submitting = true;
     failure = null;
     notifyListeners();
     try {
       final result = await _repository.save(
-        request: _mapper.map(draft),
+        request: _mapper.map(draft, minimumImages: minimumImages),
         submissionKey: draft.submissionKey!,
         listingId: draft.listingId,
       );

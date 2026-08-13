@@ -616,4 +616,31 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get managedListingActionError =>
       'Не удалось выполнить действие. Попробуйте ещё раз.';
+
+  @override
+  String get listingAvailableByOrder => 'Под заказ';
+
+  @override
+  String get listingAvailableByOrderDescription =>
+      'У вас есть разрешение предлагать эту марку под заказ.';
+
+  @override
+  String get listingOrderRequiredTitle => 'Объявление импортёра — Под заказ';
+
+  @override
+  String get listingOrderRequiredDescription =>
+      'Объявления импортёра публикуются под заказ и только для одобренных марок.';
+
+  @override
+  String listingMediaMinimumDescription(int count) {
+    return 'Добавьте минимум $count фото и загрузите все файлы.';
+  }
+
+  @override
+  String get listingPolicyLoadError =>
+      'Не удалось загрузить правила публикации. Проверьте подключение и повторите попытку.';
+
+  @override
+  String get listingPolicyCreationBlocked =>
+      'Публикация объявлений импортёра сейчас недоступна. Проверьте одобренные марки и доступность услуги «Под заказ».';
 }

@@ -44,6 +44,7 @@ void main() {
             ),
             onBack: () {},
             onSuccess: () {},
+            minimumImages: 3,
           ),
         ),
       ),

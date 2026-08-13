@@ -11,6 +11,7 @@ final class ListingCommercialDetails {
     this.mileage = '',
     this.mileageUnit = ListingMileageUnit.km,
     this.condition,
+    this.availableByOrder = false,
   });
 
   final String price;
@@ -18,6 +19,7 @@ final class ListingCommercialDetails {
   final String mileage;
   final ListingMileageUnit mileageUnit;
   final ListingCondition? condition;
+  final bool availableByOrder;
 
   bool get isValid {
     final parsedPrice = double.tryParse(price.replaceAll(',', '.'));
@@ -35,12 +37,14 @@ final class ListingCommercialDetails {
     String? mileage,
     ListingMileageUnit? mileageUnit,
     ListingCondition? condition,
+    bool? availableByOrder,
   }) => ListingCommercialDetails(
     price: price ?? this.price,
     currency: currency ?? this.currency,
     mileage: mileage ?? this.mileage,
     mileageUnit: mileageUnit ?? this.mileageUnit,
     condition: condition ?? this.condition,
+    availableByOrder: availableByOrder ?? this.availableByOrder,
   );
 
   Map<String, Object?> toJson() => {
@@ -49,6 +53,7 @@ final class ListingCommercialDetails {
     'mileage': mileage,
     'mileageUnit': mileageUnit.name,
     'condition': condition?.name,
+    'availableByOrder': availableByOrder,
   };
 
   factory ListingCommercialDetails.fromJson(Map<String, Object?> json) =>
@@ -65,5 +70,6 @@ final class ListingCommercialDetails {
           final String value => ListingCondition.values.byName(value),
           _ => null,
         },
+        availableByOrder: json['availableByOrder'] as bool? ?? false,
       );
 }

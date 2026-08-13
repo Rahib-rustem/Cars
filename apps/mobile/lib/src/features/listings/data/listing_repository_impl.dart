@@ -67,6 +67,7 @@ final class ListingRepositoryImpl implements ListingRepository {
             ListingCondition.certifiedPreOwned,
           null => null,
         },
+        availableByOrder: source.availableByOrder ?? false,
       ),
       contact: ListingContactDetails(
         colorName: source.color,

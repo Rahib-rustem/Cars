@@ -194,5 +194,13 @@
   "managedListingDeleteConfirmTitle": "Elanı silmək?",
   "managedListingDeleteConfirmBody": "Bu əməliyyat geri qaytarılmır.",
   "managedListingCancel": "Ləğv et",
-  "managedListingActionError": "Əməliyyat baş tutmadı. Yenidən cəhd edin."
+  "managedListingActionError": "Əməliyyat baş tutmadı. Yenidən cəhd edin.",
+  "listingAvailableByOrder": "Sifarişlə",
+  "listingAvailableByOrderDescription": "Bu marka üzrə sifarişlə satış icazəniz var.",
+  "listingOrderRequiredTitle": "İdxalçı elanı — Sifarişlə",
+  "listingOrderRequiredDescription": "İdxalçı elanları yalnız təsdiqlənmiş markalar üzrə və sifarişlə yerləşdirilir.",
+  "listingMediaMinimumDescription": "Minimum {count} şəkil əlavə edib bütün faylları yükləyin.",
+  "@listingMediaMinimumDescription": {"placeholders": {"count": {"type": "int"}}},
+  "listingPolicyLoadError": "Elan yerləşdirmə qaydaları yüklənmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin.",
+  "listingPolicyCreationBlocked": "İdxalçı elanlarının yerləşdirilməsi hazırda mümkün deyil. Təsdiqlənmiş markalarınızı və Sifarişlə xidmətinin aktivliyini yoxlayın."
 }

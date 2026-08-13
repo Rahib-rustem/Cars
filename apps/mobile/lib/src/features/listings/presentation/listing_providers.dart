@@ -25,6 +25,9 @@ import 'package:avtoline_mobile/src/features/listings/presentation/managed_listi
 import 'package:avtoline_mobile/src/features/listings/data/listing_management_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_management_repository_impl.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_management_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/data/listing_policy_remote_data_source.dart';
+import 'package:avtoline_mobile/src/features/listings/data/listing_policy_repository_impl.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repository.dart';
 
 typedef ListingFormScope = ({int ownerId, int? listingId});
 
@@ -43,6 +46,13 @@ final listingDraftStoreProvider = Provider<ListingDraftStore>(
   (ref) => SecureListingDraftStore(ref.watch(secureStorageProvider)),
 );
 
+final listingPolicyRepositoryProvider = Provider<ListingPolicyRepository>(
+  (ref) => ListingPolicyRepositoryImpl(
+    ApiListingPolicyRemoteDataSource(ref.watch(mobileListingsApiProvider)),
+    const FailureMapper(),
+  ),
+);
+
 final listingFormControllerProvider = ChangeNotifierProvider.autoDispose
     .family<ListingFormController, ListingFormScope>((ref, scope) {
       return ListingFormController(
@@ -50,6 +60,7 @@ final listingFormControllerProvider = ChangeNotifierProvider.autoDispose
         catalog: ref.watch(listingCatalogRepositoryProvider),
         drafts: ref.watch(listingDraftStoreProvider),
         listings: ref.watch(listingRepositoryProvider),
+        policyRepository: ref.watch(listingPolicyRepositoryProvider),
         listingId: scope.listingId,
       )..initialize();
     });

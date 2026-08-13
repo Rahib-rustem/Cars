@@ -11,6 +11,7 @@ class ListingReviewStep extends StatelessWidget {
     required this.submit,
     required this.onBack,
     required this.onSuccess,
+    required this.minimumImages,
     super.key,
   });
 
@@ -18,6 +19,7 @@ class ListingReviewStep extends StatelessWidget {
   final ListingSubmitController submit;
   final VoidCallback onBack;
   final VoidCallback onSuccess;
+  final int minimumImages;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +62,12 @@ class ListingReviewStep extends StatelessWidget {
                 onPressed: submit.submitting
                     ? null
                     : () async {
-                        if (await submit.submit(draft)) onSuccess();
+                        if (await submit.submit(
+                          draft,
+                          minimumImages: minimumImages,
+                        )) {
+                          onSuccess();
+                        }
                       },
                 child: submit.submitting
                     ? const SizedBox.square(

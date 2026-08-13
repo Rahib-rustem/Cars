@@ -9,7 +9,7 @@ final class SecureListingDraftStore implements ListingDraftStore {
   SecureListingDraftStore(this._storage, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
-  static const schemaVersion = 7;
+  static const schemaVersion = 8;
   static const _keyPrefix = 'listing_draft_v7_owner_';
   static const _legacyKeyPrefixes = [
     'listing_draft_v1_owner_',
