@@ -11,6 +11,8 @@ List<RouteBase> get $appRoutes => [
   $catalogRoute,
   $catalogDetailRoute,
   $otpRoute,
+  $inquiriesRoute,
+  $inquiryDetailRoute,
 ];
 
 RouteBase get $homeRoute => GoRouteData.$route(
@@ -109,6 +111,66 @@ mixin $OtpRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/auth/otp');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $inquiriesRoute => GoRouteData.$route(
+  path: '/inquiries',
+  hasOverriddenOnExit: false,
+  factory: $InquiriesRoute._fromState,
+);
+
+mixin $InquiriesRoute on GoRouteData {
+  static InquiriesRoute _fromState(GoRouterState state) =>
+      const InquiriesRoute();
+
+  @override
+  String get location => GoRouteData.$location('/inquiries');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $inquiryDetailRoute => GoRouteData.$route(
+  path: '/inquiries/:inquiryId',
+  hasOverriddenOnExit: false,
+  factory: $InquiryDetailRoute._fromState,
+);
+
+mixin $InquiryDetailRoute on GoRouteData {
+  static InquiryDetailRoute _fromState(GoRouterState state) =>
+      InquiryDetailRoute(
+        inquiryId: int.parse(state.pathParameters['inquiryId']!),
+      );
+
+  InquiryDetailRoute get _self => this as InquiryDetailRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/inquiries/${Uri.encodeComponent(_self.inquiryId.toString())}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

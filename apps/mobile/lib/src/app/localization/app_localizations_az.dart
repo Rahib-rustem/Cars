@@ -241,4 +241,22 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get favoritesUpdateError =>
       'Seçilmişlər yenilənmədi. Yenidən cəhd edin.';
+
+  @override
+  String get inquiriesTitle => 'Mesajlar';
+
+  @override
+  String get inquiriesEmpty => 'Hələ mesajınız yoxdur';
+
+  @override
+  String get inquiriesMessageHint => 'Mesajınızı yazın';
+
+  @override
+  String get inquiriesSend => 'Göndər';
+
+  @override
+  String get inquiriesSendError => 'Mesaj göndərilmədi. Yenidən cəhd edin.';
+
+  @override
+  String get inquiriesContactSeller => 'Satıcıya yaz';
 }

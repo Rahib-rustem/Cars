@@ -127,8 +127,22 @@ public class InquiryService {
     }
 
     @Transactional(readOnly = true)
+    public Page<Inquiry> getMobileInquiries(Long userId, Pageable pageable) {
+        return inquiryRepository.findMobileInquiries(userId, pageable);
+    }
+
+    public InquirySender viewerRole(Inquiry inquiry, User user) {
+        return resolveSenderRole(inquiry, user);
+    }
+
+    @Transactional(readOnly = true)
     public long countAwaitingMyReply(Long userId) {
         return inquiryRepository.countAwaitingReplyByUserId(userId);
+    }
+
+    @Transactional(readOnly = true)
+    public long countMobileUnread(Long userId) {
+        return inquiryRepository.countMobileUnreadByUserId(userId);
     }
 
     @Transactional(readOnly = true)

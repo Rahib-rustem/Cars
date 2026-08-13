@@ -531,6 +531,42 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Seçilmişlər yenilənmədi. Yenidən cəhd edin.'**
   String get favoritesUpdateError;
+
+  /// No description provided for @inquiriesTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Mesajlar'**
+  String get inquiriesTitle;
+
+  /// No description provided for @inquiriesEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ mesajınız yoxdur'**
+  String get inquiriesEmpty;
+
+  /// No description provided for @inquiriesMessageHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Mesajınızı yazın'**
+  String get inquiriesMessageHint;
+
+  /// No description provided for @inquiriesSend.
+  ///
+  /// In az, this message translates to:
+  /// **'Göndər'**
+  String get inquiriesSend;
+
+  /// No description provided for @inquiriesSendError.
+  ///
+  /// In az, this message translates to:
+  /// **'Mesaj göndərilmədi. Yenidən cəhd edin.'**
+  String get inquiriesSendError;
+
+  /// No description provided for @inquiriesContactSeller.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıcıya yaz'**
+  String get inquiriesContactSeller;
 }
 
 class _AppLocalizationsDelegate

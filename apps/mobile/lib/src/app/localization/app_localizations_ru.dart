@@ -239,4 +239,23 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get favoritesUpdateError =>
       'Не удалось обновить избранное. Повторите попытку.';
+
+  @override
+  String get inquiriesTitle => 'Сообщения';
+
+  @override
+  String get inquiriesEmpty => 'У вас пока нет сообщений';
+
+  @override
+  String get inquiriesMessageHint => 'Напишите сообщение';
+
+  @override
+  String get inquiriesSend => 'Отправить';
+
+  @override
+  String get inquiriesSendError =>
+      'Не удалось отправить сообщение. Повторите попытку.';
+
+  @override
+  String get inquiriesContactSeller => 'Написать продавцу';
 }

@@ -2,20 +2,26 @@ import 'package:avtoline_mobile_api/src/model/auth_response.dart';
 import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 import 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
+import 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
+import 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_listing_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_media_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_contact_phone_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_inquiry_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_otp_verify_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_refresh_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_token_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_unread_count_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_web_socket_ticket_response.dart';
 import 'package:avtoline_mobile_api/src/model/otp_request.dart';
 import 'package:avtoline_mobile_api/src/model/otp_send_response.dart';
 import 'package:avtoline_mobile_api/src/model/presign_request.dart';
 import 'package:avtoline_mobile_api/src/model/presign_response.dart';
 import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
+import 'package:avtoline_mobile_api/src/model/send_inquiry_request.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_make_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_model_response.dart';
 
@@ -52,6 +58,12 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'FavoriteStatusResponse':
       return FavoriteStatusResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'InquiryMessageResponse':
+      return InquiryMessageResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InquiryResponse':
+      return InquiryResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'MobileAppConfigResponse':
       return MobileAppConfigResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -72,6 +84,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'MobileContactPhoneResponse':
       return MobileContactPhoneResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'MobileInquiryPageResponse':
+      return MobileInquiryPageResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'MobileOtpVerifyRequest':
       return MobileOtpVerifyRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -80,6 +95,14 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'MobileTokenResponse':
       return MobileTokenResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MobileUnreadCountResponse':
+      return MobileUnreadCountResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MobileWebSocketTicketResponse':
+      return MobileWebSocketTicketResponse.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'OtpRequest':
       return OtpRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -94,6 +117,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'RegisterDeviceRequest':
       return RegisterDeviceRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SendInquiryRequest':
+      return SendInquiryRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'VehicleMakeResponse':
       return VehicleMakeResponse.fromJson(value as Map<String, dynamic>)

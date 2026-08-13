@@ -240,4 +240,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get favoritesUpdateError =>
       'Favorites could not be updated. Try again.';
+
+  @override
+  String get inquiriesTitle => 'Messages';
+
+  @override
+  String get inquiriesEmpty => 'You do not have any messages yet';
+
+  @override
+  String get inquiriesMessageHint => 'Write a message';
+
+  @override
+  String get inquiriesSend => 'Send';
+
+  @override
+  String get inquiriesSendError => 'Message could not be sent. Try again.';
+
+  @override
+  String get inquiriesContactSeller => 'Message seller';
 }

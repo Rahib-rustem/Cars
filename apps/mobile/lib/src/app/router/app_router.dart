@@ -8,6 +8,8 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/otp/otp_screen.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_screen.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiry_detail_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -73,4 +75,21 @@ class OtpRoute extends GoRouteData with $OtpRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const OtpScreen();
+}
+
+@TypedGoRoute<InquiriesRoute>(path: '/inquiries')
+class InquiriesRoute extends GoRouteData with $InquiriesRoute {
+  const InquiriesRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const InquiriesScreen();
+}
+
+@TypedGoRoute<InquiryDetailRoute>(path: '/inquiries/:inquiryId')
+class InquiryDetailRoute extends GoRouteData with $InquiryDetailRoute {
+  const InquiryDetailRoute({required this.inquiryId});
+  final int inquiryId;
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      InquiryDetailScreen(inquiryId: inquiryId);
 }

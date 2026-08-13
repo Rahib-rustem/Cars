@@ -45,6 +45,13 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   if (session.status == SessionStatus.authenticated) ...[
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          const InquiriesRoute().push<void>(context),
+                      icon: const Icon(Icons.chat_bubble_outline),
+                      label: Text(context.l10n.inquiriesTitle),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
                     Text(
                       context.l10n.authSignedInAs(session.user!.phone),
                       textAlign: TextAlign.center,

@@ -17,6 +17,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalo
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_start_button.dart';
 
 class CatalogDetailScreen extends ConsumerStatefulWidget {
   const CatalogDetailScreen({required this.listingId, super.key});
@@ -152,6 +153,8 @@ class _DetailContent extends StatelessWidget {
           repository: repository,
           phoneDialer: phoneDialer,
         ),
+        const SizedBox(height: AppSpacing.sm),
+        InquiryStartButton(listingId: detail.id),
         const SizedBox(height: AppSpacing.lg),
         CatalogDetailSpecifications(detail: detail),
         const SizedBox(height: AppSpacing.lg),

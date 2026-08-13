@@ -31,6 +31,13 @@ public interface InquiryRepository extends JpaRepository<Inquiry, Long> {
             "WHERE i.buyer.id = :userId OR o.id = :userId")
     Page<Inquiry> findMyInquiries(@Param("userId") Long userId, Pageable pageable);
 
+    /** Mobile unified inbox also includes inquiries received by a dealer account. */
+    @EntityGraph(attributePaths = {"car", "car.dealer", "car.dealer.user", "car.owner", "car.media"})
+    @Query("SELECT DISTINCT i FROM Inquiry i LEFT JOIN i.car c LEFT JOIN c.owner o " +
+            "LEFT JOIN c.dealer d LEFT JOIN d.user du " +
+            "WHERE i.buyer.id = :userId OR o.id = :userId OR du.id = :userId")
+    Page<Inquiry> findMobileInquiries(@Param("userId") Long userId, Pageable pageable);
+
     /** Threads with something new for this user to see — each side tracks its own unread
      * flag (buyerRead / read), cleared independently by markAsRead when that participant
      * opens the thread. */
@@ -38,6 +45,13 @@ public interface InquiryRepository extends JpaRepository<Inquiry, Long> {
             "WHERE (i.buyer.id = :userId AND i.buyerRead = false) " +
             "OR (o.id = :userId AND i.read = false)")
     long countAwaitingReplyByUserId(@Param("userId") Long userId);
+
+    @Query("SELECT COUNT(DISTINCT i) FROM Inquiry i LEFT JOIN i.car c LEFT JOIN c.owner o " +
+            "LEFT JOIN c.dealer d LEFT JOIN d.user du " +
+            "WHERE (i.buyer.id = :userId AND i.buyerRead = false) " +
+            "OR (o.id = :userId AND i.read = false) " +
+            "OR (du.id = :userId AND i.read = false)")
+    long countMobileUnreadByUserId(@Param("userId") Long userId);
     Page<Inquiry> findByCarDealerIdAndRead(Long dealerId, boolean read, Pageable pageable);
     long countByCarDealerIdAndReadFalse(Long dealerId);
     long countByCarDealerIdAndCreatedAtAfter(Long dealerId, java.time.LocalDateTime after);

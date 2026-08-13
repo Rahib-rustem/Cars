@@ -76,5 +76,11 @@
   "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}},
   "favoritesAdd": "Seçilmişlərə əlavə et",
   "favoritesRemove": "Seçilmişlərdən sil",
-  "favoritesUpdateError": "Seçilmişlər yenilənmədi. Yenidən cəhd edin."
+  "favoritesUpdateError": "Seçilmişlər yenilənmədi. Yenidən cəhd edin.",
+  "inquiriesTitle": "Mesajlar",
+  "inquiriesEmpty": "Hələ mesajınız yoxdur",
+  "inquiriesMessageHint": "Mesajınızı yazın",
+  "inquiriesSend": "Göndər",
+  "inquiriesSendError": "Mesaj göndərilmədi. Yenidən cəhd edin.",
+  "inquiriesContactSeller": "Satıcıya yaz"
 }

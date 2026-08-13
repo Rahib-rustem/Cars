@@ -1,0 +1,90 @@
+import 'package:test/test.dart';
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+
+// tests for InquiryResponse
+void main() {
+  final InquiryResponse? instance = /* InquiryResponse(...) */ null;
+  // TODO add properties to the entity
+
+  group(InquiryResponse, () {
+    // int id
+    test('to test the property `id`', () async {
+      // TODO
+    });
+
+    // String message
+    test('to test the property `message`', () async {
+      // TODO
+    });
+
+    // String contactName
+    test('to test the property `contactName`', () async {
+      // TODO
+    });
+
+    // String contactEmail
+    test('to test the property `contactEmail`', () async {
+      // TODO
+    });
+
+    // String contactPhone
+    test('to test the property `contactPhone`', () async {
+      // TODO
+    });
+
+    // bool read
+    test('to test the property `read`', () async {
+      // TODO
+    });
+
+    // bool canSend
+    test('to test the property `canSend`', () async {
+      // TODO
+    });
+
+    // bool awaitingYourReply
+    test('to test the property `awaitingYourReply`', () async {
+      // TODO
+    });
+
+    // String viewerRole
+    test('to test the property `viewerRole`', () async {
+      // TODO
+    });
+
+    // int carId
+    test('to test the property `carId`', () async {
+      // TODO
+    });
+
+    // String carTitle
+    test('to test the property `carTitle`', () async {
+      // TODO
+    });
+
+    // String carSlug
+    test('to test the property `carSlug`', () async {
+      // TODO
+    });
+
+    // String carImageUrl
+    test('to test the property `carImageUrl`', () async {
+      // TODO
+    });
+
+    // DateTime createdAt
+    test('to test the property `createdAt`', () async {
+      // TODO
+    });
+
+    // DateTime lastMessageAt
+    test('to test the property `lastMessageAt`', () async {
+      // TODO
+    });
+
+    // List<InquiryMessageResponse> messages
+    test('to test the property `messages`', () async {
+      // TODO
+    });
+  });
+}

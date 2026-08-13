@@ -76,5 +76,11 @@
   "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}},
   "favoritesAdd": "Add to favorites",
   "favoritesRemove": "Remove from favorites",
-  "favoritesUpdateError": "Favorites could not be updated. Try again."
+  "favoritesUpdateError": "Favorites could not be updated. Try again.",
+  "inquiriesTitle": "Messages",
+  "inquiriesEmpty": "You do not have any messages yet",
+  "inquiriesMessageHint": "Write a message",
+  "inquiriesSend": "Send",
+  "inquiriesSendError": "Message could not be sent. Try again.",
+  "inquiriesContactSeller": "Message seller"
 }

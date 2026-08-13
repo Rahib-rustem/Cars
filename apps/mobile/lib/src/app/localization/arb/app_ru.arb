@@ -76,5 +76,11 @@
   "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}},
   "favoritesAdd": "Добавить в избранное",
   "favoritesRemove": "Удалить из избранного",
-  "favoritesUpdateError": "Не удалось обновить избранное. Повторите попытку."
+  "favoritesUpdateError": "Не удалось обновить избранное. Повторите попытку.",
+  "inquiriesTitle": "Сообщения",
+  "inquiriesEmpty": "У вас пока нет сообщений",
+  "inquiriesMessageHint": "Напишите сообщение",
+  "inquiriesSend": "Отправить",
+  "inquiriesSendError": "Не удалось отправить сообщение. Повторите попытку.",
+  "inquiriesContactSeller": "Написать продавцу"
 }
