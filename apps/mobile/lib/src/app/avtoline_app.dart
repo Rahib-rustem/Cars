@@ -6,6 +6,8 @@ import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/notifications/application/notification_navigation_coordinator.dart';
+import 'package:avtoline_mobile/src/features/notifications/data/push_open_source.dart';
 
 class AvtolineApp extends ConsumerStatefulWidget {
   const AvtolineApp({super.key});
@@ -16,11 +18,27 @@ class AvtolineApp extends ConsumerStatefulWidget {
 
 class _AvtolineAppState extends ConsumerState<AvtolineApp>
     with WidgetsBindingObserver {
+  NotificationNavigationCoordinator? _notificationNavigation;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    Future<void>.microtask(ref.read(sessionControllerProvider).restore);
+    Future<void>.microtask(_restoreAndStartNotifications);
+  }
+
+  Future<void> _restoreAndStartNotifications() async {
+    final session = ref.read(sessionControllerProvider);
+    await session.restore();
+    final source = await FirebasePushOpenSource.create();
+    if (!mounted || source == null) return;
+    final coordinator = NotificationNavigationCoordinator(
+      source: source,
+      router: ref.read(appRouterProvider),
+      session: session,
+    );
+    _notificationNavigation = coordinator;
+    await coordinator.start();
   }
 
   @override
@@ -32,6 +50,7 @@ class _AvtolineAppState extends ConsumerState<AvtolineApp>
 
   @override
   void dispose() {
+    _notificationNavigation?.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

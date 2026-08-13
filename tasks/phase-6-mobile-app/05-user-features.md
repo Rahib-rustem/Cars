@@ -2,7 +2,7 @@
 
 - [x] Favorites optimistic update, rollback və cihazlararası sync ilə yazılsın.
 - [x] Inquiry list/detail/send, unread state və realtime reconnect qurulsun.
-- [ ] Background push-dan düzgün inquiry/listing deep link-i açılsın.
+- [x] Background push-dan düzgün inquiry/listing deep link-i açılsın.
 - [ ] Profil məlumatları, validation və server error mapping tamamlansın.
 - [ ] Hesabın silinməsi tətbiq daxilindən və təhlükəsiz re-auth ilə mümkün olsun.
 - [ ] Privacy/terms keçidləri və data-consent mətnləri real davranışla uyğun olsun.
