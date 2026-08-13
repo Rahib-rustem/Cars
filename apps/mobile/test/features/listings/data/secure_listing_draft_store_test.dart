@@ -69,7 +69,7 @@ void main() {
   test('deletes incompatible draft schema instead of guessing', () async {
     const storage = FlutterSecureStorage();
     FlutterSecureStorage.setMockInitialValues({
-      'listing_draft_v7_owner_42_create': jsonEncode({
+      'listing_draft_v8_owner_42_create': jsonEncode({
         'schemaVersion': SecureListingDraftStore.schemaVersion + 1,
         'draft': <String, Object?>{'makeId': 'bmw'},
       }),
@@ -77,18 +77,18 @@ void main() {
     final store = SecureListingDraftStore(storage);
 
     expect(await store.read(42), isNull);
-    expect(await storage.read(key: 'listing_draft_v7_owner_42_create'), isNull);
+    expect(await storage.read(key: 'listing_draft_v8_owner_42_create'), isNull);
   });
 
   test('deletes corrupted draft without surfacing a startup failure', () async {
     const storage = FlutterSecureStorage();
     FlutterSecureStorage.setMockInitialValues({
-      'listing_draft_v7_owner_42_create': '{not-json',
+      'listing_draft_v8_owner_42_create': '{not-json',
     });
     final store = SecureListingDraftStore(storage);
 
     expect(await store.read(42), isNull);
-    expect(await storage.read(key: 'listing_draft_v7_owner_42_create'), isNull);
+    expect(await storage.read(key: 'listing_draft_v8_owner_42_create'), isNull);
   });
 
   test('removes the previous schema key during migration', () async {
@@ -100,6 +100,8 @@ void main() {
       'listing_draft_v4_owner_42': '{}',
       'listing_draft_v5_owner_42': '{}',
       'listing_draft_v6_owner_42': '{}',
+      'listing_draft_v7_owner_42_create': '{}',
+      'listing_draft_v7_owner_42_edit_7': '{}',
     });
     final store = SecureListingDraftStore(storage);
 
@@ -110,6 +112,10 @@ void main() {
     expect(await storage.read(key: 'listing_draft_v4_owner_42'), isNull);
     expect(await storage.read(key: 'listing_draft_v5_owner_42'), isNull);
     expect(await storage.read(key: 'listing_draft_v6_owner_42'), isNull);
+    expect(await storage.read(key: 'listing_draft_v7_owner_42_create'), isNull);
+
+    await store.read(42, listingId: 7);
+    expect(await storage.read(key: 'listing_draft_v7_owner_42_edit_7'), isNull);
   });
 
   test('keeps create and edit drafts in separate owner scopes', () async {

@@ -10,7 +10,7 @@ final class SecureListingDraftStore implements ListingDraftStore {
     : _clock = clock ?? DateTime.now;
 
   static const schemaVersion = 8;
-  static const _keyPrefix = 'listing_draft_v7_owner_';
+  static const _keyPrefix = 'listing_draft_v8_owner_';
   static const _legacyKeyPrefixes = [
     'listing_draft_v1_owner_',
     'listing_draft_v2_owner_',
@@ -18,6 +18,7 @@ final class SecureListingDraftStore implements ListingDraftStore {
     'listing_draft_v4_owner_',
     'listing_draft_v5_owner_',
     'listing_draft_v6_owner_',
+    'listing_draft_v7_owner_',
   ];
 
   final FlutterSecureStorage _storage;
@@ -30,6 +31,10 @@ final class SecureListingDraftStore implements ListingDraftStore {
     if (encoded == null) {
       for (final prefix in _legacyKeyPrefixes) {
         await _storage.delete(key: '$prefix$ownerId');
+        await _storage.delete(
+          key:
+              '$prefix${ownerId}_${listingId == null ? 'create' : 'edit_$listingId'}',
+        );
       }
       return null;
     }
