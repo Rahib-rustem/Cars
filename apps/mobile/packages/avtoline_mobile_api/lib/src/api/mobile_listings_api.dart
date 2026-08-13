@@ -12,6 +12,7 @@ import 'package:dio/dio.dart';
 import 'package:avtoline_mobile_api/src/model/car_response.dart';
 import 'package:avtoline_mobile_api/src/model/create_car_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_listing_page_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_listing_policy_response.dart';
 
 class MobileListingsApi {
   final Dio _dio;
@@ -408,6 +409,80 @@ class MobileListingsApi {
     }
 
     return Response<MobileListingPageResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// policy
+  ///
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [MobileListingPolicyResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<MobileListingPolicyResponse>> policy({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mobile/v1/listings/policy';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'mobileBearerAuth'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    MobileListingPolicyResponse? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              MobileListingPolicyResponse,
+              MobileListingPolicyResponse
+            >(rawData, 'MobileListingPolicyResponse', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MobileListingPolicyResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

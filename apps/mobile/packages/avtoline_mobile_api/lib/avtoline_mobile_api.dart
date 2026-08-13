@@ -40,6 +40,7 @@ export 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart'
 export 'package:avtoline_mobile_api/src/model/mobile_contact_phone_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_inquiry_page_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_listing_page_response.dart';
+export 'package:avtoline_mobile_api/src/model/mobile_listing_policy_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_otp_verify_request.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_refresh_request.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_token_response.dart';

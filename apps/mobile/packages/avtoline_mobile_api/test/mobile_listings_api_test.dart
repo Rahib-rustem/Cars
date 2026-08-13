@@ -31,6 +31,11 @@ void main() {
       // TODO
     });
 
+    //Future<MobileListingPolicyResponse> policy() async
+    test('test policy', () async {
+      // TODO
+    });
+
     //Future<CarResponse> updateListing(int id, CreateCarRequest createCarRequest) async
     test('test updateListing', () async {
       // TODO

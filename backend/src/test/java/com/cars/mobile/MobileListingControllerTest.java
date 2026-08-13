@@ -21,13 +21,15 @@ class MobileListingControllerTest {
     private CarService carService;
     private MobileListingController controller;
     private MobileListingSubmissionService submissionService;
+    private MobileListingPolicyService policyService;
     private User buyer;
 
     @BeforeEach
     void setUp() {
         carService = mock(CarService.class);
         submissionService = mock(MobileListingSubmissionService.class);
-        controller = new MobileListingController(carService, submissionService);
+        policyService = mock(MobileListingPolicyService.class);
+        controller = new MobileListingController(carService, submissionService, policyService);
         buyer = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 
@@ -83,5 +85,22 @@ class MobileListingControllerTest {
         assertEquals(204, controller.deleteListing(buyer, 99L).getStatusCode().value());
         verify(carService).markAsSold(99L, buyer.getId());
         verify(carService).deleteCar(99L, buyer.getId(), false);
+    }
+
+    @Test
+    void policyRequiresAuthenticationAndDelegatesAuthenticatedUser() {
+        var policy = new MobileListingPolicyResponse(
+                MobileListingPolicyResponse.SellerType.PERSONAL,
+                true,
+                false,
+                false,
+                3,
+                7,
+                java.util.List.of()
+        );
+        when(policyService.getPolicy(buyer)).thenReturn(policy);
+
+        assertEquals(policy, controller.policy(buyer).getBody());
+        assertThrows(ApiException.class, () -> controller.policy(null));
     }
 }

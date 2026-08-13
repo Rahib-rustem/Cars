@@ -41,6 +41,14 @@ public class MobileListingController {
 
     private final CarService carService;
     private final MobileListingSubmissionService submissionService;
+    private final MobileListingPolicyService policyService;
+
+    @GetMapping("/policy")
+    public ResponseEntity<MobileListingPolicyResponse> policy(
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(policyService.getPolicy(requireUser(user)));
+    }
 
     @GetMapping
     public ResponseEntity<MobileListingPageResponse> myListings(

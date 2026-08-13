@@ -731,6 +731,27 @@
         }
       }
     },
+    "/api/mobile/v1/listings/policy" : {
+      "get" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "policy",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MobileListingPolicyResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/inquiries" : {
       "get" : {
         "tags" : [ "mobile-inquiry-controller" ],
@@ -2226,6 +2247,38 @@
           },
           "hasNextPage" : {
             "type" : "boolean"
+          }
+        }
+      },
+      "MobileListingPolicyResponse" : {
+        "type" : "object",
+        "properties" : {
+          "sellerType" : {
+            "type" : "string",
+            "enum" : [ "PERSONAL", "SHOWROOM", "IMPORTER" ]
+          },
+          "listingCreationAllowed" : {
+            "type" : "boolean"
+          },
+          "orderListingsEnabled" : {
+            "type" : "boolean"
+          },
+          "orderListingRequired" : {
+            "type" : "boolean"
+          },
+          "regularMinimumImages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "orderMinimumImages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "eligibleOrderMakes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
           }
         }
       },
