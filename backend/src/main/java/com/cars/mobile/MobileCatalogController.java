@@ -6,6 +6,10 @@ import com.cars.user.User;
 import com.cars.vehicle.VehicleCatalogService;
 import com.cars.vehicle.dto.VehicleMakeResponse;
 import com.cars.vehicle.dto.VehicleModelResponse;
+import com.cars.vehicle.dto.VehicleMetaResponse;
+import com.cars.vehicle.dto.VehicleModelProfileResponse;
+import com.cars.vehicle.dto.VehiclePickerModelResponse;
+import com.cars.vehicle.VehicleProfileFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
@@ -47,6 +51,45 @@ public class MobileCatalogController {
             @RequestParam(required = false) Integer limit
     ) {
         return ResponseEntity.ok(vehicleCatalogService.modelsForMake(makeId, q, limit));
+    }
+
+    @GetMapping("/makes/{makeId}/picker-models")
+    public ResponseEntity<List<VehiclePickerModelResponse>> pickerModels(
+            @PathVariable String makeId,
+            @RequestParam(required = false) String q
+    ) {
+        return ResponseEntity.ok(vehicleCatalogService.pickerModelsForMake(makeId, q));
+    }
+
+    @GetMapping("/makes/{makeId}/models/{modelId}/profile")
+    public ResponseEntity<VehicleModelProfileResponse> modelProfile(
+            @PathVariable String makeId,
+            @PathVariable String modelId,
+            @RequestParam(required = false) String modelName,
+            @RequestParam(required = false) Integer year,
+            @RequestParam(required = false) String generationId,
+            @RequestParam(required = false) String categoryId,
+            @RequestParam(required = false) String categoryName,
+            @RequestParam(required = false) String fuelTypeId,
+            @RequestParam(required = false) String gearId,
+            @RequestParam(required = false) String transmissionId
+    ) {
+        VehicleProfileFilter filter = VehicleProfileFilter.builder()
+                .modelName(modelName)
+                .year(year)
+                .generationId(generationId)
+                .categoryId(categoryId)
+                .categoryName(categoryName)
+                .fuelTypeId(fuelTypeId)
+                .gearId(gearId)
+                .transmissionId(transmissionId)
+                .build();
+        return ResponseEntity.ok(vehicleCatalogService.modelProfile(makeId, modelId, filter));
+    }
+
+    @GetMapping("/meta")
+    public ResponseEntity<VehicleMetaResponse> meta() {
+        return ResponseEntity.ok(vehicleCatalogService.meta());
     }
 
     @GetMapping("/listings")

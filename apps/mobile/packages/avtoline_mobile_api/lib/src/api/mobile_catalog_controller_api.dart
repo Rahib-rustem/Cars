@@ -13,7 +13,10 @@ import 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dar
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_contact_phone_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_make_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_meta_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_model_profile_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_model_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_picker_model_response.dart';
 
 class MobileCatalogControllerApi {
   final Dio _dio;
@@ -274,6 +277,190 @@ class MobileCatalogControllerApi {
     );
   }
 
+  /// meta
+  ///
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [VehicleMetaResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<VehicleMetaResponse>> meta({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mobile/v1/catalog/meta';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    VehicleMetaResponse? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<VehicleMetaResponse, VehicleMetaResponse>(
+              rawData,
+              'VehicleMetaResponse',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<VehicleMetaResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// modelProfile
+  ///
+  ///
+  /// Parameters:
+  /// * [makeId]
+  /// * [modelId]
+  /// * [modelName]
+  /// * [year]
+  /// * [generationId]
+  /// * [categoryId]
+  /// * [categoryName]
+  /// * [fuelTypeId]
+  /// * [gearId]
+  /// * [transmissionId]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [VehicleModelProfileResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<VehicleModelProfileResponse>> modelProfile({
+    required String makeId,
+    required String modelId,
+    String? modelName,
+    int? year,
+    String? generationId,
+    String? categoryId,
+    String? categoryName,
+    String? fuelTypeId,
+    String? gearId,
+    String? transmissionId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path =
+        r'/api/mobile/v1/catalog/makes/{makeId}/models/{modelId}/profile'
+            .replaceAll(
+              '{'
+              r'makeId'
+              '}',
+              makeId.toString(),
+            )
+            .replaceAll(
+              '{'
+              r'modelId'
+              '}',
+              modelId.toString(),
+            );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (modelName != null) r'modelName': modelName,
+      if (year != null) r'year': year,
+      if (generationId != null) r'generationId': generationId,
+      if (categoryId != null) r'categoryId': categoryId,
+      if (categoryName != null) r'categoryName': categoryName,
+      if (fuelTypeId != null) r'fuelTypeId': fuelTypeId,
+      if (gearId != null) r'gearId': gearId,
+      if (transmissionId != null) r'transmissionId': transmissionId,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    VehicleModelProfileResponse? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              VehicleModelProfileResponse,
+              VehicleModelProfileResponse
+            >(rawData, 'VehicleModelProfileResponse', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<VehicleModelProfileResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// models
   ///
   ///
@@ -350,6 +537,88 @@ class MobileCatalogControllerApi {
     }
 
     return Response<List<VehicleModelResponse>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// pickerModels
+  ///
+  ///
+  /// Parameters:
+  /// * [makeId]
+  /// * [q]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [List<VehiclePickerModelResponse>] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<List<VehiclePickerModelResponse>>> pickerModels({
+    required String makeId,
+    String? q,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mobile/v1/catalog/makes/{makeId}/picker-models'
+        .replaceAll(
+          '{'
+          r'makeId'
+          '}',
+          makeId.toString(),
+        );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{if (q != null) r'q': q};
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    List<VehiclePickerModelResponse>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              List<VehiclePickerModelResponse>,
+              VehiclePickerModelResponse
+            >(rawData, 'List<VehiclePickerModelResponse>', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<VehiclePickerModelResponse>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

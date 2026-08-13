@@ -1,11 +1,15 @@
 import 'package:avtoline_mobile_api/src/model/account_profile_update_request.dart';
 import 'package:avtoline_mobile_api/src/model/account_summary_response.dart';
 import 'package:avtoline_mobile_api/src/model/auth_response.dart';
+import 'package:avtoline_mobile_api/src/model/car_response.dart';
 import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
+import 'package:avtoline_mobile_api/src/model/create_car_request.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 import 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
+import 'package:avtoline_mobile_api/src/model/image_dimension.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
+import 'package:avtoline_mobile_api/src/model/media_item.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_account_delete_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dart';
@@ -14,6 +18,7 @@ import 'package:avtoline_mobile_api/src/model/mobile_catalog_media_response.dart
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_contact_phone_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_inquiry_page_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_listing_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_otp_verify_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_refresh_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_token_response.dart';
@@ -25,8 +30,17 @@ import 'package:avtoline_mobile_api/src/model/presign_request.dart';
 import 'package:avtoline_mobile_api/src/model/presign_response.dart';
 import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
 import 'package:avtoline_mobile_api/src/model/send_inquiry_request.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_fuel_type_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_generation_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_make_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_meta_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_model_profile_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_model_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_modification_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_option_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_picker_model_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_variant_response.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -58,8 +72,13 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AuthResponse':
       return AuthResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CarResponse':
+      return CarResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ConfirmUploadRequest':
       return ConfirmUploadRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CreateCarRequest':
+      return CreateCarRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'DeviceRegistrationResponse':
       return DeviceRegistrationResponse.fromJson(value as Map<String, dynamic>)
@@ -67,12 +86,17 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'FavoriteStatusResponse':
       return FavoriteStatusResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'ImageDimension':
+      return ImageDimension.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'InquiryMessageResponse':
       return InquiryMessageResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'InquiryResponse':
       return InquiryResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'MediaItem':
+      return MediaItem.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'MobileAccountDeleteRequest':
       return MobileAccountDeleteRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -98,6 +122,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'MobileInquiryPageResponse':
       return MobileInquiryPageResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MobileListingPageResponse':
+      return MobileListingPageResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MobileOtpVerifyRequest':
       return MobileOtpVerifyRequest.fromJson(value as Map<String, dynamic>)
@@ -133,11 +160,38 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'SendInquiryRequest':
       return SendInquiryRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'VehicleColorResponse':
+      return VehicleColorResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehicleFuelTypeResponse':
+      return VehicleFuelTypeResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehicleGenerationResponse':
+      return VehicleGenerationResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'VehicleMakeResponse':
       return VehicleMakeResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'VehicleMetaResponse':
+      return VehicleMetaResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehicleModelProfileResponse':
+      return VehicleModelProfileResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'VehicleModelResponse':
       return VehicleModelResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehicleModificationResponse':
+      return VehicleModificationResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehicleOptionResponse':
+      return VehicleOptionResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehiclePickerModelResponse':
+      return VehiclePickerModelResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehicleVariantResponse':
+      return VehicleVariantResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     default:
       RegExpMatch? match;

@@ -1,0 +1,90 @@
+package com.cars.mobile;
+
+import com.cars.car.CarResponse;
+import com.cars.car.CarService;
+import com.cars.car.CarStatus;
+import com.cars.car.CreateCarRequest;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
+import com.cars.config.MobileOpenApiConfig;
+import com.cars.user.User;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/mobile/v1/listings")
+@RequiredArgsConstructor
+@SecurityRequirement(name = MobileOpenApiConfig.BEARER_SCHEME)
+@Tag(name = "Mobile listings", description = "Authenticated listing authoring and management")
+public class MobileListingController {
+
+    private static final int MAX_PAGE_SIZE = 50;
+
+    private final CarService carService;
+
+    @GetMapping
+    public ResponseEntity<MobileListingPageResponse> myListings(
+            @AuthenticationPrincipal User user,
+            @RequestParam(required = false) CarStatus status,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        User authenticated = requireUser(user);
+        PageRequest pageable = PageRequest.of(
+                Math.max(0, page),
+                Math.min(Math.max(1, size), MAX_PAGE_SIZE),
+                Sort.by(Sort.Order.desc("createdAt"))
+        );
+        Page<CarResponse> result = authenticated.getDealer() == null
+                ? carService.getOwnerCars(authenticated.getId(), status, pageable)
+                : carService.getMyDealerCars(authenticated.getDealer().getId(), status, pageable);
+        return ResponseEntity.ok(MobileListingPageResponse.from(result));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<CarResponse> listingForEditing(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(carService.getCarById(id, requireUser(user)));
+    }
+
+    @PostMapping
+    public ResponseEntity<CarResponse> createListing(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody CreateCarRequest request
+    ) {
+        return ResponseEntity.ok(carService.createCar(request, requireUser(user).getId()));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<CarResponse> updateListing(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id,
+            @Valid @RequestBody CreateCarRequest request
+    ) {
+        return ResponseEntity.ok(carService.updateCar(id, request, requireUser(user).getId()));
+    }
+
+    private static User requireUser(User user) {
+        if (user == null) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
+        return user;
+    }
+}

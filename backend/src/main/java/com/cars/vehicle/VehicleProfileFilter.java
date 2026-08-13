@@ -5,7 +5,7 @@ import lombok.Value;
 
 @Value
 @Builder
-class VehicleProfileFilter {
+public class VehicleProfileFilter {
     String modelName;
     Integer year;
     String generationId;

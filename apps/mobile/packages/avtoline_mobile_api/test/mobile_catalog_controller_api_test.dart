@@ -21,8 +21,23 @@ void main() {
       // TODO
     });
 
+    //Future<VehicleMetaResponse> meta() async
+    test('test meta', () async {
+      // TODO
+    });
+
+    //Future<VehicleModelProfileResponse> modelProfile(String makeId, String modelId, { String modelName, int year, String generationId, String categoryId, String categoryName, String fuelTypeId, String gearId, String transmissionId }) async
+    test('test modelProfile', () async {
+      // TODO
+    });
+
     //Future<List<VehicleModelResponse>> models(String makeId, { String q, int limit }) async
     test('test models', () async {
+      // TODO
+    });
+
+    //Future<List<VehiclePickerModelResponse>> pickerModels(String makeId, { String q }) async
+    test('test pickerModels', () async {
       // TODO
     });
 
