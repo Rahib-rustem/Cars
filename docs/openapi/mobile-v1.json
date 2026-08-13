@@ -1893,6 +1893,12 @@
           "fileSize" : {
             "type" : "integer",
             "format" : "int64"
+          },
+          "uploadKey" : {
+            "maxLength" : 64,
+            "minLength" : 32,
+            "pattern" : "^[A-Za-z0-9_-]+$",
+            "type" : "string"
           }
         }
       },

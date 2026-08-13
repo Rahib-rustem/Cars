@@ -158,7 +158,10 @@ public class MediaService {
 
         String ext = extensionFromFilename(request.getFilename(), contentType);
         String folder = isVideo ? "videos" : isDocument ? "documents" : "photos";
-        String storageKey = String.format("%d/%s/%s%s", userId, folder, UUID.randomUUID(), ext);
+        String objectId = StringUtils.hasText(request.getUploadKey())
+                ? request.getUploadKey().trim()
+                : UUID.randomUUID().toString();
+        String storageKey = String.format("%d/%s/%s%s", userId, folder, objectId, ext);
 
         if (!awsEnabled) {
             String uploadUrl = backendPublicUrl + "/api/media/local/" + storageKey;

@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:dio/dio.dart';
+import 'package:crypto/crypto.dart';
+import 'dart:convert';
 
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
@@ -24,6 +26,7 @@ final class ApiListingMediaUploader implements ListingMediaUploader {
         contentType: asset.contentType,
         mediaType: asset.type == ListingMediaType.image ? 'IMAGE' : 'VIDEO',
         fileSize: asset.sizeBytes,
+        uploadKey: listingUploadKey(asset.localId),
       ),
     )).data;
     final uploadUrl = presigned?.uploadUrl;
@@ -81,3 +84,6 @@ final class ApiListingMediaUploader implements ListingMediaUploader {
     );
   }
 }
+
+String listingUploadKey(String localId) =>
+    sha256.convert(utf8.encode(localId)).toString();

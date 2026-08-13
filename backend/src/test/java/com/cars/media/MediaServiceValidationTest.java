@@ -62,6 +62,19 @@ class MediaServiceValidationTest {
     }
 
     @Test
+    void presign_sameMobileUploadKey_isDeterministicAndUserScoped() {
+        PresignRequest request = imageRequest("image/jpeg", 1024L);
+        request.setUploadKey("0123456789abcdef0123456789abcdef");
+
+        PresignResponse first = mediaService.createPresignedUpload(TEST_USER_ID, request);
+        PresignResponse retry = mediaService.createPresignedUpload(TEST_USER_ID, request);
+
+        assertEquals(first.getPublicUrl(), retry.getPublicUrl());
+        assertTrue(first.getPublicUrl().contains(
+                "/" + TEST_USER_ID + "/photos/0123456789abcdef0123456789abcdef.jpg"));
+    }
+
+    @Test
     void presign_unsupportedContentType_rejected() {
         ApiException ex = assertThrows(ApiException.class,
                 () -> mediaService.createPresignedUpload(TEST_USER_ID, imageRequest("image/gif", 1024L)));

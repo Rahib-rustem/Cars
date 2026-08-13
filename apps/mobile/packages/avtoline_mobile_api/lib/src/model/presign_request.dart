@@ -25,6 +25,8 @@ class PresignRequest {
     required this.mediaType,
 
     required this.fileSize,
+
+    this.uploadKey,
   });
 
   @JsonKey(name: r'filename', required: true, includeIfNull: false)
@@ -39,6 +41,9 @@ class PresignRequest {
   @JsonKey(name: r'fileSize', required: true, includeIfNull: false)
   final int fileSize;
 
+  @JsonKey(name: r'uploadKey', required: false, includeIfNull: false)
+  final String? uploadKey;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -46,14 +51,16 @@ class PresignRequest {
           other.filename == filename &&
           other.contentType == contentType &&
           other.mediaType == mediaType &&
-          other.fileSize == fileSize;
+          other.fileSize == fileSize &&
+          other.uploadKey == uploadKey;
 
   @override
   int get hashCode =>
       filename.hashCode +
       contentType.hashCode +
       mediaType.hashCode +
-      fileSize.hashCode;
+      fileSize.hashCode +
+      uploadKey.hashCode;
 
   factory PresignRequest.fromJson(Map<String, dynamic> json) =>
       _$PresignRequestFromJson(json);

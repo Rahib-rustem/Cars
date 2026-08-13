@@ -26,5 +26,10 @@ void main() {
     test('to test the property `fileSize`', () async {
       // TODO
     });
+
+    // String uploadKey
+    test('to test the property `uploadKey`', () async {
+      // TODO
+    });
   });
 }

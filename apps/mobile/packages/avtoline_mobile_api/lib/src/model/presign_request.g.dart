@@ -15,6 +15,8 @@ abstract class _$PresignRequestCWProxy {
 
   PresignRequest fileSize(int fileSize);
 
+  PresignRequest uploadKey(String? uploadKey);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PresignRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -26,6 +28,7 @@ abstract class _$PresignRequestCWProxy {
     String contentType,
     String mediaType,
     int fileSize,
+    String? uploadKey,
   });
 }
 
@@ -49,6 +52,9 @@ class _$PresignRequestCWProxyImpl implements _$PresignRequestCWProxy {
   PresignRequest fileSize(int fileSize) => this(fileSize: fileSize);
 
   @override
+  PresignRequest uploadKey(String? uploadKey) => this(uploadKey: uploadKey);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PresignRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -60,6 +66,7 @@ class _$PresignRequestCWProxyImpl implements _$PresignRequestCWProxy {
     Object? contentType = const $CopyWithPlaceholder(),
     Object? mediaType = const $CopyWithPlaceholder(),
     Object? fileSize = const $CopyWithPlaceholder(),
+    Object? uploadKey = const $CopyWithPlaceholder(),
   }) {
     return PresignRequest(
       filename: filename == const $CopyWithPlaceholder()
@@ -78,6 +85,10 @@ class _$PresignRequestCWProxyImpl implements _$PresignRequestCWProxy {
           ? _value.fileSize
           // ignore: cast_nullable_to_non_nullable
           : fileSize as int,
+      uploadKey: uploadKey == const $CopyWithPlaceholder()
+          ? _value.uploadKey
+          // ignore: cast_nullable_to_non_nullable
+          : uploadKey as String?,
     );
   }
 }
@@ -108,6 +119,7 @@ PresignRequest _$PresignRequestFromJson(Map<String, dynamic> json) =>
         contentType: $checkedConvert('contentType', (v) => v as String),
         mediaType: $checkedConvert('mediaType', (v) => v as String),
         fileSize: $checkedConvert('fileSize', (v) => (v as num).toInt()),
+        uploadKey: $checkedConvert('uploadKey', (v) => v as String?),
       );
       return val;
     });
@@ -118,4 +130,5 @@ Map<String, dynamic> _$PresignRequestToJson(PresignRequest instance) =>
       'contentType': instance.contentType,
       'mediaType': instance.mediaType,
       'fileSize': instance.fileSize,
+      'uploadKey': ?instance.uploadKey,
     };
