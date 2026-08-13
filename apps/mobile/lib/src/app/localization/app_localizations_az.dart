@@ -473,4 +473,61 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingDescription => 'Təsvir';
+
+  @override
+  String get listingMediaTitle => 'Şəkil və video';
+
+  @override
+  String get listingMediaDescription =>
+      'Ən az 3, ən çox 25 şəkil əlavə edin. Bir video əlavə etmək olar.';
+
+  @override
+  String get listingMediaCamera => 'Şəkil çək';
+
+  @override
+  String get listingMediaGallery => 'Qalereyadan seç';
+
+  @override
+  String get listingMediaVideo => 'Video seç';
+
+  @override
+  String get listingMediaPrivacy =>
+      'Yalnız seçdiyiniz fayllar yüklənir. Şəkillər emal edilərkən metadata saxlanılmır.';
+
+  @override
+  String get listingMediaPermissionDenied =>
+      'Kamera və ya foto icazəsi verilməyib. Cihaz ayarlarından icazəni aktiv edin.';
+
+  @override
+  String get listingMediaPickerError => 'Media seçmək mümkün olmadı.';
+
+  @override
+  String get listingMediaDuplicate => 'Bu fayl artıq əlavə edilib.';
+
+  @override
+  String get listingMediaTypeError => 'Bu fayl formatı dəstəklənmir.';
+
+  @override
+  String get listingMediaSizeError => 'Fayl icazə verilən ölçüdən böyükdür.';
+
+  @override
+  String get listingMediaImageLimit => 'Maksimum 25 şəkil əlavə etmək olar.';
+
+  @override
+  String get listingMediaVideoLimit => 'Yalnız bir video əlavə etmək olar.';
+
+  @override
+  String get listingMediaQueued => 'Yüklənməyə hazırdır';
+
+  @override
+  String get listingMediaUploaded => 'Yükləndi';
+
+  @override
+  String get listingMediaFailed => 'Yükləmə alınmadı — yenidən cəhd edin';
+
+  @override
+  String get listingMediaCancelled => 'Yükləmə dayandırıldı';
+
+  @override
+  String get listingMediaUploadAll => 'Hamısını yüklə';
 }

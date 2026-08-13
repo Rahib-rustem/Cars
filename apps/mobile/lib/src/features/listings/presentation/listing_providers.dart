@@ -1,6 +1,8 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:dio/dio.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/network/network_providers.dart';
@@ -10,6 +12,11 @@ import 'package:avtoline_mobile/src/features/listings/data/secure_listing_draft_
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/data/api_listing_media_uploader.dart';
+import 'package:avtoline_mobile/src/features/listings/data/image_picker_listing_media_picker.dart';
+import 'package:avtoline_mobile/src/features/listings/data/private_listing_media_file_store.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
 
 final listingCatalogApiProvider = Provider<MobileCatalogControllerApi>(
   (ref) => MobileCatalogControllerApi(ref.watch(dioProvider)),
@@ -33,4 +40,34 @@ final listingFormControllerProvider = ChangeNotifierProvider.autoDispose
         catalog: ref.watch(listingCatalogRepositoryProvider),
         drafts: ref.watch(listingDraftStoreProvider),
       )..initialize();
+    });
+
+final listingUploadDioProvider = Provider<Dio>((ref) {
+  final dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 20),
+      sendTimeout: const Duration(minutes: 5),
+      receiveTimeout: const Duration(seconds: 30),
+    ),
+  );
+  ref.onDispose(() => dio.close(force: true));
+  return dio;
+});
+
+final listingMediaCoordinatorProvider = ChangeNotifierProvider.autoDispose
+    .family<ListingMediaCoordinator, int>((ref, ownerId) {
+      final coordinator = ListingMediaCoordinator(
+        ownerId: ownerId,
+        form: ref.watch(listingFormControllerProvider(ownerId)),
+        uploads: ListingMediaController(
+          ApiListingMediaUploader(
+            MobileMediaApi(ref.watch(dioProvider)),
+            ref.watch(listingUploadDioProvider),
+          ),
+        ),
+        picker: ImagePickerListingMediaPicker(ImagePicker()),
+        files: PrivateListingMediaFileStore(),
+      );
+      coordinator.initialize();
+      return coordinator;
     });

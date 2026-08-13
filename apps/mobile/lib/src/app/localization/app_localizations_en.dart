@@ -474,4 +474,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingDescription => 'Description';
+
+  @override
+  String get listingMediaTitle => 'Photos and video';
+
+  @override
+  String get listingMediaDescription =>
+      'Add at least 3 and up to 25 photos. You may add one video.';
+
+  @override
+  String get listingMediaCamera => 'Take photo';
+
+  @override
+  String get listingMediaGallery => 'Choose from gallery';
+
+  @override
+  String get listingMediaVideo => 'Choose video';
+
+  @override
+  String get listingMediaPrivacy =>
+      'Only files you select are uploaded. Image metadata is not retained during processing.';
+
+  @override
+  String get listingMediaPermissionDenied =>
+      'Camera or photo access was denied. Enable access in device settings.';
+
+  @override
+  String get listingMediaPickerError => 'Media could not be selected.';
+
+  @override
+  String get listingMediaDuplicate => 'This file has already been added.';
+
+  @override
+  String get listingMediaTypeError => 'This file format is not supported.';
+
+  @override
+  String get listingMediaSizeError => 'The file exceeds the allowed size.';
+
+  @override
+  String get listingMediaImageLimit => 'You can add up to 25 photos.';
+
+  @override
+  String get listingMediaVideoLimit => 'You can add only one video.';
+
+  @override
+  String get listingMediaQueued => 'Ready to upload';
+
+  @override
+  String get listingMediaUploaded => 'Uploaded';
+
+  @override
+  String get listingMediaFailed => 'Upload failed — try again';
+
+  @override
+  String get listingMediaCancelled => 'Upload cancelled';
+
+  @override
+  String get listingMediaUploadAll => 'Upload all';
 }

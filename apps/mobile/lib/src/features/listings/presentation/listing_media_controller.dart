@@ -116,7 +116,6 @@ final class ListingMediaController extends ChangeNotifier {
   }
 
   void reorder(int oldIndex, int newIndex) {
-    if (newIndex > oldIndex) newIndex--;
     final item = _items.removeAt(oldIndex);
     _items.insert(newIndex, item);
     notifyListeners();

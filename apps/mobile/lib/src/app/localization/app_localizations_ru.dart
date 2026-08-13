@@ -476,4 +476,61 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingDescription => 'Описание';
+
+  @override
+  String get listingMediaTitle => 'Фото и видео';
+
+  @override
+  String get listingMediaDescription =>
+      'Добавьте от 3 до 25 фотографий. Можно добавить одно видео.';
+
+  @override
+  String get listingMediaCamera => 'Сделать фото';
+
+  @override
+  String get listingMediaGallery => 'Выбрать из галереи';
+
+  @override
+  String get listingMediaVideo => 'Выбрать видео';
+
+  @override
+  String get listingMediaPrivacy =>
+      'Загружаются только выбранные вами файлы. Метаданные изображений не сохраняются при обработке.';
+
+  @override
+  String get listingMediaPermissionDenied =>
+      'Доступ к камере или фото запрещён. Разрешите доступ в настройках устройства.';
+
+  @override
+  String get listingMediaPickerError => 'Не удалось выбрать медиафайл.';
+
+  @override
+  String get listingMediaDuplicate => 'Этот файл уже добавлен.';
+
+  @override
+  String get listingMediaTypeError => 'Этот формат файла не поддерживается.';
+
+  @override
+  String get listingMediaSizeError => 'Размер файла превышает допустимый.';
+
+  @override
+  String get listingMediaImageLimit => 'Можно добавить не более 25 фотографий.';
+
+  @override
+  String get listingMediaVideoLimit => 'Можно добавить только одно видео.';
+
+  @override
+  String get listingMediaQueued => 'Готово к загрузке';
+
+  @override
+  String get listingMediaUploaded => 'Загружено';
+
+  @override
+  String get listingMediaFailed => 'Ошибка загрузки — повторите попытку';
+
+  @override
+  String get listingMediaCancelled => 'Загрузка отменена';
+
+  @override
+  String get listingMediaUploadAll => 'Загрузить всё';
 }

@@ -40,6 +40,7 @@ final class ListingFormController extends ChangeNotifier {
   int _modelRequest = 0;
   int _profileRequest = 0;
   Future<void> _draftWrite = Future.value();
+  Future<void>? _initialization;
 
   bool get canContinueVehicleStep =>
       draft.makeId != null &&
@@ -70,7 +71,9 @@ final class ListingFormController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> initialize() async {
+  Future<void> initialize() => _initialization ??= _initialize();
+
+  Future<void> _initialize() async {
     draft = await _drafts.read(_ownerId) ?? const ListingDraft();
     loadingMakes = true;
     notifyListeners();

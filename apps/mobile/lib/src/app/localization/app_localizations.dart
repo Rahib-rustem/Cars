@@ -969,6 +969,114 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Təsvir'**
   String get listingDescription;
+
+  /// No description provided for @listingMediaTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil və video'**
+  String get listingMediaTitle;
+
+  /// No description provided for @listingMediaDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən az 3, ən çox 25 şəkil əlavə edin. Bir video əlavə etmək olar.'**
+  String get listingMediaDescription;
+
+  /// No description provided for @listingMediaCamera.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çək'**
+  String get listingMediaCamera;
+
+  /// No description provided for @listingMediaGallery.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalereyadan seç'**
+  String get listingMediaGallery;
+
+  /// No description provided for @listingMediaVideo.
+  ///
+  /// In az, this message translates to:
+  /// **'Video seç'**
+  String get listingMediaVideo;
+
+  /// No description provided for @listingMediaPrivacy.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız seçdiyiniz fayllar yüklənir. Şəkillər emal edilərkən metadata saxlanılmır.'**
+  String get listingMediaPrivacy;
+
+  /// No description provided for @listingMediaPermissionDenied.
+  ///
+  /// In az, this message translates to:
+  /// **'Kamera və ya foto icazəsi verilməyib. Cihaz ayarlarından icazəni aktiv edin.'**
+  String get listingMediaPermissionDenied;
+
+  /// No description provided for @listingMediaPickerError.
+  ///
+  /// In az, this message translates to:
+  /// **'Media seçmək mümkün olmadı.'**
+  String get listingMediaPickerError;
+
+  /// No description provided for @listingMediaDuplicate.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu fayl artıq əlavə edilib.'**
+  String get listingMediaDuplicate;
+
+  /// No description provided for @listingMediaTypeError.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu fayl formatı dəstəklənmir.'**
+  String get listingMediaTypeError;
+
+  /// No description provided for @listingMediaSizeError.
+  ///
+  /// In az, this message translates to:
+  /// **'Fayl icazə verilən ölçüdən böyükdür.'**
+  String get listingMediaSizeError;
+
+  /// No description provided for @listingMediaImageLimit.
+  ///
+  /// In az, this message translates to:
+  /// **'Maksimum 25 şəkil əlavə etmək olar.'**
+  String get listingMediaImageLimit;
+
+  /// No description provided for @listingMediaVideoLimit.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız bir video əlavə etmək olar.'**
+  String get listingMediaVideoLimit;
+
+  /// No description provided for @listingMediaQueued.
+  ///
+  /// In az, this message translates to:
+  /// **'Yüklənməyə hazırdır'**
+  String get listingMediaQueued;
+
+  /// No description provided for @listingMediaUploaded.
+  ///
+  /// In az, this message translates to:
+  /// **'Yükləndi'**
+  String get listingMediaUploaded;
+
+  /// No description provided for @listingMediaFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Yükləmə alınmadı — yenidən cəhd edin'**
+  String get listingMediaFailed;
+
+  /// No description provided for @listingMediaCancelled.
+  ///
+  /// In az, this message translates to:
+  /// **'Yükləmə dayandırıldı'**
+  String get listingMediaCancelled;
+
+  /// No description provided for @listingMediaUploadAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısını yüklə'**
+  String get listingMediaUploadAll;
 }
 
 class _AppLocalizationsDelegate

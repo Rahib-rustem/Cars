@@ -1,0 +1,123 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_file_store.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_picker.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
+
+enum ListingMediaPickerFailure { permissionDenied, unavailable }
+
+final class ListingMediaCoordinator extends ChangeNotifier {
+  ListingMediaCoordinator({
+    required int ownerId,
+    required ListingFormController form,
+    required ListingMediaController uploads,
+    required ListingMediaPicker picker,
+    required ListingMediaFileStore files,
+  }) : this._(ownerId, form, uploads, picker, files);
+
+  ListingMediaCoordinator._(
+    this._ownerId,
+    this._form,
+    this.uploads,
+    this._picker,
+    this._files,
+  ) {
+    uploads.addListener(notifyListeners);
+  }
+
+  final int _ownerId;
+  final ListingFormController _form;
+  final ListingMediaPicker _picker;
+  final ListingMediaFileStore _files;
+  final ListingMediaController uploads;
+  ListingMediaPickerFailure? pickerFailure;
+  ListingMediaAddFailure? addFailure;
+  bool picking = false;
+
+  Future<void> initialize() async {
+    await _form.initialize();
+    uploads.restore(_form.draft.media);
+  }
+
+  Future<void> pickGallery() => _pick(_picker.pickGalleryImages);
+
+  Future<void> takePhoto() async {
+    await _pick(() async {
+      final value = await _picker.takePhoto();
+      return value == null ? const [] : [value];
+    });
+  }
+
+  Future<void> pickVideo() async {
+    await _pick(() async {
+      final value = await _picker.pickVideo();
+      return value == null ? const [] : [value];
+    });
+  }
+
+  Future<void> upload(String localId) async {
+    await uploads.upload(localId);
+    await _persistDraft();
+  }
+
+  Future<void> uploadPending() async {
+    await uploads.uploadPending();
+    await _persistDraft();
+  }
+
+  void cancel(String localId) => uploads.cancel(localId);
+
+  Future<void> remove(String localId) async {
+    final item = uploads.items
+        .where((value) => value.asset.localId == localId)
+        .firstOrNull;
+    await uploads.remove(localId);
+    if (item != null) await _files.delete(_ownerId, item.asset);
+    await _persistDraft();
+  }
+
+  Future<void> reorder(int oldIndex, int newIndex) async {
+    uploads.reorder(oldIndex, newIndex);
+    await _persistDraft();
+  }
+
+  Future<void> _pick(Future<List<ListingMediaAsset>> Function() request) async {
+    picking = true;
+    pickerFailure = null;
+    addFailure = null;
+    notifyListeners();
+    try {
+      for (final selected in await request()) {
+        final persisted = await _files.persist(_ownerId, selected);
+        final failure = uploads.add(persisted);
+        if (failure != null) {
+          addFailure = failure;
+          await _files.delete(_ownerId, persisted);
+        }
+      }
+      await _persistDraft();
+    } on PlatformException catch (error) {
+      final code = error.code.toLowerCase();
+      pickerFailure = code.contains('denied') || code.contains('permission')
+          ? ListingMediaPickerFailure.permissionDenied
+          : ListingMediaPickerFailure.unavailable;
+    } on Object {
+      pickerFailure = ListingMediaPickerFailure.unavailable;
+    } finally {
+      picking = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _persistDraft() => _form.updateMedia(uploads.draftItems);
+
+  @override
+  void dispose() {
+    uploads.removeListener(notifyListeners);
+    uploads.dispose();
+    super.dispose();
+  }
+}
