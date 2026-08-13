@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
@@ -27,6 +28,7 @@ public class NotificationService {
     private final UserRepository userRepository;
     private final AdminPermissionService adminPermissionService;
     private final NotificationRelay notificationRelay;
+    private final ApplicationEventPublisher eventPublisher;
 
     // ─────────────────────────────────────────────
     // Send helpers — called from other services
@@ -52,7 +54,26 @@ public class NotificationService {
 
         // Push via WebSocket (non-blocking — if user is offline, they get it on next open)
         notificationRelay.publish(user.getEmail(), NotificationDto.from(notification));
+        eventPublisher.publishEvent(toMobilePushEvent(notification));
         return notification;
+    }
+
+    private MobilePushEvent toMobilePushEvent(Notification notification) {
+        var data = new java.util.HashMap<String, String>();
+        data.put("notificationId", notification.getId().toString());
+        data.put("category", notification.getCategory().name());
+        if (StringUtils.hasText(notification.getLink())) data.put("link", notification.getLink());
+        if (notification.getMetadata() != null) {
+            for (String key : java.util.List.of("carId", "inquiryId")) {
+                Object value = notification.getMetadata().get(key);
+                if (value != null) data.put(key, String.valueOf(value));
+            }
+        }
+        return new MobilePushEvent(
+                notification.getUser().getId(),
+                notification.getTitle(),
+                notification.getMessage(),
+                Map.copyOf(data));
     }
 
     // Convenience overloads used throughout the codebase

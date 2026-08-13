@@ -7,11 +7,21 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 public interface PushSubscriptionRepository extends JpaRepository<PushSubscription, UUID> {
 
     Optional<PushSubscription> findByUserIdAndDeviceId(Long userId, String deviceId);
+
+    List<PushSubscription> findByUserIdAndRevokedAtIsNull(Long userId);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("update PushSubscription p set p.revokedAt = :now, p.updatedAt = :now " +
+            "where p.id in :ids and p.revokedAt is null")
+    int revokeInvalidSubscriptions(
+            @Param("ids") List<UUID> ids,
+            @Param("now") LocalDateTime now);
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("update PushSubscription p set p.revokedAt = :now, p.updatedAt = :now " +
