@@ -10,7 +10,7 @@
 | 3 | `[x]` | [Flutter foundation](./03-flutter-foundation.md) | Task 2 contract tests |
 | 4 | `[x]` | [Catalog və auth](./04-catalog-and-auth.md) | Task 3 |
 | 5 | `[ ]` | [User features](./05-user-features.md) | Task 4 |
-| 6 | `[ ]` | [Listing və business](./06-listing-and-business.md) | Task 5 |
-| 7 | `[ ]` | [Release və operations](./07-release-and-operations.md) | Task 6 |
+| 6 | `[x]` | [Listing və business](./06-listing-and-business.md) | Task 5 |
+| 7 | `[~]` | [Release və operations](./07-release-and-operations.md) | Task 6 |
 
 Status: `[ ]` başlanmayıb, `[~]` davam edir, `[x]` qəbul olunub, `[-]` bloklanıb.
