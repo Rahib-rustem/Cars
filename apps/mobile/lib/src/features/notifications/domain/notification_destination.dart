@@ -16,3 +16,16 @@ final class InquiryNotificationDestination extends NotificationDestination {
   @override
   bool get requiresAuthentication => true;
 }
+
+final class ManagedListingsNotificationDestination
+    extends NotificationDestination {
+  const ManagedListingsNotificationDestination();
+  @override
+  bool get requiresAuthentication => true;
+}
+
+final class ProfileNotificationDestination extends NotificationDestination {
+  const ProfileNotificationDestination();
+  @override
+  bool get requiresAuthentication => true;
+}

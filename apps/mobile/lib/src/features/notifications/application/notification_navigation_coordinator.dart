@@ -53,6 +53,10 @@ final class NotificationNavigationCoordinator {
           _router.go(CatalogDetailRoute(listingId: listingId).location);
         case InquiryNotificationDestination(:final inquiryId):
           _router.go(InquiryDetailRoute(inquiryId: inquiryId).location);
+        case ManagedListingsNotificationDestination():
+          _router.go(const ManagedListingsRoute().location);
+        case ProfileNotificationDestination():
+          _router.go(const ProfileRoute().location);
       }
     } finally {
       _handling = false;

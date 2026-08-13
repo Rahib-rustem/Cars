@@ -33,6 +33,34 @@ void main() {
     expect((result! as InquiryNotificationDestination).inquiryId, 9);
   });
 
+  test('routes non-public listing outcomes to managed listings', () {
+    for (final category in const [
+      'CAR_REJECTED',
+      'CAR_SOLD',
+      'LISTING_SUBMITTED',
+    ]) {
+      final result = resolver.resolve({'category': category, 'carId': '81'});
+      expect(result, isA<ManagedListingsNotificationDestination>());
+      expect(result!.requiresAuthentication, isTrue);
+    }
+  });
+
+  test('routes business account outcomes to profile', () {
+    for (final category in const [
+      'BUSINESS_APPROVED',
+      'BUSINESS_REJECTED',
+      'DEALER_VERIFIED',
+      'DEALER_PROFILE_CHANGE_APPROVED',
+      'DEALER_VERIFICATION_REJECTED',
+      'DEALER_DISABLED',
+    ]) {
+      expect(
+        resolver.resolve({'category': category}),
+        isA<ProfileNotificationDestination>(),
+      );
+    }
+  });
+
   test('rejects arbitrary links, unknown types, and invalid ids', () {
     expect(resolver.resolve({'link': 'https://evil.example/redirect'}), isNull);
     expect(resolver.resolve({'routeType': 'ADMIN', 'resourceId': '1'}), isNull);

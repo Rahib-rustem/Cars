@@ -20,6 +20,10 @@ final class NotificationRouteResolver {
       );
       return id == null ? null : ListingNotificationDestination(id);
     }
+    if (_isManagedListing(type)) {
+      return const ManagedListingsNotificationDestination();
+    }
+    if (_isBusiness(type)) return const ProfileNotificationDestination();
     return null;
   }
 
@@ -29,10 +33,22 @@ final class NotificationRouteResolver {
     'INQUIRY_REPLIED',
   }.contains(value?.toUpperCase());
 
-  bool _isListing(String? value) => const {
-    'LISTING',
-    'CAR_APPROVED',
+  bool _isListing(String? value) =>
+      const {'LISTING', 'CAR_APPROVED'}.contains(value?.toUpperCase());
+
+  bool _isManagedListing(String? value) => const {
     'CAR_REJECTED',
+    'CAR_SOLD',
+    'LISTING_SUBMITTED',
+  }.contains(value?.toUpperCase());
+
+  bool _isBusiness(String? value) => const {
+    'BUSINESS_APPROVED',
+    'BUSINESS_REJECTED',
+    'DEALER_VERIFIED',
+    'DEALER_PROFILE_CHANGE_APPROVED',
+    'DEALER_VERIFICATION_REJECTED',
+    'DEALER_DISABLED',
   }.contains(value?.toUpperCase());
 
   Map<String, dynamic> _metadata(Map<String, dynamic> data) {
