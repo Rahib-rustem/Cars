@@ -107,5 +107,18 @@
   "accountDeleteConfirmDescription": "For security, we will send a one-time code to your mobile number.",
   "accountDeleteSendCode": "Send code",
   "accountDeleteCodeTitle": "Confirm deletion",
-  "accountDeleteFinalAction": "Delete permanently"
+  "accountDeleteFinalAction": "Delete permanently",
+  "legalTitle": "Privacy and legal information",
+  "legalTerms": "Terms of use",
+  "legalPrivacy": "Privacy policy",
+  "legalCookies": "Cookie policy",
+  "legalOpenError": "The document could not be opened in your browser.",
+  "legalDataTitle": "Data use in the mobile app",
+  "legalDataDescription": "Avtoline processes only the data needed to provide core app features and protect your account.",
+  "legalDataAccount": "Your phone number is used for authentication; the name and email you provide support profile and contact features.",
+  "legalDataActivity": "Favorites, messages, and listing activity are synchronized with your account.",
+  "legalDataPush": "When notifications are enabled, Firebase may process a device identifier and push token to deliver account and listing notifications.",
+  "legalDataStorage": "Sign-in tokens are stored in secure device storage; catalog images and public data may be cached temporarily for performance.",
+  "legalCanonicalNotice": "The complete and current legal documents are published on the Avtoline website. The links below always open that canonical source.",
+  "authLegalConsent": "By continuing, you accept the Terms of use and acknowledge the Privacy policy."
 }

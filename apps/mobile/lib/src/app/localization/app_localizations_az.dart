@@ -338,4 +338,50 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get accountDeleteFinalAction => 'Həmişəlik sil';
+
+  @override
+  String get legalTitle => 'Məxfilik və hüquqi məlumatlar';
+
+  @override
+  String get legalTerms => 'İstifadə şərtləri';
+
+  @override
+  String get legalPrivacy => 'Məxfilik siyasəti';
+
+  @override
+  String get legalCookies => 'Kuki siyasəti';
+
+  @override
+  String get legalOpenError => 'Sənədi brauzerdə açmaq mümkün olmadı.';
+
+  @override
+  String get legalDataTitle => 'Mobil tətbiqdə məlumat istifadəsi';
+
+  @override
+  String get legalDataDescription =>
+      'Avtoline yalnız tətbiqin əsas funksiyalarını təmin etmək və hesabınızı qorumaq üçün lazım olan məlumatları emal edir.';
+
+  @override
+  String get legalDataAccount =>
+      'Telefon nömrəsi autentifikasiya üçün, təqdim etdiyiniz ad və e-poçt isə profil və əlaqə funksiyaları üçün istifadə olunur.';
+
+  @override
+  String get legalDataActivity =>
+      'Seçilmiş elanlar, mesajlar və elan fəaliyyətləri hesabınızla sinxronlaşdırılır.';
+
+  @override
+  String get legalDataPush =>
+      'Bildiriş funksiyası aktiv olduqda Firebase cihaz identifikatoru və push tokeni hesab və elan bildirişlərinin çatdırılması üçün emal edə bilər.';
+
+  @override
+  String get legalDataStorage =>
+      'Giriş tokenləri cihazın təhlükəsiz yaddaşında saxlanılır; kataloq şəkilləri və ictimai məlumatlar performans üçün müvəqqəti keşlənə bilər.';
+
+  @override
+  String get legalCanonicalNotice =>
+      'Tam və aktual hüquqi mətnlər Avtoline saytında yayımlanır. Aşağıdakı keçidlər həmişə həmin əsas mənbəni açır.';
+
+  @override
+  String get authLegalConsent =>
+      'Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.';
 }

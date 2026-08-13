@@ -44,6 +44,12 @@ class HomeScreen extends ConsumerWidget {
                     child: Text(context.l10n.browseListings),
                   ),
                   const SizedBox(height: AppSpacing.sm),
+                  TextButton.icon(
+                    onPressed: () => const LegalRoute().push<void>(context),
+                    icon: const Icon(Icons.privacy_tip_outlined),
+                    label: Text(context.l10n.legalTitle),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
                   if (session.status == SessionStatus.authenticated) ...[
                     OutlinedButton.icon(
                       onPressed: () =>

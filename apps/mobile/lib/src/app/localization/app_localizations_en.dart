@@ -339,4 +339,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleteFinalAction => 'Delete permanently';
+
+  @override
+  String get legalTitle => 'Privacy and legal information';
+
+  @override
+  String get legalTerms => 'Terms of use';
+
+  @override
+  String get legalPrivacy => 'Privacy policy';
+
+  @override
+  String get legalCookies => 'Cookie policy';
+
+  @override
+  String get legalOpenError =>
+      'The document could not be opened in your browser.';
+
+  @override
+  String get legalDataTitle => 'Data use in the mobile app';
+
+  @override
+  String get legalDataDescription =>
+      'Avtoline processes only the data needed to provide core app features and protect your account.';
+
+  @override
+  String get legalDataAccount =>
+      'Your phone number is used for authentication; the name and email you provide support profile and contact features.';
+
+  @override
+  String get legalDataActivity =>
+      'Favorites, messages, and listing activity are synchronized with your account.';
+
+  @override
+  String get legalDataPush =>
+      'When notifications are enabled, Firebase may process a device identifier and push token to deliver account and listing notifications.';
+
+  @override
+  String get legalDataStorage =>
+      'Sign-in tokens are stored in secure device storage; catalog images and public data may be cached temporarily for performance.';
+
+  @override
+  String get legalCanonicalNotice =>
+      'The complete and current legal documents are published on the Avtoline website. The links below always open that canonical source.';
+
+  @override
+  String get authLegalConsent =>
+      'By continuing, you accept the Terms of use and acknowledge the Privacy policy.';
 }

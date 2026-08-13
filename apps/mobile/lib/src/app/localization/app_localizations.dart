@@ -717,6 +717,84 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Həmişəlik sil'**
   String get accountDeleteFinalAction;
+
+  /// No description provided for @legalTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Məxfilik və hüquqi məlumatlar'**
+  String get legalTitle;
+
+  /// No description provided for @legalTerms.
+  ///
+  /// In az, this message translates to:
+  /// **'İstifadə şərtləri'**
+  String get legalTerms;
+
+  /// No description provided for @legalPrivacy.
+  ///
+  /// In az, this message translates to:
+  /// **'Məxfilik siyasəti'**
+  String get legalPrivacy;
+
+  /// No description provided for @legalCookies.
+  ///
+  /// In az, this message translates to:
+  /// **'Kuki siyasəti'**
+  String get legalCookies;
+
+  /// No description provided for @legalOpenError.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənədi brauzerdə açmaq mümkün olmadı.'**
+  String get legalOpenError;
+
+  /// No description provided for @legalDataTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Mobil tətbiqdə məlumat istifadəsi'**
+  String get legalDataTitle;
+
+  /// No description provided for @legalDataDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtoline yalnız tətbiqin əsas funksiyalarını təmin etmək və hesabınızı qorumaq üçün lazım olan məlumatları emal edir.'**
+  String get legalDataDescription;
+
+  /// No description provided for @legalDataAccount.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon nömrəsi autentifikasiya üçün, təqdim etdiyiniz ad və e-poçt isə profil və əlaqə funksiyaları üçün istifadə olunur.'**
+  String get legalDataAccount;
+
+  /// No description provided for @legalDataActivity.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmiş elanlar, mesajlar və elan fəaliyyətləri hesabınızla sinxronlaşdırılır.'**
+  String get legalDataActivity;
+
+  /// No description provided for @legalDataPush.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildiriş funksiyası aktiv olduqda Firebase cihaz identifikatoru və push tokeni hesab və elan bildirişlərinin çatdırılması üçün emal edə bilər.'**
+  String get legalDataPush;
+
+  /// No description provided for @legalDataStorage.
+  ///
+  /// In az, this message translates to:
+  /// **'Giriş tokenləri cihazın təhlükəsiz yaddaşında saxlanılır; kataloq şəkilləri və ictimai məlumatlar performans üçün müvəqqəti keşlənə bilər.'**
+  String get legalDataStorage;
+
+  /// No description provided for @legalCanonicalNotice.
+  ///
+  /// In az, this message translates to:
+  /// **'Tam və aktual hüquqi mətnlər Avtoline saytında yayımlanır. Aşağıdakı keçidlər həmişə həmin əsas mənbəni açır.'**
+  String get legalCanonicalNotice;
+
+  /// No description provided for @authLegalConsent.
+  ///
+  /// In az, this message translates to:
+  /// **'Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.'**
+  String get authLegalConsent;
 }
 
 class _AppLocalizationsDelegate

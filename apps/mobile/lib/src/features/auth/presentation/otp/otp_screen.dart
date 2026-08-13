@@ -9,6 +9,7 @@ import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.da
 import 'package:avtoline_mobile/src/features/auth/presentation/otp/otp_controller.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/otp/widgets/otp_code_form.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/otp/widgets/otp_phone_form.dart';
+import 'package:avtoline_mobile/src/features/legal/presentation/widgets/legal_links.dart';
 
 class OtpScreen extends ConsumerStatefulWidget {
   const OtpScreen({super.key});
@@ -102,6 +103,13 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                       onEditPhone: _controller.editPhone,
                       onResend: _controller.resend,
                     ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    context.l10n.authLegalConsent,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const LegalLinks(compact: true),
                 ],
               ),
             ),

@@ -342,4 +342,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get accountDeleteFinalAction => 'Удалить навсегда';
+
+  @override
+  String get legalTitle => 'Конфиденциальность и правовая информация';
+
+  @override
+  String get legalTerms => 'Условия использования';
+
+  @override
+  String get legalPrivacy => 'Политика конфиденциальности';
+
+  @override
+  String get legalCookies => 'Политика cookie';
+
+  @override
+  String get legalOpenError => 'Не удалось открыть документ в браузере.';
+
+  @override
+  String get legalDataTitle => 'Использование данных в приложении';
+
+  @override
+  String get legalDataDescription =>
+      'Avtoline обрабатывает только данные, необходимые для основных функций приложения и защиты вашего аккаунта.';
+
+  @override
+  String get legalDataAccount =>
+      'Номер телефона используется для входа, а указанные имя и почта — для профиля и связи.';
+
+  @override
+  String get legalDataActivity =>
+      'Избранные объявления, сообщения и действия с объявлениями синхронизируются с вашим аккаунтом.';
+
+  @override
+  String get legalDataPush =>
+      'Когда уведомления активны, Firebase может обрабатывать идентификатор устройства и push-токен для доставки уведомлений аккаунта и объявлений.';
+
+  @override
+  String get legalDataStorage =>
+      'Токены входа хранятся в защищённом хранилище устройства; изображения каталога и публичные данные могут временно кешироваться.';
+
+  @override
+  String get legalCanonicalNotice =>
+      'Полные и актуальные юридические документы опубликованы на сайте Avtoline. Ссылки ниже всегда открывают этот основной источник.';
+
+  @override
+  String get authLegalConsent =>
+      'Продолжая, вы принимаете Условия использования и подтверждаете ознакомление с Политикой конфиденциальности.';
 }

@@ -5,7 +5,7 @@
 - [x] Background push-dan düzgün inquiry/listing deep link-i açılsın.
 - [x] Profil məlumatları, validation və server error mapping tamamlansın.
 - [x] Hesabın silinməsi tətbiq daxilindən və təhlükəsiz re-auth ilə mümkün olsun.
-- [ ] Privacy/terms keçidləri və data-consent mətnləri real davranışla uyğun olsun.
+- [x] Privacy/terms keçidləri və data-consent mətnləri real davranışla uyğun olsun.
 
 ## Acceptance criteria
 

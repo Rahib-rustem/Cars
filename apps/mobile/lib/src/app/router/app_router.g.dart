@@ -14,6 +14,7 @@ List<RouteBase> get $appRoutes => [
   $inquiriesRoute,
   $inquiryDetailRoute,
   $profileRoute,
+  $legalRoute,
 ];
 
 RouteBase get $homeRoute => GoRouteData.$route(
@@ -198,6 +199,32 @@ mixin $ProfileRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/profile');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $legalRoute => GoRouteData.$route(
+  path: '/legal',
+  hasOverriddenOnExit: false,
+  factory: $LegalRoute._fromState,
+);
+
+mixin $LegalRoute on GoRouteData {
+  static LegalRoute _fromState(GoRouterState state) => const LegalRoute();
+
+  @override
+  String get location => GoRouteData.$location('/legal');
 
   @override
   void go(BuildContext context) => context.go(location);
