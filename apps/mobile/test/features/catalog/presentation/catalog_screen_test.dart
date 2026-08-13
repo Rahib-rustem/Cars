@@ -10,6 +10,9 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.d
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
+import 'package:avtoline_mobile/src/features/favorites/domain/favorites_repository.dart';
+import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_controller.dart';
+import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -102,7 +105,15 @@ Future<void> _pumpCatalog(
 ) async {
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [catalogRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        catalogRepositoryProvider.overrideWithValue(repository),
+        favoritesControllerProvider.overrideWith(
+          (ref) => FavoritesController(
+            const _FakeFavoritesRepository(),
+            authenticated: false,
+          ),
+        ),
+      ],
       child: MaterialApp(
         locale: const Locale('az'),
         theme: AppTheme.light(),
@@ -113,6 +124,19 @@ Future<void> _pumpCatalog(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+final class _FakeFavoritesRepository implements FavoritesRepository {
+  const _FakeFavoritesRepository();
+
+  @override
+  Future<Result<Set<int>>> getFavoriteIds() async => const Success({});
+
+  @override
+  Future<Result<void>> setFavorite(
+    int listingId, {
+    required bool favorite,
+  }) async => const Success(null);
 }
 
 final class _FakeCatalogRepository implements CatalogRepository {

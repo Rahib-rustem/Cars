@@ -24,6 +24,9 @@ public class FavoriteService {
 
     @Transactional(readOnly = true)
     public List<Long> getFavoriteCarIds(Long userId) {
+        if (userId == null) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
         return favoriteRepository.findCarIdsByUserId(userId);
     }
 
@@ -68,11 +71,9 @@ public class FavoriteService {
     public FavoriteStatusResponse removeFavorite(User user, Long carId) {
         requireUser(user);
 
-        if (!favoriteRepository.existsByUserIdAndCarId(user.getId(), carId)) {
-            throw ApiErrors.notFound(ErrorCode.FAVORITE_NOT_FOUND, "id", carId);
+        if (favoriteRepository.existsByUserIdAndCarId(user.getId(), carId)) {
+            favoriteRepository.deleteByUserIdAndCarId(user.getId(), carId);
         }
-
-        favoriteRepository.deleteByUserIdAndCarId(user.getId(), carId);
         return FavoriteStatusResponse.builder().favorited(false).build();
     }
 

@@ -230,4 +230,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String authSignedInAs(String phone) {
     return 'Signed in as $phone';
   }
+
+  @override
+  String get favoritesAdd => 'Add to favorites';
+
+  @override
+  String get favoritesRemove => 'Remove from favorites';
+
+  @override
+  String get favoritesUpdateError =>
+      'Favorites could not be updated. Try again.';
 }

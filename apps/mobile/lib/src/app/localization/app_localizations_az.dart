@@ -231,4 +231,14 @@ class AppLocalizationsAz extends AppLocalizations {
   String authSignedInAs(String phone) {
     return '$phone nömrəsi ilə daxil olmusunuz';
   }
+
+  @override
+  String get favoritesAdd => 'Seçilmişlərə əlavə et';
+
+  @override
+  String get favoritesRemove => 'Seçilmişlərdən sil';
+
+  @override
+  String get favoritesUpdateError =>
+      'Seçilmişlər yenilənmədi. Yenidən cəhd edin.';
 }

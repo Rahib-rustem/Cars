@@ -1,6 +1,6 @@
 # Task 6.5 — İstifadəçi funksiyaları
 
-- [ ] Favorites optimistic update, rollback və cihazlararası sync ilə yazılsın.
+- [x] Favorites optimistic update, rollback və cihazlararası sync ilə yazılsın.
 - [ ] Inquiry list/detail/send, unread state və realtime reconnect qurulsun.
 - [ ] Background push-dan düzgün inquiry/listing deep link-i açılsın.
 - [ ] Profil məlumatları, validation və server error mapping tamamlansın.

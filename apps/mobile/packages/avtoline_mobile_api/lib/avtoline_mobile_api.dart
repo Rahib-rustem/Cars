@@ -12,11 +12,13 @@ export 'package:avtoline_mobile_api/src/api/mobile_auth_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_bootstrap_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_catalog_controller_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_devices_api.dart';
+export 'package:avtoline_mobile_api/src/api/mobile_favorites_controller_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_media_api.dart';
 
 export 'package:avtoline_mobile_api/src/model/auth_response.dart';
 export 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 export 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
+export 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_catalog_listing_response.dart';

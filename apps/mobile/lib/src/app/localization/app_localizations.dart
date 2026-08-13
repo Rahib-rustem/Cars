@@ -513,6 +513,24 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'{phone} nömrəsi ilə daxil olmusunuz'**
   String authSignedInAs(String phone);
+
+  /// No description provided for @favoritesAdd.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmişlərə əlavə et'**
+  String get favoritesAdd;
+
+  /// No description provided for @favoritesRemove.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmişlərdən sil'**
+  String get favoritesRemove;
+
+  /// No description provided for @favoritesUpdateError.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmişlər yenilənmədi. Yenidən cəhd edin.'**
+  String get favoritesUpdateError;
 }
 
 class _AppLocalizationsDelegate

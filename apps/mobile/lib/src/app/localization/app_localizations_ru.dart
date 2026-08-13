@@ -229,4 +229,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String authSignedInAs(String phone) {
     return 'Вы вошли как $phone';
   }
+
+  @override
+  String get favoritesAdd => 'Добавить в избранное';
+
+  @override
+  String get favoritesRemove => 'Удалить из избранного';
+
+  @override
+  String get favoritesUpdateError =>
+      'Не удалось обновить избранное. Повторите попытку.';
 }

@@ -11,6 +11,7 @@ import 'package:avtoline_mobile_api/src/api/mobile_auth_api.dart';
 import 'package:avtoline_mobile_api/src/api/mobile_bootstrap_api.dart';
 import 'package:avtoline_mobile_api/src/api/mobile_catalog_controller_api.dart';
 import 'package:avtoline_mobile_api/src/api/mobile_devices_api.dart';
+import 'package:avtoline_mobile_api/src/api/mobile_favorites_controller_api.dart';
 import 'package:avtoline_mobile_api/src/api/mobile_media_api.dart';
 
 class AvtolineMobileApi {
@@ -104,6 +105,12 @@ class AvtolineMobileApi {
   /// by doing that all interceptors will not be executed
   MobileDevicesApi getMobileDevicesApi() {
     return MobileDevicesApi(dio);
+  }
+
+  /// Get MobileFavoritesControllerApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  MobileFavoritesControllerApi getMobileFavoritesControllerApi() {
+    return MobileFavoritesControllerApi(dio);
   }
 
   /// Get MobileMediaApi instance, base route and serializer can be overridden by a given but be careful,

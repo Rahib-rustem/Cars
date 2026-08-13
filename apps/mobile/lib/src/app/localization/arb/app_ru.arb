@@ -73,5 +73,8 @@
   "authDismiss": "Закрыть",
   "authLogout": "Выйти",
   "authSignedInAs": "Вы вошли как {phone}",
-  "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}}
+  "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}},
+  "favoritesAdd": "Добавить в избранное",
+  "favoritesRemove": "Удалить из избранного",
+  "favoritesUpdateError": "Не удалось обновить избранное. Повторите попытку."
 }

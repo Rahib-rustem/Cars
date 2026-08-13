@@ -5,6 +5,7 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
+import 'package:avtoline_mobile/src/features/favorites/presentation/widgets/favorite_button.dart';
 
 class CatalogListingCard extends StatelessWidget {
   const CatalogListingCard({required this.listing, this.onTap, super.key});
@@ -32,15 +33,26 @@ class CatalogListingCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AspectRatio(
-                aspectRatio: 4 / 3,
-                child: ColoredBox(
-                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                  child: AppNetworkImage(
-                    url: listing.primaryImageUrl,
-                    memoryWidth: 480,
+              Stack(
+                children: [
+                  AspectRatio(
+                    aspectRatio: 4 / 3,
+                    child: ColoredBox(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerHighest,
+                      child: AppNetworkImage(
+                        url: listing.primaryImageUrl,
+                        memoryWidth: 480,
+                      ),
+                    ),
                   ),
-                ),
+                  Positioned(
+                    top: AppSpacing.xs,
+                    right: AppSpacing.xs,
+                    child: FavoriteButton(listingId: listing.id),
+                  ),
+                ],
               ),
               Expanded(
                 child: Padding(

@@ -73,5 +73,8 @@
   "authDismiss": "Dismiss",
   "authLogout": "Sign out",
   "authSignedInAs": "Signed in as {phone}",
-  "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}}
+  "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}},
+  "favoritesAdd": "Add to favorites",
+  "favoritesRemove": "Remove from favorites",
+  "favoritesUpdateError": "Favorites could not be updated. Try again."
 }

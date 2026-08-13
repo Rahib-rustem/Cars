@@ -23,6 +23,58 @@
     "description" : "Version gate and maintenance state before authentication"
   } ],
   "paths" : {
+    "/api/mobile/v1/favorites/{listingId}" : {
+      "put" : {
+        "tags" : [ "mobile-favorites-controller" ],
+        "operationId" : "add",
+        "parameters" : [ {
+          "name" : "listingId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FavoriteStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "mobile-favorites-controller" ],
+        "operationId" : "remove",
+        "parameters" : [ {
+          "name" : "listingId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FavoriteStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/mobile/v1/media/presign" : {
       "post" : {
         "tags" : [ "Mobile media" ],
@@ -253,6 +305,65 @@
         "security" : [ {
           "mobileBearerAuth" : [ ]
         } ]
+      }
+    },
+    "/api/mobile/v1/favorites" : {
+      "get" : {
+        "tags" : [ "mobile-favorites-controller" ],
+        "operationId" : "favorites",
+        "parameters" : [ {
+          "name" : "page",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 20
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MobileCatalogPageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/favorites/ids" : {
+      "get" : {
+        "tags" : [ "mobile-favorites-controller" ],
+        "operationId" : "ids",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "type" : "integer",
+                    "format" : "int64"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/mobile/v1/catalog/makes" : {
@@ -554,6 +665,14 @@
   },
   "components" : {
     "schemas" : {
+      "FavoriteStatusResponse" : {
+        "type" : "object",
+        "properties" : {
+          "favorited" : {
+            "type" : "boolean"
+          }
+        }
+      },
       "PresignRequest" : {
         "required" : [ "contentType", "fileSize", "filename", "mediaType" ],
         "type" : "object",
@@ -790,38 +909,6 @@
           }
         }
       },
-      "VehicleMakeResponse" : {
-        "type" : "object",
-        "properties" : {
-          "id" : {
-            "type" : "string"
-          },
-          "name" : {
-            "type" : "string"
-          },
-          "logoUrl" : {
-            "type" : "string"
-          },
-          "modelCount" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "popular" : {
-            "type" : "boolean"
-          }
-        }
-      },
-      "VehicleModelResponse" : {
-        "type" : "object",
-        "properties" : {
-          "id" : {
-            "type" : "string"
-          },
-          "name" : {
-            "type" : "string"
-          }
-        }
-      },
       "MobileCatalogListingResponse" : {
         "type" : "object",
         "properties" : {
@@ -894,6 +981,38 @@
           },
           "hasNextPage" : {
             "type" : "boolean"
+          }
+        }
+      },
+      "VehicleMakeResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "modelCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "popular" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "VehicleModelResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
           }
         }
       },

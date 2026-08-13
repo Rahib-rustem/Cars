@@ -73,5 +73,8 @@
   "authDismiss": "Bağla",
   "authLogout": "Çıxış et",
   "authSignedInAs": "{phone} nömrəsi ilə daxil olmusunuz",
-  "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}}
+  "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}},
+  "favoritesAdd": "Seçilmişlərə əlavə et",
+  "favoritesRemove": "Seçilmişlərdən sil",
+  "favoritesUpdateError": "Seçilmişlər yenilənmədi. Yenidən cəhd edin."
 }
