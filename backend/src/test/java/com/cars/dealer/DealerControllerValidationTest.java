@@ -8,6 +8,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -39,6 +40,9 @@ class DealerControllerValidationTest {
     void setUp() {
         mockMvc = MockMvcBuilders.standaloneSetup(dealerController)
                 .setControllerAdvice(new GlobalExceptionHandler())
+                // firebase-admin pulls in jackson-dataformat-xml transitively, which makes
+                // standalone MockMvc negotiate XML by default when no Accept header is set.
+                .setMessageConverters(new MappingJackson2HttpMessageConverter())
                 .build();
     }
 
