@@ -63,6 +63,18 @@ void main() {
       );
     },
   );
+
+  test('deletion requires a sent OTP and a six digit code', () async {
+    final repository = _FakeProfileRepository(profile);
+    final controller = ProfileController(repository);
+
+    expect(await controller.sendDeletionOtp(), isTrue);
+    expect(repository.deletionOtpSent, isTrue);
+    expect(await controller.deleteAccount('12'), isFalse);
+    expect(repository.deletionCode, isNull);
+    expect(await controller.deleteAccount('123456'), isTrue);
+    expect(repository.deletionCode, '123456');
+  });
 }
 
 final class _FakeProfileRepository implements ProfileRepository {
@@ -71,6 +83,8 @@ final class _FakeProfileRepository implements ProfileRepository {
   final AccountProfile value;
   bool failUpdate = false;
   AccountProfileDraft? lastDraft;
+  bool deletionOtpSent = false;
+  String? deletionCode;
 
   @override
   Future<Result<AccountProfile>> getProfile() async => Success(value);
@@ -86,5 +100,17 @@ final class _FakeProfileRepository implements ProfileRepository {
       );
     }
     return Success(value);
+  }
+
+  @override
+  Future<Result<void>> sendDeletionOtp() async {
+    deletionOtpSent = true;
+    return const Success(null);
+  }
+
+  @override
+  Future<Result<void>> deleteAccount(String code) async {
+    deletionCode = code;
+    return const Success(null);
   }
 }

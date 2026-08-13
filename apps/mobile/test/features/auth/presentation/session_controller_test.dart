@@ -55,6 +55,21 @@ void main() {
     expect(controller.user, isNull);
     expect(controller.failure, isA<NetworkFailure>());
   });
+
+  test(
+    'deleted account clears local session without another API revoke',
+    () async {
+      final repository = _FakeRepository(restoredUser: user);
+      final controller = SessionController(repository);
+      await controller.restore();
+
+      await controller.accountDeleted();
+
+      expect(repository.localCleared, isTrue);
+      expect(controller.status, SessionStatus.anonymous);
+      expect(controller.user, isNull);
+    },
+  );
 }
 
 final class _FakeRepository implements AuthRepository {
@@ -67,6 +82,7 @@ final class _FakeRepository implements AuthRepository {
   final AuthUser? restoredUser;
   final Result<AuthUser>? validationResult;
   final Result<void> logoutResult;
+  bool localCleared = false;
 
   @override
   Future<Result<AuthUser?>> restoreSession() async => Success(restoredUser);
@@ -80,6 +96,11 @@ final class _FakeRepository implements AuthRepository {
 
   @override
   Future<Result<void>> logoutAll() async => logoutResult;
+
+  @override
+  Future<void> clearLocalSession() async {
+    localCleared = true;
+  }
 
   @override
   Future<Result<void>> sendOtp(String phone) async => const Success(null);

@@ -3,6 +3,7 @@ package com.cars.mobile;
 import com.cars.account.AccountService;
 import com.cars.account.dto.AccountProfileUpdateRequest;
 import com.cars.account.dto.AccountSummaryResponse;
+import com.cars.auth.OtpService;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
 import com.cars.user.Role;
@@ -15,17 +16,20 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.inOrder;
 
 class MobileAccountControllerTest {
 
     private AccountService accountService;
+    private OtpService otpService;
     private MobileAccountController controller;
     private User user;
 
     @BeforeEach
     void setUp() {
         accountService = mock(AccountService.class);
-        controller = new MobileAccountController(accountService);
+        otpService = mock(OtpService.class);
+        controller = new MobileAccountController(accountService, otpService);
         user = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 
@@ -53,5 +57,16 @@ class MobileAccountControllerTest {
     void anonymousPrincipalIsRejected() {
         ApiException error = assertThrows(ApiException.class, () -> controller.profile(null));
         assertEquals(ErrorCode.AUTH_UNAUTHORIZED, error.getErrorCode());
+    }
+
+    @Test
+    void deleteRequiresOtpReauthenticationBeforePurge() {
+        var request = new MobileAccountDeleteRequest();
+        request.setCode("123456");
+
+        assertEquals(204, controller.deleteAccount(user, request).getStatusCode().value());
+        var order = inOrder(otpService, accountService);
+        order.verify(otpService).verifyExistingAccountOtp(user, "123456");
+        order.verify(accountService).deleteAccount(user);
     }
 }

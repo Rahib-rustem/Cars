@@ -312,4 +312,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileListingsPending => 'На проверке';
+
+  @override
+  String get accountDeleteTitle => 'Удаление аккаунта';
+
+  @override
+  String get accountDeleteDescription =>
+      'Ваш аккаунт и личные данные будут удалены без возможности восстановления.';
+
+  @override
+  String get accountDeleteBlocked =>
+      'Аккаунт нельзя удалить, пока есть активные объявления или незавершённые бизнес-процессы.';
+
+  @override
+  String get accountDeleteAction => 'Удалить аккаунт';
+
+  @override
+  String get accountDeleteConfirmTitle => 'Удалить аккаунт?';
+
+  @override
+  String get accountDeleteConfirmDescription =>
+      'Для безопасности мы отправим одноразовый код на ваш номер телефона.';
+
+  @override
+  String get accountDeleteSendCode => 'Отправить код';
+
+  @override
+  String get accountDeleteCodeTitle => 'Подтвердите удаление';
+
+  @override
+  String get accountDeleteFinalAction => 'Удалить навсегда';
 }

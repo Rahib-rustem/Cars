@@ -309,4 +309,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileListingsPending => 'In review';
+
+  @override
+  String get accountDeleteTitle => 'Delete account';
+
+  @override
+  String get accountDeleteDescription =>
+      'Your account and personal data will be permanently deleted.';
+
+  @override
+  String get accountDeleteBlocked =>
+      'Your account cannot be deleted while listings or business processes are still active.';
+
+  @override
+  String get accountDeleteAction => 'Delete account';
+
+  @override
+  String get accountDeleteConfirmTitle => 'Delete your account?';
+
+  @override
+  String get accountDeleteConfirmDescription =>
+      'For security, we will send a one-time code to your mobile number.';
+
+  @override
+  String get accountDeleteSendCode => 'Send code';
+
+  @override
+  String get accountDeleteCodeTitle => 'Confirm deletion';
+
+  @override
+  String get accountDeleteFinalAction => 'Delete permanently';
 }

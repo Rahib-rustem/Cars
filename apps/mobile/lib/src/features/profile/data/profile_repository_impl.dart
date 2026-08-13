@@ -30,11 +30,27 @@ final class ProfileRepositoryImpl implements ProfileRepository {
         ),
       );
 
+  @override
+  Future<Result<void>> sendDeletionOtp() => _guardVoid(_remote.sendDeletionOtp);
+
+  @override
+  Future<Result<void>> deleteAccount(String code) =>
+      _guardVoid(() => _remote.deleteAccount(code.trim()));
+
   Future<Result<AccountProfile>> _guard(
     Future<AccountProfile> Function() operation,
   ) async {
     try {
       return Success(await operation());
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  Future<Result<void>> _guardVoid(Future<void> Function() operation) async {
+    try {
+      await operation();
+      return const Success(null);
     } on Object catch (error) {
       return Failure(_failureMapper.from(error));
     }

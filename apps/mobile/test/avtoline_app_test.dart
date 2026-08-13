@@ -100,6 +100,9 @@ final class _AnonymousRepository implements AuthRepository {
   Future<Result<void>> logoutAll() async => const Success(null);
 
   @override
+  Future<void> clearLocalSession() async {}
+
+  @override
   Future<Result<void>> sendOtp(String phone) async => const Success(null);
 
   @override

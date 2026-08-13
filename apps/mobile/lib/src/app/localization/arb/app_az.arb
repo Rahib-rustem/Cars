@@ -98,5 +98,14 @@
   "profileSaveError": "Profil yenilənmədi. Yenidən cəhd edin.",
   "profileListingsTotal": "Bütün elanlar",
   "profileListingsActive": "Aktiv",
-  "profileListingsPending": "Yoxlamada"
+  "profileListingsPending": "Yoxlamada",
+  "accountDeleteTitle": "Hesabın silinməsi",
+  "accountDeleteDescription": "Hesabınız və şəxsi məlumatlarınız geri qaytarılmadan silinəcək.",
+  "accountDeleteBlocked": "Aktiv elan və ya davam edən biznes prosesi olduğu üçün hesab hazırda silinə bilməz.",
+  "accountDeleteAction": "Hesabı sil",
+  "accountDeleteConfirmTitle": "Hesabı silmək istəyirsiniz?",
+  "accountDeleteConfirmDescription": "Təhlükəsizlik üçün mobil nömrənizə birdəfəlik kod göndəriləcək.",
+  "accountDeleteSendCode": "Kod göndər",
+  "accountDeleteCodeTitle": "Silinməni təsdiqləyin",
+  "accountDeleteFinalAction": "Həmişəlik sil"
 }

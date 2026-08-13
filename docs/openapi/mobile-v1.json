@@ -892,6 +892,51 @@
         } ]
       }
     },
+    "/api/mobile/v1/account/deletion/otp" : {
+      "post" : {
+        "tags" : [ "Mobile account" ],
+        "operationId" : "sendDeletionOtp",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OtpSendResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/account" : {
+      "delete" : {
+        "tags" : [ "Mobile account" ],
+        "operationId" : "deleteAccount",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MobileAccountDeleteRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/devices/{deviceId}" : {
       "delete" : {
         "tags" : [ "Mobile devices" ],
@@ -935,6 +980,16 @@
           "email" : {
             "maxLength" : 255,
             "minLength" : 0,
+            "type" : "string"
+          }
+        }
+      },
+      "MobileAccountDeleteRequest" : {
+        "required" : [ "code" ],
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "pattern" : "^[0-9]{6}$",
             "type" : "string"
           }
         }

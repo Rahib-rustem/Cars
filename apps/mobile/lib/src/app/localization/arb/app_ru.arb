@@ -98,5 +98,14 @@
   "profileSaveError": "Не удалось обновить профиль. Повторите попытку.",
   "profileListingsTotal": "Все объявления",
   "profileListingsActive": "Активные",
-  "profileListingsPending": "На проверке"
+  "profileListingsPending": "На проверке",
+  "accountDeleteTitle": "Удаление аккаунта",
+  "accountDeleteDescription": "Ваш аккаунт и личные данные будут удалены без возможности восстановления.",
+  "accountDeleteBlocked": "Аккаунт нельзя удалить, пока есть активные объявления или незавершённые бизнес-процессы.",
+  "accountDeleteAction": "Удалить аккаунт",
+  "accountDeleteConfirmTitle": "Удалить аккаунт?",
+  "accountDeleteConfirmDescription": "Для безопасности мы отправим одноразовый код на ваш номер телефона.",
+  "accountDeleteSendCode": "Отправить код",
+  "accountDeleteCodeTitle": "Подтвердите удаление",
+  "accountDeleteFinalAction": "Удалить навсегда"
 }

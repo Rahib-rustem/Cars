@@ -25,6 +25,7 @@ export 'package:avtoline_mobile_api/src/model/device_registration_response.dart'
 export 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
 export 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 export 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
+export 'package:avtoline_mobile_api/src/model/mobile_account_delete_request.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_catalog_listing_response.dart';

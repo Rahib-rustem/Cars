@@ -133,25 +133,7 @@ public class OtpService {
 
     @Transactional
     public AuthSession verifyOtp(String phone, String code, RefreshTokenContext tokenContext) {
-        OtpCode otp = otpRepository
-                .findFirstByPhoneAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(phone, LocalDateTime.now())
-                .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_OTP_EXPIRED));
-
-        // otp.attempts only ever holds committed failures: the increment below runs in a
-        // REQUIRES_NEW tx precisely because the unauthorized throw rolls this tx back —
-        // a same-tx save would be undone with it, silently disabling brute-force protection.
-        if (otp.getAttempts() >= maxAttempts) {
-            throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_LIMIT_EXCEEDED);
-        }
-
-        if (!constantTimeEquals(otp.getCode(), RefreshTokenService.hash(code))) {
-            Long otpId = otp.getId();
-            requiresNewTx.executeWithoutResult(status -> otpRepository.incrementAttempts(otpId));
-            throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_INVALID);
-        }
-
-        otp.setUsed(true);
-        otpRepository.save(otp);
+        consumeOtp(phone, code);
 
         // Create buyer account on first login
         User user = userRepository.findByPhone(phone)
@@ -188,6 +170,39 @@ public class OtpService {
                 .role(user.getRole())
                 .build();
         return new AuthSession(body, accessToken, refreshTokenService.issue(user, tokenContext));
+    }
+
+    /**
+     * Re-authenticates an already signed-in account without issuing another session or creating
+     * a user. Intended for destructive operations such as account deletion.
+     */
+    @Transactional
+    public void verifyExistingAccountOtp(User principal, String code) {
+        User existing = userRepository.findById(principal.getId())
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND));
+        if (!existing.getPhone().equals(principal.getPhone())) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
+        consumeOtp(existing.getPhone(), code);
+    }
+
+    private void consumeOtp(String phone, String code) {
+        OtpCode otp = otpRepository
+                .findFirstByPhoneAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(phone, LocalDateTime.now())
+                .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_OTP_EXPIRED));
+
+        // Failed attempts commit independently because the caller transaction rolls back when
+        // the unauthorized exception is raised.
+        if (otp.getAttempts() >= maxAttempts) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_LIMIT_EXCEEDED);
+        }
+        if (!constantTimeEquals(otp.getCode(), RefreshTokenService.hash(code))) {
+            Long otpId = otp.getId();
+            requiresNewTx.executeWithoutResult(status -> otpRepository.incrementAttempts(otpId));
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_INVALID);
+        }
+        otp.setUsed(true);
+        otpRepository.save(otp);
     }
 
     // ─────────────────────────────────────────────

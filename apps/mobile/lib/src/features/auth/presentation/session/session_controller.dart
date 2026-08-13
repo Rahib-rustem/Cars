@@ -73,6 +73,15 @@ final class SessionController extends ChangeNotifier {
     _notify();
   }
 
+  Future<void> accountDeleted() async {
+    await _repository.clearLocalSession();
+    if (_disposed) return;
+    user = null;
+    failure = null;
+    status = SessionStatus.anonymous;
+    _notify();
+  }
+
   void _notify() {
     if (!_disposed) notifyListeners();
   }

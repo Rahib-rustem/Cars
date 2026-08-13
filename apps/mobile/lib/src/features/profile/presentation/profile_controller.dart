@@ -14,6 +14,8 @@ final class ProfileController extends ChangeNotifier {
   bool loading = false;
   bool saving = false;
   bool saved = false;
+  bool sendingDeletionOtp = false;
+  bool deleting = false;
 
   Future<void> load() async {
     if (loading) return;
@@ -48,5 +50,31 @@ final class ProfileController extends ChangeNotifier {
     }
     notifyListeners();
     return saved;
+  }
+
+  Future<bool> sendDeletionOtp() async {
+    if (sendingDeletionOtp || deleting) return false;
+    sendingDeletionOtp = true;
+    failure = null;
+    notifyListeners();
+    final result = await _repository.sendDeletionOtp();
+    sendingDeletionOtp = false;
+    final success = result is Success<void>;
+    if (result case Failure(failure: final value)) failure = value;
+    notifyListeners();
+    return success;
+  }
+
+  Future<bool> deleteAccount(String code) async {
+    if (deleting || code.length != 6) return false;
+    deleting = true;
+    failure = null;
+    notifyListeners();
+    final result = await _repository.deleteAccount(code);
+    deleting = false;
+    final success = result is Success<void>;
+    if (result case Failure(failure: final value)) failure = value;
+    notifyListeners();
+    return success;
   }
 }

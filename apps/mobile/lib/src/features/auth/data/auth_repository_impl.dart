@@ -125,6 +125,9 @@ final class AuthRepositoryImpl implements AuthRepository {
         : Failure(_failureMapper.from(error));
   }
 
+  @override
+  Future<void> clearLocalSession() => _sessionStore.clear();
+
   AuthUser _mapUser(AuthResponse user) {
     if (user.userId == null || user.phone == null) {
       throw const FormatException('Incomplete user response');

@@ -4,7 +4,7 @@
 - [x] Inquiry list/detail/send, unread state və realtime reconnect qurulsun.
 - [x] Background push-dan düzgün inquiry/listing deep link-i açılsın.
 - [x] Profil məlumatları, validation və server error mapping tamamlansın.
-- [ ] Hesabın silinməsi tətbiq daxilindən və təhlükəsiz re-auth ilə mümkün olsun.
+- [x] Hesabın silinməsi tətbiq daxilindən və təhlükəsiz re-auth ilə mümkün olsun.
 - [ ] Privacy/terms keçidləri və data-consent mətnləri real davranışla uyğun olsun.
 
 ## Acceptance criteria

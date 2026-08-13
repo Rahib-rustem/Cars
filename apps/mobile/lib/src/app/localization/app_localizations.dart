@@ -663,6 +663,60 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Yoxlamada'**
   String get profileListingsPending;
+
+  /// No description provided for @accountDeleteTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabın silinməsi'**
+  String get accountDeleteTitle;
+
+  /// No description provided for @accountDeleteDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabınız və şəxsi məlumatlarınız geri qaytarılmadan silinəcək.'**
+  String get accountDeleteDescription;
+
+  /// No description provided for @accountDeleteBlocked.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv elan və ya davam edən biznes prosesi olduğu üçün hesab hazırda silinə bilməz.'**
+  String get accountDeleteBlocked;
+
+  /// No description provided for @accountDeleteAction.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabı sil'**
+  String get accountDeleteAction;
+
+  /// No description provided for @accountDeleteConfirmTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabı silmək istəyirsiniz?'**
+  String get accountDeleteConfirmTitle;
+
+  /// No description provided for @accountDeleteConfirmDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Təhlükəsizlik üçün mobil nömrənizə birdəfəlik kod göndəriləcək.'**
+  String get accountDeleteConfirmDescription;
+
+  /// No description provided for @accountDeleteSendCode.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod göndər'**
+  String get accountDeleteSendCode;
+
+  /// No description provided for @accountDeleteCodeTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Silinməni təsdiqləyin'**
+  String get accountDeleteCodeTitle;
+
+  /// No description provided for @accountDeleteFinalAction.
+  ///
+  /// In az, this message translates to:
+  /// **'Həmişəlik sil'**
+  String get accountDeleteFinalAction;
 }
 
 class _AppLocalizationsDelegate

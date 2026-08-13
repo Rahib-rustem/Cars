@@ -65,4 +65,7 @@ final class _FakeAuthRepository implements AuthRepository {
 
   @override
   Future<Result<void>> logoutAll() async => const Success(null);
+
+  @override
+  Future<void> clearLocalSession() async {}
 }

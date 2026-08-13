@@ -98,5 +98,14 @@
   "profileSaveError": "Profile could not be updated. Try again.",
   "profileListingsTotal": "All listings",
   "profileListingsActive": "Active",
-  "profileListingsPending": "In review"
+  "profileListingsPending": "In review",
+  "accountDeleteTitle": "Delete account",
+  "accountDeleteDescription": "Your account and personal data will be permanently deleted.",
+  "accountDeleteBlocked": "Your account cannot be deleted while listings or business processes are still active.",
+  "accountDeleteAction": "Delete account",
+  "accountDeleteConfirmTitle": "Delete your account?",
+  "accountDeleteConfirmDescription": "For security, we will send a one-time code to your mobile number.",
+  "accountDeleteSendCode": "Send code",
+  "accountDeleteCodeTitle": "Confirm deletion",
+  "accountDeleteFinalAction": "Delete permanently"
 }

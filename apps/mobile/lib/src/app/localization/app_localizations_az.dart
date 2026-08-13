@@ -308,4 +308,34 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get profileListingsPending => 'Yoxlamada';
+
+  @override
+  String get accountDeleteTitle => 'Hesabın silinməsi';
+
+  @override
+  String get accountDeleteDescription =>
+      'Hesabınız və şəxsi məlumatlarınız geri qaytarılmadan silinəcək.';
+
+  @override
+  String get accountDeleteBlocked =>
+      'Aktiv elan və ya davam edən biznes prosesi olduğu üçün hesab hazırda silinə bilməz.';
+
+  @override
+  String get accountDeleteAction => 'Hesabı sil';
+
+  @override
+  String get accountDeleteConfirmTitle => 'Hesabı silmək istəyirsiniz?';
+
+  @override
+  String get accountDeleteConfirmDescription =>
+      'Təhlükəsizlik üçün mobil nömrənizə birdəfəlik kod göndəriləcək.';
+
+  @override
+  String get accountDeleteSendCode => 'Kod göndər';
+
+  @override
+  String get accountDeleteCodeTitle => 'Silinməni təsdiqləyin';
+
+  @override
+  String get accountDeleteFinalAction => 'Həmişəlik sil';
 }

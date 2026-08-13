@@ -16,4 +16,6 @@ abstract interface class AuthRepository {
   Future<Result<void>> logout();
 
   Future<Result<void>> logoutAll();
+
+  Future<void> clearLocalSession();
 }
