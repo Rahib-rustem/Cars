@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
@@ -10,6 +11,8 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 
 void main() {
   const bmw = ListingCatalogOption(id: 'bmw', name: 'BMW');
@@ -48,6 +51,29 @@ void main() {
 
     expect(controller.draft.modelName, 'X5');
     expect(controller.draft.submissionKey, hasLength(32));
+    expect(controller.canContinueVehicleStep, isTrue);
+  });
+
+  test('hydrates edit draft and reconciles canonical vehicle values', () async {
+    final drafts = _MemoryDraftStore();
+    final controller = ListingFormController(
+      ownerId: 42,
+      listingId: 7,
+      listings: const _Listings(),
+      catalog: _Catalog(
+        makes: const [bmw],
+        models: const {
+          'bmw': [x5],
+        },
+      ),
+      drafts: drafts,
+    );
+
+    await controller.initialize();
+
+    expect(controller.draft.listingId, 7);
+    expect(controller.draft.vehicle.fuelTypeId, 'petrol');
+    expect(controller.draft.vehicle.transmissionId, 'automatic');
     expect(controller.canContinueVehicleStep, isTrue);
   });
 
@@ -131,13 +157,45 @@ final class _MemoryDraftStore implements ListingDraftStore {
   ListingDraft? value;
 
   @override
-  Future<void> clear(int ownerId) async => value = null;
+  Future<void> clear(int ownerId, {int? listingId}) async => value = null;
 
   @override
-  Future<ListingDraft?> read(int ownerId) async => value;
+  Future<ListingDraft?> read(int ownerId, {int? listingId}) async => value;
 
   @override
-  Future<void> write(int ownerId, ListingDraft draft) async => value = draft;
+  Future<void> write(int ownerId, ListingDraft draft, {int? listingId}) async =>
+      value = draft;
+}
+
+final class _Listings implements ListingRepository {
+  const _Listings();
+
+  @override
+  Future<Result<ListingDraft>> editDraft(int listingId) async => const Success(
+    ListingDraft(
+      listingId: 7,
+      makeId: 'bmw',
+      makeName: 'BMW',
+      modelId: 'x5',
+      modelName: 'X5',
+      year: 2024,
+      vehicle: ListingVehicleSelection(
+        fuelTypeName: 'GASOLINE',
+        transmissionName: 'AUTOMATIC',
+      ),
+    ),
+  );
+
+  @override
+  Future<Result<ManagedListingPage>> mine({int page = 0, int size = 20}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<CarResponse>> save({
+    required CreateCarRequest request,
+    required String submissionKey,
+    int? listingId,
+  }) => throw UnimplementedError();
 }
 
 final class _Catalog implements ListingCatalogRepository {

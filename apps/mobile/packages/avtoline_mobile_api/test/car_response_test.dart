@@ -22,6 +22,16 @@ void main() {
       // TODO
     });
 
+    // String makeId
+    test('to test the property `makeId`', () async {
+      // TODO
+    });
+
+    // String modelId
+    test('to test the property `modelId`', () async {
+      // TODO
+    });
+
     // int year
     test('to test the property `year`', () async {
       // TODO

@@ -59,6 +59,10 @@ final class _Repository implements ListingRepository {
   const _Repository();
 
   @override
+  Future<Result<ListingDraft>> editDraft(int listingId) =>
+      throw UnimplementedError();
+
+  @override
   Future<Result<ManagedListingPage>> mine({
     int page = 0,
     int size = 20,
@@ -78,27 +82,32 @@ final class _Drafts implements ListingDraftStore {
   const _Drafts();
 
   @override
-  Future<void> clear(int ownerId) async {}
+  Future<void> clear(int ownerId, {int? listingId}) async {}
 
   @override
-  Future<ListingDraft?> read(int ownerId) async => null;
+  Future<ListingDraft?> read(int ownerId, {int? listingId}) async => null;
 
   @override
-  Future<void> write(int ownerId, ListingDraft draft) async {}
+  Future<void> write(int ownerId, ListingDraft draft, {int? listingId}) async {}
 }
 
 final class _Files implements ListingMediaFileStore {
   const _Files();
 
   @override
-  Future<void> clear(int ownerId) async {}
+  Future<void> clear(int ownerId, {int? listingId}) async {}
 
   @override
-  Future<void> delete(int ownerId, ListingMediaAsset asset) async {}
+  Future<void> delete(
+    int ownerId,
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async {}
 
   @override
   Future<ListingMediaAsset> persist(
     int ownerId,
-    ListingMediaAsset asset,
-  ) async => asset;
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async => asset;
 }

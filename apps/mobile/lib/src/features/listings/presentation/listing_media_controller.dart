@@ -194,9 +194,13 @@ final class ListingMediaController extends ChangeNotifier {
     cancel(localId);
     final index = _index(localId);
     if (index < 0) return;
-    final uploaded = _items.removeAt(index).uploaded;
+    final item = _items.removeAt(index);
+    final uploaded = item.uploaded;
     notifyListeners();
-    if (uploaded != null) await _uploader.discard(uploaded.publicUrl);
+    if (uploaded != null &&
+        item.asset.origin != ListingMediaOrigin.existingListing) {
+      await _uploader.discard(uploaded.publicUrl);
+    }
   }
 
   int _index(String localId) =>

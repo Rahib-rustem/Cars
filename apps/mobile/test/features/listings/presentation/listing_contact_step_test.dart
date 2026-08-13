@@ -80,11 +80,12 @@ final class _Drafts implements ListingDraftStore {
   ListingDraft? value;
 
   @override
-  Future<void> clear(int ownerId) async => value = null;
+  Future<void> clear(int ownerId, {int? listingId}) async => value = null;
 
   @override
-  Future<ListingDraft?> read(int ownerId) async => value;
+  Future<ListingDraft?> read(int ownerId, {int? listingId}) async => value;
 
   @override
-  Future<void> write(int ownerId, ListingDraft draft) async => value = draft;
+  Future<void> write(int ownerId, ListingDraft draft, {int? listingId}) async =>
+      value = draft;
 }

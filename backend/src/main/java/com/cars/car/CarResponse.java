@@ -15,6 +15,8 @@ public class CarResponse {
     private Long id;
     private String make;
     private String model;
+    private String makeId;
+    private String modelId;
     private Integer year;
     private BigDecimal price;
     private PriceCurrency priceCurrency;
@@ -222,6 +224,8 @@ public class CarResponse {
         if (display == null) {
             return this;
         }
+        this.makeId = display.makeId();
+        this.modelId = display.modelId();
         this.generationName = display.generationName();
         this.modificationName = display.modificationName();
         this.marketName = display.marketName();

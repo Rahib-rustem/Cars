@@ -67,7 +67,11 @@ class ListingReviewStep extends StatelessWidget {
                         dimension: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : Text(context.l10n.listingSubmit),
+                    : Text(
+                        draft.listingId == null
+                            ? context.l10n.listingSubmit
+                            : context.l10n.listingUpdate,
+                      ),
               ),
             ),
           ],

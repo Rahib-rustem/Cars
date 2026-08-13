@@ -1784,21 +1784,21 @@ public class VehicleCatalogService {
         String marketName = resolveOptionName(catalog != null ? catalog.getMarkets() : null, marketId);
         List<String> extraNames = resolveExtraNames(extras);
 
-        if (!StringUtils.hasText(generationId) && !StringUtils.hasText(modificationId)) {
-            return new ListingCatalogDisplay(null, null, marketName, extraNames);
-        }
-
         String makeId = findMakeIdByName(makeName);
         if (makeId == null) {
-            return new ListingCatalogDisplay(null, null, marketName, extraNames);
+            return new ListingCatalogDisplay(null, null, null, null, marketName, extraNames);
+        }
+
+        String modelId = findModelIdByName(makeId, modelName);
+        if (!StringUtils.hasText(generationId) && !StringUtils.hasText(modificationId)) {
+            return new ListingCatalogDisplay(makeId, modelId, null, null, marketName, extraNames);
         }
 
         VehicleGenerationsFile file = loadGenerationsForMake(makeId);
         if (file == null || file.getModels() == null || file.getModels().isEmpty()) {
-            return new ListingCatalogDisplay(null, null, marketName, extraNames);
+            return new ListingCatalogDisplay(makeId, modelId, null, null, marketName, extraNames);
         }
 
-        String modelId = findModelIdByName(makeId, modelName);
         List<VehicleModelGenerationsEntry> pool = new ArrayList<>();
         if (StringUtils.hasText(modelId)) {
             VehicleModelGenerationsEntry matched = findModelGenerations(makeId, modelId);
@@ -1848,7 +1848,14 @@ public class VehicleCatalogService {
             }
         }
 
-        return new ListingCatalogDisplay(generationName, modificationName, marketName, extraNames);
+        return new ListingCatalogDisplay(
+                makeId,
+                modelId,
+                generationName,
+                modificationName,
+                marketName,
+                extraNames
+        );
     }
 
     private List<String> resolveExtraNames(List<String> extras) {

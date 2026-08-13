@@ -145,14 +145,19 @@ final class _Picker implements ListingMediaPicker {
 
 final class _Files implements ListingMediaFileStore {
   @override
-  Future<void> clear(int ownerId) async {}
+  Future<void> clear(int ownerId, {int? listingId}) async {}
   @override
-  Future<void> delete(int ownerId, ListingMediaAsset asset) async {}
+  Future<void> delete(
+    int ownerId,
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async {}
   @override
   Future<ListingMediaAsset> persist(
     int ownerId,
-    ListingMediaAsset asset,
-  ) async => ListingMediaAsset(
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async => ListingMediaAsset(
     localId: asset.localId,
     path: '/private/${asset.filename}',
     filename: asset.filename,
@@ -177,11 +182,12 @@ final class _Uploader implements ListingMediaUploader {
 final class _Drafts implements ListingDraftStore {
   ListingDraft? value;
   @override
-  Future<void> clear(int ownerId) async => value = null;
+  Future<void> clear(int ownerId, {int? listingId}) async => value = null;
   @override
-  Future<ListingDraft?> read(int ownerId) async => value;
+  Future<ListingDraft?> read(int ownerId, {int? listingId}) async => value;
   @override
-  Future<void> write(int ownerId, ListingDraft draft) async => value = draft;
+  Future<void> write(int ownerId, ListingDraft draft, {int? listingId}) async =>
+      value = draft;
 }
 
 final class _Catalog implements ListingCatalogRepository {

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_controller.dart';
@@ -22,6 +23,10 @@ void main() {
 
 final class _Repository implements ListingRepository {
   const _Repository();
+
+  @override
+  Future<Result<ListingDraft>> editDraft(int listingId) =>
+      throw UnimplementedError();
 
   @override
   Future<Result<ManagedListingPage>> mine({

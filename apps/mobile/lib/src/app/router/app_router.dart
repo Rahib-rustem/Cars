@@ -133,3 +133,14 @@ class ManagedListingsRoute extends GoRouteData with $ManagedListingsRoute {
   Widget build(BuildContext context, GoRouterState state) =>
       const ManagedListingsScreen();
 }
+
+@TypedGoRoute<EditListingRoute>(path: '/listings/:listingId/edit')
+class EditListingRoute extends GoRouteData with $EditListingRoute {
+  const EditListingRoute({required this.listingId});
+
+  final int listingId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      ListingFormScreen(listingId: listingId);
+}

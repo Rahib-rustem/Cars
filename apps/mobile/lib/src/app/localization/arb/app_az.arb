@@ -184,5 +184,7 @@
   "managedListingRejectedReason": "İmtina səbəbi: {reason}",
   "@managedListingRejectedReason": {"placeholders": {"reason": {"type": "String"}}},
   "managedListingsLoadMore": "Daha çox göstər",
-  "managedListingsLoadError": "Elanlar yüklənmədi. Yenidən cəhd edin."
+  "managedListingsLoadError": "Elanlar yüklənmədi. Yenidən cəhd edin.",
+  "listingEditTitle": "Elanı redaktə et",
+  "listingUpdate": "Dəyişiklikləri göndər"
 }

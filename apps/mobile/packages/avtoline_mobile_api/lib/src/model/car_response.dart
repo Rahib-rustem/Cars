@@ -25,6 +25,10 @@ class CarResponse {
 
     this.model,
 
+    this.makeId,
+
+    this.modelId,
+
     this.year,
 
     this.price,
@@ -150,6 +154,12 @@ class CarResponse {
 
   @JsonKey(name: r'model', required: false, includeIfNull: false)
   final String? model;
+
+  @JsonKey(name: r'makeId', required: false, includeIfNull: false)
+  final String? makeId;
+
+  @JsonKey(name: r'modelId', required: false, includeIfNull: false)
+  final String? modelId;
 
   @JsonKey(name: r'year', required: false, includeIfNull: false)
   final int? year;
@@ -332,6 +342,8 @@ class CarResponse {
           other.id == id &&
           other.make == make &&
           other.model == model &&
+          other.makeId == makeId &&
+          other.modelId == modelId &&
           other.year == year &&
           other.price == price &&
           other.priceCurrency == priceCurrency &&
@@ -396,6 +408,8 @@ class CarResponse {
       id.hashCode +
       make.hashCode +
       model.hashCode +
+      makeId.hashCode +
+      modelId.hashCode +
       year.hashCode +
       price.hashCode +
       priceCurrency.hashCode +

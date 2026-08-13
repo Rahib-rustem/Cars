@@ -9,22 +9,23 @@ final class SecureListingDraftStore implements ListingDraftStore {
   SecureListingDraftStore(this._storage, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
-  static const schemaVersion = 6;
-  static const _keyPrefix = 'listing_draft_v6_owner_';
+  static const schemaVersion = 7;
+  static const _keyPrefix = 'listing_draft_v7_owner_';
   static const _legacyKeyPrefixes = [
     'listing_draft_v1_owner_',
     'listing_draft_v2_owner_',
     'listing_draft_v3_owner_',
     'listing_draft_v4_owner_',
     'listing_draft_v5_owner_',
+    'listing_draft_v6_owner_',
   ];
 
   final FlutterSecureStorage _storage;
   final DateTime Function() _clock;
 
   @override
-  Future<ListingDraft?> read(int ownerId) async {
-    final key = _key(ownerId);
+  Future<ListingDraft?> read(int ownerId, {int? listingId}) async {
+    final key = _key(ownerId, listingId);
     final encoded = await _storage.read(key: key);
     if (encoded == null) {
       for (final prefix in _legacyKeyPrefixes) {
@@ -47,17 +48,19 @@ final class SecureListingDraftStore implements ListingDraftStore {
   }
 
   @override
-  Future<void> write(int ownerId, ListingDraft draft) {
+  Future<void> write(int ownerId, ListingDraft draft, {int? listingId}) {
     final envelope = jsonEncode({
       'schemaVersion': schemaVersion,
       'savedAt': _clock().toUtc().toIso8601String(),
       'draft': draft.toJson(),
     });
-    return _storage.write(key: _key(ownerId), value: envelope);
+    return _storage.write(key: _key(ownerId, listingId), value: envelope);
   }
 
   @override
-  Future<void> clear(int ownerId) => _storage.delete(key: _key(ownerId));
+  Future<void> clear(int ownerId, {int? listingId}) =>
+      _storage.delete(key: _key(ownerId, listingId));
 
-  static String _key(int ownerId) => '$_keyPrefix$ownerId';
+  static String _key(int ownerId, int? listingId) =>
+      '$_keyPrefix${ownerId}_${listingId == null ? 'create' : 'edit_$listingId'}';
 }

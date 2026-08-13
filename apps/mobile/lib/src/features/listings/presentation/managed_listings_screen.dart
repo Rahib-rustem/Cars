@@ -19,7 +19,10 @@ class ManagedListingsScreen extends ConsumerWidget {
         title: Text(context.l10n.managedListingsTitle),
         actions: [
           IconButton(
-            onPressed: () => const CreateListingRoute().push<void>(context),
+            onPressed: () async {
+              await const CreateListingRoute().push<void>(context);
+              await controller.load();
+            },
             icon: const Icon(Icons.add),
             tooltip: context.l10n.listingCreateTitle,
           ),
@@ -74,7 +77,13 @@ class ManagedListingsScreen extends ConsumerWidget {
         }
         if (index <= controller.items.length) {
           final listing = controller.items[index - 1];
-          return ManagedListingCard(listing: listing);
+          return ManagedListingCard(
+            listing: listing,
+            onEdit: () async {
+              await EditListingRoute(listingId: listing.id).push<void>(context);
+              await controller.load();
+            },
+          );
         }
         if (controller.partialFailure) {
           return OutlinedButton(

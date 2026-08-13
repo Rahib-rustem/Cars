@@ -24,7 +24,7 @@ void main() {
     );
 
     final persisted = await store.persist(42, asset);
-    expect(persisted.path, contains('/listing_drafts/42/media/'));
+    expect(persisted.path, contains('/listing_drafts/42/create/media/'));
     expect(await File(persisted.path).readAsBytes(), [1, 2, 3]);
 
     await store.delete(7, persisted);
@@ -39,8 +39,8 @@ void main() {
     final store = PrivateListingMediaFileStore(
       supportDirectory: () async => root,
     );
-    final owner42 = Directory('${root.path}/listing_drafts/42/media');
-    final owner7 = Directory('${root.path}/listing_drafts/7/media');
+    final owner42 = Directory('${root.path}/listing_drafts/42/create/media');
+    final owner7 = Directory('${root.path}/listing_drafts/7/create/media');
     await owner42.create(recursive: true);
     await owner7.create(recursive: true);
 
@@ -48,5 +48,30 @@ void main() {
 
     expect(await owner42.exists(), isFalse);
     expect(await owner7.exists(), isTrue);
+  });
+
+  test('keeps create and edit media in separate scopes', () async {
+    final root = await Directory.systemTemp.createTemp('listing-media-test-');
+    addTearDown(() => root.delete(recursive: true));
+    final source = File('${root.path}/source.jpg');
+    await source.writeAsBytes([1, 2, 3]);
+    final store = PrivateListingMediaFileStore(
+      supportDirectory: () async => root,
+    );
+    final asset = ListingMediaAsset(
+      localId: 'photo-1',
+      path: source.path,
+      filename: 'vehicle.jpg',
+      contentType: 'image/jpeg',
+      sizeBytes: 3,
+      type: ListingMediaType.image,
+    );
+
+    final create = await store.persist(42, asset);
+    final edit = await store.persist(42, asset, listingId: 7);
+    await store.clear(42, listingId: 7);
+
+    expect(await File(create.path).exists(), isTrue);
+    expect(await File(edit.path).exists(), isFalse);
   });
 }

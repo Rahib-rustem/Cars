@@ -67,6 +67,32 @@ void main() {
     expect(controller.items.first.status, ListingMediaUploadStatus.uploaded);
     expect(controller.items.last.status, ListingMediaUploadStatus.queued);
   });
+
+  test(
+    'removing existing listing media defers deletion until update',
+    () async {
+      final uploader = _Uploader();
+      final controller = ListingMediaController(uploader);
+      controller.restore([
+        ListingMediaDraftItem(
+          asset: ListingMediaAsset(
+            localId: 'existing-1',
+            path: '',
+            filename: '1.jpg',
+            contentType: 'image/jpeg',
+            sizeBytes: 1,
+            type: ListingMediaType.image,
+            origin: ListingMediaOrigin.existingListing,
+          ),
+          publicUrl: 'https://media/1.jpg',
+        ),
+      ]);
+
+      await controller.remove('existing-1');
+
+      expect(uploader.discarded, isEmpty);
+    },
+  );
 }
 
 ListingMediaAsset _asset(

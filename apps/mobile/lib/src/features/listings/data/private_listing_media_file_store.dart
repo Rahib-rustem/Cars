@@ -16,13 +16,14 @@ final class PrivateListingMediaFileStore implements ListingMediaFileStore {
   @override
   Future<ListingMediaAsset> persist(
     int ownerId,
-    ListingMediaAsset asset,
-  ) async {
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async {
     final source = File(asset.path);
     if (!await source.exists()) {
       throw const FileSystemException('Media missing');
     }
-    final ownerDirectory = await _ownerDirectory(ownerId);
+    final ownerDirectory = await _scopeDirectory(ownerId, listingId);
     await ownerDirectory.create(recursive: true);
     final safeId = asset.localId.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
     final target = File('${ownerDirectory.path}/$safeId${_extension(asset)}');
@@ -40,8 +41,12 @@ final class PrivateListingMediaFileStore implements ListingMediaFileStore {
   }
 
   @override
-  Future<void> delete(int ownerId, ListingMediaAsset asset) async {
-    final ownerDirectory = await _ownerDirectory(ownerId);
+  Future<void> delete(
+    int ownerId,
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async {
+    final ownerDirectory = await _scopeDirectory(ownerId, listingId);
     final candidate = File(asset.path).absolute;
     final ownerPath =
         '${ownerDirectory.absolute.path}${Platform.pathSeparator}';
@@ -50,14 +55,15 @@ final class PrivateListingMediaFileStore implements ListingMediaFileStore {
   }
 
   @override
-  Future<void> clear(int ownerId) async {
-    final directory = await _ownerDirectory(ownerId);
+  Future<void> clear(int ownerId, {int? listingId}) async {
+    final directory = await _scopeDirectory(ownerId, listingId);
     if (await directory.exists()) await directory.delete(recursive: true);
   }
 
-  Future<Directory> _ownerDirectory(int ownerId) async {
+  Future<Directory> _scopeDirectory(int ownerId, int? listingId) async {
     final root = await _supportDirectory();
-    return Directory('${root.path}/listing_drafts/$ownerId/media');
+    final scope = listingId == null ? 'create' : 'edit_$listingId';
+    return Directory('${root.path}/listing_drafts/$ownerId/$scope/media');
   }
 
   static String _extension(ListingMediaAsset asset) =>

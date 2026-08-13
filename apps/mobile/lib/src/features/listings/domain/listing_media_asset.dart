@@ -1,5 +1,7 @@
 enum ListingMediaType { image, video }
 
+enum ListingMediaOrigin { local, existingListing }
+
 final class ListingMediaAsset {
   const ListingMediaAsset({
     required this.localId,
@@ -8,6 +10,7 @@ final class ListingMediaAsset {
     required this.contentType,
     required this.sizeBytes,
     required this.type,
+    this.origin = ListingMediaOrigin.local,
   });
 
   static const maximumImages = 25;
@@ -22,6 +25,7 @@ final class ListingMediaAsset {
   final String contentType;
   final int sizeBytes;
   final ListingMediaType type;
+  final ListingMediaOrigin origin;
 
   bool get hasAllowedType => switch (type) {
     ListingMediaType.image => const {
@@ -47,6 +51,7 @@ final class ListingMediaAsset {
     'contentType': contentType,
     'sizeBytes': sizeBytes,
     'type': type.name,
+    'origin': origin.name,
   };
 
   factory ListingMediaAsset.fromJson(Map<String, Object?> json) =>
@@ -57,5 +62,8 @@ final class ListingMediaAsset {
         contentType: json['contentType'] as String,
         sizeBytes: json['sizeBytes'] as int,
         type: ListingMediaType.values.byName(json['type'] as String),
+        origin: ListingMediaOrigin.values.byName(
+          json['origin'] as String? ?? ListingMediaOrigin.local.name,
+        ),
       );
 }

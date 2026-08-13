@@ -582,4 +582,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get managedListingsLoadError =>
       'Listings could not be loaded. Try again.';
+
+  @override
+  String get listingEditTitle => 'Edit listing';
+
+  @override
+  String get listingUpdate => 'Submit changes';
 }

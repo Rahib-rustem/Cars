@@ -16,10 +16,12 @@ final class ListingMediaCoordinator extends ChangeNotifier {
     required ListingMediaController uploads,
     required ListingMediaPicker picker,
     required ListingMediaFileStore files,
-  }) : this._(ownerId, form, uploads, picker, files);
+    int? listingId,
+  }) : this._(ownerId, listingId, form, uploads, picker, files);
 
   ListingMediaCoordinator._(
     this._ownerId,
+    this._listingId,
     this._form,
     this.uploads,
     this._picker,
@@ -29,6 +31,7 @@ final class ListingMediaCoordinator extends ChangeNotifier {
   }
 
   final int _ownerId;
+  final int? _listingId;
   final ListingFormController _form;
   final ListingMediaPicker _picker;
   final ListingMediaFileStore _files;
@@ -75,7 +78,9 @@ final class ListingMediaCoordinator extends ChangeNotifier {
         .where((value) => value.asset.localId == localId)
         .firstOrNull;
     await uploads.remove(localId);
-    if (item != null) await _files.delete(_ownerId, item.asset);
+    if (item != null && item.asset.origin == ListingMediaOrigin.local) {
+      await _files.delete(_ownerId, item.asset, listingId: _listingId);
+    }
     await _persistDraft();
   }
 
@@ -91,11 +96,15 @@ final class ListingMediaCoordinator extends ChangeNotifier {
     notifyListeners();
     try {
       for (final selected in await request()) {
-        final persisted = await _files.persist(_ownerId, selected);
+        final persisted = await _files.persist(
+          _ownerId,
+          selected,
+          listingId: _listingId,
+        );
         final failure = uploads.add(persisted);
         if (failure != null) {
           addFailure = failure;
-          await _files.delete(_ownerId, persisted);
+          await _files.delete(_ownerId, persisted, listingId: _listingId);
         }
       }
       await _persistDraft();

@@ -167,6 +167,8 @@ class CarServiceIntegrationTest {
 
         CarResponse ownerView = carService.getCarById(created.getId(), seller);
         assertEquals(created.getId(), ownerView.getId());
+        assertNotNull(ownerView.getMakeId());
+        assertNotNull(ownerView.getModelId());
     }
 
     // ─── Update ─────────────────────────────────────────────────────────────

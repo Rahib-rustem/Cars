@@ -184,5 +184,7 @@
   "managedListingRejectedReason": "Rejection reason: {reason}",
   "@managedListingRejectedReason": {"placeholders": {"reason": {"type": "String"}}},
   "managedListingsLoadMore": "Show more",
-  "managedListingsLoadError": "Listings could not be loaded. Try again."
+  "managedListingsLoadError": "Listings could not be loaded. Try again.",
+  "listingEditTitle": "Edit listing",
+  "listingUpdate": "Submit changes"
 }

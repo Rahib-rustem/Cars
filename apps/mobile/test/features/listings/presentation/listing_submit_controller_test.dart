@@ -98,6 +98,10 @@ final class _Repository implements ListingRepository {
   final completer = Completer<Result<CarResponse>>();
   var calls = 0;
   @override
+  Future<Result<ListingDraft>> editDraft(int listingId) =>
+      throw UnimplementedError();
+
+  @override
   Future<Result<ManagedListingPage>> mine({
     int page = 0,
     int size = 20,
@@ -119,22 +123,27 @@ final class _Repository implements ListingRepository {
 final class _Drafts implements ListingDraftStore {
   var cleared = false;
   @override
-  Future<void> clear(int ownerId) async => cleared = true;
+  Future<void> clear(int ownerId, {int? listingId}) async => cleared = true;
   @override
-  Future<ListingDraft?> read(int ownerId) async => null;
+  Future<ListingDraft?> read(int ownerId, {int? listingId}) async => null;
   @override
-  Future<void> write(int ownerId, ListingDraft draft) async {}
+  Future<void> write(int ownerId, ListingDraft draft, {int? listingId}) async {}
 }
 
 final class _Files implements ListingMediaFileStore {
   var cleared = false;
   @override
-  Future<void> clear(int ownerId) async => cleared = true;
+  Future<void> clear(int ownerId, {int? listingId}) async => cleared = true;
   @override
-  Future<void> delete(int ownerId, ListingMediaAsset asset) async {}
+  Future<void> delete(
+    int ownerId,
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async {}
   @override
   Future<ListingMediaAsset> persist(
     int ownerId,
-    ListingMediaAsset asset,
-  ) async => asset;
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async => asset;
 }

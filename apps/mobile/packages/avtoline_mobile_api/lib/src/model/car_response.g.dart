@@ -13,6 +13,10 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse model(String? model);
 
+  CarResponse makeId(String? makeId);
+
+  CarResponse modelId(String? modelId);
+
   CarResponse year(int? year);
 
   CarResponse price(num? price);
@@ -139,6 +143,8 @@ abstract class _$CarResponseCWProxy {
     int? id,
     String? make,
     String? model,
+    String? makeId,
+    String? modelId,
     int? year,
     num? price,
     CarResponsePriceCurrencyEnum? priceCurrency,
@@ -214,6 +220,12 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
 
   @override
   CarResponse model(String? model) => this(model: model);
+
+  @override
+  CarResponse makeId(String? makeId) => this(makeId: makeId);
+
+  @override
+  CarResponse modelId(String? modelId) => this(modelId: modelId);
 
   @override
   CarResponse year(int? year) => this(year: year);
@@ -423,6 +435,8 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? id = const $CopyWithPlaceholder(),
     Object? make = const $CopyWithPlaceholder(),
     Object? model = const $CopyWithPlaceholder(),
+    Object? makeId = const $CopyWithPlaceholder(),
+    Object? modelId = const $CopyWithPlaceholder(),
     Object? year = const $CopyWithPlaceholder(),
     Object? price = const $CopyWithPlaceholder(),
     Object? priceCurrency = const $CopyWithPlaceholder(),
@@ -495,6 +509,14 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.model
           // ignore: cast_nullable_to_non_nullable
           : model as String?,
+      makeId: makeId == const $CopyWithPlaceholder()
+          ? _value.makeId
+          // ignore: cast_nullable_to_non_nullable
+          : makeId as String?,
+      modelId: modelId == const $CopyWithPlaceholder()
+          ? _value.modelId
+          // ignore: cast_nullable_to_non_nullable
+          : modelId as String?,
       year: year == const $CopyWithPlaceholder()
           ? _value.year
           // ignore: cast_nullable_to_non_nullable
@@ -748,6 +770,8 @@ CarResponse _$CarResponseFromJson(
     id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
     make: $checkedConvert('make', (v) => v as String?),
     model: $checkedConvert('model', (v) => v as String?),
+    makeId: $checkedConvert('makeId', (v) => v as String?),
+    modelId: $checkedConvert('modelId', (v) => v as String?),
     year: $checkedConvert('year', (v) => (v as num?)?.toInt()),
     price: $checkedConvert('price', (v) => v as num?),
     priceCurrency: $checkedConvert(
@@ -854,6 +878,8 @@ Map<String, dynamic> _$CarResponseToJson(
   'id': ?instance.id,
   'make': ?instance.make,
   'model': ?instance.model,
+  'makeId': ?instance.makeId,
+  'modelId': ?instance.modelId,
   'year': ?instance.year,
   'price': ?instance.price,
   'priceCurrency':

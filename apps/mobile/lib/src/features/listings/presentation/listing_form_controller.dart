@@ -14,15 +14,25 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_value_mapper.dart';
 
 final class ListingFormController extends ChangeNotifier {
   ListingFormController({
     required int ownerId,
     required ListingCatalogRepository catalog,
     required ListingDraftStore drafts,
-  }) : this._(ownerId, catalog, drafts);
+    ListingRepository? listings,
+    int? listingId,
+  }) : this._(ownerId, catalog, drafts, listings, listingId);
 
-  ListingFormController._(this._ownerId, this._catalog, this._drafts);
+  ListingFormController._(
+    this._ownerId,
+    this._catalog,
+    this._drafts,
+    this._listings,
+    this._listingId,
+  );
 
   static const minimumYear = 1900;
   static const maximumYear = 2030;
@@ -30,6 +40,8 @@ final class ListingFormController extends ChangeNotifier {
   final int _ownerId;
   final ListingCatalogRepository _catalog;
   final ListingDraftStore _drafts;
+  final ListingRepository? _listings;
+  final int? _listingId;
 
   ListingDraft draft = const ListingDraft();
   List<ListingCatalogOption> makes = const [];
@@ -79,7 +91,20 @@ final class ListingFormController extends ChangeNotifier {
   Future<void> initialize() => _initialization ??= _initialize();
 
   Future<void> _initialize() async {
-    draft = await _drafts.read(_ownerId) ?? const ListingDraft();
+    final stored = await _drafts.read(_ownerId, listingId: _listingId);
+    if (stored != null) {
+      draft = stored;
+    } else if (_listingId != null && _listings != null) {
+      switch (await _listings.editDraft(_listingId)) {
+        case Success(value: final loaded):
+          draft = loaded;
+          await _persistDraft();
+        case Failure(failure: final nextFailure):
+          failure = nextFailure;
+          notifyListeners();
+          return;
+      }
+    }
     if (draft.submissionKey == null) {
       draft = draft.copyWith(submissionKey: _newSubmissionKey());
       await _persistDraft();
@@ -106,6 +131,18 @@ final class ListingFormController extends ChangeNotifier {
     switch (colorsResult) {
       case Success(value: final loaded):
         colors = loaded;
+        if (draft.contact.colorId == null && draft.contact.colorName != null) {
+          final matched = _optionByName(loaded, draft.contact.colorName);
+          if (matched != null) {
+            draft = draft.copyWith(
+              contact: draft.contact.copyWith(
+                colorId: matched.id,
+                colorName: matched.name,
+              ),
+            );
+            await _persistDraft();
+          }
+        }
         if (!_contains(loaded, draft.contact.colorId)) {
           draft = draft.copyWith(
             contact: ListingContactDetails(
@@ -253,11 +290,21 @@ final class ListingFormController extends ChangeNotifier {
     next = next.selectGeneration(
       _option(profile.generations, current.generationId),
     );
-    next = next.selectCategory(_option(profile.categories, current.categoryId));
-    next = next.selectFuelType(_option(profile.fuelTypes, current.fuelTypeId));
+    next = next.selectCategory(
+      _option(profile.categories, current.categoryId) ??
+          _optionByName(profile.categories, current.categoryName),
+    );
+    next = next.selectFuelType(
+      _option(profile.fuelTypes, current.fuelTypeId) ??
+          _optionByCanonicalFuel(profile.fuelTypes, current.fuelTypeName),
+    );
     next = next.selectGear(_option(profile.gears, current.gearId));
     next = next.selectTransmission(
-      _option(profile.transmissions, current.transmissionId),
+      _option(profile.transmissions, current.transmissionId) ??
+          _optionByCanonicalTransmission(
+            profile.transmissions,
+            current.transmissionName,
+          ),
     );
     return next.selectModification(
       _option(profile.modifications, current.modificationId),
@@ -274,6 +321,38 @@ final class ListingFormController extends ChangeNotifier {
     return null;
   }
 
+  static ListingCatalogOption? _optionByName(
+    List<ListingCatalogOption> values,
+    String? name,
+  ) {
+    final normalized = name?.trim().toLowerCase();
+    if (normalized == null || normalized.isEmpty) return null;
+    for (final value in values) {
+      if (value.name.trim().toLowerCase() == normalized) return value;
+    }
+    return null;
+  }
+
+  static ListingCatalogOption? _optionByCanonicalFuel(
+    List<ListingCatalogOption> values,
+    String? canonical,
+  ) {
+    for (final value in values) {
+      if (mapListingFuelType(value.name)?.value == canonical) return value;
+    }
+    return null;
+  }
+
+  static ListingCatalogOption? _optionByCanonicalTransmission(
+    List<ListingCatalogOption> values,
+    String? canonical,
+  ) {
+    for (final value in values) {
+      if (mapListingTransmission(value.name)?.value == canonical) return value;
+    }
+    return null;
+  }
+
   static bool _contains(List<ListingCatalogOption> values, String? id) =>
       id != null && values.any((value) => value.id == id);
 
@@ -285,7 +364,9 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> _persistDraft() {
     final snapshot = draft;
-    _draftWrite = _draftWrite.then((_) => _drafts.write(_ownerId, snapshot));
+    _draftWrite = _draftWrite.then(
+      (_) => _drafts.write(_ownerId, snapshot, listingId: _listingId),
+    );
     return _draftWrite;
   }
 }

@@ -23,6 +23,8 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_controller.dart';
 
+typedef ListingFormScope = ({int ownerId, int? listingId});
+
 final listingCatalogApiProvider = Provider<MobileCatalogControllerApi>(
   (ref) => MobileCatalogControllerApi(ref.watch(dioProvider)),
 );
@@ -39,11 +41,13 @@ final listingDraftStoreProvider = Provider<ListingDraftStore>(
 );
 
 final listingFormControllerProvider = ChangeNotifierProvider.autoDispose
-    .family<ListingFormController, int>((ref, ownerId) {
+    .family<ListingFormController, ListingFormScope>((ref, scope) {
       return ListingFormController(
-        ownerId: ownerId,
+        ownerId: scope.ownerId,
         catalog: ref.watch(listingCatalogRepositoryProvider),
         drafts: ref.watch(listingDraftStoreProvider),
+        listings: ref.watch(listingRepositoryProvider),
+        listingId: scope.listingId,
       )..initialize();
     });
 
@@ -60,10 +64,10 @@ final listingUploadDioProvider = Provider<Dio>((ref) {
 });
 
 final listingMediaCoordinatorProvider = ChangeNotifierProvider.autoDispose
-    .family<ListingMediaCoordinator, int>((ref, ownerId) {
+    .family<ListingMediaCoordinator, ListingFormScope>((ref, scope) {
       final coordinator = ListingMediaCoordinator(
-        ownerId: ownerId,
-        form: ref.watch(listingFormControllerProvider(ownerId)),
+        ownerId: scope.ownerId,
+        form: ref.watch(listingFormControllerProvider(scope)),
         uploads: ListingMediaController(
           ApiListingMediaUploader(
             MobileMediaApi(ref.watch(dioProvider)),
@@ -72,6 +76,7 @@ final listingMediaCoordinatorProvider = ChangeNotifierProvider.autoDispose
         ),
         picker: ImagePickerListingMediaPicker(ImagePicker()),
         files: PrivateListingMediaFileStore(),
+        listingId: scope.listingId,
       );
       coordinator.initialize();
       return coordinator;
@@ -94,9 +99,9 @@ final managedListingsControllerProvider = ChangeNotifierProvider.autoDispose(
 );
 
 final listingSubmitControllerProvider = ChangeNotifierProvider.autoDispose
-    .family<ListingSubmitController, int>((ref, ownerId) {
+    .family<ListingSubmitController, ListingFormScope>((ref, scope) {
       return ListingSubmitController(
-        ownerId: ownerId,
+        ownerId: scope.ownerId,
         repository: ref.watch(listingRepositoryProvider),
         drafts: ref.watch(listingDraftStoreProvider),
         files: PrivateListingMediaFileStore(),

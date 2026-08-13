@@ -6,12 +6,109 @@ import 'package:avtoline_mobile/src/features/listings/data/listing_remote_data_s
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_details.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingRepositoryImpl implements ListingRepository {
   const ListingRepositoryImpl(this._remote, this._failureMapper);
 
   final ListingRemoteDataSource _remote;
   final FailureMapper _failureMapper;
+
+  @override
+  Future<Result<ListingDraft>> editDraft(int listingId) async {
+    try {
+      return Success(_editDraft(await _remote.forEditing(listingId)));
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  ListingDraft _editDraft(CarResponse source) {
+    if (source.id == null || source.makeId == null || source.modelId == null) {
+      throw const FormatException('Listing catalog identity is missing');
+    }
+    final media = [...?source.media]
+      ..sort(
+        (left, right) =>
+            (left.displayOrder ?? 0).compareTo(right.displayOrder ?? 0),
+      );
+    return ListingDraft(
+      listingId: source.id,
+      makeId: source.makeId,
+      makeName: source.make,
+      modelId: source.modelId,
+      modelName: source.model,
+      year: source.year,
+      vehicle: ListingVehicleSelection(
+        generationId: source.generationId,
+        generationName: source.generationName,
+        categoryName: source.bodyType,
+        fuelTypeName: source.fuelType?.value,
+        transmissionName: source.transmission?.value,
+        modificationId: source.modificationId,
+        modificationName: source.modificationName,
+      ),
+      commercial: ListingCommercialDetails(
+        price: source.price?.toString() ?? '',
+        currency: _currency(source.priceCurrency),
+        mileage: source.mileage?.toString() ?? '',
+        mileageUnit: source.mileageUnit == CarResponseMileageUnitEnum.mi
+            ? ListingMileageUnit.mi
+            : ListingMileageUnit.km,
+        condition: switch (source.condition) {
+          CarResponseConditionEnum.NEW => ListingCondition.newVehicle,
+          CarResponseConditionEnum.USED => ListingCondition.used,
+          CarResponseConditionEnum.CERTIFIED_PRE_OWNED =>
+            ListingCondition.certifiedPreOwned,
+          null => null,
+        },
+      ),
+      contact: ListingContactDetails(
+        colorName: source.color,
+        contactName: source.contactName ?? '',
+        contactPhone: source.contactPhone ?? '',
+        contactEmail: source.contactEmail ?? '',
+        location: source.location ?? '',
+        description: source.description ?? '',
+      ),
+      media: media.map(_existingMedia).toList(),
+    );
+  }
+
+  ListingMediaDraftItem _existingMedia(MediaItem source) {
+    final url = source.url;
+    final id = source.id;
+    if (url == null || url.isEmpty || id == null || source.mediaType == null) {
+      throw const FormatException('Incomplete listing media');
+    }
+    final video = source.mediaType == MediaItemMediaTypeEnum.VIDEO;
+    return ListingMediaDraftItem(
+      asset: ListingMediaAsset(
+        localId: 'existing-$id',
+        path: '',
+        filename: url.split('/').last,
+        contentType: video ? 'video/mp4' : 'image/jpeg',
+        sizeBytes: 1,
+        type: video ? ListingMediaType.video : ListingMediaType.image,
+        origin: ListingMediaOrigin.existingListing,
+      ),
+      publicUrl: url,
+      width: source.width,
+      height: source.height,
+    );
+  }
+
+  ListingCurrency _currency(CarResponsePriceCurrencyEnum? value) =>
+      switch (value) {
+        CarResponsePriceCurrencyEnum.USD => ListingCurrency.usd,
+        CarResponsePriceCurrencyEnum.EUR => ListingCurrency.eur,
+        _ => ListingCurrency.azn,
+      };
 
   @override
   Future<Result<ManagedListingPage>> mine({int page = 0, int size = 20}) async {

@@ -1493,6 +1493,12 @@
           "model" : {
             "type" : "string"
           },
+          "makeId" : {
+            "type" : "string"
+          },
+          "modelId" : {
+            "type" : "string"
+          },
           "year" : {
             "type" : "integer",
             "format" : "int32"

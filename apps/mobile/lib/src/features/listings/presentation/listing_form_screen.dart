@@ -13,7 +13,9 @@ import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listi
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_step.dart';
 
 class ListingFormScreen extends ConsumerStatefulWidget {
-  const ListingFormScreen({super.key});
+  const ListingFormScreen({this.listingId, super.key});
+
+  final int? listingId;
 
   @override
   ConsumerState<ListingFormScreen> createState() => _ListingFormScreenState();
@@ -28,14 +30,15 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     final user = session.user;
     if (session.status != SessionStatus.authenticated || user == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(context.l10n.listingCreateTitle)),
+        appBar: AppBar(title: Text(_title(context))),
         body: Center(child: Text(context.l10n.listingSignInRequired)),
       );
     }
 
-    final controller = ref.watch(listingFormControllerProvider(user.id));
+    final scope = (ownerId: user.id, listingId: widget.listingId);
+    final controller = ref.watch(listingFormControllerProvider(scope));
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.listingCreateTitle)),
+      appBar: AppBar(title: Text(_title(context))),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -58,15 +61,13 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                 onContinue: () => setState(() => _step = 3),
               ),
               3 => ListingMediaStep(
-                coordinator: ref.watch(
-                  listingMediaCoordinatorProvider(user.id),
-                ),
+                coordinator: ref.watch(listingMediaCoordinatorProvider(scope)),
                 onBack: () => setState(() => _step = 2),
                 onContinue: () => setState(() => _step = 4),
               ),
               _ => ListingReviewStep(
                 draft: controller.draft,
-                submit: ref.watch(listingSubmitControllerProvider(user.id)),
+                submit: ref.watch(listingSubmitControllerProvider(scope)),
                 onBack: () => setState(() => _step = 3),
                 onSuccess: () => Navigator.of(context).pop(),
               ),
@@ -76,4 +77,8 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
       ),
     );
   }
+
+  String _title(BuildContext context) => widget.listingId == null
+      ? context.l10n.listingCreateTitle
+      : context.l10n.listingEditTitle;
 }

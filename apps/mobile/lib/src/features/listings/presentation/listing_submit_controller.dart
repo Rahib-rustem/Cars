@@ -52,8 +52,8 @@ final class ListingSubmitController extends ChangeNotifier {
       switch (result) {
         case Success(value: final saved):
           listingId = saved.id;
-          await _drafts.clear(_ownerId);
-          await _files.clear(_ownerId);
+          await _drafts.clear(_ownerId, listingId: draft.listingId);
+          await _files.clear(_ownerId, listingId: draft.listingId);
           return true;
         case Failure(failure: final nextFailure):
           failure = nextFailure;

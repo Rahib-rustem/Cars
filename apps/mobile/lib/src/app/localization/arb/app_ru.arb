@@ -184,5 +184,7 @@
   "managedListingRejectedReason": "Причина отклонения: {reason}",
   "@managedListingRejectedReason": {"placeholders": {"reason": {"type": "String"}}},
   "managedListingsLoadMore": "Показать ещё",
-  "managedListingsLoadError": "Не удалось загрузить объявления. Повторите попытку."
+  "managedListingsLoadError": "Не удалось загрузить объявления. Повторите попытку.",
+  "listingEditTitle": "Редактировать объявление",
+  "listingUpdate": "Отправить изменения"
 }

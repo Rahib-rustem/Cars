@@ -581,4 +581,10 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get managedListingsLoadError =>
       'Elanlar yüklənmədi. Yenidən cəhd edin.';
+
+  @override
+  String get listingEditTitle => 'Elanı redaktə et';
+
+  @override
+  String get listingUpdate => 'Dəyişiklikləri göndər';
 }

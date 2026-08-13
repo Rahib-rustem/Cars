@@ -1167,6 +1167,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Elanlar yüklənmədi. Yenidən cəhd edin.'**
   String get managedListingsLoadError;
+
+  /// No description provided for @listingEditTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı redaktə et'**
+  String get listingEditTitle;
+
+  /// No description provided for @listingUpdate.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyişiklikləri göndər'**
+  String get listingUpdate;
 }
 
 class _AppLocalizationsDelegate

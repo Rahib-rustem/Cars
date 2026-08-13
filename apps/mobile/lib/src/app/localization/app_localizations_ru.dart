@@ -584,4 +584,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get managedListingsLoadError =>
       'Не удалось загрузить объявления. Повторите попытку.';
+
+  @override
+  String get listingEditTitle => 'Редактировать объявление';
+
+  @override
+  String get listingUpdate => 'Отправить изменения';
 }

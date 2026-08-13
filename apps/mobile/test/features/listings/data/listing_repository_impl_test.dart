@@ -6,6 +6,8 @@ import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_repository_impl.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 
 void main() {
   test('maps paged owner listings and moderation status', () async {
@@ -37,12 +39,67 @@ void main() {
     expect(page.items.single.status, ManagedListingStatus.rejected);
     expect(page.items.single.rejectionReason, 'Şəkillər aydın deyil');
   });
+
+  test('hydrates an editable draft with ordered existing media', () async {
+    final repository = ListingRepositoryImpl(
+      _Remote(
+        MobileListingPageResponse(),
+        editResponse: CarResponse(
+          id: 7,
+          makeId: 'bmw',
+          make: 'BMW',
+          modelId: 'x5',
+          model: 'X5',
+          year: 2024,
+          price: 45000,
+          priceCurrency: CarResponsePriceCurrencyEnum.USD,
+          mileage: 12000,
+          mileageUnit: CarResponseMileageUnitEnum.km,
+          color: 'Qara',
+          fuelType: CarResponseFuelTypeEnum.GASOLINE,
+          transmission: CarResponseTransmissionEnum.AUTOMATIC,
+          condition: CarResponseConditionEnum.USED,
+          contactName: 'Rahib Rustəm',
+          contactPhone: '+994501112233',
+          media: [
+            MediaItem(
+              id: 2,
+              url: 'https://media/2.jpg',
+              mediaType: MediaItemMediaTypeEnum.IMAGE,
+              displayOrder: 1,
+            ),
+            MediaItem(
+              id: 1,
+              url: 'https://media/1.jpg',
+              mediaType: MediaItemMediaTypeEnum.IMAGE,
+              displayOrder: 0,
+            ),
+          ],
+        ),
+      ),
+      const FailureMapper(),
+    );
+
+    final result = await repository.editDraft(7);
+
+    final draft = (result as Success).value;
+    expect(draft.listingId, 7);
+    expect(draft.makeId, 'bmw');
+    expect(draft.commercial.currency, ListingCurrency.usd);
+    expect(draft.vehicle.fuelTypeName, 'GASOLINE');
+    expect(draft.media.first.publicUrl, 'https://media/1.jpg');
+    expect(draft.media.first.asset.origin, ListingMediaOrigin.existingListing);
+  });
 }
 
 final class _Remote implements ListingRemoteDataSource {
-  const _Remote(this.response);
+  const _Remote(this.response, {this.editResponse});
 
   final MobileListingPageResponse response;
+  final CarResponse? editResponse;
+
+  @override
+  Future<CarResponse> forEditing(int listingId) async => editResponse!;
 
   @override
   Future<MobileListingPageResponse> mine({

@@ -6,6 +6,8 @@ abstract interface class ListingRemoteDataSource {
     required int size,
   });
 
+  Future<CarResponse> forEditing(int listingId);
+
   Future<CarResponse> create(CreateCarRequest request, String submissionKey);
 
   Future<CarResponse> update(int id, CreateCarRequest request);
@@ -15,6 +17,15 @@ final class ApiListingRemoteDataSource implements ListingRemoteDataSource {
   const ApiListingRemoteDataSource(this._api);
 
   final MobileListingsApi _api;
+
+  @override
+  Future<CarResponse> forEditing(int listingId) async {
+    final value = (await _api.listingForEditing(id: listingId)).data;
+    if (value?.id == null) {
+      throw const FormatException('Empty listing response');
+    }
+    return value!;
+  }
 
   @override
   Future<MobileListingPageResponse> mine({
