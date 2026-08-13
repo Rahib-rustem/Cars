@@ -533,4 +533,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingMediaUploadAll => 'Загрузить всё';
+
+  @override
+  String get listingReviewTitle => 'Проверьте объявление';
+
+  @override
+  String get listingSubmit => 'Отправить объявление';
+
+  @override
+  String get listingSubmitError =>
+      'Объявление не отправлено. Проверьте данные и подключение, затем повторите попытку.';
 }

@@ -167,5 +167,8 @@
   "listingMediaUploaded": "Uploaded",
   "listingMediaFailed": "Upload failed — try again",
   "listingMediaCancelled": "Upload cancelled",
-  "listingMediaUploadAll": "Upload all"
+  "listingMediaUploadAll": "Upload all",
+  "listingReviewTitle": "Review listing",
+  "listingSubmit": "Submit listing",
+  "listingSubmitError": "The listing was not submitted. Check the details and your connection, then try again."
 }

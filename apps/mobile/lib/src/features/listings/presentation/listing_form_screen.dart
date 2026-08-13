@@ -10,6 +10,7 @@ import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listi
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_commercial_step.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_contact_step.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_media_step.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_step.dart';
 
 class ListingFormScreen extends ConsumerStatefulWidget {
   const ListingFormScreen({super.key});
@@ -56,12 +57,18 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                 onBack: () => setState(() => _step = 1),
                 onContinue: () => setState(() => _step = 3),
               ),
-              _ => ListingMediaStep(
+              3 => ListingMediaStep(
                 coordinator: ref.watch(
                   listingMediaCoordinatorProvider(user.id),
                 ),
                 onBack: () => setState(() => _step = 2),
-                onContinue: () {},
+                onContinue: () => setState(() => _step = 4),
+              ),
+              _ => ListingReviewStep(
+                draft: controller.draft,
+                submit: ref.watch(listingSubmitControllerProvider(user.id)),
+                onBack: () => setState(() => _step = 3),
+                onSuccess: () => Navigator.of(context).pop(),
               ),
             },
           ),

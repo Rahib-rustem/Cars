@@ -17,6 +17,10 @@ import 'package:avtoline_mobile/src/features/listings/data/image_picker_listing_
 import 'package:avtoline_mobile/src/features/listings/data/private_listing_media_file_store.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
+import 'package:avtoline_mobile/src/features/listings/data/listing_remote_data_source.dart';
+import 'package:avtoline_mobile/src/features/listings/data/listing_repository_impl.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
 
 final listingCatalogApiProvider = Provider<MobileCatalogControllerApi>(
   (ref) => MobileCatalogControllerApi(ref.watch(dioProvider)),
@@ -70,4 +74,25 @@ final listingMediaCoordinatorProvider = ChangeNotifierProvider.autoDispose
       );
       coordinator.initialize();
       return coordinator;
+    });
+
+final mobileListingsApiProvider = Provider<MobileListingsApi>(
+  (ref) => MobileListingsApi(ref.watch(dioProvider)),
+);
+
+final listingRepositoryProvider = Provider<ListingRepository>(
+  (ref) => ListingRepositoryImpl(
+    ApiListingRemoteDataSource(ref.watch(mobileListingsApiProvider)),
+    const FailureMapper(),
+  ),
+);
+
+final listingSubmitControllerProvider = ChangeNotifierProvider.autoDispose
+    .family<ListingSubmitController, int>((ref, ownerId) {
+      return ListingSubmitController(
+        ownerId: ownerId,
+        repository: ref.watch(listingRepositoryProvider),
+        drafts: ref.watch(listingDraftStoreProvider),
+        files: PrivateListingMediaFileStore(),
+      );
     });

@@ -47,7 +47,9 @@ final class ListingFormController extends ChangeNotifier {
       draft.modelId != null &&
       draft.year != null &&
       draft.year! >= minimumYear &&
-      draft.year! <= maximumYear;
+      draft.year! <= maximumYear &&
+      draft.vehicle.fuelTypeId != null &&
+      draft.vehicle.transmissionId != null;
 
   bool get canContinueCommercialStep => draft.commercial.isValid;
 

@@ -1,0 +1,87 @@
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_value_mapper.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
+
+final class ListingRequestMapper {
+  const ListingRequestMapper();
+
+  CreateCarRequest map(ListingDraft draft) {
+    final fuelType = mapListingFuelType(draft.vehicle.fuelTypeName);
+    final transmission = mapListingTransmission(draft.vehicle.transmissionName);
+    if (!draft.commercial.isValid ||
+        !draft.contact.isValid ||
+        draft.makeName == null ||
+        draft.modelName == null ||
+        draft.year == null ||
+        fuelType == null ||
+        transmission == null) {
+      throw const FormatException('Incomplete listing draft');
+    }
+    final images = draft.media
+        .where((item) => item.asset.type == ListingMediaType.image)
+        .toList();
+    final videos = draft.media
+        .where((item) => item.asset.type == ListingMediaType.video)
+        .toList();
+    if (images.length < ListingMediaAsset.minimumImages ||
+        images.any((item) => item.publicUrl == null) ||
+        videos.any((item) => item.publicUrl == null)) {
+      throw const FormatException('Listing media is incomplete');
+    }
+    final contact = draft.contact;
+    final commercial = draft.commercial;
+    return CreateCarRequest(
+      make: draft.makeName!.trim(),
+      model: draft.modelName!.trim(),
+      year: draft.year!,
+      price: double.parse(commercial.price.replaceAll(',', '.')),
+      priceCurrency: switch (commercial.currency) {
+        ListingCurrency.azn => CreateCarRequestPriceCurrencyEnum.AZN,
+        ListingCurrency.usd => CreateCarRequestPriceCurrencyEnum.USD,
+        ListingCurrency.eur => CreateCarRequestPriceCurrencyEnum.EUR,
+      },
+      mileage: int.parse(commercial.mileage),
+      mileageUnit: commercial.mileageUnit == ListingMileageUnit.km
+          ? CreateCarRequestMileageUnitEnum.km
+          : CreateCarRequestMileageUnitEnum.mi,
+      color: contact.colorName!.trim(),
+      fuelType: fuelType,
+      transmission: transmission,
+      condition: switch (commercial.condition!) {
+        ListingCondition.newVehicle => CreateCarRequestConditionEnum.NEW,
+        ListingCondition.used => CreateCarRequestConditionEnum.USED,
+        ListingCondition.certifiedPreOwned =>
+          CreateCarRequestConditionEnum.CERTIFIED_PRE_OWNED,
+      },
+      bodyType: draft.vehicle.categoryName,
+      generationId: draft.vehicle.generationId,
+      modificationId: draft.vehicle.modificationId,
+      drivetrain: draft.vehicle.gearName,
+      description: _optional(contact.description),
+      location: _optional(contact.location),
+      country: 'AZ',
+      contactName: contact.contactName.trim(),
+      contactPhone: contact.contactPhone.trim(),
+      contactEmail: _optional(contact.contactEmail),
+      imageUrls: images.map((item) => item.publicUrl!).toList(),
+      videoUrl: videos.firstOrNull?.publicUrl,
+      imageDimensions: images
+          .map(
+            (item) => ImageDimension(
+              url: item.publicUrl,
+              width: item.width,
+              height: item.height,
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  static String? _optional(String value) {
+    final trimmed = value.trim();
+    return trimmed.isEmpty ? null : trimmed;
+  }
+}

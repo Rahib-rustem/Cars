@@ -530,4 +530,14 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingMediaUploadAll => 'Hamısını yüklə';
+
+  @override
+  String get listingReviewTitle => 'Elanı yoxlayın';
+
+  @override
+  String get listingSubmit => 'Elanı göndər';
+
+  @override
+  String get listingSubmitError =>
+      'Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin.';
 }

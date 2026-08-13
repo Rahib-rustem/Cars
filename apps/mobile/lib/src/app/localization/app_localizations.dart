@@ -1077,6 +1077,24 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Hamısını yüklə'**
   String get listingMediaUploadAll;
+
+  /// No description provided for @listingReviewTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı yoxlayın'**
+  String get listingReviewTitle;
+
+  /// No description provided for @listingSubmit.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı göndər'**
+  String get listingSubmit;
+
+  /// No description provided for @listingSubmitError.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin.'**
+  String get listingSubmitError;
 }
 
 class _AppLocalizationsDelegate

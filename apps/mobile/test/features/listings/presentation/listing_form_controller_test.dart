@@ -8,6 +8,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_rep
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 
 void main() {
@@ -24,6 +25,12 @@ void main() {
         modelId: 'x5',
         modelName: 'X5',
         year: 2024,
+        vehicle: ListingVehicleSelection(
+          fuelTypeId: 'petrol',
+          fuelTypeName: 'Benzin',
+          transmissionId: 'automatic',
+          transmissionName: 'Avtomat (AT)',
+        ),
       ),
     );
     final controller = ListingFormController(
@@ -152,7 +159,14 @@ final class _Catalog implements ListingCatalogRepository {
   @override
   Future<Result<ListingVehicleProfile>> getProfile(
     ListingVehicleProfileQuery query,
-  ) async => const Success(ListingVehicleProfile());
+  ) async => const Success(
+    ListingVehicleProfile(
+      fuelTypes: [ListingCatalogOption(id: 'petrol', name: 'Benzin')],
+      transmissions: [
+        ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
+      ],
+    ),
+  );
 }
 
 final class _DeferredCatalog implements ListingCatalogRepository {

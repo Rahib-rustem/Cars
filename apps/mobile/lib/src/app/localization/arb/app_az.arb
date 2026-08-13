@@ -167,5 +167,8 @@
   "listingMediaUploaded": "Yükləndi",
   "listingMediaFailed": "Yükləmə alınmadı — yenidən cəhd edin",
   "listingMediaCancelled": "Yükləmə dayandırıldı",
-  "listingMediaUploadAll": "Hamısını yüklə"
+  "listingMediaUploadAll": "Hamısını yüklə",
+  "listingReviewTitle": "Elanı yoxlayın",
+  "listingSubmit": "Elanı göndər",
+  "listingSubmitError": "Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin."
 }

@@ -167,5 +167,8 @@
   "listingMediaUploaded": "Загружено",
   "listingMediaFailed": "Ошибка загрузки — повторите попытку",
   "listingMediaCancelled": "Загрузка отменена",
-  "listingMediaUploadAll": "Загрузить всё"
+  "listingMediaUploadAll": "Загрузить всё",
+  "listingReviewTitle": "Проверьте объявление",
+  "listingSubmit": "Отправить объявление",
+  "listingSubmitError": "Объявление не отправлено. Проверьте данные и подключение, затем повторите попытку."
 }

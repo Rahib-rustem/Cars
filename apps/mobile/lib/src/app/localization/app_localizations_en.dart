@@ -531,4 +531,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingMediaUploadAll => 'Upload all';
+
+  @override
+  String get listingReviewTitle => 'Review listing';
+
+  @override
+  String get listingSubmit => 'Submit listing';
+
+  @override
+  String get listingSubmitError =>
+      'The listing was not submitted. Check the details and your connection, then try again.';
 }
