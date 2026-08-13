@@ -4,6 +4,7 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_details_fields.dart';
 
 class ListingVehicleStep extends StatelessWidget {
   const ListingVehicleStep({required this.controller, super.key});
@@ -52,6 +53,13 @@ class ListingVehicleStep extends StatelessWidget {
           ],
           onChanged: controller.selectYear,
         ),
+        if (controller.draft.modelId != null) ...[
+          const SizedBox(height: AppSpacing.lg),
+          if (controller.loadingProfile)
+            const Center(child: CircularProgressIndicator())
+          else
+            ListingVehicleDetailsFields(controller: controller),
+        ],
         if (controller.failure != null) ...[
           const SizedBox(height: AppSpacing.md),
           Text(

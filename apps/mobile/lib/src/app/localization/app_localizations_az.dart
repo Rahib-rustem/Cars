@@ -404,4 +404,22 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get listingSignInRequired =>
       'Elan yerləşdirmək üçün hesabınıza daxil olun.';
+
+  @override
+  String get listingGeneration => 'Nəsil';
+
+  @override
+  String get listingBodyType => 'Kuzov növü';
+
+  @override
+  String get listingFuelType => 'Yanacaq növü';
+
+  @override
+  String get listingGear => 'Sürətlər qutusu';
+
+  @override
+  String get listingTransmission => 'Ötürücü';
+
+  @override
+  String get listingModification => 'Modifikasiya';
 }

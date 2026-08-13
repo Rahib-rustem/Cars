@@ -126,5 +126,11 @@
   "listingVehicleStepDescription": "Для точных данных выберите марку и модель из каталога Avtoline.",
   "listingYear": "Год выпуска",
   "listingContinue": "Продолжить",
-  "listingSignInRequired": "Войдите, чтобы разместить объявление."
+  "listingSignInRequired": "Войдите, чтобы разместить объявление.",
+  "listingGeneration": "Поколение",
+  "listingBodyType": "Тип кузова",
+  "listingFuelType": "Тип топлива",
+  "listingGear": "Коробка передач",
+  "listingTransmission": "Привод",
+  "listingModification": "Модификация"
 }

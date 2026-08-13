@@ -407,4 +407,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingSignInRequired => 'Войдите, чтобы разместить объявление.';
+
+  @override
+  String get listingGeneration => 'Поколение';
+
+  @override
+  String get listingBodyType => 'Тип кузова';
+
+  @override
+  String get listingFuelType => 'Тип топлива';
+
+  @override
+  String get listingGear => 'Коробка передач';
+
+  @override
+  String get listingTransmission => 'Привод';
+
+  @override
+  String get listingModification => 'Модификация';
 }

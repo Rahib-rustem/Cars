@@ -126,5 +126,11 @@
   "listingVehicleStepDescription": "Dəqiq məlumat üçün marka və modeli Avtoline kataloqundan seçin.",
   "listingYear": "Buraxılış ili",
   "listingContinue": "Davam et",
-  "listingSignInRequired": "Elan yerləşdirmək üçün hesabınıza daxil olun."
+  "listingSignInRequired": "Elan yerləşdirmək üçün hesabınıza daxil olun.",
+  "listingGeneration": "Nəsil",
+  "listingBodyType": "Kuzov növü",
+  "listingFuelType": "Yanacaq növü",
+  "listingGear": "Sürətlər qutusu",
+  "listingTransmission": "Ötürücü",
+  "listingModification": "Modifikasiya"
 }

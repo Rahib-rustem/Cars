@@ -90,6 +90,31 @@ void main() {
     expect(controller.draft.makeId, 'audi');
     expect(controller.models, const [a6]);
   });
+
+  test(
+    'profile cascade resets dependent selections on generation change',
+    () async {
+      final drafts = _MemoryDraftStore();
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: const _CascadeCatalog(),
+        drafts: drafts,
+      );
+      await controller.initialize();
+      await controller.selectMake(bmw);
+      await controller.selectModel(x5);
+      const generation = ListingCatalogOption(id: 'g05', name: 'G05');
+      const category = ListingCatalogOption(id: 'suv', name: 'SUV');
+      await controller.selectGeneration(generation);
+      await controller.selectCategory(category);
+
+      await controller.selectGeneration(null);
+
+      expect(controller.draft.vehicle.generationId, isNull);
+      expect(controller.draft.vehicle.categoryId, isNull);
+      expect(drafts.value?.vehicle.categoryId, isNull);
+    },
+  );
 }
 
 final class _MemoryDraftStore implements ListingDraftStore {
@@ -145,4 +170,26 @@ final class _DeferredCatalog implements ListingCatalogRepository {
   Future<Result<ListingVehicleProfile>> getProfile(
     ListingVehicleProfileQuery query,
   ) async => const Success(ListingVehicleProfile());
+}
+
+final class _CascadeCatalog implements ListingCatalogRepository {
+  const _CascadeCatalog();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+      const Success([ListingCatalogOption(id: 'bmw', name: 'BMW')]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
+      const Success([ListingCatalogOption(id: 'x5', name: 'X5')]);
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => const Success(
+    ListingVehicleProfile(
+      generations: [ListingCatalogOption(id: 'g05', name: 'G05')],
+      categories: [ListingCatalogOption(id: 'suv', name: 'SUV')],
+    ),
+  );
 }

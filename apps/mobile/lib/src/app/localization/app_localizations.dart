@@ -831,6 +831,42 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Elan yerləşdirmək üçün hesabınıza daxil olun.'**
   String get listingSignInRequired;
+
+  /// No description provided for @listingGeneration.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəsil'**
+  String get listingGeneration;
+
+  /// No description provided for @listingBodyType.
+  ///
+  /// In az, this message translates to:
+  /// **'Kuzov növü'**
+  String get listingBodyType;
+
+  /// No description provided for @listingFuelType.
+  ///
+  /// In az, this message translates to:
+  /// **'Yanacaq növü'**
+  String get listingFuelType;
+
+  /// No description provided for @listingGear.
+  ///
+  /// In az, this message translates to:
+  /// **'Sürətlər qutusu'**
+  String get listingGear;
+
+  /// No description provided for @listingTransmission.
+  ///
+  /// In az, this message translates to:
+  /// **'Ötürücü'**
+  String get listingTransmission;
+
+  /// No description provided for @listingModification.
+  ///
+  /// In az, this message translates to:
+  /// **'Modifikasiya'**
+  String get listingModification;
 }
 
 class _AppLocalizationsDelegate

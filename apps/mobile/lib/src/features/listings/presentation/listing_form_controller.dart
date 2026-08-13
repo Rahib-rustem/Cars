@@ -6,6 +6,8 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_opt
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingFormController extends ChangeNotifier {
   ListingFormController({
@@ -26,10 +28,13 @@ final class ListingFormController extends ChangeNotifier {
   ListingDraft draft = const ListingDraft();
   List<ListingCatalogOption> makes = const [];
   List<ListingCatalogOption> models = const [];
+  ListingVehicleProfile profile = const ListingVehicleProfile();
   AppFailure? failure;
   bool loadingMakes = false;
   bool loadingModels = false;
+  bool loadingProfile = false;
   int _modelRequest = 0;
+  int _profileRequest = 0;
 
   bool get canContinueVehicleStep =>
       draft.makeId != null &&
@@ -63,7 +68,9 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> selectMake(ListingCatalogOption? make) async {
     _modelRequest++;
+    _profileRequest++;
     models = const [];
+    profile = const ListingVehicleProfile();
     failure = null;
     draft = draft.selectMake(make);
     await _drafts.write(_ownerId, draft);
@@ -73,14 +80,39 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> selectModel(ListingCatalogOption? model) async {
     if (model != null && !_contains(models, model.id)) return;
+    _profileRequest++;
+    profile = const ListingVehicleProfile();
     draft = draft.selectModel(model);
     await _drafts.write(_ownerId, draft);
     notifyListeners();
+    if (model != null) await _loadProfile();
   }
 
   Future<void> selectYear(int? year) async {
     if (year != null && (year < minimumYear || year > maximumYear)) return;
     draft = draft.copyWith(year: year, clearYear: year == null);
+    await _drafts.write(_ownerId, draft);
+    notifyListeners();
+    if (draft.modelId != null) await _loadProfile();
+  }
+
+  Future<void> selectGeneration(ListingCatalogOption? value) =>
+      _selectVehicle(draft.vehicle.selectGeneration(value));
+
+  Future<void> selectCategory(ListingCatalogOption? value) =>
+      _selectVehicle(draft.vehicle.selectCategory(value));
+
+  Future<void> selectFuelType(ListingCatalogOption? value) =>
+      _selectVehicle(draft.vehicle.selectFuelType(value));
+
+  Future<void> selectGear(ListingCatalogOption? value) =>
+      _selectVehicle(draft.vehicle.selectGear(value));
+
+  Future<void> selectTransmission(ListingCatalogOption? value) =>
+      _selectVehicle(draft.vehicle.selectTransmission(value));
+
+  Future<void> selectModification(ListingCatalogOption? value) async {
+    draft = draft.copyWith(vehicle: draft.vehicle.selectModification(value));
     await _drafts.write(_ownerId, draft);
     notifyListeners();
   }
@@ -105,6 +137,81 @@ final class ListingFormController extends ChangeNotifier {
     }
     loadingModels = false;
     notifyListeners();
+    if (draft.modelId != null) await _loadProfile();
+  }
+
+  Future<void> _selectVehicle(ListingVehicleSelection selection) async {
+    draft = draft.copyWith(vehicle: selection);
+    await _drafts.write(_ownerId, draft);
+    notifyListeners();
+    await _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    final makeId = draft.makeId;
+    final modelId = draft.modelId;
+    if (makeId == null || modelId == null) return;
+    final request = ++_profileRequest;
+    loadingProfile = true;
+    notifyListeners();
+    final selection = draft.vehicle;
+    final result = await _catalog.getProfile(
+      ListingVehicleProfileQuery(
+        makeId: makeId,
+        modelId: modelId,
+        modelName: draft.modelName,
+        year: draft.year,
+        generationId: selection.generationId,
+        categoryId: selection.categoryId,
+        fuelTypeId: selection.fuelTypeId,
+        gearId: selection.gearId,
+        transmissionId: selection.transmissionId,
+      ),
+    );
+    if (request != _profileRequest || draft.modelId != modelId) return;
+    switch (result) {
+      case Success(value: final loaded):
+        profile = loaded;
+        failure = null;
+        final reconciled = _reconcile(draft.vehicle, loaded);
+        if (reconciled != draft.vehicle) {
+          draft = draft.copyWith(vehicle: reconciled);
+          await _drafts.write(_ownerId, draft);
+        }
+      case Failure(failure: final nextFailure):
+        failure = nextFailure;
+    }
+    loadingProfile = false;
+    notifyListeners();
+  }
+
+  static ListingVehicleSelection _reconcile(
+    ListingVehicleSelection current,
+    ListingVehicleProfile profile,
+  ) {
+    var next = const ListingVehicleSelection();
+    next = next.selectGeneration(
+      _option(profile.generations, current.generationId),
+    );
+    next = next.selectCategory(_option(profile.categories, current.categoryId));
+    next = next.selectFuelType(_option(profile.fuelTypes, current.fuelTypeId));
+    next = next.selectGear(_option(profile.gears, current.gearId));
+    next = next.selectTransmission(
+      _option(profile.transmissions, current.transmissionId),
+    );
+    return next.selectModification(
+      _option(profile.modifications, current.modificationId),
+    );
+  }
+
+  static ListingCatalogOption? _option(
+    List<ListingCatalogOption> values,
+    String? id,
+  ) {
+    for (final value in values) {
+      if (value.id == id) return value;
+    }
+    return null;
   }
 
   static bool _contains(List<ListingCatalogOption> values, String? id) =>

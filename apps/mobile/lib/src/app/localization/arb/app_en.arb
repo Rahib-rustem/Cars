@@ -126,5 +126,11 @@
   "listingVehicleStepDescription": "Choose the make and model from the Avtoline catalog for accurate listing data.",
   "listingYear": "Model year",
   "listingContinue": "Continue",
-  "listingSignInRequired": "Sign in to create a listing."
+  "listingSignInRequired": "Sign in to create a listing.",
+  "listingGeneration": "Generation",
+  "listingBodyType": "Body type",
+  "listingFuelType": "Fuel type",
+  "listingGear": "Gearbox",
+  "listingTransmission": "Drivetrain",
+  "listingModification": "Modification"
 }

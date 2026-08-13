@@ -405,4 +405,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingSignInRequired => 'Sign in to create a listing.';
+
+  @override
+  String get listingGeneration => 'Generation';
+
+  @override
+  String get listingBodyType => 'Body type';
+
+  @override
+  String get listingFuelType => 'Fuel type';
+
+  @override
+  String get listingGear => 'Gearbox';
+
+  @override
+  String get listingTransmission => 'Drivetrain';
+
+  @override
+  String get listingModification => 'Modification';
 }
