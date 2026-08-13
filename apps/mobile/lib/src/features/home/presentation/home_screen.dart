@@ -60,6 +60,13 @@ class HomeScreen extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.sm),
                     OutlinedButton.icon(
                       onPressed: () =>
+                          const ManagedListingsRoute().push<void>(context),
+                      icon: const Icon(Icons.directions_car_outlined),
+                      label: Text(context.l10n.managedListingsTitle),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    OutlinedButton.icon(
+                      onPressed: () =>
                           const InquiriesRoute().push<void>(context),
                       icon: const Icon(Icons.chat_bubble_outline),
                       label: Text(context.l10n.inquiriesTitle),

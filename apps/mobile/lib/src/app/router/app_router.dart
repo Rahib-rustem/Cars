@@ -13,6 +13,7 @@ import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiry_deta
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_screen.dart';
 import 'package:avtoline_mobile/src/features/legal/presentation/legal_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_screen.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -122,4 +123,13 @@ class CreateListingRoute extends GoRouteData with $CreateListingRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const ListingFormScreen();
+}
+
+@TypedGoRoute<ManagedListingsRoute>(path: '/listings')
+class ManagedListingsRoute extends GoRouteData with $ManagedListingsRoute {
+  const ManagedListingsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ManagedListingsScreen();
 }

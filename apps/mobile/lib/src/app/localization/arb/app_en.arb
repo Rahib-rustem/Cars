@@ -170,5 +170,19 @@
   "listingMediaUploadAll": "Upload all",
   "listingReviewTitle": "Review listing",
   "listingSubmit": "Submit listing",
-  "listingSubmitError": "The listing was not submitted. Check the details and your connection, then try again."
+  "listingSubmitError": "The listing was not submitted. Check the details and your connection, then try again.",
+  "managedListingsTitle": "My listings",
+  "managedListingsEmpty": "You do not have any listings yet.",
+  "managedListingsCount": "{count} listings",
+  "@managedListingsCount": {"placeholders": {"count": {"type": "int"}}},
+  "managedListingEdit": "Edit",
+  "managedListingStatusPending": "Under review",
+  "managedListingStatusActive": "Active",
+  "managedListingStatusSold": "Sold",
+  "managedListingStatusRejected": "Rejected",
+  "managedListingStatusArchived": "Archived",
+  "managedListingRejectedReason": "Rejection reason: {reason}",
+  "@managedListingRejectedReason": {"placeholders": {"reason": {"type": "String"}}},
+  "managedListingsLoadMore": "Show more",
+  "managedListingsLoadError": "Listings could not be loaded. Try again."
 }

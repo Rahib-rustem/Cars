@@ -543,4 +543,45 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get listingSubmitError =>
       'Объявление не отправлено. Проверьте данные и подключение, затем повторите попытку.';
+
+  @override
+  String get managedListingsTitle => 'Мои объявления';
+
+  @override
+  String get managedListingsEmpty => 'У вас пока нет объявлений.';
+
+  @override
+  String managedListingsCount(int count) {
+    return 'Объявлений: $count';
+  }
+
+  @override
+  String get managedListingEdit => 'Редактировать';
+
+  @override
+  String get managedListingStatusPending => 'На проверке';
+
+  @override
+  String get managedListingStatusActive => 'Активно';
+
+  @override
+  String get managedListingStatusSold => 'Продано';
+
+  @override
+  String get managedListingStatusRejected => 'Отклонено';
+
+  @override
+  String get managedListingStatusArchived => 'В архиве';
+
+  @override
+  String managedListingRejectedReason(String reason) {
+    return 'Причина отклонения: $reason';
+  }
+
+  @override
+  String get managedListingsLoadMore => 'Показать ещё';
+
+  @override
+  String get managedListingsLoadError =>
+      'Не удалось загрузить объявления. Повторите попытку.';
 }

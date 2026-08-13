@@ -540,4 +540,45 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get listingSubmitError =>
       'Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin.';
+
+  @override
+  String get managedListingsTitle => 'Elanlarım';
+
+  @override
+  String get managedListingsEmpty => 'Hələ elanınız yoxdur.';
+
+  @override
+  String managedListingsCount(int count) {
+    return '$count elan';
+  }
+
+  @override
+  String get managedListingEdit => 'Redaktə et';
+
+  @override
+  String get managedListingStatusPending => 'Yoxlanılır';
+
+  @override
+  String get managedListingStatusActive => 'Aktiv';
+
+  @override
+  String get managedListingStatusSold => 'Satılıb';
+
+  @override
+  String get managedListingStatusRejected => 'İmtina edilib';
+
+  @override
+  String get managedListingStatusArchived => 'Arxivdə';
+
+  @override
+  String managedListingRejectedReason(String reason) {
+    return 'İmtina səbəbi: $reason';
+  }
+
+  @override
+  String get managedListingsLoadMore => 'Daha çox göstər';
+
+  @override
+  String get managedListingsLoadError =>
+      'Elanlar yüklənmədi. Yenidən cəhd edin.';
 }

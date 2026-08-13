@@ -170,5 +170,19 @@
   "listingMediaUploadAll": "Загрузить всё",
   "listingReviewTitle": "Проверьте объявление",
   "listingSubmit": "Отправить объявление",
-  "listingSubmitError": "Объявление не отправлено. Проверьте данные и подключение, затем повторите попытку."
+  "listingSubmitError": "Объявление не отправлено. Проверьте данные и подключение, затем повторите попытку.",
+  "managedListingsTitle": "Мои объявления",
+  "managedListingsEmpty": "У вас пока нет объявлений.",
+  "managedListingsCount": "Объявлений: {count}",
+  "@managedListingsCount": {"placeholders": {"count": {"type": "int"}}},
+  "managedListingEdit": "Редактировать",
+  "managedListingStatusPending": "На проверке",
+  "managedListingStatusActive": "Активно",
+  "managedListingStatusSold": "Продано",
+  "managedListingStatusRejected": "Отклонено",
+  "managedListingStatusArchived": "В архиве",
+  "managedListingRejectedReason": "Причина отклонения: {reason}",
+  "@managedListingRejectedReason": {"placeholders": {"reason": {"type": "String"}}},
+  "managedListingsLoadMore": "Показать ещё",
+  "managedListingsLoadError": "Не удалось загрузить объявления. Повторите попытку."
 }

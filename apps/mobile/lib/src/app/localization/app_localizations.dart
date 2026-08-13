@@ -1095,6 +1095,78 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin.'**
   String get listingSubmitError;
+
+  /// No description provided for @managedListingsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanlarım'**
+  String get managedListingsTitle;
+
+  /// No description provided for @managedListingsEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ elanınız yoxdur.'**
+  String get managedListingsEmpty;
+
+  /// No description provided for @managedListingsCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} elan'**
+  String managedListingsCount(int count);
+
+  /// No description provided for @managedListingEdit.
+  ///
+  /// In az, this message translates to:
+  /// **'Redaktə et'**
+  String get managedListingEdit;
+
+  /// No description provided for @managedListingStatusPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Yoxlanılır'**
+  String get managedListingStatusPending;
+
+  /// No description provided for @managedListingStatusActive.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv'**
+  String get managedListingStatusActive;
+
+  /// No description provided for @managedListingStatusSold.
+  ///
+  /// In az, this message translates to:
+  /// **'Satılıb'**
+  String get managedListingStatusSold;
+
+  /// No description provided for @managedListingStatusRejected.
+  ///
+  /// In az, this message translates to:
+  /// **'İmtina edilib'**
+  String get managedListingStatusRejected;
+
+  /// No description provided for @managedListingStatusArchived.
+  ///
+  /// In az, this message translates to:
+  /// **'Arxivdə'**
+  String get managedListingStatusArchived;
+
+  /// No description provided for @managedListingRejectedReason.
+  ///
+  /// In az, this message translates to:
+  /// **'İmtina səbəbi: {reason}'**
+  String managedListingRejectedReason(String reason);
+
+  /// No description provided for @managedListingsLoadMore.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha çox göstər'**
+  String get managedListingsLoadMore;
+
+  /// No description provided for @managedListingsLoadError.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanlar yüklənmədi. Yenidən cəhd edin.'**
+  String get managedListingsLoadError;
 }
 
 class _AppLocalizationsDelegate

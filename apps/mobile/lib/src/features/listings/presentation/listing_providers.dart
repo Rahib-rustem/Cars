@@ -21,6 +21,7 @@ import 'package:avtoline_mobile/src/features/listings/data/listing_remote_data_s
 import 'package:avtoline_mobile/src/features/listings/data/listing_repository_impl.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_controller.dart';
 
 final listingCatalogApiProvider = Provider<MobileCatalogControllerApi>(
   (ref) => MobileCatalogControllerApi(ref.watch(dioProvider)),
@@ -85,6 +86,11 @@ final listingRepositoryProvider = Provider<ListingRepository>(
     ApiListingRemoteDataSource(ref.watch(mobileListingsApiProvider)),
     const FailureMapper(),
   ),
+);
+
+final managedListingsControllerProvider = ChangeNotifierProvider.autoDispose(
+  (ref) =>
+      ManagedListingsController(ref.watch(listingRepositoryProvider))..load(),
 );
 
 final listingSubmitControllerProvider = ChangeNotifierProvider.autoDispose

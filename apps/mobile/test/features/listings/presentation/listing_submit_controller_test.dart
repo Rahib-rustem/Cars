@@ -12,6 +12,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_file_store.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
 
@@ -96,6 +97,14 @@ final _validDraft = ListingDraft(
 final class _Repository implements ListingRepository {
   final completer = Completer<Result<CarResponse>>();
   var calls = 0;
+  @override
+  Future<Result<ManagedListingPage>> mine({
+    int page = 0,
+    int size = 20,
+  }) async => const Success(
+    ManagedListingPage(items: [], page: 0, totalItems: 0, hasNextPage: false),
+  );
+
   @override
   Future<Result<CarResponse>> save({
     required CreateCarRequest request,

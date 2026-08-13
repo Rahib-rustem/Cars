@@ -10,6 +10,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_file_store.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_step.dart';
 
@@ -56,6 +57,14 @@ void main() {
 
 final class _Repository implements ListingRepository {
   const _Repository();
+
+  @override
+  Future<Result<ManagedListingPage>> mine({
+    int page = 0,
+    int size = 20,
+  }) async => const Success(
+    ManagedListingPage(items: [], page: 0, totalItems: 0, hasNextPage: false),
+  );
 
   @override
   Future<Result<CarResponse>> save({

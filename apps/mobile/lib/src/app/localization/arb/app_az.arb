@@ -170,5 +170,19 @@
   "listingMediaUploadAll": "Hamısını yüklə",
   "listingReviewTitle": "Elanı yoxlayın",
   "listingSubmit": "Elanı göndər",
-  "listingSubmitError": "Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin."
+  "listingSubmitError": "Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin.",
+  "managedListingsTitle": "Elanlarım",
+  "managedListingsEmpty": "Hələ elanınız yoxdur.",
+  "managedListingsCount": "{count} elan",
+  "@managedListingsCount": {"placeholders": {"count": {"type": "int"}}},
+  "managedListingEdit": "Redaktə et",
+  "managedListingStatusPending": "Yoxlanılır",
+  "managedListingStatusActive": "Aktiv",
+  "managedListingStatusSold": "Satılıb",
+  "managedListingStatusRejected": "İmtina edilib",
+  "managedListingStatusArchived": "Arxivdə",
+  "managedListingRejectedReason": "İmtina səbəbi: {reason}",
+  "@managedListingRejectedReason": {"placeholders": {"reason": {"type": "String"}}},
+  "managedListingsLoadMore": "Daha çox göstər",
+  "managedListingsLoadError": "Elanlar yüklənmədi. Yenidən cəhd edin."
 }

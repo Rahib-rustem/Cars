@@ -541,4 +541,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listingSubmitError =>
       'The listing was not submitted. Check the details and your connection, then try again.';
+
+  @override
+  String get managedListingsTitle => 'My listings';
+
+  @override
+  String get managedListingsEmpty => 'You do not have any listings yet.';
+
+  @override
+  String managedListingsCount(int count) {
+    return '$count listings';
+  }
+
+  @override
+  String get managedListingEdit => 'Edit';
+
+  @override
+  String get managedListingStatusPending => 'Under review';
+
+  @override
+  String get managedListingStatusActive => 'Active';
+
+  @override
+  String get managedListingStatusSold => 'Sold';
+
+  @override
+  String get managedListingStatusRejected => 'Rejected';
+
+  @override
+  String get managedListingStatusArchived => 'Archived';
+
+  @override
+  String managedListingRejectedReason(String reason) {
+    return 'Rejection reason: $reason';
+  }
+
+  @override
+  String get managedListingsLoadMore => 'Show more';
+
+  @override
+  String get managedListingsLoadError =>
+      'Listings could not be loaded. Try again.';
 }
