@@ -130,7 +130,17 @@
   "listingGeneration": "Поколение",
   "listingBodyType": "Тип кузова",
   "listingFuelType": "Тип топлива",
-  "listingGear": "Коробка передач",
-  "listingTransmission": "Привод",
-  "listingModification": "Модификация"
+  "listingGear": "Привод",
+  "listingTransmission": "Коробка передач",
+  "listingModification": "Модификация",
+  "listingCommercialTitle": "Цена и состояние",
+  "listingPrice": "Цена",
+  "listingCurrency": "Валюта",
+  "listingMileage": "Пробег",
+  "listingMileageUnit": "Единица пробега",
+  "listingCondition": "Состояние автомобиля",
+  "listingConditionNew": "Новый",
+  "listingConditionUsed": "С пробегом",
+  "listingConditionCertified": "Сертифицированный с пробегом",
+  "listingBack": "Назад"
 }

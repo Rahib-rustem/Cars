@@ -1,0 +1,32 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
+
+void main() {
+  test('matches backend price mileage and condition boundaries', () {
+    expect(
+      const ListingCommercialDetails(
+        price: '0.01',
+        mileage: '0',
+        condition: ListingCondition.newVehicle,
+      ).isValid,
+      isTrue,
+    );
+    expect(
+      const ListingCommercialDetails(
+        price: '0',
+        mileage: '0',
+        condition: ListingCondition.used,
+      ).isValid,
+      isFalse,
+    );
+    expect(
+      const ListingCommercialDetails(
+        price: '100',
+        mileage: '-1',
+        condition: ListingCondition.used,
+      ).isValid,
+      isFalse,
+    );
+  });
+}

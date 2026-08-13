@@ -7,9 +7,14 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_details_fields.dart';
 
 class ListingVehicleStep extends StatelessWidget {
-  const ListingVehicleStep({required this.controller, super.key});
+  const ListingVehicleStep({
+    required this.controller,
+    required this.onContinue,
+    super.key,
+  });
 
   final ListingFormController controller;
+  final VoidCallback onContinue;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +74,7 @@ class ListingVehicleStep extends StatelessWidget {
         ],
         const SizedBox(height: AppSpacing.xl),
         FilledButton(
-          onPressed: controller.canContinueVehicleStep ? () {} : null,
+          onPressed: controller.canContinueVehicleStep ? onContinue : null,
           child: Text(context.l10n.listingContinue),
         ),
       ],

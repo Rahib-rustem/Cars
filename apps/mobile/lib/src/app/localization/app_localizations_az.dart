@@ -415,11 +415,41 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingFuelType => 'Yanacaq növü';
 
   @override
-  String get listingGear => 'Sürətlər qutusu';
+  String get listingGear => 'Ötürücü';
 
   @override
-  String get listingTransmission => 'Ötürücü';
+  String get listingTransmission => 'Sürətlər qutusu';
 
   @override
   String get listingModification => 'Modifikasiya';
+
+  @override
+  String get listingCommercialTitle => 'Qiymət və vəziyyət';
+
+  @override
+  String get listingPrice => 'Qiymət';
+
+  @override
+  String get listingCurrency => 'Valyuta';
+
+  @override
+  String get listingMileage => 'Yürüş';
+
+  @override
+  String get listingMileageUnit => 'Yürüş vahidi';
+
+  @override
+  String get listingCondition => 'Avtomobilin vəziyyəti';
+
+  @override
+  String get listingConditionNew => 'Yeni';
+
+  @override
+  String get listingConditionUsed => 'İşlənmiş';
+
+  @override
+  String get listingConditionCertified => 'Sertifikatlı işlənmiş';
+
+  @override
+  String get listingBack => 'Geri';
 }

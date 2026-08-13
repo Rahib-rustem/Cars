@@ -853,13 +853,13 @@ abstract class AppLocalizations {
   /// No description provided for @listingGear.
   ///
   /// In az, this message translates to:
-  /// **'Sürətlər qutusu'**
+  /// **'Ötürücü'**
   String get listingGear;
 
   /// No description provided for @listingTransmission.
   ///
   /// In az, this message translates to:
-  /// **'Ötürücü'**
+  /// **'Sürətlər qutusu'**
   String get listingTransmission;
 
   /// No description provided for @listingModification.
@@ -867,6 +867,66 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Modifikasiya'**
   String get listingModification;
+
+  /// No description provided for @listingCommercialTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət və vəziyyət'**
+  String get listingCommercialTitle;
+
+  /// No description provided for @listingPrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət'**
+  String get listingPrice;
+
+  /// No description provided for @listingCurrency.
+  ///
+  /// In az, this message translates to:
+  /// **'Valyuta'**
+  String get listingCurrency;
+
+  /// No description provided for @listingMileage.
+  ///
+  /// In az, this message translates to:
+  /// **'Yürüş'**
+  String get listingMileage;
+
+  /// No description provided for @listingMileageUnit.
+  ///
+  /// In az, this message translates to:
+  /// **'Yürüş vahidi'**
+  String get listingMileageUnit;
+
+  /// No description provided for @listingCondition.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobilin vəziyyəti'**
+  String get listingCondition;
+
+  /// No description provided for @listingConditionNew.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni'**
+  String get listingConditionNew;
+
+  /// No description provided for @listingConditionUsed.
+  ///
+  /// In az, this message translates to:
+  /// **'İşlənmiş'**
+  String get listingConditionUsed;
+
+  /// No description provided for @listingConditionCertified.
+  ///
+  /// In az, this message translates to:
+  /// **'Sertifikatlı işlənmiş'**
+  String get listingConditionCertified;
+
+  /// No description provided for @listingBack.
+  ///
+  /// In az, this message translates to:
+  /// **'Geri'**
+  String get listingBack;
 }
 
 class _AppLocalizationsDelegate

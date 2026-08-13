@@ -7,12 +7,20 @@ import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.da
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_step.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_commercial_step.dart';
 
-class ListingFormScreen extends ConsumerWidget {
+class ListingFormScreen extends ConsumerStatefulWidget {
   const ListingFormScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ListingFormScreen> createState() => _ListingFormScreenState();
+}
+
+class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
+  var _step = 0;
+
+  @override
+  Widget build(BuildContext context) {
     final session = ref.watch(sessionControllerProvider);
     final user = session.user;
     if (session.status != SessionStatus.authenticated || user == null) {
@@ -31,7 +39,16 @@ class ListingFormScreen extends ConsumerWidget {
             constraints: const BoxConstraints(
               maxWidth: AppSizes.contentMaxWidth,
             ),
-            child: ListingVehicleStep(controller: controller),
+            child: switch (_step) {
+              0 => ListingVehicleStep(
+                controller: controller,
+                onContinue: () => setState(() => _step = 1),
+              ),
+              _ => ListingCommercialStep(
+                controller: controller,
+                onBack: () => setState(() => _step = 0),
+              ),
+            },
           ),
         ),
       ),

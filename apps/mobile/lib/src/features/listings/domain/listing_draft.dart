@@ -1,4 +1,5 @@
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingDraft {
@@ -10,6 +11,7 @@ final class ListingDraft {
     this.modelName,
     this.year,
     this.vehicle = const ListingVehicleSelection(),
+    this.commercial = const ListingCommercialDetails(),
   });
 
   final int? listingId;
@@ -19,6 +21,7 @@ final class ListingDraft {
   final String? modelName;
   final int? year;
   final ListingVehicleSelection vehicle;
+  final ListingCommercialDetails commercial;
 
   bool get isEmpty =>
       listingId == null && makeId == null && modelId == null && year == null;
@@ -35,6 +38,7 @@ final class ListingDraft {
     bool clearYear = false,
     ListingVehicleSelection? vehicle,
     bool clearVehicle = false,
+    ListingCommercialDetails? commercial,
   }) {
     return ListingDraft(
       listingId: listingId ?? this.listingId,
@@ -46,6 +50,7 @@ final class ListingDraft {
       vehicle: clearVehicle
           ? const ListingVehicleSelection()
           : vehicle ?? this.vehicle,
+      commercial: commercial ?? this.commercial,
     );
   }
 
@@ -72,6 +77,7 @@ final class ListingDraft {
     'modelName': modelName,
     'year': year,
     'vehicle': vehicle.toJson(),
+    'commercial': commercial.toJson(),
   };
 
   factory ListingDraft.fromJson(Map<String, Object?> json) {
@@ -87,6 +93,12 @@ final class ListingDraft {
           value,
         ),
         _ => const ListingVehicleSelection(),
+      },
+      commercial: switch (json['commercial']) {
+        final Map<String, Object?> value => ListingCommercialDetails.fromJson(
+          value,
+        ),
+        _ => const ListingCommercialDetails(),
       },
     );
   }

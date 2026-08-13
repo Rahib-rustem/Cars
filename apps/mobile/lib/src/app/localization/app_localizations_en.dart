@@ -416,11 +416,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingFuelType => 'Fuel type';
 
   @override
-  String get listingGear => 'Gearbox';
+  String get listingGear => 'Drivetrain';
 
   @override
-  String get listingTransmission => 'Drivetrain';
+  String get listingTransmission => 'Gearbox';
 
   @override
   String get listingModification => 'Modification';
+
+  @override
+  String get listingCommercialTitle => 'Price and condition';
+
+  @override
+  String get listingPrice => 'Price';
+
+  @override
+  String get listingCurrency => 'Currency';
+
+  @override
+  String get listingMileage => 'Mileage';
+
+  @override
+  String get listingMileageUnit => 'Mileage unit';
+
+  @override
+  String get listingCondition => 'Vehicle condition';
+
+  @override
+  String get listingConditionNew => 'New';
+
+  @override
+  String get listingConditionUsed => 'Used';
+
+  @override
+  String get listingConditionCertified => 'Certified pre-owned';
+
+  @override
+  String get listingBack => 'Back';
 }

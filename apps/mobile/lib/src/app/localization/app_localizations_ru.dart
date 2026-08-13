@@ -418,11 +418,41 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingFuelType => 'Тип топлива';
 
   @override
-  String get listingGear => 'Коробка передач';
+  String get listingGear => 'Привод';
 
   @override
-  String get listingTransmission => 'Привод';
+  String get listingTransmission => 'Коробка передач';
 
   @override
   String get listingModification => 'Модификация';
+
+  @override
+  String get listingCommercialTitle => 'Цена и состояние';
+
+  @override
+  String get listingPrice => 'Цена';
+
+  @override
+  String get listingCurrency => 'Валюта';
+
+  @override
+  String get listingMileage => 'Пробег';
+
+  @override
+  String get listingMileageUnit => 'Единица пробега';
+
+  @override
+  String get listingCondition => 'Состояние автомобиля';
+
+  @override
+  String get listingConditionNew => 'Новый';
+
+  @override
+  String get listingConditionUsed => 'С пробегом';
+
+  @override
+  String get listingConditionCertified => 'Сертифицированный с пробегом';
+
+  @override
+  String get listingBack => 'Назад';
 }

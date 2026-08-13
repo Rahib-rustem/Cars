@@ -130,7 +130,17 @@
   "listingGeneration": "Nəsil",
   "listingBodyType": "Kuzov növü",
   "listingFuelType": "Yanacaq növü",
-  "listingGear": "Sürətlər qutusu",
-  "listingTransmission": "Ötürücü",
-  "listingModification": "Modifikasiya"
+  "listingGear": "Ötürücü",
+  "listingTransmission": "Sürətlər qutusu",
+  "listingModification": "Modifikasiya",
+  "listingCommercialTitle": "Qiymət və vəziyyət",
+  "listingPrice": "Qiymət",
+  "listingCurrency": "Valyuta",
+  "listingMileage": "Yürüş",
+  "listingMileageUnit": "Yürüş vahidi",
+  "listingCondition": "Avtomobilin vəziyyəti",
+  "listingConditionNew": "Yeni",
+  "listingConditionUsed": "İşlənmiş",
+  "listingConditionCertified": "Sertifikatlı işlənmiş",
+  "listingBack": "Geri"
 }

@@ -4,6 +4,7 @@ import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
@@ -35,6 +36,7 @@ final class ListingFormController extends ChangeNotifier {
   bool loadingProfile = false;
   int _modelRequest = 0;
   int _profileRequest = 0;
+  Future<void> _draftWrite = Future.value();
 
   bool get canContinueVehicleStep =>
       draft.makeId != null &&
@@ -42,6 +44,14 @@ final class ListingFormController extends ChangeNotifier {
       draft.year != null &&
       draft.year! >= minimumYear &&
       draft.year! <= maximumYear;
+
+  bool get canContinueCommercialStep => draft.commercial.isValid;
+
+  Future<void> updateCommercial(ListingCommercialDetails value) async {
+    draft = draft.copyWith(commercial: value);
+    await _persistDraft();
+    notifyListeners();
+  }
 
   Future<void> initialize() async {
     draft = await _drafts.read(_ownerId) ?? const ListingDraft();
@@ -55,7 +65,7 @@ final class ListingFormController extends ChangeNotifier {
         failure = null;
         if (!_contains(loaded, draft.makeId)) {
           draft = draft.copyWith(clearMake: true);
-          await _drafts.write(_ownerId, draft);
+          await _persistDraft();
         }
       case Failure(failure: final nextFailure):
         failure = nextFailure;
@@ -73,7 +83,7 @@ final class ListingFormController extends ChangeNotifier {
     profile = const ListingVehicleProfile();
     failure = null;
     draft = draft.selectMake(make);
-    await _drafts.write(_ownerId, draft);
+    await _persistDraft();
     notifyListeners();
     if (make != null) await _loadModels(make.id);
   }
@@ -83,7 +93,7 @@ final class ListingFormController extends ChangeNotifier {
     _profileRequest++;
     profile = const ListingVehicleProfile();
     draft = draft.selectModel(model);
-    await _drafts.write(_ownerId, draft);
+    await _persistDraft();
     notifyListeners();
     if (model != null) await _loadProfile();
   }
@@ -91,7 +101,7 @@ final class ListingFormController extends ChangeNotifier {
   Future<void> selectYear(int? year) async {
     if (year != null && (year < minimumYear || year > maximumYear)) return;
     draft = draft.copyWith(year: year, clearYear: year == null);
-    await _drafts.write(_ownerId, draft);
+    await _persistDraft();
     notifyListeners();
     if (draft.modelId != null) await _loadProfile();
   }
@@ -113,7 +123,7 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> selectModification(ListingCatalogOption? value) async {
     draft = draft.copyWith(vehicle: draft.vehicle.selectModification(value));
-    await _drafts.write(_ownerId, draft);
+    await _persistDraft();
     notifyListeners();
   }
 
@@ -130,7 +140,7 @@ final class ListingFormController extends ChangeNotifier {
         failure = null;
         if (!_contains(loaded, draft.modelId)) {
           draft = draft.copyWith(clearModel: true);
-          await _drafts.write(_ownerId, draft);
+          await _persistDraft();
         }
       case Failure(failure: final nextFailure):
         failure = nextFailure;
@@ -142,7 +152,7 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> _selectVehicle(ListingVehicleSelection selection) async {
     draft = draft.copyWith(vehicle: selection);
-    await _drafts.write(_ownerId, draft);
+    await _persistDraft();
     notifyListeners();
     await _loadProfile();
   }
@@ -176,7 +186,7 @@ final class ListingFormController extends ChangeNotifier {
         final reconciled = _reconcile(draft.vehicle, loaded);
         if (reconciled != draft.vehicle) {
           draft = draft.copyWith(vehicle: reconciled);
-          await _drafts.write(_ownerId, draft);
+          await _persistDraft();
         }
       case Failure(failure: final nextFailure):
         failure = nextFailure;
@@ -216,4 +226,10 @@ final class ListingFormController extends ChangeNotifier {
 
   static bool _contains(List<ListingCatalogOption> values, String? id) =>
       id != null && values.any((value) => value.id == id);
+
+  Future<void> _persistDraft() {
+    final snapshot = draft;
+    _draftWrite = _draftWrite.then((_) => _drafts.write(_ownerId, snapshot));
+    return _draftWrite;
+  }
 }

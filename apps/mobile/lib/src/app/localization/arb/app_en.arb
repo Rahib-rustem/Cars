@@ -130,7 +130,17 @@
   "listingGeneration": "Generation",
   "listingBodyType": "Body type",
   "listingFuelType": "Fuel type",
-  "listingGear": "Gearbox",
-  "listingTransmission": "Drivetrain",
-  "listingModification": "Modification"
+  "listingGear": "Drivetrain",
+  "listingTransmission": "Gearbox",
+  "listingModification": "Modification",
+  "listingCommercialTitle": "Price and condition",
+  "listingPrice": "Price",
+  "listingCurrency": "Currency",
+  "listingMileage": "Mileage",
+  "listingMileageUnit": "Mileage unit",
+  "listingCondition": "Vehicle condition",
+  "listingConditionNew": "New",
+  "listingConditionUsed": "Used",
+  "listingConditionCertified": "Certified pre-owned",
+  "listingBack": "Back"
 }

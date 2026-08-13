@@ -32,7 +32,9 @@ void main() {
         locale: const Locale('az'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: ListingVehicleStep(controller: controller)),
+        home: Scaffold(
+          body: ListingVehicleStep(controller: controller, onContinue: () {}),
+        ),
       ),
     );
 
