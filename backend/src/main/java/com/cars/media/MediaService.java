@@ -211,6 +211,12 @@ public class MediaService {
                 .build();
     }
 
+    /** Removes a pre-listing upload that the authenticated owner abandoned. */
+    public void discardPendingUpload(Long userId, String publicUrl) {
+        String relativeKey = requireOwnedRelativeKey(userId, publicUrl);
+        deleteStoredObject(toObjectKey(relativeKey));
+    }
+
     /** Cheap ownership/path check only — ensures a URL is genuinely one of our storage objects
      * before attaching it to a listing, without re-downloading + re-analyzing content that
      * /media/confirm already validated at upload time (that content can't have changed since —

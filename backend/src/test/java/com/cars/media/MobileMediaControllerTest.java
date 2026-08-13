@@ -1,6 +1,7 @@
 package com.cars.media;
 
 import com.cars.media.dto.ConfirmUploadRequest;
+import com.cars.media.dto.DiscardUploadRequest;
 import com.cars.media.dto.PresignRequest;
 import com.cars.media.dto.PresignResponse;
 import com.cars.user.User;
@@ -48,5 +49,14 @@ class MobileMediaControllerTest {
 
         assertEquals(expected, controller.confirm(user, request).getBody());
         verify(mediaService).confirmUpload(42L, request.getPublicUrl(), "IMAGE");
+    }
+
+    @Test
+    void discard_scopesOrphanCleanupToAuthenticatedUser() {
+        DiscardUploadRequest request = new DiscardUploadRequest();
+        request.setPublicUrl("https://media.example/42/photos/vehicle.jpg");
+
+        assertEquals(204, controller.discard(user, request).getStatusCode().value());
+        verify(mediaService).discardPendingUpload(42L, request.getPublicUrl());
     }
 }

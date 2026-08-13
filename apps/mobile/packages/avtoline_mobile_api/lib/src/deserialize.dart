@@ -5,6 +5,7 @@ import 'package:avtoline_mobile_api/src/model/car_response.dart';
 import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/create_car_request.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
+import 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
 import 'package:avtoline_mobile_api/src/model/image_dimension.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
@@ -82,6 +83,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'DeviceRegistrationResponse':
       return DeviceRegistrationResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DiscardUploadRequest':
+      return DiscardUploadRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'FavoriteStatusResponse':
       return FavoriteStatusResponse.fromJson(value as Map<String, dynamic>)

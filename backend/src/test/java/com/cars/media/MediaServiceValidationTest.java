@@ -119,6 +119,26 @@ class MediaServiceValidationTest {
         assertEquals(ErrorCode.MEDIA_NOT_AUTHORIZED, ex.getErrorCode());
     }
 
+    @Test
+    void discard_ownedPendingUpload_deletesStoredObject() throws Exception {
+        String relative = TEST_USER_ID + "/photos/orphan-" + ThreadLocalRandom.current().nextInt() + ".jpg";
+        Path file = Paths.get(localStoragePath).resolve(relative).normalize();
+        Files.createDirectories(file.getParent());
+        Files.write(file, new byte[]{1, 2, 3});
+
+        mediaService.discardPendingUpload(TEST_USER_ID, localPublicUrl + "/" + relative);
+
+        assertTrue(Files.notExists(file));
+    }
+
+    @Test
+    void discard_anotherUsersUpload_isForbidden() {
+        ApiException ex = assertThrows(ApiException.class,
+                () -> mediaService.discardPendingUpload(
+                        TEST_USER_ID, localPublicUrl + "/999999/photos/orphan.jpg"));
+        assertEquals(ErrorCode.MEDIA_NOT_AUTHORIZED, ex.getErrorCode());
+    }
+
     // ─── confirmUpload: stored-object validation ────────────────────────────
 
     @Test

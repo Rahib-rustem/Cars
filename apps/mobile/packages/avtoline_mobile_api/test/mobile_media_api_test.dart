@@ -11,6 +11,11 @@ void main() {
       // TODO
     });
 
+    //Future discard(DiscardUploadRequest discardUploadRequest) async
+    test('test discard', () async {
+      // TODO
+    });
+
     //Future<PresignResponse> presign(PresignRequest presignRequest) async
     test('test presign', () async {
       // TODO
