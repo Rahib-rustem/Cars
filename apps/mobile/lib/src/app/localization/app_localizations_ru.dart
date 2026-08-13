@@ -381,6 +381,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notificationsEnable => 'Включить уведомления';
 
   @override
+  String get telemetryConsentTitle => 'Отправлять диагностику';
+
+  @override
+  String get telemetryConsentDescription =>
+      'С вашего согласия анонимные данные о сбоях, производительности и использовании отправляются в Firebase для повышения стабильности. Телефон, электронная почта и токены входа не отправляются.';
+
+  @override
   String get legalDataStorage =>
       'Токены входа хранятся в защищённом хранилище устройства; изображения каталога и публичные данные могут временно кешироваться.';
 

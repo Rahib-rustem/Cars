@@ -379,6 +379,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsEnable => 'Enable notifications';
 
   @override
+  String get telemetryConsentTitle => 'Share diagnostics';
+
+  @override
+  String get telemetryConsentDescription =>
+      'When you consent, anonymous crash, performance, and usage events are sent to Firebase to improve app reliability. Phone numbers, email addresses, and sign-in tokens are not sent.';
+
+  @override
   String get legalDataStorage =>
       'Sign-in tokens are stored in secure device storage; catalog images and public data may be cached temporarily for performance.';
 

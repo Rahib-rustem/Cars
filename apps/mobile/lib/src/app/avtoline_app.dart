@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,6 +12,7 @@ import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.da
 import 'package:avtoline_mobile/src/features/notifications/application/notification_navigation_coordinator.dart';
 import 'package:avtoline_mobile/src/features/notifications/data/push_open_source.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
+import 'package:avtoline_mobile/src/core/telemetry/telemetry_providers.dart';
 
 class AvtolineApp extends ConsumerStatefulWidget {
   const AvtolineApp({super.key});
@@ -20,6 +24,8 @@ class AvtolineApp extends ConsumerStatefulWidget {
 class _AvtolineAppState extends ConsumerState<AvtolineApp>
     with WidgetsBindingObserver {
   NotificationNavigationCoordinator? _notificationNavigation;
+  void Function(FlutterErrorDetails details)? _previousFlutterError;
+  ErrorCallback? _previousPlatformError;
 
   @override
   void initState() {
@@ -32,6 +38,27 @@ class _AvtolineAppState extends ConsumerState<AvtolineApp>
     final session = ref.read(sessionControllerProvider);
     await session.restore();
     await ref.read(pushLifecycleCoordinatorProvider).start();
+    final telemetry = ref.read(telemetryControllerProvider);
+    await telemetry.initialize();
+    _previousFlutterError = FlutterError.onError;
+    _previousPlatformError = PlatformDispatcher.instance.onError;
+    FlutterError.onError = (details) {
+      _previousFlutterError?.call(details);
+      unawaited(
+        telemetry.recordError(
+          details.exception,
+          details.stack ?? StackTrace.current,
+          fatal: true,
+          reason: details.context?.toDescription() ?? 'flutter_framework',
+        ),
+      );
+    };
+    PlatformDispatcher.instance.onError = (error, stack) {
+      unawaited(
+        telemetry.recordError(error, stack, fatal: true, reason: 'platform'),
+      );
+      return _previousPlatformError?.call(error, stack) ?? false;
+    };
     final source = await FirebasePushOpenSource.create();
     if (!mounted || source == null) return;
     final coordinator = NotificationNavigationCoordinator(
@@ -52,6 +79,8 @@ class _AvtolineAppState extends ConsumerState<AvtolineApp>
 
   @override
   void dispose() {
+    FlutterError.onError = _previousFlutterError;
+    PlatformDispatcher.instance.onError = _previousPlatformError;
     _notificationNavigation?.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();

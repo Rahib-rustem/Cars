@@ -119,6 +119,8 @@
   "legalDataActivity": "Seçilmiş elanlar, mesajlar və elan fəaliyyətləri hesabınızla sinxronlaşdırılır.",
   "legalDataPush": "Bildiriş funksiyası aktiv olduqda Firebase cihaz identifikatoru və push tokeni hesab və elan bildirişlərinin çatdırılması üçün emal edə bilər.",
   "notificationsEnable": "Bildirişləri aktiv et",
+  "telemetryConsentTitle": "Diaqnostika məlumatlarını paylaş",
+  "telemetryConsentDescription": "Razılıq verdikdə tətbiqin sabitliyini yaxşılaşdırmaq üçün anonim qəza, performans və istifadə hadisələri Firebase-ə göndərilir. Telefon, e-poçt və giriş tokenləri göndərilmir.",
   "legalDataStorage": "Giriş tokenləri cihazın təhlükəsiz yaddaşında saxlanılır; kataloq şəkilləri və ictimai məlumatlar performans üçün müvəqqəti keşlənə bilər.",
   "legalCanonicalNotice": "Tam və aktual hüquqi mətnlər Avtoline saytında yayımlanır. Aşağıdakı keçidlər həmişə həmin əsas mənbəni açır.",
   "authLegalConsent": "Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.",

@@ -377,6 +377,13 @@ class AppLocalizationsAz extends AppLocalizations {
   String get notificationsEnable => 'Bildirişləri aktiv et';
 
   @override
+  String get telemetryConsentTitle => 'Diaqnostika məlumatlarını paylaş';
+
+  @override
+  String get telemetryConsentDescription =>
+      'Razılıq verdikdə tətbiqin sabitliyini yaxşılaşdırmaq üçün anonim qəza, performans və istifadə hadisələri Firebase-ə göndərilir. Telefon, e-poçt və giriş tokenləri göndərilmir.';
+
+  @override
   String get legalDataStorage =>
       'Giriş tokenləri cihazın təhlükəsiz yaddaşında saxlanılır; kataloq şəkilləri və ictimai məlumatlar performans üçün müvəqqəti keşlənə bilər.';
 

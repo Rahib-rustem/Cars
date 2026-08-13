@@ -784,6 +784,18 @@ abstract class AppLocalizations {
   /// **'Bildirişləri aktiv et'**
   String get notificationsEnable;
 
+  /// No description provided for @telemetryConsentTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Diaqnostika məlumatlarını paylaş'**
+  String get telemetryConsentTitle;
+
+  /// No description provided for @telemetryConsentDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Razılıq verdikdə tətbiqin sabitliyini yaxşılaşdırmaq üçün anonim qəza, performans və istifadə hadisələri Firebase-ə göndərilir. Telefon, e-poçt və giriş tokenləri göndərilmir.'**
+  String get telemetryConsentDescription;
+
   /// No description provided for @legalDataStorage.
   ///
   /// In az, this message translates to:
