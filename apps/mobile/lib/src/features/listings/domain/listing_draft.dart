@@ -1,6 +1,7 @@
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_details.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingDraft {
@@ -14,6 +15,7 @@ final class ListingDraft {
     this.vehicle = const ListingVehicleSelection(),
     this.commercial = const ListingCommercialDetails(),
     this.contact = const ListingContactDetails(),
+    this.media = const [],
   });
 
   final int? listingId;
@@ -25,6 +27,7 @@ final class ListingDraft {
   final ListingVehicleSelection vehicle;
   final ListingCommercialDetails commercial;
   final ListingContactDetails contact;
+  final List<ListingMediaDraftItem> media;
 
   bool get isEmpty =>
       listingId == null && makeId == null && modelId == null && year == null;
@@ -43,6 +46,7 @@ final class ListingDraft {
     bool clearVehicle = false,
     ListingCommercialDetails? commercial,
     ListingContactDetails? contact,
+    List<ListingMediaDraftItem>? media,
   }) {
     return ListingDraft(
       listingId: listingId ?? this.listingId,
@@ -56,6 +60,7 @@ final class ListingDraft {
           : vehicle ?? this.vehicle,
       commercial: commercial ?? this.commercial,
       contact: contact ?? this.contact,
+      media: media ?? this.media,
     );
   }
 
@@ -84,6 +89,7 @@ final class ListingDraft {
     'vehicle': vehicle.toJson(),
     'commercial': commercial.toJson(),
     'contact': contact.toJson(),
+    'media': media.map((item) => item.toJson()).toList(),
   };
 
   factory ListingDraft.fromJson(Map<String, Object?> json) {
@@ -111,6 +117,14 @@ final class ListingDraft {
           value,
         ),
         _ => const ListingContactDetails(),
+      },
+      media: switch (json['media']) {
+        final List<Object?> values =>
+          values
+              .whereType<Map<String, Object?>>()
+              .map(ListingMediaDraftItem.fromJson)
+              .toList(),
+        _ => const [],
       },
     );
   }

@@ -39,4 +39,23 @@ final class ListingMediaAsset {
     ListingMediaType.image => sizeBytes > 0 && sizeBytes <= maximumImageBytes,
     ListingMediaType.video => sizeBytes > 0 && sizeBytes <= maximumVideoBytes,
   };
+
+  Map<String, Object?> toJson() => {
+    'localId': localId,
+    'path': path,
+    'filename': filename,
+    'contentType': contentType,
+    'sizeBytes': sizeBytes,
+    'type': type.name,
+  };
+
+  factory ListingMediaAsset.fromJson(Map<String, Object?> json) =>
+      ListingMediaAsset(
+        localId: json['localId'] as String,
+        path: json['path'] as String,
+        filename: json['filename'] as String,
+        contentType: json['contentType'] as String,
+        sizeBytes: json['sizeBytes'] as int,
+        type: ListingMediaType.values.byName(json['type'] as String),
+      );
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
 
 enum ListingMediaUploadStatus { queued, uploading, uploaded, failed, cancelled }
@@ -54,6 +55,42 @@ final class ListingMediaController extends ChangeNotifier {
   bool get readyForSubmit =>
       imageCount >= ListingMediaAsset.minimumImages &&
       _items.every((item) => item.status == ListingMediaUploadStatus.uploaded);
+
+  List<ListingMediaDraftItem> get draftItems => _items
+      .map(
+        (item) => ListingMediaDraftItem(
+          asset: item.asset,
+          publicUrl: item.uploaded?.publicUrl,
+          width: item.uploaded?.width,
+          height: item.uploaded?.height,
+        ),
+      )
+      .toList();
+
+  void restore(List<ListingMediaDraftItem> values) {
+    _items
+      ..clear()
+      ..addAll(
+        values.map((value) {
+          final uploaded = value.publicUrl == null
+              ? null
+              : UploadedListingMedia(
+                  publicUrl: value.publicUrl!,
+                  width: value.width,
+                  height: value.height,
+                );
+          return ListingMediaItem(
+            asset: value.asset,
+            status: uploaded == null
+                ? ListingMediaUploadStatus.queued
+                : ListingMediaUploadStatus.uploaded,
+            progress: uploaded == null ? 0 : 1,
+            uploaded: uploaded,
+          );
+        }),
+      );
+    notifyListeners();
+  }
 
   ListingMediaAddFailure? add(ListingMediaAsset asset) {
     if (!asset.hasAllowedType) return ListingMediaAddFailure.unsupportedType;

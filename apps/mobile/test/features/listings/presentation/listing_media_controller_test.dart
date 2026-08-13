@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
 
@@ -51,6 +52,20 @@ void main() {
     await upload;
 
     expect(controller.items.single.status, ListingMediaUploadStatus.cancelled);
+  });
+
+  test('restores confirmed uploads and queues interrupted uploads', () {
+    final controller = ListingMediaController(_Uploader());
+    controller.restore([
+      ListingMediaDraftItem(
+        asset: _asset('1'),
+        publicUrl: 'https://media/1.jpg',
+      ),
+      ListingMediaDraftItem(asset: _asset('2')),
+    ]);
+
+    expect(controller.items.first.status, ListingMediaUploadStatus.uploaded);
+    expect(controller.items.last.status, ListingMediaUploadStatus.queued);
   });
 }
 

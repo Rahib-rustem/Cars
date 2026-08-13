@@ -7,6 +7,8 @@ import 'package:avtoline_mobile/src/features/listings/data/secure_listing_draft_
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -36,6 +38,19 @@ void main() {
         mileage: '12000',
         condition: ListingCondition.used,
       ),
+      media: [
+        ListingMediaDraftItem(
+          asset: ListingMediaAsset(
+            localId: '1',
+            path: '/private/1.jpg',
+            filename: '1.jpg',
+            contentType: 'image/jpeg',
+            sizeBytes: 1024,
+            type: ListingMediaType.image,
+          ),
+          publicUrl: 'https://media/1.jpg',
+        ),
+      ],
     );
 
     await store.write(42, draft);
@@ -47,13 +62,14 @@ void main() {
     expect(restored?.vehicle.generationId, 'g05');
     expect(restored?.commercial.price, '45000');
     expect(restored?.commercial.condition, ListingCondition.used);
+    expect(restored?.media.single.publicUrl, 'https://media/1.jpg');
     expect(await store.read(7), isNull);
   });
 
   test('deletes incompatible draft schema instead of guessing', () async {
     const storage = FlutterSecureStorage();
     FlutterSecureStorage.setMockInitialValues({
-      'listing_draft_v4_owner_42': jsonEncode({
+      'listing_draft_v5_owner_42': jsonEncode({
         'schemaVersion': SecureListingDraftStore.schemaVersion + 1,
         'draft': <String, Object?>{'makeId': 'bmw'},
       }),
@@ -61,18 +77,18 @@ void main() {
     final store = SecureListingDraftStore(storage);
 
     expect(await store.read(42), isNull);
-    expect(await storage.read(key: 'listing_draft_v4_owner_42'), isNull);
+    expect(await storage.read(key: 'listing_draft_v5_owner_42'), isNull);
   });
 
   test('deletes corrupted draft without surfacing a startup failure', () async {
     const storage = FlutterSecureStorage();
     FlutterSecureStorage.setMockInitialValues({
-      'listing_draft_v4_owner_42': '{not-json',
+      'listing_draft_v5_owner_42': '{not-json',
     });
     final store = SecureListingDraftStore(storage);
 
     expect(await store.read(42), isNull);
-    expect(await storage.read(key: 'listing_draft_v4_owner_42'), isNull);
+    expect(await storage.read(key: 'listing_draft_v5_owner_42'), isNull);
   });
 
   test('removes the previous schema key during migration', () async {
@@ -81,6 +97,7 @@ void main() {
       'listing_draft_v1_owner_42': '{}',
       'listing_draft_v2_owner_42': '{}',
       'listing_draft_v3_owner_42': '{}',
+      'listing_draft_v4_owner_42': '{}',
     });
     final store = SecureListingDraftStore(storage);
 
@@ -88,5 +105,6 @@ void main() {
     expect(await storage.read(key: 'listing_draft_v1_owner_42'), isNull);
     expect(await storage.read(key: 'listing_draft_v2_owner_42'), isNull);
     expect(await storage.read(key: 'listing_draft_v3_owner_42'), isNull);
+    expect(await storage.read(key: 'listing_draft_v4_owner_42'), isNull);
   });
 }

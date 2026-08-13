@@ -9,6 +9,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_det
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingFormController extends ChangeNotifier {
@@ -59,6 +60,12 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> updateContact(ListingContactDetails value) async {
     draft = draft.copyWith(contact: value);
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  Future<void> updateMedia(List<ListingMediaDraftItem> value) async {
+    draft = draft.copyWith(media: List.unmodifiable(value));
     await _persistDraft();
     notifyListeners();
   }
