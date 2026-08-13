@@ -1,4 +1,5 @@
 import 'package:avtoline_mobile/src/core/auth/session_store.dart';
+import 'package:avtoline_mobile/src/core/auth/session_refresh_coordinator.dart';
 import 'package:avtoline_mobile/src/core/auth/token_store.dart';
 import 'package:avtoline_mobile/src/core/device/app_device.dart';
 import 'package:avtoline_mobile/src/core/device/app_device_provider.dart';
@@ -20,6 +21,12 @@ void main() {
       const _FakeDeviceProvider(),
       SessionStore(access, refresh),
       const FailureMapper(),
+      SessionRefreshCoordinator(
+        _FakeRefreshClient(),
+        refresh,
+        SessionStore(access, refresh),
+      ),
+      refresh,
     );
 
     final result = await repository.verifyOtp(
@@ -33,12 +40,75 @@ void main() {
     expect(refresh.token, 'refresh-secret');
     expect(remote.device?.platform, 'IOS');
   });
+
+  test('restores a persisted session and rotates its tokens', () async {
+    final access = AccessTokenStore();
+    final refresh = _MemoryRefreshTokenStore()..token = 'old-refresh';
+    final repository = _repository(_FakeAuthRemote(), access, refresh);
+
+    final result = await repository.restoreSession();
+
+    expect(result, isA<Success<AuthUser?>>());
+    expect((result as Success<AuthUser?>).value?.id, 7);
+    expect(access.token, 'restored-access');
+    expect(refresh.token, 'restored-refresh');
+  });
+
+  test('logout always clears local credentials when server fails', () async {
+    final access = AccessTokenStore()..set('access-secret');
+    final refresh = _MemoryRefreshTokenStore()..token = 'refresh-secret';
+    final repository = _repository(
+      _FakeAuthRemote(throwOnLogout: true),
+      access,
+      refresh,
+    );
+
+    final result = await repository.logout();
+
+    expect(result, isA<Failure<void>>());
+    expect(access.token, isNull);
+    expect(refresh.token, isNull);
+  });
+}
+
+AuthRepositoryImpl _repository(
+  _FakeAuthRemote remote,
+  AccessTokenStore access,
+  _MemoryRefreshTokenStore refresh,
+) {
+  final sessions = SessionStore(access, refresh);
+  return AuthRepositoryImpl(
+    remote,
+    const _FakeDeviceProvider(),
+    sessions,
+    const FailureMapper(),
+    SessionRefreshCoordinator(_FakeRefreshClient(), refresh, sessions),
+    refresh,
+  );
 }
 
 final class _FakeAuthRemote implements AuthRemoteDataSource {
+  _FakeAuthRemote({this.throwOnLogout = false});
+
+  final bool throwOnLogout;
   AppDevice? device;
   @override
   Future<void> sendOtp(String phone) async {}
+
+  @override
+  Future<AuthResponse> me() async => AuthResponse(
+    userId: 7,
+    phone: '+994501234567',
+    role: AuthResponseRoleEnum.BUYER,
+  );
+
+  @override
+  Future<void> logout(String refreshToken) async {
+    if (throwOnLogout) throw StateError('server unavailable');
+  }
+
+  @override
+  Future<void> logoutAll() async {}
   @override
   Future<MobileTokenResponse> verifyOtp({
     required String phone,
@@ -56,6 +126,15 @@ final class _FakeAuthRemote implements AuthRemoteDataSource {
       ),
     );
   }
+}
+
+final class _FakeRefreshClient implements RefreshSessionClient {
+  @override
+  Future<RefreshedTokens> refresh(String refreshToken) async =>
+      const RefreshedTokens(
+        accessToken: 'restored-access',
+        refreshToken: 'restored-refresh',
+      );
 }
 
 final class _FakeDeviceProvider implements AppDeviceProvider {

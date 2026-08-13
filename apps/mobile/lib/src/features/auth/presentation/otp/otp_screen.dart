@@ -30,6 +30,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
   void _refresh() {
     if (!mounted) return;
     if (_controller.step == OtpStep.authenticated) {
+      ref.read(sessionControllerProvider).authenticated(_controller.user!);
       const CatalogRoute().go(context);
       return;
     }

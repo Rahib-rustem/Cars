@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(sessionControllerProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.appTitle)),
       body: SafeArea(
@@ -40,10 +44,23 @@ class HomeScreen extends StatelessWidget {
                     child: Text(context.l10n.browseListings),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  OutlinedButton(
-                    onPressed: () => const OtpRoute().go(context),
-                    child: Text(context.l10n.authSignIn),
-                  ),
+                  if (session.status == SessionStatus.authenticated) ...[
+                    Text(
+                      context.l10n.authSignedInAs(session.user!.phone),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    OutlinedButton(
+                      onPressed: () => session.logout(),
+                      child: Text(context.l10n.authLogout),
+                    ),
+                  ] else if (session.status == SessionStatus.restoring)
+                    const Center(child: CircularProgressIndicator())
+                  else
+                    OutlinedButton(
+                      onPressed: () => const OtpRoute().go(context),
+                      child: Text(context.l10n.authSignIn),
+                    ),
                 ],
               ),
             ),

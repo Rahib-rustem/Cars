@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
+import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
 
 enum OtpStep { phone, code, authenticated }
 
@@ -14,6 +15,7 @@ final class OtpController extends ChangeNotifier {
   OtpStep step = OtpStep.phone;
   String phone = '';
   AppFailure? failure;
+  AuthUser? user;
   bool loading = false;
   bool _disposed = false;
 
@@ -45,7 +47,8 @@ final class OtpController extends ChangeNotifier {
     if (_disposed) return;
     loading = false;
     switch (result) {
-      case Success():
+      case Success(value: final authenticatedUser):
+        user = authenticatedUser;
         step = OtpStep.authenticated;
       case Failure(failure: final nextFailure):
         failure = nextFailure;

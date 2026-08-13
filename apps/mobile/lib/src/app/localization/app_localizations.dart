@@ -477,6 +477,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bağla'**
   String get authDismiss;
+
+  /// No description provided for @authLogout.
+  ///
+  /// In az, this message translates to:
+  /// **'Çıxış et'**
+  String get authLogout;
+
+  /// No description provided for @authSignedInAs.
+  ///
+  /// In az, this message translates to:
+  /// **'{phone} nömrəsi ilə daxil olmusunuz'**
+  String authSignedInAs(String phone);
 }
 
 class _AppLocalizationsDelegate

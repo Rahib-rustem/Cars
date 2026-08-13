@@ -1,6 +1,11 @@
 import 'package:avtoline_mobile/src/app/avtoline_app.dart';
 import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
+import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +22,7 @@ void main() {
             appEnvironmentProvider.overrideWithValue(
               AppEnvironment.development,
             ),
+            authRepositoryProvider.overrideWithValue(_AnonymousRepository()),
           ],
           child: const AvtolineApp(),
         ),
@@ -44,6 +50,7 @@ void main() {
         ProviderScope(
           overrides: [
             appEnvironmentProvider.overrideWithValue(AppEnvironment.production),
+            authRepositoryProvider.overrideWithValue(_AnonymousRepository()),
           ],
           child: const AvtolineApp(),
         ),
@@ -53,4 +60,28 @@ void main() {
       expect(find.text(entry.value), findsOneWidget);
     });
   }
+}
+
+final class _AnonymousRepository implements AuthRepository {
+  @override
+  Future<Result<AuthUser?>> restoreSession() async => const Success(null);
+
+  @override
+  Future<Result<AuthUser>> validateSession() async =>
+      const Failure(UnauthorizedFailure());
+
+  @override
+  Future<Result<void>> logout() async => const Success(null);
+
+  @override
+  Future<Result<void>> logoutAll() async => const Success(null);
+
+  @override
+  Future<Result<void>> sendOtp(String phone) async => const Success(null);
+
+  @override
+  Future<Result<AuthUser>> verifyOtp({
+    required String phone,
+    required String code,
+  }) async => const Failure(UnauthorizedFailure());
 }

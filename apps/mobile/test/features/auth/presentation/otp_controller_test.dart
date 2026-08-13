@@ -52,4 +52,17 @@ final class _FakeAuthRepository implements AuthRepository {
     required String phone,
     required String code,
   }) async => verifyResult;
+
+  @override
+  Future<Result<AuthUser?>> restoreSession() async => const Success(null);
+
+  @override
+  Future<Result<AuthUser>> validateSession() async =>
+      const Success(AuthUser(id: 7, phone: '+994501234567'));
+
+  @override
+  Future<Result<void>> logout() async => const Success(null);
+
+  @override
+  Future<Result<void>> logoutAll() async => const Success(null);
 }

@@ -65,5 +65,8 @@
   "authOtpLimit": "The attempt limit was reached. Request a new code.",
   "authOtpRateLimit": "Too many requests. Please wait before trying again.",
   "authUnexpectedError": "Sign-in failed. Please try again.",
-  "authDismiss": "Dismiss"
+  "authDismiss": "Dismiss",
+  "authLogout": "Sign out",
+  "authSignedInAs": "Signed in as {phone}",
+  "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}}
 }

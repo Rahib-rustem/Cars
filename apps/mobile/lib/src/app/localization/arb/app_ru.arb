@@ -65,5 +65,8 @@
   "authOtpLimit": "Лимит попыток исчерпан. Запросите новый код.",
   "authOtpRateLimit": "Слишком много запросов. Подождите немного.",
   "authUnexpectedError": "Не удалось войти. Повторите попытку.",
-  "authDismiss": "Закрыть"
+  "authDismiss": "Закрыть",
+  "authLogout": "Выйти",
+  "authSignedInAs": "Вы вошли как {phone}",
+  "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}}
 }

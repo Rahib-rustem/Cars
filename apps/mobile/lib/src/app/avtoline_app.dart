@@ -5,12 +5,39 @@ import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 
-class AvtolineApp extends ConsumerWidget {
+class AvtolineApp extends ConsumerStatefulWidget {
   const AvtolineApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AvtolineApp> createState() => _AvtolineAppState();
+}
+
+class _AvtolineAppState extends ConsumerState<AvtolineApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    Future<void>.microtask(ref.read(sessionControllerProvider).restore);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.read(sessionControllerProvider).resume();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final environment = ref.watch(appEnvironmentProvider);
     final router = ref.watch(appRouterProvider);
 

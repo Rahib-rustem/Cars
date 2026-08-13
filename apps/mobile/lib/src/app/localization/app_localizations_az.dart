@@ -209,4 +209,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get authDismiss => 'Bağla';
+
+  @override
+  String get authLogout => 'Çıxış et';
+
+  @override
+  String authSignedInAs(String phone) {
+    return '$phone nömrəsi ilə daxil olmusunuz';
+  }
 }

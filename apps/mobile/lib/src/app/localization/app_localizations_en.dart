@@ -207,4 +207,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDismiss => 'Dismiss';
+
+  @override
+  String get authLogout => 'Sign out';
+
+  @override
+  String authSignedInAs(String phone) {
+    return 'Signed in as $phone';
+  }
 }

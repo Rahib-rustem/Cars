@@ -8,4 +8,12 @@ abstract interface class AuthRepository {
     required String phone,
     required String code,
   });
+
+  Future<Result<AuthUser?>> restoreSession();
+
+  Future<Result<AuthUser>> validateSession();
+
+  Future<Result<void>> logout();
+
+  Future<Result<void>> logoutAll();
 }

@@ -206,4 +206,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authDismiss => 'Закрыть';
+
+  @override
+  String get authLogout => 'Выйти';
+
+  @override
+  String authSignedInAs(String phone) {
+    return 'Вы вошли как $phone';
+  }
 }

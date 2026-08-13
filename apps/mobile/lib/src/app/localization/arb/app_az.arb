@@ -65,5 +65,8 @@
   "authOtpLimit": "Kod cəhdlərinin limiti bitib. Yeni kod tələb edin.",
   "authOtpRateLimit": "Çox sayda sorğu göndərildi. Bir qədər gözləyin.",
   "authUnexpectedError": "Giriş zamanı xəta baş verdi. Yenidən yoxlayın.",
-  "authDismiss": "Bağla"
+  "authDismiss": "Bağla",
+  "authLogout": "Çıxış et",
+  "authSignedInAs": "{phone} nömrəsi ilə daxil olmusunuz",
+  "@authSignedInAs": {"placeholders": {"phone": {"type": "String"}}}
 }
