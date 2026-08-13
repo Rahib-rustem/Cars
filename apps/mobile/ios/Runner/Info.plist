@@ -37,6 +37,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Elanınıza avtomobil şəkli əlavə etmək üçün kameradan istifadə olunur.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Elanınıza seçdiyiniz avtomobil şəkillərini əlavə etmək üçün foto kitabxanasına giriş tələb olunur.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
