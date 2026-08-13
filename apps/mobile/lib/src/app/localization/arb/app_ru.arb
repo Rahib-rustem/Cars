@@ -142,5 +142,12 @@
   "listingConditionNew": "Новый",
   "listingConditionUsed": "С пробегом",
   "listingConditionCertified": "Сертифицированный с пробегом",
-  "listingBack": "Назад"
+  "listingBack": "Назад",
+  "listingContactTitle": "Цвет и контактные данные",
+  "listingColor": "Цвет",
+  "listingContactName": "Контактное лицо",
+  "listingContactPhone": "Телефон (+994XXXXXXXXX)",
+  "listingContactEmail": "Эл. почта (необязательно)",
+  "listingLocation": "Местоположение",
+  "listingDescription": "Описание"
 }

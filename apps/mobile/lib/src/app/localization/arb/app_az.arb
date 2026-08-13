@@ -142,5 +142,12 @@
   "listingConditionNew": "Yeni",
   "listingConditionUsed": "İşlənmiş",
   "listingConditionCertified": "Sertifikatlı işlənmiş",
-  "listingBack": "Geri"
+  "listingBack": "Geri",
+  "listingContactTitle": "Rəng və əlaqə məlumatları",
+  "listingColor": "Rəng",
+  "listingContactName": "Əlaqə şəxsi",
+  "listingContactPhone": "Telefon (+994XXXXXXXXX)",
+  "listingContactEmail": "E-poçt (istəyə bağlı)",
+  "listingLocation": "Məkan",
+  "listingDescription": "Təsvir"
 }

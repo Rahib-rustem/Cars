@@ -142,5 +142,12 @@
   "listingConditionNew": "New",
   "listingConditionUsed": "Used",
   "listingConditionCertified": "Certified pre-owned",
-  "listingBack": "Back"
+  "listingBack": "Back",
+  "listingContactTitle": "Color and contact details",
+  "listingColor": "Color",
+  "listingContactName": "Contact person",
+  "listingContactPhone": "Phone (+994XXXXXXXXX)",
+  "listingContactEmail": "Email (optional)",
+  "listingLocation": "Location",
+  "listingDescription": "Description"
 }

@@ -452,4 +452,25 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingBack => 'Geri';
+
+  @override
+  String get listingContactTitle => 'Rəng və əlaqə məlumatları';
+
+  @override
+  String get listingColor => 'Rəng';
+
+  @override
+  String get listingContactName => 'Əlaqə şəxsi';
+
+  @override
+  String get listingContactPhone => 'Telefon (+994XXXXXXXXX)';
+
+  @override
+  String get listingContactEmail => 'E-poçt (istəyə bağlı)';
+
+  @override
+  String get listingLocation => 'Məkan';
+
+  @override
+  String get listingDescription => 'Təsvir';
 }

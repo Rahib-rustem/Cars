@@ -927,6 +927,48 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Geri'**
   String get listingBack;
+
+  /// No description provided for @listingContactTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəng və əlaqə məlumatları'**
+  String get listingContactTitle;
+
+  /// No description provided for @listingColor.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəng'**
+  String get listingColor;
+
+  /// No description provided for @listingContactName.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqə şəxsi'**
+  String get listingContactName;
+
+  /// No description provided for @listingContactPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon (+994XXXXXXXXX)'**
+  String get listingContactPhone;
+
+  /// No description provided for @listingContactEmail.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt (istəyə bağlı)'**
+  String get listingContactEmail;
+
+  /// No description provided for @listingLocation.
+  ///
+  /// In az, this message translates to:
+  /// **'Məkan'**
+  String get listingLocation;
+
+  /// No description provided for @listingDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsvir'**
+  String get listingDescription;
 }
 
 class _AppLocalizationsDelegate

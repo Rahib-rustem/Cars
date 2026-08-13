@@ -8,6 +8,7 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_step.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_commercial_step.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_contact_step.dart';
 
 class ListingFormScreen extends ConsumerStatefulWidget {
   const ListingFormScreen({super.key});
@@ -44,9 +45,15 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                 controller: controller,
                 onContinue: () => setState(() => _step = 1),
               ),
-              _ => ListingCommercialStep(
+              1 => ListingCommercialStep(
                 controller: controller,
                 onBack: () => setState(() => _step = 0),
+                onContinue: () => setState(() => _step = 2),
+              ),
+              _ => ListingContactStep(
+                controller: controller,
+                onBack: () => setState(() => _step = 1),
+                onContinue: () {},
               ),
             },
           ),

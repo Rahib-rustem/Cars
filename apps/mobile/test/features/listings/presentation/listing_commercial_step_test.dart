@@ -32,7 +32,11 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: ListingCommercialStep(controller: controller, onBack: () {}),
+          body: ListingCommercialStep(
+            controller: controller,
+            onBack: () {},
+            onContinue: () {},
+          ),
         ),
       ),
     );

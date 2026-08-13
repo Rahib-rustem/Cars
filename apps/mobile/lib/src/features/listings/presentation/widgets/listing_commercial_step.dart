@@ -9,11 +9,13 @@ class ListingCommercialStep extends StatefulWidget {
   const ListingCommercialStep({
     required this.controller,
     required this.onBack,
+    required this.onContinue,
     super.key,
   });
 
   final ListingFormController controller;
   final VoidCallback onBack;
+  final VoidCallback onContinue;
 
   @override
   State<ListingCommercialStep> createState() => _ListingCommercialStepState();
@@ -151,7 +153,7 @@ class _ListingCommercialStepState extends State<ListingCommercialStep> {
             Expanded(
               child: FilledButton(
                 onPressed: widget.controller.canContinueCommercialStep
-                    ? () {}
+                    ? widget.onContinue
                     : null,
                 child: Text(context.l10n.listingContinue),
               ),

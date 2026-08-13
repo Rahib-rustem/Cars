@@ -455,4 +455,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingBack => 'Назад';
+
+  @override
+  String get listingContactTitle => 'Цвет и контактные данные';
+
+  @override
+  String get listingColor => 'Цвет';
+
+  @override
+  String get listingContactName => 'Контактное лицо';
+
+  @override
+  String get listingContactPhone => 'Телефон (+994XXXXXXXXX)';
+
+  @override
+  String get listingContactEmail => 'Эл. почта (необязательно)';
+
+  @override
+  String get listingLocation => 'Местоположение';
+
+  @override
+  String get listingDescription => 'Описание';
 }

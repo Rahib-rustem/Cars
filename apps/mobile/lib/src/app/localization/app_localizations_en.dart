@@ -453,4 +453,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingBack => 'Back';
+
+  @override
+  String get listingContactTitle => 'Color and contact details';
+
+  @override
+  String get listingColor => 'Color';
+
+  @override
+  String get listingContactName => 'Contact person';
+
+  @override
+  String get listingContactPhone => 'Phone (+994XXXXXXXXX)';
+
+  @override
+  String get listingContactEmail => 'Email (optional)';
+
+  @override
+  String get listingLocation => 'Location';
+
+  @override
+  String get listingDescription => 'Description';
 }
