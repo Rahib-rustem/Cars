@@ -1,0 +1,173 @@
+import 'package:flutter/foundation.dart';
+
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
+
+enum ListingMediaUploadStatus { queued, uploading, uploaded, failed, cancelled }
+
+enum ListingMediaAddFailure {
+  duplicate,
+  unsupportedType,
+  tooLarge,
+  tooManyImages,
+  tooManyVideos,
+}
+
+final class ListingMediaItem {
+  const ListingMediaItem({
+    required this.asset,
+    this.status = ListingMediaUploadStatus.queued,
+    this.progress = 0,
+    this.uploaded,
+  });
+
+  final ListingMediaAsset asset;
+  final ListingMediaUploadStatus status;
+  final double progress;
+  final UploadedListingMedia? uploaded;
+
+  ListingMediaItem copyWith({
+    ListingMediaUploadStatus? status,
+    double? progress,
+    UploadedListingMedia? uploaded,
+    bool clearUploaded = false,
+  }) => ListingMediaItem(
+    asset: asset,
+    status: status ?? this.status,
+    progress: progress ?? this.progress,
+    uploaded: clearUploaded ? null : uploaded ?? this.uploaded,
+  );
+}
+
+final class ListingMediaController extends ChangeNotifier {
+  ListingMediaController(this._uploader);
+
+  final ListingMediaUploader _uploader;
+  final List<ListingMediaItem> _items = [];
+  final Map<String, ListingUploadCancellation> _cancellations = {};
+
+  List<ListingMediaItem> get items => List.unmodifiable(_items);
+  int get imageCount =>
+      _items.where((item) => item.asset.type == ListingMediaType.image).length;
+  int get videoCount =>
+      _items.where((item) => item.asset.type == ListingMediaType.video).length;
+  bool get readyForSubmit =>
+      imageCount >= ListingMediaAsset.minimumImages &&
+      _items.every((item) => item.status == ListingMediaUploadStatus.uploaded);
+
+  ListingMediaAddFailure? add(ListingMediaAsset asset) {
+    if (!asset.hasAllowedType) return ListingMediaAddFailure.unsupportedType;
+    if (!asset.hasAllowedSize) return ListingMediaAddFailure.tooLarge;
+    if (_items.any(
+      (item) =>
+          item.asset.path == asset.path &&
+          item.asset.sizeBytes == asset.sizeBytes,
+    )) {
+      return ListingMediaAddFailure.duplicate;
+    }
+    if (asset.type == ListingMediaType.image &&
+        imageCount >= ListingMediaAsset.maximumImages) {
+      return ListingMediaAddFailure.tooManyImages;
+    }
+    if (asset.type == ListingMediaType.video &&
+        videoCount >= ListingMediaAsset.maximumVideos) {
+      return ListingMediaAddFailure.tooManyVideos;
+    }
+    _items.add(ListingMediaItem(asset: asset));
+    notifyListeners();
+    return null;
+  }
+
+  void reorder(int oldIndex, int newIndex) {
+    if (newIndex > oldIndex) newIndex--;
+    final item = _items.removeAt(oldIndex);
+    _items.insert(newIndex, item);
+    notifyListeners();
+  }
+
+  Future<void> upload(String localId) async {
+    final index = _index(localId);
+    if (index < 0 ||
+        _items[index].status == ListingMediaUploadStatus.uploading) {
+      return;
+    }
+    final cancellation = ListingUploadCancellation();
+    _cancellations[localId] = cancellation;
+    _replace(
+      index,
+      _items[index].copyWith(
+        status: ListingMediaUploadStatus.uploading,
+        progress: 0,
+        clearUploaded: true,
+      ),
+    );
+    try {
+      final uploaded = await _uploader.upload(
+        _items[index].asset,
+        cancellation: cancellation,
+        onProgress: (progress) {
+          final current = _index(localId);
+          if (current >= 0 &&
+              _items[current].status == ListingMediaUploadStatus.uploading) {
+            _replace(
+              current,
+              _items[current].copyWith(progress: progress.clamp(0, 1)),
+            );
+          }
+        },
+      );
+      final current = _index(localId);
+      if (current >= 0 && !cancellation.isCancelled) {
+        _replace(
+          current,
+          _items[current].copyWith(
+            status: ListingMediaUploadStatus.uploaded,
+            progress: 1,
+            uploaded: uploaded,
+          ),
+        );
+      }
+    } on Object {
+      final current = _index(localId);
+      if (current >= 0) {
+        _replace(
+          current,
+          _items[current].copyWith(
+            status: cancellation.isCancelled
+                ? ListingMediaUploadStatus.cancelled
+                : ListingMediaUploadStatus.failed,
+          ),
+        );
+      }
+    } finally {
+      _cancellations.remove(localId);
+    }
+  }
+
+  Future<void> uploadPending() async {
+    for (final item in [..._items]) {
+      if (item.status != ListingMediaUploadStatus.uploaded) {
+        await upload(item.asset.localId);
+      }
+    }
+  }
+
+  void cancel(String localId) => _cancellations[localId]?.cancel();
+
+  Future<void> remove(String localId) async {
+    cancel(localId);
+    final index = _index(localId);
+    if (index < 0) return;
+    final uploaded = _items.removeAt(index).uploaded;
+    notifyListeners();
+    if (uploaded != null) await _uploader.discard(uploaded.publicUrl);
+  }
+
+  int _index(String localId) =>
+      _items.indexWhere((item) => item.asset.localId == localId);
+
+  void _replace(int index, ListingMediaItem item) {
+    _items[index] = item;
+    notifyListeners();
+  }
+}

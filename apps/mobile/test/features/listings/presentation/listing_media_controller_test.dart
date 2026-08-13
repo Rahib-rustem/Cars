@@ -1,0 +1,100 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
+
+void main() {
+  test('rejects duplicate, invalid MIME, and oversized assets', () {
+    final controller = ListingMediaController(_Uploader());
+    final image = _asset('1');
+    expect(controller.add(image), isNull);
+    expect(controller.add(image), ListingMediaAddFailure.duplicate);
+    expect(
+      controller.add(_asset('2', contentType: 'image/gif')),
+      ListingMediaAddFailure.unsupportedType,
+    );
+    expect(
+      controller.add(
+        _asset('3', size: ListingMediaAsset.maximumImageBytes + 1),
+      ),
+      ListingMediaAddFailure.tooLarge,
+    );
+  });
+
+  test(
+    'reports progress, supports retry, and discards removed upload',
+    () async {
+      final uploader = _Uploader(failFirst: true);
+      final controller = ListingMediaController(uploader)..add(_asset('1'));
+
+      await controller.upload('1');
+      expect(controller.items.single.status, ListingMediaUploadStatus.failed);
+      await controller.upload('1');
+      expect(controller.items.single.status, ListingMediaUploadStatus.uploaded);
+      expect(controller.items.single.progress, 1);
+
+      await controller.remove('1');
+      expect(uploader.discarded, ['https://media/1.jpg']);
+    },
+  );
+
+  test('cancelled upload cannot transition to uploaded', () async {
+    final uploader = _Uploader(waitForCancel: true);
+    final controller = ListingMediaController(uploader)..add(_asset('1'));
+    final upload = controller.upload('1');
+    await Future<void>.delayed(Duration.zero);
+
+    controller.cancel('1');
+    await upload;
+
+    expect(controller.items.single.status, ListingMediaUploadStatus.cancelled);
+  });
+}
+
+ListingMediaAsset _asset(
+  String id, {
+  String contentType = 'image/jpeg',
+  int size = 1024,
+}) => ListingMediaAsset(
+  localId: id,
+  path: '/$id.jpg',
+  filename: '$id.jpg',
+  contentType: contentType,
+  sizeBytes: size,
+  type: ListingMediaType.image,
+);
+
+final class _Uploader implements ListingMediaUploader {
+  _Uploader({this.failFirst = false, this.waitForCancel = false});
+
+  final bool failFirst;
+  final bool waitForCancel;
+  var attempts = 0;
+  final discarded = <String>[];
+
+  @override
+  Future<void> discard(String publicUrl) async => discarded.add(publicUrl);
+
+  @override
+  Future<UploadedListingMedia> upload(
+    ListingMediaAsset asset, {
+    required void Function(double progress) onProgress,
+    required ListingUploadCancellation cancellation,
+  }) async {
+    attempts++;
+    onProgress(.5);
+    if (waitForCancel) {
+      final completer = Completer<void>();
+      cancellation.attach(completer.complete);
+      await completer.future;
+      throw StateError('cancelled');
+    }
+    if (failFirst && attempts == 1) throw StateError('network');
+    return UploadedListingMedia(
+      publicUrl: 'https://media/${asset.localId}.jpg',
+    );
+  }
+}
