@@ -136,6 +136,12 @@ abstract class AppLocalizations {
   /// **'Filtr'**
   String get catalogFilter;
 
+  /// No description provided for @catalogFilterOptionsError.
+  ///
+  /// In az, this message translates to:
+  /// **'Marka və modellər yüklənmədi.'**
+  String get catalogFilterOptionsError;
+
   /// No description provided for @catalogEmptyTitle.
   ///
   /// In az, this message translates to:
@@ -196,6 +202,18 @@ abstract class AppLocalizations {
   /// **'Minimum il'**
   String get catalogMinYear;
 
+  /// No description provided for @catalogMaxYear.
+  ///
+  /// In az, this message translates to:
+  /// **'Maksimum il'**
+  String get catalogMaxYear;
+
+  /// No description provided for @catalogMinPrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Minimum qiymət'**
+  String get catalogMinPrice;
+
   /// No description provided for @catalogMaxPrice.
   ///
   /// In az, this message translates to:
@@ -213,6 +231,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Təmizlə'**
   String get catalogClearFilter;
+
+  /// No description provided for @catalogResultsCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} elan tapıldı'**
+  String catalogResultsCount(int count);
 
   /// No description provided for @catalogPriceOnRequest.
   ///

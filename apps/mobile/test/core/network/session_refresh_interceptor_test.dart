@@ -33,7 +33,7 @@ void main() {
         '/two',
         options: Options(headers: {'Authorization': 'Bearer expired-access'}),
       );
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await client.started.future.timeout(const Duration(seconds: 2));
       expect(client.calls, 1);
 
       client.completer.complete(
@@ -77,10 +77,12 @@ final class _TokenAwareAdapter implements HttpClientAdapter {
 
 final class _ControlledRefreshClient implements RefreshSessionClient {
   final completer = Completer<RefreshedTokens>();
+  final started = Completer<void>();
   int calls = 0;
   @override
   Future<RefreshedTokens> refresh(String refreshToken) {
     calls += 1;
+    if (!started.isCompleted) started.complete();
     return completer.future;
   }
 }

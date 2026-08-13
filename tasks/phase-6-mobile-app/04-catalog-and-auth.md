@@ -1,6 +1,6 @@
 # Task 6.4 — Katalog və auth
 
-> Status: `[~]` davam edir — Task 6.3 CI qəbulu tamamlanıb.
+> Status: `[x]` tamamlandı — 2026-08-13. API, responsive UI və session lifecycle qəbulu keçib.
 
 ## Katalog
 
@@ -14,12 +14,12 @@
 - [x] SMS OTP send/verify UX-i rate-limit və expiry mesajları ilə yazılsın.
 - [x] Access token yalnız memory-də, refresh token secure storage-da saxlanılsın.
 - [x] Single-flight refresh və concurrent 401 replay təhlükəsiz qurulsun.
-- [ ] Logout, revoke, expired refresh və disabled account axınları yazılsın.
-- [ ] App restart/background/foreground session testləri əlavə edilsin.
+- [x] Logout, revoke, expired refresh və disabled account axınları yazılsın.
+- [x] App restart/background/foreground session testləri əlavə edilsin.
 
 ## Acceptance criteria
 
-- [ ] Anonim katalog auth-dan asılı deyil.
-- [ ] Token heç bir log/screenshot/analytics payload-da yoxdur.
-- [ ] 320px-dən böyük dəstəklənən ekranlarda overflow yoxdur.
-- [ ] AZ/RU/EN və accessibility yoxlamaları keçir.
+- [x] Anonim katalog auth-dan asılı deyil.
+- [x] Token heç bir log/screenshot/analytics payload-da yoxdur.
+- [x] 320px-dən böyük dəstəklənən ekranlarda overflow yoxdur.
+- [x] AZ/RU/EN və accessibility yoxlamaları keçir.

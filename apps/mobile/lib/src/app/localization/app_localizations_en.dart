@@ -27,6 +27,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogFilter => 'Filter';
 
   @override
+  String get catalogFilterOptionsError =>
+      'Makes and models could not be loaded.';
+
+  @override
   String get catalogEmptyTitle => 'No matching listings';
 
   @override
@@ -58,6 +62,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogMinYear => 'Minimum year';
 
   @override
+  String get catalogMaxYear => 'Maximum year';
+
+  @override
+  String get catalogMinPrice => 'Minimum price';
+
+  @override
   String get catalogMaxPrice => 'Maximum price';
 
   @override
@@ -65,6 +75,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogClearFilter => 'Clear';
+
+  @override
+  String catalogResultsCount(int count) {
+    return '$count listings found';
+  }
 
   @override
   String get catalogPriceOnRequest => 'Price on request';

@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
-  static const brand = Color(0xFF0B57D0);
-  static const brandDark = Color(0xFFAEC6FF);
-  static const success = Color(0xFF137333);
-  static const warning = Color(0xFFF9AB00);
-  static const danger = Color(0xFFB3261E);
+  static const brand = Color(0xFFEA580C);
+  static const brandDark = Color(0xFFFB923C);
+  static const brandSoft = Color(0xFFFFF7ED);
+  static const success = Color(0xFF16A34A);
+  static const warning = Color(0xFFD97706);
+  static const danger = Color(0xFFDC2626);
+  static const canvas = Color(0xFFF9FAFB);
+  static const ink = Color(0xFF111827);
+  static const mutedInk = Color(0xFF6B7280);
+  static const border = Color(0xFFE5E7EB);
 }
 
 abstract final class AppSpacing {
@@ -28,4 +33,11 @@ abstract final class AppRadii {
 abstract final class AppSizes {
   static const minimumTouchTarget = 48.0;
   static const contentMaxWidth = 720.0;
+}
+
+abstract final class AppShadows {
+  static const card = <BoxShadow>[
+    BoxShadow(color: Color(0x14000000), blurRadius: 3, offset: Offset(0, 1)),
+    BoxShadow(color: Color(0x0D000000), blurRadius: 2, offset: Offset(0, 1)),
+  ];
 }

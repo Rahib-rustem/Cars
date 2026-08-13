@@ -28,6 +28,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogFilter => 'Фильтр';
 
   @override
+  String get catalogFilterOptionsError =>
+      'Не удалось загрузить марки и модели.';
+
+  @override
   String get catalogEmptyTitle => 'Подходящих объявлений нет';
 
   @override
@@ -59,6 +63,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogMinYear => 'Минимальный год';
 
   @override
+  String get catalogMaxYear => 'Максимальный год';
+
+  @override
+  String get catalogMinPrice => 'Минимальная цена';
+
+  @override
   String get catalogMaxPrice => 'Максимальная цена';
 
   @override
@@ -66,6 +76,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get catalogClearFilter => 'Очистить';
+
+  @override
+  String catalogResultsCount(int count) {
+    return 'Найдено объявлений: $count';
+  }
 
   @override
   String get catalogPriceOnRequest => 'Цена по запросу';

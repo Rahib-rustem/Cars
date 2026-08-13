@@ -8,7 +8,7 @@
 | 1 | `[x]` | [Qərarlar və API contract](./01-decisions-and-contracts.md) | Product approval |
 | 2 | `[x]` | [Backend mobile readiness](./02-backend-mobile-readiness.md) | Task 1 |
 | 3 | `[x]` | [Flutter foundation](./03-flutter-foundation.md) | Task 2 contract tests |
-| 4 | `[~]` | [Catalog və auth](./04-catalog-and-auth.md) | Task 3 |
+| 4 | `[x]` | [Catalog və auth](./04-catalog-and-auth.md) | Task 3 |
 | 5 | `[ ]` | [User features](./05-user-features.md) | Task 4 |
 | 6 | `[ ]` | [Listing və business](./06-listing-and-business.md) | Task 5 |
 | 7 | `[ ]` | [Release və operations](./07-release-and-operations.md) | Task 6 |

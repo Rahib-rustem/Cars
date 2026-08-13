@@ -11,6 +11,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_provid
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_sheet.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_results_header.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
   const CatalogScreen({super.key});
@@ -52,19 +53,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     if (next != null) await _controller.applyFilter(next);
   }
 
+  Future<void> _clearFilters() =>
+      _controller.applyFilter(const CatalogFilter());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(context.l10n.catalogTitle),
-        actions: [
-          IconButton(
-            tooltip: context.l10n.catalogFilter,
-            onPressed: _openFilters,
-            icon: const Icon(Icons.tune),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(context.l10n.catalogTitle)),
       body: SafeArea(child: _body()),
     );
   }
@@ -96,6 +91,14 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
+          SliverToBoxAdapter(
+            child: CatalogResultsHeader(
+              totalItems: catalog.totalItems,
+              filter: _controller.filter,
+              onFilter: _openFilters,
+              onClear: _clearFilters,
+            ),
+          ),
           if (_controller.partialFailure)
             SliverToBoxAdapter(
               child: CatalogPartialFailureBanner(onRetry: _controller.loadMore),
@@ -104,14 +107,19 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             padding: const EdgeInsets.all(AppSpacing.md),
             sliver: SliverLayoutBuilder(
               builder: (context, constraints) {
-                final columns = constraints.crossAxisExtent >= 600 ? 2 : 1;
+                final width = constraints.crossAxisExtent;
+                final columns = width >= 1000
+                    ? 4
+                    : width >= 700
+                    ? 3
+                    : 2;
                 return SliverGrid.builder(
                   itemCount: catalog.items.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: columns,
                     mainAxisSpacing: AppSpacing.md,
                     crossAxisSpacing: AppSpacing.md,
-                    mainAxisExtent: 148,
+                    mainAxisExtent: width >= 700 ? 270 : 238,
                   ),
                   itemBuilder: (context, index) => CatalogListingCard(
                     listing: catalog.items[index],

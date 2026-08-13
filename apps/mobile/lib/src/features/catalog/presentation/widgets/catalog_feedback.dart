@@ -77,13 +77,16 @@ class CatalogSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.surfaceContainerHighest;
     return ExcludeSemantics(
-      child: ListView.separated(
+      child: GridView.builder(
         padding: const EdgeInsets.all(AppSpacing.md),
-        itemCount: 5,
-        separatorBuilder: (context, index) =>
-            const SizedBox(height: AppSpacing.md),
+        itemCount: 6,
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisSpacing: AppSpacing.md,
+          crossAxisSpacing: AppSpacing.md,
+          mainAxisExtent: 238,
+        ),
         itemBuilder: (context, index) => Container(
-          height: 148,
           decoration: BoxDecoration(
             color: color,
             borderRadius: BorderRadius.circular(AppRadii.lg),

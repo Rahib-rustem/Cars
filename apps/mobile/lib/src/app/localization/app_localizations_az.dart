@@ -27,6 +27,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilter => 'Filtr';
 
   @override
+  String get catalogFilterOptionsError => 'Marka və modellər yüklənmədi.';
+
+  @override
   String get catalogEmptyTitle => 'Uyğun elan tapılmadı';
 
   @override
@@ -59,6 +62,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogMinYear => 'Minimum il';
 
   @override
+  String get catalogMaxYear => 'Maksimum il';
+
+  @override
+  String get catalogMinPrice => 'Minimum qiymət';
+
+  @override
   String get catalogMaxPrice => 'Maksimum qiymət';
 
   @override
@@ -66,6 +75,11 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get catalogClearFilter => 'Təmizlə';
+
+  @override
+  String catalogResultsCount(int count) {
+    return '$count elan tapıldı';
+  }
 
   @override
   String get catalogPriceOnRequest => 'Qiymət razılaşma ilə';

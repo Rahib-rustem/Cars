@@ -20,6 +20,8 @@ class CatalogFilterSheet extends ConsumerStatefulWidget {
 class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
   late final VehicleFilterController _vehicles;
   late final TextEditingController _yearMin;
+  late final TextEditingController _yearMax;
+  late final TextEditingController _priceMin;
   late final TextEditingController _priceMax;
 
   @override
@@ -34,6 +36,10 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       ),
     );
     _yearMin = TextEditingController(text: widget.initial.yearMin?.toString());
+    _yearMax = TextEditingController(text: widget.initial.yearMax?.toString());
+    _priceMin = TextEditingController(
+      text: widget.initial.priceMin?.toString(),
+    );
     _priceMax = TextEditingController(
       text: widget.initial.priceMax?.toString(),
     );
@@ -45,6 +51,8 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       ..removeListener(_refresh)
       ..dispose();
     _yearMin.dispose();
+    _yearMax.dispose();
+    _priceMin.dispose();
     _priceMax.dispose();
     super.dispose();
   }
@@ -55,78 +63,170 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.lg,
-        AppSpacing.md,
-        MediaQuery.viewInsetsOf(context).bottom + AppSpacing.md,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.92,
       ),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              context.l10n.catalogFilter,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            VehicleOptionDropdown(
-              label: context.l10n.catalogMake,
-              options: _vehicles.makes,
-              selected: _vehicles.selectedMake,
-              enabled: !_vehicles.loadingMakes,
-              onSelected: _vehicles.selectMake,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            VehicleOptionDropdown(
-              label: context.l10n.catalogModel,
-              options: _vehicles.models,
-              selected: _vehicles.selectedModel,
-              enabled:
-                  _vehicles.selectedMake != null && !_vehicles.loadingModels,
-              onSelected: _vehicles.selectModel,
-            ),
-            if (_vehicles.loadingMakes || _vehicles.loadingModels) ...[
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.xs,
+          AppSpacing.md,
+          MediaQuery.viewInsetsOf(context).bottom + AppSpacing.md,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                    borderRadius: BorderRadius.circular(AppRadii.pill),
+                  ),
+                ),
+              ),
               const SizedBox(height: AppSpacing.sm),
-              const LinearProgressIndicator(),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      context.l10n.catalogFilter,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              VehicleOptionDropdown(
+                label: context.l10n.catalogMake,
+                options: _vehicles.makes,
+                selected: _vehicles.selectedMake,
+                enabled: !_vehicles.loadingMakes,
+                onSelected: _vehicles.selectMake,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              VehicleOptionDropdown(
+                label: context.l10n.catalogModel,
+                options: _vehicles.models,
+                selected: _vehicles.selectedModel,
+                enabled:
+                    _vehicles.selectedMake != null && !_vehicles.loadingModels,
+                onSelected: _vehicles.selectModel,
+              ),
+              if (_vehicles.loadingMakes || _vehicles.loadingModels) ...[
+                const SizedBox(height: AppSpacing.sm),
+                const LinearProgressIndicator(),
+              ],
+              if (_vehicles.failure != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        context.l10n.catalogFilterOptionsError,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _vehicles.initialize,
+                      child: Text(context.l10n.catalogRetry),
+                    ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: AppSpacing.md),
+              Row(
+                children: [
+                  Expanded(
+                    child: _numberField(
+                      controller: _yearMin,
+                      label: context.l10n.catalogMinYear,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: _numberField(
+                      controller: _yearMax,
+                      label: context.l10n.catalogMaxYear,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Row(
+                children: [
+                  Expanded(
+                    child: _numberField(
+                      controller: _priceMin,
+                      label: context.l10n.catalogMinPrice,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: _numberField(
+                      controller: _priceMax,
+                      label: context.l10n.catalogMaxPrice,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () =>
+                          Navigator.pop(context, const CatalogFilter()),
+                      child: Text(context.l10n.catalogClearFilter),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    flex: 2,
+                    child: FilledButton.icon(
+                      onPressed: () => Navigator.pop(context, _filter),
+                      icon: const Icon(Icons.search),
+                      label: Text(context.l10n.catalogApplyFilter),
+                    ),
+                  ),
+                ],
+              ),
             ],
-            const SizedBox(height: AppSpacing.md),
-            TextField(
-              controller: _yearMin,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(
-                labelText: context.l10n.catalogMinYear,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            TextField(
-              controller: _priceMax,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: context.l10n.catalogMaxPrice,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, _filter),
-              child: Text(context.l10n.catalogApplyFilter),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, const CatalogFilter()),
-              child: Text(context.l10n.catalogClearFilter),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 
+  Widget _numberField({
+    required TextEditingController controller,
+    required String label,
+  }) => TextField(
+    controller: controller,
+    keyboardType: TextInputType.number,
+    textInputAction: TextInputAction.next,
+    decoration: InputDecoration(labelText: label),
+  );
+
   CatalogFilter get _filter => CatalogFilter(
     make: _vehicles.selectedMake?.name,
     model: _vehicles.selectedModel?.name,
     yearMin: int.tryParse(_yearMin.text),
+    yearMax: int.tryParse(_yearMax.text),
+    priceMin: num.tryParse(_priceMin.text),
     priceMax: num.tryParse(_priceMax.text),
   );
 }

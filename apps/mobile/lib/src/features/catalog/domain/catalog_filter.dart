@@ -14,4 +14,17 @@ final class CatalogFilter {
   final int? yearMax;
   final num? priceMin;
   final num? priceMax;
+
+  bool get isEmpty => activeValues.isEmpty;
+
+  int get activeCount => activeValues.length;
+
+  List<String> get activeValues => [
+    ?make,
+    ?model,
+    if (yearMin != null) '$yearMin+',
+    if (yearMax != null) '≤ $yearMax',
+    if (priceMin != null) '$priceMin+',
+    if (priceMax != null) '≤ $priceMax',
+  ];
 }
