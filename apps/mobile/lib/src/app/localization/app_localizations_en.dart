@@ -386,6 +386,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'When you consent, anonymous crash, performance, and usage events are sent to Firebase to improve app reliability. Phone numbers, email addresses, and sign-in tokens are not sent.';
 
   @override
+  String get maintenanceTitle => 'Maintenance in progress';
+
+  @override
+  String get maintenanceDescription =>
+      'Avtoline is temporarily unavailable. Please try again shortly.';
+
+  @override
+  String get updateRequiredTitle => 'Update required';
+
+  @override
+  String updateRequiredDescription(String version) {
+    return 'Update Avtoline to at least version $version to continue.';
+  }
+
+  @override
+  String get updateRequiredAction => 'Update app';
+
+  @override
   String get legalDataStorage =>
       'Sign-in tokens are stored in secure device storage; catalog images and public data may be cached temporarily for performance.';
 

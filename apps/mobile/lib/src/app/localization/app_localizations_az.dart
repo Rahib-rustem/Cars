@@ -384,6 +384,24 @@ class AppLocalizationsAz extends AppLocalizations {
       'Razılıq verdikdə tətbiqin sabitliyini yaxşılaşdırmaq üçün anonim qəza, performans və istifadə hadisələri Firebase-ə göndərilir. Telefon, e-poçt və giriş tokenləri göndərilmir.';
 
   @override
+  String get maintenanceTitle => 'Texniki xidmət aparılır';
+
+  @override
+  String get maintenanceDescription =>
+      'Avtoline qısa müddətə əlçatan deyil. Bir qədər sonra yenidən yoxlayın.';
+
+  @override
+  String get updateRequiredTitle => 'Yeniləmə tələb olunur';
+
+  @override
+  String updateRequiredDescription(String version) {
+    return 'Davam etmək üçün Avtoline tətbiqini ən azı $version versiyasına yeniləyin.';
+  }
+
+  @override
+  String get updateRequiredAction => 'Tətbiqi yenilə';
+
+  @override
   String get legalDataStorage =>
       'Giriş tokenləri cihazın təhlükəsiz yaddaşında saxlanılır; kataloq şəkilləri və ictimai məlumatlar performans üçün müvəqqəti keşlənə bilər.';
 

@@ -1,8 +1,13 @@
 import 'package:avtoline_mobile/src/app/avtoline_app.dart';
 import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/core/device/app_device.dart';
+import 'package:avtoline_mobile/src/core/device/app_device_provider.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/bootstrap/domain/app_config.dart';
+import 'package:avtoline_mobile/src/features/bootstrap/domain/app_config_repository.dart';
+import 'package:avtoline_mobile/src/features/bootstrap/application/app_config_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
@@ -23,10 +28,13 @@ void main() {
               AppEnvironment.development,
             ),
             authRepositoryProvider.overrideWithValue(_AnonymousRepository()),
+            appConfigRepositoryProvider.overrideWithValue(_ReadyConfig()),
+            appDeviceProvider.overrideWithValue(_Device()),
           ],
           child: const AvtolineApp(),
         ),
       );
+      await tester.pumpAndSettle();
 
       expect(find.text('Avtoline'), findsOneWidget);
       expect(find.text('Avtomobil dünyası bir ünvanda'), findsOneWidget);
@@ -43,6 +51,8 @@ void main() {
         overrides: [
           appEnvironmentProvider.overrideWithValue(AppEnvironment.production),
           authRepositoryProvider.overrideWithValue(_AnonymousRepository()),
+          appConfigRepositoryProvider.overrideWithValue(_ReadyConfig()),
+          appDeviceProvider.overrideWithValue(_Device()),
         ],
         child: const AvtolineApp(),
       ),
@@ -74,6 +84,8 @@ void main() {
           overrides: [
             appEnvironmentProvider.overrideWithValue(AppEnvironment.production),
             authRepositoryProvider.overrideWithValue(_AnonymousRepository()),
+            appConfigRepositoryProvider.overrideWithValue(_ReadyConfig()),
+            appDeviceProvider.overrideWithValue(_Device()),
           ],
           child: const AvtolineApp(),
         ),
@@ -83,6 +95,27 @@ void main() {
       expect(find.text(entry.value), findsOneWidget);
     });
   }
+}
+
+final class _ReadyConfig implements AppConfigRepository {
+  @override
+  Future<Result<AppConfig>> fetch({
+    required String platform,
+    required String appVersion,
+  }) async => const Success(
+    AppConfig(
+      platform: 'IOS',
+      minimumSupportedVersion: '1.0.0',
+      updateRequired: false,
+      maintenance: false,
+    ),
+  );
+}
+
+final class _Device implements AppDeviceProvider {
+  @override
+  Future<AppDevice> get() async =>
+      const AppDevice(id: 'test-device', platform: 'IOS', appVersion: '1.0.0');
 }
 
 final class _AnonymousRepository implements AuthRepository {

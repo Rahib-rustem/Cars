@@ -796,6 +796,36 @@ abstract class AppLocalizations {
   /// **'Razılıq verdikdə tətbiqin sabitliyini yaxşılaşdırmaq üçün anonim qəza, performans və istifadə hadisələri Firebase-ə göndərilir. Telefon, e-poçt və giriş tokenləri göndərilmir.'**
   String get telemetryConsentDescription;
 
+  /// No description provided for @maintenanceTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Texniki xidmət aparılır'**
+  String get maintenanceTitle;
+
+  /// No description provided for @maintenanceDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtoline qısa müddətə əlçatan deyil. Bir qədər sonra yenidən yoxlayın.'**
+  String get maintenanceDescription;
+
+  /// No description provided for @updateRequiredTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeniləmə tələb olunur'**
+  String get updateRequiredTitle;
+
+  /// No description provided for @updateRequiredDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Davam etmək üçün Avtoline tətbiqini ən azı {version} versiyasına yeniləyin.'**
+  String updateRequiredDescription(String version);
+
+  /// No description provided for @updateRequiredAction.
+  ///
+  /// In az, this message translates to:
+  /// **'Tətbiqi yenilə'**
+  String get updateRequiredAction;
+
   /// No description provided for @legalDataStorage.
   ///
   /// In az, this message translates to:

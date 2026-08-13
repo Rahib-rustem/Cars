@@ -13,6 +13,7 @@ import 'package:avtoline_mobile/src/features/notifications/application/notificat
 import 'package:avtoline_mobile/src/features/notifications/data/push_open_source.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 import 'package:avtoline_mobile/src/core/telemetry/telemetry_providers.dart';
+import 'package:avtoline_mobile/src/features/bootstrap/presentation/app_bootstrap_gate.dart';
 
 class AvtolineApp extends ConsumerStatefulWidget {
   const AvtolineApp({super.key});
@@ -37,9 +38,12 @@ class _AvtolineAppState extends ConsumerState<AvtolineApp>
   Future<void> _restoreAndStartNotifications() async {
     final session = ref.read(sessionControllerProvider);
     await session.restore();
+    if (!mounted) return;
     await ref.read(pushLifecycleCoordinatorProvider).start();
+    if (!mounted) return;
     final telemetry = ref.read(telemetryControllerProvider);
     await telemetry.initialize();
+    if (!mounted) return;
     _previousFlutterError = FlutterError.onError;
     _previousPlatformError = PlatformDispatcher.instance.onError;
     FlutterError.onError = (details) {
@@ -100,6 +104,8 @@ class _AvtolineAppState extends ConsumerState<AvtolineApp>
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: _resolveLocale,
+      builder: (context, child) =>
+          AppBootstrapGate(child: child ?? const SizedBox.shrink()),
       routerConfig: router,
     );
   }

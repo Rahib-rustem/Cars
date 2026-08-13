@@ -388,6 +388,24 @@ class AppLocalizationsRu extends AppLocalizations {
       'С вашего согласия анонимные данные о сбоях, производительности и использовании отправляются в Firebase для повышения стабильности. Телефон, электронная почта и токены входа не отправляются.';
 
   @override
+  String get maintenanceTitle => 'Проводятся технические работы';
+
+  @override
+  String get maintenanceDescription =>
+      'Avtoline временно недоступен. Повторите попытку немного позже.';
+
+  @override
+  String get updateRequiredTitle => 'Требуется обновление';
+
+  @override
+  String updateRequiredDescription(String version) {
+    return 'Чтобы продолжить, обновите Avtoline как минимум до версии $version.';
+  }
+
+  @override
+  String get updateRequiredAction => 'Обновить приложение';
+
+  @override
   String get legalDataStorage =>
       'Токены входа хранятся в защищённом хранилище устройства; изображения каталога и публичные данные могут временно кешироваться.';
 

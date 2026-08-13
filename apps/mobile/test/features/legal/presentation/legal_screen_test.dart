@@ -38,7 +38,9 @@ void main() {
 
     expect(find.text('Mobil tətbiqdə məlumat istifadəsi'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    await tester.scrollUntilVisible(find.text('Məxfilik siyasəti'), 200);
+    await tester.scrollUntilVisible(find.text('Məxfilik siyasəti'), 100);
+    await tester.ensureVisible(find.text('Məxfilik siyasəti'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Məxfilik siyasəti'));
     await tester.pump();
     expect(opener.opened?.path, '/sehifeler/mexfilik');
