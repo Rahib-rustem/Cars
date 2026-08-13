@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -77,6 +80,10 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> _initialize() async {
     draft = await _drafts.read(_ownerId) ?? const ListingDraft();
+    if (draft.submissionKey == null) {
+      draft = draft.copyWith(submissionKey: _newSubmissionKey());
+      await _persistDraft();
+    }
     loadingMakes = true;
     notifyListeners();
 
@@ -269,6 +276,12 @@ final class ListingFormController extends ChangeNotifier {
 
   static bool _contains(List<ListingCatalogOption> values, String? id) =>
       id != null && values.any((value) => value.id == id);
+
+  static String _newSubmissionKey() {
+    final random = Random.secure();
+    final bytes = List<int>.generate(24, (_) => random.nextInt(256));
+    return base64UrlEncode(bytes).replaceAll('=', '');
+  }
 
   Future<void> _persistDraft() {
     final snapshot = draft;

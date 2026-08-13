@@ -14,12 +14,13 @@ final class ListingRepositoryImpl implements ListingRepository {
   @override
   Future<Result<CarResponse>> save({
     required CreateCarRequest request,
+    required String submissionKey,
     int? listingId,
   }) async {
     try {
       return Success(
         listingId == null
-            ? await _remote.create(request)
+            ? await _remote.create(request, submissionKey)
             : await _remote.update(listingId, request),
       );
     } on Object catch (error) {

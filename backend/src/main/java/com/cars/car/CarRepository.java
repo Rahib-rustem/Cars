@@ -32,6 +32,11 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
 
     Optional<Car> findBySlug(String slug);
 
+    Optional<Car> findByMobileSubmissionUserIdAndMobileSubmissionKey(
+            Long userId,
+            String submissionKey
+    );
+
     boolean existsBySlug(String slug);
 
     @Modifying

@@ -335,6 +335,14 @@
       "post" : {
         "tags" : [ "Mobile listings" ],
         "operationId" : "createListing",
+        "parameters" : [ {
+          "name" : "Idempotency-Key",
+          "in" : "header",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
         "requestBody" : {
           "content" : {
             "application/json" : {

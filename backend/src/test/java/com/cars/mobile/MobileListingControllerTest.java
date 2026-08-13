@@ -20,12 +20,14 @@ class MobileListingControllerTest {
 
     private CarService carService;
     private MobileListingController controller;
+    private MobileListingSubmissionService submissionService;
     private User buyer;
 
     @BeforeEach
     void setUp() {
         carService = mock(CarService.class);
-        controller = new MobileListingController(carService);
+        submissionService = mock(MobileListingSubmissionService.class);
+        controller = new MobileListingController(carService, submissionService);
         buyer = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 
@@ -33,10 +35,15 @@ class MobileListingControllerTest {
     void createUsesTheSharedValidatedCarServiceBoundary() {
         var request = new CreateCarRequest();
         var response = CarResponse.builder().id(99L).build();
-        when(carService.createCar(request, buyer.getId())).thenReturn(response);
+        when(submissionService.create(request, buyer.getId(), "mobile-submit-key-0001"))
+                .thenReturn(response);
 
-        assertEquals(response, controller.createListing(buyer, request).getBody());
-        verify(carService).createCar(request, buyer.getId());
+        assertEquals(response, controller.createListing(
+                buyer,
+                "mobile-submit-key-0001",
+                request
+        ).getBody());
+        verify(submissionService).create(request, buyer.getId(), "mobile-submit-key-0001");
     }
 
     @Test
@@ -53,8 +60,17 @@ class MobileListingControllerTest {
     void anonymousAuthoringIsRejected() {
         ApiException error = assertThrows(
                 ApiException.class,
-                () -> controller.createListing(null, new CreateCarRequest())
+                () -> controller.createListing(null, "mobile-submit-key-0001", new CreateCarRequest())
         );
         assertEquals(ErrorCode.AUTH_UNAUTHORIZED, error.getErrorCode());
+    }
+
+    @Test
+    void invalidIdempotencyKeyIsRejectedBeforeCreation() {
+        ApiException error = assertThrows(
+                ApiException.class,
+                () -> controller.createListing(buyer, "short", new CreateCarRequest())
+        );
+        assertEquals(ErrorCode.VALIDATION_FAILED, error.getErrorCode());
     }
 }

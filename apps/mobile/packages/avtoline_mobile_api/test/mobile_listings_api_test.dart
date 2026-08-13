@@ -6,7 +6,7 @@ void main() {
   final instance = AvtolineMobileApi().getMobileListingsApi();
 
   group(MobileListingsApi, () {
-    //Future<CarResponse> createListing(CreateCarRequest createCarRequest) async
+    //Future<CarResponse> createListing(String idempotencyKey, CreateCarRequest createCarRequest) async
     test('test createListing', () async {
       // TODO
     });

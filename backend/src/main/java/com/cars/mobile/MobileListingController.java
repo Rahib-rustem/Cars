@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -36,6 +37,7 @@ public class MobileListingController {
     private static final int MAX_PAGE_SIZE = 50;
 
     private final CarService carService;
+    private final MobileListingSubmissionService submissionService;
 
     @GetMapping
     public ResponseEntity<MobileListingPageResponse> myListings(
@@ -67,9 +69,17 @@ public class MobileListingController {
     @PostMapping
     public ResponseEntity<CarResponse> createListing(
             @AuthenticationPrincipal User user,
+            @RequestHeader("Idempotency-Key") String submissionKey,
             @Valid @RequestBody CreateCarRequest request
     ) {
-        return ResponseEntity.ok(carService.createCar(request, requireUser(user).getId()));
+        if (!submissionKey.matches("^[A-Za-z0-9_-]{16,64}$")) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_FAILED);
+        }
+        return ResponseEntity.ok(submissionService.create(
+                request,
+                requireUser(user).getId(),
+                submissionKey
+        ));
     }
 
     @PutMapping("/{id}")

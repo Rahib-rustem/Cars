@@ -22,6 +22,7 @@ class MobileListingsApi {
   ///
   ///
   /// Parameters:
+  /// * [idempotencyKey]
   /// * [createCarRequest]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -33,6 +34,7 @@ class MobileListingsApi {
   /// Returns a [Future] containing a [Response] with a [CarResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<CarResponse>> createListing({
+    required String idempotencyKey,
     required CreateCarRequest createCarRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -44,7 +46,10 @@ class MobileListingsApi {
     final _path = r'/api/mobile/v1/listings';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        ...?headers,
+      },
       extra: <String, dynamic>{
         'secure': <Map<String, String>>[
           {'type': 'http', 'scheme': 'bearer', 'name': 'mobileBearerAuth'},

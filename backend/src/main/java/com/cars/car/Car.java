@@ -100,6 +100,12 @@ public class Car {
     private String contactPhone;
     private String contactEmail;
 
+    @Column(name = "mobile_submission_key", length = 64)
+    private String mobileSubmissionKey;
+
+    @Column(name = "mobile_submission_user_id")
+    private Long mobileSubmissionUserId;
+
     @Column(nullable = false)
     @Builder.Default
     private Integer viewCount = 0;

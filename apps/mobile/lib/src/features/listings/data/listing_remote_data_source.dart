@@ -1,7 +1,7 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
 abstract interface class ListingRemoteDataSource {
-  Future<CarResponse> create(CreateCarRequest request);
+  Future<CarResponse> create(CreateCarRequest request, String submissionKey);
 
   Future<CarResponse> update(int id, CreateCarRequest request);
 }
@@ -12,8 +12,14 @@ final class ApiListingRemoteDataSource implements ListingRemoteDataSource {
   final MobileListingsApi _api;
 
   @override
-  Future<CarResponse> create(CreateCarRequest request) async {
-    final value = (await _api.createListing(createCarRequest: request)).data;
+  Future<CarResponse> create(
+    CreateCarRequest request,
+    String submissionKey,
+  ) async {
+    final value = (await _api.createListing(
+      idempotencyKey: submissionKey,
+      createCarRequest: request,
+    )).data;
     if (value?.id == null) {
       throw const FormatException('Empty listing response');
     }

@@ -60,6 +60,7 @@ final class _Repository implements ListingRepository {
   @override
   Future<Result<CarResponse>> save({
     required CreateCarRequest request,
+    required String submissionKey,
     int? listingId,
   }) async => Success(CarResponse(id: 1));
 }

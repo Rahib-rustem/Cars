@@ -243,13 +243,27 @@ public class CarService {
 
     @Transactional
     public CarResponse createCar(CreateCarRequest request, Long userId) {
+        return createCar(request, userId, null);
+    }
+
+    @Transactional
+    public CarResponse createCar(CreateCarRequest request, Long userId, String mobileSubmissionKey) {
+        if (mobileSubmissionKey != null) {
+            var existing = carRepository.findByMobileSubmissionUserIdAndMobileSubmissionKey(
+                    userId,
+                    mobileSubmissionKey
+            );
+            if (existing.isPresent()) {
+                return CarResponse.from(existing.get());
+            }
+        }
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND, "id", userId));
         listingAbuseGuard.assertCanCreate(user, request);
         Dealer dealer = dealerRepository.findByUserId(userId).orElse(null);
         CarResponse created = dealer != null
-                ? saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true)
-                : saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true);
+                ? saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey)
+                : saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey);
         listingAbuseGuard.recordCreate(userId);
         return created;
     }
@@ -264,6 +278,18 @@ public class CarService {
             User owner,
             CarStatus status,
             boolean notifyReview
+    ) {
+        return saveNewCar(request, dealer, owner, status, notifyReview, null, null);
+    }
+
+    private CarResponse saveNewCar(
+            CreateCarRequest request,
+            Dealer dealer,
+            User owner,
+            CarStatus status,
+            boolean notifyReview,
+            Long mobileSubmissionUserId,
+            String mobileSubmissionKey
     ) {
         boolean byOrder = effectiveAvailableByOrder(request, dealer);
         validateConditionFlags(request);
@@ -309,6 +335,8 @@ public class CarService {
                 .contactName(contactName)
                 .contactPhone(contactPhone)
                 .contactEmail(trimToNull(request.getContactEmail()))
+                .mobileSubmissionUserId(mobileSubmissionUserId)
+                .mobileSubmissionKey(mobileSubmissionKey)
                 .isOfficial(isOfficialDealerListing(dealer, request.getMake()))
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
@@ -325,7 +353,10 @@ public class CarService {
                 .build();
 
         // Save first to get the ID, then generate the slug with it
-        car = carRepository.save(car);
+        // Flush the mobile idempotency constraint before media/storage side effects.
+        car = mobileSubmissionKey == null
+                ? carRepository.save(car)
+                : carRepository.saveAndFlush(car);
         car.setSlug(slugService.generateCarSlug(car.getMake(), car.getModel(), car.getYear(), car.getId()));
         car = carRepository.save(car);
         attachMedia(car, request.getImageUrls(), request.getVideoUrl(), request.getImageDimensions());

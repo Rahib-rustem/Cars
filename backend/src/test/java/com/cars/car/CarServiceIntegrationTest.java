@@ -141,6 +141,20 @@ class CarServiceIntegrationTest {
         assertEquals(ErrorCode.LISTING_DUPLICATE, ex.getErrorCode());
     }
 
+    @Test
+    void createCar_sameMobileSubmissionKey_returnsOriginalListing() {
+        User seller = newBuyer();
+        CreateCarRequest request = validRequest();
+        String submissionKey = "mobile-submit-key-" + System.nanoTime();
+
+        CarResponse first = carService.createCar(request, seller.getId(), submissionKey);
+        createdCarIds.add(first.getId());
+        CarResponse retried = carService.createCar(request, seller.getId(), submissionKey);
+
+        assertEquals(first.getId(), retried.getId());
+        assertEquals(1, carRepository.countByOwnerId(seller.getId()));
+    }
+
     // ─── Visibility ─────────────────────────────────────────────────────────
 
     @Test

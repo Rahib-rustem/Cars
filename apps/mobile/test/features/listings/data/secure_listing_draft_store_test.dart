@@ -69,7 +69,7 @@ void main() {
   test('deletes incompatible draft schema instead of guessing', () async {
     const storage = FlutterSecureStorage();
     FlutterSecureStorage.setMockInitialValues({
-      'listing_draft_v5_owner_42': jsonEncode({
+      'listing_draft_v6_owner_42': jsonEncode({
         'schemaVersion': SecureListingDraftStore.schemaVersion + 1,
         'draft': <String, Object?>{'makeId': 'bmw'},
       }),
@@ -77,18 +77,18 @@ void main() {
     final store = SecureListingDraftStore(storage);
 
     expect(await store.read(42), isNull);
-    expect(await storage.read(key: 'listing_draft_v5_owner_42'), isNull);
+    expect(await storage.read(key: 'listing_draft_v6_owner_42'), isNull);
   });
 
   test('deletes corrupted draft without surfacing a startup failure', () async {
     const storage = FlutterSecureStorage();
     FlutterSecureStorage.setMockInitialValues({
-      'listing_draft_v5_owner_42': '{not-json',
+      'listing_draft_v6_owner_42': '{not-json',
     });
     final store = SecureListingDraftStore(storage);
 
     expect(await store.read(42), isNull);
-    expect(await storage.read(key: 'listing_draft_v5_owner_42'), isNull);
+    expect(await storage.read(key: 'listing_draft_v6_owner_42'), isNull);
   });
 
   test('removes the previous schema key during migration', () async {
@@ -98,6 +98,7 @@ void main() {
       'listing_draft_v2_owner_42': '{}',
       'listing_draft_v3_owner_42': '{}',
       'listing_draft_v4_owner_42': '{}',
+      'listing_draft_v5_owner_42': '{}',
     });
     final store = SecureListingDraftStore(storage);
 
@@ -106,5 +107,6 @@ void main() {
     expect(await storage.read(key: 'listing_draft_v2_owner_42'), isNull);
     expect(await storage.read(key: 'listing_draft_v3_owner_42'), isNull);
     expect(await storage.read(key: 'listing_draft_v4_owner_42'), isNull);
+    expect(await storage.read(key: 'listing_draft_v5_owner_42'), isNull);
   });
 }

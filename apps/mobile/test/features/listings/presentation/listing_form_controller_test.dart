@@ -47,6 +47,7 @@ void main() {
     await controller.initialize();
 
     expect(controller.draft.modelName, 'X5');
+    expect(controller.draft.submissionKey, hasLength(32));
     expect(controller.canContinueVehicleStep, isTrue);
   });
 

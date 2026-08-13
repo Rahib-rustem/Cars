@@ -46,6 +46,7 @@ final class ListingSubmitController extends ChangeNotifier {
     try {
       final result = await _repository.save(
         request: _mapper.map(draft),
+        submissionKey: draft.submissionKey!,
         listingId: draft.listingId,
       );
       switch (result) {

@@ -6,6 +6,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_sel
 
 final class ListingDraft {
   const ListingDraft({
+    this.submissionKey,
     this.listingId,
     this.makeId,
     this.makeName,
@@ -18,6 +19,7 @@ final class ListingDraft {
     this.media = const [],
   });
 
+  final String? submissionKey;
   final int? listingId;
   final String? makeId;
   final String? makeName;
@@ -33,6 +35,7 @@ final class ListingDraft {
       listingId == null && makeId == null && modelId == null && year == null;
 
   ListingDraft copyWith({
+    String? submissionKey,
     int? listingId,
     String? makeId,
     String? makeName,
@@ -49,6 +52,7 @@ final class ListingDraft {
     List<ListingMediaDraftItem>? media,
   }) {
     return ListingDraft(
+      submissionKey: submissionKey ?? this.submissionKey,
       listingId: listingId ?? this.listingId,
       makeId: clearMake ? null : makeId ?? this.makeId,
       makeName: clearMake ? null : makeName ?? this.makeName,
@@ -80,6 +84,7 @@ final class ListingDraft {
   );
 
   Map<String, Object?> toJson() => {
+    'submissionKey': submissionKey,
     'listingId': listingId,
     'makeId': makeId,
     'makeName': makeName,
@@ -94,6 +99,7 @@ final class ListingDraft {
 
   factory ListingDraft.fromJson(Map<String, Object?> json) {
     return ListingDraft(
+      submissionKey: json['submissionKey'] as String?,
       listingId: json['listingId'] as int?,
       makeId: json['makeId'] as String?,
       makeName: json['makeName'] as String?,

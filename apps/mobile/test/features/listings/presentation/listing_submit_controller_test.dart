@@ -55,6 +55,7 @@ void main() {
 }
 
 final _validDraft = ListingDraft(
+  submissionKey: 'mobile-submit-key-0001',
   makeName: 'BMW',
   modelName: 'X5',
   year: 2024,
@@ -98,6 +99,7 @@ final class _Repository implements ListingRepository {
   @override
   Future<Result<CarResponse>> save({
     required CreateCarRequest request,
+    required String submissionKey,
     int? listingId,
   }) {
     calls++;
