@@ -9,8 +9,9 @@ final class SecureListingDraftStore implements ListingDraftStore {
   SecureListingDraftStore(this._storage, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
-  static const schemaVersion = 1;
-  static const _keyPrefix = 'listing_draft_v1_owner_';
+  static const schemaVersion = 2;
+  static const _keyPrefix = 'listing_draft_v2_owner_';
+  static const _legacyKeyPrefix = 'listing_draft_v1_owner_';
 
   final FlutterSecureStorage _storage;
   final DateTime Function() _clock;
@@ -19,7 +20,10 @@ final class SecureListingDraftStore implements ListingDraftStore {
   Future<ListingDraft?> read(int ownerId) async {
     final key = _key(ownerId);
     final encoded = await _storage.read(key: key);
-    if (encoded == null) return null;
+    if (encoded == null) {
+      await _storage.delete(key: '$_legacyKeyPrefix$ownerId');
+      return null;
+    }
 
     try {
       final envelope = jsonDecode(encoded) as Map<String, Object?>;

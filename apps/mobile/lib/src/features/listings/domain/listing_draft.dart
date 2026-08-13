@@ -1,4 +1,5 @@
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingDraft {
   const ListingDraft({
@@ -8,6 +9,7 @@ final class ListingDraft {
     this.modelId,
     this.modelName,
     this.year,
+    this.vehicle = const ListingVehicleSelection(),
   });
 
   final int? listingId;
@@ -16,6 +18,7 @@ final class ListingDraft {
   final String? modelId;
   final String? modelName;
   final int? year;
+  final ListingVehicleSelection vehicle;
 
   bool get isEmpty =>
       listingId == null && makeId == null && modelId == null && year == null;
@@ -30,6 +33,8 @@ final class ListingDraft {
     bool clearMake = false,
     bool clearModel = false,
     bool clearYear = false,
+    ListingVehicleSelection? vehicle,
+    bool clearVehicle = false,
   }) {
     return ListingDraft(
       listingId: listingId ?? this.listingId,
@@ -38,6 +43,9 @@ final class ListingDraft {
       modelId: clearMake || clearModel ? null : modelId ?? this.modelId,
       modelName: clearMake || clearModel ? null : modelName ?? this.modelName,
       year: clearYear ? null : year ?? this.year,
+      vehicle: clearVehicle
+          ? const ListingVehicleSelection()
+          : vehicle ?? this.vehicle,
     );
   }
 
@@ -46,12 +54,14 @@ final class ListingDraft {
     makeName: option?.name,
     clearMake: option == null,
     clearModel: true,
+    clearVehicle: true,
   );
 
   ListingDraft selectModel(ListingCatalogOption? option) => copyWith(
     modelId: option?.id,
     modelName: option?.name,
     clearModel: option == null,
+    clearVehicle: true,
   );
 
   Map<String, Object?> toJson() => {
@@ -61,6 +71,7 @@ final class ListingDraft {
     'modelId': modelId,
     'modelName': modelName,
     'year': year,
+    'vehicle': vehicle.toJson(),
   };
 
   factory ListingDraft.fromJson(Map<String, Object?> json) {
@@ -71,6 +82,12 @@ final class ListingDraft {
       modelId: json['modelId'] as String?,
       modelName: json['modelName'] as String?,
       year: json['year'] as int?,
+      vehicle: switch (json['vehicle']) {
+        final Map<String, Object?> value => ListingVehicleSelection.fromJson(
+          value,
+        ),
+        _ => const ListingVehicleSelection(),
+      },
     );
   }
 }
