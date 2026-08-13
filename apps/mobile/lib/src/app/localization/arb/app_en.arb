@@ -82,5 +82,21 @@
   "inquiriesMessageHint": "Write a message",
   "inquiriesSend": "Send",
   "inquiriesSendError": "Message could not be sent. Try again.",
-  "inquiriesContactSeller": "Message seller"
+  "inquiriesContactSeller": "Message seller",
+  "profileTitle": "Profile",
+  "profileFirstName": "First name",
+  "profileLastName": "Last name",
+  "profileEmail": "Email",
+  "profilePhone": "Mobile number",
+  "profileSave": "Save changes",
+  "profileSaved": "Profile details updated.",
+  "profileNameTooLong": "First and last names cannot exceed 80 characters.",
+  "profileNameInvalid": "The first or last name contains invalid characters.",
+  "profileEmailInvalid": "Enter a valid email address.",
+  "profileEmailInUse": "This email is already used by another account.",
+  "profileNetworkError": "Check your connection and try again.",
+  "profileSaveError": "Profile could not be updated. Try again.",
+  "profileListingsTotal": "All listings",
+  "profileListingsActive": "Active",
+  "profileListingsPending": "In review"
 }

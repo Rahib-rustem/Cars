@@ -567,6 +567,102 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Satıcıya yaz'**
   String get inquiriesContactSeller;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Profil'**
+  String get profileTitle;
+
+  /// No description provided for @profileFirstName.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad'**
+  String get profileFirstName;
+
+  /// No description provided for @profileLastName.
+  ///
+  /// In az, this message translates to:
+  /// **'Soyad'**
+  String get profileLastName;
+
+  /// No description provided for @profileEmail.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt'**
+  String get profileEmail;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Mobil nömrə'**
+  String get profilePhone;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyişiklikləri yadda saxla'**
+  String get profileSave;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Profil məlumatları yeniləndi.'**
+  String get profileSaved;
+
+  /// No description provided for @profileNameTooLong.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad və soyad 80 simvoldan uzun ola bilməz.'**
+  String get profileNameTooLong;
+
+  /// No description provided for @profileNameInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad və soyadda uyğun olmayan simvollar var.'**
+  String get profileNameInvalid;
+
+  /// No description provided for @profileEmailInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Düzgün e-poçt ünvanı daxil edin.'**
+  String get profileEmailInvalid;
+
+  /// No description provided for @profileEmailInUse.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu e-poçt başqa hesabda istifadə olunur.'**
+  String get profileEmailInUse;
+
+  /// No description provided for @profileNetworkError.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəbəkə bağlantısını yoxlayıb yenidən cəhd edin.'**
+  String get profileNetworkError;
+
+  /// No description provided for @profileSaveError.
+  ///
+  /// In az, this message translates to:
+  /// **'Profil yenilənmədi. Yenidən cəhd edin.'**
+  String get profileSaveError;
+
+  /// No description provided for @profileListingsTotal.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün elanlar'**
+  String get profileListingsTotal;
+
+  /// No description provided for @profileListingsActive.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv'**
+  String get profileListingsActive;
+
+  /// No description provided for @profileListingsPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Yoxlamada'**
+  String get profileListingsPending;
 }
 
 class _AppLocalizationsDelegate

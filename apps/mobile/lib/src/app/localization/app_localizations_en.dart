@@ -258,4 +258,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Message seller';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileFirstName => 'First name';
+
+  @override
+  String get profileLastName => 'Last name';
+
+  @override
+  String get profileEmail => 'Email';
+
+  @override
+  String get profilePhone => 'Mobile number';
+
+  @override
+  String get profileSave => 'Save changes';
+
+  @override
+  String get profileSaved => 'Profile details updated.';
+
+  @override
+  String get profileNameTooLong =>
+      'First and last names cannot exceed 80 characters.';
+
+  @override
+  String get profileNameInvalid =>
+      'The first or last name contains invalid characters.';
+
+  @override
+  String get profileEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get profileEmailInUse =>
+      'This email is already used by another account.';
+
+  @override
+  String get profileNetworkError => 'Check your connection and try again.';
+
+  @override
+  String get profileSaveError => 'Profile could not be updated. Try again.';
+
+  @override
+  String get profileListingsTotal => 'All listings';
+
+  @override
+  String get profileListingsActive => 'Active';
+
+  @override
+  String get profileListingsPending => 'In review';
 }

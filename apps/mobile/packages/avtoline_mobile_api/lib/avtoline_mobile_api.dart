@@ -8,6 +8,7 @@ export 'package:avtoline_mobile_api/src/auth/basic_auth.dart';
 export 'package:avtoline_mobile_api/src/auth/bearer_auth.dart';
 export 'package:avtoline_mobile_api/src/auth/oauth.dart';
 
+export 'package:avtoline_mobile_api/src/api/mobile_account_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_auth_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_bootstrap_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_catalog_controller_api.dart';
@@ -16,6 +17,8 @@ export 'package:avtoline_mobile_api/src/api/mobile_favorites_controller_api.dart
 export 'package:avtoline_mobile_api/src/api/mobile_inquiry_controller_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_media_api.dart';
 
+export 'package:avtoline_mobile_api/src/model/account_profile_update_request.dart';
+export 'package:avtoline_mobile_api/src/model/account_summary_response.dart';
 export 'package:avtoline_mobile_api/src/model/auth_response.dart';
 export 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 export 'package:avtoline_mobile_api/src/model/device_registration_response.dart';

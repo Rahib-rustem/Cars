@@ -82,5 +82,21 @@
   "inquiriesMessageHint": "Напишите сообщение",
   "inquiriesSend": "Отправить",
   "inquiriesSendError": "Не удалось отправить сообщение. Повторите попытку.",
-  "inquiriesContactSeller": "Написать продавцу"
+  "inquiriesContactSeller": "Написать продавцу",
+  "profileTitle": "Профиль",
+  "profileFirstName": "Имя",
+  "profileLastName": "Фамилия",
+  "profileEmail": "Электронная почта",
+  "profilePhone": "Номер телефона",
+  "profileSave": "Сохранить изменения",
+  "profileSaved": "Данные профиля обновлены.",
+  "profileNameTooLong": "Имя и фамилия не могут превышать 80 символов.",
+  "profileNameInvalid": "Имя или фамилия содержит недопустимые символы.",
+  "profileEmailInvalid": "Введите корректный адрес электронной почты.",
+  "profileEmailInUse": "Эта почта уже используется другим аккаунтом.",
+  "profileNetworkError": "Проверьте подключение и повторите попытку.",
+  "profileSaveError": "Не удалось обновить профиль. Повторите попытку.",
+  "profileListingsTotal": "Все объявления",
+  "profileListingsActive": "Активные",
+  "profileListingsPending": "На проверке"
 }

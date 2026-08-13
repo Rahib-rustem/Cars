@@ -13,6 +13,9 @@
     "name" : "Mobile auth",
     "description" : "Native OTP and Bearer-token session lifecycle"
   }, {
+    "name" : "Mobile account",
+    "description" : "Native account profile operations"
+  }, {
     "name" : "Mobile media",
     "description" : "Authenticated presign, direct PUT, and confirmation contract"
   }, {
@@ -839,6 +842,56 @@
         }
       }
     },
+    "/api/mobile/v1/account/profile" : {
+      "get" : {
+        "tags" : [ "Mobile account" ],
+        "operationId" : "profile",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountSummaryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      },
+      "put" : {
+        "tags" : [ "Mobile account" ],
+        "operationId" : "updateProfile",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AccountProfileUpdateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountSummaryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/devices/{deviceId}" : {
       "delete" : {
         "tags" : [ "Mobile devices" ],
@@ -866,6 +919,44 @@
   },
   "components" : {
     "schemas" : {
+      "AccountProfileUpdateRequest" : {
+        "type" : "object",
+        "properties" : {
+          "firstName" : {
+            "maxLength" : 80,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "lastName" : {
+            "maxLength" : 80,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "email" : {
+            "maxLength" : 255,
+            "minLength" : 0,
+            "type" : "string"
+          }
+        }
+      },
+      "AccountSummaryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "userId" : { "type" : "integer", "format" : "int64" },
+          "phone" : { "type" : "string" },
+          "email" : { "type" : "string" },
+          "firstName" : { "type" : "string" },
+          "lastName" : { "type" : "string" },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "BUYER", "DEALER", "ADMIN" ]
+          },
+          "activeListings" : { "type" : "integer", "format" : "int64" },
+          "pendingListings" : { "type" : "integer", "format" : "int64" },
+          "totalListings" : { "type" : "integer", "format" : "int64" },
+          "canDeleteAccount" : { "type" : "boolean" }
+        }
+      },
       "FavoriteStatusResponse" : {
         "type" : "object",
         "properties" : {

@@ -259,4 +259,53 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Satıcıya yaz';
+
+  @override
+  String get profileTitle => 'Profil';
+
+  @override
+  String get profileFirstName => 'Ad';
+
+  @override
+  String get profileLastName => 'Soyad';
+
+  @override
+  String get profileEmail => 'E-poçt';
+
+  @override
+  String get profilePhone => 'Mobil nömrə';
+
+  @override
+  String get profileSave => 'Dəyişiklikləri yadda saxla';
+
+  @override
+  String get profileSaved => 'Profil məlumatları yeniləndi.';
+
+  @override
+  String get profileNameTooLong => 'Ad və soyad 80 simvoldan uzun ola bilməz.';
+
+  @override
+  String get profileNameInvalid => 'Ad və soyadda uyğun olmayan simvollar var.';
+
+  @override
+  String get profileEmailInvalid => 'Düzgün e-poçt ünvanı daxil edin.';
+
+  @override
+  String get profileEmailInUse => 'Bu e-poçt başqa hesabda istifadə olunur.';
+
+  @override
+  String get profileNetworkError =>
+      'Şəbəkə bağlantısını yoxlayıb yenidən cəhd edin.';
+
+  @override
+  String get profileSaveError => 'Profil yenilənmədi. Yenidən cəhd edin.';
+
+  @override
+  String get profileListingsTotal => 'Bütün elanlar';
+
+  @override
+  String get profileListingsActive => 'Aktiv';
+
+  @override
+  String get profileListingsPending => 'Yoxlamada';
 }

@@ -10,6 +10,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link
 import 'package:avtoline_mobile/src/features/auth/presentation/otp/otp_screen.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_screen.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiry_detail_screen.dart';
+import 'package:avtoline_mobile/src/features/profile/presentation/profile_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -92,4 +93,13 @@ class InquiryDetailRoute extends GoRouteData with $InquiryDetailRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       InquiryDetailScreen(inquiryId: inquiryId);
+}
+
+@TypedGoRoute<ProfileRoute>(path: '/profile')
+class ProfileRoute extends GoRouteData with $ProfileRoute {
+  const ProfileRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ProfileScreen();
 }

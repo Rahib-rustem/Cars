@@ -1,0 +1,30 @@
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+
+abstract interface class ProfileRemoteDataSource {
+  Future<AccountSummaryResponse> getProfile();
+  Future<AccountSummaryResponse> updateProfile(
+    AccountProfileUpdateRequest request,
+  );
+}
+
+final class ApiProfileRemoteDataSource implements ProfileRemoteDataSource {
+  const ApiProfileRemoteDataSource(this._api);
+
+  final MobileAccountApi _api;
+
+  @override
+  Future<AccountSummaryResponse> getProfile() async =>
+      _require((await _api.profile()).data);
+
+  @override
+  Future<AccountSummaryResponse> updateProfile(
+    AccountProfileUpdateRequest request,
+  ) async => _require(
+    (await _api.updateProfile(accountProfileUpdateRequest: request)).data,
+  );
+
+  AccountSummaryResponse _require(AccountSummaryResponse? value) {
+    if (value == null) throw const FormatException('Empty profile response');
+    return value;
+  }
+}

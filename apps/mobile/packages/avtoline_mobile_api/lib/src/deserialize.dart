@@ -1,3 +1,5 @@
+import 'package:avtoline_mobile_api/src/model/account_profile_update_request.dart';
+import 'package:avtoline_mobile_api/src/model/account_summary_response.dart';
 import 'package:avtoline_mobile_api/src/model/auth_response.dart';
 import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
@@ -47,6 +49,12 @@ ReturnType deserialize<ReturnType, BaseType>(
       return (valueString == 'true' || valueString == '1') as ReturnType;
     case 'double':
       return (value is double ? value : double.parse('$value')) as ReturnType;
+    case 'AccountProfileUpdateRequest':
+      return AccountProfileUpdateRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AccountSummaryResponse':
+      return AccountSummaryResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'AuthResponse':
       return AuthResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ConfirmUploadRequest':

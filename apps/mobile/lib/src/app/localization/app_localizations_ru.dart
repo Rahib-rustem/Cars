@@ -258,4 +258,58 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Написать продавцу';
+
+  @override
+  String get profileTitle => 'Профиль';
+
+  @override
+  String get profileFirstName => 'Имя';
+
+  @override
+  String get profileLastName => 'Фамилия';
+
+  @override
+  String get profileEmail => 'Электронная почта';
+
+  @override
+  String get profilePhone => 'Номер телефона';
+
+  @override
+  String get profileSave => 'Сохранить изменения';
+
+  @override
+  String get profileSaved => 'Данные профиля обновлены.';
+
+  @override
+  String get profileNameTooLong =>
+      'Имя и фамилия не могут превышать 80 символов.';
+
+  @override
+  String get profileNameInvalid =>
+      'Имя или фамилия содержит недопустимые символы.';
+
+  @override
+  String get profileEmailInvalid =>
+      'Введите корректный адрес электронной почты.';
+
+  @override
+  String get profileEmailInUse =>
+      'Эта почта уже используется другим аккаунтом.';
+
+  @override
+  String get profileNetworkError =>
+      'Проверьте подключение и повторите попытку.';
+
+  @override
+  String get profileSaveError =>
+      'Не удалось обновить профиль. Повторите попытку.';
+
+  @override
+  String get profileListingsTotal => 'Все объявления';
+
+  @override
+  String get profileListingsActive => 'Активные';
+
+  @override
+  String get profileListingsPending => 'На проверке';
 }

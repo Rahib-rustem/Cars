@@ -7,6 +7,7 @@ import 'package:avtoline_mobile_api/src/auth/api_key_auth.dart';
 import 'package:avtoline_mobile_api/src/auth/basic_auth.dart';
 import 'package:avtoline_mobile_api/src/auth/bearer_auth.dart';
 import 'package:avtoline_mobile_api/src/auth/oauth.dart';
+import 'package:avtoline_mobile_api/src/api/mobile_account_api.dart';
 import 'package:avtoline_mobile_api/src/api/mobile_auth_api.dart';
 import 'package:avtoline_mobile_api/src/api/mobile_bootstrap_api.dart';
 import 'package:avtoline_mobile_api/src/api/mobile_catalog_controller_api.dart';
@@ -82,6 +83,12 @@ class AvtolineMobileApi {
               .apiKeys[name] =
           apiKey;
     }
+  }
+
+  /// Get MobileAccountApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  MobileAccountApi getMobileAccountApi() {
+    return MobileAccountApi(dio);
   }
 
   /// Get MobileAuthApi instance, base route and serializer can be overridden by a given but be careful,

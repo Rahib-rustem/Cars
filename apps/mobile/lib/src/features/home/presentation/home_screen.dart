@@ -52,6 +52,12 @@ class HomeScreen extends ConsumerWidget {
                       label: Text(context.l10n.inquiriesTitle),
                     ),
                     const SizedBox(height: AppSpacing.sm),
+                    OutlinedButton.icon(
+                      onPressed: () => const ProfileRoute().push<void>(context),
+                      icon: const Icon(Icons.person_outline),
+                      label: Text(context.l10n.profileTitle),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
                     Text(
                       context.l10n.authSignedInAs(session.user!.phone),
                       textAlign: TextAlign.center,
