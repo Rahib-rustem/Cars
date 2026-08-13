@@ -35,6 +35,29 @@ void main() {
     },
   );
 
+  testWidgets('login keeps home in navigation history', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('az')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appEnvironmentProvider.overrideWithValue(AppEnvironment.production),
+          authRepositoryProvider.overrideWithValue(_AnonymousRepository()),
+        ],
+        child: const AvtolineApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Daxil ol'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BackButton), findsOneWidget);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Avtomobil dünyası bir ünvanda'), findsOneWidget);
+  });
+
   for (final entry in const {
     'az': 'Elanlara bax',
     'ru': 'Смотреть объявления',

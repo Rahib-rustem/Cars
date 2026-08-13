@@ -58,7 +58,7 @@ class HomeScreen extends ConsumerWidget {
                     const Center(child: CircularProgressIndicator())
                   else
                     OutlinedButton(
-                      onPressed: () => const OtpRoute().go(context),
+                      onPressed: () => const OtpRoute().push<void>(context),
                       child: Text(context.l10n.authSignIn),
                     ),
                 ],
