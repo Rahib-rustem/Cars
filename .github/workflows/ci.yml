@@ -74,6 +74,8 @@ jobs:
         run: flutter pub get
       - name: Audit mobile dependency health
         run: dart scripts/audit-mobile-dependencies.dart
+      - name: Verify privacy-safe telemetry configuration
+        run: scripts/verify-mobile-privacy-config.sh
       - name: Verify generated localization and routes
         working-directory: apps/mobile
         run: |
@@ -169,6 +171,10 @@ jobs:
       - name: Resolve mobile dependencies
         working-directory: apps/mobile
         run: flutter pub get
+      - name: Verify branded assets are reproducible
+        run: |
+          scripts/generate-mobile-brand-assets.sh
+          git diff --exit-code -- apps/mobile/assets/branding apps/mobile/android/app/src/main/res apps/mobile/ios/Runner/Assets.xcassets
       - name: Build iOS development simulator app
         working-directory: apps/mobile
         run: flutter build ios --simulator --debug --flavor dev --target lib/main_dev.dart
