@@ -15,6 +15,7 @@ class ListingVehicleSection extends StatelessWidget {
     required this.controller,
     this.modelKey,
     this.detailsKey,
+    this.detailsBottomKey,
     super.key,
   });
 
@@ -23,6 +24,12 @@ class ListingVehicleSection extends StatelessWidget {
   /// Anchors used by the screen to auto-scroll once these blocks appear.
   final Key? modelKey;
   final Key? detailsKey;
+
+  /// Marks the current bottom of the vehicle-detail fields — the screen
+  /// re-scrolls here every time a new field in the cascade (body type,
+  /// generation, fuel, ...) auto-fills, since that block keeps growing
+  /// well after [detailsKey] alone would have already been scrolled to.
+  final Key? detailsBottomKey;
 
   @override
   Widget build(BuildContext context) {
@@ -119,6 +126,9 @@ class ListingVehicleSection extends StatelessWidget {
                     child: _VehicleDetailFields(controller: controller),
                   ),
           ),
+          // Zero-size — purely a scroll target for detailsBottomKey, not
+          // part of the visible layout.
+          SizedBox.shrink(key: detailsBottomKey),
         ],
         if (controller.failure != null) ...[
           const SizedBox(height: AppSpacing.md),

@@ -299,8 +299,14 @@ class _MediaTile extends StatelessWidget {
               child: Center(
                 child: SizedBox.square(
                   dimension: 28,
-                  child: CircularProgressIndicator(
-                    value: item.progress,
+                  // Indeterminate (no `value`) — a determinate ring at
+                  // progress 0 (the common case: the simulated guest
+                  // delay never reports real progress, and even a real
+                  // upload starts at 0) draws almost nothing and never
+                  // animates, which read as "no spinner at all". This
+                  // spins continuously regardless of actual progress,
+                  // same as web's plain Spinner.
+                  child: const CircularProgressIndicator(
                     strokeWidth: 2,
                     color: Colors.white,
                   ),

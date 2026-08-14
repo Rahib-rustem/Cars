@@ -8,6 +8,7 @@ import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/otp/widgets/inline_otp_sheet.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_section.dart';
@@ -50,6 +51,7 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
   Timer? _pendingReveal;
   final _modelKey = GlobalKey();
   final _detailsKey = GlobalKey();
+  final _detailsBottomKey = GlobalKey();
   final _appearanceKey = GlobalKey();
   final _extrasKey = GlobalKey();
   final _mediaKey = GlobalKey();
@@ -177,6 +179,22 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
 
     if (draft.makeId != null) _reveal('model', _modelKey);
     if (draft.year != null) _reveal('details', _detailsKey);
+    // The vehicle-details block (body type, generation, fuel, gear,
+    // transmission, modification) keeps growing as the auto-select
+    // cascade fills each one in, well after 'details' above has already
+    // fired once — without this, the view only ever scrolls to the top
+    // of that block and then never follows it down as it grows, leaving
+    // later fields to appear below the fold with no visual cue. Each
+    // distinct combination of answered fields is a fresh id, so every
+    // real step in the cascade gets its own scroll to the block's
+    // current bottom, same debounced/animated way every other reveal
+    // does.
+    if (draft.year != null) {
+      _reveal(
+        'details-${_vehicleSignature(draft.vehicle)}',
+        _detailsBottomKey,
+      );
+    }
     if (vehicleReady) _reveal('appearance', _appearanceKey);
     if (appearanceReady) _reveal('extras', _extrasKey);
     if (appearanceReady) _reveal('media', _mediaKey);
@@ -201,6 +219,7 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                   controller: controller,
                   modelKey: _modelKey,
                   detailsKey: _detailsKey,
+                  detailsBottomKey: _detailsBottomKey,
                 ),
                 if (vehicleReady) ...[
                   const SizedBox(height: AppSpacing.lg),
@@ -304,3 +323,16 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
       ? context.l10n.listingCreateTitle
       : context.l10n.listingEditTitle;
 }
+
+/// A cheap key for "has anything about the vehicle's spec selection
+/// changed" — every distinct combination of answers is a distinct string,
+/// which is exactly what [_ListingFormScreenState._reveal] needs to fire a
+/// fresh scroll on each real step of the auto-select cascade.
+String _vehicleSignature(ListingVehicleSelection vehicle) => [
+  vehicle.categoryId,
+  vehicle.generationId,
+  vehicle.fuelTypeId,
+  vehicle.gearId,
+  vehicle.transmissionId,
+  vehicle.modificationId,
+].join('|');
