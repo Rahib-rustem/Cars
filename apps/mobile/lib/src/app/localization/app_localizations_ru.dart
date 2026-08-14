@@ -60,6 +60,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogModel => 'Модель';
 
   @override
+  String get catalogAllOtherMakes => 'Все остальные марки';
+
+  @override
+  String get catalogAllModels => 'Все модели';
+
+  @override
   String get catalogMinYear => 'Минимальный год';
 
   @override
@@ -566,7 +572,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingColor => 'Цвет';
 
   @override
-  String get listingContactName => 'Контактное лицо';
+  String get listingContactName => 'Ваше имя';
 
   @override
   String get listingContactPhone => 'Телефон (+994XXXXXXXXX)';
@@ -678,6 +684,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingMediaUploadAll => 'Загрузить всё';
+
+  @override
+  String get listingMediaPrimaryPhoto => 'Главное фото';
 
   @override
   String get listingMediaRemove => 'Удалить';

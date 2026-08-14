@@ -14,6 +14,7 @@ import 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dar
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_contact_phone_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_make_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_makes_grouped_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_meta_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_model_profile_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_model_response.dart';
@@ -95,6 +96,75 @@ class MobileCatalogControllerApi {
     }
 
     return Response<List<CityResponse>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// groupedMakes
+  ///
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [VehicleMakesGroupedResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<VehicleMakesGroupedResponse>> groupedMakes({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mobile/v1/catalog/makes/grouped';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    VehicleMakesGroupedResponse? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              VehicleMakesGroupedResponse,
+              VehicleMakesGroupedResponse
+            >(rawData, 'VehicleMakesGroupedResponse', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<VehicleMakesGroupedResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

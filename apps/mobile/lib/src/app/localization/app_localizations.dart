@@ -196,6 +196,18 @@ abstract class AppLocalizations {
   /// **'Model'**
   String get catalogModel;
 
+  /// No description provided for @catalogAllOtherMakes.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün digər markalar'**
+  String get catalogAllOtherMakes;
+
+  /// No description provided for @catalogAllModels.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün modellər'**
+  String get catalogAllModels;
+
   /// No description provided for @catalogMinYear.
   ///
   /// In az, this message translates to:
@@ -1129,7 +1141,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingContactName.
   ///
   /// In az, this message translates to:
-  /// **'Əlaqə şəxsi'**
+  /// **'Adınız'**
   String get listingContactName;
 
   /// No description provided for @listingContactPhone.
@@ -1335,6 +1347,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Hamısını yüklə'**
   String get listingMediaUploadAll;
+
+  /// No description provided for @listingMediaPrimaryPhoto.
+  ///
+  /// In az, this message translates to:
+  /// **'Əsas şəkil'**
+  String get listingMediaPrimaryPhoto;
 
   /// No description provided for @listingMediaRemove.
   ///

@@ -84,7 +84,11 @@ void main() {
 
 final class _Remote implements ListingCatalogRemoteDataSource {
   @override
-  Future<List<VehicleMakeResponse>> getMakes() async => const [];
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async => const [];
+
+  @override
+  Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
+      VehicleMakesGroupedResponse(popular: const [], other: const []);
 
   @override
   Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
@@ -119,7 +123,11 @@ final class _Remote implements ListingCatalogRemoteDataSource {
 
 final class _RemoteWithCategoryIcon implements ListingCatalogRemoteDataSource {
   @override
-  Future<List<VehicleMakeResponse>> getMakes() async => const [];
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async => const [];
+
+  @override
+  Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
+      VehicleMakesGroupedResponse(popular: const [], other: const []);
 
   @override
   Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
@@ -146,13 +154,17 @@ final class _RemoteWithCategoryIcon implements ListingCatalogRemoteDataSource {
 
 final class _RemoteWithMakeLogo implements ListingCatalogRemoteDataSource {
   @override
-  Future<List<VehicleMakeResponse>> getMakes() async => [
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async => [
     VehicleMakeResponse(
       id: 'bmw',
       name: 'BMW',
       logoUrl: 'https://cdn.test/bmw.png',
     ),
   ];
+
+  @override
+  Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
+      VehicleMakesGroupedResponse(popular: const [], other: const []);
 
   @override
   Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
@@ -171,7 +183,11 @@ final class _RemoteWithMakeLogo implements ListingCatalogRemoteDataSource {
 
 final class _RemoteWithColorHex implements ListingCatalogRemoteDataSource {
   @override
-  Future<List<VehicleMakeResponse>> getMakes() async => const [];
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async => const [];
+
+  @override
+  Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
+      VehicleMakesGroupedResponse(popular: const [], other: const []);
 
   @override
   Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>

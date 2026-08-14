@@ -30,22 +30,36 @@ class ListingVehicleSection extends StatelessWidget {
     final coreFields = <Widget>[
       ListingOptionGrid(
         label: context.l10n.catalogMake,
-        values: controller.makes,
+        values: controller.makeSearchActive
+            ? controller.makes
+            : controller.popularMakes,
         selectedId: draft.makeId,
         loading: controller.loadingMakes,
         onChanged: controller.selectMake,
         onClear: () => controller.selectMake(null),
+        onSearchChanged: controller.searchMakes,
+        otherValues: controller.otherMakes,
+        otherLabel: context.l10n.catalogAllOtherMakes,
+        showOther: controller.allMakesRevealed,
+        onShowOther: controller.revealAllMakes,
       ),
       if (draft.makeId != null)
         KeyedSubtree(
           key: modelKey,
           child: ListingOptionGrid(
             label: context.l10n.catalogModel,
-            values: controller.models,
+            values: controller.modelSearchActive
+                ? controller.models
+                : controller.visibleModels,
             selectedId: draft.modelId,
             loading: controller.loadingModels,
             onChanged: controller.selectModel,
             onClear: () => controller.selectModel(null),
+            onSearchChanged: controller.setModelQuery,
+            otherValues: controller.otherModels,
+            otherLabel: context.l10n.catalogAllModels,
+            showOther: controller.allModelsRevealed,
+            onShowOther: controller.revealAllModels,
           ),
         ),
       if (draft.modelId != null)
@@ -81,13 +95,21 @@ class ListingVehicleSection extends StatelessWidget {
         ),
         if (draft.year != null) ...[
           const SizedBox(height: AppSpacing.lg),
-          if (controller.loadingProfile)
-            const Center(child: CircularProgressIndicator())
-          else
-            KeyedSubtree(
-              key: detailsKey,
-              child: _VehicleDetailFields(controller: controller),
-            ),
+          // Smooths the loading-spinner → fields swap, and every later
+          // field group popping into view as the cascade auto-picks
+          // generation/fuel/gear/etc. — without this the whole block's
+          // height snaps instantly on every step, reading as a flicker.
+          AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: controller.loadingProfile
+                ? const Center(child: CircularProgressIndicator())
+                : KeyedSubtree(
+                    key: detailsKey,
+                    child: _VehicleDetailFields(controller: controller),
+                  ),
+          ),
         ],
         if (controller.failure != null) ...[
           const SizedBox(height: AppSpacing.md),
@@ -221,10 +243,15 @@ class _VehicleDetailFields extends StatelessWidget {
           children: [
             ListingSectionTitle(groupTitle),
             const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: chips,
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: chips,
+              ),
             ),
           ],
         ),

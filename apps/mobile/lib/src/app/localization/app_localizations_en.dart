@@ -59,6 +59,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogModel => 'Model';
 
   @override
+  String get catalogAllOtherMakes => 'All other makes';
+
+  @override
+  String get catalogAllModels => 'All models';
+
+  @override
   String get catalogMinYear => 'Minimum year';
 
   @override
@@ -564,7 +570,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingColor => 'Color';
 
   @override
-  String get listingContactName => 'Contact person';
+  String get listingContactName => 'Your name';
 
   @override
   String get listingContactPhone => 'Phone (+994XXXXXXXXX)';
@@ -676,6 +682,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingMediaUploadAll => 'Upload all';
+
+  @override
+  String get listingMediaPrimaryPhoto => 'Main photo';
 
   @override
   String get listingMediaRemove => 'Remove';

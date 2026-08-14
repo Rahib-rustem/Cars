@@ -1125,6 +1125,24 @@
         }
       }
     },
+    "/api/mobile/v1/catalog/makes/grouped" : {
+      "get" : {
+        "tags" : [ "mobile-catalog-controller" ],
+        "operationId" : "groupedMakes",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VehicleMakesGroupedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/mobile/v1/catalog/listings" : {
       "get" : {
         "tags" : [ "mobile-catalog-controller" ],
@@ -2817,6 +2835,27 @@
           },
           "transmission" : {
             "type" : "string"
+          }
+        }
+      },
+      "VehicleMakesGroupedResponse" : {
+        "type" : "object",
+        "properties" : {
+          "popular" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/VehicleMakeResponse"
+            }
+          },
+          "other" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/VehicleMakeResponse"
+            }
+          },
+          "totalCount" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },

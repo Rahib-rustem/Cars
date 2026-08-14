@@ -124,6 +124,37 @@ final class ListingMediaController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Flips a queued item to the same "uploading" visual state a real
+  /// upload uses, without touching progress/uploaded — for a guest
+  /// author, where there's no session to actually upload to yet (see
+  /// [ListingMediaCoordinator]'s local-processing simulation). Reuses the
+  /// [ListingMediaUploadStatus.uploading] overlay so a freshly picked
+  /// photo always gets a brief preloader moment, matching web (which
+  /// shows the same spinner for a guest picking a file, even though
+  /// nothing is actually sent over the network yet).
+  void markProcessing(String localId) {
+    final index = _index(localId);
+    if (index < 0) return;
+    _replace(
+      index,
+      _items[index].copyWith(status: ListingMediaUploadStatus.uploading),
+    );
+  }
+
+  /// The other half of [markProcessing]: settles the item back to queued
+  /// once the simulated processing delay elapses.
+  void markQueued(String localId) {
+    final index = _index(localId);
+    if (index < 0 ||
+        _items[index].status != ListingMediaUploadStatus.uploading) {
+      return;
+    }
+    _replace(
+      index,
+      _items[index].copyWith(status: ListingMediaUploadStatus.queued),
+    );
+  }
+
   Future<void> upload(String localId) async {
     final index = _index(localId);
     if (index < 0 ||

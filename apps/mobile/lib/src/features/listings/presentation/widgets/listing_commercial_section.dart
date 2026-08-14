@@ -56,7 +56,7 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
             suffixIconConstraints: const BoxConstraints(
               minWidth: 0,
               minHeight: 0,
-              maxWidth: 136,
+              maxWidth: 150,
               maxHeight: 40,
             ),
             suffixIcon: Padding(
@@ -91,7 +91,7 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
             suffixIconConstraints: const BoxConstraints(
               minWidth: 0,
               minHeight: 0,
-              maxWidth: 136,
+              maxWidth: 150,
               maxHeight: 40,
             ),
             suffixIcon: Padding(
@@ -280,9 +280,11 @@ class _UnitToggle extends StatelessWidget {
             GestureDetector(
               onTap: () => onChanged(option),
               child: Container(
+                constraints: const BoxConstraints(minWidth: 26),
+                alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.xxs,
-                  vertical: 2,
+                  horizontal: 5,
+                  vertical: AppSpacing.xxs,
                 ),
                 decoration: BoxDecoration(
                   color: option == selected ? AppColors.brand : null,
@@ -290,8 +292,9 @@ class _UnitToggle extends StatelessWidget {
                 ),
                 child: Text(
                   option,
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: option == selected ? Colors.white : AppColors.ink,
                   ),

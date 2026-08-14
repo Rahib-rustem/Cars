@@ -51,6 +51,11 @@ class _ListingDescriptionSectionState extends State<ListingDescriptionSection> {
           maxLines: 5,
           decoration: InputDecoration(
             labelText: context.l10n.listingDescription,
+            // Without this, Material centers an unfocused multiline
+            // field's label vertically across the whole 5-line height
+            // instead of pinning it to the first line like a normal
+            // textarea placeholder — this is the standard Flutter fix.
+            alignLabelWithHint: true,
           ),
           onChanged: (value) => widget.controller.updateContact(
             widget.controller.draft.contact.copyWith(description: value),

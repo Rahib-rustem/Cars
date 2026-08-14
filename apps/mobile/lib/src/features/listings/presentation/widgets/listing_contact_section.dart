@@ -7,10 +7,9 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_det
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_section_title.dart';
 
-/// Web's "Əlaqə məlumatları" card — just name and phone. Color lives in
-/// its own "Görünüş" card, email isn't asked here at all (it optionally
-/// lives on the account profile instead), and location/description moved
-/// to the price/description cards — matching web's exact card contents.
+/// "Əlaqə məlumatları" card — name, phone and an optional email. Color
+/// lives in its own "Görünüş" card, and location/description moved to
+/// the price/description cards.
 class ListingContactSection extends StatefulWidget {
   const ListingContactSection({required this.controller, super.key});
 
@@ -23,6 +22,7 @@ class ListingContactSection extends StatefulWidget {
 class _ListingContactSectionState extends State<ListingContactSection> {
   late final TextEditingController _name;
   late final TextEditingController _phone;
+  late final TextEditingController _email;
 
   @override
   void initState() {
@@ -30,12 +30,14 @@ class _ListingContactSectionState extends State<ListingContactSection> {
     final value = widget.controller.draft.contact;
     _name = TextEditingController(text: value.contactName);
     _phone = TextEditingController(text: value.contactPhone);
+    _email = TextEditingController(text: value.contactEmail);
   }
 
   @override
   void dispose() {
     _name.dispose();
     _phone.dispose();
+    _email.dispose();
     super.dispose();
   }
 
@@ -68,6 +70,15 @@ class _ListingContactSectionState extends State<ListingContactSection> {
           // with no error explaining why.
           onChanged: (value) =>
               _current().copyWith(contactPhone: parseAzPhoneInput(value)),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _textField(
+          key: const Key('listingContactEmailField'),
+          controller: _email,
+          label: context.l10n.listingContactEmail,
+          maxLength: 255,
+          keyboardType: TextInputType.emailAddress,
+          onChanged: (value) => _current().copyWith(contactEmail: value),
         ),
       ],
     );

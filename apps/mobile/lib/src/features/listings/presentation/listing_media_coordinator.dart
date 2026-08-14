@@ -16,8 +16,9 @@ final class ListingMediaCoordinator extends ChangeNotifier {
     required ListingMediaController uploads,
     required ListingMediaPicker picker,
     required ListingMediaFileStore files,
+    required bool isAnonymous,
     int? listingId,
-  }) : this._(ownerId, listingId, form, uploads, picker, files);
+  }) : this._(ownerId, listingId, form, uploads, picker, files, isAnonymous);
 
   ListingMediaCoordinator._(
     this._ownerId,
@@ -26,9 +27,17 @@ final class ListingMediaCoordinator extends ChangeNotifier {
     this.uploads,
     this._picker,
     this._files,
+    this.isAnonymous,
   ) {
     uploads.addListener(notifyListeners);
   }
+
+  /// A guest author has no session yet, so a picked photo can't actually
+  /// upload — see [_pick], which shows a brief simulated preloader for
+  /// them instead of a real one, matching web's guest behavior.
+  final bool isAnonymous;
+
+  static const _simulatedProcessingDelay = Duration(milliseconds: 550);
 
   final int _ownerId;
   final int? _listingId;
@@ -109,6 +118,19 @@ final class ListingMediaCoordinator extends ChangeNotifier {
         if (failure != null) {
           addFailure = failure;
           await _files.delete(_ownerId, persisted, listingId: _listingId);
+          continue;
+        }
+        // A tile always gets its preloader moment right after landing in
+        // the grid — matches web, which uploads (real session) or just
+        // shows the spinner for its minimum duration (no session yet)
+        // the instant a file is picked, rather than only once the user
+        // separately taps an upload action.
+        if (isAnonymous) {
+          uploads.markProcessing(persisted.localId);
+          await Future<void>.delayed(_simulatedProcessingDelay);
+          uploads.markQueued(persisted.localId);
+        } else {
+          await upload(persisted.localId);
         }
       }
       await _persistDraft();

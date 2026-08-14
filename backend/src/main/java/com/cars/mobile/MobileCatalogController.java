@@ -7,6 +7,7 @@ import com.cars.location.CityService;
 import com.cars.user.User;
 import com.cars.vehicle.VehicleCatalogService;
 import com.cars.vehicle.dto.VehicleMakeResponse;
+import com.cars.vehicle.dto.VehicleMakesGroupedResponse;
 import com.cars.vehicle.dto.VehicleModelResponse;
 import com.cars.vehicle.dto.VehicleMetaResponse;
 import com.cars.vehicle.dto.VehicleModelProfileResponse;
@@ -46,6 +47,11 @@ public class MobileCatalogController {
             @RequestParam(required = false) Integer limit
     ) {
         return ResponseEntity.ok(vehicleCatalogService.searchMakes(q, limit, false));
+    }
+
+    @GetMapping("/makes/grouped")
+    public ResponseEntity<VehicleMakesGroupedResponse> groupedMakes() {
+        return ResponseEntity.ok(vehicleCatalogService.groupedMakes());
     }
 
     @GetMapping("/makes/{makeId}/models")

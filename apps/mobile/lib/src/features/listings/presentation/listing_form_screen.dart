@@ -226,10 +226,7 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                   const SizedBox(height: AppSpacing.lg),
                   KeyedSubtree(
                     key: _mediaKey,
-                    child: ListingMediaSection(
-                      coordinator: media,
-                      isAnonymous: isAnonymous,
-                    ),
+                    child: ListingMediaSection(coordinator: media),
                   ),
                 ],
                 if (mediaReady) ...[

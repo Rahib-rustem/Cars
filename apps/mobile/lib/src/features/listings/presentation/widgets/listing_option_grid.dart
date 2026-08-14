@@ -38,6 +38,11 @@ class ListingOptionGrid extends StatefulWidget {
     required this.selectedId,
     required this.onChanged,
     this.onClear,
+    this.onSearchChanged,
+    this.otherValues,
+    this.otherLabel,
+    this.onShowOther,
+    this.showOther = false,
     this.loading = false,
     this.enabled = true,
     super.key,
@@ -53,6 +58,28 @@ class ListingOptionGrid extends StatefulWidget {
   /// Clears the field back to unanswered. Fields short enough to never
   /// collapse (see [searchThreshold]) don't need this.
   final VoidCallback? onClear;
+
+  /// For a field whose full option list isn't fetched up front (e.g.
+  /// makes — the catalog is too large to load entirely), this fires on
+  /// every search-box keystroke so the caller can re-query the backend
+  /// and hand back a fresh [values] list, on top of the instant local
+  /// filtering this widget already does against whatever it currently
+  /// has.
+  final ValueChanged<String>? onSearchChanged;
+
+  /// Extra options not part of the curated default view — e.g. every make
+  /// beyond the "popular" set, or every model beyond the suggested/first
+  /// 20 — shown as a second section behind a "[otherLabel]" text link
+  /// instead of cluttering [values] with everything up front, matching
+  /// web's MakePicker/ModelPickerPanel. `null` (the default) means this
+  /// field has nothing extra to reveal.
+  final List<ListingCatalogOption>? otherValues;
+  final String? otherLabel;
+  final VoidCallback? onShowOther;
+
+  /// Whether [otherValues] is currently revealed as its own grid — while
+  /// false, [otherLabel] renders as the tappable reveal link instead.
+  final bool showOther;
 
   static const searchThreshold = 8;
 
@@ -90,46 +117,81 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
   @override
   Widget build(BuildContext context) {
     final selected = _selected();
+    final Widget child;
     if (_collapsible && !_expanded && selected != null) {
-      return _CollapsedSummary(
+      child = _CollapsedSummary(
+        key: const ValueKey('collapsed'),
         label: widget.label,
         option: selected,
         onClear: widget.enabled ? widget.onClear : null,
       );
+    } else {
+      final expanded = _Expanded(
+        label: widget.label,
+        values: widget.values,
+        selectedId: widget.selectedId,
+        loading: widget.loading,
+        enabled: widget.enabled,
+        query: _query,
+        onQueryChanged: (value) {
+          setState(() => _query = value);
+          widget.onSearchChanged?.call(value);
+        },
+        searchController: _search,
+        onSelected: (option) {
+          widget.onChanged(option);
+          if (_collapsible) setState(() => _expanded = false);
+        },
+        otherValues: widget.otherValues,
+        otherLabel: widget.otherLabel,
+        onShowOther: widget.onShowOther,
+        showOther: widget.showOther,
+      );
+      if (!_collapsible) {
+        // A short field (fuel type, gear, ...) never has a search box and
+        // rarely has more than a couple of options — size it to its own
+        // content so it can sit next to other short fields in the parent's
+        // Wrap, instead of always claiming a full row to itself.
+        child = KeyedSubtree(key: const ValueKey('expanded-inline'), child: expanded);
+      } else {
+        // A long, actively-being-picked list (search box + many chips)
+        // wants the full row to itself — claim the available width
+        // explicitly so this still lays out correctly as a Wrap child (a
+        // Wrap gives children only as much width as they ask for).
+        child = LayoutBuilder(
+          key: const ValueKey('expanded-full'),
+          builder: (context, constraints) =>
+              SizedBox(width: constraints.maxWidth, child: expanded),
+        );
+      }
     }
-    final expanded = _Expanded(
-      label: widget.label,
-      values: widget.values,
-      selectedId: widget.selectedId,
-      loading: widget.loading,
-      enabled: widget.enabled,
-      query: _query,
-      onQueryChanged: (value) => setState(() => _query = value),
-      searchController: _search,
-      onSelected: (option) {
-        widget.onChanged(option);
-        if (_collapsible) setState(() => _expanded = false);
-      },
-    );
-    if (!_collapsible) {
-      // A short field (fuel type, gear, ...) never has a search box and
-      // rarely has more than a couple of options — size it to its own
-      // content so it can sit next to other short fields in the parent's
-      // Wrap, instead of always claiming a full row to itself.
-      return expanded;
-    }
-    // A long, actively-being-picked list (search box + many chips) wants
-    // the full row to itself — claim the available width explicitly so
-    // this still lays out correctly as a Wrap child (a Wrap gives
-    // children only as much width as they ask for).
-    return LayoutBuilder(
-      builder: (context, constraints) =>
-          SizedBox(width: constraints.maxWidth, child: expanded),
+    // An auto-select (make → model → year → body type → ...) collapses
+    // several fields into pills in quick succession; without this, each
+    // one is an instant, silent cut from grid to pill — several of those
+    // back to back is exactly the "flickering" the user reported. A
+    // cross-fade makes every auto-collapse visibly readable as "this just
+    // got picked for you" instead of the screen just snapping around.
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 220),
+      switchInCurve: Curves.easeOut,
+      switchOutCurve: Curves.easeIn,
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: SizeTransition(
+          sizeFactor: animation,
+          alignment: const Alignment(-1, -1),
+          child: child,
+        ),
+      ),
+      child: child,
     );
   }
 
   ListingCatalogOption? _selected() {
     for (final value in widget.values) {
+      if (value.id == widget.selectedId) return value;
+    }
+    for (final value in widget.otherValues ?? const []) {
       if (value.id == widget.selectedId) return value;
     }
     return null;
@@ -147,6 +209,10 @@ class _Expanded extends StatelessWidget {
     required this.onQueryChanged,
     required this.searchController,
     required this.onSelected,
+    this.otherValues,
+    this.otherLabel,
+    this.onShowOther,
+    this.showOther = false,
   });
 
   final String label;
@@ -158,11 +224,16 @@ class _Expanded extends StatelessWidget {
   final ValueChanged<String> onQueryChanged;
   final TextEditingController searchController;
   final ValueChanged<ListingCatalogOption> onSelected;
+  final List<ListingCatalogOption>? otherValues;
+  final String? otherLabel;
+  final VoidCallback? onShowOther;
+  final bool showOther;
 
   @override
   Widget build(BuildContext context) {
     final normalizedQuery = query.trim().toLowerCase();
-    final visible = normalizedQuery.isEmpty
+    final isSearching = normalizedQuery.isNotEmpty;
+    final visible = !isSearching
         ? values
         : values
               .where(
@@ -175,6 +246,58 @@ class _Expanded extends StatelessWidget {
     );
     final hasColors = values.any((value) => value.hex != null);
     final tappable = enabled && !loading;
+    // Extra options beyond the curated default view only make sense
+    // outside of an active search — typing already searches everything
+    // (see [ListingOptionGrid.otherValues]'s doc), so showing a second
+    // "show all"/"other" section on top of search results would just be
+    // redundant clutter web doesn't have either.
+    final other = isSearching ? null : otherValues;
+
+    Widget grid(List<ListingCatalogOption> options) {
+      if (hasPhotos) {
+        return _PhotoGrid(
+          values: options,
+          selectedId: selectedId,
+          enabled: tappable,
+          onSelected: onSelected,
+        );
+      }
+      if (hasIcons) {
+        return _IconGrid(
+          values: options,
+          selectedId: selectedId,
+          enabled: tappable,
+          onSelected: onSelected,
+          // A long list (makes) fills the row edge-to-edge in even
+          // columns, like a real grid; a short one (body types, usually
+          // just a couple of options) sizes to its own content instead
+          // of stretching tiles out to fill space that isn't there to
+          // fill.
+          dense: values.length > ListingOptionGrid.searchThreshold,
+        );
+      }
+      if (hasColors) {
+        return _ColorGrid(
+          values: options,
+          selectedId: selectedId,
+          enabled: tappable,
+          onSelected: onSelected,
+          dense: values.length > ListingOptionGrid.searchThreshold,
+        );
+      }
+      return Wrap(
+        spacing: AppSpacing.xs,
+        runSpacing: AppSpacing.xs,
+        children: [
+          for (final option in options)
+            _OptionChip(
+              option: option,
+              selected: option.id == selectedId,
+              onSelected: tappable ? () => onSelected(option) : null,
+            ),
+        ],
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -212,40 +335,34 @@ class _Expanded extends StatelessWidget {
             context.l10n.listingOptionSearchEmpty,
             style: Theme.of(context).textTheme.bodySmall,
           )
-        else if (hasPhotos)
-          _PhotoGrid(
-            values: visible,
-            selectedId: selectedId,
-            enabled: tappable,
-            onSelected: onSelected,
-          )
-        else if (hasIcons)
-          _IconGrid(
-            values: visible,
-            selectedId: selectedId,
-            enabled: tappable,
-            onSelected: onSelected,
-          )
-        else if (hasColors)
-          _ColorGrid(
-            values: visible,
-            selectedId: selectedId,
-            enabled: tappable,
-            onSelected: onSelected,
-          )
         else
-          Wrap(
-            spacing: AppSpacing.xs,
-            runSpacing: AppSpacing.xs,
-            children: [
-              for (final option in visible)
-                _OptionChip(
-                  option: option,
-                  selected: option.id == selectedId,
-                  onSelected: tappable ? () => onSelected(option) : null,
+          grid(visible),
+        if (other != null && other.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.sm),
+          if (showOther) ...[
+            Text(
+              otherLabel ?? '',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: AppColors.mutedInk,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            grid(other),
+          ] else
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: onShowOther,
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-            ],
-          ),
+                child: Text(otherLabel ?? ''),
+              ),
+            ),
+        ],
       ],
     );
   }
@@ -273,6 +390,7 @@ class _IconGrid extends StatelessWidget {
     required this.selectedId,
     required this.enabled,
     required this.onSelected,
+    required this.dense,
   });
 
   final List<ListingCatalogOption> values;
@@ -280,24 +398,52 @@ class _IconGrid extends StatelessWidget {
   final bool enabled;
   final ValueChanged<ListingCatalogOption> onSelected;
 
+  /// A long list (makes) is a real 4-column grid that stretches edge to
+  /// edge — no leftover gap on the right the way a fixed tile width
+  /// leaves once it stops dividing evenly into the row. A short list
+  /// still just wraps at its own content width.
+  final bool dense;
+
   static const _tileWidth = 74.0;
+  static const _crossAxisCount = 4;
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      spacing: AppSpacing.xs,
-      runSpacing: AppSpacing.xs,
-      children: [
-        for (final option in values)
-          SizedBox(
-            width: _tileWidth,
-            child: _IconCard(
-              option: option,
-              selected: option.id == selectedId,
-              onTap: enabled ? () => onSelected(option) : null,
+    if (!dense) {
+      return Wrap(
+        spacing: AppSpacing.xs,
+        runSpacing: AppSpacing.xs,
+        children: [
+          for (final option in values)
+            SizedBox(
+              width: _tileWidth,
+              child: _IconCard(
+                option: option,
+                selected: option.id == selectedId,
+                onTap: enabled ? () => onSelected(option) : null,
+              ),
             ),
-          ),
-      ],
+        ],
+      );
+    }
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: values.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: _crossAxisCount,
+        crossAxisSpacing: AppSpacing.xs,
+        mainAxisSpacing: AppSpacing.xs,
+        mainAxisExtent: 84,
+      ),
+      itemBuilder: (context, index) {
+        final option = values[index];
+        return _IconCard(
+          option: option,
+          selected: option.id == selectedId,
+          onTap: enabled ? () => onSelected(option) : null,
+        );
+      },
     );
   }
 }
@@ -478,6 +624,7 @@ class _ColorGrid extends StatelessWidget {
     required this.selectedId,
     required this.enabled,
     required this.onSelected,
+    required this.dense,
   });
 
   final List<ListingCatalogOption> values;
@@ -485,10 +632,37 @@ class _ColorGrid extends StatelessWidget {
   final bool enabled;
   final ValueChanged<ListingCatalogOption> onSelected;
 
+  /// A long color catalog stretches into a 4-column grid edge to edge,
+  /// same as [_IconGrid]'s make grid — a fixed tile width otherwise
+  /// leaves a gap on the right once the row stops dividing evenly.
+  final bool dense;
+
   static const _tileWidth = 68.0;
+  static const _crossAxisCount = 4;
 
   @override
   Widget build(BuildContext context) {
+    if (dense) {
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: values.length,
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: _crossAxisCount,
+          crossAxisSpacing: AppSpacing.xs,
+          mainAxisSpacing: AppSpacing.xs,
+          mainAxisExtent: 76,
+        ),
+        itemBuilder: (context, index) {
+          final option = values[index];
+          return _ColorCard(
+            option: option,
+            selected: option.id == selectedId,
+            onTap: enabled ? () => onSelected(option) : null,
+          );
+        },
+      );
+    }
     return Wrap(
       spacing: AppSpacing.xs,
       runSpacing: AppSpacing.xs,
@@ -677,6 +851,7 @@ class _CollapsedSummary extends StatelessWidget {
     required this.label,
     required this.option,
     required this.onClear,
+    super.key,
   });
 
   final String label;

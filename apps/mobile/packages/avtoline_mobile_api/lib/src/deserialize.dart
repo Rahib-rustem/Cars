@@ -37,6 +37,7 @@ import 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_fuel_type_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_generation_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_make_response.dart';
+import 'package:avtoline_mobile_api/src/model/vehicle_makes_grouped_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_meta_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_model_profile_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_model_response.dart';
@@ -182,6 +183,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'VehicleMakeResponse':
       return VehicleMakeResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VehicleMakesGroupedResponse':
+      return VehicleMakesGroupedResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'VehicleMetaResponse':
       return VehicleMetaResponse.fromJson(value as Map<String, dynamic>)

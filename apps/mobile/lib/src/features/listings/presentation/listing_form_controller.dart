@@ -68,8 +68,28 @@ final class ListingFormController extends ChangeNotifier {
   bool _disposed = false;
 
   ListingDraft draft = const ListingDraft();
+
+  /// Backend-marked "popular" makes — always shown. The rest of the
+  /// catalog ([otherMakes]) stays hidden behind [revealAllMakes] until
+  /// asked for, matching web's MakePicker.
+  List<ListingCatalogOption> popularMakes = const [];
+  List<ListingCatalogOption> otherMakes = const [];
+  bool allMakesRevealed = false;
+
+  /// Search results while [makeSearchActive] — the make grid shows this
+  /// instead of [popularMakes]/[otherMakes] the moment the user types
+  /// anything, same as web ignoring the popular/other split while
+  /// searching.
   List<ListingCatalogOption> makes = const [];
+  bool makeSearchActive = false;
+
+  /// Every model for the selected make (unfiltered, unlimited — the
+  /// backend never caps this endpoint). [visibleModels] is what's
+  /// actually shown by default.
   List<ListingCatalogOption> models = const [];
+  bool allModelsRevealed = false;
+  bool modelSearchActive = false;
+
   List<ListingCatalogOption> colors = const [];
   List<ListingCatalogOption> markets = const [];
   List<ListingCatalogOption> extras = const [];
@@ -81,8 +101,59 @@ final class ListingFormController extends ChangeNotifier {
   bool loadingProfile = false;
   int _modelRequest = 0;
   int _profileRequest = 0;
+  Timer? _makeSearchDebounce;
+  int _makeSearchRequest = 0;
   Future<void> _draftWrite = Future.value();
   Future<void>? _initialization;
+
+  /// The models grid's default view, mirroring web's ModelPickerPanel:
+  /// backend-marked "suggested" models if this make has any, else just
+  /// the first 20 — the make/model catalog is large enough that showing
+  /// every single model up front would be an overwhelming wall of chips.
+  /// [revealAllModels] (or typing a search) shows the rest.
+  List<ListingCatalogOption> get visibleModels {
+    if (allModelsRevealed) return models;
+    final suggested = models.where((model) => model.featured).toList();
+    return suggested.isNotEmpty ? suggested : models.take(20).toList();
+  }
+
+  bool get hasMoreModels =>
+      !allModelsRevealed &&
+      !modelSearchActive &&
+      models.length > visibleModels.length;
+
+  /// The rest of the catalog beyond [visibleModels] — the "Bütün
+  /// modellər" section [revealAllModels] uncovers. Empty once revealed
+  /// (everything is already in [visibleModels] at that point) or while
+  /// [hasMoreModels] is false (nothing left to reveal).
+  List<ListingCatalogOption> get otherModels {
+    if (!hasMoreModels) return const [];
+    final visible = visibleModels;
+    return models
+        .where((model) => !visible.any((option) => option.id == model.id))
+        .toList();
+  }
+
+  void revealAllMakes() {
+    allMakesRevealed = true;
+    notifyListeners();
+  }
+
+  void revealAllModels() {
+    allModelsRevealed = true;
+    notifyListeners();
+  }
+
+  /// Wired to the models grid's search box: while the user is actively
+  /// typing, the full unfiltered [models] list is shown (so search covers
+  /// the whole catalog, not just the curated [visibleModels] subset) —
+  /// same as web treating any non-empty query as "search everything".
+  void setModelQuery(String query) {
+    final active = query.trim().isNotEmpty;
+    if (active == modelSearchActive) return;
+    modelSearchActive = active;
+    notifyListeners();
+  }
 
   bool get canContinueVehicleStep =>
       draft.makeId != null &&
@@ -239,14 +310,13 @@ final class ListingFormController extends ChangeNotifier {
     loadingMakes = true;
     notifyListeners();
 
-    final result = await _catalog.getMakes();
+    final result = await _catalog.getMakesGrouped();
     switch (result) {
       case Success(value: final loaded):
-        makes = policy.sellerType == ListingSellerType.importer
-            ? loaded.where((item) => policy.isOrderEligible(item.name)).toList()
-            : loaded;
+        popularMakes = _filterForPolicy(loaded.popular);
+        otherMakes = _filterForPolicy(loaded.other);
         failure = null;
-        if (!_contains(makes, draft.makeId)) {
+        if (!_contains([...popularMakes, ...otherMakes], draft.makeId)) {
           draft = draft.copyWith(clearMake: true);
           await _persistDraft();
         }
@@ -255,7 +325,11 @@ final class ListingFormController extends ChangeNotifier {
     }
     loadingMakes = false;
     notifyListeners();
-    _scheduleAutoSelect(makes, draft.makeId, selectMake);
+    _scheduleAutoSelect(
+      [...popularMakes, ...otherMakes],
+      draft.makeId,
+      selectMake,
+    );
 
     final colorsResult = await _catalog.getColors();
     switch (colorsResult) {
@@ -318,6 +392,37 @@ final class ListingFormController extends ChangeNotifier {
 
     if (draft.makeId != null) await _loadModels(draft.makeId!);
   }
+
+  /// Typing in the make grid's search box re-queries the full backend
+  /// catalog (debounced), bypassing the popular/other split entirely —
+  /// same as web treating any non-empty query as "search everything".
+  void searchMakes(String query) {
+    _makeSearchDebounce?.cancel();
+    final trimmed = query.trim();
+    makeSearchActive = trimmed.isNotEmpty;
+    if (!makeSearchActive) {
+      makes = const [];
+      notifyListeners();
+      return;
+    }
+    _makeSearchDebounce = Timer(const Duration(milliseconds: 300), () async {
+      final request = ++_makeSearchRequest;
+      final result = await _catalog.getMakes(search: trimmed);
+      if (_disposed || request != _makeSearchRequest) return;
+      switch (result) {
+        case Success(value: final loaded):
+          makes = _filterForPolicy(loaded);
+        case Failure():
+          break;
+      }
+      notifyListeners();
+    });
+  }
+
+  List<ListingCatalogOption> _filterForPolicy(List<ListingCatalogOption> values) =>
+      policy.sellerType == ListingSellerType.importer
+          ? values.where((item) => policy.isOrderEligible(item.name)).toList()
+          : values;
 
   Future<void> selectMake(ListingCatalogOption? make) async {
     _modelRequest++;
@@ -400,6 +505,8 @@ final class ListingFormController extends ChangeNotifier {
   Future<void> _loadModels(String makeId) async {
     final request = ++_modelRequest;
     loadingModels = true;
+    allModelsRevealed = false;
+    modelSearchActive = false;
     notifyListeners();
     final result = await _catalog.getModels(makeId);
     if (request != _modelRequest || draft.makeId != makeId) return;
@@ -653,6 +760,7 @@ final class ListingFormController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _makeSearchDebounce?.cancel();
     super.dispose();
   }
 }

@@ -59,6 +59,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogModel => 'Model';
 
   @override
+  String get catalogAllOtherMakes => 'Bütün digər markalar';
+
+  @override
+  String get catalogAllModels => 'Bütün modellər';
+
+  @override
   String get catalogMinYear => 'Minimum il';
 
   @override
@@ -563,7 +569,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingColor => 'Rəng';
 
   @override
-  String get listingContactName => 'Əlaqə şəxsi';
+  String get listingContactName => 'Adınız';
 
   @override
   String get listingContactPhone => 'Telefon (+994XXXXXXXXX)';
@@ -675,6 +681,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingMediaUploadAll => 'Hamısını yüklə';
+
+  @override
+  String get listingMediaPrimaryPhoto => 'Əsas şəkil';
 
   @override
   String get listingMediaRemove => 'Sil';

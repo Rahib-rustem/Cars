@@ -12,9 +12,10 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_contact_section.dart';
 
 void main() {
-  testWidgets('contact section captures only name and phone at 320px — color, '
-      'email, location and description live in their own cards, matching '
-      'web', (tester) async {
+  testWidgets('contact section captures name, phone and optional email at '
+      '320px — color, location and description live in their own cards', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(320, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -41,7 +42,7 @@ void main() {
       ),
     );
 
-    expect(find.byType(TextField), findsNWidgets(2));
+    expect(find.byType(TextField), findsNWidgets(3));
     expect(find.text('Qara'), findsNothing);
 
     await tester.enterText(
@@ -58,6 +59,17 @@ void main() {
     expect(drafts.value?.contact.contactPhone, '+994501112233');
     expect(controller.canContinueContactStep, isTrue);
     expect(tester.takeException(), isNull);
+
+    // Email is optional — the step is already valid without it, and
+    // filling it in just persists it alongside the rest.
+    await tester.enterText(
+      find.byKey(const Key('listingContactEmailField')),
+      'rahib@example.com',
+    );
+    await tester.pumpAndSettle();
+
+    expect(drafts.value?.contact.contactEmail, 'rahib@example.com');
+    expect(controller.canContinueContactStep, isTrue);
   });
 }
 
@@ -83,8 +95,18 @@ final class _Catalog implements ListingCatalogRepository {
   }) async => const Success([]);
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
       const Success([]);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) =>
+        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
 
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>

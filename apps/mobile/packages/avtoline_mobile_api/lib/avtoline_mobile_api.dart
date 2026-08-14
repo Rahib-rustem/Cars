@@ -57,6 +57,7 @@ export 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';
 export 'package:avtoline_mobile_api/src/model/vehicle_fuel_type_response.dart';
 export 'package:avtoline_mobile_api/src/model/vehicle_generation_response.dart';
 export 'package:avtoline_mobile_api/src/model/vehicle_make_response.dart';
+export 'package:avtoline_mobile_api/src/model/vehicle_makes_grouped_response.dart';
 export 'package:avtoline_mobile_api/src/model/vehicle_meta_response.dart';
 export 'package:avtoline_mobile_api/src/model/vehicle_model_profile_response.dart';
 export 'package:avtoline_mobile_api/src/model/vehicle_model_response.dart';

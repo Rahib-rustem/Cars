@@ -10,24 +10,48 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_media
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_section_title.dart';
 
+/// Web's three required photo angles (`Step3Media.tsx`'s
+/// `angleChecklist`) — a photo simply landing at position 0/1/2 in the
+/// list satisfies that slot, same "position is the tag" rule web uses
+/// (nothing here inspects the photo itself).
+const _requiredAngleCount = 3;
+
+/// Web's actual "Avtoline warm palette" car-angle illustrations
+/// (`CarFrontIcon`/`CarRearIcon`/`CarInteriorIcon` in
+/// `packages/ui/src/components/icons/index.tsx`, shown via `CarAngleArt`
+/// inside each empty `GhostSlot`) — copied here as standalone SVGs.
+const _angleAssets = [
+  'assets/car_angles/front.svg',
+  'assets/car_angles/rear.svg',
+  'assets/car_angles/interior.svg',
+];
+
 class ListingMediaSection extends StatelessWidget {
-  const ListingMediaSection({
-    required this.coordinator,
-    this.isAnonymous = false,
-    super.key,
-  });
+  const ListingMediaSection({required this.coordinator, super.key});
 
   final ListingMediaCoordinator coordinator;
 
-  /// While true (no session yet), upload requires auth the backend doesn't
-  /// have, so uploads are deferred to submit time: hide the per-item/"upload
-  /// all" actions and let the review section proceed once enough photos are
-  /// staged locally, instead of requiring [ListingMediaCoordinator.readyForSubmit].
-  final bool isAnonymous;
-
   @override
   Widget build(BuildContext context) {
+    // While true (no session yet), upload requires auth the backend
+    // doesn't have — the per-item/"upload all" actions are hidden and the
+    // review section proceeds once enough photos are staged locally,
+    // instead of requiring ListingMediaCoordinator.readyForSubmit.
+    final isAnonymous = coordinator.isAnonymous;
     final uploads = coordinator.uploads;
+    // Angle slots are photos only — video is a fully separate slot below,
+    // exactly like web's `photoSlots`/`videoSlot` split.
+    final images = uploads.items
+        .where((item) => item.asset.type == ListingMediaType.image)
+        .toList();
+    final canAddImage =
+        !coordinator.picking && images.length < ListingMediaAsset.maximumImages;
+    final angleLabels = [
+      context.l10n.listingMediaAngleFront,
+      context.l10n.listingMediaAngleRear,
+      context.l10n.listingMediaAngleDashboard,
+    ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -42,8 +66,6 @@ class ListingMediaSection extends StatelessWidget {
           ).textTheme.bodySmall?.copyWith(color: AppColors.mutedInk),
         ),
         const SizedBox(height: AppSpacing.sm),
-        _RequiredAngleChecklist(photoCount: uploads.imageCount),
-        const SizedBox(height: AppSpacing.sm),
         // Amber, not red — this is a posting rule, not a failure state.
         // Red is reserved for genuine upload/picker errors below, so
         // reusing it here would read as "something went wrong" instead
@@ -54,20 +76,60 @@ class ListingMediaSection extends StatelessWidget {
           text: context.l10n.listingMediaPhotoWarning,
         ),
         const SizedBox(height: AppSpacing.sm),
+        Text(
+          context.l10n.listingMediaRequiredAnglesTitle(
+            images.length.clamp(0, _requiredAngleCount),
+            _requiredAngleCount,
+          ),
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+            color: AppColors.mutedInk,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        // A single grid: the first three tiles either show the photo
+        // already in that position or a non-interactive ghost guide for
+        // it (matching web's `GhostSlot` — the photo simply lands in
+        // that slot once picked, it isn't dragged onto it), then any
+        // further photos, then the add-photo tiles. Nothing is added
+        // separately "below" the guides the way a standalone button row
+        // would read.
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: [
-            OutlinedButton.icon(
-              onPressed: coordinator.picking ? null : coordinator.takePhoto,
-              icon: const Icon(Icons.camera_alt_outlined),
-              label: Text(context.l10n.listingMediaCamera),
-            ),
-            OutlinedButton.icon(
-              onPressed: coordinator.picking ? null : coordinator.pickGallery,
-              icon: const Icon(Icons.photo_library_outlined),
-              label: Text(context.l10n.listingMediaGallery),
-            ),
+            for (var index = 0; index < images.length; index++)
+              _DraggableMediaTile(
+                key: ValueKey(images[index].asset.localId),
+                index: _masterIndex(uploads.items, images[index]),
+                onReorder: coordinator.reorder,
+                child: _MediaTile(
+                  item: images[index],
+                  isAnonymous: isAnonymous,
+                  isPrimary: index == 0,
+                  onUpload: () => coordinator.upload(images[index].asset.localId),
+                  onCancel: () => coordinator.cancel(images[index].asset.localId),
+                  onRemove: () => coordinator.remove(images[index].asset.localId),
+                ),
+              ),
+            for (
+              var index = images.length;
+              index < _requiredAngleCount;
+              index++
+            )
+              _GhostSlot(asset: _angleAssets[index], label: angleLabels[index]),
+            if (canAddImage) ...[
+              _AddTile(
+                icon: Icons.camera_alt_outlined,
+                label: context.l10n.listingMediaCamera,
+                onTap: coordinator.takePhoto,
+              ),
+              _AddTile(
+                icon: Icons.photo_library_outlined,
+                label: context.l10n.listingMediaGallery,
+                onTap: coordinator.pickGallery,
+              ),
+            ],
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
@@ -129,24 +191,26 @@ class ListingMediaSection extends StatelessWidget {
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
         ],
-        if (uploads.items.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.lg),
+        // The video, if any, still gets its own tile — the required-angle
+        // grid above is photos-only, same split web keeps.
+        if (uploads.items.any(
+          (item) => item.asset.type == ListingMediaType.video,
+        )) ...[
+          const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
             children: [
-              for (final (index, item) in uploads.items.indexed)
-                _MediaTile(
-                  item: item,
-                  isFirst: index == 0,
-                  isLast: index == uploads.items.length - 1,
-                  isAnonymous: isAnonymous,
-                  onUpload: () => coordinator.upload(item.asset.localId),
-                  onCancel: () => coordinator.cancel(item.asset.localId),
-                  onRemove: () => coordinator.remove(item.asset.localId),
-                  onMoveLeft: () => coordinator.reorder(index, index - 1),
-                  onMoveRight: () => coordinator.reorder(index, index + 1),
-                ),
+              for (final item in uploads.items)
+                if (item.asset.type == ListingMediaType.video)
+                  _MediaTile(
+                    item: item,
+                    isAnonymous: isAnonymous,
+                    isPrimary: false,
+                    onUpload: () => coordinator.upload(item.asset.localId),
+                    onCancel: () => coordinator.cancel(item.asset.localId),
+                    onRemove: () => coordinator.remove(item.asset.localId),
+                  ),
             ],
           ),
         ],
@@ -166,6 +230,9 @@ class ListingMediaSection extends StatelessWidget {
     );
   }
 
+  static int _masterIndex(List<ListingMediaItem> all, ListingMediaItem item) =>
+      all.indexWhere((x) => x.asset.localId == item.asset.localId);
+
   String _addFailure(
     BuildContext context,
     ListingMediaAddFailure failure,
@@ -181,159 +248,300 @@ class ListingMediaSection extends StatelessWidget {
 
 /// A square thumbnail tile — matches web's photo grid (real preview,
 /// status overlay, small action badges) instead of a plain file-list row.
+/// Reordering is drag-and-drop now (see [_DraggableMediaTile]), so this
+/// tile itself carries no arrow controls — just the photo and its status.
 class _MediaTile extends StatelessWidget {
   const _MediaTile({
     required this.item,
-    required this.isFirst,
-    required this.isLast,
     required this.isAnonymous,
+    required this.isPrimary,
     required this.onUpload,
     required this.onCancel,
     required this.onRemove,
-    required this.onMoveLeft,
-    required this.onMoveRight,
   });
 
   static const _size = 96.0;
 
   final ListingMediaItem item;
-  final bool isFirst;
-  final bool isLast;
   final bool isAnonymous;
+
+  /// The first photo — web treats position 0 as the listing's cover photo,
+  /// so it's the only tile that gets the "Əsas şəkil" label.
+  final bool isPrimary;
   final VoidCallback onUpload;
   final VoidCallback onCancel;
   final VoidCallback onRemove;
-  final VoidCallback onMoveLeft;
-  final VoidCallback onMoveRight;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: _size,
-      child: Column(
+      height: _size,
+      child: Stack(
+        fit: StackFit.expand,
         children: [
-          SizedBox(
-            width: _size,
-            height: _size,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadii.md),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: item.status == ListingMediaUploadStatus.failed
-                            ? Theme.of(context).colorScheme.error
-                            : AppColors.border,
-                      ),
-                    ),
-                    child: _Preview(item: item),
-                  ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: item.status == ListingMediaUploadStatus.failed
+                      ? Theme.of(context).colorScheme.error
+                      : AppColors.border,
                 ),
-                if (item.status == ListingMediaUploadStatus.uploading)
-                  ColoredBox(
-                    color: Colors.black.withValues(alpha: 0.35),
-                    child: Center(
-                      child: SizedBox.square(
-                        dimension: 28,
-                        child: CircularProgressIndicator(
-                          value: item.progress,
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                Positioned(
-                  top: 4,
-                  right: 4,
-                  child: _Badge(
-                    icon: Icons.close,
-                    onTap: onRemove,
-                    tooltip: context.l10n.listingMediaRemove,
-                  ),
-                ),
-                if (!isAnonymous &&
-                    item.status != ListingMediaUploadStatus.uploaded) ...[
-                  if (item.status == ListingMediaUploadStatus.uploading)
-                    Positioned(
-                      bottom: 4,
-                      right: 4,
-                      child: _Badge(
-                        icon: Icons.close,
-                        onTap: onCancel,
-                        tooltip: context.l10n.listingMediaCancel,
-                      ),
-                    )
-                  else
-                    Positioned(
-                      bottom: 4,
-                      right: 4,
-                      child: _Badge(
-                        icon: Icons.cloud_upload_outlined,
-                        onTap: onUpload,
-                        tooltip: context.l10n.listingMediaUploadAll,
-                      ),
-                    ),
-                ],
-              ],
+              ),
+              child: _Preview(item: item),
             ),
           ),
+          if (item.status == ListingMediaUploadStatus.uploading)
+            ColoredBox(
+              color: Colors.black.withValues(alpha: 0.35),
+              child: Center(
+                child: SizedBox.square(
+                  dimension: 28,
+                  child: CircularProgressIndicator(
+                    value: item.progress,
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          if (item.status == ListingMediaUploadStatus.failed)
+            const Positioned(
+              bottom: 4,
+              right: 4,
+              child: Icon(Icons.error_outline, size: 16, color: Colors.white),
+            ),
+          Positioned(
+            top: 4,
+            right: 4,
+            child: _Badge(
+              icon: Icons.close,
+              onTap: onRemove,
+              tooltip: context.l10n.listingMediaRemove,
+            ),
+          ),
+          if (!isAnonymous &&
+              item.status != ListingMediaUploadStatus.uploaded) ...[
+            if (item.status == ListingMediaUploadStatus.uploading)
+              Positioned(
+                bottom: 4,
+                right: 4,
+                child: _Badge(
+                  icon: Icons.close,
+                  onTap: onCancel,
+                  tooltip: context.l10n.listingMediaCancel,
+                ),
+              )
+            else
+              Positioned(
+                bottom: 4,
+                right: 4,
+                child: _Badge(
+                  icon: Icons.cloud_upload_outlined,
+                  onTap: onUpload,
+                  tooltip: context.l10n.listingMediaUploadAll,
+                ),
+              ),
+          ],
+          if (isPrimary)
+            Positioned(
+              bottom: 4,
+              left: 4,
+              child: _PrimaryBadge(text: context.l10n.listingMediaPrimaryPhoto),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Long-press-drag handle + drop target combined: dragging any image tile
+/// onto another one moves it to that position (matches web's drag-to-reorder
+/// grid, replacing the old left/right arrow buttons). [index] is this
+/// tile's position in the coordinator's master upload list, which is what
+/// [ListingMediaCoordinator.reorder] actually operates on.
+class _DraggableMediaTile extends StatelessWidget {
+  const _DraggableMediaTile({
+    required this.index,
+    required this.onReorder,
+    required this.child,
+    super.key,
+  });
+
+  final int index;
+  final void Function(int oldIndex, int newIndex) onReorder;
+  final Widget child;
+
+  static const _size = 96.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return DragTarget<int>(
+      onWillAcceptWithDetails: (details) => details.data != index,
+      onAcceptWithDetails: (details) => onReorder(details.data, index),
+      builder: (context, candidateData, rejectedData) {
+        return LongPressDraggable<int>(
+          data: index,
+          feedback: Material(
+            color: Colors.transparent,
+            child: SizedBox(
+              width: _size,
+              height: _size,
+              child: Opacity(opacity: 0.85, child: child),
+            ),
+          ),
+          childWhenDragging: Opacity(opacity: 0.3, child: child),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadii.md + 2),
+              border: candidateData.isNotEmpty
+                  ? Border.all(color: AppColors.brand, width: 2)
+                  : null,
+            ),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _PrimaryBadge extends StatelessWidget {
+  const _PrimaryBadge({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: AppColors.brand,
+        borderRadius: BorderRadius.circular(AppRadii.sm),
+      ),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: Colors.white,
+          fontWeight: FontWeight.w600,
+          fontSize: 9,
+        ),
+      ),
+    );
+  }
+}
+
+/// A non-interactive guide for a not-yet-filled required angle — matches
+/// web's `GhostSlot` exactly: it's purely a visual hint (same size as a
+/// real photo tile, illustration + label), not a button. The photo for
+/// that slot comes from tapping one of the add-photo tiles, same as web,
+/// where it lands here by position, not by being dropped onto this tile.
+class _GhostSlot extends StatelessWidget {
+  const _GhostSlot({required this.asset, required this.label});
+
+  final String asset;
+  final String label;
+
+  static const _size = 96.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: _size,
+      height: _size,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          // A fixed WxH box (not just a fixed height) so all three angle
+          // illustrations read as the exact same size regardless of
+          // their own native aspect ratio — the front/rear art is
+          // ~77:58, the interior/dashboard art is ~86:50 — each is
+          // letterboxed to fit this one shared footprint instead of
+          // scaling to its own width.
+          SizedBox(
+            width: 64,
+            height: 44,
+            child: SvgPicture.asset(asset, fit: BoxFit.contain),
+          ),
           const SizedBox(height: AppSpacing.xxs),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _ReorderArrow(
-                icon: Icons.chevron_left,
-                onTap: isFirst ? null : onMoveLeft,
-              ),
-              Tooltip(
-                message: _statusLabel(context),
-                child: _statusIcon(context),
-              ),
-              _ReorderArrow(
-                icon: Icons.chevron_right,
-                onTap: isLast ? null : onMoveRight,
-              ),
-            ],
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: AppColors.mutedInk,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _statusIcon(BuildContext context) => switch (item.status) {
-    ListingMediaUploadStatus.queued => const Icon(
-      Icons.schedule,
-      size: 16,
-      color: AppColors.mutedInk,
-    ),
-    ListingMediaUploadStatus.uploaded => const Icon(
-      Icons.check_circle,
-      size: 16,
-      color: AppColors.success,
-    ),
-    ListingMediaUploadStatus.failed => Icon(
-      Icons.error_outline,
-      size: 16,
-      color: Theme.of(context).colorScheme.error,
-    ),
-    ListingMediaUploadStatus.cancelled => const Icon(
-      Icons.remove_circle_outline,
-      size: 16,
-      color: AppColors.mutedInk,
-    ),
-    ListingMediaUploadStatus.uploading => const SizedBox(width: 16),
-  };
+/// A dashed-border tile the same size as a photo slot, for adding a new
+/// photo — mobile's equivalent of web's drag-and-drop file target (no OS
+/// file-drag concept applies here, so this is the tap target instead).
+class _AddTile extends StatelessWidget {
+  const _AddTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
-  String _statusLabel(BuildContext context) => switch (item.status) {
-    ListingMediaUploadStatus.queued => context.l10n.listingMediaQueued,
-    ListingMediaUploadStatus.uploaded => context.l10n.listingMediaUploaded,
-    ListingMediaUploadStatus.failed => context.l10n.listingMediaFailed,
-    ListingMediaUploadStatus.cancelled => context.l10n.listingMediaCancelled,
-    ListingMediaUploadStatus.uploading => '',
-  };
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  static const _size = 96.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(AppRadii.md),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        onTap: onTap,
+        child: Container(
+          width: _size,
+          height: _size,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+            border: Border.all(color: AppColors.brand, width: 1.5),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 26, color: AppColors.brand),
+              const SizedBox(height: AppSpacing.xxs),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: AppColors.brand,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _Preview extends StatelessWidget {
@@ -395,24 +603,6 @@ class _Badge extends StatelessWidget {
           child: Icon(icon, size: 14, color: Colors.white),
         ),
       ),
-    );
-  }
-}
-
-class _ReorderArrow extends StatelessWidget {
-  const _ReorderArrow({required this.icon, required this.onTap});
-
-  final IconData icon;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: onTap,
-      icon: Icon(icon, size: 16),
-      visualDensity: VisualDensity.compact,
-      padding: EdgeInsets.zero,
-      constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
     );
   }
 }
@@ -482,140 +672,6 @@ class _OptionalTag extends StatelessWidget {
           color: AppColors.mutedInk,
           fontWeight: FontWeight.w600,
         ),
-      ),
-    );
-  }
-}
-
-/// Web's "Mütləq bucaqlar: N/3" checklist (`Step3Media.tsx`'s
-/// `angleChecklist`) — three pills (front / rear / interior), each a
-/// numbered circle that becomes a checkmark once that many photos have
-/// been added. It's a position-based proxy, not a per-photo tag: web
-/// doesn't ask which photo is which angle either, it just treats "the
-/// Nth photo" as satisfying "the Nth required angle".
-class _RequiredAngleChecklist extends StatelessWidget {
-  const _RequiredAngleChecklist({required this.photoCount});
-
-  final int photoCount;
-
-  static const _angleLabelKeys = 3;
-
-  /// Web's actual "Avtoline warm palette" car-angle illustrations
-  /// (`CarFrontIcon`/`CarRearIcon`/`CarInteriorIcon` in
-  /// `packages/ui/src/components/icons/index.tsx`, shown in each empty
-  /// upload slot via `CarAngleArt`) — copied here as standalone SVGs
-  /// rather than a generic Material icon standing in for them.
-  static const _assets = [
-    'assets/car_angles/front.svg',
-    'assets/car_angles/rear.svg',
-    'assets/car_angles/interior.svg',
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final labels = [
-      context.l10n.listingMediaAngleFront,
-      context.l10n.listingMediaAngleRear,
-      context.l10n.listingMediaAngleDashboard,
-    ];
-    final done = photoCount.clamp(0, _angleLabelKeys);
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      decoration: BoxDecoration(
-        color: AppColors.canvas,
-        borderRadius: BorderRadius.circular(AppRadii.md),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.l10n.listingMediaRequiredAnglesTitle(done, _angleLabelKeys),
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: AppColors.mutedInk,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Row(
-            children: [
-              for (final (index, label) in labels.indexed) ...[
-                if (index > 0) const SizedBox(width: AppSpacing.xs),
-                Expanded(
-                  child: _AngleGuideCard(
-                    asset: _assets[index],
-                    label: label,
-                    done: photoCount > index,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AngleGuideCard extends StatelessWidget {
-  const _AngleGuideCard({
-    required this.asset,
-    required this.label,
-    required this.done,
-  });
-
-  final String asset;
-  final String label;
-  final bool done;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.xs),
-      decoration: BoxDecoration(
-        color: done ? AppColors.success.withValues(alpha: 0.08) : Colors.white,
-        borderRadius: BorderRadius.circular(AppRadii.md),
-        border: Border.all(
-          color: done ? AppColors.success : AppColors.border,
-          width: done ? 1.5 : 1,
-        ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              Opacity(
-                // A "ghost" outline until that slot's photo is added —
-                // same fade web applies to an empty required-angle slot.
-                opacity: done ? 1 : 0.4,
-                child: SvgPicture.asset(asset, height: 40),
-              ),
-              if (done)
-                const Positioned(
-                  right: 0,
-                  top: 0,
-                  child: CircleAvatar(
-                    radius: 7,
-                    backgroundColor: AppColors.success,
-                    child: Icon(Icons.check, size: 9, color: Colors.white),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.xxs),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: done ? AppColors.success : AppColors.mutedInk,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
       ),
     );
   }

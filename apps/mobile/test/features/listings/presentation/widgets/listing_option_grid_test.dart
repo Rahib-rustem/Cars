@@ -171,12 +171,62 @@ void main() {
     expect(_optionChips(), findsNothing);
     expect(find.text('BMW'), findsOneWidget);
     expect(find.text('Audi'), findsOneWidget);
+    expect(
+      find.byType(GridView),
+      findsNothing,
+      reason: 'a short icon list (e.g. body types) sizes to its own '
+          'content instead of stretching into a 4-column grid',
+    );
 
     await tester.tap(find.text('Audi'));
     await tester.pumpAndSettle();
 
     expect(selected?.id, 'audi');
   });
+
+  testWidgets(
+    'a long icon list (e.g. makes) stretches into a 4-column grid and '
+    'still reports search text upstream',
+    (tester) async {
+      final values = [
+        for (var i = 0; i < ListingOptionGrid.searchThreshold + 1; i++)
+          ListingCatalogOption(
+            id: '$i',
+            name: 'Make $i',
+            logoUrl: 'https://example.com/$i.png',
+          ),
+      ];
+      String? searched;
+      await tester.pumpWidget(
+        app(
+          ListingOptionGrid(
+            label: 'Marka',
+            values: values,
+            selectedId: null,
+            onChanged: (_) {},
+            onClear: () {},
+            onSearchChanged: (value) => searched = value,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final gridView = tester.widget<GridView>(find.byType(GridView));
+      final delegate =
+          gridView.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
+      expect(
+        delegate.crossAxisCount,
+        4,
+        reason: 'fills the row edge to edge in 4 even columns instead of '
+            'leaving a gap on the right the way a fixed tile width does',
+      );
+
+      await tester.enterText(find.byType(TextField), 'Make 3');
+      await tester.pump();
+
+      expect(searched, 'Make 3');
+    },
+  );
 
   testWidgets('a color option renders its swatch on the chip', (tester) async {
     await tester.pumpWidget(

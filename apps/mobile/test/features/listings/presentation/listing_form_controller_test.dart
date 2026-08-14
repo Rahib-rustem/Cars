@@ -231,7 +231,8 @@ void main() {
 
     await controller.initialize();
 
-    expect(controller.makes, const [bmw]);
+    expect(controller.popularMakes, const [bmw]);
+    expect(controller.otherMakes, isEmpty);
     expect(controller.draft.commercial.availableByOrder, isTrue);
     expect(controller.minimumImages, 7);
   });
@@ -649,7 +650,17 @@ final class _Catalog implements ListingCatalogRepository {
   }) async => const Success([]);
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes() async => Success(makes);
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async => Success(makes);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) =>
+        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
 
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
@@ -681,8 +692,18 @@ final class _DeferredCatalog implements ListingCatalogRepository {
   }) async => const Success([]);
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
       const Success([bmwOption, audiOption]);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) =>
+        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
 
   static const bmwOption = ListingCatalogOption(id: 'bmw', name: 'BMW');
   static const audiOption = ListingCatalogOption(id: 'audi', name: 'Audi');
@@ -716,8 +737,18 @@ final class _CascadeCatalog implements ListingCatalogRepository {
   }) async => const Success([]);
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
       const Success([ListingCatalogOption(id: 'bmw', name: 'BMW')]);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) =>
+        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
 
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
@@ -756,8 +787,18 @@ final class _SingleColorCatalog implements ListingCatalogRepository {
   }) async => const Success([]);
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
       const Success([]);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) =>
+        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
 
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>

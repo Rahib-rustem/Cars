@@ -6,6 +6,7 @@ final class ListingCatalogOption {
     this.hex,
     this.iconUrl,
     this.photoUrl,
+    this.featured = false,
   });
 
   final String id;
@@ -24,6 +25,11 @@ final class ListingCatalogOption {
   /// vehicle generation.
   final String? photoUrl;
 
+  /// A make marked "popular", or a model marked "suggested" by the
+  /// backend — the subset a curated picker (see [ListingOptionGrid])
+  /// shows by default, before "show all" is tapped.
+  final bool featured;
+
   @override
   bool operator ==(Object other) =>
       other is ListingCatalogOption &&
@@ -32,8 +38,10 @@ final class ListingCatalogOption {
       other.logoUrl == logoUrl &&
       other.hex == hex &&
       other.iconUrl == iconUrl &&
-      other.photoUrl == photoUrl;
+      other.photoUrl == photoUrl &&
+      other.featured == featured;
 
   @override
-  int get hashCode => Object.hash(id, name, logoUrl, hex, iconUrl, photoUrl);
+  int get hashCode =>
+      Object.hash(id, name, logoUrl, hex, iconUrl, photoUrl, featured);
 }

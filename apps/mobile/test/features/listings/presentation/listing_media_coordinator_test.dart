@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
@@ -34,6 +35,7 @@ void main() {
         uploads: ListingMediaController(_Uploader()),
         picker: _Picker([_asset]),
         files: _Files(),
+        isAnonymous: false,
       );
       await coordinator.initialize();
 
@@ -62,6 +64,7 @@ void main() {
           error: PlatformException(code: 'camera_access_denied'),
         ),
         files: _Files(),
+        isAnonymous: false,
       );
       await coordinator.initialize();
 
@@ -71,6 +74,78 @@ void main() {
         coordinator.pickerFailure,
         ListingMediaPickerFailure.permissionDenied,
       );
+    },
+  );
+
+  test(
+    'an authenticated author auto-uploads a photo the moment it is picked, '
+    'without waiting for a separate upload tap',
+    () async {
+      final form = ListingFormController(
+        ownerId: 42,
+        catalog: const _Catalog(),
+        drafts: _Drafts(),
+      );
+      final coordinator = ListingMediaCoordinator(
+        ownerId: 42,
+        form: form,
+        uploads: ListingMediaController(_Uploader()),
+        picker: _Picker([_asset]),
+        files: _Files(),
+        isAnonymous: false,
+      );
+      await coordinator.initialize();
+
+      await coordinator.pickGallery();
+
+      expect(
+        coordinator.uploads.items.single.status,
+        ListingMediaUploadStatus.uploaded,
+      );
+      expect(
+        coordinator.uploads.items.single.uploaded?.publicUrl,
+        'https://media/1.jpg',
+      );
+    },
+  );
+
+  test(
+    'a guest author (no session yet) gets a brief simulated preloader on '
+    'pick instead of a real upload, matching web',
+    () async {
+      final form = ListingFormController(
+        ownerId: 42,
+        catalog: const _Catalog(),
+        drafts: _Drafts(),
+      );
+      final coordinator = ListingMediaCoordinator(
+        ownerId: 42,
+        form: form,
+        uploads: ListingMediaController(_Uploader()),
+        picker: _Picker([_asset]),
+        files: _Files(),
+        isAnonymous: true,
+      );
+      await coordinator.initialize();
+
+      final pick = coordinator.pickGallery();
+      // Mid-flight, before the simulated delay elapses: already showing
+      // the same preloader a real upload would use.
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(
+        coordinator.uploads.items.single.status,
+        ListingMediaUploadStatus.uploading,
+      );
+
+      await pick;
+
+      // Settles back to queued — nothing was actually sent anywhere, so
+      // there's no auth to upload against yet.
+      expect(
+        coordinator.uploads.items.single.status,
+        ListingMediaUploadStatus.queued,
+      );
+      expect(coordinator.uploads.items.single.uploaded, isNull);
     },
   );
 
@@ -92,6 +167,7 @@ void main() {
       uploads: ListingMediaController(_Uploader()),
       picker: _Picker([_asset]),
       files: _Files(),
+        isAnonymous: false,
     );
     await coordinator.initialize();
     await coordinator.pickGallery();
@@ -140,6 +216,7 @@ void main() {
         uploads: ListingMediaController(_Uploader()),
         picker: _Picker([_asset]),
         files: _Files(),
+        isAnonymous: false,
       );
       await coordinator.initialize();
 
@@ -207,6 +284,7 @@ void main() {
         uploads: ListingMediaController(_Uploader()),
         picker: _Picker([_asset]),
         files: _Files(),
+        isAnonymous: false,
       );
       await coordinator.initialize();
 
@@ -227,14 +305,125 @@ void main() {
         ),
       );
 
+      // No photos yet: all three slots show their ghost guide illustration.
       expect(find.text('Mütləq bucaqlar: 0/3'), findsOneWidget);
-      expect(find.byIcon(Icons.check), findsNothing);
+      expect(find.text('Ön görünüşü'), findsOneWidget);
+      expect(find.byType(SvgPicture), findsNWidgets(3));
+      expect(find.byType(Image), findsNothing);
 
       await coordinator.pickGallery();
       await tester.pumpAndSettle();
 
+      // The picked photo lands in the first slot, replacing its ghost
+      // guide in place — not appended somewhere below it — so only two
+      // ghost illustrations (and no "Ön görünüşü" label) remain.
       expect(find.text('Mütləq bucaqlar: 1/3'), findsOneWidget);
-      expect(find.byIcon(Icons.check), findsOneWidget);
+      expect(find.text('Ön görünüşü'), findsNothing);
+      expect(find.byType(SvgPicture), findsNWidgets(2));
+      expect(find.byType(Image), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'only the first photo gets the primary-photo badge',
+    (tester) async {
+      final form = ListingFormController(
+        ownerId: 42,
+        catalog: const _Catalog(),
+        drafts: _Drafts(),
+      );
+      final coordinator = ListingMediaCoordinator(
+        ownerId: 42,
+        form: form,
+        uploads: ListingMediaController(_Uploader()),
+        picker: _Picker([_asset, _secondAsset]),
+        files: _Files(),
+        isAnonymous: false,
+      );
+      await coordinator.initialize();
+      await coordinator.pickGallery();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: ListingMediaSection(coordinator: coordinator),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Əsas şəkil'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'long-press-dragging a photo tile onto another reorders the images, '
+    'moving the primary-photo badge with it',
+    (tester) async {
+      final form = ListingFormController(
+        ownerId: 42,
+        catalog: const _Catalog(),
+        drafts: _Drafts(),
+      );
+      final coordinator = ListingMediaCoordinator(
+        ownerId: 42,
+        form: form,
+        uploads: ListingMediaController(_Uploader()),
+        picker: _Picker([_asset, _secondAsset]),
+        files: _Files(),
+        isAnonymous: false,
+      );
+      await coordinator.initialize();
+      await coordinator.pickGallery();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: AnimatedBuilder(
+                animation: coordinator,
+                builder: (context, _) =>
+                    ListingMediaSection(coordinator: coordinator),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        coordinator.uploads.items.map((item) => item.asset.localId).toList(),
+        ['1', '2'],
+      );
+
+      final secondTile = find.byKey(const ValueKey('2'));
+      final firstTile = find.byKey(const ValueKey('1'));
+      final gesture = await tester.startGesture(
+        tester.getCenter(secondTile),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      await gesture.moveTo(tester.getCenter(firstTile));
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+
+      expect(
+        coordinator.uploads.items.map((item) => item.asset.localId).toList(),
+        ['2', '1'],
+        reason: 'dropping the second tile onto the first moves it there, '
+            'same as web drag-to-reorder',
+      );
+      expect(find.text('Əsas şəkil'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -244,6 +433,15 @@ const _asset = ListingMediaAsset(
   localId: '1',
   path: '/temporary/1.jpg',
   filename: '1.jpg',
+  contentType: 'image/jpeg',
+  sizeBytes: 1024,
+  type: ListingMediaType.image,
+);
+
+const _secondAsset = ListingMediaAsset(
+  localId: '2',
+  path: '/temporary/2.jpg',
+  filename: '2.jpg',
   contentType: 'image/jpeg',
   sizeBytes: 1024,
   type: ListingMediaType.image,
@@ -334,8 +532,18 @@ final class _Catalog implements ListingCatalogRepository {
   }) async => const Success([]);
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
       const Success([]);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) =>
+        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
       const Success([]);

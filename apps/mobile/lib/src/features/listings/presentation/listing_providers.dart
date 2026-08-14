@@ -109,6 +109,7 @@ final listingMediaCoordinatorProvider = ChangeNotifierProvider.autoDispose
         ),
         picker: ImagePickerListingMediaPicker(ImagePicker()),
         files: PrivateListingMediaFileStore(),
+        isAnonymous: scope.ownerId == anonymousListingOwnerId,
         listingId: scope.listingId,
       );
       coordinator.initialize();

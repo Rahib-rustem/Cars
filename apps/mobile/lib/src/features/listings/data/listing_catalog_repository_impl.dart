@@ -1,3 +1,5 @@
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/data/body_category_icons.dart';
@@ -22,8 +24,9 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
   final FailureMapper _failureMapper;
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes() => _load(
-    _remote.getMakes,
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) =>
+      _load(
+    () => _remote.getMakes(search: search),
     (item) => (
       id: item.id,
       name: item.name,
@@ -35,17 +38,51 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
   );
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) => _load(
-    () => _remote.getModels(makeId),
-    (item) => (
-      id: item.id,
-      name: item.name,
-      logoUrl: null,
-      hex: null,
-      iconUrl: null,
-      photoUrl: null,
-    ),
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    try {
+      final data = await _remote.getMakesGrouped();
+      return Success((
+        popular: _validOptions(data.popular, _makeFields),
+        other: _validOptions(data.other, _makeFields),
+      ));
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  _OptionFields _makeFields(VehicleMakeResponse item) => (
+    id: item.id,
+    name: item.name,
+    logoUrl: item.logoUrl,
+    hex: null,
+    iconUrl: null,
+    photoUrl: null,
   );
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async {
+    // Not routed through `_load`/`_OptionFields` like the others: models
+    // carry a `suggested` flag (which options a curated picker shows by
+    // default — see `ListingOptionGrid`) that no other option kind has.
+    try {
+      final options = <ListingCatalogOption>[];
+      for (final item in await _remote.getModels(makeId)) {
+        final id = item.id?.trim();
+        final name = item.name?.trim();
+        if (id == null || id.isEmpty || name == null || name.isEmpty) continue;
+        options.add(
+          ListingCatalogOption(
+            id: id,
+            name: name,
+            featured: item.suggested ?? false,
+          ),
+        );
+      }
+      return Success(options);
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
 
   @override
   Future<Result<List<ListingCatalogOption>>> getColors() => _load(
