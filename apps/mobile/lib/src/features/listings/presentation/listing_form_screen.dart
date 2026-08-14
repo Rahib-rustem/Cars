@@ -95,14 +95,15 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
   void _reveal(String id, GlobalKey key) {
     if (!_revealed.add(id)) return;
     _pendingReveal?.cancel();
-    // Longer than the 500ms this used to be: real network latency
-    // between the make/model/profile calls means a full cascade can
-    // easily take longer than that to settle, so a short debounce still
-    // let two or three separate scroll animations queue up back to
-    // back — each individually fine, but together reading as the view
-    // "jumping around". A wider window coalesces the whole cascade into
-    // a single, later scroll instead.
-    _pendingReveal = Timer(const Duration(milliseconds: 700), () {
+    // Shorter than ListingFormController.autoSelectDelay (900ms): two
+    // fields that become ready in the same tick (no real gap between
+    // them) still coalesce into one scroll, but two fields spaced out by
+    // an actual auto-select pause each get their own — the user watches
+    // the page settle, then scroll down to the next thing, then settle
+    // again, instead of either a single scroll snapping straight to
+    // wherever the whole cascade eventually finished, or several
+    // scrolls firing back to back and fighting each other mid-flight.
+    _pendingReveal = Timer(const Duration(milliseconds: 600), () {
       _pendingReveal = null;
       if (!mounted) return;
       if (FocusManager.instance.primaryFocus?.hasFocus ?? false) return;

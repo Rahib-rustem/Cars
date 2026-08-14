@@ -1,3 +1,4 @@
+import 'package:crypto/crypto.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
@@ -27,6 +28,16 @@ final class ImagePickerListingMediaPicker implements ListingMediaPicker {
   }
 
   Future<ListingMediaAsset> _map(XFile file, ListingMediaType type) async {
+    // The OS hands `image_picker` a fresh temp copy at a brand new path
+    // every time, even for the exact same photo re-picked from the same
+    // gallery item — so only a hash of the actual bytes can tell "this is
+    // the same file again" from "this is a different file that happens to
+    // be the same size" (see ListingMediaAsset.contentHash). Skipped for
+    // video: reading a file up to 200MB into memory just to hash it isn't
+    // worth it for something users rarely re-pick by accident.
+    final contentHash = type == ListingMediaType.image
+        ? md5.convert(await file.readAsBytes()).toString()
+        : null;
     return ListingMediaAsset(
       localId: '${DateTime.now().microsecondsSinceEpoch}:${file.name}',
       path: file.path,
@@ -34,6 +45,7 @@ final class ImagePickerListingMediaPicker implements ListingMediaPicker {
       contentType: file.mimeType ?? _contentType(file.name),
       sizeBytes: await file.length(),
       type: type,
+      contentHash: contentHash,
     );
   }
 

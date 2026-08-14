@@ -11,6 +11,7 @@ final class ListingMediaAsset {
     required this.sizeBytes,
     required this.type,
     this.origin = ListingMediaOrigin.local,
+    this.contentHash,
   });
 
   static const maximumImages = 25;
@@ -26,6 +27,14 @@ final class ListingMediaAsset {
   final int sizeBytes;
   final ListingMediaType type;
   final ListingMediaOrigin origin;
+
+  /// A hash of the file's actual bytes, when known — an `image_picker`
+  /// re-pick of the exact same photo lands at a brand new temp path every
+  /// time (the OS never reuses one), so comparing by [path] alone lets
+  /// the same photo be "added" repeatedly and show up duplicated in the
+  /// grid. Comparing this instead catches that case; `null` for assets
+  /// where hashing wasn't done (e.g. video — too large to hash cheaply).
+  final String? contentHash;
 
   bool get hasAllowedType => switch (type) {
     ListingMediaType.image => const {
@@ -52,6 +61,7 @@ final class ListingMediaAsset {
     'sizeBytes': sizeBytes,
     'type': type.name,
     'origin': origin.name,
+    if (contentHash != null) 'contentHash': contentHash,
   };
 
   factory ListingMediaAsset.fromJson(Map<String, Object?> json) =>
@@ -65,5 +75,6 @@ final class ListingMediaAsset {
         origin: ListingMediaOrigin.values.byName(
           json['origin'] as String? ?? ListingMediaOrigin.local.name,
         ),
+        contentHash: json['contentHash'] as String?,
       );
 }

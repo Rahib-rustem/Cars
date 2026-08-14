@@ -99,11 +99,20 @@ class ListingVehicleSection extends StatelessWidget {
           // field group popping into view as the cascade auto-picks
           // generation/fuel/gear/etc. — without this the whole block's
           // height snaps instantly on every step, reading as a flicker.
+          //
+          // The spinner itself only shows for a genuine first load
+          // (nothing fetched yet for this model). An auto-selected field
+          // (body type, generation, ...) re-fetches a *filtered* profile
+          // for what it just picked, but the fields already on screen
+          // stay put and simply update in place once the new profile
+          // lands — hiding them behind a spinner for that round trip is
+          // what was reading as the panel "reloading" or blinking on
+          // every cascade step.
           AnimatedSize(
-            duration: const Duration(milliseconds: 220),
+            duration: const Duration(milliseconds: 320),
             curve: Curves.easeOutCubic,
             alignment: Alignment.topCenter,
-            child: controller.loadingProfile
+            child: controller.loadingProfile && controller.profile.isEmpty
                 ? const Center(child: CircularProgressIndicator())
                 : KeyedSubtree(
                     key: detailsKey,
@@ -244,7 +253,7 @@ class _VehicleDetailFields extends StatelessWidget {
             ListingSectionTitle(groupTitle),
             const SizedBox(height: AppSpacing.sm),
             AnimatedSize(
-              duration: const Duration(milliseconds: 220),
+              duration: const Duration(milliseconds: 320),
               curve: Curves.easeOutCubic,
               alignment: Alignment.topCenter,
               child: Wrap(

@@ -65,4 +65,19 @@ final class ListingVehicleProfile {
   final List<ListingCatalogOption> gears;
   final List<ListingCatalogOption> transmissions;
   final List<ListingCatalogOption> modifications;
+
+  /// True only before any profile has ever loaded for the current
+  /// model/year — used to tell a genuine first load (nothing to show yet,
+  /// a spinner is the only option) apart from a cascade re-fetch
+  /// triggered by an auto-selected field (body type, generation, ...),
+  /// where the previous profile's fields should stay on screen instead of
+  /// being hidden behind a spinner for the round trip.
+  bool get isEmpty =>
+      years.isEmpty &&
+      generations.isEmpty &&
+      categories.isEmpty &&
+      fuelTypes.isEmpty &&
+      gears.isEmpty &&
+      transmissions.isEmpty &&
+      modifications.isEmpty;
 }

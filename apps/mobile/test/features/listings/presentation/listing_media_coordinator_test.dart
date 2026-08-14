@@ -167,10 +167,25 @@ void main() {
       uploads: ListingMediaController(_Uploader()),
       picker: _Picker([_asset]),
       files: _Files(),
-        isAnonymous: false,
+      isAnonymous: false,
     );
     await coordinator.initialize();
-    await coordinator.pickGallery();
+
+    // The coordinator now pads a real upload out to a minimum visible
+    // duration (see ListingMediaCoordinator._pick) — a genuine
+    // Future.delayed. Not awaited directly: nothing pumps while a bare
+    // `await` is blocked on it, so flutter_test's fake clock — which
+    // only ever advances via pump() — would never reach it and the
+    // timer would never fire. pump(duration) explicitly elapses past it
+    // instead, same as a real tap+pumpAndSettle interaction implicitly
+    // does in production. This all has to finish *before* pumpWidget
+    // below: that widget tree is built once from whatever's already in
+    // coordinator.uploads at that moment (there's no Riverpod/listenable
+    // wrapper here to make it react to a later notifyListeners()).
+    final pick = coordinator.pickGallery();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1600));
+    await pick;
 
     await tester.pumpWidget(
       MaterialApp(
@@ -189,10 +204,10 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
 
     // Proof the picked item got its own tile — its preview attempts to
     // load the (fake, nonexistent) file path either way.
-    await tester.pumpAndSettle();
     expect(find.byType(Image), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -311,7 +326,15 @@ void main() {
       expect(find.byType(SvgPicture), findsNWidgets(3));
       expect(find.byType(Image), findsNothing);
 
-      await coordinator.pickGallery();
+      // Not a bare await: the coordinator now pads a real upload out to
+      // a minimum visible duration (see ListingMediaCoordinator._pick),
+      // a genuine Future.delayed that needs flutter_test's fake clock
+      // explicitly elapsed past it — nothing pumps while stuck on a
+      // direct `await`, so the timer would never fire.
+      final pick = coordinator.pickGallery();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1600));
+      await pick;
       await tester.pumpAndSettle();
 
       // The picked photo lands in the first slot, replacing its ghost
@@ -342,7 +365,15 @@ void main() {
         isAnonymous: false,
       );
       await coordinator.initialize();
-      await coordinator.pickGallery();
+      // Not a bare await: the coordinator now pads a real upload out to
+      // a minimum visible duration (see ListingMediaCoordinator._pick),
+      // a genuine Future.delayed that needs flutter_test's fake clock
+      // explicitly elapsed past it — nothing pumps while stuck on a
+      // direct `await`, so the timer would never fire.
+      final pick = coordinator.pickGallery();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1600));
+      await pick;
 
       await tester.pumpWidget(
         MaterialApp(
@@ -381,7 +412,15 @@ void main() {
         isAnonymous: false,
       );
       await coordinator.initialize();
-      await coordinator.pickGallery();
+      // Not a bare await: the coordinator now pads a real upload out to
+      // a minimum visible duration (see ListingMediaCoordinator._pick),
+      // a genuine Future.delayed that needs flutter_test's fake clock
+      // explicitly elapsed past it — nothing pumps while stuck on a
+      // direct `await`, so the timer would never fire.
+      final pick = coordinator.pickGallery();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1600));
+      await pick;
 
       await tester.pumpWidget(
         MaterialApp(

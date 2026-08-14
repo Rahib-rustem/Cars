@@ -172,7 +172,7 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
     // cross-fade makes every auto-collapse visibly readable as "this just
     // got picked for you" instead of the screen just snapping around.
     return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 220),
+      duration: const Duration(milliseconds: 320),
       switchInCurve: Curves.easeOut,
       switchOutCurve: Curves.easeIn,
       transitionBuilder: (child, animation) => FadeTransition(

@@ -26,6 +26,30 @@ void main() {
   });
 
   test(
+    'rejects a re-picked photo at a brand new path when its content '
+    'hash matches an already-added one',
+    () {
+      final controller = ListingMediaController(_Uploader());
+      // Same simulated file content, different path — exactly what
+      // image_picker hands back for a re-pick of the same gallery photo
+      // (a fresh temp copy every time, never the same path twice).
+      expect(
+        controller.add(_asset('1', contentHash: 'abc')),
+        isNull,
+      );
+      expect(
+        controller.add(_asset('2', contentHash: 'abc')),
+        ListingMediaAddFailure.duplicate,
+      );
+      expect(
+        controller.add(_asset('3', contentHash: 'different')),
+        isNull,
+        reason: 'a genuinely different photo is never blocked',
+      );
+    },
+  );
+
+  test(
     'reports progress, supports retry, and discards removed upload',
     () async {
       final uploader = _Uploader(failFirst: true);
@@ -99,6 +123,7 @@ ListingMediaAsset _asset(
   String id, {
   String contentType = 'image/jpeg',
   int size = 1024,
+  String? contentHash,
 }) => ListingMediaAsset(
   localId: id,
   path: '/$id.jpg',
@@ -106,6 +131,7 @@ ListingMediaAsset _asset(
   contentType: contentType,
   sizeBytes: size,
   type: ListingMediaType.image,
+  contentHash: contentHash,
 );
 
 final class _Uploader implements ListingMediaUploader {

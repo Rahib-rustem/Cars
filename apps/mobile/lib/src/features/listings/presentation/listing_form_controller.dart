@@ -28,7 +28,7 @@ final class ListingFormController extends ChangeNotifier {
     ListingRepository? listings,
     ListingPolicyRepository? policyRepository,
     int? listingId,
-    Duration autoSelectDelay = const Duration(milliseconds: 400),
+    Duration autoSelectDelay = const Duration(milliseconds: 900),
   }) : this._(
          ownerId,
          catalog,

@@ -101,6 +101,7 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
                   for (final value in ListingMileageUnit.values) value.name,
                 ],
                 selected: details.mileageUnit.name,
+                minOptionWidth: 48,
                 onChanged: (value) => _update(
                   widget.controller.draft.commercial.copyWith(
                     mileageUnit: ListingMileageUnit.values.byName(value),
@@ -258,11 +259,18 @@ class _UnitToggle extends StatelessWidget {
     required this.options,
     required this.selected,
     required this.onChanged,
+    this.minOptionWidth = 26,
   });
 
   final List<String> options;
   final String selected;
   final ValueChanged<String> onChanged;
+
+  /// A 2-option toggle (km/mi) has more spare room in the field's suffix
+  /// slot than a 3-option one (AZN/USD/EUR) does before it'd overflow, so
+  /// each call site can size its own options up independently instead of
+  /// both being capped to whatever the tightest one can afford.
+  final double minOptionWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -280,7 +288,7 @@ class _UnitToggle extends StatelessWidget {
             GestureDetector(
               onTap: () => onChanged(option),
               child: Container(
-                constraints: const BoxConstraints(minWidth: 26),
+                constraints: BoxConstraints(minWidth: minOptionWidth),
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 5,

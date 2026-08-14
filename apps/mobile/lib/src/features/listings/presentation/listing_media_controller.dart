@@ -98,11 +98,7 @@ final class ListingMediaController extends ChangeNotifier {
   ListingMediaAddFailure? add(ListingMediaAsset asset) {
     if (!asset.hasAllowedType) return ListingMediaAddFailure.unsupportedType;
     if (!asset.hasAllowedSize) return ListingMediaAddFailure.tooLarge;
-    if (_items.any(
-      (item) =>
-          item.asset.path == asset.path &&
-          item.asset.sizeBytes == asset.sizeBytes,
-    )) {
+    if (_items.any((item) => _isDuplicate(item.asset, asset))) {
       return ListingMediaAddFailure.duplicate;
     }
     if (asset.type == ListingMediaType.image &&
@@ -116,6 +112,20 @@ final class ListingMediaController extends ChangeNotifier {
     _items.add(ListingMediaItem(asset: asset));
     notifyListeners();
     return null;
+  }
+
+  /// Prefers comparing actual file content over [ListingMediaAsset.path]:
+  /// re-picking the same photo from the gallery lands at a brand new temp
+  /// path every time (the OS never reuses one), so a path-only comparison
+  /// would let the same photo be added — and uploaded — more than once.
+  /// Falls back to path+size when a hash isn't available (video, where
+  /// hashing is skipped — see [ImagePickerListingMediaPicker]).
+  static bool _isDuplicate(ListingMediaAsset existing, ListingMediaAsset incoming) {
+    if (existing.contentHash != null && incoming.contentHash != null) {
+      return existing.contentHash == incoming.contentHash;
+    }
+    return existing.path == incoming.path &&
+        existing.sizeBytes == incoming.sizeBytes;
   }
 
   void reorder(int oldIndex, int newIndex) {

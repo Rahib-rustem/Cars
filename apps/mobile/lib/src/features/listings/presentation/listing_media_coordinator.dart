@@ -130,7 +130,18 @@ final class ListingMediaCoordinator extends ChangeNotifier {
           await Future<void>.delayed(_simulatedProcessingDelay);
           uploads.markQueued(persisted.localId);
         } else {
+          // A real upload on a fast connection can finish in well under
+          // a frame, which reads as "no preloader ever showed" even
+          // though the status genuinely did flip to uploading — matches
+          // web, which pads every upload (not just the guest's simulated
+          // one) out to the same minimum so the spinner is always
+          // actually perceptible, not just technically present.
+          final startedAt = DateTime.now();
           await upload(persisted.localId);
+          final elapsed = DateTime.now().difference(startedAt);
+          if (elapsed < _simulatedProcessingDelay) {
+            await Future<void>.delayed(_simulatedProcessingDelay - elapsed);
+          }
         }
       }
       await _persistDraft();
