@@ -94,7 +94,7 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
   /// a field still has focus before actually scrolling — if it does, the
   /// user is still busy and the scroll is skipped rather than fought over
   /// (it'll happen next time something else triggers a reveal).
-  void _reveal(String id, GlobalKey key) {
+  void _reveal(String id, GlobalKey key, {double alignment = 0.05}) {
     if (!_revealed.add(id)) return;
     _pendingReveal?.cancel();
     // Shorter than ListingFormController.autoSelectDelay (900ms): two
@@ -119,7 +119,7 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
         target,
         duration: const Duration(milliseconds: 450),
         curve: Curves.easeOutCubic,
-        alignment: 0.05,
+        alignment: alignment,
       );
     });
   }
@@ -188,11 +188,18 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     // distinct combination of answered fields is a fresh id, so every
     // real step in the cascade gets its own scroll to the block's
     // current bottom, same debounced/animated way every other reveal
-    // does.
+    // does. Aligned near the *bottom* of the viewport (not the usual
+    // 0.05-from-top every other reveal uses) — this target is the
+    // bottom edge of what's rendered so far, so pinning it to the top
+    // would scroll past everything already answered and leave the
+    // screen looking mostly blank below it; pinning it near the bottom
+    // instead keeps all of that visible above it, which is what "scroll
+    // all the way down to what's been filled in" actually looks like.
     if (draft.year != null) {
       _reveal(
         'details-${_vehicleSignature(draft.vehicle)}',
         _detailsBottomKey,
+        alignment: 0.85,
       );
     }
     if (vehicleReady) _reveal('appearance', _appearanceKey);

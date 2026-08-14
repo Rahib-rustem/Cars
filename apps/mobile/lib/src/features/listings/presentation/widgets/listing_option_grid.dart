@@ -24,13 +24,16 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_opt
 /// one field still being picked on its own full-width line — instead of
 /// every field getting its own line regardless of whether it needs it.
 ///
-/// That same "enough options to be worth decluttering" list also collapses
-/// into a compact summary pill once answered — same as web — instead of
-/// staying expanded forever. There's no separate "reopen to change"
-/// affordance: tapping the pill clears the field (via [onClear]) and the
-/// grid reappears for a fresh pick, exactly like web's SelectedChip. Short
-/// lists (currency, condition, ...) never collapse — there's nothing to
-/// declutter, and switching between a couple of options is one direct tap.
+/// Every field collapses into a compact summary pill once answered — same
+/// as web — instead of staying expanded forever, regardless of how many
+/// options it had: a short field (fuel type, gear, ...) with just one real
+/// choice still doesn't need to keep claiming a whole row for itself once
+/// that choice is made. [searchThreshold] only governs the *expanded*
+/// (still being picked) view — whether it wants a search box and the full
+/// row, which is genuinely about how many options there are to scan.
+/// There's no separate "reopen to change" affordance: tapping the pill
+/// clears the field (via [onClear]) and the grid reappears for a fresh
+/// pick, exactly like web's SelectedChip.
 class ListingOptionGrid extends StatefulWidget {
   const ListingOptionGrid({
     required this.label,
@@ -92,7 +95,14 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
   var _query = '';
   late var _expanded = widget.selectedId == null;
 
-  bool get _collapsible =>
+  // Every answered field collapses to a compact pill, not just long
+  // searchable lists — a short field (fuel type, gear, ...) with only one
+  // real option still claimed a full row for its label + one chip, which
+  // stacked several such answered fields into a tall column of mostly
+  // blank space. searchThreshold now only decides whether the *expanded*
+  // (still being picked) view wants the full row and a search box, which
+  // is genuinely about how many options there are to scan.
+  bool get _wantsFullRowExpanded =>
       widget.values.length > ListingOptionGrid.searchThreshold;
 
   @override
@@ -118,7 +128,7 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
   Widget build(BuildContext context) {
     final selected = _selected();
     final Widget child;
-    if (_collapsible && !_expanded && selected != null) {
+    if (!_expanded && selected != null) {
       child = _CollapsedSummary(
         key: const ValueKey('collapsed'),
         label: widget.label,
@@ -140,14 +150,14 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
         searchController: _search,
         onSelected: (option) {
           widget.onChanged(option);
-          if (_collapsible) setState(() => _expanded = false);
+          setState(() => _expanded = false);
         },
         otherValues: widget.otherValues,
         otherLabel: widget.otherLabel,
         onShowOther: widget.onShowOther,
         showOther: widget.showOther,
       );
-      if (!_collapsible) {
+      if (!_wantsFullRowExpanded) {
         // A short field (fuel type, gear, ...) never has a search box and
         // rarely has more than a couple of options — size it to its own
         // content so it can sit next to other short fields in the parent's

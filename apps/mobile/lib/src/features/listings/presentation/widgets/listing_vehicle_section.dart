@@ -4,6 +4,7 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_form_group_card.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_option_grid.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_section_title.dart';
 
@@ -234,13 +235,13 @@ class _VehicleDetailFields extends StatelessWidget {
     final sections = <Widget>[];
     var unlocked = true;
     for (final (groupTitle, fields) in groups) {
+      // Wrap's own spacing/runSpacing already puts a gap between every
+      // chip — no manual spacer item needed between them the way one was
+      // when every field forced itself onto its own row regardless.
       final chips = <Widget>[];
       for (final (label, values, selectedId, select) in fields) {
         if (values.isEmpty) continue;
         if (!unlocked) break;
-        if (chips.isNotEmpty) {
-          chips.add(const SizedBox(height: AppSpacing.md));
-        }
         chips.add(
           ListingOptionGrid(
             label: label,
@@ -256,23 +257,23 @@ class _VehicleDetailFields extends StatelessWidget {
       if (sections.isNotEmpty) {
         sections.add(const SizedBox(height: AppSpacing.lg));
       }
+      // Web's FormGroup card — every answered field in here now collapses
+      // to a compact pill and packs side by side with the others (see
+      // ListingOptionGrid), so this group needs an explicit boundary or
+      // it visually blends into the next group's pills right below it.
       sections.add(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ListingSectionTitle(groupTitle),
-            const SizedBox(height: AppSpacing.sm),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 320),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: chips,
-              ),
+        ListingFormGroupCard(
+          title: groupTitle,
+          child: AnimatedSize(
+            duration: const Duration(milliseconds: 320),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: chips,
             ),
-          ],
+          ),
         ),
       );
     }
