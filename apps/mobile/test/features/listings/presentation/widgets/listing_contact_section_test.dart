@@ -9,13 +9,13 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart'
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_contact_step.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_contact_section.dart';
 
 void main() {
-  testWidgets('contact step validates server color and contact at 320px', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(320, 700);
+  testWidgets('contact section captures only name and phone at 320px — color, '
+      'email, location and description live in their own cards, matching '
+      'web', (tester) async {
+    tester.view.physicalSize = const Size(320, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -24,6 +24,7 @@ void main() {
       ownerId: 42,
       catalog: const _Catalog(),
       drafts: drafts,
+      autoSelectDelay: Duration.zero,
     );
     await controller.initialize();
 
@@ -33,22 +34,27 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: ListingContactStep(
-            controller: controller,
-            onBack: () {},
-            onContinue: () {},
+          body: SingleChildScrollView(
+            child: ListingContactSection(controller: controller),
           ),
         ),
       ),
     );
-    await tester.tap(find.text('Rəng'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Qara').last);
-    await tester.enterText(find.byType(TextField).at(0), 'Rahib');
-    await tester.enterText(find.byType(TextField).at(1), '+994501112233');
+
+    expect(find.byType(TextField), findsNWidgets(2));
+    expect(find.text('Qara'), findsNothing);
+
+    await tester.enterText(
+      find.byKey(const Key('listingContactNameField')),
+      'Rahib',
+    );
+    await tester.enterText(
+      find.byKey(const Key('listingContactPhoneField')),
+      '+994501112233',
+    );
     await tester.pumpAndSettle();
 
-    expect(drafts.value?.contact.colorId, 'black');
+    expect(drafts.value?.contact.contactName, 'Rahib');
     expect(drafts.value?.contact.contactPhone, '+994501112233');
     expect(controller.canContinueContactStep, isTrue);
     expect(tester.takeException(), isNull);
@@ -60,7 +66,21 @@ final class _Catalog implements ListingCatalogRepository {
 
   @override
   Future<Result<List<ListingCatalogOption>>> getColors() async =>
-      const Success([ListingCatalogOption(id: 'black', name: 'Qara')]);
+      const Success([
+        ListingCatalogOption(id: 'black', name: 'Qara'),
+        ListingCatalogOption(id: 'white', name: 'Ağ'),
+      ]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
 
   @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async =>

@@ -2,6 +2,7 @@ import 'package:avtoline_mobile_api/src/model/account_profile_update_request.dar
 import 'package:avtoline_mobile_api/src/model/account_summary_response.dart';
 import 'package:avtoline_mobile_api/src/model/auth_response.dart';
 import 'package:avtoline_mobile_api/src/model/car_response.dart';
+import 'package:avtoline_mobile_api/src/model/city_response.dart';
 import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/create_car_request.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
@@ -76,6 +77,8 @@ ReturnType deserialize<ReturnType, BaseType>(
       return AuthResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CarResponse':
       return CarResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CityResponse':
+      return CityResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ConfirmUploadRequest':
       return ConfirmUploadRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;

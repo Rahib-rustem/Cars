@@ -1,5 +1,6 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
+import 'package:avtoline_mobile/src/features/listings/domain/az_phone.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_value_mapper.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
@@ -13,12 +14,24 @@ final class ListingRequestMapper {
     final transmission = mapListingTransmission(draft.vehicle.transmissionName);
     if (!draft.commercial.isValid ||
         !draft.contact.isValid ||
+        !draft.disclosure.isVinValid ||
+        draft.contact.colorName == null ||
+        draft.contact.colorName!.trim().isEmpty ||
         draft.makeName == null ||
         draft.modelName == null ||
         draft.year == null ||
         fuelType == null ||
         transmission == null) {
       throw const FormatException('Incomplete listing draft');
+    }
+    // Same rule web enforces: a "new" vehicle can't simultaneously be
+    // declared hit/repainted/for-parts.
+    final disclosure = draft.disclosure;
+    if (draft.commercial.condition == ListingCondition.newVehicle &&
+        (disclosure.hasHit || disclosure.painted || disclosure.forParts)) {
+      throw const FormatException(
+        'A new vehicle cannot be marked as hit, repainted or for parts',
+      );
     }
     final images = draft.media
         .where((item) => item.asset.type == ListingMediaType.image)
@@ -64,7 +77,7 @@ final class ListingRequestMapper {
       location: _optional(contact.location),
       country: 'AZ',
       contactName: contact.contactName.trim(),
-      contactPhone: contact.contactPhone.trim(),
+      contactPhone: normalizeAzPhone(contact.contactPhone),
       contactEmail: _optional(contact.contactEmail),
       imageUrls: images.map((item) => item.publicUrl!).toList(),
       videoUrl: videos.firstOrNull?.publicUrl,
@@ -78,6 +91,14 @@ final class ListingRequestMapper {
           )
           .toList(),
       availableByOrder: commercial.availableByOrder,
+      barterPossible: commercial.barterPossible,
+      creditAvailable: commercial.creditAvailable,
+      marketId: disclosure.marketId,
+      extras: disclosure.extraIds.isEmpty ? null : disclosure.extraIds,
+      hasHit: disclosure.hasHit,
+      painted: disclosure.painted,
+      forParts: disclosure.forParts,
+      vin: _optional(disclosure.vin),
     );
   }
 

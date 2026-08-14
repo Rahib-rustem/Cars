@@ -1,0 +1,460 @@
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/core/config/app_environment.dart';
+import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
+import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_file_store.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_picker.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_screen.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
+
+void main() {
+  testWidgets(
+    'an anonymous user can open the create-listing form without signing in first',
+    (tester) async {
+      final container = ProviderContainer(
+        overrides: [
+          listingCatalogRepositoryProvider.overrideWithValue(const _Catalog()),
+          listingDraftStoreProvider.overrideWithValue(_Drafts()),
+          listingRepositoryProvider.overrideWithValue(_Repo()),
+          authRepositoryProvider.overrideWithValue(_FakeAuth()),
+          appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
+          listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(_app(container, const ListingFormScreen()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Marka'), findsOneWidget);
+      expect(
+        find.text('Elan yerləşdirmək üçün hesabınıza daxil olun.'),
+        findsNothing,
+      );
+    },
+  );
+
+  testWidgets('editing an existing listing still requires signing in first', (
+    tester,
+  ) async {
+    final container = ProviderContainer(
+      overrides: [
+        listingCatalogRepositoryProvider.overrideWithValue(const _Catalog()),
+        listingDraftStoreProvider.overrideWithValue(_Drafts()),
+        authRepositoryProvider.overrideWithValue(_FakeAuth()),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(
+      _app(container, const ListingFormScreen(listingId: 7)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Elan yerləşdirmək üçün hesabınıza daxil olun.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets(
+    'anonymous user fills the form, logs in via inline OTP at submit, and the listing is published',
+    (tester) async {
+      // A real phone width, not the default oversized test surface — this
+      // is what actually catches an overflow/layout bug that only shows
+      // up at a narrow width (the default test viewport is much wider
+      // than any phone, so it can hide a real-device-only crash).
+      tester.view.physicalSize = const Size(390, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final repo = _Repo();
+      final drafts = _Drafts();
+      final container = ProviderContainer(
+        overrides: [
+          listingCatalogRepositoryProvider.overrideWithValue(const _Catalog()),
+          listingDraftStoreProvider.overrideWithValue(drafts),
+          listingRepositoryProvider.overrideWithValue(repo),
+          listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
+          listingMediaCoordinatorProvider.overrideWith((ref, scope) {
+            final coordinator = ListingMediaCoordinator(
+              ownerId: scope.ownerId,
+              form: ref.read(listingFormControllerProvider(scope)),
+              uploads: ListingMediaController(_Uploader()),
+              picker: _Picker(_assets),
+              files: _Files(),
+              listingId: scope.listingId,
+            );
+            coordinator.initialize();
+            return coordinator;
+          }),
+          listingSubmitControllerProvider.overrideWith(
+            (ref, scope) => ListingSubmitController(
+              ownerId: scope.ownerId,
+              repository: repo,
+              drafts: drafts,
+              files: _Files(),
+            ),
+          ),
+          authRepositoryProvider.overrideWithValue(_FakeAuth()),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(_app(container, const ListingFormScreen()));
+      await tester.pumpAndSettle();
+
+      // ── Vehicle section — make, model, fuel type, transmission, and
+      // color all have exactly one option in this fake catalog, so they
+      // fill themselves in; only year (many options) needs a manual pick
+      // from its searchable grid.
+      await _enterText(tester, find.byType(TextField), '2024');
+      await tester.pumpAndSettle();
+      await _tap(tester, find.text('2024').last);
+
+      // ── Appearance/market/equipment/condition all resolve on their own
+      // (single-option color auto-selects; market, equipment and the
+      // condition disclosure are all optional and untouched here) — next
+      // stop is media, which now comes before price/location, matching
+      // web's card order.
+      // ── Media section — stage 3 fake images directly, bypassing the
+      // native gallery picker UI the same way tapping the gallery
+      // button would (it calls the exact same coordinator method).
+      await _tap(tester, find.text('Qalereyadan seç'));
+      expect(
+        find.text('Hamısını yüklə'),
+        findsNothing,
+        reason: 'upload is deferred to submit while anonymous',
+      );
+
+      // ── Commercial section (price/location), revealed once media is
+      // ready ── Zero mileage — condition derives to "new" on its own,
+      // same as web; there's no picker to tap anymore.
+      await _enterText(
+        tester,
+        find.byKey(const Key('listingPriceField')),
+        '25000',
+      );
+      await _enterText(
+        tester,
+        find.byKey(const Key('listingMileageField')),
+        '0',
+      );
+      await tester.pumpAndSettle();
+
+      // ── Description — its own card, optional ──
+      await _enterText(
+        tester,
+        find.byKey(const Key('listingDescriptionField')),
+        'Yaxşı vəziyyətdə.',
+      );
+      await tester.pumpAndSettle();
+
+      // ── Contact section — just name and phone now (color moved out) ──
+      await _enterText(
+        tester,
+        find.byKey(const Key('listingContactNameField')),
+        'Rahib',
+      );
+      await _enterText(
+        tester,
+        find.byKey(const Key('listingContactPhoneField')),
+        '+994501112233',
+      );
+      await tester.pumpAndSettle();
+
+      // ── Review section: the terms/rules disclosure and submit button
+      // must both actually be reachable and visible at a real phone
+      // width, not just present somewhere off-screen ──
+      await _scrollTo(tester, find.textContaining('razılaşmış olursunuz'));
+      expect(find.textContaining('razılaşmış olursunuz'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // Not pumpAndSettle: the submit button shows an indefinite spinner
+      // while it awaits the OTP sheet's result, which never settles.
+      await _scrollTo(tester, find.text('Elanı göndər'));
+      expect(find.text('Elanı göndər'), findsOneWidget);
+      await tester.tap(find.text('Elanı göndər'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.text('Mobil nömrənizi daxil edin'), findsOneWidget);
+
+      // Still not pumpAndSettle for the same reason: the review step's
+      // submit spinner keeps animating behind the sheet for as long as
+      // it's open.
+      await tester.enterText(find.byType(TextFormField).first, '+994501112233');
+      await tester.tap(find.text('Kodu göndər'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      await tester.enterText(find.byType(TextFormField).first, '123456');
+      await tester.tap(find.text('Təsdiqlə'));
+      await tester.pump();
+      // The sheet pops once authenticated, ending the review step's
+      // spinner too, so settlement is expected from here on.
+      await tester.pumpAndSettle();
+
+      expect(
+        container.read(sessionControllerProvider).status,
+        SessionStatus.authenticated,
+        reason: 'logging in mid-flow must not lose the filled-in form',
+      );
+      expect(repo.lastRequest, isNotNull);
+      expect(repo.lastRequest!.make, 'BMW');
+    },
+  );
+}
+
+// The page is one continuous scroll (ListView), so content far from the
+// current scroll position isn't mounted yet (or got unmounted after
+// scrolling past it) — dragUntilVisible finds it either way, unlike
+// ensureVisible, which needs the target already mounted.
+Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
+  await tester.dragUntilVisible(
+    finder,
+    find.byType(Scrollable).first,
+    const Offset(0, -200),
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await _scrollTo(tester, finder);
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _enterText(WidgetTester tester, Finder finder, String text) async {
+  await _scrollTo(tester, finder);
+  await tester.enterText(finder, text);
+}
+
+// Mirrors listingFormControllerProvider's factory but with no auto-select
+// delay, so single-option fields fill in within a normal pumpAndSettle
+// instead of waiting out the real (deliberately perceptible) production
+// delay.
+ListingFormController _instantAutoSelectForm(Ref ref, ListingFormScope scope) {
+  final anonymous = scope.ownerId == anonymousListingOwnerId;
+  return ListingFormController(
+    ownerId: scope.ownerId,
+    catalog: ref.watch(listingCatalogRepositoryProvider),
+    drafts: ref.watch(listingDraftStoreProvider),
+    listings: ref.watch(listingRepositoryProvider),
+    policyRepository: anonymous
+        ? null
+        : ref.watch(listingPolicyRepositoryProvider),
+    listingId: scope.listingId,
+    autoSelectDelay: Duration.zero,
+  )..initialize();
+}
+
+Widget _app(ProviderContainer container, Widget child) =>
+    UncontrolledProviderScope(
+      container: container,
+      child: MaterialApp(
+        locale: const Locale('az'),
+        theme: AppTheme.light(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: child,
+      ),
+    );
+
+const _assets = [
+  ListingMediaAsset(
+    localId: '1',
+    path: '/tmp/1.jpg',
+    filename: '1.jpg',
+    contentType: 'image/jpeg',
+    sizeBytes: 1024,
+    type: ListingMediaType.image,
+  ),
+  ListingMediaAsset(
+    localId: '2',
+    path: '/tmp/2.jpg',
+    filename: '2.jpg',
+    contentType: 'image/jpeg',
+    sizeBytes: 1024,
+    type: ListingMediaType.image,
+  ),
+  ListingMediaAsset(
+    localId: '3',
+    path: '/tmp/3.jpg',
+    filename: '3.jpg',
+    contentType: 'image/jpeg',
+    sizeBytes: 1024,
+    type: ListingMediaType.image,
+  ),
+];
+
+final class _Catalog implements ListingCatalogRepository {
+  const _Catalog();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([ListingCatalogOption(id: 'black', name: 'Qara')]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+      const Success([ListingCatalogOption(id: 'bmw', name: 'BMW')]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
+      const Success([ListingCatalogOption(id: 'x5', name: 'X5')]);
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => const Success(
+    ListingVehicleProfile(
+      fuelTypes: [ListingCatalogOption(id: 'petrol', name: 'Benzin')],
+      transmissions: [ListingCatalogOption(id: 'auto', name: 'Avtomat')],
+    ),
+  );
+}
+
+final class _Drafts implements ListingDraftStore {
+  ListingDraft? value;
+
+  @override
+  Future<void> clear(int ownerId, {int? listingId}) async => value = null;
+
+  @override
+  Future<void> clearAllForOwner(int ownerId) async => value = null;
+
+  @override
+  Future<ListingDraft?> read(int ownerId, {int? listingId}) async => value;
+
+  @override
+  Future<void> write(int ownerId, ListingDraft draft, {int? listingId}) async =>
+      value = draft;
+}
+
+final class _Files implements ListingMediaFileStore {
+  @override
+  Future<void> clear(int ownerId, {int? listingId}) async {}
+
+  @override
+  Future<void> delete(
+    int ownerId,
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async {}
+
+  @override
+  Future<ListingMediaAsset> persist(
+    int ownerId,
+    ListingMediaAsset asset, {
+    int? listingId,
+  }) async => asset;
+}
+
+final class _Picker implements ListingMediaPicker {
+  _Picker(this._values);
+  final List<ListingMediaAsset> _values;
+
+  @override
+  Future<List<ListingMediaAsset>> pickGalleryImages() async => _values;
+
+  @override
+  Future<ListingMediaAsset?> pickVideo() async => null;
+
+  @override
+  Future<ListingMediaAsset?> takePhoto() async => null;
+}
+
+final class _Uploader implements ListingMediaUploader {
+  @override
+  Future<void> discard(String publicUrl) async {}
+
+  @override
+  Future<UploadedListingMedia> upload(
+    ListingMediaAsset asset, {
+    required void Function(double progress) onProgress,
+    required ListingUploadCancellation cancellation,
+  }) async =>
+      UploadedListingMedia(publicUrl: 'https://media/${asset.localId}.jpg');
+}
+
+final class _Repo implements ListingRepository {
+  CreateCarRequest? lastRequest;
+
+  @override
+  Future<Result<ListingDraft>> editDraft(int listingId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<ManagedListingPage>> mine({
+    int page = 0,
+    int size = 20,
+  }) async => const Success(
+    ManagedListingPage(items: [], page: 0, totalItems: 0, hasNextPage: false),
+  );
+
+  @override
+  Future<Result<CarResponse>> save({
+    required CreateCarRequest request,
+    required String submissionKey,
+    int? listingId,
+  }) async {
+    lastRequest = request;
+    return Success(CarResponse(id: 1));
+  }
+}
+
+final class _FakeAuth implements AuthRepository {
+  @override
+  Future<Result<AuthUser?>> restoreSession() async => const Success(null);
+  @override
+  Future<void> clearLocalSession() async {}
+  @override
+  Future<Result<void>> logout() async => const Success(null);
+  @override
+  Future<Result<void>> logoutAll() async => const Success(null);
+  @override
+  Future<Result<void>> sendOtp(String phone) async => const Success(null);
+  @override
+  Future<Result<AuthUser>> validateSession() async =>
+      const Success(AuthUser(id: 1, phone: '+994501112233'));
+  @override
+  Future<Result<AuthUser>> verifyOtp({
+    required String phone,
+    required String code,
+  }) async => const Success(AuthUser(id: 1, phone: '+994501112233'));
+}

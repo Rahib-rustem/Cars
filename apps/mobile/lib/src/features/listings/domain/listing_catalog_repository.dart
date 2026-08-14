@@ -9,6 +9,12 @@ abstract interface class ListingCatalogRepository {
 
   Future<Result<List<ListingCatalogOption>>> getColors();
 
+  Future<Result<List<ListingCatalogOption>>> getMarkets();
+
+  Future<Result<List<ListingCatalogOption>>> getExtras();
+
+  Future<Result<List<ListingCatalogOption>>> getCities({String? search});
+
   Future<Result<ListingVehicleProfile>> getProfile(
     ListingVehicleProfileQuery query,
   );

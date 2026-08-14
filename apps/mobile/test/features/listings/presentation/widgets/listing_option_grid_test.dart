@@ -1,0 +1,267 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_option_grid.dart';
+
+// ListingOptionGrid's plain chip row uses a private `_OptionChip` widget
+// (not Flutter's ChoiceChip, to get web's branded selected styling), which
+// this test file can't import by name across a library boundary — matched
+// by runtime type name instead.
+Finder _optionChips() => find.byWidgetPredicate(
+  (widget) => '${widget.runtimeType}' == '_OptionChip',
+);
+
+Finder _colorCards() =>
+    find.byWidgetPredicate((widget) => '${widget.runtimeType}' == '_ColorCard');
+
+void main() {
+  Widget app(Widget child) => MaterialApp(
+    locale: const Locale('az'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Scaffold(body: child),
+  );
+
+  testWidgets(
+    'a short list stays expanded after a pick — nothing to declutter',
+    (tester) async {
+      ListingCatalogOption? selected;
+      await tester.pumpWidget(
+        app(
+          ListingOptionGrid(
+            label: 'Marka',
+            values: const [
+              ListingCatalogOption(id: 'bmw', name: 'BMW'),
+              ListingCatalogOption(id: 'audi', name: 'Audi'),
+            ],
+            selectedId: null,
+            onChanged: (value) => selected = value,
+          ),
+        ),
+      );
+
+      expect(_optionChips(), findsNWidgets(2));
+      expect(find.text('Axtarın'), findsNothing);
+
+      await tester.tap(find.text('Audi'));
+      await tester.pumpAndSettle();
+
+      expect(selected?.id, 'audi');
+      expect(
+        _optionChips(),
+        findsNWidgets(2),
+        reason: 'a 2-option list never collapses',
+      );
+    },
+  );
+
+  testWidgets('a long list shows a search box and filters chips as you type', (
+    tester,
+  ) async {
+    final values = [
+      for (var i = 0; i < ListingOptionGrid.searchThreshold + 1; i++)
+        ListingCatalogOption(id: '$i', name: 'Make $i'),
+    ];
+    ListingCatalogOption? selected;
+    await tester.pumpWidget(
+      app(
+        ListingOptionGrid(
+          label: 'Marka',
+          values: values,
+          selectedId: null,
+          onChanged: (value) => selected = value,
+          onClear: () {},
+        ),
+      ),
+    );
+
+    expect(find.byType(TextField), findsOneWidget);
+    expect(_optionChips(), findsNWidgets(values.length));
+
+    await tester.enterText(find.byType(TextField), 'Make 3');
+    await tester.pumpAndSettle();
+
+    expect(_optionChips(), findsOneWidget);
+    await tester.tap(find.text('Make 3').last);
+    await tester.pumpAndSettle();
+
+    expect(selected?.id, '3');
+  });
+
+  testWidgets(
+    'tapping the collapsed summary clears the field and the grid reappears',
+    (tester) async {
+      await tester.pumpWidget(app(const _StatefulGrid()));
+
+      expect(_optionChips(), findsNWidgets(9));
+
+      await tester.tap(find.text('Make 3'));
+      await tester.pumpAndSettle();
+
+      expect(_optionChips(), findsNothing);
+      expect(find.text('Make 3'), findsOneWidget);
+      expect(find.text('Marka'), findsOneWidget);
+
+      // Tapping the summary clears the selection; the grid reopens with
+      // nothing highlighted, ready for a fresh pick.
+      await tester.tap(find.text('Make 3'));
+      await tester.pumpAndSettle();
+
+      expect(_optionChips(), findsNWidgets(9));
+      final state = tester.state<_StatefulGridState>(
+        find.byType(_StatefulGrid),
+      );
+      expect(state.selectedId, isNull);
+    },
+  );
+
+  testWidgets(
+    'a long list already answered when it first appears starts collapsed',
+    (tester) async {
+      final values = [
+        for (var i = 0; i < ListingOptionGrid.searchThreshold + 1; i++)
+          ListingCatalogOption(id: '$i', name: 'Make $i'),
+      ];
+      await tester.pumpWidget(
+        app(
+          ListingOptionGrid(
+            label: 'Marka',
+            values: values,
+            selectedId: '3',
+            onChanged: (_) {},
+            onClear: () {},
+          ),
+        ),
+      );
+
+      expect(_optionChips(), findsNothing);
+      expect(find.text('Make 3'), findsOneWidget);
+    },
+  );
+
+  testWidgets('options with a logo render as a card grid instead of chips', (
+    tester,
+  ) async {
+    ListingCatalogOption? selected;
+    await tester.pumpWidget(
+      app(
+        ListingOptionGrid(
+          label: 'Marka',
+          values: const [
+            ListingCatalogOption(
+              id: 'bmw',
+              name: 'BMW',
+              logoUrl: 'https://example.com/bmw.png',
+            ),
+            ListingCatalogOption(
+              id: 'audi',
+              name: 'Audi',
+              logoUrl: 'https://example.com/audi.png',
+            ),
+          ],
+          selectedId: null,
+          onChanged: (value) => selected = value,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(_optionChips(), findsNothing);
+    expect(find.text('BMW'), findsOneWidget);
+    expect(find.text('Audi'), findsOneWidget);
+
+    await tester.tap(find.text('Audi'));
+    await tester.pumpAndSettle();
+
+    expect(selected?.id, 'audi');
+  });
+
+  testWidgets('a color option renders its swatch on the chip', (tester) async {
+    await tester.pumpWidget(
+      app(
+        ListingOptionGrid(
+          label: 'Rəng',
+          values: const [
+            ListingCatalogOption(id: 'black', name: 'Qara', hex: '#1A1A1A'),
+          ],
+          selectedId: null,
+          onChanged: (_) {},
+        ),
+      ),
+    );
+
+    expect(_colorCards(), findsOneWidget);
+    expect(find.text('Qara'), findsOneWidget);
+    final swatchFinder = find.descendant(
+      of: _colorCards(),
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Container &&
+            widget.decoration is BoxDecoration &&
+            (widget.decoration! as BoxDecoration).shape == BoxShape.circle,
+      ),
+    );
+    expect(swatchFinder, findsOneWidget);
+    final decoration =
+        tester.widget<Container>(swatchFinder).decoration! as BoxDecoration;
+    expect(decoration.color, const Color(0xFF1A1A1A));
+  });
+
+  test('parseSwatchHex handles missing "#" and falls back on bad input', () {
+    expect(parseSwatchHex('#1A1A1A'), const Color(0xFF1A1A1A));
+    expect(parseSwatchHex('1A1A1A'), const Color(0xFF1A1A1A));
+    expect(parseSwatchHex('not-a-color'), const Color(0xFF9CA3AF));
+  });
+
+  testWidgets('disabled grid does not report taps', (tester) async {
+    var tapped = false;
+    await tester.pumpWidget(
+      app(
+        ListingOptionGrid(
+          label: 'Marka',
+          values: const [ListingCatalogOption(id: 'bmw', name: 'BMW')],
+          selectedId: null,
+          enabled: false,
+          onChanged: (_) => tapped = true,
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('BMW'));
+    await tester.pumpAndSettle();
+
+    expect(tapped, isFalse);
+  });
+}
+
+/// Stands in for a real parent (like a ListingFormController-backed
+/// section) that feeds the newly selected id — or null, once cleared —
+/// back into selectedId.
+class _StatefulGrid extends StatefulWidget {
+  const _StatefulGrid();
+
+  @override
+  State<_StatefulGrid> createState() => _StatefulGridState();
+}
+
+class _StatefulGridState extends State<_StatefulGrid> {
+  String? selectedId;
+
+  static final _values = [
+    for (var i = 0; i < ListingOptionGrid.searchThreshold + 1; i++)
+      ListingCatalogOption(id: '$i', name: 'Make $i'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return ListingOptionGrid(
+      label: 'Marka',
+      values: _values,
+      selectedId: selectedId,
+      onChanged: (value) => setState(() => selectedId = value.id),
+      onClear: () => setState(() => selectedId = null),
+    );
+  }
+}

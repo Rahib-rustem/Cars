@@ -35,9 +35,11 @@ class CatalogDetailSpecifications extends StatelessWidget {
       title: context.l10n.detailSpecifications,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final width = constraints.maxWidth >= 520
-              ? (constraints.maxWidth - AppSpacing.sm) / 2
-              : constraints.maxWidth;
+          // Two columns even on narrow phones: these are short label/value
+          // pairs, so a single-column stack just wastes vertical space.
+          final columns = constraints.maxWidth >= 600 ? 3 : 2;
+          final width =
+              (constraints.maxWidth - AppSpacing.sm * (columns - 1)) / columns;
           return Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,

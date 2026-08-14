@@ -75,7 +75,7 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
   }
 
   Widget _body() {
-    if (_controller.loading) return const CatalogSkeleton();
+    if (_controller.loading) return const CatalogDetailSkeleton();
     if (_controller.failure case final failure?) {
       return CatalogMessage(
         icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,

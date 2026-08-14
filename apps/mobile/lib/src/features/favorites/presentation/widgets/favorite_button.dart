@@ -28,10 +28,18 @@ class FavoriteButton extends ConsumerWidget {
         elevation: 1,
         child: IconButton(
           tooltip: label,
+          iconSize: 14,
+          // Material's default 48dp tap-target padding is disabled here —
+          // at that size the button visually dominates a ~160px grid card.
+          style: IconButton.styleFrom(
+            minimumSize: const Size(26, 26),
+            padding: EdgeInsets.zero,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
           onPressed: pending ? null : () => _toggle(context, controller),
           icon: pending
               ? const SizedBox.square(
-                  dimension: 18,
+                  dimension: 12,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : Icon(

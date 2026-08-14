@@ -2,6 +2,8 @@ package com.cars.mobile;
 
 import com.cars.car.CarService;
 import com.cars.car.ContactPhoneRevealService;
+import com.cars.location.CityResponse;
+import com.cars.location.CityService;
 import com.cars.user.User;
 import com.cars.vehicle.VehicleCatalogService;
 import com.cars.vehicle.dto.VehicleMakeResponse;
@@ -18,6 +20,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,6 +38,7 @@ public class MobileCatalogController {
     private final CarService carService;
     private final ContactPhoneRevealService contactPhoneRevealService;
     private final VehicleCatalogService vehicleCatalogService;
+    private final CityService cityService;
 
     @GetMapping("/makes")
     public ResponseEntity<List<VehicleMakeResponse>> makes(
@@ -90,6 +94,14 @@ public class MobileCatalogController {
     @GetMapping("/meta")
     public ResponseEntity<VehicleMetaResponse> meta() {
         return ResponseEntity.ok(vehicleCatalogService.meta());
+    }
+
+    @GetMapping("/cities")
+    public ResponseEntity<List<CityResponse>> cities(
+            @RequestParam(required = false) String search,
+            @RequestHeader(value = "Accept-Language", defaultValue = "az") String acceptLanguage
+    ) {
+        return ResponseEntity.ok(cityService.listCities(search, acceptLanguage));
     }
 
     @GetMapping("/listings")

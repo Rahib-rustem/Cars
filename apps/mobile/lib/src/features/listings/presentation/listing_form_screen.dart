@@ -1,17 +1,30 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/otp/widgets/inline_otp_sheet.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_step.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_commercial_step.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_contact_step.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_media_step.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_step.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_appearance_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_market_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_equipment_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_condition_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_commercial_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_description_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_contact_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_media_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_section.dart';
 
+/// A single continuously scrolling page — no per-step "next" button. Each
+/// section reveals the next one as soon as its prerequisites are met, and
+/// the view auto-scrolls down to bring newly revealed content into frame,
+/// mirroring how the web app's create-listing form behaves.
 class ListingFormScreen extends ConsumerStatefulWidget {
   const ListingFormScreen({this.listingId, super.key});
 
@@ -22,21 +35,112 @@ class ListingFormScreen extends ConsumerStatefulWidget {
 }
 
 class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
-  var _step = 0;
+  late final bool _isEdit = widget.listingId != null;
+
+  /// Editing an existing listing still requires an already-authenticated
+  /// owner (unchanged). Creating a new one no longer does: an anonymous
+  /// author gets a fixed local-storage scope, captured once here so it
+  /// can never change mid-session — otherwise Riverpod would recreate the
+  /// form/media/submit controllers under a new key the moment login
+  /// succeeds at final submit, losing everything the user just filled in.
+  late final int _ownerId = _initialOwnerId();
+
+  final _scrollController = ScrollController();
+  final _revealed = <String>{};
+  Timer? _pendingReveal;
+  final _modelKey = GlobalKey();
+  final _detailsKey = GlobalKey();
+  final _appearanceKey = GlobalKey();
+  final _extrasKey = GlobalKey();
+  final _mediaKey = GlobalKey();
+  final _commercialKey = GlobalKey();
+  final _descriptionKey = GlobalKey();
+  final _contactKey = GlobalKey();
+  final _reviewKey = GlobalKey();
+
+  int _initialOwnerId() {
+    final session = ref.read(sessionControllerProvider);
+    if (session.status == SessionStatus.authenticated) return session.user!.id;
+    return _isEdit ? -1 : anonymousListingOwnerId;
+  }
+
+  @override
+  void dispose() {
+    _pendingReveal?.cancel();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  /// Scrolls [key]'s subtree into view the first time [id] appears — a
+  /// no-op on every later rebuild, since [_revealed] only ever grows.
+  ///
+  /// A field auto-selecting (make → model → year → generation → fuel →
+  /// ...) fires a burst of several reveals within the same second, one
+  /// per field. Each used to start its own independent scroll animation,
+  /// so several competing `Scrollable.ensureVisible` calls would land
+  /// mid-flight and visibly redirect the scroll position — the "shakes/
+  /// flickers" the user reported. There's only ever one pending timer
+  /// now: a later reveal in the same burst cancels and replaces the
+  /// earlier one, so the view animates once, straight to wherever the
+  /// cascade actually settled, instead of stuttering through every
+  /// intermediate stop along the way.
+  ///
+  /// A section can also become ready mid-keystroke (e.g. typing "0" into
+  /// mileage already makes the commercial section valid), and jumping the
+  /// scroll position right then yanks the view away from the field the
+  /// user is still typing into. So this waits a beat, then checks whether
+  /// a field still has focus before actually scrolling — if it does, the
+  /// user is still busy and the scroll is skipped rather than fought over
+  /// (it'll happen next time something else triggers a reveal).
+  void _reveal(String id, GlobalKey key) {
+    if (!_revealed.add(id)) return;
+    _pendingReveal?.cancel();
+    // Longer than the 500ms this used to be: real network latency
+    // between the make/model/profile calls means a full cascade can
+    // easily take longer than that to settle, so a short debounce still
+    // let two or three separate scroll animations queue up back to
+    // back — each individually fine, but together reading as the view
+    // "jumping around". A wider window coalesces the whole cascade into
+    // a single, later scroll instead.
+    _pendingReveal = Timer(const Duration(milliseconds: 700), () {
+      _pendingReveal = null;
+      if (!mounted) return;
+      if (FocusManager.instance.primaryFocus?.hasFocus ?? false) return;
+      final target = key.currentContext;
+      if (target == null) return;
+      // Safe: target is BuildContext.currentContext fetched fresh right
+      // here (not carried across the delay), and the widget is already
+      // confirmed mounted above.
+      Scrollable.ensureVisible(
+        // ignore: use_build_context_synchronously
+        target,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic,
+        alignment: 0.05,
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionControllerProvider);
-    final user = session.user;
-    if (session.status != SessionStatus.authenticated || user == null) {
+    if (_isEdit &&
+        (session.status != SessionStatus.authenticated ||
+            session.user == null)) {
       return Scaffold(
         appBar: AppBar(title: Text(_title(context))),
         body: Center(child: Text(context.l10n.listingSignInRequired)),
       );
     }
 
-    final scope = (ownerId: user.id, listingId: widget.listingId);
+    final scope = (ownerId: _ownerId, listingId: widget.listingId);
     final controller = ref.watch(listingFormControllerProvider(scope));
+    // Watched unconditionally (not just while media is being edited): this
+    // provider is autoDispose, so it would otherwise get torn down once the
+    // widget tree below it stops watching, and a later ref.read would spin
+    // up a fresh, not-yet-initialized coordinator that has lost every
+    // picked-but-not-yet-uploaded item.
+    final media = ref.watch(listingMediaCoordinatorProvider(scope));
     if (controller.failure != null && controller.makes.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(_title(context))),
@@ -52,6 +156,34 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
         ),
       );
     }
+
+    final draft = controller.draft;
+    final isAnonymous = _ownerId == anonymousListingOwnerId;
+    // Matches web's exact card order: vehicle specs → appearance (color) →
+    // market/equipment/condition + media → price/location → description +
+    // contact → review. Each gate below only requires what's actually
+    // needed to answer the next card, same "reveal as you go" pattern as
+    // the vehicle step.
+    final vehicleReady = controller.canContinueVehicleStep;
+    final appearanceReady = controller.canContinueAppearanceStep;
+    final mediaReady =
+        appearanceReady &&
+        (isAnonymous
+            ? media.uploads.imageCount >= media.minimumImages
+            : media.readyForSubmit);
+    final commercialReady = mediaReady && controller.canContinueCommercialStep;
+    final contactReady = commercialReady && controller.canContinueContactStep;
+
+    if (draft.makeId != null) _reveal('model', _modelKey);
+    if (draft.year != null) _reveal('details', _detailsKey);
+    if (vehicleReady) _reveal('appearance', _appearanceKey);
+    if (appearanceReady) _reveal('extras', _extrasKey);
+    if (appearanceReady) _reveal('media', _mediaKey);
+    if (mediaReady) _reveal('commercial', _commercialKey);
+    if (commercialReady) _reveal('description', _descriptionKey);
+    if (commercialReady) _reveal('contact', _contactKey);
+    if (contactReady) _reveal('review', _reviewKey);
+
     return Scaffold(
       appBar: AppBar(title: Text(_title(context))),
       body: SafeArea(
@@ -60,38 +192,114 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
             constraints: const BoxConstraints(
               maxWidth: AppSizes.contentMaxWidth,
             ),
-            child: switch (_step) {
-              0 => ListingVehicleStep(
-                controller: controller,
-                onContinue: () => setState(() => _step = 1),
-              ),
-              1 => ListingCommercialStep(
-                controller: controller,
-                onBack: () => setState(() => _step = 0),
-                onContinue: () => setState(() => _step = 2),
-              ),
-              2 => ListingContactStep(
-                controller: controller,
-                onBack: () => setState(() => _step = 1),
-                onContinue: () => setState(() => _step = 3),
-              ),
-              3 => ListingMediaStep(
-                coordinator: ref.watch(listingMediaCoordinatorProvider(scope)),
-                onBack: () => setState(() => _step = 2),
-                onContinue: () => setState(() => _step = 4),
-              ),
-              _ => ListingReviewStep(
-                draft: controller.draft,
-                submit: ref.watch(listingSubmitControllerProvider(scope)),
-                onBack: () => setState(() => _step = 3),
-                onSuccess: () => Navigator.of(context).pop(),
-                minimumImages: controller.minimumImages,
-              ),
-            },
+            child: ListView(
+              controller: _scrollController,
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              children: [
+                ListingVehicleSection(
+                  controller: controller,
+                  modelKey: _modelKey,
+                  detailsKey: _detailsKey,
+                ),
+                if (vehicleReady) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  KeyedSubtree(
+                    key: _appearanceKey,
+                    child: ListingAppearanceSection(controller: controller),
+                  ),
+                ],
+                if (appearanceReady) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  KeyedSubtree(
+                    key: _extrasKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        ListingMarketSection(controller: controller),
+                        const SizedBox(height: AppSpacing.lg),
+                        ListingEquipmentSection(controller: controller),
+                        const SizedBox(height: AppSpacing.lg),
+                        ListingConditionSection(controller: controller),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  KeyedSubtree(
+                    key: _mediaKey,
+                    child: ListingMediaSection(
+                      coordinator: media,
+                      isAnonymous: isAnonymous,
+                    ),
+                  ),
+                ],
+                if (mediaReady) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  KeyedSubtree(
+                    key: _commercialKey,
+                    child: ListingCommercialSection(controller: controller),
+                  ),
+                ],
+                if (commercialReady) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  KeyedSubtree(
+                    key: _descriptionKey,
+                    child: ListingDescriptionSection(controller: controller),
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  KeyedSubtree(
+                    key: _contactKey,
+                    child: ListingContactSection(controller: controller),
+                  ),
+                ],
+                if (contactReady) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  KeyedSubtree(
+                    key: _reviewKey,
+                    child: ListingReviewSection(
+                      draft: draft,
+                      submit: ref.watch(listingSubmitControllerProvider(scope)),
+                      onSuccess: () => Navigator.of(context).pop(),
+                      onSubmit: () => _submit(scope, media),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.lg),
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+  /// Publishes the listing: logs the author in first if needed (as an
+  /// overlay, so the filled-in form survives), finishes any media uploads
+  /// that could only start once authenticated, then submits. Returns an
+  /// error message, or `null` on success.
+  Future<String?> _submit(
+    ListingFormScope scope,
+    ListingMediaCoordinator media,
+  ) async {
+    if (ref.read(sessionControllerProvider).status !=
+        SessionStatus.authenticated) {
+      final authenticated = await InlineOtpSheet.show(context);
+      if (!authenticated || !mounted) return null;
+    }
+
+    await media.uploadPending();
+    if (!mounted) return null;
+    if (!media.readyForSubmit) {
+      return context.l10n.listingSubmitMediaPending;
+    }
+
+    final form = ref.read(listingFormControllerProvider(scope));
+    final submit = ref.read(listingSubmitControllerProvider(scope));
+    final ok = await submit.submit(
+      form.draft,
+      minimumImages: form.minimumImages,
+    );
+    if (!mounted) return null;
+    return ok ? null : context.l10n.listingSubmitError;
   }
 
   String _title(BuildContext context) => widget.listingId == null

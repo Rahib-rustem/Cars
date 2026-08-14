@@ -1260,6 +1260,43 @@
         }
       }
     },
+    "/api/mobile/v1/catalog/cities" : {
+      "get" : {
+        "tags" : [ "mobile-catalog-controller" ],
+        "operationId" : "cities",
+        "parameters" : [ {
+          "name" : "search",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "Accept-Language",
+          "in" : "header",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "default" : "az"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CityResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/mobile/v1/auth/me" : {
       "get" : {
         "tags" : [ "Mobile auth" ],
@@ -2901,6 +2938,21 @@
         "type" : "object",
         "properties" : {
           "phone" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CityResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "slug" : {
             "type" : "string"
           }
         }

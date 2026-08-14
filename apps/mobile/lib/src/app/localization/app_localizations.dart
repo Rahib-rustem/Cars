@@ -907,7 +907,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingBodyType.
   ///
   /// In az, this message translates to:
-  /// **'Kuzov növü'**
+  /// **'Ban növü'**
   String get listingBodyType;
 
   /// No description provided for @listingFuelType.
@@ -934,10 +934,130 @@ abstract class AppLocalizations {
   /// **'Modifikasiya'**
   String get listingModification;
 
+  /// No description provided for @listingVehicleGroupBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Ban növü və nəsil'**
+  String get listingVehicleGroupBody;
+
+  /// No description provided for @listingVehicleGroupSpecs.
+  ///
+  /// In az, this message translates to:
+  /// **'Xüsusiyyətlər'**
+  String get listingVehicleGroupSpecs;
+
+  /// No description provided for @listingAppearanceTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Görünüş'**
+  String get listingAppearanceTitle;
+
+  /// No description provided for @listingMarketTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazar'**
+  String get listingMarketTitle;
+
+  /// No description provided for @listingExtrasTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Avadanlıq'**
+  String get listingExtrasTitle;
+
+  /// No description provided for @listingConditionTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobilin vəziyyəti'**
+  String get listingConditionTitle;
+
+  /// No description provided for @listingConditionHasHit.
+  ///
+  /// In az, this message translates to:
+  /// **'Vuruğu var'**
+  String get listingConditionHasHit;
+
+  /// No description provided for @listingConditionHasHitHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Detallar dəyişdirilib və ya təmir olunub'**
+  String get listingConditionHasHitHint;
+
+  /// No description provided for @listingConditionPainted.
+  ///
+  /// In az, this message translates to:
+  /// **'Ranglənib'**
+  String get listingConditionPainted;
+
+  /// No description provided for @listingConditionPaintedHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Hissələri boyanıb və ya rənglənib'**
+  String get listingConditionPaintedHint;
+
+  /// No description provided for @listingConditionForParts.
+  ///
+  /// In az, this message translates to:
+  /// **'Qəzalıdır'**
+  String get listingConditionForParts;
+
+  /// No description provided for @listingConditionForPartsHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Təmirə ehtiyacı var və ya ehtiyat hissə üçündür'**
+  String get listingConditionForPartsHint;
+
+  /// No description provided for @listingVin.
+  ///
+  /// In az, this message translates to:
+  /// **'VIN-kod (istəyə bağlı)'**
+  String get listingVin;
+
+  /// No description provided for @listingVinInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'VIN-kod 17 simvoldan ibarət olmalıdır (I, O, Q hərfləri istisna)'**
+  String get listingVinInvalid;
+
+  /// No description provided for @listingVinWhereToFind.
+  ///
+  /// In az, this message translates to:
+  /// **'VIN-kodu haradan tapmaq olar?'**
+  String get listingVinWhereToFind;
+
+  /// No description provided for @listingVinHelpOld.
+  ///
+  /// In az, this message translates to:
+  /// **'Köhnə avtomobillərdə VIN-kod mühərrik bölməsində, ön şüşənin altında və ya qapı çərçivəsindəki nişanın üzərində göstərilir.'**
+  String get listingVinHelpOld;
+
+  /// No description provided for @listingVinHelpNew.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni avtomobillərdə VIN-kod adətən texniki pasportda və sığorta sənədlərində qeyd olunur.'**
+  String get listingVinHelpNew;
+
+  /// No description provided for @listingBadgesTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan nişanları'**
+  String get listingBadgesTitle;
+
+  /// No description provided for @listingBarterPossible.
+  ///
+  /// In az, this message translates to:
+  /// **'Barter mümkündür'**
+  String get listingBarterPossible;
+
+  /// No description provided for @listingCreditAvailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Kreditlə'**
+  String get listingCreditAvailable;
+
   /// No description provided for @listingCommercialTitle.
   ///
   /// In az, this message translates to:
-  /// **'Qiymət və vəziyyət'**
+  /// **'Qiymət və yer'**
   String get listingCommercialTitle;
 
   /// No description provided for @listingPrice.
@@ -997,7 +1117,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingContactTitle.
   ///
   /// In az, this message translates to:
-  /// **'Rəng və əlaqə məlumatları'**
+  /// **'Əlaqə məlumatları'**
   String get listingContactTitle;
 
   /// No description provided for @listingColor.
@@ -1027,8 +1147,20 @@ abstract class AppLocalizations {
   /// No description provided for @listingLocation.
   ///
   /// In az, this message translates to:
-  /// **'Məkan'**
+  /// **'Şəhər'**
   String get listingLocation;
+
+  /// No description provided for @listingLocationPlaceholder.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəhər seçin'**
+  String get listingLocationPlaceholder;
+
+  /// No description provided for @listingDescriptionTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsvir'**
+  String get listingDescriptionTitle;
 
   /// No description provided for @listingDescription.
   ///
@@ -1048,6 +1180,30 @@ abstract class AppLocalizations {
   /// **'Ən az 3, ən çox 25 şəkil əlavə edin. Bir video əlavə etmək olar.'**
   String get listingMediaDescription;
 
+  /// No description provided for @listingMediaRequiredAnglesTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Mütləq bucaqlar: {count}/{total}'**
+  String listingMediaRequiredAnglesTitle(int count, int total);
+
+  /// No description provided for @listingMediaAngleFront.
+  ///
+  /// In az, this message translates to:
+  /// **'Ön görünüşü'**
+  String get listingMediaAngleFront;
+
+  /// No description provided for @listingMediaAngleRear.
+  ///
+  /// In az, this message translates to:
+  /// **'Arxa görünüşü'**
+  String get listingMediaAngleRear;
+
+  /// No description provided for @listingMediaAngleDashboard.
+  ///
+  /// In az, this message translates to:
+  /// **'Ön panel'**
+  String get listingMediaAngleDashboard;
+
   /// No description provided for @listingMediaCamera.
   ///
   /// In az, this message translates to:
@@ -1065,6 +1221,42 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Video seç'**
   String get listingMediaVideo;
+
+  /// No description provided for @listingMediaPhotoWarning.
+  ///
+  /// In az, this message translates to:
+  /// **'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və maşına aid olmayan şəkillər.'**
+  String get listingMediaPhotoWarning;
+
+  /// No description provided for @listingMediaPhotoLimits.
+  ///
+  /// In az, this message translates to:
+  /// **'Minimum 3 şəkil, maksimum 25 şəkil.'**
+  String get listingMediaPhotoLimits;
+
+  /// No description provided for @listingMediaVideoOptionalBadge.
+  ///
+  /// In az, this message translates to:
+  /// **'İstəyə bağlı'**
+  String get listingMediaVideoOptionalBadge;
+
+  /// No description provided for @listingMediaVideoGuidance.
+  ///
+  /// In az, this message translates to:
+  /// **'Üfüqi formatda çəkin. 30-60 saniyə idealdır — ətrafı, salonu və detalları göstərin.'**
+  String get listingMediaVideoGuidance;
+
+  /// No description provided for @listingMediaVideoSpec.
+  ///
+  /// In az, this message translates to:
+  /// **'MP4, MOV · 5-90 san. · Maks. 200MB · İstəyə bağlı 1 video'**
+  String get listingMediaVideoSpec;
+
+  /// No description provided for @listingMediaSummary.
+  ///
+  /// In az, this message translates to:
+  /// **'Minimum 3, maksimum 25 şəkil. Video istəyə bağlıdır (1 ədəd, 5-90 san.).'**
+  String get listingMediaSummary;
 
   /// No description provided for @listingMediaPrivacy.
   ///
@@ -1144,11 +1336,59 @@ abstract class AppLocalizations {
   /// **'Hamısını yüklə'**
   String get listingMediaUploadAll;
 
+  /// No description provided for @listingMediaRemove.
+  ///
+  /// In az, this message translates to:
+  /// **'Sil'**
+  String get listingMediaRemove;
+
+  /// No description provided for @listingMediaCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Dayandır'**
+  String get listingMediaCancel;
+
   /// No description provided for @listingReviewTitle.
   ///
   /// In az, this message translates to:
   /// **'Elanı yoxlayın'**
   String get listingReviewTitle;
+
+  /// No description provided for @listingAgreementPrefix.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı yerləşdirməklə siz'**
+  String get listingAgreementPrefix;
+
+  /// No description provided for @listingAgreementTerms.
+  ///
+  /// In az, this message translates to:
+  /// **'İstifadəçi razılaşması'**
+  String get listingAgreementTerms;
+
+  /// No description provided for @listingAgreementMiddle.
+  ///
+  /// In az, this message translates to:
+  /// **'və'**
+  String get listingAgreementMiddle;
+
+  /// No description provided for @listingAgreementRules.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yerləşdirmə qaydaları'**
+  String get listingAgreementRules;
+
+  /// No description provided for @listingAgreementSuffix.
+  ///
+  /// In az, this message translates to:
+  /// **'ilə razılaşmış olursunuz.'**
+  String get listingAgreementSuffix;
+
+  /// No description provided for @listingModerationNotice.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanınız moderasiyadan keçdikdən sonra aktiv olacaq.'**
+  String get listingModerationNotice;
 
   /// No description provided for @listingSubmit.
   ///
@@ -1161,6 +1401,36 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin.'**
   String get listingSubmitError;
+
+  /// No description provided for @listingSubmitLoginPrompt.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı dərc etmək üçün mobil nömrənizi təsdiqləyin'**
+  String get listingSubmitLoginPrompt;
+
+  /// No description provided for @listingSubmitMediaPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil/video yüklənməsi tamamlanmadı. Yenidən cəhd edin.'**
+  String get listingSubmitMediaPending;
+
+  /// No description provided for @listingOptionSearchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarın'**
+  String get listingOptionSearchHint;
+
+  /// No description provided for @listingOptionSearchEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəticə tapılmadı'**
+  String get listingOptionSearchEmpty;
+
+  /// No description provided for @listingOptionClearTooltip.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçimi sıfırla'**
+  String get listingOptionClearTooltip;
 
   /// No description provided for @managedListingsTitle.
   ///

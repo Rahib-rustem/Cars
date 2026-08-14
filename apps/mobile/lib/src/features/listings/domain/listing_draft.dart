@@ -2,6 +2,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_opt
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_disclosure.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingDraft {
@@ -14,6 +15,7 @@ final class ListingDraft {
     this.modelName,
     this.year,
     this.vehicle = const ListingVehicleSelection(),
+    this.disclosure = const ListingVehicleDisclosure(),
     this.commercial = const ListingCommercialDetails(),
     this.contact = const ListingContactDetails(),
     this.media = const [],
@@ -27,6 +29,7 @@ final class ListingDraft {
   final String? modelName;
   final int? year;
   final ListingVehicleSelection vehicle;
+  final ListingVehicleDisclosure disclosure;
   final ListingCommercialDetails commercial;
   final ListingContactDetails contact;
   final List<ListingMediaDraftItem> media;
@@ -47,6 +50,7 @@ final class ListingDraft {
     bool clearYear = false,
     ListingVehicleSelection? vehicle,
     bool clearVehicle = false,
+    ListingVehicleDisclosure? disclosure,
     ListingCommercialDetails? commercial,
     ListingContactDetails? contact,
     List<ListingMediaDraftItem>? media,
@@ -62,6 +66,7 @@ final class ListingDraft {
       vehicle: clearVehicle
           ? const ListingVehicleSelection()
           : vehicle ?? this.vehicle,
+      disclosure: disclosure ?? this.disclosure,
       commercial: commercial ?? this.commercial,
       contact: contact ?? this.contact,
       media: media ?? this.media,
@@ -92,6 +97,7 @@ final class ListingDraft {
     'modelName': modelName,
     'year': year,
     'vehicle': vehicle.toJson(),
+    'disclosure': disclosure.toJson(),
     'commercial': commercial.toJson(),
     'contact': contact.toJson(),
     'media': media.map((item) => item.toJson()).toList(),
@@ -111,6 +117,12 @@ final class ListingDraft {
           value,
         ),
         _ => const ListingVehicleSelection(),
+      },
+      disclosure: switch (json['disclosure']) {
+        final Map<String, Object?> value => ListingVehicleDisclosure.fromJson(
+          value,
+        ),
+        _ => const ListingVehicleDisclosure(),
       },
       commercial: switch (json['commercial']) {
         final Map<String, Object?> value => ListingCommercialDetails.fromJson(

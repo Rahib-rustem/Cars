@@ -463,7 +463,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingModification => 'Modification';
 
   @override
-  String get listingCommercialTitle => 'Price and condition';
+  String get listingVehicleGroupBody => 'Body type and generation';
+
+  @override
+  String get listingVehicleGroupSpecs => 'Specifications';
+
+  @override
+  String get listingAppearanceTitle => 'Appearance';
+
+  @override
+  String get listingMarketTitle => 'Market';
+
+  @override
+  String get listingExtrasTitle => 'Equipment';
+
+  @override
+  String get listingConditionTitle => 'Vehicle condition';
+
+  @override
+  String get listingConditionHasHit => 'Has been in a collision';
+
+  @override
+  String get listingConditionHasHitHint =>
+      'Parts have been replaced or repaired';
+
+  @override
+  String get listingConditionPainted => 'Repainted';
+
+  @override
+  String get listingConditionPaintedHint => 'Some parts have been repainted';
+
+  @override
+  String get listingConditionForParts => 'For parts';
+
+  @override
+  String get listingConditionForPartsHint =>
+      'Needs repair or is sold for parts';
+
+  @override
+  String get listingVin => 'VIN code (optional)';
+
+  @override
+  String get listingVinInvalid =>
+      'VIN code must be 17 characters (letters I, O, Q are not used)';
+
+  @override
+  String get listingVinWhereToFind => 'Where to find the VIN code?';
+
+  @override
+  String get listingVinHelpOld =>
+      'On older vehicles the VIN code is in the engine bay, under the windshield, or on a plate in the door frame.';
+
+  @override
+  String get listingVinHelpNew =>
+      'On newer vehicles the VIN code is usually printed on the registration and insurance documents.';
+
+  @override
+  String get listingBadgesTitle => 'Listing tags';
+
+  @override
+  String get listingBarterPossible => 'Trade-in possible';
+
+  @override
+  String get listingCreditAvailable => 'Available on credit';
+
+  @override
+  String get listingCommercialTitle => 'Price and location';
 
   @override
   String get listingPrice => 'Price';
@@ -493,7 +558,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingBack => 'Back';
 
   @override
-  String get listingContactTitle => 'Color and contact details';
+  String get listingContactTitle => 'Contact details';
 
   @override
   String get listingColor => 'Color';
@@ -508,7 +573,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingContactEmail => 'Email (optional)';
 
   @override
-  String get listingLocation => 'Location';
+  String get listingLocation => 'City';
+
+  @override
+  String get listingLocationPlaceholder => 'Choose a city';
+
+  @override
+  String get listingDescriptionTitle => 'Description';
 
   @override
   String get listingDescription => 'Description';
@@ -521,6 +592,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add at least 3 and up to 25 photos. You may add one video.';
 
   @override
+  String listingMediaRequiredAnglesTitle(int count, int total) {
+    return 'Required angles: $count/$total';
+  }
+
+  @override
+  String get listingMediaAngleFront => 'Front view';
+
+  @override
+  String get listingMediaAngleRear => 'Rear view';
+
+  @override
+  String get listingMediaAngleDashboard => 'Dashboard';
+
+  @override
   String get listingMediaCamera => 'Take photo';
 
   @override
@@ -528,6 +613,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingMediaVideo => 'Choose video';
+
+  @override
+  String get listingMediaPhotoWarning =>
+      'Not allowed! Screenshots, framed, blurry, or non-vehicle photos.';
+
+  @override
+  String get listingMediaPhotoLimits => 'Minimum 3 photos, maximum 25 photos.';
+
+  @override
+  String get listingMediaVideoOptionalBadge => 'Optional';
+
+  @override
+  String get listingMediaVideoGuidance =>
+      'Film in landscape. 30-60 seconds is ideal — show the exterior, interior and details.';
+
+  @override
+  String get listingMediaVideoSpec =>
+      'MP4, MOV · 5-90 sec · Max 200MB · Optional, 1 video';
+
+  @override
+  String get listingMediaSummary =>
+      'Minimum 3, maximum 25 photos. Video is optional (1 item, 5-90 sec).';
 
   @override
   String get listingMediaPrivacy =>
@@ -571,7 +678,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingMediaUploadAll => 'Upload all';
 
   @override
+  String get listingMediaRemove => 'Remove';
+
+  @override
+  String get listingMediaCancel => 'Cancel';
+
+  @override
   String get listingReviewTitle => 'Review listing';
+
+  @override
+  String get listingAgreementPrefix =>
+      'By publishing your listing, you agree to the';
+
+  @override
+  String get listingAgreementTerms => 'Terms of Service';
+
+  @override
+  String get listingAgreementMiddle => 'and';
+
+  @override
+  String get listingAgreementRules => 'Listing Rules';
+
+  @override
+  String get listingAgreementSuffix => '.';
+
+  @override
+  String get listingModerationNotice =>
+      'Your listing will become active after moderation.';
 
   @override
   String get listingSubmit => 'Submit listing';
@@ -579,6 +712,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listingSubmitError =>
       'The listing was not submitted. Check the details and your connection, then try again.';
+
+  @override
+  String get listingSubmitLoginPrompt =>
+      'Verify your mobile number to publish the listing';
+
+  @override
+  String get listingSubmitMediaPending =>
+      'Photo/video upload did not finish. Please try again.';
+
+  @override
+  String get listingOptionSearchHint => 'Search';
+
+  @override
+  String get listingOptionSearchEmpty => 'No results found';
+
+  @override
+  String get listingOptionClearTooltip => 'Clear selection';
 
   @override
   String get managedListingsTitle => 'My listings';

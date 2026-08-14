@@ -6,6 +6,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart'
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_request_mapper.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_disclosure.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 void main() {
@@ -83,6 +84,141 @@ void main() {
   test('rejects fewer than three confirmed images', () {
     expect(
       () => const ListingRequestMapper().map(const ListingDraft()),
+      throwsFormatException,
+    );
+  });
+
+  test(
+    'maps market, equipment, condition disclosure, VIN and listing badges',
+    () {
+      final request = const ListingRequestMapper().map(
+        ListingDraft(
+          makeName: 'BMW',
+          modelName: 'X5',
+          year: 2024,
+          vehicle: const ListingVehicleSelection(
+            fuelTypeName: 'Benzin',
+            transmissionName: 'Avtomat (AT)',
+          ),
+          disclosure: const ListingVehicleDisclosure(
+            marketId: '4',
+            marketName: 'Yaponiya',
+            extraIds: ['abs', 'lyuk'],
+            hasHit: true,
+            vin: 'WBABA91060AL12345',
+          ),
+          commercial: const ListingCommercialDetails(
+            price: '45000',
+            mileage: '12000',
+            condition: ListingCondition.used,
+            barterPossible: true,
+            creditAvailable: true,
+          ),
+          contact: const ListingContactDetails(
+            colorId: 'black',
+            colorName: 'Qara',
+            contactName: 'Rahib',
+            contactPhone: '+994501112233',
+          ),
+          media: [_image('1'), _image('2'), _image('3')],
+        ),
+      );
+
+      expect(request.marketId, '4');
+      expect(request.extras, ['abs', 'lyuk']);
+      expect(request.hasHit, isTrue);
+      expect(request.painted, isFalse);
+      expect(request.vin, 'WBABA91060AL12345');
+      expect(request.barterPossible, isTrue);
+      expect(request.creditAvailable, isTrue);
+    },
+  );
+
+  test('rejects an invalid VIN even when everything else is complete', () {
+    final draft = ListingDraft(
+      makeName: 'BMW',
+      modelName: 'X5',
+      year: 2024,
+      vehicle: const ListingVehicleSelection(
+        fuelTypeName: 'Benzin',
+        transmissionName: 'Avtomat (AT)',
+      ),
+      disclosure: const ListingVehicleDisclosure(vin: 'NOT-A-VALID-VIN'),
+      commercial: const ListingCommercialDetails(
+        price: '45000',
+        mileage: '12000',
+        condition: ListingCondition.used,
+      ),
+      contact: const ListingContactDetails(
+        colorId: 'black',
+        colorName: 'Qara',
+        contactName: 'Rahib',
+        contactPhone: '+994501112233',
+      ),
+      media: [_image('1'), _image('2'), _image('3')],
+    );
+
+    expect(
+      () => const ListingRequestMapper().map(draft),
+      throwsFormatException,
+    );
+  });
+
+  test('rejects a "new" vehicle declared as hit, repainted or for parts — '
+      'same conflict web rejects', () {
+    final draft = ListingDraft(
+      makeName: 'BMW',
+      modelName: 'X5',
+      year: 2024,
+      vehicle: const ListingVehicleSelection(
+        fuelTypeName: 'Benzin',
+        transmissionName: 'Avtomat (AT)',
+      ),
+      disclosure: const ListingVehicleDisclosure(hasHit: true),
+      commercial: const ListingCommercialDetails(
+        price: '45000',
+        mileage: '0',
+        condition: ListingCondition.newVehicle,
+      ),
+      contact: const ListingContactDetails(
+        colorId: 'black',
+        colorName: 'Qara',
+        contactName: 'Rahib',
+        contactPhone: '+994501112233',
+      ),
+      media: [_image('1'), _image('2'), _image('3')],
+    );
+
+    expect(
+      () => const ListingRequestMapper().map(draft),
+      throwsFormatException,
+    );
+  });
+
+  test('rejects a draft with no color, even though contact.isValid alone '
+      'no longer checks for it', () {
+    final draft = ListingDraft(
+      makeName: 'BMW',
+      modelName: 'X5',
+      year: 2024,
+      vehicle: const ListingVehicleSelection(
+        fuelTypeName: 'Benzin',
+        transmissionName: 'Avtomat (AT)',
+      ),
+      commercial: const ListingCommercialDetails(
+        price: '45000',
+        mileage: '12000',
+        condition: ListingCondition.used,
+      ),
+      contact: const ListingContactDetails(
+        contactName: 'Rahib',
+        contactPhone: '+994501112233',
+      ),
+      media: [_image('1'), _image('2'), _image('3')],
+    );
+
+    expect(
+      () => const ListingRequestMapper().map(draft),
       throwsFormatException,
     );
   });

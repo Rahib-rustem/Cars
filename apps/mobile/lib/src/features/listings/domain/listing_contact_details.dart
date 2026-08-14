@@ -1,3 +1,5 @@
+import 'package:avtoline_mobile/src/features/listings/domain/az_phone.dart';
+
 final class ListingContactDetails {
   const ListingContactDetails({
     this.colorId,
@@ -9,7 +11,6 @@ final class ListingContactDetails {
     this.description = '',
   });
 
-  static final _phonePattern = RegExp(r'^\+994\d{9}$');
   static final _emailPattern = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
 
   final String? colorId;
@@ -20,11 +21,22 @@ final class ListingContactDetails {
   final String location;
   final String description;
 
+  /// Color isn't part of this check — it's answered in its own "Görünüş"
+  /// card earlier in the flow (see
+  /// [ListingFormController.canContinueAppearanceStep]), not alongside
+  /// name/phone/email here.
+  ///
+  /// The phone check goes through [normalizeAzPhone] rather than matching
+  /// [contactPhone] against a strict `+994XXXXXXXXX` pattern directly:
+  /// the field stores whatever the user actually typed (spaces, a
+  /// leading 0, with or without +994 — see [listing_contact_section]'s
+  /// onChanged), and normalizing here is what makes any of those forms
+  /// actually validate instead of getting stuck invalid forever with no
+  /// visible reason.
   bool get isValid =>
-      colorName?.trim().isNotEmpty == true &&
       contactName.trim().isNotEmpty &&
       contactName.trim().length <= 120 &&
-      _phonePattern.hasMatch(contactPhone.trim()) &&
+      normalizeAzPhone(contactPhone).isNotEmpty &&
       contactEmail.trim().length <= 255 &&
       (contactEmail.trim().isEmpty ||
           _emailPattern.hasMatch(contactEmail.trim())) &&
@@ -38,9 +50,10 @@ final class ListingContactDetails {
     String? contactEmail,
     String? location,
     String? description,
+    bool clearColor = false,
   }) => ListingContactDetails(
-    colorId: colorId ?? this.colorId,
-    colorName: colorName ?? this.colorName,
+    colorId: clearColor ? null : colorId ?? this.colorId,
+    colorName: clearColor ? null : colorName ?? this.colorName,
     contactName: contactName ?? this.contactName,
     contactPhone: contactPhone ?? this.contactPhone,
     contactEmail: contactEmail ?? this.contactEmail,

@@ -29,18 +29,19 @@ final class ListingVehicleSelection {
   final String? modificationId;
   final String? modificationName;
 
+  // Cascade order matches web's field sequence (body type, then
+  // generation, then fuel/drivetrain/transmission/modification): each
+  // select* keeps everything earlier in that order and resets whatever
+  // comes after it, since those choices no longer necessarily apply.
+  ListingVehicleSelection selectCategory(ListingCatalogOption? value) =>
+      ListingVehicleSelection(categoryId: value?.id, categoryName: value?.name);
+
   ListingVehicleSelection selectGeneration(ListingCatalogOption? value) =>
       ListingVehicleSelection(
+        categoryId: categoryId,
+        categoryName: categoryName,
         generationId: value?.id,
         generationName: value?.name,
-      );
-
-  ListingVehicleSelection selectCategory(ListingCatalogOption? value) =>
-      ListingVehicleSelection(
-        generationId: generationId,
-        generationName: generationName,
-        categoryId: value?.id,
-        categoryName: value?.name,
       );
 
   ListingVehicleSelection selectFuelType(ListingCatalogOption? value) =>

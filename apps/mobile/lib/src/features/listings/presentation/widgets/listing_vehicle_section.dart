@@ -1,0 +1,238 @@
+import 'package:flutter/material.dart';
+
+import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_option_grid.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_section_title.dart';
+
+/// Vehicle make/model/year/specs, always visible from the top of the form.
+/// Each block reveals the next one as soon as it has an answer — there is
+/// no separate "step" for this, matching the web app's single-page flow.
+class ListingVehicleSection extends StatelessWidget {
+  const ListingVehicleSection({
+    required this.controller,
+    this.modelKey,
+    this.detailsKey,
+    super.key,
+  });
+
+  final ListingFormController controller;
+
+  /// Anchors used by the screen to auto-scroll once these blocks appear.
+  final Key? modelKey;
+  final Key? detailsKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final draft = controller.draft;
+    final coreFields = <Widget>[
+      ListingOptionGrid(
+        label: context.l10n.catalogMake,
+        values: controller.makes,
+        selectedId: draft.makeId,
+        loading: controller.loadingMakes,
+        onChanged: controller.selectMake,
+        onClear: () => controller.selectMake(null),
+      ),
+      if (draft.makeId != null)
+        KeyedSubtree(
+          key: modelKey,
+          child: ListingOptionGrid(
+            label: context.l10n.catalogModel,
+            values: controller.models,
+            selectedId: draft.modelId,
+            loading: controller.loadingModels,
+            onChanged: controller.selectModel,
+            onClear: () => controller.selectModel(null),
+          ),
+        ),
+      if (draft.modelId != null)
+        ListingOptionGrid(
+          label: context.l10n.listingYear,
+          values: _yearOptions(controller),
+          loading: controller.loadingProfile,
+          selectedId: draft.year?.toString(),
+          onChanged: (option) => controller.selectYear(int.parse(option.id)),
+          onClear: () => controller.selectYear(null),
+        ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ListingSectionTitle(context.l10n.listingVehicleStepTitle),
+        const SizedBox(height: AppSpacing.xxs),
+        Text(
+          context.l10n.listingVehicleStepDescription,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: AppColors.mutedInk),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        // A Wrap, not a Column: an already-answered field (make: BMW) is a
+        // compact pill that can sit right next to the next one instead of
+        // claiming a full line of its own — only a field still being
+        // picked (a real chip/card grid) takes the full row.
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: coreFields,
+        ),
+        if (draft.year != null) ...[
+          const SizedBox(height: AppSpacing.lg),
+          if (controller.loadingProfile)
+            const Center(child: CircularProgressIndicator())
+          else
+            KeyedSubtree(
+              key: detailsKey,
+              child: _VehicleDetailFields(controller: controller),
+            ),
+        ],
+        if (controller.failure != null) ...[
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            context.l10n.catalogFilterOptionsError,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// The years this specific make/model was actually produced in, sourced
+/// from the same profile call as generation/fuel/etc. — same as web,
+/// which scopes the year picker per model instead of offering the full
+/// 1900-onward range regardless of what's being listed. Falls back to
+/// the full range only if the backend genuinely has no year data for
+/// this vehicle, so the field never becomes unanswerable.
+List<ListingCatalogOption> _yearOptions(ListingFormController controller) {
+  final modelYears = controller.profile.years;
+  if (modelYears.isNotEmpty) {
+    return [
+      for (final year in modelYears)
+        ListingCatalogOption(id: '$year', name: '$year'),
+    ];
+  }
+  return [
+    for (
+      var year = DateTime.now().year + 1;
+      year >= ListingFormController.minimumYear;
+      year--
+    )
+      ListingCatalogOption(id: '$year', name: '$year'),
+  ];
+}
+
+/// Reveals body type → generation → fuel → gear (drivetrain) →
+/// transmission → modification one at a time, skipping any field the
+/// model has no options for — matches web's field order exactly, and
+/// [ListingVehicleSelection]'s select* cascade resets in this same
+/// sequence. Grouped into web's two cards — "Ban növü və nəsil" for
+/// body/generation, "Xüsusiyyətlər" for the rest — each with its own
+/// title, rather than one flat unlabeled list.
+class _VehicleDetailFields extends StatelessWidget {
+  const _VehicleDetailFields({required this.controller});
+
+  final ListingFormController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final profile = controller.profile;
+    final selected = controller.draft.vehicle;
+    final groups = [
+      (
+        context.l10n.listingVehicleGroupBody,
+        [
+          (
+            context.l10n.listingBodyType,
+            profile.categories,
+            selected.categoryId,
+            controller.selectCategory,
+          ),
+          (
+            context.l10n.listingGeneration,
+            profile.generations,
+            selected.generationId,
+            controller.selectGeneration,
+          ),
+        ],
+      ),
+      (
+        context.l10n.listingVehicleGroupSpecs,
+        [
+          (
+            context.l10n.listingFuelType,
+            profile.fuelTypes,
+            selected.fuelTypeId,
+            controller.selectFuelType,
+          ),
+          (
+            context.l10n.listingGear,
+            profile.gears,
+            selected.gearId,
+            controller.selectGear,
+          ),
+          (
+            context.l10n.listingTransmission,
+            profile.transmissions,
+            selected.transmissionId,
+            controller.selectTransmission,
+          ),
+          (
+            context.l10n.listingModification,
+            profile.modifications,
+            selected.modificationId,
+            controller.selectModification,
+          ),
+        ],
+      ),
+    ];
+
+    final sections = <Widget>[];
+    var unlocked = true;
+    for (final (groupTitle, fields) in groups) {
+      final chips = <Widget>[];
+      for (final (label, values, selectedId, select) in fields) {
+        if (values.isEmpty) continue;
+        if (!unlocked) break;
+        if (chips.isNotEmpty) {
+          chips.add(const SizedBox(height: AppSpacing.md));
+        }
+        chips.add(
+          ListingOptionGrid(
+            label: label,
+            values: values,
+            selectedId: selectedId,
+            onChanged: select,
+            onClear: () => select(null),
+          ),
+        );
+        unlocked = selectedId != null;
+      }
+      if (chips.isEmpty) continue;
+      if (sections.isNotEmpty) {
+        sections.add(const SizedBox(height: AppSpacing.lg));
+      }
+      sections.add(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ListingSectionTitle(groupTitle),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: chips,
+            ),
+          ],
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: sections,
+    );
+  }
+}

@@ -12,10 +12,31 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_media_file_
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_step.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_section.dart';
 
 void main() {
-  testWidgets('review actions render without overflow at 320px', (
+  Widget app(Widget child) => MaterialApp(
+    locale: const Locale('az'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Scaffold(body: child),
+  );
+
+  const draft = ListingDraft(
+    makeName: 'Mercedes-Benz',
+    modelName: 'GLE 450 4MATIC',
+    year: 2025,
+    commercial: ListingCommercialDetails(price: '125000'),
+  );
+
+  ListingSubmitController submitController() => ListingSubmitController(
+    ownerId: 42,
+    repository: const _Repository(),
+    drafts: const _Drafts(),
+    files: const _Files(),
+  );
+
+  testWidgets('renders the draft summary and submit action at 320px', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(320, 700);
@@ -24,35 +45,67 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('az'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: ListingReviewStep(
-            draft: const ListingDraft(
-              makeName: 'Mercedes-Benz',
-              modelName: 'GLE 450 4MATIC',
-              year: 2025,
-              commercial: ListingCommercialDetails(price: '125000'),
-            ),
-            submit: ListingSubmitController(
-              ownerId: 42,
-              repository: const _Repository(),
-              drafts: const _Drafts(),
-              files: const _Files(),
-            ),
-            onBack: () {},
-            onSuccess: () {},
-            minimumImages: 3,
-          ),
+      app(
+        ListingReviewSection(
+          draft: draft,
+          submit: submitController(),
+          onSuccess: () {},
+          onSubmit: () async => null,
         ),
       ),
     );
 
-    expect(find.text('Elanı yoxlayın'), findsOneWidget);
+    expect(find.text('ELANI YOXLAYIN'), findsOneWidget);
     expect(find.text('Elanı göndər'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tapping submit runs onSubmit and reports success', (
+    tester,
+  ) async {
+    var submitted = false;
+    var succeeded = false;
+    await tester.pumpWidget(
+      app(
+        ListingReviewSection(
+          draft: draft,
+          submit: submitController(),
+          onSuccess: () => succeeded = true,
+          onSubmit: () async {
+            submitted = true;
+            return null;
+          },
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Elanı göndər'));
+    await tester.pumpAndSettle();
+
+    expect(submitted, isTrue);
+    expect(succeeded, isTrue);
+  });
+
+  testWidgets('shows the returned error and does not call onSuccess', (
+    tester,
+  ) async {
+    var succeeded = false;
+    await tester.pumpWidget(
+      app(
+        ListingReviewSection(
+          draft: draft,
+          submit: submitController(),
+          onSuccess: () => succeeded = true,
+          onSubmit: () async => 'Xəta baş verdi',
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Elanı göndər'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Xəta baş verdi'), findsOneWidget);
+    expect(succeeded, isFalse);
   });
 }
 

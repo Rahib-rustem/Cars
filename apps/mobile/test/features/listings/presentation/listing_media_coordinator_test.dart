@@ -16,7 +16,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_pro
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_media_step.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_media_section.dart';
 
 void main() {
   test(
@@ -101,19 +101,143 @@ void main() {
         locale: const Locale('az'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        // A scrollable ancestor, same as production (the real screen puts
+        // every section inside one big ListView) — this section alone is
+        // now taller than a fixed 700px viewport once the photo/video
+        // guidance notices are included, same as any other section would
+        // be if unrolled outside its normal scrolling context.
         home: Scaffold(
-          body: ListingMediaStep(
-            coordinator: coordinator,
-            onBack: () {},
-            onContinue: () {},
+          body: SingleChildScrollView(
+            child: ListingMediaSection(coordinator: coordinator),
           ),
         ),
       ),
     );
 
-    expect(find.text('1.jpg'), findsOneWidget);
+    // Proof the picked item got its own tile — its preview attempts to
+    // load the (fake, nonexistent) file path either way.
+    await tester.pumpAndSettle();
+    expect(find.byType(Image), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'photo/video guidance notices render with distinct colors, matching '
+    'web, and never overflow at 320px',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final form = ListingFormController(
+        ownerId: 42,
+        catalog: const _Catalog(),
+        drafts: _Drafts(),
+      );
+      final coordinator = ListingMediaCoordinator(
+        ownerId: 42,
+        form: form,
+        uploads: ListingMediaController(_Uploader()),
+        picker: _Picker([_asset]),
+        files: _Files(),
+      );
+      await coordinator.initialize();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: ListingMediaSection(coordinator: coordinator),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mütləq bucaqlar: 0/3'), findsOneWidget);
+      expect(find.text('Ön görünüşü'), findsOneWidget);
+      expect(find.text('Arxa görünüşü'), findsOneWidget);
+      expect(find.text('Ön panel'), findsOneWidget);
+      expect(
+        find.text(
+          'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və maşına aid '
+          'olmayan şəkillər.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Minimum 3 şəkil, maksimum 25 şəkil.'), findsOneWidget);
+      expect(find.text('İstəyə bağlı'), findsOneWidget);
+      expect(
+        find.text(
+          'Üfüqi formatda çəkin. 30-60 saniyə idealdır — ətrafı, salonu '
+          'və detalları göstərin.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.text('MP4, MOV · 5-90 san. · Maks. 200MB · İstəyə bağlı 1 video'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'Minimum 3, maksimum 25 şəkil. Video istəyə bağlıdır (1 ədəd, '
+          '5-90 san.).',
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'the required-angle checklist advances as photos are added, matching '
+    "web's position-based progress (not per-photo tagging)",
+    (tester) async {
+      final form = ListingFormController(
+        ownerId: 42,
+        catalog: const _Catalog(),
+        drafts: _Drafts(),
+      );
+      final coordinator = ListingMediaCoordinator(
+        ownerId: 42,
+        form: form,
+        uploads: ListingMediaController(_Uploader()),
+        picker: _Picker([_asset]),
+        files: _Files(),
+      );
+      await coordinator.initialize();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: AnimatedBuilder(
+                animation: coordinator,
+                builder: (context, _) =>
+                    ListingMediaSection(coordinator: coordinator),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Mütləq bucaqlar: 0/3'), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsNothing);
+
+      await coordinator.pickGallery();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mütləq bucaqlar: 1/3'), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 const _asset = ListingMediaAsset(
@@ -197,6 +321,18 @@ final class _Catalog implements ListingCatalogRepository {
   @override
   Future<Result<List<ListingCatalogOption>>> getColors() async =>
       const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
+
   @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async =>
       const Success([]);

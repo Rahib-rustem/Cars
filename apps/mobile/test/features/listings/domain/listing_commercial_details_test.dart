@@ -29,4 +29,21 @@ void main() {
       isFalse,
     );
   });
+
+  test(
+    'barterPossible and creditAvailable round-trip through copyWith and json',
+    () {
+      const original = ListingCommercialDetails(
+        barterPossible: true,
+        creditAvailable: true,
+      );
+      final copy = original.copyWith(barterPossible: false);
+      expect(copy.barterPossible, isFalse);
+      expect(copy.creditAvailable, isTrue);
+
+      final restored = ListingCommercialDetails.fromJson(original.toJson());
+      expect(restored.barterPossible, isTrue);
+      expect(restored.creditAvailable, isTrue);
+    },
+  );
 }

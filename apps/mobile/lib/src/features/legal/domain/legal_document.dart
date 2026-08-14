@@ -1,4 +1,4 @@
-enum LegalDocument { terms, privacy, cookies }
+enum LegalDocument { terms, privacy, cookies, listingRules }
 
 final class LegalDocumentLinks {
   const LegalDocumentLinks(this._siteUri);
@@ -10,6 +10,7 @@ final class LegalDocumentLinks {
       LegalDocument.terms => '/sehifeler/istifade-shertleri',
       LegalDocument.privacy => '/sehifeler/mexfilik',
       LegalDocument.cookies => '/huquqi/kukiler',
+      LegalDocument.listingRules => '/sehifeler/qaydalar',
     };
     final localePrefix = switch (languageCode) {
       'ru' => '/ru',

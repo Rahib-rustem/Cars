@@ -12,6 +12,8 @@ final class ListingCommercialDetails {
     this.mileageUnit = ListingMileageUnit.km,
     this.condition,
     this.availableByOrder = false,
+    this.barterPossible = false,
+    this.creditAvailable = false,
   });
 
   final String price;
@@ -20,6 +22,8 @@ final class ListingCommercialDetails {
   final ListingMileageUnit mileageUnit;
   final ListingCondition? condition;
   final bool availableByOrder;
+  final bool barterPossible;
+  final bool creditAvailable;
 
   bool get isValid {
     final parsedPrice = double.tryParse(price.replaceAll(',', '.'));
@@ -38,6 +42,8 @@ final class ListingCommercialDetails {
     ListingMileageUnit? mileageUnit,
     ListingCondition? condition,
     bool? availableByOrder,
+    bool? barterPossible,
+    bool? creditAvailable,
   }) => ListingCommercialDetails(
     price: price ?? this.price,
     currency: currency ?? this.currency,
@@ -45,6 +51,8 @@ final class ListingCommercialDetails {
     mileageUnit: mileageUnit ?? this.mileageUnit,
     condition: condition ?? this.condition,
     availableByOrder: availableByOrder ?? this.availableByOrder,
+    barterPossible: barterPossible ?? this.barterPossible,
+    creditAvailable: creditAvailable ?? this.creditAvailable,
   );
 
   Map<String, Object?> toJson() => {
@@ -54,6 +62,8 @@ final class ListingCommercialDetails {
     'mileageUnit': mileageUnit.name,
     'condition': condition?.name,
     'availableByOrder': availableByOrder,
+    'barterPossible': barterPossible,
+    'creditAvailable': creditAvailable,
   };
 
   factory ListingCommercialDetails.fromJson(Map<String, Object?> json) =>
@@ -71,5 +81,7 @@ final class ListingCommercialDetails {
           _ => null,
         },
         availableByOrder: json['availableByOrder'] as bool? ?? false,
+        barterPossible: json['barterPossible'] as bool? ?? false,
+        creditAvailable: json['creditAvailable'] as bool? ?? false,
       );
 }

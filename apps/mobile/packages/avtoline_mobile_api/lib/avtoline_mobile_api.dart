@@ -22,6 +22,7 @@ export 'package:avtoline_mobile_api/src/model/account_profile_update_request.dar
 export 'package:avtoline_mobile_api/src/model/account_summary_response.dart';
 export 'package:avtoline_mobile_api/src/model/auth_response.dart';
 export 'package:avtoline_mobile_api/src/model/car_response.dart';
+export 'package:avtoline_mobile_api/src/model/city_response.dart';
 export 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 export 'package:avtoline_mobile_api/src/model/create_car_request.dart';
 export 'package:avtoline_mobile_api/src/model/device_registration_response.dart';

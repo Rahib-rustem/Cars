@@ -465,7 +465,72 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingModification => 'Модификация';
 
   @override
-  String get listingCommercialTitle => 'Цена и состояние';
+  String get listingVehicleGroupBody => 'Тип кузова и поколение';
+
+  @override
+  String get listingVehicleGroupSpecs => 'Характеристики';
+
+  @override
+  String get listingAppearanceTitle => 'Внешний вид';
+
+  @override
+  String get listingMarketTitle => 'Рынок';
+
+  @override
+  String get listingExtrasTitle => 'Опции';
+
+  @override
+  String get listingConditionTitle => 'Состояние автомобиля';
+
+  @override
+  String get listingConditionHasHit => 'Был в ДТП';
+
+  @override
+  String get listingConditionHasHitHint =>
+      'Детали заменены или отремонтированы';
+
+  @override
+  String get listingConditionPainted => 'Перекрашен';
+
+  @override
+  String get listingConditionPaintedHint => 'Некоторые детали перекрашены';
+
+  @override
+  String get listingConditionForParts => 'На запчасти';
+
+  @override
+  String get listingConditionForPartsHint =>
+      'Требует ремонта или продаётся на запчасти';
+
+  @override
+  String get listingVin => 'VIN-код (необязательно)';
+
+  @override
+  String get listingVinInvalid =>
+      'VIN-код должен состоять из 17 символов (буквы I, O, Q не используются)';
+
+  @override
+  String get listingVinWhereToFind => 'Где найти VIN-код?';
+
+  @override
+  String get listingVinHelpOld =>
+      'На старых автомобилях VIN-код указан в моторном отсеке, под лобовым стеклом или на табличке в дверном проёме.';
+
+  @override
+  String get listingVinHelpNew =>
+      'На новых автомобилях VIN-код обычно указан в техпаспорте и страховых документах.';
+
+  @override
+  String get listingBadgesTitle => 'Метки объявления';
+
+  @override
+  String get listingBarterPossible => 'Возможен бартер';
+
+  @override
+  String get listingCreditAvailable => 'В кредит';
+
+  @override
+  String get listingCommercialTitle => 'Цена и место';
 
   @override
   String get listingPrice => 'Цена';
@@ -495,7 +560,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingBack => 'Назад';
 
   @override
-  String get listingContactTitle => 'Цвет и контактные данные';
+  String get listingContactTitle => 'Контактные данные';
 
   @override
   String get listingColor => 'Цвет';
@@ -510,7 +575,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingContactEmail => 'Эл. почта (необязательно)';
 
   @override
-  String get listingLocation => 'Местоположение';
+  String get listingLocation => 'Город';
+
+  @override
+  String get listingLocationPlaceholder => 'Выберите город';
+
+  @override
+  String get listingDescriptionTitle => 'Описание';
 
   @override
   String get listingDescription => 'Описание';
@@ -523,6 +594,20 @@ class AppLocalizationsRu extends AppLocalizations {
       'Добавьте от 3 до 25 фотографий. Можно добавить одно видео.';
 
   @override
+  String listingMediaRequiredAnglesTitle(int count, int total) {
+    return 'Обязательные ракурсы: $count/$total';
+  }
+
+  @override
+  String get listingMediaAngleFront => 'Вид спереди';
+
+  @override
+  String get listingMediaAngleRear => 'Вид сзади';
+
+  @override
+  String get listingMediaAngleDashboard => 'Передняя панель';
+
+  @override
   String get listingMediaCamera => 'Сделать фото';
 
   @override
@@ -530,6 +615,28 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingMediaVideo => 'Выбрать видео';
+
+  @override
+  String get listingMediaPhotoWarning =>
+      'Запрещено! Скриншоты, фото в рамке, размытые снимки и фото, не относящиеся к автомобилю.';
+
+  @override
+  String get listingMediaPhotoLimits => 'Минимум 3 фото, максимум 25 фото.';
+
+  @override
+  String get listingMediaVideoOptionalBadge => 'Необязательно';
+
+  @override
+  String get listingMediaVideoGuidance =>
+      'Снимайте в горизонтальном формате. Оптимально 30-60 секунд — покажите внешний вид, салон и детали.';
+
+  @override
+  String get listingMediaVideoSpec =>
+      'MP4, MOV · 5-90 сек. · Макс. 200МБ · Необязательно, 1 видео';
+
+  @override
+  String get listingMediaSummary =>
+      'Минимум 3, максимум 25 фото. Видео необязательно (1 шт., 5-90 сек.).';
 
   @override
   String get listingMediaPrivacy =>
@@ -573,7 +680,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingMediaUploadAll => 'Загрузить всё';
 
   @override
+  String get listingMediaRemove => 'Удалить';
+
+  @override
+  String get listingMediaCancel => 'Отменить';
+
+  @override
   String get listingReviewTitle => 'Проверьте объявление';
+
+  @override
+  String get listingAgreementPrefix => 'Публикуя объявление, вы соглашаетесь с';
+
+  @override
+  String get listingAgreementTerms => 'Пользовательским соглашением';
+
+  @override
+  String get listingAgreementMiddle => 'и';
+
+  @override
+  String get listingAgreementRules => 'Правилами размещения объявлений';
+
+  @override
+  String get listingAgreementSuffix => '.';
+
+  @override
+  String get listingModerationNotice =>
+      'Ваше объявление станет активным после модерации.';
 
   @override
   String get listingSubmit => 'Отправить объявление';
@@ -581,6 +713,23 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get listingSubmitError =>
       'Объявление не отправлено. Проверьте данные и подключение, затем повторите попытку.';
+
+  @override
+  String get listingSubmitLoginPrompt =>
+      'Подтвердите номер телефона, чтобы опубликовать объявление';
+
+  @override
+  String get listingSubmitMediaPending =>
+      'Загрузка фото/видео не завершена. Попробуйте снова.';
+
+  @override
+  String get listingOptionSearchHint => 'Поиск';
+
+  @override
+  String get listingOptionSearchEmpty => 'Ничего не найдено';
+
+  @override
+  String get listingOptionClearTooltip => 'Сбросить выбор';
 
   @override
   String get managedListingsTitle => 'Мои объявления';

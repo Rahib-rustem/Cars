@@ -1,13 +1,39 @@
 final class ListingCatalogOption {
-  const ListingCatalogOption({required this.id, required this.name});
+  const ListingCatalogOption({
+    required this.id,
+    required this.name,
+    this.logoUrl,
+    this.hex,
+    this.iconUrl,
+    this.photoUrl,
+  });
 
   final String id;
   final String name;
 
-  @override
-  bool operator ==(Object other) =>
-      other is ListingCatalogOption && other.id == id && other.name == name;
+  /// Brand logo, when the option is a vehicle make.
+  final String? logoUrl;
+
+  /// Swatch color, when the option is a paint color (e.g. `#1A1A1A`).
+  final String? hex;
+
+  /// Small icon, when the option is a body type / category.
+  final String? iconUrl;
+
+  /// A real photo of this specific generation, when the option is a
+  /// vehicle generation.
+  final String? photoUrl;
 
   @override
-  int get hashCode => Object.hash(id, name);
+  bool operator ==(Object other) =>
+      other is ListingCatalogOption &&
+      other.id == id &&
+      other.name == name &&
+      other.logoUrl == logoUrl &&
+      other.hex == hex &&
+      other.iconUrl == iconUrl &&
+      other.photoUrl == photoUrl;
+
+  @override
+  int get hashCode => Object.hash(id, name, logoUrl, hex, iconUrl, photoUrl);
 }

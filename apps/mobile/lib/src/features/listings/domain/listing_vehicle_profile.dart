@@ -24,6 +24,29 @@ final class ListingVehicleProfileQuery {
   final String? transmissionId;
 }
 
+/// Generic fuel-type options, used when a vehicle's own catalog profile
+/// has none — same fallback web falls back to (`legacyFuelOptions`) so a
+/// model with no cascade/variant data still has an answerable field
+/// instead of leaving the (required) picker with nothing to pick.
+const fallbackFuelTypes = [
+  ListingCatalogOption(id: 'GASOLINE', name: 'Benzin'),
+  ListingCatalogOption(id: 'DIESEL', name: 'Dizel'),
+  ListingCatalogOption(id: 'ELECTRIC', name: 'Elektrik'),
+  ListingCatalogOption(id: 'HYBRID', name: 'Hibrid'),
+  ListingCatalogOption(id: 'PLUG_IN_HYBRID', name: 'Plug-in hibrid'),
+  ListingCatalogOption(id: 'LPG', name: 'Qaz (LPG)'),
+  ListingCatalogOption(id: 'CNG', name: 'CNG'),
+];
+
+/// Generic transmission options, same fallback role as [fallbackFuelTypes]
+/// (web's `legacyTransmissionOptions`).
+const fallbackTransmissions = [
+  ListingCatalogOption(id: 'MANUAL', name: 'Mexaniki'),
+  ListingCatalogOption(id: 'AUTOMATIC', name: 'Avtomat'),
+  ListingCatalogOption(id: 'CVT', name: 'Variator'),
+  ListingCatalogOption(id: 'SEMI_AUTOMATIC', name: 'Yarıavtomat'),
+];
+
 final class ListingVehicleProfile {
   const ListingVehicleProfile({
     this.years = const [],

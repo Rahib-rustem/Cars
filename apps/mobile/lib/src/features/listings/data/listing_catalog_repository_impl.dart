@@ -1,9 +1,19 @@
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/listings/data/body_category_icons.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_catalog_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
+
+typedef _OptionFields = ({
+  String? id,
+  String? name,
+  String? logoUrl,
+  String? hex,
+  String? iconUrl,
+  String? photoUrl,
+});
 
 final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
   const ListingCatalogRepositoryImpl(this._remote, this._failureMapper);
@@ -12,20 +22,83 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
   final FailureMapper _failureMapper;
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes() =>
-      _load(_remote.getMakes, (item) => (id: item.id, name: item.name));
+  Future<Result<List<ListingCatalogOption>>> getMakes() => _load(
+    _remote.getMakes,
+    (item) => (
+      id: item.id,
+      name: item.name,
+      logoUrl: item.logoUrl,
+      hex: null,
+      iconUrl: null,
+      photoUrl: null,
+    ),
+  );
 
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) => _load(
     () => _remote.getModels(makeId),
-    (item) => (id: item.id, name: item.name),
+    (item) => (
+      id: item.id,
+      name: item.name,
+      logoUrl: null,
+      hex: null,
+      iconUrl: null,
+      photoUrl: null,
+    ),
   );
 
   @override
   Future<Result<List<ListingCatalogOption>>> getColors() => _load(
     () async => (await _remote.getMeta()).colors ?? const [],
-    (item) => (id: item.id, name: item.name),
+    (item) => (
+      id: item.id,
+      name: item.name,
+      logoUrl: null,
+      hex: item.hex,
+      iconUrl: null,
+      photoUrl: null,
+    ),
   );
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() => _load(
+    () async => (await _remote.getMeta()).markets ?? const [],
+    (item) => (
+      id: item.id,
+      name: item.name,
+      logoUrl: null,
+      hex: null,
+      iconUrl: item.iconUrl,
+      photoUrl: null,
+    ),
+  );
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() => _load(
+    () async => (await _remote.getMeta()).extras ?? const [],
+    (item) => (
+      id: item.id,
+      name: item.name,
+      logoUrl: null,
+      hex: null,
+      iconUrl: item.iconUrl,
+      photoUrl: null,
+    ),
+  );
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({String? search}) =>
+      _load(
+        () => _remote.getCities(search: search),
+        (item) => (
+          id: item.id?.toString(),
+          name: item.name,
+          logoUrl: null,
+          hex: null,
+          iconUrl: null,
+          photoUrl: null,
+        ),
+      );
 
   @override
   Future<Result<ListingVehicleProfile>> getProfile(
@@ -39,27 +112,73 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
             ..sort((left, right) => right.compareTo(left)),
           generations: _validOptions(
             source.generations,
-            (item) => (id: item.id, name: item.name),
+            (item) => (
+              id: item.id,
+              name: item.name,
+              logoUrl: null,
+              hex: null,
+              iconUrl: null,
+              // Prefer the thumbnail (lighter, made for grid tiles); fall
+              // back to the full photo if that's all the backend has.
+              photoUrl: item.thumbnailUrl ?? item.photoUrl,
+            ),
           ),
           categories: _validOptions(
             source.categories,
-            (item) => (id: item.id, name: item.name),
+            (item) => (
+              id: item.id,
+              name: item.name,
+              logoUrl: null,
+              hex: null,
+              iconUrl: item.id == null
+                  ? item.iconUrl
+                  : resolveBodyCategoryIcon(item.id!, item.iconUrl),
+              photoUrl: null,
+            ),
           ),
           fuelTypes: _validOptions(
             source.fuelTypes,
-            (item) => (id: item.id, name: item.name),
+            (item) => (
+              id: item.id,
+              name: item.name,
+              logoUrl: null,
+              hex: null,
+              iconUrl: null,
+              photoUrl: null,
+            ),
           ),
           gears: _validOptions(
             source.gears,
-            (item) => (id: item.id, name: item.name),
+            (item) => (
+              id: item.id,
+              name: item.name,
+              logoUrl: null,
+              hex: null,
+              iconUrl: null,
+              photoUrl: null,
+            ),
           ),
           transmissions: _validOptions(
             source.transmissions,
-            (item) => (id: item.id, name: item.name),
+            (item) => (
+              id: item.id,
+              name: item.name,
+              logoUrl: null,
+              hex: null,
+              iconUrl: null,
+              photoUrl: null,
+            ),
           ),
           modifications: _validOptions(
             source.modifications,
-            (item) => (id: item.id, name: item.label ?? item.optionName),
+            (item) => (
+              id: item.id,
+              name: item.label ?? item.optionName,
+              logoUrl: null,
+              hex: null,
+              iconUrl: null,
+              photoUrl: null,
+            ),
           ),
         ),
       );
@@ -70,7 +189,7 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
 
   Future<Result<List<ListingCatalogOption>>> _load<T>(
     Future<List<T>> Function() request,
-    ({String? id, String? name}) Function(T item) fields,
+    _OptionFields Function(T item) fields,
   ) async {
     try {
       final options = <ListingCatalogOption>[];
@@ -79,7 +198,16 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
         final id = value.id?.trim();
         final name = value.name?.trim();
         if (id == null || id.isEmpty || name == null || name.isEmpty) continue;
-        options.add(ListingCatalogOption(id: id, name: name));
+        options.add(
+          ListingCatalogOption(
+            id: id,
+            name: name,
+            logoUrl: value.logoUrl,
+            hex: value.hex,
+            iconUrl: value.iconUrl,
+            photoUrl: value.photoUrl,
+          ),
+        );
       }
       return Success(options);
     } on Object catch (error) {
@@ -89,7 +217,7 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
 
   List<ListingCatalogOption> _validOptions<T>(
     List<T>? source,
-    ({String? id, String? name}) Function(T item) fields,
+    _OptionFields Function(T item) fields,
   ) {
     final options = <ListingCatalogOption>[];
     for (final item in source ?? <T>[]) {
@@ -97,7 +225,16 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
       final id = value.id?.trim();
       final name = value.name?.trim();
       if (id == null || id.isEmpty || name == null || name.isEmpty) continue;
-      options.add(ListingCatalogOption(id: id, name: name));
+      options.add(
+        ListingCatalogOption(
+          id: id,
+          name: name,
+          logoUrl: value.logoUrl,
+          hex: value.hex,
+          iconUrl: value.iconUrl,
+          photoUrl: value.photoUrl,
+        ),
+      );
     }
     return options;
   }

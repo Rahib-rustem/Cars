@@ -53,14 +53,16 @@ class HomeScreen extends ConsumerWidget {
                     label: Text(context.l10n.legalTitle),
                   ),
                   const SizedBox(height: AppSpacing.sm),
+                  // Reachable without being logged in — the form itself
+                  // only asks for a phone number at final submit.
+                  FilledButton.icon(
+                    onPressed: () =>
+                        const CreateListingRoute().push<void>(context),
+                    icon: const Icon(Icons.add_circle_outline),
+                    label: Text(context.l10n.listingCreateTitle),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
                   if (session.status == SessionStatus.authenticated) ...[
-                    FilledButton.icon(
-                      onPressed: () =>
-                          const CreateListingRoute().push<void>(context),
-                      icon: const Icon(Icons.add_circle_outline),
-                      label: Text(context.l10n.listingCreateTitle),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
                     OutlinedButton.icon(
                       onPressed: () =>
                           const ManagedListingsRoute().push<void>(context),

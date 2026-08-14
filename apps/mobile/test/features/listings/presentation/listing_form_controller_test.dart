@@ -22,7 +22,8 @@ void main() {
   const x5 = ListingCatalogOption(id: 'x5', name: 'X5');
   const a6 = ListingCatalogOption(id: 'a6', name: 'A6');
 
-  test('restores a valid draft through the server catalog', () async {
+  test('a brand-new listing never resumes a previously saved local draft '
+      '(matches the web app, which keeps no memory of it either)', () async {
     final drafts = _MemoryDraftStore(
       const ListingDraft(
         makeId: 'bmw',
@@ -47,13 +48,43 @@ void main() {
         },
       ),
       drafts: drafts,
+      autoSelectDelay: Duration.zero,
+    );
+
+    await controller.initialize();
+
+    expect(controller.draft.modelName, isNull);
+    expect(controller.draft.submissionKey, hasLength(32));
+  });
+
+  test('resuming an edit session restores its own local draft before asking '
+      'the server', () async {
+    final drafts = _MemoryDraftStore(
+      const ListingDraft(
+        listingId: 7,
+        makeId: 'bmw',
+        makeName: 'BMW',
+        modelId: 'x5',
+        modelName: 'X5',
+        year: 2024,
+      ),
+    );
+    final controller = ListingFormController(
+      ownerId: 42,
+      listingId: 7,
+      listings: const _UnreachableListings(),
+      catalog: _Catalog(
+        makes: const [bmw],
+        models: const {
+          'bmw': [x5],
+        },
+      ),
+      drafts: drafts,
     );
 
     await controller.initialize();
 
     expect(controller.draft.modelName, 'X5');
-    expect(controller.draft.submissionKey, hasLength(32));
-    expect(controller.canContinueVehicleStep, isTrue);
   });
 
   test('hydrates edit draft and reconciles canonical vehicle values', () async {
@@ -127,28 +158,50 @@ void main() {
     expect(controller.models, const [a6]);
   });
 
+  test('profile cascade resets dependent selections on category change '
+      '(body type comes before generation, matching web)', () async {
+    final drafts = _MemoryDraftStore();
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _CascadeCatalog(),
+      drafts: drafts,
+    );
+    await controller.initialize();
+    await controller.selectMake(bmw);
+    await controller.selectModel(x5);
+    const generation = ListingCatalogOption(id: 'g05', name: 'G05');
+    const category = ListingCatalogOption(id: 'suv', name: 'SUV');
+    await controller.selectCategory(category);
+    await controller.selectGeneration(generation);
+
+    await controller.selectCategory(null);
+
+    expect(controller.draft.vehicle.categoryId, isNull);
+    expect(controller.draft.vehicle.generationId, isNull);
+    expect(drafts.value?.vehicle.generationId, isNull);
+  });
+
   test(
-    'profile cascade resets dependent selections on generation change',
+    'clearing generation does not wipe the already-answered body type '
+    '(generation is the dependent field, not the other way around)',
     () async {
-      final drafts = _MemoryDraftStore();
       final controller = ListingFormController(
         ownerId: 42,
         catalog: const _CascadeCatalog(),
-        drafts: drafts,
+        drafts: _MemoryDraftStore(),
       );
       await controller.initialize();
       await controller.selectMake(bmw);
       await controller.selectModel(x5);
       const generation = ListingCatalogOption(id: 'g05', name: 'G05');
       const category = ListingCatalogOption(id: 'suv', name: 'SUV');
-      await controller.selectGeneration(generation);
       await controller.selectCategory(category);
+      await controller.selectGeneration(generation);
 
       await controller.selectGeneration(null);
 
       expect(controller.draft.vehicle.generationId, isNull);
-      expect(controller.draft.vehicle.categoryId, isNull);
-      expect(drafts.value?.vehicle.categoryId, isNull);
+      expect(controller.draft.vehicle.categoryId, 'suv');
     },
   );
 
@@ -219,6 +272,267 @@ void main() {
     expect(controller.draft.commercial.availableByOrder, isFalse);
     expect(controller.minimumImages, 3);
   });
+
+  test(
+    'a field with exactly one option fills itself in after the delay',
+    () async {
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: const _CascadeCatalog(),
+        drafts: _MemoryDraftStore(),
+        autoSelectDelay: const Duration(milliseconds: 5),
+      );
+      await controller.initialize();
+
+      // Single make and single model: both chain-select without any of
+      // selectMake/selectModel being called directly by the test.
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+
+      expect(controller.draft.makeId, 'bmw');
+      expect(controller.draft.modelId, 'x5');
+      // The fake profile's single generation auto-selects too, while its
+      // two categories are left for the user.
+      expect(controller.draft.vehicle.generationId, 'g05');
+      expect(controller.draft.vehicle.categoryId, isNull);
+    },
+  );
+
+  test('does not auto-select when a field has more than one option', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: _Catalog(
+        makes: const [bmw, audi],
+        models: const {
+          'bmw': [x5],
+          'audi': [a6],
+        },
+      ),
+      drafts: _MemoryDraftStore(),
+      autoSelectDelay: const Duration(milliseconds: 5),
+    );
+    await controller.initialize();
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(controller.draft.makeId, isNull);
+  });
+
+  test('a single available color auto-selects', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _SingleColorCatalog(),
+      drafts: _MemoryDraftStore(),
+      autoSelectDelay: const Duration(milliseconds: 5),
+    );
+    await controller.initialize();
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(controller.draft.contact.colorId, 'black');
+  });
+
+  test(
+    'a stale single-model auto-select cannot clobber a newer make change',
+    () async {
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: const _Catalog(
+          makes: [bmw, audi],
+          models: {
+            'bmw': [x5],
+            'audi': [a6],
+          },
+        ),
+        drafts: _MemoryDraftStore(),
+        autoSelectDelay: const Duration(milliseconds: 5),
+      );
+      await controller.initialize();
+
+      await controller.selectMake(bmw);
+      // Before BMW's single-model auto-select can fire, switch make again.
+      await controller.selectMake(audi);
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+
+      // Audi also has a single model, so it auto-selects — but the stale
+      // BMW->X5 timer must not have fired in between.
+      expect(controller.draft.makeId, 'audi');
+      expect(controller.draft.modelId, 'a6');
+    },
+  );
+
+  test('a vehicle with no fuel type or transmission catalog data still gets '
+      'a fallback list, instead of leaving the user stuck forever', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(
+        makes: [bmw],
+        models: {
+          'bmw': [x5],
+        },
+        profile: ListingVehicleProfile(),
+      ),
+      drafts: _MemoryDraftStore(),
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+    await controller.selectMake(bmw);
+    await controller.selectModel(x5);
+
+    expect(controller.profile.fuelTypes, fallbackFuelTypes);
+    expect(controller.profile.transmissions, fallbackTransmissions);
+
+    await controller.selectFuelType(fallbackFuelTypes.first);
+    await controller.selectTransmission(fallbackTransmissions.first);
+    await controller.selectYear(2024);
+
+    expect(controller.canContinueVehicleStep, isTrue);
+  });
+
+  test('a vehicle with real fuel type and transmission data keeps it — no '
+      'fallback substitution when the catalog already answers both', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: _Catalog(
+        makes: const [bmw],
+        models: const {
+          'bmw': [x5],
+        },
+        profile: const ListingVehicleProfile(
+          fuelTypes: [ListingCatalogOption(id: 'petrol', name: 'Benzin')],
+          transmissions: [
+            ListingCatalogOption(id: 'auto', name: 'Avtomat (AT)'),
+          ],
+        ),
+      ),
+      drafts: _MemoryDraftStore(),
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+    await controller.selectMake(bmw);
+    await controller.selectModel(x5);
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+
+    expect(controller.profile.fuelTypes, [
+      const ListingCatalogOption(id: 'petrol', name: 'Benzin'),
+    ]);
+    expect(controller.draft.vehicle.fuelTypeId, 'petrol');
+  });
+
+  test('a single available market auto-selects, matching every other '
+      'single-option cascade field', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(
+        makes: [],
+        models: {},
+        markets: [ListingCatalogOption(id: '4', name: 'Yaponiya')],
+      ),
+      drafts: _MemoryDraftStore(),
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+
+    expect(controller.markets, [
+      const ListingCatalogOption(id: '4', name: 'Yaponiya'),
+    ]);
+    expect(controller.draft.disclosure.marketId, '4');
+  });
+
+  test('does not auto-select a market when the vehicle has more than one '
+      'option', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(
+        makes: [],
+        models: {},
+        markets: [
+          ListingCatalogOption(id: '2', name: 'Avropa'),
+          ListingCatalogOption(id: '4', name: 'Yaponiya'),
+        ],
+      ),
+      drafts: _MemoryDraftStore(),
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+
+    expect(controller.draft.disclosure.marketId, isNull);
+  });
+
+  test('selectMarket, toggleExtra and the condition disclosure setters all '
+      'persist to the draft', () async {
+    final drafts = _MemoryDraftStore();
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(
+        makes: [],
+        models: {},
+        extras: [
+          ListingCatalogOption(id: 'abs', name: 'ABS'),
+          ListingCatalogOption(id: 'lyuk', name: 'Lyuk'),
+        ],
+      ),
+      drafts: drafts,
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+
+    await controller.selectMarket(
+      const ListingCatalogOption(id: '2', name: 'Avropa'),
+    );
+    await controller.toggleExtra('abs');
+    await controller.toggleExtra('lyuk');
+    await controller.toggleExtra('abs');
+    await controller.setHasHit(true);
+    await controller.setPainted(true);
+    await controller.setForParts(false);
+    await controller.setVin('WBABA91060AL12345');
+
+    expect(controller.draft.disclosure.marketId, '2');
+    expect(controller.draft.disclosure.extraIds, ['lyuk']);
+    expect(controller.draft.disclosure.hasHit, isTrue);
+    expect(controller.draft.disclosure.painted, isTrue);
+    expect(controller.draft.disclosure.forParts, isFalse);
+    expect(controller.draft.disclosure.vin, 'WBABA91060AL12345');
+    expect(drafts.value?.disclosure.marketId, '2');
+
+    await controller.selectMarket(null);
+    expect(controller.draft.disclosure.marketId, isNull);
+    expect(controller.draft.disclosure.marketName, isNull);
+  });
+
+  test('canContinueAppearanceStep requires the vehicle step done and a '
+      'color chosen', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: _Catalog(
+        makes: const [bmw],
+        models: const {
+          'bmw': [x5],
+        },
+      ),
+      drafts: _MemoryDraftStore(),
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+
+    expect(controller.canContinueAppearanceStep, isFalse);
+
+    await controller.selectMake(bmw);
+    await controller.selectModel(x5);
+    await controller.selectYear(2024);
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+
+    expect(
+      controller.canContinueVehicleStep,
+      isTrue,
+      reason: 'fuel/transmission auto-selected from the single-option fake',
+    );
+    expect(
+      controller.canContinueAppearanceStep,
+      isFalse,
+      reason: 'no color catalog in this fake, so none is ever chosen',
+    );
+  });
 }
 
 final class _PolicyRepository implements ListingPolicyRepository {
@@ -247,6 +561,25 @@ final class _MemoryDraftStore implements ListingDraftStore {
   @override
   Future<void> write(int ownerId, ListingDraft draft, {int? listingId}) async =>
       value = draft;
+}
+
+final class _UnreachableListings implements ListingRepository {
+  const _UnreachableListings();
+
+  @override
+  Future<Result<ListingDraft>> editDraft(int listingId) =>
+      throw StateError('must not hit the server when a local draft exists');
+
+  @override
+  Future<Result<ManagedListingPage>> mine({int page = 0, int size = 20}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<CarResponse>> save({
+    required CreateCarRequest request,
+    required String submissionKey,
+    int? listingId,
+  }) => throw UnimplementedError();
 }
 
 final class _Listings implements ListingRepository {
@@ -281,14 +614,39 @@ final class _Listings implements ListingRepository {
 }
 
 final class _Catalog implements ListingCatalogRepository {
-  const _Catalog({required this.makes, required this.models});
+  const _Catalog({
+    required this.makes,
+    required this.models,
+    this.profile = const ListingVehicleProfile(
+      fuelTypes: [ListingCatalogOption(id: 'petrol', name: 'Benzin')],
+      transmissions: [
+        ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
+      ],
+    ),
+    this.markets = const [],
+    this.extras = const [],
+  });
 
   final List<ListingCatalogOption> makes;
   final Map<String, List<ListingCatalogOption>> models;
+  final ListingVehicleProfile profile;
+  final List<ListingCatalogOption> markets;
+  final List<ListingCatalogOption> extras;
 
   @override
   Future<Result<List<ListingCatalogOption>>> getColors() async =>
       const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      Success(markets);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      Success(extras);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
 
   @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async => Success(makes);
@@ -300,14 +658,7 @@ final class _Catalog implements ListingCatalogRepository {
   @override
   Future<Result<ListingVehicleProfile>> getProfile(
     ListingVehicleProfileQuery query,
-  ) async => const Success(
-    ListingVehicleProfile(
-      fuelTypes: [ListingCatalogOption(id: 'petrol', name: 'Benzin')],
-      transmissions: [
-        ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
-      ],
-    ),
-  );
+  ) async => Success(profile);
 }
 
 final class _DeferredCatalog implements ListingCatalogRepository {
@@ -317,6 +668,17 @@ final class _DeferredCatalog implements ListingCatalogRepository {
   @override
   Future<Result<List<ListingCatalogOption>>> getColors() async =>
       const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
 
   @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async =>
@@ -341,6 +703,17 @@ final class _CascadeCatalog implements ListingCatalogRepository {
   @override
   Future<Result<List<ListingCatalogOption>>> getColors() async =>
       const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
 
   @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async =>
@@ -356,7 +729,42 @@ final class _CascadeCatalog implements ListingCatalogRepository {
   ) async => const Success(
     ListingVehicleProfile(
       generations: [ListingCatalogOption(id: 'g05', name: 'G05')],
-      categories: [ListingCatalogOption(id: 'suv', name: 'SUV')],
+      categories: [
+        ListingCatalogOption(id: 'suv', name: 'SUV'),
+        ListingCatalogOption(id: 'sedan', name: 'Sedan'),
+      ],
     ),
   );
+}
+
+final class _SingleColorCatalog implements ListingCatalogRepository {
+  const _SingleColorCatalog();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([ListingCatalogOption(id: 'black', name: 'Qara')]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
+      const Success([]);
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => const Success(ListingVehicleProfile());
 }

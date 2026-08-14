@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -27,7 +28,16 @@ final class ListingFormController extends ChangeNotifier {
     ListingRepository? listings,
     ListingPolicyRepository? policyRepository,
     int? listingId,
-  }) : this._(ownerId, catalog, drafts, listings, policyRepository, listingId);
+    Duration autoSelectDelay = const Duration(milliseconds: 400),
+  }) : this._(
+         ownerId,
+         catalog,
+         drafts,
+         listings,
+         policyRepository,
+         listingId,
+         autoSelectDelay,
+       );
 
   ListingFormController._(
     this._ownerId,
@@ -36,6 +46,7 @@ final class ListingFormController extends ChangeNotifier {
     this._listings,
     this._policyRepository,
     this._listingId,
+    this.autoSelectDelay,
   );
 
   static const minimumYear = 1900;
@@ -48,10 +59,20 @@ final class ListingFormController extends ChangeNotifier {
   final ListingPolicyRepository? _policyRepository;
   final int? _listingId;
 
+  /// Delay before a field with exactly one available option is filled in
+  /// automatically, mirroring the web app's single-option auto-select. The
+  /// pause is deliberate UX (matches web's own auto-select delay) so the
+  /// user sees the option appear before it's picked for them, rather than
+  /// having it vanish instantly. Tests pass [Duration.zero] to stay fast.
+  final Duration autoSelectDelay;
+  bool _disposed = false;
+
   ListingDraft draft = const ListingDraft();
   List<ListingCatalogOption> makes = const [];
   List<ListingCatalogOption> models = const [];
   List<ListingCatalogOption> colors = const [];
+  List<ListingCatalogOption> markets = const [];
+  List<ListingCatalogOption> extras = const [];
   ListingVehicleProfile profile = const ListingVehicleProfile();
   ListingPolicy policy = ListingPolicy.personal;
   AppFailure? failure;
@@ -71,6 +92,9 @@ final class ListingFormController extends ChangeNotifier {
       draft.year! <= maximumYear &&
       draft.vehicle.fuelTypeId != null &&
       draft.vehicle.transmissionId != null;
+
+  bool get canContinueAppearanceStep =>
+      canContinueVehicleStep && draft.contact.colorId != null;
 
   bool get canContinueCommercialStep => draft.commercial.isValid;
 
@@ -94,6 +118,81 @@ final class ListingFormController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> selectColor(ListingCatalogOption? color) async {
+    draft = draft.copyWith(
+      contact: draft.contact.copyWith(
+        colorId: color?.id,
+        colorName: color?.name,
+        clearColor: color == null,
+      ),
+    );
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  /// Cities are searched on demand (debounced by the picker itself), not
+  /// preloaded like makes/colors/markets — same as web, which fetches a
+  /// fresh page from `/cities?search=...` per keystroke instead of
+  /// filtering one giant client-side list.
+  Future<Result<List<ListingCatalogOption>>> searchCities(String query) =>
+      _catalog.getCities(search: query.trim().isEmpty ? null : query.trim());
+
+  Future<void> selectLocation(ListingCatalogOption? city) async {
+    draft = draft.copyWith(
+      contact: draft.contact.copyWith(location: city?.name ?? ''),
+    );
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  Future<void> selectMarket(ListingCatalogOption? market) async {
+    draft = draft.copyWith(
+      disclosure: draft.disclosure.copyWith(
+        marketId: market?.id,
+        marketName: market?.name,
+        clearMarket: market == null,
+      ),
+    );
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  Future<void> toggleExtra(String extraId) async {
+    draft = draft.copyWith(disclosure: draft.disclosure.toggleExtra(extraId));
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  Future<void> setHasHit(bool value) async {
+    draft = draft.copyWith(
+      disclosure: draft.disclosure.copyWith(hasHit: value),
+    );
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  Future<void> setPainted(bool value) async {
+    draft = draft.copyWith(
+      disclosure: draft.disclosure.copyWith(painted: value),
+    );
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  Future<void> setForParts(bool value) async {
+    draft = draft.copyWith(
+      disclosure: draft.disclosure.copyWith(forParts: value),
+    );
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  Future<void> setVin(String value) async {
+    draft = draft.copyWith(disclosure: draft.disclosure.copyWith(vin: value));
+    await _persistDraft();
+    notifyListeners();
+  }
+
   Future<void> initialize() => _initialization ??= _initialize();
 
   Future<void> _initialize() async {
@@ -107,7 +206,13 @@ final class ListingFormController extends ChangeNotifier {
           return;
       }
     }
-    final stored = await _drafts.read(_ownerId, listingId: _listingId);
+    // Local-draft resume only applies to editing an existing listing —
+    // resuming a half-finished *edit* session is worth the convenience.
+    // A brand-new listing always starts blank, matching the web app: it
+    // keeps no memory of a previous abandoned attempt across app restarts.
+    final stored = _listingId == null
+        ? null
+        : await _drafts.read(_ownerId, listingId: _listingId);
     if (stored != null) {
       draft = stored;
     } else if (_listingId != null && _listings != null) {
@@ -150,6 +255,7 @@ final class ListingFormController extends ChangeNotifier {
     }
     loadingMakes = false;
     notifyListeners();
+    _scheduleAutoSelect(makes, draft.makeId, selectMake);
 
     final colorsResult = await _catalog.getColors();
     switch (colorsResult) {
@@ -181,6 +287,32 @@ final class ListingFormController extends ChangeNotifier {
         }
       case Failure(failure: final nextFailure):
         failure = nextFailure;
+    }
+    notifyListeners();
+    _scheduleAutoSelect(colors, draft.contact.colorId, selectColor);
+
+    final marketsResult = await _catalog.getMarkets();
+    switch (marketsResult) {
+      case Success(value: final loaded):
+        markets = loaded;
+        if (!_contains(loaded, draft.disclosure.marketId)) {
+          draft = draft.copyWith(
+            disclosure: draft.disclosure.copyWith(clearMarket: true),
+          );
+          await _persistDraft();
+        }
+      case Failure():
+        break;
+    }
+    notifyListeners();
+    _scheduleAutoSelect(markets, draft.disclosure.marketId, selectMarket);
+
+    final extrasResult = await _catalog.getExtras();
+    switch (extrasResult) {
+      case Success(value: final loaded):
+        extras = loaded;
+      case Failure():
+        break;
     }
     notifyListeners();
 
@@ -232,7 +364,13 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> selectYear(int? year) async {
     if (year != null && (year < minimumYear || year > maximumYear)) return;
-    draft = draft.copyWith(year: year, clearYear: year == null);
+    draft = draft.copyWith(
+      year: year,
+      clearYear: year == null,
+      // Clearing the year clears its dependent specs too, same as clearing
+      // make or model — the profile they were chosen from no longer applies.
+      clearVehicle: year == null,
+    );
     await _persistDraft();
     notifyListeners();
     if (draft.modelId != null) await _loadProfile();
@@ -279,6 +417,12 @@ final class ListingFormController extends ChangeNotifier {
     }
     loadingModels = false;
     notifyListeners();
+    _scheduleAutoSelect(
+      models,
+      draft.modelId,
+      selectModel,
+      requestGuard: () => _modelRequest,
+    );
     if (draft.modelId != null) await _loadProfile();
   }
 
@@ -313,9 +457,31 @@ final class ListingFormController extends ChangeNotifier {
     if (request != _profileRequest || draft.modelId != modelId) return;
     switch (result) {
       case Success(value: final loaded):
-        profile = loaded;
+        // Fuel type and transmission are required fields, but some
+        // vehicles have no cascade/variant data at all for them — same
+        // gap web has, and web's fix is the same one applied here: fall
+        // back to a generic list so the field is always answerable
+        // instead of leaving the user stuck on a picker with nothing in
+        // it (and no way to ever complete this step for that vehicle).
+        final resolved =
+            loaded.fuelTypes.isNotEmpty && loaded.transmissions.isNotEmpty
+            ? loaded
+            : ListingVehicleProfile(
+                years: loaded.years,
+                generations: loaded.generations,
+                categories: loaded.categories,
+                fuelTypes: loaded.fuelTypes.isNotEmpty
+                    ? loaded.fuelTypes
+                    : fallbackFuelTypes,
+                gears: loaded.gears,
+                transmissions: loaded.transmissions.isNotEmpty
+                    ? loaded.transmissions
+                    : fallbackTransmissions,
+                modifications: loaded.modifications,
+              );
+        profile = resolved;
         failure = null;
-        final reconciled = _reconcile(draft.vehicle, loaded);
+        final reconciled = _reconcile(draft.vehicle, resolved);
         if (reconciled != draft.vehicle) {
           draft = draft.copyWith(vehicle: reconciled);
           await _persistDraft();
@@ -325,6 +491,52 @@ final class ListingFormController extends ChangeNotifier {
     }
     loadingProfile = false;
     notifyListeners();
+    _scheduleAutoSelect(
+      [
+        for (final year in profile.years)
+          ListingCatalogOption(id: '$year', name: '$year'),
+      ],
+      draft.year?.toString(),
+      (option) => selectYear(int.parse(option.id)),
+      requestGuard: () => _profileRequest,
+    );
+    final selected = draft.vehicle;
+    _scheduleAutoSelect(
+      profile.generations,
+      selected.generationId,
+      selectGeneration,
+      requestGuard: () => _profileRequest,
+    );
+    _scheduleAutoSelect(
+      profile.categories,
+      selected.categoryId,
+      selectCategory,
+      requestGuard: () => _profileRequest,
+    );
+    _scheduleAutoSelect(
+      profile.fuelTypes,
+      selected.fuelTypeId,
+      selectFuelType,
+      requestGuard: () => _profileRequest,
+    );
+    _scheduleAutoSelect(
+      profile.gears,
+      selected.gearId,
+      selectGear,
+      requestGuard: () => _profileRequest,
+    );
+    _scheduleAutoSelect(
+      profile.transmissions,
+      selected.transmissionId,
+      selectTransmission,
+      requestGuard: () => _profileRequest,
+    );
+    _scheduleAutoSelect(
+      profile.modifications,
+      selected.modificationId,
+      selectModification,
+      requestGuard: () => _profileRequest,
+    );
   }
 
   static ListingVehicleSelection _reconcile(
@@ -332,12 +544,12 @@ final class ListingFormController extends ChangeNotifier {
     ListingVehicleProfile profile,
   ) {
     var next = const ListingVehicleSelection();
-    next = next.selectGeneration(
-      _option(profile.generations, current.generationId),
-    );
     next = next.selectCategory(
       _option(profile.categories, current.categoryId) ??
           _optionByName(profile.categories, current.categoryName),
+    );
+    next = next.selectGeneration(
+      _option(profile.generations, current.generationId),
     );
     next = next.selectFuelType(
       _option(profile.fuelTypes, current.fuelTypeId) ??
@@ -413,5 +625,34 @@ final class ListingFormController extends ChangeNotifier {
       (_) => _drafts.write(_ownerId, snapshot, listingId: _listingId),
     );
     return _draftWrite;
+  }
+
+  /// Fills in [values].single automatically after [autoSelectDelay], the
+  /// same "only one possible answer" convenience the web app applies —
+  /// skipped if the field already has a value. [requestGuard], when given,
+  /// must still report the same in-flight-request id when the delay
+  /// elapses, so a stale fetch can't clobber a newer selection.
+  void _scheduleAutoSelect(
+    List<ListingCatalogOption> values,
+    String? currentId,
+    Future<void> Function(ListingCatalogOption) select, {
+    int Function()? requestGuard,
+  }) {
+    if (values.length != 1 || currentId != null) return;
+    final option = values.single;
+    final expected = requestGuard?.call();
+    unawaited(
+      Future.delayed(autoSelectDelay, () {
+        if (_disposed) return;
+        if (requestGuard != null && requestGuard() != expected) return;
+        select(option);
+      }),
+    );
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

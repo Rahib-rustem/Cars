@@ -31,6 +31,13 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repo
 
 typedef ListingFormScope = ({int ownerId, int? listingId});
 
+/// Local-storage-only key used while composing a new listing before the
+/// user has logged in. It never reaches the backend — auth for the actual
+/// submit/media-upload calls comes from the session's bearer token, not
+/// this id — so a fixed negative sentinel (backend ids are positive) is
+/// safe to reuse across every anonymous authoring session on the device.
+const anonymousListingOwnerId = -1;
+
 final listingCatalogApiProvider = Provider<MobileCatalogControllerApi>(
   (ref) => MobileCatalogControllerApi(ref.watch(dioProvider)),
 );
@@ -55,12 +62,19 @@ final listingPolicyRepositoryProvider = Provider<ListingPolicyRepository>(
 
 final listingFormControllerProvider = ChangeNotifierProvider.autoDispose
     .family<ListingFormController, ListingFormScope>((ref, scope) {
+      final anonymous = scope.ownerId == anonymousListingOwnerId;
       return ListingFormController(
         ownerId: scope.ownerId,
         catalog: ref.watch(listingCatalogRepositoryProvider),
         drafts: ref.watch(listingDraftStoreProvider),
         listings: ref.watch(listingRepositoryProvider),
-        policyRepository: ref.watch(listingPolicyRepositoryProvider),
+        // The policy endpoint requires auth and reflects the signed-in
+        // account's seller type; an anonymous author gets the safe
+        // personal-seller default (ListingFormController.policy) instead
+        // and the server re-validates for real once they log in to submit.
+        policyRepository: anonymous
+            ? null
+            : ref.watch(listingPolicyRepositoryProvider),
         listingId: scope.listingId,
       )..initialize();
     });
@@ -81,7 +95,12 @@ final listingMediaCoordinatorProvider = ChangeNotifierProvider.autoDispose
     .family<ListingMediaCoordinator, ListingFormScope>((ref, scope) {
       final coordinator = ListingMediaCoordinator(
         ownerId: scope.ownerId,
-        form: ref.watch(listingFormControllerProvider(scope)),
+        // ref.read, not watch: the coordinator only needs the controller
+        // once (it reads live state straight off the ChangeNotifier
+        // reference afterward). Watching it would rebuild — and dispose —
+        // this coordinator every time picking media calls form.updateMedia,
+        // which notifies the form controller's own listeners mid-pick.
+        form: ref.read(listingFormControllerProvider(scope)),
         uploads: ListingMediaController(
           ApiListingMediaUploader(
             MobileMediaApi(ref.watch(dioProvider)),

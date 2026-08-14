@@ -56,11 +56,21 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   Future<void> _clearFilters() =>
       _controller.applyFilter(const CatalogFilter());
 
+  // Reachable without being logged in — the form itself only asks for a
+  // phone number at final submit.
+  Future<void> _createListing() =>
+      const CreateListingRoute().push<void>(context);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.catalogTitle)),
       body: SafeArea(child: _body()),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _createListing,
+        tooltip: context.l10n.listingCreateTitle,
+        child: const Icon(Icons.add),
+      ),
     );
   }
 

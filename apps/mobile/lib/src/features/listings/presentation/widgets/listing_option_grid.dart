@@ -1,0 +1,766 @@
+import 'package:flutter/material.dart';
+
+import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+
+/// A tappable grid of options, replacing native dropdowns everywhere in the
+/// listing form so every field looks and behaves the same way (matches the
+/// web app's picker grids). Renders a search box above the chips once there
+/// are enough options that scanning them without one would be painful.
+///
+/// Options carrying [ListingCatalogOption.logoUrl] (makes) or
+/// [ListingCatalogOption.iconUrl] (body types) render as an icon+name card
+/// grid; [ListingCatalogOption.photoUrl] (generations) renders as a wider
+/// photo tile grid; [ListingCatalogOption.hex] (colors) renders chips with
+/// a leading color swatch — all matching web's pickers. Everything else is
+/// a plain chip row.
+///
+/// This widget sizes itself to its content: collapsed (see below) it's a
+/// compact pill meant to sit side by side with other collapsed fields in a
+/// `Wrap`, same as web's SelectedChipRow; expanded, it claims the full
+/// width offered to it. A parent laying out several of these in a `Wrap`
+/// gets exactly web's density — answered fields packed together, and the
+/// one field still being picked on its own full-width line — instead of
+/// every field getting its own line regardless of whether it needs it.
+///
+/// That same "enough options to be worth decluttering" list also collapses
+/// into a compact summary pill once answered — same as web — instead of
+/// staying expanded forever. There's no separate "reopen to change"
+/// affordance: tapping the pill clears the field (via [onClear]) and the
+/// grid reappears for a fresh pick, exactly like web's SelectedChip. Short
+/// lists (currency, condition, ...) never collapse — there's nothing to
+/// declutter, and switching between a couple of options is one direct tap.
+class ListingOptionGrid extends StatefulWidget {
+  const ListingOptionGrid({
+    required this.label,
+    required this.values,
+    required this.selectedId,
+    required this.onChanged,
+    this.onClear,
+    this.loading = false,
+    this.enabled = true,
+    super.key,
+  });
+
+  final String label;
+  final List<ListingCatalogOption> values;
+  final String? selectedId;
+  final bool loading;
+  final bool enabled;
+  final ValueChanged<ListingCatalogOption> onChanged;
+
+  /// Clears the field back to unanswered. Fields short enough to never
+  /// collapse (see [searchThreshold]) don't need this.
+  final VoidCallback? onClear;
+
+  static const searchThreshold = 8;
+
+  @override
+  State<ListingOptionGrid> createState() => _ListingOptionGridState();
+}
+
+class _ListingOptionGridState extends State<ListingOptionGrid> {
+  final _search = TextEditingController();
+  var _query = '';
+  late var _expanded = widget.selectedId == null;
+
+  bool get _collapsible =>
+      widget.values.length > ListingOptionGrid.searchThreshold;
+
+  @override
+  void didUpdateWidget(covariant ListingOptionGrid oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selectedId == null && widget.selectedId != null) {
+      // Covers auto-select: a manual pick collapses immediately in its own
+      // handler below, but an auto-selected value only ever shows up here,
+      // as a prop change from unselected to selected.
+      _expanded = false;
+    } else if (oldWidget.selectedId != null && widget.selectedId == null) {
+      _expanded = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = _selected();
+    if (_collapsible && !_expanded && selected != null) {
+      return _CollapsedSummary(
+        label: widget.label,
+        option: selected,
+        onClear: widget.enabled ? widget.onClear : null,
+      );
+    }
+    final expanded = _Expanded(
+      label: widget.label,
+      values: widget.values,
+      selectedId: widget.selectedId,
+      loading: widget.loading,
+      enabled: widget.enabled,
+      query: _query,
+      onQueryChanged: (value) => setState(() => _query = value),
+      searchController: _search,
+      onSelected: (option) {
+        widget.onChanged(option);
+        if (_collapsible) setState(() => _expanded = false);
+      },
+    );
+    if (!_collapsible) {
+      // A short field (fuel type, gear, ...) never has a search box and
+      // rarely has more than a couple of options — size it to its own
+      // content so it can sit next to other short fields in the parent's
+      // Wrap, instead of always claiming a full row to itself.
+      return expanded;
+    }
+    // A long, actively-being-picked list (search box + many chips) wants
+    // the full row to itself — claim the available width explicitly so
+    // this still lays out correctly as a Wrap child (a Wrap gives
+    // children only as much width as they ask for).
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          SizedBox(width: constraints.maxWidth, child: expanded),
+    );
+  }
+
+  ListingCatalogOption? _selected() {
+    for (final value in widget.values) {
+      if (value.id == widget.selectedId) return value;
+    }
+    return null;
+  }
+}
+
+class _Expanded extends StatelessWidget {
+  const _Expanded({
+    required this.label,
+    required this.values,
+    required this.selectedId,
+    required this.loading,
+    required this.enabled,
+    required this.query,
+    required this.onQueryChanged,
+    required this.searchController,
+    required this.onSelected,
+  });
+
+  final String label;
+  final List<ListingCatalogOption> values;
+  final String? selectedId;
+  final bool loading;
+  final bool enabled;
+  final String query;
+  final ValueChanged<String> onQueryChanged;
+  final TextEditingController searchController;
+  final ValueChanged<ListingCatalogOption> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final normalizedQuery = query.trim().toLowerCase();
+    final visible = normalizedQuery.isEmpty
+        ? values
+        : values
+              .where(
+                (value) => value.name.toLowerCase().contains(normalizedQuery),
+              )
+              .toList();
+    final hasPhotos = values.any((value) => value.photoUrl != null);
+    final hasIcons = values.any(
+      (value) => value.logoUrl != null || value.iconUrl != null,
+    );
+    final hasColors = values.any((value) => value.hex != null);
+    final tappable = enabled && !loading;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(label, style: Theme.of(context).textTheme.labelLarge),
+            if (loading) ...[
+              const SizedBox(width: AppSpacing.xs),
+              const SizedBox.square(
+                dimension: 14,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        if (values.length > ListingOptionGrid.searchThreshold) ...[
+          TextField(
+            controller: searchController,
+            enabled: tappable,
+            decoration: InputDecoration(
+              isDense: true,
+              prefixIcon: const Icon(Icons.search, size: 18),
+              hintText: context.l10n.listingOptionSearchHint,
+            ),
+            onChanged: onQueryChanged,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+        ],
+        if (visible.isEmpty)
+          Text(
+            context.l10n.listingOptionSearchEmpty,
+            style: Theme.of(context).textTheme.bodySmall,
+          )
+        else if (hasPhotos)
+          _PhotoGrid(
+            values: visible,
+            selectedId: selectedId,
+            enabled: tappable,
+            onSelected: onSelected,
+          )
+        else if (hasIcons)
+          _IconGrid(
+            values: visible,
+            selectedId: selectedId,
+            enabled: tappable,
+            onSelected: onSelected,
+          )
+        else if (hasColors)
+          _ColorGrid(
+            values: visible,
+            selectedId: selectedId,
+            enabled: tappable,
+            onSelected: onSelected,
+          )
+        else
+          Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: [
+              for (final option in visible)
+                _OptionChip(
+                  option: option,
+                  selected: option.id == selectedId,
+                  onSelected: tappable ? () => onSelected(option) : null,
+                ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+/// Parses an API color like `#1A1A1A` or `1A1A1A` into a [Color]. Falls back
+/// to a neutral gray for anything unparseable rather than crashing on
+/// unexpected backend data.
+Color parseSwatchHex(String hex) {
+  final cleaned = hex.trim().replaceFirst('#', '');
+  final normalized = cleaned.length == 6 ? 'FF$cleaned' : cleaned;
+  final value = int.tryParse(normalized, radix: 16);
+  return value == null ? const Color(0xFF9CA3AF) : Color(value);
+}
+
+/// Small icon + name cards — makes (logo) and body types (icon) both use
+/// this, matching web's icon pickers. A fixed tile width (not "always
+/// divide the full row into N columns") so a short field — say, one body
+/// type — sizes to its own content and can share a row with whatever
+/// sits next to it in the parent's Wrap, the same way the collapsed
+/// summary pills do.
+class _IconGrid extends StatelessWidget {
+  const _IconGrid({
+    required this.values,
+    required this.selectedId,
+    required this.enabled,
+    required this.onSelected,
+  });
+
+  final List<ListingCatalogOption> values;
+  final String? selectedId;
+  final bool enabled;
+  final ValueChanged<ListingCatalogOption> onSelected;
+
+  static const _tileWidth = 74.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
+      children: [
+        for (final option in values)
+          SizedBox(
+            width: _tileWidth,
+            child: _IconCard(
+              option: option,
+              selected: option.id == selectedId,
+              onTap: enabled ? () => onSelected(option) : null,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _IconCard extends StatelessWidget {
+  const _IconCard({
+    required this.option,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final ListingCatalogOption option;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppColors.brandSoft : Colors.transparent,
+      borderRadius: BorderRadius.circular(AppRadii.md),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            vertical: AppSpacing.xs,
+            horizontal: AppSpacing.xxs,
+          ),
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: selected ? AppColors.brand : AppColors.border,
+              width: selected ? 1.5 : 1,
+            ),
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _NetworkGlyph(url: option.logoUrl ?? option.iconUrl, size: 34),
+              const SizedBox(height: AppSpacing.xxs),
+              Text(
+                option.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Photo tiles — generations — matching web's 16:10 generation-photo
+/// grid, sized to a fixed compact width so a short field (often just one
+/// or two generations) doesn't force itself onto its own full row.
+class _PhotoGrid extends StatelessWidget {
+  const _PhotoGrid({
+    required this.values,
+    required this.selectedId,
+    required this.enabled,
+    required this.onSelected,
+  });
+
+  final List<ListingCatalogOption> values;
+  final String? selectedId;
+  final bool enabled;
+  final ValueChanged<ListingCatalogOption> onSelected;
+
+  static const _tileWidth = 108.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
+      children: [
+        for (final option in values)
+          SizedBox(
+            width: _tileWidth,
+            child: _PhotoCard(
+              option: option,
+              selected: option.id == selectedId,
+              onTap: enabled ? () => onSelected(option) : null,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _PhotoCard extends StatelessWidget {
+  const _PhotoCard({
+    required this.option,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final ListingCatalogOption option;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    // The border lives on the outer, unclipped Container; only the photo
+    // itself is clipped, with a slightly smaller radius so it nests just
+    // inside the border stroke instead of both fighting over the exact
+    // same corner path (which cut the border off at the corners).
+    final innerRadius = BorderRadius.circular(AppRadii.md - 1);
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: selected ? AppColors.brand : AppColors.border,
+              width: selected ? 1.5 : 1,
+            ),
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.only(
+                  topLeft: innerRadius.topLeft,
+                  topRight: innerRadius.topRight,
+                ),
+                child: AspectRatio(
+                  aspectRatio: 16 / 10,
+                  child: option.photoUrl == null
+                      ? const ColoredBox(
+                          color: AppColors.canvas,
+                          child: Icon(Icons.directions_car_outlined),
+                        )
+                      : Image.network(
+                          option.photoUrl!,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              const ColoredBox(
+                                color: AppColors.canvas,
+                                child: Icon(Icons.directions_car_outlined),
+                              ),
+                        ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.xs,
+                  vertical: AppSpacing.xxs,
+                ),
+                child: Text(
+                  option.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Swatch-above-name cards for colors, 4 to a row — matching web's color
+/// grid (a visible swatch plus its name, not a chip with the name inline).
+class _ColorGrid extends StatelessWidget {
+  const _ColorGrid({
+    required this.values,
+    required this.selectedId,
+    required this.enabled,
+    required this.onSelected,
+  });
+
+  final List<ListingCatalogOption> values;
+  final String? selectedId;
+  final bool enabled;
+  final ValueChanged<ListingCatalogOption> onSelected;
+
+  static const _tileWidth = 68.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
+      children: [
+        for (final option in values)
+          SizedBox(
+            width: _tileWidth,
+            child: _ColorCard(
+              option: option,
+              selected: option.id == selectedId,
+              onTap: enabled ? () => onSelected(option) : null,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _ColorCard extends StatelessWidget {
+  const _ColorCard({
+    required this.option,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final ListingCatalogOption option;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppColors.brandSoft : Colors.transparent,
+      borderRadius: BorderRadius.circular(AppRadii.md),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            vertical: AppSpacing.xs,
+            horizontal: AppSpacing.xxs,
+          ),
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: selected ? AppColors.brand : AppColors.border,
+              width: selected ? 1.5 : 1,
+            ),
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: option.hex != null
+                      ? parseSwatchHex(option.hex!)
+                      : AppColors.border,
+                  border: Border.all(color: AppColors.border),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xxs),
+              Text(
+                option.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: selected ? AppColors.brand : AppColors.ink,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A chip styled like web's — a branded border and tint when selected,
+/// rather than Material's default checkmark-and-blue-tint chip.
+class _OptionChip extends StatelessWidget {
+  const _OptionChip({
+    required this.option,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final ListingCatalogOption option;
+  final bool selected;
+  final VoidCallback? onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppColors.brandSoft : Colors.transparent,
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadii.pill),
+        onTap: onSelected,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: AppSpacing.xs,
+          ),
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: selected ? AppColors.brand : AppColors.border,
+              width: selected ? 1.5 : 1,
+            ),
+            borderRadius: BorderRadius.circular(AppRadii.pill),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (option.hex != null) ...[
+                CircleAvatar(
+                  radius: 7,
+                  backgroundColor: parseSwatchHex(option.hex!),
+                ),
+                const SizedBox(width: AppSpacing.xs),
+              ],
+              // Flexible, not a bare Text: a long label (e.g. a condition
+              // like "Sertifikatlı işlənmiş") wraps to a second line
+              // instead of overflowing the chip past the available width.
+              Flexible(
+                child: Text(
+                  option.name,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: selected ? AppColors.brand : AppColors.ink,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NetworkGlyph extends StatelessWidget {
+  const _NetworkGlyph({required this.url, required this.size});
+
+  final String? url;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final value = url;
+    if (value == null) {
+      return Icon(Icons.directions_car_outlined, size: size);
+    }
+    // A bundled fallback icon (see body_category_icons.dart) is a local
+    // asset path, not a network URL — anything else is fetched as usual.
+    if (value.startsWith('assets/')) {
+      return Image.asset(
+        value,
+        height: size,
+        width: size,
+        // Body-category icons are wide (~2:1) car silhouettes; without
+        // an explicit fit, constraining both dimensions stretches them
+        // out of shape instead of scaling proportionally.
+        fit: BoxFit.contain,
+        errorBuilder: (context, error, stackTrace) =>
+            Icon(Icons.directions_car_outlined, size: size),
+      );
+    }
+    return Image.network(
+      value,
+      height: size,
+      width: size,
+      fit: BoxFit.contain,
+      errorBuilder: (context, error, stackTrace) =>
+          Icon(Icons.directions_car_outlined, size: size),
+    );
+  }
+}
+
+class _CollapsedSummary extends StatelessWidget {
+  const _CollapsedSummary({
+    required this.label,
+    required this.option,
+    required this.onClear,
+  });
+
+  final String label;
+  final ListingCatalogOption option;
+  final VoidCallback? onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: AppColors.brandSoft,
+      borderRadius: BorderRadius.circular(AppRadii.md),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        onTap: onClear,
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 140),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.xs,
+            vertical: AppSpacing.xxs,
+          ),
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.brand.withValues(alpha: 0.3)),
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (option.logoUrl != null || option.iconUrl != null) ...[
+                SizedBox.square(
+                  dimension: 16,
+                  child: _NetworkGlyph(
+                    url: option.logoUrl ?? option.iconUrl,
+                    size: 16,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.xxs),
+              ] else if (option.hex != null) ...[
+                CircleAvatar(
+                  radius: 6,
+                  backgroundColor: parseSwatchHex(option.hex!),
+                ),
+                const SizedBox(width: AppSpacing.xxs),
+              ],
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: AppColors.brand,
+                        fontSize: 10,
+                      ),
+                    ),
+                    Text(
+                      option.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (onClear != null) ...[
+                const SizedBox(width: AppSpacing.xxs),
+                Tooltip(
+                  message: context.l10n.listingOptionClearTooltip,
+                  child: const CircleAvatar(
+                    radius: 8,
+                    backgroundColor: AppColors.brand,
+                    child: Icon(Icons.close, size: 11, color: Colors.white),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

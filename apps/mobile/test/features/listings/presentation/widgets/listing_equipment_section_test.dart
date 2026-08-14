@@ -9,21 +9,23 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart'
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_step.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_equipment_section.dart';
 
 void main() {
-  testWidgets('vehicle step renders and selects catalog values at 320px', (
+  testWidgets('equipment section toggles several chips independently', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(320, 700);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
+    final drafts = _Drafts();
     final controller = ListingFormController(
       ownerId: 42,
-      catalog: const _Catalog(),
-      drafts: _Drafts(),
+      catalog: const _Catalog(
+        extras: [
+          ListingCatalogOption(id: '5', name: 'ABS'),
+          ListingCatalogOption(id: '11', name: 'Kondisioner'),
+        ],
+      ),
+      drafts: drafts,
+      autoSelectDelay: Duration.zero,
     );
     await controller.initialize();
 
@@ -33,36 +35,78 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: ListingVehicleStep(controller: controller, onContinue: () {}),
+          body: SingleChildScrollView(
+            child: ListingEquipmentSection(controller: controller),
+          ),
         ),
       ),
     );
 
-    await tester.tap(find.text('Marka'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('BMW').last);
+    await tester.tap(find.text('ABS'));
+    await tester.tap(find.text('Kondisioner'));
     await tester.pumpAndSettle();
 
-    expect(controller.draft.makeId, 'bmw');
-    expect(find.byType(ListingVehicleStep), findsOneWidget);
+    expect(drafts.value?.disclosure.extraIds, containsAll(['5', '11']));
+
+    await tester.tap(find.text('ABS'));
+    await tester.pumpAndSettle();
+
+    expect(drafts.value?.disclosure.extraIds, ['11']);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('renders nothing when the vehicle has no equipment data', (
+    tester,
+  ) async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(extras: []),
+      drafts: _Drafts(),
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('az'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: ListingEquipmentSection(controller: controller)),
+      ),
+    );
+
+    expect(find.text('Avadanlıq'), findsNothing);
   });
 }
 
 final class _Catalog implements ListingCatalogRepository {
-  const _Catalog();
+  const _Catalog({required this.extras});
+
+  final List<ListingCatalogOption> extras;
 
   @override
   Future<Result<List<ListingCatalogOption>>> getColors() async =>
       const Success([]);
 
   @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      Success(extras);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getMakes() async =>
-      const Success([ListingCatalogOption(id: 'bmw', name: 'BMW')]);
+      const Success([]);
 
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
-      const Success([ListingCatalogOption(id: 'x5', name: 'X5')]);
+      const Success([]);
 
   @override
   Future<Result<ListingVehicleProfile>> getProfile(

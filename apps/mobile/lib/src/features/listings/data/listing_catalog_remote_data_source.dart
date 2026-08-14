@@ -12,6 +12,8 @@ abstract interface class ListingCatalogRemoteDataSource {
   Future<VehicleModelProfileResponse> getProfile(
     ListingVehicleProfileQuery query,
   );
+
+  Future<List<CityResponse>> getCities({String? search});
 }
 
 final class ApiListingCatalogRemoteDataSource
@@ -54,4 +56,8 @@ final class ApiListingCatalogRemoteDataSource
     if (data == null) throw const FormatException('Empty vehicle profile');
     return data;
   }
+
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async =>
+      (await _api.cities(search: search)).data ?? const [];
 }

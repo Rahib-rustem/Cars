@@ -6,6 +6,11 @@ void main() {
   final instance = AvtolineMobileApi().getMobileCatalogControllerApi();
 
   group(MobileCatalogControllerApi, () {
+    //Future<List<CityResponse>> cities({ String search, String acceptLanguage }) async
+    test('test cities', () async {
+      // TODO
+    });
+
     //Future<MobileCatalogDetailResponse> listing(int id) async
     test('test listing', () async {
       // TODO

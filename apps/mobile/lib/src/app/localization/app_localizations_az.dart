@@ -447,7 +447,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingGeneration => 'Nəsil';
 
   @override
-  String get listingBodyType => 'Kuzov növü';
+  String get listingBodyType => 'Ban növü';
 
   @override
   String get listingFuelType => 'Yanacaq növü';
@@ -462,7 +462,72 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingModification => 'Modifikasiya';
 
   @override
-  String get listingCommercialTitle => 'Qiymət və vəziyyət';
+  String get listingVehicleGroupBody => 'Ban növü və nəsil';
+
+  @override
+  String get listingVehicleGroupSpecs => 'Xüsusiyyətlər';
+
+  @override
+  String get listingAppearanceTitle => 'Görünüş';
+
+  @override
+  String get listingMarketTitle => 'Bazar';
+
+  @override
+  String get listingExtrasTitle => 'Avadanlıq';
+
+  @override
+  String get listingConditionTitle => 'Avtomobilin vəziyyəti';
+
+  @override
+  String get listingConditionHasHit => 'Vuruğu var';
+
+  @override
+  String get listingConditionHasHitHint =>
+      'Detallar dəyişdirilib və ya təmir olunub';
+
+  @override
+  String get listingConditionPainted => 'Ranglənib';
+
+  @override
+  String get listingConditionPaintedHint => 'Hissələri boyanıb və ya rənglənib';
+
+  @override
+  String get listingConditionForParts => 'Qəzalıdır';
+
+  @override
+  String get listingConditionForPartsHint =>
+      'Təmirə ehtiyacı var və ya ehtiyat hissə üçündür';
+
+  @override
+  String get listingVin => 'VIN-kod (istəyə bağlı)';
+
+  @override
+  String get listingVinInvalid =>
+      'VIN-kod 17 simvoldan ibarət olmalıdır (I, O, Q hərfləri istisna)';
+
+  @override
+  String get listingVinWhereToFind => 'VIN-kodu haradan tapmaq olar?';
+
+  @override
+  String get listingVinHelpOld =>
+      'Köhnə avtomobillərdə VIN-kod mühərrik bölməsində, ön şüşənin altında və ya qapı çərçivəsindəki nişanın üzərində göstərilir.';
+
+  @override
+  String get listingVinHelpNew =>
+      'Yeni avtomobillərdə VIN-kod adətən texniki pasportda və sığorta sənədlərində qeyd olunur.';
+
+  @override
+  String get listingBadgesTitle => 'Elan nişanları';
+
+  @override
+  String get listingBarterPossible => 'Barter mümkündür';
+
+  @override
+  String get listingCreditAvailable => 'Kreditlə';
+
+  @override
+  String get listingCommercialTitle => 'Qiymət və yer';
 
   @override
   String get listingPrice => 'Qiymət';
@@ -492,7 +557,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingBack => 'Geri';
 
   @override
-  String get listingContactTitle => 'Rəng və əlaqə məlumatları';
+  String get listingContactTitle => 'Əlaqə məlumatları';
 
   @override
   String get listingColor => 'Rəng';
@@ -507,7 +572,13 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingContactEmail => 'E-poçt (istəyə bağlı)';
 
   @override
-  String get listingLocation => 'Məkan';
+  String get listingLocation => 'Şəhər';
+
+  @override
+  String get listingLocationPlaceholder => 'Şəhər seçin';
+
+  @override
+  String get listingDescriptionTitle => 'Təsvir';
 
   @override
   String get listingDescription => 'Təsvir';
@@ -520,6 +591,20 @@ class AppLocalizationsAz extends AppLocalizations {
       'Ən az 3, ən çox 25 şəkil əlavə edin. Bir video əlavə etmək olar.';
 
   @override
+  String listingMediaRequiredAnglesTitle(int count, int total) {
+    return 'Mütləq bucaqlar: $count/$total';
+  }
+
+  @override
+  String get listingMediaAngleFront => 'Ön görünüşü';
+
+  @override
+  String get listingMediaAngleRear => 'Arxa görünüşü';
+
+  @override
+  String get listingMediaAngleDashboard => 'Ön panel';
+
+  @override
   String get listingMediaCamera => 'Şəkil çək';
 
   @override
@@ -527,6 +612,28 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingMediaVideo => 'Video seç';
+
+  @override
+  String get listingMediaPhotoWarning =>
+      'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və maşına aid olmayan şəkillər.';
+
+  @override
+  String get listingMediaPhotoLimits => 'Minimum 3 şəkil, maksimum 25 şəkil.';
+
+  @override
+  String get listingMediaVideoOptionalBadge => 'İstəyə bağlı';
+
+  @override
+  String get listingMediaVideoGuidance =>
+      'Üfüqi formatda çəkin. 30-60 saniyə idealdır — ətrafı, salonu və detalları göstərin.';
+
+  @override
+  String get listingMediaVideoSpec =>
+      'MP4, MOV · 5-90 san. · Maks. 200MB · İstəyə bağlı 1 video';
+
+  @override
+  String get listingMediaSummary =>
+      'Minimum 3, maksimum 25 şəkil. Video istəyə bağlıdır (1 ədəd, 5-90 san.).';
 
   @override
   String get listingMediaPrivacy =>
@@ -570,7 +677,32 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingMediaUploadAll => 'Hamısını yüklə';
 
   @override
+  String get listingMediaRemove => 'Sil';
+
+  @override
+  String get listingMediaCancel => 'Dayandır';
+
+  @override
   String get listingReviewTitle => 'Elanı yoxlayın';
+
+  @override
+  String get listingAgreementPrefix => 'Elanı yerləşdirməklə siz';
+
+  @override
+  String get listingAgreementTerms => 'İstifadəçi razılaşması';
+
+  @override
+  String get listingAgreementMiddle => 'və';
+
+  @override
+  String get listingAgreementRules => 'Elan yerləşdirmə qaydaları';
+
+  @override
+  String get listingAgreementSuffix => 'ilə razılaşmış olursunuz.';
+
+  @override
+  String get listingModerationNotice =>
+      'Elanınız moderasiyadan keçdikdən sonra aktiv olacaq.';
 
   @override
   String get listingSubmit => 'Elanı göndər';
@@ -578,6 +710,23 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get listingSubmitError =>
       'Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin.';
+
+  @override
+  String get listingSubmitLoginPrompt =>
+      'Elanı dərc etmək üçün mobil nömrənizi təsdiqləyin';
+
+  @override
+  String get listingSubmitMediaPending =>
+      'Şəkil/video yüklənməsi tamamlanmadı. Yenidən cəhd edin.';
+
+  @override
+  String get listingOptionSearchHint => 'Axtarın';
+
+  @override
+  String get listingOptionSearchEmpty => 'Nəticə tapılmadı';
+
+  @override
+  String get listingOptionClearTooltip => 'Seçimi sıfırla';
 
   @override
   String get managedListingsTitle => 'Elanlarım';

@@ -5,6 +5,7 @@ import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_catalog_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_catalog_repository_impl.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
 
 void main() {
@@ -24,6 +25,61 @@ void main() {
     expect(profile.categories, isEmpty);
     expect(profile.modifications.single.name, 'xDrive40i');
   });
+
+  test('prefers the generation thumbnail over the full photo', () async {
+    final repository = ListingCatalogRepositoryImpl(
+      _Remote(),
+      const FailureMapper(),
+    );
+
+    final result = await repository.getProfile(
+      const ListingVehicleProfileQuery(makeId: 'bmw', modelId: 'x5'),
+    );
+
+    final profile = (result as Success<ListingVehicleProfile>).value;
+    expect(
+      profile.generations.single.photoUrl,
+      'https://cdn.test/g05-thumb.jpg',
+    );
+  });
+
+  test('maps the body-type category icon', () async {
+    final repository = ListingCatalogRepositoryImpl(
+      _RemoteWithCategoryIcon(),
+      const FailureMapper(),
+    );
+
+    final result = await repository.getProfile(
+      const ListingVehicleProfileQuery(makeId: 'bmw', modelId: 'x5'),
+    );
+
+    final profile = (result as Success<ListingVehicleProfile>).value;
+    expect(profile.categories.single.iconUrl, 'https://cdn.test/suv.png');
+  });
+
+  test('maps the make logo', () async {
+    final repository = ListingCatalogRepositoryImpl(
+      _RemoteWithMakeLogo(),
+      const FailureMapper(),
+    );
+
+    final result = await repository.getMakes();
+
+    final makes = (result as Success<List<ListingCatalogOption>>).value;
+    expect(makes.single.logoUrl, 'https://cdn.test/bmw.png');
+  });
+
+  test('maps the color swatch hex', () async {
+    final repository = ListingCatalogRepositoryImpl(
+      _RemoteWithColorHex(),
+      const FailureMapper(),
+    );
+
+    final result = await repository.getColors();
+
+    final colors = (result as Success<List<ListingCatalogOption>>).value;
+    expect(colors.single.hex, '#1A1A1A');
+  });
 }
 
 final class _Remote implements ListingCatalogRemoteDataSource {
@@ -36,6 +92,8 @@ final class _Remote implements ListingCatalogRemoteDataSource {
 
   @override
   Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
 
   @override
   Future<VehicleModelProfileResponse> getProfile(
@@ -43,11 +101,91 @@ final class _Remote implements ListingCatalogRemoteDataSource {
   ) async {
     return VehicleModelProfileResponse(
       years: [2024, 2025],
-      generations: [VehicleGenerationResponse(id: 'g05', name: 'G05')],
+      generations: [
+        VehicleGenerationResponse(
+          id: 'g05',
+          name: 'G05',
+          thumbnailUrl: 'https://cdn.test/g05-thumb.jpg',
+          photoUrl: 'https://cdn.test/g05-full.jpg',
+        ),
+      ],
       categories: [VehicleOptionResponse(id: null, name: 'SUV')],
       modifications: [
         VehicleModificationResponse(id: '40i', label: 'xDrive40i'),
       ],
     );
   }
+}
+
+final class _RemoteWithCategoryIcon implements ListingCatalogRemoteDataSource {
+  @override
+  Future<List<VehicleMakeResponse>> getMakes() async => const [];
+
+  @override
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
+      const [];
+
+  @override
+  Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
+
+  @override
+  Future<VehicleModelProfileResponse> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => VehicleModelProfileResponse(
+    categories: [
+      VehicleOptionResponse(
+        id: 'suv',
+        name: 'SUV',
+        iconUrl: 'https://cdn.test/suv.png',
+      ),
+    ],
+  );
+}
+
+final class _RemoteWithMakeLogo implements ListingCatalogRemoteDataSource {
+  @override
+  Future<List<VehicleMakeResponse>> getMakes() async => [
+    VehicleMakeResponse(
+      id: 'bmw',
+      name: 'BMW',
+      logoUrl: 'https://cdn.test/bmw.png',
+    ),
+  ];
+
+  @override
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
+      const [];
+
+  @override
+  Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
+
+  @override
+  Future<VehicleModelProfileResponse> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => VehicleModelProfileResponse();
+}
+
+final class _RemoteWithColorHex implements ListingCatalogRemoteDataSource {
+  @override
+  Future<List<VehicleMakeResponse>> getMakes() async => const [];
+
+  @override
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
+      const [];
+
+  @override
+  Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse(
+    colors: [VehicleColorResponse(id: 'black', name: 'Qara', hex: '#1A1A1A')],
+  );
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
+
+  @override
+  Future<VehicleModelProfileResponse> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => VehicleModelProfileResponse();
 }
