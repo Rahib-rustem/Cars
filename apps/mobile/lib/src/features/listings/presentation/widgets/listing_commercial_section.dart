@@ -101,7 +101,6 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
                   for (final value in ListingMileageUnit.values) value.name,
                 ],
                 selected: details.mileageUnit.name,
-                minOptionWidth: 48,
                 onChanged: (value) => _update(
                   widget.controller.draft.commercial.copyWith(
                     mileageUnit: ListingMileageUnit.values.byName(value),
@@ -259,58 +258,74 @@ class _UnitToggle extends StatelessWidget {
     required this.options,
     required this.selected,
     required this.onChanged,
-    this.minOptionWidth = 26,
   });
 
   final List<String> options;
   final String selected;
   final ValueChanged<String> onChanged;
 
-  /// A 2-option toggle (km/mi) has more spare room in the field's suffix
-  /// slot than a 3-option one (AZN/USD/EUR) does before it'd overflow, so
-  /// each call site can size its own options up independently instead of
-  /// both being capped to whatever the tightest one can afford.
-  final double minOptionWidth;
+  static const _innerPadding = 2.0;
+  // Container merges an explicit `padding` with the border's own implicit
+  // one (BoxDecoration.padding == border.dimensions for Border.all) — the
+  // default border width is 1, so the Row inside actually only ever gets
+  // totalWidth minus *both* of those on each side, not just _innerPadding.
+  static const _borderWidth = 1.0;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        color: AppColors.canvas,
-        border: Border.all(color: AppColors.border),
-        borderRadius: BorderRadius.circular(AppRadii.sm),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final option in options)
-            GestureDetector(
-              onTap: () => onChanged(option),
-              child: Container(
-                constraints: BoxConstraints(minWidth: minOptionWidth),
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 5,
-                  vertical: AppSpacing.xxs,
-                ),
-                decoration: BoxDecoration(
-                  color: option == selected ? AppColors.brand : null,
-                  borderRadius: BorderRadius.circular(AppRadii.sm - 2),
-                ),
-                child: Text(
-                  option,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: option == selected ? Colors.white : AppColors.ink,
+    // Both price/currency and mileage/unit get the exact same
+    // suffixIconConstraints from their TextField, so reading the real
+    // available width here (rather than assuming a fixed one) and
+    // dividing it evenly by option count keeps every toggle — and so
+    // every field — the same width automatically, with no risk of ever
+    // asking for more than a narrow screen can actually give it (that
+    // was the previous, hardcoded-width version's overflow).
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final totalWidth = constraints.maxWidth;
+        final optionWidth =
+            (totalWidth - (_innerPadding + _borderWidth) * 2) /
+            options.length;
+        return Container(
+          width: totalWidth,
+          padding: const EdgeInsets.all(_innerPadding),
+          decoration: BoxDecoration(
+            color: AppColors.canvas,
+            border: Border.all(color: AppColors.border),
+            borderRadius: BorderRadius.circular(AppRadii.sm),
+          ),
+          child: Row(
+            children: [
+              for (final option in options)
+                GestureDetector(
+                  onTap: () => onChanged(option),
+                  child: Container(
+                    width: optionWidth,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppSpacing.xxs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: option == selected ? AppColors.brand : null,
+                      borderRadius: BorderRadius.circular(AppRadii.sm - 2),
+                    ),
+                    child: Text(
+                      option,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: option == selected
+                            ? Colors.white
+                            : AppColors.ink,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-        ],
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
