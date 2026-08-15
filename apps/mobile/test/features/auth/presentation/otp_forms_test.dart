@@ -33,7 +33,66 @@ void main() {
     );
     expect(find.text('6 rəqəmli kod'), findsOneWidget);
     expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(
+      _app(
+        OtpCodeForm(
+          phone: '+994501234567',
+          loading: false,
+          onSubmit: (_) {},
+          onEditPhone: () {},
+          onResend: () {},
+          devCode: '654321',
+        ),
+      ),
+    );
+    expect(find.text('DEV OTP: 654321'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
+
+  testWidgets('does not show a dev OTP banner when devCode is null', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        OtpCodeForm(
+          phone: '+994501234567',
+          loading: false,
+          onSubmit: (_) {},
+          onEditPhone: () {},
+          onResend: () {},
+        ),
+      ),
+    );
+
+    expect(find.textContaining('DEV OTP'), findsNothing);
+  });
+
+  testWidgets(
+    'shows the dev OTP banner and fills the code field on tap when set',
+    (tester) async {
+      await tester.pumpWidget(
+        _app(
+          OtpCodeForm(
+            phone: '+994501234567',
+            loading: false,
+            onSubmit: (_) {},
+            onEditPhone: () {},
+            onResend: () {},
+            devCode: '654321',
+          ),
+        ),
+      );
+
+      expect(find.text('DEV OTP: 654321'), findsOneWidget);
+      expect(find.text('654321'), findsNothing);
+
+      await tester.tap(find.text('Doldur'));
+      await tester.pump();
+
+      expect(find.text('654321'), findsOneWidget);
+    },
+  );
 }
 
 Widget _app(Widget child) => MaterialApp(

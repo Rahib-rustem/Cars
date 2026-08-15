@@ -32,19 +32,44 @@ void main() {
     expect(controller.step, OtpStep.code);
     expect(controller.failure?.code, 'auth.otp_invalid');
   });
+
+  test('exposes the dev OTP code only when showDevCode is set', () async {
+    final repository = _FakeAuthRepository(sentCode: '654321');
+    final controller = OtpController(repository);
+
+    await controller.send('+994501234567');
+
+    expect(
+      controller.devCode,
+      isNull,
+      reason: 'the caller must opt in via showDevCode before this leaks '
+          'anywhere near a non-development build',
+    );
+  });
+
+  test('surfaces the dev OTP code when showDevCode is true', () async {
+    final repository = _FakeAuthRepository(sentCode: '654321');
+    final controller = OtpController(repository, showDevCode: true);
+
+    await controller.send('+994501234567');
+
+    expect(controller.devCode, '654321');
+  });
 }
 
 final class _FakeAuthRepository implements AuthRepository {
   _FakeAuthRepository({
     this.verifyResult = const Success(AuthUser(id: 1, phone: '+994501234567')),
+    this.sentCode,
   });
   final Result<AuthUser> verifyResult;
+  final String? sentCode;
   String? phone;
 
   @override
-  Future<Result<void>> sendOtp(String phone) async {
+  Future<Result<String?>> sendOtp(String phone) async {
     this.phone = phone;
-    return const Success(null);
+    return Success(sentCode);
   }
 
   @override

@@ -27,10 +27,9 @@ final class AuthRepositoryImpl implements AuthRepository {
   final RefreshTokenStore _refreshTokens;
 
   @override
-  Future<Result<void>> sendOtp(String phone) async {
+  Future<Result<String?>> sendOtp(String phone) async {
     try {
-      await _remote.sendOtp(phone);
-      return const Success(null);
+      return Success(await _remote.sendOtp(phone));
     } on Object catch (error) {
       return Failure(_failureMapper.from(error));
     }

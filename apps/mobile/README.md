@@ -22,7 +22,12 @@ flutter run --flavor production -t lib/main_production.dart
 Android application IDs are `az.avtoline.app.dev`, `az.avtoline.app.staging`, and
 `az.avtoline.app`. iOS uses matching `dev`, `staging`, and `production` schemes and bundle IDs.
 The development URL targets Android Emulator host alias `10.0.2.2` and iOS simulator loopback
-`127.0.0.1`.
+`127.0.0.1`. Neither resolves back to the dev machine from a physical device — pass its LAN IP
+instead:
+
+```bash
+flutter run --flavor dev -t lib/main_dev.dart --dart-define=API_HOST=192.168.1.13 -d <device-id>
+```
 
 Regenerate the iOS flavor project after a Flutter scaffold migration:
 

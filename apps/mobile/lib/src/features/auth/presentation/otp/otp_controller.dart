@@ -8,15 +8,21 @@ import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
 enum OtpStep { phone, code, authenticated }
 
 final class OtpController extends ChangeNotifier {
-  OtpController(this._repository);
+  OtpController(this._repository, {this.showDevCode = false});
 
   final AuthRepository _repository;
+
+  /// Whether to surface the backend's dev-only exposed OTP code (see
+  /// [AuthRepository.sendOtp]) — the caller gates this to the development
+  /// flavor; staging/production never receive a code to show regardless.
+  final bool showDevCode;
 
   OtpStep step = OtpStep.phone;
   String phone = '';
   AppFailure? failure;
   AuthUser? user;
   bool loading = false;
+  String? devCode;
   bool _disposed = false;
 
   Future<void> send(String value) async {
@@ -29,9 +35,10 @@ final class OtpController extends ChangeNotifier {
     if (_disposed) return;
     loading = false;
     switch (result) {
-      case Success():
+      case Success(value: final code):
         phone = normalized;
         step = OtpStep.code;
+        devCode = showDevCode ? code : null;
       case Failure(failure: final nextFailure):
         failure = nextFailure;
     }

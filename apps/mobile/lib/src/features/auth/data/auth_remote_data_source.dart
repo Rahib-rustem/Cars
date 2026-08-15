@@ -3,7 +3,7 @@ import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:avtoline_mobile/src/core/device/app_device.dart';
 
 abstract interface class AuthRemoteDataSource {
-  Future<void> sendOtp(String phone);
+  Future<String?> sendOtp(String phone);
 
   Future<MobileTokenResponse> verifyOtp({
     required String phone,
@@ -24,8 +24,9 @@ final class ApiAuthRemoteDataSource implements AuthRemoteDataSource {
   final MobileAuthApi _api;
 
   @override
-  Future<void> sendOtp(String phone) async {
-    await _api.sendOtp(otpRequest: OtpRequest(phone: phone));
+  Future<String?> sendOtp(String phone) async {
+    final response = await _api.sendOtp(otpRequest: OtpRequest(phone: phone));
+    return response.data?.code;
   }
 
   @override

@@ -103,7 +103,7 @@ final class _FakeRepository implements AuthRepository {
   }
 
   @override
-  Future<Result<void>> sendOtp(String phone) async => const Success(null);
+  Future<Result<String?>> sendOtp(String phone) async => const Success(null);
 
   @override
   Future<Result<AuthUser>> verifyOtp({

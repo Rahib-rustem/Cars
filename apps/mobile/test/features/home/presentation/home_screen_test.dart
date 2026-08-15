@@ -142,7 +142,7 @@ final class _Auth implements AuthRepository {
   @override
   Future<Result<void>> logoutAll() async => const Success(null);
   @override
-  Future<Result<void>> sendOtp(String phone) async => const Success(null);
+  Future<Result<String?>> sendOtp(String phone) async => const Success(null);
   @override
   Future<Result<AuthUser>> validateSession() async =>
       const Success(AuthUser(id: 1, phone: '+994501234567'));

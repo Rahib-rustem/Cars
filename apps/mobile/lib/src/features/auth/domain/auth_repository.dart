@@ -2,7 +2,10 @@ import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
 
 abstract interface class AuthRepository {
-  Future<Result<void>> sendOtp(String phone);
+  /// Sends the OTP; the returned value is the code itself, but only ever
+  /// non-null in the dev backend (`app.otp.expose-code-in-response`) —
+  /// staging/production never include it in the response body.
+  Future<Result<String?>> sendOtp(String phone);
 
   Future<Result<AuthUser>> verifyOtp({
     required String phone,

@@ -10,6 +10,7 @@ class OtpCodeForm extends StatefulWidget {
     required this.onSubmit,
     required this.onEditPhone,
     required this.onResend,
+    this.devCode,
     super.key,
   });
   final String phone;
@@ -17,6 +18,11 @@ class OtpCodeForm extends StatefulWidget {
   final ValueChanged<String> onSubmit;
   final VoidCallback onEditPhone;
   final VoidCallback onResend;
+
+  /// The backend's dev-only exposed OTP code (see [OtpController.devCode]),
+  /// already gated to the development flavor by the caller — never set in
+  /// staging/production.
+  final String? devCode;
 
   @override
   State<OtpCodeForm> createState() => _OtpCodeFormState();
@@ -47,6 +53,35 @@ class _OtpCodeFormState extends State<OtpCodeForm> {
           onPressed: widget.loading ? null : widget.onResend,
           child: Text(context.l10n.authResendCode),
         ),
+        if (widget.devCode case final devCode?) ...[
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.tertiaryContainer,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'DEV OTP: $devCode',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.onTertiaryContainer,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: widget.loading
+                      ? null
+                      : () => setState(() => _controller.text = devCode),
+                  child: const Text('Doldur'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
         TextFormField(
           controller: _controller,
           enabled: !widget.loading,

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/core/config/app_environment.dart';
+import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
@@ -30,8 +32,11 @@ class _OtpFlowBodyState extends ConsumerState<OtpFlowBody> {
   @override
   void initState() {
     super.initState();
-    _controller = OtpController(ref.read(authRepositoryProvider))
-      ..addListener(_refresh);
+    _controller = OtpController(
+      ref.read(authRepositoryProvider),
+      showDevCode:
+          ref.read(appEnvironmentProvider).flavor == AppFlavor.development,
+    )..addListener(_refresh);
   }
 
   void _refresh() {
@@ -100,6 +105,7 @@ class _OtpFlowBodyState extends ConsumerState<OtpFlowBody> {
           onSubmit: _controller.verify,
           onEditPhone: _controller.editPhone,
           onResend: _controller.resend,
+          devCode: _controller.devCode,
         ),
       const SizedBox(height: AppSpacing.md),
       Text(
