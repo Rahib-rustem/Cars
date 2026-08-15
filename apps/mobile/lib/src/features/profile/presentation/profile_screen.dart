@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/features/profile/domain/account_profile.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/widgets/profile_form.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/widgets/account_deletion_card.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 import 'package:avtoline_mobile/src/core/telemetry/telemetry_providers.dart';
@@ -19,6 +21,17 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final authenticated =
+        ref.watch(sessionControllerProvider).status ==
+        SessionStatus.authenticated;
+    if (!authenticated) {
+      return Scaffold(
+        appBar: AppBar(title: Text(context.l10n.profileTitle)),
+        body: SignInRequiredView(
+          onSignIn: () => const OtpRoute().push<void>(context),
+        ),
+      );
+    }
     final controller = ref.watch(profileControllerProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.profileTitle)),

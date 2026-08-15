@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
+import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_controller.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_thread_tile.dart';
@@ -29,6 +32,13 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
       ref.read(appEnvironmentProvider).apiBaseUri,
       onInquiryChanged: _controller.load,
     );
+    if (_isAuthenticated) _loadAndConnect();
+  }
+
+  bool get _isAuthenticated =>
+      ref.read(sessionControllerProvider).status == SessionStatus.authenticated;
+
+  void _loadAndConnect() {
     Future<void>.microtask(_controller.load);
     Future<void>.microtask(_realtime.start);
   }
@@ -47,10 +57,25 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(context.l10n.inquiriesTitle)),
-    body: _body(),
-  );
+  Widget build(BuildContext context) {
+    ref.listen(sessionControllerProvider, (previous, next) {
+      if (previous?.status != SessionStatus.authenticated &&
+          next.status == SessionStatus.authenticated) {
+        _loadAndConnect();
+      }
+    });
+    final authenticated =
+        ref.watch(sessionControllerProvider).status ==
+        SessionStatus.authenticated;
+    return Scaffold(
+      appBar: AppBar(title: Text(context.l10n.inquiriesTitle)),
+      body: authenticated
+          ? _body()
+          : SignInRequiredView(
+              onSignIn: () => const OtpRoute().push<void>(context),
+            ),
+    );
+  }
 
   Widget _body() {
     if (_controller.loading && _controller.page == null) {

@@ -400,6 +400,18 @@ abstract class AppLocalizations {
   /// **'Daxil ol'**
   String get authSignIn;
 
+  /// No description provided for @authSignInRequired.
+  ///
+  /// In az, this message translates to:
+  /// **'Davam etmək üçün hesabınıza daxil olun.'**
+  String get authSignInRequired;
+
+  /// No description provided for @navHome.
+  ///
+  /// In az, this message translates to:
+  /// **'Ana səhifə'**
+  String get navHome;
+
   /// No description provided for @authTitle.
   ///
   /// In az, this message translates to:

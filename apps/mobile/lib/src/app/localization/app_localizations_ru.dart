@@ -169,6 +169,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authSignIn => 'Войти';
 
   @override
+  String get authSignInRequired => 'Войдите в аккаунт, чтобы продолжить.';
+
+  @override
+  String get navHome => 'Главная';
+
+  @override
   String get authTitle => 'Вход в аккаунт';
 
   @override

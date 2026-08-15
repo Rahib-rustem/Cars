@@ -19,96 +19,99 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.appTitle)),
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppSizes.contentMaxWidth,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    context.l10n.homeHeadline,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  Text(
-                    context.l10n.homeDescription,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  FilledButton(
-                    onPressed: () => const CatalogRoute().go(context),
-                    child: Text(context.l10n.browseListings),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  TextButton.icon(
-                    onPressed: () => const LegalRoute().push<void>(context),
-                    icon: const Icon(Icons.privacy_tip_outlined),
-                    label: Text(context.l10n.legalTitle),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  // Reachable without being logged in — the form itself
-                  // only asks for a phone number at final submit.
-                  FilledButton.icon(
-                    onPressed: () =>
-                        const CreateListingRoute().push<void>(context),
-                    icon: const Icon(Icons.add_circle_outline),
-                    label: Text(context.l10n.listingCreateTitle),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  if (session.status == SessionStatus.authenticated) ...[
-                    OutlinedButton.icon(
-                      onPressed: () =>
-                          const ManagedListingsRoute().push<void>(context),
-                      icon: const Icon(Icons.directions_car_outlined),
-                      label: Text(context.l10n.managedListingsTitle),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    OutlinedButton.icon(
-                      onPressed: () =>
-                          const InquiriesRoute().push<void>(context),
-                      icon: const Icon(Icons.chat_bubble_outline),
-                      label: Text(context.l10n.inquiriesTitle),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    OutlinedButton.icon(
-                      onPressed: () => const ProfileRoute().push<void>(context),
-                      icon: const Icon(Icons.person_outline),
-                      label: Text(context.l10n.profileTitle),
+        child: SingleChildScrollView(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppSizes.contentMaxWidth,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      context.l10n.homeHeadline,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      context.l10n.authSignedInAs(session.user!.phone),
+                      context.l10n.homeDescription,
                       textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    FilledButton(
+                      onPressed: () => const CatalogRoute().go(context),
+                      child: Text(context.l10n.browseListings),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    _PushPermissionStatus(
-                      coordinator: ref.read(pushLifecycleCoordinatorProvider),
+                    TextButton.icon(
+                      onPressed: () => const LegalRoute().push<void>(context),
+                      icon: const Icon(Icons.privacy_tip_outlined),
+                      label: Text(context.l10n.legalTitle),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    OutlinedButton(
-                      onPressed: () async {
-                        await ref
-                            .read(pushLifecycleCoordinatorProvider)
-                            .revoke();
-                        await session.logout();
-                      },
-                      child: Text(context.l10n.authLogout),
+                    // Reachable without being logged in — the form itself
+                    // only asks for a phone number at final submit.
+                    FilledButton.icon(
+                      onPressed: () =>
+                          const CreateListingRoute().push<void>(context),
+                      icon: const Icon(Icons.add_circle_outline),
+                      label: Text(context.l10n.listingCreateTitle),
                     ),
-                  ] else if (session.status == SessionStatus.restoring)
-                    const Center(child: CircularProgressIndicator())
-                  else
-                    OutlinedButton(
-                      onPressed: () => const OtpRoute().push<void>(context),
-                      child: Text(context.l10n.authSignIn),
-                    ),
-                ],
+                    const SizedBox(height: AppSpacing.sm),
+                    if (session.status == SessionStatus.authenticated) ...[
+                      OutlinedButton.icon(
+                        onPressed: () =>
+                            const ManagedListingsRoute().push<void>(context),
+                        icon: const Icon(Icons.directions_car_outlined),
+                        label: Text(context.l10n.managedListingsTitle),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      OutlinedButton.icon(
+                        onPressed: () =>
+                            const InquiriesRoute().push<void>(context),
+                        icon: const Icon(Icons.chat_bubble_outline),
+                        label: Text(context.l10n.inquiriesTitle),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      OutlinedButton.icon(
+                        onPressed: () =>
+                            const ProfileRoute().push<void>(context),
+                        icon: const Icon(Icons.person_outline),
+                        label: Text(context.l10n.profileTitle),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        context.l10n.authSignedInAs(session.user!.phone),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      _PushPermissionStatus(
+                        coordinator: ref.read(pushLifecycleCoordinatorProvider),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      OutlinedButton(
+                        onPressed: () async {
+                          await ref
+                              .read(pushLifecycleCoordinatorProvider)
+                              .revoke();
+                          await session.logout();
+                        },
+                        child: Text(context.l10n.authLogout),
+                      ),
+                    ] else if (session.status == SessionStatus.restoring)
+                      const Center(child: CircularProgressIndicator())
+                    else
+                      OutlinedButton(
+                        onPressed: () => const OtpRoute().push<void>(context),
+                        child: Text(context.l10n.authSignIn),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),

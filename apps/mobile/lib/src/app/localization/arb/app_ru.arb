@@ -53,6 +53,8 @@
   "detailShare": "Поделиться объявлением",
   "detailShareError": "Не удалось открыть меню «Поделиться».",
   "authSignIn": "Войти",
+  "authSignInRequired": "Войдите в аккаунт, чтобы продолжить.",
+  "navHome": "Главная",
   "authTitle": "Вход в аккаунт",
   "authPhoneHeadline": "Введите номер телефона",
   "authCodeHeadline": "Подтвердите SMS-код",

@@ -168,6 +168,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSignIn => 'Sign in';
 
   @override
+  String get authSignInRequired => 'Sign in to your account to continue.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
   String get authTitle => 'Sign in';
 
   @override

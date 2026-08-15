@@ -53,6 +53,8 @@
   "detailShare": "Elanı paylaş",
   "detailShareError": "Paylaşma panelini açmaq mümkün olmadı.",
   "authSignIn": "Daxil ol",
+  "authSignInRequired": "Davam etmək üçün hesabınıza daxil olun.",
+  "navHome": "Ana səhifə",
   "authTitle": "Hesaba giriş",
   "authPhoneHeadline": "Mobil nömrənizi daxil edin",
   "authCodeHeadline": "SMS kodunu təsdiqləyin",

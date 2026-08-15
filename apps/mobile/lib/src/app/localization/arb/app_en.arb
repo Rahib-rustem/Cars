@@ -53,6 +53,8 @@
   "detailShare": "Share listing",
   "detailShareError": "Unable to open the share sheet.",
   "authSignIn": "Sign in",
+  "authSignInRequired": "Sign in to your account to continue.",
+  "navHome": "Home",
   "authTitle": "Sign in",
   "authPhoneHeadline": "Enter your mobile number",
   "authCodeHeadline": "Verify the SMS code",

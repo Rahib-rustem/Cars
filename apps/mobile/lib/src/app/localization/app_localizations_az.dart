@@ -168,6 +168,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get authSignIn => 'Daxil ol';
 
   @override
+  String get authSignInRequired => 'Davam etmək üçün hesabınıza daxil olun.';
+
+  @override
+  String get navHome => 'Ana səhifə';
+
+  @override
   String get authTitle => 'Hesaba giriş';
 
   @override

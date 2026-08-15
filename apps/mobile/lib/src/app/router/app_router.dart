@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:avtoline_mobile/src/app/router/app_shell.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/features/home/presentation/home_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
@@ -41,7 +42,70 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-@TypedGoRoute<HomeRoute>(path: '/')
+@TypedStatefulShellRoute<AppShellRouteData>(
+  branches: <TypedStatefulShellBranch<StatefulShellBranchData>>[
+    TypedStatefulShellBranch<HomeBranchData>(
+      routes: <TypedRoute<RouteData>>[TypedGoRoute<HomeRoute>(path: '/')],
+    ),
+    TypedStatefulShellBranch<CatalogBranchData>(
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<CatalogRoute>(path: '/catalog'),
+      ],
+    ),
+    TypedStatefulShellBranch<CreateListingBranchData>(
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<CreateListingRoute>(path: '/listings/create'),
+      ],
+    ),
+    TypedStatefulShellBranch<InquiriesBranchData>(
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<InquiriesRoute>(path: '/inquiries'),
+      ],
+    ),
+    TypedStatefulShellBranch<ProfileBranchData>(
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<ProfileRoute>(path: '/profile'),
+      ],
+    ),
+  ],
+)
+class AppShellRouteData extends StatefulShellRouteData {
+  const AppShellRouteData();
+
+  @override
+  Widget builder(
+    BuildContext context,
+    GoRouterState state,
+    StatefulNavigationShell navigationShell,
+  ) => navigationShell;
+
+  static Widget $navigatorContainerBuilder(
+    BuildContext context,
+    StatefulNavigationShell navigationShell,
+    List<Widget> children,
+  ) => AppShell(navigationShell: navigationShell, children: children);
+}
+
+class HomeBranchData extends StatefulShellBranchData {
+  const HomeBranchData();
+}
+
+class CatalogBranchData extends StatefulShellBranchData {
+  const CatalogBranchData();
+}
+
+class CreateListingBranchData extends StatefulShellBranchData {
+  const CreateListingBranchData();
+}
+
+class InquiriesBranchData extends StatefulShellBranchData {
+  const InquiriesBranchData();
+}
+
+class ProfileBranchData extends StatefulShellBranchData {
+  const ProfileBranchData();
+}
+
 class HomeRoute extends GoRouteData with $HomeRoute {
   const HomeRoute();
 
@@ -51,7 +115,6 @@ class HomeRoute extends GoRouteData with $HomeRoute {
   }
 }
 
-@TypedGoRoute<CatalogRoute>(path: '/catalog')
 class CatalogRoute extends GoRouteData with $CatalogRoute {
   const CatalogRoute();
 
@@ -81,7 +144,6 @@ class OtpRoute extends GoRouteData with $OtpRoute {
   Widget build(BuildContext context, GoRouterState state) => const OtpScreen();
 }
 
-@TypedGoRoute<InquiriesRoute>(path: '/inquiries')
 class InquiriesRoute extends GoRouteData with $InquiriesRoute {
   const InquiriesRoute();
   @override
@@ -98,7 +160,6 @@ class InquiryDetailRoute extends GoRouteData with $InquiryDetailRoute {
       InquiryDetailScreen(inquiryId: inquiryId);
 }
 
-@TypedGoRoute<ProfileRoute>(path: '/profile')
 class ProfileRoute extends GoRouteData with $ProfileRoute {
   const ProfileRoute();
 
@@ -116,7 +177,6 @@ class LegalRoute extends GoRouteData with $LegalRoute {
       const LegalScreen();
 }
 
-@TypedGoRoute<CreateListingRoute>(path: '/listings/create')
 class CreateListingRoute extends GoRouteData with $CreateListingRoute {
   const CreateListingRoute();
 
