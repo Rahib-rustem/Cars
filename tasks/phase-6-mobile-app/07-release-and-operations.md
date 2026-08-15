@@ -8,6 +8,21 @@
 - [ ] TestFlight/Internal Testing smoke və upgrade testləri keçirilsin.
 - [x] Phased rollout, rollback, kill switch və minimum-version runbook yazılsın.
 - [ ] Signing materiallarının backup/rotation proseduru yoxlanılsın.
+- [ ] Real Firebase layihəsi yaradılıb qoşulsun (aşağıdakı qeydə bax — kod
+      tərəfi hazırdır, amma hazırda real layihəyə qoşulmayıb).
+
+> **Qeyd (2026-08-15 statusu):** yuxarıdakı FCM/APNs, crash reporting və
+> PII/redaction bəndləri yalnız kodun/arxitekturanın fake-lərlə test
+> olunduğunu təsdiqləyir. `google-services.json` (Android) və
+> `GoogleService-Info.plist` (iOS) reponun heç bir yerində yoxdur, kodda
+> sabit `FirebaseOptions` də verilməyib — `Firebase.initializeApp()`
+> çağırışları (`push_messaging_gateway.dart`, `push_open_source.dart`)
+> `try/catch` ilə səssizcə fail olur. Nəticədə push bildirişlər,
+> Crashlytics, Analytics və Performance monitoring hazırda nə Android-də,
+> nə iOS-da real işləmir. Bunu düzəltmək kod işi deyil — Firebase
+> Console-da real layihə yaradıb Android/iOS app-larını əlavə etmək,
+> config fayllarını yükləyib flavor-lara uyğun yerləşdirmək (+ iOS push
+> üçün Apple Developer hesabından APNs Auth Key yükləmək) lazımdır.
 
 ## Release gate
 
@@ -49,3 +64,7 @@ buraxılışdan əvvəl release ticket-də bağlanmalıdır:
 - Minimum bir real iOS və Android cihaz matrisi.
 - Signing backup restore məşqi və audit qeydi.
 - Monitoring dashboard URL-i, incident owner-lər və yazılı production approval.
+- Real Firebase layihəsinin yaradılması, Android/iOS app-larının əlavə
+  edilməsi, `google-services.json`/`GoogleService-Info.plist` config
+  fayllarının flavor-lara görə yerləşdirilməsi və iOS üçün APNs Auth
+  Key-in Firebase-ə yüklənməsi.
