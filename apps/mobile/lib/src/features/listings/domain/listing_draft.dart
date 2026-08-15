@@ -78,6 +78,7 @@ final class ListingDraft {
     makeName: option?.name,
     clearMake: option == null,
     clearModel: true,
+    clearYear: true,
     clearVehicle: true,
   );
 
@@ -85,6 +86,15 @@ final class ListingDraft {
     modelId: option?.id,
     modelName: option?.name,
     clearModel: option == null,
+    // A different model — including re-picking the make/model from
+    // scratch after clearing it — can have a completely different set
+    // of valid years, so a leftover year has to go too. Without this, a
+    // cleared-then-re-picked make/model silently kept the old year
+    // (selectYear(null) was never called), which made the year field
+    // look already-answered and re-ran the *entire* rest of the cascade
+    // (body type, generation, fuel, ...) against that stale year instead
+    // of letting the user pick everything fresh.
+    clearYear: true,
     clearVehicle: true,
   );
 

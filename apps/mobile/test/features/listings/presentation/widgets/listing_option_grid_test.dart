@@ -228,6 +228,96 @@ void main() {
     },
   );
 
+  testWidgets(
+    'two short, already-answered fields sit on the same row instead of '
+    'each claiming a full row to itself',
+    (tester) async {
+      // Regression test: the collapse transition used to wrap every
+      // collapsed pill in a SizeTransition, which — regardless of the
+      // pill's own small size — always fills the entire width offered
+      // to it on its un-animated (cross) axis. Inside the parent's Wrap
+      // that meant every single answered field claimed a full row no
+      // matter how short its content was, stacking fields that should
+      // have packed side by side into one field per line instead.
+      await tester.pumpWidget(
+        app(
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              ListingOptionGrid(
+                label: 'Yanacaq növü',
+                values: const [
+                  ListingCatalogOption(id: 'petrol', name: 'Benzin'),
+                ],
+                selectedId: 'petrol',
+                onChanged: (_) {},
+                onClear: () {},
+              ),
+              ListingOptionGrid(
+                label: 'Ötürücü',
+                values: const [ListingCatalogOption(id: 'rwd', name: 'Arxa')],
+                selectedId: 'rwd',
+                onChanged: (_) {},
+                onClear: () {},
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final firstTop = tester.getTopLeft(find.text('Benzin')).dy;
+      final secondTop = tester.getTopLeft(find.text('Arxa')).dy;
+      expect(
+        firstTop,
+        secondTop,
+        reason: 'both pills should be on the same row, not stacked',
+      );
+    },
+  );
+
+  testWidgets(
+    'a collapsed pill in a stretch-aligned Column (color, market — any '
+    'field not sharing a row with siblings) hugs the left edge instead of '
+    'floating in the middle',
+    (tester) async {
+      // Regression test: AnimatedSwitcher's default layoutBuilder centers
+      // its child within whatever width it's given. Inside a Wrap that's
+      // harmless (the whole thing is only ever as wide as its content),
+      // but a lone field in a CrossAxisAlignment.stretch Column (the
+      // appearance/color and market sections both look like this — a
+      // single ListingOptionGrid, no surrounding Wrap) gets stretched to
+      // the full row, and the pill then visibly floated dead center of
+      // it instead of sitting flush left like every other answered field.
+      await tester.pumpWidget(
+        app(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ListingOptionGrid(
+                label: 'Bazar',
+                values: const [
+                  ListingCatalogOption(id: 'local', name: 'Yerli'),
+                ],
+                selectedId: 'local',
+                onChanged: (_) {},
+                onClear: () {},
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getTopLeft(find.text('Yerli')).dx,
+        lessThan(40),
+        reason: 'should hug the left edge, not float in the middle',
+      );
+    },
+  );
+
   testWidgets('a color option renders its swatch on the chip', (tester) async {
     await tester.pumpWidget(
       app(

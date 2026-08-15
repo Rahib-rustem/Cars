@@ -468,6 +468,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingModification => 'Modifikasiya';
 
   @override
+  String get listingVehicleGroupCore => 'Avtomobil';
+
+  @override
   String get listingVehicleGroupBody => 'Ban növü və nəsil';
 
   @override

@@ -946,6 +946,12 @@ abstract class AppLocalizations {
   /// **'Modifikasiya'**
   String get listingModification;
 
+  /// No description provided for @listingVehicleGroupCore.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobil'**
+  String get listingVehicleGroupCore;
+
   /// No description provided for @listingVehicleGroupBody.
   ///
   /// In az, this message translates to:

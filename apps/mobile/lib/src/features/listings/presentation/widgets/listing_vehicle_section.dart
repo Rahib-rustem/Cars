@@ -92,14 +92,19 @@ class ListingVehicleSection extends StatelessWidget {
           ).textTheme.bodySmall?.copyWith(color: AppColors.mutedInk),
         ),
         const SizedBox(height: AppSpacing.sm),
-        // A Wrap, not a Column: an already-answered field (make: BMW) is a
-        // compact pill that can sit right next to the next one instead of
-        // claiming a full line of its own — only a field still being
-        // picked (a real chip/card grid) takes the full row.
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: coreFields,
+        // Same bordered card treatment as the body/specs groups below —
+        // matches web's own outer FormGroup around make/model/year.
+        ListingFormGroupCard(
+          title: context.l10n.listingVehicleGroupCore,
+          // A Wrap, not a Column: an already-answered field (make: BMW) is
+          // a compact pill that can sit right next to the next one instead
+          // of claiming a full line of its own — only a field still being
+          // picked (a real chip/card grid) takes the full row.
+          child: Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: coreFields,
+          ),
         ),
         if (draft.year != null) ...[
           const SizedBox(height: AppSpacing.lg),

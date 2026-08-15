@@ -147,6 +147,7 @@
   "listingGear": "Привод",
   "listingTransmission": "Коробка передач",
   "listingModification": "Модификация",
+  "listingVehicleGroupCore": "Авто",
   "listingVehicleGroupBody": "Тип кузова и поколение",
   "listingVehicleGroupSpecs": "Характеристики",
   "listingAppearanceTitle": "Внешний вид",

@@ -181,18 +181,34 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
     // back to back is exactly the "flickering" the user reported. A
     // cross-fade makes every auto-collapse visibly readable as "this just
     // got picked for you" instead of the screen just snapping around.
+    //
+    // Fade only — no SizeTransition. SizeTransition never shrink-wraps
+    // its own cross axis (the un-animated one always fills whatever
+    // width it's offered, by design — it's meant for expanding panels,
+    // not content-sized chips), so wrapping a collapsed pill in one
+    // forced every single pill to claim the *entire* row width instead
+    // of sizing to its own content — exactly what was stacking every
+    // answered field into its own row instead of packing them side by
+    // side. The outer AnimatedSize in the parent groups still smooths
+    // the resulting height change.
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 320),
       switchInCurve: Curves.easeOut,
       switchOutCurve: Curves.easeIn,
-      transitionBuilder: (child, animation) => FadeTransition(
-        opacity: animation,
-        child: SizeTransition(
-          sizeFactor: animation,
-          alignment: const Alignment(-1, -1),
-          child: child,
-        ),
+      // AnimatedSwitcher's own default layoutBuilder stacks children with
+      // Alignment.center — harmless for a field sitting in a Wrap (there
+      // the whole thing is already only as wide as its content), but a
+      // field placed directly in a stretch-aligned Column (color, market
+      // — anything not sharing a row with siblings) gets stretched to
+      // the full row width by that Column, and the *default* centering
+      // then floats the actual pill in the middle of all that extra
+      // space instead of pinning it to the left like every other field.
+      layoutBuilder: (currentChild, previousChildren) => Stack(
+        alignment: Alignment.centerLeft,
+        children: [...previousChildren, ?currentChild],
       ),
+      transitionBuilder: (child, animation) =>
+          FadeTransition(opacity: animation, child: child),
       child: child,
     );
   }
@@ -868,6 +884,12 @@ class _CollapsedSummary extends StatelessWidget {
   final ListingCatalogOption option;
   final VoidCallback? onClear;
 
+  /// A generation's photo is noticeably wider than an icon/logo (matches
+  /// web's own `h-16 w-[6.5rem]` generation thumbnail vs `h-7 w-7` make
+  /// logo) — so a pill carrying one gets more room to work with instead
+  /// of being squeezed to the same cap as every other field.
+  bool get _hasPhoto => option.photoUrl != null;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -878,7 +900,7 @@ class _CollapsedSummary extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.md),
         onTap: onClear,
         child: Container(
-          constraints: const BoxConstraints(maxWidth: 140),
+          constraints: BoxConstraints(maxWidth: _hasPhoto ? 220 : 180),
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.xs,
             vertical: AppSpacing.xxs,
@@ -890,18 +912,31 @@ class _CollapsedSummary extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (option.logoUrl != null || option.iconUrl != null) ...[
-                SizedBox.square(
-                  dimension: 16,
-                  child: _NetworkGlyph(
-                    url: option.logoUrl ?? option.iconUrl,
-                    size: 16,
+              if (_hasPhoto) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadii.sm),
+                  child: Image.network(
+                    option.photoUrl!,
+                    width: 56,
+                    height: 40,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) =>
+                        const SizedBox(width: 56, height: 40),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.xxs),
+                const SizedBox(width: AppSpacing.xs),
+              ] else if (option.logoUrl != null || option.iconUrl != null) ...[
+                SizedBox.square(
+                  dimension: 28,
+                  child: _NetworkGlyph(
+                    url: option.logoUrl ?? option.iconUrl,
+                    size: 28,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.xs),
               ] else if (option.hex != null) ...[
                 CircleAvatar(
-                  radius: 6,
+                  radius: 8,
                   backgroundColor: parseSwatchHex(option.hex!),
                 ),
                 const SizedBox(width: AppSpacing.xxs),
@@ -922,7 +957,7 @@ class _CollapsedSummary extends StatelessWidget {
                     ),
                     Text(
                       option.name,
-                      maxLines: 1,
+                      maxLines: _hasPhoto ? 2 : 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontWeight: FontWeight.w600,

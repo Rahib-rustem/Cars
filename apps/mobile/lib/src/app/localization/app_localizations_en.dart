@@ -469,6 +469,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingModification => 'Modification';
 
   @override
+  String get listingVehicleGroupCore => 'Vehicle';
+
+  @override
   String get listingVehicleGroupBody => 'Body type and generation';
 
   @override

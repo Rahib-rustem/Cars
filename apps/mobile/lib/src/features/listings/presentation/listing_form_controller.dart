@@ -327,7 +327,7 @@ final class ListingFormController extends ChangeNotifier {
     notifyListeners();
     _scheduleAutoSelect(
       [...popularMakes, ...otherMakes],
-      draft.makeId,
+      () => draft.makeId,
       selectMake,
     );
 
@@ -363,7 +363,7 @@ final class ListingFormController extends ChangeNotifier {
         failure = nextFailure;
     }
     notifyListeners();
-    _scheduleAutoSelect(colors, draft.contact.colorId, selectColor);
+    _scheduleAutoSelect(colors, () => draft.contact.colorId, selectColor);
 
     final marketsResult = await _catalog.getMarkets();
     switch (marketsResult) {
@@ -379,7 +379,11 @@ final class ListingFormController extends ChangeNotifier {
         break;
     }
     notifyListeners();
-    _scheduleAutoSelect(markets, draft.disclosure.marketId, selectMarket);
+    _scheduleAutoSelect(
+      markets,
+      () => draft.disclosure.marketId,
+      selectMarket,
+    );
 
     final extrasResult = await _catalog.getExtras();
     switch (extrasResult) {
@@ -526,7 +530,7 @@ final class ListingFormController extends ChangeNotifier {
     notifyListeners();
     _scheduleAutoSelect(
       models,
-      draft.modelId,
+      () => draft.modelId,
       selectModel,
       requestGuard: () => _modelRequest,
     );
@@ -603,44 +607,48 @@ final class ListingFormController extends ChangeNotifier {
         for (final year in profile.years)
           ListingCatalogOption(id: '$year', name: '$year'),
       ],
-      draft.year?.toString(),
+      () => draft.year?.toString(),
       (option) => selectYear(int.parse(option.id)),
       requestGuard: () => _profileRequest,
     );
-    final selected = draft.vehicle;
+    // Getters, not a captured snapshot: draft.vehicle can keep changing
+    // (the user, or an earlier step of this very cascade, answering a
+    // field) while these deferred selects are still pending — reading it
+    // fresh at fire time is what actually lets a since-answered field
+    // skip itself instead of clobbering that answer.
     _scheduleAutoSelect(
       profile.generations,
-      selected.generationId,
+      () => draft.vehicle.generationId,
       selectGeneration,
       requestGuard: () => _profileRequest,
     );
     _scheduleAutoSelect(
       profile.categories,
-      selected.categoryId,
+      () => draft.vehicle.categoryId,
       selectCategory,
       requestGuard: () => _profileRequest,
     );
     _scheduleAutoSelect(
       profile.fuelTypes,
-      selected.fuelTypeId,
+      () => draft.vehicle.fuelTypeId,
       selectFuelType,
       requestGuard: () => _profileRequest,
     );
     _scheduleAutoSelect(
       profile.gears,
-      selected.gearId,
+      () => draft.vehicle.gearId,
       selectGear,
       requestGuard: () => _profileRequest,
     );
     _scheduleAutoSelect(
       profile.transmissions,
-      selected.transmissionId,
+      () => draft.vehicle.transmissionId,
       selectTransmission,
       requestGuard: () => _profileRequest,
     );
     _scheduleAutoSelect(
       profile.modifications,
-      selected.modificationId,
+      () => draft.vehicle.modificationId,
       selectModification,
       requestGuard: () => _profileRequest,
     );
@@ -739,19 +747,32 @@ final class ListingFormController extends ChangeNotifier {
   /// skipped if the field already has a value. [requestGuard], when given,
   /// must still report the same in-flight-request id when the delay
   /// elapses, so a stale fetch can't clobber a newer selection.
+  ///
+  /// [currentId] is a getter, not a plain snapshot: a field this call
+  /// found unanswered *when scheduled* can easily have been answered by
+  /// the time the delay actually elapses — the user picking it directly,
+  /// or a *different* auto-select cascade reaching the same field first
+  /// (this genuinely happens: selecting a single-option model schedules
+  /// this for the model field, but the caller can also select that same
+  /// model directly before the timer fires). requestGuard alone doesn't
+  /// catch that case — it only detects a *newer* fetch superseding this
+  /// one, not "someone already answered this exact field" — so without
+  /// re-reading currentId() here too, a stale auto-select still fires and
+  /// clobbers whatever the user set in the meantime.
   void _scheduleAutoSelect(
     List<ListingCatalogOption> values,
-    String? currentId,
+    String? Function() currentId,
     Future<void> Function(ListingCatalogOption) select, {
     int Function()? requestGuard,
   }) {
-    if (values.length != 1 || currentId != null) return;
+    if (values.length != 1 || currentId() != null) return;
     final option = values.single;
     final expected = requestGuard?.call();
     unawaited(
       Future.delayed(autoSelectDelay, () {
         if (_disposed) return;
         if (requestGuard != null && requestGuard() != expected) return;
+        if (currentId() != null) return;
         select(option);
       }),
     );
