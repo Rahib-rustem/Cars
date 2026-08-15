@@ -38,6 +38,40 @@ Generate typed routes after route changes:
 dart run build_runner build
 ```
 
+## Test
+
+Unit and widget tests (fast, no device needed):
+
+```bash
+flutter test
+```
+
+Golden (pixel-diff) tests live alongside their widget tests as
+`*_golden_test.dart`, comparing against PNGs checked into a sibling
+`<test_file_name>/` directory. They run as part of `flutter test` above.
+After an intentional layout change, regenerate the baseline and review the
+diff before committing it:
+
+```bash
+flutter test --update-goldens test/path/to/some_golden_test.dart
+```
+
+Goldens are only meaningful compared on a matching render environment —
+font rasterization differs between macOS and Linux, so generate and check
+them on whichever machine is authoritative for that test (this repo's
+goldens are generated on macOS).
+
+Integration (E2E) tests in `integration_test/` drive a real compiled build
+against a real device/simulator and a real backend. Start the dev backend
+first, then, with a device booted (`flutter devices` to list IDs):
+
+```bash
+flutter test integration_test/some_flow_test.dart -d <device-id>
+```
+
+`critical_flows_test.dart` additionally requires the backend to run with
+`OTP_EXPOSE_CODE=true` so it can capture the OTP without a real SMS.
+
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for dependency boundaries.
 
 The API package is generated from the backend contract. From the repository root run:
