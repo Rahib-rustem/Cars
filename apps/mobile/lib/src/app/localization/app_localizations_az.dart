@@ -77,13 +77,28 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogMaxPrice => 'Maksimum qiymət';
 
   @override
-  String get catalogApplyFilter => 'Tətbiq et';
+  String get catalogApplyFilter => 'Axtar';
 
   @override
   String get catalogClearFilter => 'Təmizlə';
 
   @override
   String get catalogFilterSectionMain => 'Əsas';
+
+  @override
+  String get catalogFilterAdvancedMore => 'Ətraflı axtarış';
+
+  @override
+  String get catalogFilterShowCompact => 'Yığcam göstər';
+
+  @override
+  String get catalogFilterAvailability => 'Mövcudluq';
+
+  @override
+  String get catalogAvailabilityInStock => 'Satışdadır';
+
+  @override
+  String get catalogAvailabilityByOrder => 'Sifarişlə';
 
   @override
   String get catalogFilterSectionTech => 'Texniki';
@@ -264,6 +279,15 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get catalogFilterId => 'Elan ID';
+
+  @override
+  String get catalogBadgeAccidentDamaged => 'Qəzalı';
+
+  @override
+  String get catalogBadgeAvailableByOrder => 'Sifarişlə';
+
+  @override
+  String get catalogBadgeSalon => 'Salon';
 
   @override
   String catalogResultsCount(int count) {

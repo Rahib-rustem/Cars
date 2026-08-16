@@ -77,9 +77,14 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
+    // Most cases below target tech/history/other fields, which live behind
+    // the "Ətraflı axtarış" (advanced search) toggle and aren't in the tree
+    // until it's opened — mirrors web's collapsed-by-default advanced panel.
+    await _tapVisible(tester, find.text('Ətraflı axtarış'));
+    await tester.pumpAndSettle();
     await interact(tester);
     if (tapApply) {
-      await _tapVisible(tester, find.text('Tətbiq et'));
+      await _tapVisible(tester, find.text('Axtar'));
       await tester.pumpAndSettle();
     }
     return result;
@@ -241,6 +246,7 @@ void main() {
           sellerType: 'dealer',
           extras: ['Kondisioner'],
           condition: 'USED',
+          availableByOrder: true,
         ),
         interact: (tester) async {},
       );
@@ -251,6 +257,65 @@ void main() {
       expect(filter.sellerType, 'dealer');
       expect(filter.extras, ['Kondisioner']);
       expect(filter.condition, 'USED');
+      expect(filter.availableByOrder, isTrue);
+    },
+  );
+
+  testWidgets(
+    'availability chips are single-select and toggle off on repeat tap',
+    (tester) async {
+      final filter = await openAndApply(
+        tester,
+        repository: _FakeCatalogRepository(richMeta),
+        interact: (tester) async =>
+            _tapVisible(tester, find.text('Sifarişlə')),
+      );
+
+      expect(filter!.availableByOrder, isTrue);
+    },
+  );
+
+  testWidgets(
+    'the advanced section is collapsed by default and toggles open/closed',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 3200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _FakeCatalogRepository(richMeta),
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(
+              body: CatalogFilterSheet(initial: CatalogFilter()),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('VIN təsdiqlənib'), findsNothing);
+      expect(find.text('Ətraflı axtarış'), findsOneWidget);
+
+      await _tapVisible(tester, find.text('Ətraflı axtarış'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('VIN təsdiqlənib'), findsOneWidget);
+      expect(find.text('Ətraflı axtarış'), findsNothing);
+
+      await _tapVisible(tester, find.text('Yığcam göstər'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('VIN təsdiqlənib'), findsNothing);
+      expect(find.text('Ətraflı axtarış'), findsOneWidget);
     },
   );
 

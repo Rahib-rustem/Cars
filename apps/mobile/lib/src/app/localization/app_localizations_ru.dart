@@ -78,13 +78,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogMaxPrice => 'Максимальная цена';
 
   @override
-  String get catalogApplyFilter => 'Применить';
+  String get catalogApplyFilter => 'Поиск';
 
   @override
   String get catalogClearFilter => 'Очистить';
 
   @override
   String get catalogFilterSectionMain => 'Основное';
+
+  @override
+  String get catalogFilterAdvancedMore => 'Расширенный поиск';
+
+  @override
+  String get catalogFilterShowCompact => 'Свернуть';
+
+  @override
+  String get catalogFilterAvailability => 'Наличие';
+
+  @override
+  String get catalogAvailabilityInStock => 'В наличии';
+
+  @override
+  String get catalogAvailabilityByOrder => 'На заказ';
 
   @override
   String get catalogFilterSectionTech => 'Технические';
@@ -265,6 +280,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get catalogFilterId => 'ID объявления';
+
+  @override
+  String get catalogBadgeAccidentDamaged => 'Аварийный';
+
+  @override
+  String get catalogBadgeAvailableByOrder => 'На заказ';
+
+  @override
+  String get catalogBadgeSalon => 'Салон';
 
   @override
   String catalogResultsCount(int count) {

@@ -53,8 +53,10 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
   bool? _painted;
   bool? _forParts;
   bool? _vinVerified;
+  bool? _availableByOrder;
   bool _creditAvailable = false;
   bool _barterPossible = false;
+  bool _advancedOpen = false;
 
   @override
   void initState() {
@@ -99,6 +101,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     _painted = initial.painted;
     _forParts = initial.forParts;
     _vinVerified = initial.vinVerified;
+    _availableByOrder = initial.availableByOrder;
     _creditAvailable = initial.creditAvailable ?? false;
     _barterPossible = initial.barterPossible ?? false;
   }
@@ -148,76 +151,109 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
           AppSpacing.md,
           MediaQuery.viewInsetsOf(context).bottom + AppSpacing.md,
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(AppRadii.pill),
-                  ),
+        // Clear/Search stay pinned to the sheet's bottom edge instead of
+        // scrolling away with the filter fields — they're the two actions a
+        // user needs reachable at any scroll position.
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.outlineVariant,
+                          borderRadius: BorderRadius.circular(AppRadii.pill),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            context.l10n.catalogFilter,
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).closeButtonTooltip,
+                          onPressed: () => Navigator.pop(context),
+                          icon: const Icon(Icons.close),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    ..._mainSection(context),
+                    const SizedBox(height: AppSpacing.md),
+                    if (!_advancedOpen)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: () =>
+                              setState(() => _advancedOpen = true),
+                          icon: const Icon(Icons.expand_more),
+                          label: Text(context.l10n.catalogFilterAdvancedMore),
+                        ),
+                      ),
+                    if (_advancedOpen) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      _SectionLabel(context.l10n.catalogFilterSectionTech),
+                      const SizedBox(height: AppSpacing.sm),
+                      ..._techSection(context),
+                      const SizedBox(height: AppSpacing.lg),
+                      _SectionLabel(context.l10n.catalogFilterSectionHistory),
+                      const SizedBox(height: AppSpacing.sm),
+                      _historyChips(context),
+                      const SizedBox(height: AppSpacing.lg),
+                      _SectionLabel(context.l10n.catalogFilterSectionOther),
+                      const SizedBox(height: AppSpacing.sm),
+                      ..._otherSection(context),
+                      const SizedBox(height: AppSpacing.sm),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: () =>
+                              setState(() => _advancedOpen = false),
+                          icon: const Icon(Icons.expand_less),
+                          label: Text(context.l10n.catalogFilterShowCompact),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      context.l10n.catalogFilter,
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.w700),
-                    ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () =>
+                        Navigator.pop(context, const CatalogFilter()),
+                    child: Text(context.l10n.catalogClearFilter),
                   ),
-                  IconButton(
-                    tooltip: MaterialLocalizations.of(
-                      context,
-                    ).closeButtonTooltip,
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close),
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  flex: 2,
+                  child: FilledButton.icon(
+                    onPressed: () => Navigator.pop(context, _filter),
+                    icon: const Icon(Icons.search),
+                    label: Text(context.l10n.catalogApplyFilter),
                   ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              ..._mainSection(context),
-              const SizedBox(height: AppSpacing.lg),
-              _SectionLabel(context.l10n.catalogFilterSectionTech),
-              const SizedBox(height: AppSpacing.sm),
-              ..._techSection(context),
-              const SizedBox(height: AppSpacing.lg),
-              _SectionLabel(context.l10n.catalogFilterSectionHistory),
-              const SizedBox(height: AppSpacing.sm),
-              _historyChips(context),
-              const SizedBox(height: AppSpacing.lg),
-              _SectionLabel(context.l10n.catalogFilterSectionOther),
-              const SizedBox(height: AppSpacing.sm),
-              ..._otherSection(context),
-              const SizedBox(height: AppSpacing.lg),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () =>
-                          Navigator.pop(context, const CatalogFilter()),
-                      child: Text(context.l10n.catalogClearFilter),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    flex: 2,
-                    child: FilledButton.icon(
-                      onPressed: () => Navigator.pop(context, _filter),
-                      icon: const Icon(Icons.search),
-                      label: Text(context.l10n.catalogApplyFilter),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
@@ -330,9 +366,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
         ),
       ],
     ),
-  ];
-
-  List<Widget> _techSection(BuildContext context) => [
+    const SizedBox(height: AppSpacing.md),
     _optionDropdown(
       label: context.l10n.catalogFilterBodyType,
       selectedId: _bodyType,
@@ -347,6 +381,42 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       onSelected: (value) => setState(() => _fuelType = value),
     ),
     const SizedBox(height: AppSpacing.md),
+    TextField(
+      controller: _location,
+      textInputAction: TextInputAction.next,
+      decoration: InputDecoration(
+        labelText: context.l10n.catalogFilterLocation,
+      ),
+    ),
+    const SizedBox(height: AppSpacing.md),
+    Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        context.l10n.catalogFilterAvailability,
+        style: Theme.of(context).textTheme.labelLarge,
+      ),
+    ),
+    const SizedBox(height: AppSpacing.xs),
+    Wrap(
+      spacing: AppSpacing.sm,
+      children: [
+        ChoiceChip(
+          label: Text(context.l10n.catalogAvailabilityInStock),
+          selected: _availableByOrder == false,
+          onSelected: (selected) =>
+              setState(() => _availableByOrder = selected ? false : null),
+        ),
+        ChoiceChip(
+          label: Text(context.l10n.catalogAvailabilityByOrder),
+          selected: _availableByOrder == true,
+          onSelected: (selected) =>
+              setState(() => _availableByOrder = selected ? true : null),
+        ),
+      ],
+    ),
+  ];
+
+  List<Widget> _techSection(BuildContext context) => [
     _optionDropdown(
       label: context.l10n.catalogFilterTransmission,
       selectedId: _transmission,
@@ -405,14 +475,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       options: _meta.markets,
       enabled: !_loadingMeta,
       onSelected: (value) => setState(() => _marketId = value),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    TextField(
-      controller: _location,
-      textInputAction: TextInputAction.next,
-      decoration: InputDecoration(
-        labelText: context.l10n.catalogFilterLocation,
-      ),
     ),
     const SizedBox(height: AppSpacing.md),
     _RangeFields(
@@ -617,6 +679,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     condition: _condition,
     bodyType: _bodyType,
     location: _location.text.trim().isEmpty ? null : _location.text.trim(),
+    availableByOrder: _availableByOrder,
     creditAvailable: _creditAvailable ? true : null,
     barterPossible: _barterPossible ? true : null,
     color: _color,

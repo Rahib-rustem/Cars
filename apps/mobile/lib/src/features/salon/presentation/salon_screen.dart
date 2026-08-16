@@ -645,22 +645,27 @@ class _LogoAvatar extends StatelessWidget {
                 color: colors.surfaceContainerHighest,
                 child: InkWell(
                   onTap: enabled && !uploading ? onPick : null,
-                  child: logoUrl == null
-                      ? Center(
-                          child: uploading
-                              ? const CircularProgressIndicator(strokeWidth: 2)
-                              : Icon(
-                                  Icons.add_a_photo_outlined,
-                                  color: colors.onSurfaceVariant,
-                                ),
-                        )
-                      : Opacity(
-                          opacity: uploading ? 0.4 : 1,
-                          child: AppNetworkImage(
-                            url: logoUrl,
-                            memoryWidth: 192,
+                  child: Tooltip(
+                    message: context.l10n.salonChangeLogo,
+                    child: logoUrl == null
+                        ? Center(
+                            child: uploading
+                                ? const CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  )
+                                : Icon(
+                                    Icons.add_a_photo_outlined,
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                          )
+                        : Opacity(
+                            opacity: uploading ? 0.4 : 1,
+                            child: AppNetworkImage(
+                              url: logoUrl,
+                              memoryWidth: 192,
+                            ),
                           ),
-                        ),
+                  ),
                 ),
               ),
             ),
@@ -669,28 +674,21 @@ class _LogoAvatar extends StatelessWidget {
             const Positioned.fill(
               child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
             ),
-          if (enabled && !uploading)
-            Positioned(
-              bottom: -2,
-              right: -2,
-              child: _CircleIconButton(
-                icon: Icons.edit,
-                background: colors.primary,
-                foreground: colors.onPrimary,
-                onTap: onPick,
-                tooltip: context.l10n.salonChangeLogo,
-              ),
-            ),
+          // No separate edit badge — the whole logo circle is already
+          // tappable (onPick above), so a second pencil icon crowding the
+          // same small avatar was a redundant affordance, not a clearer one.
           if (enabled && !uploading && logoUrl != null)
             Positioned(
-              top: -2,
-              left: -2,
+              top: 0,
+              right: 0,
               child: _CircleIconButton(
                 icon: Icons.close,
                 background: colors.error,
                 foreground: colors.onError,
                 onTap: onRemove,
                 tooltip: context.l10n.salonRemove,
+                size: 20,
+                iconSize: 12,
               ),
             ),
         ],
@@ -706,6 +704,8 @@ class _CircleIconButton extends StatelessWidget {
     required this.foreground,
     required this.onTap,
     required this.tooltip,
+    this.size = 28,
+    this.iconSize = 16,
   });
 
   final IconData icon;
@@ -713,20 +713,23 @@ class _CircleIconButton extends StatelessWidget {
   final Color foreground;
   final VoidCallback onTap;
   final String tooltip;
+  final double size;
+  final double iconSize;
 
   @override
   Widget build(BuildContext context) => Tooltip(
     message: tooltip,
-    child: Material(
-      color: background,
-      shape: const CircleBorder(),
-      elevation: 2,
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(6),
-          child: Icon(icon, size: 16, color: foreground),
+    child: SizedBox(
+      width: size,
+      height: size,
+      child: Material(
+        color: background,
+        shape: const CircleBorder(),
+        elevation: 2,
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: Center(child: Icon(icon, size: iconSize, color: foreground)),
         ),
       ),
     ),

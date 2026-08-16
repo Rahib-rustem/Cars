@@ -54,6 +54,19 @@ abstract final class AppTheme {
           textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
+      // Matches filledButtonTheme's size/shape so a Clear+Search button pair
+      // (OutlinedButton next to FilledButton) reads as one consistent pair
+      // instead of two different heights/corner radii.
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, AppSizes.minimumTouchTarget),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          side: BorderSide(color: colors.outlineVariant),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: colors.surface,

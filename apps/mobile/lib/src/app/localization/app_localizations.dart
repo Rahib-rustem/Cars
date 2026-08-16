@@ -235,7 +235,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogApplyFilter.
   ///
   /// In az, this message translates to:
-  /// **'Tətbiq et'**
+  /// **'Axtar'**
   String get catalogApplyFilter;
 
   /// No description provided for @catalogClearFilter.
@@ -249,6 +249,36 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Əsas'**
   String get catalogFilterSectionMain;
+
+  /// No description provided for @catalogFilterAdvancedMore.
+  ///
+  /// In az, this message translates to:
+  /// **'Ətraflı axtarış'**
+  String get catalogFilterAdvancedMore;
+
+  /// No description provided for @catalogFilterShowCompact.
+  ///
+  /// In az, this message translates to:
+  /// **'Yığcam göstər'**
+  String get catalogFilterShowCompact;
+
+  /// No description provided for @catalogFilterAvailability.
+  ///
+  /// In az, this message translates to:
+  /// **'Mövcudluq'**
+  String get catalogFilterAvailability;
+
+  /// No description provided for @catalogAvailabilityInStock.
+  ///
+  /// In az, this message translates to:
+  /// **'Satışdadır'**
+  String get catalogAvailabilityInStock;
+
+  /// No description provided for @catalogAvailabilityByOrder.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişlə'**
+  String get catalogAvailabilityByOrder;
 
   /// No description provided for @catalogFilterSectionTech.
   ///
@@ -609,6 +639,24 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Elan ID'**
   String get catalogFilterId;
+
+  /// No description provided for @catalogBadgeAccidentDamaged.
+  ///
+  /// In az, this message translates to:
+  /// **'Qəzalı'**
+  String get catalogBadgeAccidentDamaged;
+
+  /// No description provided for @catalogBadgeAvailableByOrder.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişlə'**
+  String get catalogBadgeAvailableByOrder;
+
+  /// No description provided for @catalogBadgeSalon.
+  ///
+  /// In az, this message translates to:
+  /// **'Salon'**
+  String get catalogBadgeSalon;
 
   /// No description provided for @catalogResultsCount.
   ///

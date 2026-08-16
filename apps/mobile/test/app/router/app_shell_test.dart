@@ -10,6 +10,9 @@ import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
+import 'package:avtoline_mobile/src/features/inquiries/domain/inquiries_repository.dart';
+import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
 
 void main() {
   // Mirrors app_router.dart's 5-branch order: Home, Catalog, CreateListing,
@@ -64,6 +67,7 @@ void main() {
     WidgetTester tester, {
     required bool authenticated,
     String initialLocation = '/home',
+    int unreadCount = 0,
   }) async {
     final session = SessionController(_Auth());
     if (authenticated) {
@@ -71,7 +75,12 @@ void main() {
     }
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [sessionControllerProvider.overrideWith((ref) => session)],
+        overrides: [
+          sessionControllerProvider.overrideWith((ref) => session),
+          inquiriesRepositoryProvider.overrideWithValue(
+            _FakeInquiriesRepository(unreadCount),
+          ),
+        ],
         child: MaterialApp.router(
           routerConfig: buildRouter(initialLocation: initialLocation),
           locale: const Locale('az'),
@@ -93,7 +102,7 @@ void main() {
       expect(find.byType(NavigationDestination), findsNWidgets(3));
       expect(find.byIcon(Icons.directions_car_outlined), findsOneWidget);
       expect(find.byIcon(Icons.add_circle_outline), findsOneWidget);
-      expect(find.byIcon(Icons.chat_bubble_outline), findsNothing);
+      expect(find.byIcon(Icons.message_outlined), findsNothing);
       expect(find.byIcon(Icons.person_outline), findsNothing);
     },
   );
@@ -103,7 +112,7 @@ void main() {
     (tester) async {
       await pumpShell(tester, authenticated: true);
 
-      expect(find.byIcon(Icons.chat_bubble_outline), findsOneWidget);
+      expect(find.byIcon(Icons.message_outlined), findsOneWidget);
       expect(find.byIcon(Icons.person_outline), findsOneWidget);
 
       await tester.tap(find.byIcon(Icons.directions_car_outlined));
@@ -125,6 +134,74 @@ void main() {
       expect(find.byType(_Home), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'unread inquiries show the exact count on the Sorğular icon before it '
+    'has been opened',
+    (tester) async {
+      await pumpShell(tester, authenticated: true, unreadCount: 3);
+
+      expect(find.byType(Badge), findsOneWidget);
+      expect(find.text('3'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'opening Sorğular quiets the count down to a plain dot',
+    (tester) async {
+      await pumpShell(tester, authenticated: true, unreadCount: 3);
+      expect(find.text('3'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.message_outlined));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(_Inquiries), findsOneWidget);
+      expect(find.byType(Badge), findsOneWidget);
+      expect(find.text('3'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'no unread inquiries means no badge at all',
+    (tester) async {
+      await pumpShell(tester, authenticated: true, unreadCount: 0);
+
+      expect(find.byType(Badge), findsNothing);
+    },
+  );
+}
+
+class _FakeInquiriesRepository implements InquiriesRepository {
+  _FakeInquiriesRepository(this.unreadCount);
+
+  final int unreadCount;
+
+  @override
+  Future<Result<int>> getUnreadCount() async => Success(unreadCount);
+
+  @override
+  Future<Result<InquiryPage>> getInquiries({int page = 0, int size = 20}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<InquiryThread>> getInquiry(int id) => throw UnimplementedError();
+
+  @override
+  Future<Result<InquiryThread>> sendMessage(
+    int id,
+    String message,
+    String submissionKey,
+  ) => throw UnimplementedError();
+
+  @override
+  Future<Result<InquiryThread>> createInquiry(int listingId, String message) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<InquiryThread>> markRead(int id) => throw UnimplementedError();
+
+  @override
+  Future<Result<String>> createRealtimeTicket() => throw UnimplementedError();
 }
 
 class _Home extends StatelessWidget {

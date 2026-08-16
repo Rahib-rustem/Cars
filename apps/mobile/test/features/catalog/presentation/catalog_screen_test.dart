@@ -138,7 +138,7 @@ void main() {
     await tester.tap(find.text('Filtr').last);
     await tester.pumpAndSettle();
     expect(find.text('Marka'), findsWidgets);
-    expect(find.text('Tətbiq et'), findsOneWidget);
+    expect(find.text('Axtar'), findsOneWidget);
   });
 
   testWidgets('offline state retries successfully', (tester) async {

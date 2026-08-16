@@ -77,13 +77,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogMaxPrice => 'Maximum price';
 
   @override
-  String get catalogApplyFilter => 'Apply';
+  String get catalogApplyFilter => 'Search';
 
   @override
   String get catalogClearFilter => 'Clear';
 
   @override
   String get catalogFilterSectionMain => 'Main';
+
+  @override
+  String get catalogFilterAdvancedMore => 'Advanced search';
+
+  @override
+  String get catalogFilterShowCompact => 'Show compact';
+
+  @override
+  String get catalogFilterAvailability => 'Availability';
+
+  @override
+  String get catalogAvailabilityInStock => 'In stock';
+
+  @override
+  String get catalogAvailabilityByOrder => 'By order';
 
   @override
   String get catalogFilterSectionTech => 'Technical';
@@ -264,6 +279,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogFilterId => 'Listing ID';
+
+  @override
+  String get catalogBadgeAccidentDamaged => 'Accident-damaged';
+
+  @override
+  String get catalogBadgeAvailableByOrder => 'By order';
+
+  @override
+  String get catalogBadgeSalon => 'Showroom';
 
   @override
   String catalogResultsCount(int count) {
