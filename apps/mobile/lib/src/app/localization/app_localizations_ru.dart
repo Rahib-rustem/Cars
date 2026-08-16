@@ -539,6 +539,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get inquiriesTitle => 'Сообщения';
 
   @override
+  String get inquiriesErrorTitle => 'Не удалось загрузить сообщения';
+
+  @override
   String get inquiriesEmpty => 'У вас пока нет сообщений';
 
   @override
@@ -914,6 +917,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notificationsListTitle => 'Уведомления';
+
+  @override
+  String get notificationsErrorTitle => 'Не удалось загрузить уведомления';
 
   @override
   String get notificationsMarkAllRead => 'Отметить все прочитанными';

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -13,6 +16,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.d
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/favorites/domain/favorites_repository.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_controller.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_providers.dart';
@@ -119,6 +123,65 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'the initial-load skeleton card mirrors the real card\'s shape — a '
+    'photo area plus separate price/title/metadata lines, not one flat '
+    'placeholder box',
+    (tester) async {
+      final pending = Completer<Result<CatalogPage>>();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _StallingFirstPageCatalogRepository(pending),
+            ),
+            favoritesControllerProvider.overrideWith(
+              (ref) => FavoritesController(
+                const _FakeFavoritesRepository(),
+                authenticated: false,
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const CatalogScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byType(CatalogSkeletonCard), findsWidgets);
+      final firstCardShimmerBoxes = find.descendant(
+        of: find.byType(CatalogSkeletonCard).first,
+        matching: find.byType(ShimmerBox),
+      );
+      expect(
+        tester.widgetList(firstCardShimmerBoxes).length,
+        greaterThan(1),
+        reason:
+            'a single flat ShimmerBox would read as an empty placeholder '
+            'box, not a photo + price + title + metadata card',
+      );
+
+      pending.complete(
+        const Success(
+          CatalogPage(
+            items: [],
+            page: 0,
+            totalPages: 0,
+            totalItems: 0,
+            hasNextPage: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    },
+  );
+
   testWidgets('shows localized empty state and opens filters', (tester) async {
     final repository = _FakeCatalogRepository([
       const Success(
@@ -194,6 +257,63 @@ void main() {
     },
   );
 
+  testWidgets(
+    'shows card-shaped skeleton placeholders, not a bare spinner, while '
+    'the next page is loading',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      CatalogListing item(int id) =>
+          CatalogListing(id: id, make: 'BMW', model: '$id');
+      final pending = Completer<Result<CatalogPage>>();
+      final repository = _StallingSecondPageCatalogRepository(
+        firstPage: Success(
+          CatalogPage(
+            items: List.generate(20, item),
+            page: 0,
+            totalPages: 2,
+            totalItems: 21,
+            hasNextPage: true,
+          ),
+        ),
+        secondPage: pending,
+      );
+
+      await _pumpCatalog(tester, repository);
+
+      final scrollable = tester.state<ScrollableState>(
+        find.byType(Scrollable).first,
+      );
+      scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
+      await tester.pump();
+      // The skeleton row sliver was just appended below the old scroll
+      // extent — jump again (can't pumpAndSettle: ShimmerBox's shimmer
+      // animation repeats forever) so it's actually laid out and visible.
+      scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
+      await tester.pump();
+
+      expect(find.byType(ShimmerBox), findsWidgets);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      pending.complete(
+        Success(
+          CatalogPage(
+            items: [item(20)],
+            page: 1,
+            totalPages: 2,
+            totalItems: 21,
+            hasNextPage: false,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShimmerBox), findsNothing);
+    },
+  );
+
   testWidgets('offline state retries successfully', (tester) async {
     final repository = _FakeCatalogRepository([
       const Failure(NetworkFailure()),
@@ -256,6 +376,74 @@ final class _FakeFavoritesRepository implements FavoritesRepository {
     int listingId, {
     required bool favorite,
   }) async => const Success(null);
+}
+
+final class _StallingFirstPageCatalogRepository implements CatalogRepository {
+  _StallingFirstPageCatalogRepository(this._pending);
+
+  final Completer<Result<CatalogPage>> _pending;
+
+  @override
+  Future<Result<List<VehicleOption>>> getMakes() async => const Success([]);
+
+  @override
+  Future<Result<List<VehicleOption>>> getModels(String makeId) async =>
+      const Success([]);
+
+  @override
+  Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();
+
+  @override
+  Future<Result<String>> revealContactPhone(int id) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<CatalogPage>> getListings({
+    CatalogFilter filter = const CatalogFilter(),
+    int page = 0,
+    int size = 20,
+  }) => _pending.future;
+}
+
+final class _StallingSecondPageCatalogRepository implements CatalogRepository {
+  _StallingSecondPageCatalogRepository({
+    required this.firstPage,
+    required this.secondPage,
+  });
+
+  final Result<CatalogPage> firstPage;
+  final Completer<Result<CatalogPage>> secondPage;
+  int callCount = 0;
+
+  @override
+  Future<Result<List<VehicleOption>>> getMakes() async => const Success([]);
+
+  @override
+  Future<Result<List<VehicleOption>>> getModels(String makeId) async =>
+      const Success([]);
+
+  @override
+  Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();
+
+  @override
+  Future<Result<String>> revealContactPhone(int id) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<CatalogPage>> getListings({
+    CatalogFilter filter = const CatalogFilter(),
+    int page = 0,
+    int size = 20,
+  }) {
+    callCount += 1;
+    return callCount == 1 ? Future.value(firstPage) : secondPage.future;
+  }
 }
 
 final class _FakeCatalogRepository implements CatalogRepository {

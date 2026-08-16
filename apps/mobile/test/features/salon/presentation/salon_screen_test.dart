@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
@@ -88,6 +90,47 @@ void main() {
   );
 
   testWidgets(
+    'shows a content-shaped skeleton, not a bare spinner, while the salon '
+    'profile is loading',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 2600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final session = SessionController(_UnusedAuthRepository())
+        ..authenticated(const AuthUser(id: 1, phone: '+994123612964'));
+      final pending = Completer<Result<DealerSalon>>();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            salonRepositoryProvider.overrideWithValue(
+              _StallingRepository(pending),
+            ),
+            sessionControllerProvider.overrideWith((ref) => session),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const SalonScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byType(ShimmerBox), findsWidgets);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      pending.complete(Success(salon()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShimmerBox), findsNothing);
+    },
+  );
+
+  testWidgets(
     'an incomplete draft shows the form with a disabled submit button',
     (tester) async {
       await pump(tester, repository: _FakeRepository(response: salon()));
@@ -152,6 +195,33 @@ void main() {
       expect(find.text('Aktiv'), findsOneWidget);
     },
   );
+}
+
+final class _StallingRepository implements SalonRepository {
+  _StallingRepository(this._pending);
+
+  final Completer<Result<DealerSalon>> _pending;
+
+  @override
+  Future<Result<DealerSalon>> getSalon() => _pending.future;
+
+  @override
+  Future<Result<DealerSalon>> saveDraft(SalonProfile data) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<DealerSalon>> submit(SalonProfile data) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<DealerSalon>> activate() => throw UnimplementedError();
+
+  @override
+  Future<Result<DealerSalon>> deactivate() => throw UnimplementedError();
+
+  @override
+  Future<Result<String>> uploadImage(File file, {required bool isLogo}) =>
+      throw UnimplementedError();
 }
 
 final class _FakeRepository implements SalonRepository {

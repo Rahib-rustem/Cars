@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
@@ -52,7 +53,7 @@ class _BusinessApplicationScreenState
 
   Widget _body(BuildContext context, BusinessApplicationController controller) {
     if (controller.loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const _BusinessApplicationSkeleton();
     }
     final application = controller.application;
     if (application != null &&
@@ -249,6 +250,24 @@ class _BusinessApplicationScreenState
       };
 }
 
+class _BusinessApplicationSkeleton extends StatelessWidget {
+  const _BusinessApplicationSkeleton();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: ListView(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      children: [
+        for (var i = 0; i < 5; i++) ...[
+          const ShimmerBox(height: 56),
+          const SizedBox(height: AppSpacing.md),
+        ],
+        const ShimmerBox(height: 48),
+      ],
+    ),
+  );
+}
+
 class _MakesPicker extends ConsumerStatefulWidget {
   const _MakesPicker({required this.selected, required this.onToggle});
 
@@ -283,7 +302,22 @@ class _MakesPickerState extends ConsumerState<_MakesPicker> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const LinearProgressIndicator();
+      // A thin LinearProgressIndicator reserved almost no height, so the
+      // Documents section + submit button below jumped down the moment
+      // the real (multi-row) chip Wrap replaced it — reserve roughly the
+      // same footprint with placeholder pills instead.
+      return const Wrap(
+        spacing: AppSpacing.sm,
+        runSpacing: AppSpacing.sm,
+        children: [
+          ShimmerBox(width: 72, height: 32, borderRadius: AppRadii.pill),
+          ShimmerBox(width: 96, height: 32, borderRadius: AppRadii.pill),
+          ShimmerBox(width: 64, height: 32, borderRadius: AppRadii.pill),
+          ShimmerBox(width: 88, height: 32, borderRadius: AppRadii.pill),
+          ShimmerBox(width: 60, height: 32, borderRadius: AppRadii.pill),
+          ShimmerBox(width: 100, height: 32, borderRadius: AppRadii.pill),
+        ],
+      );
     }
     return Wrap(
       spacing: AppSpacing.sm,

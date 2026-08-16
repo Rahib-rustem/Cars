@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_controller.dart';
@@ -40,7 +41,7 @@ class ManagedListingsScreen extends ConsumerWidget {
 
   Widget _body(BuildContext context, ManagedListingsController controller) {
     if (controller.loading && controller.items.isEmpty) {
-      return const Center(child: CircularProgressIndicator());
+      return const _ManagedListingsSkeleton();
     }
     if (controller.failure != null && controller.items.isEmpty) {
       return ListView(
@@ -180,4 +181,51 @@ class ManagedListingsScreen extends ConsumerWidget {
       SnackBar(content: Text(context.l10n.managedListingActionError)),
     );
   }
+}
+
+/// Mirrors ManagedListingCard's own shape (an 88px thumbnail + a few text
+/// lines in a Card) instead of a bare spinner floating in an empty page.
+class _ManagedListingsSkeleton extends StatelessWidget {
+  const _ManagedListingsSkeleton();
+
+  static const _rows = 4;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: ListView.builder(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      itemCount: _rows,
+      itemBuilder: (context, index) => Card(
+        clipBehavior: Clip.antiAlias,
+        margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.sm),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const ShimmerBox(
+                width: 88,
+                height: 88,
+                borderRadius: AppRadii.sm,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    ShimmerBox(height: 16, width: 180),
+                    SizedBox(height: AppSpacing.xs),
+                    ShimmerBox(height: 14, width: 120),
+                    SizedBox(height: AppSpacing.xs),
+                    ShimmerBox(height: 14, width: 90),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }

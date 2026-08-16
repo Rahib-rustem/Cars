@@ -8,6 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
@@ -55,7 +56,7 @@ class SalonScreen extends ConsumerWidget {
 
   Widget _body(BuildContext context, SalonController controller) {
     if (controller.loading && controller.salon == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const _SalonSkeleton();
     }
     if (controller.salon == null) {
       return Center(
@@ -67,6 +68,31 @@ class SalonScreen extends ConsumerWidget {
     }
     return _SalonForm(controller: controller);
   }
+}
+
+/// Mirrors the form's own hero (cover + overlapping logo) plus a few field
+/// rows, so the page doesn't collapse to a tiny spinner and then snap open
+/// to its full height once the salon profile loads.
+class _SalonSkeleton extends StatelessWidget {
+  const _SalonSkeleton();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: ListView(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      children: [
+        const AspectRatio(
+          aspectRatio: 16 / 9,
+          child: ShimmerBox(borderRadius: AppRadii.lg),
+        ),
+        const SizedBox(height: AppSpacing.lg + 48),
+        for (var i = 0; i < 4; i++) ...[
+          const ShimmerBox(height: 56),
+          const SizedBox(height: AppSpacing.md),
+        ],
+      ],
+    ),
+  );
 }
 
 class _SalonForm extends ConsumerStatefulWidget {

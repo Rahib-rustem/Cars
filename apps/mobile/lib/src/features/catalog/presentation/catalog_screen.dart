@@ -167,18 +167,51 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     );
   }
 
-  // Purely a loading signal, not a tappable control — the next page is
-  // already fetching by the time this appears (triggered by scroll
-  // position in _maybeLoadMore, well before the user reaches the bottom).
+  // A row of card-shaped placeholders, not a bare spinner — the next page
+  // is already fetching by the time this appears (triggered by scroll
+  // position in _maybeLoadMore, well before the user reaches the bottom),
+  // so it should look like more cards are simply on the way in.
   Widget _loadMoreIndicator() {
     return const Padding(
-      padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
-      child: Center(
-        child: SizedBox.square(
-          dimension: 22,
-          child: CircularProgressIndicator(strokeWidth: 2),
-        ),
+      padding: EdgeInsets.only(
+        left: AppSpacing.md,
+        right: AppSpacing.md,
+        bottom: AppSpacing.md,
       ),
+      child: _LoadMoreSkeletonRow(),
     );
   }
+}
+
+class _LoadMoreSkeletonRow extends StatelessWidget {
+  const _LoadMoreSkeletonRow();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final columns = width >= 1000
+            ? 4
+            : width >= 700
+            ? 3
+            : 2;
+        final height = width >= 700 ? 270.0 : 238.0;
+        final cardWidth =
+            (width - AppSpacing.md * (columns - 1)) / columns;
+        return Wrap(
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.md,
+          children: [
+            for (var i = 0; i < columns; i++)
+              SizedBox(
+                width: cardWidth,
+                height: height,
+                child: const CatalogSkeletonCard(),
+              ),
+          ],
+        );
+      },
+    ),
+  );
 }

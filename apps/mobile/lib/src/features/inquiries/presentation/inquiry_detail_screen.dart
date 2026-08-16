@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
@@ -65,7 +66,7 @@ class _InquiryDetailScreenState extends ConsumerState<InquiryDetailScreen> {
 
   Widget _body() {
     if (_controller.loading && _controller.thread == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const _InquiryDetailSkeleton();
     }
     final thread = _controller.thread;
     if (thread == null) {
@@ -110,6 +111,33 @@ class _InquiryDetailScreenState extends ConsumerState<InquiryDetailScreen> {
     final sent = await _controller.send(_message.text);
     if (sent) _message.clear();
   }
+}
+
+/// Alternating bubble-shaped placeholders, matching the eventual chat
+/// layout, instead of a spinner floating alone in the message area.
+class _InquiryDetailSkeleton extends StatelessWidget {
+  const _InquiryDetailSkeleton();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: ListView(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      children: [
+        for (final mine in const [false, true, false, true, true])
+          Align(
+            alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: ShimmerBox(
+                width: 180,
+                height: 40,
+                borderRadius: AppRadii.md,
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
 }
 
 class _MessageBubble extends StatelessWidget {

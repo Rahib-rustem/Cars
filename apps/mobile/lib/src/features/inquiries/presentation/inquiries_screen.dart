@@ -90,7 +90,7 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
         icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,
         title: failure is NetworkFailure
             ? context.l10n.catalogOfflineTitle
-            : context.l10n.catalogErrorTitle,
+            : context.l10n.inquiriesErrorTitle,
         actionLabel: context.l10n.catalogRetry,
         onAction: _controller.load,
       );
@@ -130,7 +130,10 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
           final thread = page.items[index];
           return InquiryThreadTile(
             thread: thread,
-            onTap: () => InquiryDetailRoute(inquiryId: thread.id).push(context),
+            onTap: () async {
+              await InquiryDetailRoute(inquiryId: thread.id).push<void>(context);
+              _controller.markThreadRead(thread.id);
+            },
           );
         },
       ),

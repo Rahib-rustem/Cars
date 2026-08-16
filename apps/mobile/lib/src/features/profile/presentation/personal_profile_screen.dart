@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/telemetry/telemetry_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
@@ -32,7 +33,7 @@ class PersonalProfileScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
             if (controller.loading && controller.profile == null)
-              const Center(child: CircularProgressIndicator())
+              const _PersonalProfileSkeleton()
             else if (controller.profile case final AccountProfile profile) ...[
               ProfileForm(
                 profile: profile,
@@ -101,4 +102,40 @@ class PersonalProfileScreen extends ConsumerWidget {
         'account.delete_blocked' => context.l10n.accountDeleteBlocked,
         _ => context.l10n.profileSaveError,
       };
+}
+
+/// Mirrors ProfileForm's four text fields plus AccountDeletionCard's card
+/// footprint, instead of a bare spinner in an otherwise-empty page.
+class _PersonalProfileSkeleton extends StatelessWidget {
+  const _PersonalProfileSkeleton();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < 4; i++) ...[
+          const ShimmerBox(height: 56),
+          const SizedBox(height: AppSpacing.md),
+        ],
+        const SizedBox(height: AppSpacing.sm),
+        const Card(
+          child: Padding(
+            padding: EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ShimmerBox(height: 16, width: 160),
+                SizedBox(height: AppSpacing.xs),
+                ShimmerBox(height: 12),
+                SizedBox(height: AppSpacing.sm),
+                ShimmerBox(height: 40),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }

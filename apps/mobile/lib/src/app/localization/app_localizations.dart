@@ -1120,6 +1120,12 @@ abstract class AppLocalizations {
   /// **'Mesajlar'**
   String get inquiriesTitle;
 
+  /// No description provided for @inquiriesErrorTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Mesajları yükləmək mümkün olmadı'**
+  String get inquiriesErrorTitle;
+
   /// No description provided for @inquiriesEmpty.
   ///
   /// In az, this message translates to:
@@ -1827,6 +1833,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bildirişlər'**
   String get notificationsListTitle;
+
+  /// No description provided for @notificationsErrorTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişləri yükləmək mümkün olmadı'**
+  String get notificationsErrorTitle;
 
   /// No description provided for @notificationsMarkAllRead.
   ///

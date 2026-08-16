@@ -30,6 +30,26 @@ final class InquiriesController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Opening a thread always marks it read on the backend (via
+  /// InquiryDetailController), but this list's own copy of it doesn't know
+  /// that — without this, a just-read thread still showed bold + an unread
+  /// dot after popping back from the detail screen. Updating locally avoids
+  /// a full reload flash for what's already a known-safe change.
+  void markThreadRead(int id) {
+    final current = page;
+    if (current == null) return;
+    page = InquiryPage(
+      items: [
+        for (final thread in current.items)
+          if (thread.id == id) thread.copyWith(read: true) else thread,
+      ],
+      page: current.page,
+      hasNextPage: current.hasNextPage,
+      totalItems: current.totalItems,
+    );
+    notifyListeners();
+  }
+
   Future<void> loadMore() async {
     final current = page;
     if (current == null || !current.hasNextPage || loadingMore) return;

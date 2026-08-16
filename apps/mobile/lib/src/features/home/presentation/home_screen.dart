@@ -22,15 +22,10 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(context.l10n.appTitle),
         actions: [
-          if (session.status == SessionStatus.authenticated) ...[
-            Center(
-              child: Text(
-                session.user!.phone,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
+          // The phone number already has a home for itself in Profile —
+          // repeating it here next to the bell was redundant.
+          if (session.status == SessionStatus.authenticated)
             const _NotificationBell(),
-          ],
         ],
       ),
       body: SafeArea(

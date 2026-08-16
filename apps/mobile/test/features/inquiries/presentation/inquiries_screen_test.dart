@@ -33,7 +33,17 @@ void main() {
         GoRoute(path: '/', builder: (_, _) => const InquiriesScreen()),
         GoRoute(
           path: '/inquiries/:inquiryId',
-          builder: (_, _) => const Scaffold(body: Text('detail-stub')),
+          builder: (context, _) => Scaffold(
+            body: Column(
+              children: [
+                const Text('detail-stub'),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('back'),
+                ),
+              ],
+            ),
+          ),
         ),
         GoRoute(
           path: '/auth/otp',
@@ -99,6 +109,21 @@ void main() {
   });
 
   testWidgets(
+    'a non-network failure shows a dedicated "messages" error, not the '
+    'unrelated catalog listings error copy',
+    (tester) async {
+      final repository = _FakeInquiriesRepository(
+        Future.value(const Failure(UnexpectedFailure())),
+      );
+      await pumpScreen(tester, repository);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mesajları yükləmək mümkün olmadı'), findsOneWidget);
+      expect(find.text('Elanları yükləmək mümkün olmadı'), findsNothing);
+    },
+  );
+
+  testWidgets(
     'renders threads and navigates to the thread on tap',
     (tester) async {
       const thread = InquiryThread(
@@ -133,6 +158,48 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('detail-stub'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'an unread thread stops showing bold + a dot once the user returns '
+    'from reading it — previously the list kept the stale unread look '
+    'after popping back from the detail screen',
+    (tester) async {
+      const thread = InquiryThread(
+        id: 7,
+        role: InquiryRole.buyer,
+        messages: [],
+        read: false,
+        canSend: true,
+        awaitingYourReply: true,
+        contactName: 'Elvin',
+        listingTitle: 'Toyota Camry 2026',
+        preview: 'Salam',
+      );
+      final repository = _FakeInquiriesRepository(
+        Future.value(
+          const Success(
+            InquiryPage(
+              items: [thread],
+              page: 0,
+              hasNextPage: false,
+              totalItems: 1,
+            ),
+          ),
+        ),
+      );
+      await pumpScreen(tester, repository);
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.circle), findsOneWidget);
+
+      await tester.tap(find.text('Elvin'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('back'));
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.circle), findsNothing);
     },
   );
 }

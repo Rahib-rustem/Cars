@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
@@ -174,6 +177,67 @@ void main() {
   );
 
   testWidgets(
+    'shows a content-shaped skeleton while loading — a bare spinner '
+    'reserved almost no height, so the static sign-out button below it '
+    'visibly jumped down once the real content replaced it',
+    (tester) async {
+      final auth = SessionController(_Auth())
+        ..authenticated(const AuthUser(id: 1, phone: '+994501234567'));
+      final pending = Completer<Result<AccountProfile>>();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sessionControllerProvider.overrideWith((ref) => auth),
+            pushLifecycleCoordinatorProvider.overrideWith(
+              (ref) => PushLifecycleCoordinator(
+                session: auth,
+                messaging: _Messaging(),
+                devices: _Devices(),
+                locale: () => 'az',
+              ),
+            ),
+            profileControllerProvider.overrideWith(
+              (ref) => ProfileController(_StallingProfileRepository(pending))
+                ..load(),
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const ProfileScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byType(ShimmerBox), findsWidgets);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      // The sign-out button is already in its final place even before the
+      // profile resolves — the skeleton reserves the space above it.
+      expect(find.text('Çıxış et'), findsOneWidget);
+
+      pending.complete(
+        const Success(
+          AccountProfile(
+            id: 1,
+            phone: '+994501234567',
+            role: 'BUYER',
+            activeListings: 0,
+            pendingListings: 0,
+            totalListings: 0,
+            canDeleteAccount: true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShimmerBox), findsNothing);
+    },
+  );
+
+  testWidgets(
     'a sign-out action sits at the bottom of the profile screen — moved '
     'here from Home — and tapping it revokes push and ends the session',
     (tester) async {
@@ -198,6 +262,25 @@ void main() {
       expect(session.status, SessionStatus.anonymous);
     },
   );
+}
+
+final class _StallingProfileRepository implements ProfileRepository {
+  _StallingProfileRepository(this._pending);
+
+  final Completer<Result<AccountProfile>> _pending;
+
+  @override
+  Future<Result<AccountProfile>> getProfile() => _pending.future;
+
+  @override
+  Future<Result<AccountProfile>> updateProfile(AccountProfileDraft draft) =>
+      _pending.future;
+
+  @override
+  Future<Result<void>> sendDeletionOtp() async => const Success(null);
+
+  @override
+  Future<Result<void>> deleteAccount(String code) async => const Success(null);
 }
 
 final class _FakeProfileRepository implements ProfileRepository {

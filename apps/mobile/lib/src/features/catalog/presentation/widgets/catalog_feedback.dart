@@ -93,10 +93,59 @@ class CatalogSkeleton extends StatelessWidget {
             crossAxisSpacing: AppSpacing.md,
             mainAxisExtent: width >= 700 ? 270 : 238,
           ),
-          itemBuilder: (context, index) =>
-              const ShimmerBox(borderRadius: AppRadii.lg),
+          itemBuilder: (context, index) => const CatalogSkeletonCard(),
         );
       },
+    ),
+  );
+}
+
+/// Mirrors [CatalogListingCard]'s own layout — a photo area on top, then a
+/// price line, a title line, a metadata line and a location line — instead
+/// of a single flat rounded rectangle that read as an empty placeholder box
+/// rather than "a car card is coming".
+class CatalogSkeletonCard extends StatelessWidget {
+  const CatalogSkeletonCard({super.key});
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surface,
+      borderRadius: BorderRadius.circular(AppRadii.md),
+      border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+      boxShadow: AppShadows.card,
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadii.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const AspectRatio(aspectRatio: 4 / 3, child: ShimmerBox()),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.sm,
+                AppSpacing.xs,
+                AppSpacing.sm,
+                AppSpacing.sm,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const ShimmerBox(height: 18, width: 90),
+                  const SizedBox(height: AppSpacing.xxs),
+                  const ShimmerBox(height: 14, width: 130),
+                  const SizedBox(height: AppSpacing.xxs),
+                  const ShimmerBox(height: 12, width: 80),
+                  const Spacer(),
+                  const ShimmerBox(height: 11, width: 60),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }

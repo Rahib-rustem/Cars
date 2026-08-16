@@ -136,7 +136,7 @@ class _NotificationsListScreenState
         icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,
         title: failure is NetworkFailure
             ? context.l10n.catalogOfflineTitle
-            : context.l10n.catalogErrorTitle,
+            : context.l10n.notificationsErrorTitle,
         actionLabel: context.l10n.catalogRetry,
         onAction: _load,
       );

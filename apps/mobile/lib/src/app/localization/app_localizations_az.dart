@@ -541,6 +541,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get inquiriesTitle => 'Mesajlar';
 
   @override
+  String get inquiriesErrorTitle => 'Mesajları yükləmək mümkün olmadı';
+
+  @override
   String get inquiriesEmpty => 'Hələ mesajınız yoxdur';
 
   @override
@@ -908,6 +911,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get notificationsListTitle => 'Bildirişlər';
+
+  @override
+  String get notificationsErrorTitle => 'Bildirişləri yükləmək mümkün olmadı';
 
   @override
   String get notificationsMarkAllRead => 'Hamısını oxunmuş et';

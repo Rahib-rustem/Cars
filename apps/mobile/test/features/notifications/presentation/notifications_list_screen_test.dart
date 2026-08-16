@@ -86,6 +86,21 @@ void main() {
   });
 
   testWidgets(
+    'a non-network failure shows a dedicated "notifications" error, not '
+    'the unrelated catalog listings error copy',
+    (tester) async {
+      await pumpScreen(
+        tester,
+        _FakeNotificationsRepository(const Failure(UnexpectedFailure())),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bildirişləri yükləmək mümkün olmadı'), findsOneWidget);
+      expect(find.text('Elanları yükləmək mümkün olmadı'), findsNothing);
+    },
+  );
+
+  testWidgets(
     'renders unread notifications bold with a dot, tapping one marks it '
     'read and shows "mark all read" only while something is still unread',
     (tester) async {

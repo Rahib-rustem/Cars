@@ -540,6 +540,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inquiriesTitle => 'Messages';
 
   @override
+  String get inquiriesErrorTitle => 'Unable to load messages';
+
+  @override
   String get inquiriesEmpty => 'You do not have any messages yet';
 
   @override
@@ -912,6 +915,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsListTitle => 'Notifications';
+
+  @override
+  String get notificationsErrorTitle => 'Unable to load notifications';
 
   @override
   String get notificationsMarkAllRead => 'Mark all as read';

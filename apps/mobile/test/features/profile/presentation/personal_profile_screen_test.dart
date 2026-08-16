@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/core/telemetry/telemetry_consent_store.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
@@ -26,6 +29,55 @@ import 'package:avtoline_mobile/src/features/profile/presentation/profile_contro
 import 'package:avtoline_mobile/src/features/profile/presentation/personal_profile_screen.dart';
 
 void main() {
+  testWidgets(
+    'shows a content-shaped skeleton, not a bare spinner, while the '
+    'personal profile is loading',
+    (tester) async {
+      final session = SessionController(_Auth())
+        ..authenticated(const AuthUser(id: 1, phone: '+994501234567'));
+      final pending = Completer<Result<AccountProfile>>();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sessionControllerProvider.overrideWith((ref) => session),
+            profileControllerProvider.overrideWith(
+              (ref) => ProfileController(_StallingProfileRepository(pending))
+                ..load(),
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const PersonalProfileScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byType(ShimmerBox), findsWidgets);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      pending.complete(
+        const Success(
+          AccountProfile(
+            id: 42,
+            phone: '+994501234567',
+            role: 'buyer',
+            activeListings: 0,
+            pendingListings: 0,
+            totalListings: 0,
+            canDeleteAccount: true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShimmerBox), findsNothing);
+    },
+  );
+
   testWidgets(
     'shows the name/email form and deleting the account revokes push, '
     'clears drafts/consent and lands on home',
@@ -113,6 +165,25 @@ class _HomeStub extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       const Scaffold(body: Center(child: Text('home-stub')));
+}
+
+final class _StallingProfileRepository implements ProfileRepository {
+  _StallingProfileRepository(this._pending);
+
+  final Completer<Result<AccountProfile>> _pending;
+
+  @override
+  Future<Result<AccountProfile>> getProfile() => _pending.future;
+
+  @override
+  Future<Result<AccountProfile>> updateProfile(AccountProfileDraft draft) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<void>> sendDeletionOtp() => throw UnimplementedError();
+
+  @override
+  Future<Result<void>> deleteAccount(String code) => throw UnimplementedError();
 }
 
 final class _FakeProfileRepository implements ProfileRepository {

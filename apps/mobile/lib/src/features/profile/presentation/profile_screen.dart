@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/features/profile/domain/account_profile.dart';
@@ -38,7 +39,7 @@ class ProfileScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(AppSpacing.lg),
             children: [
               if (controller.loading && controller.profile == null)
-                const Center(child: CircularProgressIndicator())
+                const _ProfileSkeleton()
               else if (controller.profile
                   case final AccountProfile profile) ...[
                 if (profile.isDealer) ...[
@@ -111,6 +112,77 @@ class ProfileScreen extends ConsumerWidget {
         'network.unavailable' => context.l10n.profileNetworkError,
         _ => context.l10n.profileSaveError,
       };
+}
+
+/// Shaped like the eventual content (identity/entry card + stats card +
+/// tool card) so the static "Çıxış et" button below doesn't jump down once
+/// the profile loads — a bare spinner reserved almost no height, so the
+/// button visibly popped from near the top of the screen down to its real
+/// position the moment the real content replaced it.
+class _ProfileSkeleton extends StatelessWidget {
+  const _ProfileSkeleton();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              children: [
+                const ShimmerBox(width: 24, height: 24, borderRadius: AppRadii.sm),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: const [
+                      ShimmerBox(height: 16, width: 160),
+                      SizedBox(height: AppSpacing.xs),
+                      ShimmerBox(height: 12, width: 100),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                for (var i = 0; i < 3; i++)
+                  const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ShimmerBox(height: 20, width: 32),
+                      SizedBox(height: AppSpacing.xs),
+                      ShimmerBox(height: 12, width: 60),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Card(
+          child: ListTile(
+            leading: const ShimmerBox(
+              width: 24,
+              height: 24,
+              borderRadius: AppRadii.sm,
+            ),
+            title: const ShimmerBox(height: 14, width: 120),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// The mobile app previously showed zero indication of business status —

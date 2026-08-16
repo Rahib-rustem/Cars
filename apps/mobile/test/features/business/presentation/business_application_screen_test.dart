@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
@@ -26,6 +28,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     required BusinessApplicationRepository repository,
+    CatalogRepository catalog = const _FakeCatalog(),
   }) async {
     tester.view.physicalSize = const Size(400, 2400);
     tester.view.devicePixelRatio = 1;
@@ -39,7 +42,7 @@ void main() {
       ProviderScope(
         overrides: [
           businessApplicationRepositoryProvider.overrideWithValue(repository),
-          catalogRepositoryProvider.overrideWithValue(const _FakeCatalog()),
+          catalogRepositoryProvider.overrideWithValue(catalog),
           sessionControllerProvider.overrideWith((ref) => session),
         ],
         child: MaterialApp(
@@ -92,6 +95,76 @@ void main() {
 
       expect(find.text('Daxil ol'), findsOneWidget);
       expect(find.text('Şirkət adı'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'shows a content-shaped skeleton, not a bare spinner, while the '
+    'existing application is loading',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final session = SessionController(_UnusedAuthRepository())
+        ..authenticated(const AuthUser(id: 1, phone: '+994501234567'));
+      final pending = Completer<Result<BusinessApplication?>>();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            businessApplicationRepositoryProvider.overrideWithValue(
+              _StallingRepository(pending),
+            ),
+            catalogRepositoryProvider.overrideWithValue(const _FakeCatalog()),
+            sessionControllerProvider.overrideWith((ref) => session),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const BusinessApplicationScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byType(ShimmerBox), findsWidgets);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      pending.complete(const Success(null));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShimmerBox), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'the importer makes picker shows placeholder pills, not a thin '
+    'progress bar, while the make list loads — a bare LinearProgressIndicator '
+    'reserved too little height and the Documents section below it jumped',
+    (tester) async {
+      final pending = Completer<Result<List<VehicleOption>>>();
+      await pump(
+        tester,
+        repository: _FakeRepository(),
+        catalog: _StallingCatalog(pending),
+      );
+
+      await tester.tap(find.text('İdxalçı'));
+      await tester.pump();
+
+      expect(find.byType(ShimmerBox), findsWidgets);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+
+      pending.complete(
+        const Success([VehicleOption(id: 'bmw', name: 'BMW')]),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ShimmerBox), findsNothing);
+      expect(find.text('BMW'), findsOneWidget);
     },
   );
 
@@ -216,6 +289,53 @@ final class _FakeCatalog implements CatalogRepository {
   }) {
     throw UnimplementedError();
   }
+}
+
+final class _StallingCatalog implements CatalogRepository {
+  _StallingCatalog(this._pending);
+
+  final Completer<Result<List<VehicleOption>>> _pending;
+
+  @override
+  Future<Result<List<VehicleOption>>> getMakes() => _pending.future;
+
+  @override
+  Future<Result<List<VehicleOption>>> getModels(String makeId) async =>
+      const Success([]);
+
+  @override
+  Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();
+
+  @override
+  Future<Result<String>> revealContactPhone(int id) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<CatalogPage>> getListings({
+    CatalogFilter filter = const CatalogFilter(),
+    int page = 0,
+    int size = 20,
+  }) => throw UnimplementedError();
+}
+
+final class _StallingRepository implements BusinessApplicationRepository {
+  _StallingRepository(this._pending);
+
+  final Completer<Result<BusinessApplication?>> _pending;
+
+  @override
+  Future<Result<BusinessApplication?>> getApplication() => _pending.future;
+
+  @override
+  Future<Result<BusinessApplication>> submit(BusinessApplicationDraft draft) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<String>> uploadDocument(File file) =>
+      throw UnimplementedError();
 }
 
 final class _FakeRepository implements BusinessApplicationRepository {
