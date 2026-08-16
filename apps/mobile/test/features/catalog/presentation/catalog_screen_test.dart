@@ -141,6 +141,59 @@ void main() {
     expect(find.text('Axtar'), findsOneWidget);
   });
 
+  testWidgets(
+    'scrolling near the bottom loads the next page automatically — no '
+    'load-more button exists to tap',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      CatalogListing item(int id) =>
+          CatalogListing(id: id, make: 'BMW', model: '$id');
+      final repository = _FakeCatalogRepository([
+        Success(
+          CatalogPage(
+            items: List.generate(20, item),
+            page: 0,
+            totalPages: 2,
+            totalItems: 21,
+            hasNextPage: true,
+          ),
+        ),
+        Success(
+          CatalogPage(
+            items: [item(20)],
+            page: 1,
+            totalPages: 2,
+            totalItems: 21,
+            hasNextPage: false,
+          ),
+        ),
+      ]);
+
+      await _pumpCatalog(tester, repository);
+      expect(repository.callCount, 1);
+      expect(find.byType(FilledButton), findsNothing);
+      expect(find.text('Daha çox göstər'), findsNothing);
+
+      final scrollable = tester.state<ScrollableState>(
+        find.byType(Scrollable).first,
+      );
+      scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
+      await tester.pumpAndSettle();
+
+      expect(repository.callCount, 2);
+      // The new page grew the scrollable content — jump again to bring the
+      // newly-appended last item into the built/visible range.
+      scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
+      await tester.pumpAndSettle();
+
+      expect(find.text('BMW 20'), findsOneWidget);
+      expect(find.byType(FilledButton), findsNothing);
+    },
+  );
+
   testWidgets('offline state retries successfully', (tester) async {
     final repository = _FakeCatalogRepository([
       const Failure(NetworkFailure()),

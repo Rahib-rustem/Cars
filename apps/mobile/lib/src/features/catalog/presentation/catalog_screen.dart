@@ -22,17 +22,22 @@ class CatalogScreen extends ConsumerStatefulWidget {
 
 class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   late final CatalogController _controller;
+  final _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
     _controller = CatalogController(ref.read(catalogRepositoryProvider))
       ..addListener(_refresh);
+    _scrollController.addListener(_maybeLoadMore);
     Future<void>.microtask(_controller.loadFirstPage);
   }
 
   @override
   void dispose() {
+    _scrollController
+      ..removeListener(_maybeLoadMore)
+      ..dispose();
     _controller
       ..removeListener(_refresh)
       ..dispose();
@@ -41,6 +46,19 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
 
   void _refresh() {
     if (mounted) setState(() {});
+  }
+
+  // Fires while the user is still scrolling, well before the bottom is
+  // reached, so the next page is already loading by the time they arrive —
+  // no visible "load more" tap required.
+  static const _loadMoreThreshold = 600.0;
+
+  void _maybeLoadMore() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (position.pixels >= position.maxScrollExtent - _loadMoreThreshold) {
+      _controller.loadMore();
+    }
   }
 
   Future<void> _openFilters() async {
@@ -99,6 +117,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     return RefreshIndicator(
       onRefresh: _controller.loadFirstPage,
       child: CustomScrollView(
+        controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverToBoxAdapter(
@@ -141,28 +160,24 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               },
             ),
           ),
-          if (catalog.hasNextPage) SliverToBoxAdapter(child: _loadMoreButton()),
+          if (_controller.loadingMore)
+            SliverToBoxAdapter(child: _loadMoreIndicator()),
         ],
       ),
     );
   }
 
-  Widget _loadMoreButton() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        0,
-        AppSpacing.md,
-        AppSpacing.lg,
-      ),
-      child: FilledButton.tonal(
-        onPressed: _controller.loadingMore ? null : _controller.loadMore,
-        child: _controller.loadingMore
-            ? const SizedBox.square(
-                dimension: 22,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : Text(context.l10n.catalogLoadMore),
+  // Purely a loading signal, not a tappable control — the next page is
+  // already fetching by the time this appears (triggered by scroll
+  // position in _maybeLoadMore, well before the user reaches the bottom).
+  Widget _loadMoreIndicator() {
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+      child: Center(
+        child: SizedBox.square(
+          dimension: 22,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
       ),
     );
   }
