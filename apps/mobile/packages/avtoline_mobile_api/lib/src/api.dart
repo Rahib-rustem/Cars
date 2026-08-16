@@ -19,6 +19,7 @@ import 'package:avtoline_mobile_api/src/api/mobile_favorites_controller_api.dart
 import 'package:avtoline_mobile_api/src/api/mobile_inquiry_controller_api.dart';
 import 'package:avtoline_mobile_api/src/api/mobile_listings_api.dart';
 import 'package:avtoline_mobile_api/src/api/mobile_media_api.dart';
+import 'package:avtoline_mobile_api/src/api/mobile_notifications_api.dart';
 
 class AvtolineMobileApi {
   static const String basePath = r'http://localhost';
@@ -159,5 +160,11 @@ class AvtolineMobileApi {
   /// by doing that all interceptors will not be executed
   MobileMediaApi getMobileMediaApi() {
     return MobileMediaApi(dio);
+  }
+
+  /// Get MobileNotificationsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  MobileNotificationsApi getMobileNotificationsApi() {
+    return MobileNotificationsApi(dio);
   }
 }

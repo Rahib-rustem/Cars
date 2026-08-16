@@ -312,6 +312,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailSpecifications => 'Specifications';
 
   @override
+  String get catalogSimilarListings => 'Similar listings';
+
+  @override
   String get detailSeller => 'Seller';
 
   @override
@@ -906,6 +909,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsEnable => 'Enable notifications';
+
+  @override
+  String get notificationsListTitle => 'Notifications';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all as read';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications';
 
   @override
   String get notificationsEnabled => 'Notifications are enabled';

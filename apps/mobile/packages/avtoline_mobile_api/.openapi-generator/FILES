@@ -46,6 +46,9 @@ doc/MobileListingPageResponse.md
 doc/MobileListingPolicyResponse.md
 doc/MobileListingsApi.md
 doc/MobileMediaApi.md
+doc/MobileNotificationPageResponse.md
+doc/MobileNotificationResponse.md
+doc/MobileNotificationsApi.md
 doc/MobileOtpVerifyRequest.md
 doc/MobileRefreshRequest.md
 doc/MobileTokenResponse.md
@@ -90,6 +93,7 @@ lib/src/api/mobile_favorites_controller_api.dart
 lib/src/api/mobile_inquiry_controller_api.dart
 lib/src/api/mobile_listings_api.dart
 lib/src/api/mobile_media_api.dart
+lib/src/api/mobile_notifications_api.dart
 lib/src/auth/api_key_auth.dart
 lib/src/auth/auth.dart
 lib/src/auth/basic_auth.dart
@@ -127,6 +131,8 @@ lib/src/model/mobile_dealer_profile_response.dart
 lib/src/model/mobile_inquiry_page_response.dart
 lib/src/model/mobile_listing_page_response.dart
 lib/src/model/mobile_listing_policy_response.dart
+lib/src/model/mobile_notification_page_response.dart
+lib/src/model/mobile_notification_response.dart
 lib/src/model/mobile_otp_verify_request.dart
 lib/src/model/mobile_refresh_request.dart
 lib/src/model/mobile_token_response.dart
@@ -201,6 +207,9 @@ test/mobile_listing_page_response_test.dart
 test/mobile_listing_policy_response_test.dart
 test/mobile_listings_api_test.dart
 test/mobile_media_api_test.dart
+test/mobile_notification_page_response_test.dart
+test/mobile_notification_response_test.dart
+test/mobile_notifications_api_test.dart
 test/mobile_otp_verify_request_test.dart
 test/mobile_refresh_request_test.dart
 test/mobile_token_response_test.dart

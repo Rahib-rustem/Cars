@@ -312,6 +312,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailSpecifications => 'Xüsusiyyətlər';
 
   @override
+  String get catalogSimilarListings => 'Oxşar elanlar';
+
+  @override
   String get detailSeller => 'Satıcı';
 
   @override
@@ -902,6 +905,15 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get notificationsEnable => 'Bildirişləri aktiv et';
+
+  @override
+  String get notificationsListTitle => 'Bildirişlər';
+
+  @override
+  String get notificationsMarkAllRead => 'Hamısını oxunmuş et';
+
+  @override
+  String get notificationsEmptyTitle => 'Bildiriş yoxdur';
 
   @override
   String get notificationsEnabled => 'Bildirişlər aktivdir';

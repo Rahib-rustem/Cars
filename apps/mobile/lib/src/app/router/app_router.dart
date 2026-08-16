@@ -21,6 +21,7 @@ import 'package:avtoline_mobile/src/features/salon/presentation/salon_screen.dar
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_preview_screen.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_screen.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -202,6 +203,15 @@ class LegalRoute extends GoRouteData with $LegalRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const LegalScreen();
+}
+
+@TypedGoRoute<NotificationsRoute>(path: '/notifications')
+class NotificationsRoute extends GoRouteData with $NotificationsRoute {
+  const NotificationsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const NotificationsListScreen();
 }
 
 class CreateListingRoute extends GoRouteData with $CreateListingRoute {

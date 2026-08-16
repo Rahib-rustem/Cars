@@ -137,6 +137,8 @@ public class SecurityConfig {
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/account", "/api/mobile/v1/account/**")
                         .authenticated();
+                auth.requestMatchers("/api/mobile/v1/notifications", "/api/mobile/v1/notifications/**")
+                        .authenticated();
                 auth.requestMatchers("/api/mobile/v1/listings", "/api/mobile/v1/listings/**")
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/dealer/me/importer-application")

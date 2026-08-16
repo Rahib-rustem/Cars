@@ -8,6 +8,8 @@ import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.da
 import 'package:avtoline_mobile/src/features/notifications/application/push_lifecycle_coordinator.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/push_permission.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_providers.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_unread_badge_controller.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -17,7 +19,20 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionControllerProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.appTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.appTitle),
+        actions: [
+          if (session.status == SessionStatus.authenticated) ...[
+            Center(
+              child: Text(
+                session.user!.phone,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+            const _NotificationBell(),
+          ],
+        ],
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Center(
@@ -34,7 +49,7 @@ class HomeScreen extends ConsumerWidget {
                     Text(
                       context.l10n.homeHeadline,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium,
+                      style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
@@ -85,11 +100,6 @@ class HomeScreen extends ConsumerWidget {
                         label: Text(context.l10n.profileTitle),
                       ),
                       const SizedBox(height: AppSpacing.sm),
-                      Text(
-                        context.l10n.authSignedInAs(session.user!.phone),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
                       _PushPermissionStatus(
                         coordinator: ref.read(pushLifecycleCoordinatorProvider),
                       ),
@@ -117,6 +127,29 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _NotificationBell extends ConsumerWidget {
+  const _NotificationBell();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final badge = ref.watch(notificationsUnreadBadgeControllerProvider);
+    final icon = const Icon(Icons.notifications_outlined);
+    final bell = switch (badge.mode) {
+      NotificationsBadgeMode.none => icon,
+      NotificationsBadgeMode.dot => Badge(child: icon),
+      NotificationsBadgeMode.count => Badge(
+        label: Text(badge.count > 99 ? '99+' : '${badge.count}'),
+        child: icon,
+      ),
+    };
+    return IconButton(
+      tooltip: context.l10n.notificationsListTitle,
+      icon: bell,
+      onPressed: () => const NotificationsRoute().push<void>(context),
     );
   }
 }

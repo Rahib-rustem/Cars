@@ -12,6 +12,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_provid
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_controller.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_share_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_detail_sections.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_similar_listings.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
@@ -249,6 +250,8 @@ class _DetailContent extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         CatalogDetailExtras(extras: detail.extras),
+        const SizedBox(height: AppSpacing.md),
+        CatalogSimilarListings(detail: detail, repository: repository),
         const SizedBox(height: AppSpacing.xxl),
       ],
     );

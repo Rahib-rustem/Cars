@@ -20,6 +20,7 @@ export 'package:avtoline_mobile_api/src/api/mobile_favorites_controller_api.dart
 export 'package:avtoline_mobile_api/src/api/mobile_inquiry_controller_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_listings_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_media_api.dart';
+export 'package:avtoline_mobile_api/src/api/mobile_notifications_api.dart';
 
 export 'package:avtoline_mobile_api/src/model/account_profile_update_request.dart';
 export 'package:avtoline_mobile_api/src/model/account_summary_response.dart';
@@ -52,6 +53,8 @@ export 'package:avtoline_mobile_api/src/model/mobile_dealer_profile_response.dar
 export 'package:avtoline_mobile_api/src/model/mobile_inquiry_page_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_listing_page_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_listing_policy_response.dart';
+export 'package:avtoline_mobile_api/src/model/mobile_notification_page_response.dart';
+export 'package:avtoline_mobile_api/src/model/mobile_notification_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_otp_verify_request.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_refresh_request.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_token_response.dart';

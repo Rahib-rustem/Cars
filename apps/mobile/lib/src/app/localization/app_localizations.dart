@@ -694,6 +694,12 @@ abstract class AppLocalizations {
   /// **'Xüsusiyyətlər'**
   String get detailSpecifications;
 
+  /// No description provided for @catalogSimilarListings.
+  ///
+  /// In az, this message translates to:
+  /// **'Oxşar elanlar'**
+  String get catalogSimilarListings;
+
   /// No description provided for @detailSeller.
   ///
   /// In az, this message translates to:
@@ -1815,6 +1821,24 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bildirişləri aktiv et'**
   String get notificationsEnable;
+
+  /// No description provided for @notificationsListTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildirişlər'**
+  String get notificationsListTitle;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısını oxunmuş et'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bildiriş yoxdur'**
+  String get notificationsEmptyTitle;
 
   /// No description provided for @notificationsEnabled.
   ///

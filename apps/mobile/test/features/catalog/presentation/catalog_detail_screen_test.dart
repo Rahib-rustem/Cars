@@ -598,9 +598,15 @@ final class _PendingDetailRepository implements CatalogRepository {
     CatalogFilter filter = const CatalogFilter(),
     int page = 0,
     int size = 20,
-  }) {
-    throw UnimplementedError();
-  }
+  }) async => const Success(
+    CatalogPage(
+      items: [],
+      page: 0,
+      totalPages: 0,
+      totalItems: 0,
+      hasNextPage: false,
+    ),
+  );
 }
 
 final class _DetailRepository implements CatalogRepository {
@@ -630,7 +636,13 @@ final class _DetailRepository implements CatalogRepository {
     CatalogFilter filter = const CatalogFilter(),
     int page = 0,
     int size = 20,
-  }) {
-    throw UnimplementedError();
-  }
+  }) async => const Success(
+    CatalogPage(
+      items: [],
+      page: 0,
+      totalPages: 0,
+      totalItems: 0,
+      hasNextPage: false,
+    ),
+  );
 }

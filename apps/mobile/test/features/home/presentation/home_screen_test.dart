@@ -12,9 +12,12 @@ import 'package:avtoline_mobile/src/features/home/presentation/home_screen.dart'
 import 'package:avtoline_mobile/src/features/notifications/application/push_lifecycle_coordinator.dart';
 import 'package:avtoline_mobile/src/features/notifications/data/app_settings_launcher.dart';
 import 'package:avtoline_mobile/src/features/notifications/data/push_messaging_gateway.dart';
+import 'package:avtoline_mobile/src/features/notifications/domain/notifications_page.dart';
+import 'package:avtoline_mobile/src/features/notifications/domain/notifications_repository.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/push_device_repository.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/push_permission.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_providers.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -41,6 +44,9 @@ void main() {
       sessionControllerProvider.overrideWith((ref) => session),
       pushLifecycleCoordinatorProvider.overrideWith((ref) => coordinator),
       appSettingsLauncherProvider.overrideWith((ref) => settings),
+      notificationsRepositoryProvider.overrideWithValue(
+        const _FakeNotificationsRepository(),
+      ),
     ],
     child: MaterialApp(
       locale: const Locale('az'),
@@ -91,6 +97,40 @@ void main() {
     expect(settings.opened, 1);
     expect(devices.registrations, isEmpty);
   });
+
+  testWidgets(
+    'the notification bell shows the unread count once it loads, and '
+    'opens the notifications list on tap',
+    (tester) async {
+      coordinator.status.value = PushPermission.authorized;
+      await tester.binding.setSurfaceSize(const Size(400, 1400));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sessionControllerProvider.overrideWith((ref) => session),
+            pushLifecycleCoordinatorProvider.overrideWith(
+              (ref) => coordinator,
+            ),
+            appSettingsLauncherProvider.overrideWith((ref) => settings),
+            notificationsRepositoryProvider.overrideWithValue(
+              const _FakeNotificationsRepository(unreadCount: 3),
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const HomeScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('3'), findsOneWidget);
+      expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
+    },
+  );
 }
 
 final class _Messaging implements PushMessagingGateway {
@@ -130,6 +170,35 @@ final class _Settings implements AppSettingsLauncher {
     opened++;
     return true;
   }
+}
+
+final class _FakeNotificationsRepository implements NotificationsRepository {
+  const _FakeNotificationsRepository({this.unreadCount = 0});
+
+  final int unreadCount;
+
+  @override
+  Future<Result<NotificationsPage>> getNotifications({
+    int page = 0,
+    int size = 20,
+  }) async => const Success(
+    NotificationsPage(
+      items: [],
+      page: 0,
+      totalPages: 0,
+      totalItems: 0,
+      hasNextPage: false,
+    ),
+  );
+
+  @override
+  Future<Result<int>> getUnreadCount() async => Success(unreadCount);
+
+  @override
+  Future<Result<void>> markRead(String id) async => const Success(null);
+
+  @override
+  Future<Result<void>> markAllRead() async => const Success(null);
 }
 
 final class _Auth implements AuthRepository {

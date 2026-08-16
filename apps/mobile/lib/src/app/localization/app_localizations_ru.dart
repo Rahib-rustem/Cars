@@ -313,6 +313,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailSpecifications => 'Характеристики';
 
   @override
+  String get catalogSimilarListings => 'Похожие объявления';
+
+  @override
   String get detailSeller => 'Продавец';
 
   @override
@@ -908,6 +911,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notificationsEnable => 'Включить уведомления';
+
+  @override
+  String get notificationsListTitle => 'Уведомления';
+
+  @override
+  String get notificationsMarkAllRead => 'Отметить все прочитанными';
+
+  @override
+  String get notificationsEmptyTitle => 'Нет уведомлений';
 
   @override
   String get notificationsEnabled => 'Уведомления включены';

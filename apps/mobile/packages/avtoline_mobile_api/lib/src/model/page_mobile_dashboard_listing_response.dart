@@ -21,15 +21,15 @@ part 'page_mobile_dashboard_listing_response.g.dart';
 class PageMobileDashboardListingResponse {
   /// Returns a new [PageMobileDashboardListingResponse] instance.
   PageMobileDashboardListingResponse({
+    this.totalElements,
+
     this.totalPages,
 
-    this.totalElements,
+    this.numberOfElements,
 
     this.first,
 
     this.last,
-
-    this.numberOfElements,
 
     this.pageable,
 
@@ -44,20 +44,20 @@ class PageMobileDashboardListingResponse {
     this.empty,
   });
 
+  @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
+  final int? totalElements;
+
   @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
   final int? totalPages;
 
-  @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
-  final int? totalElements;
+  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
+  final int? numberOfElements;
 
   @JsonKey(name: r'first', required: false, includeIfNull: false)
   final bool? first;
 
   @JsonKey(name: r'last', required: false, includeIfNull: false)
   final bool? last;
-
-  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
-  final int? numberOfElements;
 
   @JsonKey(name: r'pageable', required: false, includeIfNull: false)
   final PageableObject? pageable;
@@ -81,11 +81,11 @@ class PageMobileDashboardListingResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PageMobileDashboardListingResponse &&
-          other.totalPages == totalPages &&
           other.totalElements == totalElements &&
+          other.totalPages == totalPages &&
+          other.numberOfElements == numberOfElements &&
           other.first == first &&
           other.last == last &&
-          other.numberOfElements == numberOfElements &&
           other.pageable == pageable &&
           other.size == size &&
           other.content == content &&
@@ -95,11 +95,11 @@ class PageMobileDashboardListingResponse {
 
   @override
   int get hashCode =>
-      totalPages.hashCode +
       totalElements.hashCode +
+      totalPages.hashCode +
+      numberOfElements.hashCode +
       first.hashCode +
       last.hashCode +
-      numberOfElements.hashCode +
       pageable.hashCode +
       size.hashCode +
       content.hashCode +
