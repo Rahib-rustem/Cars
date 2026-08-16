@@ -81,6 +81,10 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
 
   MobileCatalogDetailResponse dealerVerified(bool? dealerVerified);
 
+  MobileCatalogDetailResponse contactName(String? contactName);
+
+  MobileCatalogDetailResponse ownerName(String? ownerName);
+
   MobileCatalogDetailResponse slug(String? slug);
 
   MobileCatalogDetailResponse media(List<MobileCatalogMediaResponse>? media);
@@ -128,6 +132,8 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     String? dealerName,
     String? dealerSlug,
     bool? dealerVerified,
+    String? contactName,
+    String? ownerName,
     String? slug,
     List<MobileCatalogMediaResponse>? media,
   });
@@ -275,6 +281,14 @@ class _$MobileCatalogDetailResponseCWProxyImpl
       this(dealerVerified: dealerVerified);
 
   @override
+  MobileCatalogDetailResponse contactName(String? contactName) =>
+      this(contactName: contactName);
+
+  @override
+  MobileCatalogDetailResponse ownerName(String? ownerName) =>
+      this(ownerName: ownerName);
+
+  @override
   MobileCatalogDetailResponse slug(String? slug) => this(slug: slug);
 
   @override
@@ -325,6 +339,8 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? dealerName = const $CopyWithPlaceholder(),
     Object? dealerSlug = const $CopyWithPlaceholder(),
     Object? dealerVerified = const $CopyWithPlaceholder(),
+    Object? contactName = const $CopyWithPlaceholder(),
+    Object? ownerName = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
     Object? media = const $CopyWithPlaceholder(),
   }) {
@@ -473,6 +489,14 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.dealerVerified
           // ignore: cast_nullable_to_non_nullable
           : dealerVerified as bool?,
+      contactName: contactName == const $CopyWithPlaceholder()
+          ? _value.contactName
+          // ignore: cast_nullable_to_non_nullable
+          : contactName as String?,
+      ownerName: ownerName == const $CopyWithPlaceholder()
+          ? _value.ownerName
+          // ignore: cast_nullable_to_non_nullable
+          : ownerName as String?,
       slug: slug == const $CopyWithPlaceholder()
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
@@ -548,6 +572,8 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
     dealerSlug: $checkedConvert('dealerSlug', (v) => v as String?),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
+    contactName: $checkedConvert('contactName', (v) => v as String?),
+    ownerName: $checkedConvert('ownerName', (v) => v as String?),
     slug: $checkedConvert('slug', (v) => v as String?),
     media: $checkedConvert(
       'media',
@@ -603,6 +629,8 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'dealerName': ?instance.dealerName,
   'dealerSlug': ?instance.dealerSlug,
   'dealerVerified': ?instance.dealerVerified,
+  'contactName': ?instance.contactName,
+  'ownerName': ?instance.ownerName,
   'slug': ?instance.slug,
   'media': ?instance.media?.map((e) => e.toJson()).toList(),
 };

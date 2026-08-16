@@ -57,14 +57,15 @@ class CatalogDetailSpecifications extends StatelessWidget {
       title: context.l10n.detailSpecifications,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          // Two columns even on narrow phones: these are short label/value
-          // pairs, so a single-column stack just wastes vertical space.
-          final columns = constraints.maxWidth >= 600 ? 3 : 2;
+          // 3 columns even on narrow phones: these are short label/value
+          // pairs, so 2 columns just wasted horizontal space and pushed
+          // everything below it further down the page.
+          final columns = constraints.maxWidth >= 600 ? 4 : 3;
           final width =
-              (constraints.maxWidth - AppSpacing.sm * (columns - 1)) / columns;
+              (constraints.maxWidth - AppSpacing.xs * (columns - 1)) / columns;
           return Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
             children: [
               for (final item in items)
                 SizedBox(
@@ -134,6 +135,9 @@ class CatalogDetailHighlights extends StatelessWidget {
   }
 }
 
+/// A compact pill rather than a Material [Chip] — Chip's default avatar +
+/// padding pushed credit/barter onto separate lines on narrower phones even
+/// though both labels are short; this reliably keeps 2-3 together on one row.
 class _HighlightChip extends StatelessWidget {
   const _HighlightChip({required this.icon, required this.label});
 
@@ -141,10 +145,35 @@ class _HighlightChip extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => Chip(
-    avatar: Icon(icon, size: 18, color: Theme.of(context).colorScheme.primary),
-    label: Text(label),
-  );
+  Widget build(BuildContext context) {
+    final primary = Theme.of(context).colorScheme.primary;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: primary.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(AppRadii.pill),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xxs,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14, color: primary),
+            const SizedBox(width: AppSpacing.xxs),
+            Text(
+              label,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class CatalogDetailSection extends StatelessWidget {
@@ -184,17 +213,27 @@ class _SpecificationTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.md),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xs,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: Theme.of(context).textTheme.bodySmall),
-            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+            const SizedBox(height: 2),
             Text(
               value,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyLarge,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ],
         ),

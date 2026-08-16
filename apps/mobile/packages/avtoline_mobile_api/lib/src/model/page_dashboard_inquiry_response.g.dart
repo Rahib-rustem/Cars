@@ -7,17 +7,17 @@ part of 'page_dashboard_inquiry_response.dart';
 // **************************************************************************
 
 abstract class _$PageDashboardInquiryResponseCWProxy {
-  PageDashboardInquiryResponse totalElements(int? totalElements);
-
   PageDashboardInquiryResponse totalPages(int? totalPages);
 
-  PageDashboardInquiryResponse pageable(PageableObject? pageable);
+  PageDashboardInquiryResponse totalElements(int? totalElements);
 
   PageDashboardInquiryResponse first(bool? first);
 
   PageDashboardInquiryResponse last(bool? last);
 
   PageDashboardInquiryResponse numberOfElements(int? numberOfElements);
+
+  PageDashboardInquiryResponse pageable(PageableObject? pageable);
 
   PageDashboardInquiryResponse size(int? size);
 
@@ -36,12 +36,12 @@ abstract class _$PageDashboardInquiryResponseCWProxy {
   /// PageDashboardInquiryResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageDashboardInquiryResponse call({
-    int? totalElements,
     int? totalPages,
-    PageableObject? pageable,
+    int? totalElements,
     bool? first,
     bool? last,
     int? numberOfElements,
+    PageableObject? pageable,
     int? size,
     List<DashboardInquiryResponse>? content,
     int? number,
@@ -58,16 +58,12 @@ class _$PageDashboardInquiryResponseCWProxyImpl
   final PageDashboardInquiryResponse _value;
 
   @override
-  PageDashboardInquiryResponse totalElements(int? totalElements) =>
-      this(totalElements: totalElements);
-
-  @override
   PageDashboardInquiryResponse totalPages(int? totalPages) =>
       this(totalPages: totalPages);
 
   @override
-  PageDashboardInquiryResponse pageable(PageableObject? pageable) =>
-      this(pageable: pageable);
+  PageDashboardInquiryResponse totalElements(int? totalElements) =>
+      this(totalElements: totalElements);
 
   @override
   PageDashboardInquiryResponse first(bool? first) => this(first: first);
@@ -78,6 +74,10 @@ class _$PageDashboardInquiryResponseCWProxyImpl
   @override
   PageDashboardInquiryResponse numberOfElements(int? numberOfElements) =>
       this(numberOfElements: numberOfElements);
+
+  @override
+  PageDashboardInquiryResponse pageable(PageableObject? pageable) =>
+      this(pageable: pageable);
 
   @override
   PageDashboardInquiryResponse size(int? size) => this(size: size);
@@ -104,12 +104,12 @@ class _$PageDashboardInquiryResponseCWProxyImpl
   /// PageDashboardInquiryResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageDashboardInquiryResponse call({
-    Object? totalElements = const $CopyWithPlaceholder(),
     Object? totalPages = const $CopyWithPlaceholder(),
-    Object? pageable = const $CopyWithPlaceholder(),
+    Object? totalElements = const $CopyWithPlaceholder(),
     Object? first = const $CopyWithPlaceholder(),
     Object? last = const $CopyWithPlaceholder(),
     Object? numberOfElements = const $CopyWithPlaceholder(),
+    Object? pageable = const $CopyWithPlaceholder(),
     Object? size = const $CopyWithPlaceholder(),
     Object? content = const $CopyWithPlaceholder(),
     Object? number = const $CopyWithPlaceholder(),
@@ -117,18 +117,14 @@ class _$PageDashboardInquiryResponseCWProxyImpl
     Object? empty = const $CopyWithPlaceholder(),
   }) {
     return PageDashboardInquiryResponse(
-      totalElements: totalElements == const $CopyWithPlaceholder()
-          ? _value.totalElements
-          // ignore: cast_nullable_to_non_nullable
-          : totalElements as int?,
       totalPages: totalPages == const $CopyWithPlaceholder()
           ? _value.totalPages
           // ignore: cast_nullable_to_non_nullable
           : totalPages as int?,
-      pageable: pageable == const $CopyWithPlaceholder()
-          ? _value.pageable
+      totalElements: totalElements == const $CopyWithPlaceholder()
+          ? _value.totalElements
           // ignore: cast_nullable_to_non_nullable
-          : pageable as PageableObject?,
+          : totalElements as int?,
       first: first == const $CopyWithPlaceholder()
           ? _value.first
           // ignore: cast_nullable_to_non_nullable
@@ -141,6 +137,10 @@ class _$PageDashboardInquiryResponseCWProxyImpl
           ? _value.numberOfElements
           // ignore: cast_nullable_to_non_nullable
           : numberOfElements as int?,
+      pageable: pageable == const $CopyWithPlaceholder()
+          ? _value.pageable
+          // ignore: cast_nullable_to_non_nullable
+          : pageable as PageableObject?,
       size: size == const $CopyWithPlaceholder()
           ? _value.size
           // ignore: cast_nullable_to_non_nullable
@@ -181,21 +181,21 @@ PageDashboardInquiryResponse _$PageDashboardInquiryResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('PageDashboardInquiryResponse', json, ($checkedConvert) {
   final val = PageDashboardInquiryResponse(
+    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
     totalElements: $checkedConvert(
       'totalElements',
       (v) => (v as num?)?.toInt(),
-    ),
-    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
-    pageable: $checkedConvert(
-      'pageable',
-      (v) =>
-          v == null ? null : PageableObject.fromJson(v as Map<String, dynamic>),
     ),
     first: $checkedConvert('first', (v) => v as bool?),
     last: $checkedConvert('last', (v) => v as bool?),
     numberOfElements: $checkedConvert(
       'numberOfElements',
       (v) => (v as num?)?.toInt(),
+    ),
+    pageable: $checkedConvert(
+      'pageable',
+      (v) =>
+          v == null ? null : PageableObject.fromJson(v as Map<String, dynamic>),
     ),
     size: $checkedConvert('size', (v) => (v as num?)?.toInt()),
     content: $checkedConvert(
@@ -219,12 +219,12 @@ PageDashboardInquiryResponse _$PageDashboardInquiryResponseFromJson(
 Map<String, dynamic> _$PageDashboardInquiryResponseToJson(
   PageDashboardInquiryResponse instance,
 ) => <String, dynamic>{
-  'totalElements': ?instance.totalElements,
   'totalPages': ?instance.totalPages,
-  'pageable': ?instance.pageable?.toJson(),
+  'totalElements': ?instance.totalElements,
   'first': ?instance.first,
   'last': ?instance.last,
   'numberOfElements': ?instance.numberOfElements,
+  'pageable': ?instance.pageable?.toJson(),
   'size': ?instance.size,
   'content': ?instance.content?.map((e) => e.toJson()).toList(),
   'number': ?instance.number,

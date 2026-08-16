@@ -91,6 +91,10 @@ class MobileCatalogDetailResponse {
 
     this.dealerVerified,
 
+    this.contactName,
+
+    this.ownerName,
+
     this.slug,
 
     this.media,
@@ -204,6 +208,12 @@ class MobileCatalogDetailResponse {
   @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
   final bool? dealerVerified;
 
+  @JsonKey(name: r'contactName', required: false, includeIfNull: false)
+  final String? contactName;
+
+  @JsonKey(name: r'ownerName', required: false, includeIfNull: false)
+  final String? ownerName;
+
   @JsonKey(name: r'slug', required: false, includeIfNull: false)
   final String? slug;
 
@@ -250,6 +260,8 @@ class MobileCatalogDetailResponse {
           other.dealerName == dealerName &&
           other.dealerSlug == dealerSlug &&
           other.dealerVerified == dealerVerified &&
+          other.contactName == contactName &&
+          other.ownerName == ownerName &&
           other.slug == slug &&
           other.media == media;
 
@@ -291,6 +303,8 @@ class MobileCatalogDetailResponse {
       dealerName.hashCode +
       dealerSlug.hashCode +
       dealerVerified.hashCode +
+      contactName.hashCode +
+      ownerName.hashCode +
       slug.hashCode +
       media.hashCode;
 

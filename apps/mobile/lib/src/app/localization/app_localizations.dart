@@ -700,6 +700,12 @@ abstract class AppLocalizations {
   /// **'Satıcı'**
   String get detailSeller;
 
+  /// No description provided for @detailSellerPrivateFallback.
+  ///
+  /// In az, this message translates to:
+  /// **'Fərdi'**
+  String get detailSellerPrivateFallback;
+
   /// No description provided for @detailVerifiedDealer.
   ///
   /// In az, this message translates to:
@@ -861,6 +867,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Dərc olunub'**
   String get detailPublishedAt;
+
+  /// No description provided for @dateToday.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu gün'**
+  String get dateToday;
+
+  /// No description provided for @dateYesterday.
+  ///
+  /// In az, this message translates to:
+  /// **'Dünən'**
+  String get dateYesterday;
 
   /// No description provided for @detailNoDescription.
   ///

@@ -136,45 +136,75 @@ class _DetailContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CatalogMediaGallery(media: detail.media),
-        const SizedBox(height: AppSpacing.lg),
-        Text(detail.title, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          price,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            color: Theme.of(context).colorScheme.primary,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        CatalogDetailHighlights(detail: detail),
-        const SizedBox(height: AppSpacing.sm),
-        Wrap(
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.xs,
+        Stack(
           children: [
-            if (detail.viewCount != null)
-              _MetaRow(
-                icon: Icons.visibility_outlined,
-                text: context.l10n.detailViewCount(detail.viewCount!),
-              ),
-            if (detail.forParts)
-              _MetaRow(
-                icon: Icons.warning_amber_outlined,
-                text: context.l10n.detailForPartsWarning,
-                color: Theme.of(context).colorScheme.error,
-              ),
-            if (detail.createdAt != null)
-              _MetaRow(
-                icon: Icons.calendar_today_outlined,
-                text:
-                    '${context.l10n.detailPublishedAt}: '
-                    '${DateFormat.yMMMd(context.l10n.localeName).format(detail.createdAt!)}',
+            CatalogMediaGallery(media: detail.media),
+            if (detail.viewCount != null || detail.createdAt != null)
+              Positioned(
+                top: AppSpacing.sm,
+                left: AppSpacing.sm,
+                child: _GalleryMetaOverlay(detail: detail),
               ),
           ],
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.sm),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                detail.title,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Text(
+              price,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+        if (detail.forParts) ...[
+          const SizedBox(height: AppSpacing.xs),
+          _MetaRow(
+            icon: Icons.warning_amber_outlined,
+            text: context.l10n.detailForPartsWarning,
+            color: Theme.of(context).colorScheme.error,
+          ),
+        ],
+        const SizedBox(height: AppSpacing.sm),
+        CatalogDetailHighlights(detail: detail),
+        const SizedBox(height: AppSpacing.md),
+        // Who's selling comes before the contact/inquiry actions right
+        // below it — a buyer deciding whether to reach out wants to know
+        // who they'd be contacting first, not after scrolling past specs.
+        // No "Satıcı" section label — the name alone is self-explanatory
+        // here, for a private seller, a dealer, or an importer alike.
+        Row(
+          children: [
+            Flexible(
+              child: Text(
+                detail.sellerDisplayName ??
+                    context.l10n.detailSellerPrivateFallback,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            if (detail.dealerVerified) ...[
+              const SizedBox(width: AppSpacing.xs),
+              Tooltip(
+                message: context.l10n.detailVerifiedDealer,
+                child: Icon(
+                  Icons.verified,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: AppSpacing.md),
         CatalogContactActions(
           listingId: detail.id,
           repository: repository,
@@ -182,9 +212,9 @@ class _DetailContent extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         InquiryStartButton(listingId: detail.id),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         CatalogDetailSpecifications(detail: detail),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         CatalogDetailSection(
           title: context.l10n.detailDescription,
           child: Text(
@@ -193,32 +223,52 @@ class _DetailContent extends StatelessWidget {
                 : context.l10n.detailNoDescription,
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         CatalogDetailExtras(extras: detail.extras),
-        if (detail.dealerName?.isNotEmpty ?? false) ...[
-          const SizedBox(height: AppSpacing.lg),
-          CatalogDetailSection(
-            title: context.l10n.detailSeller,
-            child: Row(
-              children: [
-                Flexible(child: Text(detail.dealerName!)),
-                if (detail.dealerVerified) ...[
-                  const SizedBox(width: AppSpacing.xs),
-                  Tooltip(
-                    message: context.l10n.detailVerifiedDealer,
-                    child: Icon(
-                      Icons.verified,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
         const SizedBox(height: AppSpacing.xxl),
       ],
     );
+  }
+}
+
+/// View-count and published date+time, overlaid at the top-left of the
+/// hero image as one pill — a deliberate departure from web (which shows
+/// these as plain sidebar text), requested explicitly so they read at a
+/// glance without scrolling past the gallery.
+class _GalleryMetaOverlay extends StatelessWidget {
+  const _GalleryMetaOverlay({required this.detail});
+
+  final CatalogDetail detail;
+
+  @override
+  Widget build(BuildContext context) {
+    return GalleryOverlayPill(
+      label: [
+        if (detail.viewCount != null) '${detail.viewCount}',
+        if (detail.createdAt != null)
+          _relativeDate(context, detail.createdAt!),
+      ].join('  •  '),
+      icon: detail.viewCount != null ? Icons.visibility_outlined : null,
+    );
+  }
+
+  /// turbo.az-style: "Bu gün, 14:32" / "Dünən, 14:32" for the last two
+  /// calendar days, otherwise a concrete date — always with the time.
+  String _relativeDate(BuildContext context, DateTime date) {
+    final locale = context.l10n.localeName;
+    final time = DateFormat.Hm(locale).format(date);
+    final now = DateTime.now();
+    final daysAgo = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).difference(DateTime(date.year, date.month, date.day)).inDays;
+    final day = switch (daysAgo) {
+      0 => context.l10n.dateToday,
+      1 => context.l10n.dateYesterday,
+      _ => DateFormat.MMMd(locale).format(date),
+    };
+    return '$day, $time';
   }
 }
 

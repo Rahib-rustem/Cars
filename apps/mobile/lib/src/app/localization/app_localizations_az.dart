@@ -315,6 +315,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailSeller => 'Satıcı';
 
   @override
+  String get detailSellerPrivateFallback => 'Fərdi';
+
+  @override
   String get detailVerifiedDealer => 'Təsdiqlənmiş diler';
 
   @override
@@ -396,6 +399,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailPublishedAt => 'Dərc olunub';
+
+  @override
+  String get dateToday => 'Bu gün';
+
+  @override
+  String get dateYesterday => 'Dünən';
 
   @override
   String get detailNoDescription => 'Təsvir əlavə edilməyib';

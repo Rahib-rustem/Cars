@@ -188,6 +188,16 @@ void main() {
       // TODO
     });
 
+    // String contactName
+    test('to test the property `contactName`', () async {
+      // TODO
+    });
+
+    // String ownerName
+    test('to test the property `ownerName`', () async {
+      // TODO
+    });
+
     // String slug
     test('to test the property `slug`', () async {
       // TODO

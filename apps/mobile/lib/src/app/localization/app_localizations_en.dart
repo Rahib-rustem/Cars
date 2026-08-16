@@ -315,6 +315,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailSeller => 'Seller';
 
   @override
+  String get detailSellerPrivateFallback => 'Private';
+
+  @override
   String get detailVerifiedDealer => 'Verified dealer';
 
   @override
@@ -396,6 +399,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailPublishedAt => 'Published';
+
+  @override
+  String get dateToday => 'Today';
+
+  @override
+  String get dateYesterday => 'Yesterday';
 
   @override
   String get detailNoDescription => 'No description provided';

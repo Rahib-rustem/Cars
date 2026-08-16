@@ -110,6 +110,7 @@ void main() {
     expect(find.text('Xüsusiyyətlər'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Telefonu göstər'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Telefonu göstər'));
     await tester.pumpAndSettle();
 
@@ -196,8 +197,10 @@ void main() {
       expect(find.text('Barter mümkündür'), findsOneWidget);
       expect(find.text('VIN təsdiqlənib'), findsOneWidget);
 
-      // View count and the dedicated for-parts warning.
-      expect(find.text('128 baxış'), findsOneWidget);
+      // View count + published date/time (a compact single pill overlaid on
+      // the gallery now, not the old "128 baxış" sentence) and the
+      // dedicated for-parts warning.
+      expect(find.textContaining('128'), findsOneWidget);
       expect(find.text('Ehtiyat hissəsi üçün satılır'), findsOneWidget);
 
       expect(tester.takeException(), isNull);
@@ -239,6 +242,220 @@ void main() {
       // hasHit/painted/forParts still render (they're always Bəli/Xeyr, all
       // false-by-default here), so this only guards the *optional* sections.
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'a listing published today shows "Bu gün" with the time, not a date',
+    (tester) async {
+      final detail = CatalogDetail(
+        id: 5,
+        make: 'BMW',
+        model: 'X5',
+        media: const [],
+        createdAt: DateTime.now(),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _DetailRepository(detail),
+            ),
+            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const CatalogDetailScreen(listingId: 5),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Bu gün'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a listing published yesterday shows "Dünən" with the time',
+    (tester) async {
+      final detail = CatalogDetail(
+        id: 6,
+        make: 'BMW',
+        model: 'X5',
+        media: const [],
+        createdAt: DateTime.now().subtract(const Duration(days: 1)),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _DetailRepository(detail),
+            ),
+            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const CatalogDetailScreen(listingId: 6),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Dünən'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a listing published more than a day ago shows a concrete date, not '
+    '"Bu gün"/"Dünən"',
+    (tester) async {
+      final detail = CatalogDetail(
+        id: 7,
+        make: 'BMW',
+        model: 'X5',
+        media: const [],
+        createdAt: DateTime.now().subtract(const Duration(days: 10)),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _DetailRepository(detail),
+            ),
+            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const CatalogDetailScreen(listingId: 7),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Bu gün'), findsNothing);
+      expect(find.textContaining('Dünən'), findsNothing);
+    },
+  );
+
+  Future<void> pumpSeller(WidgetTester tester, CatalogDetail detail) =>
+      tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _DetailRepository(detail),
+            ),
+            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: CatalogDetailScreen(listingId: detail.id),
+          ),
+        ),
+      );
+
+  testWidgets(
+    'a dealer listing shows the full company name, never trimmed to a '
+    'first name — mirrors web\'s resolveSellerName priority',
+    (tester) async {
+      const detail = CatalogDetail(
+        id: 1,
+        make: 'BMW',
+        model: 'X5',
+        media: [],
+        dealerName: 'Avtoline Motors MMC',
+        contactName: 'Rahib Rustemzade',
+        dealerVerified: true,
+      );
+
+      await pumpSeller(tester, detail);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Avtoline Motors MMC'), findsOneWidget);
+      expect(find.byIcon(Icons.verified), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a private seller with no dealer shows their contact name, reduced to '
+    'the first name only',
+    (tester) async {
+      const detail = CatalogDetail(
+        id: 2,
+        make: 'BMW',
+        model: 'X5',
+        media: [],
+        contactName: 'Rahib Rustemzade',
+      );
+
+      await pumpSeller(tester, detail);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Rahib'), findsOneWidget);
+      expect(find.text('Rahib Rustemzade'), findsNothing);
+      expect(find.byIcon(Icons.verified), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'falls back to ownerName (first name only) when there is no dealer or '
+    'contact name at all',
+    (tester) async {
+      const detail = CatalogDetail(
+        id: 3,
+        make: 'BMW',
+        model: 'X5',
+        media: [],
+        ownerName: 'Elvin Owner',
+      );
+
+      await pumpSeller(tester, detail);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Elvin'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'falls back to a generic "private seller" label when nothing at all is '
+    'set',
+    (tester) async {
+      const detail = CatalogDetail(id: 4, make: 'BMW', model: 'X5', media: []);
+
+      await pumpSeller(tester, detail);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Fərdi'), findsOneWidget);
     },
   );
 }

@@ -44,6 +44,8 @@ public record MobileCatalogDetailResponse(
         String dealerName,
         String dealerSlug,
         Boolean dealerVerified,
+        String contactName,
+        String ownerName,
         String slug,
         List<MobileCatalogMediaResponse> media
 ) {
@@ -85,6 +87,8 @@ public record MobileCatalogDetailResponse(
                 source.getDealerName(),
                 source.getDealerSlug(),
                 source.getDealerVerified(),
+                source.getContactName(),
+                source.getOwnerName(),
                 source.getSlug(),
                 source.getMedia() == null
                         ? List.of()

@@ -25,13 +25,13 @@ class _CatalogMediaGalleryState extends State<CatalogMediaGallery> {
         child: AppNetworkImage(url: null),
       );
     }
-    return Column(
-      children: [
-        AspectRatio(
-          aspectRatio: 16 / 10,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadii.lg),
-            child: PageView.builder(
+    return AspectRatio(
+      aspectRatio: 16 / 10,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        child: Stack(
+          children: [
+            PageView.builder(
               itemCount: widget.media.length,
               onPageChanged: (index) => setState(() => _activeIndex = index),
               itemBuilder: (context, index) {
@@ -48,16 +48,61 @@ class _CatalogMediaGalleryState extends State<CatalogMediaGallery> {
                 );
               },
             ),
-          ),
+            if (widget.media.length > 1)
+              Positioned(
+                bottom: AppSpacing.sm,
+                right: AppSpacing.sm,
+                child: Semantics(
+                  label: '${_activeIndex + 1} / ${widget.media.length}',
+                  child: GalleryOverlayPill(
+                    label: '${_activeIndex + 1} / ${widget.media.length}',
+                  ),
+                ),
+              ),
+          ],
         ),
-        if (widget.media.length > 1) ...[
-          const SizedBox(height: AppSpacing.sm),
-          Semantics(
-            label: '${_activeIndex + 1} / ${widget.media.length}',
-            child: Text('${_activeIndex + 1} / ${widget.media.length}'),
-          ),
-        ],
-      ],
+      ),
     );
   }
+}
+
+/// Small dark pill overlaid on a photo — used for the "current / total"
+/// counter here, and reused above the gallery for the view-count/published
+/// overlay so both read as one consistent visual language.
+class GalleryOverlayPill extends StatelessWidget {
+  const GalleryOverlayPill({required this.label, this.icon, super.key});
+
+  final String label;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: Colors.black.withValues(alpha: 0.6),
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xxs,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 12, color: Colors.white),
+            const SizedBox(width: AppSpacing.xxs),
+          ],
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

@@ -39,6 +39,8 @@ final class CatalogDetail {
     this.dealerName,
     this.dealerSlug,
     this.dealerVerified = false,
+    this.contactName,
+    this.ownerName,
     this.slug,
   });
 
@@ -79,8 +81,29 @@ final class CatalogDetail {
   final String? dealerName;
   final String? dealerSlug;
   final bool dealerVerified;
+  final String? contactName;
+  final String? ownerName;
   final String? slug;
 
   String get title =>
       [make, model].where((value) => value.isNotEmpty).join(' ');
+
+  /// Mirrors web's resolveSellerName: a dealer's full company name always
+  /// wins (never trimmed to a first name); otherwise fall back to the
+  /// private seller's contact/owner name, first name only — the null case
+  /// (nothing at all) is left for the caller to fill with a localized
+  /// generic "private seller" label, since domain models don't own l10n.
+  String? get sellerDisplayName {
+    if (dealerName?.trim().isNotEmpty ?? false) return dealerName!.trim();
+    if (contactName?.trim().isNotEmpty ?? false) {
+      return _firstNameOnly(contactName!);
+    }
+    if (ownerName?.trim().isNotEmpty ?? false) {
+      return _firstNameOnly(ownerName!);
+    }
+    return null;
+  }
+
+  static String _firstNameOnly(String fullName) =>
+      fullName.trim().split(RegExp(r'\s+')).first;
 }

@@ -316,6 +316,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailSeller => 'Продавец';
 
   @override
+  String get detailSellerPrivateFallback => 'Частное лицо';
+
+  @override
   String get detailVerifiedDealer => 'Проверенный дилер';
 
   @override
@@ -397,6 +400,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailPublishedAt => 'Опубликовано';
+
+  @override
+  String get dateToday => 'Сегодня';
+
+  @override
+  String get dateYesterday => 'Вчера';
 
   @override
   String get detailNoDescription => 'Описание не добавлено';

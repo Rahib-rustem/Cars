@@ -21,17 +21,17 @@ part 'page_dashboard_inquiry_response.g.dart';
 class PageDashboardInquiryResponse {
   /// Returns a new [PageDashboardInquiryResponse] instance.
   PageDashboardInquiryResponse({
-    this.totalElements,
-
     this.totalPages,
 
-    this.pageable,
+    this.totalElements,
 
     this.first,
 
     this.last,
 
     this.numberOfElements,
+
+    this.pageable,
 
     this.size,
 
@@ -44,14 +44,11 @@ class PageDashboardInquiryResponse {
     this.empty,
   });
 
-  @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
-  final int? totalElements;
-
   @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
   final int? totalPages;
 
-  @JsonKey(name: r'pageable', required: false, includeIfNull: false)
-  final PageableObject? pageable;
+  @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
+  final int? totalElements;
 
   @JsonKey(name: r'first', required: false, includeIfNull: false)
   final bool? first;
@@ -61,6 +58,9 @@ class PageDashboardInquiryResponse {
 
   @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
   final int? numberOfElements;
+
+  @JsonKey(name: r'pageable', required: false, includeIfNull: false)
+  final PageableObject? pageable;
 
   @JsonKey(name: r'size', required: false, includeIfNull: false)
   final int? size;
@@ -81,12 +81,12 @@ class PageDashboardInquiryResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PageDashboardInquiryResponse &&
-          other.totalElements == totalElements &&
           other.totalPages == totalPages &&
-          other.pageable == pageable &&
+          other.totalElements == totalElements &&
           other.first == first &&
           other.last == last &&
           other.numberOfElements == numberOfElements &&
+          other.pageable == pageable &&
           other.size == size &&
           other.content == content &&
           other.number == number &&
@@ -95,12 +95,12 @@ class PageDashboardInquiryResponse {
 
   @override
   int get hashCode =>
-      totalElements.hashCode +
       totalPages.hashCode +
-      pageable.hashCode +
+      totalElements.hashCode +
       first.hashCode +
       last.hashCode +
       numberOfElements.hashCode +
+      pageable.hashCode +
       size.hashCode +
       content.hashCode +
       number.hashCode +
