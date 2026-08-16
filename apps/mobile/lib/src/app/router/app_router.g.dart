@@ -11,6 +11,7 @@ List<RouteBase> get $appRoutes => [
   $catalogDetailRoute,
   $otpRoute,
   $inquiryDetailRoute,
+  $personalProfileRoute,
   $legalRoute,
   $managedListingsRoute,
   $businessApplicationRoute,
@@ -256,6 +257,33 @@ mixin $InquiryDetailRoute on GoRouteData {
   String get location => GoRouteData.$location(
     '/inquiries/${Uri.encodeComponent(_self.inquiryId.toString())}',
   );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $personalProfileRoute => GoRouteData.$route(
+  path: '/profile/personal',
+  hasOverriddenOnExit: false,
+  factory: $PersonalProfileRoute._fromState,
+);
+
+mixin $PersonalProfileRoute on GoRouteData {
+  static PersonalProfileRoute _fromState(GoRouterState state) =>
+      const PersonalProfileRoute();
+
+  @override
+  String get location => GoRouteData.$location('/profile/personal');
 
   @override
   void go(BuildContext context) => context.go(location);

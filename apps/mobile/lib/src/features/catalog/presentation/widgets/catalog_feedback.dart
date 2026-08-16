@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 
 class CatalogMessage extends StatelessWidget {
   const CatalogMessage({
@@ -93,7 +94,7 @@ class CatalogSkeleton extends StatelessWidget {
             mainAxisExtent: width >= 700 ? 270 : 238,
           ),
           itemBuilder: (context, index) =>
-              const _ShimmerBox(borderRadius: AppRadii.lg),
+              const ShimmerBox(borderRadius: AppRadii.lg),
         );
       },
     ),
@@ -113,80 +114,37 @@ class CatalogDetailSkeleton extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AspectRatio(aspectRatio: 16 / 10, child: _ShimmerBox()),
+          const AspectRatio(aspectRatio: 16 / 10, child: ShimmerBox()),
           const SizedBox(height: AppSpacing.lg),
-          const _ShimmerBox(height: 24, width: 220),
+          const ShimmerBox(height: 24, width: 220),
           const SizedBox(height: AppSpacing.xs),
-          const _ShimmerBox(height: 20, width: 140),
+          const ShimmerBox(height: 20, width: 140),
           const SizedBox(height: AppSpacing.lg),
           Row(
             children: const [
-              Expanded(child: _ShimmerBox(height: 44)),
+              Expanded(child: ShimmerBox(height: 44)),
               SizedBox(width: AppSpacing.sm),
-              Expanded(child: _ShimmerBox(height: 44)),
+              Expanded(child: ShimmerBox(height: 44)),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          const _ShimmerBox(height: 44),
+          const ShimmerBox(height: 44),
           const SizedBox(height: AppSpacing.lg),
           Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
             children: List.generate(
               6,
-              (_) => const SizedBox(width: 150, child: _ShimmerBox(height: 56)),
+              (_) => const SizedBox(width: 150, child: ShimmerBox(height: 56)),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          const _ShimmerBox(height: 16),
+          const ShimmerBox(height: 16),
           const SizedBox(height: AppSpacing.xs),
-          const _ShimmerBox(height: 16),
+          const ShimmerBox(height: 16),
           const SizedBox(height: AppSpacing.xs),
-          const _ShimmerBox(height: 16, width: 200),
+          const ShimmerBox(height: 16, width: 200),
         ],
-      ),
-    ),
-  );
-}
-
-class _ShimmerBox extends StatefulWidget {
-  const _ShimmerBox({this.width, this.height, this.borderRadius});
-
-  final double? width;
-  final double? height;
-  final double? borderRadius;
-
-  @override
-  State<_ShimmerBox> createState() => _ShimmerBoxState();
-}
-
-class _ShimmerBoxState extends State<_ShimmerBox>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  )..repeat(reverse: true);
-  late final Animation<double> _opacity = CurvedAnimation(
-    parent: _controller,
-    curve: Curves.easeInOut,
-  ).drive(Tween(begin: 0.4, end: 1));
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _opacity,
-    builder: (context, child) => Opacity(opacity: _opacity.value, child: child),
-    child: Container(
-      width: widget.width,
-      height: widget.height,
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(widget.borderRadius ?? AppRadii.md),
       ),
     ),
   );

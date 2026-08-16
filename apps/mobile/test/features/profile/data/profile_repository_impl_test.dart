@@ -45,42 +45,40 @@ void main() {
       expect(
         profile.isDealer,
         isFalse,
-        reason: 'role alone is not enough — a DEALER role with no linked '
+        reason:
+            'role alone is not enough — a DEALER role with no linked '
             'dealer record (dealerId null) is a real, distinct backend '
             'state, not a bug to paper over',
       );
     },
   );
 
-  test(
-    'maps the dealer identity fields — the exact data an already-approved '
-    'dealer needs to see instead of a generic buyer screen',
-    () async {
-      final repository = ProfileRepositoryImpl(
-        _Remote(
-          profile: AccountSummaryResponse(
-            userId: 3572,
-            phone: '+994123612964',
-            role: AccountSummaryResponseRoleEnum.DEALER,
-            dealerId: 169,
-            companyName: 'Berlin Avto Test',
-            businessType: AccountSummaryResponseBusinessTypeEnum.SHOWROOM,
-            dealerVerified: true,
-          ),
+  test('maps the dealer identity fields — the exact data an already-approved '
+      'dealer needs to see instead of a generic buyer screen', () async {
+    final repository = ProfileRepositoryImpl(
+      _Remote(
+        profile: AccountSummaryResponse(
+          userId: 3572,
+          phone: '+994123612964',
+          role: AccountSummaryResponseRoleEnum.DEALER,
+          dealerId: 169,
+          companyName: 'Berlin Avto Test',
+          businessType: AccountSummaryResponseBusinessTypeEnum.SHOWROOM,
+          dealerVerified: true,
         ),
-        const FailureMapper(),
-      );
+      ),
+      const FailureMapper(),
+    );
 
-      final profile =
-          (await repository.getProfile() as Success<AccountProfile>).value;
+    final profile =
+        (await repository.getProfile() as Success<AccountProfile>).value;
 
-      expect(profile.isDealer, isTrue);
-      expect(profile.dealerId, 169);
-      expect(profile.companyName, 'Berlin Avto Test');
-      expect(profile.businessType, 'SHOWROOM');
-      expect(profile.dealerVerified, isTrue);
-    },
-  );
+    expect(profile.isDealer, isTrue);
+    expect(profile.dealerId, 169);
+    expect(profile.companyName, 'Berlin Avto Test');
+    expect(profile.businessType, 'SHOWROOM');
+    expect(profile.dealerVerified, isTrue);
+  });
 
   test('rejects a profile response missing an id or phone', () async {
     final repository = ProfileRepositoryImpl(

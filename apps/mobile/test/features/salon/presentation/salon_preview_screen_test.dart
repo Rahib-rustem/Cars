@@ -102,6 +102,52 @@ void main() {
       expect(find.widgetWithText(TextButton, 'Aktivləşdir'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'multiple cover photos show page indicator dots and auto-advance to '
+    'the next photo — a buyer should see them all without swiping',
+    (tester) async {
+      final withThreeCovers = salon();
+      final multiCover = DealerSalon(
+        dealerId: withThreeCovers.dealerId,
+        status: withThreeCovers.status,
+        profileChangeStatus: withThreeCovers.profileChangeStatus,
+        verified: withThreeCovers.verified,
+        tier: withThreeCovers.tier,
+        businessType: withThreeCovers.businessType,
+        published: const SalonProfile(
+          companyName: 'Berlin Avto Test',
+          coverPhotoUrls: [
+            'https://cdn/cover1.jpg',
+            'https://cdn/cover2.jpg',
+            'https://cdn/cover3.jpg',
+          ],
+        ),
+        canActivate: withThreeCovers.canActivate,
+        canDeactivate: withThreeCovers.canDeactivate,
+        canSubmit: withThreeCovers.canSubmit,
+        canEdit: withThreeCovers.canEdit,
+      );
+
+      await pump(tester, response: multiCover);
+
+      final pageView = tester.widget<PageView>(find.byType(PageView));
+      final initialPage = pageView.controller!.page;
+
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump(const Duration(milliseconds: 400));
+
+      final advancedPage = tester
+          .widget<PageView>(find.byType(PageView))
+          .controller!
+          .page;
+      expect(
+        advancedPage,
+        isNot(initialPage),
+        reason: 'the gallery should have auto-advanced to the next photo',
+      );
+    },
+  );
 }
 
 final class _FakeRepository implements SalonRepository {

@@ -94,9 +94,16 @@ void main() {
 
       expect(find.text('Şirkət adı'), findsOneWidget);
       final submitButton = tester.widget<FilledButton>(
-        find.widgetWithText(FilledButton, 'Nəzərdən keçirilməyə göndər'),
+        find.widgetWithText(FilledButton, 'Təsdiqə göndər'),
       );
       expect(submitButton.onPressed, isNull);
+      expect(
+        find.widgetWithText(OutlinedButton, 'Ön izləmə'),
+        findsOneWidget,
+        reason:
+            'Preview must be a clearly-labeled button, not just a bare '
+            'icon whose tooltip is invisible on touch devices',
+      );
     },
   );
 
@@ -112,7 +119,7 @@ void main() {
 
       expect(find.text('Nəzərdən keçirilir'), findsOneWidget);
       expect(find.text('Qaralamanı saxla'), findsNothing);
-      expect(find.text('Nəzərdən keçirilməyə göndər'), findsNothing);
+      expect(find.text('Təsdiqə göndər'), findsNothing);
     },
   );
 

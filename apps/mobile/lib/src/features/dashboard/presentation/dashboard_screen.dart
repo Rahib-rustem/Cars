@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
@@ -88,7 +89,7 @@ class _StatsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (controller.statsLoading && controller.stats == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const _StatsSkeleton();
     }
     if (controller.statsFailure != null && controller.stats == null) {
       return _SectionError(onRetry: controller.load);
@@ -177,6 +178,89 @@ class _StatCard extends StatelessWidget {
   );
 }
 
+class _StatsSkeleton extends StatelessWidget {
+  const _StatsSkeleton();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: GridView.count(
+      crossAxisCount: 2,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: AppSpacing.sm,
+      crossAxisSpacing: AppSpacing.sm,
+      childAspectRatio: 1.7,
+      children: List.generate(
+        4,
+        (_) => Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            child: Row(
+              children: [
+                const ShimmerBox(
+                  width: 36,
+                  height: 36,
+                  borderRadius: AppRadii.pill,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: const [
+                      ShimmerBox(width: 32, height: 20),
+                      SizedBox(height: AppSpacing.xs),
+                      ShimmerBox(height: 12),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Mirrors the shape both `_ListingRow` and `_InquiryRow` share (a 56px
+/// leading thumbnail + two lines of text) closely enough to serve either
+/// section's loading state without needing two near-identical skeletons.
+class _RowSkeleton extends StatelessWidget {
+  const _RowSkeleton();
+
+  static const _rows = 3;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Column(
+      children: List.generate(
+        _rows,
+        (_) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+          child: Row(
+            children: [
+              const ShimmerBox(width: 56, height: 56),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    ShimmerBox(height: 14, width: 160),
+                    SizedBox(height: AppSpacing.xs),
+                    ShimmerBox(height: 12, width: 100),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 class _RecentListingsSection extends StatelessWidget {
   const _RecentListingsSection({required this.controller});
 
@@ -187,7 +271,7 @@ class _RecentListingsSection extends StatelessWidget {
     title: context.l10n.dashboardRecentListings,
     onViewAll: () => const ManagedListingsRoute().push<void>(context),
     child: controller.listingsLoading && controller.listings.isEmpty
-        ? const Center(child: CircularProgressIndicator())
+        ? const _RowSkeleton()
         : controller.listingsFailure != null && controller.listings.isEmpty
         ? _SectionError(onRetry: controller.load)
         : controller.listings.isEmpty
@@ -271,7 +355,7 @@ class _RecentInquiriesSection extends StatelessWidget {
     title: context.l10n.dashboardRecentInquiries,
     onViewAll: () => const InquiriesRoute().push<void>(context),
     child: controller.inquiriesLoading && controller.inquiries.isEmpty
-        ? const Center(child: CircularProgressIndicator())
+        ? const _RowSkeleton()
         : controller.inquiriesFailure != null && controller.inquiries.isEmpty
         ? _SectionError(onRetry: controller.load)
         : controller.inquiries.isEmpty
@@ -285,6 +369,13 @@ class _RecentInquiriesSection extends StatelessWidget {
   );
 }
 
+/// The car photo is the thing a dealer actually recognizes at a glance —
+/// it leads the row at a real, legible size. The contact identity is a
+/// small badge overlapping its corner instead of competing for the same
+/// visual weight, the way item-inquiry rows work in Vinted/Carousell-style
+/// apps. A full-row colour tint for "unread" fought with that photo, so
+/// unread state is now just the bold title + a small brand-colour dot,
+/// matching how most inbox UIs (Gmail, WhatsApp) signal it.
 class _InquiryRow extends StatelessWidget {
   const _InquiryRow({required this.inquiry});
 
@@ -293,39 +384,24 @@ class _InquiryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
-    tileColor: inquiry.read
-        ? null
-        : Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.3),
-    leading: CircleAvatar(child: Text(_initials(inquiry.contactName))),
+    leading: _CarThumbWithContactBadge(inquiry: inquiry),
     title: Text(
       inquiry.contactName.isEmpty ? inquiry.listingTitle : inquiry.contactName,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontWeight: inquiry.read ? FontWeight.w500 : FontWeight.w800,
+      ),
     ),
     subtitle: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (inquiry.listingTitle.isNotEmpty)
-          Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: SizedBox.square(
-                  dimension: 18,
-                  child: AppNetworkImage(
-                    url: inquiry.listingImageUrl,
-                    memoryWidth: 60,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: Text(
-                  inquiry.listingTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-            ],
+          Text(
+            inquiry.listingTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodySmall,
           ),
         Text(inquiry.preview, maxLines: 1, overflow: TextOverflow.ellipsis),
       ],
@@ -333,13 +409,69 @@ class _InquiryRow extends StatelessWidget {
     isThreeLine: true,
     trailing: inquiry.read
         ? null
-        : const Icon(Icons.circle, size: 10, color: Colors.blue),
+        : Icon(
+            Icons.circle,
+            size: 10,
+            color: Theme.of(context).colorScheme.primary,
+          ),
     onTap: () => InquiryDetailRoute(inquiryId: inquiry.id).push<void>(context),
   );
+}
 
-  String _initials(String name) {
-    final trimmed = name.trim();
-    return trimmed.isEmpty ? '?' : trimmed.substring(0, 1).toUpperCase();
+class _CarThumbWithContactBadge extends StatelessWidget {
+  const _CarThumbWithContactBadge({required this.inquiry});
+
+  final InquiryThread inquiry;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 56,
+    height: 56,
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadii.sm),
+          child: AppNetworkImage(
+            url: inquiry.listingImageUrl,
+            memoryWidth: 160,
+          ),
+        ),
+        Positioned(
+          bottom: -4,
+          right: -4,
+          child: Container(
+            padding: const EdgeInsets.all(1.5),
+            decoration: BoxDecoration(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              shape: BoxShape.circle,
+            ),
+            child: CircleAvatar(
+              radius: 11,
+              child: switch (_contactInitial()) {
+                final letter? => Text(
+                  letter,
+                  style: const TextStyle(fontSize: 11),
+                ),
+                null => const Icon(Icons.person, size: 12),
+              },
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  /// The first *letter* of the contact's name — falls back to a person
+  /// icon (via a null return) when there isn't one, e.g. a name that's
+  /// actually just a phone number ("+994...") would otherwise show a
+  /// confusing "+" as the avatar.
+  String? _contactInitial() {
+    final match = RegExp(
+      r'\p{L}',
+      unicode: true,
+    ).firstMatch(inquiry.contactName);
+    return match?.group(0)?.toUpperCase();
   }
 }
 

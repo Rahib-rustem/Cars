@@ -633,6 +633,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get salonRemove => 'Удалить';
 
   @override
+  String get salonAddCoverPhoto => 'Добавить обложку';
+
+  @override
   String get salonCoverPhotos => 'Обложки';
 
   @override

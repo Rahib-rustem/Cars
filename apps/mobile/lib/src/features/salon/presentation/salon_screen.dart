@@ -10,6 +10,7 @@ import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
@@ -97,6 +98,15 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
       children: [
         _StatusBanner(salon: salon),
         const SizedBox(height: AppSpacing.md),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            onPressed: () => const SalonPreviewRoute().push<void>(context),
+            icon: const Icon(Icons.visibility_outlined),
+            label: Text(context.l10n.salonPreview),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
         if (controller.failure case final failure?) ...[
           MaterialBanner(
             content: Text(_errorMessage(context, failure)),
@@ -109,24 +119,16 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        _SectionLabel(context.l10n.salonLogo),
-        const SizedBox(height: AppSpacing.xs),
-        _LogoPicker(
+        _CoverAndLogoSection(
+          coverUrls: controller.coverPhotoUrls,
           logoUrl: controller.logoUrl,
-          uploading: controller.uploadingLogo,
+          uploadingCover: controller.uploadingCover,
+          uploadingLogo: controller.uploadingLogo,
           enabled: editable,
-          onPick: () => _pickLogo(controller),
-          onRemove: controller.removeLogo,
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        _SectionLabel(context.l10n.salonCoverPhotos),
-        const SizedBox(height: AppSpacing.xs),
-        _CoverPhotosPicker(
-          urls: controller.coverPhotoUrls,
-          uploading: controller.uploadingCover,
-          enabled: editable,
-          onAdd: () => _pickCover(controller),
-          onRemove: controller.removeCoverPhoto,
+          onAddCover: () => _pickCover(controller),
+          onRemoveCover: controller.removeCoverPhoto,
+          onPickLogo: () => _pickLogo(controller),
+          onRemoveLogo: controller.removeLogo,
         ),
         const SizedBox(height: AppSpacing.lg),
         _field(
@@ -439,11 +441,179 @@ class _StatusBanner extends StatelessWidget {
   }
 }
 
-class _LogoPicker extends StatelessWidget {
-  const _LogoPicker({
+/// A big, legible hero cover banner with the logo overlapping its bottom
+/// edge — the standard business-page layout (Facebook/LinkedIn company
+/// pages) instead of a row of thumbnails so small the cover photo was
+/// unrecognizable. Extra cover photos (beyond the primary one shown in the
+/// banner) sit in a smaller row underneath.
+class _CoverAndLogoSection extends StatelessWidget {
+  const _CoverAndLogoSection({
+    required this.coverUrls,
+    required this.logoUrl,
+    required this.uploadingCover,
+    required this.uploadingLogo,
+    required this.enabled,
+    required this.onAddCover,
+    required this.onRemoveCover,
+    required this.onPickLogo,
+    required this.onRemoveLogo,
+  });
+
+  static const _logoDiameter = 96.0;
+  static const _secondaryDimension = 72.0;
+
+  final List<String> coverUrls;
+  final String? logoUrl;
+  final bool uploadingCover;
+  final bool uploadingLogo;
+  final bool enabled;
+  final VoidCallback onAddCover;
+  final ValueChanged<String> onRemoveCover;
+  final VoidCallback onPickLogo;
+  final VoidCallback onRemoveLogo;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final primaryCover = coverUrls.isNotEmpty ? coverUrls.first : null;
+    final secondaryCovers = coverUrls.length > 1
+        ? coverUrls.sublist(1)
+        : const <String>[];
+    final canAddMore = enabled && coverUrls.length < SalonController.maxCovers;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _SectionLabel(context.l10n.salonCoverPhotos),
+        const SizedBox(height: AppSpacing.xs),
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            AspectRatio(
+              aspectRatio: 16 / 9,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadii.lg),
+                child: Material(
+                  color: colors.surfaceContainerHighest,
+                  child: InkWell(
+                    onTap: enabled && !uploadingCover && primaryCover == null
+                        ? onAddCover
+                        : null,
+                    child: primaryCover == null
+                        ? Center(
+                            child: uploadingCover
+                                ? const CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  )
+                                : Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.add_photo_alternate_outlined,
+                                        color: colors.onSurfaceVariant,
+                                        size: 32,
+                                      ),
+                                      const SizedBox(height: AppSpacing.xs),
+                                      Text(
+                                        context.l10n.salonAddCoverPhoto,
+                                        style: TextStyle(
+                                          color: colors.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                          )
+                        : Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Opacity(
+                                opacity: uploadingCover ? 0.4 : 1,
+                                child: AppNetworkImage(
+                                  url: primaryCover,
+                                  memoryWidth: 800,
+                                ),
+                              ),
+                              if (uploadingCover)
+                                const Center(
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                            ],
+                          ),
+                  ),
+                ),
+              ),
+            ),
+            if (enabled && primaryCover != null && !uploadingCover)
+              Positioned(
+                top: AppSpacing.sm,
+                right: AppSpacing.sm,
+                child: _CircleIconButton(
+                  icon: Icons.close,
+                  background: colors.error,
+                  foreground: colors.onError,
+                  onTap: () => onRemoveCover(primaryCover),
+                  tooltip: context.l10n.salonRemove,
+                ),
+              ),
+            Positioned(
+              left: AppSpacing.md,
+              bottom: -_logoDiameter / 2,
+              child: _LogoAvatar(
+                logoUrl: logoUrl,
+                uploading: uploadingLogo,
+                enabled: enabled,
+                dimension: _logoDiameter,
+                onPick: onPickLogo,
+                onRemove: onRemoveLogo,
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: _logoDiameter / 2 + AppSpacing.sm),
+        if (secondaryCovers.isNotEmpty || canAddMore) ...[
+          SizedBox(
+            height: _secondaryDimension,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: secondaryCovers.length + (canAddMore ? 1 : 0),
+              separatorBuilder: (context, index) =>
+                  const SizedBox(width: AppSpacing.sm),
+              itemBuilder: (context, index) {
+                if (index >= secondaryCovers.length) {
+                  return _AddCoverTile(
+                    dimension: _secondaryDimension,
+                    uploading: uploadingCover,
+                    onTap: onAddCover,
+                  );
+                }
+                final url = secondaryCovers[index];
+                return _CoverTile(
+                  url: url,
+                  dimension: _secondaryDimension,
+                  enabled: enabled,
+                  onRemove: () => onRemoveCover(url),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+        ],
+        Text(
+          '${coverUrls.length}/${SalonController.maxCovers}',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
+    );
+  }
+}
+
+class _LogoAvatar extends StatelessWidget {
+  const _LogoAvatar({
     required this.logoUrl,
     required this.uploading,
     required this.enabled,
+    required this.dimension,
     required this.onPick,
     required this.onRemove,
   });
@@ -451,114 +621,198 @@ class _LogoPicker extends StatelessWidget {
   final String? logoUrl;
   final bool uploading;
   final bool enabled;
+  final double dimension;
   final VoidCallback onPick;
   final VoidCallback onRemove;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      CircleAvatar(
-        radius: 32,
-        backgroundImage: logoUrl != null ? NetworkImage(logoUrl!) : null,
-        child: logoUrl == null ? const Icon(Icons.storefront) : null,
-      ),
-      const SizedBox(width: AppSpacing.md),
-      if (enabled)
-        Expanded(
-          child: Wrap(
-            spacing: AppSpacing.sm,
-            children: [
-              OutlinedButton(
-                onPressed: uploading ? null : onPick,
-                child: uploading
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(context.l10n.salonChangeLogo),
-              ),
-              if (logoUrl != null)
-                TextButton(
-                  onPressed: onRemove,
-                  child: Text(context.l10n.salonRemove),
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SizedBox(
+      width: dimension,
+      height: dimension,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              shape: BoxShape.circle,
+            ),
+            child: ClipOval(
+              child: Material(
+                color: colors.surfaceContainerHighest,
+                child: InkWell(
+                  onTap: enabled && !uploading ? onPick : null,
+                  child: logoUrl == null
+                      ? Center(
+                          child: uploading
+                              ? const CircularProgressIndicator(strokeWidth: 2)
+                              : Icon(
+                                  Icons.add_a_photo_outlined,
+                                  color: colors.onSurfaceVariant,
+                                ),
+                        )
+                      : Opacity(
+                          opacity: uploading ? 0.4 : 1,
+                          child: AppNetworkImage(
+                            url: logoUrl,
+                            memoryWidth: 192,
+                          ),
+                        ),
                 ),
-            ],
+              ),
+            ),
           ),
+          if (uploading && logoUrl != null)
+            const Positioned.fill(
+              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+            ),
+          if (enabled && !uploading)
+            Positioned(
+              bottom: -2,
+              right: -2,
+              child: _CircleIconButton(
+                icon: Icons.edit,
+                background: colors.primary,
+                foreground: colors.onPrimary,
+                onTap: onPick,
+                tooltip: context.l10n.salonChangeLogo,
+              ),
+            ),
+          if (enabled && !uploading && logoUrl != null)
+            Positioned(
+              top: -2,
+              left: -2,
+              child: _CircleIconButton(
+                icon: Icons.close,
+                background: colors.error,
+                foreground: colors.onError,
+                onTap: onRemove,
+                tooltip: context.l10n.salonRemove,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CircleIconButton extends StatelessWidget {
+  const _CircleIconButton({
+    required this.icon,
+    required this.background,
+    required this.foreground,
+    required this.onTap,
+    required this.tooltip,
+  });
+
+  final IconData icon;
+  final Color background;
+  final Color foreground;
+  final VoidCallback onTap;
+  final String tooltip;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: tooltip,
+    child: Material(
+      color: background,
+      shape: const CircleBorder(),
+      elevation: 2,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Icon(icon, size: 16, color: foreground),
         ),
-    ],
+      ),
+    ),
   );
 }
 
-class _CoverPhotosPicker extends StatelessWidget {
-  const _CoverPhotosPicker({
-    required this.urls,
-    required this.uploading,
+class _CoverTile extends StatelessWidget {
+  const _CoverTile({
+    required this.url,
+    required this.dimension,
     required this.enabled,
-    required this.onAdd,
     required this.onRemove,
   });
 
-  final List<String> urls;
-  final bool uploading;
+  final String url;
+  final double dimension;
   final bool enabled;
-  final VoidCallback onAdd;
-  final ValueChanged<String> onRemove;
+  final VoidCallback onRemove;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 88,
-    child: ListView(
-      scrollDirection: Axis.horizontal,
+    width: dimension,
+    height: dimension,
+    child: Stack(
+      clipBehavior: Clip.none,
       children: [
-        for (final url in urls)
-          Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.sm),
-            child: Stack(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadii.md),
-                  child: Image.network(
-                    url,
-                    width: 88,
-                    height: 88,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                if (enabled)
-                  Positioned(
-                    top: 2,
-                    right: 2,
-                    child: GestureDetector(
-                      onTap: () => onRemove(url),
-                      child: const CircleAvatar(
-                        radius: 12,
-                        backgroundColor: Colors.black54,
-                        child: Icon(Icons.close, size: 14, color: Colors.white),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        if (enabled && urls.length < SalonController.maxCovers)
-          SizedBox(
-            width: 88,
-            height: 88,
-            child: OutlinedButton(
-              onPressed: uploading ? null : onAdd,
-              child: uploading
-                  ? const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.add_photo_alternate_outlined),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadii.md),
+          child: AppNetworkImage(url: url, memoryWidth: dimension.toInt() * 2),
+        ),
+        if (enabled)
+          Positioned(
+            top: -6,
+            right: -6,
+            child: _CircleIconButton(
+              icon: Icons.close,
+              background: Theme.of(context).colorScheme.error,
+              foreground: Theme.of(context).colorScheme.onError,
+              onTap: onRemove,
+              tooltip: context.l10n.salonRemove,
             ),
           ),
       ],
     ),
   );
+}
+
+class _AddCoverTile extends StatelessWidget {
+  const _AddCoverTile({
+    required this.dimension,
+    required this.uploading,
+    required this.onTap,
+  });
+
+  final double dimension;
+  final bool uploading;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SizedBox(
+      width: dimension,
+      height: dimension,
+      child: Material(
+        color: colors.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppRadii.md),
+          onTap: uploading ? null : onTap,
+          child: Center(
+            child: uploading
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Icon(
+                    Icons.add_photo_alternate_outlined,
+                    color: colors.onSurfaceVariant,
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _AddressChips extends StatelessWidget {

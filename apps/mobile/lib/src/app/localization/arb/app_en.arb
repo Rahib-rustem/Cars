@@ -206,6 +206,7 @@
   "salonLogo": "Logo",
   "salonChangeLogo": "Add logo",
   "salonRemove": "Remove",
+  "salonAddCoverPhoto": "Add a cover photo",
   "salonCoverPhotos": "Cover photos",
   "salonCompanyName": "Company name",
   "salonDescription": "Description",

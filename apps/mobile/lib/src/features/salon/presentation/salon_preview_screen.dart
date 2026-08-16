@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -186,13 +188,66 @@ class _LiveBanner extends StatelessWidget {
       };
 }
 
-class _CoverGallery extends StatelessWidget {
+/// Auto-advances through every cover photo (looping back to the first
+/// after the last) whenever there's more than one — a buyer looking at
+/// this preview would otherwise only ever see the primary cover and never
+/// notice the others exist unless they happened to swipe.
+class _CoverGallery extends StatefulWidget {
   const _CoverGallery({required this.urls});
 
   final List<String> urls;
 
   @override
+  State<_CoverGallery> createState() => _CoverGalleryState();
+}
+
+class _CoverGalleryState extends State<_CoverGallery> {
+  static const _interval = Duration(seconds: 4);
+
+  late final PageController _controller;
+  Timer? _timer;
+  int _page = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = PageController();
+    _startAutoSlide();
+  }
+
+  @override
+  void didUpdateWidget(covariant _CoverGallery oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.urls.length != widget.urls.length) {
+      _page = 0;
+      _startAutoSlide();
+    }
+  }
+
+  void _startAutoSlide() {
+    _timer?.cancel();
+    if (widget.urls.length < 2) return;
+    _timer = Timer.periodic(_interval, (_) {
+      if (!mounted) return;
+      setState(() => _page = (_page + 1) % widget.urls.length);
+      _controller.animateToPage(
+        _page,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final urls = widget.urls;
     if (urls.isEmpty) {
       return AspectRatio(
         aspectRatio: 16 / 9,
@@ -209,8 +264,37 @@ class _CoverGallery extends StatelessWidget {
       aspectRatio: 16 / 9,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(AppRadii.md),
-        child: PageView(
-          children: [for (final url in urls) AppNetworkImage(url: url)],
+        child: Stack(
+          alignment: Alignment.bottomCenter,
+          children: [
+            PageView(
+              controller: _controller,
+              onPageChanged: (index) => setState(() => _page = index),
+              children: [for (final url in urls) AppNetworkImage(url: url)],
+            ),
+            if (urls.length > 1)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < urls.length; i++)
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                        width: i == _page ? 16 : 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(
+                            alpha: i == _page ? 1 : 0.5,
+                          ),
+                          borderRadius: BorderRadius.circular(AppRadii.pill),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+          ],
         ),
       ),
     );

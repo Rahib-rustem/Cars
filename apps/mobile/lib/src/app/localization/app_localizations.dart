@@ -1300,6 +1300,12 @@ abstract class AppLocalizations {
   /// **'Sil'**
   String get salonRemove;
 
+  /// No description provided for @salonAddCoverPhoto.
+  ///
+  /// In az, this message translates to:
+  /// **'Örtük şəkli əlavə et'**
+  String get salonAddCoverPhoto;
+
   /// No description provided for @salonCoverPhotos.
   ///
   /// In az, this message translates to:
@@ -1411,7 +1417,7 @@ abstract class AppLocalizations {
   /// No description provided for @salonSubmit.
   ///
   /// In az, this message translates to:
-  /// **'Nəzərdən keçirilməyə göndər'**
+  /// **'Təsdiqə göndər'**
   String get salonSubmit;
 
   /// No description provided for @salonIncomplete.

@@ -9,10 +9,16 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 /// The persistent bottom-tab chrome wrapping Ana səhifə/Katalog/Elan
 /// yarat/Sorğular/Profil — every branch keeps its own Navigator (and thus
 /// its own back stack and scroll position) alive in an [IndexedStack] while
-/// switching tabs. The bar itself only shows once signed in — anonymous
-/// visitors land on Home (which has its own "browse catalog"/"sign in"
-/// buttons) with no tab chrome at all, rather than exposing Sorğular/Profil
-/// tabs that would just bounce back to a sign-in prompt.
+/// switching tabs.
+///
+/// The bar itself is always visible — hiding it entirely for anonymous
+/// sessions once left logged-out users with no way back to a sign-in entry
+/// point from tabs other than Home, a real navigation dead-end. But
+/// Sorğular/Profil are personal, login-gated screens with nothing useful to
+/// show an anonymous visitor beyond a sign-in wall — those two are simply
+/// omitted from the bar (not shown-then-blocked) until signed in, while
+/// Ana səhifə/Katalog/Elan yarat (all genuinely usable while anonymous)
+/// stay put.
 class AppShell extends ConsumerWidget {
   const AppShell({
     required this.navigationShell,
@@ -23,66 +29,77 @@ class AppShell extends ConsumerWidget {
   final StatefulNavigationShell navigationShell;
   final List<Widget> children;
 
+  /// Branch indices matching `app_router.dart`'s branch declaration order:
+  /// 0 Home, 1 Catalog, 2 CreateListing, 3 Inquiries, 4 Profile.
+  static const _loginGatedBranches = {3, 4};
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authenticated =
         ref.watch(sessionControllerProvider).status ==
         SessionStatus.authenticated;
+    final visibleBranches = [
+      for (var branch = 0; branch < children.length; branch++)
+        if (authenticated || !_loginGatedBranches.contains(branch)) branch,
+    ];
+    // If the current branch just dropped out of the visible set (signed out
+    // while on Sorğular/Profil), fall back to Home rather than crash on an
+    // out-of-range selectedIndex — the branch's own content underneath
+    // still renders fine either way (each shows its own sign-in prompt).
+    final selectedIndex = visibleBranches.indexOf(navigationShell.currentIndex);
     return Scaffold(
       body: IndexedStack(
         index: navigationShell.currentIndex,
         children: children,
       ),
-      bottomNavigationBar: authenticated
-          ? _NavigationBar(navigationShell: navigationShell)
-          : null,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: selectedIndex < 0 ? 0 : selectedIndex,
+        onDestinationSelected: (index) {
+          final branch = visibleBranches[index];
+          navigationShell.goBranch(
+            branch,
+            initialLocation: branch == navigationShell.currentIndex,
+          );
+        },
+        // Icon-only: "Elan yerləşdir" alone was long enough to wrap onto a
+        // second line and throw off the row's vertical alignment against
+        // its four one-line siblings. Labels are kept on the destinations
+        // themselves (below) purely for semantics/tooltip, not display.
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+        destinations: [
+          for (final branch in visibleBranches)
+            _destinationFor(context, branch),
+        ],
+      ),
     );
   }
-}
 
-class _NavigationBar extends StatelessWidget {
-  const _NavigationBar({required this.navigationShell});
-
-  final StatefulNavigationShell navigationShell;
-
-  @override
-  Widget build(BuildContext context) => NavigationBar(
-    selectedIndex: navigationShell.currentIndex,
-    onDestinationSelected: (index) => navigationShell.goBranch(
-      index,
-      initialLocation: index == navigationShell.currentIndex,
-    ),
-    // Icon-only: "Elan yerləşdir" alone was long enough to wrap onto a
-    // second line and throw off the row's vertical alignment against
-    // its four one-line siblings. Labels are kept on the destinations
-    // themselves (below) purely for semantics/tooltip, not display.
-    labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-    destinations: [
-      NavigationDestination(
-        icon: const Icon(Icons.home_outlined),
-        selectedIcon: const Icon(Icons.home),
-        label: context.l10n.navHome,
-      ),
-      NavigationDestination(
-        icon: const Icon(Icons.directions_car_outlined),
-        selectedIcon: const Icon(Icons.directions_car),
-        label: context.l10n.catalogTitle,
-      ),
-      NavigationDestination(
-        icon: const Icon(Icons.add_circle_outline),
-        selectedIcon: const Icon(Icons.add_circle),
-        label: context.l10n.listingCreateTitle,
-      ),
-      NavigationDestination(
-        icon: const Icon(Icons.chat_bubble_outline),
-        selectedIcon: const Icon(Icons.chat_bubble),
-        label: context.l10n.inquiriesTitle,
-      ),
-      NavigationDestination(
-        icon: const Icon(Icons.person_outline),
-        selectedIcon: const Icon(Icons.person),
-        label: context.l10n.profileTitle,
-      ),
-    ],
-  );
+  NavigationDestination _destinationFor(BuildContext context, int branch) =>
+      switch (branch) {
+        0 => NavigationDestination(
+          icon: const Icon(Icons.home_outlined),
+          selectedIcon: const Icon(Icons.home),
+          label: context.l10n.navHome,
+        ),
+        1 => NavigationDestination(
+          icon: const Icon(Icons.directions_car_outlined),
+          selectedIcon: const Icon(Icons.directions_car),
+          label: context.l10n.catalogTitle,
+        ),
+        2 => NavigationDestination(
+          icon: const Icon(Icons.add_circle_outline),
+          selectedIcon: const Icon(Icons.add_circle),
+          label: context.l10n.listingCreateTitle,
+        ),
+        3 => NavigationDestination(
+          icon: const Icon(Icons.chat_bubble_outline),
+          selectedIcon: const Icon(Icons.chat_bubble),
+          label: context.l10n.inquiriesTitle,
+        ),
+        _ => NavigationDestination(
+          icon: const Icon(Icons.person_outline),
+          selectedIcon: const Icon(Icons.person),
+          label: context.l10n.profileTitle,
+        ),
+      };
 }

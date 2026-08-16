@@ -206,6 +206,7 @@
   "salonLogo": "Логотип",
   "salonChangeLogo": "Добавить логотип",
   "salonRemove": "Удалить",
+  "salonAddCoverPhoto": "Добавить обложку",
   "salonCoverPhotos": "Обложки",
   "salonCompanyName": "Название компании",
   "salonDescription": "Описание",

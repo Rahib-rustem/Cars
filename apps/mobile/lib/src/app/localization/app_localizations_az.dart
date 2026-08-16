@@ -632,6 +632,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get salonRemove => 'Sil';
 
   @override
+  String get salonAddCoverPhoto => 'Örtük şəkli əlavə et';
+
+  @override
   String get salonCoverPhotos => 'Örtük şəkillər';
 
   @override
@@ -686,7 +689,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get salonSaveDraft => 'Qaralamanı saxla';
 
   @override
-  String get salonSubmit => 'Nəzərdən keçirilməyə göndər';
+  String get salonSubmit => 'Təsdiqə göndər';
 
   @override
   String get salonIncomplete =>

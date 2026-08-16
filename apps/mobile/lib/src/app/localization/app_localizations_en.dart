@@ -633,6 +633,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salonRemove => 'Remove';
 
   @override
+  String get salonAddCoverPhoto => 'Add a cover photo';
+
+  @override
   String get salonCoverPhotos => 'Cover photos';
 
   @override
