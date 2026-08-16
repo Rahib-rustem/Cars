@@ -8,6 +8,11 @@ import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
+import 'package:avtoline_mobile/src/features/notifications/application/push_lifecycle_coordinator.dart';
+import 'package:avtoline_mobile/src/features/notifications/data/push_messaging_gateway.dart';
+import 'package:avtoline_mobile/src/features/notifications/domain/push_device_repository.dart';
+import 'package:avtoline_mobile/src/features/notifications/domain/push_permission.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 import 'package:avtoline_mobile/src/features/profile/domain/account_profile.dart';
 import 'package:avtoline_mobile/src/features/profile/domain/profile_repository.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
@@ -15,17 +20,28 @@ import 'package:avtoline_mobile/src/features/profile/presentation/profile_contro
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_screen.dart';
 
 void main() {
+  late SessionController session;
+  late _Devices devices;
+
   Future<void> pumpProfile(
     WidgetTester tester, {
     required AccountProfile profile,
   }) async {
-    final session = SessionController(_Auth())
+    session = SessionController(_Auth())
       ..authenticated(const AuthUser(id: 1, phone: '+994123612964'));
+    devices = _Devices();
+    final coordinator = PushLifecycleCoordinator(
+      session: session,
+      messaging: _Messaging(),
+      devices: devices,
+      locale: () => 'az',
+    );
 
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           sessionControllerProvider.overrideWith((ref) => session),
+          pushLifecycleCoordinatorProvider.overrideWith((ref) => coordinator),
           profileControllerProvider.overrideWith(
             (ref) =>
                 ProfileController(_FakeProfileRepository(profile: profile))
@@ -156,6 +172,32 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'a sign-out action sits at the bottom of the profile screen — moved '
+    'here from Home — and tapping it revokes push and ends the session',
+    (tester) async {
+      await pumpProfile(
+        tester,
+        profile: const AccountProfile(
+          id: 1,
+          phone: '+994501234567',
+          role: 'BUYER',
+          activeListings: 0,
+          pendingListings: 0,
+          totalListings: 0,
+          canDeleteAccount: true,
+        ),
+      );
+
+      await tester.ensureVisible(find.text('Çıxış et'));
+      await tester.tap(find.text('Çıxış et'));
+      await tester.pumpAndSettle();
+
+      expect(devices.revoked, isTrue);
+      expect(session.status, SessionStatus.anonymous);
+    },
+  );
 }
 
 final class _FakeProfileRepository implements ProfileRepository {
@@ -207,4 +249,34 @@ final class _Auth implements AuthRepository {
     required String phone,
     required String code,
   }) async => const Success(AuthUser(id: 1, phone: '+994501234567'));
+}
+
+final class _Messaging implements PushMessagingGateway {
+  @override
+  Future<bool> initialize() async => true;
+  @override
+  Future<PushPermission> permission() async => PushPermission.notDetermined;
+  @override
+  Future<PushPermission> requestPermission() async =>
+      PushPermission.authorized;
+  @override
+  Future<String?> token() async => 'token';
+  @override
+  Stream<String> get tokenRefreshes => const Stream.empty();
+}
+
+final class _Devices implements PushDeviceRepository {
+  bool revoked = false;
+
+  @override
+  Future<Result<void>> register({
+    required String token,
+    required String locale,
+  }) async => const Success(null);
+
+  @override
+  Future<Result<void>> revoke() async {
+    revoked = true;
+    return const Success(null);
+  }
 }

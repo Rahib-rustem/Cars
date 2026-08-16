@@ -9,6 +9,7 @@ import 'package:avtoline_mobile/src/features/profile/domain/account_profile.dart
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -16,9 +17,8 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authenticated =
-        ref.watch(sessionControllerProvider).status ==
-        SessionStatus.authenticated;
+    final session = ref.watch(sessionControllerProvider);
+    final authenticated = session.status == SessionStatus.authenticated;
     if (!authenticated) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.profileTitle)),
@@ -86,6 +86,19 @@ class ProfileScreen extends ConsumerWidget {
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               ],
+              const SizedBox(height: AppSpacing.lg),
+              const Divider(),
+              const SizedBox(height: AppSpacing.xs),
+              Center(
+                child: TextButton.icon(
+                  onPressed: () async {
+                    await ref.read(pushLifecycleCoordinatorProvider).revoke();
+                    await session.logout();
+                  },
+                  icon: const Icon(Icons.logout),
+                  label: Text(context.l10n.authLogout),
+                ),
+              ),
             ],
           ),
         ),

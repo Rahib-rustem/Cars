@@ -3,10 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_controller.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_thread_tile.dart';
@@ -79,30 +83,48 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
 
   Widget _body() {
     if (_controller.loading && _controller.page == null) {
-      return const Center(child: CircularProgressIndicator());
+      return const _InquiriesSkeleton();
     }
-    if (_controller.failure != null && _controller.page == null) {
-      return Center(
-        child: FilledButton(
-          onPressed: _controller.load,
-          child: Text(context.l10n.catalogRetry),
-        ),
+    if (_controller.failure case final failure? when _controller.page == null) {
+      return CatalogMessage(
+        icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,
+        title: failure is NetworkFailure
+            ? context.l10n.catalogOfflineTitle
+            : context.l10n.catalogErrorTitle,
+        actionLabel: context.l10n.catalogRetry,
+        onAction: _controller.load,
       );
     }
     final page = _controller.page;
     if (page == null || page.items.isEmpty) {
-      return Center(child: Text(context.l10n.inquiriesEmpty));
+      return CatalogMessage(
+        icon: Icons.chat_bubble_outline,
+        title: context.l10n.inquiriesEmpty,
+        actionLabel: context.l10n.catalogRetry,
+        onAction: _controller.load,
+      );
     }
     return RefreshIndicator(
       onRefresh: _controller.load,
       child: ListView.separated(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
         itemCount: page.items.length + (page.hasNextPage ? 1 : 0),
         separatorBuilder: (_, _) => const Divider(height: 1),
         itemBuilder: (context, index) {
           if (index == page.items.length) {
-            return TextButton(
-              onPressed: _controller.loadingMore ? null : _controller.loadMore,
-              child: Text(context.l10n.catalogLoadMore),
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              child: Center(
+                child: TextButton(
+                  onPressed: _controller.loadingMore
+                      ? null
+                      : _controller.loadMore,
+                  child: Text(context.l10n.catalogLoadMore),
+                ),
+              ),
             );
           }
           final thread = page.items[index];
@@ -114,4 +136,50 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
       ),
     );
   }
+}
+
+/// Mirrors the shape dashboard's own row skeleton uses (a 56px thumbnail +
+/// two text lines) so the full list's loading state looks like the same
+/// feature as the dashboard's "Recent Inquiries" preview, not a generic
+/// spinner.
+class _InquiriesSkeleton extends StatelessWidget {
+  const _InquiriesSkeleton();
+
+  static const _rows = 6;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: ListView.separated(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      itemCount: _rows,
+      separatorBuilder: (_, _) => const Divider(height: 1),
+      itemBuilder: (context, index) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+        child: Row(
+          children: [
+            const ShimmerBox(
+              width: 56,
+              height: 56,
+              borderRadius: AppRadii.sm,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: const [
+                  ShimmerBox(height: 14, width: 160),
+                  SizedBox(height: AppSpacing.xs),
+                  ShimmerBox(height: 12, width: 220),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

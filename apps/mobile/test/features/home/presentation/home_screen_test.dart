@@ -99,8 +99,23 @@ void main() {
   });
 
   testWidgets(
-    'the notification bell shows the unread count once it loads, and '
-    'opens the notifications list on tap',
+    'authenticated quick actions render as a 2-column grid, and sign-out '
+    'is no longer offered here — it moved to the Profile screen',
+    (tester) async {
+      coordinator.status.value = PushPermission.authorized;
+      await pumpApp(tester);
+
+      expect(find.byType(GridView), findsOneWidget);
+      expect(find.text('Elanlarım'), findsOneWidget);
+      expect(find.text('Mesajlar'), findsOneWidget);
+      expect(find.text('Profil'), findsOneWidget);
+      expect(find.text('Çıxış et'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'the notification bell shows a plain dot (no digit) once unread '
+    'notifications load, and opens the notifications list on tap',
     (tester) async {
       coordinator.status.value = PushPermission.authorized;
       await tester.binding.setSurfaceSize(const Size(400, 1400));
@@ -127,8 +142,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('3'), findsOneWidget);
+      expect(find.text('3'), findsNothing);
       expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
+      final badge = tester.widget<Badge>(find.byType(Badge));
+      expect(badge.label, isNull);
     },
   );
 }

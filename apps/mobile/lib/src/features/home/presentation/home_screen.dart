@@ -78,42 +78,41 @@ class HomeScreen extends ConsumerWidget {
                       label: Text(context.l10n.listingCreateTitle),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    if (session.status == SessionStatus.authenticated) ...[
-                      OutlinedButton.icon(
-                        onPressed: () =>
-                            const ManagedListingsRoute().push<void>(context),
-                        icon: const Icon(Icons.directions_car_outlined),
-                        label: Text(context.l10n.managedListingsTitle),
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      OutlinedButton.icon(
-                        onPressed: () =>
-                            const InquiriesRoute().push<void>(context),
-                        icon: const Icon(Icons.chat_bubble_outline),
-                        label: Text(context.l10n.inquiriesTitle),
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      OutlinedButton.icon(
-                        onPressed: () =>
-                            const ProfileRoute().push<void>(context),
-                        icon: const Icon(Icons.person_outline),
-                        label: Text(context.l10n.profileTitle),
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      _PushPermissionStatus(
-                        coordinator: ref.read(pushLifecycleCoordinatorProvider),
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      OutlinedButton(
-                        onPressed: () async {
-                          await ref
-                              .read(pushLifecycleCoordinatorProvider)
-                              .revoke();
-                          await session.logout();
-                        },
-                        child: Text(context.l10n.authLogout),
-                      ),
-                    ] else if (session.status == SessionStatus.restoring)
+                    if (session.status == SessionStatus.authenticated)
+                      GridView.count(
+                        crossAxisCount: 2,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        mainAxisSpacing: AppSpacing.sm,
+                        crossAxisSpacing: AppSpacing.sm,
+                        childAspectRatio: 1.3,
+                        children: [
+                          _QuickActionTile(
+                            icon: Icons.directions_car_outlined,
+                            label: context.l10n.managedListingsTitle,
+                            onTap: () => const ManagedListingsRoute()
+                                .push<void>(context),
+                          ),
+                          _QuickActionTile(
+                            icon: Icons.chat_bubble_outline,
+                            label: context.l10n.inquiriesTitle,
+                            onTap: () =>
+                                const InquiriesRoute().push<void>(context),
+                          ),
+                          _QuickActionTile(
+                            icon: Icons.person_outline,
+                            label: context.l10n.profileTitle,
+                            onTap: () =>
+                                const ProfileRoute().push<void>(context),
+                          ),
+                          _PushPermissionTile(
+                            coordinator: ref.read(
+                              pushLifecycleCoordinatorProvider,
+                            ),
+                          ),
+                        ],
+                      )
+                    else if (session.status == SessionStatus.restoring)
                       const Center(child: CircularProgressIndicator())
                     else
                       OutlinedButton(
@@ -138,11 +137,11 @@ class _NotificationBell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final badge = ref.watch(notificationsUnreadBadgeControllerProvider);
     final icon = const Icon(Icons.notifications_outlined);
+    // A numeric count badge next to the bell looked cluttered, so any
+    // unread state — counted or not — renders as a plain dot for now.
     final bell = switch (badge.mode) {
       NotificationsBadgeMode.none => icon,
-      NotificationsBadgeMode.dot => Badge(child: icon),
-      NotificationsBadgeMode.count => Badge(
-        label: Text(badge.count > 99 ? '99+' : '${badge.count}'),
+      NotificationsBadgeMode.dot || NotificationsBadgeMode.count => Badge(
         child: icon,
       ),
     };
@@ -154,8 +153,11 @@ class _NotificationBell extends ConsumerWidget {
   }
 }
 
-class _PushPermissionStatus extends ConsumerWidget {
-  const _PushPermissionStatus({required this.coordinator});
+/// Folds into the same grid as the other quick-action tiles — the shape
+/// (icon + short label) stays identical across all three permission states,
+/// only the icon/label/tap target change.
+class _PushPermissionTile extends ConsumerWidget {
+  const _PushPermissionTile({required this.coordinator});
 
   final PushLifecycleCoordinator coordinator;
 
@@ -164,36 +166,69 @@ class _PushPermissionStatus extends ConsumerWidget {
       ValueListenableBuilder<PushPermission?>(
         valueListenable: coordinator.status,
         builder: (context, permission, _) => switch (permission) {
-          PushPermission.authorized || PushPermission.provisional => Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.notifications_active_outlined,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Text(context.l10n.notificationsEnabled),
-            ],
+          PushPermission.authorized || PushPermission.provisional =>
+            _QuickActionTile(
+              icon: Icons.notifications_active_outlined,
+              label: context.l10n.notificationsEnabled,
+              onTap: null,
+            ),
+          PushPermission.denied => _QuickActionTile(
+            icon: Icons.notifications_off_outlined,
+            label: context.l10n.notificationsOpenSettings,
+            onTap: () => ref.read(appSettingsLauncherProvider).open(),
           ),
-          PushPermission.denied => Column(
-            children: [
-              Text(
-                context.l10n.notificationsDenied,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              OutlinedButton.icon(
-                onPressed: () => ref.read(appSettingsLauncherProvider).open(),
-                icon: const Icon(Icons.settings_outlined),
-                label: Text(context.l10n.notificationsOpenSettings),
-              ),
-            ],
-          ),
-          PushPermission.notDetermined || null => OutlinedButton.icon(
-            onPressed: () => coordinator.enable(),
-            icon: const Icon(Icons.notifications_outlined),
-            label: Text(context.l10n.notificationsEnable),
+          PushPermission.notDetermined || null => _QuickActionTile(
+            icon: Icons.notifications_outlined,
+            label: context.l10n.notificationsEnable,
+            onTap: coordinator.enable,
           ),
         },
       );
+}
+
+class _QuickActionTile extends StatelessWidget {
+  const _QuickActionTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.sm,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.12),
+              foregroundColor: Theme.of(context).colorScheme.primary,
+              child: Icon(icon),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

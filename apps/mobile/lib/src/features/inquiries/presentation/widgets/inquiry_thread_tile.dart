@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
 
+/// Mirrors dashboard's "Recent Inquiries" preview row (_InquiryRow /
+/// _CarThumbWithContactBadge in dashboard_screen.dart) exactly, so the full
+/// list and the dashboard preview read as the same feature, not two
+/// differently-styled UIs for the same data.
 class InquiryThreadTile extends StatelessWidget {
   const InquiryThreadTile({
     required this.thread,
@@ -14,12 +19,6 @@ class InquiryThreadTile extends StatelessWidget {
   final InquiryThread thread;
   final VoidCallback onTap;
 
-  /// The car's photo used to sit in the `leading` avatar slot — the exact
-  /// spot a chat app puts the *other person's* photo, so the row read as
-  /// "the car is messaging you" instead of "someone is asking about this
-  /// car." A round contact-initials avatar now takes that slot; the car
-  /// photo moved to a small thumbnail next to its title, alongside the
-  /// message preview.
   @override
   Widget build(BuildContext context) {
     final displayName = thread.contactName.trim().isEmpty
@@ -27,72 +26,115 @@ class InquiryThreadTile extends StatelessWidget {
         : thread.contactName;
     return ListTile(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs,
-      ),
-      leading: CircleAvatar(child: Text(_initials(displayName))),
-      title: Row(
-        children: [
-          Expanded(
-            child: Text(
-              displayName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontWeight: thread.read ? FontWeight.w600 : FontWeight.w800,
-              ),
-            ),
-          ),
-          if (!thread.read)
-            Container(
-              width: 9,
-              height: 9,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primary,
-                shape: BoxShape.circle,
-              ),
-            ),
-        ],
+      contentPadding: EdgeInsets.zero,
+      leading: _CarThumbWithContactBadge(thread: thread),
+      title: Text(
+        displayName,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontWeight: thread.read ? FontWeight.w500 : FontWeight.w800,
+        ),
       ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: SizedBox.square(
-                  dimension: 20,
-                  child: AppNetworkImage(
-                    url: thread.listingImageUrl,
-                    memoryWidth: 60,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-              Expanded(
-                child: Text(
-                  thread.listingTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-            ],
-          ),
-          Text(thread.preview, maxLines: 2, overflow: TextOverflow.ellipsis),
+          if (thread.listingTitle.isNotEmpty)
+            Text(
+              thread.listingTitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          Text(thread.preview, maxLines: 1, overflow: TextOverflow.ellipsis),
         ],
       ),
       isThreeLine: true,
-      trailing: thread.lastMessageAt == null
-          ? null
-          : Text(DateFormat.MMMd().format(thread.lastMessageAt!)),
+      trailing: _Trailing(thread: thread),
     );
   }
+}
 
-  String _initials(String name) {
-    final trimmed = name.trim();
-    return trimmed.isEmpty ? '?' : trimmed.substring(0, 1).toUpperCase();
+class _Trailing extends StatelessWidget {
+  const _Trailing({required this.thread});
+
+  final InquiryThread thread;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        if (thread.lastMessageAt != null)
+          Text(
+            DateFormat.MMMd(
+              context.l10n.localeName,
+            ).format(thread.lastMessageAt!),
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+          ),
+        if (!thread.read) ...[
+          const SizedBox(height: AppSpacing.xxs),
+          Icon(Icons.circle, size: 10, color: colors.primary),
+        ],
+      ],
+    );
+  }
+}
+
+/// The car photo is what a user actually recognizes at a glance — it leads
+/// the row at a real, legible size. The contact identity is a small badge
+/// overlapping its corner instead of a full-size leading avatar, the way
+/// item-inquiry rows work in Vinted/Carousell-style apps.
+class _CarThumbWithContactBadge extends StatelessWidget {
+  const _CarThumbWithContactBadge({required this.thread});
+
+  final InquiryThread thread;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 56,
+    height: 56,
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadii.sm),
+          child: AppNetworkImage(url: thread.listingImageUrl, memoryWidth: 160),
+        ),
+        Positioned(
+          bottom: -4,
+          right: -4,
+          child: Container(
+            padding: const EdgeInsets.all(1.5),
+            decoration: BoxDecoration(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              shape: BoxShape.circle,
+            ),
+            child: CircleAvatar(
+              radius: 11,
+              child: switch (_contactInitial()) {
+                final letter? => Text(
+                  letter,
+                  style: const TextStyle(fontSize: 11),
+                ),
+                null => const Icon(Icons.person, size: 12),
+              },
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  /// The first *letter* of the contact's name — falls back to a person icon
+  /// (via a null return) when there isn't one, e.g. a name that's actually
+  /// just a phone number ("+994...") would otherwise show a confusing "+".
+  String? _contactInitial() {
+    final match = RegExp(r'\p{L}', unicode: true).firstMatch(thread.contactName);
+    return match?.group(0)?.toUpperCase();
   }
 }
