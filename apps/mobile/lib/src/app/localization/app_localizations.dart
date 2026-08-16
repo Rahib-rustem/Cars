@@ -712,6 +712,24 @@ abstract class AppLocalizations {
   /// **'Təsdiqlənmiş diler'**
   String get detailVerifiedDealer;
 
+  /// No description provided for @dealerCardCta.
+  ///
+  /// In az, this message translates to:
+  /// **'Profilə bax'**
+  String get dealerCardCta;
+
+  /// No description provided for @dealerProfileTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Diler profili'**
+  String get dealerProfileTitle;
+
+  /// No description provided for @dealerListingsCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} elan'**
+  String dealerListingsCount(int count);
+
   /// No description provided for @detailYear.
   ///
   /// In az, this message translates to:

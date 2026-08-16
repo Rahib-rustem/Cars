@@ -321,6 +321,17 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailVerifiedDealer => 'Təsdiqlənmiş diler';
 
   @override
+  String get dealerCardCta => 'Profilə bax';
+
+  @override
+  String get dealerProfileTitle => 'Diler profili';
+
+  @override
+  String dealerListingsCount(int count) {
+    return '$count elan';
+  }
+
+  @override
   String get detailYear => 'Buraxılış ili';
 
   @override

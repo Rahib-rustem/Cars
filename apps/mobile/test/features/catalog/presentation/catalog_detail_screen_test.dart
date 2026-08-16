@@ -16,9 +16,13 @@ import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart'
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
+import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 void main() {
   testWidgets(
@@ -458,6 +462,93 @@ void main() {
       expect(find.text('Fərdi'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'a listing with a dealerSlug shows the dealer card (logo/verified/'
+    'location fetched separately) and tapping it opens the dealer page',
+    (tester) async {
+      const detail = CatalogDetail(
+        id: 8,
+        make: 'BMW',
+        model: 'X5',
+        media: [],
+        dealerName: 'Avtoline Motors MMC',
+        dealerSlug: 'avtoline-motors',
+        dealerVerified: true,
+      );
+      final router = GoRouter(
+        initialLocation: '/',
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => const CatalogDetailScreen(listingId: 8),
+          ),
+          GoRoute(
+            path: '/dealer/:slug',
+            builder: (context, state) => Scaffold(
+              body: Text('dealer-page-${state.pathParameters['slug']}'),
+            ),
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _DetailRepository(detail),
+            ),
+            dealerRepositoryProvider.overrideWithValue(
+              _FakeDealerRepository(
+                const Success(
+                  DealerProfile(
+                    id: 1,
+                    companyName: 'Avtoline Motors MMC',
+                    slug: 'avtoline-motors',
+                    address: 'Nizami r., 6',
+                    city: 'Bakı',
+                    verified: true,
+                  ),
+                ),
+              ),
+            ),
+            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+          ],
+          child: MaterialApp.router(
+            routerConfig: router,
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Avtoline Motors MMC'), findsOneWidget);
+      expect(find.text('Profilə bax'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Profilə bax'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Profilə bax'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('dealer-page-avtoline-motors'), findsOneWidget);
+    },
+  );
+}
+
+final class _FakeDealerRepository implements DealerRepository {
+  _FakeDealerRepository(this._result);
+
+  final Result<DealerProfile> _result;
+
+  @override
+  Future<Result<DealerProfile>> getProfile(String slug) async => _result;
 }
 
 final class _FakeContentSharer implements ContentSharer {

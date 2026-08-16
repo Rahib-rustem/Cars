@@ -93,6 +93,8 @@ class _CatalogContactActionsState extends State<CatalogContactActions> {
           phone == null
               ? context.l10n.detailRevealPhone
               : context.l10n.detailCallPhone(phone),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
     );

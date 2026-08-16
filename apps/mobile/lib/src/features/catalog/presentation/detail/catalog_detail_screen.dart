@@ -4,6 +4,7 @@ import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/platform/content_sharer.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link.dart';
@@ -14,9 +15,14 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
+import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
+import 'package:avtoline_mobile/src/features/dealer/presentation/widgets/dealer_info_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_start_button.dart';
 
 class CatalogDetailScreen extends ConsumerStatefulWidget {
@@ -105,6 +111,7 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
                     detail: detail,
                     repository: ref.read(catalogRepositoryProvider),
                     phoneDialer: ref.read(phoneDialerProvider),
+                    dealerRepository: ref.read(dealerRepositoryProvider),
                   ),
                 ),
               ),
@@ -121,11 +128,13 @@ class _DetailContent extends StatelessWidget {
     required this.detail,
     required this.repository,
     required this.phoneDialer,
+    required this.dealerRepository,
   });
 
   final CatalogDetail detail;
   final CatalogRepository repository;
   final PhoneDialer phoneDialer;
+  final DealerRepository dealerRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -181,37 +190,52 @@ class _DetailContent extends StatelessWidget {
         // Who's selling comes before the contact/inquiry actions right
         // below it — a buyer deciding whether to reach out wants to know
         // who they'd be contacting first, not after scrolling past specs.
-        // No "Satıcı" section label — the name alone is self-explanatory
-        // here, for a private seller, a dealer, or an importer alike.
-        Row(
-          children: [
-            Flexible(
-              child: Text(
-                detail.sellerDisplayName ??
-                    context.l10n.detailSellerPrivateFallback,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-            if (detail.dealerVerified) ...[
-              const SizedBox(width: AppSpacing.xs),
-              Tooltip(
-                message: context.l10n.detailVerifiedDealer,
-                child: Icon(
-                  Icons.verified,
-                  color: Theme.of(context).colorScheme.primary,
+        // No "Satıcı" section label — the name/card alone is self-
+        // explanatory here, for a private seller, a dealer, or an importer.
+        if (detail.dealerSlug?.trim().isNotEmpty ?? false)
+          _SellerDealerCard(
+            slug: detail.dealerSlug!.trim(),
+            fallbackName: detail.sellerDisplayName ??
+                context.l10n.detailSellerPrivateFallback,
+            verified: detail.dealerVerified,
+            repository: dealerRepository,
+          )
+        else
+          Row(
+            children: [
+              Flexible(
+                child: Text(
+                  detail.sellerDisplayName ??
+                      context.l10n.detailSellerPrivateFallback,
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
+              if (detail.dealerVerified) ...[
+                const SizedBox(width: AppSpacing.xs),
+                Tooltip(
+                  message: context.l10n.detailVerifiedDealer,
+                  child: Icon(
+                    Icons.verified,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+              ],
             ],
+          ),
+        const SizedBox(height: AppSpacing.md),
+        Row(
+          children: [
+            Expanded(
+              child: CatalogContactActions(
+                listingId: detail.id,
+                repository: repository,
+                phoneDialer: phoneDialer,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(child: InquiryStartButton(listingId: detail.id)),
           ],
         ),
-        const SizedBox(height: AppSpacing.md),
-        CatalogContactActions(
-          listingId: detail.id,
-          repository: repository,
-          phoneDialer: phoneDialer,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        InquiryStartButton(listingId: detail.id),
         const SizedBox(height: AppSpacing.md),
         CatalogDetailSpecifications(detail: detail),
         const SizedBox(height: AppSpacing.md),
@@ -227,6 +251,82 @@ class _DetailContent extends StatelessWidget {
         CatalogDetailExtras(extras: detail.extras),
         const SizedBox(height: AppSpacing.xxl),
       ],
+    );
+  }
+}
+
+/// Fetches the dealer's public profile (needed for the compact card's
+/// logo/address — not carried on the listing itself, same reason web's
+/// SalonInfoCard does its own separate getDealer(slug) call) and shows it
+/// as a tappable card through to the dealer's own page. Falls back to the
+/// plain seller name while loading or if the fetch fails, rather than
+/// blocking the whole listing page on a secondary request.
+class _SellerDealerCard extends StatefulWidget {
+  const _SellerDealerCard({
+    required this.slug,
+    required this.fallbackName,
+    required this.verified,
+    required this.repository,
+  });
+
+  final String slug;
+  final String fallbackName;
+  final bool verified;
+  final DealerRepository repository;
+
+  @override
+  State<_SellerDealerCard> createState() => _SellerDealerCardState();
+}
+
+class _SellerDealerCardState extends State<_SellerDealerCard> {
+  DealerProfile? _profile;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final result = await widget.repository.getProfile(widget.slug);
+    if (!mounted) return;
+    if (result case Success(value: final profile)) {
+      setState(() => _profile = profile);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final profile = _profile;
+    if (profile == null) {
+      return Row(
+        children: [
+          Flexible(
+            child: Text(
+              widget.fallbackName,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          if (widget.verified) ...[
+            const SizedBox(width: AppSpacing.xs),
+            Tooltip(
+              message: context.l10n.detailVerifiedDealer,
+              child: Icon(
+                Icons.verified,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          ],
+        ],
+      );
+    }
+    return DealerInfoCard(
+      companyName: profile.companyName,
+      verified: profile.verified,
+      logoUrl: profile.logoUrl,
+      address: profile.address,
+      city: profile.city,
+      onTap: () => DealerDetailRoute(slug: profile.slug).push(context),
     );
   }
 }

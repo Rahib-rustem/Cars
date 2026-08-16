@@ -9,6 +9,7 @@ part of 'app_router.dart';
 List<RouteBase> get $appRoutes => [
   $appShellRouteData,
   $catalogDetailRoute,
+  $dealerDetailRoute,
   $otpRoute,
   $inquiryDetailRoute,
   $personalProfileRoute,
@@ -198,6 +199,36 @@ mixin $CatalogDetailRoute on GoRouteData {
   String get location => GoRouteData.$location(
     '/catalog/${Uri.encodeComponent(_self.listingId.toString())}',
   );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $dealerDetailRoute => GoRouteData.$route(
+  path: '/dealer/:slug',
+  hasOverriddenOnExit: false,
+  factory: $DealerDetailRoute._fromState,
+);
+
+mixin $DealerDetailRoute on GoRouteData {
+  static DealerDetailRoute _fromState(GoRouterState state) =>
+      DealerDetailRoute(slug: state.pathParameters['slug']!);
+
+  DealerDetailRoute get _self => this as DealerDetailRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/dealer/${Uri.encodeComponent(_self.slug)}');
 
   @override
   void go(BuildContext context) => context.go(location);

@@ -20,6 +20,7 @@ import 'package:avtoline_mobile/src/features/business/presentation/business_appl
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_screen.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_preview_screen.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -138,6 +139,18 @@ class CatalogDetailRoute extends GoRouteData with $CatalogDetailRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return CatalogDetailScreen(listingId: listingId);
+  }
+}
+
+@TypedGoRoute<DealerDetailRoute>(path: '/dealer/:slug')
+class DealerDetailRoute extends GoRouteData with $DealerDetailRoute {
+  const DealerDetailRoute({required this.slug});
+
+  final String slug;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return DealerDetailScreen(slug: slug);
   }
 }
 

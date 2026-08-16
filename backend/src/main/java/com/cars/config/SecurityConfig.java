@@ -143,6 +143,9 @@ public class SecurityConfig {
                         .hasAnyRole("BUYER", "DEALER");
                 auth.requestMatchers("/api/mobile/v1/dealer/me/salon", "/api/mobile/v1/dealer/me/salon/**")
                         .hasRole("DEALER");
+                // Public dealer profile — reached by tapping a listing's dealer card, before
+                // the buyer necessarily ever signs in. Same visibility as web's /avtosalonlar/[slug].
+                auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer/profile/*").permitAll();
                 auth.requestMatchers("/api/mobile/v1/dashboard/**").hasRole("DEALER");
                 // Fail closed: every future mobile endpoint needs an explicit rule.
                 auth.requestMatchers("/api/mobile/**").denyAll();

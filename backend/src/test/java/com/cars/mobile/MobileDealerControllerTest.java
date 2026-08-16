@@ -1,8 +1,10 @@
 package com.cars.mobile;
 
 import com.cars.dealer.DealerBusinessType;
+import com.cars.dealer.DealerPublicService;
 import com.cars.dealer.ImporterApplicationService;
 import com.cars.dealer.ImporterApplicationStatus;
+import com.cars.dealer.dto.DealerPublicResponse;
 import com.cars.dealer.dto.ImporterApplicationRequest;
 import com.cars.dealer.dto.ImporterApplicationResponse;
 import com.cars.user.Role;
@@ -16,6 +18,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -31,13 +34,15 @@ import static org.mockito.Mockito.when;
 class MobileDealerControllerTest {
 
     private ImporterApplicationService importerApplicationService;
+    private DealerPublicService dealerPublicService;
     private MobileDealerController controller;
     private User user;
 
     @BeforeEach
     void setUp() {
         importerApplicationService = mock(ImporterApplicationService.class);
-        controller = new MobileDealerController(importerApplicationService);
+        dealerPublicService = mock(DealerPublicService.class);
+        controller = new MobileDealerController(importerApplicationService, dealerPublicService);
         user = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 
@@ -87,5 +92,31 @@ class MobileDealerControllerTest {
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(expected, response.getBody());
         verify(importerApplicationService).submit(42L, request);
+    }
+
+    @Test
+    void getProfile_mapsThePublicServiceResultForTheRequestedSlug() {
+        var dealer = DealerPublicResponse.builder()
+                .id(7L)
+                .companyName("Avtoline Motors MMC")
+                .businessType(DealerBusinessType.SHOWROOM)
+                .logoUrl("https://cdn/logo.png")
+                .address("Nizami r., Əlişir Nəvai küç., 6")
+                .city("Bakı")
+                .slug("avtoline-motors")
+                .verified(true)
+                .activeListingCount(8L)
+                .build();
+        when(dealerPublicService.getPublicBySlug("avtoline-motors")).thenReturn(dealer);
+
+        var response = controller.getProfile("avtoline-motors");
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        var body = response.getBody();
+        assertEquals("Avtoline Motors MMC", body.companyName());
+        assertEquals("SHOWROOM", body.businessType());
+        assertEquals("avtoline-motors", body.slug());
+        assertTrue(body.verified());
+        assertEquals(8L, body.activeListingCount());
     }
 }

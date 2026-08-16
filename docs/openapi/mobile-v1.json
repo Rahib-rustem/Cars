@@ -19,9 +19,6 @@
     "name" : "Mobile media",
     "description" : "Authenticated presign, direct PUT, and confirmation contract"
   }, {
-    "name" : "Mobile dealer",
-    "description" : "Business (Showroom/Importer) application"
-  }, {
     "name" : "Mobile dealer salon",
     "description" : "Salon profile (verification) draft/submit/activate"
   }, {
@@ -30,6 +27,9 @@
   }, {
     "name" : "Mobile devices",
     "description" : "Authenticated push subscription lifecycle"
+  }, {
+    "name" : "Mobile dealer",
+    "description" : "Business (Showroom/Importer) application and public profile"
   }, {
     "name" : "Mobile bootstrap",
     "description" : "Version gate and maintenance state before authentication"
@@ -1080,6 +1080,35 @@
             }
           }
         }
+      }
+    },
+    "/api/mobile/v1/dealer/profile/{slug}" : {
+      "get" : {
+        "tags" : [ "Mobile dealer" ],
+        "operationId" : "getProfile",
+        "parameters" : [ {
+          "name" : "slug",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MobileDealerProfileResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
       }
     },
     "/api/mobile/v1/dashboard/stats" : {
@@ -3323,6 +3352,58 @@
           },
           "hasNextPage" : {
             "type" : "boolean"
+          }
+        }
+      },
+      "MobileDealerProfileResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "companyName" : {
+            "type" : "string"
+          },
+          "businessType" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "coverPhotoUrl" : {
+            "type" : "string"
+          },
+          "address" : {
+            "type" : "string"
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "country" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "whatsapp" : {
+            "type" : "string"
+          },
+          "workingHours" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "verified" : {
+            "type" : "boolean"
+          },
+          "activeListingCount" : {
+            "type" : "integer",
+            "format" : "int64"
           }
         }
       },

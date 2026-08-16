@@ -322,6 +322,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailVerifiedDealer => 'Проверенный дилер';
 
   @override
+  String get dealerCardCta => 'Смотреть профиль';
+
+  @override
+  String get dealerProfileTitle => 'Профиль дилера';
+
+  @override
+  String dealerListingsCount(int count) {
+    return '$count объявлений';
+  }
+
+  @override
   String get detailYear => 'Год выпуска';
 
   @override

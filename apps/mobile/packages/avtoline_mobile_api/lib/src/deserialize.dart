@@ -25,6 +25,7 @@ import 'package:avtoline_mobile_api/src/model/mobile_catalog_media_response.dart
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_contact_phone_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_dashboard_listing_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_dealer_profile_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_inquiry_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_listing_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_listing_policy_response.dart';
@@ -161,6 +162,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return MobileDashboardListingResponse.fromJson(
             value as Map<String, dynamic>,
           )
+          as ReturnType;
+    case 'MobileDealerProfileResponse':
+      return MobileDealerProfileResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MobileInquiryPageResponse':
       return MobileInquiryPageResponse.fromJson(value as Map<String, dynamic>)

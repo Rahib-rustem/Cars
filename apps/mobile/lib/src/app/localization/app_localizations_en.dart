@@ -321,6 +321,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailVerifiedDealer => 'Verified dealer';
 
   @override
+  String get dealerCardCta => 'View profile';
+
+  @override
+  String get dealerProfileTitle => 'Dealer profile';
+
+  @override
+  String dealerListingsCount(int count) {
+    return '$count listings';
+  }
+
+  @override
   String get detailYear => 'Model year';
 
   @override

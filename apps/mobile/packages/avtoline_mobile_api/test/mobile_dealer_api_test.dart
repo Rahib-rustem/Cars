@@ -11,6 +11,11 @@ void main() {
       // TODO
     });
 
+    //Future<MobileDealerProfileResponse> getProfile(String slug) async
+    test('test getProfile', () async {
+      // TODO
+    });
+
     //Future<ImporterApplicationResponse> submitImporterApplication(ImporterApplicationRequest importerApplicationRequest) async
     test('test submitImporterApplication', () async {
       // TODO
