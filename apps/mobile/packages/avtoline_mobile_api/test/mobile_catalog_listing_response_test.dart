@@ -67,5 +67,20 @@ void main() {
     test('to test the property `description`', () async {
       // TODO
     });
+
+    // bool forParts
+    test('to test the property `forParts`', () async {
+      // TODO
+    });
+
+    // bool availableByOrder
+    test('to test the property `availableByOrder`', () async {
+      // TODO
+    });
+
+    // bool dealerVerified
+    test('to test the property `dealerVerified`', () async {
+      // TODO
+    });
   });
 }

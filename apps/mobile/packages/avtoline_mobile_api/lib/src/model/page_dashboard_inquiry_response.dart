@@ -21,17 +21,17 @@ part 'page_dashboard_inquiry_response.g.dart';
 class PageDashboardInquiryResponse {
   /// Returns a new [PageDashboardInquiryResponse] instance.
   PageDashboardInquiryResponse({
-    this.totalPages,
-
     this.totalElements,
 
-    this.pageable,
+    this.totalPages,
 
-    this.numberOfElements,
+    this.pageable,
 
     this.first,
 
     this.last,
+
+    this.numberOfElements,
 
     this.size,
 
@@ -44,23 +44,23 @@ class PageDashboardInquiryResponse {
     this.empty,
   });
 
-  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
-  final int? totalPages;
-
   @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
   final int? totalElements;
 
+  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
+  final int? totalPages;
+
   @JsonKey(name: r'pageable', required: false, includeIfNull: false)
   final PageableObject? pageable;
-
-  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
-  final int? numberOfElements;
 
   @JsonKey(name: r'first', required: false, includeIfNull: false)
   final bool? first;
 
   @JsonKey(name: r'last', required: false, includeIfNull: false)
   final bool? last;
+
+  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
+  final int? numberOfElements;
 
   @JsonKey(name: r'size', required: false, includeIfNull: false)
   final int? size;
@@ -81,12 +81,12 @@ class PageDashboardInquiryResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PageDashboardInquiryResponse &&
-          other.totalPages == totalPages &&
           other.totalElements == totalElements &&
+          other.totalPages == totalPages &&
           other.pageable == pageable &&
-          other.numberOfElements == numberOfElements &&
           other.first == first &&
           other.last == last &&
+          other.numberOfElements == numberOfElements &&
           other.size == size &&
           other.content == content &&
           other.number == number &&
@@ -95,12 +95,12 @@ class PageDashboardInquiryResponse {
 
   @override
   int get hashCode =>
-      totalPages.hashCode +
       totalElements.hashCode +
+      totalPages.hashCode +
       pageable.hashCode +
-      numberOfElements.hashCode +
       first.hashCode +
       last.hashCode +
+      numberOfElements.hashCode +
       size.hashCode +
       content.hashCode +
       number.hashCode +

@@ -17,7 +17,10 @@ public record MobileCatalogListingResponse(
         String primaryImageUrl,
         String dealerName,
         String slug,
-        String description
+        String description,
+        Boolean forParts,
+        Boolean availableByOrder,
+        Boolean dealerVerified
 ) {
     public static MobileCatalogListingResponse from(CarResponse source) {
         return new MobileCatalogListingResponse(
@@ -32,7 +35,10 @@ public record MobileCatalogListingResponse(
                 source.getPrimaryImageUrl(),
                 source.getDealerName(),
                 source.getSlug(),
-                source.getDescription()
+                source.getDescription(),
+                source.getForParts(),
+                source.getAvailableByOrder(),
+                source.getDealerVerified()
         );
     }
 }

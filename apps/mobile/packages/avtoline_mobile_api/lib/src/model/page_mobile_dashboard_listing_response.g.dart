@@ -7,17 +7,17 @@ part of 'page_mobile_dashboard_listing_response.dart';
 // **************************************************************************
 
 abstract class _$PageMobileDashboardListingResponseCWProxy {
-  PageMobileDashboardListingResponse totalPages(int? totalPages);
-
   PageMobileDashboardListingResponse totalElements(int? totalElements);
 
-  PageMobileDashboardListingResponse pageable(PageableObject? pageable);
+  PageMobileDashboardListingResponse totalPages(int? totalPages);
 
-  PageMobileDashboardListingResponse numberOfElements(int? numberOfElements);
+  PageMobileDashboardListingResponse pageable(PageableObject? pageable);
 
   PageMobileDashboardListingResponse first(bool? first);
 
   PageMobileDashboardListingResponse last(bool? last);
+
+  PageMobileDashboardListingResponse numberOfElements(int? numberOfElements);
 
   PageMobileDashboardListingResponse size(int? size);
 
@@ -38,12 +38,12 @@ abstract class _$PageMobileDashboardListingResponseCWProxy {
   /// PageMobileDashboardListingResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageMobileDashboardListingResponse call({
-    int? totalPages,
     int? totalElements,
+    int? totalPages,
     PageableObject? pageable,
-    int? numberOfElements,
     bool? first,
     bool? last,
+    int? numberOfElements,
     int? size,
     List<MobileDashboardListingResponse>? content,
     int? number,
@@ -60,26 +60,26 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
   final PageMobileDashboardListingResponse _value;
 
   @override
-  PageMobileDashboardListingResponse totalPages(int? totalPages) =>
-      this(totalPages: totalPages);
-
-  @override
   PageMobileDashboardListingResponse totalElements(int? totalElements) =>
       this(totalElements: totalElements);
+
+  @override
+  PageMobileDashboardListingResponse totalPages(int? totalPages) =>
+      this(totalPages: totalPages);
 
   @override
   PageMobileDashboardListingResponse pageable(PageableObject? pageable) =>
       this(pageable: pageable);
 
   @override
-  PageMobileDashboardListingResponse numberOfElements(int? numberOfElements) =>
-      this(numberOfElements: numberOfElements);
-
-  @override
   PageMobileDashboardListingResponse first(bool? first) => this(first: first);
 
   @override
   PageMobileDashboardListingResponse last(bool? last) => this(last: last);
+
+  @override
+  PageMobileDashboardListingResponse numberOfElements(int? numberOfElements) =>
+      this(numberOfElements: numberOfElements);
 
   @override
   PageMobileDashboardListingResponse size(int? size) => this(size: size);
@@ -107,12 +107,12 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
   /// PageMobileDashboardListingResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageMobileDashboardListingResponse call({
-    Object? totalPages = const $CopyWithPlaceholder(),
     Object? totalElements = const $CopyWithPlaceholder(),
+    Object? totalPages = const $CopyWithPlaceholder(),
     Object? pageable = const $CopyWithPlaceholder(),
-    Object? numberOfElements = const $CopyWithPlaceholder(),
     Object? first = const $CopyWithPlaceholder(),
     Object? last = const $CopyWithPlaceholder(),
+    Object? numberOfElements = const $CopyWithPlaceholder(),
     Object? size = const $CopyWithPlaceholder(),
     Object? content = const $CopyWithPlaceholder(),
     Object? number = const $CopyWithPlaceholder(),
@@ -120,22 +120,18 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
     Object? empty = const $CopyWithPlaceholder(),
   }) {
     return PageMobileDashboardListingResponse(
-      totalPages: totalPages == const $CopyWithPlaceholder()
-          ? _value.totalPages
-          // ignore: cast_nullable_to_non_nullable
-          : totalPages as int?,
       totalElements: totalElements == const $CopyWithPlaceholder()
           ? _value.totalElements
           // ignore: cast_nullable_to_non_nullable
           : totalElements as int?,
+      totalPages: totalPages == const $CopyWithPlaceholder()
+          ? _value.totalPages
+          // ignore: cast_nullable_to_non_nullable
+          : totalPages as int?,
       pageable: pageable == const $CopyWithPlaceholder()
           ? _value.pageable
           // ignore: cast_nullable_to_non_nullable
           : pageable as PageableObject?,
-      numberOfElements: numberOfElements == const $CopyWithPlaceholder()
-          ? _value.numberOfElements
-          // ignore: cast_nullable_to_non_nullable
-          : numberOfElements as int?,
       first: first == const $CopyWithPlaceholder()
           ? _value.first
           // ignore: cast_nullable_to_non_nullable
@@ -144,6 +140,10 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
           ? _value.last
           // ignore: cast_nullable_to_non_nullable
           : last as bool?,
+      numberOfElements: numberOfElements == const $CopyWithPlaceholder()
+          ? _value.numberOfElements
+          // ignore: cast_nullable_to_non_nullable
+          : numberOfElements as int?,
       size: size == const $CopyWithPlaceholder()
           ? _value.size
           // ignore: cast_nullable_to_non_nullable
@@ -186,22 +186,22 @@ PageMobileDashboardListingResponse _$PageMobileDashboardListingResponseFromJson(
   $checkedConvert,
 ) {
   final val = PageMobileDashboardListingResponse(
-    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
     totalElements: $checkedConvert(
       'totalElements',
       (v) => (v as num?)?.toInt(),
     ),
+    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
     pageable: $checkedConvert(
       'pageable',
       (v) =>
           v == null ? null : PageableObject.fromJson(v as Map<String, dynamic>),
     ),
+    first: $checkedConvert('first', (v) => v as bool?),
+    last: $checkedConvert('last', (v) => v as bool?),
     numberOfElements: $checkedConvert(
       'numberOfElements',
       (v) => (v as num?)?.toInt(),
     ),
-    first: $checkedConvert('first', (v) => v as bool?),
-    last: $checkedConvert('last', (v) => v as bool?),
     size: $checkedConvert('size', (v) => (v as num?)?.toInt()),
     content: $checkedConvert(
       'content',
@@ -226,12 +226,12 @@ PageMobileDashboardListingResponse _$PageMobileDashboardListingResponseFromJson(
 Map<String, dynamic> _$PageMobileDashboardListingResponseToJson(
   PageMobileDashboardListingResponse instance,
 ) => <String, dynamic>{
-  'totalPages': ?instance.totalPages,
   'totalElements': ?instance.totalElements,
+  'totalPages': ?instance.totalPages,
   'pageable': ?instance.pageable?.toJson(),
-  'numberOfElements': ?instance.numberOfElements,
   'first': ?instance.first,
   'last': ?instance.last,
+  'numberOfElements': ?instance.numberOfElements,
   'size': ?instance.size,
   'content': ?instance.content?.map((e) => e.toJson()).toList(),
   'number': ?instance.number,

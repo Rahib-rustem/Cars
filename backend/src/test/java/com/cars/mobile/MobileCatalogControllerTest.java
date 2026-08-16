@@ -128,6 +128,39 @@ class MobileCatalogControllerTest {
                 .andExpect(jsonPath("$.createdAt").exists());
     }
 
+    /** The list endpoint's DTO used to drop forParts entirely — a mobile catalog card had
+     * no way to show the "Qəzalı" badge web shows on every card, even though CarResponse
+     * always carried the field (already exposed on the single-listing detail endpoint
+     * above). availableByOrder's mapping is covered at the unit level instead
+     * (MobileCatalogListingResponseTest) since exercising it here would depend on the
+     * order-listings feature flag, which getCars() forces to false regardless of the
+     * listing's real value whenever the flag is off — unrelated to what this DTO does. */
+    @Test
+    void listings_exposeForPartsBadgeField() throws Exception {
+        User seller = newBuyer();
+        CreateCarRequest request = new CreateCarRequest();
+        request.setMake("Toyota");
+        request.setModel("Camry");
+        request.setYear(2020);
+        request.setPrice(BigDecimal.valueOf(25000));
+        request.setMileage(50000);
+        request.setColor("Qara");
+        request.setFuelType(FuelType.GASOLINE);
+        request.setTransmission(Transmission.AUTOMATIC);
+        request.setCondition(CarCondition.USED);
+        request.setLocation("Bakı");
+        request.setContactName("Mobile Catalog Tester");
+        request.setContactPhone("+994511234568");
+        request.setForParts(true);
+        CarResponse car = carService.updateStatus(
+                carService.createCar(request, seller.getId()).getId(), CarStatus.ACTIVE);
+
+        mockMvc.perform(get("/api/mobile/v1/catalog/listings")
+                        .param("id", String.valueOf(car.getId())))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].forParts").value(true));
+    }
+
     @Test
     void listings_filtersByDoorsHasHitAndTransmission() throws Exception {
         User seller = newBuyer();

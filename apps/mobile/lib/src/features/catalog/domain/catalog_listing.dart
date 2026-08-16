@@ -12,6 +12,9 @@ final class CatalogListing {
     this.dealerName,
     this.slug,
     this.description,
+    this.forParts = false,
+    this.availableByOrder = false,
+    this.dealerVerified = false,
   });
 
   final int id;
@@ -26,7 +29,15 @@ final class CatalogListing {
   final String? dealerName;
   final String? slug;
   final String? description;
+  final bool forParts;
+  final bool availableByOrder;
+  final bool dealerVerified;
 
   String get title =>
       [make, model].where((value) => value.isNotEmpty).join(' ');
+
+  /// Mirrors web's isSalonBadgeActive: a verified dealer's Salon badge is
+  /// suppressed on order (Sifarişlə) listings — the two labels are mutually
+  /// exclusive on a card, never shown together.
+  bool get showSalonBadge => dealerVerified && !availableByOrder;
 }

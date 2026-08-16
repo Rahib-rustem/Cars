@@ -41,6 +41,12 @@ class MobileCatalogListingResponse {
     this.slug,
 
     this.description,
+
+    this.forParts,
+
+    this.availableByOrder,
+
+    this.dealerVerified,
   });
 
   @JsonKey(name: r'id', required: false, includeIfNull: false)
@@ -79,6 +85,15 @@ class MobileCatalogListingResponse {
   @JsonKey(name: r'description', required: false, includeIfNull: false)
   final String? description;
 
+  @JsonKey(name: r'forParts', required: false, includeIfNull: false)
+  final bool? forParts;
+
+  @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
+  final bool? availableByOrder;
+
+  @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
+  final bool? dealerVerified;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -94,7 +109,10 @@ class MobileCatalogListingResponse {
           other.primaryImageUrl == primaryImageUrl &&
           other.dealerName == dealerName &&
           other.slug == slug &&
-          other.description == description;
+          other.description == description &&
+          other.forParts == forParts &&
+          other.availableByOrder == availableByOrder &&
+          other.dealerVerified == dealerVerified;
 
   @override
   int get hashCode =>
@@ -109,7 +127,10 @@ class MobileCatalogListingResponse {
       primaryImageUrl.hashCode +
       dealerName.hashCode +
       slug.hashCode +
-      description.hashCode;
+      description.hashCode +
+      forParts.hashCode +
+      availableByOrder.hashCode +
+      dealerVerified.hashCode;
 
   factory MobileCatalogListingResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileCatalogListingResponseFromJson(json);

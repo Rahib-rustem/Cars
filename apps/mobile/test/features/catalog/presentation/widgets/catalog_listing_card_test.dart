@@ -1,0 +1,137 @@
+import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
+import 'package:avtoline_mobile/src/features/favorites/domain/favorites_repository.dart';
+import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_controller.dart';
+import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const baseListing = CatalogListing(id: 1, make: 'Toyota', model: 'Camry');
+
+  Future<void> pumpCard(WidgetTester tester, CatalogListing listing) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          favoritesControllerProvider.overrideWith(
+            (ref) => FavoritesController(
+              const _FakeFavoritesRepository(),
+              authenticated: false,
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: CatalogListingCard(listing: listing)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('a plain listing shows no badges', (tester) async {
+    await pumpCard(tester, baseListing);
+
+    expect(find.text('Qəzalı'), findsNothing);
+    expect(find.text('Sifarişlə'), findsNothing);
+    expect(find.text('Salon'), findsNothing);
+  });
+
+  testWidgets('forParts shows the accident-damaged badge', (tester) async {
+    await pumpCard(tester, baseListing.copyWithBadges(forParts: true));
+
+    expect(find.text('Qəzalı'), findsOneWidget);
+    expect(find.text('Sifarişlə'), findsNothing);
+  });
+
+  testWidgets('availableByOrder shows the by-order badge', (tester) async {
+    await pumpCard(tester, baseListing.copyWithBadges(availableByOrder: true));
+
+    expect(find.text('Sifarişlə'), findsOneWidget);
+    expect(find.text('Qəzalı'), findsNothing);
+  });
+
+  testWidgets('both flags show both badges together', (tester) async {
+    await pumpCard(
+      tester,
+      baseListing.copyWithBadges(forParts: true, availableByOrder: true),
+    );
+
+    expect(find.text('Qəzalı'), findsOneWidget);
+    expect(find.text('Sifarişlə'), findsOneWidget);
+  });
+
+  testWidgets(
+    'a verified dealer listing shows the Salon badge',
+    (tester) async {
+      await pumpCard(tester, baseListing.copyWithBadges(dealerVerified: true));
+
+      expect(find.text('Salon'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Salon is suppressed on an order (Sifarişlə) listing — the two labels '
+    'never show together, mirroring web',
+    (tester) async {
+      await pumpCard(
+        tester,
+        baseListing.copyWithBadges(
+          dealerVerified: true,
+          availableByOrder: true,
+        ),
+      );
+
+      expect(find.text('Salon'), findsNothing);
+      expect(find.text('Sifarişlə'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'at most 2 badges show at once, matching web\'s cap',
+    (tester) async {
+      await pumpCard(
+        tester,
+        baseListing.copyWithBadges(forParts: true, dealerVerified: true),
+      );
+
+      expect(find.text('Qəzalı'), findsOneWidget);
+      expect(find.text('Salon'), findsOneWidget);
+    },
+  );
+}
+
+extension on CatalogListing {
+  CatalogListing copyWithBadges({
+    bool forParts = false,
+    bool availableByOrder = false,
+    bool dealerVerified = false,
+  }) => CatalogListing(
+    id: id,
+    make: make,
+    model: model,
+    forParts: forParts,
+    availableByOrder: availableByOrder,
+    dealerVerified: dealerVerified,
+  );
+}
+
+final class _FakeFavoritesRepository implements FavoritesRepository {
+  const _FakeFavoritesRepository();
+
+  @override
+  Future<Result<Set<int>>> getFavoriteIds() async => const Success({});
+
+  @override
+  Future<Result<void>> setFavorite(
+    int listingId, {
+    required bool favorite,
+  }) async => const Success(null);
+}

@@ -52,6 +52,15 @@ class CatalogListingCard extends StatelessWidget {
                     right: AppSpacing.xs,
                     child: FavoriteButton(listingId: listing.id),
                   ),
+                  if (_badges(context).isNotEmpty)
+                    Positioned(
+                      top: AppSpacing.xs,
+                      left: AppSpacing.xs,
+                      child: Wrap(
+                        spacing: AppSpacing.xxs,
+                        children: _badges(context),
+                      ),
+                    ),
                 ],
               ),
               Expanded(
@@ -115,6 +124,26 @@ class CatalogListingCard extends StatelessWidget {
     ),
   );
 
+  /// Mirrors web's CARD_TEXT_KEYS order/cap (forParts, hasShowroom,
+  /// availableByOrder — at most 2 shown at once, same as web's `.slice(0, 2)`).
+  List<Widget> _badges(BuildContext context) => [
+    if (listing.forParts)
+      _CardBadge(
+        label: context.l10n.catalogBadgeAccidentDamaged,
+        color: Theme.of(context).colorScheme.error,
+      ),
+    if (listing.showSalonBadge)
+      _CardBadge(
+        label: context.l10n.catalogBadgeSalon,
+        color: const Color(0xFF059669),
+      ),
+    if (listing.availableByOrder)
+      _CardBadge(
+        label: context.l10n.catalogBadgeAvailableByOrder,
+        color: const Color(0xFF7C3AED),
+      ),
+  ].take(2).toList();
+
   String _price(BuildContext context) => listing.price == null
       ? context.l10n.catalogPriceOnRequest
       : '${NumberFormat.decimalPattern(context.l10n.localeName).format(listing.price)} ${listing.currency ?? ''}'
@@ -129,4 +158,33 @@ class CatalogListingCard extends StatelessWidget {
         ).format(listing.mileage),
       ),
   ].join(', ');
+}
+
+/// Small colored text pill overlaid on a card's photo — mirrors web's
+/// CARD_TEXT_KEYS badges (forParts/availableByOrder).
+class _CardBadge extends StatelessWidget {
+  const _CardBadge({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(4),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 0.5),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.w700,
+          fontSize: 8,
+          height: 1.2,
+        ),
+      ),
+    ),
+  );
 }

@@ -24,6 +24,9 @@ void main() {
               price: 75000,
               priceCurrency: MobileCatalogListingResponsePriceCurrencyEnum.AZN,
               primaryImageUrl: 'https://cdn.example/42.webp',
+              forParts: true,
+              availableByOrder: true,
+              dealerVerified: true,
             ),
           ],
           page: 1,
@@ -43,6 +46,9 @@ void main() {
       final page = (result as Success).value;
       expect(page.items.single.title, 'BMW X5');
       expect(page.items.single.currency, 'AZN');
+      expect(page.items.single.forParts, isTrue);
+      expect(page.items.single.availableByOrder, isTrue);
+      expect(page.items.single.dealerVerified, isTrue);
       expect(page.page, 1);
       expect(page.hasNextPage, isTrue);
       expect(remote.lastFilter.make, 'BMW');

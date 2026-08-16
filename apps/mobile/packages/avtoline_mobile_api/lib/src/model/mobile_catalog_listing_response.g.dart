@@ -33,6 +33,12 @@ abstract class _$MobileCatalogListingResponseCWProxy {
 
   MobileCatalogListingResponse description(String? description);
 
+  MobileCatalogListingResponse forParts(bool? forParts);
+
+  MobileCatalogListingResponse availableByOrder(bool? availableByOrder);
+
+  MobileCatalogListingResponse dealerVerified(bool? dealerVerified);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -52,6 +58,9 @@ abstract class _$MobileCatalogListingResponseCWProxy {
     String? dealerName,
     String? slug,
     String? description,
+    bool? forParts,
+    bool? availableByOrder,
+    bool? dealerVerified,
   });
 }
 
@@ -105,6 +114,18 @@ class _$MobileCatalogListingResponseCWProxyImpl
       this(description: description);
 
   @override
+  MobileCatalogListingResponse forParts(bool? forParts) =>
+      this(forParts: forParts);
+
+  @override
+  MobileCatalogListingResponse availableByOrder(bool? availableByOrder) =>
+      this(availableByOrder: availableByOrder);
+
+  @override
+  MobileCatalogListingResponse dealerVerified(bool? dealerVerified) =>
+      this(dealerVerified: dealerVerified);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -124,6 +145,9 @@ class _$MobileCatalogListingResponseCWProxyImpl
     Object? dealerName = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),
+    Object? forParts = const $CopyWithPlaceholder(),
+    Object? availableByOrder = const $CopyWithPlaceholder(),
+    Object? dealerVerified = const $CopyWithPlaceholder(),
   }) {
     return MobileCatalogListingResponse(
       id: id == const $CopyWithPlaceholder()
@@ -174,6 +198,18 @@ class _$MobileCatalogListingResponseCWProxyImpl
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
           : description as String?,
+      forParts: forParts == const $CopyWithPlaceholder()
+          ? _value.forParts
+          // ignore: cast_nullable_to_non_nullable
+          : forParts as bool?,
+      availableByOrder: availableByOrder == const $CopyWithPlaceholder()
+          ? _value.availableByOrder
+          // ignore: cast_nullable_to_non_nullable
+          : availableByOrder as bool?,
+      dealerVerified: dealerVerified == const $CopyWithPlaceholder()
+          ? _value.dealerVerified
+          // ignore: cast_nullable_to_non_nullable
+          : dealerVerified as bool?,
     );
   }
 }
@@ -212,6 +248,9 @@ MobileCatalogListingResponse _$MobileCatalogListingResponseFromJson(
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
     slug: $checkedConvert('slug', (v) => v as String?),
     description: $checkedConvert('description', (v) => v as String?),
+    forParts: $checkedConvert('forParts', (v) => v as bool?),
+    availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
+    dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
   );
   return val;
 });
@@ -233,6 +272,9 @@ Map<String, dynamic> _$MobileCatalogListingResponseToJson(
   'dealerName': ?instance.dealerName,
   'slug': ?instance.slug,
   'description': ?instance.description,
+  'forParts': ?instance.forParts,
+  'availableByOrder': ?instance.availableByOrder,
+  'dealerVerified': ?instance.dealerVerified,
 };
 
 const _$MobileCatalogListingResponsePriceCurrencyEnumEnumMap = {
