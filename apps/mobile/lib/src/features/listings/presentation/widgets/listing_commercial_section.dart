@@ -284,8 +284,7 @@ class _UnitToggle extends StatelessWidget {
       builder: (context, constraints) {
         final totalWidth = constraints.maxWidth;
         final optionWidth =
-            (totalWidth - (_innerPadding + _borderWidth) * 2) /
-            options.length;
+            (totalWidth - (_innerPadding + _borderWidth) * 2) / options.length;
         return Container(
           width: totalWidth,
           padding: const EdgeInsets.all(_innerPadding),

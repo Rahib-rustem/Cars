@@ -31,7 +31,9 @@ class AccountDeletionCard extends StatelessWidget {
     color: Theme.of(context).colorScheme.surface,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadii.md),
-      side: BorderSide(color: Theme.of(context).colorScheme.error.withValues(alpha: 0.3)),
+      side: BorderSide(
+        color: Theme.of(context).colorScheme.error.withValues(alpha: 0.3),
+      ),
     ),
     child: Padding(
       padding: const EdgeInsets.all(AppSpacing.md),

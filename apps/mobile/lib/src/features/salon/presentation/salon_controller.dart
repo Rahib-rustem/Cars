@@ -38,6 +38,7 @@ final class SalonController extends ChangeNotifier {
   String email = '';
   String whatsapp = '';
   String workingHours = '';
+  String taxId = '';
   bool offersFinancing = false;
   bool offersTradeIn = false;
   bool offersWarranty = false;
@@ -55,6 +56,7 @@ final class SalonController extends ChangeNotifier {
     email: email.trim().isEmpty ? null : email.trim(),
     whatsapp: whatsapp.trim().isEmpty ? null : whatsapp.trim(),
     workingHours: workingHours.trim().isEmpty ? null : workingHours.trim(),
+    taxId: taxId.trim().isEmpty ? null : taxId.trim(),
     offersFinancing: offersFinancing,
     offersTradeIn: offersTradeIn,
     offersWarranty: offersWarranty,
@@ -63,7 +65,11 @@ final class SalonController extends ChangeNotifier {
 
   bool get isComplete => draft.isComplete;
 
+  bool get hasValidEmail => draft.hasValidEmail;
+
   bool get canEditForm => salon?.canEdit ?? true;
+
+  bool get canSubmitForm => salon?.canSubmit ?? true;
 
   Future<void> load() async {
     loading = true;
@@ -93,6 +99,7 @@ final class SalonController extends ChangeNotifier {
     email = profile.email ?? '';
     whatsapp = profile.whatsapp ?? '';
     workingHours = profile.workingHours ?? '';
+    taxId = profile.taxId ?? '';
     offersFinancing = profile.offersFinancing;
     offersTradeIn = profile.offersTradeIn;
     offersWarranty = profile.offersWarranty;
@@ -191,7 +198,7 @@ final class SalonController extends ChangeNotifier {
   }
 
   Future<bool> submit() async {
-    if (!isComplete) return false;
+    if (!isComplete || !hasValidEmail) return false;
     submitting = true;
     failure = null;
     notifyListeners();

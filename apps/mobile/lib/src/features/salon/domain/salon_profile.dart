@@ -31,6 +31,7 @@ final class SalonProfile {
     this.email,
     this.whatsapp,
     this.workingHours,
+    this.taxId,
     this.offersFinancing = false,
     this.offersTradeIn = false,
     this.offersWarranty = false,
@@ -48,15 +49,17 @@ final class SalonProfile {
   final String? email;
   final String? whatsapp;
   final String? workingHours;
+  final String? taxId;
   final bool offersFinancing;
   final bool offersTradeIn;
   final bool offersWarranty;
   final bool offersTestDrive;
 
   /// Same completeness gate as `DealerSalonResponse.isProfileComplete` on
-  /// the backend — phone/whatsapp are deliberately NOT required (the
+  /// the backend — phone/whatsapp/taxId are deliberately NOT required (the
   /// backend falls back to the dealer's account login phone for a public
-  /// profile's contact number).
+  /// profile's contact number, and taxId isn't part of the server's
+  /// completeness check either).
   bool get isComplete =>
       _hasText(companyName) &&
       addresses.isNotEmpty &&
@@ -66,40 +69,13 @@ final class SalonProfile {
       _hasText(logoUrl) &&
       coverPhotoUrls.isNotEmpty;
 
-  SalonProfile copyWith({
-    String? companyName,
-    String? description,
-    String? logoUrl,
-    bool clearLogo = false,
-    List<String>? coverPhotoUrls,
-    String? website,
-    List<String>? addresses,
-    String? city,
-    String? phone,
-    String? email,
-    String? whatsapp,
-    String? workingHours,
-    bool? offersFinancing,
-    bool? offersTradeIn,
-    bool? offersWarranty,
-    bool? offersTestDrive,
-  }) => SalonProfile(
-    companyName: companyName ?? this.companyName,
-    description: description ?? this.description,
-    logoUrl: clearLogo ? null : (logoUrl ?? this.logoUrl),
-    coverPhotoUrls: coverPhotoUrls ?? this.coverPhotoUrls,
-    website: website ?? this.website,
-    addresses: addresses ?? this.addresses,
-    city: city ?? this.city,
-    phone: phone ?? this.phone,
-    email: email ?? this.email,
-    whatsapp: whatsapp ?? this.whatsapp,
-    workingHours: workingHours ?? this.workingHours,
-    offersFinancing: offersFinancing ?? this.offersFinancing,
-    offersTradeIn: offersTradeIn ?? this.offersTradeIn,
-    offersWarranty: offersWarranty ?? this.offersWarranty,
-    offersTestDrive: offersTestDrive ?? this.offersTestDrive,
-  );
+  /// Same optional-but-must-be-valid-if-present rule as web's
+  /// `isValidOptionalEmail` — an empty email is fine, a malformed one isn't.
+  bool get hasValidEmail {
+    final value = email?.trim() ?? '';
+    if (value.isEmpty) return true;
+    return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value);
+  }
 
   static bool _hasText(String? value) =>
       value != null && value.trim().isNotEmpty;

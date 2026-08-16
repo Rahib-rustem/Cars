@@ -165,6 +165,48 @@ void main() {
     expect(controller.logoUrl, isNull);
   });
 
+  test(
+    'taxId round-trips through load and draft without affecting completeness',
+    () async {
+      final controller = SalonController(
+        _FakeRepository(
+          salonResult: salon(
+            published: const SalonProfile(taxId: '1234567890'),
+          ),
+        ),
+      );
+
+      await controller.load();
+
+      expect(controller.taxId, '1234567890');
+      expect(controller.draft.taxId, '1234567890');
+    },
+  );
+
+  test(
+    'submit is a no-op when the email is malformed, even if otherwise complete',
+    () async {
+      final repository = _FakeRepository(salonResult: salon());
+      final controller = SalonController(repository);
+      await controller.load();
+      controller.companyName = 'Berlin Avto Test';
+      controller.description = 'Etibarlı avtosalon';
+      controller.logoUrl = 'https://cdn/logo.png';
+      controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
+      controller.addAddress('Bakı, Nərimanov');
+      controller.setCity('Bakı');
+      controller.workingHours = '09:00 - 18:00';
+      controller.email = 'not-an-email';
+
+      expect(controller.isComplete, isTrue);
+      expect(controller.hasValidEmail, isFalse);
+      final submitted = await controller.submit();
+
+      expect(submitted, isFalse);
+      expect(repository.submitCallCount, 0);
+    },
+  );
+
   test('submit is a no-op when the profile is incomplete', () async {
     final repository = _FakeRepository(salonResult: salon());
     final controller = SalonController(repository);

@@ -12,7 +12,11 @@ import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listi
 /// forcing each field onto its own row anymore. The border is what keeps
 /// them visually distinct, same as web.
 class ListingFormGroupCard extends StatelessWidget {
-  const ListingFormGroupCard({required this.title, required this.child, super.key});
+  const ListingFormGroupCard({
+    required this.title,
+    required this.child,
+    super.key,
+  });
 
   final String title;
   final Widget child;
@@ -40,10 +44,7 @@ class ListingFormGroupCard extends StatelessWidget {
             ),
             child: ListingSectionTitle(title),
           ),
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: child,
-          ),
+          Padding(padding: const EdgeInsets.all(AppSpacing.md), child: child),
         ],
       ),
     );

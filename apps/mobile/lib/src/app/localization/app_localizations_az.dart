@@ -512,6 +512,16 @@ class AppLocalizationsAz extends AppLocalizations {
   String get profileTitle => 'Profil';
 
   @override
+  String get profileBusinessSection => 'Biznes';
+
+  @override
+  String get profilePersonalSection => 'Şəxsi profil';
+
+  @override
+  String get profilePhoneLocked =>
+      'Bu, hesaba giriş etdiyiniz nömrədir və dəyişdirilə bilməz.';
+
+  @override
   String get profileFirstName => 'Ad';
 
   @override
@@ -707,7 +717,28 @@ class AppLocalizationsAz extends AppLocalizations {
   String get salonChangePending => 'Dəyişiklik nəzərdən keçirilir';
 
   @override
+  String get salonChangePendingDesc =>
+      'Dəyişiklikləriniz yoxlanır. Bu müddətdə public profilinizdə əvvəlki təsdiqlənmiş məlumat görünməyə davam edir.';
+
+  @override
+  String get salonPendingReviewDesc =>
+      'Müraciətiniz yoxlanır. Təsdiqləndikdən sonra profilinizi aktivləşdirə biləcəksiniz.';
+
+  @override
+  String get salonReadyDesc =>
+      'Profiliniz təsdiqlənib. Ön izləməyə baxın, sonra aktivləşdirin ki, ictimai kataloqda görünsün.';
+
+  @override
   String get salonRejectReason => 'İmtina səbəbi';
+
+  @override
+  String get salonPreview => 'Ön izləmə';
+
+  @override
+  String get salonPreviewTitle => 'Salon profili — ön izləmə';
+
+  @override
+  String get salonPreviewLive => 'Bu profil hazırda ictimai kataloqda görünür.';
 
   @override
   String get dashboardTitle => 'Ümumi baxış';

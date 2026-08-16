@@ -15,6 +15,7 @@ List<RouteBase> get $appRoutes => [
   $managedListingsRoute,
   $businessApplicationRoute,
   $salonRoute,
+  $salonPreviewRoute,
   $dashboardRoute,
   $editListingRoute,
 ];
@@ -361,6 +362,33 @@ mixin $SalonRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/business/salon');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $salonPreviewRoute => GoRouteData.$route(
+  path: '/business/salon/preview',
+  hasOverriddenOnExit: false,
+  factory: $SalonPreviewRoute._fromState,
+);
+
+mixin $SalonPreviewRoute on GoRouteData {
+  static SalonPreviewRoute _fromState(GoRouterState state) =>
+      const SalonPreviewRoute();
+
+  @override
+  String get location => GoRouteData.$location('/business/salon/preview');
 
   @override
   void go(BuildContext context) => context.go(location);

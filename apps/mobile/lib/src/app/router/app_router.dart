@@ -17,6 +17,7 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_screen.dart';
 import 'package:avtoline_mobile/src/features/business/presentation/business_application_screen.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_screen.dart';
+import 'package:avtoline_mobile/src/features/salon/presentation/salon_preview_screen.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
 
 part 'app_router.g.dart';
@@ -214,6 +215,15 @@ class SalonRoute extends GoRouteData with $SalonRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const SalonScreen();
+}
+
+@TypedGoRoute<SalonPreviewRoute>(path: '/business/salon/preview')
+class SalonPreviewRoute extends GoRouteData with $SalonPreviewRoute {
+  const SalonPreviewRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SalonPreviewScreen();
 }
 
 @TypedGoRoute<DashboardRoute>(path: '/dashboard')

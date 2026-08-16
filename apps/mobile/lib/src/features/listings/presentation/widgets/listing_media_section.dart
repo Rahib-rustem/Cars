@@ -107,9 +107,12 @@ class ListingMediaSection extends StatelessWidget {
                   item: images[index],
                   isAnonymous: isAnonymous,
                   isPrimary: index == 0,
-                  onUpload: () => coordinator.upload(images[index].asset.localId),
-                  onCancel: () => coordinator.cancel(images[index].asset.localId),
-                  onRemove: () => coordinator.remove(images[index].asset.localId),
+                  onUpload: () =>
+                      coordinator.upload(images[index].asset.localId),
+                  onCancel: () =>
+                      coordinator.cancel(images[index].asset.localId),
+                  onRemove: () =>
+                      coordinator.remove(images[index].asset.localId),
                 ),
               ),
             for (

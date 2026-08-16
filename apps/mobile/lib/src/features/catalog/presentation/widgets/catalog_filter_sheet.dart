@@ -377,9 +377,12 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     _optionDropdown(
       label: context.l10n.catalogFilterDoors,
       selectedId: _doors?.toString(),
-      options: const ['2', '3', '4', '5']
-          .map((value) => VehicleOption(id: value, name: value))
-          .toList(),
+      options: const [
+        '2',
+        '3',
+        '4',
+        '5',
+      ].map((value) => VehicleOption(id: value, name: value)).toList(),
       onSelected: (value) =>
           setState(() => _doors = value == null ? null : int.tryParse(value)),
     ),
@@ -407,7 +410,9 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     TextField(
       controller: _location,
       textInputAction: TextInputAction.next,
-      decoration: InputDecoration(labelText: context.l10n.catalogFilterLocation),
+      decoration: InputDecoration(
+        labelText: context.l10n.catalogFilterLocation,
+      ),
     ),
     const SizedBox(height: AppSpacing.md),
     _RangeFields(
@@ -585,10 +590,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     VehicleOption(id: 'price,asc', name: context.l10n.catalogSortPriceAsc),
     VehicleOption(id: 'price,desc', name: context.l10n.catalogSortPriceDesc),
     VehicleOption(id: 'year,desc', name: context.l10n.catalogSortYearDesc),
-    VehicleOption(
-      id: 'mileage,asc',
-      name: context.l10n.catalogSortMileageAsc,
-    ),
+    VehicleOption(id: 'mileage,asc', name: context.l10n.catalogSortMileageAsc),
   ];
 
   Widget _numberField({
@@ -644,9 +646,9 @@ class _SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text,
-    style: Theme.of(
-      context,
-    ).textTheme.labelLarge?.copyWith(color: Theme.of(context).colorScheme.primary),
+    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+      color: Theme.of(context).colorScheme.primary,
+    ),
   );
 }
 

@@ -49,9 +49,7 @@ final businessApplicationRepositoryProvider =
 
 final businessApplicationControllerProvider =
     ChangeNotifierProvider.autoDispose<BusinessApplicationController>(
-      (ref) =>
-          BusinessApplicationController(
-              ref.watch(businessApplicationRepositoryProvider),
-            )
-            ..load(),
+      (ref) => BusinessApplicationController(
+        ref.watch(businessApplicationRepositoryProvider),
+      )..load(),
     );

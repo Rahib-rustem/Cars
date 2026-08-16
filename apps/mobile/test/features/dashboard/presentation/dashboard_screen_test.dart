@@ -17,6 +17,10 @@ import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_pr
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
+import 'package:avtoline_mobile/src/features/profile/domain/account_profile.dart';
+import 'package:avtoline_mobile/src/features/profile/domain/profile_repository.dart';
+import 'package:avtoline_mobile/src/features/profile/presentation/profile_controller.dart';
+import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
 
 void main() {
   Future<void> pump(
@@ -39,6 +43,9 @@ void main() {
         overrides: [
           dashboardRepositoryProvider.overrideWithValue(repository),
           sessionControllerProvider.overrideWith((ref) => session),
+          profileControllerProvider.overrideWith(
+            (ref) => ProfileController(_FakeProfileRepository())..load(),
+          ),
         ],
         child: MaterialApp(
           locale: const Locale('az'),
@@ -225,4 +232,32 @@ final class _UnusedAuthRepository implements AuthRepository {
 
   @override
   Future<void> clearLocalSession() async {}
+}
+
+final class _FakeProfileRepository implements ProfileRepository {
+  const _FakeProfileRepository();
+
+  @override
+  Future<Result<AccountProfile>> getProfile() async => const Success(
+    AccountProfile(
+      id: 3572,
+      phone: '+994123612964',
+      role: 'DEALER',
+      companyName: 'Berlin Avto Test',
+      activeListings: 0,
+      pendingListings: 0,
+      totalListings: 0,
+      canDeleteAccount: true,
+    ),
+  );
+
+  @override
+  Future<Result<AccountProfile>> updateProfile(AccountProfileDraft draft) =>
+      getProfile();
+
+  @override
+  Future<Result<void>> sendDeletionOtp() async => const Success(null);
+
+  @override
+  Future<Result<void>> deleteAccount(String code) async => const Success(null);
 }

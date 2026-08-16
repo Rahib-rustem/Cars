@@ -29,5 +29,6 @@ final class DashboardListing {
   final String? mileageUnit;
   final String? primaryImageUrl;
 
-  String get title => [make, model].where((value) => value.isNotEmpty).join(' ');
+  String get title =>
+      [make, model].where((value) => value.isNotEmpty).join(' ');
 }

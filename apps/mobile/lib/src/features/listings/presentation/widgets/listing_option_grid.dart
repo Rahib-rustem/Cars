@@ -162,7 +162,10 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
         // rarely has more than a couple of options — size it to its own
         // content so it can sit next to other short fields in the parent's
         // Wrap, instead of always claiming a full row to itself.
-        child = KeyedSubtree(key: const ValueKey('expanded-inline'), child: expanded);
+        child = KeyedSubtree(
+          key: const ValueKey('expanded-inline'),
+          child: expanded,
+        );
       } else {
         // A long, actively-being-picked list (search box + many chips)
         // wants the full row to itself — claim the available width

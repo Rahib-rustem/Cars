@@ -511,6 +511,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileTitle => 'Профиль';
 
   @override
+  String get profileBusinessSection => 'Бизнес';
+
+  @override
+  String get profilePersonalSection => 'Личный профиль';
+
+  @override
+  String get profilePhoneLocked =>
+      'Это номер, с которым вы вошли — его нельзя изменить.';
+
+  @override
   String get profileFirstName => 'Имя';
 
   @override
@@ -709,7 +719,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get salonChangePending => 'Изменение на проверке';
 
   @override
+  String get salonChangePendingDesc =>
+      'Ваши изменения проверяются. До этого в публичном профиле отображается ранее утверждённая версия.';
+
+  @override
+  String get salonPendingReviewDesc =>
+      'Ваша заявка проверяется. После одобрения вы сможете активировать профиль.';
+
+  @override
+  String get salonReadyDesc =>
+      'Профиль одобрен. Посмотрите предпросмотр, затем активируйте, чтобы он появился в публичном каталоге.';
+
+  @override
   String get salonRejectReason => 'Причина отклонения';
+
+  @override
+  String get salonPreview => 'Предпросмотр';
+
+  @override
+  String get salonPreviewTitle => 'Профиль салона — предпросмотр';
+
+  @override
+  String get salonPreviewLive =>
+      'Этот профиль сейчас виден в публичном каталоге.';
 
   @override
   String get dashboardTitle => 'Обзор';

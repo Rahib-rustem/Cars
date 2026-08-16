@@ -1066,6 +1066,24 @@ abstract class AppLocalizations {
   /// **'Profil'**
   String get profileTitle;
 
+  /// No description provided for @profileBusinessSection.
+  ///
+  /// In az, this message translates to:
+  /// **'Biznes'**
+  String get profileBusinessSection;
+
+  /// No description provided for @profilePersonalSection.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəxsi profil'**
+  String get profilePersonalSection;
+
+  /// No description provided for @profilePhoneLocked.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu, hesaba giriş etdiyiniz nömrədir və dəyişdirilə bilməz.'**
+  String get profilePhoneLocked;
+
   /// No description provided for @profileFirstName.
   ///
   /// In az, this message translates to:
@@ -1450,11 +1468,47 @@ abstract class AppLocalizations {
   /// **'Dəyişiklik nəzərdən keçirilir'**
   String get salonChangePending;
 
+  /// No description provided for @salonChangePendingDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyişiklikləriniz yoxlanır. Bu müddətdə public profilinizdə əvvəlki təsdiqlənmiş məlumat görünməyə davam edir.'**
+  String get salonChangePendingDesc;
+
+  /// No description provided for @salonPendingReviewDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Müraciətiniz yoxlanır. Təsdiqləndikdən sonra profilinizi aktivləşdirə biləcəksiniz.'**
+  String get salonPendingReviewDesc;
+
+  /// No description provided for @salonReadyDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Profiliniz təsdiqlənib. Ön izləməyə baxın, sonra aktivləşdirin ki, ictimai kataloqda görünsün.'**
+  String get salonReadyDesc;
+
   /// No description provided for @salonRejectReason.
   ///
   /// In az, this message translates to:
   /// **'İmtina səbəbi'**
   String get salonRejectReason;
+
+  /// No description provided for @salonPreview.
+  ///
+  /// In az, this message translates to:
+  /// **'Ön izləmə'**
+  String get salonPreview;
+
+  /// No description provided for @salonPreviewTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Salon profili — ön izləmə'**
+  String get salonPreviewTitle;
+
+  /// No description provided for @salonPreviewLive.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu profil hazırda ictimai kataloqda görünür.'**
+  String get salonPreviewLive;
 
   /// No description provided for @dashboardTitle.
   ///

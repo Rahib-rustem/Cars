@@ -47,6 +47,8 @@ class ProfileScreen extends ConsumerWidget {
               else if (controller.profile
                   case final AccountProfile profile) ...[
                 if (profile.isDealer) ...[
+                  _SectionLabel(context.l10n.profileBusinessSection),
+                  const SizedBox(height: AppSpacing.xs),
                   _DealerIdentityCard(profile: profile),
                   const SizedBox(height: AppSpacing.sm),
                   _DealerToolCard(
@@ -61,22 +63,28 @@ class ProfileScreen extends ConsumerWidget {
                     onTap: () => const SalonRoute().push<void>(context),
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                ],
-                ProfileForm(
-                  profile: profile,
-                  saving: controller.saving,
-                  onSave: (draft) => _save(context, controller.save(draft)),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                _ListingSummary(profile: profile),
-                const SizedBox(height: AppSpacing.lg),
-                if (!profile.isDealer) ...[
+                ] else ...[
                   _BusinessEntryCard(
                     onTap: () =>
                         const BusinessApplicationRoute().push<void>(context),
                   ),
                   const SizedBox(height: AppSpacing.lg),
                 ],
+                _ListingSummary(profile: profile),
+                const SizedBox(height: AppSpacing.lg),
+                _SectionLabel(context.l10n.profilePersonalSection),
+                const SizedBox(height: AppSpacing.xs),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: ProfileForm(
+                      profile: profile,
+                      saving: controller.saving,
+                      onSave: (draft) => _save(context, controller.save(draft)),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
                 AccountDeletionCard(
                   canDelete: profile.canDeleteAccount,
                   sendingCode: controller.sendingDeletionOtp,
@@ -140,6 +148,15 @@ class ProfileScreen extends ConsumerWidget {
 /// an already-approved dealer saw the exact same screen as any buyer,
 /// including an "apply to become a business" prompt inviting them to apply
 /// for something they already are.
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.label);
+  final String label;
+
+  @override
+  Widget build(BuildContext context) =>
+      Text(label, style: Theme.of(context).textTheme.titleSmall);
+}
+
 class _DealerIdentityCard extends StatelessWidget {
   const _DealerIdentityCard({required this.profile});
 

@@ -126,7 +126,11 @@ class CatalogDetailHighlights extends StatelessWidget {
         ),
     ];
     if (chips.isEmpty) return const SizedBox.shrink();
-    return Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: chips);
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      children: chips,
+    );
   }
 }
 

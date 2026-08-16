@@ -16,7 +16,9 @@ final class ApiDashboardRemoteDataSource implements DashboardRemoteDataSource {
   @override
   Future<DealerStatsResponse> getStats() async {
     final data = (await _api.stats()).data;
-    if (data == null) throw const FormatException('Empty dashboard stats response');
+    if (data == null) {
+      throw const FormatException('Empty dashboard stats response');
+    }
     return data;
   }
 

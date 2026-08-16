@@ -27,10 +27,11 @@ final class DashboardRepositoryImpl implements DashboardRepository {
   });
 
   @override
-  Future<Result<List<DashboardListing>>> getRecentListings() => _guard(() async {
-    final source = await _remote.getRecentListings();
-    return source.map(_mapListing).toList();
-  });
+  Future<Result<List<DashboardListing>>> getRecentListings() =>
+      _guard(() async {
+        final source = await _remote.getRecentListings();
+        return source.map(_mapListing).toList();
+      });
 
   @override
   Future<Result<List<InquiryThread>>> getRecentInquiries() => _guard(() async {
@@ -60,17 +61,18 @@ final class DashboardRepositoryImpl implements DashboardRepository {
         primaryImageUrl: source.primaryImageUrl,
       );
 
-  ManagedListingStatus _mapStatus(MobileDashboardListingResponseStatusEnum? status) =>
-      switch (status) {
-        MobileDashboardListingResponseStatusEnum.ACTIVE =>
-          ManagedListingStatus.active,
-        MobileDashboardListingResponseStatusEnum.SOLD => ManagedListingStatus.sold,
-        MobileDashboardListingResponseStatusEnum.REJECTED =>
-          ManagedListingStatus.rejected,
-        MobileDashboardListingResponseStatusEnum.ARCHIVED =>
-          ManagedListingStatus.archived,
-        _ => ManagedListingStatus.pendingReview,
-      };
+  ManagedListingStatus _mapStatus(
+    MobileDashboardListingResponseStatusEnum? status,
+  ) => switch (status) {
+    MobileDashboardListingResponseStatusEnum.ACTIVE =>
+      ManagedListingStatus.active,
+    MobileDashboardListingResponseStatusEnum.SOLD => ManagedListingStatus.sold,
+    MobileDashboardListingResponseStatusEnum.REJECTED =>
+      ManagedListingStatus.rejected,
+    MobileDashboardListingResponseStatusEnum.ARCHIVED =>
+      ManagedListingStatus.archived,
+    _ => ManagedListingStatus.pendingReview,
+  };
 
   InquiryThread _mapInquiry(DashboardInquiryResponse source) => InquiryThread(
     id: source.id ?? 0,

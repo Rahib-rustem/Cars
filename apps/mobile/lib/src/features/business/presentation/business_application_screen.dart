@@ -46,9 +46,7 @@ class _BusinessApplicationScreenState
     final controller = ref.watch(businessApplicationControllerProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.businessTitle)),
-      body: SafeArea(
-        child: _body(context, controller),
-      ),
+      body: SafeArea(child: _body(context, controller)),
     );
   }
 
@@ -347,7 +345,9 @@ class _StatusPanel extends StatelessWidget {
               const SizedBox(height: AppSpacing.md),
               Text(
                 '${context.l10n.businessSubmittedAt}: '
-                '${application.createdAt!.toLocal()}'.split('.').first,
+                        '${application.createdAt!.toLocal()}'
+                    .split('.')
+                    .first,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodySmall,
               ),

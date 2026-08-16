@@ -120,7 +120,10 @@ final class ListingMediaController extends ChangeNotifier {
   /// would let the same photo be added — and uploaded — more than once.
   /// Falls back to path+size when a hash isn't available (video, where
   /// hashing is skipped — see [ImagePickerListingMediaPicker]).
-  static bool _isDuplicate(ListingMediaAsset existing, ListingMediaAsset incoming) {
+  static bool _isDuplicate(
+    ListingMediaAsset existing,
+    ListingMediaAsset incoming,
+  ) {
     if (existing.contentHash != null && incoming.contentHash != null) {
       return existing.contentHash == incoming.contentHash;
     }

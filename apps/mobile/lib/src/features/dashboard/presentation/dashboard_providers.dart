@@ -26,5 +26,6 @@ final dashboardRepositoryProvider = Provider<DashboardRepository>(
 
 final dashboardControllerProvider =
     ChangeNotifierProvider.autoDispose<DashboardController>(
-      (ref) => DashboardController(ref.watch(dashboardRepositoryProvider))..load(),
+      (ref) =>
+          DashboardController(ref.watch(dashboardRepositoryProvider))..load(),
     );

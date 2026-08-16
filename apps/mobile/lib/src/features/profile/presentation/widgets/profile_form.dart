@@ -76,8 +76,13 @@ class _ProfileFormState extends State<ProfileForm> {
         const SizedBox(height: AppSpacing.md),
         TextFormField(
           initialValue: widget.profile.phone,
-          readOnly: true,
-          decoration: InputDecoration(labelText: context.l10n.profilePhone),
+          enabled: false,
+          decoration: InputDecoration(
+            labelText: context.l10n.profilePhone,
+            helperText: context.l10n.profilePhoneLocked,
+            helperMaxLines: 2,
+            suffixIcon: const Icon(Icons.lock_outline, size: 18),
+          ),
         ),
         const SizedBox(height: AppSpacing.lg),
         FilledButton(

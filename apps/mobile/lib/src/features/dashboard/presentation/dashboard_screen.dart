@@ -14,6 +14,7 @@ import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_co
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_providers.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
+import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -32,8 +33,33 @@ class DashboardScreen extends ConsumerWidget {
       );
     }
     final controller = ref.watch(dashboardControllerProvider);
+    final companyName = ref
+        .watch(profileControllerProvider)
+        .profile
+        ?.companyName;
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.dashboardTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.dashboardTitle),
+        bottom: companyName == null
+            ? null
+            : PreferredSize(
+                preferredSize: const Size.fromHeight(20),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Text(
+                    companyName,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              ),
+        actions: [
+          IconButton(
+            onPressed: () => const CreateListingRoute().push<void>(context),
+            icon: const Icon(Icons.add),
+            tooltip: context.l10n.listingCreateTitle,
+          ),
+        ],
+      ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.load,
@@ -195,17 +221,22 @@ class _ListingRow extends StatelessWidget {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
     ),
-    subtitle: Text(_price(context)),
+    subtitle: Text(_subtitle(context)),
     trailing: _StatusChip(status: listing.status),
     onTap: () => EditListingRoute(listingId: listing.id).push<void>(context),
   );
 
-  String _price(BuildContext context) {
-    if (listing.price == null) return '';
-    final formatted = NumberFormat.decimalPattern(
-      context.l10n.localeName,
-    ).format(listing.price);
-    return '$formatted ${listing.currency ?? 'AZN'}';
+  String _subtitle(BuildContext context) {
+    final locale = context.l10n.localeName;
+    final parts = <String>[
+      if (listing.price != null)
+        '${NumberFormat.decimalPattern(locale).format(listing.price)} '
+            '${listing.currency ?? 'AZN'}',
+      if (listing.mileage != null)
+        '${NumberFormat.decimalPattern(locale).format(listing.mileage)} '
+            '${listing.mileageUnit ?? 'km'}',
+    ];
+    return parts.join(' · ');
   }
 }
 
@@ -265,20 +296,44 @@ class _InquiryRow extends StatelessWidget {
     tileColor: inquiry.read
         ? null
         : Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.3),
-    leading: CircleAvatar(
-      child: Text(_initials(inquiry.contactName)),
-    ),
+    leading: CircleAvatar(child: Text(_initials(inquiry.contactName))),
     title: Text(
-      inquiry.contactName.isEmpty
-          ? inquiry.listingTitle
-          : inquiry.contactName,
+      inquiry.contactName.isEmpty ? inquiry.listingTitle : inquiry.contactName,
     ),
-    subtitle: Text(
-      inquiry.preview,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
+    subtitle: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (inquiry.listingTitle.isNotEmpty)
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: SizedBox.square(
+                  dimension: 18,
+                  child: AppNetworkImage(
+                    url: inquiry.listingImageUrl,
+                    memoryWidth: 60,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Text(
+                  inquiry.listingTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        Text(inquiry.preview, maxLines: 1, overflow: TextOverflow.ellipsis),
+      ],
     ),
-    trailing: inquiry.read ? null : const Icon(Icons.circle, size: 10, color: Colors.blue),
+    isThreeLine: true,
+    trailing: inquiry.read
+        ? null
+        : const Icon(Icons.circle, size: 10, color: Colors.blue),
     onTap: () => InquiryDetailRoute(inquiryId: inquiry.id).push<void>(context),
   );
 

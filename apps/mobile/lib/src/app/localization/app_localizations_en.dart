@@ -511,6 +511,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Profile';
 
   @override
+  String get profileBusinessSection => 'Business';
+
+  @override
+  String get profilePersonalSection => 'Personal profile';
+
+  @override
+  String get profilePhoneLocked =>
+      'This is the number you signed in with and can\'t be changed.';
+
+  @override
   String get profileFirstName => 'First name';
 
   @override
@@ -709,7 +719,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salonChangePending => 'Change under review';
 
   @override
+  String get salonChangePendingDesc =>
+      'Your changes are under review. Your public profile keeps showing the previously approved version until then.';
+
+  @override
+  String get salonPendingReviewDesc =>
+      'Your application is under review. You\'ll be able to activate your profile once it\'s approved.';
+
+  @override
+  String get salonReadyDesc =>
+      'Your profile is approved. Check the preview, then activate it to appear in the public catalog.';
+
+  @override
   String get salonRejectReason => 'Rejection reason';
+
+  @override
+  String get salonPreview => 'Preview';
+
+  @override
+  String get salonPreviewTitle => 'Salon profile — preview';
+
+  @override
+  String get salonPreviewLive =>
+      'This profile is currently visible in the public catalog.';
 
   @override
   String get dashboardTitle => 'Overview';

@@ -37,7 +37,17 @@ class SalonScreen extends ConsumerWidget {
     }
     final controller = ref.watch(salonControllerProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.salonTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.salonTitle),
+        actions: [
+          if (controller.salon != null)
+            IconButton(
+              onPressed: () => const SalonPreviewRoute().push<void>(context),
+              icon: const Icon(Icons.visibility_outlined),
+              tooltip: context.l10n.salonPreview,
+            ),
+        ],
+      ),
       body: SafeArea(child: _body(context, controller)),
     );
   }
@@ -127,6 +137,13 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
+          label: context.l10n.businessTaxId,
+          initialValue: controller.taxId,
+          enabled: editable,
+          onChanged: (value) => controller.taxId = value,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _field(
           label: context.l10n.salonDescription,
           initialValue: controller.description,
           enabled: editable,
@@ -198,7 +215,13 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
           initialValue: controller.email,
           enabled: editable,
           keyboardType: TextInputType.emailAddress,
-          onChanged: (value) => controller.email = value,
+          errorText: controller.hasValidEmail
+              ? null
+              : context.l10n.profileEmailInvalid,
+          onChanged: (value) {
+            controller.email = value;
+            setState(() {});
+          },
         ),
         const SizedBox(height: AppSpacing.md),
         _WorkingHoursField(
@@ -247,7 +270,11 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: FilledButton(
-                  onPressed: controller.isComplete && !controller.submitting
+                  onPressed:
+                      controller.isComplete &&
+                          controller.hasValidEmail &&
+                          controller.canSubmitForm &&
+                          !controller.submitting
                       ? () => controller.submit()
                       : null,
                   child: Text(context.l10n.salonSubmit),
@@ -255,10 +282,12 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
               ),
             ],
           ),
-          if (!controller.isComplete) ...[
+          if (!controller.isComplete || !controller.hasValidEmail) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
-              context.l10n.salonIncomplete,
+              controller.isComplete
+                  ? context.l10n.profileEmailInvalid
+                  : context.l10n.salonIncomplete,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.error,
               ),
@@ -297,13 +326,14 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
     bool enabled = true,
     TextInputType? keyboardType,
     int maxLines = 1,
+    String? errorText,
   }) => TextFormField(
     initialValue: initialValue,
     enabled: enabled,
     onChanged: onChanged,
     keyboardType: keyboardType,
     maxLines: maxLines,
-    decoration: InputDecoration(labelText: label),
+    decoration: InputDecoration(labelText: label, errorText: errorText),
   );
 
   void _addAddress(SalonController controller) {
@@ -378,6 +408,10 @@ class _StatusBanner extends StatelessWidget {
               ),
           ],
         ),
+        if (_description(context) case final description?) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(description, style: Theme.of(context).textTheme.bodySmall),
+        ],
         if (salon.profileRejectReason?.isNotEmpty ?? false) ...[
           const SizedBox(height: AppSpacing.xs),
           Text(
@@ -387,6 +421,21 @@ class _StatusBanner extends StatelessWidget {
         ],
       ],
     );
+  }
+
+  /// Explains what's actually going on for each status — same intent as
+  /// web's `dash.salon.*.desc` copy, most importantly telling the dealer
+  /// that a pending change doesn't take their already-approved profile
+  /// offline while it's being reviewed.
+  String? _description(BuildContext context) {
+    if (salon.profileChangeStatus == SalonProfileChangeStatus.pending) {
+      return context.l10n.salonChangePendingDesc;
+    }
+    return switch (salon.status) {
+      SalonStatus.pendingReview => context.l10n.salonPendingReviewDesc,
+      SalonStatus.ready => context.l10n.salonReadyDesc,
+      _ => null,
+    };
   }
 }
 

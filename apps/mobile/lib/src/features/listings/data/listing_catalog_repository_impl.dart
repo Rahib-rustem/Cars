@@ -26,16 +26,16 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
   @override
   Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) =>
       _load(
-    () => _remote.getMakes(search: search),
-    (item) => (
-      id: item.id,
-      name: item.name,
-      logoUrl: item.logoUrl,
-      hex: null,
-      iconUrl: null,
-      photoUrl: null,
-    ),
-  );
+        () => _remote.getMakes(search: search),
+        (item) => (
+          id: item.id,
+          name: item.name,
+          logoUrl: item.logoUrl,
+          hex: null,
+          iconUrl: null,
+          photoUrl: null,
+        ),
+      );
 
   @override
   Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
