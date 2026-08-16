@@ -48,6 +48,18 @@ class ProfileScreen extends ConsumerWidget {
                   case final AccountProfile profile) ...[
                 if (profile.isDealer) ...[
                   _DealerIdentityCard(profile: profile),
+                  const SizedBox(height: AppSpacing.sm),
+                  _DealerToolCard(
+                    icon: Icons.dashboard_outlined,
+                    title: context.l10n.dashboardTitle,
+                    onTap: () => const DashboardRoute().push<void>(context),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  _DealerToolCard(
+                    icon: Icons.storefront_outlined,
+                    title: context.l10n.salonTitle,
+                    onTap: () => const SalonRoute().push<void>(context),
+                  ),
                   const SizedBox(height: AppSpacing.lg),
                 ],
                 ProfileForm(
@@ -170,6 +182,28 @@ class _DealerIdentityCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _DealerToolCard extends StatelessWidget {
+  const _DealerToolCard({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    ),
+  );
 }
 
 class _BusinessEntryCard extends StatelessWidget {

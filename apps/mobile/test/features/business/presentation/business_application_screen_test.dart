@@ -170,7 +170,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Rədd edilib'), findsOneWidget);
+      expect(find.text('İmtina edilib'), findsOneWidget);
       expect(find.text('Sənədlər natamamdır.'), findsOneWidget);
 
       await tester.tap(find.text('Yenidən müraciyət et'));

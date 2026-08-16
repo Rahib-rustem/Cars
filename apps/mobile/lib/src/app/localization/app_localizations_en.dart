@@ -611,6 +611,134 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessLoadError => 'Could not load your application.';
 
   @override
+  String get salonTitle => 'Salon profile';
+
+  @override
+  String get salonLogo => 'Logo';
+
+  @override
+  String get salonChangeLogo => 'Add logo';
+
+  @override
+  String get salonRemove => 'Remove';
+
+  @override
+  String get salonCoverPhotos => 'Cover photos';
+
+  @override
+  String get salonCompanyName => 'Company name';
+
+  @override
+  String get salonDescription => 'Description';
+
+  @override
+  String get salonCity => 'City';
+
+  @override
+  String get salonAddresses => 'Addresses';
+
+  @override
+  String get salonAddAddress => 'Add address';
+
+  @override
+  String get salonWebsite => 'Website';
+
+  @override
+  String get salonPhone => 'Phone';
+
+  @override
+  String get salonWhatsapp => 'WhatsApp';
+
+  @override
+  String get salonEmail => 'Email';
+
+  @override
+  String get salonWorkingHours => 'Working hours';
+
+  @override
+  String get salonWorkingHoursPlaceholder => 'Choose working hours';
+
+  @override
+  String get salonServices => 'Services';
+
+  @override
+  String get salonOffersFinancing => 'Financing';
+
+  @override
+  String get salonOffersTradeIn => 'Trade-in';
+
+  @override
+  String get salonOffersWarranty => 'Warranty';
+
+  @override
+  String get salonOffersTestDrive => 'Test drive';
+
+  @override
+  String get salonSaveDraft => 'Save draft';
+
+  @override
+  String get salonSubmit => 'Submit for review';
+
+  @override
+  String get salonIncomplete =>
+      'Fill in logo, cover photo, company name, description, city, address, and working hours before submitting for review.';
+
+  @override
+  String get salonSaveError =>
+      'Could not update your salon profile. Please try again.';
+
+  @override
+  String get salonActivate => 'Activate';
+
+  @override
+  String get salonDeactivate => 'Deactivate';
+
+  @override
+  String get salonStatusDraft => 'Draft';
+
+  @override
+  String get salonStatusPendingReview => 'Under review';
+
+  @override
+  String get salonStatusReady => 'Ready to activate';
+
+  @override
+  String get salonStatusActive => 'Active';
+
+  @override
+  String get salonChangePending => 'Change under review';
+
+  @override
+  String get salonRejectReason => 'Rejection reason';
+
+  @override
+  String get dashboardTitle => 'Overview';
+
+  @override
+  String get dashboardActiveListings => 'Active';
+
+  @override
+  String get dashboardPendingListings => 'Pending';
+
+  @override
+  String get dashboardViews => 'Views';
+
+  @override
+  String get dashboardInquiriesThisMonth => 'Inquiries';
+
+  @override
+  String get dashboardRecentListings => 'My listings';
+
+  @override
+  String get dashboardRecentInquiries => 'Inquiries';
+
+  @override
+  String get dashboardViewAll => 'View all';
+
+  @override
+  String get dashboardNoResults => 'No results.';
+
+  @override
   String get profileEmailInvalid => 'Enter a valid email address.';
 
   @override

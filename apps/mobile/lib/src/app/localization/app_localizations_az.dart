@@ -595,7 +595,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get businessStatusApproved => 'Təsdiqlənib';
 
   @override
-  String get businessStatusRejected => 'Rədd edilib';
+  String get businessStatusRejected => 'İmtina edilib';
 
   @override
   String get businessReapply => 'Yenidən müraciyət et';
@@ -608,6 +608,133 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessLoadError => 'Müraciət məlumatı yüklənmədi.';
+
+  @override
+  String get salonTitle => 'Salon profili';
+
+  @override
+  String get salonLogo => 'Loqo';
+
+  @override
+  String get salonChangeLogo => 'Loqo əlavə et';
+
+  @override
+  String get salonRemove => 'Sil';
+
+  @override
+  String get salonCoverPhotos => 'Örtük şəkillər';
+
+  @override
+  String get salonCompanyName => 'Şirkət adı';
+
+  @override
+  String get salonDescription => 'Təsvir';
+
+  @override
+  String get salonCity => 'Şəhər';
+
+  @override
+  String get salonAddresses => 'Ünvanlar';
+
+  @override
+  String get salonAddAddress => 'Ünvan əlavə et';
+
+  @override
+  String get salonWebsite => 'Veb-sayt';
+
+  @override
+  String get salonPhone => 'Telefon';
+
+  @override
+  String get salonWhatsapp => 'WhatsApp';
+
+  @override
+  String get salonEmail => 'E-poçt';
+
+  @override
+  String get salonWorkingHours => 'İş saatları';
+
+  @override
+  String get salonWorkingHoursPlaceholder => 'İş saatlarını seçin';
+
+  @override
+  String get salonServices => 'Xidmətlər';
+
+  @override
+  String get salonOffersFinancing => 'Kredit';
+
+  @override
+  String get salonOffersTradeIn => 'Trade-in';
+
+  @override
+  String get salonOffersWarranty => 'Zəmanət';
+
+  @override
+  String get salonOffersTestDrive => 'Test-drayv';
+
+  @override
+  String get salonSaveDraft => 'Qaralamanı saxla';
+
+  @override
+  String get salonSubmit => 'Nəzərdən keçirilməyə göndər';
+
+  @override
+  String get salonIncomplete =>
+      'Nəzərdən keçirilməyə göndərmək üçün loqo, örtük şəkil, şirkət adı, təsvir, şəhər, ünvan və iş saatlarını doldurun.';
+
+  @override
+  String get salonSaveError => 'Salon profili yenilənmədi. Yenidən cəhd edin.';
+
+  @override
+  String get salonActivate => 'Aktivləşdir';
+
+  @override
+  String get salonDeactivate => 'Deaktiv et';
+
+  @override
+  String get salonStatusDraft => 'Qaralama';
+
+  @override
+  String get salonStatusPendingReview => 'Nəzərdən keçirilir';
+
+  @override
+  String get salonStatusReady => 'Aktivləşdirməyə hazırdır';
+
+  @override
+  String get salonStatusActive => 'Aktiv';
+
+  @override
+  String get salonChangePending => 'Dəyişiklik nəzərdən keçirilir';
+
+  @override
+  String get salonRejectReason => 'İmtina səbəbi';
+
+  @override
+  String get dashboardTitle => 'Ümumi baxış';
+
+  @override
+  String get dashboardActiveListings => 'Aktiv';
+
+  @override
+  String get dashboardPendingListings => 'Yoxlanılır';
+
+  @override
+  String get dashboardViews => 'Baxış';
+
+  @override
+  String get dashboardInquiriesThisMonth => 'Sorğular';
+
+  @override
+  String get dashboardRecentListings => 'Elanlarım';
+
+  @override
+  String get dashboardRecentInquiries => 'Sorğular';
+
+  @override
+  String get dashboardViewAll => 'Daha çox';
+
+  @override
+  String get dashboardNoResults => 'Nəticə yoxdur.';
 
   @override
   String get profileEmailInvalid => 'Düzgün e-poçt ünvanı daxil edin.';

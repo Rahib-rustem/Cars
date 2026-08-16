@@ -22,6 +22,9 @@
     "name" : "Mobile dealer",
     "description" : "Business (Showroom/Importer) application"
   }, {
+    "name" : "Mobile dealer salon",
+    "description" : "Salon profile (verification) draft/submit/activate"
+  }, {
     "name" : "Mobile account",
     "description" : "Native account profile operations"
   }, {
@@ -30,6 +33,9 @@
   }, {
     "name" : "Mobile bootstrap",
     "description" : "Version gate and maintenance state before authentication"
+  }, {
+    "name" : "Mobile dashboard",
+    "description" : "Dealer KPI overview: stats, recent listings, recent inquiries"
   } ],
   "paths" : {
     "/api/mobile/v1/listings/{id}" : {
@@ -171,6 +177,56 @@
             }
           }
         }
+      }
+    },
+    "/api/mobile/v1/dealer/me/salon" : {
+      "get" : {
+        "tags" : [ "Mobile dealer salon" ],
+        "operationId" : "getSalon",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DealerSalonResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      },
+      "put" : {
+        "tags" : [ "Mobile dealer salon" ],
+        "operationId" : "saveDraft",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SalonProfileRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DealerSalonResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
       }
     },
     "/api/mobile/v1/account/profile" : {
@@ -514,6 +570,79 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/DeviceRegistrationResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dealer/me/salon/submit" : {
+      "post" : {
+        "tags" : [ "Mobile dealer salon" ],
+        "operationId" : "submit",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SalonProfileRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DealerSalonResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dealer/me/salon/deactivate" : {
+      "post" : {
+        "tags" : [ "Mobile dealer salon" ],
+        "operationId" : "deactivate",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DealerSalonResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dealer/me/salon/activate" : {
+      "post" : {
+        "tags" : [ "Mobile dealer salon" ],
+        "operationId" : "activate",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DealerSalonResponse"
                 }
               }
             }
@@ -951,6 +1080,85 @@
             }
           }
         }
+      }
+    },
+    "/api/mobile/v1/dashboard/stats" : {
+      "get" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "stats",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DealerStatsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dashboard/listings" : {
+      "get" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "recentListings",
+        "parameters" : [ {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageMobileDashboardListingResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dashboard/inquiries" : {
+      "get" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "recentInquiries",
+        "parameters" : [ {
+          "name" : "pageable",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/Pageable"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageDashboardInquiryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
       }
     },
     "/api/mobile/v1/catalog/meta" : {
@@ -2132,6 +2340,236 @@
           }
         }
       },
+      "SalonProfileRequest" : {
+        "type" : "object",
+        "properties" : {
+          "companyName" : {
+            "maxLength" : 200,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "description" : {
+            "maxLength" : 4000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "maxLength" : 1000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "coverPhotoUrl" : {
+            "maxLength" : 1000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "coverPhotoUrls" : {
+            "type" : "array",
+            "items" : {
+              "maxLength" : 1000,
+              "minLength" : 0,
+              "type" : "string"
+            }
+          },
+          "website" : {
+            "maxLength" : 500,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "address" : {
+            "maxLength" : 500,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "addresses" : {
+            "type" : "array",
+            "items" : {
+              "maxLength" : 500,
+              "minLength" : 0,
+              "type" : "string"
+            }
+          },
+          "city" : {
+            "maxLength" : 100,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "phone" : {
+            "maxLength" : 30,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "email" : {
+            "maxLength" : 255,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "whatsapp" : {
+            "maxLength" : 30,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "workingHours" : {
+            "maxLength" : 200,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "offersFinancing" : {
+            "type" : "boolean"
+          },
+          "offersTradeIn" : {
+            "type" : "boolean"
+          },
+          "offersWarranty" : {
+            "type" : "boolean"
+          },
+          "offersTestDrive" : {
+            "type" : "boolean"
+          },
+          "businessRegNo" : {
+            "maxLength" : 100,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "taxId" : {
+            "maxLength" : 50,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "documents" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "DealerSalonResponse" : {
+        "type" : "object",
+        "properties" : {
+          "dealerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "salonStatus" : {
+            "type" : "string",
+            "enum" : [ "NONE", "DRAFT", "PENDING_REVIEW", "READY", "ACTIVE" ]
+          },
+          "profileChangeStatus" : {
+            "type" : "string",
+            "enum" : [ "NONE", "PENDING", "REJECTED" ]
+          },
+          "profileRejectReason" : {
+            "type" : "string"
+          },
+          "verified" : {
+            "type" : "boolean"
+          },
+          "tier" : {
+            "type" : "string",
+            "enum" : [ "TIER_1", "TIER_2" ]
+          },
+          "businessType" : {
+            "type" : "string",
+            "enum" : [ "SHOWROOM", "IMPORTER" ]
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "published" : {
+            "$ref" : "#/components/schemas/SalonProfileData"
+          },
+          "pending" : {
+            "$ref" : "#/components/schemas/SalonProfileData"
+          },
+          "canActivate" : {
+            "type" : "boolean"
+          },
+          "canDeactivate" : {
+            "type" : "boolean"
+          },
+          "canSubmit" : {
+            "type" : "boolean"
+          },
+          "canEdit" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SalonProfileData" : {
+        "type" : "object",
+        "properties" : {
+          "companyName" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "coverPhotoUrl" : {
+            "type" : "string"
+          },
+          "coverPhotoUrls" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "website" : {
+            "type" : "string"
+          },
+          "address" : {
+            "type" : "string"
+          },
+          "addresses" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "whatsapp" : {
+            "type" : "string"
+          },
+          "workingHours" : {
+            "type" : "string"
+          },
+          "offersFinancing" : {
+            "type" : "boolean"
+          },
+          "offersTradeIn" : {
+            "type" : "boolean"
+          },
+          "offersWarranty" : {
+            "type" : "boolean"
+          },
+          "offersTestDrive" : {
+            "type" : "boolean"
+          },
+          "businessRegNo" : {
+            "type" : "string"
+          },
+          "taxId" : {
+            "type" : "string"
+          },
+          "documents" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
       "AccountProfileUpdateRequest" : {
         "type" : "object",
         "properties" : {
@@ -2875,6 +3313,278 @@
             "format" : "int32"
           },
           "hasNextPage" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "DealerStatsResponse" : {
+        "type" : "object",
+        "properties" : {
+          "activeListings" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pendingListings" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalViews" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "inquiriesThisMonth" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "Pageable" : {
+        "type" : "object",
+        "properties" : {
+          "page" : {
+            "minimum" : 0,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "minimum" : 1,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sort" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "MobileDashboardListingResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "make" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "mileage" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "mileageUnit" : {
+            "type" : "string",
+            "enum" : [ "km", "mi" ]
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
+          },
+          "primaryImageUrl" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PageMobileDashboardListingResponse" : {
+        "type" : "object",
+        "properties" : {
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MobileDashboardListingResponse"
+            }
+          },
+          "number" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sort" : {
+            "$ref" : "#/components/schemas/SortObject"
+          },
+          "empty" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "PageableObject" : {
+        "type" : "object",
+        "properties" : {
+          "paged" : {
+            "type" : "boolean"
+          },
+          "pageNumber" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "unpaged" : {
+            "type" : "boolean"
+          },
+          "offset" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "sort" : {
+            "$ref" : "#/components/schemas/SortObject"
+          }
+        }
+      },
+      "SortObject" : {
+        "type" : "object",
+        "properties" : {
+          "sorted" : {
+            "type" : "boolean"
+          },
+          "unsorted" : {
+            "type" : "boolean"
+          },
+          "empty" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "DashboardInquiryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "contactName" : {
+            "type" : "string"
+          },
+          "contactEmail" : {
+            "type" : "string"
+          },
+          "contactPhone" : {
+            "type" : "string"
+          },
+          "read" : {
+            "type" : "boolean"
+          },
+          "canSend" : {
+            "type" : "boolean"
+          },
+          "awaitingYourReply" : {
+            "type" : "boolean"
+          },
+          "carId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "carTitle" : {
+            "type" : "string"
+          },
+          "carSlug" : {
+            "type" : "string"
+          },
+          "carImageUrl" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "lastMessageAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "messages" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/InquiryMessageResponse"
+            }
+          }
+        }
+      },
+      "PageDashboardInquiryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DashboardInquiryResponse"
+            }
+          },
+          "number" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sort" : {
+            "$ref" : "#/components/schemas/SortObject"
+          },
+          "empty" : {
             "type" : "boolean"
           }
         }

@@ -1231,7 +1231,7 @@ abstract class AppLocalizations {
   /// No description provided for @businessStatusRejected.
   ///
   /// In az, this message translates to:
-  /// **'Rədd edilib'**
+  /// **'İmtina edilib'**
   String get businessStatusRejected;
 
   /// No description provided for @businessReapply.
@@ -1257,6 +1257,258 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Müraciət məlumatı yüklənmədi.'**
   String get businessLoadError;
+
+  /// No description provided for @salonTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Salon profili'**
+  String get salonTitle;
+
+  /// No description provided for @salonLogo.
+  ///
+  /// In az, this message translates to:
+  /// **'Loqo'**
+  String get salonLogo;
+
+  /// No description provided for @salonChangeLogo.
+  ///
+  /// In az, this message translates to:
+  /// **'Loqo əlavə et'**
+  String get salonChangeLogo;
+
+  /// No description provided for @salonRemove.
+  ///
+  /// In az, this message translates to:
+  /// **'Sil'**
+  String get salonRemove;
+
+  /// No description provided for @salonCoverPhotos.
+  ///
+  /// In az, this message translates to:
+  /// **'Örtük şəkillər'**
+  String get salonCoverPhotos;
+
+  /// No description provided for @salonCompanyName.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət adı'**
+  String get salonCompanyName;
+
+  /// No description provided for @salonDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsvir'**
+  String get salonDescription;
+
+  /// No description provided for @salonCity.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəhər'**
+  String get salonCity;
+
+  /// No description provided for @salonAddresses.
+  ///
+  /// In az, this message translates to:
+  /// **'Ünvanlar'**
+  String get salonAddresses;
+
+  /// No description provided for @salonAddAddress.
+  ///
+  /// In az, this message translates to:
+  /// **'Ünvan əlavə et'**
+  String get salonAddAddress;
+
+  /// No description provided for @salonWebsite.
+  ///
+  /// In az, this message translates to:
+  /// **'Veb-sayt'**
+  String get salonWebsite;
+
+  /// No description provided for @salonPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon'**
+  String get salonPhone;
+
+  /// No description provided for @salonWhatsapp.
+  ///
+  /// In az, this message translates to:
+  /// **'WhatsApp'**
+  String get salonWhatsapp;
+
+  /// No description provided for @salonEmail.
+  ///
+  /// In az, this message translates to:
+  /// **'E-poçt'**
+  String get salonEmail;
+
+  /// No description provided for @salonWorkingHours.
+  ///
+  /// In az, this message translates to:
+  /// **'İş saatları'**
+  String get salonWorkingHours;
+
+  /// No description provided for @salonWorkingHoursPlaceholder.
+  ///
+  /// In az, this message translates to:
+  /// **'İş saatlarını seçin'**
+  String get salonWorkingHoursPlaceholder;
+
+  /// No description provided for @salonServices.
+  ///
+  /// In az, this message translates to:
+  /// **'Xidmətlər'**
+  String get salonServices;
+
+  /// No description provided for @salonOffersFinancing.
+  ///
+  /// In az, this message translates to:
+  /// **'Kredit'**
+  String get salonOffersFinancing;
+
+  /// No description provided for @salonOffersTradeIn.
+  ///
+  /// In az, this message translates to:
+  /// **'Trade-in'**
+  String get salonOffersTradeIn;
+
+  /// No description provided for @salonOffersWarranty.
+  ///
+  /// In az, this message translates to:
+  /// **'Zəmanət'**
+  String get salonOffersWarranty;
+
+  /// No description provided for @salonOffersTestDrive.
+  ///
+  /// In az, this message translates to:
+  /// **'Test-drayv'**
+  String get salonOffersTestDrive;
+
+  /// No description provided for @salonSaveDraft.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaralamanı saxla'**
+  String get salonSaveDraft;
+
+  /// No description provided for @salonSubmit.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəzərdən keçirilməyə göndər'**
+  String get salonSubmit;
+
+  /// No description provided for @salonIncomplete.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəzərdən keçirilməyə göndərmək üçün loqo, örtük şəkil, şirkət adı, təsvir, şəhər, ünvan və iş saatlarını doldurun.'**
+  String get salonIncomplete;
+
+  /// No description provided for @salonSaveError.
+  ///
+  /// In az, this message translates to:
+  /// **'Salon profili yenilənmədi. Yenidən cəhd edin.'**
+  String get salonSaveError;
+
+  /// No description provided for @salonActivate.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktivləşdir'**
+  String get salonActivate;
+
+  /// No description provided for @salonDeactivate.
+  ///
+  /// In az, this message translates to:
+  /// **'Deaktiv et'**
+  String get salonDeactivate;
+
+  /// No description provided for @salonStatusDraft.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaralama'**
+  String get salonStatusDraft;
+
+  /// No description provided for @salonStatusPendingReview.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəzərdən keçirilir'**
+  String get salonStatusPendingReview;
+
+  /// No description provided for @salonStatusReady.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktivləşdirməyə hazırdır'**
+  String get salonStatusReady;
+
+  /// No description provided for @salonStatusActive.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv'**
+  String get salonStatusActive;
+
+  /// No description provided for @salonChangePending.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyişiklik nəzərdən keçirilir'**
+  String get salonChangePending;
+
+  /// No description provided for @salonRejectReason.
+  ///
+  /// In az, this message translates to:
+  /// **'İmtina səbəbi'**
+  String get salonRejectReason;
+
+  /// No description provided for @dashboardTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Ümumi baxış'**
+  String get dashboardTitle;
+
+  /// No description provided for @dashboardActiveListings.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv'**
+  String get dashboardActiveListings;
+
+  /// No description provided for @dashboardPendingListings.
+  ///
+  /// In az, this message translates to:
+  /// **'Yoxlanılır'**
+  String get dashboardPendingListings;
+
+  /// No description provided for @dashboardViews.
+  ///
+  /// In az, this message translates to:
+  /// **'Baxış'**
+  String get dashboardViews;
+
+  /// No description provided for @dashboardInquiriesThisMonth.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğular'**
+  String get dashboardInquiriesThisMonth;
+
+  /// No description provided for @dashboardRecentListings.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanlarım'**
+  String get dashboardRecentListings;
+
+  /// No description provided for @dashboardRecentInquiries.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğular'**
+  String get dashboardRecentInquiries;
+
+  /// No description provided for @dashboardViewAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha çox'**
+  String get dashboardViewAll;
+
+  /// No description provided for @dashboardNoResults.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəticə yoxdur.'**
+  String get dashboardNoResults;
 
   /// No description provided for @profileEmailInvalid.
   ///

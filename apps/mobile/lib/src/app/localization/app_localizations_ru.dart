@@ -611,6 +611,134 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessLoadError => 'Не удалось загрузить заявку.';
 
   @override
+  String get salonTitle => 'Профиль салона';
+
+  @override
+  String get salonLogo => 'Логотип';
+
+  @override
+  String get salonChangeLogo => 'Добавить логотип';
+
+  @override
+  String get salonRemove => 'Удалить';
+
+  @override
+  String get salonCoverPhotos => 'Обложки';
+
+  @override
+  String get salonCompanyName => 'Название компании';
+
+  @override
+  String get salonDescription => 'Описание';
+
+  @override
+  String get salonCity => 'Город';
+
+  @override
+  String get salonAddresses => 'Адреса';
+
+  @override
+  String get salonAddAddress => 'Добавить адрес';
+
+  @override
+  String get salonWebsite => 'Веб-сайт';
+
+  @override
+  String get salonPhone => 'Телефон';
+
+  @override
+  String get salonWhatsapp => 'WhatsApp';
+
+  @override
+  String get salonEmail => 'Эл. почта';
+
+  @override
+  String get salonWorkingHours => 'Часы работы';
+
+  @override
+  String get salonWorkingHoursPlaceholder => 'Выберите часы работы';
+
+  @override
+  String get salonServices => 'Услуги';
+
+  @override
+  String get salonOffersFinancing => 'Кредит';
+
+  @override
+  String get salonOffersTradeIn => 'Трейд-ин';
+
+  @override
+  String get salonOffersWarranty => 'Гарантия';
+
+  @override
+  String get salonOffersTestDrive => 'Тест-драйв';
+
+  @override
+  String get salonSaveDraft => 'Сохранить черновик';
+
+  @override
+  String get salonSubmit => 'Отправить на проверку';
+
+  @override
+  String get salonIncomplete =>
+      'Заполните логотип, обложку, название компании, описание, город, адрес и часы работы перед отправкой на проверку.';
+
+  @override
+  String get salonSaveError =>
+      'Не удалось обновить профиль салона. Попробуйте снова.';
+
+  @override
+  String get salonActivate => 'Активировать';
+
+  @override
+  String get salonDeactivate => 'Деактивировать';
+
+  @override
+  String get salonStatusDraft => 'Черновик';
+
+  @override
+  String get salonStatusPendingReview => 'На проверке';
+
+  @override
+  String get salonStatusReady => 'Готов к активации';
+
+  @override
+  String get salonStatusActive => 'Активен';
+
+  @override
+  String get salonChangePending => 'Изменение на проверке';
+
+  @override
+  String get salonRejectReason => 'Причина отклонения';
+
+  @override
+  String get dashboardTitle => 'Обзор';
+
+  @override
+  String get dashboardActiveListings => 'Активные';
+
+  @override
+  String get dashboardPendingListings => 'На проверке';
+
+  @override
+  String get dashboardViews => 'Просмотры';
+
+  @override
+  String get dashboardInquiriesThisMonth => 'Запросы';
+
+  @override
+  String get dashboardRecentListings => 'Мои объявления';
+
+  @override
+  String get dashboardRecentInquiries => 'Запросы';
+
+  @override
+  String get dashboardViewAll => 'Все';
+
+  @override
+  String get dashboardNoResults => 'Нет результатов.';
+
+  @override
   String get profileEmailInvalid =>
       'Введите корректный адрес электронной почты.';
 

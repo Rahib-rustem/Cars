@@ -16,6 +16,8 @@ import 'package:avtoline_mobile/src/features/legal/presentation/legal_screen.dar
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_screen.dart';
 import 'package:avtoline_mobile/src/features/business/presentation/business_application_screen.dart';
+import 'package:avtoline_mobile/src/features/salon/presentation/salon_screen.dart';
+import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -203,6 +205,24 @@ class BusinessApplicationRoute extends GoRouteData
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const BusinessApplicationScreen();
+}
+
+@TypedGoRoute<SalonRoute>(path: '/business/salon')
+class SalonRoute extends GoRouteData with $SalonRoute {
+  const SalonRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SalonScreen();
+}
+
+@TypedGoRoute<DashboardRoute>(path: '/dashboard')
+class DashboardRoute extends GoRouteData with $DashboardRoute {
+  const DashboardRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const DashboardScreen();
 }
 
 @TypedGoRoute<EditListingRoute>(path: '/listings/:listingId/edit')

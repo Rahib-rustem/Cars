@@ -7,37 +7,38 @@
 - [x] Draft bərpası schema version ilə təhlükəsiz saxlanılsın.
 - [x] Avtosalon/İdxalçı roluna uyğun listing və inquiry idarəsi qurulsun.
 - [x] İdxalçı “Sifarişlə” və təsdiqlənmiş marka qaydaları UI/backend-də eyni olsun.
-- [ ] Biznes müraciyət axını (Avtosalon/İdxalçı olmaq üçün) mobildə qurulsun.
-- [ ] Salon profili (verification) qurma/redaktə/preview axını mobildə qurulsun.
-- [ ] Biznes hesab üçün dashboard/statistika icmalı mobildə web ilə paritetdə olsun.
+- [x] Biznes müraciyət axını (Avtosalon/İdxalçı olmaq üçün) mobildə qurulsun.
+- [x] Salon profili (verification) qurma/redaktə/preview axını mobildə qurulsun.
+- [x] Biznes hesab üçün dashboard/statistika icmalı mobildə web ilə paritetdə olsun.
 
-> **Qeyd (2026-08-16 statusu):** yuxarıdakı ilk iki bənd yalnız *artıq*
-> təsdiqlənmiş Avtosalon/İdxalçı hesabının elan/sorğu idarəsini əhatə edir —
-> bu, mobildə tam işləyir və test olunub. Amma **adi istifadəçinin Avtosalon/
-> İdxalçı olmaq üçün müraciyət etdiyi, sonra profilini qurduğu bütün axın
-> mobildə heç yoxdur.** Web-də bunlar ayrı-ayrı, kifayət qədər böyük
-> modullardır:
+> **Qeyd (2026-08-16, tamamlandı):** yuxarıdakı üç bənd bitib. Backend tərəfdə
+> web-in mövcud `DealerSalonService`/`DashboardService` (heç bir yeni biznes
+> məntiqi yazılmadı) `/api/mobile/v1/dealer/me/salon*` (`MobileSalonController`)
+> və `/api/mobile/v1/dashboard/*` (`MobileDashboardController`) ilə mobil
+> Bearer-token namespace-inə güzgülənib; `SecurityConfig`-də hər ikisi üçün
+> aydın `hasRole('DEALER')` qaydası əlavə olunub (fail-closed `denyAll()`-dan
+> əvvəl). Mobildə iki yeni feature modulu:
 >
-> - **Biznes müraciyəti** — `apps/public/src/modules/dashboard/views/BusinessApplicationView.tsx`
->   (448 sətir): Avtosalon/İdxalçı tip seçimi, şirkət məlumatları, idxalçı
->   üçün marka seçimi, sənəd yükləmə, status paneli (gözləmədə/təsdiqlənib/
->   rədd edilib). Route-lar: `/account/business`, `/dashboard/importer`.
-> - **Salon profili (verification)** — `apps/public/src/modules/dashboard/views/SalonVerificationView.tsx`
->   (805 sətir!) + `SalonPreviewView.tsx` (126 sətir): şirkət adı, təsvir,
->   loqo, 5-ə qədər cover şəkil, veb-sayt, bir neçə ünvan, iş saatları,
->   vergi/qeydiyyat nömrəsi, sənədlər, xüsusiyyət seçimləri (kredit/trade-in/
->   zəmanət/test-drive), draft/submit/activate/deactivate axını. Mobildə bu
->   analoji ölçüdə bir feature olardı — elan yaratma formasının təkrarına
->   yaxın həcmdə. Route: `/dashboard/verification` (+ `/preview`).
-> - **Dashboard icmalı** — `apps/public/src/modules/dashboard/views/DashboardView.tsx`
->   (176 sətir): StatCard-larla KPI-lar, son 5 elan, son 3 sorğu. Mobil
->   Profil ekranı hazırda yalnız ümumi/aktiv/gözləyən say göstərir (`profile_screen.dart`)
->   — bu, web-in tam icmalının kiçik hissəsidir.
-> - **Hesab tənzimləmələri** (`DealerAccountView.tsx`, 219 sətir) — əsasən
->   yalnız email/şifrə dəyişikliyidir (şirkət məlumatları Salon profilinə
->   aiddir, bu fayla yox); mobilin mövcud Profil formu bunu artıq kifayət
->   qədər əhatə edir, əlavə iş ehtiyacı aşağı prioritetlidir.
+> - **`lib/src/features/salon/`** — tam Salon profili forması: loqo/örtük
+>   şəkil yükləmə (presign/confirm, `MobileMediaApi`, LOGO/IMAGE mediaType),
+>   çoxlu ünvan, şəhər seçici (mövcud `listingCatalogRepositoryProvider`
+>   üzərindən), iş saatları, əlaqə sahələri, xidmət seçimləri, draft/submit/
+>   activate/deactivate — backend-in tam eyni state machine-i və
+>   completeness qaydaları (`isComplete` backend-in `isProfileComplete`-i ilə
+>   eyni). Route: `/business/salon`.
+> - **`lib/src/features/dashboard/`** — KPI kartları (aktiv/gözləyən/baxış/
+>   bu ay sorğular), son 5 elan, son 3 sorğu (mövcud `InquiryThread` modeli
+>   təkrar istifadə olunub). Web-dən fərqli olaraq 3 bölmə **müstəqil**
+>   yüklənir (hər birinin öz loading/error state-i) — birinin uğursuz olması
+>   digərlərini gizlətmir (web-in all-or-nothing `Promise.all`-ından şüurlu
+>   yayınma). Route: `/dashboard`.
 >
+> Hər iki ekrana Profil ekranından giriş kartları əlavə olunub (yalnız
+> `profile.isDealer` olanda görünür). Backend+mobil testlər yazılıb (Mockito
+> controller testləri, repository/controller/screen widget testləri) və tam
+> suit yaşıl keçir. `DealerAccountView.tsx`-in emailin/şifrənin dəyişdirilməsi
+> hissəsi hələ də aşağı prioritet olaraq qalır — mobilin mövcud Profil forması
+> kifayət qədər əhatə edir.
 > MyListingsView/InquiriesView/CreateListingView/EditListingView-in mobil
 > qarşılıqları (`managed_listings_screen.dart`, `inquiries_screen.dart`,
 > `listing_form_screen.dart`) artıq mövcuddur və işləyir — təkrar qurmaq

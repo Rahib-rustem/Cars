@@ -5,6 +5,9 @@ import 'package:avtoline_mobile_api/src/model/car_response.dart';
 import 'package:avtoline_mobile_api/src/model/city_response.dart';
 import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/create_car_request.dart';
+import 'package:avtoline_mobile_api/src/model/dashboard_inquiry_response.dart';
+import 'package:avtoline_mobile_api/src/model/dealer_salon_response.dart';
+import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 import 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
@@ -21,6 +24,7 @@ import 'package:avtoline_mobile_api/src/model/mobile_catalog_listing_response.da
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_media_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_contact_phone_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_dashboard_listing_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_inquiry_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_listing_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_listing_policy_response.dart';
@@ -31,10 +35,17 @@ import 'package:avtoline_mobile_api/src/model/mobile_unread_count_response.dart'
 import 'package:avtoline_mobile_api/src/model/mobile_web_socket_ticket_response.dart';
 import 'package:avtoline_mobile_api/src/model/otp_request.dart';
 import 'package:avtoline_mobile_api/src/model/otp_send_response.dart';
+import 'package:avtoline_mobile_api/src/model/page_dashboard_inquiry_response.dart';
+import 'package:avtoline_mobile_api/src/model/page_mobile_dashboard_listing_response.dart';
+import 'package:avtoline_mobile_api/src/model/pageable.dart';
+import 'package:avtoline_mobile_api/src/model/pageable_object.dart';
 import 'package:avtoline_mobile_api/src/model/presign_request.dart';
 import 'package:avtoline_mobile_api/src/model/presign_response.dart';
 import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
+import 'package:avtoline_mobile_api/src/model/salon_profile_data.dart';
+import 'package:avtoline_mobile_api/src/model/salon_profile_request.dart';
 import 'package:avtoline_mobile_api/src/model/send_inquiry_request.dart';
+import 'package:avtoline_mobile_api/src/model/sort_object.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_fuel_type_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_generation_response.dart';
@@ -88,6 +99,15 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'CreateCarRequest':
       return CreateCarRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'DashboardInquiryResponse':
+      return DashboardInquiryResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DealerSalonResponse':
+      return DealerSalonResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'DealerStatsResponse':
+      return DealerStatsResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'DeviceRegistrationResponse':
       return DeviceRegistrationResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -137,6 +157,11 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'MobileContactPhoneResponse':
       return MobileContactPhoneResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'MobileDashboardListingResponse':
+      return MobileDashboardListingResponse.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'MobileInquiryPageResponse':
       return MobileInquiryPageResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -168,6 +193,21 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'OtpSendResponse':
       return OtpSendResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'PageDashboardInquiryResponse':
+      return PageDashboardInquiryResponse.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'PageMobileDashboardListingResponse':
+      return PageMobileDashboardListingResponse.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'Pageable':
+      return Pageable.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'PageableObject':
+      return PageableObject.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'PresignRequest':
       return PresignRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -177,9 +217,17 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'RegisterDeviceRequest':
       return RegisterDeviceRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'SalonProfileData':
+      return SalonProfileData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SalonProfileRequest':
+      return SalonProfileRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'SendInquiryRequest':
       return SendInquiryRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'SortObject':
+      return SortObject.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'VehicleColorResponse':
       return VehicleColorResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
