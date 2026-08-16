@@ -84,6 +84,189 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogClearFilter => 'Очистить';
 
   @override
+  String get catalogFilterSectionMain => 'Основное';
+
+  @override
+  String get catalogFilterSectionTech => 'Технические';
+
+  @override
+  String get catalogFilterSectionHistory => 'История';
+
+  @override
+  String get catalogFilterSectionOther => 'Другое';
+
+  @override
+  String get catalogConditionAll => 'Все';
+
+  @override
+  String get catalogConditionNew => 'Новый';
+
+  @override
+  String get catalogConditionUsed => 'С пробегом';
+
+  @override
+  String get catalogFuelGasoline => 'Бензин';
+
+  @override
+  String get catalogFuelDiesel => 'Дизель';
+
+  @override
+  String get catalogFuelElectric => 'Электро';
+
+  @override
+  String get catalogFuelHybrid => 'Гибрид';
+
+  @override
+  String get catalogFuelPlugInHybrid => 'Подключаемый гибрид';
+
+  @override
+  String get catalogFuelLpg => 'Газ (LPG)';
+
+  @override
+  String get catalogFuelCng => 'CNG';
+
+  @override
+  String get catalogTransmissionManual => 'Механика';
+
+  @override
+  String get catalogTransmissionAutomatic => 'Автомат';
+
+  @override
+  String get catalogTransmissionCvt => 'Вариатор';
+
+  @override
+  String get catalogTransmissionSemiAutomatic => 'Полуавтомат';
+
+  @override
+  String get catalogBodySedan => 'Седан';
+
+  @override
+  String get catalogBodyHatchback => 'Хэтчбек';
+
+  @override
+  String get catalogBodyWagon => 'Универсал';
+
+  @override
+  String get catalogBodyCoupe => 'Купе';
+
+  @override
+  String get catalogBodyCabrio => 'Кабриолет';
+
+  @override
+  String get catalogBodySuv => 'Внедорожник / SUV';
+
+  @override
+  String get catalogBodyPickup => 'Пикап';
+
+  @override
+  String get catalogBodyMinivan => 'Минивэн';
+
+  @override
+  String get catalogBodyMicrobus => 'Микроавтобус';
+
+  @override
+  String get catalogBodyVan => 'Фургон';
+
+  @override
+  String get catalogSortNewest => 'Сначала новые';
+
+  @override
+  String get catalogSortPriceAsc => 'Цена: сначала дешёвые';
+
+  @override
+  String get catalogSortPriceDesc => 'Цена: сначала дорогие';
+
+  @override
+  String get catalogSortYearDesc => 'Год: сначала новые';
+
+  @override
+  String get catalogSortMileageAsc => 'Пробег: по возрастанию';
+
+  @override
+  String get catalogFilterMileageRange => 'Пробег (км)';
+
+  @override
+  String get catalogFilterEngineRange => 'Объём двигателя (см³)';
+
+  @override
+  String get catalogFilterPowerRange => 'Мощность (л.с.)';
+
+  @override
+  String get catalogFilterFrom => 'мин';
+
+  @override
+  String get catalogFilterTo => 'макс';
+
+  @override
+  String get catalogFilterFuelType => 'Тип топлива';
+
+  @override
+  String get catalogFilterTransmission => 'Коробка передач';
+
+  @override
+  String get catalogFilterDrivetrain => 'Привод';
+
+  @override
+  String get catalogFilterColor => 'Цвет';
+
+  @override
+  String get catalogFilterDoors => 'Количество дверей';
+
+  @override
+  String get catalogFilterSeats => 'Количество мест';
+
+  @override
+  String get catalogFilterMarket => 'Рынок';
+
+  @override
+  String get catalogFilterBodyType => 'Тип кузова';
+
+  @override
+  String get catalogFilterCondition => 'Состояние';
+
+  @override
+  String get catalogFilterLocation => 'Город';
+
+  @override
+  String get catalogFilterCredit => 'Кредит';
+
+  @override
+  String get catalogFilterBarter => 'Бартер';
+
+  @override
+  String get catalogFilterNoHit => 'Без ДТП';
+
+  @override
+  String get catalogFilterNoPainted => 'Без покраски';
+
+  @override
+  String get catalogFilterNoForParts => 'Не на запчасти';
+
+  @override
+  String get catalogFilterVinVerified => 'VIN подтверждён';
+
+  @override
+  String get catalogFilterSellerType => 'Продавец';
+
+  @override
+  String get catalogFilterSellerAll => 'Все';
+
+  @override
+  String get catalogFilterSellerDealer => 'Салон';
+
+  @override
+  String get catalogFilterSellerPrivate => 'Частное лицо';
+
+  @override
+  String get catalogFilterSort => 'Сортировка';
+
+  @override
+  String get catalogFilterExtras => 'Опции';
+
+  @override
+  String get catalogFilterId => 'ID объявления';
+
+  @override
   String catalogResultsCount(int count) {
     return 'Найдено объявлений: $count';
   }
@@ -137,6 +320,59 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailLocation => 'Местоположение';
+
+  @override
+  String get detailCondition => 'Состояние';
+
+  @override
+  String get detailHasHit => 'Был в ДТП';
+
+  @override
+  String get detailPainted => 'Перекрашен';
+
+  @override
+  String get detailForParts => 'На запчасти';
+
+  @override
+  String get detailDoors => 'Количество дверей';
+
+  @override
+  String get detailSeats => 'Количество мест';
+
+  @override
+  String get detailDrivetrain => 'Привод';
+
+  @override
+  String get detailMarket => 'Рынок';
+
+  @override
+  String get detailYes => 'Да';
+
+  @override
+  String get detailNo => 'Нет';
+
+  @override
+  String get detailExtras => 'Опции';
+
+  @override
+  String get detailCreditAvailable => 'Доступен кредит';
+
+  @override
+  String get detailBarterPossible => 'Возможен бартер';
+
+  @override
+  String get detailVinVerified => 'VIN подтверждён';
+
+  @override
+  String get detailForPartsWarning => 'Продаётся на запчасти';
+
+  @override
+  String detailViewCount(int count) {
+    return '$count просмотров';
+  }
+
+  @override
+  String get detailPublishedAt => 'Опубликовано';
 
   @override
   String get detailNoDescription => 'Описание не добавлено';
@@ -299,6 +535,80 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get profileNameInvalid =>
       'Имя или фамилия содержит недопустимые символы.';
+
+  @override
+  String get businessEntryTitle => 'Стать автосалоном или импортёром';
+
+  @override
+  String get businessEntryDescription =>
+      'Перейдите на бизнес-аккаунт, чтобы размещать больше объявлений.';
+
+  @override
+  String get businessTitle => 'Бизнес-заявка';
+
+  @override
+  String get businessTypeShowroom => 'Автосалон';
+
+  @override
+  String get businessTypeImporter => 'Импортёр';
+
+  @override
+  String get businessCompanyName => 'Название компании';
+
+  @override
+  String get businessTaxId => 'ИНН';
+
+  @override
+  String get businessRegNo => 'Регистрационный номер';
+
+  @override
+  String get businessWebsite => 'Веб-сайт';
+
+  @override
+  String get businessNotes => 'О компании';
+
+  @override
+  String get businessMakesLabel => 'Импортируемые марки';
+
+  @override
+  String get businessMakesRequired => 'Выберите хотя бы одну марку.';
+
+  @override
+  String get businessDocumentsLabel => 'Документы';
+
+  @override
+  String get businessDocumentsHint =>
+      'Добавьте фото регистрационного свидетельства или другого подтверждающего документа.';
+
+  @override
+  String get businessAddDocument => 'Добавить документ';
+
+  @override
+  String get businessSubmit => 'Отправить заявку';
+
+  @override
+  String get businessSubmitError => 'Не удалось отправить заявку.';
+
+  @override
+  String get businessStatusPending => 'На рассмотрении';
+
+  @override
+  String get businessStatusApproved => 'Одобрено';
+
+  @override
+  String get businessStatusRejected => 'Отклонено';
+
+  @override
+  String get businessReapply => 'Подать заявку снова';
+
+  @override
+  String get businessReviewNote => 'Комментарий';
+
+  @override
+  String get businessSubmittedAt => 'Дата подачи';
+
+  @override
+  String get businessLoadError => 'Не удалось загрузить заявку.';
 
   @override
   String get profileEmailInvalid =>

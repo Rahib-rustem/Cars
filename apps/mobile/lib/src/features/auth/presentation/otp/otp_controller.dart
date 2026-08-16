@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/core/phone/az_phone.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
@@ -27,10 +28,15 @@ final class OtpController extends ChangeNotifier {
 
   Future<void> send(String value) async {
     if (loading) return;
+    final normalized = normalizeAzPhone(value);
+    if (normalized.isEmpty) {
+      failure = const ValidationFailure(code: 'validation.phone');
+      _notify();
+      return;
+    }
     loading = true;
     failure = null;
     _notify();
-    final normalized = value.replaceAll(RegExp(r'[\s()-]'), '');
     final result = await _repository.sendOtp(normalized);
     if (_disposed) return;
     loading = false;

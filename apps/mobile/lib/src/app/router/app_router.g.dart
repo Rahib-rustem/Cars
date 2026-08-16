@@ -13,6 +13,7 @@ List<RouteBase> get $appRoutes => [
   $inquiryDetailRoute,
   $legalRoute,
   $managedListingsRoute,
+  $businessApplicationRoute,
   $editListingRoute,
 ];
 
@@ -305,6 +306,33 @@ mixin $ManagedListingsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/listings');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $businessApplicationRoute => GoRouteData.$route(
+  path: '/business/apply',
+  hasOverriddenOnExit: false,
+  factory: $BusinessApplicationRoute._fromState,
+);
+
+mixin $BusinessApplicationRoute on GoRouteData {
+  static BusinessApplicationRoute _fromState(GoRouterState state) =>
+      const BusinessApplicationRoute();
+
+  @override
+  String get location => GoRouteData.$location('/business/apply');
 
   @override
   void go(BuildContext context) => context.go(location);

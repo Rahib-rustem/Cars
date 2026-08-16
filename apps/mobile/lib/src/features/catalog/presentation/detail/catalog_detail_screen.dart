@@ -147,6 +147,33 @@ class _DetailContent extends StatelessWidget {
             fontWeight: FontWeight.w700,
           ),
         ),
+        const SizedBox(height: AppSpacing.sm),
+        CatalogDetailHighlights(detail: detail),
+        const SizedBox(height: AppSpacing.sm),
+        Wrap(
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.xs,
+          children: [
+            if (detail.viewCount != null)
+              _MetaRow(
+                icon: Icons.visibility_outlined,
+                text: context.l10n.detailViewCount(detail.viewCount!),
+              ),
+            if (detail.forParts)
+              _MetaRow(
+                icon: Icons.warning_amber_outlined,
+                text: context.l10n.detailForPartsWarning,
+                color: Theme.of(context).colorScheme.error,
+              ),
+            if (detail.createdAt != null)
+              _MetaRow(
+                icon: Icons.calendar_today_outlined,
+                text:
+                    '${context.l10n.detailPublishedAt}: '
+                    '${DateFormat.yMMMd(context.l10n.localeName).format(detail.createdAt!)}',
+              ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.lg),
         CatalogContactActions(
           listingId: detail.id,
@@ -166,6 +193,8 @@ class _DetailContent extends StatelessWidget {
                 : context.l10n.detailNoDescription,
           ),
         ),
+        const SizedBox(height: AppSpacing.lg),
+        CatalogDetailExtras(extras: detail.extras),
         if (detail.dealerName?.isNotEmpty ?? false) ...[
           const SizedBox(height: AppSpacing.lg),
           CatalogDetailSection(
@@ -188,6 +217,32 @@ class _DetailContent extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AppSpacing.xxl),
+      ],
+    );
+  }
+}
+
+class _MetaRow extends StatelessWidget {
+  const _MetaRow({required this.icon, required this.text, this.color});
+
+  final IconData icon;
+  final String text;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final effectiveColor = color ?? Theme.of(context).colorScheme.onSurfaceVariant;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: effectiveColor),
+        const SizedBox(width: AppSpacing.xxs),
+        Text(
+          text,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: effectiveColor),
+        ),
       ],
     );
   }

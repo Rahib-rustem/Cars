@@ -83,6 +83,189 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogClearFilter => 'Təmizlə';
 
   @override
+  String get catalogFilterSectionMain => 'Əsas';
+
+  @override
+  String get catalogFilterSectionTech => 'Texniki';
+
+  @override
+  String get catalogFilterSectionHistory => 'Tarixçə';
+
+  @override
+  String get catalogFilterSectionOther => 'Digər';
+
+  @override
+  String get catalogConditionAll => 'Hamısı';
+
+  @override
+  String get catalogConditionNew => 'Yeni';
+
+  @override
+  String get catalogConditionUsed => 'İşlənmiş';
+
+  @override
+  String get catalogFuelGasoline => 'Benzin';
+
+  @override
+  String get catalogFuelDiesel => 'Dizel';
+
+  @override
+  String get catalogFuelElectric => 'Elektrik';
+
+  @override
+  String get catalogFuelHybrid => 'Hibrid';
+
+  @override
+  String get catalogFuelPlugInHybrid => 'Plug-in hibrid';
+
+  @override
+  String get catalogFuelLpg => 'Qaz (LPG)';
+
+  @override
+  String get catalogFuelCng => 'CNG';
+
+  @override
+  String get catalogTransmissionManual => 'Mexaniki';
+
+  @override
+  String get catalogTransmissionAutomatic => 'Avtomat';
+
+  @override
+  String get catalogTransmissionCvt => 'Variator';
+
+  @override
+  String get catalogTransmissionSemiAutomatic => 'Yarıavtomat';
+
+  @override
+  String get catalogBodySedan => 'Sedan';
+
+  @override
+  String get catalogBodyHatchback => 'Hetçbek';
+
+  @override
+  String get catalogBodyWagon => 'Universal';
+
+  @override
+  String get catalogBodyCoupe => 'Kupe';
+
+  @override
+  String get catalogBodyCabrio => 'Kabriolet';
+
+  @override
+  String get catalogBodySuv => 'Offroader / SUV';
+
+  @override
+  String get catalogBodyPickup => 'Pikap';
+
+  @override
+  String get catalogBodyMinivan => 'Minivan';
+
+  @override
+  String get catalogBodyMicrobus => 'Mikroavtobus';
+
+  @override
+  String get catalogBodyVan => 'Furqon';
+
+  @override
+  String get catalogSortNewest => 'Ən yeni';
+
+  @override
+  String get catalogSortPriceAsc => 'Qiymət: ucuzdan bahaya';
+
+  @override
+  String get catalogSortPriceDesc => 'Qiymət: bahadan ucuza';
+
+  @override
+  String get catalogSortYearDesc => 'İl: yenidən köhnəyə';
+
+  @override
+  String get catalogSortMileageAsc => 'Yürüş: azdan çoxa';
+
+  @override
+  String get catalogFilterMileageRange => 'Yürüş (km)';
+
+  @override
+  String get catalogFilterEngineRange => 'Mühərrik həcmi (sm³)';
+
+  @override
+  String get catalogFilterPowerRange => 'Güc (a.g.)';
+
+  @override
+  String get catalogFilterFrom => 'min';
+
+  @override
+  String get catalogFilterTo => 'maks';
+
+  @override
+  String get catalogFilterFuelType => 'Yanacaq növü';
+
+  @override
+  String get catalogFilterTransmission => 'Ötürücü qutusu';
+
+  @override
+  String get catalogFilterDrivetrain => 'Ban tipi';
+
+  @override
+  String get catalogFilterColor => 'Rəng';
+
+  @override
+  String get catalogFilterDoors => 'Qapı sayı';
+
+  @override
+  String get catalogFilterSeats => 'Yer sayı';
+
+  @override
+  String get catalogFilterMarket => 'Bazar';
+
+  @override
+  String get catalogFilterBodyType => 'Ban növü';
+
+  @override
+  String get catalogFilterCondition => 'Vəziyyət';
+
+  @override
+  String get catalogFilterLocation => 'Şəhər';
+
+  @override
+  String get catalogFilterCredit => 'Kredit';
+
+  @override
+  String get catalogFilterBarter => 'Barter';
+
+  @override
+  String get catalogFilterNoHit => 'Zərbəsiz';
+
+  @override
+  String get catalogFilterNoPainted => 'Rənglənməmiş';
+
+  @override
+  String get catalogFilterNoForParts => 'Ehtiyat hissəsi üçün deyil';
+
+  @override
+  String get catalogFilterVinVerified => 'VIN təsdiqlənib';
+
+  @override
+  String get catalogFilterSellerType => 'Satıcı';
+
+  @override
+  String get catalogFilterSellerAll => 'Hamısı';
+
+  @override
+  String get catalogFilterSellerDealer => 'Salon';
+
+  @override
+  String get catalogFilterSellerPrivate => 'Şəxsi';
+
+  @override
+  String get catalogFilterSort => 'Sıralama';
+
+  @override
+  String get catalogFilterExtras => 'Əlavələr';
+
+  @override
+  String get catalogFilterId => 'Elan ID';
+
+  @override
   String catalogResultsCount(int count) {
     return '$count elan tapıldı';
   }
@@ -136,6 +319,59 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailLocation => 'Məkan';
+
+  @override
+  String get detailCondition => 'Vəziyyət';
+
+  @override
+  String get detailHasHit => 'Zərbə olub';
+
+  @override
+  String get detailPainted => 'Rənglənib';
+
+  @override
+  String get detailForParts => 'Ehtiyat hissəsi üçün';
+
+  @override
+  String get detailDoors => 'Qapı sayı';
+
+  @override
+  String get detailSeats => 'Yer sayı';
+
+  @override
+  String get detailDrivetrain => 'Ban tipi';
+
+  @override
+  String get detailMarket => 'Bazar';
+
+  @override
+  String get detailYes => 'Bəli';
+
+  @override
+  String get detailNo => 'Xeyr';
+
+  @override
+  String get detailExtras => 'Əlavələr';
+
+  @override
+  String get detailCreditAvailable => 'Kredit mümkündür';
+
+  @override
+  String get detailBarterPossible => 'Barter mümkündür';
+
+  @override
+  String get detailVinVerified => 'VIN təsdiqlənib';
+
+  @override
+  String get detailForPartsWarning => 'Ehtiyat hissəsi üçün satılır';
+
+  @override
+  String detailViewCount(int count) {
+    return '$count baxış';
+  }
+
+  @override
+  String get detailPublishedAt => 'Dərc olunub';
 
   @override
   String get detailNoDescription => 'Təsvir əlavə edilməyib';
@@ -298,6 +534,80 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get profileNameInvalid => 'Ad və soyadda uyğun olmayan simvollar var.';
+
+  @override
+  String get businessEntryTitle => 'Avtosalon və ya İdxalçı olun';
+
+  @override
+  String get businessEntryDescription =>
+      'Biznes hesabına keçib daha çox elan yerləşdirin.';
+
+  @override
+  String get businessTitle => 'Biznes müraciyəti';
+
+  @override
+  String get businessTypeShowroom => 'Avtosalon';
+
+  @override
+  String get businessTypeImporter => 'İdxalçı';
+
+  @override
+  String get businessCompanyName => 'Şirkət adı';
+
+  @override
+  String get businessTaxId => 'VÖEN';
+
+  @override
+  String get businessRegNo => 'Qeydiyyat nömrəsi';
+
+  @override
+  String get businessWebsite => 'Veb-sayt';
+
+  @override
+  String get businessNotes => 'Şirkət haqqında';
+
+  @override
+  String get businessMakesLabel => 'İdxal etdiyiniz markalar';
+
+  @override
+  String get businessMakesRequired => 'Ən azı bir marka seçin.';
+
+  @override
+  String get businessDocumentsLabel => 'Sənədlər';
+
+  @override
+  String get businessDocumentsHint =>
+      'Qeydiyyat şəhadətnaməsi və ya digər təsdiqedici sənədin şəklini əlavə edin.';
+
+  @override
+  String get businessAddDocument => 'Sənəd əlavə et';
+
+  @override
+  String get businessSubmit => 'Müraciəti göndər';
+
+  @override
+  String get businessSubmitError => 'Müraciəti göndərmək mümkün olmadı.';
+
+  @override
+  String get businessStatusPending => 'Nəzərdən keçirilir';
+
+  @override
+  String get businessStatusApproved => 'Təsdiqlənib';
+
+  @override
+  String get businessStatusRejected => 'Rədd edilib';
+
+  @override
+  String get businessReapply => 'Yenidən müraciyət et';
+
+  @override
+  String get businessReviewNote => 'Rəy';
+
+  @override
+  String get businessSubmittedAt => 'Müraciət tarixi';
+
+  @override
+  String get businessLoadError => 'Müraciət məlumatı yüklənmədi.';
 
   @override
   String get profileEmailInvalid => 'Düzgün e-poçt ünvanı daxil edin.';

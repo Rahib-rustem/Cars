@@ -16,6 +16,8 @@ abstract interface class CatalogRemoteDataSource {
   Future<List<VehicleMakeResponse>> getMakes();
 
   Future<List<VehicleModelResponse>> getModels(String makeId);
+
+  Future<VehicleMetaResponse> getMeta();
 }
 
 final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
@@ -30,12 +32,39 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
     required int size,
   }) async {
     final response = await _api.listings(
+      id: filter.id,
       make: filter.make,
       model: filter.model,
       yearMin: filter.yearMin,
       yearMax: filter.yearMax,
       priceMin: filter.priceMin,
       priceMax: filter.priceMax,
+      mileageMin: filter.mileageMin,
+      mileageMax: filter.mileageMax,
+      fuelType: filter.fuelType,
+      transmission: filter.transmission,
+      condition: filter.condition,
+      bodyType: filter.bodyType,
+      location: filter.location,
+      availableByOrder: filter.availableByOrder,
+      creditAvailable: filter.creditAvailable,
+      barterPossible: filter.barterPossible,
+      color: filter.color,
+      drivetrain: filter.drivetrain,
+      engineSizeMin: filter.engineSizeMin,
+      engineSizeMax: filter.engineSizeMax,
+      horsepowerMin: filter.horsepowerMin,
+      horsepowerMax: filter.horsepowerMax,
+      seats: filter.seats,
+      marketId: filter.marketId,
+      sellerType: filter.sellerType,
+      extras: filter.extras.isEmpty ? null : filter.extras,
+      hasHit: filter.hasHit,
+      painted: filter.painted,
+      forParts: filter.forParts,
+      vinVerified: filter.vinVerified,
+      doors: filter.doors,
+      sort: filter.sort,
       page: page,
       size: size,
     );
@@ -67,4 +96,11 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
   @override
   Future<List<VehicleModelResponse>> getModels(String makeId) async =>
       (await _api.models(makeId: makeId)).data ?? const [];
+
+  @override
+  Future<VehicleMetaResponse> getMeta() async {
+    final data = (await _api.meta()).data;
+    if (data == null) throw const FormatException('Empty meta response');
+    return data;
+  }
 }

@@ -1,6 +1,7 @@
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
@@ -50,6 +51,9 @@ final class _VehicleRepository implements CatalogRepository {
     requestedMakeIds.add(makeId);
     return Success(makeId == toyota.id ? [corolla] : [x5]);
   }
+
+  @override
+  Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) =>

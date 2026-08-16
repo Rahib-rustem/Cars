@@ -4,6 +4,7 @@ import com.cars.car.CarResponse;
 import com.cars.car.PriceCurrency;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public record MobileCatalogDetailResponse(
@@ -22,7 +23,22 @@ public record MobileCatalogDetailResponse(
         String bodyType,
         Integer engineSize,
         Integer horsepower,
+        Integer doors,
+        Integer seats,
         String drivetrain,
+        String marketId,
+        String marketName,
+        List<String> extras,
+        Boolean hasHit,
+        Boolean painted,
+        Boolean forParts,
+        Boolean vinVerified,
+        Boolean availableByOrder,
+        Boolean creditAvailable,
+        Boolean barterPossible,
+        String sellerType,
+        Integer viewCount,
+        LocalDateTime createdAt,
         String location,
         String description,
         String dealerName,
@@ -48,7 +64,22 @@ public record MobileCatalogDetailResponse(
                 source.getBodyType(),
                 source.getEngineSize(),
                 source.getHorsepower(),
+                source.getDoors(),
+                source.getSeats(),
                 source.getDrivetrain(),
+                source.getMarketId(),
+                source.getMarketName(),
+                source.getExtras(),
+                source.getHasHit(),
+                source.getPainted(),
+                source.getForParts(),
+                source.getVinVerified(),
+                source.getAvailableByOrder(),
+                source.getCreditAvailable(),
+                source.getBarterPossible(),
+                source.getDealerId() != null ? "dealer" : "private",
+                source.getViewCount(),
+                source.getCreatedAt(),
                 source.getLocation(),
                 source.getDescription(),
                 source.getDealerName(),

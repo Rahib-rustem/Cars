@@ -18,7 +18,22 @@ final class CatalogDetail {
     this.bodyType,
     this.engineSize,
     this.horsepower,
+    this.doors,
+    this.seats,
     this.drivetrain,
+    this.marketId,
+    this.marketName,
+    this.extras = const [],
+    this.hasHit = false,
+    this.painted = false,
+    this.forParts = false,
+    this.vinVerified = false,
+    this.availableByOrder = false,
+    this.creditAvailable = false,
+    this.barterPossible = false,
+    this.sellerType,
+    this.viewCount,
+    this.createdAt,
     this.location,
     this.description,
     this.dealerName,
@@ -43,7 +58,22 @@ final class CatalogDetail {
   final String? bodyType;
   final int? engineSize;
   final int? horsepower;
+  final int? doors;
+  final int? seats;
   final String? drivetrain;
+  final String? marketId;
+  final String? marketName;
+  final List<String> extras;
+  final bool hasHit;
+  final bool painted;
+  final bool forParts;
+  final bool vinVerified;
+  final bool availableByOrder;
+  final bool creditAvailable;
+  final bool barterPossible;
+  final String? sellerType;
+  final int? viewCount;
+  final DateTime? createdAt;
   final String? location;
   final String? description;
   final String? dealerName;

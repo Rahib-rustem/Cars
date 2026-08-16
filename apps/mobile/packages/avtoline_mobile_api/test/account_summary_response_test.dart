@@ -57,5 +57,25 @@ void main() {
     test('to test the property `canDeleteAccount`', () async {
       // TODO
     });
+
+    // int dealerId
+    test('to test the property `dealerId`', () async {
+      // TODO
+    });
+
+    // String companyName
+    test('to test the property `companyName`', () async {
+      // TODO
+    });
+
+    // String businessType
+    test('to test the property `businessType`', () async {
+      // TODO
+    });
+
+    // bool dealerVerified
+    test('to test the property `dealerVerified`', () async {
+      // TODO
+    });
   });
 }

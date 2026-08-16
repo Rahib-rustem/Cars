@@ -1,7 +1,10 @@
 package com.cars.mobile;
 
+import com.cars.car.CarCondition;
 import com.cars.car.CarService;
 import com.cars.car.ContactPhoneRevealService;
+import com.cars.car.FuelType;
+import com.cars.car.Transmission;
 import com.cars.location.CityResponse;
 import com.cars.location.CityService;
 import com.cars.user.User;
@@ -110,34 +113,69 @@ public class MobileCatalogController {
         return ResponseEntity.ok(cityService.listCities(search, acceptLanguage));
     }
 
+    /** Mirrors web's CarFilters sort options — whitelisted so an arbitrary field/direction
+     * pair can't be used to probe entity internals or force an unindexed sort. */
+    private static final java.util.Map<String, Sort> SORT_OPTIONS = java.util.Map.of(
+            "createdAt,desc", Sort.by(Sort.Order.desc("bumpedAt"), Sort.Order.desc("createdAt")),
+            "price,asc", Sort.by(Sort.Order.asc("price")),
+            "price,desc", Sort.by(Sort.Order.desc("price")),
+            "year,desc", Sort.by(Sort.Order.desc("year")),
+            "mileage,asc", Sort.by(Sort.Order.asc("mileage"))
+    );
+
     @GetMapping("/listings")
     public ResponseEntity<MobileCatalogPageResponse> listings(
+            @RequestParam(required = false) Long id,
             @RequestParam(required = false) String make,
             @RequestParam(required = false) String model,
             @RequestParam(required = false) Integer yearMin,
             @RequestParam(required = false) Integer yearMax,
             @RequestParam(required = false) BigDecimal priceMin,
             @RequestParam(required = false) BigDecimal priceMax,
+            @RequestParam(required = false) Integer mileageMin,
+            @RequestParam(required = false) Integer mileageMax,
+            @RequestParam(required = false) FuelType fuelType,
+            @RequestParam(required = false) Transmission transmission,
+            @RequestParam(required = false) CarCondition condition,
+            @RequestParam(required = false) String bodyType,
+            @RequestParam(required = false) String location,
+            @RequestParam(required = false) Boolean availableByOrder,
+            @RequestParam(required = false) Boolean creditAvailable,
+            @RequestParam(required = false) Boolean barterPossible,
+            @RequestParam(required = false) String color,
+            @RequestParam(required = false) String drivetrain,
+            @RequestParam(required = false) Integer engineSizeMin,
+            @RequestParam(required = false) Integer engineSizeMax,
+            @RequestParam(required = false) Integer horsepowerMin,
+            @RequestParam(required = false) Integer horsepowerMax,
+            @RequestParam(required = false) Integer seats,
+            @RequestParam(required = false) String marketId,
+            @RequestParam(required = false) String sellerType,
+            @RequestParam(required = false) List<String> extras,
+            @RequestParam(required = false) Boolean hasHit,
+            @RequestParam(required = false) Boolean painted,
+            @RequestParam(required = false) Boolean forParts,
+            @RequestParam(required = false) Boolean vinVerified,
+            @RequestParam(required = false) Integer doors,
+            @RequestParam(required = false) String sort,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size
     ) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), MAX_PAGE_SIZE);
-        PageRequest pageable = PageRequest.of(
-                safePage,
-                safeSize,
-                Sort.by(Sort.Order.desc("bumpedAt"), Sort.Order.desc("createdAt"))
-        );
+        Sort resolvedSort = sort != null && SORT_OPTIONS.containsKey(sort)
+                ? SORT_OPTIONS.get(sort)
+                : SORT_OPTIONS.get("createdAt,desc");
+        PageRequest pageable = PageRequest.of(safePage, safeSize, resolvedSort);
         return ResponseEntity.ok(MobileCatalogPageResponse.from(carService.getCars(
-                null,
+                id,
                 make, model, yearMin, yearMax, priceMin, priceMax,
-                null, null,
-                null, null, null, null, null,
-                null, null, null,
-                null, null, null, null,
-                null, null, null, null, null,
-                null, null, null, null, null,
-                null,
+                mileageMin, mileageMax,
+                fuelType, transmission, condition, bodyType, location,
+                availableByOrder, creditAvailable, barterPossible,
+                color, drivetrain, engineSizeMin, engineSizeMax,
+                horsepowerMin, horsepowerMax, seats, marketId, sellerType, extras,
+                hasHit, painted, forParts, vinVerified, doors,
                 pageable
         )));
     }

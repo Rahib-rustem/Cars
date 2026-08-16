@@ -6,6 +6,35 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets(
+    'the phone field accepts a number without a leading "+" and rejects '
+    'one with too few digits',
+    (tester) async {
+      String? submitted;
+      await tester.pumpWidget(
+        _app(
+          OtpPhoneForm(
+            loading: false,
+            onSubmit: (value) => submitted = value,
+          ),
+        ),
+      );
+
+      await tester.enterText(find.byType(TextFormField), '994501234567');
+      await tester.tap(find.text('Kodu göndər'));
+      await tester.pump();
+
+      expect(submitted, '994501234567');
+      expect(find.text('Düzgün mobil nömrə daxil edin.'), findsNothing);
+
+      await tester.enterText(find.byType(TextFormField), '12345');
+      await tester.tap(find.text('Kodu göndər'));
+      await tester.pump();
+
+      expect(find.text('Düzgün mobil nömrə daxil edin.'), findsOneWidget);
+    },
+  );
+
   testWidgets('phone and code forms render at 320px without overflow', (
     tester,
   ) async {

@@ -83,6 +83,189 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogClearFilter => 'Clear';
 
   @override
+  String get catalogFilterSectionMain => 'Main';
+
+  @override
+  String get catalogFilterSectionTech => 'Technical';
+
+  @override
+  String get catalogFilterSectionHistory => 'History';
+
+  @override
+  String get catalogFilterSectionOther => 'Other';
+
+  @override
+  String get catalogConditionAll => 'All';
+
+  @override
+  String get catalogConditionNew => 'New';
+
+  @override
+  String get catalogConditionUsed => 'Used';
+
+  @override
+  String get catalogFuelGasoline => 'Gasoline';
+
+  @override
+  String get catalogFuelDiesel => 'Diesel';
+
+  @override
+  String get catalogFuelElectric => 'Electric';
+
+  @override
+  String get catalogFuelHybrid => 'Hybrid';
+
+  @override
+  String get catalogFuelPlugInHybrid => 'Plug-in hybrid';
+
+  @override
+  String get catalogFuelLpg => 'LPG';
+
+  @override
+  String get catalogFuelCng => 'CNG';
+
+  @override
+  String get catalogTransmissionManual => 'Manual';
+
+  @override
+  String get catalogTransmissionAutomatic => 'Automatic';
+
+  @override
+  String get catalogTransmissionCvt => 'CVT';
+
+  @override
+  String get catalogTransmissionSemiAutomatic => 'Semi-automatic';
+
+  @override
+  String get catalogBodySedan => 'Sedan';
+
+  @override
+  String get catalogBodyHatchback => 'Hatchback';
+
+  @override
+  String get catalogBodyWagon => 'Wagon';
+
+  @override
+  String get catalogBodyCoupe => 'Coupe';
+
+  @override
+  String get catalogBodyCabrio => 'Cabriolet';
+
+  @override
+  String get catalogBodySuv => 'Offroader / SUV';
+
+  @override
+  String get catalogBodyPickup => 'Pickup';
+
+  @override
+  String get catalogBodyMinivan => 'Minivan';
+
+  @override
+  String get catalogBodyMicrobus => 'Microbus';
+
+  @override
+  String get catalogBodyVan => 'Van';
+
+  @override
+  String get catalogSortNewest => 'Newest';
+
+  @override
+  String get catalogSortPriceAsc => 'Price: low to high';
+
+  @override
+  String get catalogSortPriceDesc => 'Price: high to low';
+
+  @override
+  String get catalogSortYearDesc => 'Year: newest first';
+
+  @override
+  String get catalogSortMileageAsc => 'Mileage: low to high';
+
+  @override
+  String get catalogFilterMileageRange => 'Mileage (km)';
+
+  @override
+  String get catalogFilterEngineRange => 'Engine size (cc)';
+
+  @override
+  String get catalogFilterPowerRange => 'Power (hp)';
+
+  @override
+  String get catalogFilterFrom => 'min';
+
+  @override
+  String get catalogFilterTo => 'max';
+
+  @override
+  String get catalogFilterFuelType => 'Fuel type';
+
+  @override
+  String get catalogFilterTransmission => 'Transmission';
+
+  @override
+  String get catalogFilterDrivetrain => 'Drivetrain';
+
+  @override
+  String get catalogFilterColor => 'Color';
+
+  @override
+  String get catalogFilterDoors => 'Doors';
+
+  @override
+  String get catalogFilterSeats => 'Seats';
+
+  @override
+  String get catalogFilterMarket => 'Market';
+
+  @override
+  String get catalogFilterBodyType => 'Body type';
+
+  @override
+  String get catalogFilterCondition => 'Condition';
+
+  @override
+  String get catalogFilterLocation => 'City';
+
+  @override
+  String get catalogFilterCredit => 'Credit';
+
+  @override
+  String get catalogFilterBarter => 'Barter';
+
+  @override
+  String get catalogFilterNoHit => 'No accidents';
+
+  @override
+  String get catalogFilterNoPainted => 'Not repainted';
+
+  @override
+  String get catalogFilterNoForParts => 'Not for parts';
+
+  @override
+  String get catalogFilterVinVerified => 'VIN verified';
+
+  @override
+  String get catalogFilterSellerType => 'Seller';
+
+  @override
+  String get catalogFilterSellerAll => 'All';
+
+  @override
+  String get catalogFilterSellerDealer => 'Dealer';
+
+  @override
+  String get catalogFilterSellerPrivate => 'Private';
+
+  @override
+  String get catalogFilterSort => 'Sort';
+
+  @override
+  String get catalogFilterExtras => 'Features';
+
+  @override
+  String get catalogFilterId => 'Listing ID';
+
+  @override
   String catalogResultsCount(int count) {
     return '$count listings found';
   }
@@ -136,6 +319,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailLocation => 'Location';
+
+  @override
+  String get detailCondition => 'Condition';
+
+  @override
+  String get detailHasHit => 'In an accident';
+
+  @override
+  String get detailPainted => 'Repainted';
+
+  @override
+  String get detailForParts => 'For parts';
+
+  @override
+  String get detailDoors => 'Doors';
+
+  @override
+  String get detailSeats => 'Seats';
+
+  @override
+  String get detailDrivetrain => 'Drivetrain';
+
+  @override
+  String get detailMarket => 'Market';
+
+  @override
+  String get detailYes => 'Yes';
+
+  @override
+  String get detailNo => 'No';
+
+  @override
+  String get detailExtras => 'Features';
+
+  @override
+  String get detailCreditAvailable => 'Credit available';
+
+  @override
+  String get detailBarterPossible => 'Barter possible';
+
+  @override
+  String get detailVinVerified => 'VIN verified';
+
+  @override
+  String get detailForPartsWarning => 'Sold for parts';
+
+  @override
+  String detailViewCount(int count) {
+    return '$count views';
+  }
+
+  @override
+  String get detailPublishedAt => 'Published';
 
   @override
   String get detailNoDescription => 'No description provided';
@@ -299,6 +535,80 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get profileNameInvalid =>
       'The first or last name contains invalid characters.';
+
+  @override
+  String get businessEntryTitle => 'Become a Dealer or Importer';
+
+  @override
+  String get businessEntryDescription =>
+      'Switch to a business account to post more listings.';
+
+  @override
+  String get businessTitle => 'Business application';
+
+  @override
+  String get businessTypeShowroom => 'Dealer';
+
+  @override
+  String get businessTypeImporter => 'Importer';
+
+  @override
+  String get businessCompanyName => 'Company name';
+
+  @override
+  String get businessTaxId => 'Tax ID';
+
+  @override
+  String get businessRegNo => 'Registration number';
+
+  @override
+  String get businessWebsite => 'Website';
+
+  @override
+  String get businessNotes => 'About the company';
+
+  @override
+  String get businessMakesLabel => 'Makes you import';
+
+  @override
+  String get businessMakesRequired => 'Pick at least one make.';
+
+  @override
+  String get businessDocumentsLabel => 'Documents';
+
+  @override
+  String get businessDocumentsHint =>
+      'Add a photo of your registration certificate or other supporting document.';
+
+  @override
+  String get businessAddDocument => 'Add document';
+
+  @override
+  String get businessSubmit => 'Submit application';
+
+  @override
+  String get businessSubmitError => 'Could not submit the application.';
+
+  @override
+  String get businessStatusPending => 'Under review';
+
+  @override
+  String get businessStatusApproved => 'Approved';
+
+  @override
+  String get businessStatusRejected => 'Rejected';
+
+  @override
+  String get businessReapply => 'Apply again';
+
+  @override
+  String get businessReviewNote => 'Review note';
+
+  @override
+  String get businessSubmittedAt => 'Submitted';
+
+  @override
+  String get businessLoadError => 'Could not load your application.';
 
   @override
   String get profileEmailInvalid => 'Enter a valid email address.';

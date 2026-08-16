@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/core/phone/az_phone.dart';
 
 class OtpPhoneForm extends StatefulWidget {
   const OtpPhoneForm({
@@ -43,10 +44,7 @@ class _OtpPhoneFormState extends State<OtpPhoneForm> {
               FilteringTextInputFormatter.allow(RegExp(r'[0-9+ ()-]')),
             ],
             decoration: InputDecoration(labelText: context.l10n.authPhoneLabel),
-            validator: (value) =>
-                RegExp(
-                  r'^\+?[0-9]{7,15}$',
-                ).hasMatch((value ?? '').replaceAll(RegExp(r'[\s()-]'), ''))
+            validator: (value) => normalizeAzPhone(value ?? '').isNotEmpty
                 ? null
                 : context.l10n.authPhoneInvalid,
           ),

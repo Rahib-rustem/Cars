@@ -19,6 +19,9 @@
     "name" : "Mobile media",
     "description" : "Authenticated presign, direct PUT, and confirmation contract"
   }, {
+    "name" : "Mobile dealer",
+    "description" : "Business (Showroom/Importer) application"
+  }, {
     "name" : "Mobile account",
     "description" : "Native account profile operations"
   }, {
@@ -511,6 +514,56 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/DeviceRegistrationResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dealer/me/importer-application" : {
+      "get" : {
+        "tags" : [ "Mobile dealer" ],
+        "operationId" : "getImporterApplication",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ImporterApplicationResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      },
+      "post" : {
+        "tags" : [ "Mobile dealer" ],
+        "operationId" : "submitImporterApplication",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ImporterApplicationRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ImporterApplicationResponse"
                 }
               }
             }
@@ -1148,6 +1201,14 @@
         "tags" : [ "mobile-catalog-controller" ],
         "operationId" : "listings",
         "parameters" : [ {
+          "name" : "id",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
           "name" : "make",
           "in" : "query",
           "required" : false,
@@ -1190,6 +1251,202 @@
           "required" : false,
           "schema" : {
             "type" : "number"
+          }
+        }, {
+          "name" : "mileageMin",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "mileageMax",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "fuelType",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "GASOLINE", "DIESEL", "ELECTRIC", "HYBRID", "PLUG_IN_HYBRID", "LPG", "CNG" ]
+          }
+        }, {
+          "name" : "transmission",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
+          }
+        }, {
+          "name" : "condition",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "NEW", "USED", "CERTIFIED_PRE_OWNED" ]
+          }
+        }, {
+          "name" : "bodyType",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "location",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "availableByOrder",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "creditAvailable",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "barterPossible",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "color",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "drivetrain",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "engineSizeMin",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "engineSizeMax",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "horsepowerMin",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "horsepowerMax",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "seats",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "marketId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sellerType",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "extras",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "name" : "hasHit",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "painted",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "forParts",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "vinVerified",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "name" : "doors",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "name" : "sort",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
           }
         }, {
           "name" : "page",
@@ -1932,6 +2189,20 @@
           },
           "canDeleteAccount" : {
             "type" : "boolean"
+          },
+          "dealerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "companyName" : {
+            "type" : "string"
+          },
+          "businessType" : {
+            "type" : "string",
+            "enum" : [ "SHOWROOM", "IMPORTER" ]
+          },
+          "dealerVerified" : {
+            "type" : "boolean"
           }
         }
       },
@@ -2159,6 +2430,150 @@
           "registeredAt" : {
             "type" : "string",
             "format" : "date-time"
+          }
+        }
+      },
+      "ImporterApplicationRequest" : {
+        "required" : [ "companyName", "documents", "email", "firstName", "lastName", "notes", "taxId" ],
+        "type" : "object",
+        "properties" : {
+          "firstName" : {
+            "maxLength" : 100,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "lastName" : {
+            "maxLength" : 100,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "email" : {
+            "maxLength" : 255,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "companyName" : {
+            "maxLength" : 200,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "taxId" : {
+            "maxLength" : 50,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "businessRegNo" : {
+            "maxLength" : 100,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "website" : {
+            "maxLength" : 300,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "notes" : {
+            "maxLength" : 2000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "businessType" : {
+            "type" : "string",
+            "enum" : [ "SHOWROOM", "IMPORTER" ]
+          },
+          "makes" : {
+            "type" : "array",
+            "items" : {
+              "maxLength" : 100,
+              "minLength" : 0,
+              "type" : "string"
+            }
+          },
+          "documents" : {
+            "minItems" : 1,
+            "type" : "array",
+            "items" : {
+              "maxLength" : 1000,
+              "minLength" : 0,
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "ImporterApplicationResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "dealerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "companyName" : {
+            "type" : "string"
+          },
+          "taxId" : {
+            "type" : "string"
+          },
+          "businessRegNo" : {
+            "type" : "string"
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "address" : {
+            "type" : "string"
+          },
+          "website" : {
+            "type" : "string"
+          },
+          "contactPersonName" : {
+            "type" : "string"
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "businessType" : {
+            "type" : "string",
+            "enum" : [ "SHOWROOM", "IMPORTER" ]
+          },
+          "makes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "documents" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "PENDING", "APPROVED", "REJECTED" ]
+          },
+          "reviewNote" : {
+            "type" : "string"
+          },
+          "reviewedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "applicantName" : {
+            "type" : "string"
+          },
+          "applicantPhone" : {
+            "type" : "string"
+          },
+          "applicantEmail" : {
+            "type" : "string"
           }
         }
       },
@@ -2913,8 +3328,60 @@
             "type" : "integer",
             "format" : "int32"
           },
+          "doors" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "seats" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "drivetrain" : {
             "type" : "string"
+          },
+          "marketId" : {
+            "type" : "string"
+          },
+          "marketName" : {
+            "type" : "string"
+          },
+          "extras" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "hasHit" : {
+            "type" : "boolean"
+          },
+          "painted" : {
+            "type" : "boolean"
+          },
+          "forParts" : {
+            "type" : "boolean"
+          },
+          "vinVerified" : {
+            "type" : "boolean"
+          },
+          "availableByOrder" : {
+            "type" : "boolean"
+          },
+          "creditAvailable" : {
+            "type" : "boolean"
+          },
+          "barterPossible" : {
+            "type" : "boolean"
+          },
+          "sellerType" : {
+            "type" : "string"
+          },
+          "viewCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
           },
           "location" : {
             "type" : "string"

@@ -73,6 +73,10 @@ final class ProfileRepositoryImpl implements ProfileRepository {
       pendingListings: source.pendingListings ?? 0,
       totalListings: source.totalListings ?? 0,
       canDeleteAccount: source.canDeleteAccount ?? false,
+      dealerId: source.dealerId,
+      companyName: _optional(source.companyName),
+      businessType: source.businessType?.name,
+      dealerVerified: source.dealerVerified ?? false,
     );
   }
 

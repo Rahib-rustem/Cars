@@ -46,6 +46,10 @@ class ProfileScreen extends ConsumerWidget {
                 const Center(child: CircularProgressIndicator())
               else if (controller.profile
                   case final AccountProfile profile) ...[
+                if (profile.isDealer) ...[
+                  _DealerIdentityCard(profile: profile),
+                  const SizedBox(height: AppSpacing.lg),
+                ],
                 ProfileForm(
                   profile: profile,
                   saving: controller.saving,
@@ -54,6 +58,13 @@ class ProfileScreen extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.lg),
                 _ListingSummary(profile: profile),
                 const SizedBox(height: AppSpacing.lg),
+                if (!profile.isDealer) ...[
+                  _BusinessEntryCard(
+                    onTap: () =>
+                        const BusinessApplicationRoute().push<void>(context),
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                ],
                 AccountDeletionCard(
                   canDelete: profile.canDeleteAccount,
                   sendingCode: controller.sendingDeletionOtp,
@@ -111,6 +122,71 @@ class ProfileScreen extends ConsumerWidget {
         'account.delete_blocked' => context.l10n.accountDeleteBlocked,
         _ => context.l10n.profileSaveError,
       };
+}
+
+/// The mobile app previously showed zero indication of business status —
+/// an already-approved dealer saw the exact same screen as any buyer,
+/// including an "apply to become a business" prompt inviting them to apply
+/// for something they already are.
+class _DealerIdentityCard extends StatelessWidget {
+  const _DealerIdentityCard({required this.profile});
+
+  final AccountProfile profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final typeLabel = profile.businessType == 'IMPORTER'
+        ? context.l10n.businessTypeImporter
+        : context.l10n.businessTypeShowroom;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Row(
+          children: [
+            const Icon(Icons.storefront),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    profile.companyName ?? typeLabel,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  Text(typeLabel, style: Theme.of(context).textTheme.bodySmall),
+                ],
+              ),
+            ),
+            if (profile.dealerVerified)
+              Tooltip(
+                message: context.l10n.detailVerifiedDealer,
+                child: Icon(
+                  Icons.verified,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BusinessEntryCard extends StatelessWidget {
+  const _BusinessEntryCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: ListTile(
+      leading: const Icon(Icons.storefront_outlined),
+      title: Text(context.l10n.businessEntryTitle),
+      subtitle: Text(context.l10n.businessEntryDescription),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    ),
+  );
 }
 
 class _ListingSummary extends StatelessWidget {

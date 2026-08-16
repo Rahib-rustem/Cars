@@ -256,12 +256,39 @@ class MobileCatalogControllerApi {
   ///
   ///
   /// Parameters:
+  /// * [id]
   /// * [make]
   /// * [model]
   /// * [yearMin]
   /// * [yearMax]
   /// * [priceMin]
   /// * [priceMax]
+  /// * [mileageMin]
+  /// * [mileageMax]
+  /// * [fuelType]
+  /// * [transmission]
+  /// * [condition]
+  /// * [bodyType]
+  /// * [location]
+  /// * [availableByOrder]
+  /// * [creditAvailable]
+  /// * [barterPossible]
+  /// * [color]
+  /// * [drivetrain]
+  /// * [engineSizeMin]
+  /// * [engineSizeMax]
+  /// * [horsepowerMin]
+  /// * [horsepowerMax]
+  /// * [seats]
+  /// * [marketId]
+  /// * [sellerType]
+  /// * [extras]
+  /// * [hasHit]
+  /// * [painted]
+  /// * [forParts]
+  /// * [vinVerified]
+  /// * [doors]
+  /// * [sort]
   /// * [page]
   /// * [size]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -274,12 +301,39 @@ class MobileCatalogControllerApi {
   /// Returns a [Future] containing a [Response] with a [MobileCatalogPageResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<MobileCatalogPageResponse>> listings({
+    int? id,
     String? make,
     String? model,
     int? yearMin,
     int? yearMax,
     num? priceMin,
     num? priceMax,
+    int? mileageMin,
+    int? mileageMax,
+    String? fuelType,
+    String? transmission,
+    String? condition,
+    String? bodyType,
+    String? location,
+    bool? availableByOrder,
+    bool? creditAvailable,
+    bool? barterPossible,
+    String? color,
+    String? drivetrain,
+    int? engineSizeMin,
+    int? engineSizeMax,
+    int? horsepowerMin,
+    int? horsepowerMax,
+    int? seats,
+    String? marketId,
+    String? sellerType,
+    List<String>? extras,
+    bool? hasHit,
+    bool? painted,
+    bool? forParts,
+    bool? vinVerified,
+    int? doors,
+    String? sort,
     int? page = 0,
     int? size = 20,
     CancelToken? cancelToken,
@@ -298,12 +352,39 @@ class MobileCatalogControllerApi {
     );
 
     final _queryParameters = <String, dynamic>{
+      if (id != null) r'id': id,
       if (make != null) r'make': make,
       if (model != null) r'model': model,
       if (yearMin != null) r'yearMin': yearMin,
       if (yearMax != null) r'yearMax': yearMax,
       if (priceMin != null) r'priceMin': priceMin,
       if (priceMax != null) r'priceMax': priceMax,
+      if (mileageMin != null) r'mileageMin': mileageMin,
+      if (mileageMax != null) r'mileageMax': mileageMax,
+      if (fuelType != null) r'fuelType': fuelType,
+      if (transmission != null) r'transmission': transmission,
+      if (condition != null) r'condition': condition,
+      if (bodyType != null) r'bodyType': bodyType,
+      if (location != null) r'location': location,
+      if (availableByOrder != null) r'availableByOrder': availableByOrder,
+      if (creditAvailable != null) r'creditAvailable': creditAvailable,
+      if (barterPossible != null) r'barterPossible': barterPossible,
+      if (color != null) r'color': color,
+      if (drivetrain != null) r'drivetrain': drivetrain,
+      if (engineSizeMin != null) r'engineSizeMin': engineSizeMin,
+      if (engineSizeMax != null) r'engineSizeMax': engineSizeMax,
+      if (horsepowerMin != null) r'horsepowerMin': horsepowerMin,
+      if (horsepowerMax != null) r'horsepowerMax': horsepowerMax,
+      if (seats != null) r'seats': seats,
+      if (marketId != null) r'marketId': marketId,
+      if (sellerType != null) r'sellerType': sellerType,
+      if (extras != null) r'extras': extras,
+      if (hasHit != null) r'hasHit': hasHit,
+      if (painted != null) r'painted': painted,
+      if (forParts != null) r'forParts': forParts,
+      if (vinVerified != null) r'vinVerified': vinVerified,
+      if (doors != null) r'doors': doors,
+      if (sort != null) r'sort': sort,
       if (page != null) r'page': page,
       if (size != null) r'size': size,
     };

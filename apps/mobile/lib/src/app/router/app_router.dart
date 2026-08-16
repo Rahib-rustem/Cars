@@ -15,6 +15,7 @@ import 'package:avtoline_mobile/src/features/profile/presentation/profile_screen
 import 'package:avtoline_mobile/src/features/legal/presentation/legal_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_screen.dart';
+import 'package:avtoline_mobile/src/features/business/presentation/business_application_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -192,6 +193,16 @@ class ManagedListingsRoute extends GoRouteData with $ManagedListingsRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const ManagedListingsScreen();
+}
+
+@TypedGoRoute<BusinessApplicationRoute>(path: '/business/apply')
+class BusinessApplicationRoute extends GoRouteData
+    with $BusinessApplicationRoute {
+  const BusinessApplicationRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const BusinessApplicationScreen();
 }
 
 @TypedGoRoute<EditListingRoute>(path: '/listings/:listingId/edit')

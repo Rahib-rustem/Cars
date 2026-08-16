@@ -7,6 +7,41 @@
 - [x] Draft bərpası schema version ilə təhlükəsiz saxlanılsın.
 - [x] Avtosalon/İdxalçı roluna uyğun listing və inquiry idarəsi qurulsun.
 - [x] İdxalçı “Sifarişlə” və təsdiqlənmiş marka qaydaları UI/backend-də eyni olsun.
+- [ ] Biznes müraciyət axını (Avtosalon/İdxalçı olmaq üçün) mobildə qurulsun.
+- [ ] Salon profili (verification) qurma/redaktə/preview axını mobildə qurulsun.
+- [ ] Biznes hesab üçün dashboard/statistika icmalı mobildə web ilə paritetdə olsun.
+
+> **Qeyd (2026-08-16 statusu):** yuxarıdakı ilk iki bənd yalnız *artıq*
+> təsdiqlənmiş Avtosalon/İdxalçı hesabının elan/sorğu idarəsini əhatə edir —
+> bu, mobildə tam işləyir və test olunub. Amma **adi istifadəçinin Avtosalon/
+> İdxalçı olmaq üçün müraciyət etdiyi, sonra profilini qurduğu bütün axın
+> mobildə heç yoxdur.** Web-də bunlar ayrı-ayrı, kifayət qədər böyük
+> modullardır:
+>
+> - **Biznes müraciyəti** — `apps/public/src/modules/dashboard/views/BusinessApplicationView.tsx`
+>   (448 sətir): Avtosalon/İdxalçı tip seçimi, şirkət məlumatları, idxalçı
+>   üçün marka seçimi, sənəd yükləmə, status paneli (gözləmədə/təsdiqlənib/
+>   rədd edilib). Route-lar: `/account/business`, `/dashboard/importer`.
+> - **Salon profili (verification)** — `apps/public/src/modules/dashboard/views/SalonVerificationView.tsx`
+>   (805 sətir!) + `SalonPreviewView.tsx` (126 sətir): şirkət adı, təsvir,
+>   loqo, 5-ə qədər cover şəkil, veb-sayt, bir neçə ünvan, iş saatları,
+>   vergi/qeydiyyat nömrəsi, sənədlər, xüsusiyyət seçimləri (kredit/trade-in/
+>   zəmanət/test-drive), draft/submit/activate/deactivate axını. Mobildə bu
+>   analoji ölçüdə bir feature olardı — elan yaratma formasının təkrarına
+>   yaxın həcmdə. Route: `/dashboard/verification` (+ `/preview`).
+> - **Dashboard icmalı** — `apps/public/src/modules/dashboard/views/DashboardView.tsx`
+>   (176 sətir): StatCard-larla KPI-lar, son 5 elan, son 3 sorğu. Mobil
+>   Profil ekranı hazırda yalnız ümumi/aktiv/gözləyən say göstərir (`profile_screen.dart`)
+>   — bu, web-in tam icmalının kiçik hissəsidir.
+> - **Hesab tənzimləmələri** (`DealerAccountView.tsx`, 219 sətir) — əsasən
+>   yalnız email/şifrə dəyişikliyidir (şirkət məlumatları Salon profilinə
+>   aiddir, bu fayla yox); mobilin mövcud Profil formu bunu artıq kifayət
+>   qədər əhatə edir, əlavə iş ehtiyacı aşağı prioritetlidir.
+>
+> MyListingsView/InquiriesView/CreateListingView/EditListingView-in mobil
+> qarşılıqları (`managed_listings_screen.dart`, `inquiries_screen.dart`,
+> `listing_form_screen.dart`) artıq mövcuddur və işləyir — təkrar qurmaq
+> lazım deyil.
 
 ## Acceptance criteria
 

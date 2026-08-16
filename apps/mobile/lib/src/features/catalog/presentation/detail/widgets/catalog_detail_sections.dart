@@ -28,6 +28,28 @@ class CatalogDetailSpecifications extends StatelessWidget {
       (context.l10n.detailHorsepower, detail.horsepower?.toString()),
       (context.l10n.detailColor, detail.color),
       (context.l10n.detailLocation, detail.location),
+      (context.l10n.detailCondition, detail.condition),
+      (context.l10n.detailDrivetrain, detail.drivetrain),
+      (context.l10n.detailDoors, detail.doors?.toString()),
+      (context.l10n.detailSeats, detail.seats?.toString()),
+      (
+        context.l10n.detailMarket,
+        detail.marketName?.isNotEmpty ?? false
+            ? detail.marketName
+            : detail.marketId,
+      ),
+      (
+        context.l10n.detailHasHit,
+        detail.hasHit ? context.l10n.detailYes : context.l10n.detailNo,
+      ),
+      (
+        context.l10n.detailPainted,
+        detail.painted ? context.l10n.detailYes : context.l10n.detailNo,
+      ),
+      (
+        context.l10n.detailForParts,
+        detail.forParts ? context.l10n.detailYes : context.l10n.detailNo,
+      ),
     ].where((item) => item.$2?.isNotEmpty ?? false).toList();
 
     if (items.isEmpty) return const SizedBox.shrink();
@@ -55,6 +77,70 @@ class CatalogDetailSpecifications extends StatelessWidget {
       ),
     );
   }
+}
+
+class CatalogDetailExtras extends StatelessWidget {
+  const CatalogDetailExtras({required this.extras, super.key});
+
+  final List<String> extras;
+
+  @override
+  Widget build(BuildContext context) {
+    if (extras.isEmpty) return const SizedBox.shrink();
+    return CatalogDetailSection(
+      title: context.l10n.detailExtras,
+      child: Wrap(
+        spacing: AppSpacing.sm,
+        runSpacing: AppSpacing.sm,
+        children: [for (final extra in extras) Chip(label: Text(extra))],
+      ),
+    );
+  }
+}
+
+/// Credit/barter/VIN-verified highlights near the price — shown only for
+/// whichever apply, so an ordinary listing with none of these renders
+/// nothing here rather than an empty row.
+class CatalogDetailHighlights extends StatelessWidget {
+  const CatalogDetailHighlights({required this.detail, super.key});
+
+  final CatalogDetail detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final chips = [
+      if (detail.creditAvailable)
+        _HighlightChip(
+          icon: Icons.payments_outlined,
+          label: context.l10n.detailCreditAvailable,
+        ),
+      if (detail.barterPossible)
+        _HighlightChip(
+          icon: Icons.swap_horiz,
+          label: context.l10n.detailBarterPossible,
+        ),
+      if (detail.vinVerified)
+        _HighlightChip(
+          icon: Icons.verified_outlined,
+          label: context.l10n.detailVinVerified,
+        ),
+    ];
+    if (chips.isEmpty) return const SizedBox.shrink();
+    return Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: chips);
+  }
+}
+
+class _HighlightChip extends StatelessWidget {
+  const _HighlightChip({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Chip(
+    avatar: Icon(icon, size: 18, color: Theme.of(context).colorScheme.primary),
+    label: Text(label),
+  );
 }
 
 class CatalogDetailSection extends StatelessWidget {

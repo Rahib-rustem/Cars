@@ -37,6 +37,14 @@ class AccountSummaryResponse {
     this.totalListings,
 
     this.canDeleteAccount,
+
+    this.dealerId,
+
+    this.companyName,
+
+    this.businessType,
+
+    this.dealerVerified,
   });
 
   @JsonKey(name: r'userId', required: false, includeIfNull: false)
@@ -69,6 +77,18 @@ class AccountSummaryResponse {
   @JsonKey(name: r'canDeleteAccount', required: false, includeIfNull: false)
   final bool? canDeleteAccount;
 
+  @JsonKey(name: r'dealerId', required: false, includeIfNull: false)
+  final int? dealerId;
+
+  @JsonKey(name: r'companyName', required: false, includeIfNull: false)
+  final String? companyName;
+
+  @JsonKey(name: r'businessType', required: false, includeIfNull: false)
+  final AccountSummaryResponseBusinessTypeEnum? businessType;
+
+  @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
+  final bool? dealerVerified;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -82,7 +102,11 @@ class AccountSummaryResponse {
           other.activeListings == activeListings &&
           other.pendingListings == pendingListings &&
           other.totalListings == totalListings &&
-          other.canDeleteAccount == canDeleteAccount;
+          other.canDeleteAccount == canDeleteAccount &&
+          other.dealerId == dealerId &&
+          other.companyName == companyName &&
+          other.businessType == businessType &&
+          other.dealerVerified == dealerVerified;
 
   @override
   int get hashCode =>
@@ -95,7 +119,11 @@ class AccountSummaryResponse {
       activeListings.hashCode +
       pendingListings.hashCode +
       totalListings.hashCode +
-      canDeleteAccount.hashCode;
+      canDeleteAccount.hashCode +
+      dealerId.hashCode +
+      companyName.hashCode +
+      businessType.hashCode +
+      dealerVerified.hashCode;
 
   factory AccountSummaryResponse.fromJson(Map<String, dynamic> json) =>
       _$AccountSummaryResponseFromJson(json);
@@ -117,6 +145,20 @@ enum AccountSummaryResponseRoleEnum {
   ADMIN(r'ADMIN');
 
   const AccountSummaryResponseRoleEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
+enum AccountSummaryResponseBusinessTypeEnum {
+  @JsonValue(r'SHOWROOM')
+  SHOWROOM(r'SHOWROOM'),
+  @JsonValue(r'IMPORTER')
+  IMPORTER(r'IMPORTER');
+
+  const AccountSummaryResponseBusinessTypeEnum(this.value);
 
   final String value;
 

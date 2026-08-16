@@ -139,6 +139,8 @@ public class SecurityConfig {
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/listings", "/api/mobile/v1/listings/**")
                         .authenticated();
+                auth.requestMatchers("/api/mobile/v1/dealer/me/importer-application")
+                        .hasAnyRole("BUYER", "DEALER");
                 // Fail closed: every future mobile endpoint needs an explicit rule.
                 auth.requestMatchers("/api/mobile/**").denyAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cars", "/api/cars/**").permitAll();

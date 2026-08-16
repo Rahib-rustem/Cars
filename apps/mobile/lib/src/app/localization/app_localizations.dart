@@ -244,6 +244,372 @@ abstract class AppLocalizations {
   /// **'Təmizlə'**
   String get catalogClearFilter;
 
+  /// No description provided for @catalogFilterSectionMain.
+  ///
+  /// In az, this message translates to:
+  /// **'Əsas'**
+  String get catalogFilterSectionMain;
+
+  /// No description provided for @catalogFilterSectionTech.
+  ///
+  /// In az, this message translates to:
+  /// **'Texniki'**
+  String get catalogFilterSectionTech;
+
+  /// No description provided for @catalogFilterSectionHistory.
+  ///
+  /// In az, this message translates to:
+  /// **'Tarixçə'**
+  String get catalogFilterSectionHistory;
+
+  /// No description provided for @catalogFilterSectionOther.
+  ///
+  /// In az, this message translates to:
+  /// **'Digər'**
+  String get catalogFilterSectionOther;
+
+  /// No description provided for @catalogConditionAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get catalogConditionAll;
+
+  /// No description provided for @catalogConditionNew.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni'**
+  String get catalogConditionNew;
+
+  /// No description provided for @catalogConditionUsed.
+  ///
+  /// In az, this message translates to:
+  /// **'İşlənmiş'**
+  String get catalogConditionUsed;
+
+  /// No description provided for @catalogFuelGasoline.
+  ///
+  /// In az, this message translates to:
+  /// **'Benzin'**
+  String get catalogFuelGasoline;
+
+  /// No description provided for @catalogFuelDiesel.
+  ///
+  /// In az, this message translates to:
+  /// **'Dizel'**
+  String get catalogFuelDiesel;
+
+  /// No description provided for @catalogFuelElectric.
+  ///
+  /// In az, this message translates to:
+  /// **'Elektrik'**
+  String get catalogFuelElectric;
+
+  /// No description provided for @catalogFuelHybrid.
+  ///
+  /// In az, this message translates to:
+  /// **'Hibrid'**
+  String get catalogFuelHybrid;
+
+  /// No description provided for @catalogFuelPlugInHybrid.
+  ///
+  /// In az, this message translates to:
+  /// **'Plug-in hibrid'**
+  String get catalogFuelPlugInHybrid;
+
+  /// No description provided for @catalogFuelLpg.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaz (LPG)'**
+  String get catalogFuelLpg;
+
+  /// No description provided for @catalogFuelCng.
+  ///
+  /// In az, this message translates to:
+  /// **'CNG'**
+  String get catalogFuelCng;
+
+  /// No description provided for @catalogTransmissionManual.
+  ///
+  /// In az, this message translates to:
+  /// **'Mexaniki'**
+  String get catalogTransmissionManual;
+
+  /// No description provided for @catalogTransmissionAutomatic.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomat'**
+  String get catalogTransmissionAutomatic;
+
+  /// No description provided for @catalogTransmissionCvt.
+  ///
+  /// In az, this message translates to:
+  /// **'Variator'**
+  String get catalogTransmissionCvt;
+
+  /// No description provided for @catalogTransmissionSemiAutomatic.
+  ///
+  /// In az, this message translates to:
+  /// **'Yarıavtomat'**
+  String get catalogTransmissionSemiAutomatic;
+
+  /// No description provided for @catalogBodySedan.
+  ///
+  /// In az, this message translates to:
+  /// **'Sedan'**
+  String get catalogBodySedan;
+
+  /// No description provided for @catalogBodyHatchback.
+  ///
+  /// In az, this message translates to:
+  /// **'Hetçbek'**
+  String get catalogBodyHatchback;
+
+  /// No description provided for @catalogBodyWagon.
+  ///
+  /// In az, this message translates to:
+  /// **'Universal'**
+  String get catalogBodyWagon;
+
+  /// No description provided for @catalogBodyCoupe.
+  ///
+  /// In az, this message translates to:
+  /// **'Kupe'**
+  String get catalogBodyCoupe;
+
+  /// No description provided for @catalogBodyCabrio.
+  ///
+  /// In az, this message translates to:
+  /// **'Kabriolet'**
+  String get catalogBodyCabrio;
+
+  /// No description provided for @catalogBodySuv.
+  ///
+  /// In az, this message translates to:
+  /// **'Offroader / SUV'**
+  String get catalogBodySuv;
+
+  /// No description provided for @catalogBodyPickup.
+  ///
+  /// In az, this message translates to:
+  /// **'Pikap'**
+  String get catalogBodyPickup;
+
+  /// No description provided for @catalogBodyMinivan.
+  ///
+  /// In az, this message translates to:
+  /// **'Minivan'**
+  String get catalogBodyMinivan;
+
+  /// No description provided for @catalogBodyMicrobus.
+  ///
+  /// In az, this message translates to:
+  /// **'Mikroavtobus'**
+  String get catalogBodyMicrobus;
+
+  /// No description provided for @catalogBodyVan.
+  ///
+  /// In az, this message translates to:
+  /// **'Furqon'**
+  String get catalogBodyVan;
+
+  /// No description provided for @catalogSortNewest.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən yeni'**
+  String get catalogSortNewest;
+
+  /// No description provided for @catalogSortPriceAsc.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət: ucuzdan bahaya'**
+  String get catalogSortPriceAsc;
+
+  /// No description provided for @catalogSortPriceDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət: bahadan ucuza'**
+  String get catalogSortPriceDesc;
+
+  /// No description provided for @catalogSortYearDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'İl: yenidən köhnəyə'**
+  String get catalogSortYearDesc;
+
+  /// No description provided for @catalogSortMileageAsc.
+  ///
+  /// In az, this message translates to:
+  /// **'Yürüş: azdan çoxa'**
+  String get catalogSortMileageAsc;
+
+  /// No description provided for @catalogFilterMileageRange.
+  ///
+  /// In az, this message translates to:
+  /// **'Yürüş (km)'**
+  String get catalogFilterMileageRange;
+
+  /// No description provided for @catalogFilterEngineRange.
+  ///
+  /// In az, this message translates to:
+  /// **'Mühərrik həcmi (sm³)'**
+  String get catalogFilterEngineRange;
+
+  /// No description provided for @catalogFilterPowerRange.
+  ///
+  /// In az, this message translates to:
+  /// **'Güc (a.g.)'**
+  String get catalogFilterPowerRange;
+
+  /// No description provided for @catalogFilterFrom.
+  ///
+  /// In az, this message translates to:
+  /// **'min'**
+  String get catalogFilterFrom;
+
+  /// No description provided for @catalogFilterTo.
+  ///
+  /// In az, this message translates to:
+  /// **'maks'**
+  String get catalogFilterTo;
+
+  /// No description provided for @catalogFilterFuelType.
+  ///
+  /// In az, this message translates to:
+  /// **'Yanacaq növü'**
+  String get catalogFilterFuelType;
+
+  /// No description provided for @catalogFilterTransmission.
+  ///
+  /// In az, this message translates to:
+  /// **'Ötürücü qutusu'**
+  String get catalogFilterTransmission;
+
+  /// No description provided for @catalogFilterDrivetrain.
+  ///
+  /// In az, this message translates to:
+  /// **'Ban tipi'**
+  String get catalogFilterDrivetrain;
+
+  /// No description provided for @catalogFilterColor.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəng'**
+  String get catalogFilterColor;
+
+  /// No description provided for @catalogFilterDoors.
+  ///
+  /// In az, this message translates to:
+  /// **'Qapı sayı'**
+  String get catalogFilterDoors;
+
+  /// No description provided for @catalogFilterSeats.
+  ///
+  /// In az, this message translates to:
+  /// **'Yer sayı'**
+  String get catalogFilterSeats;
+
+  /// No description provided for @catalogFilterMarket.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazar'**
+  String get catalogFilterMarket;
+
+  /// No description provided for @catalogFilterBodyType.
+  ///
+  /// In az, this message translates to:
+  /// **'Ban növü'**
+  String get catalogFilterBodyType;
+
+  /// No description provided for @catalogFilterCondition.
+  ///
+  /// In az, this message translates to:
+  /// **'Vəziyyət'**
+  String get catalogFilterCondition;
+
+  /// No description provided for @catalogFilterLocation.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəhər'**
+  String get catalogFilterLocation;
+
+  /// No description provided for @catalogFilterCredit.
+  ///
+  /// In az, this message translates to:
+  /// **'Kredit'**
+  String get catalogFilterCredit;
+
+  /// No description provided for @catalogFilterBarter.
+  ///
+  /// In az, this message translates to:
+  /// **'Barter'**
+  String get catalogFilterBarter;
+
+  /// No description provided for @catalogFilterNoHit.
+  ///
+  /// In az, this message translates to:
+  /// **'Zərbəsiz'**
+  String get catalogFilterNoHit;
+
+  /// No description provided for @catalogFilterNoPainted.
+  ///
+  /// In az, this message translates to:
+  /// **'Rənglənməmiş'**
+  String get catalogFilterNoPainted;
+
+  /// No description provided for @catalogFilterNoForParts.
+  ///
+  /// In az, this message translates to:
+  /// **'Ehtiyat hissəsi üçün deyil'**
+  String get catalogFilterNoForParts;
+
+  /// No description provided for @catalogFilterVinVerified.
+  ///
+  /// In az, this message translates to:
+  /// **'VIN təsdiqlənib'**
+  String get catalogFilterVinVerified;
+
+  /// No description provided for @catalogFilterSellerType.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıcı'**
+  String get catalogFilterSellerType;
+
+  /// No description provided for @catalogFilterSellerAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get catalogFilterSellerAll;
+
+  /// No description provided for @catalogFilterSellerDealer.
+  ///
+  /// In az, this message translates to:
+  /// **'Salon'**
+  String get catalogFilterSellerDealer;
+
+  /// No description provided for @catalogFilterSellerPrivate.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəxsi'**
+  String get catalogFilterSellerPrivate;
+
+  /// No description provided for @catalogFilterSort.
+  ///
+  /// In az, this message translates to:
+  /// **'Sıralama'**
+  String get catalogFilterSort;
+
+  /// No description provided for @catalogFilterExtras.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavələr'**
+  String get catalogFilterExtras;
+
+  /// No description provided for @catalogFilterId.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan ID'**
+  String get catalogFilterId;
+
   /// No description provided for @catalogResultsCount.
   ///
   /// In az, this message translates to:
@@ -345,6 +711,108 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Məkan'**
   String get detailLocation;
+
+  /// No description provided for @detailCondition.
+  ///
+  /// In az, this message translates to:
+  /// **'Vəziyyət'**
+  String get detailCondition;
+
+  /// No description provided for @detailHasHit.
+  ///
+  /// In az, this message translates to:
+  /// **'Zərbə olub'**
+  String get detailHasHit;
+
+  /// No description provided for @detailPainted.
+  ///
+  /// In az, this message translates to:
+  /// **'Rənglənib'**
+  String get detailPainted;
+
+  /// No description provided for @detailForParts.
+  ///
+  /// In az, this message translates to:
+  /// **'Ehtiyat hissəsi üçün'**
+  String get detailForParts;
+
+  /// No description provided for @detailDoors.
+  ///
+  /// In az, this message translates to:
+  /// **'Qapı sayı'**
+  String get detailDoors;
+
+  /// No description provided for @detailSeats.
+  ///
+  /// In az, this message translates to:
+  /// **'Yer sayı'**
+  String get detailSeats;
+
+  /// No description provided for @detailDrivetrain.
+  ///
+  /// In az, this message translates to:
+  /// **'Ban tipi'**
+  String get detailDrivetrain;
+
+  /// No description provided for @detailMarket.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazar'**
+  String get detailMarket;
+
+  /// No description provided for @detailYes.
+  ///
+  /// In az, this message translates to:
+  /// **'Bəli'**
+  String get detailYes;
+
+  /// No description provided for @detailNo.
+  ///
+  /// In az, this message translates to:
+  /// **'Xeyr'**
+  String get detailNo;
+
+  /// No description provided for @detailExtras.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavələr'**
+  String get detailExtras;
+
+  /// No description provided for @detailCreditAvailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Kredit mümkündür'**
+  String get detailCreditAvailable;
+
+  /// No description provided for @detailBarterPossible.
+  ///
+  /// In az, this message translates to:
+  /// **'Barter mümkündür'**
+  String get detailBarterPossible;
+
+  /// No description provided for @detailVinVerified.
+  ///
+  /// In az, this message translates to:
+  /// **'VIN təsdiqlənib'**
+  String get detailVinVerified;
+
+  /// No description provided for @detailForPartsWarning.
+  ///
+  /// In az, this message translates to:
+  /// **'Ehtiyat hissəsi üçün satılır'**
+  String get detailForPartsWarning;
+
+  /// No description provided for @detailViewCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} baxış'**
+  String detailViewCount(int count);
+
+  /// No description provided for @detailPublishedAt.
+  ///
+  /// In az, this message translates to:
+  /// **'Dərc olunub'**
+  String get detailPublishedAt;
 
   /// No description provided for @detailNoDescription.
   ///
@@ -645,6 +1113,150 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Ad və soyadda uyğun olmayan simvollar var.'**
   String get profileNameInvalid;
+
+  /// No description provided for @businessEntryTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalon və ya İdxalçı olun'**
+  String get businessEntryTitle;
+
+  /// No description provided for @businessEntryDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Biznes hesabına keçib daha çox elan yerləşdirin.'**
+  String get businessEntryDescription;
+
+  /// No description provided for @businessTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Biznes müraciyəti'**
+  String get businessTitle;
+
+  /// No description provided for @businessTypeShowroom.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalon'**
+  String get businessTypeShowroom;
+
+  /// No description provided for @businessTypeImporter.
+  ///
+  /// In az, this message translates to:
+  /// **'İdxalçı'**
+  String get businessTypeImporter;
+
+  /// No description provided for @businessCompanyName.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət adı'**
+  String get businessCompanyName;
+
+  /// No description provided for @businessTaxId.
+  ///
+  /// In az, this message translates to:
+  /// **'VÖEN'**
+  String get businessTaxId;
+
+  /// No description provided for @businessRegNo.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeydiyyat nömrəsi'**
+  String get businessRegNo;
+
+  /// No description provided for @businessWebsite.
+  ///
+  /// In az, this message translates to:
+  /// **'Veb-sayt'**
+  String get businessWebsite;
+
+  /// No description provided for @businessNotes.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət haqqında'**
+  String get businessNotes;
+
+  /// No description provided for @businessMakesLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'İdxal etdiyiniz markalar'**
+  String get businessMakesLabel;
+
+  /// No description provided for @businessMakesRequired.
+  ///
+  /// In az, this message translates to:
+  /// **'Ən azı bir marka seçin.'**
+  String get businessMakesRequired;
+
+  /// No description provided for @businessDocumentsLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənədlər'**
+  String get businessDocumentsLabel;
+
+  /// No description provided for @businessDocumentsHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeydiyyat şəhadətnaməsi və ya digər təsdiqedici sənədin şəklini əlavə edin.'**
+  String get businessDocumentsHint;
+
+  /// No description provided for @businessAddDocument.
+  ///
+  /// In az, this message translates to:
+  /// **'Sənəd əlavə et'**
+  String get businessAddDocument;
+
+  /// No description provided for @businessSubmit.
+  ///
+  /// In az, this message translates to:
+  /// **'Müraciəti göndər'**
+  String get businessSubmit;
+
+  /// No description provided for @businessSubmitError.
+  ///
+  /// In az, this message translates to:
+  /// **'Müraciəti göndərmək mümkün olmadı.'**
+  String get businessSubmitError;
+
+  /// No description provided for @businessStatusPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəzərdən keçirilir'**
+  String get businessStatusPending;
+
+  /// No description provided for @businessStatusApproved.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiqlənib'**
+  String get businessStatusApproved;
+
+  /// No description provided for @businessStatusRejected.
+  ///
+  /// In az, this message translates to:
+  /// **'Rədd edilib'**
+  String get businessStatusRejected;
+
+  /// No description provided for @businessReapply.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən müraciyət et'**
+  String get businessReapply;
+
+  /// No description provided for @businessReviewNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəy'**
+  String get businessReviewNote;
+
+  /// No description provided for @businessSubmittedAt.
+  ///
+  /// In az, this message translates to:
+  /// **'Müraciət tarixi'**
+  String get businessSubmittedAt;
+
+  /// No description provided for @businessLoadError.
+  ///
+  /// In az, this message translates to:
+  /// **'Müraciət məlumatı yüklənmədi.'**
+  String get businessLoadError;
 
   /// No description provided for @profileEmailInvalid.
   ///

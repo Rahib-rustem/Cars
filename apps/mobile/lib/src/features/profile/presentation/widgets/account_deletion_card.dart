@@ -22,9 +22,17 @@ class AccountDeletionCard extends StatelessWidget {
   final Future<bool> Function(String code) onDelete;
   final VoidCallback onDeleted;
 
+  // Deliberately quiet — a thin outline, not a filled red card, and a plain
+  // text button rather than OutlinedButton. The functionality has to be
+  // reachable (store policy), but nothing here should read as an invitation;
+  // it's the last thing on the screen, styled to blend in until sought out.
   @override
   Widget build(BuildContext context) => Card(
-    color: Theme.of(context).colorScheme.errorContainer,
+    color: Theme.of(context).colorScheme.surface,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadii.md),
+      side: BorderSide(color: Theme.of(context).colorScheme.error.withValues(alpha: 0.3)),
+    ),
     child: Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
@@ -32,20 +40,30 @@ class AccountDeletionCard extends StatelessWidget {
         children: [
           Text(
             context.l10n.accountDeleteTitle,
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.error,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             canDelete
                 ? context.l10n.accountDeleteDescription
                 : context.l10n.accountDeleteBlocked,
+            style: Theme.of(context).textTheme.bodySmall,
           ),
-          const SizedBox(height: AppSpacing.md),
-          OutlinedButton(
-            onPressed: canDelete && !sendingCode && !deleting
-                ? () => _confirm(context)
-                : null,
-            child: Text(context.l10n.accountDeleteAction),
+          const SizedBox(height: AppSpacing.sm),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.error,
+              ),
+              onPressed: canDelete && !sendingCode && !deleting
+                  ? () => _confirm(context)
+                  : null,
+              child: Text(context.l10n.accountDeleteAction),
+            ),
           ),
         ],
       ),

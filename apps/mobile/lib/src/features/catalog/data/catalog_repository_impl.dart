@@ -6,6 +6,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart'
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_media.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
@@ -77,6 +78,39 @@ final class CatalogRepositoryImpl implements CatalogRepository {
     (item) => VehicleOption(id: item.id!, name: item.name!),
   );
 
+  @override
+  Future<Result<CatalogMeta>> getMeta() async {
+    try {
+      final meta = await _remote.getMeta();
+      return Success(
+        CatalogMeta(
+          colors: (meta.colors ?? const [])
+              .where((item) => item.id != null && item.name != null)
+              .map(
+                (item) => CatalogColorOption(
+                  id: item.id!,
+                  name: item.name!,
+                  hex: item.hex,
+                ),
+              )
+              .toList(),
+          drivetrains: _vehicleOptions(meta.gears),
+          markets: _vehicleOptions(meta.markets),
+          extras: _vehicleOptions(meta.extras),
+          seats: _vehicleOptions(meta.seats),
+        ),
+      );
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  List<VehicleOption> _vehicleOptions(List<VehicleOptionResponse>? source) =>
+      (source ?? const [])
+          .where((item) => item.id != null && item.name != null)
+          .map((item) => VehicleOption(id: item.id!, name: item.name!))
+          .toList();
+
   Future<Result<List<VehicleOption>>> _options<T>(
     Future<List<T>> Function() load,
     VehicleOption Function(T item) map,
@@ -129,7 +163,22 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       bodyType: source.bodyType,
       engineSize: source.engineSize,
       horsepower: source.horsepower,
+      doors: source.doors,
+      seats: source.seats,
       drivetrain: source.drivetrain,
+      marketId: source.marketId,
+      marketName: source.marketName,
+      extras: source.extras ?? const [],
+      hasHit: source.hasHit ?? false,
+      painted: source.painted ?? false,
+      forParts: source.forParts ?? false,
+      vinVerified: source.vinVerified ?? false,
+      availableByOrder: source.availableByOrder ?? false,
+      creditAvailable: source.creditAvailable ?? false,
+      barterPossible: source.barterPossible ?? false,
+      sellerType: source.sellerType,
+      viewCount: source.viewCount,
+      createdAt: source.createdAt,
       location: source.location,
       description: source.description,
       dealerName: source.dealerName,

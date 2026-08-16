@@ -9,6 +9,7 @@ import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
@@ -125,6 +126,121 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'renders doors/seats/drivetrain/market specs, extras, history flags as '
+    'Bəli/Xeyr, credit/barter/VIN highlights, view count and the for-parts '
+    'warning — none of this existed before the mobile DTO carried it',
+    (tester) async {
+      final detail = CatalogDetail(
+        id: 42,
+        make: 'BMW',
+        model: 'X5',
+        media: const [],
+        doors: 4,
+        seats: 5,
+        drivetrain: 'AWD',
+        marketId: 'eu',
+        marketName: 'Avropa',
+        extras: const ['Kondisioner', 'Dəri salon'],
+        hasHit: true,
+        painted: false,
+        forParts: true,
+        creditAvailable: true,
+        barterPossible: true,
+        vinVerified: true,
+        viewCount: 128,
+        createdAt: DateTime(2026, 1, 15),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _DetailRepository(detail),
+            ),
+            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const CatalogDetailScreen(listingId: 42),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Specs: doors/seats/drivetrain/market.
+      expect(find.text('4'), findsOneWidget);
+      expect(find.text('5'), findsOneWidget);
+      expect(find.text('AWD'), findsOneWidget);
+      expect(find.text('Avropa'), findsOneWidget);
+
+      // hasHit=true and painted=false must show opposite Bəli/Xeyr values,
+      // not both defaulting the same way.
+      expect(find.text('Bəli'), findsWidgets);
+      expect(find.text('Xeyr'), findsWidgets);
+
+      // Extras chips.
+      expect(find.text('Kondisioner'), findsOneWidget);
+      expect(find.text('Dəri salon'), findsOneWidget);
+
+      // Credit/barter/VIN highlight chips near the price.
+      expect(find.text('Kredit mümkündür'), findsOneWidget);
+      expect(find.text('Barter mümkündür'), findsOneWidget);
+      expect(find.text('VIN təsdiqlənib'), findsOneWidget);
+
+      // View count and the dedicated for-parts warning.
+      expect(find.text('128 baxış'), findsOneWidget);
+      expect(find.text('Ehtiyat hissəsi üçün satılır'), findsOneWidget);
+
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'omits extras/highlights/meta row entirely for a plain listing with none '
+    'of it set, instead of rendering an empty section',
+    (tester) async {
+      const detail = CatalogDetail(id: 7, make: 'Toyota', model: 'Corolla', media: []);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _DetailRepository(detail),
+            ),
+            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const CatalogDetailScreen(listingId: 7),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Əlavələr'), findsNothing);
+      expect(find.text('Kredit mümkündür'), findsNothing);
+      expect(find.text('Ehtiyat hissəsi üçün satılır'), findsNothing);
+      // hasHit/painted/forParts still render (they're always Bəli/Xeyr, all
+      // false-by-default here), so this only guards the *optional* sections.
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 final class _FakeContentSharer implements ContentSharer {
@@ -160,6 +276,9 @@ final class _PendingDetailRepository implements CatalogRepository {
       const Success([]);
 
   @override
+  Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
   Future<Result<CatalogDetail>> getListing(int id) => _pending;
 
   @override
@@ -187,6 +306,9 @@ final class _DetailRepository implements CatalogRepository {
   @override
   Future<Result<List<VehicleOption>>> getModels(String makeId) async =>
       const Success([]);
+
+  @override
+  Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) async => Success(detail);

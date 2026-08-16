@@ -39,7 +39,37 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
 
   MobileCatalogDetailResponse horsepower(int? horsepower);
 
+  MobileCatalogDetailResponse doors(int? doors);
+
+  MobileCatalogDetailResponse seats(int? seats);
+
   MobileCatalogDetailResponse drivetrain(String? drivetrain);
+
+  MobileCatalogDetailResponse marketId(String? marketId);
+
+  MobileCatalogDetailResponse marketName(String? marketName);
+
+  MobileCatalogDetailResponse extras(List<String>? extras);
+
+  MobileCatalogDetailResponse hasHit(bool? hasHit);
+
+  MobileCatalogDetailResponse painted(bool? painted);
+
+  MobileCatalogDetailResponse forParts(bool? forParts);
+
+  MobileCatalogDetailResponse vinVerified(bool? vinVerified);
+
+  MobileCatalogDetailResponse availableByOrder(bool? availableByOrder);
+
+  MobileCatalogDetailResponse creditAvailable(bool? creditAvailable);
+
+  MobileCatalogDetailResponse barterPossible(bool? barterPossible);
+
+  MobileCatalogDetailResponse sellerType(String? sellerType);
+
+  MobileCatalogDetailResponse viewCount(int? viewCount);
+
+  MobileCatalogDetailResponse createdAt(DateTime? createdAt);
 
   MobileCatalogDetailResponse location(String? location);
 
@@ -77,7 +107,22 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     String? bodyType,
     int? engineSize,
     int? horsepower,
+    int? doors,
+    int? seats,
     String? drivetrain,
+    String? marketId,
+    String? marketName,
+    List<String>? extras,
+    bool? hasHit,
+    bool? painted,
+    bool? forParts,
+    bool? vinVerified,
+    bool? availableByOrder,
+    bool? creditAvailable,
+    bool? barterPossible,
+    String? sellerType,
+    int? viewCount,
+    DateTime? createdAt,
     String? location,
     String? description,
     String? dealerName,
@@ -150,8 +195,64 @@ class _$MobileCatalogDetailResponseCWProxyImpl
       this(horsepower: horsepower);
 
   @override
+  MobileCatalogDetailResponse doors(int? doors) => this(doors: doors);
+
+  @override
+  MobileCatalogDetailResponse seats(int? seats) => this(seats: seats);
+
+  @override
   MobileCatalogDetailResponse drivetrain(String? drivetrain) =>
       this(drivetrain: drivetrain);
+
+  @override
+  MobileCatalogDetailResponse marketId(String? marketId) =>
+      this(marketId: marketId);
+
+  @override
+  MobileCatalogDetailResponse marketName(String? marketName) =>
+      this(marketName: marketName);
+
+  @override
+  MobileCatalogDetailResponse extras(List<String>? extras) =>
+      this(extras: extras);
+
+  @override
+  MobileCatalogDetailResponse hasHit(bool? hasHit) => this(hasHit: hasHit);
+
+  @override
+  MobileCatalogDetailResponse painted(bool? painted) => this(painted: painted);
+
+  @override
+  MobileCatalogDetailResponse forParts(bool? forParts) =>
+      this(forParts: forParts);
+
+  @override
+  MobileCatalogDetailResponse vinVerified(bool? vinVerified) =>
+      this(vinVerified: vinVerified);
+
+  @override
+  MobileCatalogDetailResponse availableByOrder(bool? availableByOrder) =>
+      this(availableByOrder: availableByOrder);
+
+  @override
+  MobileCatalogDetailResponse creditAvailable(bool? creditAvailable) =>
+      this(creditAvailable: creditAvailable);
+
+  @override
+  MobileCatalogDetailResponse barterPossible(bool? barterPossible) =>
+      this(barterPossible: barterPossible);
+
+  @override
+  MobileCatalogDetailResponse sellerType(String? sellerType) =>
+      this(sellerType: sellerType);
+
+  @override
+  MobileCatalogDetailResponse viewCount(int? viewCount) =>
+      this(viewCount: viewCount);
+
+  @override
+  MobileCatalogDetailResponse createdAt(DateTime? createdAt) =>
+      this(createdAt: createdAt);
 
   @override
   MobileCatalogDetailResponse location(String? location) =>
@@ -203,7 +304,22 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? bodyType = const $CopyWithPlaceholder(),
     Object? engineSize = const $CopyWithPlaceholder(),
     Object? horsepower = const $CopyWithPlaceholder(),
+    Object? doors = const $CopyWithPlaceholder(),
+    Object? seats = const $CopyWithPlaceholder(),
     Object? drivetrain = const $CopyWithPlaceholder(),
+    Object? marketId = const $CopyWithPlaceholder(),
+    Object? marketName = const $CopyWithPlaceholder(),
+    Object? extras = const $CopyWithPlaceholder(),
+    Object? hasHit = const $CopyWithPlaceholder(),
+    Object? painted = const $CopyWithPlaceholder(),
+    Object? forParts = const $CopyWithPlaceholder(),
+    Object? vinVerified = const $CopyWithPlaceholder(),
+    Object? availableByOrder = const $CopyWithPlaceholder(),
+    Object? creditAvailable = const $CopyWithPlaceholder(),
+    Object? barterPossible = const $CopyWithPlaceholder(),
+    Object? sellerType = const $CopyWithPlaceholder(),
+    Object? viewCount = const $CopyWithPlaceholder(),
+    Object? createdAt = const $CopyWithPlaceholder(),
     Object? location = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),
     Object? dealerName = const $CopyWithPlaceholder(),
@@ -273,10 +389,70 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.horsepower
           // ignore: cast_nullable_to_non_nullable
           : horsepower as int?,
+      doors: doors == const $CopyWithPlaceholder()
+          ? _value.doors
+          // ignore: cast_nullable_to_non_nullable
+          : doors as int?,
+      seats: seats == const $CopyWithPlaceholder()
+          ? _value.seats
+          // ignore: cast_nullable_to_non_nullable
+          : seats as int?,
       drivetrain: drivetrain == const $CopyWithPlaceholder()
           ? _value.drivetrain
           // ignore: cast_nullable_to_non_nullable
           : drivetrain as String?,
+      marketId: marketId == const $CopyWithPlaceholder()
+          ? _value.marketId
+          // ignore: cast_nullable_to_non_nullable
+          : marketId as String?,
+      marketName: marketName == const $CopyWithPlaceholder()
+          ? _value.marketName
+          // ignore: cast_nullable_to_non_nullable
+          : marketName as String?,
+      extras: extras == const $CopyWithPlaceholder()
+          ? _value.extras
+          // ignore: cast_nullable_to_non_nullable
+          : extras as List<String>?,
+      hasHit: hasHit == const $CopyWithPlaceholder()
+          ? _value.hasHit
+          // ignore: cast_nullable_to_non_nullable
+          : hasHit as bool?,
+      painted: painted == const $CopyWithPlaceholder()
+          ? _value.painted
+          // ignore: cast_nullable_to_non_nullable
+          : painted as bool?,
+      forParts: forParts == const $CopyWithPlaceholder()
+          ? _value.forParts
+          // ignore: cast_nullable_to_non_nullable
+          : forParts as bool?,
+      vinVerified: vinVerified == const $CopyWithPlaceholder()
+          ? _value.vinVerified
+          // ignore: cast_nullable_to_non_nullable
+          : vinVerified as bool?,
+      availableByOrder: availableByOrder == const $CopyWithPlaceholder()
+          ? _value.availableByOrder
+          // ignore: cast_nullable_to_non_nullable
+          : availableByOrder as bool?,
+      creditAvailable: creditAvailable == const $CopyWithPlaceholder()
+          ? _value.creditAvailable
+          // ignore: cast_nullable_to_non_nullable
+          : creditAvailable as bool?,
+      barterPossible: barterPossible == const $CopyWithPlaceholder()
+          ? _value.barterPossible
+          // ignore: cast_nullable_to_non_nullable
+          : barterPossible as bool?,
+      sellerType: sellerType == const $CopyWithPlaceholder()
+          ? _value.sellerType
+          // ignore: cast_nullable_to_non_nullable
+          : sellerType as String?,
+      viewCount: viewCount == const $CopyWithPlaceholder()
+          ? _value.viewCount
+          // ignore: cast_nullable_to_non_nullable
+          : viewCount as int?,
+      createdAt: createdAt == const $CopyWithPlaceholder()
+          ? _value.createdAt
+          // ignore: cast_nullable_to_non_nullable
+          : createdAt as DateTime?,
       location: location == const $CopyWithPlaceholder()
           ? _value.location
           // ignore: cast_nullable_to_non_nullable
@@ -345,7 +521,28 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
     bodyType: $checkedConvert('bodyType', (v) => v as String?),
     engineSize: $checkedConvert('engineSize', (v) => (v as num?)?.toInt()),
     horsepower: $checkedConvert('horsepower', (v) => (v as num?)?.toInt()),
+    doors: $checkedConvert('doors', (v) => (v as num?)?.toInt()),
+    seats: $checkedConvert('seats', (v) => (v as num?)?.toInt()),
     drivetrain: $checkedConvert('drivetrain', (v) => v as String?),
+    marketId: $checkedConvert('marketId', (v) => v as String?),
+    marketName: $checkedConvert('marketName', (v) => v as String?),
+    extras: $checkedConvert(
+      'extras',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
+    hasHit: $checkedConvert('hasHit', (v) => v as bool?),
+    painted: $checkedConvert('painted', (v) => v as bool?),
+    forParts: $checkedConvert('forParts', (v) => v as bool?),
+    vinVerified: $checkedConvert('vinVerified', (v) => v as bool?),
+    availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
+    creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
+    barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
+    sellerType: $checkedConvert('sellerType', (v) => v as String?),
+    viewCount: $checkedConvert('viewCount', (v) => (v as num?)?.toInt()),
+    createdAt: $checkedConvert(
+      'createdAt',
+      (v) => v == null ? null : DateTime.parse(v as String),
+    ),
     location: $checkedConvert('location', (v) => v as String?),
     description: $checkedConvert('description', (v) => v as String?),
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
@@ -385,7 +582,22 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'bodyType': ?instance.bodyType,
   'engineSize': ?instance.engineSize,
   'horsepower': ?instance.horsepower,
+  'doors': ?instance.doors,
+  'seats': ?instance.seats,
   'drivetrain': ?instance.drivetrain,
+  'marketId': ?instance.marketId,
+  'marketName': ?instance.marketName,
+  'extras': ?instance.extras,
+  'hasHit': ?instance.hasHit,
+  'painted': ?instance.painted,
+  'forParts': ?instance.forParts,
+  'vinVerified': ?instance.vinVerified,
+  'availableByOrder': ?instance.availableByOrder,
+  'creditAvailable': ?instance.creditAvailable,
+  'barterPossible': ?instance.barterPossible,
+  'sellerType': ?instance.sellerType,
+  'viewCount': ?instance.viewCount,
+  'createdAt': ?instance.createdAt?.toIso8601String(),
   'location': ?instance.location,
   'description': ?instance.description,
   'dealerName': ?instance.dealerName,

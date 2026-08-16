@@ -12,6 +12,7 @@ export 'package:avtoline_mobile_api/src/api/mobile_account_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_auth_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_bootstrap_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_catalog_controller_api.dart';
+export 'package:avtoline_mobile_api/src/api/mobile_dealer_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_devices_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_favorites_controller_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_inquiry_controller_api.dart';
@@ -29,6 +30,8 @@ export 'package:avtoline_mobile_api/src/model/device_registration_response.dart'
 export 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
 export 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
 export 'package:avtoline_mobile_api/src/model/image_dimension.dart';
+export 'package:avtoline_mobile_api/src/model/importer_application_request.dart';
+export 'package:avtoline_mobile_api/src/model/importer_application_response.dart';
 export 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 export 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
 export 'package:avtoline_mobile_api/src/model/media_item.dart';

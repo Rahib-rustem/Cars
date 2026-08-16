@@ -21,3 +21,9 @@ final class ServerFailure extends AppFailure {
 final class UnexpectedFailure extends AppFailure {
   const UnexpectedFailure() : super(code: 'unexpected');
 }
+
+/// Caught client-side before any request goes out — never something the
+/// server rejected.
+final class ValidationFailure extends AppFailure {
+  const ValidationFailure({required super.code});
+}

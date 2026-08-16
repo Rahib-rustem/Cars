@@ -49,7 +49,37 @@ class MobileCatalogDetailResponse {
 
     this.horsepower,
 
+    this.doors,
+
+    this.seats,
+
     this.drivetrain,
+
+    this.marketId,
+
+    this.marketName,
+
+    this.extras,
+
+    this.hasHit,
+
+    this.painted,
+
+    this.forParts,
+
+    this.vinVerified,
+
+    this.availableByOrder,
+
+    this.creditAvailable,
+
+    this.barterPossible,
+
+    this.sellerType,
+
+    this.viewCount,
+
+    this.createdAt,
 
     this.location,
 
@@ -111,8 +141,53 @@ class MobileCatalogDetailResponse {
   @JsonKey(name: r'horsepower', required: false, includeIfNull: false)
   final int? horsepower;
 
+  @JsonKey(name: r'doors', required: false, includeIfNull: false)
+  final int? doors;
+
+  @JsonKey(name: r'seats', required: false, includeIfNull: false)
+  final int? seats;
+
   @JsonKey(name: r'drivetrain', required: false, includeIfNull: false)
   final String? drivetrain;
+
+  @JsonKey(name: r'marketId', required: false, includeIfNull: false)
+  final String? marketId;
+
+  @JsonKey(name: r'marketName', required: false, includeIfNull: false)
+  final String? marketName;
+
+  @JsonKey(name: r'extras', required: false, includeIfNull: false)
+  final List<String>? extras;
+
+  @JsonKey(name: r'hasHit', required: false, includeIfNull: false)
+  final bool? hasHit;
+
+  @JsonKey(name: r'painted', required: false, includeIfNull: false)
+  final bool? painted;
+
+  @JsonKey(name: r'forParts', required: false, includeIfNull: false)
+  final bool? forParts;
+
+  @JsonKey(name: r'vinVerified', required: false, includeIfNull: false)
+  final bool? vinVerified;
+
+  @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
+  final bool? availableByOrder;
+
+  @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
+  final bool? creditAvailable;
+
+  @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
+  final bool? barterPossible;
+
+  @JsonKey(name: r'sellerType', required: false, includeIfNull: false)
+  final String? sellerType;
+
+  @JsonKey(name: r'viewCount', required: false, includeIfNull: false)
+  final int? viewCount;
+
+  @JsonKey(name: r'createdAt', required: false, includeIfNull: false)
+  final DateTime? createdAt;
 
   @JsonKey(name: r'location', required: false, includeIfNull: false)
   final String? location;
@@ -154,7 +229,22 @@ class MobileCatalogDetailResponse {
           other.bodyType == bodyType &&
           other.engineSize == engineSize &&
           other.horsepower == horsepower &&
+          other.doors == doors &&
+          other.seats == seats &&
           other.drivetrain == drivetrain &&
+          other.marketId == marketId &&
+          other.marketName == marketName &&
+          other.extras == extras &&
+          other.hasHit == hasHit &&
+          other.painted == painted &&
+          other.forParts == forParts &&
+          other.vinVerified == vinVerified &&
+          other.availableByOrder == availableByOrder &&
+          other.creditAvailable == creditAvailable &&
+          other.barterPossible == barterPossible &&
+          other.sellerType == sellerType &&
+          other.viewCount == viewCount &&
+          other.createdAt == createdAt &&
           other.location == location &&
           other.description == description &&
           other.dealerName == dealerName &&
@@ -180,7 +270,22 @@ class MobileCatalogDetailResponse {
       bodyType.hashCode +
       engineSize.hashCode +
       horsepower.hashCode +
+      doors.hashCode +
+      seats.hashCode +
       drivetrain.hashCode +
+      marketId.hashCode +
+      marketName.hashCode +
+      extras.hashCode +
+      hasHit.hashCode +
+      painted.hashCode +
+      forParts.hashCode +
+      vinVerified.hashCode +
+      availableByOrder.hashCode +
+      creditAvailable.hashCode +
+      barterPossible.hashCode +
+      sellerType.hashCode +
+      viewCount.hashCode +
+      createdAt.hashCode +
       location.hashCode +
       description.hashCode +
       dealerName.hashCode +

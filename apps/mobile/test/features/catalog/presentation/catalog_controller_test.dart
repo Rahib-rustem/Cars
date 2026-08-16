@@ -1,6 +1,7 @@
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
@@ -99,6 +100,9 @@ final class _QueuedCatalogRepository implements CatalogRepository {
   @override
   Future<Result<List<VehicleOption>>> getModels(String makeId) async =>
       const Success([]);
+
+  @override
+  Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) {

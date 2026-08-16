@@ -49,6 +49,7 @@ class _OtpFlowBodyState extends ConsumerState<OtpFlowBody> {
   }
 
   String _error(AppFailure failure) => switch (failure.code) {
+    'validation.phone' => context.l10n.authPhoneInvalid,
     'auth.otp_invalid' => context.l10n.authOtpInvalid,
     'auth.otp_expired' => context.l10n.authOtpExpired,
     'auth.otp_limit_exceeded' => context.l10n.authOtpLimit,

@@ -70,7 +70,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.text('Hesabı sil'));
+      await tester.dragUntilVisible(
+        find.text('Hesabı sil'),
+        find.byType(Scrollable).first,
+        const Offset(0, -200),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Hesabı sil'));
       await tester.pumpAndSettle();
@@ -95,6 +99,88 @@ void main() {
       expect(session.status, SessionStatus.anonymous);
     },
   );
+
+  Future<void> pumpProfile(
+    WidgetTester tester, {
+    required AccountProfile profile,
+  }) async {
+    final session = SessionController(_Auth())
+      ..authenticated(const AuthUser(id: 1, phone: '+994123612964'));
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionControllerProvider.overrideWith((ref) => session),
+          profileControllerProvider.overrideWith(
+            (ref) =>
+                ProfileController(_FakeProfileRepository(profile: profile))
+                  ..load(),
+          ),
+        ],
+        child: MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ProfileScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'an already-approved dealer sees their company identity, not an '
+    '"apply to become a business" prompt for something they already are',
+    (tester) async {
+      await pumpProfile(
+        tester,
+        profile: const AccountProfile(
+          id: 3572,
+          phone: '+994123612964',
+          role: 'DEALER',
+          activeListings: 0,
+          pendingListings: 0,
+          totalListings: 0,
+          canDeleteAccount: true,
+          dealerId: 169,
+          companyName: 'Berlin Avto Test',
+          businessType: 'SHOWROOM',
+          dealerVerified: true,
+        ),
+      );
+
+      expect(find.text('Berlin Avto Test'), findsOneWidget);
+      expect(find.text('Avtosalon'), findsOneWidget);
+      expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(
+        find.text('Avtosalon və ya İdxalçı olun'),
+        findsNothing,
+        reason: 'must not invite an existing dealer to "become" a business',
+      );
+    },
+  );
+
+  testWidgets(
+    'a plain buyer sees the "become a business" entry and no dealer '
+    'identity card',
+    (tester) async {
+      await pumpProfile(
+        tester,
+        profile: const AccountProfile(
+          id: 1,
+          phone: '+994501234567',
+          role: 'BUYER',
+          activeListings: 0,
+          pendingListings: 0,
+          totalListings: 0,
+          canDeleteAccount: true,
+        ),
+      );
+
+      expect(find.text('Avtosalon və ya İdxalçı olun'), findsOneWidget);
+      expect(find.byIcon(Icons.storefront), findsNothing);
+    },
+  );
 }
 
 class _HomeStub extends StatelessWidget {
@@ -106,18 +192,23 @@ class _HomeStub extends StatelessWidget {
 }
 
 final class _FakeProfileRepository implements ProfileRepository {
+  _FakeProfileRepository({AccountProfile? profile})
+    : profile =
+          profile ??
+          const AccountProfile(
+            id: 42,
+            phone: '+994501234567',
+            role: 'buyer',
+            activeListings: 0,
+            pendingListings: 0,
+            totalListings: 0,
+            canDeleteAccount: true,
+          );
+
+  final AccountProfile profile;
+
   @override
-  Future<Result<AccountProfile>> getProfile() async => const Success(
-    AccountProfile(
-      id: 42,
-      phone: '+994501234567',
-      role: 'buyer',
-      activeListings: 0,
-      pendingListings: 0,
-      totalListings: 0,
-      canDeleteAccount: true,
-    ),
-  );
+  Future<Result<AccountProfile>> getProfile() async => Success(profile);
 
   @override
   Future<Result<AccountProfile>> updateProfile(AccountProfileDraft draft) =>

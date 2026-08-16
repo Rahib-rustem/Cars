@@ -9,6 +9,7 @@ import com.cars.car.CarStatus;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.common.PersonNameGuard;
+import com.cars.dealer.DealerRepository;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
@@ -31,6 +32,7 @@ public class AccountService {
     private final UserRepository userRepository;
     private final AccountDeletionGuard accountDeletionGuard;
     private final UserDataDeletionService userDataDeletionService;
+    private final DealerRepository dealerRepository;
 
     public AccountSummaryResponse getSummary(User user) {
         Long userId = user.getId();
@@ -39,7 +41,7 @@ public class AccountService {
         long total = carRepository.countBySellerUserId(userId);
         boolean canDeleteAccount = !accountDeletionGuard.hasBlockingProcesses(userId);
 
-        return AccountSummaryResponse.builder()
+        AccountSummaryResponse.AccountSummaryResponseBuilder builder = AccountSummaryResponse.builder()
                 .userId(userId)
                 .phone(user.getPhone())
                 .email(displayEmail(user.getEmail()))
@@ -49,8 +51,17 @@ public class AccountService {
                 .activeListings(active)
                 .pendingListings(pending)
                 .totalListings(total)
-                .canDeleteAccount(canDeleteAccount)
-                .build();
+                .canDeleteAccount(canDeleteAccount);
+
+        if (user.getRole() == Role.DEALER) {
+            dealerRepository.findByUserId(userId).ifPresent(dealer -> builder
+                    .dealerId(dealer.getId())
+                    .companyName(dealer.getCompanyName())
+                    .businessType(dealer.getBusinessType())
+                    .dealerVerified(dealer.isVerified()));
+        }
+
+        return builder.build();
     }
 
     public Page<CarResponse> getMyListings(Long userId, CarStatus status, Pageable pageable) {

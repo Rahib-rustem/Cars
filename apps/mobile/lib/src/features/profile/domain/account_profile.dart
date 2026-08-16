@@ -10,6 +10,10 @@ final class AccountProfile {
     this.email,
     this.firstName,
     this.lastName,
+    this.dealerId,
+    this.companyName,
+    this.businessType,
+    this.dealerVerified = false,
   });
 
   final int id;
@@ -22,6 +26,18 @@ final class AccountProfile {
   final int pendingListings;
   final int totalListings;
   final bool canDeleteAccount;
+
+  /// Non-null only when [role] is `DEALER` and the backend found a linked
+  /// Dealer record — see AccountService.getSummary's javadoc for why a
+  /// DEALER role with no record is possible in principle, even if rare.
+  final int? dealerId;
+  final String? companyName;
+
+  /// Raw enum name (`SHOWROOM`/`IMPORTER`), same convention as [role].
+  final String? businessType;
+  final bool dealerVerified;
+
+  bool get isDealer => dealerId != null;
 }
 
 final class AccountProfileDraft {

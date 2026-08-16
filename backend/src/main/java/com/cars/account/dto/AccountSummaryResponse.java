@@ -1,5 +1,6 @@
 package com.cars.account.dto;
 
+import com.cars.dealer.DealerBusinessType;
 import com.cars.user.Role;
 import lombok.Builder;
 import lombok.Data;
@@ -19,4 +20,12 @@ public class AccountSummaryResponse {
     private long totalListings;
     /** False while any in-progress platform activity must be finished first (listings, reviews, etc.). */
     private boolean canDeleteAccount;
+
+    // Populated only when role == DEALER and a Dealer record exists — the mobile app has no
+    // other way to know it: business status was previously invisible on mobile entirely,
+    // showing the "apply to become a business" prompt even to an already-approved dealer.
+    private Long dealerId;
+    private String companyName;
+    private DealerBusinessType businessType;
+    private boolean dealerVerified;
 }
