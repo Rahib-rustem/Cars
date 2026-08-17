@@ -1,7 +1,12 @@
 # Avtoline Mobile — Flutter Master Plan
 
-> Status: planlaşdırma. Mobil kod hələ yaradılmayıb. Framework qərarı qətidir:
-> **Flutter + Dart**. Mobil iş yalnız `tasks/phase-6-mobile-app/` ardıcıllığı ilə aparılır.
+> Status (2026-08-17): kod tam. `apps/mobile/` — Flutter + Dart, `tasks/phase-6-mobile-app/`-in
+> 1-6-cı fazaları tam bağlıdır (`[x]`), `codex/mobile-foundation` branch-i (112 commit) `main`-ə
+> merge olunub. Yalnız 7-ci faza (real store buraxılışı — ikon/screenshot aktivləri, real
+> Firebase layihəsi, TestFlight/Internal Testing smoke, production approval) açıq qalıb; bu, kod
+> işi deyil, əməliyyat/biznes tapşırığıdır (bax `tasks/phase-6-mobile-app/07-release-and-operations.md`
+> və `docs/mobile-release/`). Aşağıdakı plan tarixi arxiv kimi saxlanılır — qərar/prinsiplər
+> hələ də etibarlıdır, "hədəf" kimi yazılmış hissələr artıq tikilmiş vəziyyəti təsvir edir.
 
 ## 1. Dəyişməz prinsiplər
 

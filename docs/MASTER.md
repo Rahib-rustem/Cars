@@ -9,10 +9,17 @@
 > edilməyib. Nəticədə bir sıra köhnə sənəd özü **səhv/köhnəlmiş** çıxdı — bunlar §15-də açıq
 > qeyd olunub, gizlədilməyib.
 >
-> **Tarix:** 2026-08-09. Bu sənəd statik-dir — kod dəyişdikcə köhnəlməyə başlayacaq (məhz bu
-> problemi §15 sənədləşdirir). Böyük struktur dəyişikliyindən sonra yenidən doğrulanmalıdır.
+> **Tarix:** 2026-08-09, §0/§1/§2/§15/§17 2026-08-17-də yeniləndi. Bu sənəd statik-dir — kod
+> dəyişdikcə köhnəlməyə başlayacaq (məhz bu problemi §15 sənədləşdirir). Böyük struktur
+> dəyişikliyindən sonra yenidən doğrulanmalıdır.
 > **Standing qayda:** hər flow-un kodu dəyişəndə, onun sənədi də EYNİ dəyişiklikdə yenilənməlidir
 > — bax memory `feedback-docs-code-sync`.
+>
+> **2026-08-17 yeniləmə:** `codex/mobile-foundation` branch-i (112 commit — tam Flutter mobil
+> tətbiq: foundation, auth, kataloq, istifadəçi xüsusiyyətləri, elan/biznes axını, release
+> əməliyyatları) `main`-ə merge olundu. Aşağıdakı bölmələr bunu əks etdirmək üçün yeniləndi;
+> qalan bölmələr (§3-§14, §16) hələ 2026-08-09 vəziyyətini əks etdirir və mobil-spesifik deyil,
+> ona görə təsirlənməyib.
 
 ---
 
@@ -45,13 +52,14 @@
 istifadəçi ola bilər (fərdi elan), üstəlik iki səviyyəli biznes hesabı var: **Avtosalon**
 (showroom, öz profil səhifəsi ilə) və **İdxalçı** (importer, profil səhifəsi yoxdur — bax §6).
 
-Üç ayrı deploy-edilə bilən tətbiq, bir monorepo-da:
+Dörd ayrı deploy-edilə bilən tətbiq, bir monorepo-da:
 
 | Tətbiq | Nə | Kimin üçün |
 |---|---|---|
 | `backend` | Spring Boot REST API | Bütün klientlər |
 | `apps/public` | Next.js sayt | Alıcı/satıcı (buyer/seller), dealer, hamı |
 | `apps/admin` | Vite SPA | Daxili admin panel |
+| `apps/mobile` | Flutter tətbiqi (iOS/Android) | Alıcı/satıcı — kod tam, store buraxılışı hazırlıq mərhələsində (bax §1.9) |
 
 ---
 
@@ -188,6 +196,39 @@ quraşdırır. **E2E bura daxil deyil** (uzun çəkir — production CI-də qal�
 yavaşlatmasın deyə local gate-ə salınmayıb — bu, sizin əvvəlki seçiminizdir: "Tam dəst
 (typecheck+lint+frontend test+backend test), E2E xaric").
 
+### 1.9 `apps/mobile` (Flutter tətbiqi)
+
+> 2026-08-17-də `main`-ə merge olundu (112 commit) — kod tam, `tasks/phase-6-mobile-app/`-in
+> 1-6-cı fazaları tam bağlıdır (`[x]`). Yalnız 7-ci faza (real store buraxılışı: ikon/screenshot
+> aktivləri, real Firebase layihəsi, TestFlight/Internal Testing smoke, production approval) açıq
+> qalıb — bu, kod işi deyil, əməliyyat/biznes tapşırığıdır (bax `tasks/phase-6-mobile-app/07-release-and-operations.md`).
+
+| Komponent | Versiya | Mənbə |
+|---|---|---|
+| Flutter | **3.44.9** (stable, `.fvmrc` ilə pinlənib) | `apps/mobile/README.md` |
+| Dart SDK | **^3.12.2** | `apps/mobile/pubspec.yaml` |
+| State management / DI | Riverpod **^3.4.2** (`flutter_riverpod`) | `pubspec.yaml` |
+| Routing | go_router **^17.5.0**, typed routes | `pubspec.yaml` |
+| HTTP client | Dio **^5.11.0** | `pubspec.yaml` |
+| Generated API client | `avtoline_mobile_api` — OpenAPI-dən generasiya olunur (`scripts/generate-mobile-api.sh`), əl ilə redaktə edilmir | `apps/mobile/packages/avtoline_mobile_api/` |
+| Secure storage (refresh token) | `flutter_secure_storage` **^10.3.1** — Android Keystore / iOS Keychain | `apps/mobile/ARCHITECTURE.md` |
+| Push notifications | `firebase_messaging` **^16.5.0** + `firebase_core` **^4.13.0** | `pubspec.yaml` |
+| Realtime | `web_socket_channel` **^3.0.3** | `pubspec.yaml` |
+| i18n | ARB faylları, AZ fallback + RU/EN | `apps/mobile/ARCHITECTURE.md` |
+| Minimum platform | Android API 28, iOS 15 (ADR-0003) | `docs/adr/mobile/0003-platform-identifiers.md` |
+
+**Memarlıq qaydaları** (tam siyahı: [`apps/mobile/ARCHITECTURE.md`](../apps/mobile/ARCHITECTURE.md)):
+feature-first qatlar (`presentation → application → domain`, `data → domain`), `domain` Flutter-dən
+asılı deyil, access token yalnız memory-də saxlanılır (heç vaxt disk-ə yazılmır), refresh token
+yalnız secure storage-dadır, HTTP loglar yalnız method/path/status saxlayır (body/header/query
+YOX). Qərarların tam kontekst/əsaslandırması: [`docs/adr/mobile/`](../docs/adr/mobile/) (5 ADR —
+platform seçimi, tətbiq memarlığı, platform identifikatorları, API/auth müqaviləsi, MVP əhatəsi).
+
+Backend-mobil API müqaviləsi və auth fərqləri: [`docs/MOBILE_API_CONTRACT.md`](./MOBILE_API_CONTRACT.md).
+Ekran-səviyyəli data-axını diaqramları: [`docs/MOBILE_DATA_FLOWS.md`](./MOBILE_DATA_FLOWS.md).
+Store buraxılışı sənədləri (imzalama, store listing mətni, smoke test matrisi, məxfilik
+açıqlamaları, buraxılış runbook-u): [`docs/mobile-release/`](./mobile-release/).
+
 ---
 
 ## 2. Monorepo strukturu (real)
@@ -201,6 +242,7 @@ cars/
 ├── apps/
 │   ├── public/     ← Next.js 15 sayt (backend YOX, "api/" adlı qovluq yoxdur)
 │   ├── admin/      ← Vite + React admin panel
+│   ├── mobile/     ← Flutter tətbiqi (iOS/Android) — 2026-08-17-də main-ə merge olundu, bax §1.9
 │   └── e2e/        ← Playwright E2E test workspace (MONOREPO.md-də adı belə çəkilmir)
 ├── backend/        ← Spring Boot (kök səviyyədə, apps/ altında DEYİL)
 ├── packages/
@@ -514,7 +556,9 @@ Hər `docs/*.md` faylı kodla üzbəüz yoxlanıldı. Nəticə:
 | `FRONTEND.md` | 🔴 Köhnəlib | NextAuth/TanStack/RHF+Zod/shadcn iddiaları yanlış — bax §4.1 |
 | `BACKEND.md` | 🔴 Qismən köhnəlib | `frontend/` qovluğu yoxdur, Testcontainers yoxdur |
 | `MEDIA.md` | 🔴 Əsasən xəyali/plan sənədi | TUS/Lambda/HLS yoxdur — bax §9 |
-| `README.md` (kök) | 🔴 Köhnəlib | `frontend/` qovluğu, NextAuth, "Phase 1 MVP" checklist-i tam işarəsiz (əslində tikilib) |
+| `README.md` (kök) | 🟢 2026-08-17-də tam yenidən yazıldı | Köhnə "Phase 1 MVP" checklist-i/həftəlik plan silindi, 4-cü tətbiq (`apps/mobile`) əlavə olundu, bu sənədə (`MASTER.md`) istinad edən qısa giriş sənədinə çevrildi |
+| `MOBILE_APP_TODO.md` | 🟢 Başlıq 2026-08-17-də düzəldildi | Əvvəl "kod hələ yaradılmayıb" deyirdi — indi kod tam, yalnız §7 (store buraxılışı) açıqdır, bax §1.9 |
+| `MOBILE_API_CONTRACT.md`, `MOBILE_DATA_FLOWS.md`, `mobile-release/*`, `adr/mobile/*`, `apps/mobile/ARCHITECTURE.md`, `apps/mobile/DEPENDENCIES.md`, `apps/mobile/README.md` | 🟢 Cari | Bu sessiyada cross-check edildi (versiyalar `pubspec.yaml`-dan doğrulanıb) — bax §1.9 |
 | `LIMITS.md` | 🔴 §6-sı yanlış | `dealer_overrides` DB cədvəli var, amma **sıfır Java kodu** — heç bir entity/repository/service/admin UI yoxdur, tam passiv |
 | `DESIGN_SYSTEM.md` | ⚪ Cross-check edilməyib | Sonrakı auditdə yoxlanmalıdır |
 | `REALTIME.md` | 🟡 Arxitektura düzgün, kod nümunələri illüstrativ | Bax §8 |
@@ -646,7 +690,13 @@ kritik bug tapmadı** — bax `QA_REAL_DATA_FINDINGS.md` tam nəticə üçün. T
 | [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) | Dizayn token-ləri | ⚪ doğrulanmayıb |
 | [`../README.md`](../README.md) | Layihə giriş sənədi | 🔴 köhnəlib |
 | [`../tasks/README.md`](../tasks/README.md) | İlkin faza-əsaslı tapşırıq planı | ⚪ tarixi arxiv, aktiv işə istinad üçün deyil |
-| [`MOBILE_APP_TODO.md`](./MOBILE_APP_TODO.md) | Flutter mobil master planı, keyfiyyət qapıları və task ardıcıllığı | 📋 Planlaşdırma — framework təsdiqlənib, kod hələ yoxdur |
+| [`MOBILE_APP_TODO.md`](./MOBILE_APP_TODO.md) | Flutter mobil master planı, keyfiyyət qapıları və task ardıcıllığı | 🟢 Kod tam (faza 1-6 bağlı), yalnız faza 7 (store buraxılışı) açıq |
+| [`MOBILE_API_CONTRACT.md`](./MOBILE_API_CONTRACT.md) | Backend↔mobil API müqaviləsi, auth fərqləri, contract-test matrisi | 🟢 Cari |
+| [`MOBILE_DATA_FLOWS.md`](./MOBILE_DATA_FLOWS.md) | Mobil ekran-səviyyəli data-axını diaqramları | 🟢 Cari |
+| [`adr/mobile/`](./adr/mobile/) | Mobil memarlıq qərar sənədləri (5 ADR: platform, tətbiq memarlığı, platform ID-ləri, API/auth müqaviləsi, MVP əhatəsi) | 🟢 Cari |
+| [`mobile-release/`](./mobile-release/) | Store buraxılışı: imzalama, store listing mətni, smoke test matrisi, məxfilik açıqlamaları, buraxılış runbook-u | 🟢 Cari |
+| [`../apps/mobile/ARCHITECTURE.md`](../apps/mobile/ARCHITECTURE.md) | Mobil qat sərhədləri, təhlükəsizlik qaydaları, generated API paketi | 🟢 Cari |
+| [`../apps/mobile/DEPENDENCIES.md`](../apps/mobile/DEPENDENCIES.md) | Mobil asılılıqların əsaslandırılması | 🟢 Cari |
 | [`QA_REAL_DATA_FINDINGS.md`](./QA_REAL_DATA_FINDINGS.md) | Real-data (turbo.az) Dealer+İmporter E2E QA nəticələri, 2026-08-09 | 🟢 Yeni — bax `scripts/qa-dealer-importer-e2e.py` |
 
 ---
