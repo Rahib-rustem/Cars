@@ -285,6 +285,20 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
         />
       ) : null}
 
+      {alreadyADealer && !application ? (
+        <StatusPanel
+          tone="approved"
+          icon={<CheckCircleIcon size={22} />}
+          title={t('business.status.alreadyDealer.title')}
+          description={t('business.status.alreadyDealer.desc')}
+          action={(
+            <Button asChild size="sm">
+              <Link href="/dashboard">{t('business.status.alreadyDealer.cta')}</Link>
+            </Button>
+          )}
+        />
+      ) : null}
+
       {error ? <Alert variant="error">{error}</Alert> : null}
 
       <Card>

@@ -6,6 +6,7 @@ import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { BuildingIcon, ChatBubbleIcon, HeartIcon, ListIcon, UserIcon } from '@cars/ui/icons';
 import { useInquiriesUnread } from '../contexts/InquiriesUnreadContext';
+import { useBusinessTabAttention } from '../hooks/useBusinessTabAttention';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 interface NavItem {
@@ -28,6 +29,7 @@ export function AccountTabs() {
   const pathname = usePathname();
   const { t } = useI18n();
   const { unreadCount } = useInquiriesUnread();
+  const { showDot: businessAttention } = useBusinessTabAttention();
 
   return (
     <nav
@@ -37,6 +39,7 @@ export function AccountTabs() {
       {TABS.map(({ href, labelKey, Icon, exact }) => {
         const isActive = exact ? pathname === href : pathname.startsWith(href);
         const showBadge = href === '/account/inquiries' && unreadCount > 0;
+        const showBusinessDot = href === '/account/business' && businessAttention;
         return (
           <Link
             key={href}
@@ -54,6 +57,13 @@ export function AccountTabs() {
                 <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-semibold leading-none text-white">
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
+              )}
+              {showBusinessDot && (
+                <span
+                  role="status"
+                  aria-label={t('business.tab.attention')}
+                  className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500"
+                />
               )}
             </span>
             {t(labelKey)}

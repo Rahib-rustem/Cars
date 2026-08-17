@@ -150,8 +150,10 @@ creating a duplicate (`findFirstByUserIdOrderByCreatedAtDesc` + reuse-if-pending
 Business type is exclusive and permanent once granted. `submit()` rejects any caller who already
 has a `Dealer` row (`dealerRepository.findByUserId`) with `DEALER_ALREADY_HAS_BUSINESS_TYPE`
 (409) — a Showroom can't add Importer, and an Importer can't add Showroom, in place. To switch,
-the account must be deleted and reapplied fresh as a new user. `/api/dealers/me/importer-
-application` (and the mobile mirror) are BUYER-only for the same reason.
+the account must be deleted and reapplied fresh as a new user. `POST /api/dealers/me/importer-
+application` (and the mobile mirror) is BUYER-only for the same reason — but `GET` on the same
+path stays open to DEALER too, since an existing dealer still needs it to read their own past
+application's outcome (the approved/rejected status panel on `/account/business`).
 
 ### 4.2 What happens on approval (`ImporterApplicationService.approve()`)
 

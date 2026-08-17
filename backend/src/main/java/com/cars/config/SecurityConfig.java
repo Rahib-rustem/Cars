@@ -141,9 +141,13 @@ public class SecurityConfig {
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/listings", "/api/mobile/v1/listings/**")
                         .authenticated();
-                // BUYER-only — business type is exclusive; an existing DEALER can't add/switch
-                // to the other type in place (see MobileDealerController javadoc).
-                auth.requestMatchers("/api/mobile/v1/dealer/me/importer-application")
+                // Read-only GET stays open to DEALER too — needed to show their own past
+                // application's outcome. Submitting a *new* one (POST) is BUYER-only: business
+                // type is exclusive, an existing DEALER can't add/switch in place (see
+                // MobileDealerController javadoc).
+                auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer/me/importer-application")
+                        .hasAnyRole("BUYER", "DEALER");
+                auth.requestMatchers(HttpMethod.POST, "/api/mobile/v1/dealer/me/importer-application")
                         .hasRole("BUYER");
                 auth.requestMatchers("/api/mobile/v1/dealer/me/salon", "/api/mobile/v1/dealer/me/salon/**")
                         .hasRole("DEALER");
