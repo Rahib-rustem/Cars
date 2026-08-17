@@ -1508,7 +1508,7 @@ const ru: TranslationDictionary = {
   'footer.social.comingSoon': 'Наши страницы в соцсетях скоро появятся',
   'footer.mobileApp.eyebrow': 'Мобильное приложение',
   'footer.mobileApp.title': 'Avtoline всегда рядом',
-  'footer.mobileApp.description': 'Ищите объявления, сохраняйте избранное и управляйте автомобилем с любого устройства. Приложения для iOS и Android скоро появятся.',
+  'footer.mobileApp.description': 'Ищите объявления, сохраняйте избранное и управляйте своими объявлениями с любого устройства. Приложения для iOS и Android скоро появятся.',
   'footer.mobileApp.appStore': 'App Store',
   'footer.mobileApp.googlePlay': 'Google Play',
   'footer.copyright':     '© {{year}} Avtoline. Все права защищены.',

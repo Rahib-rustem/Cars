@@ -1509,7 +1509,7 @@ const en: TranslationDictionary = {
   'footer.social.comingSoon': 'Our social channels are coming soon',
   'footer.mobileApp.eyebrow': 'Mobile app',
   'footer.mobileApp.title': 'Take Avtoline everywhere',
-  'footer.mobileApp.description': 'Discover listings, save favourites and manage your car from any device. Our iOS and Android apps are coming soon.',
+  'footer.mobileApp.description': 'Discover listings, save favourites and manage your listings from any device. Our iOS and Android apps are coming soon.',
   'footer.mobileApp.appStore': 'App Store',
   'footer.mobileApp.googlePlay': 'Google Play',
   'footer.copyright':     '© {{year}} Avtoline. All rights reserved.',
