@@ -164,16 +164,31 @@ class MobileDealerControllerTest {
                 .priceCurrency(PriceCurrency.AZN)
                 .price(BigDecimal.valueOf(25000))
                 .build();
-        var pageable = PageRequest.of(0, 12);
-        var page = new PageImpl<>(List.of(car), pageable, 1);
-        when(carService.getDealerCars(7L, null, pageable)).thenReturn(page);
+        var bumpAwarePageable = PageRequest.of(0, 12, com.cars.car.CatalogSort.NEWEST);
+        var page = new PageImpl<>(List.of(car), bumpAwarePageable, 1);
+        when(carService.getDealerCars(7L, null, bumpAwarePageable)).thenReturn(page);
 
-        var response = controller.getDealerListings(7L, pageable);
+        var response = controller.getDealerListings(7L, PageRequest.of(0, 12));
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         var body = response.getBody();
         assertEquals(1, body.items().size());
         assertEquals("Toyota", body.items().getFirst().make());
         assertEquals(1, body.totalItems());
+    }
+
+    @Test
+    void getDealerListings_substitutesBumpAwareSort_soABumpedListingOutranksACreatedAtOnlySort() {
+        var car = CarResponse.builder().id(1L).make("BMW").model("X5")
+                .priceCurrency(PriceCurrency.AZN).price(BigDecimal.valueOf(45000)).build();
+        var requested = PageRequest.of(0, 12, org.springframework.data.domain.Sort.by(
+                org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
+        var bumpAware = PageRequest.of(0, 12, com.cars.car.CatalogSort.NEWEST);
+        when(carService.getDealerCars(7L, null, bumpAware))
+                .thenReturn(new PageImpl<>(List.of(car), bumpAware, 1));
+
+        controller.getDealerListings(7L, requested);
+
+        verify(carService).getDealerCars(7L, null, bumpAware);
     }
 }

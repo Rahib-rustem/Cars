@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
@@ -62,6 +63,11 @@ public class CarController {
             @RequestParam(required = false) Integer doors,
             @PageableDefault(size = 12, sort = "createdAt") Pageable pageable
     ) {
+        Pageable effectivePageable = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                CatalogSort.withBumpPriority(pageable.getSort())
+        );
         return ResponseEntity.ok(carService.getCars(
                 id,
                 make, model, yearMin, yearMax, priceMin, priceMax,
@@ -71,7 +77,7 @@ public class CarController {
                 color, drivetrain, engineSizeMin, engineSizeMax,
                 horsepowerMin, horsepowerMax, seats, marketId, sellerType, extras,
                 hasHit, painted, forParts, vinVerified, doors,
-                pageable
+                effectivePageable
         ));
     }
 
@@ -185,6 +191,11 @@ public class CarController {
             @RequestParam(required = false) CarStatus status,
             @PageableDefault(size = 12) Pageable pageable
     ) {
-        return ResponseEntity.ok(carService.getDealerCars(dealerId, status, pageable));
+        Pageable effectivePageable = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                CatalogSort.withBumpPriority(pageable.getSort())
+        );
+        return ResponseEntity.ok(carService.getDealerCars(dealerId, status, effectivePageable));
     }
 }

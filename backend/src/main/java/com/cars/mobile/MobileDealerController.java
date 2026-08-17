@@ -1,6 +1,7 @@
 package com.cars.mobile;
 
 import com.cars.car.CarService;
+import com.cars.car.CatalogSort;
 import com.cars.config.MobileOpenApiConfig;
 import com.cars.dealer.DealerPublicService;
 import com.cars.dealer.ImporterApplicationService;
@@ -11,6 +12,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -93,6 +95,13 @@ public class MobileDealerController {
             @PathVariable Long dealerId,
             @PageableDefault(size = 12, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
     ) {
-        return ResponseEntity.ok(MobileCatalogPageResponse.from(carService.getDealerCars(dealerId, null, pageable)));
+        Pageable effectivePageable = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                CatalogSort.withBumpPriority(pageable.getSort())
+        );
+        return ResponseEntity.ok(
+                MobileCatalogPageResponse.from(carService.getDealerCars(dealerId, null, effectivePageable))
+        );
     }
 }

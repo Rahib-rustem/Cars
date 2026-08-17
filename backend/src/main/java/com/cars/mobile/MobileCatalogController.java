@@ -2,6 +2,7 @@ package com.cars.mobile;
 
 import com.cars.car.CarCondition;
 import com.cars.car.CarService;
+import com.cars.car.CatalogSort;
 import com.cars.car.ContactPhoneRevealService;
 import com.cars.car.FuelType;
 import com.cars.car.Transmission;
@@ -116,7 +117,7 @@ public class MobileCatalogController {
     /** Mirrors web's CarFilters sort options — whitelisted so an arbitrary field/direction
      * pair can't be used to probe entity internals or force an unindexed sort. */
     private static final java.util.Map<String, Sort> SORT_OPTIONS = java.util.Map.of(
-            "createdAt,desc", Sort.by(Sort.Order.desc("bumpedAt"), Sort.Order.desc("createdAt")),
+            "createdAt,desc", CatalogSort.NEWEST,
             "price,asc", Sort.by(Sort.Order.asc("price")),
             "price,desc", Sort.by(Sort.Order.desc("price")),
             "year,desc", Sort.by(Sort.Order.desc("year")),

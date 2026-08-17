@@ -114,6 +114,16 @@ public class Car {
      * never bumped — eligibility is computed from max(createdAt, bumpedAt) + 24h. */
     private LocalDateTime bumpedAt;
 
+    /** Read-only, computed in SQL — "newest" sort orders by this, not bumpedAt directly.
+     * Hibernate's Criteria API (which every Specification-based query, i.e. all of them,
+     * goes through) doesn't support NULLS LAST/FIRST hints at all ("Applying Null Precedence
+     * using Criteria Queries is not yet supported"), and the DB default for `ORDER BY
+     * bumped_at DESC` is NULLS FIRST — the opposite of what "newest" needs, since almost every
+     * listing has a null bumpedAt. COALESCE folds the never-bumped case onto createdAt before
+     * sorting, so there's no null left to mis-order in the first place. See CatalogSort. */
+    @org.hibernate.annotations.Formula("COALESCE(bumped_at, created_at)")
+    private LocalDateTime effectiveRecency;
+
     // Listing condition badges (set by dealer)
     private Boolean isOfficial       = false;
     private Boolean hasShowroom      = false;

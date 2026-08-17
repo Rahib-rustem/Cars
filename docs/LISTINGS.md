@@ -136,6 +136,18 @@ təklif etdiyi kodu təsdiqləyərək rədd etsə say artır (bax `ADMIN.md` §2
 `createdAt`-dır). Uyğun deyilsə `429 LISTING_BUMP_NOT_ELIGIBLE`, cavabda `nextEligibleAt`.
 Uğurlu olduqda `bumpedAt=indi`, frontend cache revalidasiya olunur.
 
+**Sıralamaya təsiri** (`CatalogSort.java`, `com.cars.car`) — "Yeni" sıralaması (default, həm veb
+kataloq axtarışı, həm veb/mobil diler storefront grid-i, həm mobil kataloq axtarışı) əvvəlcə
+`bumpedAt DESC`, sonra `createdAt DESC` ilə sıralanır — sadəcə `createdAt` yox. Bu, `bumpedAt`
+sütununun DB-yə yazılmasından (bu sessiyanın əvvəlində) sonra bir müddət unudulmuşdu: bump
+düyməsi vurulanda `bumpedAt` düzgün yazılırdı, amma heç bir sorğu ona baxmadığı üçün elanın
+görünən yeri dəyişmirdi. `CatalogSort.withBumpPriority()` bunu düzəldir və 4 nöqtədə paylaşılır
+(`CarController#getCars`, `CarController#getDealerCars`, `MobileCatalogController`,
+`MobileDealerController#getDealerListings`) ki, gələcəkdə yenidən ayrılmasınlar. Diqqət:
+"Elanlarım" (idarəetmə siyahısı, `MobileListingController#myListings` və veb dashboard) qəsdən
+xaric edilib — bu, sırf `createdAt` ilə qalır, çünki idarəetmə görünüşüdür, alıcıya göstərilən
+reytinq deyil.
+
 ---
 
 ## 6. Görüntü sayğacı
