@@ -4,12 +4,12 @@ import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
-import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_media.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
+import 'package:avtoline_mobile/src/features/catalog/data/catalog_listing_mapper.dart';
 import 'package:avtoline_mobile/src/features/catalog/data/catalog_remote_data_source.dart';
 
 final class CatalogRepositoryImpl implements CatalogRepository {
@@ -32,7 +32,7 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       );
       return Success(
         CatalogPage(
-          items: (response.items ?? const []).map(_mapListing).toList(),
+          items: (response.items ?? const []).map(mapCatalogListing).toList(),
           page: response.page ?? page,
           totalPages: response.totalPages ?? 0,
           totalItems: response.totalItems ?? 0,
@@ -187,28 +187,7 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       contactName: source.contactName,
       ownerName: source.ownerName,
       slug: source.slug,
-    );
-  }
-
-  CatalogListing _mapListing(MobileCatalogListingResponse source) {
-    final id = source.id;
-    if (id == null) throw const FormatException('Listing id is missing');
-    return CatalogListing(
-      id: id,
-      make: source.make?.trim() ?? '',
-      model: source.model?.trim() ?? '',
-      year: source.year,
-      price: source.price,
-      currency: source.priceCurrency?.value,
-      mileage: source.mileage,
-      location: source.location,
-      primaryImageUrl: source.primaryImageUrl,
-      dealerName: source.dealerName,
-      slug: source.slug,
-      description: source.description,
-      forParts: source.forParts ?? false,
-      availableByOrder: source.availableByOrder ?? false,
-      dealerVerified: source.dealerVerified ?? false,
+      status: source.status,
     );
   }
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/favorites/domain/favorites_repository.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -78,4 +79,8 @@ final class _FavoritesRepository implements FavoritesRepository {
     mutations.add((listingId, favorite));
     return mutation?.future ?? Future.value(mutationResult);
   }
+
+  @override
+  Future<Result<CatalogPage>> getFavorites({int page = 0, int size = 20}) =>
+      throw UnimplementedError();
 }

@@ -730,11 +730,47 @@ abstract class AppLocalizations {
   /// **'Diler profili'**
   String get dealerProfileTitle;
 
+  /// No description provided for @dealerDirectoryTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalonlar'**
+  String get dealerDirectoryTitle;
+
+  /// No description provided for @dealerDirectorySearchHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Salon axtar'**
+  String get dealerDirectorySearchHint;
+
+  /// No description provided for @dealerDirectoryEmptyTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Salon tapılmadı'**
+  String get dealerDirectoryEmptyTitle;
+
+  /// No description provided for @dealerDirectoryErrorTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Salonları yükləmək mümkün olmadı'**
+  String get dealerDirectoryErrorTitle;
+
   /// No description provided for @dealerListingsCount.
   ///
   /// In az, this message translates to:
   /// **'{count} elan'**
   String dealerListingsCount(int count);
+
+  /// No description provided for @dealerListingsSectionTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanlar'**
+  String get dealerListingsSectionTitle;
+
+  /// No description provided for @dealerListingsLoadError.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanları yükləmək mümkün olmadı'**
+  String get dealerListingsLoadError;
 
   /// No description provided for @detailYear.
   ///
@@ -879,6 +915,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Ehtiyat hissəsi üçün satılır'**
   String get detailForPartsWarning;
+
+  /// No description provided for @detailSoldBanner.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu elan satılıb'**
+  String get detailSoldBanner;
+
+  /// No description provided for @detailSoldContactUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Satılmış elanla əlaqə saxlamaq mümkün deyil.'**
+  String get detailSoldContactUnavailable;
 
   /// No description provided for @detailViewCount.
   ///
@@ -1114,6 +1162,36 @@ abstract class AppLocalizations {
   /// **'Seçilmişlər yenilənmədi. Yenidən cəhd edin.'**
   String get favoritesUpdateError;
 
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmişlər'**
+  String get favoritesTitle;
+
+  /// No description provided for @favoritesErrorTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmişləri yükləmək mümkün olmadı'**
+  String get favoritesErrorTitle;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmiş elan yoxdur'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Bəyəndiyiniz elanları ürək işarəsinə toxunaraq seçilmişlərə əlavə edə bilərsiniz.'**
+  String get favoritesEmptyDescription;
+
+  /// No description provided for @favoritesBrowseCatalog.
+  ///
+  /// In az, this message translates to:
+  /// **'Kataloqa bax'**
+  String get favoritesBrowseCatalog;
+
   /// No description provided for @inquiriesTitle.
   ///
   /// In az, this message translates to:
@@ -1155,6 +1233,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Satıcıya yaz'**
   String get inquiriesContactSeller;
+
+  /// No description provided for @inquiriesViewListing.
+  ///
+  /// In az, this message translates to:
+  /// **'Elana bax'**
+  String get inquiriesViewListing;
 
   /// No description provided for @profileTitle.
   ///
@@ -1329,6 +1413,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Müraciəti göndərmək mümkün olmadı.'**
   String get businessSubmitError;
+
+  /// No description provided for @businessAlreadyHasType.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabınız artıq biznes tipinə malikdir. Digər tipə keçmək üçün hesabı silib yenidən müraciət etməlisiniz.'**
+  String get businessAlreadyHasType;
 
   /// No description provided for @businessStatusPending.
   ///
@@ -1983,6 +2073,30 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Yanacaq növü'**
   String get listingFuelType;
+
+  /// No description provided for @listingEngineSize.
+  ///
+  /// In az, this message translates to:
+  /// **'Mühərrik (L)'**
+  String get listingEngineSize;
+
+  /// No description provided for @listingEngineSizeHint.
+  ///
+  /// In az, this message translates to:
+  /// **'2.0'**
+  String get listingEngineSizeHint;
+
+  /// No description provided for @listingHorsepower.
+  ///
+  /// In az, this message translates to:
+  /// **'At gücü'**
+  String get listingHorsepower;
+
+  /// No description provided for @listingHorsepowerHint.
+  ///
+  /// In az, this message translates to:
+  /// **'150'**
+  String get listingHorsepowerHint;
 
   /// No description provided for @listingGear.
   ///
@@ -2643,6 +2757,24 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Əməliyyat baş tutmadı. Yenidən cəhd edin.'**
   String get managedListingActionError;
+
+  /// No description provided for @managedListingBumpAction.
+  ///
+  /// In az, this message translates to:
+  /// **'İrəli çək'**
+  String get managedListingBumpAction;
+
+  /// No description provided for @managedListingBumpAvailableAt.
+  ///
+  /// In az, this message translates to:
+  /// **'{time}-də yenidən'**
+  String managedListingBumpAvailableAt(String time);
+
+  /// No description provided for @managedListingBumpSuccess.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan irəli çəkildi'**
+  String get managedListingBumpSuccess;
 
   /// No description provided for @listingAvailableByOrder.
   ///

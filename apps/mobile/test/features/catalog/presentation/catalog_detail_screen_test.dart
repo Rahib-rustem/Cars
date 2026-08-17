@@ -15,10 +15,13 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.d
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_start_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -540,6 +543,103 @@ void main() {
       expect(find.text('dealer-page-avtoline-motors'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'a sold listing shows a sold banner, a struck-through price, a '
+    'greyscaled gallery, and hides the contact/inquiry actions entirely — '
+    'previously a sold car rendered exactly like a live, callable one',
+    (tester) async {
+      const detail = CatalogDetail(
+        id: 9,
+        make: 'BMW',
+        model: 'X5',
+        media: [],
+        price: 20000,
+        currency: 'AZN',
+        status: 'SOLD',
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _DetailRepository(detail),
+            ),
+            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const CatalogDetailScreen(listingId: 9),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bu elan satılıb'), findsOneWidget);
+      expect(
+        find.text('Satılmış elanla əlaqə saxlamaq mümkün deyil.'),
+        findsOneWidget,
+      );
+      expect(find.byType(CatalogContactActions), findsNothing);
+      expect(find.byType(InquiryStartButton), findsNothing);
+
+      final struckThrough = tester
+          .widgetList<Text>(find.byType(Text))
+          .where((text) => text.style?.decoration == TextDecoration.lineThrough);
+      expect(struckThrough, hasLength(1));
+      expect(struckThrough.single.data, contains('AZN'));
+    },
+  );
+
+  testWidgets(
+    'a live (non-sold) listing shows no sold banner and keeps the normal '
+    'contact/inquiry actions',
+    (tester) async {
+      const detail = CatalogDetail(
+        id: 10,
+        make: 'BMW',
+        model: 'X5',
+        media: [],
+        price: 20000,
+        currency: 'AZN',
+        status: 'ACTIVE',
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogRepositoryProvider.overrideWithValue(
+              _DetailRepository(detail),
+            ),
+            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+          ],
+          child: MaterialApp(
+            locale: const Locale('az'),
+            theme: AppTheme.light(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const CatalogDetailScreen(listingId: 10),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bu elan satılıb'), findsNothing);
+      expect(find.byType(CatalogContactActions), findsOneWidget);
+      expect(find.byType(InquiryStartButton), findsOneWidget);
+    },
+  );
 }
 
 final class _FakeDealerRepository implements DealerRepository {
@@ -549,6 +649,20 @@ final class _FakeDealerRepository implements DealerRepository {
 
   @override
   Future<Result<DealerProfile>> getProfile(String slug) async => _result;
+
+  @override
+  Future<Result<DealerPage>> getDealers({
+    String? search,
+    int page = 0,
+    int size = 12,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<Result<CatalogPage>> getDealerListings({
+    required int dealerId,
+    int page = 0,
+    int size = 12,
+  }) => throw UnimplementedError();
 }
 
 final class _FakeContentSharer implements ContentSharer {

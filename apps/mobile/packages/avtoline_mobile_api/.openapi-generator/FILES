@@ -38,6 +38,8 @@ doc/MobileDashboardListingResponse.md
 doc/MobileDealerApi.md
 doc/MobileDealerProfileResponse.md
 doc/MobileDealerSalonApi.md
+doc/MobileDealerSummaryPageResponse.md
+doc/MobileDealerSummaryResponse.md
 doc/MobileDevicesApi.md
 doc/MobileFavoritesControllerApi.md
 doc/MobileInquiryControllerApi.md
@@ -128,6 +130,8 @@ lib/src/model/mobile_catalog_page_response.dart
 lib/src/model/mobile_contact_phone_response.dart
 lib/src/model/mobile_dashboard_listing_response.dart
 lib/src/model/mobile_dealer_profile_response.dart
+lib/src/model/mobile_dealer_summary_page_response.dart
+lib/src/model/mobile_dealer_summary_response.dart
 lib/src/model/mobile_inquiry_page_response.dart
 lib/src/model/mobile_listing_page_response.dart
 lib/src/model/mobile_listing_policy_response.dart
@@ -199,6 +203,8 @@ test/mobile_dashboard_listing_response_test.dart
 test/mobile_dealer_api_test.dart
 test/mobile_dealer_profile_response_test.dart
 test/mobile_dealer_salon_api_test.dart
+test/mobile_dealer_summary_page_response_test.dart
+test/mobile_dealer_summary_response_test.dart
 test/mobile_devices_api_test.dart
 test/mobile_favorites_controller_api_test.dart
 test/mobile_inquiry_controller_api_test.dart

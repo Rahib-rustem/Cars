@@ -97,6 +97,8 @@ class MobileCatalogDetailResponse {
 
     this.slug,
 
+    this.status,
+
     this.media,
   });
 
@@ -217,6 +219,9 @@ class MobileCatalogDetailResponse {
   @JsonKey(name: r'slug', required: false, includeIfNull: false)
   final String? slug;
 
+  @JsonKey(name: r'status', required: false, includeIfNull: false)
+  final String? status;
+
   @JsonKey(name: r'media', required: false, includeIfNull: false)
   final List<MobileCatalogMediaResponse>? media;
 
@@ -263,6 +268,7 @@ class MobileCatalogDetailResponse {
           other.contactName == contactName &&
           other.ownerName == ownerName &&
           other.slug == slug &&
+          other.status == status &&
           other.media == media;
 
   @override
@@ -306,6 +312,7 @@ class MobileCatalogDetailResponse {
       contactName.hashCode +
       ownerName.hashCode +
       slug.hashCode +
+      status.hashCode +
       media.hashCode;
 
   factory MobileCatalogDetailResponse.fromJson(Map<String, dynamic> json) =>

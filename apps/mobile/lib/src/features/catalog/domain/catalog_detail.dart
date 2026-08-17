@@ -42,6 +42,7 @@ final class CatalogDetail {
     this.contactName,
     this.ownerName,
     this.slug,
+    this.status,
   });
 
   final int id;
@@ -84,6 +85,12 @@ final class CatalogDetail {
   final String? contactName;
   final String? ownerName;
   final String? slug;
+  final String? status;
+
+  /// Only ACTIVE and SOLD listings are ever returned by the public catalog
+  /// endpoints — a pending/rejected/archived listing simply isn't visible
+  /// here, so this is the one status distinction the detail page needs.
+  bool get isSold => status == 'SOLD';
 
   String get title =>
       [make, model].where((value) => value.isNotEmpty).join(' ');

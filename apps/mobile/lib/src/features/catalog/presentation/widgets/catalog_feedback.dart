@@ -150,6 +150,50 @@ class CatalogSkeletonCard extends StatelessWidget {
   );
 }
 
+/// A row of card-shaped placeholders, not a bare spinner — the next page
+/// is already fetching by the time this appears (triggered by scroll
+/// position well before the user reaches the bottom), so it should look
+/// like more cards are simply on the way in. Shared by the catalog grid
+/// and the favorites list, which both paginate the same way.
+class CatalogLoadMoreSkeleton extends StatelessWidget {
+  const CatalogLoadMoreSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(
+      left: AppSpacing.md,
+      right: AppSpacing.md,
+      bottom: AppSpacing.md,
+    ),
+    child: ExcludeSemantics(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final columns = width >= 1000
+              ? 4
+              : width >= 700
+              ? 3
+              : 2;
+          final height = width >= 700 ? 270.0 : 238.0;
+          final cardWidth = (width - AppSpacing.md * (columns - 1)) / columns;
+          return Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.md,
+            children: [
+              for (var i = 0; i < columns; i++)
+                SizedBox(
+                  width: cardWidth,
+                  height: height,
+                  child: const CatalogSkeletonCard(),
+                ),
+            ],
+          );
+        },
+      ),
+    ),
+  );
+}
+
 /// Mirrors [CatalogDetailScreen]'s real layout (gallery, title/price,
 /// contact actions, specs grid, description) so the loading state doesn't
 /// flash the unrelated catalog grid skeleton while a single listing loads.

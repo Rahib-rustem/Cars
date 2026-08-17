@@ -90,6 +90,9 @@ class ManagedListingsScreen extends ConsumerWidget {
                 ? () => _markSold(context, controller, listing.id)
                 : null,
             onDelete: () => _delete(context, controller, listing.id),
+            onBump: listing.status == ManagedListingStatus.active
+                ? () => _bump(context, controller, listing.id)
+                : null,
           );
         }
         if (controller.partialFailure) {
@@ -143,6 +146,22 @@ class ManagedListingsScreen extends ConsumerWidget {
     if (!confirmed) return;
     final succeeded = await controller.delete(listingId);
     if (!succeeded && context.mounted) _showActionError(context);
+  }
+
+  Future<void> _bump(
+    BuildContext context,
+    ManagedListingsController controller,
+    int listingId,
+  ) async {
+    final succeeded = await controller.bump(listingId);
+    if (!context.mounted) return;
+    if (succeeded) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.managedListingBumpSuccess)),
+      );
+    } else {
+      _showActionError(context);
+    }
   }
 
   Future<bool> _confirm(

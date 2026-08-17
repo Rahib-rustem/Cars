@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
@@ -253,6 +254,43 @@ void main() {
     },
   );
 
+  testWidgets(
+    'shows a clear, specific message when the account already has a '
+    'business type — not the generic submit-error fallback',
+    (tester) async {
+      await pump(
+        tester,
+        repository: _FakeRepository(
+          submitFailure: const ServerFailure(
+            code: 'dealer.already_has_business_type',
+            statusCode: 409,
+          ),
+        ),
+      );
+
+      final controller = ProviderScope.containerOf(
+        tester.element(find.byType(BusinessApplicationScreen)),
+      ).read(businessApplicationControllerProvider);
+      controller
+        ..firstName = 'Rahib'
+        ..lastName = 'Rustemzade'
+        ..email = 'rahib@example.com'
+        ..companyName = 'Avtoline Motors'
+        ..taxId = '1234567890'
+        ..notes = 'Salon proqramına qoşulmaq istəyirik.'
+        ..documents = ['https://cdn/doc1.pdf'];
+      await controller.submit();
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'Hesabınız artıq biznes tipinə malikdir. Digər tipə keçmək üçün '
+          'hesabı silib yenidən müraciət etməlisiniz.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
 }
 
 final class _FakeCatalog implements CatalogRepository {
@@ -339,9 +377,10 @@ final class _StallingRepository implements BusinessApplicationRepository {
 }
 
 final class _FakeRepository implements BusinessApplicationRepository {
-  _FakeRepository({this.existing});
+  _FakeRepository({this.existing, this.submitFailure});
 
   final BusinessApplication? existing;
+  final AppFailure? submitFailure;
 
   @override
   Future<Result<BusinessApplication?>> getApplication() async =>
@@ -350,13 +389,16 @@ final class _FakeRepository implements BusinessApplicationRepository {
   @override
   Future<Result<BusinessApplication>> submit(
     BusinessApplicationDraft draft,
-  ) async => Success(
-    BusinessApplication(
-      companyName: draft.companyName,
-      businessType: draft.businessType,
-      status: BusinessApplicationStatus.pending,
-    ),
-  );
+  ) async {
+    if (submitFailure != null) return Failure(submitFailure!);
+    return Success(
+      BusinessApplication(
+        companyName: draft.companyName,
+        businessType: draft.businessType,
+        status: BusinessApplicationStatus.pending,
+      ),
+    );
+  }
 
   @override
   Future<Result<String>> uploadDocument(File file) async =>

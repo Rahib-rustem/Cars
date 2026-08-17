@@ -52,6 +52,8 @@ final class ListingRepositoryImpl implements ListingRepository {
         transmissionName: source.transmission?.value,
         modificationId: source.modificationId,
         modificationName: source.modificationName,
+        engineSize: _litersFromCc(source.engineSize),
+        horsepower: source.horsepower?.toString() ?? '',
       ),
       commercial: ListingCommercialDetails(
         price: source.price?.toString() ?? '',
@@ -104,6 +106,16 @@ final class ListingRepositoryImpl implements ListingRepository {
     );
   }
 
+  /// cc → litres, formatted the same way web's `ccToLiters` does: whole
+  /// litres show with no decimal ("2"), fractional ones round to 1dp ("2.5").
+  static String _litersFromCc(int? cc) {
+    if (cc == null) return '';
+    final liters = cc / 1000;
+    return liters == liters.roundToDouble()
+        ? liters.toStringAsFixed(0)
+        : liters.toStringAsFixed(1);
+  }
+
   ListingCurrency _currency(CarResponsePriceCurrencyEnum? value) =>
       switch (value) {
         CarResponsePriceCurrencyEnum.USD => ListingCurrency.usd,
@@ -151,6 +163,8 @@ final class ListingRepositoryImpl implements ListingRepository {
       currency: source.priceCurrency?.value,
       primaryImageUrl: source.primaryImageUrl,
       rejectionReason: source.rejectionReason?.trim(),
+      createdAt: source.createdAt,
+      bumpedAt: source.bumpedAt,
     );
   }
 

@@ -85,18 +85,133 @@ void main() {
       expect(result, isA<Failure>());
       expect((result as Failure).failure, isA<UnexpectedFailure>());
     });
+
+    test('maps a generated dealer directory page into stable domain models', () async {
+      final remote = _FakeDealerRemote(
+        page: MobileDealerSummaryPageResponse(
+          items: [
+            MobileDealerSummaryResponse(
+              id: 7,
+              companyName: 'Avtoline Motors MMC',
+              businessType: 'SHOWROOM',
+              logoUrl: 'https://cdn.example/logo.png',
+              address: 'Nizami r., 6',
+              city: 'Bakı',
+              slug: 'avtoline-motors',
+              verified: true,
+              activeListingCount: 8,
+            ),
+          ],
+          page: 0,
+          totalPages: 2,
+          totalItems: 13,
+          hasNextPage: true,
+        ),
+      );
+      final repository = DealerRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.getDealers(search: 'avtoline');
+
+      expect(result, isA<Success>());
+      final page = (result as Success).value;
+      expect(page.items.single.companyName, 'Avtoline Motors MMC');
+      expect(page.items.single.verified, isTrue);
+      expect(page.items.single.activeListingCount, 8);
+      expect(page.totalItems, 13);
+      expect(page.hasNextPage, isTrue);
+      expect(remote.lastSearch, 'avtoline');
+    });
+
+    test('getDealers maps transport errors to typed failures', () async {
+      final remote = _FakeDealerRemote(
+        error: DioException(
+          requestOptions: RequestOptions(path: '/dealer'),
+          type: DioExceptionType.connectionError,
+        ),
+      );
+      final repository = DealerRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.getDealers();
+
+      expect(result, isA<Failure>());
+      expect((result as Failure).failure, isA<NetworkFailure>());
+    });
+
+    test('maps a generated dealer-listings page into stable domain models', () async {
+      final remote = _FakeDealerRemote(
+        listingsPage: MobileCatalogPageResponse(
+          items: [
+            MobileCatalogListingResponse(id: 55, make: 'Toyota', model: 'Camry'),
+          ],
+          page: 0,
+          totalPages: 1,
+          totalItems: 1,
+          hasNextPage: false,
+        ),
+      );
+      final repository = DealerRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.getDealerListings(dealerId: 7);
+
+      expect(result, isA<Success>());
+      final page = (result as Success).value;
+      expect(page.items.single.id, 55);
+      expect(page.items.single.title, 'Toyota Camry');
+      expect(remote.lastDealerId, 7);
+    });
+
+    test('getDealerListings maps transport errors to typed failures', () async {
+      final remote = _FakeDealerRemote(
+        error: DioException(
+          requestOptions: RequestOptions(path: '/dealer/7/listings'),
+          type: DioExceptionType.connectionError,
+        ),
+      );
+      final repository = DealerRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.getDealerListings(dealerId: 7);
+
+      expect(result, isA<Failure>());
+      expect((result as Failure).failure, isA<NetworkFailure>());
+    });
   });
 }
 
 final class _FakeDealerRemote implements DealerRemoteDataSource {
-  _FakeDealerRemote({this.profile, this.error});
+  _FakeDealerRemote({this.profile, this.page, this.listingsPage, this.error});
 
   final MobileDealerProfileResponse? profile;
+  final MobileDealerSummaryPageResponse? page;
+  final MobileCatalogPageResponse? listingsPage;
   final Object? error;
+  String? lastSearch;
+  int? lastDealerId;
 
   @override
   Future<MobileDealerProfileResponse> getProfile(String slug) async {
     if (error != null) throw error!;
     return profile!;
+  }
+
+  @override
+  Future<MobileDealerSummaryPageResponse> getDealers({
+    String? search,
+    required int page,
+    required int size,
+  }) async {
+    lastSearch = search;
+    if (error != null) throw error!;
+    return this.page!;
+  }
+
+  @override
+  Future<MobileCatalogPageResponse> getDealerListings({
+    required int dealerId,
+    required int page,
+    required int size,
+  }) async {
+    lastDealerId = dealerId;
+    if (error != null) throw error!;
+    return listingsPage!;
   }
 }

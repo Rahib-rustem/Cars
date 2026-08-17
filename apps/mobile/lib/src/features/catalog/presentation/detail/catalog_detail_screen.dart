@@ -148,7 +148,12 @@ class _DetailContent extends StatelessWidget {
       children: [
         Stack(
           children: [
-            CatalogMediaGallery(media: detail.media),
+            detail.isSold
+                ? ColorFiltered(
+                    colorFilter: const ColorFilter.matrix(_greyscaleMatrix),
+                    child: CatalogMediaGallery(media: detail.media),
+                  )
+                : CatalogMediaGallery(media: detail.media),
             if (detail.viewCount != null || detail.createdAt != null)
               Positioned(
                 top: AppSpacing.sm,
@@ -157,6 +162,10 @@ class _DetailContent extends StatelessWidget {
               ),
           ],
         ),
+        if (detail.isSold) ...[
+          const SizedBox(height: AppSpacing.sm),
+          _SoldBanner(),
+        ],
         const SizedBox(height: AppSpacing.sm),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,8 +180,11 @@ class _DetailContent extends StatelessWidget {
             Text(
               price,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
+                color: detail.isSold
+                    ? Theme.of(context).colorScheme.onSurfaceVariant
+                    : Theme.of(context).colorScheme.primary,
                 fontWeight: FontWeight.w700,
+                decoration: detail.isSold ? TextDecoration.lineThrough : null,
               ),
             ),
           ],
@@ -224,19 +236,25 @@ class _DetailContent extends StatelessWidget {
             ],
           ),
         const SizedBox(height: AppSpacing.md),
-        Row(
-          children: [
-            Expanded(
-              child: CatalogContactActions(
-                listingId: detail.id,
-                repository: repository,
-                phoneDialer: phoneDialer,
+        if (detail.isSold)
+          _MetaRow(
+            icon: Icons.block,
+            text: context.l10n.detailSoldContactUnavailable,
+          )
+        else
+          Row(
+            children: [
+              Expanded(
+                child: CatalogContactActions(
+                  listingId: detail.id,
+                  repository: repository,
+                  phoneDialer: phoneDialer,
+                ),
               ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(child: InquiryStartButton(listingId: detail.id)),
-          ],
-        ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: InquiryStartButton(listingId: detail.id)),
+            ],
+          ),
         const SizedBox(height: AppSpacing.md),
         CatalogDetailSpecifications(detail: detail),
         const SizedBox(height: AppSpacing.md),
@@ -391,13 +409,62 @@ class _MetaRow extends StatelessWidget {
       children: [
         Icon(icon, size: 16, color: effectiveColor),
         const SizedBox(width: AppSpacing.xxs),
-        Text(
-          text,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: effectiveColor),
+        Flexible(
+          child: Text(
+            text,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: effectiveColor),
+          ),
         ),
       ],
+    );
+  }
+}
+
+/// Standard luminance-preserving greyscale matrix — used on the gallery so
+/// a sold listing's photos read as "archived", not as a live, biddable car.
+const _greyscaleMatrix = <double>[
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0.2126, 0.7152, 0.0722, 0, 0,
+  0, 0, 0, 1, 0,
+];
+
+/// A sold listing stays visible (matches web) but must never read as
+/// buyable — this banner is the first thing under the gallery, before a
+/// buyer even reaches the price or contact actions.
+class _SoldBanner extends StatelessWidget {
+  const _SoldBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(AppRadii.sm),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.sell_outlined, size: 18, color: colors.onSurfaceVariant),
+          const SizedBox(width: AppSpacing.xs),
+          Text(
+            context.l10n.detailSoldBanner,
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              color: colors.onSurfaceVariant,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

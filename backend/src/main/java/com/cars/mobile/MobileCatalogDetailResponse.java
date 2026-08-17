@@ -47,6 +47,7 @@ public record MobileCatalogDetailResponse(
         String contactName,
         String ownerName,
         String slug,
+        String status,
         List<MobileCatalogMediaResponse> media
 ) {
     public static MobileCatalogDetailResponse from(CarResponse source) {
@@ -90,6 +91,7 @@ public record MobileCatalogDetailResponse(
                 source.getContactName(),
                 source.getOwnerName(),
                 source.getSlug(),
+                source.getStatus() == null ? null : source.getStatus().name(),
                 source.getMedia() == null
                         ? List.of()
                         : source.getMedia().stream().map(MobileCatalogMediaResponse::from).toList()

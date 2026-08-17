@@ -12,6 +12,7 @@ class ManagedListingCard extends StatelessWidget {
     this.onEdit,
     this.onMarkSold,
     this.onDelete,
+    this.onBump,
     this.busy = false,
     super.key,
   });
@@ -20,6 +21,7 @@ class ManagedListingCard extends StatelessWidget {
   final VoidCallback? onEdit;
   final VoidCallback? onMarkSold;
   final VoidCallback? onDelete;
+  final VoidCallback? onBump;
   final bool busy;
 
   @override
@@ -80,7 +82,10 @@ class ManagedListingCard extends StatelessWidget {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ],
-          if (onEdit != null || onMarkSold != null || onDelete != null) ...[
+          if (onEdit != null ||
+              onMarkSold != null ||
+              onDelete != null ||
+              onBump != null) ...[
             const SizedBox(height: AppSpacing.xs),
             Wrap(
               alignment: WrapAlignment.end,
@@ -92,6 +97,18 @@ class ManagedListingCard extends StatelessWidget {
                     onPressed: busy ? null : onEdit,
                     icon: const Icon(Icons.edit_outlined),
                     label: Text(context.l10n.managedListingEdit),
+                  ),
+                if (onBump != null)
+                  TextButton.icon(
+                    onPressed: busy || !listing.bumpEligible ? null : onBump,
+                    icon: const Icon(Icons.arrow_upward),
+                    label: Text(
+                      listing.bumpEligible
+                          ? context.l10n.managedListingBumpAction
+                          : context.l10n.managedListingBumpAvailableAt(
+                              _formatDateTime(listing.nextBumpEligibleAt),
+                            ),
+                    ),
                   ),
                 if (onMarkSold != null)
                   TextButton.icon(
@@ -123,6 +140,16 @@ class ManagedListingCard extends StatelessWidget {
       : '${NumberFormat.decimalPattern(context.l10n.localeName).format(listing.price)} ${listing.currency ?? ''}'
             .trim();
 }
+
+// Deterministic dd.MM.yyyy HH:mm — matches web's formatDateTime, never the
+// device locale's calendar/clock format.
+String _formatDateTime(DateTime value) {
+  final local = value.toLocal();
+  return '${_pad2(local.day)}.${_pad2(local.month)}.${local.year} '
+      '${_pad2(local.hour)}:${_pad2(local.minute)}';
+}
+
+String _pad2(int value) => value.toString().padLeft(2, '0');
 
 class _StatusChip extends StatelessWidget {
   const _StatusChip({required this.status});

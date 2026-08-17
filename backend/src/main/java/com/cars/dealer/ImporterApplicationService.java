@@ -43,6 +43,13 @@ public class ImporterApplicationService {
     public ImporterApplicationResponse submit(Long userId, ImporterApplicationRequest request) {
         User user = requireUser(userId);
 
+        // Business type is exclusive and permanent once granted — an existing dealer can't
+        // add/switch to the other type in place. To change type they must delete the account
+        // and reapply fresh as a new user.
+        if (dealerRepository.findByUserId(userId).isPresent()) {
+            throw ApiErrors.conflict(ErrorCode.DEALER_ALREADY_HAS_BUSINESS_TYPE);
+        }
+
         // Name/email belong on the account, not the application — a business applicant needs
         // real contact info on file, not the blank/placeholder defaults from OTP-only signup.
         user.setFirstName(request.firstName().trim());

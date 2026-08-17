@@ -30,6 +30,17 @@ void main() {
     WidgetTester tester, {
     required AccountProfile profile,
   }) async {
+    // The default 800x600 test surface clips the tool-card list to a
+    // handful of items — ListView's sliver machinery never mounts an
+    // Element for a child past the viewport + cache extent, so a card
+    // scrolled out of that reach is invisible to find() even though it's
+    // "in the tree" in the everyday sense. A dealer profile now renders
+    // enough cards (dashboard/salon/favorites/dealer-directory/personal)
+    // to exceed that by default.
+    tester.view.physicalSize = const Size(400, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     session = SessionController(_Auth())
       ..authenticated(const AuthUser(id: 1, phone: '+994123612964'));
     devices = _Devices();

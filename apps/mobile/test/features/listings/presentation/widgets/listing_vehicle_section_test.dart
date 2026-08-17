@@ -69,6 +69,66 @@ void main() {
       expect(controller.draft.vehicle.categoryId, 'suv');
     },
   );
+
+  testWidgets(
+    'shows free-entry engine size and horsepower fields once fuel type is '
+    'answered, and typing into them persists on the controller',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: const _SingleOptionCatalog(),
+        drafts: _Drafts(),
+        autoSelectDelay: const Duration(milliseconds: 10),
+      );
+      await controller.initialize();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: AnimatedBuilder(
+                animation: controller,
+                builder: (context, _) =>
+                    ListingVehicleSection(controller: controller),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Mühərrik (L)'), findsNothing);
+
+      await tester.tap(find.text('BMW'));
+      await tester.pumpAndSettle();
+
+      // Single-option make/model/generation/category/fuel all auto-select
+      // in sequence, unlocking the specs group's free-entry fields.
+      expect(controller.draft.vehicle.fuelTypeId, 'GASOLINE');
+      expect(find.text('Mühərrik (L)'), findsOneWidget);
+      expect(find.text('At gücü'), findsOneWidget);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Mühərrik (L)'),
+        '2.5',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'At gücü'),
+        '249',
+      );
+      await tester.pump();
+
+      expect(controller.draft.vehicle.engineSize, '2.5');
+      expect(controller.draft.vehicle.horsepower, '249');
+    },
+  );
 }
 
 final class _Catalog implements ListingCatalogRepository {
@@ -120,6 +180,60 @@ final class _Catalog implements ListingCatalogRepository {
         ListingCatalogOption(id: 'suv', name: 'SUV'),
         ListingCatalogOption(id: 'sedan', name: 'Sedan'),
       ],
+    ),
+  );
+}
+
+/// Every cascade field this test needs has exactly one option, so it
+/// auto-selects on its own (matching web's single-option auto-select), all
+/// the way down to fuel type — no manual taps needed to reach the specs
+/// group's free-entry engine size / horsepower fields.
+final class _SingleOptionCatalog implements ListingCatalogRepository {
+  const _SingleOptionCatalog();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async => const Success([
+    ListingCatalogOption(id: 'bmw', name: 'BMW'),
+  ]);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) =>
+        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
+      const Success([ListingCatalogOption(id: 'x5', name: 'X5')]);
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => const Success(
+    ListingVehicleProfile(
+      years: [2021],
+      generations: [ListingCatalogOption(id: 'g05', name: 'G05')],
+      categories: [ListingCatalogOption(id: 'suv', name: 'SUV')],
+      fuelTypes: [ListingCatalogOption(id: 'GASOLINE', name: 'Benzin')],
     ),
   );
 }

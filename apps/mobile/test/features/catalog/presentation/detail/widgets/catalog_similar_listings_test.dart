@@ -194,4 +194,8 @@ final class _FakeFavoritesRepository implements FavoritesRepository {
   @override
   Future<Result<void>> setFavorite(int listingId, {required bool favorite}) async =>
       const Success(null);
+
+  @override
+  Future<Result<CatalogPage>> getFavorites({int page = 0, int size = 20}) =>
+      throw UnimplementedError();
 }

@@ -52,6 +52,68 @@ void main() {
     expect(request.availableByOrder, isFalse);
   });
 
+  test(
+    'maps engine size (litres → cc) and horsepower, and leaves both null '
+    'when left blank',
+    () {
+      final withSpecs = const ListingRequestMapper().map(
+        ListingDraft(
+          makeName: 'BMW',
+          modelName: 'X5',
+          year: 2024,
+          vehicle: const ListingVehicleSelection(
+            fuelTypeName: 'Benzin',
+            transmissionName: 'Avtomat (AT)',
+            engineSize: '2.5',
+            horsepower: '249',
+          ),
+          commercial: const ListingCommercialDetails(
+            price: '45000',
+            mileage: '12000',
+            condition: ListingCondition.used,
+          ),
+          contact: const ListingContactDetails(
+            colorId: 'black',
+            colorName: 'Qara',
+            contactName: 'Rahib',
+            contactPhone: '+994501112233',
+          ),
+          media: [_image('1'), _image('2'), _image('3')],
+        ),
+      );
+
+      expect(withSpecs.engineSize, 2500);
+      expect(withSpecs.horsepower, 249);
+
+      final withoutSpecs = const ListingRequestMapper().map(
+        ListingDraft(
+          makeName: 'BMW',
+          modelName: 'X5',
+          year: 2024,
+          vehicle: const ListingVehicleSelection(
+            fuelTypeName: 'Benzin',
+            transmissionName: 'Avtomat (AT)',
+          ),
+          commercial: const ListingCommercialDetails(
+            price: '45000',
+            mileage: '12000',
+            condition: ListingCondition.used,
+          ),
+          contact: const ListingContactDetails(
+            colorId: 'black',
+            colorName: 'Qara',
+            contactName: 'Rahib',
+            contactPhone: '+994501112233',
+          ),
+          media: [_image('1'), _image('2'), _image('3')],
+        ),
+      );
+
+      expect(withoutSpecs.engineSize, isNull);
+      expect(withoutSpecs.horsepower, isNull);
+    },
+  );
+
   test('maps by-order flag and enforces server-provided photo minimum', () {
     final draft = ListingDraft(
       makeName: 'BMW',

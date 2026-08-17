@@ -1,6 +1,7 @@
 package com.cars.mobile;
 
 import com.cars.car.CarResponse;
+import com.cars.car.CarStatus;
 import com.cars.car.PriceCurrency;
 import org.junit.jupiter.api.Test;
 
@@ -30,5 +31,23 @@ class MobileCatalogDetailResponseTest {
 
         assertThat(mapped.contactName()).isEqualTo("Rahib Rustemzade");
         assertThat(mapped.ownerName()).isEqualTo("Rahib Owner");
+    }
+
+    /** The mobile detail page had no way to tell a SOLD listing from a live one — it rendered
+     * exactly the same, contact actions and all, for a car that had already been sold. */
+    @Test
+    void from_mapsStatus() {
+        CarResponse source = CarResponse.builder()
+                .id(1L)
+                .make("Toyota")
+                .model("Camry")
+                .priceCurrency(PriceCurrency.AZN)
+                .price(BigDecimal.valueOf(25000))
+                .status(CarStatus.SOLD)
+                .build();
+
+        MobileCatalogDetailResponse mapped = MobileCatalogDetailResponse.from(source);
+
+        assertThat(mapped.status()).isEqualTo("SOLD");
     }
 }

@@ -503,6 +503,18 @@ final class ListingFormController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> updateEngineSize(String value) async {
+    draft = draft.copyWith(vehicle: draft.vehicle.updateEngineSize(value));
+    await _persistDraft();
+    notifyListeners();
+  }
+
+  Future<void> updateHorsepower(String value) async {
+    draft = draft.copyWith(vehicle: draft.vehicle.updateHorsepower(value));
+    await _persistDraft();
+    notifyListeners();
+  }
+
   Future<void> _loadModels(String makeId) async {
     final request = ++_modelRequest;
     loadingModels = true;

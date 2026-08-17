@@ -20,6 +20,7 @@ void main() {
           awaitingYourReply: false,
           message: ' Salam ',
           contactName: ' Buyer Name ',
+          contactPhone: '+994501112233',
           carId: 42,
           carTitle: 'BMW X5',
           messages: [
@@ -43,6 +44,24 @@ void main() {
     expect(thread.messages.single.body, 'Salam');
     expect(thread.listingId, 42);
     expect(thread.preview, 'Salam');
+    expect(thread.contactPhone, '+994501112233');
+  });
+
+  test('maps a null contactPhone through untouched', () async {
+    final repository = InquiriesRepositoryImpl(
+      _Remote(
+        detailResponse: InquiryResponse(
+          id: 9,
+          viewerRole: InquiryResponseViewerRoleEnum.SELLER,
+        ),
+      ),
+      const FailureMapper(),
+    );
+
+    final result = await repository.getInquiry(9);
+
+    final thread = (result as Success<InquiryThread>).value;
+    expect(thread.contactPhone, isNull);
   });
 
   test('rejects a thread response missing an id', () async {

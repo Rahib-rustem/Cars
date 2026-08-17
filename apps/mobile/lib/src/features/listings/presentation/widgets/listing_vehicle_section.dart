@@ -258,6 +258,28 @@ class _VehicleDetailFields extends StatelessWidget {
         );
         unlocked = selectedId != null;
       }
+      // Free-entry, not catalog-driven — always available once fuel type is
+      // answered, independent of whether gear/transmission/modification have
+      // catalog options for this model. Matches web's fallback engine-size/
+      // horsepower inputs, minus the "smart" variant-driven auto-narrowing
+      // web only offers when full generation/variant data exists.
+      if (groupTitle == context.l10n.listingVehicleGroupSpecs &&
+          selected.fuelTypeId != null) {
+        chips.addAll([
+          _SpecTextField(
+            label: context.l10n.listingEngineSize,
+            hint: context.l10n.listingEngineSizeHint,
+            value: selected.engineSize,
+            onChanged: controller.updateEngineSize,
+          ),
+          _SpecTextField(
+            label: context.l10n.listingHorsepower,
+            hint: context.l10n.listingHorsepowerHint,
+            value: selected.horsepower,
+            onChanged: controller.updateHorsepower,
+          ),
+        ]);
+      }
       if (chips.isEmpty) continue;
       if (sections.isNotEmpty) {
         sections.add(const SizedBox(height: AppSpacing.lg));
@@ -287,4 +309,30 @@ class _VehicleDetailFields extends StatelessWidget {
       children: sections,
     );
   }
+}
+
+class _SpecTextField extends StatelessWidget {
+  const _SpecTextField({
+    required this.label,
+    required this.hint,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String hint;
+  final String value;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 160,
+    child: TextFormField(
+      key: ValueKey('spec-field-$label'),
+      initialValue: value,
+      onChanged: onChanged,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      decoration: InputDecoration(labelText: label, hintText: hint),
+    ),
+  );
 }

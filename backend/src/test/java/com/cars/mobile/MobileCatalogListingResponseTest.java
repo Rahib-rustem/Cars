@@ -1,6 +1,7 @@
 package com.cars.mobile;
 
 import com.cars.car.CarResponse;
+import com.cars.car.CarStatus;
 import com.cars.car.PriceCurrency;
 import org.junit.jupiter.api.Test;
 
@@ -54,5 +55,22 @@ class MobileCatalogListingResponseTest {
         assertThat(mapped.forParts()).isFalse();
         assertThat(mapped.availableByOrder()).isFalse();
         assertThat(mapped.dealerVerified()).isFalse();
+    }
+
+    /** A sold car looked identical to a live one in the catalog grid too. */
+    @Test
+    void from_mapsStatus() {
+        CarResponse source = CarResponse.builder()
+                .id(1L)
+                .make("Toyota")
+                .model("Camry")
+                .priceCurrency(PriceCurrency.AZN)
+                .price(BigDecimal.valueOf(25000))
+                .status(CarStatus.SOLD)
+                .build();
+
+        MobileCatalogListingResponse mapped = MobileCatalogListingResponse.from(source);
+
+        assertThat(mapped.status()).isEqualTo("SOLD");
     }
 }

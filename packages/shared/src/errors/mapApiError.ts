@@ -93,6 +93,7 @@ export const ERROR_I18N_KEYS = {
   'permission.unknown': 'error.permission.unknown',
   'verification.not_pending': 'error.verification.not_pending',
   'dealer.already_verified': 'error.dealer.already_verified',
+  'dealer.already_has_business_type': 'error.dealer.already_has_business_type',
   'dealer.verification_pending': 'error.dealer.verification_pending',
   'salon.not_ready': 'error.salon.not_ready',
   'salon.not_active': 'error.salon.not_active',

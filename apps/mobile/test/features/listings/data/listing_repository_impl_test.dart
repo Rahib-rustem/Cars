@@ -24,6 +24,8 @@ void main() {
               model: 'X5',
               status: CarResponseStatusEnum.REJECTED,
               rejectionReason: 'Şəkillər aydın deyil',
+              createdAt: DateTime(2026, 1, 1),
+              bumpedAt: DateTime(2026, 1, 5),
             ),
           ],
         ),
@@ -38,7 +40,42 @@ void main() {
     expect(page.totalItems, 21);
     expect(page.items.single.status, ManagedListingStatus.rejected);
     expect(page.items.single.rejectionReason, 'Şəkillər aydın deyil');
+    expect(page.items.single.createdAt, DateTime(2026, 1, 1));
+    expect(page.items.single.bumpedAt, DateTime(2026, 1, 5));
   });
+
+  test(
+    'engine size formats a whole-litre value with no decimal, and blanks '
+    'out entirely when the listing has none on file',
+    () async {
+      final wholeLiters = await ListingRepositoryImpl(
+        _Remote(
+          MobileListingPageResponse(),
+          editResponse: CarResponse(
+            id: 7,
+            makeId: 'bmw',
+            modelId: 'x5',
+            engineSize: 2000,
+            horsepower: 150,
+          ),
+        ),
+        const FailureMapper(),
+      ).editDraft(7);
+      expect((wholeLiters as Success).value.vehicle.engineSize, '2');
+
+      final none =
+          await ListingRepositoryImpl(
+                _Remote(
+                  MobileListingPageResponse(),
+                  editResponse: CarResponse(id: 7, makeId: 'bmw', modelId: 'x5'),
+                ),
+                const FailureMapper(),
+              ).editDraft(7)
+              as Success;
+      expect(none.value.vehicle.engineSize, '');
+      expect(none.value.vehicle.horsepower, '');
+    },
+  );
 
   test('hydrates an editable draft with ordered existing media', () async {
     final repository = ListingRepositoryImpl(
@@ -61,6 +98,8 @@ void main() {
           condition: CarResponseConditionEnum.USED,
           contactName: 'Rahib Rustəm',
           contactPhone: '+994501112233',
+          engineSize: 2500,
+          horsepower: 249,
           media: [
             MediaItem(
               id: 2,
@@ -87,6 +126,8 @@ void main() {
     expect(draft.makeId, 'bmw');
     expect(draft.commercial.currency, ListingCurrency.usd);
     expect(draft.vehicle.fuelTypeName, 'GASOLINE');
+    expect(draft.vehicle.engineSize, '2.5');
+    expect(draft.vehicle.horsepower, '249');
     expect(draft.media.first.publicUrl, 'https://media/1.jpg');
     expect(draft.media.first.asset.origin, ListingMediaOrigin.existingListing);
   });

@@ -147,6 +147,12 @@ Login phone is never asked for here — it's already known from the OTP signup a
 Resubmitting while a `PENDING` application already exists updates that same row rather than
 creating a duplicate (`findFirstByUserIdOrderByCreatedAtDesc` + reuse-if-pending).
 
+Business type is exclusive and permanent once granted. `submit()` rejects any caller who already
+has a `Dealer` row (`dealerRepository.findByUserId`) with `DEALER_ALREADY_HAS_BUSINESS_TYPE`
+(409) — a Showroom can't add Importer, and an Importer can't add Showroom, in place. To switch,
+the account must be deleted and reapplied fresh as a new user. `/api/dealers/me/importer-
+application` (and the mobile mirror) are BUYER-only for the same reason.
+
 ### 4.2 What happens on approval (`ImporterApplicationService.approve()`)
 
 A `Dealer` row is created if one doesn't exist yet, then the two paths diverge completely:
@@ -346,9 +352,11 @@ rather than half-converting it.
 ## 10. Frontend map
 
 **Public app (`apps/public`):**
-- `/account/business` → `BusinessApplicationView.tsx` — the business application form, both types
-- `/dashboard/importer` → same component, `fixedType="IMPORTER"` (existing showroom dealer
-  additionally applying as importer)
+- `/account/business` → `BusinessApplicationView.tsx` — the business application form, both types.
+  BUYER-only: business type is exclusive and permanent once granted (`ImporterApplicationService
+  #submit` rejects a caller who already has a `Dealer` row with `DEALER_ALREADY_HAS_BUSINESS_TYPE`,
+  and the view itself locks the form whenever `user.role === 'DEALER'`). To switch type, delete the
+  account and reapply fresh — there is no in-place upgrade/switch path.
 - `/dashboard/verification` → `SalonVerificationView.tsx` — the salon profile form (Basic info →
   Media → About → Contact & location → Services, in that order)
 - `/dashboard/verification/preview` → `SalonPreviewView.tsx` / `SalonPreviewCard.tsx` — live

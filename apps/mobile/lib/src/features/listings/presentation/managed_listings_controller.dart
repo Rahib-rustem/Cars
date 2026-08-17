@@ -73,9 +73,12 @@ final class ManagedListingsController extends ChangeNotifier {
   Future<bool> delete(int listingId) =>
       _runAction(listingId, () => _management.delete(listingId));
 
-  Future<bool> _runAction(
+  Future<bool> bump(int listingId) =>
+      _runAction(listingId, () => _management.bump(listingId));
+
+  Future<bool> _runAction<T>(
     int listingId,
-    Future<Result<void>> Function() operation,
+    Future<Result<T>> Function() operation,
   ) async {
     if (actionListingId != null) return false;
     actionListingId = listingId;

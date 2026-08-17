@@ -21,7 +21,9 @@ import 'package:avtoline_mobile/src/features/salon/presentation/salon_screen.dar
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_preview_screen.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_screen.dart';
+import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_directory_screen.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_screen.dart';
+import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_list_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -155,6 +157,16 @@ class DealerDetailRoute extends GoRouteData with $DealerDetailRoute {
   }
 }
 
+@TypedGoRoute<DealerDirectoryRoute>(path: '/avtosalonlar')
+class DealerDirectoryRoute extends GoRouteData with $DealerDirectoryRoute {
+  const DealerDirectoryRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const DealerDirectoryScreen();
+  }
+}
+
 @TypedGoRoute<OtpRoute>(path: '/auth/otp')
 class OtpRoute extends GoRouteData with $OtpRoute {
   const OtpRoute();
@@ -212,6 +224,15 @@ class NotificationsRoute extends GoRouteData with $NotificationsRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const NotificationsListScreen();
+}
+
+@TypedGoRoute<FavoritesRoute>(path: '/favorites')
+class FavoritesRoute extends GoRouteData with $FavoritesRoute {
+  const FavoritesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const FavoritesListScreen();
 }
 
 class CreateListingRoute extends GoRouteData with $CreateListingRoute {

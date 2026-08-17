@@ -1,5 +1,6 @@
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/favorites/domain/favorites_repository.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_controller.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_providers.dart';
@@ -53,4 +54,8 @@ final class _FakeFavoritesRepository implements FavoritesRepository {
     int listingId, {
     required bool favorite,
   }) async => const Success(null);
+
+  @override
+  Future<Result<CatalogPage>> getFavorites({int page = 0, int size = 20}) =>
+      throw UnimplementedError();
 }

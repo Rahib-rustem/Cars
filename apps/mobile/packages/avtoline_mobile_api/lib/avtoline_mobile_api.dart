@@ -50,6 +50,8 @@ export 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart'
 export 'package:avtoline_mobile_api/src/model/mobile_contact_phone_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_dashboard_listing_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_dealer_profile_response.dart';
+export 'package:avtoline_mobile_api/src/model/mobile_dealer_summary_page_response.dart';
+export 'package:avtoline_mobile_api/src/model/mobile_dealer_summary_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_inquiry_page_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_listing_page_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_listing_policy_response.dart';

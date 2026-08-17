@@ -330,9 +330,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dealerProfileTitle => 'Dealer profile';
 
   @override
+  String get dealerDirectoryTitle => 'Dealers';
+
+  @override
+  String get dealerDirectorySearchHint => 'Search dealers';
+
+  @override
+  String get dealerDirectoryEmptyTitle => 'No dealers found';
+
+  @override
+  String get dealerDirectoryErrorTitle => 'Unable to load dealers';
+
+  @override
   String dealerListingsCount(int count) {
     return '$count listings';
   }
+
+  @override
+  String get dealerListingsSectionTitle => 'Listings';
+
+  @override
+  String get dealerListingsLoadError => 'Unable to load listings';
 
   @override
   String get detailYear => 'Model year';
@@ -405,6 +423,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailForPartsWarning => 'Sold for parts';
+
+  @override
+  String get detailSoldBanner => 'This listing has been sold';
+
+  @override
+  String get detailSoldContactUnavailable =>
+      'You can\'t contact the seller about a sold listing.';
 
   @override
   String detailViewCount(int count) {
@@ -537,6 +562,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Favorites could not be updated. Try again.';
 
   @override
+  String get favoritesTitle => 'Favorites';
+
+  @override
+  String get favoritesErrorTitle => 'Unable to load favorites';
+
+  @override
+  String get favoritesEmptyTitle => 'No favorites yet';
+
+  @override
+  String get favoritesEmptyDescription =>
+      'Tap the heart on a listing to save it here.';
+
+  @override
+  String get favoritesBrowseCatalog => 'Browse listings';
+
+  @override
   String get inquiriesTitle => 'Messages';
 
   @override
@@ -556,6 +597,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Message seller';
+
+  @override
+  String get inquiriesViewListing => 'View listing';
 
   @override
   String get profileTitle => 'Profile';
@@ -648,6 +692,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessSubmitError => 'Could not submit the application.';
+
+  @override
+  String get businessAlreadyHasType =>
+      'This account already has a business type. To switch, delete the account and reapply.';
 
   @override
   String get businessStatusPending => 'Under review';
@@ -999,6 +1047,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingFuelType => 'Fuel type';
+
+  @override
+  String get listingEngineSize => 'Engine (L)';
+
+  @override
+  String get listingEngineSizeHint => '2.0';
+
+  @override
+  String get listingHorsepower => 'Horsepower';
+
+  @override
+  String get listingHorsepowerHint => '150';
 
   @override
   String get listingGear => 'Drivetrain';
@@ -1355,6 +1415,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get managedListingActionError =>
       'The action could not be completed. Try again.';
+
+  @override
+  String get managedListingBumpAction => 'Bump now';
+
+  @override
+  String managedListingBumpAvailableAt(String time) {
+    return 'Again at $time';
+  }
+
+  @override
+  String get managedListingBumpSuccess => 'Listing bumped';
 
   @override
   String get listingAvailableByOrder => 'Available by order';

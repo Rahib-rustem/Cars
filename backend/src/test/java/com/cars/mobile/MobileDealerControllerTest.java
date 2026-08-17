@@ -1,5 +1,8 @@
 package com.cars.mobile;
 
+import com.cars.car.CarResponse;
+import com.cars.car.CarService;
+import com.cars.car.PriceCurrency;
 import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.DealerPublicService;
 import com.cars.dealer.ImporterApplicationService;
@@ -11,8 +14,11 @@ import com.cars.user.Role;
 import com.cars.user.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -35,6 +41,7 @@ class MobileDealerControllerTest {
 
     private ImporterApplicationService importerApplicationService;
     private DealerPublicService dealerPublicService;
+    private CarService carService;
     private MobileDealerController controller;
     private User user;
 
@@ -42,7 +49,8 @@ class MobileDealerControllerTest {
     void setUp() {
         importerApplicationService = mock(ImporterApplicationService.class);
         dealerPublicService = mock(DealerPublicService.class);
-        controller = new MobileDealerController(importerApplicationService, dealerPublicService);
+        carService = mock(CarService.class);
+        controller = new MobileDealerController(importerApplicationService, dealerPublicService, carService);
         user = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 
@@ -118,5 +126,54 @@ class MobileDealerControllerTest {
         assertEquals("avtoline-motors", body.slug());
         assertTrue(body.verified());
         assertEquals(8L, body.activeListingCount());
+    }
+
+    @Test
+    void getDealers_delegatesSearchAndPagingToThePublicServiceAndMapsThePage() {
+        var dealer = DealerPublicResponse.builder()
+                .id(7L)
+                .companyName("Avtoline Motors MMC")
+                .businessType(DealerBusinessType.SHOWROOM)
+                .logoUrl("https://cdn/logo.png")
+                .address("Nizami r., Əlişir Nəvai küç., 6")
+                .city("Bakı")
+                .slug("avtoline-motors")
+                .verified(true)
+                .activeListingCount(8L)
+                .build();
+        var pageable = PageRequest.of(0, 12);
+        var page = new PageImpl<>(List.of(dealer), pageable, 1);
+        when(dealerPublicService.getPublicDealers("avtoline", pageable)).thenReturn(page);
+
+        var response = controller.getDealers("avtoline", pageable);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        var body = response.getBody();
+        assertEquals(1, body.items().size());
+        assertEquals("Avtoline Motors MMC", body.items().getFirst().companyName());
+        assertEquals(1, body.totalItems());
+        assertEquals(0, body.page());
+    }
+
+    @Test
+    void getDealerListings_delegatesToCarServiceAndMapsThePage() {
+        var car = CarResponse.builder()
+                .id(99L)
+                .make("Toyota")
+                .model("Camry")
+                .priceCurrency(PriceCurrency.AZN)
+                .price(BigDecimal.valueOf(25000))
+                .build();
+        var pageable = PageRequest.of(0, 12);
+        var page = new PageImpl<>(List.of(car), pageable, 1);
+        when(carService.getDealerCars(7L, null, pageable)).thenReturn(page);
+
+        var response = controller.getDealerListings(7L, pageable);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        var body = response.getBody();
+        assertEquals(1, body.items().size());
+        assertEquals("Toyota", body.items().getFirst().make());
+        assertEquals(1, body.totalItems());
     }
 }

@@ -10,11 +10,13 @@ List<RouteBase> get $appRoutes => [
   $appShellRouteData,
   $catalogDetailRoute,
   $dealerDetailRoute,
+  $dealerDirectoryRoute,
   $otpRoute,
   $inquiryDetailRoute,
   $personalProfileRoute,
   $legalRoute,
   $notificationsRoute,
+  $favoritesRoute,
   $managedListingsRoute,
   $businessApplicationRoute,
   $salonRoute,
@@ -245,6 +247,33 @@ mixin $DealerDetailRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+RouteBase get $dealerDirectoryRoute => GoRouteData.$route(
+  path: '/avtosalonlar',
+  hasOverriddenOnExit: false,
+  factory: $DealerDirectoryRoute._fromState,
+);
+
+mixin $DealerDirectoryRoute on GoRouteData {
+  static DealerDirectoryRoute _fromState(GoRouterState state) =>
+      const DealerDirectoryRoute();
+
+  @override
+  String get location => GoRouteData.$location('/avtosalonlar');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
 RouteBase get $otpRoute => GoRouteData.$route(
   path: '/auth/otp',
   hasOverriddenOnExit: false,
@@ -369,6 +398,33 @@ mixin $NotificationsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/notifications');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $favoritesRoute => GoRouteData.$route(
+  path: '/favorites',
+  hasOverriddenOnExit: false,
+  factory: $FavoritesRoute._fromState,
+);
+
+mixin $FavoritesRoute on GoRouteData {
+  static FavoritesRoute _fromState(GoRouterState state) =>
+      const FavoritesRoute();
+
+  @override
+  String get location => GoRouteData.$location('/favorites');
 
   @override
   void go(BuildContext context) => context.go(location);

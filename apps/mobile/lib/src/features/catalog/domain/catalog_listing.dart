@@ -15,6 +15,7 @@ final class CatalogListing {
     this.forParts = false,
     this.availableByOrder = false,
     this.dealerVerified = false,
+    this.status,
   });
 
   final int id;
@@ -32,6 +33,7 @@ final class CatalogListing {
   final bool forParts;
   final bool availableByOrder;
   final bool dealerVerified;
+  final String? status;
 
   String get title =>
       [make, model].where((value) => value.isNotEmpty).join(' ');
@@ -40,4 +42,6 @@ final class CatalogListing {
   /// suppressed on order (Sifarişlə) listings — the two labels are mutually
   /// exclusive on a card, never shown together.
   bool get showSalonBadge => dealerVerified && !availableByOrder;
+
+  bool get isSold => status == 'SOLD';
 }

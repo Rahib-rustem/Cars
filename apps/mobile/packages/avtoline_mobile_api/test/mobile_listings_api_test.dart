@@ -6,6 +6,11 @@ void main() {
   final instance = AvtolineMobileApi().getMobileListingsApi();
 
   group(MobileListingsApi, () {
+    //Future<CarResponse> bump(int id) async
+    test('test bump', () async {
+      // TODO
+    });
+
     //Future<CarResponse> createListing(String idempotencyKey, CreateCarRequest createCarRequest) async
     test('test createListing', () async {
       // TODO

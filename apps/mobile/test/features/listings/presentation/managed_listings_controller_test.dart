@@ -39,6 +39,20 @@ void main() {
     expect(controller.actionListingId, isNull);
   });
 
+  test('bump reloads canonical listing state on success', () async {
+    final repository = _Repository();
+    final management = _ManagementRepository();
+    final controller = ManagedListingsController(repository, management);
+
+    await controller.load();
+    final succeeded = await controller.bump(1);
+
+    expect(succeeded, isTrue);
+    expect(management.bumpedIds, [1]);
+    expect(repository.loadCount, 2);
+    expect(controller.actionListingId, isNull);
+  });
+
   test('failed lifecycle action exposes failure without reloading', () async {
     final repository = _Repository();
     final management = _ManagementRepository(fail: true);
@@ -104,4 +118,14 @@ final class _ManagementRepository implements ListingManagementRepository {
   @override
   Future<Result<void>> delete(int listingId) async =>
       fail ? const Failure(NetworkFailure()) : const Success(null);
+
+  final List<int> bumpedIds = [];
+
+  @override
+  Future<Result<DateTime>> bump(int listingId) async {
+    bumpedIds.add(listingId);
+    return fail
+        ? const Failure(NetworkFailure())
+        : Success(DateTime(2026, 1, 1));
+  }
 }

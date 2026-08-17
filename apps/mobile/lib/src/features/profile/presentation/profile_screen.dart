@@ -74,6 +74,18 @@ class ProfileScreen extends ConsumerWidget {
                 _ListingSummary(profile: profile),
                 const SizedBox(height: AppSpacing.lg),
                 _DealerToolCard(
+                  icon: Icons.favorite_border,
+                  title: context.l10n.favoritesTitle,
+                  onTap: () => const FavoritesRoute().push<void>(context),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                _DealerToolCard(
+                  icon: Icons.storefront_outlined,
+                  title: context.l10n.dealerDirectoryTitle,
+                  onTap: () => const DealerDirectoryRoute().push<void>(context),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                _DealerToolCard(
                   icon: Icons.person_outline,
                   title: context.l10n.profilePersonalSection,
                   onTap: () => const PersonalProfileRoute().push<void>(context),

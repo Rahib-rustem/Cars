@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_controller.dart';
+import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_listings_controller.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
 
 class DealerDetailScreen extends ConsumerStatefulWidget {
@@ -24,6 +27,10 @@ class DealerDetailScreen extends ConsumerStatefulWidget {
 
 class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
   late final DealerDetailController _controller;
+  DealerListingsController? _listingsController;
+  final _scrollController = ScrollController();
+
+  static const _loadMoreThreshold = 600.0;
 
   @override
   void initState() {
@@ -32,19 +39,43 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
       ref.read(dealerRepositoryProvider),
       widget.slug,
     )..addListener(_refresh);
+    _scrollController.addListener(_maybeLoadMore);
     Future<void>.microtask(_controller.load);
   }
 
   @override
   void dispose() {
+    _scrollController
+      ..removeListener(_maybeLoadMore)
+      ..dispose();
     _controller
       ..removeListener(_refresh)
       ..dispose();
+    _listingsController?.removeListener(_refresh);
+    _listingsController?.dispose();
     super.dispose();
   }
 
   void _refresh() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    // Only knowable once the profile itself has loaded — the listings
+    // grid is a second, independent fetch keyed by the dealer's id.
+    final profile = _controller.profile;
+    if (profile != null && _listingsController == null) {
+      _listingsController =
+          DealerListingsController(ref.read(dealerRepositoryProvider), profile.id)
+            ..addListener(_refresh);
+      Future<void>.microtask(_listingsController!.load);
+    }
+    setState(() {});
+  }
+
+  void _maybeLoadMore() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (position.pixels >= position.maxScrollExtent - _loadMoreThreshold) {
+      _listingsController?.loadMore();
+    }
   }
 
   @override
@@ -69,17 +100,90 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
     }
     final profile = _controller.profile;
     if (profile == null) return const SizedBox.shrink();
-    return SingleChildScrollView(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSizes.contentMaxWidth),
-          child: _DealerContent(
-            profile: profile,
-            phoneDialer: ref.read(phoneDialerProvider),
+    return CustomScrollView(
+      controller: _scrollController,
+      slivers: [
+        SliverToBoxAdapter(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppSizes.contentMaxWidth,
+              ),
+              child: _DealerContent(
+                profile: profile,
+                phoneDialer: ref.read(phoneDialerProvider),
+              ),
+            ),
+          ),
+        ),
+        ..._listingsSlivers(context),
+      ],
+    );
+  }
+
+  List<Widget> _listingsSlivers(BuildContext context) {
+    final listings = _listingsController;
+    if (listings == null || (listings.loading && listings.page == null)) {
+      return [const SliverToBoxAdapter(child: _DealerListingsSkeleton())];
+    }
+    if (listings.failure case final failure? when listings.page == null) {
+      return [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: _InfoRow(
+              icon: failure is NetworkFailure
+                  ? Icons.wifi_off
+                  : Icons.error_outline,
+              text: context.l10n.dealerListingsLoadError,
+            ),
+          ),
+        ),
+      ];
+    }
+    final items = listings.page?.items ?? const [];
+    if (items.isEmpty) return const [];
+    return [
+      SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+        sliver: SliverToBoxAdapter(
+          child: Text(
+            context.l10n.dealerListingsSectionTitle,
+            style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
       ),
-    );
+      SliverPadding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        sliver: SliverLayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.crossAxisExtent;
+            final columns = width >= 1000
+                ? 4
+                : width >= 700
+                ? 3
+                : 2;
+            return SliverGrid.builder(
+              itemCount: items.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                mainAxisSpacing: AppSpacing.md,
+                crossAxisSpacing: AppSpacing.md,
+                mainAxisExtent: width >= 700 ? 270 : 238,
+              ),
+              itemBuilder: (context, index) => CatalogListingCard(
+                listing: items[index],
+                onTap: () => CatalogDetailRoute(
+                  listingId: items[index].id,
+                ).push(context),
+              ),
+            );
+          },
+        ),
+      ),
+      if (listings.loadingMore)
+        const SliverToBoxAdapter(child: CatalogLoadMoreSkeleton()),
+    ];
   }
 }
 
@@ -261,6 +365,45 @@ class _DealerDetailSkeleton extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    ),
+  );
+}
+
+/// A 2-column row of card-shaped placeholders for the listings grid,
+/// shown while the dealer's own cars are loading — a separate, later
+/// fetch from the profile itself, so it gets its own skeleton rather than
+/// blocking the whole page behind [_DealerDetailSkeleton].
+class _DealerListingsSkeleton extends StatelessWidget {
+  const _DealerListingsSkeleton();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final columns = width >= 1000
+              ? 4
+              : width >= 700
+              ? 3
+              : 2;
+          final height = width >= 700 ? 270.0 : 238.0;
+          final cardWidth = (width - AppSpacing.md * (columns - 1)) / columns;
+          return Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.md,
+            children: [
+              for (var i = 0; i < columns * 2; i++)
+                SizedBox(
+                  width: cardWidth,
+                  height: height,
+                  child: const CatalogSkeletonCard(),
+                ),
+            ],
+          );
+        },
       ),
     ),
   );

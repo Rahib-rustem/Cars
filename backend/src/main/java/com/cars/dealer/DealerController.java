@@ -59,15 +59,18 @@ public class DealerController {
         return ResponseEntity.ok(dealerSalonService.getOrderEligibleMakes(user.getId()));
     }
 
+    // Business type is exclusive and BUYER-only to apply — an existing DEALER can't add/switch
+    // to the other type in place (see ImporterApplicationService#submit); they must delete their
+    // account and reapply fresh.
     @GetMapping("/me/importer-application")
-    @PreAuthorize("hasAnyRole('BUYER', 'DEALER')")
+    @PreAuthorize("hasRole('BUYER')")
     public ResponseEntity<ImporterApplicationResponse> getImporterApplication(@AuthenticationPrincipal User user) {
         ImporterApplicationResponse response = importerApplicationService.getForDealer(user.getId());
         return response == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(response);
     }
 
     @PostMapping("/me/importer-application")
-    @PreAuthorize("hasAnyRole('BUYER', 'DEALER')")
+    @PreAuthorize("hasRole('BUYER')")
     public ResponseEntity<ImporterApplicationResponse> submitImporterApplication(
             @Valid @RequestBody ImporterApplicationRequest request,
             @AuthenticationPrincipal User user

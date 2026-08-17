@@ -4,6 +4,11 @@ abstract interface class FavoritesRemoteDataSource {
   Future<List<int>> getFavoriteIds();
 
   Future<void> setFavorite(int listingId, {required bool favorite});
+
+  Future<MobileCatalogPageResponse> getFavorites({
+    required int page,
+    required int size,
+  });
 }
 
 final class ApiFavoritesRemoteDataSource implements FavoritesRemoteDataSource {
@@ -22,5 +27,16 @@ final class ApiFavoritesRemoteDataSource implements FavoritesRemoteDataSource {
     } else {
       await _api.remove(listingId: listingId);
     }
+  }
+
+  @override
+  Future<MobileCatalogPageResponse> getFavorites({
+    required int page,
+    required int size,
+  }) async {
+    final response = await _api.favorites(page: page, size: size);
+    final data = response.data;
+    if (data == null) throw const FormatException('Empty favorites response');
+    return data;
   }
 }

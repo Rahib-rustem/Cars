@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
+import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiry_detail_controller.dart';
@@ -79,6 +82,7 @@ class _InquiryDetailScreenState extends ConsumerState<InquiryDetailScreen> {
     }
     return Column(
       children: [
+        _InquiryHeader(thread: thread, phoneDialer: ref.read(phoneDialerProvider)),
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.all(AppSpacing.md),
@@ -110,6 +114,106 @@ class _InquiryDetailScreenState extends ConsumerState<InquiryDetailScreen> {
   Future<void> _send() async {
     final sent = await _controller.send(_message.text);
     if (sent) _message.clear();
+  }
+}
+
+/// Listing link + counterpart name + direct call, above the message list.
+/// `contactPhone` is already unmasked on an established thread (see
+/// [InquiryThread.contactPhone]), so this is a plain button — no
+/// reveal/loading state machine like the catalog listing's contact actions.
+class _InquiryHeader extends StatelessWidget {
+  const _InquiryHeader({required this.thread, required this.phoneDialer});
+
+  final InquiryThread thread;
+  final PhoneDialer phoneDialer;
+
+  @override
+  Widget build(BuildContext context) {
+    final showListing =
+        thread.listingId != null && thread.listingTitle.trim().isNotEmpty;
+    final showContactName = thread.contactName.trim().isNotEmpty;
+    final phone = thread.contactPhone?.trim();
+    final showCall = phone != null && phone.isNotEmpty;
+    if (!showListing && !showContactName && !showCall) {
+      return const SizedBox.shrink();
+    }
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: colors.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (showListing)
+              InkWell(
+                onTap: () =>
+                    CatalogDetailRoute(listingId: thread.listingId!).push(context),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(AppRadii.sm),
+                      child: SizedBox(
+                        width: 44,
+                        height: 44,
+                        child: thread.listingImageUrl == null
+                            ? ColoredBox(
+                                color: colors.surfaceContainerHighest,
+                                child: Icon(
+                                  Icons.directions_car_outlined,
+                                  color: colors.onSurfaceVariant,
+                                ),
+                              )
+                            : AppNetworkImage(
+                                url: thread.listingImageUrl,
+                                memoryWidth: 88,
+                              ),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        thread.listingTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Text(
+                      context.l10n.inquiriesViewListing,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelSmall?.copyWith(color: colors.primary),
+                    ),
+                  ],
+                ),
+              ),
+            if (showContactName || showCall) ...[
+              if (showListing) const SizedBox(height: AppSpacing.sm),
+              Row(
+                children: [
+                  if (showContactName)
+                    Expanded(
+                      child: Text(
+                        thread.contactName,
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  if (showCall)
+                    TextButton.icon(
+                      onPressed: () => phoneDialer.call(phone),
+                      icon: const Icon(Icons.phone_outlined, size: 18),
+                      label: Text(context.l10n.detailCallPhone(phone)),
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
   }
 }
 

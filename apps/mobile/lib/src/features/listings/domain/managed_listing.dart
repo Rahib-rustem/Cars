@@ -11,6 +11,8 @@ final class ManagedListing {
     this.currency,
     this.primaryImageUrl,
     this.rejectionReason,
+    this.createdAt,
+    this.bumpedAt,
   });
 
   final int id;
@@ -22,7 +24,22 @@ final class ManagedListing {
   final String? currency;
   final String? primaryImageUrl;
   final String? rejectionReason;
+  final DateTime? createdAt;
+  final DateTime? bumpedAt;
 
   String get title =>
       [make, model].where((value) => value.isNotEmpty).join(' ');
+
+  /// Free, owner-only "push to top" — once per rolling 24h since whichever is
+  /// later: creation, or the last bump. Mirrors web's
+  /// `getListingBumpEligibility` and the backend's `CarService#bumpListing`.
+  static const bumpCooldown = Duration(hours: 24);
+
+  bool get bumpEligible =>
+      status == ManagedListingStatus.active &&
+      createdAt != null &&
+      DateTime.now().isAfter(nextBumpEligibleAt);
+
+  DateTime get nextBumpEligibleAt =>
+      (bumpedAt ?? createdAt ?? DateTime.now()).add(bumpCooldown);
 }

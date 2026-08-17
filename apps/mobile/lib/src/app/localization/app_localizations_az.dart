@@ -330,9 +330,27 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dealerProfileTitle => 'Diler profili';
 
   @override
+  String get dealerDirectoryTitle => 'Avtosalonlar';
+
+  @override
+  String get dealerDirectorySearchHint => 'Salon axtar';
+
+  @override
+  String get dealerDirectoryEmptyTitle => 'Salon tapılmadı';
+
+  @override
+  String get dealerDirectoryErrorTitle => 'Salonları yükləmək mümkün olmadı';
+
+  @override
   String dealerListingsCount(int count) {
     return '$count elan';
   }
+
+  @override
+  String get dealerListingsSectionTitle => 'Elanlar';
+
+  @override
+  String get dealerListingsLoadError => 'Elanları yükləmək mümkün olmadı';
 
   @override
   String get detailYear => 'Buraxılış ili';
@@ -405,6 +423,13 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailForPartsWarning => 'Ehtiyat hissəsi üçün satılır';
+
+  @override
+  String get detailSoldBanner => 'Bu elan satılıb';
+
+  @override
+  String get detailSoldContactUnavailable =>
+      'Satılmış elanla əlaqə saxlamaq mümkün deyil.';
 
   @override
   String detailViewCount(int count) {
@@ -538,6 +563,22 @@ class AppLocalizationsAz extends AppLocalizations {
       'Seçilmişlər yenilənmədi. Yenidən cəhd edin.';
 
   @override
+  String get favoritesTitle => 'Seçilmişlər';
+
+  @override
+  String get favoritesErrorTitle => 'Seçilmişləri yükləmək mümkün olmadı';
+
+  @override
+  String get favoritesEmptyTitle => 'Seçilmiş elan yoxdur';
+
+  @override
+  String get favoritesEmptyDescription =>
+      'Bəyəndiyiniz elanları ürək işarəsinə toxunaraq seçilmişlərə əlavə edə bilərsiniz.';
+
+  @override
+  String get favoritesBrowseCatalog => 'Kataloqa bax';
+
+  @override
   String get inquiriesTitle => 'Mesajlar';
 
   @override
@@ -557,6 +598,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Satıcıya yaz';
+
+  @override
+  String get inquiriesViewListing => 'Elana bax';
 
   @override
   String get profileTitle => 'Profil';
@@ -647,6 +691,10 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessSubmitError => 'Müraciəti göndərmək mümkün olmadı.';
+
+  @override
+  String get businessAlreadyHasType =>
+      'Hesabınız artıq biznes tipinə malikdir. Digər tipə keçmək üçün hesabı silib yenidən müraciət etməlisiniz.';
 
   @override
   String get businessStatusPending => 'Nəzərdən keçirilir';
@@ -996,6 +1044,18 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingFuelType => 'Yanacaq növü';
+
+  @override
+  String get listingEngineSize => 'Mühərrik (L)';
+
+  @override
+  String get listingEngineSizeHint => '2.0';
+
+  @override
+  String get listingHorsepower => 'At gücü';
+
+  @override
+  String get listingHorsepowerHint => '150';
 
   @override
   String get listingGear => 'Ötürücü';
@@ -1352,6 +1412,17 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get managedListingActionError =>
       'Əməliyyat baş tutmadı. Yenidən cəhd edin.';
+
+  @override
+  String get managedListingBumpAction => 'İrəli çək';
+
+  @override
+  String managedListingBumpAvailableAt(String time) {
+    return '$time-də yenidən';
+  }
+
+  @override
+  String get managedListingBumpSuccess => 'Elan irəli çəkildi';
 
   @override
   String get listingAvailableByOrder => 'Sifarişlə';

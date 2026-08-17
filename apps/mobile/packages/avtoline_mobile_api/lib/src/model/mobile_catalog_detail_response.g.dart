@@ -87,6 +87,8 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
 
   MobileCatalogDetailResponse slug(String? slug);
 
+  MobileCatalogDetailResponse status(String? status);
+
   MobileCatalogDetailResponse media(List<MobileCatalogMediaResponse>? media);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogDetailResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -135,6 +137,7 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     String? contactName,
     String? ownerName,
     String? slug,
+    String? status,
     List<MobileCatalogMediaResponse>? media,
   });
 }
@@ -292,6 +295,9 @@ class _$MobileCatalogDetailResponseCWProxyImpl
   MobileCatalogDetailResponse slug(String? slug) => this(slug: slug);
 
   @override
+  MobileCatalogDetailResponse status(String? status) => this(status: status);
+
+  @override
   MobileCatalogDetailResponse media(List<MobileCatalogMediaResponse>? media) =>
       this(media: media);
 
@@ -342,6 +348,7 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? contactName = const $CopyWithPlaceholder(),
     Object? ownerName = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
+    Object? status = const $CopyWithPlaceholder(),
     Object? media = const $CopyWithPlaceholder(),
   }) {
     return MobileCatalogDetailResponse(
@@ -501,6 +508,10 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String?,
+      status: status == const $CopyWithPlaceholder()
+          ? _value.status
+          // ignore: cast_nullable_to_non_nullable
+          : status as String?,
       media: media == const $CopyWithPlaceholder()
           ? _value.media
           // ignore: cast_nullable_to_non_nullable
@@ -575,6 +586,7 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
     contactName: $checkedConvert('contactName', (v) => v as String?),
     ownerName: $checkedConvert('ownerName', (v) => v as String?),
     slug: $checkedConvert('slug', (v) => v as String?),
+    status: $checkedConvert('status', (v) => v as String?),
     media: $checkedConvert(
       'media',
       (v) => (v as List<dynamic>?)
@@ -632,6 +644,7 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'contactName': ?instance.contactName,
   'ownerName': ?instance.ownerName,
   'slug': ?instance.slug,
+  'status': ?instance.status,
   'media': ?instance.media?.map((e) => e.toJson()).toList(),
 };
 

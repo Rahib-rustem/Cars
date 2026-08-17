@@ -24,6 +24,7 @@ final class InquiryThread {
     required this.awaitingYourReply,
     this.preview = '',
     this.contactName = '',
+    this.contactPhone,
     this.listingId,
     this.listingTitle = '',
     this.listingImageUrl,
@@ -38,6 +39,11 @@ final class InquiryThread {
   final bool awaitingYourReply;
   final String preview;
   final String contactName;
+  // Already unmasked, un-rate-limited on an established thread — same as
+  // web's InquiryChatPanel, which shows it directly from the inquiry
+  // response with no separate reveal call. That gating is deliberately
+  // only for the pre-contact catalog listing page, not an ongoing chat.
+  final String? contactPhone;
   final int? listingId;
   final String listingTitle;
   final String? listingImageUrl;
@@ -53,6 +59,7 @@ final class InquiryThread {
         awaitingYourReply: awaitingYourReply,
         preview: preview,
         contactName: contactName,
+        contactPhone: contactPhone,
         listingId: listingId,
         listingTitle: listingTitle,
         listingImageUrl: listingImageUrl,

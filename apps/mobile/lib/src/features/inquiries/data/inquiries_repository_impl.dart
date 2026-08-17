@@ -76,6 +76,7 @@ final class InquiriesRepositoryImpl implements InquiriesRepository {
       awaitingYourReply: source.awaitingYourReply ?? false,
       preview: source.message?.trim() ?? '',
       contactName: source.contactName?.trim() ?? '',
+      contactPhone: source.contactPhone,
       listingId: source.carId,
       listingTitle: source.carTitle?.trim() ?? '',
       listingImageUrl: source.carImageUrl,

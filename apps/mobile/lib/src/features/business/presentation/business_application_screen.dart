@@ -246,6 +246,8 @@ class _BusinessApplicationScreenState
         'auth.email_in_use' => context.l10n.profileEmailInUse,
         'validation.email' => context.l10n.profileEmailInvalid,
         'network.unavailable' => context.l10n.profileNetworkError,
+        'dealer.already_has_business_type' =>
+          context.l10n.businessAlreadyHasType,
         _ => context.l10n.businessSubmitError,
       };
 }

@@ -27,6 +27,7 @@ void main() {
               forParts: true,
               availableByOrder: true,
               dealerVerified: true,
+              status: 'SOLD',
             ),
           ],
           page: 1,
@@ -49,9 +50,27 @@ void main() {
       expect(page.items.single.forParts, isTrue);
       expect(page.items.single.availableByOrder, isTrue);
       expect(page.items.single.dealerVerified, isTrue);
+      expect(page.items.single.isSold, isTrue);
       expect(page.page, 1);
       expect(page.hasNextPage, isTrue);
       expect(remote.lastFilter.make, 'BMW');
+    });
+
+    test('maps the detail status so a sold listing is detectable', () async {
+      final remote = _FakeCatalogRemote(
+        detail: MobileCatalogDetailResponse(
+          id: 42,
+          make: 'BMW',
+          model: 'X5',
+          status: 'SOLD',
+        ),
+      );
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.getListing(42);
+
+      expect(result, isA<Success>());
+      expect((result as Success<CatalogDetail>).value.isSold, isTrue);
     });
 
     test('maps transport errors to typed failures', () async {

@@ -18,6 +18,20 @@ final class ListingManagementRepositoryImpl
   Future<Result<void>> delete(int listingId) =>
       _run(() => _remote.delete(listingId));
 
+  @override
+  Future<Result<DateTime>> bump(int listingId) async {
+    try {
+      final response = await _remote.bump(listingId);
+      final bumpedAt = response.bumpedAt;
+      if (bumpedAt == null) {
+        throw const FormatException('Bump response is missing bumpedAt');
+      }
+      return Success(bumpedAt);
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
   Future<Result<void>> _run(Future<void> Function() operation) async {
     try {
       await operation();

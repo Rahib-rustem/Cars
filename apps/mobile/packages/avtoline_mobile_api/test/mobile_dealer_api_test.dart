@@ -6,6 +6,16 @@ void main() {
   final instance = AvtolineMobileApi().getMobileDealerApi();
 
   group(MobileDealerApi, () {
+    //Future<MobileCatalogPageResponse> getDealerListings(int dealerId, Pageable pageable) async
+    test('test getDealerListings', () async {
+      // TODO
+    });
+
+    //Future<MobileDealerSummaryPageResponse> getDealers(Pageable pageable, { String search }) async
+    test('test getDealers', () async {
+      // TODO
+    });
+
     //Future<ImporterApplicationResponse> getImporterApplication() async
     test('test getImporterApplication', () async {
       // TODO

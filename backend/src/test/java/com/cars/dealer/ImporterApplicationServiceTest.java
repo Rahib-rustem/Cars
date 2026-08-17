@@ -238,6 +238,22 @@ class ImporterApplicationServiceTest {
     }
 
     @Test
+    void submit_whenAlreadyADealer_rejectedInsteadOfSwitchingBusinessType() {
+        User buyer = newBuyer("alreadydealer");
+        User admin = newAdmin("a4");
+        ImporterApplicationResponse first = importerApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail()));
+        importerApplicationService.approve(first.id(), admin);
+
+        ApiException ex = assertThrows(ApiException.class, () -> importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW"))));
+
+        assertEquals(ErrorCode.DEALER_ALREADY_HAS_BUSINESS_TYPE, ex.getErrorCode());
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertEquals(DealerBusinessType.SHOWROOM, dealer.getBusinessType(), "business type must not have switched");
+    }
+
+    @Test
     void reject_setsStatusAndReviewNote() {
         User buyer = newBuyer("reject");
         User admin = newAdmin("a3");

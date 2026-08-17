@@ -4,28 +4,65 @@ import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
+import 'package:avtoline_mobile/src/features/favorites/domain/favorites_repository.dart';
+import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_controller.dart';
+import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+const _emptyListings = Success(
+  CatalogPage(items: [], page: 0, totalPages: 0, totalItems: 0, hasNextPage: false),
+);
 
 void main() {
   Future<void> pumpScreen(
     WidgetTester tester,
     DealerRepository repository,
   ) async {
+    tester.view.physicalSize = const Size(400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => const DealerDetailScreen(slug: 'avtoline-motors'),
+        ),
+        GoRoute(
+          path: '/catalog/:listingId',
+          builder: (_, _) => const Scaffold(body: Text('detail-stub')),
+        ),
+      ],
+    );
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [dealerRepositoryProvider.overrideWithValue(repository)],
-        child: MaterialApp(
-          locale: const Locale('az'),
+        overrides: [
+          dealerRepositoryProvider.overrideWithValue(repository),
+          favoritesControllerProvider.overrideWith(
+            (ref) => FavoritesController(
+              const _FakeFavoritesRepository(),
+              authenticated: false,
+            ),
+          ),
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
           theme: AppTheme.light(),
+          locale: const Locale('az'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const DealerDetailScreen(slug: 'avtoline-motors'),
         ),
       ),
     );
@@ -108,19 +145,164 @@ void main() {
 
     expect(find.text('İnternet bağlantısı yoxdur'), findsOneWidget);
   });
+
+  testWidgets(
+    'shows card-shaped skeleton placeholders while the listings grid loads '
+    '— a separate, later fetch from the profile itself',
+    (tester) async {
+      final pending = Completer<Result<CatalogPage>>();
+      await pumpScreen(
+        tester,
+        _FakeDealerRepository(
+          const Success(
+            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+          ),
+          listings: pending.future,
+        ),
+      );
+      // Can't pumpAndSettle here: the listings fetch is deliberately still
+      // pending (to observe its skeleton), and ShimmerBox's shimmer
+      // animation repeats forever, so pumpAndSettle would never return.
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.byType(CatalogSkeletonCard), findsWidgets);
+
+      pending.complete(_emptyListings);
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets(
+    'renders no listings section at all when the dealer has none — no '
+    'empty-state clutter on an otherwise complete profile page',
+    (tester) async {
+      await pumpScreen(
+        tester,
+        _FakeDealerRepository(
+          const Success(
+            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+          ),
+          listings: _emptyListings,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Elanlar'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'renders the dealer\'s own listings and navigates to the tapped one',
+    (tester) async {
+      const listing = CatalogListing(id: 5, make: 'Toyota', model: 'Camry');
+      await pumpScreen(
+        tester,
+        _FakeDealerRepository(
+          const Success(
+            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+          ),
+          listings: const Success(
+            CatalogPage(
+              items: [listing],
+              page: 0,
+              totalPages: 1,
+              totalItems: 1,
+              hasNextPage: false,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Elanlar'), findsOneWidget);
+      expect(find.text('Toyota Camry'), findsOneWidget);
+
+      await tester.tap(find.text('Toyota Camry'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('detail-stub'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'shows an inline retry message when the listings fetch fails, without '
+    'hiding the already-loaded profile above it',
+    (tester) async {
+      await pumpScreen(
+        tester,
+        _FakeDealerRepository(
+          const Success(
+            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+          ),
+          listings: const Failure(NetworkFailure()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Avtoline Motors'), findsOneWidget);
+      expect(find.text('Elanları yükləmək mümkün olmadı'), findsOneWidget);
+    },
+  );
+}
+
+final class _FakeFavoritesRepository implements FavoritesRepository {
+  const _FakeFavoritesRepository();
+
+  @override
+  Future<Result<Set<int>>> getFavoriteIds() async => const Success({});
+
+  @override
+  Future<Result<void>> setFavorite(
+    int listingId, {
+    required bool favorite,
+  }) async => const Success(null);
+
+  @override
+  Future<Result<CatalogPage>> getFavorites({int page = 0, int size = 20}) =>
+      throw UnimplementedError();
 }
 
 final class _FakeDealerRepository implements DealerRepository {
-  _FakeDealerRepository(this._result);
+  _FakeDealerRepository(this._result, {this.listings = _emptyListings});
 
   final Result<DealerProfile> _result;
+  final FutureOr<Result<CatalogPage>> listings;
 
   @override
   Future<Result<DealerProfile>> getProfile(String slug) async => _result;
+
+  @override
+  Future<Result<DealerPage>> getDealers({
+    String? search,
+    int page = 0,
+    int size = 12,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<Result<CatalogPage>> getDealerListings({
+    required int dealerId,
+    int page = 0,
+    int size = 12,
+  }) async => listings;
 }
 
 final class _PendingDealerRepository implements DealerRepository {
   @override
   Future<Result<DealerProfile>> getProfile(String slug) =>
       Completer<Result<DealerProfile>>().future;
+
+  @override
+  Future<Result<DealerPage>> getDealers({
+    String? search,
+    int page = 0,
+    int size = 12,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<Result<CatalogPage>> getDealerListings({
+    required int dealerId,
+    int page = 0,
+    int size = 12,
+  }) => throw UnimplementedError();
 }

@@ -88,6 +88,15 @@ class MobileListingControllerTest {
     }
 
     @Test
+    void bumpDelegatesToSharedOwnershipAndCooldownBoundary() {
+        var bumped = CarResponse.builder().id(99L).build();
+        when(carService.bumpListing(99L, buyer.getId())).thenReturn(bumped);
+
+        assertEquals(bumped, controller.bump(buyer, 99L).getBody());
+        verify(carService).bumpListing(99L, buyer.getId());
+    }
+
+    @Test
     void policyRequiresAuthenticationAndDelegatesAuthenticatedUser() {
         var policy = new MobileListingPolicyResponse(
                 MobileListingPolicyResponse.SellerType.PERSONAL,

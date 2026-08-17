@@ -203,6 +203,11 @@ void main() {
       // TODO
     });
 
+    // String status
+    test('to test the property `status`', () async {
+      // TODO
+    });
+
     // List<MobileCatalogMediaResponse> media
     test('to test the property `media`', () async {
       // TODO

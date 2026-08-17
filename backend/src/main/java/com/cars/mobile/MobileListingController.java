@@ -110,6 +110,14 @@ public class MobileListingController {
         return ResponseEntity.ok(carService.markAsSold(id, requireUser(user).getId()));
     }
 
+    @PatchMapping("/{id}/bump")
+    public ResponseEntity<CarResponse> bump(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(carService.bumpListing(id, requireUser(user).getId()));
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteListing(
             @AuthenticationPrincipal User user,

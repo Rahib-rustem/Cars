@@ -18,8 +18,6 @@ import { displayEmail } from '@/shared/utils/otpEmail';
 
 interface BusinessApplicationViewProps {
   embedded?: boolean;
-  /** Locks the application to one business type (e.g. importer-only page in the dealer dashboard). */
-  fixedType?: DealerBusinessType;
 }
 
 function StatusPanel({
@@ -92,11 +90,11 @@ function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
   );
 }
 
-export function BusinessApplicationView({ embedded = false, fixedType }: BusinessApplicationViewProps) {
+export function BusinessApplicationView({ embedded = false }: BusinessApplicationViewProps) {
   const { t } = useI18n();
   const { user, login, patchUser } = useAuth();
   const [application, setApplication] = useState<ImporterApplication | null>(null);
-  const [businessType, setBusinessType] = useState<DealerBusinessType>(fixedType ?? 'SHOWROOM');
+  const [businessType, setBusinessType] = useState<DealerBusinessType>('SHOWROOM');
   const [companyName, setCompanyName] = useState('');
   const [taxId, setTaxId] = useState('');
   const [website, setWebsite] = useState('');
@@ -125,7 +123,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
       .then((current) => {
         setApplication(current);
         if (current) {
-          setBusinessType(fixedType ?? current.businessType);
+          setBusinessType(current.businessType);
           setCompanyName(current.companyName);
           setTaxId(current.taxId ?? '');
           setWebsite(current.website ?? '');
@@ -136,7 +134,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
       })
       .catch((err: unknown) => setError(getApiErrorMessage(err, t('common.error'), t)))
       .finally(() => setInitialLoading(false));
-  }, [t, fixedType]);
+  }, [t]);
 
   // After admin approval, refresh JWT/session so dashboard access works without re-login.
   useEffect(() => {
@@ -157,7 +155,11 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
   const pending = application?.status === 'PENDING';
   const approved = application?.status === 'APPROVED';
   const rejected = application?.status === 'REJECTED';
-  const locked = pending || approved;
+  // Business type is exclusive and permanent once granted — a user who is already a dealer
+  // can't resubmit or switch type here even if their stored application row is REJECTED or
+  // missing (e.g. a legacy dealer). They'd need to delete the account and reapply fresh.
+  const alreadyADealer = user?.role === 'DEALER';
+  const locked = pending || approved || alreadyADealer;
 
   function validate(): Record<string, string> {
     const required = t('common.fieldRequired');
@@ -287,7 +289,7 @@ export function BusinessApplicationView({ embedded = false, fixedType }: Busines
 
       <Card>
         <CardBody className="space-y-4">
-          {!fixedType && (
+          {!alreadyADealer && (
             <div>
               <Tabs
                 tabs={[

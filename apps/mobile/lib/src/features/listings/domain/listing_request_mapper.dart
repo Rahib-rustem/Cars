@@ -73,6 +73,8 @@ final class ListingRequestMapper {
       generationId: draft.vehicle.generationId,
       modificationId: draft.vehicle.modificationId,
       drivetrain: draft.vehicle.gearName,
+      engineSize: _engineSizeCc(draft.vehicle.engineSize),
+      horsepower: int.tryParse(draft.vehicle.horsepower.trim()),
       description: _optional(contact.description),
       location: _optional(contact.location),
       country: 'AZ',
@@ -105,5 +107,13 @@ final class ListingRequestMapper {
   static String? _optional(String value) {
     final trimmed = value.trim();
     return trimmed.isEmpty ? null : trimmed;
+  }
+
+  /// Litres, as typed (e.g. "2.0") → cc for the backend — same conversion
+  /// as web's listingFormSchema (`Number(f.engineSize) * 1000`).
+  static int? _engineSizeCc(String liters) {
+    final parsed = double.tryParse(liters.trim().replaceAll(',', '.'));
+    if (parsed == null || parsed <= 0) return null;
+    return (parsed * 1000).round();
   }
 }

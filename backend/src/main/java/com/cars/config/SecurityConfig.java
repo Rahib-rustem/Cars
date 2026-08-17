@@ -141,13 +141,19 @@ public class SecurityConfig {
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/listings", "/api/mobile/v1/listings/**")
                         .authenticated();
+                // BUYER-only — business type is exclusive; an existing DEALER can't add/switch
+                // to the other type in place (see MobileDealerController javadoc).
                 auth.requestMatchers("/api/mobile/v1/dealer/me/importer-application")
-                        .hasAnyRole("BUYER", "DEALER");
+                        .hasRole("BUYER");
                 auth.requestMatchers("/api/mobile/v1/dealer/me/salon", "/api/mobile/v1/dealer/me/salon/**")
                         .hasRole("DEALER");
                 // Public dealer profile — reached by tapping a listing's dealer card, before
                 // the buyer necessarily ever signs in. Same visibility as web's /avtosalonlar/[slug].
                 auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer/profile/*").permitAll();
+                // Public dealer directory — same visibility as web's /avtosalonlar listing page.
+                auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer").permitAll();
+                // Public dealer listings grid — same visibility as web's own dealer page.
+                auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer/*/listings").permitAll();
                 auth.requestMatchers("/api/mobile/v1/dashboard/**").hasRole("DEALER");
                 // Fail closed: every future mobile endpoint needs an explicit rule.
                 auth.requestMatchers("/api/mobile/**").denyAll();

@@ -14,6 +14,8 @@ final class ListingVehicleSelection {
     this.transmissionName,
     this.modificationId,
     this.modificationName,
+    this.engineSize = '',
+    this.horsepower = '',
   });
 
   final String? generationId;
@@ -29,12 +31,24 @@ final class ListingVehicleSelection {
   final String? modificationId;
   final String? modificationName;
 
+  /// Litres, as typed (e.g. "2.0") — converted to cc for the backend at
+  /// submit time. Optional and free-entry, same as web's fallback path for
+  /// models without full variant data; unlike the id-cascade fields above,
+  /// it's never reset by an earlier field changing.
+  final String engineSize;
+  final String horsepower;
+
   // Cascade order matches web's field sequence (body type, then
   // generation, then fuel/drivetrain/transmission/modification): each
   // select* keeps everything earlier in that order and resets whatever
   // comes after it, since those choices no longer necessarily apply.
   ListingVehicleSelection selectCategory(ListingCatalogOption? value) =>
-      ListingVehicleSelection(categoryId: value?.id, categoryName: value?.name);
+      ListingVehicleSelection(
+        categoryId: value?.id,
+        categoryName: value?.name,
+        engineSize: engineSize,
+        horsepower: horsepower,
+      );
 
   ListingVehicleSelection selectGeneration(ListingCatalogOption? value) =>
       ListingVehicleSelection(
@@ -42,6 +56,8 @@ final class ListingVehicleSelection {
         categoryName: categoryName,
         generationId: value?.id,
         generationName: value?.name,
+        engineSize: engineSize,
+        horsepower: horsepower,
       );
 
   ListingVehicleSelection selectFuelType(ListingCatalogOption? value) =>
@@ -52,6 +68,8 @@ final class ListingVehicleSelection {
         categoryName: categoryName,
         fuelTypeId: value?.id,
         fuelTypeName: value?.name,
+        engineSize: engineSize,
+        horsepower: horsepower,
       );
 
   ListingVehicleSelection selectGear(ListingCatalogOption? value) =>
@@ -64,6 +82,8 @@ final class ListingVehicleSelection {
         fuelTypeName: fuelTypeName,
         gearId: value?.id,
         gearName: value?.name,
+        engineSize: engineSize,
+        horsepower: horsepower,
       );
 
   ListingVehicleSelection selectTransmission(ListingCatalogOption? value) =>
@@ -78,6 +98,8 @@ final class ListingVehicleSelection {
         gearName: gearName,
         transmissionId: value?.id,
         transmissionName: value?.name,
+        engineSize: engineSize,
+        horsepower: horsepower,
       );
 
   ListingVehicleSelection selectModification(ListingCatalogOption? value) =>
@@ -94,6 +116,44 @@ final class ListingVehicleSelection {
         transmissionName: transmissionName,
         modificationId: value?.id,
         modificationName: value?.name,
+        engineSize: engineSize,
+        horsepower: horsepower,
+      );
+
+  ListingVehicleSelection updateEngineSize(String value) =>
+      ListingVehicleSelection(
+        generationId: generationId,
+        generationName: generationName,
+        categoryId: categoryId,
+        categoryName: categoryName,
+        fuelTypeId: fuelTypeId,
+        fuelTypeName: fuelTypeName,
+        gearId: gearId,
+        gearName: gearName,
+        transmissionId: transmissionId,
+        transmissionName: transmissionName,
+        modificationId: modificationId,
+        modificationName: modificationName,
+        engineSize: value,
+        horsepower: horsepower,
+      );
+
+  ListingVehicleSelection updateHorsepower(String value) =>
+      ListingVehicleSelection(
+        generationId: generationId,
+        generationName: generationName,
+        categoryId: categoryId,
+        categoryName: categoryName,
+        fuelTypeId: fuelTypeId,
+        fuelTypeName: fuelTypeName,
+        gearId: gearId,
+        gearName: gearName,
+        transmissionId: transmissionId,
+        transmissionName: transmissionName,
+        modificationId: modificationId,
+        modificationName: modificationName,
+        engineSize: engineSize,
+        horsepower: value,
       );
 
   Map<String, Object?> toJson() => {
@@ -109,6 +169,8 @@ final class ListingVehicleSelection {
     'transmissionName': transmissionName,
     'modificationId': modificationId,
     'modificationName': modificationName,
+    'engineSize': engineSize,
+    'horsepower': horsepower,
   };
 
   factory ListingVehicleSelection.fromJson(Map<String, Object?> json) =>
@@ -125,5 +187,7 @@ final class ListingVehicleSelection {
         transmissionName: json['transmissionName'] as String?,
         modificationId: json['modificationId'] as String?,
         modificationName: json['modificationName'] as String?,
+        engineSize: json['engineSize'] as String? ?? '',
+        horsepower: json['horsepower'] as String? ?? '',
       );
 }

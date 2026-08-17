@@ -1,5 +1,6 @@
 package com.cars.mobile;
 
+import com.cars.car.CarService;
 import com.cars.config.MobileOpenApiConfig;
 import com.cars.dealer.DealerPublicService;
 import com.cars.dealer.ImporterApplicationService;
@@ -10,6 +11,9 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,14 +21,16 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
  * Same underlying {@link ImporterApplicationService} the web dashboard uses at
  * {@code /api/dealers/me/importer-application} — mirrored under the mobile namespace so a
  * Bearer-token session can reach it (mobile never sends the session cookie {@code DealerController}
- * relies on). Handles both the initial Showroom/Importer application from a BUYER and an existing
- * Showroom applying to add Importer, distinguished by {@link ImporterApplicationRequest#businessType()}.
+ * relies on). BUYER-only: business type is exclusive and permanent once granted, an existing
+ * DEALER can't add/switch to the other type in place (see
+ * {@link ImporterApplicationService#submit}) — they must delete their account and reapply fresh.
  *
  * {@code /profile/{slug}} is unauthenticated (see SecurityConfig) — a buyer reading a listing's
  * dealer card taps through to this before ever signing in, same as web's public
@@ -39,6 +45,7 @@ public class MobileDealerController {
 
     private final ImporterApplicationService importerApplicationService;
     private final DealerPublicService dealerPublicService;
+    private final CarService carService;
 
     @GetMapping("/me/importer-application")
     public ResponseEntity<ImporterApplicationResponse> getImporterApplication(
@@ -59,5 +66,33 @@ public class MobileDealerController {
     @GetMapping("/profile/{slug}")
     public ResponseEntity<MobileDealerProfileResponse> getProfile(@PathVariable String slug) {
         return ResponseEntity.ok(MobileDealerProfileResponse.from(dealerPublicService.getPublicBySlug(slug)));
+    }
+
+    /**
+     * Same {@link DealerPublicService#getPublicDealers} query web's {@code /avtosalonlar}
+     * directory uses (via {@code DealerController.getDealers}) — mirrored here since mobile has
+     * no way to browse dealers at all otherwise, only reaching one via a listing's dealer card.
+     */
+    @GetMapping
+    public ResponseEntity<MobileDealerSummaryPageResponse> getDealers(
+            @RequestParam(required = false) String search,
+            @PageableDefault(size = 12, sort = "companyName", direction = Sort.Direction.ASC) Pageable pageable
+    ) {
+        return ResponseEntity.ok(MobileDealerSummaryPageResponse.from(dealerPublicService.getPublicDealers(search, pageable)));
+    }
+
+    /**
+     * Same {@link CarService#getDealerCars} query web's own dealer page grid
+     * ({@code DealerListingGrid.tsx} → {@code GET /api/cars/dealer/{dealerId}}) uses — reuses
+     * {@link MobileCatalogPageResponse}, the exact same page shape the mobile catalog grid
+     * already renders, so the dealer's own listings render through the same
+     * CatalogListingCard widget with no new mobile DTO.
+     */
+    @GetMapping("/{dealerId}/listings")
+    public ResponseEntity<MobileCatalogPageResponse> getDealerListings(
+            @PathVariable Long dealerId,
+            @PageableDefault(size = 12, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
+    ) {
+        return ResponseEntity.ok(MobileCatalogPageResponse.from(carService.getDealerCars(dealerId, null, pageable)));
     }
 }

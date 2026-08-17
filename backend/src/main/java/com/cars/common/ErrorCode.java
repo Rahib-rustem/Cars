@@ -138,6 +138,9 @@ public enum ErrorCode {
     // Business state
     VERIFICATION_NOT_PENDING("verification.not_pending"),
     DEALER_ALREADY_VERIFIED("dealer.already_verified"),
+    /** Business type is exclusive — an existing dealer can't add/switch to the other type
+     * in place; they must delete their account and reapply fresh. */
+    DEALER_ALREADY_HAS_BUSINESS_TYPE("dealer.already_has_business_type"),
     DEALER_VERIFICATION_PENDING("dealer.verification_pending"),
     SALON_NOT_READY("salon.not_ready"),
     SALON_NOT_ACTIVE("salon.not_active"),

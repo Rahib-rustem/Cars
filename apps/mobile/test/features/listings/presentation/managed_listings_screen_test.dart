@@ -125,6 +125,75 @@ void main() {
 
     expect(find.text('Toyota Camry'), findsOneWidget);
   });
+
+  testWidgets(
+    'bumps an eligible listing and shows a success snackbar',
+    (tester) async {
+      final listing = ManagedListing(
+        id: 1,
+        make: 'Toyota',
+        model: 'Camry',
+        status: ManagedListingStatus.active,
+        createdAt: DateTime.now().subtract(const Duration(days: 2)),
+      );
+      final management = _RecordingManagementRepository();
+      final controller = ManagedListingsController(
+        _FakeListingRepository(
+          Success(
+            ManagedListingPage(
+              items: [listing],
+              page: 0,
+              totalItems: 1,
+              hasNextPage: false,
+            ),
+          ),
+        ),
+        management,
+      )..load();
+      await pumpScreen(tester, controller);
+      await tester.pumpAndSettle();
+
+      expect(find.text('İrəli çək'), findsOneWidget);
+
+      await tester.tap(find.text('İrəli çək'));
+      await tester.pumpAndSettle();
+
+      expect(management.bumpedIds, [1]);
+      expect(find.text('Elan irəli çəkildi'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'shows a disabled countdown instead of the bump action before the '
+    'cooldown clears',
+    (tester) async {
+      final listing = ManagedListing(
+        id: 1,
+        make: 'Toyota',
+        model: 'Camry',
+        status: ManagedListingStatus.active,
+        createdAt: DateTime.now().subtract(const Duration(hours: 1)),
+      );
+      final controller = ManagedListingsController(
+        _FakeListingRepository(
+          Success(
+            ManagedListingPage(
+              items: [listing],
+              page: 0,
+              totalItems: 1,
+              hasNextPage: false,
+            ),
+          ),
+        ),
+        _RecordingManagementRepository(),
+      )..load();
+      await pumpScreen(tester, controller);
+      await tester.pumpAndSettle();
+
+      expect(find.text('İrəli çək'), findsNothing);
+      expect(find.textContaining('-də yenidən'), findsOneWidget);
+    },
+  );
 }
 
 final class _StallingListingRepository implements ListingRepository {
@@ -175,4 +244,25 @@ final class _FakeManagementRepository implements ListingManagementRepository {
 
   @override
   Future<Result<void>> delete(int listingId) async => const Success(null);
+
+  @override
+  Future<Result<DateTime>> bump(int listingId) async =>
+      Success(DateTime.now());
+}
+
+final class _RecordingManagementRepository
+    implements ListingManagementRepository {
+  final List<int> bumpedIds = [];
+
+  @override
+  Future<Result<void>> markSold(int listingId) async => const Success(null);
+
+  @override
+  Future<Result<void>> delete(int listingId) async => const Success(null);
+
+  @override
+  Future<Result<DateTime>> bump(int listingId) async {
+    bumpedIds.add(listingId);
+    return Success(DateTime.now());
+  }
 }

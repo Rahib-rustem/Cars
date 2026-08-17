@@ -331,9 +331,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dealerProfileTitle => 'Профиль дилера';
 
   @override
+  String get dealerDirectoryTitle => 'Автосалоны';
+
+  @override
+  String get dealerDirectorySearchHint => 'Поиск салонов';
+
+  @override
+  String get dealerDirectoryEmptyTitle => 'Салоны не найдены';
+
+  @override
+  String get dealerDirectoryErrorTitle => 'Не удалось загрузить салоны';
+
+  @override
   String dealerListingsCount(int count) {
     return '$count объявлений';
   }
+
+  @override
+  String get dealerListingsSectionTitle => 'Объявления';
+
+  @override
+  String get dealerListingsLoadError => 'Не удалось загрузить объявления';
 
   @override
   String get detailYear => 'Год выпуска';
@@ -406,6 +424,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailForPartsWarning => 'Продаётся на запчасти';
+
+  @override
+  String get detailSoldBanner => 'Это объявление продано';
+
+  @override
+  String get detailSoldContactUnavailable =>
+      'Связаться с продавцом проданного объявления невозможно.';
 
   @override
   String detailViewCount(int count) {
@@ -536,6 +561,22 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось обновить избранное. Повторите попытку.';
 
   @override
+  String get favoritesTitle => 'Избранное';
+
+  @override
+  String get favoritesErrorTitle => 'Не удалось загрузить избранное';
+
+  @override
+  String get favoritesEmptyTitle => 'Пока нет избранного';
+
+  @override
+  String get favoritesEmptyDescription =>
+      'Нажмите на сердечко у объявления, чтобы сохранить его здесь.';
+
+  @override
+  String get favoritesBrowseCatalog => 'Смотреть объявления';
+
+  @override
   String get inquiriesTitle => 'Сообщения';
 
   @override
@@ -556,6 +597,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Написать продавцу';
+
+  @override
+  String get inquiriesViewListing => 'Смотреть объявление';
 
   @override
   String get profileTitle => 'Профиль';
@@ -648,6 +692,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessSubmitError => 'Не удалось отправить заявку.';
+
+  @override
+  String get businessAlreadyHasType =>
+      'У этого аккаунта уже есть тип бизнеса. Чтобы сменить его, удалите аккаунт и подайте заявку заново.';
 
   @override
   String get businessStatusPending => 'На рассмотрении';
@@ -1003,6 +1051,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingFuelType => 'Тип топлива';
 
   @override
+  String get listingEngineSize => 'Двигатель (л)';
+
+  @override
+  String get listingEngineSizeHint => '2.0';
+
+  @override
+  String get listingHorsepower => 'Лошадиные силы';
+
+  @override
+  String get listingHorsepowerHint => '150';
+
+  @override
   String get listingGear => 'Привод';
 
   @override
@@ -1356,6 +1416,17 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get managedListingActionError =>
       'Не удалось выполнить действие. Попробуйте ещё раз.';
+
+  @override
+  String get managedListingBumpAction => 'Поднять';
+
+  @override
+  String managedListingBumpAvailableAt(String time) {
+    return 'Снова в $time';
+  }
+
+  @override
+  String get managedListingBumpSuccess => 'Объявление поднято';
 
   @override
   String get listingAvailableByOrder => 'Под заказ';
