@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { Button, Skeleton } from '@/design-system';
-import { ArrowLeftIcon, BadgeCheckIcon, PhoneIcon } from '@cars/ui/icons';
+import { ArrowLeftIcon, PhoneIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { InquiryChatThread } from './InquiryChatThread';
 import { InquiryChatComposer } from './InquiryChatComposer';
@@ -128,11 +128,11 @@ export function InquiryChatPanel({
               )}
               {PUBLIC_SHOWROOM_PROGRAM_ENABLED && dealerVerified ? (
                 <span
-                  className="inline-flex shrink-0 text-emerald-600"
+                  className="inline-flex shrink-0 text-primary-600"
                   title={t('dealer.verified')}
                   aria-label={t('dealer.verified')}
                 >
-                  <BadgeCheckIcon size={16} />
+                  <VerifiedBadgeIcon size={16} />
                 </span>
               ) : null}
             </div>

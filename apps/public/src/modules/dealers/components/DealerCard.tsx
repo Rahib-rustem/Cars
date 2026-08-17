@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { DealerPublic } from '@cars/types';
 import { Card, CardBody, Skeleton } from '@/design-system';
-import { BadgeCheckIcon, BuildingIcon, PhoneIcon } from '@cars/ui/icons';
+import { BuildingIcon, PhoneIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { ListingImage } from '@/shared/components/ListingImage';
 
@@ -51,15 +51,13 @@ export async function DealerCard({ dealer }: Props) {
               <h2 className="truncate font-semibold text-gray-900 group-hover:text-primary-600">
                 {dealer.companyName}
               </h2>
-              {dealer.verified && (
-                <span
-                  className="inline-flex shrink-0 text-emerald-600"
-                  title={t('dealer.verified')}
-                  aria-label={t('dealer.verified')}
-                >
-                  <BadgeCheckIcon size={20} />
-                </span>
-              )}
+              <span
+                className={`inline-flex shrink-0 ${dealer.verified ? 'text-primary-600' : 'text-gray-300'}`}
+                title={dealer.verified ? t('dealer.verified') : t('dealer.notVerified')}
+                aria-label={dealer.verified ? t('dealer.verified') : t('dealer.notVerified')}
+              >
+                <VerifiedBadgeIcon size={20} />
+              </span>
             </div>
             {(dealer.address || dealer.city) && (
               <p className="mt-1 line-clamp-2 text-sm text-gray-500">

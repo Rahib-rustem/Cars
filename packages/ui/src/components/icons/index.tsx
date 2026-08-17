@@ -29,6 +29,28 @@ function icon(path: React.ReactNode, viewBox = '0 0 24 24') {
   };
 }
 
+/** Solid/filled variant (fill=currentColor, no stroke) — every other icon here is
+ * outline-style; this is only for icons that specifically need a filled look
+ * (e.g. VerifiedBadgeIcon, matching the solid badge mobile's Icons.verified renders). */
+function filledIcon(path: React.ReactNode, viewBox = '0 0 24 24') {
+  return function Icon({ size = 20, width, height, ...props }: IconProps) {
+    return (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox={viewBox}
+        width={width ?? size}
+        height={height ?? size}
+        fill="currentColor"
+        stroke="none"
+        aria-hidden="true"
+        {...props}
+      >
+        {path}
+      </svg>
+    );
+  };
+}
+
 // ── Navigation ─────────────────────────────────────────────────────────────
 export const ArrowLeftIcon    = icon(<><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></>);
 export const ArrowRightIcon   = icon(<><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></>);
@@ -296,6 +318,9 @@ export const SparkleIcon     = icon(<><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275
 export const BuildingIcon    = icon(<><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></>);
 export const ShieldIcon      = icon(<><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></>);
 export const BadgeCheckIcon  = icon(<><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></>);
+/** Solid scalloped seal + checkmark — same glyph as mobile's Material Icons.verified, so a
+ * dealer's verified badge reads as the same mark on both platforms. */
+export const VerifiedBadgeIcon = filledIcon(<path d="M23 12l-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.32 5.85-5.87 1.48 1.48-7.33 7.36z"/>);
 export const TrendingUpIcon  = icon(<><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></>);
 export const BarChartIcon    = icon(<><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></>);
 export const DollarIcon      = icon(<><line x1="12" x2="12" y1="1" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></>);

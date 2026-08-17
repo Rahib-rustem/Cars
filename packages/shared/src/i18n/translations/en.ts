@@ -666,6 +666,7 @@ const en: TranslationDictionary = {
 
   'dealer.title':     'Showroom',
   'dealer.verified':  'Verified',
+  'dealer.notVerified': 'Not yet verified',
   'dealer.listings':  'Listings',
   'dealer.location':  'Address',
   'dealer.contact':   'Contact',

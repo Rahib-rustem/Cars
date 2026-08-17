@@ -652,6 +652,7 @@ const ru: TranslationDictionary = {
 
   'dealer.title':     'Автосалон',
   'dealer.verified':  'Верифицирован',
+  'dealer.notVerified': 'Ещё не верифицирован',
   'dealer.listings':  'Объявления',
   'dealer.location':  'Адрес',
   'dealer.contact':   'Контакт',

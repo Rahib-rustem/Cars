@@ -1,6 +1,6 @@
 'use client';
 
-import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon, PhoneIcon } from '@cars/ui/icons';
+import { BuildingIcon, ClockIcon, LocationIcon, PhoneIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { DealerCoverSlider } from '@/modules/dealers/components/DealerCoverSlider';
@@ -56,15 +56,13 @@ export function SalonPreviewCard({ data }: { data: SalonPreviewData }) {
               <h2 className="truncate text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
                 {companyName || t('dash.salon.form.companyName')}
               </h2>
-              {verified && (
-                <span
-                  className="inline-flex shrink-0 text-emerald-600"
-                  title={t('dealer.verified')}
-                  aria-label={t('dealer.verified')}
-                >
-                  <BadgeCheckIcon size={24} />
-                </span>
-              )}
+              <span
+                className={`inline-flex shrink-0 ${verified ? 'text-primary-600' : 'text-gray-300'}`}
+                title={verified ? t('dealer.verified') : t('dealer.notVerified')}
+                aria-label={verified ? t('dealer.verified') : t('dealer.notVerified')}
+              >
+                <VerifiedBadgeIcon size={24} />
+              </span>
             </div>
             <p className="mt-2 text-sm text-gray-500">{t('dash.salon.preview.hint')}</p>
           </div>

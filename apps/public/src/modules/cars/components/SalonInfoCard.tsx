@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BadgeCheckIcon, BuildingIcon, LocationIcon } from '@cars/ui/icons';
+import { BuildingIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
 import { ListingImage } from '@/shared/components/ListingImage';
 import type { getServerT } from '@/shared/i18n/getServerT';
 
@@ -44,8 +44,8 @@ export function SalonInfoCard({ dealer, t }: Props) {
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
           <p className="truncate font-semibold text-gray-900">{dealer.companyName}</p>
-          <span className="inline-flex shrink-0 text-emerald-600" title={t('dealer.verified')}>
-            <BadgeCheckIcon size={16} />
+          <span className="inline-flex shrink-0 text-primary-600" title={t('dealer.verified')}>
+            <VerifiedBadgeIcon size={16} />
           </span>
         </div>
         {location && (

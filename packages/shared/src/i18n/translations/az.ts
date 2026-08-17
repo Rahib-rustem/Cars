@@ -676,6 +676,7 @@ const az = {
   // ── Dealer ────────────────────────────────────────────────────
   'dealer.title':            'Avtosalon',
   'dealer.verified':         'Doğrulanmış',
+  'dealer.notVerified':      'Hələ doğrulanmayıb',
   'dealer.listings':         'Elanlar',
   'dealer.location':         'Ünvan',
   'dealer.contact':          'Əlaqə',

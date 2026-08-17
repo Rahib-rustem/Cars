@@ -350,31 +350,9 @@ export function SalonVerificationView() {
 
       {loadError && <Alert variant="error">{loadError}</Alert>}
 
-      {salon && (
+      {salon?.profileChangeStatus === 'PENDING' && (
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full',
-                salon.verified ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-100 text-gray-400',
-              )}
-            >
-              <BadgeCheckIcon size={18} />
-            </span>
-            <div>
-              <p
-                className={cn(
-                  'text-sm font-semibold',
-                  salon.verified ? 'text-emerald-700' : 'text-gray-500',
-                )}
-              >
-                {salon.verified ? t('dash.salon.verifyBadge.verified') : t('dash.salon.verifyBadge.notVerified')}
-              </p>
-            </div>
-          </div>
-          {salon.profileChangeStatus === 'PENDING' && (
-            <Badge variant="orange">{t('dash.salon.profilePending')}</Badge>
-          )}
+          <Badge variant="orange">{t('dash.salon.profilePending')}</Badge>
         </div>
       )}
 
