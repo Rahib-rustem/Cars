@@ -618,6 +618,9 @@ public class CarService {
         carRepository.delete(car);
     }
 
+    /** Raw status set, no transition validation or side effects (notifications, slug regen, AI
+     * event log) — not exposed over HTTP; use {@code AdminService#approveCar/rejectCar/archiveCar}
+     * for admin-driven transitions. Kept for test setup, where forcing a status directly is fine. */
     @Transactional
     public CarResponse updateStatus(Long id, CarStatus status) {
         Car car = carRepository.findById(id)

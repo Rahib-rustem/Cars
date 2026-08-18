@@ -277,7 +277,6 @@ GET    /api/cars/{id}            Get single car detail
 POST   /api/cars                 Create listing (DEALER only)
 PUT    /api/cars/{id}            Update listing (DEALER, own listings)
 DELETE /api/cars/{id}            Delete listing (DEALER own, or ADMIN)
-PATCH  /api/cars/{id}/status     Change status (ADMIN only)
 GET    /api/cars/dealer/{id}     Get listings by dealer
 ```
 

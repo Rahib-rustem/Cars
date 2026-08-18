@@ -1,6 +1,7 @@
 package com.cars.car;
 
 import com.cars.ai.PriceOutlierService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -14,7 +15,11 @@ import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -28,12 +33,14 @@ import static org.mockito.Mockito.when;
 class CarControllerTest {
 
     private CarService carService;
+    private ViewCountRateLimiter viewCountRateLimiter;
     private CarController controller;
 
     @BeforeEach
     void setUp() {
         carService = mock(CarService.class);
-        controller = new CarController(carService, mock(PriceOutlierService.class), mock(ContactPhoneRevealService.class));
+        viewCountRateLimiter = mock(ViewCountRateLimiter.class);
+        controller = new CarController(carService, mock(PriceOutlierService.class), mock(ContactPhoneRevealService.class), viewCountRateLimiter);
     }
 
     /** getCars() takes 32 filter params ahead of Pageable — stub/verify with a matching
@@ -113,5 +120,35 @@ class CarControllerTest {
 
         assertEquals(1, response.getBody().getContent().size());
         verify(carService).getDealerCars(7L, null, bumpAware);
+    }
+
+    private HttpServletRequest requestFromIp(String ip) {
+        HttpServletRequest request = mock(HttpServletRequest.class);
+        when(request.getRemoteAddr()).thenReturn(ip);
+        return request;
+    }
+
+    @Test
+    void recordView_firstViewFromIp_countsAndRecords() {
+        HttpServletRequest request = requestFromIp("203.0.113.10");
+        when(viewCountRateLimiter.isDuplicate(eq(5L), anyString())).thenReturn(false);
+
+        var response = controller.recordView(5L, request);
+
+        assertEquals(204, response.getStatusCode().value());
+        verify(carService).recordView(5L);
+        verify(viewCountRateLimiter).recordViewed(eq(5L), anyString());
+    }
+
+    @Test
+    void recordView_duplicateViewFromIp_skipsCountButStillReturnsNoContent() {
+        HttpServletRequest request = requestFromIp("203.0.113.10");
+        when(viewCountRateLimiter.isDuplicate(eq(5L), anyString())).thenReturn(true);
+
+        var response = controller.recordView(5L, request);
+
+        assertEquals(204, response.getStatusCode().value());
+        verify(carService, never()).recordView(anyLong());
+        verify(viewCountRateLimiter, never()).recordViewed(anyLong(), anyString());
     }
 }

@@ -62,10 +62,11 @@ tam DB-dən silir (əvvəlcə media obyektlərini S3/local-dan təmizləyir).
 | istənilən → `ARCHIVED` | Yalnız admin | Admin |
 | istənilən → silinib | Hard delete, sahib və ya admin | Sahib/Admin |
 
-**Diqqət — nəzarətsiz "arxa qapı":** `PATCH /api/cars/{id}/status` (yalnız `ADMIN`) status-u
-**heç bir keçid yoxlaması olmadan** istənilən dəyərə qoyur (məs. `ACTIVE→PENDING_REVIEW` birbaşa
-mümkündür) — yuxarıdakı "rəsmi" `approve`/`reject`/`archive` endpoint-lərindən tam ayrı, paralel
-bir yoldur. Qarışıqlıq yaratmasın deyə açıq qeyd olunur.
+**2026-08-17 düzəliş:** `PATCH /api/cars/{id}/status` HTTP endpoint-i silindi — heç bir keçid
+yoxlaması, bildiriş, slug regenerasiyası və ya AI event log-u olmadan istənilən statusa keçirən,
+heç bir frontend-in istifadə etmədiyi, yuxarıdakı "rəsmi" `approve`/`reject`/`archive`
+endpoint-lərinə paralel nəzarətsiz bir yol idi. `CarService.updateStatus(id, status)` metodu özü
+yalnız test setup-ı üçün saxlanılıb (HTTP-dən artıq əlçatan deyil).
 
 ---
 
@@ -267,7 +268,6 @@ daxilində dolayı əhatə var.
 | DELETE | `/api/cars/{id}` | eyni, sahib/admin | Hard delete |
 | PATCH | `/api/cars/{id}/sold` | eyni, sahib | → `SOLD` |
 | POST | `/api/cars/{id}/bump` | eyni, sahib | Pulsuz gündəlik bump |
-| PATCH | `/api/cars/{id}/status` | `ADMIN` | **Nəzarətsiz** raw status override |
 | GET | `/api/cars/dealer/{dealerId}` | açıq | Dealer-in ictimai vitrini |
 
 Admin-tərəfli `approve`/`reject`/`archive`/bulk/CRUD endpoint-ləri üçün bax
@@ -280,8 +280,11 @@ Admin-tərəfli `approve`/`reject`/`archive`/bulk/CRUD endpoint-ləri üçün ba
 1. `priceBadge`/`estimatedFairPrice`/`priceBadgeUpdatedAt` və
    `findCarsNeedingPriceBadgeUpdate()` sorğusu mövcuddur, amma **heç bir `@Scheduled` job onları
    çağırmır** — "gecə hesablanır" şərhi hazırda gerçək deyil.
-2. Görüntü sayğacı beacon-unda **heç bir rate-limit yoxdur** — istənilən qədər tez-tez
-   çağırıla bilər.
-3. `PATCH /api/cars/{id}/status` keçid qaydası yoxlamadan istənilən statusa keçirir — "rəsmi"
-   approve/reject/archive yoluna paralel, nəzarətsiz arxa qapı.
-4. Sui-istifadə eyni-satıcı-daxili yoxlanılır, fərqli satıcılar arası VIN təkrarı aşkarlanmır.
+2. ~~Görüntü sayğacı beacon-unda rate-limit yoxdur~~ — 2026-08-17-də düzəldildi:
+   `ViewCountRateLimiter` (IP+elan cütü üzrə dedupe, `app.car-view.dedupe-window-minutes`
+   default 15 dəq) `POST /cars/{id}/view`-ə qoşuldu. **Qeyd:** eyni `CarService.getCarById`
+   metodu vasitəsilə `GET /api/cars/{id}` (paylaşılan, hazırda web-dən çağırılmır) və
+   `GET /api/mobile/v1/catalog/listings/{id}` (mobil, real istifadədədir) də görüntünü
+   sinxron, rate-limitsiz artırır — bu, beacon-dan **ayrı, hələ açıq qalan** bir yoldur (eyni
+   servis metodu bir neçə çağırıcı arasında paylaşıldığı üçün ayrıca refaktor tələb edir).
+3. Sui-istifadə eyni-satıcı-daxili yoxlanılır, fərqli satıcılar arası VIN təkrarı aşkarlanmır.
