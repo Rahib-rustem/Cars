@@ -134,6 +134,9 @@ hər `pageId` üçün ayrı view (`AboutView.tsx`, `FaqView.tsx`, `LegalPageView
 
 ## 7. Test örtüyü
 
-**Sıfır.** `backend/src/test/java/com/cars/content/` qovluğu mövcud deyil —
-`ContentPageService`, `ContentController`, `AdminContentController`, `PlatformSettingService`,
-`FrontendRevalidateService`, `ContentBrandCopy` üçün heç bir avtomatik test yoxdur.
+**2026-08-17 düzəliş:** `backend/src/test/java/com/cars/content/` üç fayl, 32 test:
+`ContentPageServiceIntegrationTest` (21 — draft/publish/unpublish/restore/delete/ensurePage state
+machine, validasiya, yuxarıdakı §1-in "mövcud səhifənin statusu toxunulmur" davranışını tam-en
+pin edir, real DB-yə qarşı), `PlatformSettingServiceIntegrationTest` (4), `ContentBrandCopyTest`
+(7, saf funksiya, DB yoxdur). `ContentController`, `AdminContentController`,
+`FrontendRevalidateService` üçün hələ ayrıca test yoxdur (controller-səviyyəli HTTP testlər).
