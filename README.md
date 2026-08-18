@@ -161,6 +161,5 @@ NEXT_PUBLIC_API_URL=http://localhost:8080/api
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-> There is no `NEXTAUTH_SECRET`/`NEXTAUTH_URL` — `apps/public` does not use NextAuth even though
-> the package is installed (see `docs/MASTER.md` §1.4 for the full list of installed-but-unused
-> dependencies).
+> There is no `NEXTAUTH_SECRET`/`NEXTAUTH_URL` — `apps/public` does not use NextAuth (the
+> `next-auth` package was removed 2026-08-18 as an unused dependency; see `docs/MASTER.md` §1.4).
