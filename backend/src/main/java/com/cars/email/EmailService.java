@@ -69,6 +69,32 @@ public class EmailService {
         send(toEmail, subject, textBody, htmlBody);
     }
 
+    public void sendEmailVerificationCode(String toEmail, String code) {
+        String subject = "Avtoline — E-poçt təsdiqləmə kodu";
+        String textBody = """
+                Salam,
+
+                Avtoline hesabınızdakı e-poçt ünvanını təsdiqləmək üçün kod:
+
+                %s
+
+                Kod 15 dəqiqə ərzində etibarlıdır. Bu sorğunu siz göndərməmisinizsə, bu e-poçtu
+                nəzərə almayın.
+
+                Avtoline komandası
+                """.formatted(code);
+
+        String htmlBody = """
+                <p>Salam,</p>
+                <p>Avtoline hesabınızdakı e-poçt ünvanını təsdiqləmək üçün kod:</p>
+                <p style="font-size:28px;font-weight:700;letter-spacing:4px;color:#111827;">%s</p>
+                <p style="color:#6b7280;font-size:13px;">Kod 15 dəqiqə ərzində etibarlıdır. Bu sorğunu siz göndərməmisinizsə, bu e-poçtu nəzərə almayın.</p>
+                <p style="color:#9ca3af;font-size:12px;">Avtoline komandası</p>
+                """.formatted(code);
+
+        send(toEmail, subject, textBody, htmlBody);
+    }
+
     private void send(String toEmail, String subject, String textBody, String htmlBody) {
         if (!emailEnabled || smtpUsername.isBlank()) {
             log.info("[DEV] Email to {} — subject: {}\n{}", maskEmail(toEmail), subject, textBody);

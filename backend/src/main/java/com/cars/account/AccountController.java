@@ -2,6 +2,7 @@ package com.cars.account;
 
 import com.cars.account.dto.AccountProfileUpdateRequest;
 import com.cars.account.dto.AccountSummaryResponse;
+import com.cars.account.dto.EmailVerifyCodeRequest;
 import com.cars.car.CarResponse;
 import com.cars.car.CarStatus;
 import com.cars.inquiry.Inquiry;
@@ -31,6 +32,7 @@ public class AccountController {
     private final AccountService accountService;
     private final InquiryService inquiryService;
     private final TelegramService telegramService;
+    private final EmailVerificationService emailVerificationService;
 
     @GetMapping("/summary")
     public ResponseEntity<AccountSummaryResponse> summary(@AuthenticationPrincipal User user) {
@@ -43,6 +45,22 @@ public class AccountController {
             @Valid @RequestBody AccountProfileUpdateRequest request
     ) {
         return ResponseEntity.ok(accountService.updateProfile(user, request));
+    }
+
+    /** Sends a 6-digit code to the account's current email — docs/NOTIFICATIONS.md §4.1. */
+    @PostMapping("/email/verify/send")
+    public ResponseEntity<Void> sendEmailVerificationCode(@AuthenticationPrincipal User user) {
+        emailVerificationService.sendCode(user);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/email/verify/confirm")
+    public ResponseEntity<AccountSummaryResponse> confirmEmailVerificationCode(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody EmailVerifyCodeRequest request
+    ) {
+        User updated = emailVerificationService.verifyCode(user, request.getCode());
+        return ResponseEntity.ok(accountService.getSummary(updated));
     }
 
     @GetMapping("/listings")

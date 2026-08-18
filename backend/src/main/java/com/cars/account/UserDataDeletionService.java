@@ -37,14 +37,19 @@ public class UserDataDeletionService {
     private final RefreshTokenService refreshTokenService;
     private final AiModerationEventRepository aiModerationEventRepository;
     private final AiUsageLogRepository aiUsageLogRepository;
+    private final EmailVerificationRepository emailVerificationRepository;
 
     @Transactional
     public void purgeUserData(User user) {
         Long userId = user.getId();
         String phone = user.getPhone();
+        String email = user.getEmail();
 
         refreshTokenService.revokeAllForUser(userId);
         otpRepository.deleteByPhone(phone);
+        if (email != null) {
+            emailVerificationRepository.deleteByEmail(email);
+        }
         passwordResetTokenRepository.deleteByUser_Id(userId);
         inquiryRepository.deleteByBuyerId(userId);
         listingReportRepository.deleteByReporterId(userId);

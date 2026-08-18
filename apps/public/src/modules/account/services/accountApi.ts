@@ -5,6 +5,7 @@ export interface AccountSummary {
   userId: number;
   phone: string;
   email: string | null;
+  emailVerified: boolean;
   firstName: string;
   lastName: string;
   role: Role;
@@ -41,6 +42,16 @@ export const accountApi = {
     email?: string;
   }): Promise<AccountSummary> {
     return apiClient.put<AccountSummary>('/account/profile', data).then((r) => hideSyntheticEmail(r.data));
+  },
+
+  sendEmailVerificationCode(): Promise<void> {
+    return apiClient.post('/account/email/verify/send').then(() => undefined);
+  },
+
+  confirmEmailVerificationCode(code: string): Promise<AccountSummary> {
+    return apiClient
+      .post<AccountSummary>('/account/email/verify/confirm', { code })
+      .then((r) => hideSyntheticEmail(r.data));
   },
 
   getListings(params: Record<string, string | number> = {}): Promise<Page<Car>> {

@@ -7,9 +7,9 @@ part of 'page_mobile_dashboard_listing_response.dart';
 // **************************************************************************
 
 abstract class _$PageMobileDashboardListingResponseCWProxy {
-  PageMobileDashboardListingResponse totalPages(int? totalPages);
-
   PageMobileDashboardListingResponse totalElements(int? totalElements);
+
+  PageMobileDashboardListingResponse totalPages(int? totalPages);
 
   PageMobileDashboardListingResponse first(bool? first);
 
@@ -38,8 +38,8 @@ abstract class _$PageMobileDashboardListingResponseCWProxy {
   /// PageMobileDashboardListingResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageMobileDashboardListingResponse call({
-    int? totalPages,
     int? totalElements,
+    int? totalPages,
     bool? first,
     bool? last,
     int? numberOfElements,
@@ -60,12 +60,12 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
   final PageMobileDashboardListingResponse _value;
 
   @override
-  PageMobileDashboardListingResponse totalPages(int? totalPages) =>
-      this(totalPages: totalPages);
-
-  @override
   PageMobileDashboardListingResponse totalElements(int? totalElements) =>
       this(totalElements: totalElements);
+
+  @override
+  PageMobileDashboardListingResponse totalPages(int? totalPages) =>
+      this(totalPages: totalPages);
 
   @override
   PageMobileDashboardListingResponse first(bool? first) => this(first: first);
@@ -107,8 +107,8 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
   /// PageMobileDashboardListingResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageMobileDashboardListingResponse call({
-    Object? totalPages = const $CopyWithPlaceholder(),
     Object? totalElements = const $CopyWithPlaceholder(),
+    Object? totalPages = const $CopyWithPlaceholder(),
     Object? first = const $CopyWithPlaceholder(),
     Object? last = const $CopyWithPlaceholder(),
     Object? numberOfElements = const $CopyWithPlaceholder(),
@@ -120,14 +120,14 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
     Object? empty = const $CopyWithPlaceholder(),
   }) {
     return PageMobileDashboardListingResponse(
-      totalPages: totalPages == const $CopyWithPlaceholder()
-          ? _value.totalPages
-          // ignore: cast_nullable_to_non_nullable
-          : totalPages as int?,
       totalElements: totalElements == const $CopyWithPlaceholder()
           ? _value.totalElements
           // ignore: cast_nullable_to_non_nullable
           : totalElements as int?,
+      totalPages: totalPages == const $CopyWithPlaceholder()
+          ? _value.totalPages
+          // ignore: cast_nullable_to_non_nullable
+          : totalPages as int?,
       first: first == const $CopyWithPlaceholder()
           ? _value.first
           // ignore: cast_nullable_to_non_nullable
@@ -186,11 +186,11 @@ PageMobileDashboardListingResponse _$PageMobileDashboardListingResponseFromJson(
   $checkedConvert,
 ) {
   final val = PageMobileDashboardListingResponse(
-    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
     totalElements: $checkedConvert(
       'totalElements',
       (v) => (v as num?)?.toInt(),
     ),
+    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
     first: $checkedConvert('first', (v) => v as bool?),
     last: $checkedConvert('last', (v) => v as bool?),
     numberOfElements: $checkedConvert(
@@ -226,8 +226,8 @@ PageMobileDashboardListingResponse _$PageMobileDashboardListingResponseFromJson(
 Map<String, dynamic> _$PageMobileDashboardListingResponseToJson(
   PageMobileDashboardListingResponse instance,
 ) => <String, dynamic>{
-  'totalPages': ?instance.totalPages,
   'totalElements': ?instance.totalElements,
+  'totalPages': ?instance.totalPages,
   'first': ?instance.first,
   'last': ?instance.last,
   'numberOfElements': ?instance.numberOfElements,

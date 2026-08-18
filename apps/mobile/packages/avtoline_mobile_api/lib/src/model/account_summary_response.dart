@@ -24,6 +24,8 @@ class AccountSummaryResponse {
 
     this.email,
 
+    this.emailVerified,
+
     this.firstName,
 
     this.lastName,
@@ -55,6 +57,9 @@ class AccountSummaryResponse {
 
   @JsonKey(name: r'email', required: false, includeIfNull: false)
   final String? email;
+
+  @JsonKey(name: r'emailVerified', required: false, includeIfNull: false)
+  final bool? emailVerified;
 
   @JsonKey(name: r'firstName', required: false, includeIfNull: false)
   final String? firstName;
@@ -96,6 +101,7 @@ class AccountSummaryResponse {
           other.userId == userId &&
           other.phone == phone &&
           other.email == email &&
+          other.emailVerified == emailVerified &&
           other.firstName == firstName &&
           other.lastName == lastName &&
           other.role == role &&
@@ -113,6 +119,7 @@ class AccountSummaryResponse {
       userId.hashCode +
       phone.hashCode +
       email.hashCode +
+      emailVerified.hashCode +
       firstName.hashCode +
       lastName.hashCode +
       role.hashCode +

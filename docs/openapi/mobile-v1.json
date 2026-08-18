@@ -2826,6 +2826,9 @@
           "email" : {
             "type" : "string"
           },
+          "emailVerified" : {
+            "type" : "boolean"
+          },
           "firstName" : {
             "type" : "string"
           },
@@ -3317,7 +3320,7 @@
         "properties" : {
           "phone" : {
             "minLength" : 1,
-            "pattern" : "^\\+?[0-9]{7,15}$",
+            "pattern" : "^(\\+?994|0)?(50|51|55|70|77|99)\\d{7}$",
             "type" : "string"
           },
           "code" : {
@@ -3348,7 +3351,7 @@
         "properties" : {
           "phone" : {
             "minLength" : 1,
-            "pattern" : "^\\+?[0-9]{7,15}$",
+            "pattern" : "^(\\+?994|0)?(50|51|55|70|77|99)\\d{7}$",
             "type" : "string"
           }
         }
@@ -3820,13 +3823,13 @@
       "PageMobileDashboardListingResponse" : {
         "type" : "object",
         "properties" : {
-          "totalPages" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
           "totalElements" : {
             "type" : "integer",
             "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
           },
           "first" : {
             "type" : "boolean"
@@ -3963,13 +3966,13 @@
       "PageDashboardInquiryResponse" : {
         "type" : "object",
         "properties" : {
-          "totalPages" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
           "totalElements" : {
             "type" : "integer",
             "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
           },
           "first" : {
             "type" : "boolean"

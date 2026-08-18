@@ -12,6 +12,8 @@ public class AccountSummaryResponse {
     private String phone;
     /** Null when user has no real email (e.g. OTP placeholder). */
     private String email;
+    /** Always false when email is null — see AccountService#getSummary. */
+    private boolean emailVerified;
     private String firstName;
     private String lastName;
     private Role role;

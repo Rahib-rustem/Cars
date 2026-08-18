@@ -128,19 +128,12 @@ toolchain 21-ə uyğun JDK istifadə etməlidir. Qarışıqlıq yaratmasın dey�
 | framer-motion | **^11.16.0** | |
 | class-variance-authority / clsx / tailwind-merge | 0.7.1 / 2.1.1 / 2.6.0 | UI variant helper-ləri |
 
-**Quraşdırılıb, amma kod bazasında SIFIR real istifadəsi olan asılılıqlar** (bu, gələcək
-qarışıqlığın qarşısını almaq üçün açıq qeyd olunur — `grep -rl` ilə təsdiqlənib):
+**2026-08-18-də silindi (TODO-10):** `next-auth`, `react-hook-form`, `@hookform/resolvers` — 0
+istifadəçili idi (real auth `AuthContext.tsx`/`useAuth()`, formalar əl ilə `useState` + xüsusi
+validator funksiyaları ilə). `npm install` 16 paket sildi, tsc/eslint/vitest təmiz.
 
-| Paket | Versiya | Faktiki vəziyyət |
-|---|---|---|
-| `next-auth` | ^4.24.11 | **0 istifadə.** Real auth — `AuthContext.tsx`/`useAuth()` adlı, əl ilə yazılmış cookie+JWT+CSRF sistemi (bax §5). `next-auth` heç import edilmir. |
-| `react-hook-form` | ^7.54.2 | **0 istifadə.** Bütün formalar əl ilə `useState` + xüsusi validator funksiyaları ilə yazılıb (məs. `isValidOptionalEmail`). |
-| `@hookform/resolvers` | ^3.10.0 | **0 istifadə** (react-hook-form istifadə olunmadığı üçün). |
-| `zod` | ^3.24.1 | **Cəmi 1 fayl** istifadə edir: `BuyerProfileView.tsx`. Layihənin standart validasiya yanaşması DEYİL — istisnadır. |
-
-Bu 4 paket ya keçmişdə planlaşdırılıb sonra fikir dəyişdirilib, ya da gələcək üçün saxlanılıb —
-hazırda "ölü asılılıq" statusundadır. Silinməsi ayrı qərar tələb edir (§16-da TODO kimi qeyd
-olunub), bu sənəd sadəcə **faktı** qeydə alır.
+**Hələ qalır, `zod` ^3.24.1:** `apps/public`-də **cəmi 1 fayl** istifadə edir —
+`BuyerProfileView.tsx`. Layihənin standart validasiya yanaşması DEYİL — istisnadır, silinmədi.
 
 ### 1.5 `apps/admin` (Vite SPA)
 
@@ -155,7 +148,7 @@ olunub), bu sənəd sadəcə **faktı** qeydə alır.
 | recharts | **^2.15.0** | Dashboard qrafikləri |
 | Tailwind CSS | **^3.4.17** | |
 | eslint-plugin-react-hooks | **5.2.0** (qəsdən 7.x yox) | React Compiler qaydaları React 19 üçündür, bu layihə React 18-dədir |
-| `zod` / `react-hook-form` / `@hookform/resolvers` | eyni versiyalar | **0 istifadə** — public ilə eyni vəziyyət |
+| `zod` | eyni versiya | **0 istifadə** (public-dən fərqli olaraq admin-də heç bir fayl işlətmir) — silinmədi, tələb olunan əhatədən kənar, ayrıca qərar tələb edir |
 
 **Niyə React 18, React 19 yox:** `TESTING.md`-də qeyd olunub — `eslint-plugin-react-hooks` 7.x
 xətti React 19 semantikasını güman edir və bu kodun qəsdən istifadə etdiyi
@@ -372,17 +365,18 @@ ilk dəfə tam sənədləşdirildi — hər biri kod/DB qarşısında doğrulanm
 
 | Sənəd | Flow | Əsas nüanslar |
 |---|---|---|
-| [`LISTINGS.md`](./LISTINGS.md) | Elan yaratma→AI+admin moderasiya→status→bump→görüntü→telefon reveal→qiymət | `priceBadge` ölü sütundur (heç bir scheduled job yoxdur); görüntü beacon-unda rate-limit yoxdur; `PATCH /cars/{id}/status` nəzarətsiz arxa qapıdır; Salon+Sifarişlə nişanları qəsdən qarşılıqlı-istisnadır (real-data QA ilə təsdiqlənib, bax `QA_REAL_DATA_FINDINGS.md`) |
+| [`LISTINGS.md`](./LISTINGS.md) | Elan yaratma→AI+admin moderasiya→status→bump→görüntü→telefon reveal→qiymət | `priceBadge` ölü sütundur (heç bir scheduled job yoxdur); Salon+Sifarişlə nişanları qəsdən qarşılıqlı-istisnadır (real-data QA ilə təsdiqlənib, bax `QA_REAL_DATA_FINDINGS.md`) — `PATCH /cars/{id}/status` arxa qapısı silindi (TODO-19), görüntü beacon-una rate-limit əlavə olundu (TODO-18), mobil `GET` görüntü-artırma yolu isə hələ açıqdır |
 | [`ADMIN.md`](./ADMIN.md) | İcazə/rol sistemi, əl ilə moderasiya növbəsi, istifadəçi idarəsi, statistika, ilk-admin bootstrap-ı | Bootstrap qapısı bir dəfədən sonra əbədi bağlanır |
 | [`INQUIRY.md`](./INQUIRY.md) | Alıcı-satıcı mesajlaşması | `canSend` sahəsi və `INQUIRY_AWAITING_REPLY` xəta kodu ölü kod-dur |
 | [`FAVORITES.md`](./FAVORITES.md) | Sevimlilər | Anonim istifadəçi üçün tam `localStorage`-based, backend-siz rejim; giriş edəndə avtomatik sinxronizasiya |
 | [`ACCOUNT.md`](./ACCOUNT.md) | Hesab özəti/profil/silmə | Silmə **hard delete**-dir (anonimləşdirmə deyil); 4 bloklama səbəbi var |
-| [`REPORTS.md`](./REPORTS.md) | Elan şikayəti | Backend hazırdır, amma ictimai düymə hələ şərh halında (SMS/OTP-ni gözləyir); admin baxış axını **gələcək tapşırıq** kimi qeyd olunub (bax §16 TODO-15) |
+| [`REPORTS.md`](./REPORTS.md) | Elan şikayəti | Backend hazırdır, amma ictimai düymə hələ şərh halında (SMS/OTP-ni gözləyir); admin baxış axını 2026-08-18-də quruldu və test edildi (bax §16 TODO-15) |
 | [`CONTENT.md`](./CONTENT.md) | CMS statik səhifələr + platform ayarları + frontend revalidasiya | Draft/Published state machine, hər oxumada canlı brend-sanitasiyası (`ContentBrandCopy`) |
 
-**Ümumi tapılan nümunə — sıfır backend test örtüyü olan modullar:** `favorite`, `report`,
-`content` üçün **heç bir** avtomatik backend test tapılmadı (`account` üçün cəmi 1 test var).
-Bu, standing "strict test coverage" qaydasına görə açıq boşluqdur — bax §16.
+**Tapılmışdı, 2026-08-17-də bağlandı — sıfır backend test örtüyü olan modullar:** `favorite`,
+`report`, `content` üçün heç bir avtomatik backend test yox idi (`account` üçün cəmi 1 test var
+idi). İndi: `favorite` 14 test, `report` 5 test, `content` 32 test, `account` +3 test
+(`UserDataDeletionServiceIntegrationTest`) — bax §16 TODO-16.
 
 ---
 
@@ -397,9 +391,8 @@ SMS + Telegram arasındakı kanal seçimi qaydalarını əhatə edir. Əsas qər
 | Email | Yalnız elan nəticəsi (təsdiq/rədd), yalnız `emailVerified=true` |
 | SMS | Yalnız OTP login |
 
-**Açıq qalan boşluq:** `User.emailVerified`-i `true` edən heç bir email-verifikasiya axını
-(göndər+təsdiqlə) qurulmayıb — email sahəsi profildə optional-dır, amma "doğrulanmış" statusuna
-keçmə mexanizmi yoxdur. Bax §16 TODO-2.
+**2026-08-18-də bağlandı** (əvvəlki boşluq: `User.emailVerified`-i `true` edən heç bir
+email-verifikasiya axını yox idi) — bax §16 ~~TODO-3~~.
 
 Real-time çatdırılma (`docs/REALTIME.md`) — WebSocket gateway + JWT handshake + Redis-based
 cross-instance fan-out (`RedisNotificationRelayTest` real Redis-ə qarşı təsdiqlənib). Sənəddəki
@@ -467,9 +460,13 @@ kontraktının həm elan, həm CMS-səhifə tərəfi üçün bax [`CONTENT.md`](
 Qalan hissə (backend test siyahısı, e2e auth helper-ləri, lint konfiqurasiyası, "Known
 follow-ups" 1-4) **dəqiq və günceldir**, dəyişməyib.
 
-**Bu sessiyanın §7-dəki 7 yeni sənədi tapdığı əlavə test-örtüyü boşluqları** (TESTING.md-də hələ
-qeyd olunmayıb): `favorite`, `report`, `content` modullarında **sıfır** backend test; `account`-da
-cəmi 1 test (`/summary` üzrə).
+**Bu sessiyanın §7-dəki 7 yeni sənədi tapdığı əlavə test-örtüyü boşluqları — 2026-08-17-də
+bağlandı:** `favorite`, `report`, `content` modullarında sıfır backend test var idi; `account`-da
+cəmi 1 test (`/summary` üzrə). İndi: `favorite` (`FavoriteServiceIntegrationTest`, 14 test),
+`report` (`ListingReportServiceIntegrationTest`, 5 test), `content`
+(`ContentPageServiceIntegrationTest` 21 + `PlatformSettingServiceIntegrationTest` 4 +
+`ContentBrandCopyTest` 7 = 32 test), `account` (+`UserDataDeletionServiceIntegrationTest`, 3
+test — `updateProfile`/`AccountDeletionGuard` hələ örtülməyib).
 
 Test piramidası: JUnit (backend, real Postgres-ə qarşı) → Vitest (frontend unit, hələ ki cəmi 2
 fayl — `FilterSuggestInput`, `PermissionGate`) → Playwright (e2e, 10 spec, öz workspace-i).
@@ -594,7 +591,7 @@ hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 |---|---|---|
 | TODO-1 | SMS provider seçimi (AWS SNS AZ-da rəsmi dəstəklənmir, real test lazımdır) | Seçilməyib |
 | TODO-2 | ZeptoMail domeni doğrulanmayıb (`ZEPTOMAIL_TOKEN` boşdur) | Kod hazır, token gözlənilir |
-| TODO-3 | Email-verifikasiya axını (6 rəqəmli kod, OTP pattern-i ilə eyni) tikilməyib | Dizayn hazır (`NOTIFICATIONS.md` §4.1), kod yazılmayıb |
+| ~~TODO-3~~ | ✅ 2026-08-18: Email-verifikasiya axını (6 rəqəmli kod, OTP pattern-i ilə eyni) quruldu — `EmailVerificationService`/`EmailVerificationCode`/`V69` migration, `AccountController` §"email/verify/send,confirm", `AccountSummaryResponse.emailVerified`, `apps/public/.../BuyerProfileView.tsx` UI (göndər/təsdiq axını), 11 backend test | `NOTIFICATIONS.md` §4.1 |
 | TODO-4 | Lokal `.env.local`-dəki `JWT_SECRET` qısadır | Yalnız local mühit, prod-a aid deyil |
 
 ### 16.3 Qərar tələb edir (kod hazırdır, sadəcə seçim lazımdır)
@@ -611,7 +608,7 @@ hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 
 | # | İş | Səbəb |
 |---|---|---|
-| TODO-10 | `next-auth`, `react-hook-form`, `@hookform/resolvers` — public/admin-də 0 istifadəçili ölü asılılıqlar | Silinməsi bundle ölçüsünü azaldar, amma silinmə qərarı ayrıca verilməlidir (§1.4-1.5) |
+| ~~TODO-10~~ | ✅ 2026-08-18: `next-auth` (`apps/public`), `react-hook-form`/`@hookform/resolvers` (hər ikisi) silindi — `npm install` 16 paket sildi, tsc/eslint/vitest hər iki app-da təmiz. **Yeni tapılan:** `zod` `apps/admin`-də də 0 istifadəçilidir (yalnız `apps/public/BuyerProfileView.tsx`-də 1 istifadə var) — silinmədi, çünki tələb olunan əhatədən kənardır, ayrıca qərar tələb edir | §1.4-1.5 |
 | TODO-11 | `docs/DEALERS.md`-in yenidən yazılışı commit edilib (`4a0dd2c`) | ✅ Tamamlandı |
 | TODO-12 | Köhnə/xəyali sənədlərin (README.md, FRONTEND.md, BACKEND.md, MEDIA.md, MONOREPO.md, LIMITS.md §6, ADMIN_ARCHITECTURE.md, AUTH.md) real koda uyğun yenilənməsi | §15-də tapılıb, hələ düzəldilməyib — böyük iş, ayrıca tapşırıq kimi planlaşdırılmalıdır |
 | TODO-13 | `TESTING.md`-in test rəqəmləri (125→226) və e2e spec siyahısı yenilənməlidir | §12-də tapılıb |
@@ -621,19 +618,19 @@ hissələri köhnəlmiş/yanlış/xəyali · ⚪ hələ doğrulanmayıb.
 
 | # | İş | Səbəb |
 |---|---|---|
-| TODO-15 | **Gələcək tapşırıq (təcili DEYİL):** Elan şikayətlərinə (Reports) admin baxış axını qurulmalıdır — `ReportListingButton` hazırda ictimai səhifədə şərh halındadır (SMS/OTP production-a hazır olmasını gözləyir, TODO-1), ona görə istifadəçi hələ şikayət göndərə bilmir. **Düymə geri açılmazdan ƏVVƏL** bu tapşırıq bitməlidir, əks halda eyni səssiz boşluq (şikayət heç kimə görünməz) yenidən yaranar | `REPORTS.md` §4, §6 |
-| TODO-16 | `favorite`, `report`, `content` modullarında sıfır backend test; `account`-da cəmi 1 test | `feedback-strict-test-coverage` standing qaydasına görə boşluq |
+| ~~TODO-15~~ | ✅ 2026-08-18: Elan şikayətlərinə (Reports) admin baxış axını quruldu — `AdminController` §"LISTING REPORTS" (list/count/dismiss), `reports.read`/`reports.delete` icazələri (V68), `apps/admin/src/modules/reports/`, 9 backend test. `ReportListingButton` hələ şərh halındadır (SMS/OTP-ni gözləyir, TODO-1) — o hissə bu modulun deyil, auth-un məsuliyyətidir | `REPORTS.md` §3, §5, §6 |
+| ~~TODO-16~~ | ✅ 2026-08-17/18: `favorite` (14), `report` (5), `content` (32) test əlavə olundu; `account` +15 (`UserDataDeletionServiceIntegrationTest` 3 + `AccountServiceTest` 12 yeni: `updateProfile`, `deleteAccount`, `AccountDeletionGuard`) | `feedback-strict-test-coverage` standing qaydasına görə boşluq |
 | TODO-17 | `Car.priceBadge`/`estimatedFairPrice` — "gecə hesablanır" şərhi var, heç bir `@Scheduled` job yoxdur, ölü sütunlardır | `LISTINGS.md` §1, §8 — ya iş qurulmalı, ya sahələr silinməli |
-| TODO-18 | Elan görüntü-sayğacı beacon-unda (`POST /cars/{id}/view`) heç bir rate-limit yoxdur | `LISTINGS.md` §6 |
-| TODO-19 | `PATCH /api/cars/{id}/status` keçid-yoxlamasız, "rəsmi" approve/reject/archive-a paralel nəzarətsiz yol | `LISTINGS.md` §2, §14 |
-| TODO-20 | Hesab silinəndə (`purgeUserData`) istifadəçinin **satıcı** kimi iştirak etdiyi inquiry thread-ləri üçün açıq silmə addımı görünmür (yalnız alıcı-thread-ləri açıq silinir) | `ACCOUNT.md` §5 — kod-səviyyəli aydınlaşdırma tələb edir |
+| ~~TODO-18~~ | ✅ 2026-08-17: `ViewCountRateLimiter` (IP+elan cütü üzrə dedupe) `POST /cars/{id}/view`-ə qoşuldu — test: `ViewCountRateLimiterTest`, `CarControllerTest#recordView_*`. **Yeni tapılan, hələ açıq:** eyni artırma məntiqi `CarService.getCarById` daxilində də var, ona görə `GET /api/mobile/v1/catalog/listings/{id}` (mobil, real istifadədə) rate-limitsiz qalır — ayrıca TODO kimi izlənməlidir | `LISTINGS.md` §6, §15 |
+| ~~TODO-19~~ | ✅ 2026-08-17: `PATCH /api/cars/{id}/status` (keçid-yoxlamasız, "rəsmi" approve/reject/archive-a paralel nəzarətsiz yol, sıfır frontend istifadəçisi) endpoint tamamilə silindi; `CarService.updateStatus` yalnız test setup-ı üçün saxlanıldı | `LISTINGS.md` §2, §14 |
+| ~~TODO-20~~ | ✅ 2026-08-17: Aydınlaşdırıldı, bug deyil imiş — satıcı-tərəf inquiry thread-ləri `cars.id`-in `ON DELETE CASCADE` FK-si vasitəsilə `purgeListing()` addımında avtomatik silinir. `UserDataDeletionServiceIntegrationTest` (3 test) bunu indi regressiyaya qarşı qoruyur | `ACCOUNT.md` §3, §5 |
 | TODO-21 | `location`/`dashboard` modulları üçün ayrıca sənəd yoxdur (kiçik olduqları üçün böyük sənədlərə fold edilib) | §3-də qeyd olunub — lazım gələrsə ayrıca sənəd açıla bilər |
 
 ### 16.5b Bu sessiyada aşkarlanan yeni maddələr (real-data QA-dan, 2026-08-09 — bax `QA_REAL_DATA_FINDINGS.md`)
 
 | # | İş | Səbəb |
 |---|---|---|
-| TODO-22 | Telefon validasiyası (`^\+?[0-9]{7,15}$`, OTP endpoint-lərində) real AZ mobil operator prefikslərini (050/051/055/070/077/099, ölkə kodu ilə/onsuz) yoxlamır — istənilən 7-15 rəqəm qəbul olunur | İstifadəçi qeydi, real formatların gücləndirilməsi lazımdır |
+| ~~TODO-22~~ | ✅ 2026-08-18: `ValidationPatterns.AZ_MOBILE_PHONE` — real 6 operator prefiksi (050/051/055/070/077/099, ölkə kodu ilə/onsuz) yoxlanılır, `OtpRequest`/`OtpVerifyRequest`/`MobileOtpVerifyRequest`-ə tətbiq olundu, mobil OpenAPI kontraktı regenerasiya edildi, 18 test (`ValidationPatternsTest`) | — |
 | TODO-23 | `DealerTier` (`TIER_1`/`TIER_2`) — admin salon-review təsdiqləyəndə avtomatik `TIER_2`-yə keçir, amma heç bir yerdə davranış fərqi yaratmır (`findByTier()` istifadə olunmur) | `dealer_overrides`-ə bənzər, kiçik miqyaslı dormant sahə |
 
 **Müsbət təsdiqlər (bug DEYİL, sadəcə qeyd):** real-data QA sessiyası (7 mərhələ: real
@@ -662,7 +659,7 @@ kritik bug tapmadı** — bax `QA_REAL_DATA_FINDINGS.md` tam nəticə üçün. T
 | [`INQUIRY.md`](./INQUIRY.md) | Alıcı-satıcı mesajlaşması | 🟢 Yeni |
 | [`FAVORITES.md`](./FAVORITES.md) | Sevimlilər (anonim + server rejimi) | 🟢 Yeni |
 | [`ACCOUNT.md`](./ACCOUNT.md) | Hesab özəti/profil/silmə | 🟢 Yeni |
-| [`REPORTS.md`](./REPORTS.md) | Elan şikayəti (düymə şərh halında, gələcək TODO §16-15) | 🟢 Yeni |
+| [`REPORTS.md`](./REPORTS.md) | Elan şikayəti + admin baxış axını (ictimai düymə şərh halında qalır, TODO §16-15) | 🟢 |
 | [`CONTENT.md`](./CONTENT.md) | CMS statik səhifələr, platform ayarları | 🟢 Yeni |
 | [`PRODUCT_STRATEGY.md`](./PRODUCT_STRATEGY.md) | Məhsul strategiyası, hansı flag niyə söndürülüb | 🟢 |
 | [`PROD_READINESS_TODO.md`](./PROD_READINESS_TODO.md) | Canlıya çıxmazdan əvvəl açıq işlər | 🟢 |

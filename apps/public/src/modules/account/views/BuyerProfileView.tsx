@@ -35,6 +35,11 @@ export function BuyerProfileView() {
   const [deleteStatus, setDeleteStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [deleteError, setDeleteError] = useState('');
   const [telegram, setTelegram] = useState<TelegramStatus | null>(null);
+  const [codeSent, setCodeSent] = useState(false);
+  const [verifyCodeInput, setVerifyCodeInput] = useState('');
+  const [sendCodeStatus, setSendCodeStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
+  const [confirmCodeStatus, setConfirmCodeStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
+  const [emailVerifyError, setEmailVerifyError] = useState('');
 
   useEffect(() => {
     setLoading(true);
@@ -163,6 +168,9 @@ export function BuyerProfileView() {
       setFirstName(updated.firstName);
       setLastName(updated.lastName);
       setEmail(updated.email ?? '');
+      setCodeSent(false);
+      setVerifyCodeInput('');
+      setEmailVerifyError('');
       patchUser({
         firstName: updated.firstName,
         lastName: updated.lastName,
@@ -172,6 +180,36 @@ export function BuyerProfileView() {
     } catch (err: unknown) {
       setFormError(getApiErrorMessage(err, t('common.error'), t));
       setSaveStatus(AsyncStatus.ERROR);
+    }
+  }
+
+  async function handleSendVerificationCode() {
+    setEmailVerifyError('');
+    setSendCodeStatus(AsyncStatus.LOADING);
+    try {
+      await accountApi.sendEmailVerificationCode();
+      setCodeSent(true);
+      setSendCodeStatus(AsyncStatus.SUCCESS);
+    } catch (err: unknown) {
+      setEmailVerifyError(getApiErrorMessage(err, t('common.error'), t));
+      setSendCodeStatus(AsyncStatus.ERROR);
+    }
+  }
+
+  async function handleConfirmVerificationCode(e: React.FormEvent) {
+    e.preventDefault();
+    setEmailVerifyError('');
+    setConfirmCodeStatus(AsyncStatus.LOADING);
+    try {
+      const updated = await accountApi.confirmEmailVerificationCode(verifyCodeInput.trim());
+      setSummary(updated);
+      setCodeSent(false);
+      setVerifyCodeInput('');
+      setConfirmCodeStatus(AsyncStatus.SUCCESS);
+      toast.success(t('account.email.verifySuccess'));
+    } catch (err: unknown) {
+      setEmailVerifyError(getApiErrorMessage(err, t('common.error'), t));
+      setConfirmCodeStatus(AsyncStatus.ERROR);
     }
   }
 
@@ -239,6 +277,82 @@ export function BuyerProfileView() {
               autoComplete="email"
               error={fieldErrors.email}
             />
+
+            {summary?.email && email.trim() === summary.email && (
+              <div className="rounded-xl border border-gray-200 bg-gray-50/60 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    {summary.emailVerified ? (
+                      <>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                          <BadgeCheckIcon size={16} />
+                        </span>
+                        <span className="text-sm font-medium text-emerald-700">{t('account.email.verified')}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+                          <SendIcon size={16} />
+                        </span>
+                        <span className="text-sm font-medium text-gray-700">{t('account.email.notVerified')}</span>
+                      </>
+                    )}
+                  </div>
+                  {!summary.emailVerified && !codeSent && (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      isLoading={sendCodeStatus === AsyncStatus.LOADING}
+                      onClick={handleSendVerificationCode}
+                    >
+                      {t('account.email.sendCode')}
+                    </Button>
+                  )}
+                </div>
+
+                {!summary.emailVerified && !codeSent && (
+                  <p className="mt-2 text-xs text-gray-500">{t('account.email.notVerifiedHint')}</p>
+                )}
+
+                {!summary.emailVerified && codeSent && (
+                  <form onSubmit={handleConfirmVerificationCode} className="mt-3 flex flex-wrap items-end gap-2">
+                    <Input
+                      label={t('account.email.codeLabel')}
+                      value={verifyCodeInput}
+                      onChange={(e) => setVerifyCodeInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      placeholder={t('account.email.codePlaceholder')}
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      className="max-w-[160px]"
+                    />
+                    <Button
+                      type="submit"
+                      size="sm"
+                      isLoading={confirmCodeStatus === AsyncStatus.LOADING}
+                      disabled={verifyCodeInput.trim().length !== 6}
+                    >
+                      {t('account.email.confirmCode')}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      isLoading={sendCodeStatus === AsyncStatus.LOADING}
+                      onClick={handleSendVerificationCode}
+                    >
+                      {t('account.email.resendCode')}
+                    </Button>
+                  </form>
+                )}
+
+                {sendCodeStatus === AsyncStatus.SUCCESS && codeSent && (
+                  <p className="mt-2 text-xs text-emerald-600">{t('account.email.sendCodeSuccess')}</p>
+                )}
+                {emailVerifyError && <p className="mt-2 text-xs text-red-600">{emailVerifyError}</p>}
+              </div>
+            )}
+
             <Input
               label={t('auth.phone')}
               value={displayPhone}

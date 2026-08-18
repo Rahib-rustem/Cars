@@ -13,6 +13,8 @@ abstract class _$AccountSummaryResponseCWProxy {
 
   AccountSummaryResponse email(String? email);
 
+  AccountSummaryResponse emailVerified(bool? emailVerified);
+
   AccountSummaryResponse firstName(String? firstName);
 
   AccountSummaryResponse lastName(String? lastName);
@@ -47,6 +49,7 @@ abstract class _$AccountSummaryResponseCWProxy {
     int? userId,
     String? phone,
     String? email,
+    bool? emailVerified,
     String? firstName,
     String? lastName,
     AccountSummaryResponseRoleEnum? role,
@@ -76,6 +79,10 @@ class _$AccountSummaryResponseCWProxyImpl
 
   @override
   AccountSummaryResponse email(String? email) => this(email: email);
+
+  @override
+  AccountSummaryResponse emailVerified(bool? emailVerified) =>
+      this(emailVerified: emailVerified);
 
   @override
   AccountSummaryResponse firstName(String? firstName) =>
@@ -131,6 +138,7 @@ class _$AccountSummaryResponseCWProxyImpl
     Object? userId = const $CopyWithPlaceholder(),
     Object? phone = const $CopyWithPlaceholder(),
     Object? email = const $CopyWithPlaceholder(),
+    Object? emailVerified = const $CopyWithPlaceholder(),
     Object? firstName = const $CopyWithPlaceholder(),
     Object? lastName = const $CopyWithPlaceholder(),
     Object? role = const $CopyWithPlaceholder(),
@@ -156,6 +164,10 @@ class _$AccountSummaryResponseCWProxyImpl
           ? _value.email
           // ignore: cast_nullable_to_non_nullable
           : email as String?,
+      emailVerified: emailVerified == const $CopyWithPlaceholder()
+          ? _value.emailVerified
+          // ignore: cast_nullable_to_non_nullable
+          : emailVerified as bool?,
       firstName: firstName == const $CopyWithPlaceholder()
           ? _value.firstName
           // ignore: cast_nullable_to_non_nullable
@@ -222,6 +234,7 @@ AccountSummaryResponse _$AccountSummaryResponseFromJson(
     userId: $checkedConvert('userId', (v) => (v as num?)?.toInt()),
     phone: $checkedConvert('phone', (v) => v as String?),
     email: $checkedConvert('email', (v) => v as String?),
+    emailVerified: $checkedConvert('emailVerified', (v) => v as bool?),
     firstName: $checkedConvert('firstName', (v) => v as String?),
     lastName: $checkedConvert('lastName', (v) => v as String?),
     role: $checkedConvert(
@@ -261,6 +274,7 @@ Map<String, dynamic> _$AccountSummaryResponseToJson(
   'userId': ?instance.userId,
   'phone': ?instance.phone,
   'email': ?instance.email,
+  'emailVerified': ?instance.emailVerified,
   'firstName': ?instance.firstName,
   'lastName': ?instance.lastName,
   'role': ?_$AccountSummaryResponseRoleEnumEnumMap[instance.role],

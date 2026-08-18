@@ -8,6 +8,7 @@ import com.cars.car.FuelType;
 import com.cars.car.Transmission;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
+import com.cars.report.dto.ListingReportResponse;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
@@ -15,6 +16,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +27,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -172,5 +176,61 @@ class ListingReportServiceIntegrationTest {
                 .toList();
         assertEquals(1, remaining.size());
         assertTrue(remaining.stream().allMatch(r -> r.getReporter().getId().equals(reporterB.getId())));
+    }
+
+    // ─── Admin review queue: listAll / count / dismiss ────────────────────
+
+    @Test
+    void listAll_includesNewlyCreatedReportWithCarAndReporterDetails() {
+        User seller = newUser();
+        User reporter = newUser();
+        CarResponse car = newCar(seller);
+        listingReportService.report(car.getId(), "Admin queue test", reporter);
+
+        Page<ListingReportResponse> page = listingReportService.listAll(PageRequest.of(0, 200));
+
+        ListingReportResponse found = page.getContent().stream()
+                .filter(r -> r.reporterId().equals(reporter.getId()))
+                .findFirst().orElseThrow();
+        assertEquals(car.getId(), found.carId());
+        assertEquals("Toyota", found.carMake());
+        assertEquals("Admin queue test", found.message());
+        assertEquals(reporter.getEmail(), found.reporterEmail());
+    }
+
+    @Test
+    void count_increasesByOneAfterANewReport() {
+        User seller = newUser();
+        User reporter = newUser();
+        CarResponse car = newCar(seller);
+        long before = listingReportService.count();
+
+        listingReportService.report(car.getId(), "Count test", reporter);
+
+        assertEquals(before + 1, listingReportService.count());
+    }
+
+    @Test
+    void dismiss_existingReport_removesItFromTheQueue() {
+        User seller = newUser();
+        User reporter = newUser();
+        CarResponse car = newCar(seller);
+        listingReportService.report(car.getId(), "To be dismissed", reporter);
+        Long reportId = listingReportRepository.findAll().stream()
+                .filter(r -> r.getReporter().getId().equals(reporter.getId()))
+                .findFirst().orElseThrow().getId();
+        long before = listingReportService.count();
+
+        listingReportService.dismiss(reportId);
+
+        assertFalse(listingReportRepository.existsById(reportId));
+        assertEquals(before - 1, listingReportService.count());
+    }
+
+    @Test
+    void dismiss_nonExistentReport_throwsNotFound() {
+        ApiException ex = assertThrows(ApiException.class, () -> listingReportService.dismiss(-1L));
+
+        assertEquals(ErrorCode.LISTING_REPORT_NOT_FOUND, ex.getErrorCode());
     }
 }

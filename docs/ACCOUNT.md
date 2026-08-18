@@ -19,6 +19,8 @@
 | GET | `/api/account/inquiries` | Vahid inbox — bax `INQUIRY.md` §3 |
 | GET | `/api/account/inquiries/unread-count` | Cavab gözləyən thread sayı |
 | GET | `/api/account/telegram/status` | Telegram bağlantı statusu — bax `TELEGRAM.md` |
+| POST | `/api/account/email/verify/send` | Cari email-ə 6 rəqəmli təsdiqləmə kodu göndər (204) — bax `NOTIFICATIONS.md` §4.1 |
+| POST | `/api/account/email/verify/confirm` | Kodu təsdiqlə (body `{code}`) → yenilənmiş `AccountSummaryResponse` |
 | DELETE | `/api/account` | Hesabı sil (bax §3) |
 
 **Diqqət:** `/api/account/summary`-nin tarixi bir bug-ı var idi — boş kolleksiya üzərində
@@ -32,6 +34,12 @@ yoxlanılır; email dəyişəndə `emailVerified=false` olur. `*@otp.placeholder
 email-ləri API cavablarından gizlədilir (`displayEmail()`, frontend-də də təkrarlanır —
 `accountApi.ts`-də `hideSyntheticEmail()`). Ad dəyişikliyi `PersonNameGuard.assertClean()`-dən
 keçir.
+
+**Email verifikasiyası (2026-08-18):** `AccountSummaryResponse.emailVerified` — `true` yalnız
+real (placeholder olmayan) email `EmailVerificationService.verifyCode()` ilə təsdiqlənəndə.
+Tam axın, DB sxemi, rate-limit qaydaları: `NOTIFICATIONS.md` §4.1. Hesab silinəndə açıq
+kod sətirləri `UserDataDeletionService` tərəfindən təmizlənir (`emailVerificationRepository
+.deleteByEmail`).
 
 ---
 
@@ -57,13 +65,15 @@ kimi bir bloklama YOXDUR — yalnız bu 4 hal yoxlanılır.
 
 1. Bütün refresh token-lər ləğv olunur.
 2. OTP kodları, parol-sıfırlama token-ləri silinir.
-3. Alıcı kimi açdığı bütün inquiry thread-ləri silinir (**diqqət: satıcı kimi iştirak etdiyi
-   thread-lər bu addımda açıq şəkildə silinmir** — bax §5 boşluqlar).
+3. Alıcı kimi açdığı bütün inquiry thread-ləri `inquiryRepository.deleteByBuyerId()` ilə açıq
+   şəkildə silinir.
 4. Açdığı elan şikayətləri silinir (bax `REPORTS.md`).
 5. AI moderasiya audit sətirləri, AI istifadə logları silinir.
 6. Gözləyən idxalçı ərizəsi silinir.
-7. Sahib olduğu hər elan `CarService.purgeListing()` ilə təmizlənir (normalda boş olur, çünki
-   §2-dəki `LISTINGS` bloku artıq aktiv/gözləyən elanı olmamasını təmin edib).
+7. Sahib olduğu hər elan `CarService.purgeListing()` ilə təmizlənir — bu, `cars` sətrini silir,
+   `inquiries.car_id` isə `REFERENCES cars(id) ON DELETE CASCADE` olduğundan (V1__init_schema.sql),
+   **satıcı kimi iştirak etdiyi thread-lər də bu addımla, DB-cascade vasitəsilə silinir** —
+   ayrıca `deleteBySellerId`-ə ehtiyac yoxdur, bax §5.
 8. Sonda `User` sətri tam silinir.
 
 Bütün əməliyyat bir transaction-dadır.
@@ -88,13 +98,20 @@ Bütün əməliyyat bir transaction-dadır.
 
 ## 5. Test örtüyü və bilinən boşluqlar
 
-**Yalnız bir backend test var:** `AccountServiceTest.getSummary_forUserWithNoBlockingProcesses_doesNotThrow`
-— yalnız `/summary`-nin boş-kolleksiya reqressiya-testi. `updateProfile`, `deleteAccount`,
-`AccountDeletionGuard`, `UserDataDeletionService` üçün **heç bir avtomatik test yoxdur**.
+**2026-08-17 düzəliş:** `UserDataDeletionServiceIntegrationTest` (3 test, real DB-yə qarşı)
+əlavə olundu — `purgeUserData`-nın satıcı-tərəf inquiry təmizliyini (aşağıya bax), alıcı-tərəf
+təmizliyini və `User` sətrinin silinməsini təsdiqləyir. Əvvəlki "açıq sual" (satıcı-tərəf
+thread-lər üçün ayrıca silmə addımı yoxdur) **bug deyil, təsdiqləndi** — §3-dəki addım 7-yə bax:
+`car_id`-in `ON DELETE CASCADE` olması kifayət edir, `buyer_id`-in `ON DELETE SET NULL` olması
+isə bununla əlaqəli deyil (yalnız thread silinmədən qalanda buyer hesabı ayrıca silinərsə
+tətbiq olunur, məs. §3 addım 3 icra olunmazdan əvvəlki ara vəziyyət üçün deyil — hər iki addım
+eyni transaction-dadır).
 
-**Açıq sual (kod-səviyyəli, sənəd yaza bilmədiyim üçün burda qeyd edirəm):** `purgeUserData`
-istifadəçinin **alıcı olaraq** açdığı thread-ləri silir, amma **satıcı olaraq** iştirak etdiyi
-thread-lər üçün açıq silmə addımı görünmür (thread-in `buyer_id`-i `ON DELETE SET NULL`
-olduğundan, çox güman DB-səviyyəli FK davranışı ilə idarə olunur, kod səviyyəsində ayrıca
-addım yoxdur) — bu, real bug ola bilər ya da qəsdəndir (FK-ya etibar edilib), amma bu sənəd
-yazılarkən kodun özündə aydın izah tapılmadı.
+**2026-08-18 düzəliş:** `AccountServiceTest`-ə 12 yeni test əlavə olundu (cəmi 15) —
+`updateProfile` (ad/soyad, email dəyişikliyi + `emailVerified=false`, boş email no-op, eyni email
+case-insensitive no-op, yanlış format, təkrarlanan email), `deleteAccount` (təmiz istifadəçi tam
+purge olunur, ADMIN rolu rədd edilir, aktiv/gözləyən elanı olan istifadəçi bloklanır),
+`AccountDeletionGuard.findBlockingReasons`/`hasBlockingProcesses` birbaşa. `getSummary` üçün
+əvvəlki 3 test + `UserDataDeletionServiceIntegrationTest`-in 3 testi + email-verifikasiya axını
+üçün `EmailVerificationServiceIntegrationTest` (11 test — send/verify, rate-limit, expiry, max
+cəhd, artıq-təsdiqlənib qabağı) ilə birlikdə bu modul artıq yaxşı örtülüb.

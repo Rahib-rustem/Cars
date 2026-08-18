@@ -30,6 +30,12 @@ public enum ErrorCode {
     AUTH_USER_NOT_FOUND("auth.user_not_found"),
     /** Self-delete blocked while seller has live or pending listings */
     ACCOUNT_DELETE_BLOCKED("account.delete_blocked"),
+    EMAIL_VERIFICATION_NO_EMAIL("email_verification.no_email"),
+    EMAIL_VERIFICATION_ALREADY_VERIFIED("email_verification.already_verified"),
+    EMAIL_VERIFICATION_RATE_LIMIT("email_verification.rate_limit"),
+    EMAIL_VERIFICATION_INVALID("email_verification.invalid"),
+    EMAIL_VERIFICATION_EXPIRED("email_verification.expired"),
+    EMAIL_VERIFICATION_LIMIT_EXCEEDED("email_verification.limit_exceeded"),
 
     // Resources
     CAR_NOT_FOUND("car.not_found"),

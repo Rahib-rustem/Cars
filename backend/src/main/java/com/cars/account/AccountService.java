@@ -41,10 +41,12 @@ public class AccountService {
         long total = carRepository.countBySellerUserId(userId);
         boolean canDeleteAccount = !accountDeletionGuard.hasBlockingProcesses(userId);
 
+        String displayedEmail = displayEmail(user.getEmail());
         AccountSummaryResponse.AccountSummaryResponseBuilder builder = AccountSummaryResponse.builder()
                 .userId(userId)
                 .phone(user.getPhone())
-                .email(displayEmail(user.getEmail()))
+                .email(displayedEmail)
+                .emailVerified(displayedEmail != null && Boolean.TRUE.equals(user.getEmailVerified()))
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
                 .role(user.getRole())

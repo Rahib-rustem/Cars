@@ -50,24 +50,28 @@ olub özü əlavə edə bilər.
   reputasiyası zədələnir → HƏTTA real email-i olanlara da çatan mesajlar spam-a düşməyə başlaya
   bilər. Optional + yalnız `emailVerified=true`-ya göndərmək bu riski aradan qaldırır.
 
-**Boşluq (TODO)**: `User.emailVerified` sahəsi DB-də var, amma onu `true` edən heç bir
-email-verifikasiya axını (göndər + təsdiqlə) yoxdur. `AccountService`-də email dəyişəndə sadəcə
-`emailVerified=false` qoyulur, sonrası yoxdur. Bu tikilməyincə, profilə əlavə edilən email-lər
-heç vaxt "doğrulanmış" sayılmayacaq və göndəriş qaydası (`emailVerified` gate) onları əməli
-olaraq susdurar.
+**2026-08-18-də bağlandı** — bax §4.1, kod axını tikilib.
 
-### 4.1 Email verifikasiyası — qərar (2026-07-31)
+### 4.1 Email verifikasiyası (quruldu, 2026-08-18)
 
 - **Mexanizm**: link yox, **6 rəqəmli kod** — `OtpService`-dəki phone-OTP pattern-i ilə eynidir
-  (kod DB-də hash-lənmiş saxlanır, expiry, max attempts). Fərqli infrastruktur qurmaq əvəzinə
-  mövcud OTP mexanizmasını email üçün də təkrarlamaq (ayrı cədvəl/servis, eyni məntiq).
-  Kod ZeptoMail ilə göndərilir.
-- **Profil UX**: email sahəsi boşdursa, profil səhifəsində sarı (warning-tipli, bloklamayan) info
-  bannerı: *"Email əlavə et ki, elan bildirişlərini (təsdiq/rədd) anında al"*. Sadəcə nudge —
-  bağlana bilən, hesabı bloklamır.
-- **Elan yaradıldıqdan sonra qısa qeyd**: email yoxdursa/verify olunmayıbsa, istifadəçiyə
-  görəcəyi bir yerdə (elan yaradılma təsdiq ekranı və ya bannerda) qısa not: *"Email
-  əlavə etməmisiniz — elanınızın nəticəsi barədə yalnız tətbiqdaxili bildiriş alacaqsınız."*
+  (kod DB-də hash-lənmiş saxlanır, expiry 15 dəq, max 5 cəhd). Ayrı cədvəl/servis:
+  `EmailVerificationCode`/`EmailVerificationRepository`/`EmailVerificationService`
+  (`backend/src/main/java/com/cars/account/`, `V69__email_verification_codes.sql`).
+  Kod `EmailService.sendEmailVerificationCode()` ilə göndərilir (ZeptoMail SMTP, `EMAIL_ENABLED`
+  gate-i eyni).
+- **API**: `POST /api/account/email/verify/send` (204), `POST /api/account/email/verify/confirm`
+  (body `{code}`, qaytarır yenilənmiş `AccountSummaryResponse` — yeni `emailVerified` sahəsi ilə).
+  Rate-limit: 10 dəqiqədə max 3 göndəriş (OTP ilə eyni ədəd). Artıq təsdiqlənmiş email üçün
+  həm send, həm verify `EMAIL_VERIFICATION_ALREADY_VERIFIED` ilə rədd edilir.
+- **Profil UX** (`apps/public/.../BuyerProfileView.tsx`): email sahəsi saxlanılıbsa (draft deyil),
+  status bloku göstərilir — təsdiqlənibsə yaşıl "Təsdiqlənib" nişanı, deyilsə "Kod göndər" düyməsi
+  + inline 6-rəqəmli kod inputu + "Təsdiq et"/"Yenidən göndər". Test: 11 backend inteqrasiya testi
+  (`EmailVerificationServiceIntegrationTest`).
+- **Hələ tikilməyib (kiçik UX cilası, ayrı tapşırıq):** email sahəsi tamamilə BOŞ olanda
+  ayrıca dismissable "Email əlavə et ki, bildiriş al" bannerı; elan yaradıldıqdan sonrakı
+  "email əlavə etməmisiniz" qısa qeydi. Bunlar nudge-səviyyəli UX-dir, əsas verifikasiya axınına
+  bağlı deyil.
 
 ## 5. SMS provider
 
