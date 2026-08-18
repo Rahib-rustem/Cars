@@ -1,6 +1,7 @@
 package com.cars.auth.dto;
 
 import com.cars.common.ValidationMessages;
+import com.cars.common.ValidationPatterns;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -10,7 +11,7 @@ import lombok.Data;
 public class MobileOtpVerifyRequest {
 
     @NotBlank(message = ValidationMessages.REQUIRED)
-    @Pattern(regexp = "^\\+?[0-9]{7,15}$", message = ValidationMessages.PHONE)
+    @Pattern(regexp = ValidationPatterns.AZ_MOBILE_PHONE, message = ValidationMessages.PHONE)
     private String phone;
 
     @NotBlank(message = ValidationMessages.REQUIRED)
