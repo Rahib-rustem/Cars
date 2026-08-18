@@ -274,6 +274,13 @@ const ru: TranslationDictionary = {
   'admin.business.submittedAt': 'Время отправки',
   'admin.business.accountPhone': 'Мобильный номер аккаунта',
   'admin.business.accountEmail': 'Email аккаунта',
+  'admin.reports.title': 'Жалобы',
+  'admin.reports.car': 'Объявление',
+  'admin.reports.reporter': 'Заявитель',
+  'admin.reports.message': 'Сообщение',
+  'admin.reports.detailTitle': 'Жалоба №{{id}}',
+  'admin.reports.dismiss': 'Закрыть',
+  'admin.reports.dismissConfirm': 'Закрыть эту жалобу? Она будет удалена из списка.',
   'admin.dealers.brandAuthorization.pending': 'Ожидает',
   'admin.dealers.brandAuthorization.active': 'Одобрено',
   'admin.dealers.brandAuthorization.revoked': 'Отозвано',
@@ -858,6 +865,7 @@ const ru: TranslationDictionary = {
 
   'error.favorite.not_found':     'Избранное не найдено',
   'error.favorite.limit_reached': 'Достигнут лимит избранного (макс. 50)',
+  'error.listing_report.not_found': 'Жалоба не найдена',
 
   'nav.menu': 'Меню',
   'nav.closeMenu': 'Закрыть меню',

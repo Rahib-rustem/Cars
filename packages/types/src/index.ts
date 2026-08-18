@@ -669,6 +669,20 @@ export interface ImporterApplication {
   applicantEmail: string | null;
 }
 
+export interface ListingReport {
+  id: number;
+  message: string;
+  createdAt: string;
+  carId: number | null;
+  carMake: string | null;
+  carModel: string | null;
+  carSlug: string | null;
+  reporterId: number | null;
+  reporterName: string | null;
+  reporterEmail: string | null;
+  reporterPhone: string | null;
+}
+
 export interface AdminDealer {
   id: number;
   userId: number;

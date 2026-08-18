@@ -13,6 +13,7 @@ import {
   UserIcon,
   GridIcon,
   GlobeIcon,
+  AlertIcon,
 } from '@cars/ui/icons';
 import { hasPermissionKey } from '@/shared/utils/hasPermissionKey';
 import { isContentAdminPath } from './contentNav';
@@ -35,6 +36,7 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   { to: '/avtosalonlar', labelKey: 'admin.dealers.title', Icon: BuildingIcon, permission: 'dealers.read' },
   { to: '/idxalcilar', labelKey: 'admin.importers.title', Icon: GlobeIcon, permission: 'dealers.read' },
   { to: '/business-applications', labelKey: 'admin.business.title', Icon: ListIcon, permission: 'dealers.read' },
+  { to: '/reports', labelKey: 'admin.reports.title', Icon: AlertIcon, permission: 'reports.read' },
   { to: '/users', labelKey: 'admin.users.title', Icon: UsersIcon, permission: 'users.read' },
   { to: '/admin-users', labelKey: 'admin.staff.title', Icon: UserIcon, permission: 'admin_users.manage' },
   { to: '/statistics', labelKey: 'admin.stats.title', Icon: TrendingUpIcon, permission: 'statistics.read' },

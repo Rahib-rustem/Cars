@@ -4,8 +4,11 @@ import com.cars.car.Car;
 import com.cars.car.CarRepository;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
+import com.cars.report.dto.ListingReportResponse;
 import com.cars.user.User;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,5 +30,27 @@ public class ListingReportService {
                 .message(message.trim())
                 .build();
         listingReportRepository.save(report);
+    }
+
+    /** Admin review queue — newest first. A report disappears once dismissed; there is no
+     * separate "resolved" status to track (see docs/REPORTS.md §4). */
+    @Transactional(readOnly = true)
+    public Page<ListingReportResponse> listAll(Pageable pageable) {
+        return listingReportRepository.findAllByOrderByCreatedAtDesc(pageable)
+                .map(ListingReportResponse::from);
+    }
+
+    @Transactional(readOnly = true)
+    public long count() {
+        return listingReportRepository.count();
+    }
+
+    /** Admin has read/handled the report — removes it from the queue. */
+    @Transactional
+    public void dismiss(Long id) {
+        if (!listingReportRepository.existsById(id)) {
+            throw ApiErrors.notFound(ErrorCode.LISTING_REPORT_NOT_FOUND, "id", id);
+        }
+        listingReportRepository.deleteById(id);
     }
 }

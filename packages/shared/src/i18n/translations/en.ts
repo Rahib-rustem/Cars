@@ -288,6 +288,13 @@ const en: TranslationDictionary = {
   'admin.business.submittedAt': 'Submitted at',
   'admin.business.accountPhone': 'Account mobile number',
   'admin.business.accountEmail': 'Account email',
+  'admin.reports.title': 'Reports',
+  'admin.reports.car': 'Listing',
+  'admin.reports.reporter': 'Reporter',
+  'admin.reports.message': 'Message',
+  'admin.reports.detailTitle': 'Report #{{id}}',
+  'admin.reports.dismiss': 'Dismiss',
+  'admin.reports.dismissConfirm': 'Dismiss this report? It will be removed from the list.',
   'admin.dealers.brandAuthorization.pending': 'Pending',
   'admin.dealers.brandAuthorization.active': 'Approved',
   'admin.dealers.brandAuthorization.revoked': 'Revoked',
@@ -872,6 +879,7 @@ const en: TranslationDictionary = {
 
   'error.favorite.not_found':     'Favorite not found',
   'error.favorite.limit_reached': 'Favorites limit reached (max 50)',
+  'error.listing_report.not_found': 'Report not found',
 
   'dash.verify':    'Request verification',
   'dash.verify.nav': 'Become a salon',

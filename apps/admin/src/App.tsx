@@ -20,6 +20,9 @@ const DealersView    = lazy(() => import('./modules/dealers/views/DealersView').
 const BusinessApplicationsView = lazy(() =>
   import('./modules/dealers/views/BusinessApplicationsView').then((m) => ({ default: m.BusinessApplicationsView })),
 );
+const ReportsView = lazy(() =>
+  import('./modules/reports/views/ReportsView').then((m) => ({ default: m.ReportsView })),
+);
 const UsersView      = lazy(() => import('./modules/users/views/UsersView').then(m => ({ default: m.UsersView })));
 const StatisticsView = lazy(() => import('./modules/statistics/views/StatisticsView').then(m => ({ default: m.StatisticsView })));
 const RolesView        = lazy(() => import('./modules/roles/views/RolesView').then(m => ({ default: m.RolesView })));
@@ -100,6 +103,14 @@ function AppRoutes() {
             element={
               <ProtectedRoute requiredPermission="dealers.read">
                 <BusinessApplicationsView />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="reports"
+            element={
+              <ProtectedRoute requiredPermission="reports.read">
+                <ReportsView />
               </ProtectedRoute>
             }
           />

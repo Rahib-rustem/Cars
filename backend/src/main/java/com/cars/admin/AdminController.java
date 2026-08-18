@@ -8,6 +8,8 @@ import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.ImporterApplicationService;
 import com.cars.dealer.dto.ImporterApplicationResponse;
 import com.cars.dealer.dto.ImporterApplicationReviewRequest;
+import com.cars.report.ListingReportService;
+import com.cars.report.dto.ListingReportResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -28,6 +30,7 @@ public class AdminController {
     private final AdminService adminService;
     private final AdminPermissionService adminPermissionService;
     private final ImporterApplicationService importerApplicationService;
+    private final ListingReportService listingReportService;
 
     // ─────────────────────────────────────────────
     // CARS
@@ -226,6 +229,31 @@ public class AdminController {
             @AuthenticationPrincipal User admin
     ) {
         return ResponseEntity.ok(importerApplicationService.reject(id, request.reason(), admin));
+    }
+
+    // ─────────────────────────────────────────────
+    // LISTING REPORTS
+    // ─────────────────────────────────────────────
+
+    @GetMapping("/listing-reports")
+    @RequirePermission("reports.read")
+    public ResponseEntity<Page<ListingReportResponse>> getListingReports(
+            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
+    ) {
+        return ResponseEntity.ok(listingReportService.listAll(pageable));
+    }
+
+    @GetMapping("/listing-reports/count")
+    @RequirePermission("reports.read")
+    public ResponseEntity<java.util.Map<String, Long>> getListingReportsCount() {
+        return ResponseEntity.ok(java.util.Map.of("count", listingReportService.count()));
+    }
+
+    @DeleteMapping("/listing-reports/{id}")
+    @RequirePermission("reports.delete")
+    public ResponseEntity<Void> dismissListingReport(@PathVariable Long id) {
+        listingReportService.dismiss(id);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/dealers/{id}/brand-authorizations")

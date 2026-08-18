@@ -42,6 +42,7 @@ public enum ErrorCode {
     INQUIRY_OWN_LISTING("inquiry.own_listing"),
     FAVORITE_NOT_FOUND("favorite.not_found"),
     FAVORITES_LIMIT_REACHED("favorite.limit_reached"),
+    LISTING_REPORT_NOT_FOUND("listing_report.not_found"),
     MEDIA_NOT_FOUND("media.not_found"),
     ROLE_NOT_FOUND("role.not_found"),
     ADMIN_USER_NOT_FOUND("admin_user.not_found"),

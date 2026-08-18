@@ -29,19 +29,25 @@ istədiyi qədər şikayət yaza bilər.
 
 ---
 
-## 3. Admin baxış axını — **YOXDUR**
+## 3. Admin baxış axını
 
-`com.cars.admin` paketində `ListingReport`/`listing_reports` sözünə heç bir istinad tapılmadı.
-Yəni:
+**2026-08-18-də quruldu.** `ListingReportService.listAll(Pageable)`/`count()`/`dismiss(id)` +
+`AdminController` §"LISTING REPORTS" (`GET /api/admin/listing-reports`, `/count`,
+`DELETE /{id}`), yeni `reports.read`/`reports.delete` icazələri (`V68` — Super Admin və Moderator
+rollarına verilib). Admin panelində `apps/admin/src/modules/reports/views/ReportsView.tsx` —
+cədvəl (elan, şikayətçi, mesaj, tarix) + detal modalı + "Bağla" əməliyyatı, sidebar-da "Şikayətlər"
+(`/reports`, `reports.read` icazəsi ilə gated).
 
-- Şikayətlərə baxmaq üçün admin endpoint-i/UI-si **yoxdur**.
-- Şikayəti "həll edilib" kimi işarələmək, elana avtomatik təsir (gizlətmə, moderasiyaya
-  göndərmə) **yoxdur**.
-- Şikayətlər sadəcə cədvəldə yığılır, yeganə kod-səviyyəli təması hesab silinəndə
-  (`UserDataDeletionService.purgeUserData` → `listingReportRepository.deleteByReporterId`) baş
-  verir (bax `ACCOUNT.md` §3).
+**Qəsdən sadə saxlanılıb — status sütunu YOXDUR:** "Bağla" düyməsi sətri sadəcə silir
+(`listingReportRepository.deleteById`), ayrıca "OPEN"/"RESOLVED" state machine-i yoxdur. Kiçik,
+işlədikcə boşalan bir növbə üçün bu kifayətdir; həcm böyüsə status sütunu əlavə etmək ayrıca
+qərar/tapşırıqdır.
 
-Bu, **real, açıq bir boşluqdur** — istifadəçi şikayət göndərir, heç kim onu görmür.
+Elana avtomatik təsir (gizlətmə, moderasiyaya göndərmə) **hələ yoxdur** — admin şikayəti oxuyub
+lazım gələrsə əlanı əl ilə (mövcud approve/reject/archive endpoint-ləri ilə) idarə edir. Hesab
+silinəndə şikayətlərin təmizlənməsi əvvəlki kimi qalır
+(`UserDataDeletionService.purgeUserData` → `listingReportRepository.deleteByReporterId`, bax
+`ACCOUNT.md` §3).
 
 ---
 
@@ -72,19 +78,20 @@ yolu ilə heç kim ora çata bilmir.
 
 ## 5. Test örtüyü
 
-**Sıfır.** `ListingReportService`/`ListingReportController` üçün heç bir backend test
-tapılmadı, `backend/src/test/java/com/cars/report/` qovluğu mövcud deyil.
+**2026-08-18-də bağlandı.** `backend/src/test/java/com/cars/report/ListingReportServiceIntegrationTest.java`
+— 9 test, real DB-yə qarşı: `report()` (yaratma, trim, 404, çox-şikayətçi), `listAll`/`count`/
+`dismiss` (admin növbəsi, 404 dismiss-də), `deleteByReporterId`.
 
 ---
 
 ## 6. TODO — gələcək tapşırıqlar (hazırda təcili DEYİL, bax §4)
 
 Bu modul hələ istifadəçiyə göstərilmir (`ReportListingButton` şərh halındadır, SMS/OTP
-production-a hazır olmasını gözləyir — `MASTER.md` TODO-1). Ona görə aşağıdakılar **indi həll
-edilməli bug deyil, düymə geri açılmazdan ƏVVƏL görülməli gələcək tapşırıqlardır**:
+production-a hazır olmasını gözləyir — `MASTER.md` TODO-1). §3/§5-dəki əsas boşluqlar
+(admin baxış axını, test örtüyü) artıq bağlanıb — **düymə geri açılmazdan əvvəl** qalan yeganə
+maddə:
 
-- [ ] Admin-in şikayətlərə baxa biləcəyi bir növbə/UI qurulmalıdır (yeni `reports.read`/
-  `reports.manage` icazəsi ilə, `ADMIN.md` §1-dəki nümunəyə uyğun) — **`ReportListingButton`
-  geri açılmazdan əvvəl mütləq hazır olmalıdır**, əks halda eyni səssiz boşluq təkrarlanar.
-- [ ] Backend test örtüyü sıfırdır — `feedback-strict-test-coverage` standing qaydasına görə,
-  düymə geri açılanda test də yazılmalıdır.
+- [x] Admin-in şikayətlərə baxa biləcəyi bir növbə/UI — 2026-08-18-də quruldu, bax §3.
+- [x] Backend test örtüyü — 2026-08-18-də bağlandı, bax §5.
+- [ ] SMS/OTP production-a hazır olmalıdır ki, qonaq (login etməmiş) axını işləsin
+  (`MASTER.md` TODO-1) — bu, bu modulun deyil, auth-un məsuliyyətindədir.

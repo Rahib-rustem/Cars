@@ -294,6 +294,13 @@ const az = {
   'admin.business.submittedAt': 'Göndərilmə vaxtı',
   'admin.business.accountPhone': 'Hesab mobil nömrəsi',
   'admin.business.accountEmail': 'Hesab e-poçtu',
+  'admin.reports.title': 'Şikayətlər',
+  'admin.reports.car': 'Elan',
+  'admin.reports.reporter': 'Şikayətçi',
+  'admin.reports.message': 'Mesaj',
+  'admin.reports.detailTitle': 'Şikayət №{{id}}',
+  'admin.reports.dismiss': 'Bağla',
+  'admin.reports.dismissConfirm': 'Bu şikayəti bağlamaq istədiyinizə əminsiniz? Siyahıdan silinəcək.',
   'admin.dealers.brandAuthorization.pending': 'Gözləyir',
   'admin.dealers.brandAuthorization.active': 'Təsdiqlənib',
   'admin.dealers.brandAuthorization.revoked': 'Ləğv edilib',
@@ -884,6 +891,7 @@ const az = {
 
   'error.favorite.not_found':     'Sevimli tapılmadı',
   'error.favorite.limit_reached': 'Sevimlilər limitinə çatdınız (maks. 50)',
+  'error.listing_report.not_found': 'Şikayət tapılmadı',
 
   'dash.verify':    'Doğrulama tələb et',
   'dash.verify.nav': 'Salon ol',
