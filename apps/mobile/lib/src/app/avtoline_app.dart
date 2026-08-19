@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/core/settings/settings_providers.dart';
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
@@ -36,6 +37,7 @@ class _AvtolineAppState extends ConsumerState<AvtolineApp>
   }
 
   Future<void> _restoreAndStartNotifications() async {
+    unawaited(ref.read(appSettingsControllerProvider).initialize());
     final session = ref.read(sessionControllerProvider);
     await session.restore();
     if (!mounted) return;
@@ -94,13 +96,15 @@ class _AvtolineAppState extends ConsumerState<AvtolineApp>
   Widget build(BuildContext context) {
     final environment = ref.watch(appEnvironmentProvider);
     final router = ref.watch(appRouterProvider);
+    final settings = ref.watch(appSettingsControllerProvider);
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: !environment.isProduction,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.system,
+      themeMode: settings.themeMode,
+      locale: settings.localeOverride,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: _resolveLocale,

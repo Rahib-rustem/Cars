@@ -984,6 +984,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsOpenSettings => 'Open settings';
 
   @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLanguageSection => 'Language';
+
+  @override
+  String get settingsThemeSection => 'Appearance';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsAppVersion => 'Version';
+
+  @override
   String get telemetryConsentTitle => 'Share diagnostics';
 
   @override

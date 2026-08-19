@@ -90,6 +90,12 @@ class ProfileScreen extends ConsumerWidget {
                   title: context.l10n.profilePersonalSection,
                   onTap: () => const PersonalProfileRoute().push<void>(context),
                 ),
+                const SizedBox(height: AppSpacing.xs),
+                _DealerToolCard(
+                  icon: Icons.settings_outlined,
+                  title: context.l10n.settingsTitle,
+                  onTap: () => const SettingsRoute().push<void>(context),
+                ),
               ] else
                 _LoadError(onRetry: controller.load),
               if (controller.failure case final failure?) ...[

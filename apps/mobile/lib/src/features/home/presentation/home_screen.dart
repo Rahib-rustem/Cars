@@ -5,9 +5,6 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
-import 'package:avtoline_mobile/src/features/notifications/application/push_lifecycle_coordinator.dart';
-import 'package:avtoline_mobile/src/features/notifications/domain/push_permission.dart';
-import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_providers.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_unread_badge_controller.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
@@ -100,10 +97,11 @@ class HomeScreen extends ConsumerWidget {
                             onTap: () =>
                                 const ProfileRoute().push<void>(context),
                           ),
-                          _PushPermissionTile(
-                            coordinator: ref.read(
-                              pushLifecycleCoordinatorProvider,
-                            ),
+                          _QuickActionTile(
+                            icon: Icons.settings_outlined,
+                            label: context.l10n.settingsTitle,
+                            onTap: () =>
+                                const SettingsRoute().push<void>(context),
                           ),
                         ],
                       )
@@ -148,38 +146,6 @@ class _NotificationBell extends ConsumerWidget {
   }
 }
 
-/// Folds into the same grid as the other quick-action tiles — the shape
-/// (icon + short label) stays identical across all three permission states,
-/// only the icon/label/tap target change.
-class _PushPermissionTile extends ConsumerWidget {
-  const _PushPermissionTile({required this.coordinator});
-
-  final PushLifecycleCoordinator coordinator;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      ValueListenableBuilder<PushPermission?>(
-        valueListenable: coordinator.status,
-        builder: (context, permission, _) => switch (permission) {
-          PushPermission.authorized || PushPermission.provisional =>
-            _QuickActionTile(
-              icon: Icons.notifications_active_outlined,
-              label: context.l10n.notificationsEnabled,
-              onTap: null,
-            ),
-          PushPermission.denied => _QuickActionTile(
-            icon: Icons.notifications_off_outlined,
-            label: context.l10n.notificationsOpenSettings,
-            onTap: () => ref.read(appSettingsLauncherProvider).open(),
-          ),
-          PushPermission.notDetermined || null => _QuickActionTile(
-            icon: Icons.notifications_outlined,
-            label: context.l10n.notificationsEnable,
-            onTap: coordinator.enable,
-          ),
-        },
-      );
-}
 
 class _QuickActionTile extends StatelessWidget {
   const _QuickActionTile({

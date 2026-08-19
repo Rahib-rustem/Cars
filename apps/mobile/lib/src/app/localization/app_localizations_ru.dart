@@ -986,6 +986,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notificationsOpenSettings => 'Открыть настройки';
 
   @override
+  String get settingsTitle => 'Настройки';
+
+  @override
+  String get settingsLanguageSection => 'Язык';
+
+  @override
+  String get settingsThemeSection => 'Оформление';
+
+  @override
+  String get settingsThemeSystem => 'Системная';
+
+  @override
+  String get settingsThemeLight => 'Светлая';
+
+  @override
+  String get settingsThemeDark => 'Тёмная';
+
+  @override
+  String get settingsAppVersion => 'Версия';
+
+  @override
   String get telemetryConsentTitle => 'Отправлять диагностику';
 
   @override

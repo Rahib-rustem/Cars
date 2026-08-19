@@ -13,6 +13,7 @@ import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_sc
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiry_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_screen.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/personal_profile_screen.dart';
+import 'package:avtoline_mobile/src/features/settings/presentation/settings_screen.dart';
 import 'package:avtoline_mobile/src/features/legal/presentation/legal_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_screen.dart';
@@ -206,6 +207,15 @@ class PersonalProfileRoute extends GoRouteData with $PersonalProfileRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const PersonalProfileScreen();
+}
+
+@TypedGoRoute<SettingsRoute>(path: '/settings')
+class SettingsRoute extends GoRouteData with $SettingsRoute {
+  const SettingsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SettingsScreen();
 }
 
 @TypedGoRoute<LegalRoute>(path: '/legal')

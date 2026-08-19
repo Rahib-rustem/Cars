@@ -1960,6 +1960,48 @@ abstract class AppLocalizations {
   /// **'Tənzimləmələri aç'**
   String get notificationsOpenSettings;
 
+  /// No description provided for @settingsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Tənzimləmələr'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguageSection.
+  ///
+  /// In az, this message translates to:
+  /// **'Dil'**
+  String get settingsLanguageSection;
+
+  /// No description provided for @settingsThemeSection.
+  ///
+  /// In az, this message translates to:
+  /// **'Görünüş'**
+  String get settingsThemeSection;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In az, this message translates to:
+  /// **'Sistem'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In az, this message translates to:
+  /// **'İşıqlı'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaranlıq'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsAppVersion.
+  ///
+  /// In az, this message translates to:
+  /// **'Versiya'**
+  String get settingsAppVersion;
+
   /// No description provided for @telemetryConsentTitle.
   ///
   /// In az, this message translates to:

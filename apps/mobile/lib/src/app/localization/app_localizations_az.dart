@@ -980,6 +980,27 @@ class AppLocalizationsAz extends AppLocalizations {
   String get notificationsOpenSettings => 'Tənzimləmələri aç';
 
   @override
+  String get settingsTitle => 'Tənzimləmələr';
+
+  @override
+  String get settingsLanguageSection => 'Dil';
+
+  @override
+  String get settingsThemeSection => 'Görünüş';
+
+  @override
+  String get settingsThemeSystem => 'Sistem';
+
+  @override
+  String get settingsThemeLight => 'İşıqlı';
+
+  @override
+  String get settingsThemeDark => 'Qaranlıq';
+
+  @override
+  String get settingsAppVersion => 'Versiya';
+
+  @override
   String get telemetryConsentTitle => 'Diaqnostika məlumatlarını paylaş';
 
   @override
