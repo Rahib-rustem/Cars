@@ -74,6 +74,13 @@ final class ListingMediaCoordinator extends ChangeNotifier {
     });
   }
 
+  Future<void> recordVideo() async {
+    await _pick(() async {
+      final value = await _picker.recordVideo();
+      return value == null ? const [] : [value];
+    });
+  }
+
   Future<void> upload(String localId) async {
     await uploads.upload(localId);
     await _persistDraft();

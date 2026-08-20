@@ -1240,7 +1240,13 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingMediaGallery => 'Qalereyadan seç';
 
   @override
-  String get listingMediaVideo => 'Video seç';
+  String get listingMediaVideo => 'Video';
+
+  @override
+  String get listingMediaGalleryVideo => 'Qalereya';
+
+  @override
+  String get listingMediaRecordVideo => 'Video çək';
 
   @override
   String get listingMediaPhotoWarning =>
@@ -1270,7 +1276,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingMediaPermissionDenied =>
-      'Kamera və ya foto icazəsi verilməyib. Cihaz ayarlarından icazəni aktiv edin.';
+      'Kamera, mikrofon və ya foto icazəsi verilməyib. Cihaz ayarlarından icazəni aktiv edin.';
 
   @override
   String get listingMediaPickerError => 'Media seçmək mümkün olmadı.';

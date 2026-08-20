@@ -6,4 +6,6 @@ abstract interface class ListingMediaPicker {
   Future<ListingMediaAsset?> takePhoto();
 
   Future<ListingMediaAsset?> pickVideo();
+
+  Future<ListingMediaAsset?> recordVideo();
 }

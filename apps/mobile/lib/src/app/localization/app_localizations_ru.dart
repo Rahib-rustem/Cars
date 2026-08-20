@@ -1245,7 +1245,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingMediaGallery => 'Выбрать из галереи';
 
   @override
-  String get listingMediaVideo => 'Выбрать видео';
+  String get listingMediaVideo => 'Видео';
+
+  @override
+  String get listingMediaGalleryVideo => 'Галерея';
+
+  @override
+  String get listingMediaRecordVideo => 'Снять видео';
 
   @override
   String get listingMediaPhotoWarning =>
@@ -1275,7 +1281,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingMediaPermissionDenied =>
-      'Доступ к камере или фото запрещён. Разрешите доступ в настройках устройства.';
+      'Доступ к камере, микрофону или фото запрещён. Разрешите доступ в настройках устройства.';
 
   @override
   String get listingMediaPickerError => 'Не удалось выбрать медиафайл.';

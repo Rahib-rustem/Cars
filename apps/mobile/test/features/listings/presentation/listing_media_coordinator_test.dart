@@ -77,77 +77,71 @@ void main() {
     },
   );
 
-  test(
-    'an authenticated author auto-uploads a photo the moment it is picked, '
-    'without waiting for a separate upload tap',
-    () async {
-      final form = ListingFormController(
-        ownerId: 42,
-        catalog: const _Catalog(),
-        drafts: _Drafts(),
-      );
-      final coordinator = ListingMediaCoordinator(
-        ownerId: 42,
-        form: form,
-        uploads: ListingMediaController(_Uploader()),
-        picker: _Picker([_asset]),
-        files: _Files(),
-        isAnonymous: false,
-      );
-      await coordinator.initialize();
+  test('an authenticated author auto-uploads a photo the moment it is picked, '
+      'without waiting for a separate upload tap', () async {
+    final form = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    final coordinator = ListingMediaCoordinator(
+      ownerId: 42,
+      form: form,
+      uploads: ListingMediaController(_Uploader()),
+      picker: _Picker([_asset]),
+      files: _Files(),
+      isAnonymous: false,
+    );
+    await coordinator.initialize();
 
-      await coordinator.pickGallery();
+    await coordinator.pickGallery();
 
-      expect(
-        coordinator.uploads.items.single.status,
-        ListingMediaUploadStatus.uploaded,
-      );
-      expect(
-        coordinator.uploads.items.single.uploaded?.publicUrl,
-        'https://media/1.jpg',
-      );
-    },
-  );
+    expect(
+      coordinator.uploads.items.single.status,
+      ListingMediaUploadStatus.uploaded,
+    );
+    expect(
+      coordinator.uploads.items.single.uploaded?.publicUrl,
+      'https://media/1.jpg',
+    );
+  });
 
-  test(
-    'a guest author (no session yet) gets a brief simulated preloader on '
-    'pick instead of a real upload, matching web',
-    () async {
-      final form = ListingFormController(
-        ownerId: 42,
-        catalog: const _Catalog(),
-        drafts: _Drafts(),
-      );
-      final coordinator = ListingMediaCoordinator(
-        ownerId: 42,
-        form: form,
-        uploads: ListingMediaController(_Uploader()),
-        picker: _Picker([_asset]),
-        files: _Files(),
-        isAnonymous: true,
-      );
-      await coordinator.initialize();
+  test('a guest author (no session yet) gets a brief simulated preloader on '
+      'pick instead of a real upload, matching web', () async {
+    final form = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    final coordinator = ListingMediaCoordinator(
+      ownerId: 42,
+      form: form,
+      uploads: ListingMediaController(_Uploader()),
+      picker: _Picker([_asset]),
+      files: _Files(),
+      isAnonymous: true,
+    );
+    await coordinator.initialize();
 
-      final pick = coordinator.pickGallery();
-      // Mid-flight, before the simulated delay elapses: already showing
-      // the same preloader a real upload would use.
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      expect(
-        coordinator.uploads.items.single.status,
-        ListingMediaUploadStatus.uploading,
-      );
+    final pick = coordinator.pickGallery();
+    // Mid-flight, before the simulated delay elapses: already showing
+    // the same preloader a real upload would use.
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(
+      coordinator.uploads.items.single.status,
+      ListingMediaUploadStatus.uploading,
+    );
 
-      await pick;
+    await pick;
 
-      // Settles back to queued — nothing was actually sent anywhere, so
-      // there's no auth to upload against yet.
-      expect(
-        coordinator.uploads.items.single.status,
-        ListingMediaUploadStatus.queued,
-      );
-      expect(coordinator.uploads.items.single.uploaded, isNull);
-    },
-  );
+    // Settles back to queued — nothing was actually sent anywhere, so
+    // there's no auth to upload against yet.
+    expect(
+      coordinator.uploads.items.single.status,
+      ListingMediaUploadStatus.queued,
+    );
+    expect(coordinator.uploads.items.single.uploaded, isNull);
+  });
 
   testWidgets('media controls and queue render without overflow at 320px', (
     tester,
@@ -348,51 +342,50 @@ void main() {
     },
   );
 
-  testWidgets(
-    'only the first photo gets the primary-photo badge',
-    (tester) async {
-      final form = ListingFormController(
-        ownerId: 42,
-        catalog: const _Catalog(),
-        drafts: _Drafts(),
-      );
-      final coordinator = ListingMediaCoordinator(
-        ownerId: 42,
-        form: form,
-        uploads: ListingMediaController(_Uploader()),
-        picker: _Picker([_asset, _secondAsset]),
-        files: _Files(),
-        isAnonymous: false,
-      );
-      await coordinator.initialize();
-      // Not a bare await: the coordinator now pads a real upload out to
-      // a minimum visible duration (see ListingMediaCoordinator._pick),
-      // a genuine Future.delayed that needs flutter_test's fake clock
-      // explicitly elapsed past it — nothing pumps while stuck on a
-      // direct `await`, so the timer would never fire.
-      final pick = coordinator.pickGallery();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 1600));
-      await pick;
+  testWidgets('only the first photo gets the primary-photo badge', (
+    tester,
+  ) async {
+    final form = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    final coordinator = ListingMediaCoordinator(
+      ownerId: 42,
+      form: form,
+      uploads: ListingMediaController(_Uploader()),
+      picker: _Picker([_asset, _secondAsset]),
+      files: _Files(),
+      isAnonymous: false,
+    );
+    await coordinator.initialize();
+    // Not a bare await: the coordinator now pads a real upload out to
+    // a minimum visible duration (see ListingMediaCoordinator._pick),
+    // a genuine Future.delayed that needs flutter_test's fake clock
+    // explicitly elapsed past it — nothing pumps while stuck on a
+    // direct `await`, so the timer would never fire.
+    final pick = coordinator.pickGallery();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1600));
+    await pick;
 
-      await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('az'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: ListingMediaSection(coordinator: coordinator),
-            ),
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('az'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ListingMediaSection(coordinator: coordinator),
           ),
         ),
-      );
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      expect(find.text('Əsas şəkil'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    },
-  );
+    expect(find.text('Əsas şəkil'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'long-press-dragging a photo tile onto another reorders the images, '
@@ -447,9 +440,7 @@ void main() {
 
       final secondTile = find.byKey(const ValueKey('2'));
       final firstTile = find.byKey(const ValueKey('1'));
-      final gesture = await tester.startGesture(
-        tester.getCenter(secondTile),
-      );
+      final gesture = await tester.startGesture(tester.getCenter(secondTile));
       await tester.pump(const Duration(milliseconds: 600));
       await gesture.moveTo(tester.getCenter(firstTile));
       await tester.pump();
@@ -459,7 +450,8 @@ void main() {
       expect(
         coordinator.uploads.items.map((item) => item.asset.localId).toList(),
         ['2', '1'],
-        reason: 'dropping the second tile onto the first moves it there, '
+        reason:
+            'dropping the second tile onto the first moves it there, '
             'same as web drag-to-reorder',
       );
       expect(find.text('Əsas şəkil'), findsOneWidget);
@@ -498,6 +490,9 @@ final class _Picker implements ListingMediaPicker {
       error == null ? values : _throw();
   @override
   Future<ListingMediaAsset?> pickVideo() async =>
+      error == null ? values.firstOrNull : _throw();
+  @override
+  Future<ListingMediaAsset?> recordVideo() async =>
       error == null ? values.firstOrNull : _throw();
   @override
   Future<ListingMediaAsset?> takePhoto() async =>
@@ -578,11 +573,14 @@ final class _Catalog implements ListingCatalogRepository {
   Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
     final result = await getMakes();
     return switch (result) {
-      Success(value: final loaded) =>
-        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
       Failure(failure: final f) => Failure(f),
     };
   }
+
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
       const Success([]);

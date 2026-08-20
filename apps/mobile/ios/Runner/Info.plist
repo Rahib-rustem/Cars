@@ -44,7 +44,9 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Elanınıza avtomobil şəkli əlavə etmək üçün kameradan istifadə olunur.</string>
+	<string>Elanınıza avtomobil şəkli və videosu əlavə etmək üçün kameradan istifadə olunur.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Elan üçün video çəkərkən səs yazmaq üçün mikrofondan istifadə olunur.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Elanınıza seçdiyiniz avtomobil şəkillərini əlavə etmək üçün foto kitabxanasına giriş tələb olunur.</string>
 	<key>UIApplicationSceneManifest</key>

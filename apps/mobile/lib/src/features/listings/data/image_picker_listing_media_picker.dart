@@ -27,6 +27,15 @@ final class ImagePickerListingMediaPicker implements ListingMediaPicker {
     return file == null ? null : _map(file, ListingMediaType.video);
   }
 
+  @override
+  Future<ListingMediaAsset?> recordVideo() async {
+    final file = await _picker.pickVideo(
+      source: ImageSource.camera,
+      maxDuration: const Duration(seconds: 90),
+    );
+    return file == null ? null : _map(file, ListingMediaType.video);
+  }
+
   Future<ListingMediaAsset> _map(XFile file, ListingMediaType type) async {
     // The OS hands `image_picker` a fresh temp copy at a brand new path
     // every time, even for the exact same photo re-picked from the same

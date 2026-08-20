@@ -1243,7 +1243,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingMediaGallery => 'Choose from gallery';
 
   @override
-  String get listingMediaVideo => 'Choose video';
+  String get listingMediaVideo => 'Video';
+
+  @override
+  String get listingMediaGalleryVideo => 'Gallery';
+
+  @override
+  String get listingMediaRecordVideo => 'Record video';
 
   @override
   String get listingMediaPhotoWarning =>
@@ -1273,7 +1279,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingMediaPermissionDenied =>
-      'Camera or photo access was denied. Enable access in device settings.';
+      'Camera, microphone, or photo access was denied. Enable access in device settings.';
 
   @override
   String get listingMediaPickerError => 'Media could not be selected.';

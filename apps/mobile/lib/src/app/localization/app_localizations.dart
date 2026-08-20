@@ -2449,8 +2449,20 @@ abstract class AppLocalizations {
   /// No description provided for @listingMediaVideo.
   ///
   /// In az, this message translates to:
-  /// **'Video seç'**
+  /// **'Video'**
   String get listingMediaVideo;
+
+  /// No description provided for @listingMediaGalleryVideo.
+  ///
+  /// In az, this message translates to:
+  /// **'Qalereya'**
+  String get listingMediaGalleryVideo;
+
+  /// No description provided for @listingMediaRecordVideo.
+  ///
+  /// In az, this message translates to:
+  /// **'Video çək'**
+  String get listingMediaRecordVideo;
 
   /// No description provided for @listingMediaPhotoWarning.
   ///
@@ -2497,7 +2509,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingMediaPermissionDenied.
   ///
   /// In az, this message translates to:
-  /// **'Kamera və ya foto icazəsi verilməyib. Cihaz ayarlarından icazəni aktiv edin.'**
+  /// **'Kamera, mikrofon və ya foto icazəsi verilməyib. Cihaz ayarlarından icazəni aktiv edin.'**
   String get listingMediaPermissionDenied;
 
   /// No description provided for @listingMediaPickerError.

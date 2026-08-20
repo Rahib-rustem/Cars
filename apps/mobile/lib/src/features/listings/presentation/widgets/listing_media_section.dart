@@ -46,6 +46,9 @@ class ListingMediaSection extends StatelessWidget {
         .toList();
     final canAddImage =
         !coordinator.picking && images.length < ListingMediaAsset.maximumImages;
+    final hasVideo = uploads.items.any(
+      (item) => item.asset.type == ListingMediaType.video,
+    );
     final angleLabels = [
       context.l10n.listingMediaAngleFront,
       context.l10n.listingMediaAngleRear,
@@ -160,10 +163,25 @@ class ListingMediaSection extends StatelessWidget {
           text: context.l10n.listingMediaVideoGuidance,
         ),
         const SizedBox(height: AppSpacing.sm),
-        OutlinedButton.icon(
-          onPressed: coordinator.picking ? null : coordinator.pickVideo,
-          icon: const Icon(Icons.video_library_outlined),
-          label: Text(context.l10n.listingMediaVideo),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            OutlinedButton.icon(
+              onPressed: coordinator.picking || hasVideo
+                  ? null
+                  : coordinator.pickVideo,
+              icon: const Icon(Icons.video_library_outlined),
+              label: Text(context.l10n.listingMediaGalleryVideo),
+            ),
+            OutlinedButton.icon(
+              onPressed: coordinator.picking || hasVideo
+                  ? null
+                  : coordinator.recordVideo,
+              icon: const Icon(Icons.videocam_outlined),
+              label: Text(context.l10n.listingMediaRecordVideo),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
