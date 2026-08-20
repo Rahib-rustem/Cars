@@ -199,7 +199,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
           </h1>
         </header>
 
-        <div className="grid gap-8 lg:grid-cols-7">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-7">
           <div className="lg:col-span-4">
             {galleryItems.length > 0 ? (
               <div className={cn('relative', isSold && '[&_img]:grayscale [&_video]:grayscale')}>
