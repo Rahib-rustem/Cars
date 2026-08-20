@@ -121,10 +121,11 @@ export function FavoritesView() {
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {displayPage.content.map((car) => (
+            {displayPage.content.map((car, index) => (
               <CarCard
                 key={car.id}
                 car={car}
+                priority={index < 4}
                 onFavoriteChange={(favorited) => {
                   if (!favorited) handleFavoriteRemoved();
                 }}

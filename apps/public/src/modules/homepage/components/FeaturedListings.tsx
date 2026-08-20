@@ -34,7 +34,9 @@ export async function FeaturedListings() {
         </div>
       ) : (
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {cars.map((car) => <CarCard key={car.id} car={car} />)}
+          {cars.map((car, index) => (
+            <CarCard key={car.id} car={car} priority={index < 4} />
+          ))}
         </div>
       )}
     </section>
