@@ -106,6 +106,40 @@ class MediaServiceValidationTest {
         assertEquals(ErrorCode.MEDIA_VIDEO_TOO_LARGE, ex.getErrorCode());
     }
 
+    @Test
+    void presign_exactImageLimit_acceptsAllSupportedFormats() {
+        for (String contentType : new String[]{"image/jpeg", "image/png", "image/webp"}) {
+            PresignResponse response = mediaService.createPresignedUpload(
+                    TEST_USER_ID, imageRequest(contentType, ListingMediaLimits.MAX_IMAGE_BYTES));
+            assertNotNull(response.getUploadUrl());
+        }
+    }
+
+    @Test
+    void presign_exactVideoLimit_acceptsMp4AndMov() {
+        for (String contentType : new String[]{"video/mp4", "video/quicktime"}) {
+            PresignRequest request = new PresignRequest();
+            request.setFilename(contentType.equals("video/mp4") ? "clip.mp4" : "clip.mov");
+            request.setContentType(contentType);
+            request.setMediaType("VIDEO");
+            request.setFileSize(ListingMediaLimits.MAX_VIDEO_BYTES);
+
+            PresignResponse response = mediaService.createPresignedUpload(TEST_USER_ID, request);
+            assertNotNull(response.getUploadUrl());
+        }
+    }
+
+    @Test
+    void presign_unknownMediaType_rejectedInsteadOfTreatedAsImage() {
+        PresignRequest request = imageRequest("image/jpeg", 1024L);
+        request.setMediaType("AUDIO");
+
+        ApiException ex = assertThrows(ApiException.class,
+                () -> mediaService.createPresignedUpload(TEST_USER_ID, request));
+
+        assertEquals(ErrorCode.MEDIA_UNSUPPORTED_TYPE, ex.getErrorCode());
+    }
+
     // ─── confirmUpload gate: URL trust boundary ─────────────────────────────
 
     @Test

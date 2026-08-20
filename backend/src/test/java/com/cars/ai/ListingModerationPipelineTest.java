@@ -121,7 +121,7 @@ class ListingModerationPipelineTest {
 
     private static PolicyModerationResult policyResult(ModerationDecision decision, String confidence) {
         return new PolicyModerationResult(
-                decision, new BigDecimal(confidence), "gemini_flash",
+                decision, confidence == null ? null : new BigDecimal(confidence), "gemini_flash",
                 decision == ModerationDecision.REJECT ? "Elan qaydalara uyğun deyil" : null,
                 List.of(), "{}", 100, 50, BigDecimal.ZERO, 500, true);
     }
@@ -196,6 +196,79 @@ class ListingModerationPipelineTest {
         Car result = moderationService.moderateAfterSubmit(car);
 
         assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+    }
+
+    @Test
+    void aiApprove_missingConfidence_neverAutoPublishesEvenForTrusted() {
+        givenSafetyClean();
+        when(geminiModerationClient.moderate(any(Car.class)))
+                .thenReturn(policyResult(ModerationDecision.APPROVE, null));
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+    }
+
+    @Test
+    void aiReview_neverAutoPublishesEvenForTrusted() {
+        givenSafetyClean();
+        when(geminiModerationClient.moderate(any(Car.class)))
+                .thenReturn(policyResult(ModerationDecision.REVIEW, "0.90"));
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        assertEquals(ModerationDecision.REVIEW.name(), result.getModerationDecision());
+    }
+
+    @Test
+    void unverifiedVideo_neverAutoPublishesEvenWhenProviderApprovesTrustedSeller() {
+        givenSafetyClean();
+        PolicyModerationResult approvedButVideoBlind = new PolicyModerationResult(
+                ModerationDecision.APPROVE, new BigDecimal("0.95"), "gemini_flash",
+                null, List.of("VIDEO_UNVERIFIED"), "{}", 100, 50,
+                BigDecimal.ZERO, 500, true);
+        when(geminiModerationClient.moderate(any(Car.class)))
+                .thenReturn(approvedButVideoBlind);
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        assertEquals(ModerationDecision.REVIEW.name(), result.getModerationDecision());
+    }
+
+    @Test
+    void textOnlyFallbackApprove_neverAutoPublishesTrustedSeller() {
+        givenSafetyClean();
+        when(geminiModerationClient.moderate(any(Car.class)))
+                .thenReturn(PolicyModerationResult.unavailable("gemini_flash", "quota"));
+        PolicyModerationResult textOnlyApprove = new PolicyModerationResult(
+                ModerationDecision.APPROVE, new BigDecimal("0.99"), "fallback_gpt",
+                null, List.of(), "{}", 100, 50, BigDecimal.ZERO, 500, true);
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
+                .thenReturn(textOnlyApprove);
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        assertEquals(ModerationDecision.REVIEW.name(), result.getModerationDecision());
+    }
+
+    @Test
+    void aiReject_rejectsTrustedSellerToo() {
+        givenSafetyClean();
+        when(geminiModerationClient.moderate(any(Car.class)))
+                .thenReturn(policyResult(ModerationDecision.REJECT, "0.95"));
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.REJECTED, result.getStatus());
+        assertEquals(ModerationDecision.REJECT.name(), result.getModerationDecision());
     }
 
     @Test

@@ -130,6 +130,9 @@ public class MediaService {
     public PresignResponse createPresignedUpload(Long userId, PresignRequest request) {
         String contentType = request.getContentType() != null ? request.getContentType() : "image/jpeg";
         String mediaType = request.getMediaType() != null ? request.getMediaType().trim().toUpperCase() : "IMAGE";
+        if (!Set.of("IMAGE", "VIDEO", "DOCUMENT").contains(mediaType)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
         boolean isVideo = "VIDEO".equals(mediaType);
         boolean isDocument = "DOCUMENT".equals(mediaType);
 

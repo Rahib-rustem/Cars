@@ -2,6 +2,7 @@ package com.cars.ai;
 
 import com.cars.car.Car;
 import com.cars.media.CarMedia;
+import com.cars.media.ListingMediaLimits;
 import com.cars.media.MediaType;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -28,8 +29,11 @@ public class GeminiModerationClient {
 
     private static final BigDecimal INPUT_PER_M = new BigDecimal("0.30");
     private static final BigDecimal OUTPUT_PER_M = new BigDecimal("2.50");
-    private static final int MAX_IMAGES = 6;
-    private static final int MAX_IMAGE_BYTES = 1_500_000;
+    /** One all-photo contact sheet plus two detailed photos keeps cost bounded. */
+    private static final int MAX_DETAIL_IMAGES = 2;
+    private static final int MIN_ATTACHED_IMAGES = 3;
+    /** Source upload limit; every selected image is resized before it reaches Gemini. */
+    private static final int MAX_SOURCE_IMAGE_BYTES = (int) ListingMediaLimits.MAX_IMAGE_BYTES;
     /** Inline video for Gemini; larger files are skipped and force REVIEW. */
     private static final int MAX_VIDEO_BYTES = 8_000_000;
 
@@ -64,21 +68,64 @@ public class GeminiModerationClient {
 
             List<String> imageUrls = media.stream()
                     .filter(m -> m.getMediaType() == MediaType.IMAGE)
-                    .sorted((a, b) -> Boolean.compare(b.isPrimary(), a.isPrimary()))
+                    .sorted((a, b) -> {
+                        int primary = Boolean.compare(b.isPrimary(), a.isPrimary());
+                        int aOrder = a.getDisplayOrder() == null ? 0 : a.getDisplayOrder();
+                        int bOrder = b.getDisplayOrder() == null ? 0 : b.getDisplayOrder();
+                        return primary != 0 ? primary : Integer.compare(aOrder, bOrder);
+                    })
                     .map(CarMedia::getUrl)
                     .filter(u -> u != null && !u.isBlank())
-                    .limit(MAX_IMAGES)
                     .toList();
 
+            List<GeminiMediaPreprocessor.PreparedImage> preparedImages = new ArrayList<>();
             for (String url : imageUrls) {
-                byte[] bytes = fetchBytes(url, MAX_IMAGE_BYTES);
-                if (bytes == null || bytes.length == 0) {
+                byte[] source = fetchBytes(url, MAX_SOURCE_IMAGE_BYTES);
+                GeminiMediaPreprocessor.PreparedImage prepared = source == null
+                        ? null
+                        : GeminiMediaPreprocessor.prepareImage(source);
+                if (prepared == null) {
                     continue;
                 }
-                Map<String, Object> inline = new HashMap<>();
-                inline.put("mime_type", guessImageMime(url));
-                inline.put("data", Base64.getEncoder().encodeToString(bytes));
-                parts.add(Map.of("inline_data", inline));
+                preparedImages.add(prepared);
+            }
+
+            // Every uploaded photo must be inspectable before a trusted seller can be
+            // auto-approved. A single failed download/decoding therefore forces REVIEW.
+            GeminiMediaPreprocessor.PreparedImage contactSheet =
+                    GeminiMediaPreprocessor.prepareContactSheet(preparedImages);
+            if (preparedImages.size() != imageUrls.size() || contactSheet == null) {
+                log.warn("Gemini moderation skipped for listing {}: prepared {}/{} images",
+                        car.getId(), preparedImages.size(), imageUrls.size());
+                return PolicyModerationResult.unavailable(
+                        "gemini_flash",
+                        "MEDIA_PREPROCESSING_FAILED: prepared=" + preparedImages.size()
+                                + "/" + imageUrls.size()
+                );
+            }
+
+            int attachedImages = 0;
+            // The numbered sheet contains all 3-25 photos, including any unrelated image
+            // hidden late in the gallery.
+            parts.add(inlineImagePart(contactSheet));
+            attachedImages++;
+            // Add the primary/front photos in more detail for make/model identification.
+            for (GeminiMediaPreprocessor.PreparedImage prepared : preparedImages.stream()
+                    .limit(MAX_DETAIL_IMAGES).toList()) {
+                parts.add(inlineImagePart(prepared));
+                attachedImages++;
+            }
+
+            // Never ask the model to infer MIN_IMAGES from an attachment failure. The listing
+            // already passed the database rule; a media preparation outage belongs in manual
+            // review, not in an automatic seller rejection.
+            if (attachedImages < MIN_ATTACHED_IMAGES) {
+                log.warn("Gemini moderation skipped for listing {}: attached {}/{} required images",
+                        car.getId(), attachedImages, MIN_ATTACHED_IMAGES);
+                return PolicyModerationResult.unavailable(
+                        "gemini_flash",
+                        "MEDIA_PREPROCESSING_FAILED: attached=" + attachedImages
+                );
             }
 
             if (videoPresent) {
@@ -171,11 +218,12 @@ public class GeminiModerationClient {
         }
     }
 
-    private static String guessImageMime(String url) {
-        String lower = url.toLowerCase();
-        if (lower.contains(".png")) return "image/png";
-        if (lower.contains(".webp")) return "image/webp";
-        return "image/jpeg";
+    private static Map<String, Object> inlineImagePart(
+            GeminiMediaPreprocessor.PreparedImage prepared) {
+        Map<String, Object> inline = new HashMap<>();
+        inline.put("mime_type", prepared.mimeType());
+        inline.put("data", Base64.getEncoder().encodeToString(prepared.bytes()));
+        return Map.of("inline_data", inline);
     }
 
     private static String guessVideoMime(String url) {
@@ -296,7 +344,10 @@ public class GeminiModerationClient {
                 all posting rules above are satisfied.
                 Never write the words AI, Gemini, OpenAI, or "avtomatik" in messageAz.
 
-                Listing media: images attached below; videoPresent=%s
+                Listing media: the FIRST attached image is a numbered contact sheet containing
+                EVERY uploaded photo. You MUST inspect every numbered tile; one unrelated,
+                mismatching, screenshot, or prohibited tile is enough to REJECT. The following
+                attachments are detailed views of the first/primary photos. videoPresent=%s
                 Listing:
                 make=%s model=%s year=%s price=%s mileage=%s fuel=%s transmission=%s
                 color=%s body=%s location=%s vin=%s

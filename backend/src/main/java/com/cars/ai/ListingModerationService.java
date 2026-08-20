@@ -147,8 +147,10 @@ public class ListingModerationService {
                     policy.confidence(), policy.reasonCodes(), policy.rawJson());
         }
 
-        boolean lowConfidence = policy.confidence() != null
-                && policy.confidence().compareTo(new BigDecimal("0.55")) < 0;
+        // Missing confidence is not confidence. A malformed/partial provider APPROVE must
+        // never be enough to publish a trusted seller's listing automatically.
+        boolean lowConfidence = policy.confidence() == null
+                || policy.confidence().compareTo(new BigDecimal("0.55")) < 0;
         boolean unverifiedVideo = policy.reasonCodes() != null
                 && policy.reasonCodes().stream().anyMatch(c ->
                 c != null && c.equalsIgnoreCase("VIDEO_UNVERIFIED"));

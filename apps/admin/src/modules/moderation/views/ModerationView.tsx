@@ -5,13 +5,10 @@ import {
   useRejectCarMutation,
 } from '@/services/endpoints/cars/carsApi';
 import type { AdminCar, CarStatus } from '@cars/types';
-import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
-import type { TranslationKey } from '@cars/shared/i18n';
 import { Button, Badge, EmptyState, Card, CardBody, ModerationCardsSkeleton, FilterPills, type FilterOption } from '@cars/ui/components';
-import { ListingFeatureBadges } from '@cars/ui/listing-badges';
 import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
 import { CheckIcon, EyeIcon, XCircleIcon } from '@cars/ui/icons';
-import { formatPrice, formatShortDate } from '@cars/shared';
+import { formatDateTime, formatPrice } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
@@ -30,10 +27,6 @@ import {
 
 type ViewMode = 'cards' | 'table';
 
-function badgeLabel(key: ListingBadgeKey): string {
-  return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
-}
-
 const STATUS_OPTIONS: FilterOption<CarStatus>[] = [
   { value: 'PENDING_REVIEW', label: t('status.pending') },
   { value: 'ACTIVE', label: t('status.active') },
@@ -47,6 +40,33 @@ function sellerLabel(car: AdminCar): string {
     return car.dealerVerified ? `${car.dealerName} ✓` : car.dealerName;
   }
   return car.ownerName || t('car.seller.private');
+}
+
+function moderationDecisionLabel(decision: string | null | undefined): string {
+  switch (decision?.toUpperCase()) {
+    case 'APPROVE': return t('admin.mod.aiDecision.approve');
+    case 'REJECT': return t('admin.mod.aiDecision.reject');
+    case 'REVIEW': return t('admin.mod.aiDecision.review');
+    case 'FAILED': return t('admin.mod.aiDecision.failed');
+    default: return t('admin.mod.aiDecision.pending');
+  }
+}
+
+function moderationProviderLabel(provider: string | null | undefined): string | null {
+  switch (provider) {
+    case 'gemini_flash': return t('admin.mod.aiProvider.gemini');
+    case 'fallback_gpt': return t('admin.mod.aiProvider.openaiFallback');
+    case 'openai_moderation': return t('admin.mod.aiProvider.openaiSafety');
+    case 'price_outlier': return t('admin.mod.aiProvider.price');
+    case 'rules': return t('admin.mod.aiProvider.rules');
+    case 'trust_gate': return t('admin.mod.aiProvider.trust');
+    default: return provider || null;
+  }
+}
+
+function confidenceLabel(value: number | null | undefined): string | null {
+  if (value == null || !Number.isFinite(value)) return null;
+  return `${Math.round(value * 100)}%`;
 }
 
 export function ModerationView() {
@@ -135,24 +155,24 @@ export function ModerationView() {
       {
         key: 'moderationDecision',
         label: t('admin.mod.aiDecision'),
-        render: (car) => car.moderationDecision ?? '—',
+        render: (car) => moderationDecisionLabel(car.moderationDecision),
       },
       {
         key: 'moderationProvider',
         label: t('admin.mod.aiProvider'),
-        render: (car) => car.moderationProvider ?? '—',
+        render: (car) => moderationProviderLabel(car.moderationProvider) ?? '—',
       },
       {
         key: 'moderationConfidence',
         label: t('admin.mod.aiConfidence'),
         render: (car) =>
-          car.moderationConfidence != null ? String(car.moderationConfidence) : '—',
+          confidenceLabel(car.moderationConfidence) ?? '—',
       },
       {
         key: 'createdAt',
         label: t('admin.users.registered'),
         sortable: true,
-        render: (car) => formatShortDate(car.createdAt),
+        render: (car) => formatDateTime(car.createdAt),
       },
     ],
     [],
@@ -244,84 +264,115 @@ export function ModerationView() {
         />
       ) : (
         <>
-          <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {page.content.map((car) => (
-              <Card key={car.id}>
-                <CardBody>
-                  <div className="flex items-start justify-between gap-4">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      className="h-auto min-w-0 flex-1 flex-col items-stretch justify-start rounded-none p-0 text-left hover:bg-transparent"
-                      onClick={() => setViewingId(car.id)}
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        {car.primaryImageUrl && (
-                          <img
-                            src={car.primaryImageUrl}
-                            alt=""
-                            className="h-14 w-20 shrink-0 rounded-lg object-cover"
-                          />
-                        )}
-                        <div>
-                          <h3 className="font-semibold text-gray-900">
-                            {car.make} {car.model} {car.year}
-                          </h3>
-                          <Badge variant="blue">{formatPrice(car.price)}</Badge>
-                        </div>
+              <Card key={car.id} className="flex min-w-0 flex-col overflow-hidden">
+                <button
+                  type="button"
+                  className="group block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-600"
+                  onClick={() => setViewingId(car.id)}
+                >
+                  <div className="relative h-36 w-full overflow-hidden bg-gray-100 sm:h-40">
+                    {car.primaryImageUrl ? (
+                      <img
+                        src={car.primaryImageUrl}
+                        alt={`${car.make} ${car.model}`}
+                        className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-sm text-gray-400">
+                        {t('admin.cars.media')}
                       </div>
-                      <p className="mt-1 text-sm text-gray-500">
-                        {sellerLabel(car)}
-                        <span className="ml-2 text-xs text-gray-400">
-                          · {car.dealerId ? t('admin.cars.seller.salon') : t('admin.cars.seller.private')}
-                        </span>
-                      </p>
-                      <div className="mt-2">
-                        <ListingFeatureBadges car={car} getLabel={badgeLabel} requireVerifiedDealerForShowroom={false} />
-                      </div>
-                      {(car.moderationDecision || car.moderationProvider) && (
-                        <p className="mt-2 text-xs text-gray-500">
-                          {t('admin.mod.aiDecision')}: {car.moderationDecision ?? '—'}
-                          {car.moderationProvider ? ` · ${car.moderationProvider}` : ''}
-                          {car.moderationConfidence != null
-                            ? ` · ${t('admin.mod.aiConfidence')}: ${car.moderationConfidence}`
-                            : ''}
-                        </p>
-                      )}
-                      {car.moderationProvider === 'price_outlier' && car.moderationRawJson && (
-                        <p className="mt-1 text-xs text-amber-700">
-                          {t('admin.mod.priceOutlier')}: {car.moderationRawJson}
-                        </p>
-                      )}
-                      {car.rejectionReason && (
-                        <p className="mt-1 text-xs text-red-600">{car.rejectionReason}</p>
-                      )}
-                      <p className="mt-2 text-xs text-gray-400">{formatShortDate(car.createdAt)}</p>
-                    </Button>
-                    <div className="flex shrink-0 items-center gap-1">
-                      <IconAction title={t('action.view')} onClick={() => setViewingId(car.id)}>
-                        <EyeIcon size={16} />
-                      </IconAction>
-                      <PermissionGate permission="moderation.update">
-                        <IconAction
-                          title={t('action.reject')}
-                          onClick={() => openReject(car.id)}
-                          isLoading={actionLoading === car.id}
-                        >
-                          <XCircleIcon size={16} />
-                        </IconAction>
-                        <IconAction
-                          title={t('action.approve')}
-                          variant="primary"
-                          onClick={() => approve(car.id)}
-                          isLoading={actionLoading === car.id}
-                        >
-                          <CheckIcon size={16} />
-                        </IconAction>
-                      </PermissionGate>
+                    )}
+                    <div className="absolute left-3 top-3">
+                      <Badge variant={car.status === 'PENDING_REVIEW' ? 'orange' : car.status === 'REJECTED' ? 'red' : 'gray'}>
+                        {STATUS_OPTIONS.find((option) => option.value === car.status)?.label ?? car.status}
+                      </Badge>
+                    </div>
+                    <div className="absolute right-3 top-3 rounded-md bg-gray-950/70 px-2 py-1 text-xs font-semibold text-white">
+                      #{car.id}
                     </div>
                   </div>
-                </CardBody>
+                  <CardBody className="space-y-2.5 p-4">
+                    <div className="flex min-w-0 items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="truncate font-semibold text-gray-900">
+                          {car.make} {car.model} {car.year}
+                        </h3>
+                        <p className="mt-0.5 text-base font-semibold text-primary-700">{formatPrice(car.price)}</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 rounded-lg bg-gray-50 p-2.5 text-xs">
+                      <div className="min-w-0">
+                        <p className="text-gray-400">{t('car.seller')}</p>
+                        <p className="mt-0.5 truncate font-medium text-gray-700">{sellerLabel(car)}</p>
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-gray-400">{t('admin.mod.submittedAt')}</p>
+                        <time dateTime={car.createdAt} className="mt-0.5 block whitespace-nowrap font-medium text-gray-700">
+                          {formatDateTime(car.createdAt)}
+                        </time>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1 border-t border-gray-100 pt-2.5 text-xs text-gray-600">
+                      <div className="flex items-center justify-between gap-3">
+                        <span>{t('admin.mod.aiDecision')}</span>
+                        <span className="text-right font-semibold text-gray-800">
+                          {moderationDecisionLabel(car.moderationDecision)}
+                        </span>
+                      </div>
+                      {moderationProviderLabel(car.moderationProvider) && (
+                        <div className="flex items-center justify-between gap-3">
+                          <span>{t('admin.mod.aiProvider')}</span>
+                          <span className="truncate text-right font-medium text-gray-700">
+                            {moderationProviderLabel(car.moderationProvider)}
+                          </span>
+                        </div>
+                      )}
+                      {confidenceLabel(car.moderationConfidence) && (
+                        <div className="flex items-center justify-between gap-3">
+                          <span>{t('admin.mod.aiConfidence')}</span>
+                          <span className="font-medium text-gray-700">{confidenceLabel(car.moderationConfidence)}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {car.moderationProvider === 'price_outlier' && car.moderationRawJson && (
+                      <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                        {t('admin.mod.priceOutlier')}: {car.moderationRawJson}
+                      </p>
+                    )}
+                    {car.rejectionReason && (
+                      <p className="line-clamp-2 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
+                        {car.rejectionReason}
+                      </p>
+                    )}
+                  </CardBody>
+                </button>
+                <div className="mt-auto flex items-center justify-end gap-1 border-t border-gray-100 px-4 py-3">
+                  <IconAction title={t('action.view')} onClick={() => setViewingId(car.id)}>
+                    <EyeIcon size={16} />
+                  </IconAction>
+                  <PermissionGate permission="moderation.update">
+                    <IconAction
+                      title={t('action.reject')}
+                      onClick={() => openReject(car.id)}
+                      isLoading={actionLoading === car.id}
+                    >
+                      <XCircleIcon size={16} />
+                    </IconAction>
+                    <IconAction
+                      title={t('action.approve')}
+                      variant="primary"
+                      onClick={() => approve(car.id)}
+                      isLoading={actionLoading === car.id}
+                    >
+                      <CheckIcon size={16} />
+                    </IconAction>
+                  </PermissionGate>
+                </div>
               </Card>
             ))}
           </div>

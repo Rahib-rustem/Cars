@@ -28,6 +28,7 @@ import {
 import { t } from '@/shared/utils/t';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
+import { displayEmail } from '@/shared/utils/otpEmail';
 import { useState } from 'react';
 import {
   DEFAULT_REJECT_PRESET,
@@ -157,7 +158,7 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
       <Modal
         open
         onClose={onClose}
-        title={car ? `${car.make} ${car.model} ${car.year}` : t('admin.cars.detail')}
+        title={car ? `${car.make} ${car.model} ${car.year} · #${car.id}` : t('admin.cars.detail')}
         className="max-w-4xl"
         bodyClassName="!p-0"
       >
@@ -246,7 +247,7 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
                   <Spec label={t('admin.cars.seller')} value={sellerName} />
                   {isSalon ? (
                     <>
-                      <Spec label={t('auth.email')} value={car.dealerEmail} />
+                      <Spec label={t('auth.email')} value={displayEmail(car.dealerEmail)} />
                       <Spec label={t('auth.phone')} value={car.dealerPhone} />
                       <Spec
                         label={t('dealer.verified')}
@@ -255,7 +256,7 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
                     </>
                   ) : (
                     <>
-                      <Spec label={t('auth.email')} value={car.ownerEmail} />
+                      <Spec label={t('auth.email')} value={displayEmail(car.ownerEmail)} />
                       <Spec label={t('auth.phone')} value={car.ownerPhone} />
                     </>
                   )}
@@ -290,11 +291,11 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
 
             <div className="sticky bottom-0 z-10 flex flex-wrap justify-end gap-2 border-t border-gray-100 bg-white px-5 py-3">
               <Button type="button" variant="secondary" size="sm" onClick={onClose} disabled={busy}>
-                {t('action.cancel')}
+                {t('admin.mod.action.close')}
               </Button>
               <PermissionGate permission="cars.update">
                 <Button type="button" variant="secondary" size="sm" onClick={() => onEdit(car)} disabled={busy}>
-                  {t('action.edit')}
+                  {t('admin.mod.action.edit')}
                 </Button>
               </PermissionGate>
               {car.status === 'PENDING_REVIEW' && (
@@ -306,17 +307,17 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
                     onClick={openReject}
                     disabled={busy}
                   >
-                    {t('action.reject')}
+                    {t('admin.mod.action.reject')}
                   </Button>
                   <Button type="button" size="sm" onClick={handleApprove} isLoading={approving}>
-                    {t('action.approve')}
+                    {t('admin.mod.action.approve')}
                   </Button>
                 </PermissionGate>
               )}
               {car.status !== 'ARCHIVED' && (
                 <PermissionGate permission="cars.update">
                   <Button type="button" variant="secondary" size="sm" onClick={handleArchive} isLoading={archiving}>
-                    {t('admin.cars.bulk.archive')}
+                    {t('admin.mod.action.archive')}
                   </Button>
                 </PermissionGate>
               )}
