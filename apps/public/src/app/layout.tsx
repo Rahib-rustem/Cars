@@ -8,6 +8,7 @@ import { FavoritesProvider } from '@/shared/contexts/FavoritesContext';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { NotificationsProvider } from '@/shared/contexts/NotificationsContext';
 import { ChunkLoadRecovery } from '@/shared/components/ChunkLoadRecovery';
+import { WebVitalsReporter } from '@/shared/components/WebVitalsReporter';
 import { OverlaysProvider } from '@/shared/components/OverlaysProvider';
 import { AUTH_HINT_COOKIE } from '@/shared/auth/constants';
 import { getLocale } from '@/shared/i18n/getLocale';
@@ -156,6 +157,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 gtag('config', '${gaId}');
               `}
             </Script>
+            <WebVitalsReporter />
           </>
         ) : null}
         <ChunkLoadRecovery />

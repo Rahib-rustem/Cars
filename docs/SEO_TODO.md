@@ -51,20 +51,34 @@
 
 ---
 
+## ✅ 2026-08-19 mərhələsində edildi
+
+- **Web Vitals / RUM ölçülməyə başladı** — `next/web-vitals`-in `useReportWebVitals` hook-u yeni
+  `WebVitalsReporter.tsx` client komponentində (`shared/components/`) GA4-ə calaşdırıldı (Next.js
+  rəsmi sənədlərindəki tövsiyə olunan `gtag('event', ...)` formatı ilə — CLS `×1000` miqyaslanır,
+  digər metriklər tam ədədə yuvarlaqlaşdırılır, `non_interaction: true`). GA4 konfiqurasiya
+  olunmadıqda (`gtag` yoxdursa, məs. local dev-də) sükutla heç nə etmir. Əvvəlki 🔴 bəndin birinci
+  yarısı bağlandı — "Not enough usage data" hələ də doğrudur (real trafik yığılana qədər), amma
+  data indi toplanmağa başlayacaq, əvvəllər heç toplanmırdı.
+
+---
+
 ## 🔴 Ən vacib
 
-- [ ] **Web Vitals / RUM ölçülmür.** `useReportWebVitals` və ya bənzəri inteqrasiya hələ yoxdur —
-  Core Web Vitals konfiqurasiyası güclüdür (font, image, cache), amma real istifadəçi datası
-  olmadan bunun işlədiyini sübut etmək mümkün deyil. **Qeyd (2026-08-07):** Search Console-un öz
-  Core Web Vitals hesabatı yoxlanıldı — "Not enough usage data" göstərir, yəni hazırda kifayət
-  qədər real trafik yoxdur ki, bu ölçü nəticə versin. Trafik artana qədər aşağı prioritetlidir.
 - [ ] **TTFB (server response time) qeyri-sabitdir** (960ms–3.5san arası ölçüldü, real Lighthouse
-  testləri ilə). Kök səbəb tapıldı: root layout-da `cookies()` çağırışı bütün saytı dinamik
-  render rejiminə salır (statik səhifələr belə keşlənmir). Peşəkar həll (CDN keş seqmentasiyası
-  və ya Next.js PPR) araşdırıldı — PPR hazırkı stable Next.js-də mövcud deyil (yalnız canary),
-  CDN seqmentasiyası isə yeni infrastruktur + DNS keçidi tələb edir. **Qərar: təxirə salınıb** —
-  Search Console-da real istifadəçi datası (CrUX) kifayət qədər trafik toplayanda yenidən
-  qiymətləndirilməli, hazırda sırf sintetik test balı üçün bu riski götürmək dəyməz.
+  testləri ilə). Kök səbəb: root layout-da `cookies()` çağırışı (`AUTH_HINT_COOKIE` oxunması +
+  `getLocale()`) bütün saytı dinamik render rejiminə salır (statik səhifələr belə keşlənmir).
+  **Qeyd (2026-08-19), 2026-08-07-dəki "PPR canary-only" iddiası yenidən yoxlanıldı və köhnəlmiş
+  çıxdı:** quraşdırılmış Next.js 15.5.20-nin öz bundle-ında (`node_modules/next/dist/server/lib/
+  experimental/ppr.js`) `experimental.ppr: 'incremental'` + route-səviyyəli
+  `export const experimental_ppr = true` mexanizmi canary-gate olmadan mövcuddur — bu, "hər
+  route-u özü seçir" modeli, qlobal `ppr: true` (hələ də experimental) ilə qarışdırılmamalıdır.
+  Rəsmi Next.js platform sənədinə görə "Origin-Only" PPR (statik shell + Suspense-də dinamik
+  hissə axını) **əlavə infrastruktur tələb etmir** — yalnız ən aqressiv variant (CDN-də shell
+  keşləmə) yeni infra/DNS tələb edir. Yəni "yeni infrastruktur lazımdır" maneəsi əvvəlki qədər
+  mütləq deyil. **Hələ tətbiq edilməyib** — bu, root layout-un render rejiminə toxunan, bütün
+  saytı əhatə edən arxitektur dəyişikliyidir, ona görə tətbiqdən əvvəl istifadəçi ilə konkret plan
+  (Suspense sərhədi haradan keçəcək, auth-hint flash riski) razılaşdırılmalıdır.
 
 ---
 
