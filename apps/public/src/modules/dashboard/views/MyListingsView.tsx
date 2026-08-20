@@ -9,6 +9,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { useNotifications } from '@/shared/contexts/NotificationsContext';
 import { formatPrice, formatMileage, formatShortDate, carListingSlug } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
+import { localizeModerationReason } from '@cars/shared/i18n/moderationReason';
 import { dashboardApi } from '../services/dashboardApi';
 import { ListingActionsMenu } from '../components/ListingActionsMenu';
 import { BumpListingButton } from '@/shared/components/BumpListingButton';
@@ -164,7 +165,9 @@ export function MyListingsView() {
                     {t('car.views')} · {formatShortDate(car.createdAt)}
                   </p>
                   {car.status === 'REJECTED' && car.rejectionReason && (
-                    <p className="mt-1 text-xs text-red-500">{car.rejectionReason}</p>
+                    <p className="mt-1 text-xs text-red-500">
+                      {localizeModerationReason(car.rejectionReason, t)}
+                    </p>
                   )}
                   <div className="relative z-20 mt-2 flex flex-wrap items-center gap-3">
                     <ListingActionsMenu id={car.id} status={car.status} onDone={load} />

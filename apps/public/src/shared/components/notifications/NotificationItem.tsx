@@ -5,6 +5,7 @@ import type { Notification, NotificationType } from '@cars/types';
 import { CheckIcon, XIcon, InfoIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { formatRelativeTime } from '@/shared/utils/formatRelativeTime';
+import { localizeModerationReason } from '@cars/shared/i18n/moderationReason';
 
 interface Props {
   notification: Notification;
@@ -32,6 +33,14 @@ function TypeIcon({ type }: { type: NotificationType }) {
 
 export function NotificationItem({ notification, onClick, onDelete }: Props) {
   const { t } = useI18n();
+  const rejectionReason =
+    notification.category === 'CAR_REJECTED' && typeof notification.metadata?.reason === 'string'
+      ? localizeModerationReason(notification.metadata.reason, t)
+      : null;
+  const title = rejectionReason ? t('notifications.carRejected.title') : notification.title;
+  const message = rejectionReason
+    ? t('notifications.carRejected.message', { reason: rejectionReason })
+    : notification.message;
 
   return (
     <div
@@ -62,9 +71,9 @@ export function NotificationItem({ notification, onClick, onDelete }: Props) {
               notification.read ? 'text-gray-700' : 'font-semibold text-gray-900',
             )}
           >
-            {notification.title}
+            {title}
           </p>
-          <p className="mt-0.5 line-clamp-2 text-xs font-normal text-gray-500">{notification.message}</p>
+          <p className="mt-0.5 line-clamp-2 text-xs font-normal text-gray-500">{message}</p>
           <p className="mt-1 text-xs font-normal text-gray-400">
             {formatRelativeTime(notification.createdAt, t)}
           </p>

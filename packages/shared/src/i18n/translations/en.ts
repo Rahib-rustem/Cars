@@ -1429,6 +1429,8 @@ const en: TranslationDictionary = {
   'notifications.markAllRead': 'Mark all as read',
   'notifications.ws.connected': 'Live',
   'notifications.ws.offline': 'Offline',
+  'notifications.carRejected.title': 'Your listing was rejected',
+  'notifications.carRejected.message': 'The listing did not pass review. Reason: {{reason}}',
   'admin.ws.connected': 'Live',
   'admin.ws.offline': 'Offline',
   'admin.access.denied':        'Access denied',
@@ -1539,6 +1541,11 @@ const en: TranslationDictionary = {
   'page.error.title':     'Something went wrong',
   'page.error.subtitle':  'An error occurred while loading this page. Try again or head back home.',
   'page.error.digest':    'Error code',
+
+  'moderation.reason.noncompliant': 'The listing contains content that does not meet the requirements.',
+  'moderation.reason.brandMismatch': 'The photo or video does not match the make and model stated in the listing.',
+  'moderation.reason.watermarkedMedia': 'Photos must not contain another website’s logo or watermark. Upload original photos.',
+  'moderation.reason.generic': 'The listing does not comply with the posting rules.',
 
   ...errorMessagesEn,
 };

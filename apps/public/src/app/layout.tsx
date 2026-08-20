@@ -41,7 +41,7 @@ const OG_LOCALE: Record<string, string> = {
 const KEYWORDS_BY_LOCALE: Record<string, string[]> = {
   az: [
     'avtomobil elanları',
-    'maşın satışı',
+    'avtomobil satışı',
     'ikinci əl avtomobil',
     'yeni və işlənmiş avtomobil',
     'avtomobil bazarı Azərbaycan',

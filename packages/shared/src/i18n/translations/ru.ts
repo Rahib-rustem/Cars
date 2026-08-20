@@ -1428,6 +1428,8 @@ const ru: TranslationDictionary = {
   'notifications.markAllRead': 'Отметить все прочитанными',
   'notifications.ws.connected': 'Онлайн',
   'notifications.ws.offline': 'Офлайн',
+  'notifications.carRejected.title': 'Ваше объявление отклонено',
+  'notifications.carRejected.message': 'Объявление не прошло проверку. Причина: {{reason}}',
   'admin.ws.connected': 'Онлайн',
   'admin.ws.offline': 'Офлайн',
   'admin.access.denied':        'Доступ запрещён',
@@ -1538,6 +1540,11 @@ const ru: TranslationDictionary = {
   'page.error.title':     'Что-то пошло не так',
   'page.error.subtitle':  'При загрузке страницы произошла ошибка. Попробуйте снова или вернитесь на главную.',
   'page.error.digest':    'Код ошибки',
+
+  'moderation.reason.noncompliant': 'Объявление содержит контент, не соответствующий требованиям.',
+  'moderation.reason.brandMismatch': 'Фото или видео не соответствует марке и модели, указанным в объявлении.',
+  'moderation.reason.watermarkedMedia': 'На фотографиях не должно быть логотипов или водяных знаков других сайтов. Загрузите оригинальные фотографии.',
+  'moderation.reason.generic': 'Объявление не соответствует правилам публикации.',
 
   ...errorMessagesRu,
 };

@@ -142,7 +142,7 @@ const az = {
   'auth.error.otp.length':          '6 rəqəmli kodu daxil edin',
 
   // ── Hero section ──────────────────────────────────────────────
-  'hero.title':            'Arzuladığın maşını tap',
+  'hero.title':            'Arzuladığın avtomobili tap',
   // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
   // 'hero.subtitle': 'AI dəstəkli qiymət analizi ilə minlərlə elan arasında ən yaxşı sövdəni tapın',
   'hero.subtitle':         'Minlərlə elan arasında özünüzə uyğun avtomobili tapın',
@@ -200,7 +200,7 @@ const az = {
   'car.vin.googleSearch': 'Google-da axtarmaq',
   'car.vin.optional': 'İstəyə bağlı',
   'car.vin.placeholder': 'VIN-kod',
-  'car.vin.hint':    'Alıcılar maşını almadan əvvəl VIN ilə yoxlaya bilər. Boş buraxmaq olar.',
+  'car.vin.hint':    'Alıcılar avtomobili almadan əvvəl VIN ilə yoxlaya bilər. Boş buraxmaq olar.',
   'car.vin.whereToFind': 'VIN-kodu haradan tapmaq olar?',
   'car.vin.whereToFind.old': 'Texniki pasportun (qeydiyyat şəhadətnaməsi) ön tərəfində VIN sahəsinə baxın.',
   'car.vin.whereToFind.new': 'Yeni formatlı şəhadətnamədə də VIN eyni yerdə — ön üzdə ayrıca qeyd olunur.',
@@ -405,7 +405,7 @@ const az = {
   'listing.media.addPhoto':         'Şəkil əlavə et',
   'listing.media.photosTitle':      'Şəkillər',
   'listing.media.prohibitedLabel':  'Qadağandır!',
-  'listing.media.prohibitedText':   'Skrinşotlar, çərçivəli, bulanıq və maşına aid olmayan şəkillər.',
+  'listing.media.prohibitedText':   'Skrinşotlar, çərçivəli, bulanıq və avtomobilə aid olmayan şəkillər.',
   'listing.media.photoLimits':      'Minimum {{min}} şəkil, maksimum {{max}} şəkil',
   'listing.media.uploadVideo':      'Video yüklə',
   'listing.media.setPrimary':       'Əsas şəkil et',
@@ -603,7 +603,7 @@ const az = {
   'listing.create.step.media':      'Media',
   'listing.create.step.review':     'Yoxlama',
   'listing.create.progress.label':  'İrəliləyiş: {{done}}/{{total}}',
-  'listing.create.progress.vehicle':'Maşın',
+  'listing.create.progress.vehicle':'Avtomobil',
   'listing.create.progress.media':  'Şəkillər',
   'listing.create.progress.price':  'Qiymət',
   'listing.create.progress.contact':'Əlaqə',
@@ -1444,6 +1444,8 @@ const az = {
   'notifications.markAllRead': 'Hamısını oxunmuş et',
   'notifications.ws.connected': 'Canlı',
   'notifications.ws.offline': 'Offline',
+  'notifications.carRejected.title': 'Elanınız imtina edildi',
+  'notifications.carRejected.message': 'Elan yoxlamadan keçmədi. Səbəb: {{reason}}',
   'admin.ws.connected': 'Canlı',
   'admin.ws.offline': 'Offline',
   'admin.access.denied':        'Giriş qadağandır',
@@ -1511,9 +1513,9 @@ const az = {
   'whyus.safeChat.title':   'Təhlükəsiz yazışma',
   'whyus.safeChat.desc':    'Satıcı ilə platforma daxilində OTP ilə təsdiqlənmiş yazışma.',
   'whyus.video.title':      'Video Elanlar',
-  'whyus.video.desc':       'Şəkil çatmır? Video ilə maşını tam göstər.',
+  'whyus.video.desc':       'Şəkil çatmır? Video ilə avtomobili tam göstər.',
   'whyus.vin.title':        'VIN Yoxlama',
-  'whyus.vin.desc':         'VIN kod ilə maşının tam tarixini öyrən. Şəffaflıq birinci.',
+  'whyus.vin.desc':         'VIN kodu ilə avtomobilin tam tarixini öyrən. Şəffaflıq birinci.',
   'whyus.credit.title':     'Kredit / lizinq',
   'whyus.credit.desc':      'Satıcı kredit və ya lizinq ilə satış mümkündürsə, bunu elanda qeyd edir — faiz göstərilmir.',
   'whyus.notify.title':     'Anlık Bildirişlər',
@@ -1559,6 +1561,11 @@ const az = {
   'page.error.title':     'Nəsə səhv getdi',
   'page.error.subtitle':  'Səhifəni yükləyərkən xəta baş verdi. Yenidən cəhd edin və ya ana səhifəyə qayıdın.',
   'page.error.digest':    'Xəta kodu',
+
+  'moderation.reason.noncompliant': 'Tələblərə uyğun olmayan məzmun paylaşımı.',
+  'moderation.reason.brandMismatch': 'Şəkil və ya video elanda göstərilən marka və modellə uyğun gəlmir.',
+  'moderation.reason.watermarkedMedia': 'Şəkillərdə digər saytların loqosu və ya su nişanı olmamalıdır. Orijinal şəkillər yükləyin.',
+  'moderation.reason.generic': 'Elan qaydalara uyğun deyil.',
 
   ...errorMessagesAz,
 };

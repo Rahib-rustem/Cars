@@ -7,6 +7,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./i18n": "./src/i18n/index.ts",
+    "./i18n/moderationReason": "./src/i18n/moderationReason.ts",
     "./i18n/runtime": "./src/i18n/runtime.ts",
     "./i18n/translations/az": "./src/i18n/translations/az.ts",
     "./i18n/translations/en": "./src/i18n/translations/en.ts",

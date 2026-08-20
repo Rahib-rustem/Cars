@@ -1,6 +1,7 @@
 import az, { type TranslationDictionary, type TranslationKey } from './translations/az';
 import en from './translations/en';
 import ru from './translations/ru';
+export { localizeModerationReason } from './moderationReason';
 
 export type Locale = 'az' | 'en' | 'ru';
 export const DEFAULT_LOCALE: Locale = 'az';

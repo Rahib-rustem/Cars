@@ -17,6 +17,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { useNotifications } from '@/shared/contexts/NotificationsContext';
 import { formatPrice, formatMileage, formatShortDate, carListingSlug } from '@cars/shared';
 import { getApiErrorMessage } from '@cars/shared/errors';
+import { localizeModerationReason } from '@cars/shared/i18n/moderationReason';
 import { accountApi, type AccountSummary } from '../services/accountApi';
 import { ListingActionsMenu } from '@/modules/dashboard/components/ListingActionsMenu';
 import { AccountShell } from '../components/AccountShell';
@@ -226,7 +227,9 @@ export function BuyerAccountView() {
                         <span>{formatShortDate(car.createdAt)}</span>
                       </p>
                       {car.status === 'REJECTED' && car.rejectionReason ? (
-                        <p className="mt-2 text-xs leading-snug text-red-600">{car.rejectionReason}</p>
+                        <p className="mt-2 text-xs leading-snug text-red-600">
+                          {localizeModerationReason(car.rejectionReason, t)}
+                        </p>
                       ) : null}
                     </div>
 
