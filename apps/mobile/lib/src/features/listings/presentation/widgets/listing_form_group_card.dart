@@ -23,11 +23,12 @@ class ListingFormGroupCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(AppRadii.md),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: colors.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -38,9 +39,11 @@ class ListingFormGroupCard extends StatelessWidget {
               horizontal: AppSpacing.md,
               vertical: AppSpacing.sm,
             ),
-            decoration: const BoxDecoration(
-              color: AppColors.canvas,
-              border: Border(bottom: BorderSide(color: AppColors.border)),
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerLow,
+              border: Border(
+                bottom: BorderSide(color: colors.outlineVariant),
+              ),
             ),
             child: ListingSectionTitle(title),
           ),

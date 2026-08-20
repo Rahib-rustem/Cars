@@ -312,7 +312,7 @@ class _UnitToggle extends StatelessWidget {
                       option,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: option == selected
                             ? Colors.white

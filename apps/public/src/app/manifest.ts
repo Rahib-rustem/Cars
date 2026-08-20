@@ -10,8 +10,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     description: t('home.meta.description'),
     start_url: '/',
     display: 'standalone',
-    background_color: '#191919',
-    theme_color: '#F97316',
+    background_color: '#F9FAFB',
+    theme_color: '#EA580C',
     lang: 'az',
     icons: [
       {

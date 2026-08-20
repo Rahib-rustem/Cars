@@ -955,7 +955,7 @@ class _CollapsedSummary extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: AppColors.brand,
-                        fontSize: 10,
+                        fontSize: 12,
                       ),
                     ),
                     Text(

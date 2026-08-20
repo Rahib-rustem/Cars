@@ -31,11 +31,13 @@ const buttonVariants = cva(
         link:      'text-primary-600 hover:underline p-0 h-auto',
       },
       size: {
-        sm:  'h-8  px-3  text-sm',
-        md:  'h-10 px-4  text-sm',
+        // Keep compact desktop density while preserving a 44px touch target
+        // on narrow/touch-first layouts.
+        sm:  'h-11 px-3 text-sm sm:h-8',
+        md:  'h-11 px-4 text-sm sm:h-10',
         lg:  'h-12 px-6  text-base',
         xl:  'h-14 px-8  text-base',
-        icon: 'h-10 w-10',
+        icon: 'h-11 w-11 sm:h-10 sm:w-10',
       },
     },
     defaultVariants: {

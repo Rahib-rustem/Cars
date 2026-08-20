@@ -181,7 +181,7 @@ class _CardBadge extends StatelessWidget {
         style: const TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.w700,
-          fontSize: 8,
+          fontSize: 10,
           height: 1.2,
         ),
       ),

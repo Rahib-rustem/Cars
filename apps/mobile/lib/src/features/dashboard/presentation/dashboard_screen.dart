@@ -108,25 +108,25 @@ class _StatsSection extends StatelessWidget {
           label: context.l10n.dashboardActiveListings,
           value: stats.activeListings,
           icon: Icons.directions_car_outlined,
-          color: Colors.green,
+          color: AppColors.success,
         ),
         _StatCard(
           label: context.l10n.dashboardPendingListings,
           value: stats.pendingListings,
           icon: Icons.schedule,
-          color: Colors.orange,
+          color: AppColors.warning,
         ),
         _StatCard(
           label: context.l10n.dashboardViews,
           value: stats.totalViews,
           icon: Icons.visibility_outlined,
-          color: Colors.blue,
+          color: AppColors.info,
         ),
         _StatCard(
           label: context.l10n.dashboardInquiriesThisMonth,
           value: stats.inquiriesThisMonth,
           icon: Icons.chat_bubble_outline,
-          color: Colors.purple,
+          color: AppColors.accent,
         ),
       ],
     );
@@ -451,7 +451,7 @@ class _CarThumbWithContactBadge extends StatelessWidget {
               child: switch (_contactInitial()) {
                 final letter? => Text(
                   letter,
-                  style: const TextStyle(fontSize: 11),
+          style: Theme.of(context).textTheme.labelSmall,
                 ),
                 null => const Icon(Icons.person, size: 12),
               },

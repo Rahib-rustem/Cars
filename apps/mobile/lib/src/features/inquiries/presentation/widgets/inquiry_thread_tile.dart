@@ -119,7 +119,7 @@ class _CarThumbWithContactBadge extends StatelessWidget {
               child: switch (_contactInitial()) {
                 final letter? => Text(
                   letter,
-                  style: const TextStyle(fontSize: 11),
+                  style: Theme.of(context).textTheme.labelSmall,
                 ),
                 null => const Icon(Icons.person, size: 12),
               },

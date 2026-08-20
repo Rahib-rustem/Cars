@@ -5,7 +5,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'rounded-xl border border-gray-100 bg-white shadow-card',
+        'rounded-xl border border-gray-200 bg-white shadow-card',
         className
       )}
       {...props}
@@ -14,7 +14,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 }
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('border-b border-gray-100 px-5 py-4', className)} {...props} />;
+  return <div className={cn('border-b border-gray-200 px-5 py-4', className)} {...props} />;
 }
 
 export function CardBody({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
@@ -22,5 +22,5 @@ export function CardBody({ className, ...props }: React.HTMLAttributes<HTMLDivEl
 }
 
 export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('border-t border-gray-100 px-5 py-4', className)} {...props} />;
+  return <div className={cn('border-t border-gray-200 px-5 py-4', className)} {...props} />;
 }

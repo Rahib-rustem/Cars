@@ -7,6 +7,8 @@ abstract final class AppColors {
   static const success = Color(0xFF16A34A);
   static const warning = Color(0xFFD97706);
   static const danger = Color(0xFFDC2626);
+  static const info = Color(0xFF2563EB);
+  static const accent = Color(0xFF7C3AED);
   static const canvas = Color(0xFFF9FAFB);
   static const ink = Color(0xFF111827);
   static const mutedInk = Color(0xFF6B7280);

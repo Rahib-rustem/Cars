@@ -219,8 +219,8 @@ class _NotificationTile extends StatelessWidget {
   Color _colorFor(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return switch (notification.type) {
-      'SUCCESS' => Colors.green,
-      'WARNING' => Colors.orange,
+      'SUCCESS' => AppColors.success,
+      'WARNING' => AppColors.warning,
       'ERROR' => colors.error,
       _ => colors.primary,
     };
