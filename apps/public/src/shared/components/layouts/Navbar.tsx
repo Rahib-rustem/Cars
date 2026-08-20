@@ -81,7 +81,14 @@ export function Navbar() {
       className={cn('bg-white', listingChrome ? 'border-b-0' : 'border-b border-gray-200')}
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link href={homeHref} className="mr-2 flex shrink-0 items-center" aria-label={t('nav.brand')}>
+        {/* Visual size unchanged, tappable area expanded to ~44px via an invisible
+            pseudo-element (vertical-only, avoids overlapping the switcher to its right) —
+            see docs/SEO_TODO.md's mobile tap-target audit. */}
+        <Link
+          href={homeHref}
+          className="relative mr-2 flex shrink-0 items-center before:absolute before:-inset-y-2 before:inset-x-0 before:content-['']"
+          aria-label={t('nav.brand')}
+        >
           <AvtolineLogo />
         </Link>
 
@@ -98,7 +105,9 @@ export function Navbar() {
               variant="ghost"
               size="icon"
               asChild
-              className="text-gray-600"
+              // Visual size unchanged, tappable area expanded to ~44px via an invisible
+              // pseudo-element — see docs/SEO_TODO.md's mobile tap-target audit.
+              className="relative text-gray-600 before:absolute before:-inset-0.5 before:content-['']"
               aria-label={t('favorites.title')}
             >
               <Link href="/account/favorites">
@@ -126,7 +135,7 @@ export function Navbar() {
             <Button
               size="icon"
               asChild
-              className="h-8 w-8 rounded-full sm:hidden"
+              className="relative h-8 w-8 rounded-full before:absolute before:-inset-1.5 before:content-[''] sm:hidden"
               aria-label={t('nav.post')}
             >
               <Link href={postHref}>
@@ -176,7 +185,7 @@ export function Navbar() {
                   variant="ghost"
                   size="icon"
                   asChild
-                  className="rounded-full p-0"
+                  className="relative rounded-full p-0 before:absolute before:-inset-0.5 before:content-['']"
                   aria-label={t('nav.userMenu')}
                 >
                   <Link href={cabinetHref}>
@@ -196,7 +205,7 @@ export function Navbar() {
                   variant="ghost"
                   size="icon"
                   asChild
-                  className="rounded-full p-0 sm:hidden"
+                  className="relative rounded-full p-0 before:absolute before:-inset-0.5 before:content-[''] sm:hidden"
                   aria-label={t('nav.login')}
                 >
                   <Link href="/login">

@@ -18,8 +18,12 @@ export function LocaleSwitcher() {
   return (
     <DropdownMenu
       align="right"
-      ariaLabel={t('nav.language')}
-      triggerClassName="rounded-lg px-2 py-1.5 text-xs font-semibold uppercase text-gray-700 hover:bg-gray-50"
+      // Must contain the visible trigger text ("AZ"/"EN"/"RU") — an accessible name that
+      // doesn't include the visible label trips Lighthouse's label-content-name-mismatch audit.
+      ariaLabel={`${SHORT[locale]} — ${t('nav.language')}`}
+      // Visual size unchanged, tappable area expanded to ~44px via an invisible
+      // pseudo-element — see docs/SEO_TODO.md's mobile tap-target audit.
+      triggerClassName="relative rounded-lg px-2 py-1.5 text-xs font-semibold uppercase text-gray-700 before:absolute before:-inset-y-2 before:inset-x-0 before:content-[''] hover:bg-gray-50"
       trigger={<span>{SHORT[locale]}</span>}
       items={SUPPORTED_LOCALES.map((code) => ({
         key: code,

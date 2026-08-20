@@ -63,10 +63,14 @@ export function Breadcrumbs({
                 <LinkTag
                   href={item.href!}
                   className={cn(
-                    'inline-flex min-w-0 max-w-[12rem] items-center gap-1 truncate rounded-md',
+                    'relative inline-flex min-w-0 max-w-[12rem] items-center gap-1 truncate rounded-md',
                     'text-gray-500 transition-colors hover:text-primary-600',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-1',
                     'sm:max-w-[16rem]',
+                    // Visual size stays a plain text link (no box/padding), but the tappable
+                    // area is expanded to Google/Lighthouse's ~44px minimum via an invisible
+                    // pseudo-element — see docs/SEO_TODO.md's mobile tap-target audit.
+                    "before:absolute before:-inset-y-3 before:inset-x-0 before:content-['']",
                   )}
                 >
                   {isFirst && showHomeIcon ? (

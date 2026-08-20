@@ -56,7 +56,8 @@ export function SalonInfoCard({ dealer, t }: Props) {
         )}
       </div>
 
-      <span className="shrink-0 text-xs font-medium text-primary-600">
+      {/* text-primary-700 not -600: see docs/SEO_TODO.md's color-contrast note. */}
+      <span className="shrink-0 text-xs font-medium text-primary-700">
         {t('car.dealer.viewSalon')}
       </span>
     </Link>

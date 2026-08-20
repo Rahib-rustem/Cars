@@ -145,7 +145,7 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
             {specs}
           </p>
 
-          <p className="mt-1.5 truncate text-[11px] leading-snug text-gray-500">
+          <p className="mt-1.5 truncate text-xs leading-snug text-gray-500">
             {place ? <span>{place}</span> : null}
             {place && when ? <span aria-hidden>, </span> : null}
             {car.createdAt && when ? (

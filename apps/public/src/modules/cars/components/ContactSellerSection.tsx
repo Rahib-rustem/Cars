@@ -265,14 +265,14 @@ export function ContactSellerSection({
         <div className={displayPhone ? 'mt-4 grid grid-cols-2 gap-2' : 'mt-4'}>
           {displayPhone ? (
             revealedPhone ? (
-              <Button size="md" variant="secondary" className="whitespace-nowrap" asChild>
+              <Button size="md" variant="secondary" className="relative whitespace-nowrap before:absolute before:-inset-0.5 before:content-['']" asChild>
                 <a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a>
               </Button>
             ) : (
               <Button
                 size="md"
                 variant="secondary"
-                className="whitespace-nowrap px-3"
+                className="relative whitespace-nowrap px-3 before:absolute before:-inset-0.5 before:content-['']"
                 isLoading={revealingPhone}
                 onClick={handleRevealPhone}
               >
@@ -285,7 +285,10 @@ export function ContactSellerSection({
           <Button
             type="button"
             size="md"
-            className={cn('relative', sellerPhone ? 'whitespace-nowrap px-3' : 'w-full whitespace-nowrap')}
+            className={cn(
+              'relative before:absolute before:-inset-0.5 before:content-[\'\']',
+              sellerPhone ? 'whitespace-nowrap px-3' : 'w-full whitespace-nowrap',
+            )}
             onClick={openComposer}
           >
             <MailIcon size={16} className="mr-2" />

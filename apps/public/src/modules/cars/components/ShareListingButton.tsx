@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/design-system';
+import { Button, cn } from '@/design-system';
 import { ShareIcon } from '@cars/ui/icons';
 import { useToast } from '@cars/ui/overlays';
 import { absoluteUrl } from '@cars/shared/seo';
@@ -53,7 +53,9 @@ export function ShareListingButton({ title, slug, className }: ShareListingButto
       leftIcon={<ShareIcon size={16} />}
       onClick={handleShare}
       disabled={busy}
-      className={className}
+      // Visual size unchanged, tappable area expanded to ~44px via an invisible
+      // pseudo-element — see docs/SEO_TODO.md's mobile tap-target audit.
+      className={cn('relative', "before:absolute before:-inset-1.5 before:content-['']", className)}
     >
       {t('share.listing')}
     </Button>

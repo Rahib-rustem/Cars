@@ -265,7 +265,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <p className="flex items-center gap-1 text-xs text-gray-400">
+                {/* text-gray-500 not -400: #9ca3af on white is 2.54:1, well under WCAG AA —
+                    see docs/SEO_TODO.md's color-contrast note. */}
+                <p className="flex items-center gap-1 text-xs text-gray-500">
                   <EyeIcon size={14} className="shrink-0" />
                   {t('car.views.count', { count: String(car.viewCount) })}
                 </p>

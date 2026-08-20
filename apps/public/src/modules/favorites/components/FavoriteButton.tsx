@@ -37,6 +37,10 @@ export function FavoriteButton({
   const overlay = variant === 'overlay';
   const iconSize = size === 'sm' ? 12 : 16;
   const btnSize = size === 'sm' ? 'h-6 w-6' : 'h-8 w-8';
+  /** Visual size stays compact for dense card grids, but the tappable area is expanded
+   * to Google/Lighthouse's ~44px minimum via an invisible pseudo-element rather than
+   * growing the box itself — see docs/SEO_TODO.md's mobile tap-target audit. */
+  const tapAreaExpand = size === 'sm' ? 'before:-inset-2.5' : 'before:-inset-1.5';
 
   async function handleClick(e: React.MouseEvent) {
     e.preventDefault();
@@ -76,7 +80,9 @@ export function FavoriteButton({
       title={favorited ? t('favorites.remove') : t('favorites.add')}
       aria-pressed={favorited}
       className={cn(
-        'rounded-full disabled:opacity-60',
+        'relative rounded-full disabled:opacity-60',
+        "before:absolute before:content-['']",
+        tapAreaExpand,
         overlay
           ? 'border-transparent bg-transparent shadow-none backdrop-blur-none hover:bg-black/10'
           : cn(

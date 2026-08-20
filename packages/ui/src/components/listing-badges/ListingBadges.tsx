@@ -194,7 +194,11 @@ const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
 const CARD_TEXT_SURFACE: Record<(typeof CARD_TEXT_KEYS)[number], string> = {
   forParts: 'bg-red-600 text-white',
   isOfficial: 'bg-emerald-700 text-white',
-  hasShowroom: 'bg-emerald-600 text-white',
+  // teal-700, not emerald-700: isOfficial already owns emerald-700, and both badges can
+  // render side-by-side (see textBadges.slice(0, 2) below) — reusing the same shade would
+  // make two different badges indistinguishable. teal-700 passes the same contrast fix
+  // (5.47:1 vs emerald-600's 3.77:1) while staying visually distinct.
+  hasShowroom: 'bg-teal-700 text-white',
   availableByOrder: 'bg-violet-600 text-white',
 };
 
@@ -256,7 +260,7 @@ export function ListingCardFeatureIcons({
           <span
             key={key}
             className={cn(
-              'inline-flex h-6 items-center rounded-md px-1.5 text-[10px] font-semibold leading-none tracking-wide',
+              'inline-flex h-6 items-center rounded-md px-1.5 text-xs font-semibold leading-none tracking-wide',
               CARD_TEXT_SURFACE[key],
             )}
           >

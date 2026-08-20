@@ -132,21 +132,29 @@ export async function FooterChrome() {
 
       <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-6">
         <div className="col-span-2">
-          <Link href={withLocale(locale, '/')} className="inline-flex items-center" aria-label={t('nav.brand')}>
+          <Link
+            href={withLocale(locale, '/')}
+            className="relative inline-flex items-center before:absolute before:-inset-y-2 before:inset-x-0 before:content-['']"
+            aria-label={t('nav.brand')}
+          >
             <AvtolineLogo />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-6 text-gray-500">{t('footer.tagline')}</p>
           <div className="mt-6">
             <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{t('footer.social.title')}</p>
             <div className="mt-3 flex gap-2">
+              {/* role="img" below: aria-label is only valid on elements whose role supports
+                  naming — a bare <span> (role "generic") does not, which Lighthouse's
+                  aria-prohibited-attr audit flags. */}
               {(['instagram', 'facebook', 'youtube', 'linkedin'] as const).map((name) => (
-                <span key={name} className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-500" aria-label={`${name} — ${t('footer.comingSoon')}`}>
+                <span key={name} role="img" className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-500" aria-label={`${name} — ${t('footer.comingSoon')}`}>
                   <SocialIcon name={name} />
                   <span className="absolute -top-2 right-0 h-2 w-2 rounded-full bg-primary-500" />
                 </span>
               ))}
             </div>
-            <p className="mt-2 text-xs text-gray-400">{t('footer.social.comingSoon')}</p>
+            {/* text-gray-500 not -400: see docs/SEO_TODO.md's color-contrast note. */}
+            <p className="mt-2 text-xs text-gray-500">{t('footer.social.comingSoon')}</p>
           </div>
         </div>
 
@@ -156,14 +164,18 @@ export async function FooterChrome() {
             <ul className="mt-4 flex flex-col gap-2.5">
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={withLocale(locale, link.href)} className="text-sm text-gray-600 transition-colors hover:text-primary-600">
+                  {/* block + py-2: real (not pseudo) box growth — safe here since siblings
+                      reflow around it, unlike an overlapping invisible hit-area would risk
+                      between tightly stacked links. See docs/SEO_TODO.md's tap-target audit. */}
+                  <Link href={withLocale(locale, link.href)} className="block py-2 text-sm text-gray-600 transition-colors hover:text-primary-600">
                     {t(link.labelKey)}
                   </Link>
                 </li>
               ))}
             </ul>
             {group.titleKey === 'footer.corporate' && (
-              <a href={`mailto:${SITE_BUSINESS_EMAIL}`} className="mt-4 block break-all text-sm font-medium text-primary-600 hover:text-primary-700">
+              // text-primary-700 not -600: see docs/SEO_TODO.md's color-contrast note.
+              <a href={`mailto:${SITE_BUSINESS_EMAIL}`} className="mt-4 block break-all text-sm font-medium text-primary-700 hover:text-primary-800">
                 {SITE_BUSINESS_EMAIL}
               </a>
             )}

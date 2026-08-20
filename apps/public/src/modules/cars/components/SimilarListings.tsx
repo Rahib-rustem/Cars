@@ -62,7 +62,8 @@ export async function SimilarListings({ car }: SimilarListingsProps) {
         <h2 className="text-xl font-bold text-gray-900">{t('car.similar')}</h2>
         <Link
           href={viewAllHref}
-          className="shrink-0 text-sm font-medium text-primary-600 hover:underline"
+          // text-primary-700 not -600: see docs/SEO_TODO.md's color-contrast note.
+          className="relative shrink-0 text-sm font-medium text-primary-700 before:absolute before:-inset-y-3 before:inset-x-0 before:content-[''] hover:underline"
         >
           {t('car.similar.all')}
         </Link>

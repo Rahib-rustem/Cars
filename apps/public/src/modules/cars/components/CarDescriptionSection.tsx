@@ -63,7 +63,9 @@ export function CarDescriptionSection({ html }: CarDescriptionSectionProps) {
         <Button
           type="button"
           variant="ghost"
-          className="mt-2 px-0 text-primary-600 hover:bg-transparent hover:text-primary-700"
+          // text-primary-700 not -600: #ea580c on white is 3.56:1, under WCAG AA's 4.5:1
+          // for normal text — Lighthouse's color-contrast audit flags it. -700 is 5.18:1.
+          className="relative mt-2 px-0 text-primary-700 before:absolute before:-inset-0.5 before:content-[''] hover:bg-transparent hover:text-primary-800"
           onClick={() => setExpanded((value) => !value)}
         >
           {expanded ? t('car.description.showLess') : t('car.description.showMore')}

@@ -33,7 +33,9 @@ export function ListingIdChip({ listingId, className }: ListingIdChipProps) {
         type="button"
         variant="ghost"
         size="icon"
-        className="h-7 w-7 text-gray-400 hover:text-gray-700"
+        // Visual size stays compact, tappable area expanded to ~44px via an invisible
+        // pseudo-element — see docs/SEO_TODO.md's mobile tap-target audit.
+        className="relative h-7 w-7 text-gray-400 before:absolute before:-inset-2 before:content-[''] hover:text-gray-700"
         aria-label={copied ? t('car.listingId.copied') : t('car.listingId.copy')}
         onClick={handleCopy}
       >

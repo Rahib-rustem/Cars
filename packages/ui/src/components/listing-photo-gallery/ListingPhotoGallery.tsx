@@ -415,9 +415,13 @@ function ThumbnailStrip({
               role="tab"
               aria-selected={active}
               aria-label={
-                isVideoItem(photo)
-                  ? `${alt} ${labels.video}`
-                  : `${alt} ${photoIndex + 1}`
+                // Must contain the visible "+N" overflow text — an accessible name that
+                // doesn't include it trips Lighthouse's label-content-name-mismatch audit.
+                !isLightbox && extraCount > 0
+                  ? `+${extraCount} ${alt}`
+                  : isVideoItem(photo)
+                    ? `${alt} ${labels.video}`
+                    : `${alt} ${photoIndex + 1}`
               }
               onClick={() => {
                 if (!isLightbox && extraCount > 0) {
@@ -795,7 +799,7 @@ export function ListingPhotoGallery({
                     goPrev();
                   }}
                   aria-label={labels.previous}
-                  className="absolute left-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                  className="absolute left-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition before:absolute before:-inset-0.5 before:content-[''] hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
                 >
                   <ArrowLeftIcon size={20} />
                 </button>
@@ -806,7 +810,7 @@ export function ListingPhotoGallery({
                     goNext();
                   }}
                   aria-label={labels.next}
-                  className="absolute right-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
+                  className="absolute right-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition before:absolute before:-inset-0.5 before:content-[''] hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
                 >
                   <ArrowRightIcon size={20} />
                 </button>
