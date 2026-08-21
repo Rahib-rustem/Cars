@@ -10,18 +10,17 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Regression coverage for watermark idempotency: editing a listing and resubmitting its
- * existing (unchanged) photo URLs must not re-stamp them — only genuinely new photo URLs
- * should be watermarked. See CarService#replaceMedia, which passes a listing's prior media
- * (keyed by URL) into attachMedia so unchanged photos carry over their known dimensions too.
+ * Regression coverage for watermark provenance. Attach keeps new photos original for AI
+ * moderation and carries the trusted system-watermarked flag only for unchanged URLs.
  */
 class CarServiceMediaTest {
 
@@ -42,28 +41,30 @@ class CarServiceMediaTest {
     }
 
     @Test
-    void attachMedia_skipsWatermarkForAlreadyWatermarkedUrls() {
+    void attachMedia_carriesSystemWatermarkProvenanceForUnchangedUrlOnly() {
         Car car = Car.builder().id(1L).build();
         String existingUrl = "http://localhost:8080/media/files/1/photos/existing.jpg";
         String newUrl = "http://localhost:8080/media/files/1/photos/new.jpg";
-        CarMedia existingMedia = CarMedia.builder().url(existingUrl).width(400).height(300).build();
+        CarMedia existingMedia = CarMedia.builder().url(existingUrl).width(400).height(300)
+                .systemWatermarked(true).build();
 
         carService.attachMedia(car, List.of(existingUrl, newUrl), null, List.of(), Map.of(existingUrl, existingMedia));
 
-        verify(mediaService, never()).watermarkImageAsync(existingUrl);
-        verify(mediaService, times(1)).watermarkImageAsync(newUrl);
+        assertTrue(car.getMedia().get(0).isSystemWatermarked());
+        assertFalse(car.getMedia().get(1).isSystemWatermarked());
+        verify(mediaService, never()).watermarkImageAsync(any());
     }
 
     @Test
-    void attachMedia_watermarksEveryUrlOnFreshCreate() {
+    void attachMedia_keepsEveryFreshUrlOriginalForModeration() {
         Car car = Car.builder().id(2L).build();
         String urlA = "http://localhost:8080/media/files/2/photos/a.jpg";
         String urlB = "http://localhost:8080/media/files/2/photos/b.jpg";
 
         carService.attachMedia(car, List.of(urlA, urlB), null, List.of(), Map.of());
 
-        verify(mediaService, times(1)).watermarkImageAsync(urlA);
-        verify(mediaService, times(1)).watermarkImageAsync(urlB);
+        assertTrue(car.getMedia().stream().noneMatch(CarMedia::isSystemWatermarked));
+        verify(mediaService, never()).watermarkImageAsync(any());
     }
 
     @Test
@@ -76,6 +77,6 @@ class CarServiceMediaTest {
                 List.of(new CreateCarRequest.ImageDimension(url, 1280, 960)), Map.of());
 
         verify(mediaService, never()).probeDimensions(url);
-        verify(mediaService, times(1)).watermarkImageAsync(url);
+        verify(mediaService, never()).watermarkImageAsync(any());
     }
 }

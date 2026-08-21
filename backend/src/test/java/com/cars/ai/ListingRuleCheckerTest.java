@@ -5,6 +5,7 @@ import com.cars.car.CarCondition;
 import com.cars.car.FuelType;
 import com.cars.car.Transmission;
 import com.cars.media.CarMedia;
+import com.cars.media.CarMediaRepository;
 import com.cars.media.MediaType;
 import org.junit.jupiter.api.Test;
 
@@ -14,10 +15,13 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class ListingRuleCheckerTest {
 
-    private final ListingRuleChecker checker = new ListingRuleChecker();
+    private final CarMediaRepository mediaRepository = mock(CarMediaRepository.class);
+    private final ListingRuleChecker checker = new ListingRuleChecker(mediaRepository);
 
     @Test
     void rejectsFewerThanThreePhotos() {
@@ -51,6 +55,37 @@ class ListingRuleCheckerTest {
         car.setDescription("Vəziyyəti yaxşıdır, bir sahibi olub.");
         ListingRuleChecker.RuleResult result = checker.check(car);
         assertTrue(result.ok(), result.messageAz());
+    }
+
+    @Test
+    void rejectsRepeatedImageUrlWithoutCallingAi() {
+        Car car = validBaseCar(3);
+        car.getMedia().get(2).setUrl(car.getMedia().getFirst().getUrl());
+
+        ListingRuleChecker.RuleResult result = checker.check(car);
+
+        assertFalse(result.ok());
+        assertTrue(result.codes().contains("DUPLICATE_IMAGES"));
+    }
+
+    @Test
+    void rejectsSystemWatermarkedUrlReusedByAnotherListing() {
+        Car car = validBaseCar(3);
+        car.setId(20L);
+        Car originalCar = new Car();
+        originalCar.setId(10L);
+        CarMedia original = new CarMedia();
+        original.setUrl(car.getMedia().getFirst().getUrl());
+        original.setSystemWatermarked(true);
+        original.setCar(originalCar);
+        when(mediaRepository.findAllByUrlInAndSystemWatermarkedTrue(
+                List.of(original.getUrl(), car.getMedia().get(1).getUrl(), car.getMedia().get(2).getUrl())))
+                .thenReturn(List.of(original));
+
+        ListingRuleChecker.RuleResult result = checker.check(car);
+
+        assertFalse(result.ok());
+        assertTrue(result.codes().contains("WATERMARK_REUSED"));
     }
 
     private static Car validBaseCar(int photoCount) {

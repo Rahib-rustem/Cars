@@ -5,6 +5,7 @@ import com.cars.car.CarRepository;
 import com.cars.car.CarStatus;
 import com.cars.content.FrontendRevalidateService;
 import com.cars.notification.NotificationService;
+import com.cars.media.MediaService;
 import com.cars.user.ListingTrust;
 import com.cars.user.User;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -34,6 +35,7 @@ public class ListingModerationService {
     private final AiSettingsService aiSettingsService;
     private final AiUsageService aiUsageService;
     private final NotificationService notificationService;
+    private final MediaService mediaService;
     private final FrontendRevalidateService frontendRevalidateService;
     private final ObjectMapper objectMapper;
 
@@ -117,23 +119,20 @@ public class ListingModerationService {
                     List.of("SAFETY_FLAGGED"), safety.rawJson());
         }
 
-        // 3) Policy (Gemini → OpenAI fallback)
-        PolicyModerationResult policy = geminiModerationClient.moderate(car);
-        if (!policy.available() && aiSettingsService.getBoolean("openai_fallback_enabled", true)) {
+        // 3) Cost-aware policy cascade. Gemini Flash-Lite is the inexpensive first pass.
+        // It may directly approve only a completely clean, high-confidence result. Any
+        // warning, rejection, uncertainty or outage is adjudicated by GPT. In particular,
+        // Gemini alone can never reject a seller or send a trusted listing to manual review.
+        PolicyModerationResult gemini = geminiModerationClient.moderate(car);
+        logPolicyResult(car.getId(), userId, gemini, "google", "listing_moderation_gemini");
+
+        PolicyModerationResult policy;
+        if (isCleanHighConfidenceApproval(gemini)) {
+            policy = gemini;
+        } else {
             policy = openAiPolicyFallbackClient.moderate(car);
+            logPolicyResult(car.getId(), userId, policy, "openai", "listing_moderation_gpt");
         }
-
-        if (policy.available()) {
-            String service = "gemini_flash".equals(policy.provider()) ? "gemini" : "openai";
-            int tokens = (policy.tokensIn() == null ? 0 : policy.tokensIn())
-                    + (policy.tokensOut() == null ? 0 : policy.tokensOut());
-            aiUsageService.log(service, "listing_moderation", userId, tokens, policy.costUsd(), true);
-        }
-
-        logEvent(car.getId(), userId, ModerationStage.POLICY,
-                policy.decision(), policy.provider(),
-                policy.tokensIn(), policy.tokensOut(), policy.costUsd(), policy.latencyMs(),
-                policy.reasonCodes(), policy.userMessageAz(), policy.rawJson());
 
         if (!policy.available() || policy.decision() == ModerationDecision.FAILED) {
             return pending(car, policy.provider() != null ? policy.provider() : "failed",
@@ -141,33 +140,42 @@ public class ListingModerationService {
                     RejectionReasons.LOG_AI_CHECK_INCOMPLETE);
         }
 
-        if (policy.decision() == ModerationDecision.REJECT) {
+        // Automatic rejection requires a confident model decision. A contradictory
+        // REJECT with zero/low confidence is uncertainty and belongs in the admin queue.
+        boolean lowConfidence = policy.confidence() == null
+                || policy.confidence().compareTo(new BigDecimal("0.75")) < 0;
+        // GPT vision confidence — including the brand-verifier's own "VISUAL_EVIDENCE_VERIFIED"
+        // signal — is self-reported and can be overconfident for fine-grained visual claims.
+        // We observed the same BMW media alternate between APPROVE and a 1.0 BRAND_MISMATCH,
+        // and a real-photo regression test (RealPhotoModerationManualTest) reproduced a
+        // "verified" 0.95 false mismatch on a genuinely correct BMW 320 — the verifier's own
+        // "evidence found" claim is not reliable enough to auto-reject a real seller on. Never
+        // auto-reject on this claim alone, verified or not; an admin makes the final call.
+        boolean disputedVisualEvidence = policy.reasonCodes() != null
+                && policy.reasonCodes().stream().anyMatch(code -> code != null &&
+                (code.equalsIgnoreCase("BRAND_MISMATCH") || code.equalsIgnoreCase("WATERMARK")));
+        if (policy.decision() == ModerationDecision.REJECT && !lowConfidence
+                && !disputedVisualEvidence) {
             String userFacing = RejectionReasons.forAiReject(policy.reasonCodes(), policy.userMessageAz());
             return reject(car, policy.provider(), userFacing,
                     policy.confidence(), policy.reasonCodes(), policy.rawJson());
         }
 
-        // Missing confidence is not confidence. A malformed/partial provider APPROVE must
-        // never be enough to publish a trusted seller's listing automatically.
-        boolean lowConfidence = policy.confidence() == null
-                || policy.confidence().compareTo(new BigDecimal("0.55")) < 0;
+        // Missing confidence is not confidence. A malformed/partial provider decision must
+        // never auto-publish or auto-reject a listing.
         boolean unverifiedVideo = policy.reasonCodes() != null
                 && policy.reasonCodes().stream().anyMatch(c ->
                 c != null && c.equalsIgnoreCase("VIDEO_UNVERIFIED"));
-        // Text-only fallback never saw photos/video — never auto-publish.
-        boolean mediaBlindFallback = "fallback_gpt".equals(policy.provider());
         if (policy.decision() == ModerationDecision.REVIEW || lowConfidence
-                || unverifiedVideo || mediaBlindFallback) {
+                || disputedVisualEvidence
+                || unverifiedVideo) {
             // Internal log may mention AI; sellers only get listingNeedsManualReview (no AI).
             String internalNote = unverifiedVideo
                     ? RejectionReasons.LOG_VIDEO_UNVERIFIED
-                    : mediaBlindFallback
-                    ? RejectionReasons.LOG_MEDIA_BLIND_FALLBACK
                     : (policy.userMessageAz() != null && !policy.userMessageAz().isBlank()
                             ? policy.userMessageAz()
                             : RejectionReasons.LOG_AI_CHECK_INCOMPLETE);
-            return pending(car, policy.provider(),
-                    unverifiedVideo || mediaBlindFallback ? ModerationDecision.REVIEW : policy.decision(),
+            return pending(car, policy.provider(), ModerationDecision.REVIEW,
                     policy.confidence(),
                     policy.rawJson(),
                     internalNote);
@@ -185,6 +193,13 @@ public class ListingModerationService {
                 null);
 
         if (trusted && autoPublish) {
+            // Originals were inspected above. Stamp only at the publication boundary so a
+            // user-supplied Avtoline watermark can never masquerade as a system watermark.
+            if (!mediaService.watermarkApprovedListing(car)) {
+                return pending(car, "watermark", ModerationDecision.FAILED,
+                        policy.confidence(), policy.rawJson(),
+                        RejectionReasons.LOG_AI_CHECK_INCOMPLETE);
+            }
             car.setStatus(CarStatus.ACTIVE);
             car.setRejectionReason(null);
             car.setModerationDecision(ModerationDecision.APPROVE.name());
@@ -286,6 +301,32 @@ public class ListingModerationService {
         } catch (Exception e) {
             log.warn("Failed to persist moderation event: {}", e.getMessage());
         }
+    }
+
+    private boolean isCleanHighConfidenceApproval(PolicyModerationResult result) {
+        return result != null
+                && result.available()
+                && result.decision() == ModerationDecision.APPROVE
+                && result.confidence() != null
+                && result.confidence().compareTo(new BigDecimal("0.95")) >= 0
+                && (result.reasonCodes() == null || result.reasonCodes().isEmpty());
+    }
+
+    private void logPolicyResult(Long carId, Long userId, PolicyModerationResult result,
+                                 String billingProvider, String billingOperation) {
+        if (result == null) {
+            return;
+        }
+        if (result.available()) {
+            int tokens = (result.tokensIn() == null ? 0 : result.tokensIn())
+                    + (result.tokensOut() == null ? 0 : result.tokensOut());
+            aiUsageService.log(billingProvider, billingOperation, userId,
+                    tokens, result.costUsd(), true);
+        }
+        logEvent(carId, userId, ModerationStage.POLICY,
+                result.decision(), result.provider(),
+                result.tokensIn(), result.tokensOut(), result.costUsd(), result.latencyMs(),
+                result.reasonCodes(), result.userMessageAz(), result.rawJson());
     }
 
     private boolean isModerationEnabled() {

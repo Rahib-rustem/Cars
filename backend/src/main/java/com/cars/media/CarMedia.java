@@ -49,6 +49,11 @@ public class CarMedia {
     private Integer width;
     private Integer height;
 
+    /** True only when this backend applied the Avtoline watermark after approval. */
+    @Column(name = "system_watermarked", nullable = false)
+    @Builder.Default
+    private boolean systemWatermarked = false;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id", nullable = false)
     private Car car;

@@ -8,16 +8,27 @@ final class ImagePickerListingMediaPicker implements ListingMediaPicker {
   ImagePickerListingMediaPicker(this._picker);
 
   final ImagePicker _picker;
+  static const _listingImageMaxEdge = 1024.0;
+  static const _listingImageQuality = 76;
 
   @override
   Future<List<ListingMediaAsset>> pickGalleryImages() async {
-    final files = await _picker.pickMultiImage();
+    final files = await _picker.pickMultiImage(
+      maxWidth: _listingImageMaxEdge,
+      maxHeight: _listingImageMaxEdge,
+      imageQuality: _listingImageQuality,
+    );
     return Future.wait(files.map((file) => _map(file, ListingMediaType.image)));
   }
 
   @override
   Future<ListingMediaAsset?> takePhoto() async {
-    final file = await _picker.pickImage(source: ImageSource.camera);
+    final file = await _picker.pickImage(
+      source: ImageSource.camera,
+      maxWidth: _listingImageMaxEdge,
+      maxHeight: _listingImageMaxEdge,
+      imageQuality: _listingImageQuality,
+    );
     return file == null ? null : _map(file, ListingMediaType.image);
   }
 

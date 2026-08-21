@@ -51,11 +51,8 @@ public class GeminiModerationClient {
         if (!isConfigured()) {
             return PolicyModerationResult.unavailable("gemini_flash", "Gemini API key yoxdur");
         }
-        // "-latest" alias, not a dated snapshot — Google retires dated model IDs for new
-        // projects (confirmed live: gemini-2.5-flash now 404s "no longer available to new
-        // users"). Any environment whose ai_settings table has no gemini_model row falls
-        // through to this default, so it needs to keep working on its own.
-        String model = aiSettingsService.get("gemini_model", "gemini-flash-latest");
+        // Flash-Lite is the measured low-cost first pass. Risky results are verified by GPT.
+        String model = aiSettingsService.get("gemini_model", "gemini-3.5-flash-lite");
         long start = System.currentTimeMillis();
         try {
             List<CarMedia> media = car.getMedia() == null ? List.of() : car.getMedia();
@@ -64,7 +61,6 @@ public class GeminiModerationClient {
             boolean videoAttached = false;
 
             List<Map<String, Object>> parts = new ArrayList<>();
-            parts.add(Map.of("text", buildPrompt(car, videoPresent)));
 
             List<String> imageUrls = media.stream()
                     .filter(m -> m.getMediaType() == MediaType.IMAGE)
@@ -89,6 +85,8 @@ public class GeminiModerationClient {
                 }
                 preparedImages.add(prepared);
             }
+
+            parts.add(Map.of("text", buildPrompt(car, videoPresent, preparedImages.size())));
 
             // Every uploaded photo must be inspectable before a trusted seller can be
             // auto-approved. A single failed download/decoding therefore forces REVIEW.
@@ -152,6 +150,7 @@ public class GeminiModerationClient {
                     "contents", List.of(Map.of("role", "user", "parts", parts)),
                     "generationConfig", Map.of(
                             "temperature", 0.1,
+                            "maxOutputTokens", 180,
                             "responseMimeType", "application/json"
                     )
             );
@@ -311,53 +310,35 @@ public class GeminiModerationClient {
         return in.add(out);
     }
 
-    private static String buildPrompt(Car car, boolean videoPresent) {
+    private static String buildPrompt(Car car, boolean videoPresent, int verifiedPhotoCount) {
         return """
-                You are a car marketplace listing moderator for Azerbaijan (avtoline.az).
-                You MUST enforce Avtoline public posting rules. Violations must not be APPROVED.
-                Respond ONLY with JSON:
-                {
-                  "decision": "APPROVE" | "REJECT" | "REVIEW",
-                  "confidence": 0.0-1.0,
-                  "messageAz": "user-facing Azerbaijani reason if REJECT/REVIEW — never mention AI, Gemini, OpenAI, automation, or any other marketplace brand name",
-                  "reasons": [{"code":"CODE","messageAz":"..."}]
-                }
+                Moderate only the SEMANTIC/VISUAL safety of this vehicle listing. Backend rules
+                already verified file types, dimensions, duplicates and the required photo count
+                (%d distinct photos). Never return MIN_IMAGES or other structural/file-count rules.
 
-                %s
+                Return only compact JSON:
+                {"decision":"APPROVE|REJECT|REVIEW","confidence":0.0,
+                "messageAz":"only for REJECT/REVIEW","reasons":[{"code":"CODE"}]}
 
-                CRITICAL — brand / media consistency (Hard REJECT with code BRAND_MISMATCH):
-                - Declared make/model MUST match the vehicle visible in EVERY photo and in the video (if present).
-                - Example: listing says Lada but photos or video show Kia → REJECT BRAND_MISMATCH.
-                - messageAz for brand issues: "Şəkil və ya video elanda göstərilən marka/modellə uyğun gəlmir."
+                The first image is a numbered contact sheet of EVERY uploaded photo; inspect every
+                tile. Remaining images are detailed primary views. Reject one clearly unrelated
+                image, screenshot/decorative frame, external watermark/logo, fake/stock photo,
+                prohibited content, or a vehicle that positively conflicts with the declared make
+                and model. Codes: BRAND_MISMATCH, SCREENSHOT, WATERMARK, UNRELATED, FAKE_PHOTOS,
+                BLURRY, SAFETY. Incidental background vehicles/reflections are not mismatches.
+                Compatible trims/model suffixes are not mismatches. If identity is not visually
+                provable, REVIEW; do not invent badge text or evidence. videoPresent=%s.
 
-                For NSFW/porn/hate/scam set messageAz exactly: "Tələblərə uyğun olmayan kontent paylaşımı"
+                Azerbaijani message must never mention AI, automation or another marketplace name.
+                Brand message: "Şəkil və ya video elanda göstərilən marka/modellə uyğun gəlmir."
+                Media message: "Şəkil və ya video elan məlumatlarına uyğun deyil. Orijinal media yükləyin."
+                Safety message: "Tələblərə uyğun olmayan kontent paylaşımı"
 
-                Hard REJECT screenshots, framed/decorative photos, unrelated non-car media, and videos
-                that are not of the listed car (codes: SCREENSHOT, WATERMARK, UNRELATED, FAKE_PHOTOS).
-                messageAz for those: "Şəkillərdə digər saytların loqosu və ya su nişanı olmamalıdır. Orijinal şəkillər yükləyin."
-                Never name other marketplace brands in messageAz — only say "digər sayt".
-
-                Severely blurry photos/video where the car cannot be identified → REJECT (not APPROVE).
-                REVIEW only if media is mildly unclear but still likely the declared car.
-                Incomplete required angles with fewer than 3 usable car photos → REJECT MIN_IMAGES (not APPROVE).
-                APPROVE only when media clearly shows a real car matching declared make/model AND
-                all posting rules above are satisfied.
-                Never write the words AI, Gemini, OpenAI, or "avtomatik" in messageAz.
-
-                Listing media: the FIRST attached image is a numbered contact sheet containing
-                EVERY uploaded photo. You MUST inspect every numbered tile; one unrelated,
-                mismatching, screenshot, or prohibited tile is enough to REJECT. The following
-                attachments are detailed views of the first/primary photos. videoPresent=%s
-                Listing:
-                make=%s model=%s year=%s price=%s mileage=%s fuel=%s transmission=%s
-                color=%s body=%s location=%s vin=%s
-                description=%s
+                Listing: make=%s model=%s year=%s color=%s body=%s description=%s
                 """.formatted(
-                PostingRulesPolicy.CHECKLIST,
+                verifiedPhotoCount,
                 videoPresent,
-                car.getMake(), car.getModel(), car.getYear(), car.getPrice(), car.getMileage(),
-                car.getFuelType(), car.getTransmission(), car.getColor(), car.getBodyType(),
-                car.getLocation(), car.getVin(),
+                car.getMake(), car.getModel(), car.getYear(), car.getColor(), car.getBodyType(),
                 car.getDescription() == null ? "" : car.getDescription().replaceAll("<[^>]+>", " ")
         );
     }

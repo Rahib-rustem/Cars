@@ -49,6 +49,15 @@ class MediaServiceValidationTest {
         return request;
     }
 
+    private PresignRequest documentRequest(String contentType, Long fileSize) {
+        PresignRequest request = new PresignRequest();
+        request.setFilename(contentType.equals("application/pdf") ? "certificate.pdf" : "certificate.jpg");
+        request.setContentType(contentType);
+        request.setMediaType("DOCUMENT");
+        request.setFileSize(fileSize);
+        return request;
+    }
+
     // ─── Presign validation ─────────────────────────────────────────────────
 
     @Test
@@ -127,6 +136,24 @@ class MediaServiceValidationTest {
             PresignResponse response = mediaService.createPresignedUpload(TEST_USER_ID, request);
             assertNotNull(response.getUploadUrl());
         }
+    }
+
+    @Test
+    void presign_document_acceptsOnlyPdfWithinLimit() {
+        PresignRequest pdf = documentRequest("application/pdf", 3 * 1024 * 1024L);
+        assertNotNull(mediaService.createPresignedUpload(TEST_USER_ID, pdf).getUploadUrl());
+
+        for (String imageType : new String[]{"image/jpeg", "image/png", "image/webp"}) {
+            ApiException imageError = assertThrows(ApiException.class,
+                    () -> mediaService.createPresignedUpload(
+                            TEST_USER_ID, documentRequest(imageType, 1024L)));
+            assertEquals(ErrorCode.MEDIA_UNSUPPORTED_TYPE, imageError.getErrorCode());
+        }
+
+        ApiException sizeError = assertThrows(ApiException.class,
+                () -> mediaService.createPresignedUpload(
+                        TEST_USER_ID, documentRequest("application/pdf", 3 * 1024 * 1024L + 1)));
+        assertEquals(ErrorCode.MEDIA_DOCUMENT_TOO_LARGE, sizeError.getErrorCode());
     }
 
     @Test
@@ -223,6 +250,32 @@ class MediaServiceValidationTest {
             ApiException ex = assertThrows(ApiException.class,
                     () -> mediaService.confirmUpload(TEST_USER_ID, localPublicUrl + "/" + relative, "IMAGE"));
             assertEquals(ErrorCode.MEDIA_IMAGE_DIMENSIONS, ex.getErrorCode());
+        } finally {
+            Files.deleteIfExists(stored);
+        }
+    }
+
+    @Test
+    void watermark_downscalesListingPhotoAndReducesStoredBytes() throws Exception {
+        String fileName = "e2e-display-" + ThreadLocalRandom.current().nextInt(1_000_000) + ".jpg";
+        String relative = TEST_USER_ID + "/photos/" + fileName;
+        Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
+        Files.createDirectories(stored.getParent());
+        try {
+            writeNoisyJpeg(stored.toFile(), 2400, 1600);
+            long originalBytes = Files.size(stored);
+
+            MediaImageProbe.Dimensions dimensions = mediaService.watermarkImage(
+                    localPublicUrl + "/" + relative);
+
+            assertNotNull(dimensions);
+            assertTrue(dimensions.width() <= 1024);
+            assertTrue(dimensions.height() <= 1024);
+            assertTrue(Files.size(stored) <= 250 * 1024L);
+            assertTrue(Files.size(stored) < originalBytes);
+            byte[] optimized = Files.readAllBytes(stored);
+            assertEquals((byte) 0xFF, optimized[0]);
+            assertEquals((byte) 0xD8, optimized[1]);
         } finally {
             Files.deleteIfExists(stored);
         }

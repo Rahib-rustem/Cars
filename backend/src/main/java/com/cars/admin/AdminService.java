@@ -16,6 +16,7 @@ import com.cars.dealer.*;
 import com.cars.dealer.dto.DealerSalonResponse;
 import com.cars.dealer.dto.ImporterApplicationResponse;
 import com.cars.notification.NotificationService;
+import com.cars.media.MediaService;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
@@ -56,6 +57,7 @@ public class AdminService {
     private final RefreshTokenService refreshTokenService;
     private final UserDataDeletionService userDataDeletionService;
     private final ListingAbuseGuard listingAbuseGuard;
+    private final MediaService mediaService;
     private final com.fasterxml.jackson.databind.ObjectMapper objectMapper;
 
     // ─────────────────────────────────────────────
@@ -156,6 +158,9 @@ public class AdminService {
     @Transactional
     public AdminCarResponse approveCar(Long id) {
         Car car = getCarOrThrow(id);
+        if (!mediaService.watermarkApprovedListing(car)) {
+            throw new IllegalStateException("Listing media watermarking failed");
+        }
         car.setStatus(CarStatus.ACTIVE);
         car.setRejectionReason(null);
         String canonical = slugService.generateCarSlug(

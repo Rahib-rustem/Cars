@@ -56,6 +56,7 @@ function moderationProviderLabel(provider: string | null | undefined): string | 
   switch (provider) {
     case 'gemini_flash': return t('admin.mod.aiProvider.gemini');
     case 'fallback_gpt': return t('admin.mod.aiProvider.openaiFallback');
+    case 'gpt_vision': return 'OpenAI GPT-4o mini Vision';
     case 'openai_moderation': return t('admin.mod.aiProvider.openaiSafety');
     case 'price_outlier': return t('admin.mod.aiProvider.price');
     case 'rules': return t('admin.mod.aiProvider.rules');

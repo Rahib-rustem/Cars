@@ -1,8 +1,10 @@
 package com.cars.ai;
 
 import com.cars.car.Car;
+import com.cars.media.CarMediaRepository;
 import com.cars.media.ListingMediaLimits;
 import com.cars.media.MediaType;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
@@ -17,7 +19,10 @@ import java.util.regex.Pattern;
  * Failures must REJECT — never auto-approve.
  */
 @Component
+@RequiredArgsConstructor
 public class ListingRuleChecker {
+
+    private final CarMediaRepository carMediaRepository;
 
     /** Matches packages/shared LISTING_MEDIA and ListingMediaLimits. */
     private static final int MIN_IMAGES = ListingMediaLimits.MIN_IMAGES;
@@ -47,6 +52,24 @@ public class ListingRuleChecker {
         long images = car.getMedia() == null ? 0 : car.getMedia().stream()
                 .filter(m -> m.getMediaType() == MediaType.IMAGE)
                 .count();
+
+        // Deterministic provenance check: a backend-watermarked object may remain on the
+        // listing that earned it, but cannot be resubmitted as fresh media on another listing.
+        List<String> imageUrls = car.getMedia() == null ? List.of() : car.getMedia().stream()
+                .filter(m -> m.getMediaType() == MediaType.IMAGE && m.getUrl() != null)
+                .map(m -> m.getUrl()).distinct().toList();
+        if (imageUrls.size() < images) {
+            codes.add("DUPLICATE_IMAGES");
+            messages.add("Eyni şəkil elana bir dəfədən çox əlavə edilə bilməz.");
+        }
+        boolean reusedWatermarkedMedia = !imageUrls.isEmpty()
+                && carMediaRepository.findAllByUrlInAndSystemWatermarkedTrue(imageUrls).stream()
+                .anyMatch(existing -> existing.getCar() != null
+                        && !java.util.Objects.equals(existing.getCar().getId(), car.getId()));
+        if (reusedWatermarkedMedia) {
+            codes.add("WATERMARK_REUSED");
+            messages.add(RejectionReasons.WATERMARKED_MEDIA);
+        }
 
         boolean byOrder = Boolean.TRUE.equals(car.getAvailableByOrder());
         int minImages = byOrder ? MIN_IMAGES_ORDER : MIN_IMAGES;

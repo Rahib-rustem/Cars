@@ -21,7 +21,6 @@ public class AiBillingService {
     private final AiUsageLogRepository usageLogRepository;
     private final AiUsageService usageService;
     private final AiSettingsService settingsService;
-    private final GeminiModerationClient geminiModerationClient;
     private final OpenAiModerationClient openAiModerationClient;
     private final OpenAiPolicyFallbackClient openAiPolicyFallbackClient;
 
@@ -53,12 +52,10 @@ public class AiBillingService {
         var from = java.time.LocalDate.now().withDayOfMonth(1).atStartOfDay();
 
         List<AiDashboardResponse.ServiceHealth> services = new ArrayList<>();
-        services.add(health("gemini", "Google Gemini Flash", geminiModerationClient.isConfigured(),
-                usageLogRepository.countByServiceSince("gemini", from), costFor("gemini")));
         services.add(health("openai_moderation", "OpenAI Moderation", openAiModerationClient.isConfigured(),
                 usageLogRepository.countByServiceSince("openai", from), costFor("openai")));
-        services.add(health("openai_fallback", "OpenAI GPT-4o-mini fallback", openAiPolicyFallbackClient.isConfigured(),
-                0, BigDecimal.ZERO));
+        services.add(health("openai_vision", "OpenAI GPT-4o-mini Vision", openAiPolicyFallbackClient.isConfigured(),
+                usageLogRepository.countByServiceSince("openai", from), costFor("openai")));
 
         return AiDashboardResponse.builder()
                 .moderationEnabled(settingsService.getBoolean("ai_moderation_enabled", true))

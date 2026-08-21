@@ -80,7 +80,7 @@ public class MediaService {
     );
     private static final long MAX_IMAGE_BYTES = ListingMediaLimits.MAX_IMAGE_BYTES;
     private static final long MAX_VIDEO_BYTES = ListingMediaLimits.MAX_VIDEO_BYTES;
-    private static final long MAX_DOCUMENT_BYTES = 10 * 1024 * 1024L;
+    private static final long MAX_DOCUMENT_BYTES = 3 * 1024 * 1024L;
     /** Presign flow: `{userId}/photos|videos|documents/{file}` */
     private static final Pattern OWNED_UPLOAD_PATH =
             Pattern.compile("^\\d+/(photos|videos|documents)/[^/]+$");
@@ -148,7 +148,7 @@ public class MediaService {
                 throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
             }
             if (request.getFileSize() != null && request.getFileSize() > MAX_DOCUMENT_BYTES) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_DOCUMENT_TOO_LARGE);
             }
         } else {
             if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
@@ -205,9 +205,16 @@ public class MediaService {
         MediaImageProbe.Dimensions dim;
         try {
             dim = validateStoredObject(relativeKey, mediaType);
+            if ("IMAGE".equalsIgnoreCase(mediaType)) {
+                dim = normalizeListingImage(relativeKey);
+            }
         } catch (ApiException ex) {
             deleteStoredObjectQuietly(toObjectKey(relativeKey));
             throw ex;
+        } catch (Exception ex) {
+            deleteStoredObjectQuietly(toObjectKey(relativeKey));
+            log.warn("Uploaded image normalization failed for {}: {}", relativeKey, ex.getMessage());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
         }
         return PresignResponse.builder()
                 .uploadUrl(publicUrl)
@@ -232,6 +239,9 @@ public class MediaService {
     }
 
     private static final String WATERMARK_TEXT = "Avtoline.az";
+    private static final int LISTING_DISPLAY_MAX_EDGE_PX = 1024;
+    private static final int LISTING_DISPLAY_MAX_BYTES = 250 * 1024;
+    private static final float[] LISTING_JPEG_QUALITIES = {0.76f, 0.72f, 0.68f, 0.64f, 0.60f};
 
     /**
      * Stamps the platform mark onto a listing photo already sitting in storage, and returns
@@ -256,25 +266,17 @@ public class MediaService {
             if (src == null) {
                 return null;
             }
-            MediaImageProbe.Dimensions dimensions =
-                    new MediaImageProbe.Dimensions(src.getWidth(), src.getHeight());
-            BufferedImage watermarked = drawTiledWatermark(src);
-
-            boolean asPng = "image/png".equals(stored.contentType());
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            if (asPng) {
-                ImageIO.write(watermarked, "png", out);
-            } else {
-                writeJpeg(watermarked, out);
-            }
-            byte[] stamped = out.toByteArray();
+            EncodedListingImage optimized = encodeListingImage(src, true);
+            MediaImageProbe.Dimensions dimensions = new MediaImageProbe.Dimensions(
+                    optimized.width(), optimized.height());
+            byte[] stamped = optimized.bytes();
 
             if (awsEnabled) {
                 s3Client.putObject(
                         PutObjectRequest.builder()
                                 .bucket(bucketName)
                                 .key(objectKey)
-                                .contentType(asPng ? "image/png" : "image/jpeg")
+                                .contentType("image/jpeg")
                                 .build(),
                         RequestBody.fromBytes(stamped));
             } else {
@@ -296,8 +298,49 @@ public class MediaService {
      * probeDimensions fallback below) before this ever runs, so a slow/failed watermark here
      * only delays the visible watermark, never the listing itself. */
     @org.springframework.scheduling.annotation.Async("moderationExecutor")
+    @Transactional
     public void watermarkImageAsync(String publicUrl) {
-        watermarkImage(publicUrl);
+        MediaImageProbe.Dimensions dimensions = watermarkImage(publicUrl);
+        if (dimensions == null) {
+            return;
+        }
+        List<CarMedia> rows = carMediaRepository.findAllByUrl(publicUrl);
+        for (CarMedia media : rows) {
+            media.setWidth(dimensions.width());
+            media.setHeight(dimensions.height());
+            media.setSystemWatermarked(true);
+        }
+        if (!rows.isEmpty()) {
+            carMediaRepository.saveAll(rows);
+        }
+    }
+
+    /**
+     * Applies the platform watermark only at the publication boundary. New uploads remain
+     * original during moderation, so a user-supplied watermark cannot be confused with ours.
+     * Safe to retry: successfully processed rows are persisted and skipped on the next call.
+     */
+    @Transactional
+    public boolean watermarkApprovedListing(Car car) {
+        List<CarMedia> images = car.getMedia().stream()
+                .filter(media -> media.getMediaType() == MediaType.IMAGE)
+                .toList();
+        for (CarMedia media : images) {
+            if (media.isSystemWatermarked()) {
+                continue;
+            }
+            MediaImageProbe.Dimensions dimensions = watermarkImage(media.getUrl());
+            if (dimensions == null) {
+                log.warn("Publication blocked: system watermark failed for listing {} media {}",
+                        car.getId(), media.getId());
+                return false;
+            }
+            media.setWidth(dimensions.width());
+            media.setHeight(dimensions.height());
+            media.setSystemWatermarked(true);
+            carMediaRepository.save(media);
+        }
+        return true;
     }
 
     /**
@@ -358,6 +401,44 @@ public class MediaService {
     }
 
     /**
+     * Replaces a confirmed photo with the bounded display copy before it can be attached to
+     * a listing or sent to AI. This is deliberately watermark-free: provenance is established
+     * only after moderation, at the publication boundary.
+     */
+    private MediaImageProbe.Dimensions normalizeListingImage(String relativeKey) throws IOException {
+        String objectKey = toObjectKey(relativeKey);
+        StoredImage stored = fetchStoredImage(relativeKey, objectKey);
+        if (stored == null) {
+            throw new IOException("Stored image is unavailable");
+        }
+        BufferedImage source = ImageIO.read(new ByteArrayInputStream(stored.bytes()));
+        if (source == null) {
+            throw new IOException("Stored image cannot be decoded");
+        }
+        EncodedListingImage normalized = encodeListingImage(source, false);
+        writeStoredJpeg(relativeKey, objectKey, normalized.bytes());
+        return new MediaImageProbe.Dimensions(normalized.width(), normalized.height());
+    }
+
+    private void writeStoredJpeg(String relativeKey, String objectKey, byte[] bytes) throws IOException {
+        if (awsEnabled) {
+            if (s3Client == null) {
+                throw new IOException("S3 client is unavailable");
+            }
+            s3Client.putObject(
+                    PutObjectRequest.builder()
+                            .bucket(bucketName)
+                            .key(objectKey)
+                            .contentType("image/jpeg")
+                            .build(),
+                    RequestBody.fromBytes(bytes));
+            return;
+        }
+        Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
+        Files.write(target, bytes);
+    }
+
+    /**
      * Startup/idempotent: backfills {@code width}/{@code height} on IMAGE rows saved before
      * those columns existed, so every listing benefits from server-known dimensions, not just
      * ones re-saved going forward. Safe on every boot — only touches rows still missing a size.
@@ -409,7 +490,58 @@ public class MediaService {
         return out;
     }
 
+    private static BufferedImage resizeToMaxEdge(BufferedImage src, int maxEdgePx) {
+        int longEdge = Math.max(src.getWidth(), src.getHeight());
+        if (longEdge <= maxEdgePx) {
+            return src;
+        }
+        double scale = (double) maxEdgePx / longEdge;
+        int width = Math.max(1, (int) Math.round(src.getWidth() * scale));
+        int height = Math.max(1, (int) Math.round(src.getHeight() * scale));
+        BufferedImage resized = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        Graphics2D graphics = resized.createGraphics();
+        try {
+            graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+            graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+            graphics.drawImage(src, 0, 0, width, height, null);
+        } finally {
+            graphics.dispose();
+        }
+        return resized;
+    }
+
+    private static EncodedListingImage encodeListingImage(
+            BufferedImage source, boolean applyWatermark) throws IOException {
+        BufferedImage image = resizeToMaxEdge(source, LISTING_DISPLAY_MAX_EDGE_PX);
+        while (true) {
+            BufferedImage outputImage = applyWatermark ? drawTiledWatermark(image) : image;
+            byte[] smallest = null;
+            for (float quality : LISTING_JPEG_QUALITIES) {
+                ByteArrayOutputStream output = new ByteArrayOutputStream();
+                writeJpeg(outputImage, output, quality);
+                byte[] encoded = output.toByteArray();
+                smallest = encoded;
+                if (encoded.length <= LISTING_DISPLAY_MAX_BYTES) {
+                    return new EncodedListingImage(encoded, image.getWidth(), image.getHeight());
+                }
+            }
+            int longEdge = Math.max(image.getWidth(), image.getHeight());
+            if (longEdge <= ListingMediaLimits.MIN_IMAGE_EDGE_PX) {
+                return new EncodedListingImage(smallest, image.getWidth(), image.getHeight());
+            }
+            image = resizeToMaxEdge(image, Math.max(
+                    ListingMediaLimits.MIN_IMAGE_EDGE_PX,
+                    (int) Math.floor(longEdge * 0.9)));
+        }
+    }
+
+    private record EncodedListingImage(byte[] bytes, int width, int height) {}
+
     private static void writeJpeg(BufferedImage image, OutputStream out) throws IOException {
+        writeJpeg(image, out, 0.76f);
+    }
+
+    private static void writeJpeg(BufferedImage image, OutputStream out, float quality) throws IOException {
         Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("jpg");
         if (!writers.hasNext()) {
             ImageIO.write(image, "jpg", out);
@@ -419,7 +551,7 @@ public class MediaService {
         try {
             ImageWriteParam param = writer.getDefaultWriteParam();
             param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
-            param.setCompressionQuality(0.9f);
+            param.setCompressionQuality(quality);
             try (ImageOutputStream ios = ImageIO.createImageOutputStream(out)) {
                 writer.setOutput(ios);
                 writer.write(null, new IIOImage(image, null, null), param);

@@ -23,8 +23,9 @@ final class PostingRulesPolicy {
             - Hard REJECT (code SCREENSHOT): screenshots of other sites/apps, phone screen captures,
               listing pages from other marketplaces, status-bar UI chrome.
               Never name other marketplace brands in messageAz — say "digər sayt" only.
-            - Every photo carries our own diagonal "Avtoline.az" tiled watermark — this is EXPECTED
-              on every listing and is NEVER a violation. Judge photos as if that mark is not there.
+            - New uploads must be original and watermark-free. The request separately identifies
+              unchanged photos previously watermarked by this backend; only those may contain
+              the diagonal "Avtoline.az" tiled mark.
             - Hard REJECT (code WATERMARK / LOGO): heavy decorative frames, collages with borders,
               any OTHER platform's logo or watermark (e.g. turbo.az, bazaraz, avto.az, or any site
               other than Avtoline), phone numbers written on photos.

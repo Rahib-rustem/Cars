@@ -373,6 +373,9 @@ public class CarService {
             scheduleAsyncModeration(car.getId());
         }
         if (status == CarStatus.ACTIVE) {
+            if (!mediaService.watermarkApprovedListing(car)) {
+                throw new IllegalStateException("Listing media watermarking failed");
+            }
             frontendRevalidateService.revalidateCarListing(car);
         }
         return CarResponse.from(car);
@@ -765,8 +768,6 @@ public class CarService {
                         width = dim != null ? dim.width() : null;
                         height = dim != null ? dim.height() : null;
                     }
-                    // Watermark in the background — the listing doesn't need to wait for it.
-                    mediaService.watermarkImageAsync(url);
                 }
                 CarMedia media = CarMedia.builder()
                         .url(url)
@@ -776,6 +777,7 @@ public class CarService {
                         .displayOrder(i)
                         .width(width)
                         .height(height)
+                        .systemWatermarked(previous != null && previous.isSystemWatermarked())
                         .car(car)
                         .build();
                 car.getMedia().add(carMediaRepository.save(media));

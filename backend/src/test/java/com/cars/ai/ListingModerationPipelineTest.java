@@ -9,6 +9,7 @@ import com.cars.car.Transmission;
 import com.cars.media.CarMedia;
 import com.cars.media.CarMediaRepository;
 import com.cars.media.MediaType;
+import com.cars.media.MediaService;
 import com.cars.user.ListingTrust;
 import com.cars.user.Role;
 import com.cars.user.User;
@@ -30,6 +31,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 
 /**
  * Decision-application coverage for the moderation pipeline: what each stage's verdict
@@ -46,9 +49,10 @@ class ListingModerationPipelineTest {
     @Autowired private UserRepository userRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
 
-    @MockitoBean private GeminiModerationClient geminiModerationClient;
     @MockitoBean private OpenAiPolicyFallbackClient openAiPolicyFallbackClient;
+    @MockitoBean private GeminiModerationClient geminiModerationClient;
     @MockitoBean private OpenAiModerationClient openAiModerationClient;
+    @MockitoBean private MediaService mediaService;
 
     private final List<Long> createdUserIds = new ArrayList<>();
 
@@ -121,7 +125,7 @@ class ListingModerationPipelineTest {
 
     private static PolicyModerationResult policyResult(ModerationDecision decision, String confidence) {
         return new PolicyModerationResult(
-                decision, confidence == null ? null : new BigDecimal(confidence), "gemini_flash",
+                decision, confidence == null ? null : new BigDecimal(confidence), "gpt_vision",
                 decision == ModerationDecision.REJECT ? "Elan qaydalara uyğun deyil" : null,
                 List.of(), "{}", 100, 50, BigDecimal.ZERO, 500, true);
     }
@@ -129,6 +133,17 @@ class ListingModerationPipelineTest {
     private void givenSafetyClean() {
         when(openAiModerationClient.check(anyString()))
                 .thenReturn(new OpenAiModerationClient.SafetyResult(false, null, 0, false));
+        when(mediaService.watermarkApprovedListing(any(Car.class))).thenReturn(true);
+        when(geminiModerationClient.moderate(any(Car.class)))
+                .thenReturn(PolicyModerationResult.unavailable("gemini_flash", "test fallback"));
+    }
+
+    private static PolicyModerationResult geminiResult(ModerationDecision decision,
+                                                        String confidence,
+                                                        List<String> codes) {
+        return new PolicyModerationResult(decision, new BigDecimal(confidence), "gemini_flash",
+                decision == ModerationDecision.REJECT ? "Uyğunsuzluq aşkarlandı" : null,
+                codes, "{}", 100, 30, new BigDecimal("0.0015"), 300, true);
     }
 
     // ─── Stage 1: hard rules (run even with AI off) ─────────────────────────
@@ -147,9 +162,54 @@ class ListingModerationPipelineTest {
     // ─── Stage 3: policy decision application ───────────────────────────────
 
     @Test
-    void aiReject_setsRejectedWithUserFacingReason() {
+    void cleanHighConfidenceGeminiApproval_publishesTrustedWithoutGpt() {
         givenSafetyClean();
         when(geminiModerationClient.moderate(any(Car.class)))
+                .thenReturn(geminiResult(ModerationDecision.APPROVE, "0.95", List.of()));
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.ACTIVE, result.getStatus());
+        assertEquals("gemini_flash", result.getModerationProvider());
+        verify(openAiPolicyFallbackClient, never()).moderate(any(Car.class));
+    }
+
+    @Test
+    void geminiRejection_isVerifiedByGptAndCannotRejectOnItsOwn() {
+        givenSafetyClean();
+        when(geminiModerationClient.moderate(any(Car.class)))
+                .thenReturn(geminiResult(ModerationDecision.REJECT, "0.99", List.of("MIN_IMAGES")));
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
+                .thenReturn(policyResult(ModerationDecision.APPROVE, "0.90"));
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.ACTIVE, result.getStatus());
+        assertEquals("gpt_vision", result.getModerationProvider());
+        verify(openAiPolicyFallbackClient).moderate(any(Car.class));
+    }
+
+    @Test
+    void lowConfidenceGeminiApproval_isVerifiedByGpt() {
+        givenSafetyClean();
+        when(geminiModerationClient.moderate(any(Car.class)))
+                .thenReturn(geminiResult(ModerationDecision.APPROVE, "0.94", List.of()));
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
+                .thenReturn(policyResult(ModerationDecision.APPROVE, "0.90"));
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.ACTIVE, result.getStatus());
+        verify(openAiPolicyFallbackClient).moderate(any(Car.class));
+    }
+
+    @Test
+    void aiReject_setsRejectedWithUserFacingReason() {
+        givenSafetyClean();
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
                 .thenReturn(policyResult(ModerationDecision.REJECT, "0.95"));
         Car car = newPendingListing(newSeller(ListingTrust.UNTRUSTED), 3);
 
@@ -161,9 +221,47 @@ class ListingModerationPipelineTest {
     }
 
     @Test
+    void disputedVisualReject_neverAutoRejectsEvenWhenModelClaimsFullConfidence() {
+        givenSafetyClean();
+        PolicyModerationResult disputed = new PolicyModerationResult(
+                ModerationDecision.REJECT, BigDecimal.ONE, "gpt_vision",
+                "Şəkillər uyğun deyil", List.of("BRAND_MISMATCH"), "{}",
+                100, 50, BigDecimal.ZERO, 500, true);
+        when(openAiPolicyFallbackClient.moderate(any(Car.class))).thenReturn(disputed);
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        assertEquals(ModerationDecision.REVIEW.name(), result.getModerationDecision());
+    }
+
+    @Test
+    void verifiedBrandMismatch_alsoNeverAutoRejects() {
+        // The brand-verifier's own "VISUAL_EVIDENCE_VERIFIED" claim is still self-reported
+        // model confidence, not ground truth — a real-photo regression test reproduced a
+        // "verified" 0.95 false mismatch on a genuinely correct listing (see
+        // RealPhotoModerationManualTest). This must route to admin review the same as an
+        // unverified dispute, never straight to REJECTED.
+        givenSafetyClean();
+        PolicyModerationResult verified = new PolicyModerationResult(
+                ModerationDecision.REJECT, new BigDecimal("0.95"), "gpt_vision_brand_verified",
+                "Şəkil və ya video elanda göstərilən marka/modellə uyğun gəlmir.",
+                List.of("BRAND_MISMATCH", "VISUAL_EVIDENCE_VERIFIED"), "{}",
+                100, 50, BigDecimal.ZERO, 500, true);
+        when(openAiPolicyFallbackClient.moderate(any(Car.class))).thenReturn(verified);
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        assertEquals(ModerationDecision.REVIEW.name(), result.getModerationDecision());
+    }
+
+    @Test
     void aiApprove_untrustedSeller_staysPendingForAdmin() {
         givenSafetyClean();
-        when(geminiModerationClient.moderate(any(Car.class)))
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
                 .thenReturn(policyResult(ModerationDecision.APPROVE, "0.90"));
         Car car = newPendingListing(newSeller(ListingTrust.UNTRUSTED), 3);
 
@@ -176,7 +274,7 @@ class ListingModerationPipelineTest {
     @Test
     void aiApprove_trustedSeller_autoPublishes() {
         givenSafetyClean();
-        when(geminiModerationClient.moderate(any(Car.class)))
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
                 .thenReturn(policyResult(ModerationDecision.APPROVE, "0.90"));
         Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
 
@@ -187,9 +285,24 @@ class ListingModerationPipelineTest {
     }
 
     @Test
+    void aiApprove_trustedSeller_watermarkFailureBlocksPublication() {
+        givenSafetyClean();
+        when(mediaService.watermarkApprovedListing(any(Car.class))).thenReturn(false);
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
+                .thenReturn(policyResult(ModerationDecision.APPROVE, "0.90"));
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        assertEquals(ModerationDecision.FAILED.name(), result.getModerationDecision());
+        assertEquals("watermark", result.getModerationProvider());
+    }
+
+    @Test
     void aiApprove_lowConfidence_neverAutoPublishesEvenForTrusted() {
         givenSafetyClean();
-        when(geminiModerationClient.moderate(any(Car.class)))
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
                 .thenReturn(policyResult(ModerationDecision.APPROVE, "0.40"));
         Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
 
@@ -201,7 +314,7 @@ class ListingModerationPipelineTest {
     @Test
     void aiApprove_missingConfidence_neverAutoPublishesEvenForTrusted() {
         givenSafetyClean();
-        when(geminiModerationClient.moderate(any(Car.class)))
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
                 .thenReturn(policyResult(ModerationDecision.APPROVE, null));
         Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
 
@@ -213,7 +326,7 @@ class ListingModerationPipelineTest {
     @Test
     void aiReview_neverAutoPublishesEvenForTrusted() {
         givenSafetyClean();
-        when(geminiModerationClient.moderate(any(Car.class)))
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
                 .thenReturn(policyResult(ModerationDecision.REVIEW, "0.90"));
         Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
 
@@ -227,29 +340,11 @@ class ListingModerationPipelineTest {
     void unverifiedVideo_neverAutoPublishesEvenWhenProviderApprovesTrustedSeller() {
         givenSafetyClean();
         PolicyModerationResult approvedButVideoBlind = new PolicyModerationResult(
-                ModerationDecision.APPROVE, new BigDecimal("0.95"), "gemini_flash",
+                ModerationDecision.APPROVE, new BigDecimal("0.95"), "gpt_vision",
                 null, List.of("VIDEO_UNVERIFIED"), "{}", 100, 50,
                 BigDecimal.ZERO, 500, true);
-        when(geminiModerationClient.moderate(any(Car.class)))
-                .thenReturn(approvedButVideoBlind);
-        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
-
-        Car result = moderationService.moderateAfterSubmit(car);
-
-        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
-        assertEquals(ModerationDecision.REVIEW.name(), result.getModerationDecision());
-    }
-
-    @Test
-    void textOnlyFallbackApprove_neverAutoPublishesTrustedSeller() {
-        givenSafetyClean();
-        when(geminiModerationClient.moderate(any(Car.class)))
-                .thenReturn(PolicyModerationResult.unavailable("gemini_flash", "quota"));
-        PolicyModerationResult textOnlyApprove = new PolicyModerationResult(
-                ModerationDecision.APPROVE, new BigDecimal("0.99"), "fallback_gpt",
-                null, List.of(), "{}", 100, 50, BigDecimal.ZERO, 500, true);
         when(openAiPolicyFallbackClient.moderate(any(Car.class)))
-                .thenReturn(textOnlyApprove);
+                .thenReturn(approvedButVideoBlind);
         Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
 
         Car result = moderationService.moderateAfterSubmit(car);
@@ -261,7 +356,7 @@ class ListingModerationPipelineTest {
     @Test
     void aiReject_rejectsTrustedSellerToo() {
         givenSafetyClean();
-        when(geminiModerationClient.moderate(any(Car.class)))
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
                 .thenReturn(policyResult(ModerationDecision.REJECT, "0.95"));
         Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
 
@@ -272,12 +367,23 @@ class ListingModerationPipelineTest {
     }
 
     @Test
-    void bothAiProvidersDown_staysPendingNeverAutoDecides() {
+    void aiReject_lowConfidence_staysPendingForHumanReview() {
         givenSafetyClean();
-        when(geminiModerationClient.moderate(any(Car.class)))
-                .thenReturn(PolicyModerationResult.unavailable("gemini_flash", "down"));
         when(openAiPolicyFallbackClient.moderate(any(Car.class)))
-                .thenReturn(PolicyModerationResult.unavailable("fallback_gpt", "down"));
+                .thenReturn(policyResult(ModerationDecision.REJECT, "0.20"));
+        Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        assertEquals(ModerationDecision.REVIEW.name(), result.getModerationDecision());
+    }
+
+    @Test
+    void gptProviderDown_staysPendingNeverAutoDecides() {
+        givenSafetyClean();
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
+                .thenReturn(PolicyModerationResult.unavailable("gpt_vision", "down"));
         Car car = newPendingListing(newSeller(ListingTrust.TRUSTED), 3);
 
         Car result = moderationService.moderateAfterSubmit(car);

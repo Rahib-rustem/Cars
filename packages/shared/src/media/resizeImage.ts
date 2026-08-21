@@ -12,10 +12,9 @@
  * Never changes the actual validation rules (dimensions/blur/frame/etc. still run on whatever
  * comes out of this), and never replaces the original with a *bigger* "optimized" version.
  *
- * Target long edge (1280px) was picked by measuring turbo.az's own real gallery photos
- * directly (2026-08-09) — their "full" detail-page images are consistently 1024px long edge,
- * ~110-230KB. 1280px gives a little more headroom for retina zoom while staying in the same
- * ballpark, instead of the much larger resolution this shipped with initially.
+ * Target long edge (1024px) follows the same display-sized approach used by large classifieds:
+ * sharp enough for the gallery (including dense screens), while typical car photos stay near
+ * 100–250KB instead of retaining multi-megabyte camera originals.
  */
 export interface ResizeImageOptions {
   maxBytes: number;
@@ -23,10 +22,13 @@ export interface ResizeImageOptions {
    * resolution nobody needs at typical viewing sizes, not hitting the dimension ceiling. */
   targetLongEdgePx?: number;
   quality?: number;
+  targetBytes?: number;
 }
 
-const DEFAULT_TARGET_LONG_EDGE_PX = 1280;
-const DEFAULT_QUALITY = 0.82;
+const DEFAULT_TARGET_LONG_EDGE_PX = 1024;
+const DEFAULT_QUALITY = 0.76;
+const DEFAULT_TARGET_BYTES = 250 * 1024;
+const ADAPTIVE_QUALITIES = [0.76, 0.72, 0.68, 0.64, 0.6];
 
 function canvasToBlob(canvas: HTMLCanvasElement, type: string, quality: number): Promise<Blob | null> {
   return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
@@ -55,20 +57,22 @@ export async function resizeImageIfNeeded(file: File, opts: ResizeImageOptions):
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
 
       const quality = opts.quality ?? DEFAULT_QUALITY;
-      // Some browsers silently fall back to PNG from canvas.toBlob when a type isn't
-      // supported (Safari < 16 for WebP encoding) — check the returned type, don't trust the
-      // request, and fall back to JPEG (universally supported) when that happens.
-      const webpBlob = await canvasToBlob(canvas, 'image/webp', quality);
-      const optimized =
-        webpBlob && webpBlob.type === 'image/webp' ? webpBlob : await canvasToBlob(canvas, 'image/jpeg', quality);
+      const targetBytes = Math.min(opts.targetBytes ?? DEFAULT_TARGET_BYTES, opts.maxBytes);
+      // Keep one predictable final format across browsers and the backend watermark pass.
+      // At 960px/78%, car photos typically land around 100–250KB while remaining sharp.
+      let optimized: Blob | null = null;
+      const qualities = opts.quality == null ? ADAPTIVE_QUALITIES : [quality];
+      for (const candidateQuality of qualities) {
+        optimized = await canvasToBlob(canvas, 'image/jpeg', candidateQuality);
+        if (!optimized || optimized.size <= targetBytes) break;
+      }
       if (!optimized) return file;
       // Never trade a smaller original for a bigger "optimized" one (can happen for an
       // already-well-compressed small source image).
       if (optimized.size >= file.size) return file;
 
-      const ext = optimized.type === 'image/webp' ? '.webp' : '.jpg';
-      const name = file.name.replace(/\.\w+$/, '') + ext;
-      return new File([optimized], name, { type: optimized.type, lastModified: Date.now() });
+      const name = file.name.replace(/\.\w+$/, '') + '.jpg';
+      return new File([optimized], name, { type: 'image/jpeg', lastModified: Date.now() });
     } finally {
       bitmap.close();
     }
