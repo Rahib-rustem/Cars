@@ -15,7 +15,7 @@ abstract interface class SalonRepository {
   Future<Result<DealerSalon>> deactivate();
 
   /// Uploads a logo or cover photo and returns its public URL — same
-  /// presign/confirm pipeline as listing photos and business documents,
-  /// distinguished only by `mediaType` (`LOGO` vs `IMAGE`).
+  /// presign/confirm pipeline as listing photos. [isLogo] only identifies the
+  /// destination field; both logo and cover use the backend's `IMAGE` type.
   Future<Result<String>> uploadImage(File file, {required bool isLogo});
 }

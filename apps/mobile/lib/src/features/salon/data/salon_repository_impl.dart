@@ -51,7 +51,7 @@ final class SalonRepositoryImpl implements SalonRepository {
       final contentType = filename.toLowerCase().endsWith('.png')
           ? 'image/png'
           : 'image/jpeg';
-      final mediaType = isLogo ? 'LOGO' : 'IMAGE';
+      const mediaType = 'IMAGE';
       final presigned = (await _media.presign(
         presignRequest: PresignRequest(
           filename: filename,
