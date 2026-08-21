@@ -41,7 +41,7 @@ export function NotificationBell() {
         onClick={handleToggle}
         aria-label={t('nav.notifications')}
         aria-expanded={open}
-        className="relative text-gray-600"
+        className="relative h-9 w-9 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200"
       >
         <BellIcon size={18} />
         {unreadCount > 0 && (

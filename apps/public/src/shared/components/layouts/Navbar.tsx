@@ -94,6 +94,22 @@ export function Navbar() {
 
         <LocaleSwitcher />
 
+        {/* Grouped with the locale switcher (browsing-preference tools), not the right-side
+            action cluster — separate from the account/create-listing buttons it has nothing
+            to do with. Smaller and plain-ghost since it no longer needs to visually match
+            the filled-circle CTA/avatar row on the right. */}
+        <Button
+          variant="ghost"
+          size="icon"
+          asChild
+          className="relative -ml-2 h-8 w-8 rounded-full text-gray-600 before:absolute before:-inset-0.5 before:content-[''] hover:bg-gray-100"
+          aria-label={t('favorites.title')}
+        >
+          <Link href="/account/favorites">
+            <HeartIcon size={16} />
+          </Link>
+        </Button>
+
         <nav className="ml-auto flex items-center gap-2.5 sm:gap-3" aria-label={t('nav.primary')}>
           {/* authHint (cookie-based, available on first render) instead of `user` (resolves
               async after mount) — otherwise the bell mounts a beat late on every refresh,
@@ -101,20 +117,6 @@ export function Navbar() {
           {showAccount && <NotificationBell />}
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              asChild
-              // Visual size unchanged, tappable area expanded to ~44px via an invisible
-              // pseudo-element — see docs/SEO_TODO.md's mobile tap-target audit.
-              className="relative text-gray-600 before:absolute before:-inset-0.5 before:content-['']"
-              aria-label={t('favorites.title')}
-            >
-              <Link href="/account/favorites">
-                <HeartIcon size={18} />
-              </Link>
-            </Button>
-
             {/* border-primary-200 is deliberate here, not an inconsistency: every other
                 border in the header (divider, avatar, dropdowns) is neutral gray-200/100 —
                 this pill is the one CTA that's meant to visually announce itself. */}
