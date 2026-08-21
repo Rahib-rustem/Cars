@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { DealerPublic } from '@cars/types';
 import { Card, CardBody, Skeleton } from '@/design-system';
-import { BuildingIcon, PhoneIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
+import { BuildingIcon, PhoneIcon } from '@cars/ui/icons';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { ListingImage } from '@/shared/components/ListingImage';
 
@@ -47,18 +47,9 @@ export async function DealerCard({ dealer }: Props) {
         </div>
         <CardBody className="flex flex-col gap-3 px-5 pb-5 pt-11">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="truncate font-semibold text-gray-900 group-hover:text-primary-600">
-                {dealer.companyName}
-              </h2>
-              <span
-                className={`inline-flex shrink-0 ${dealer.verified ? 'text-primary-600' : 'text-gray-300'}`}
-                title={dealer.verified ? t('dealer.verified') : t('dealer.notVerified')}
-                aria-label={dealer.verified ? t('dealer.verified') : t('dealer.notVerified')}
-              >
-                <VerifiedBadgeIcon size={20} />
-              </span>
-            </div>
+            <h2 className="truncate font-semibold text-gray-900 group-hover:text-primary-600">
+              {dealer.companyName}
+            </h2>
             {(dealer.address || dealer.city) && (
               <p className="mt-1 line-clamp-2 text-sm text-gray-500">
                 {[dealer.address, dealer.city].filter(Boolean).join(', ')}
