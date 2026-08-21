@@ -42,6 +42,7 @@ public class OpenAiPolicyFallbackClient {
 
     private final ObjectMapper objectMapper;
     private final ModerationVideoFrameExtractor videoFrameExtractor;
+    private final AiSettingsService aiSettingsService;
 
     @Value("${app.ai.openai.api-key:}")
     private String apiKey;
@@ -113,9 +114,10 @@ public class OpenAiPolicyFallbackClient {
                 return unavailableMedia("contact sheet could not be built");
             }
 
+            boolean watermarkCheckEnabled = aiSettingsService.getBoolean("moderation_watermark_check_enabled", true);
             List<Map<String, Object>> content = new ArrayList<>();
             content.add(Map.of("type", "text", "text", buildPrompt(
-                    car, images.size(), videoSheets.size(), systemWatermarkedPhotos)));
+                    car, images.size(), videoSheets.size(), systemWatermarkedPhotos, watermarkCheckEnabled)));
             content.add(imagePart(contactSheet, "low"));
             for (var image : images.stream().limit(MAX_PRIMARY_DETAIL_IMAGES).toList()) {
                 content.add(imagePart(image, "low"));
@@ -379,18 +381,12 @@ public class OpenAiPolicyFallbackClient {
     }
 
     private static String buildPrompt(
-            Car car, int photoCount, int videoCount, List<Integer> systemWatermarkedPhotos) {
-        return """
-                You moderate vehicle listings for Azerbaijan. Enforce every rule below.
-                Return ONLY JSON: {"decision":"APPROVE|REJECT|REVIEW","confidence":0.0,
-                "messageAz":"Azerbaijani user-facing reason","reasons":[{"code":"CODE"}]}
-
-                %s
-
-                The first image is a numbered contact sheet of EVERY one of the %d listing
-                photos; inspect every numbered tile. The following image(s) are the primary/
-                front photo(s) in more detail. After those, there are %d numbered video-frame
-                sheets, each sampled across the video.
+            Car car, int photoCount, int videoCount, List<Integer> systemWatermarkedPhotos,
+            boolean watermarkCheckEnabled) {
+        // Temporarily disabled via ai_settings.moderation_watermark_check_enabled=false for QA
+        // batches whose real photos legitimately carry a source-marketplace watermark — re-enable
+        // before any real seller submission flow relies on this again.
+        String watermarkBlock = watermarkCheckEnabled ? """
                 A single unrelated, screenshot, watermark, decorative/frame, NSFW, fake, or different
                 vehicle image/frame is enough to REJECT. Declared make/model must match the vehicle
                 in every photo and video frame; otherwise REJECT with BRAND_MISMATCH.
@@ -405,6 +401,25 @@ public class OpenAiPolicyFallbackClient {
                 marketplace or website name overlaid diagonally, centered, or repeated across the
                 photo is a WATERMARK violation even when the vehicle itself is real and correctly
                 identified.
+                """.formatted(systemWatermarkedPhotos.isEmpty() ? "none" : systemWatermarkedPhotos)
+                : """
+                A single unrelated, screenshot, decorative/frame, NSFW, fake, or different vehicle
+                image/frame is enough to REJECT. Declared make/model must match the vehicle in
+                every photo and video frame; otherwise REJECT with BRAND_MISMATCH. Do not flag
+                ordinary marketplace/site watermarks — that check is temporarily disabled.
+                """;
+        return """
+                You moderate vehicle listings for Azerbaijan. Enforce every rule below.
+                Return ONLY JSON: {"decision":"APPROVE|REJECT|REVIEW","confidence":0.0,
+                "messageAz":"Azerbaijani user-facing reason","reasons":[{"code":"CODE"}]}
+
+                %s
+
+                The first image is a numbered contact sheet of EVERY one of the %d listing
+                photos; inspect every numbered tile. The following image(s) are the primary/
+                front photo(s) in more detail. After those, there are %d numbered video-frame
+                sheets, each sampled across the video.
+                %s
                 Judge the PRIMARY vehicle being advertised in each image. Incidental vehicles,
                 posters, reflections, or showroom background objects do not create BRAND_MISMATCH.
                 Model suffixes/trims are compatible when they belong to the declared model family
@@ -424,7 +439,7 @@ public class OpenAiPolicyFallbackClient {
                 Listing: make=%s model=%s year=%s price=%s mileage=%s fuel=%s transmission=%s
                 color=%s body=%s location=%s vin=%s description=%s
                 """.formatted(PostingRulesPolicy.CHECKLIST, photoCount, videoCount,
-                systemWatermarkedPhotos.isEmpty() ? "none" : systemWatermarkedPhotos,
+                watermarkBlock,
                 car.getMake(), car.getModel(), car.getYear(), car.getPrice(), car.getMileage(),
                 car.getFuelType(), car.getTransmission(), car.getColor(), car.getBodyType(),
                 car.getLocation(), car.getVin(),

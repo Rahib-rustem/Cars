@@ -23,6 +23,7 @@ public class AiBillingService {
     private final AiSettingsService settingsService;
     private final OpenAiModerationClient openAiModerationClient;
     private final OpenAiPolicyFallbackClient openAiPolicyFallbackClient;
+    private final GeminiModerationClient geminiModerationClient;
 
     @Transactional(readOnly = true)
     public List<AiBillingAccountResponse> listBilling() {
@@ -51,11 +52,26 @@ public class AiBillingService {
         double hardCap = settingsService.getDouble("ai_hard_cap_usd", 100);
         var from = java.time.LocalDate.now().withDayOfMonth(1).atStartOfDay();
 
+        // Both services share the "openai" service key (same provider/API key), so they're
+        // distinguished by feature instead — moderation_safety is the free per-photo/text safety
+        // scan, listing_moderation (service=openai) is only the paid GPT vision escalation, never
+        // the free scan. Querying by service alone (as this used to) double-counted the same
+        // combined total onto both dashboard rows.
         List<AiDashboardResponse.ServiceHealth> services = new ArrayList<>();
         services.add(health("openai_moderation", "OpenAI Moderation", openAiModerationClient.isConfigured(),
-                usageLogRepository.countByServiceSince("openai", from), costFor("openai")));
+                usageLogRepository.countByServiceAndFeatureSince("openai", "moderation_safety", from),
+                usageLogRepository.sumCostByServiceAndFeatureSince("openai", "moderation_safety", from)));
         services.add(health("openai_vision", "OpenAI GPT-4o-mini Vision", openAiPolicyFallbackClient.isConfigured(),
-                usageLogRepository.countByServiceSince("openai", from), costFor("openai")));
+                usageLogRepository.countByServiceAndFeatureSince("openai", "listing_moderation_gpt", from),
+                usageLogRepository.sumCostByServiceAndFeatureSince("openai", "listing_moderation_gpt", from)));
+        // Also folds in rows logged under the old "gemini"/"listing_moderation" naming (used
+        // before this service/feature split existed) so this card's total always matches the
+        // true grand total above, never undercounts pre-migration history.
+        services.add(health("gemini_flash", "Google Gemini Flash", geminiModerationClient.isConfigured(),
+                usageLogRepository.countByEitherServiceFeatureSince(
+                        "google", "listing_moderation_gemini", "gemini", "listing_moderation", from),
+                usageLogRepository.sumCostByEitherServiceFeatureSince(
+                        "google", "listing_moderation_gemini", "gemini", "listing_moderation", from)));
 
         return AiDashboardResponse.builder()
                 .moderationEnabled(settingsService.getBoolean("ai_moderation_enabled", true))
@@ -68,14 +84,6 @@ public class AiBillingService {
                 .billingAccounts(listBilling())
                 .usageByService(usageService.serviceStats())
                 .build();
-    }
-
-    private BigDecimal costFor(String service) {
-        return usageService.serviceStats().stream()
-                .filter(m -> service.equals(m.get("service")))
-                .map(m -> (BigDecimal) m.get("costUsd"))
-                .findFirst()
-                .orElse(BigDecimal.ZERO);
     }
 
     private static AiDashboardResponse.ServiceHealth health(

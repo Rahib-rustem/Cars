@@ -86,7 +86,8 @@ public class GeminiModerationClient {
                 preparedImages.add(prepared);
             }
 
-            parts.add(Map.of("text", buildPrompt(car, videoPresent, preparedImages.size())));
+            boolean watermarkCheckEnabled = aiSettingsService.getBoolean("moderation_watermark_check_enabled", true);
+            parts.add(Map.of("text", buildPrompt(car, videoPresent, preparedImages.size(), watermarkCheckEnabled)));
 
             // Every uploaded photo must be inspectable before a trusted seller can be
             // auto-approved. A single failed download/decoding therefore forces REVIEW.
@@ -310,7 +311,34 @@ public class GeminiModerationClient {
         return in.add(out);
     }
 
-    private static String buildPrompt(Car car, boolean videoPresent, int verifiedPhotoCount) {
+    private static String buildPrompt(Car car, boolean videoPresent, int verifiedPhotoCount,
+                                       boolean watermarkCheckEnabled) {
+        String codes = watermarkCheckEnabled
+                ? "BRAND_MISMATCH, SCREENSHOT, WATERMARK, UNRELATED, FAKE_PHOTOS, BLURRY, SAFETY"
+                : "BRAND_MISMATCH, SCREENSHOT, UNRELATED, FAKE_PHOTOS, BLURRY, SAFETY";
+        String rejectClause = watermarkCheckEnabled
+                ? "Reject one clearly unrelated image, screenshot/decorative frame, external "
+                        + "watermark/logo, fake/stock photo, prohibited content, or a vehicle that "
+                        + "positively conflicts with the declared make and model."
+                : "Reject one clearly unrelated image, screenshot/decorative frame, fake/stock "
+                        + "photo, prohibited content, or a vehicle that positively conflicts with "
+                        + "the declared make and model. Do not flag ordinary marketplace/site "
+                        + "watermarks — that check is temporarily disabled.";
+        // Temporarily disabled via ai_settings.moderation_watermark_check_enabled=false for QA
+        // batches whose real photos legitimately carry a source-marketplace watermark (e.g.
+        // real listings imported for moderation testing) — re-enable before any real seller
+        // submission flow relies on this again.
+        String watermarkParagraph = watermarkCheckEnabled ? """
+
+                WATERMARK check is mandatory on every tile, independent of how clean/realistic the
+                photo otherwise looks: actively search every tile — including corners, center, and
+                repeated/tiled occurrences — for any text, brand name, or site name burned into the
+                pixels (semi-transparent or solid), such as a marketplace/website name overlaid
+                diagonally, centered, or repeated across the photo. A photo that is otherwise a
+                perfectly real, high-quality vehicle photo must still be REJECTED with WATERMARK if
+                any such external mark is visible anywhere in it — image quality never overrides a
+                detected watermark.
+                """ : "";
         return """
                 Moderate only the SEMANTIC/VISUAL safety of this vehicle listing. Backend rules
                 already verified file types, dimensions, duplicates and the required photo count
@@ -321,23 +349,11 @@ public class GeminiModerationClient {
                 "messageAz":"only for REJECT/REVIEW","reasons":[{"code":"CODE"}]}
 
                 The first image is a numbered contact sheet of EVERY uploaded photo; inspect every
-                tile. Remaining images are detailed primary views. Reject one clearly unrelated
-                image, screenshot/decorative frame, external watermark/logo, fake/stock photo,
-                prohibited content, or a vehicle that positively conflicts with the declared make
-                and model. Codes: BRAND_MISMATCH, SCREENSHOT, WATERMARK, UNRELATED, FAKE_PHOTOS,
-                BLURRY, SAFETY. Incidental background vehicles/reflections are not mismatches.
+                tile. Remaining images are detailed primary views. %s
+                Codes: %s. Incidental background vehicles/reflections are not mismatches.
                 Compatible trims/model suffixes are not mismatches. If identity is not visually
                 provable, REVIEW; do not invent badge text or evidence. videoPresent=%s.
-
-                WATERMARK check is mandatory on every tile, independent of how clean/realistic the
-                photo otherwise looks: actively search every tile — including corners, center, and
-                repeated/tiled occurrences — for any text, brand name, or site name burned into the
-                pixels (semi-transparent or solid), such as a marketplace/website name overlaid
-                diagonally, centered, or repeated across the photo. A photo that is otherwise a
-                perfectly real, high-quality vehicle photo must still be REJECTED with WATERMARK if
-                any such external mark is visible anywhere in it — image quality never overrides a
-                detected watermark.
-
+                %s
                 Azerbaijani message must never mention AI, automation or another marketplace name.
                 Brand message: "Şəkil və ya video elanda göstərilən marka/modellə uyğun gəlmir."
                 Media message: "Şəkil və ya video elan məlumatlarına uyğun deyil. Orijinal media yükləyin."
@@ -346,7 +362,10 @@ public class GeminiModerationClient {
                 Listing: make=%s model=%s year=%s color=%s body=%s description=%s
                 """.formatted(
                 verifiedPhotoCount,
+                rejectClause,
+                codes,
                 videoPresent,
+                watermarkParagraph,
                 car.getMake(), car.getModel(), car.getYear(), car.getColor(), car.getBodyType(),
                 car.getDescription() == null ? "" : car.getDescription().replaceAll("<[^>]+>", " ")
         );

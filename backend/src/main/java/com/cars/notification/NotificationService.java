@@ -223,6 +223,31 @@ public class NotificationService {
         }
     }
 
+    /** Notify every admin who can manage AI settings once a monthly AI spend threshold is
+     * crossed — called at most once per threshold per calendar month (caller tracks that). */
+    public void aiBudgetAlert(boolean hardCapReached, java.math.BigDecimal spendUsd, double thresholdUsd) {
+        String title = hardCapReached ? "AI xərci sərt tavanı keçdi" : "AI xərci aylıq büdcəni keçdi";
+        String message = String.format(
+                "Bu ay AI (Gemini/OpenAI) xərci $%.4f-a çatıb, %s həddi ($%.2f) keçilib.",
+                spendUsd, hardCapReached ? "sərt tavan" : "aylıq büdcə", thresholdUsd);
+        for (User admin : userRepository.findByRole(Role.ADMIN)) {
+            if (!admin.isEnabled() || !canManageAi(admin)) {
+                continue;
+            }
+            send(admin.getId(), hardCapReached ? NotificationType.ERROR : NotificationType.WARNING,
+                    NotificationCategory.SYSTEM, title, message, "/ai",
+                    Map.of("hardCapReached", hardCapReached));
+        }
+    }
+
+    private boolean canManageAi(User admin) {
+        if (adminPermissionService.isSuperAdmin(admin.getId())) {
+            return true;
+        }
+        return adminPermissionService.getPermissions(admin).stream()
+                .anyMatch(p -> p.equals("*") || p.equals("ai.manage"));
+    }
+
     private String sellerListingsLink(Long userId) {
         return userRepository.findById(userId)
                 .filter(u -> u.getRole() == Role.DEALER)

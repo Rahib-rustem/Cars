@@ -24,6 +24,7 @@ import {
   resolveRejectReason,
   type RejectPresetId,
 } from '@/modules/moderation/components/RejectReasonFields';
+import { moderationDecisionLabel, moderationProviderLabel, confidenceLabel } from '@/modules/moderation/utils/moderationLabels';
 
 type ViewMode = 'cards' | 'table';
 
@@ -40,34 +41,6 @@ function sellerLabel(car: AdminCar): string {
     return car.dealerVerified ? `${car.dealerName} ✓` : car.dealerName;
   }
   return car.ownerName || t('car.seller.private');
-}
-
-function moderationDecisionLabel(decision: string | null | undefined): string {
-  switch (decision?.toUpperCase()) {
-    case 'APPROVE': return t('admin.mod.aiDecision.approve');
-    case 'REJECT': return t('admin.mod.aiDecision.reject');
-    case 'REVIEW': return t('admin.mod.aiDecision.review');
-    case 'FAILED': return t('admin.mod.aiDecision.failed');
-    default: return t('admin.mod.aiDecision.pending');
-  }
-}
-
-function moderationProviderLabel(provider: string | null | undefined): string | null {
-  switch (provider) {
-    case 'gemini_flash': return t('admin.mod.aiProvider.gemini');
-    case 'fallback_gpt': return t('admin.mod.aiProvider.openaiFallback');
-    case 'gpt_vision': return 'OpenAI GPT-4o mini Vision';
-    case 'openai_moderation': return t('admin.mod.aiProvider.openaiSafety');
-    case 'price_outlier': return t('admin.mod.aiProvider.price');
-    case 'rules': return t('admin.mod.aiProvider.rules');
-    case 'trust_gate': return t('admin.mod.aiProvider.trust');
-    default: return provider || null;
-  }
-}
-
-function confidenceLabel(value: number | null | undefined): string | null {
-  if (value == null || !Number.isFinite(value)) return null;
-  return `${Math.round(value * 100)}%`;
 }
 
 export function ModerationView() {
@@ -255,7 +228,7 @@ export function ModerationView() {
             </div>
           )}
         />
-      ) : loading ? (
+      ) : isLoading ? (
         <ModerationCardsSkeleton />
       ) : empty ? (
         <EmptyState
@@ -265,7 +238,7 @@ export function ModerationView() {
         />
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
             {page.content.map((car) => (
               <Card key={car.id} className="flex min-w-0 flex-col overflow-hidden">
                 <button
@@ -273,7 +246,7 @@ export function ModerationView() {
                   className="group block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-600"
                   onClick={() => setViewingId(car.id)}
                 >
-                  <div className="relative h-36 w-full overflow-hidden bg-gray-100 sm:h-40">
+                  <div className="relative h-24 w-full overflow-hidden bg-gray-100 sm:h-28">
                     {car.primaryImageUrl ? (
                       <img
                         src={car.primaryImageUrl}
@@ -294,13 +267,13 @@ export function ModerationView() {
                       #{car.id}
                     </div>
                   </div>
-                  <CardBody className="space-y-2.5 p-4">
+                  <CardBody className="space-y-2 p-3">
                     <div className="flex min-w-0 items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h3 className="truncate font-semibold text-gray-900">
+                        <h3 className="truncate text-sm font-semibold text-gray-900">
                           {car.make} {car.model} {car.year}
                         </h3>
-                        <p className="mt-0.5 text-base font-semibold text-primary-700">{formatPrice(car.price)}</p>
+                        <p className="mt-0.5 text-sm font-semibold text-primary-700">{formatPrice(car.price)}</p>
                       </div>
                     </div>
 

@@ -127,6 +127,20 @@ public class ListingModerationService {
                     List.of("SAFETY_FLAGGED"), safety.rawJson());
         }
 
+        // Hard spend cap: once this month's AI spend reaches ai_hard_cap_usd, skip the paid
+        // Gemini/GPT cascade entirely — no further provider spend this month, every listing
+        // past this point goes straight to admin review instead. RULES/SAFETY above stay free
+        // and always run; only the paid vision calls are gated here.
+        double hardCap = aiSettingsService.getDouble("ai_hard_cap_usd", 100);
+        BigDecimal spend = aiUsageService.monthToDateSpend();
+        if (spend.doubleValue() >= hardCap) {
+            String note = "AI aylıq xərc tavanı ($" + hardCap + ") keçilib — admin təsdiqi tələb olunur.";
+            logEvent(car.getId(), userId, ModerationStage.RULES, ModerationDecision.REVIEW,
+                    "budget_hard_cap", null, null, BigDecimal.ZERO, 0,
+                    List.of("BUDGET_HARD_CAP"), note, note);
+            return pending(car, "budget_hard_cap", ModerationDecision.REVIEW, null, note, note);
+        }
+
         // 3) Cost-aware policy cascade. Gemini Flash-Lite is the inexpensive first pass.
         // It may directly approve only a completely clean, high-confidence result. Any
         // warning, rejection, uncertainty or outage is adjudicated by GPT. In particular,

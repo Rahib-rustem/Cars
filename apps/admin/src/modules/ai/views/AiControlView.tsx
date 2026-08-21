@@ -21,7 +21,7 @@ import {
   Input,
   Select,
 } from '@cars/ui/components';
-import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { DataTable, Switch, type DataTableColumn } from '@cars/ui/data-table';
 import { formatDateTime } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 import { PermissionGate } from '@/shared/components/PermissionGate';
@@ -29,6 +29,23 @@ import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { useToast } from '@cars/ui/overlays';
+
+/** These settings have no corresponding feature anywhere in the backend (verified by a full
+ * codebase search) — the toggle/value can be edited but has zero effect. Flagged in the UI so
+ * that isn't mistaken for a working switch. */
+const INACTIVE_SETTING_KEYS = new Set([
+  'ai_search_enabled',
+  'ai_description_enabled',
+  'ai_price_badge_enabled',
+  'vin_autofill_enabled',
+  'ai_search_daily_limit_buyer',
+  'ai_search_daily_limit_dealer',
+]);
+
+/** Raw model-id strings with no validation on this free-text field — a typo silently breaks
+ * moderation. In practice the model has only ever been changed via a migration (V55, V71), so
+ * it's edited there, not from this live settings grid. */
+const HIDDEN_SETTING_KEYS = new Set(['gemini_model']);
 
 function statusLabel(status: string): string {
   switch (status) {
@@ -77,19 +94,30 @@ export function AiControlView() {
   const [updateBilling, { isLoading: savingBilling }] = useUpdateAiBillingMutation();
   const [draftSettings, setDraftSettings] = useState<Record<string, string>>({});
   const [billingDraft, setBillingDraft] = useState<Record<string, Partial<AiBillingAccount>>>({});
+  const [editingBilling, setEditingBilling] = useState<string | null>(null);
   const [expandedEvent, setExpandedEvent] = useState<number | null>(null);
 
   const usageTable = useServerTable(15);
   const eventsTable = useServerTable(15);
   const { data: usagePage, isLoading: usageLoading } = useGetAiUsageQuery(usageTable.queryParams);
-  const { data: eventsPage, isLoading: eventsLoading } = useGetAiEventsQuery(eventsTable.queryParams);
+  const { data: eventsPage, isLoading: eventsLoading } = useGetAiEventsQuery(
+    eventsTable.queryParams
+  );
 
   const usageColumns = useMemo<DataTableColumn<AiUsageLogDto>[]>(
     () => [
-      { key: 'createdAt', label: t('admin.ai.col.time'), render: (r) => formatDateTime(r.createdAt) },
+      {
+        key: 'createdAt',
+        label: t('admin.ai.col.time'),
+        render: (r) => formatDateTime(r.createdAt),
+      },
       { key: 'service', label: t('admin.ai.col.service') },
       { key: 'feature', label: t('admin.ai.col.feature') },
-      { key: 'tokensUsed', label: t('admin.ai.col.tokens'), render: (r) => String(r.tokensUsed ?? 0) },
+      {
+        key: 'tokensUsed',
+        label: t('admin.ai.col.tokens'),
+        render: (r) => String(r.tokensUsed ?? 0),
+      },
       {
         key: 'costUsd',
         label: t('admin.ai.col.cost'),
@@ -106,13 +134,21 @@ export function AiControlView() {
           ),
       },
     ],
-    [],
+    []
   );
 
   const eventColumns = useMemo<DataTableColumn<AiModerationEventDto>[]>(
     () => [
-      { key: 'createdAt', label: t('admin.ai.col.time'), render: (r) => formatDateTime(r.createdAt) },
-      { key: 'carId', label: t('admin.ai.col.car'), render: (r) => (r.carId != null ? String(r.carId) : '—') },
+      {
+        key: 'createdAt',
+        label: t('admin.ai.col.time'),
+        render: (r) => formatDateTime(r.createdAt),
+      },
+      {
+        key: 'carId',
+        label: t('admin.ai.col.car'),
+        render: (r) => (r.carId != null ? String(r.carId) : '—'),
+      },
       { key: 'stage', label: t('admin.ai.col.stage') },
       { key: 'decision', label: t('admin.ai.col.decision') },
       { key: 'provider', label: t('admin.ai.col.provider'), render: (r) => r.provider ?? '—' },
@@ -136,7 +172,7 @@ export function AiControlView() {
         ),
       },
     ],
-    [],
+    []
   );
 
   async function saveSettings() {
@@ -158,10 +194,14 @@ export function AiControlView() {
         provider,
         body: {
           status: (draft.status as AiBillingStatus) ?? account.status,
-          lastPaymentAt: draft.lastPaymentAt !== undefined ? draft.lastPaymentAt : account.lastPaymentAt,
-          nextPaymentAt: draft.nextPaymentAt !== undefined ? draft.nextPaymentAt : account.nextPaymentAt,
+          lastPaymentAt:
+            draft.lastPaymentAt !== undefined ? draft.lastPaymentAt : account.lastPaymentAt,
+          nextPaymentAt:
+            draft.nextPaymentAt !== undefined ? draft.nextPaymentAt : account.nextPaymentAt,
           billingPortalUrl:
-            draft.billingPortalUrl !== undefined ? draft.billingPortalUrl : account.billingPortalUrl,
+            draft.billingPortalUrl !== undefined
+              ? draft.billingPortalUrl
+              : account.billingPortalUrl,
           notes: draft.notes !== undefined ? draft.notes : account.notes,
         },
       }).unwrap();
@@ -170,6 +210,7 @@ export function AiControlView() {
         delete next[provider];
         return next;
       });
+      setEditingBilling(null);
       toast.success(t('admin.ai.billingSaved'));
     } catch (err) {
       toast.error(getApiErrorMessage(err, t('common.error'), t));
@@ -185,7 +226,7 @@ export function AiControlView() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-medium uppercase tracking-wide text-primary-600">
+        <p className="text-primary-600 text-xs font-medium uppercase tracking-wide">
           {t('admin.ai.eyebrow')}
         </p>
         <h1 className="text-xl font-bold text-gray-900">{t('admin.ai.title')}</h1>
@@ -206,6 +247,12 @@ export function AiControlView() {
             <p className="text-xs text-gray-500">{t('admin.ai.mtdSpend')}</p>
             <p className="text-2xl font-bold text-gray-900">
               ${Number(dashboard.monthToDateSpendUsd ?? 0).toFixed(4)}
+            </p>
+            <p className="text-xs text-gray-400">
+              {dashboard.services
+                .filter((s) => s.id === 'gemini_flash' || s.id === 'openai_vision')
+                .map((s) => `${s.name}: $${Number(s.costMtdUsd ?? 0).toFixed(4)}`)
+                .join(' · ')}
             </p>
           </CardBody>
         </Card>
@@ -263,7 +310,7 @@ export function AiControlView() {
             const draft = billingDraft[account.provider] ?? {};
             return (
               <Card key={account.provider}>
-                <CardBody className="space-y-3">
+                <CardBody className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <p className="font-semibold text-gray-900">{account.displayName}</p>
@@ -272,135 +319,175 @@ export function AiControlView() {
                     {statusBadge(String(draft.status ?? account.status))}
                   </div>
 
-                  <PermissionGate permission="ai.manage">
-                    <Select
-                      label={t('admin.ai.billingStatus')}
-                      value={String(draft.status ?? account.status)}
-                      onChange={(e) =>
-                        setBillingDraft((prev) => ({
-                          ...prev,
-                          [account.provider]: {
-                            ...prev[account.provider],
-                            status: e.target.value as AiBillingStatus,
-                          },
-                        }))
-                      }
-                      options={[
-                        { value: 'ACTIVE', label: t('status.active') },
-                        { value: 'PAST_DUE', label: t('status.pastDue') },
-                        { value: 'DISABLED', label: t('status.disabled') },
-                        { value: 'UNKNOWN', label: t('status.unknown') },
-                      ]}
-                    />
-                    <Input
-                      type="datetime-local"
-                      label={t('admin.ai.lastPayment')}
-                      value={toLocalInput(
-                        (draft.lastPaymentAt as string | null | undefined) ?? account.lastPaymentAt,
-                      )}
-                      onChange={(e) =>
-                        setBillingDraft((prev) => ({
-                          ...prev,
-                          [account.provider]: {
-                            ...prev[account.provider],
-                            lastPaymentAt: fromLocalInput(e.target.value),
-                          },
-                        }))
-                      }
-                    />
-                    <Input
-                      type="datetime-local"
-                      label={t('admin.ai.nextPayment')}
-                      value={toLocalInput(
-                        (draft.nextPaymentAt as string | null | undefined) ?? account.nextPaymentAt,
-                      )}
-                      onChange={(e) =>
-                        setBillingDraft((prev) => ({
-                          ...prev,
-                          [account.provider]: {
-                            ...prev[account.provider],
-                            nextPaymentAt: fromLocalInput(e.target.value),
-                          },
-                        }))
-                      }
-                    />
-                    <Input
-                      label={t('admin.ai.portalUrl')}
-                      value={
-                        (draft.billingPortalUrl as string | null | undefined) ??
-                        account.billingPortalUrl ??
-                        ''
-                      }
-                      onChange={(e) =>
-                        setBillingDraft((prev) => ({
-                          ...prev,
-                          [account.provider]: {
-                            ...prev[account.provider],
-                            billingPortalUrl: e.target.value,
-                          },
-                        }))
-                      }
-                    />
-                    <Input
-                      label={t('admin.ai.notes')}
-                      value={(draft.notes as string | null | undefined) ?? account.notes ?? ''}
-                      onChange={(e) =>
-                        setBillingDraft((prev) => ({
-                          ...prev,
-                          [account.provider]: {
-                            ...prev[account.provider],
-                            notes: e.target.value,
-                          },
-                        }))
-                      }
-                    />
-                    <div className="flex flex-wrap gap-2">
-                      <Button
-                        type="button"
-                        onClick={() => void saveBilling(account.provider, account)}
-                        disabled={savingBilling || !billingDraft[account.provider]}
-                      >
-                        {t('action.save')}
-                      </Button>
-                      {(draft.billingPortalUrl ?? account.billingPortalUrl) && (
+                  {editingBilling !== account.provider ? (
+                    <>
+                      <div className="space-y-0.5 text-sm text-gray-600">
+                        <p>
+                          {t('admin.ai.lastPayment')}:{' '}
+                          {account.lastPaymentAt ? formatDateTime(account.lastPaymentAt) : '—'}
+                        </p>
+                        <p>
+                          {t('admin.ai.nextPayment')}:{' '}
+                          {account.nextPaymentAt ? formatDateTime(account.nextPaymentAt) : '—'}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {account.billingPortalUrl && (
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() =>
+                              window.open(
+                                account.billingPortalUrl!,
+                                '_blank',
+                                'noopener,noreferrer'
+                              )
+                            }
+                          >
+                            {t('admin.ai.openPortal')}
+                          </Button>
+                        )}
+                        <PermissionGate permission="ai.manage">
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => setEditingBilling(account.provider)}
+                          >
+                            {t('action.edit')}
+                          </Button>
+                        </PermissionGate>
+                      </div>
+                    </>
+                  ) : (
+                    <PermissionGate permission="ai.manage">
+                      <Select
+                        label={t('admin.ai.billingStatus')}
+                        value={String(draft.status ?? account.status)}
+                        onChange={(e) =>
+                          setBillingDraft((prev) => ({
+                            ...prev,
+                            [account.provider]: {
+                              ...prev[account.provider],
+                              status: e.target.value as AiBillingStatus,
+                            },
+                          }))
+                        }
+                        options={[
+                          { value: 'ACTIVE', label: t('status.active') },
+                          { value: 'PAST_DUE', label: t('status.pastDue') },
+                          { value: 'DISABLED', label: t('status.disabled') },
+                          { value: 'UNKNOWN', label: t('status.unknown') },
+                        ]}
+                      />
+                      <p className="text-xs text-gray-500">{t('admin.ai.billingStatusHint')}</p>
+                      <Input
+                        type="datetime-local"
+                        label={t('admin.ai.lastPayment')}
+                        hint={
+                          !(
+                            (draft.lastPaymentAt as string | null | undefined) ??
+                            account.lastPaymentAt
+                          )
+                            ? t('admin.ai.paymentDateEmpty')
+                            : undefined
+                        }
+                        value={toLocalInput(
+                          (draft.lastPaymentAt as string | null | undefined) ??
+                            account.lastPaymentAt
+                        )}
+                        onChange={(e) =>
+                          setBillingDraft((prev) => ({
+                            ...prev,
+                            [account.provider]: {
+                              ...prev[account.provider],
+                              lastPaymentAt: fromLocalInput(e.target.value),
+                            },
+                          }))
+                        }
+                      />
+                      <Input
+                        type="datetime-local"
+                        label={t('admin.ai.nextPayment')}
+                        hint={
+                          !(
+                            (draft.nextPaymentAt as string | null | undefined) ??
+                            account.nextPaymentAt
+                          )
+                            ? t('admin.ai.paymentDateEmpty')
+                            : undefined
+                        }
+                        value={toLocalInput(
+                          (draft.nextPaymentAt as string | null | undefined) ??
+                            account.nextPaymentAt
+                        )}
+                        onChange={(e) =>
+                          setBillingDraft((prev) => ({
+                            ...prev,
+                            [account.provider]: {
+                              ...prev[account.provider],
+                              nextPaymentAt: fromLocalInput(e.target.value),
+                            },
+                          }))
+                        }
+                      />
+                      <Input
+                        label={t('admin.ai.portalUrl')}
+                        value={
+                          (draft.billingPortalUrl as string | null | undefined) ??
+                          account.billingPortalUrl ??
+                          ''
+                        }
+                        onChange={(e) =>
+                          setBillingDraft((prev) => ({
+                            ...prev,
+                            [account.provider]: {
+                              ...prev[account.provider],
+                              billingPortalUrl: e.target.value,
+                            },
+                          }))
+                        }
+                      />
+                      <Input
+                        label={t('admin.ai.notes')}
+                        value={(draft.notes as string | null | undefined) ?? account.notes ?? ''}
+                        onChange={(e) =>
+                          setBillingDraft((prev) => ({
+                            ...prev,
+                            [account.provider]: {
+                              ...prev[account.provider],
+                              notes: e.target.value,
+                            },
+                          }))
+                        }
+                      />
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => void saveBilling(account.provider, account)}
+                          disabled={savingBilling || !billingDraft[account.provider]}
+                        >
+                          {t('action.save')}
+                        </Button>
                         <Button
                           type="button"
                           variant="secondary"
-                          onClick={() =>
-                            window.open(
-                              String(draft.billingPortalUrl ?? account.billingPortalUrl),
-                              '_blank',
-                              'noopener,noreferrer',
-                            )
-                          }
+                          size="sm"
+                          onClick={() => {
+                            setBillingDraft((prev) => {
+                              const next = { ...prev };
+                              delete next[account.provider];
+                              return next;
+                            });
+                            setEditingBilling(null);
+                          }}
                         >
-                          {t('admin.ai.openPortal')}
+                          {t('action.cancel')}
                         </Button>
-                      )}
-                    </div>
-                  </PermissionGate>
-
-                  {!billingDraft[account.provider] && (
-                    <div className="space-y-1 text-sm text-gray-600">
-                      <p>
-                        {t('admin.ai.lastPayment')}:{' '}
-                        {account.lastPaymentAt ? formatDateTime(account.lastPaymentAt) : '—'}
-                      </p>
-                      <p>
-                        {t('admin.ai.nextPayment')}:{' '}
-                        {account.nextPaymentAt ? formatDateTime(account.nextPaymentAt) : '—'}
-                      </p>
-                      {account.billingPortalUrl && (
-                        <a
-                          href={account.billingPortalUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-medium text-primary-600 hover:underline"
-                        >
-                          {t('admin.ai.openPortal')}
-                        </a>
-                      )}
-                    </div>
+                      </div>
+                    </PermissionGate>
                   )}
                 </CardBody>
               </Card>
@@ -415,19 +502,46 @@ export function AiControlView() {
           permission="ai.manage"
           fallback={<Alert variant="error">{t('admin.ai.settingsDenied')}</Alert>}
         >
-          <div className="max-w-2xl space-y-3">
-            {(settings ?? []).map((s) => (
-              <label key={s.key} className="block space-y-1">
-                <span className="text-sm font-medium text-gray-700">{s.key}</span>
-                {s.description && <span className="block text-xs text-gray-400">{s.description}</span>}
-                <Input
-                  value={draftSettings[s.key] ?? s.value}
-                  onChange={(e) =>
-                    setDraftSettings((prev) => ({ ...prev, [s.key]: e.target.value }))
-                  }
-                />
-              </label>
-            ))}
+          <div className="space-y-4">
+            <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
+              {(settings ?? [])
+                .filter((s) => !HIDDEN_SETTING_KEYS.has(s.key))
+                .map((s) => {
+                  const currentValue = draftSettings[s.key] ?? s.value;
+                  const isBooleanSetting = s.value === 'true' || s.value === 'false';
+                  return (
+                    <div key={s.key} className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-sm font-medium text-gray-700">
+                          {s.description || s.key}
+                        </span>
+                        {INACTIVE_SETTING_KEYS.has(s.key) && (
+                          <Badge variant="orange">{t('admin.ai.settingInactive')}</Badge>
+                        )}
+                      </div>
+                      <span className="block font-mono text-[11px] text-gray-300">{s.key}</span>
+                      {isBooleanSetting ? (
+                        <Switch
+                          checked={currentValue === 'true'}
+                          onChange={(e) =>
+                            setDraftSettings((prev) => ({
+                              ...prev,
+                              [s.key]: String(e.target.checked),
+                            }))
+                          }
+                        />
+                      ) : (
+                        <Input
+                          value={currentValue}
+                          onChange={(e) =>
+                            setDraftSettings((prev) => ({ ...prev, [s.key]: e.target.value }))
+                          }
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+            </div>
             <Button
               type="button"
               onClick={() => void saveSettings()}

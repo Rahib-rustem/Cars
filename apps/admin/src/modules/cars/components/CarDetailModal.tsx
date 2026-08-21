@@ -17,6 +17,8 @@ import {
 import { ListingFeatureBadges } from '@cars/ui/listing-badges';
 import { RichTextViewer, isEmptyHtml } from '@cars/ui/rich-text-editor';
 import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
+import { MediaPreviewLightbox } from '@cars/ui/listing-media';
+import { VideoIcon } from '@cars/ui/icons';
 import {
   conditionTypeKey,
   fuelTypeKey,
@@ -29,6 +31,7 @@ import { t } from '@/shared/utils/t';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { displayEmail } from '@/shared/utils/otpEmail';
+import { moderationDecisionLabel, moderationProviderLabel, confidenceLabel } from '@/modules/moderation/utils/moderationLabels';
 import { useState } from 'react';
 import {
   DEFAULT_REJECT_PRESET,
@@ -36,6 +39,10 @@ import {
   resolveRejectReason,
   type RejectPresetId,
 } from '@/modules/moderation/components/RejectReasonFields';
+
+/** Grid shows at most this many photo tiles; the rest are reachable via the "+N" tile,
+ * which opens the lightbox (which always has every photo, regardless of this cap). */
+const MEDIA_PREVIEW_CAP = 9;
 
 const STATUS_COLORS: Record<CarStatus, 'orange' | 'green' | 'red' | 'blue' | 'gray'> = {
   PENDING_REVIEW: 'orange',
@@ -51,6 +58,13 @@ const STATUS_LABELS: Record<CarStatus, string> = {
   REJECTED: t('status.rejected'),
   SOLD: t('status.sold'),
   ARCHIVED: t('status.archived'),
+};
+
+const AI_DECISION_COLORS: Record<string, 'orange' | 'green' | 'red' | 'blue' | 'gray'> = {
+  APPROVE: 'green',
+  REJECT: 'red',
+  REVIEW: 'orange',
+  FAILED: 'gray',
 };
 
 function badgeLabel(key: ListingBadgeKey): string {
@@ -84,6 +98,7 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
   const [rejectOpen, setRejectOpen] = useState(false);
   const [rejectPreset, setRejectPreset] = useState<RejectPresetId>(DEFAULT_REJECT_PRESET);
   const [customRejectReason, setCustomRejectReason] = useState('');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const busy = approving || rejecting || archiving || deleting;
   const resolvedRejectReason = resolveRejectReason(rejectPreset, customRejectReason);
@@ -148,6 +163,15 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
 
   const images = (car?.media ?? []).filter((m) => m.mediaType === 'IMAGE');
   const video = (car?.media ?? []).find((m) => m.mediaType === 'VIDEO');
+  const galleryImages = images.length > 0
+    ? images
+    : car?.primaryImageUrl
+      ? [{ id: 0, url: car.primaryImageUrl, mediaType: 'IMAGE' as const, isPrimary: true, displayOrder: 0 }]
+      : [];
+  const lightboxItems = [
+    ...galleryImages.map((m) => ({ type: 'image' as const, url: m.url })),
+    ...(video ? [{ type: 'video' as const, url: video.url }] : []),
+  ];
   const isSalon = Boolean(car?.dealerId);
   const sellerName = isSalon
     ? car?.dealerName
@@ -184,41 +208,89 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
                 <Badge variant={isSalon ? 'green' : 'gray'}>
                   {isSalon ? t('admin.cars.seller.salon') : t('admin.cars.seller.private')}
                 </Badge>
+                <span className="text-xs text-gray-400">
+                  {t('admin.cars.createdAt')} {formatDateTime(car.createdAt)}
+                  {car.updatedAt && car.updatedAt !== car.createdAt && (
+                    <> · {t('admin.cars.updatedAt')} {formatDateTime(car.updatedAt)}</>
+                  )}
+                </span>
               </div>
 
-              {(images.length > 0 || car.primaryImageUrl) && (
+              {car.moderationDecision && (
+                <div className="flex flex-wrap items-center gap-2 rounded-lg border border-gray-100 bg-gray-50 px-3 py-2">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    {t('admin.cars.aiReview')}
+                  </span>
+                  <Badge variant={AI_DECISION_COLORS[car.moderationDecision.toUpperCase()] ?? 'gray'}>
+                    {moderationDecisionLabel(car.moderationDecision)}
+                  </Badge>
+                  {moderationProviderLabel(car.moderationProvider) && (
+                    <span className="text-xs text-gray-600">
+                      {moderationProviderLabel(car.moderationProvider)}
+                    </span>
+                  )}
+                  {confidenceLabel(car.moderationConfidence) && (
+                    <span className="text-xs text-gray-500">
+                      {confidenceLabel(car.moderationConfidence)}
+                    </span>
+                  )}
+                  {car.moderationCheckedAt && (
+                    <span className="ml-auto text-xs text-gray-400">
+                      {t('admin.cars.checkedAt')} {formatDateTime(car.moderationCheckedAt)}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {lightboxItems.length > 0 && (
                 <div>
                   <h3 className="mb-2 text-sm font-semibold text-gray-800">{t('admin.cars.media')}</h3>
-                  <div className="flex gap-2 overflow-x-auto pb-1">
-                    {(images.length > 0 ? images : [{ id: 0, url: car.primaryImageUrl!, mediaType: 'IMAGE' as const, isPrimary: true, displayOrder: 0 }]).map((m) => (
-                      <img
-                        key={m.id}
-                        src={m.url}
-                        alt=""
-                        className="h-28 w-40 shrink-0 rounded-lg border border-gray-100 object-cover"
-                      />
-                    ))}
+                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+                    {galleryImages.slice(0, MEDIA_PREVIEW_CAP).map((m, i) => {
+                      const hiddenCount = galleryImages.length - MEDIA_PREVIEW_CAP;
+                      const isLastVisible = i === MEDIA_PREVIEW_CAP - 1;
+                      const showMoreOverlay = isLastVisible && hiddenCount > 0;
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setLightboxIndex(i)}
+                          className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+                        >
+                          <img
+                            src={m.url}
+                            alt=""
+                            className="h-full w-full object-cover transition group-hover:scale-105"
+                          />
+                          {showMoreOverlay && (
+                            <span className="absolute inset-0 flex items-center justify-center bg-black/60 text-lg font-semibold text-white">
+                              +{hiddenCount}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                    {video && (
+                      <button
+                        type="button"
+                        onClick={() => setLightboxIndex(galleryImages.length)}
+                        className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-gray-100 bg-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+                      >
+                        <video src={video.url} className="h-full w-full object-cover opacity-70" muted preload="metadata" />
+                        <span className="absolute inset-0 flex items-center justify-center gap-1.5 bg-black/30 text-white transition group-hover:bg-black/40">
+                          <VideoIcon size={18} />
+                          <span className="text-xs font-semibold">{t('admin.cars.video')}</span>
+                        </span>
+                      </button>
+                    )}
                   </div>
-                  {video && (
-                    <a
-                      href={video.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-block text-sm font-medium text-primary-600 hover:underline"
-                    >
-                      {t('admin.cars.video')}
-                    </a>
-                  )}
                 </div>
               )}
 
               <div>
                 <h3 className="mb-2 text-sm font-semibold text-gray-800">{t('admin.cars.specs')}</h3>
                 <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  <Spec label={t('car.make')} value={car.make} />
-                  <Spec label={t('car.model')} value={car.model} />
                   <Spec label={t('car.year')} value={car.year} />
-                  <Spec label={t('car.price')} value={formatPrice(car.price)} />
                   <Spec label={t('car.mileage')} value={formatMileage(car.mileage, 'az', car.mileageUnit ?? 'km')} />
                   <Spec label={t('car.color')} value={car.color} />
                   <Spec label={t('car.fuel')} value={t(fuelTypeKey(car.fuelType))} />
@@ -236,8 +308,6 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
                   <Spec label={t('car.vin')} value={car.vin} />
                   <Spec label={t('car.location')} value={car.location} />
                   <Spec label={t('car.views')} value={car.viewCount} />
-                  <Spec label={t('admin.cars.createdAt')} value={formatDateTime(car.createdAt)} />
-                  <Spec label={t('admin.cars.updatedAt')} value={formatDateTime(car.updatedAt)} />
                 </dl>
               </div>
 
@@ -330,6 +400,21 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
           </div>
         )}
       </Modal>
+
+      <MediaPreviewLightbox
+        open={lightboxIndex !== null}
+        items={lightboxItems}
+        index={lightboxIndex ?? 0}
+        onIndexChange={setLightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        labels={{
+          openFullscreen: t('admin.cars.media.openFullscreen'),
+          close: t('admin.cars.media.close'),
+          previous: t('admin.cars.media.previous'),
+          next: t('admin.cars.media.next'),
+          photoOf: (current, total) => t('admin.cars.media.photoOf', { current: String(current), total: String(total) }),
+        }}
+      />
 
       <Modal
         open={rejectOpen}
