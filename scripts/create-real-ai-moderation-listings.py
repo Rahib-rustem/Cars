@@ -139,10 +139,18 @@ def map_transmission(text: str) -> str:
     return "AUTOMATIC"
 
 
+MISMATCHES = [
+    (0, "Toyota", "Corolla", 2019),
+    (2, "Kia", "Optima", 2018),
+    (5, "Chevrolet", "Malibu", 2019),
+]
+
+
 def main():
     admin_jar = admin_login()
 
     results = []
+    photo_cache: dict[int, tuple[str, str, list[str], list[dict]]] = {}
     for idx, url in enumerate(LISTINGS):
         print(f"\n=== [{idx+1}/{len(LISTINGS)}] {url} ===")
         html = imp.fetch_html(url, delay=0.5)
@@ -164,7 +172,7 @@ def main():
         print(f"  {make} {model} {year} — {len(photo_candidates)} real photo candidates, "
               f"price={price} AZN, color={color}")
 
-        phone = "+99450" + str(7100000 + idx * 137 + random.randint(0, 99)).zfill(7)
+        phone = "+99450" + str(7400000 + idx * 137 + random.randint(0, 99)).zfill(7)
         bearer, user_id = signup_mobile_otp(phone)
         print(f"  Seller created: userId={user_id} phone={phone}")
 
@@ -218,6 +226,45 @@ def main():
             "url": url, "carId": car.get("id"), "slug": car.get("slug"),
             "make": make, "model": model, "photoCount": len(photo_urls),
             "status": status, "decision": decision, "provider": provider,
+        })
+        photo_cache[idx] = (make, model, image_urls, image_dims)
+        time.sleep(1)
+
+    print("\n\n### PHASE 2 — deliberate brand/model mismatches ###")
+    for m_idx, (source_idx, wrong_make, wrong_model, wrong_year) in enumerate(MISMATCHES):
+        real_make, real_model, image_urls, image_dims = photo_cache[source_idx]
+        print(f"\n=== Mismatch [{m_idx+1}/{len(MISMATCHES)}]: declared {wrong_make} {wrong_model}, "
+              f"real photos = {real_make} {real_model} ({len(image_urls)} photos) ===")
+
+        idx = len(LISTINGS) + m_idx
+        phone = "+99450" + str(7500000 + idx * 151 + random.randint(0, 99)).zfill(7)
+        bearer, user_id = signup_mobile_otp(phone)
+        http_json("PATCH", f"/api/admin/ai/users/{user_id}/listing-trust",
+                  {"listingTrust": "TRUSTED"}, cookie_jar=admin_jar)
+        print(f"  Seller created + TRUSTED: userId={user_id} phone={phone}")
+
+        payload = {
+            "make": wrong_make, "model": wrong_model, "year": wrong_year, "price": 20000,
+            "priceCurrency": "AZN", "mileage": 60000, "mileageUnit": "km",
+            "color": "Boz", "fuelType": "GASOLINE", "transmission": "AUTOMATIC",
+            "condition": "USED",
+            "description": f"Səliqəli saxlanılıb, baxışa hazırdır. {wrong_make} {wrong_model} {wrong_year}.",
+            "location": "Bakı", "country": "Azerbaijan",
+            "contactName": CONTACT_NAMES[idx % len(CONTACT_NAMES)], "contactPhone": phone,
+            "hasHit": False, "painted": False, "forParts": False,
+            "vinVerified": False, "availableByOrder": False, "creditAvailable": False,
+            "barterPossible": False, "isOfficial": False, "hasShowroom": False,
+            "imageUrls": image_urls, "imageDimensions": image_dims,
+        }
+        car = http_json("POST", "/api/mobile/v1/listings", payload, bearer=bearer,
+                         extra_headers={"Idempotency-Key": uuid.uuid4().hex})
+        print(f"  >>> Car id={car.get('id')} slug={car.get('slug')} status={car.get('status')} "
+              f"decision={car.get('moderationDecision')} provider={car.get('moderationProvider')}")
+        results.append({
+            "kind": "mismatch", "declaredMake": wrong_make, "declaredModel": wrong_model,
+            "realMake": real_make, "realModel": real_model, "photoCount": len(image_urls),
+            "carId": car.get("id"), "slug": car.get("slug"), "status": car.get("status"),
+            "decision": car.get("moderationDecision"), "provider": car.get("moderationProvider"),
         })
         time.sleep(1)
 
