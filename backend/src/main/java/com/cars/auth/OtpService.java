@@ -158,7 +158,8 @@ public class OtpService {
                         .withUsername(user.getEmail())
                         .password("{noop}")
                         .authorities("ROLE_" + user.getRole().name())
-                        .build()
+                        .build(),
+                user.getId()
         );
 
         AuthResponse body = AuthResponse.builder()

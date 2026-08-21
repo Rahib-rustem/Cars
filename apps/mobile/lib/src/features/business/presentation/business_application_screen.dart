@@ -1,8 +1,8 @@
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
@@ -28,7 +28,6 @@ class BusinessApplicationScreen extends ConsumerStatefulWidget {
 
 class _BusinessApplicationScreenState
     extends ConsumerState<BusinessApplicationScreen> {
-  final _picker = ImagePicker();
   bool _showForm = false;
 
   @override
@@ -231,9 +230,13 @@ class _BusinessApplicationScreenState
   );
 
   Future<void> _pickDocument(BusinessApplicationController controller) async {
-    final file = await _picker.pickImage(source: ImageSource.gallery);
-    if (file == null) return;
-    await controller.addDocument(File(file.path));
+    final result = await FilePicker.pickFile(
+      type: FileType.custom,
+      allowedExtensions: const ['pdf'],
+    );
+    final path = result?.path;
+    if (path == null) return;
+    await controller.addDocument(File(path));
   }
 
   Future<void> _submit(BusinessApplicationController controller) async {

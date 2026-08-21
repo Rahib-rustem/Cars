@@ -682,7 +682,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessDocumentsHint =>
-      'Add a photo of your registration certificate or other supporting document.';
+      'Add your registration certificate or another supporting document as a PDF (maximum 3 MB).';
 
   @override
   String get businessAddDocument => 'Add document';

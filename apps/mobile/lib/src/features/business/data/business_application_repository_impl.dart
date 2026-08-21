@@ -8,6 +8,7 @@ import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/business/data/business_application_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/business/domain/business_application_repository.dart';
+import 'package:avtoline_mobile/src/features/business/domain/business_document_validator.dart';
 
 final class BusinessApplicationRepositoryImpl
     implements BusinessApplicationRepository {
@@ -62,9 +63,12 @@ final class BusinessApplicationRepositoryImpl
     try {
       final bytes = await file.length();
       final filename = file.uri.pathSegments.last;
-      final contentType = filename.toLowerCase().endsWith('.png')
-          ? 'image/png'
-          : 'image/jpeg';
+      if (await BusinessDocumentValidator.validate(file) != null) {
+        throw const FormatException(
+          'Only PDF documents up to 3 MB are allowed',
+        );
+      }
+      const contentType = 'application/pdf';
       final presigned = (await _media.presign(
         presignRequest: PresignRequest(
           filename: filename,

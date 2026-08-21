@@ -84,7 +84,12 @@ public class JwtUtil {
     }
 
     public String generateToken(UserDetails userDetails) {
+        return generateToken(userDetails, null);
+    }
+
+    public String generateToken(UserDetails userDetails, Long userId) {
         Map<String, Object> claims = new HashMap<>();
+        if (userId != null) claims.put("uid", userId);
         return Jwts.builder()
                 .claims(claims)
                 .subject(userDetails.getUsername())
@@ -98,9 +103,22 @@ public class JwtUtil {
         return extractClaim(token, Claims::getSubject);
     }
 
+    public Long extractUserId(String token) {
+        Number value = extractClaim(token, claims -> claims.get("uid", Number.class));
+        return value == null ? null : value.longValue();
+    }
+
     public boolean isTokenValid(String token, UserDetails userDetails) {
         final String username = extractUsername(token);
         return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
+    }
+
+    public boolean isTokenValidForUser(String token, Long userId, UserDetails userDetails) {
+        Long tokenUserId = extractUserId(token);
+        if (tokenUserId != null) {
+            return tokenUserId.equals(userId) && !isTokenExpired(token);
+        }
+        return isTokenValid(token, userDetails);
     }
 
     private boolean isTokenExpired(String token) {

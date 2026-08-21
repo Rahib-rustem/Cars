@@ -681,7 +681,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessDocumentsHint =>
-      'Qeydiyyat şəhadətnaməsi və ya digər təsdiqedici sənədin şəklini əlavə edin.';
+      'Qeydiyyat şəhadətnaməsini və ya digər təsdiqedici sənədi PDF formatında əlavə edin (maksimum 3 MB).';
 
   @override
   String get businessAddDocument => 'Sənəd əlavə et';

@@ -682,7 +682,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessDocumentsHint =>
-      'Добавьте фото регистрационного свидетельства или другого подтверждающего документа.';
+      'Добавьте регистрационное свидетельство или другой подтверждающий документ в формате PDF (не более 3 МБ).';
 
   @override
   String get businessAddDocument => 'Добавить документ';

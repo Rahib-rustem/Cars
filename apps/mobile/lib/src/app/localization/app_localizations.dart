@@ -1393,7 +1393,7 @@ abstract class AppLocalizations {
   /// No description provided for @businessDocumentsHint.
   ///
   /// In az, this message translates to:
-  /// **'Qeydiyyat şəhadətnaməsi və ya digər təsdiqedici sənədin şəklini əlavə edin.'**
+  /// **'Qeydiyyat şəhadətnaməsini və ya digər təsdiqedici sənədi PDF formatında əlavə edin (maksimum 3 MB).'**
   String get businessDocumentsHint;
 
   /// No description provided for @businessAddDocument.

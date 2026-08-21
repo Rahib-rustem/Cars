@@ -222,7 +222,7 @@
   "businessMakesLabel": "Makes you import",
   "businessMakesRequired": "Pick at least one make.",
   "businessDocumentsLabel": "Documents",
-  "businessDocumentsHint": "Add a photo of your registration certificate or other supporting document.",
+  "businessDocumentsHint": "Add your registration certificate or another supporting document as a PDF (maximum 3 MB).",
   "businessAddDocument": "Add document",
   "businessSubmit": "Submit application",
   "businessSubmitError": "Could not submit the application.",

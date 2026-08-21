@@ -222,7 +222,7 @@
   "businessMakesLabel": "İdxal etdiyiniz markalar",
   "businessMakesRequired": "Ən azı bir marka seçin.",
   "businessDocumentsLabel": "Sənədlər",
-  "businessDocumentsHint": "Qeydiyyat şəhadətnaməsi və ya digər təsdiqedici sənədin şəklini əlavə edin.",
+  "businessDocumentsHint": "Qeydiyyat şəhadətnaməsini və ya digər təsdiqedici sənədi PDF formatında əlavə edin (maksimum 3 MB).",
   "businessAddDocument": "Sənəd əlavə et",
   "businessSubmit": "Müraciəti göndər",
   "businessSubmitError": "Müraciəti göndərmək mümkün olmadı.",

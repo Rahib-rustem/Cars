@@ -107,6 +107,34 @@ class SecurityConfigIntegrationTest {
     }
 
     @Test
+    void mobileBearer_remainsValidWhenAuthenticatedUserUpdatesEmail() throws Exception {
+        User user = userRepository.save(User.builder()
+                .email("mobile-before-" + System.nanoTime() + "@example.com")
+                .firstName("Mobile")
+                .lastName("Business")
+                .phone("+994507777777")
+                .password("{noop}mobile-test-only")
+                .role(Role.BUYER)
+                .enabled(true)
+                .build());
+        mobileUserId = user.getId();
+        org.springframework.security.core.userdetails.UserDetails principal =
+                org.springframework.security.core.userdetails.User
+                        .withUsername(user.getEmail())
+                        .password("{noop}")
+                        .authorities("ROLE_BUYER")
+                        .build();
+        String token = jwtUtil.generateToken(principal, user.getId());
+
+        user.setEmail("mobile-after-" + System.nanoTime() + "@example.com");
+        userRepository.saveAndFlush(user);
+
+        mockMvc.perform(get("/api/mobile/v1/auth/me")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk());
+    }
+
+    @Test
     @WithMockUser(roles = "BUYER")
     void browserMutation_stillRequiresCsrf() throws Exception {
         mockMvc.perform(post("/api/media/presign")

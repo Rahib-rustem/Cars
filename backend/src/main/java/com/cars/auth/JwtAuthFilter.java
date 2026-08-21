@@ -41,8 +41,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
 
         final String email;
+        final Long userId;
         try {
             email = jwtUtil.extractUsername(token);
+            userId = jwtUtil.extractUserId(token);
         } catch (Exception e) {
             filterChain.doFilter(request, response);
             return;
@@ -53,7 +55,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        User user = userRepository.findByEmail(email).orElse(null);
+        User user = userId != null
+                ? userRepository.findById(userId).orElse(null)
+                : userRepository.findByEmail(email).orElse(null);
         if (user == null) {
             filterChain.doFilter(request, response);
             return;
@@ -75,7 +79,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 .authorities("ROLE_" + user.getRole().name())
                 .build();
 
-        if (!jwtUtil.isTokenValid(token, principal)) {
+        if (!jwtUtil.isTokenValidForUser(token, user.getId(), principal)) {
             filterChain.doFilter(request, response);
             return;
         }

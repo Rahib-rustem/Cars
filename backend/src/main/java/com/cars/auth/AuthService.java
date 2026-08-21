@@ -340,7 +340,8 @@ public class AuthService {
                         .withUsername(user.getEmail())
                         .password(password)
                         .authorities("ROLE_" + user.getRole().name())
-                        .build()
+                        .build(),
+                user.getId()
         );
 
         List<String> permissions = adminPermissionService.getPermissions(user);

@@ -108,7 +108,8 @@ public class RefreshTokenService {
                         .withUsername(user.getEmail())
                         .password(password)
                         .authorities("ROLE_" + user.getRole().name())
-                        .build()
+                        .build(),
+                user.getId()
         );
 
         // Body is unused by refresh clients (cookies only); keep minimal for consistency.
