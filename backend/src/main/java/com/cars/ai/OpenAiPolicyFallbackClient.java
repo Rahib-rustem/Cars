@@ -399,6 +399,12 @@ public class OpenAiPolicyFallbackClient {
                 Any watermark, logo, or site mark on every other/new original photo — including
                 "Avtoline.az" copied from an older listing — must be REJECTED with WATERMARK.
                 A permitted system watermark is never a brand mismatch.
+                This check is mandatory regardless of how clean/realistic a photo otherwise looks:
+                actively scan every tile, including corners, center, and repeated occurrences, for
+                any text/brand/site name burned into the pixels (semi-transparent or solid) — a
+                marketplace or website name overlaid diagonally, centered, or repeated across the
+                photo is a WATERMARK violation even when the vehicle itself is real and correctly
+                identified.
                 Judge the PRIMARY vehicle being advertised in each image. Incidental vehicles,
                 posters, reflections, or showroom background objects do not create BRAND_MISMATCH.
                 Model suffixes/trims are compatible when they belong to the declared model family

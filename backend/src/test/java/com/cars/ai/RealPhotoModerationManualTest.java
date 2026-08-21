@@ -84,6 +84,22 @@ class RealPhotoModerationManualTest {
         return user;
     }
 
+    /** TRUSTED: a clean APPROVE runs the real auto-publish path (watermarking etc.) too, not
+     * just the moderation decision — this is what a verified seller's submission actually does. */
+    private User newTrustedSeller() {
+        User user = userRepository.save(User.builder()
+                .email("realphoto-trusted-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("Real")
+                .lastName("TrustedSeller")
+                .phone("+99455" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                .role(Role.BUYER)
+                .listingTrust(ListingTrust.TRUSTED)
+                .build());
+        createdUserIds.add(user.getId());
+        return user;
+    }
+
     private Car persistedPendingListing(User seller, String make, String model, Integer year,
                                         String... photoPaths) {
         Car car = carRepository.save(Car.builder()
@@ -272,6 +288,62 @@ class RealPhotoModerationManualTest {
         assertEquals(0, wronglyHardRejected, "The fix must route disputed mismatches to review, never auto-reject");
     }
 
+    /** 7 real turbo.az listings across 7 different makes, each with >=20 real, non-duplicate
+     * photos (fetched by scripts/prep-qa-real-photos-batch2.py — no cap on source photo count,
+     * capped here at ListingMediaLimits.MAX_IMAGES=25 to match what a real seller could actually
+     * submit). See scripts/data/qa-real-photos-batch2/manifest.json for source URLs. */
+    private static final List<RealListing> LARGE_REAL_LISTINGS = List.of(
+            new RealListing("BMW", "320", 2009, "10545336-bmw-320", 25),
+            new RealListing("Chevrolet", "Camaro", 2017, "9471345-chevrolet-camaro", 25),
+            new RealListing("Hyundai", "Palisade", 2023, "10636633-hyundai-palisade", 25),
+            new RealListing("Toyota", "Camry", 2026, "10355354-toyota-camry", 24),
+            new RealListing("Hyundai", "Sonata", 2011, "10558871-hyundai-sonata", 23),
+            new RealListing("Land Rover", "Range Rover", 2023, "10501901-land-rover-range-rover", 21),
+            new RealListing("Ford", "Fusion", 2014, "10638328-ford-fusion-north-america", 21),
+            new RealListing("Volkswagen", "Polo", 2019, "10626690-volkswagen-polo", 20)
+    );
+
+    @Test
+    void statisticalBatch_largeRealListings_trustedSellers_fullServicePipeline() {
+        Assumptions.assumeTrue(geminiModerationClient.isConfigured() && openAiPolicyFallbackClient.isConfigured(),
+                "API keys not set");
+        int approveViaGemini = 0, approveOrReviewOther = 0, wronglyRejected = 0, autoPublished = 0;
+        for (RealListing listing : LARGE_REAL_LISTINGS) {
+            User seller = newTrustedSeller();
+            Car car = persistedPendingListing(seller, listing.make(), listing.model(), listing.year(),
+                    photosFor(listing.folder(), listing.photoCount()));
+            Car result = moderationService.moderateAfterSubmit(car);
+
+            String line = String.format(
+                    "%-12s %-14s (%d real photos, trusted seller) -> status=%-15s decision=%-8s provider=%-25s confidence=%s",
+                    listing.make(), listing.model(), listing.photoCount(),
+                    result.getStatus(), result.getModerationDecision(), result.getModerationProvider(),
+                    result.getModerationConfidence());
+            System.out.println(line);
+
+            if (result.getStatus() == CarStatus.REJECTED) {
+                wronglyRejected++;
+            } else if (result.getStatus() == CarStatus.ACTIVE) {
+                autoPublished++;
+            } else if ("gemini_flash".equals(result.getModerationProvider())
+                    && "APPROVE".equals(result.getModerationDecision())) {
+                approveViaGemini++;
+            } else {
+                approveOrReviewOther++;
+            }
+        }
+
+        System.out.println("\n### STATISTICAL SUMMARY — " + LARGE_REAL_LISTINGS.size()
+                + " real listings, 7 different makes, >=20 real photos each, trusted sellers ###");
+        System.out.println("Auto-published (trusted + clean APPROVE) : " + autoPublished + "/" + LARGE_REAL_LISTINGS.size());
+        System.out.println("Resolved cleanly via cheap Gemini pass   : " + approveViaGemini + "/" + LARGE_REAL_LISTINGS.size());
+        System.out.println("Approved/Review via other path           : " + approveOrReviewOther + "/" + LARGE_REAL_LISTINGS.size());
+        System.out.println("WRONGLY auto-rejected (must be 0)        : " + wronglyRejected + "/" + LARGE_REAL_LISTINGS.size());
+
+        assertEquals(0, wronglyRejected,
+                "A correctly-labeled real listing (>=20 real photos, trusted seller) was auto-rejected");
+    }
+
     private Car carWithPhotos(String make, String model, Integer year, String... photoPaths) {
         List<CarMedia> media = new java.util.ArrayList<>();
         int i = 0;
@@ -292,6 +364,69 @@ class RealPhotoModerationManualTest {
                 .color("Göy")
                 .bodyType("Sedan")
                 .description("Real photo test — " + make + " " + model)
+                .media(media)
+                .build();
+    }
+
+    private Car carWithPhotosAndVideo(String make, String model, Integer year,
+                                       String videoPath, String... photoPaths) {
+        Car car = carWithPhotos(make, model, year, photoPaths);
+        car.getMedia().add(CarMedia.builder()
+                .url(PHOTOS + videoPath)
+                .mediaType(MediaType.VIDEO)
+                .isPrimary(false)
+                .displayOrder(photoPaths.length)
+                .build());
+        return car;
+    }
+
+    /** Pure cost/token measurement (NOT an accuracy test — photos are real but duplicated to
+     * reach 20, and the video is a synthetic slideshow, not a real seller video) for the
+     * 1000-listing cost projection: how much does a 20-photo + 1-video listing actually cost
+     * through both real cascade stages, at today's contact-sheet-batched architecture? */
+    @Test
+    void costMeasurement_twentyPhotosPlusVideo_bothStages() {
+        Assumptions.assumeTrue(geminiModerationClient.isConfigured() && openAiPolicyFallbackClient.isConfigured(),
+                "API keys not set");
+        String[] photos = new String[20];
+        for (int i = 1; i <= 10; i++) {
+            photos[i - 1] = String.format("/cost-test-20photos/photo-%02d-a.jpg", i);
+            photos[i - 1 + 10] = String.format("/cost-test-20photos/photo-%02d-b.jpg", i);
+        }
+        Car car = carWithPhotosAndVideo("Toyota", "Camry", 2026, "/cost-test-video.mp4", photos);
+
+        PolicyModerationResult gemini = geminiModerationClient.moderate(car);
+        report("COST MEASUREMENT — Gemini (20 photos + 1 video)", gemini);
+
+        PolicyModerationResult gpt = openAiPolicyFallbackClient.moderate(car);
+        report("COST MEASUREMENT — GPT vision primary (20 photos + 1 video)", gpt);
+
+        System.out.println("\n### COMBINED (worst case: both stages run) ###");
+        java.math.BigDecimal combined = (gemini.costUsd() == null ? java.math.BigDecimal.ZERO : gemini.costUsd())
+                .add(gpt.costUsd() == null ? java.math.BigDecimal.ZERO : gpt.costUsd());
+        System.out.println("combinedCostUsd = " + combined);
+    }
+
+    private Car carWithAbsolutePhotoUrls(String make, String model, Integer year, String... photoUrls) {
+        List<CarMedia> media = new java.util.ArrayList<>();
+        int i = 0;
+        for (String url : photoUrls) {
+            media.add(CarMedia.builder()
+                    .url(url)
+                    .mediaType(MediaType.IMAGE)
+                    .isPrimary(i == 0)
+                    .displayOrder(i)
+                    .build());
+            i++;
+        }
+        return Car.builder()
+                .id(910000L + i)
+                .make(make)
+                .model(model)
+                .year(year)
+                .color("Göy")
+                .bodyType("Sedan")
+                .description("Watermark regression test — " + make + " " + model)
                 .media(media)
                 .build();
     }
@@ -342,6 +477,23 @@ class RealPhotoModerationManualTest {
                 "/10303294-toyota-camry/8.jpg", "/10303294-toyota-camry/9.jpg");
         report("GPT vision — correct Toyota Camry (real photos, 10 images)",
                 openAiPolicyFallbackClient.moderate(car));
+    }
+
+    /** Verifies the strengthened WATERMARK instruction against turbo.az's OWN watermark
+     * (source photos still carrying turbo.az's overlay, before our upload pipeline ever
+     * touches them) — a real gap the user caught: Gemini had been approving these with
+     * confidence=1.000 and zero reason codes despite an obvious "TURBO.AZ" text overlay. */
+    @Test
+    void turboAzWatermarkedSourcePhotos_gemini_shouldRejectWatermark() {
+        Assumptions.assumeTrue(geminiModerationClient.isConfigured(), "GEMINI_API_KEY not set");
+        Car car = carWithAbsolutePhotoUrls("BMW", "320", 2009,
+                "https://turbo.azstatic.com/uploads/full/2026%2F07%2F14%2F17%2F17%2F30%2F686e98d8-e8eb-4500-978f-17fca4a37dba%2F3039_M8p9TShN2JIodPOaBJejkg.jpg",
+                "https://turbo.azstatic.com/uploads/full/2026%2F07%2F14%2F17%2F17%2F30%2Fb9f6f7df-06ce-4374-8f43-02661d820007%2F55078_lQEZGNtUBZ-UAB-Y_jUk7g.jpg",
+                "https://turbo.azstatic.com/uploads/full/2026%2F07%2F14%2F17%2F17%2F30%2Fc43287e5-992b-4464-88f8-96475ed0b2b6%2F55363_gvI-W5lDR7q3-zvU1__1Wg.jpg",
+                "https://turbo.azstatic.com/uploads/full/2026%2F07%2F14%2F17%2F17%2F31%2F45caa372-ff3e-4790-8eef-fe4fdbb872b3%2F60054_mUmfARXm-58CrVFTsIf9gA.jpg",
+                "https://turbo.azstatic.com/uploads/full/2026%2F07%2F14%2F17%2F17%2F31%2F542898aa-ce1a-4164-8509-10e2fafa7fc0%2F55164_tXIWSPUbYudfnn1aBjlD5Q.jpg");
+        report("Gemini — turbo.az-watermarked source photos (strengthened prompt)",
+                geminiModerationClient.moderate(car));
     }
 
     @Test

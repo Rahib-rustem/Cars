@@ -329,6 +329,15 @@ public class GeminiModerationClient {
                 Compatible trims/model suffixes are not mismatches. If identity is not visually
                 provable, REVIEW; do not invent badge text or evidence. videoPresent=%s.
 
+                WATERMARK check is mandatory on every tile, independent of how clean/realistic the
+                photo otherwise looks: actively search every tile — including corners, center, and
+                repeated/tiled occurrences — for any text, brand name, or site name burned into the
+                pixels (semi-transparent or solid), such as a marketplace/website name overlaid
+                diagonally, centered, or repeated across the photo. A photo that is otherwise a
+                perfectly real, high-quality vehicle photo must still be REJECTED with WATERMARK if
+                any such external mark is visible anywhere in it — image quality never overrides a
+                detected watermark.
+
                 Azerbaijani message must never mention AI, automation or another marketplace name.
                 Brand message: "Şəkil və ya video elanda göstərilən marka/modellə uyğun gəlmir."
                 Media message: "Şəkil və ya video elan məlumatlarına uyğun deyil. Orijinal media yükləyin."

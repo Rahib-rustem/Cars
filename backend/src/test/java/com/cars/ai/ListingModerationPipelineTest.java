@@ -131,7 +131,7 @@ class ListingModerationPipelineTest {
     }
 
     private void givenSafetyClean() {
-        when(openAiModerationClient.check(anyString()))
+        when(openAiModerationClient.check(anyString(), any()))
                 .thenReturn(new OpenAiModerationClient.SafetyResult(false, null, 0, false));
         when(mediaService.watermarkApprovedListing(any(Car.class))).thenReturn(true);
         when(geminiModerationClient.moderate(any(Car.class)))
@@ -176,7 +176,7 @@ class ListingModerationPipelineTest {
     }
 
     @Test
-    void geminiRejection_isVerifiedByGptAndCannotRejectOnItsOwn() {
+    void geminiRejection_isVerifiedByGpt() {
         givenSafetyClean();
         when(geminiModerationClient.moderate(any(Car.class)))
                 .thenReturn(geminiResult(ModerationDecision.REJECT, "0.99", List.of("MIN_IMAGES")));
@@ -186,9 +186,11 @@ class ListingModerationPipelineTest {
 
         Car result = moderationService.moderateAfterSubmit(car);
 
-        assertEquals(CarStatus.ACTIVE, result.getStatus());
-        assertEquals("gpt_vision", result.getModerationProvider());
         verify(openAiPolicyFallbackClient).moderate(any(Car.class));
+        // Gemini and GPT reaching opposite verdicts on the same photos is genuine
+        // disagreement — never auto-publish on GPT's override alone, an admin decides.
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        assertEquals(ModerationDecision.REVIEW.name(), result.getModerationDecision());
     }
 
     @Test
@@ -396,7 +398,7 @@ class ListingModerationPipelineTest {
 
     @Test
     void safetyFlaggedText_rejectedWithoutPolicyCall() {
-        when(openAiModerationClient.check(anyString()))
+        when(openAiModerationClient.check(anyString(), any()))
                 .thenReturn(new OpenAiModerationClient.SafetyResult(true, "{}", 10, true));
         Car car = newPendingListing(newSeller(ListingTrust.UNTRUSTED), 3);
 

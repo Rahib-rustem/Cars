@@ -5,7 +5,9 @@ import com.cars.car.CarRepository;
 import com.cars.car.CarStatus;
 import com.cars.content.FrontendRevalidateService;
 import com.cars.notification.NotificationService;
+import com.cars.media.CarMedia;
 import com.cars.media.MediaService;
+import com.cars.media.MediaType;
 import com.cars.user.ListingTrust;
 import com.cars.user.User;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -101,9 +103,15 @@ public class ListingModerationService {
             return pending(car, "price_outlier", ModerationDecision.REVIEW, null, note, note);
         }
 
-        // 2) Safety (OpenAI Moderation — free)
+        // 2) Safety (OpenAI Moderation — free, always runs regardless of Gemini's clean-approval
+        // shortcut below, so NSFW/prohibited photo content can never skip a dedicated check).
         String textBlob = buildTextBlob(car);
-        OpenAiModerationClient.SafetyResult safety = openAiModerationClient.check(textBlob);
+        List<String> photoUrls = car.getMedia() == null ? List.of() : car.getMedia().stream()
+                .filter(m -> m.getMediaType() == MediaType.IMAGE)
+                .map(CarMedia::getUrl)
+                .filter(u -> u != null && !u.isBlank())
+                .toList();
+        OpenAiModerationClient.SafetyResult safety = openAiModerationClient.check(textBlob, photoUrls);
         if (safety.available()) {
             aiUsageService.log("openai", "moderation_safety", userId, 0, BigDecimal.ZERO, true);
         }
@@ -126,8 +134,9 @@ public class ListingModerationService {
         PolicyModerationResult gemini = geminiModerationClient.moderate(car);
         logPolicyResult(car.getId(), userId, gemini, "google", "listing_moderation_gemini");
 
+        boolean escalatedToGpt = !isCleanHighConfidenceApproval(gemini);
         PolicyModerationResult policy;
-        if (isCleanHighConfidenceApproval(gemini)) {
+        if (!escalatedToGpt) {
             policy = gemini;
         } else {
             policy = openAiPolicyFallbackClient.moderate(car);
@@ -138,6 +147,23 @@ public class ListingModerationService {
             return pending(car, policy.provider() != null ? policy.provider() : "failed",
                     ModerationDecision.FAILED, null, policy.rawJson(),
                     RejectionReasons.LOG_AI_CHECK_INCOMPLETE);
+        }
+
+        // Model disagreement: Gemini actually inspected the photos and raised a concern
+        // (REJECT/REVIEW), but the escalated GPT check then approved the same photos. Two
+        // models reaching opposite verdicts is genuine uncertainty, not confirmation — trusting
+        // GPT's override alone risks silently auto-publishing what one model considered a real
+        // problem. An admin makes the call. A Gemini outage/media-prep failure is NOT a
+        // disagreement (there is no second opinion to conflict with) — GPT remains the sole
+        // arbiter in that case, same as before.
+        boolean geminiActivelyFlagged = gemini.available()
+                && (gemini.decision() == ModerationDecision.REJECT
+                        || gemini.decision() == ModerationDecision.REVIEW);
+        if (escalatedToGpt && geminiActivelyFlagged
+                && policy.decision() == ModerationDecision.APPROVE) {
+            return pending(car, "model_disagreement", ModerationDecision.REVIEW,
+                    policy.confidence(), policy.rawJson(),
+                    "Gemini və GPT nəticələri fərqlidir — admin təsdiqi tələb olunur.");
         }
 
         // Automatic rejection requires a confident model decision. A contradictory
