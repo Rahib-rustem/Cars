@@ -288,3 +288,21 @@ Admin-tərəfli `approve`/`reject`/`archive`/bulk/CRUD endpoint-ləri üçün ba
    sinxron, rate-limitsiz artırır — bu, beacon-dan **ayrı, hələ açıq qalan** bir yoldur (eyni
    servis metodu bir neçə çağırıcı arasında paylaşıldığı üçün ayrıca refaktor tələb edir).
 3. Sui-istifadə eyni-satıcı-daxili yoxlanılır, fərqli satıcılar arası VIN təkrarı aşkarlanmır.
+4. **[TASK, 2026-08-22] Şəkil tamlığı üzrə istiqamətləndirmə yoxdur.** turbo.az-da test
+   yükləməsi zamanı upload-dan sonra belə bir xəbərdarlıq göründü: "Şəkillərinizdə bu
+   hissələrin tam göründüyündən əmin olun: sükan, ön panel, faralar və arxa işıqlar." Bizdə
+   hazırda bu cür yoxlama/istiqamətləndirmə yoxdur — istifadəçi istənilən şəkilləri yükləyə
+   bilər, hansı hissələrin əskik olduğu barədə heç bir siqnal verilmir. **Gələcək iş:**
+   turbo.az-ınkından daha peşəkar/dəqiq bir yanaşma araşdırılsın (məs. yüklənən şəkillərdə
+   sükan/ön panel/fara/arxa işıq kimi standart kadrların olub-olmadığını aşkarlayan bir
+   yoxlama), amma **hələlik yalnız qeyd olaraq qalır, implementasiya edilmir** — bax
+   [[never-touch-listing-media-validation]] qaydası, mövcud media validasiyasına toxunmadan
+   ayrıca araşdırılıb ayrıca branch-da aparılmalıdır.
+5. **[TASK, 2026-08-22] Əsas şəkil (cover photo) konvensiyası araşdırılmayıb.** turbo.az-dakı
+   elanların əksəriyyətində əsas şəkil kimi avtomobilin ön tərəfdən və ya sağ-ön küncdən
+   çəkilmiş görüntüsü seçilib — salon içi və ya digər bucaqlar əsas şəkil kimi demək olar
+   görünmür. Aydın deyil bunun turbo.az tərəfindən platform səviyyəsində tətbiq olunan bir
+   qayda olub-olmadığı (məs. upload UI-də default sıralama/tövsiyə), yoxsa sadəcə
+   istifadəçi davranışının təbii nəticəsi olduğu. **Gələcək iş:** bu araşdırılsın, nəticəyə
+   görə bizim öz elan yaratma axınımızda əsas şəkil seçimi üçün oxşar bir
+   istiqamətləndirmə/default tətbiq etməyin dəyərli olub-olmadığına qərar verilsin.
