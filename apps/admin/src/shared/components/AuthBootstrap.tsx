@@ -1,5 +1,4 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { PageLoader } from '@cars/ui/components';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   clearCredentials,
@@ -9,7 +8,6 @@ import {
 } from '@/store/slices/authSlice';
 import { useLazyGetMeQuery, useLazyEnsureCsrfQuery } from '@/services/endpoints/auth/authApi';
 import { TOKEN_KEY } from '@/services/interceptors/prepareAdminHeaders';
-import { t } from '@/shared/utils/t';
 
 /**
  * Bootstraps auth from HttpOnly ACCESS_TOKEN via GET /auth/me.
@@ -50,8 +48,13 @@ export function AuthBootstrap({ children }: { children: ReactNode }) {
     void bootstrap();
   }, [dispatch, getMe, ensureCsrf]);
 
+  // No skeleton here on purpose: this gate resolves after one fast network round-trip
+  // (/auth/me), and until it resolves we don't yet know which module is coming next — any
+  // placeholder shown here is necessarily a different shape from that module's own skeleton,
+  // which is exactly the "two different skeletons flash in sequence" this replaces. A brief
+  // blank frame reads cleaner than a wrong-shaped one.
   if (isLoading) {
-    return <PageLoader text={t('admin.loading')} className="h-screen" />;
+    return null;
   }
 
   return children;

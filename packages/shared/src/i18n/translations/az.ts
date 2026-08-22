@@ -1006,7 +1006,7 @@ const az = {
   'admin.register.bootstrapSecret': 'Quraşdırma kodu',
   'admin.register.bootstrapSecretHint': 'Yalnız ilk admin üçün — kodu komandadan alın',
   'admin.loading':            'Yüklənir...',
-  'admin.mod.title':          'Moderasiya Növbəsi',
+  'admin.mod.title':          'Moderasiya',
   'admin.mod.waiting':        '{{count}} gözləyir',
   'admin.mod.empty':          'Növbə boşdur',
   'admin.mod.empty.desc':     'Bütün elanlar yoxlanılıb',
@@ -1286,7 +1286,7 @@ const az = {
   'admin.permissionResourceContent': 'Məzmun (CMS)',
 
   // Platform settings (top-level — not under CMS)
-  'admin.settings.title': 'Platforma parametrləri',
+  'admin.settings.title': 'Parametrlər',
   'admin.settings.hint': 'Dəstək email, mobil nömrə və iş saatları',
   'admin.settings.saved': 'Parametrlər saxlanıldı',
   'admin.settings.denied': 'Platforma parametrlərinə yalnız icazəsi olan admin baxa bilər',

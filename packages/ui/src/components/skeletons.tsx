@@ -246,14 +246,20 @@ export function AiControlSkeleton({ className }: { className?: string }) {
 
       <section className="space-y-3">
         <Skeleton className="h-6 w-40" />
-        <div className="max-w-2xl space-y-3">
-          {Array.from({ length: 4 }, (_, i) => (
-            <div key={i} className="space-y-1.5">
-              <Skeleton className="h-3.5 w-44" />
-              <Skeleton className="h-3 w-56 max-w-full" />
-              <Skeleton className="h-10 w-full rounded-lg" />
-            </div>
-          ))}
+        <div className="space-y-4">
+          <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
+            {Array.from({ length: 9 }, (_, i) => (
+              <div key={i} className="space-y-1">
+                <Skeleton className="h-3.5 w-32" />
+                <Skeleton className="h-2.5 w-20" />
+                {i % 4 === 0 ? (
+                  <Skeleton className="h-5 w-9 rounded-full" />
+                ) : (
+                  <Skeleton className="h-10 w-full rounded-lg" />
+                )}
+              </div>
+            ))}
+          </div>
           <Skeleton className="h-10 w-24 rounded-lg" />
         </div>
       </section>
@@ -518,41 +524,40 @@ export function ContentEditorSkeleton({ className }: { className?: string }) {
   );
 }
 
-/** Moderation queue cards mode. */
+/** Moderation queue cards mode — mirrors ModerationView.tsx's real card grid (dense grid of
+ * small image-on-top cards), not the old full-width row layout, so real content doesn't pop
+ * into a completely different shape/column-count once it loads. */
 export function ModerationCardsSkeleton({
-  rows = 5,
+  rows = 10,
   className,
 }: {
   rows?: number;
   className?: string;
 }) {
   return (
-    <div className={cn('space-y-3', className)} aria-busy="true" aria-live="polite">
+    <div
+      className={cn('grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5', className)}
+      aria-busy="true"
+      aria-live="polite"
+    >
       {Array.from({ length: rows }, (_, i) => (
-        <SectionCard key={i} className="p-4">
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0 flex-1 space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Skeleton className="h-14 w-20 shrink-0 rounded-lg" />
-                <div className="space-y-1.5">
-                  <Skeleton className="h-4 w-44" />
-                  <Skeleton className="h-5 w-20 rounded-full" />
-                </div>
-              </div>
-              <Skeleton className="h-3.5 w-56 max-w-full" />
-              <div className="flex flex-wrap gap-1.5">
-                <Skeleton className="h-5 w-16 rounded-full" />
-                <Skeleton className="h-5 w-14 rounded-full" />
-                <Skeleton className="h-5 w-20 rounded-full" />
-              </div>
-              <Skeleton className="h-3 w-64 max-w-full" />
-              <Skeleton className="h-3 w-24" />
+        <SectionCard key={i} className="flex flex-col">
+          <Skeleton className="h-24 w-full rounded-none sm:h-28" />
+          <div className="space-y-2 p-3">
+            <div className="space-y-1">
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-4 w-1/3" />
             </div>
-            <div className="flex shrink-0 gap-1">
-              <Skeleton className="h-8 w-8 rounded-lg" />
-              <Skeleton className="h-8 w-8 rounded-lg" />
-              <Skeleton className="h-8 w-8 rounded-lg" />
+            <Skeleton className="h-12 w-full rounded-lg" />
+            <div className="space-y-1.5 border-t border-gray-100 pt-2.5">
+              <Skeleton className="h-3 w-full" />
+              <Skeleton className="h-3 w-2/3" />
             </div>
+          </div>
+          <div className="mt-auto flex items-center justify-end gap-1 border-t border-gray-100 px-4 py-3">
+            <Skeleton className="h-7 w-7 rounded-lg" />
+            <Skeleton className="h-7 w-7 rounded-lg" />
+            <Skeleton className="h-7 w-7 rounded-lg" />
           </div>
         </SectionCard>
       ))}

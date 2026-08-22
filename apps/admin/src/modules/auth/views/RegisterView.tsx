@@ -62,7 +62,7 @@ export function RegisterView() {
   }, [setup, setupLoading, navigate]);
 
   if (authLoading || setupLoading) {
-    return <PageLoader text={t('admin.loading')} className="h-screen" />;
+    return <PageLoader text={t('admin.loading')} className="h-screen" variant="auth" />;
   }
 
   function setField(field: keyof FormState) {
