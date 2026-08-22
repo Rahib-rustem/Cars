@@ -136,6 +136,41 @@ class VehicleCatalogServiceTest {
     }
 
     @Test
+    void pickerModelsForMake_sortsCuratedPopularModelsFirst() {
+        var makes = vehicleCatalogService.searchMakes("Hyundai", 1, false);
+        String makeId = makes.getFirst().getId();
+        List<com.cars.vehicle.dto.VehiclePickerModelResponse> models =
+                vehicleCatalogService.pickerModelsForMake(makeId, "");
+        List<String> firstFive = models.stream().map(com.cars.vehicle.dto.VehiclePickerModelResponse::getName)
+                .limit(5).toList();
+        assertEquals(List.of("Sonata", "Elantra", "Santa Fe", "Accent", "Tucson"), firstFive);
+        // Popular items must also win the "suggested" flag, so they still appear in the
+        // picker's default filtered view, not only after the user clicks "show all".
+        assertTrue(models.stream().limit(5).allMatch(com.cars.vehicle.dto.VehiclePickerModelResponse::isSuggested));
+    }
+
+    @Test
+    void pickerModelsForMake_sortsCuratedPopularGroupsFirstForGroupedMake() {
+        List<com.cars.vehicle.dto.VehiclePickerModelResponse> models =
+                vehicleCatalogService.pickerModelsForMake("4", "");
+        List<String> firstThree = models.stream().map(com.cars.vehicle.dto.VehiclePickerModelResponse::getName)
+                .limit(3).toList();
+        assertEquals(List.of("E-Class", "C-Class", "Vito"), firstThree);
+    }
+
+    @Test
+    void pickerModelsForMake_popularUngroupedModelRanksAmongPopularGroups() {
+        // BMW mixes real series-groups (5-series, 3-series, ...) with ungrouped flat models
+        // (X5) in one picker list. X5 is curated popular (rank 3) — it must not get stuck
+        // behind every group just because it's wrapped in the synthetic "ungrouped" bucket.
+        List<com.cars.vehicle.dto.VehiclePickerModelResponse> models =
+                vehicleCatalogService.pickerModelsForMake("3", "");
+        List<String> firstFour = models.stream().map(com.cars.vehicle.dto.VehiclePickerModelResponse::getName)
+                .limit(4).toList();
+        assertEquals(List.of("5-series", "3-series", "X5", "7-series"), firstFour);
+    }
+
+    @Test
     void pickerModelsForMake_includesEClassAsDirectSeries() {
         List<com.cars.vehicle.dto.VehiclePickerModelResponse> models =
                 vehicleCatalogService.pickerModelsForMake("4", "");

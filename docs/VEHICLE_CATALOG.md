@@ -317,6 +317,39 @@ UI shows **Populyar markalar** (12) and **all other makes** separately.
 
 **MakePicker** (create listing): grouped browse when input is empty; search when user types.
 
+**Models mirror the same idea, per make.** `vehicle_models`/`vehicle_model_groups` each carry
+their own `popular`/`sort_order` columns (same shape as `vehicle_makes`, added in V76). Grouped
+makes (Mercedes, BMW, Lexus, …) mark the flag on the **group** row (`E-Class`), never on an
+individual trim (`E 220 d`) — the picker only ever surfaces one chip per group, not per trim.
+The sort happens **at the data source, not in application code**: both repositories expose
+`findAllByOrderByPopularDescSortOrderAscNameAsc()`, and `loadCatalogFromDatabase()` uses those
+instead of a plain `findAll()` — so `make.getModelGroups()`/`group.getModels()` already arrive
+popular-first, and `VehicleCatalogService.pickerModelsForMake()` (used by `ModelPickerPanel`,
+the create-listing model chip grid) just carries that order through with no sort step of its
+own. A popular item is also always marked `suggested`, so it shows up in the picker's default
+filtered view too, not only behind "show all".
+
+A popular **ungrouped** model (e.g. BMW's `X5`, which has no series group) needs special
+handling: the picker cascade flattens a make's synthetic "ungrouped models" bucket inline,
+in one block, wherever that bucket sits — so a naive "give the bucket the top model's
+priority" fix would drag the other ~170 unrelated ungrouped models along with it. Instead,
+`loadCatalogFromDatabase()` splits every popular ungrouped model into its own single-model
+group so it can be individually ranked among the real groups; everything non-popular stays
+in one shared bucket, appended after. See
+`VehicleCatalogServiceTest#pickerModelsForMake_popularUngroupedModelRanksAmongPopularGroups`.
+
+The curated list — now covering the 22 makes with real turbo.az listing volume, ranked by
+that volume rather than general market-knowledge articles — is seeded in
+`V78__correct_popular_models_turboaz_data.sql` (V77 was an earlier, less accurate first pass;
+V78 resets and replaces it). It's also mirrored into the classpath
+`vehicle-catalog.json` — both the `popular`/`sortOrder` flags **and** the physical array order
+of `modelGroups`/`models` — because that JSON is what's used whenever the DB-backed catalog is
+empty (a fresh environment before `VehicleCatalogBackfillRunner` has run, or tests); unlike the
+DB path, nothing re-sorts the JSON's arrays at load time, so they have to already be in the
+right order on disk. Keep both seeds in sync if this list changes. See
+`VehicleCatalogServiceTest#pickerModelsForMake_sortsCuratedPopularModelsFirst` /
+`#pickerModelsForMake_sortsCuratedPopularGroupsFirstForGroupedMake`.
+
 ---
 
 ## 9. Fetch Pipeline & Commands

@@ -16,6 +16,11 @@ public interface VehicleModelGroupRepository extends JpaRepository<VehicleModelG
 
     List<VehicleModelGroup> findAllByMakeIdOrderByNameAsc(Long makeId);
 
+    /** Popular first (curated rank via sortOrder), then the rest in name order — feeds the
+     * create-listing model picker so popular groups (e.g. "E-Class") never need a separate
+     * sort step. */
+    List<VehicleModelGroup> findAllByOrderByPopularDescSortOrderAscNameAsc();
+
     @Query("select g.legacySourceId from VehicleModelGroup g where g.legacySourceId is not null")
     List<String> findAllLegacySourceIds();
 }

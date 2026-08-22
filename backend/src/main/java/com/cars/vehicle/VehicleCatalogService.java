@@ -164,8 +164,8 @@ public class VehicleCatalogService {
         if (dbMakes.isEmpty()) {
             return null;
         }
-        List<VehicleModelGroup> dbGroups = vehicleModelGroupRepository.findAll();
-        List<VehicleModel> dbModels = vehicleModelRepository.findAll();
+        List<VehicleModelGroup> dbGroups = vehicleModelGroupRepository.findAllByOrderByPopularDescSortOrderAscNameAsc();
+        List<VehicleModel> dbModels = vehicleModelRepository.findAllByOrderByPopularDescSortOrderAscNameAsc();
         List<VehicleCategory> dbCategories = vehicleCategoryRepository.findAll();
         List<VehicleReferenceOption> dbOptions = vehicleReferenceOptionRepository.findAll();
 
@@ -202,6 +202,8 @@ public class VehicleCatalogService {
                 groupEntry.setId(publicId(dbGroup.getLegacySourceId(), dbGroup.getId()));
                 groupEntry.setName(dbGroup.getName());
                 groupEntry.setModels(toModelEntries(modelsByGroupId.getOrDefault(dbGroup.getId(), List.of())));
+                groupEntry.setPopular(Boolean.TRUE.equals(dbGroup.getPopular()));
+                groupEntry.setSortOrder(dbGroup.getSortOrder() == null ? 0 : dbGroup.getSortOrder());
                 groupEntries.add(groupEntry);
             }
 
@@ -212,13 +214,36 @@ public class VehicleCatalogService {
 
             // The source JSON always wraps every model in a modelGroup — real ones for grouped
             // models, and a blank id/name pseudo-group for ungrouped ones. Several existing
-            // algorithms (e.g. the picker-models cascade) only ever read modelGroups, so
-            // ungrouped models need this same pseudo-group to stay visible to them.
-            if (!ungrouped.isEmpty()) {
+            // algorithms (e.g. the picker-models cascade) only ever read modelGroups, and
+            // flatten a pseudo-group's *entire* model list inline at that group's position —
+            // so a popular ungrouped model (e.g. BMW X5) needs its OWN single-model
+            // pseudo-group to be individually rankable; lumping it into one big pseudo-group
+            // with everything else would drag ~170 unrelated ungrouped models along with it.
+            List<VehicleModel> popularUngrouped = ungrouped.stream()
+                    .filter(m -> Boolean.TRUE.equals(m.getPopular()))
+                    .toList();
+            List<VehicleModel> restUngrouped = ungrouped.stream()
+                    .filter(m -> !Boolean.TRUE.equals(m.getPopular()))
+                    .toList();
+            for (VehicleModel model : popularUngrouped) {
+                VehicleModelGroupEntry soloGroup = new VehicleModelGroupEntry();
+                soloGroup.setModels(toModelEntries(List.of(model)));
+                soloGroup.setPopular(true);
+                soloGroup.setSortOrder(model.getSortOrder() == null ? 0 : model.getSortOrder());
+                groupEntries.add(soloGroup);
+            }
+            if (!restUngrouped.isEmpty()) {
                 VehicleModelGroupEntry pseudoGroup = new VehicleModelGroupEntry();
-                pseudoGroup.setModels(toModelEntries(ungrouped));
+                pseudoGroup.setModels(toModelEntries(restUngrouped));
                 groupEntries.add(pseudoGroup);
             }
+            // groupsByMakeId/modelsByMakeId already arrive popular-first from the repository
+            // query below, so this only has to interleave the new solo pseudo-groups into
+            // their correct rank among the (already-sorted) real groups — stable sort leaves
+            // everything else exactly as it was.
+            groupEntries.sort(Comparator
+                    .comparing((VehicleModelGroupEntry g) -> !g.isPopular())
+                    .thenComparingInt(VehicleModelGroupEntry::getSortOrder));
             makeEntry.setModelGroups(groupEntries);
 
             makeEntries.add(makeEntry);
@@ -266,6 +291,8 @@ public class VehicleCatalogService {
             VehicleModelEntry e = new VehicleModelEntry();
             e.setId(publicId(m.getLegacySourceId(), m.getId()));
             e.setName(m.getName());
+            e.setPopular(Boolean.TRUE.equals(m.getPopular()));
+            e.setSortOrder(m.getSortOrder() == null ? 0 : m.getSortOrder());
             return e;
         }).toList();
     }
@@ -406,6 +433,9 @@ public class VehicleCatalogService {
                 items.add(toPickerModel(ref, groupIdByName, suggestedNames));
             }
         } else {
+            // Already popular-first, DB-sorted (vehicle_models/vehicle_model_groups.popular +
+            // sort_order, see V76/V77) — pickerModelsFromCatalog() below just carries that
+            // order through, no separate sort step needed here.
             items.addAll(pickerModelsFromCatalog(make, groupIdByName, suggestedNames));
         }
 
@@ -467,7 +497,10 @@ public class VehicleCatalogService {
                                 .id(model.getId())
                                 .name(model.getName())
                                 .series(false)
-                                .suggested(isSuggested(model.getName(), suggestedNames, false))
+                                // Curated-popular models (V77) must show up in the picker's
+                                // default "suggested only" view too, not just win the DB sort
+                                // above — otherwise they're still stuck behind "show all".
+                                .suggested(model.isPopular() || isSuggested(model.getName(), suggestedNames, false))
                                 .build());
                     }
                     continue;
@@ -476,7 +509,7 @@ public class VehicleCatalogService {
                         .id(groupPickerId(group.getId()))
                         .name(group.getName())
                         .series(true)
-                        .suggested(isSuggested(group.getName(), suggestedNames, true))
+                        .suggested(group.isPopular() || isSuggested(group.getName(), suggestedNames, true))
                         .build());
             }
         }

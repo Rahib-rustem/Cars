@@ -50,6 +50,8 @@ class VehicleModelGroupEntry {
     private String id;
     private String name;
     private List<VehicleModelEntry> models;
+    private boolean popular;
+    private int sortOrder;
 }
 
 @Data
@@ -57,6 +59,8 @@ class VehicleModelGroupEntry {
 class VehicleModelEntry {
     private String id;
     private String name;
+    private boolean popular;
+    private int sortOrder;
 }
 
 @Data
