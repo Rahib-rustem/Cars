@@ -378,6 +378,7 @@ export function PhotoUploadSlots({
               <Button
                 type="button"
                 variant="ghost"
+                size="auto"
                 onClick={onUploadClick}
                 className={cn(
                   SLOT_SIZE,

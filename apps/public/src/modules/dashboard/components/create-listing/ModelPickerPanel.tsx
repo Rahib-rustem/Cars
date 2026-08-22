@@ -107,12 +107,12 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
       {error && <p className="mb-2 text-xs text-red-600">{error}</p>}
 
       {loading && visibleModels.length === 0 ? (
-        <ChipGridSkeleton count={12} className="grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5" />
+        <ChipGridSkeleton count={12} className="grid-cols-2 sm:grid-cols-3 md:grid-cols-4" />
       ) : visibleModels.length === 0 ? (
         <p className="py-8 text-center text-sm text-gray-400">{t('common.noResults')}</p>
       ) : (
         <div className="max-h-[min(560px,65vh)] w-full space-y-3 overflow-y-auto pr-1">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
             {visibleModels.map((model) => {
               const active = model.id === modelId || model.name === value;
               return (
@@ -120,9 +120,14 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
                   key={model.id}
                   type="button"
                   variant="ghost"
+                  size="auto"
                   onClick={() => onSelect(model)}
                   className={cn(
-                    'h-auto rounded-xl border-2 px-3 py-3 text-left text-sm font-semibold shadow-none',
+                    // min-h keeps every chip the same minimum height regardless of name
+                    // length — a 3-word model ("Land Cruiser Prado") no longer towers over
+                    // its 1-word neighbors in the same row; leading-snug keeps that wrapped
+                    // text compact instead of loosely spaced.
+                    'min-h-[3.5rem] rounded-xl border-2 px-3 py-3 text-left text-sm font-semibold leading-snug shadow-none',
                     active
                       ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
                       : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40',
@@ -139,8 +144,9 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
               <Button
                 type="button"
                 variant="ghost"
+                size="auto"
                 onClick={() => setShowAll(true)}
-                className="h-auto px-2 py-1 text-sm font-medium text-primary-600 shadow-none hover:bg-transparent hover:text-primary-700"
+                className="px-2 py-1 text-sm font-medium text-primary-600 shadow-none hover:bg-transparent hover:text-primary-700"
               >
                 {t('listing.model.allModels')}
               </Button>

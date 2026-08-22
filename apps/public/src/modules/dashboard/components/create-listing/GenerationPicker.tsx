@@ -26,9 +26,10 @@ export function GenerationPicker({ generations, value, onChange }: Props) {
             key={`${gen.id}-${gen.yearsLabel}`}
             type="button"
             variant="ghost"
+            size="auto"
             onClick={() => onChange(gen)}
             className={cn(
-              'group relative !h-auto min-h-0 w-full flex-col items-stretch justify-start gap-0',
+              'group relative min-h-0 w-full flex-col items-stretch justify-start gap-0',
               'overflow-hidden rounded-xl border-2 p-0 text-left font-normal shadow-none',
               selected
                 ? 'border-primary-500 bg-primary-50 ring-2 ring-primary-200 hover:bg-primary-50'

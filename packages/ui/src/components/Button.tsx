@@ -38,6 +38,18 @@ const buttonVariants = cva(
         lg:  'h-12 px-6  text-base',
         xl:  'h-14 px-8  text-base',
         icon: 'h-11 w-11 sm:h-10 sm:w-10',
+        /**
+         * Opt fully out of this component's height — for chips/cards whose height should
+         * come from content or a caller-supplied className (h-[120px], min-h-[3.5rem], ...).
+         * Every other size sets an `sm:h-*` breakpoint override; tailwind-merge only cancels
+         * classes sharing the exact same responsive prefix, so a plain `h-auto`/`h-[Npx]` in a
+         * caller's className does NOT cancel that inherited `sm:h-*` — it silently wins from
+         * the sm: breakpoint up (≈desktop), while mobile (where sm: doesn't apply) looks fine.
+         * That mismatch cost real debugging time across several create-listing chips before
+         * this variant existed (each had to hand-add `!h-auto`/`!h-[120px]` instead).
+         * Use `size="auto"` for any custom-height button instead of fighting the default.
+         */
+        auto: '!h-auto',
       },
     },
     defaultVariants: {

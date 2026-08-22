@@ -84,9 +84,10 @@ export function BodyTypeMenu({
               key={opt.id}
               type="button"
               variant="ghost"
+              size="auto"
               onClick={() => onChange(opt.name, opt.id)}
               className={cn(
-                'group h-auto flex-col items-center gap-1.5 rounded-xl border-2 bg-white px-2 py-2.5 text-center font-normal shadow-none',
+                'group flex-col items-center gap-1.5 overflow-hidden rounded-xl border-2 bg-white px-2 py-2.5 text-center font-normal shadow-none',
                 selected
                   ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
                   : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',

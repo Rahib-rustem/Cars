@@ -176,6 +176,49 @@ function FieldError({ message }: { message: string }) {
   );
 }
 
+/**
+ * Animates a container's height across content changes (e.g. a picker collapsing into a
+ * summary chip, or the next cascade step's panel mounting) instead of snapping instantly —
+ * that snap is what makes everything below (footer included) visibly jump. CSS can't
+ * transition to/from `height: auto`, so this measures the real content height via
+ * ResizeObserver and transitions between explicit pixel values.
+ *
+ * No new dependency: ResizeObserver is a native, purpose-built-for-this browser API (far
+ * cheaper than a mutation observer or poll loop) and only fires on actual size changes, not
+ * continuously — negligible runtime cost. Deliberately CSS-only rather than framer-motion
+ * (already a declared but currently unused dependency in this app): using it here would be
+ * its first real import, pulling real bundle weight into the page for something a few lines
+ * of native browser API already solves for free.
+ */
+function SmoothHeight({ children }: { children: ReactNode }) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number>();
+
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!el) return;
+    // Deferred to the next frame: ResizeObserver fires before paint, in the same frame as
+    // the layout change that triggered it — updating height synchronously here means the
+    // browser never paints the *old* height next to the *new* content, so there's nothing
+    // for the CSS transition to animate from and the height snaps instead of easing.
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) requestAnimationFrame(() => setHeight(entry.contentRect.height));
+    });
+    observer.observe(el);
+    setHeight(el.getBoundingClientRect().height);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      className="overflow-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none"
+      style={{ height }}
+    >
+      <div ref={contentRef}>{children}</div>
+    </div>
+  );
+}
+
 export function FormGroup({
   title,
   children,
@@ -195,10 +238,12 @@ export function FormGroup({
       <div className="border-b border-gray-100 bg-gray-50 px-4 py-2.5 sm:px-5">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-500">{title}</h2>
       </div>
-      <div className="space-y-4 px-4 py-4 sm:px-5 sm:py-5">
-        {children}
-        {error ? <FieldError message={error} /> : null}
-      </div>
+      <SmoothHeight>
+        <div className="space-y-4 px-4 py-4 sm:px-5 sm:py-5">
+          {children}
+          {error ? <FieldError message={error} /> : null}
+        </div>
+      </SmoothHeight>
     </div>
   );
 }
@@ -259,11 +304,12 @@ function SelectedChip({
       <Button
         type="button"
         variant="ghost"
+        size="auto"
         onClick={onClear}
         aria-label={clearLabel}
         title={clearLabel}
         className={cn(
-          'h-auto w-auto items-center gap-2.5 rounded-xl border border-primary-300',
+          'w-auto items-center gap-2.5 overflow-hidden rounded-xl border border-primary-300',
           'bg-primary-50 px-2.5 py-2 text-left font-normal shadow-none',
           'hover:border-primary-400 hover:bg-primary-100/80',
           wrapValue ? 'max-w-full sm:max-w-[28rem]' : 'max-w-[24rem]',
@@ -285,7 +331,7 @@ function SelectedChip({
         </span>
         <span
           aria-hidden
-          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-500 text-xs font-bold leading-none text-white"
+          className="flex h-5 w-5 shrink-0 self-center items-center justify-center rounded-full bg-primary-500 text-xs font-bold leading-none text-white"
         >
           ×
         </span>
@@ -749,7 +795,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
                       <img
                         src={generationImage}
                         alt=""
-                        className="h-16 w-[6.5rem] shrink-0 rounded-lg object-cover"
+                        className="h-16 w-[6.5rem] shrink-0 self-center rounded-lg object-cover"
                       />
                     ) : undefined
                   }

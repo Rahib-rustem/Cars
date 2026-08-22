@@ -51,17 +51,18 @@ function ColorGrid({
             aria-pressed={active}
             onClick={() => onChange(color.name)}
             className={cn(
-              // Card-chip family (see packages/ui/Button.tsx border convention comment) —
-              // matches every other selectable chip in the create-listing flow.
-              'group h-auto flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 font-normal shadow-none',
-              active
-                ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
-                : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
+              // No outer card-chip border here (unlike other create-listing chips) — the
+              // swatch itself is the recognizable shape; a rectangular border around it just
+              // adds visual noise. Active/hover still read via background tint alone.
+              'group h-auto flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 font-normal shadow-none',
+              active ? 'bg-primary-50 hover:bg-primary-50' : 'hover:bg-primary-50/40',
             )}
           >
             <span
               className={cn(
                 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border shadow-sm transition-all duration-150',
+                // Kept even though other chips dropped theirs: a white/near-white swatch is
+                // otherwise invisible against this card's white background.
                 light ? 'border-gray-300' : 'border-black/10',
                 active
                   ? 'ring-2 ring-primary-600 ring-offset-2'
