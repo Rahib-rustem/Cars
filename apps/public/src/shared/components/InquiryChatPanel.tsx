@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { Button, Skeleton } from '@/design-system';
-import { ArrowLeftIcon, PhoneIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
+import { ArrowLeftIcon, PhoneIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { InquiryChatThread } from './InquiryChatThread';
 import { InquiryChatComposer } from './InquiryChatComposer';
@@ -67,7 +67,6 @@ export function InquiryChatPanel({
   loading,
   phone,
   dealerSlug,
-  dealerVerified,
   onBack,
   emptyHint,
   className = '',
@@ -126,15 +125,7 @@ export function InquiryChatPanel({
               ) : (
                 <h2 className="truncate text-base font-semibold text-gray-900">{counterpartName}</h2>
               )}
-              {PUBLIC_SHOWROOM_PROGRAM_ENABLED && dealerVerified ? (
-                <span
-                  className="inline-flex shrink-0 text-primary-600"
-                  title={t('dealer.verified')}
-                  aria-label={t('dealer.verified')}
-                >
-                  <VerifiedBadgeIcon size={16} />
-                </span>
-              ) : null}
+              {/* Verified badge temporarily hidden platform-wide, per explicit request. */}
             </div>
             {listingHref && listingLabel && (
               <Link
