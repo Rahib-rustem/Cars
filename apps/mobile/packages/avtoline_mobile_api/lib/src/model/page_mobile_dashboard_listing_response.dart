@@ -21,17 +21,17 @@ part 'page_mobile_dashboard_listing_response.g.dart';
 class PageMobileDashboardListingResponse {
   /// Returns a new [PageMobileDashboardListingResponse] instance.
   PageMobileDashboardListingResponse({
+    this.totalPages,
+
     this.totalElements,
 
-    this.totalPages,
+    this.pageable,
+
+    this.numberOfElements,
 
     this.first,
 
     this.last,
-
-    this.numberOfElements,
-
-    this.pageable,
 
     this.size,
 
@@ -44,23 +44,23 @@ class PageMobileDashboardListingResponse {
     this.empty,
   });
 
+  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
+  final int? totalPages;
+
   @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
   final int? totalElements;
 
-  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
-  final int? totalPages;
+  @JsonKey(name: r'pageable', required: false, includeIfNull: false)
+  final PageableObject? pageable;
+
+  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
+  final int? numberOfElements;
 
   @JsonKey(name: r'first', required: false, includeIfNull: false)
   final bool? first;
 
   @JsonKey(name: r'last', required: false, includeIfNull: false)
   final bool? last;
-
-  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
-  final int? numberOfElements;
-
-  @JsonKey(name: r'pageable', required: false, includeIfNull: false)
-  final PageableObject? pageable;
 
   @JsonKey(name: r'size', required: false, includeIfNull: false)
   final int? size;
@@ -81,12 +81,12 @@ class PageMobileDashboardListingResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PageMobileDashboardListingResponse &&
-          other.totalElements == totalElements &&
           other.totalPages == totalPages &&
+          other.totalElements == totalElements &&
+          other.pageable == pageable &&
+          other.numberOfElements == numberOfElements &&
           other.first == first &&
           other.last == last &&
-          other.numberOfElements == numberOfElements &&
-          other.pageable == pageable &&
           other.size == size &&
           other.content == content &&
           other.number == number &&
@@ -95,12 +95,12 @@ class PageMobileDashboardListingResponse {
 
   @override
   int get hashCode =>
-      totalElements.hashCode +
       totalPages.hashCode +
+      totalElements.hashCode +
+      pageable.hashCode +
+      numberOfElements.hashCode +
       first.hashCode +
       last.hashCode +
-      numberOfElements.hashCode +
-      pageable.hashCode +
       size.hashCode +
       content.hashCode +
       number.hashCode +

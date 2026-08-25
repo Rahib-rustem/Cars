@@ -273,7 +273,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
-  async function handleUploadFile(file: File, mediaType: 'IMAGE' | 'LOGO' = 'IMAGE'): Promise<string> {
+  async function handleUploadFile(file: File, mediaType: 'IMAGE' | 'LOGO' | 'COVER' = 'IMAGE'): Promise<string> {
     const check = validateImageFile(file);
     if (!check.ok) {
       throw new Error(t(check.error === 'size' ? 'listing.media.imageSize' : 'listing.media.imageType'));
@@ -281,7 +281,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
     return uploadFileViaPresign(file, mediaType);
   }
 
-  async function handleImportUrl(url: string, mediaType: 'IMAGE' | 'LOGO' = 'IMAGE'): Promise<string> {
+  async function handleImportUrl(url: string, mediaType: 'IMAGE' | 'LOGO' | 'COVER' = 'IMAGE'): Promise<string> {
     return importMediaFromUrl(url, mediaType);
   }
 
@@ -543,6 +543,15 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                       from: t('dash.salon.form.hoursFrom'),
                       to: t('dash.salon.form.hoursTo'),
                       select: t('dash.salon.form.hoursSelect'),
+                      days: [
+                        t('dash.salon.form.hoursDay.mon'),
+                        t('dash.salon.form.hoursDay.tue'),
+                        t('dash.salon.form.hoursDay.wed'),
+                        t('dash.salon.form.hoursDay.thu'),
+                        t('dash.salon.form.hoursDay.fri'),
+                        t('dash.salon.form.hoursDay.sat'),
+                        t('dash.salon.form.hoursDay.sun'),
+                      ],
                     }}
                   />
                 </div>
@@ -554,6 +563,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                 onChange={(e) => setField('description', e.target.value)}
                 rows={4}
                 required
+                maxLength={4000}
               />
             </section>
 
@@ -593,8 +603,8 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                     maxFiles={5}
                     value={form.coverPhotoUrls}
                     onChange={(v) => setField('coverPhotoUrls', Array.isArray(v) ? v : v ? [v] : [])}
-                    onUploadFile={handleUploadFile}
-                    onImportUrl={handleImportUrl}
+                    onUploadFile={(file) => handleUploadFile(file, 'COVER')}
+                    onImportUrl={(url) => handleImportUrl(url, 'COVER')}
                     labels={labels}
                     onError={(msg) => setError(msg)}
                   />

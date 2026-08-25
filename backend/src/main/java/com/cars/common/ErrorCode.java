@@ -144,6 +144,7 @@ public enum ErrorCode {
 
     // Business state
     VERIFICATION_NOT_PENDING("verification.not_pending"),
+    IMPORTER_APPLICATION_NOT_PENDING("importer_application.not_pending"),
     DEALER_ALREADY_VERIFIED("dealer.already_verified"),
     /** Business type is exclusive — an existing dealer can't add/switch to the other type
      * in place; they must delete their account and reapply fresh. */

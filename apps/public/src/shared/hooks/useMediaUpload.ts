@@ -109,7 +109,7 @@ export function resolveMediaUploadErrorMessage(
 
 export async function uploadFileViaPresign(
   file: File,
-  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO',
+  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO' | 'COVER',
 ): Promise<string> {
   const { data } = await apiClient.post<PresignedResponse>('/media/presign', {
     filename: file.name,
@@ -140,7 +140,7 @@ export async function uploadFileViaPresign(
 /** Backend downloads the remote file and stores it in our S3/local storage. */
 export async function importMediaFromUrl(
   sourceUrl: string,
-  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO' = 'IMAGE',
+  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO' | 'COVER' = 'IMAGE',
 ): Promise<string> {
   const { data } = await apiClient.post<PresignedResponse>('/media/import-url', {
     url: sourceUrl,

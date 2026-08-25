@@ -85,11 +85,18 @@ export const dealersApi = baseApi.injectEndpoints({
       query: () => '/admin/importer-applications/count',
       providesTags: ['ImporterApplications'],
     }),
+    updateImporterApplication: builder.mutation<
+      ImporterApplication,
+      { id: number; companyName: string; taxId: string; website?: string; notes: string }
+    >({
+      query: ({ id, ...body }) => ({ url: `/admin/importer-applications/${id}`, method: 'PATCH', body }),
+      invalidatesTags: ['ImporterApplications'],
+    }),
     approveImporterApplication: builder.mutation<ImporterApplication, number>({
       query: (id) => ({ url: `/admin/importer-applications/${id}/approve`, method: 'PATCH' }),
       invalidatesTags: ['Dealers', 'ImporterApplications'],
     }),
-    rejectImporterApplication: builder.mutation<ImporterApplication, { id: number; reason?: string }>({
+    rejectImporterApplication: builder.mutation<ImporterApplication, { id: number; reason: string }>({
       query: ({ id, reason }) => ({ url: `/admin/importer-applications/${id}/reject`, method: 'PATCH', body: { reason } }),
       invalidatesTags: ['ImporterApplications'],
     }),
@@ -220,6 +227,7 @@ export const {
   useRevokeDealerBrandAuthorizationMutation,
   useGetImporterApplicationsQuery,
   useGetImporterApplicationsCountQuery,
+  useUpdateImporterApplicationMutation,
   useApproveImporterApplicationMutation,
   useRejectImporterApplicationMutation,
   useCreateDealerMutation,

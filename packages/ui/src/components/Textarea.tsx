@@ -16,13 +16,15 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       hint,
       id,
       required,
-      minLength: _minLength,
-      maxLength: _maxLength,
+      minLength,
+      maxLength,
       ...props
     },
     ref,
   ) => {
     const inputId = id ?? React.useId();
+    const length = typeof props.value === 'string' ? props.value.length : 0;
+    const nearLimit = typeof maxLength === 'number' && length >= maxLength * 0.9;
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
@@ -35,6 +37,8 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={inputId}
           rows={props.rows ?? 4}
+          minLength={minLength}
+          maxLength={maxLength}
           className={cn(
             // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
             'w-full resize-y rounded-lg border bg-white px-3 py-2.5 text-base text-gray-900 placeholder:text-gray-400 sm:text-sm',
@@ -47,8 +51,17 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-required={required || undefined}
           {...props}
         />
-        {error && <p id={`${inputId}-error`} className="text-xs text-red-600">{error}</p>}
-        {hint && !error && <p id={`${inputId}-hint`} className="text-xs text-gray-500">{hint}</p>}
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            {error && <p id={`${inputId}-error`} className="text-xs text-red-600">{error}</p>}
+            {hint && !error && <p id={`${inputId}-hint`} className="text-xs text-gray-500">{hint}</p>}
+          </div>
+          {typeof maxLength === 'number' && (
+            <p className={cn('shrink-0 text-xs tabular-nums', nearLimit ? 'text-amber-600' : 'text-gray-400')}>
+              {length}/{maxLength}
+            </p>
+          )}
+        </div>
       </div>
     );
   }

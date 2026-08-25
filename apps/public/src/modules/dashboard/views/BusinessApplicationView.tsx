@@ -363,6 +363,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
               required
               error={fieldErrors.notes}
               rows={3}
+              maxLength={2000}
             />
             <p className="text-xs text-gray-500">{t('importer.notesHint')}</p>
           </div>

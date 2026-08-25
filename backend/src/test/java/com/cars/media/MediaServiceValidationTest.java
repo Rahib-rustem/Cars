@@ -156,6 +156,23 @@ class MediaServiceValidationTest {
         assertEquals(ErrorCode.MEDIA_DOCUMENT_TOO_LARGE, sizeError.getErrorCode());
     }
 
+    /**
+     * Regression: LOGO and COVER were valid @Pattern-accepted mediaType values on the DTO, but
+     * createPresignedUpload's own allow-list only had IMAGE/VIDEO/DOCUMENT — every file-picker
+     * logo or salon cover-photo upload failed at the presign step before ever reaching the
+     * dimension check that's actually meant to gate them.
+     */
+    @Test
+    void presign_logoAndCoverMediaTypes_accepted() {
+        PresignRequest logo = imageRequest("image/jpeg", 1024L);
+        logo.setMediaType("LOGO");
+        assertNotNull(mediaService.createPresignedUpload(TEST_USER_ID, logo).getUploadUrl());
+
+        PresignRequest cover = imageRequest("image/jpeg", 1024L);
+        cover.setMediaType("COVER");
+        assertNotNull(mediaService.createPresignedUpload(TEST_USER_ID, cover).getUploadUrl());
+    }
+
     @Test
     void presign_unknownMediaType_rejectedInsteadOfTreatedAsImage() {
         PresignRequest request = imageRequest("image/jpeg", 1024L);
@@ -249,6 +266,61 @@ class MediaServiceValidationTest {
             writeNoisyJpeg(stored.toFile(), 320, 240);
             ApiException ex = assertThrows(ApiException.class,
                     () -> mediaService.confirmUpload(TEST_USER_ID, localPublicUrl + "/" + relative, "IMAGE"));
+            assertEquals(ErrorCode.MEDIA_IMAGE_DIMENSIONS, ex.getErrorCode());
+        } finally {
+            Files.deleteIfExists(stored);
+        }
+    }
+
+    /**
+     * Regression for the reported production bug: a 1500x615 salon cover/banner photo was
+     * rejected with media.image_dimensions (min 640) because confirmUpload always applied the
+     * listing-photo 640px floor, even to wide-format cover images that are short by design.
+     * COVER now gets its own, lower MIN_COVER_EDGE_PX floor — while the exact same dimensions
+     * must still fail for a plain "IMAGE" (car listing photos are untouched by this fix).
+     */
+    @Test
+    void confirm_coverPhoto_wideBannerBelowListingThreshold_acceptedAsCoverButNotAsImage() throws Exception {
+        String fileName = "e2e-cover-" + ThreadLocalRandom.current().nextInt(1_000_000) + ".jpg";
+        String relative = TEST_USER_ID + "/photos/" + fileName;
+        Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
+        Files.createDirectories(stored.getParent());
+        try {
+            writeNoisyJpeg(stored.toFile(), 1500, 615);
+
+            PresignResponse ok = mediaService.confirmUpload(
+                    TEST_USER_ID, localPublicUrl + "/" + relative, "COVER");
+            assertEquals(localPublicUrl + "/" + relative, ok.getPublicUrl());
+        } finally {
+            Files.deleteIfExists(stored);
+        }
+
+        String fileName2 = "e2e-cover-as-image-" + ThreadLocalRandom.current().nextInt(1_000_000) + ".jpg";
+        String relative2 = TEST_USER_ID + "/photos/" + fileName2;
+        Path stored2 = Paths.get(localStoragePath).resolve(relative2).normalize();
+        Files.createDirectories(stored2.getParent());
+        try {
+            writeNoisyJpeg(stored2.toFile(), 1500, 615);
+
+            ApiException ex = assertThrows(ApiException.class, () -> mediaService.confirmUpload(
+                    TEST_USER_ID, localPublicUrl + "/" + relative2, "IMAGE"));
+            assertEquals(ErrorCode.MEDIA_IMAGE_DIMENSIONS, ex.getErrorCode());
+        } finally {
+            Files.deleteIfExists(stored2);
+        }
+    }
+
+    @Test
+    void confirm_coverPhoto_genuinelyTooSmall_stillRejected() throws Exception {
+        String fileName = "e2e-cover-tiny-" + ThreadLocalRandom.current().nextInt(1_000_000) + ".jpg";
+        String relative = TEST_USER_ID + "/photos/" + fileName;
+        Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
+        Files.createDirectories(stored.getParent());
+        try {
+            writeNoisyJpeg(stored.toFile(), 200, 150);
+
+            ApiException ex = assertThrows(ApiException.class, () -> mediaService.confirmUpload(
+                    TEST_USER_ID, localPublicUrl + "/" + relative, "COVER"));
             assertEquals(ErrorCode.MEDIA_IMAGE_DIMENSIONS, ex.getErrorCode());
         } finally {
             Files.deleteIfExists(stored);
