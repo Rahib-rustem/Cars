@@ -1,6 +1,6 @@
 'use client';
 
-import { BuildingIcon, ClockIcon, LocationIcon, PhoneIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
+import { BuildingIcon, ClockIcon, LocationIcon, PhoneIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { DealerCoverSlider } from '@/modules/dealers/components/DealerCoverSlider';
@@ -20,7 +20,7 @@ export interface SalonPreviewData {
 /** Mirrors the real public salon page (DealerDetailView) so the preview matches 1:1. */
 export function SalonPreviewCard({ data }: { data: SalonPreviewData }) {
   const { t } = useI18n();
-  const { coverUrls, logoUrl, companyName, address, city, phone, workingHours, description, verified } = data;
+  const { coverUrls, logoUrl, companyName, address, city, phone, workingHours, description } = data;
 
   return (
     <article className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
@@ -56,13 +56,7 @@ export function SalonPreviewCard({ data }: { data: SalonPreviewData }) {
               <h2 className="truncate text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
                 {companyName || t('dash.salon.form.companyName')}
               </h2>
-              <span
-                className={`inline-flex shrink-0 ${verified ? 'text-primary-600' : 'text-gray-300'}`}
-                title={verified ? t('dealer.verified') : t('dealer.notVerified')}
-                aria-label={verified ? t('dealer.verified') : t('dealer.notVerified')}
-              >
-                <VerifiedBadgeIcon size={24} />
-              </span>
+              {/* Verified badge temporarily hidden platform-wide, per explicit request. */}
             </div>
             <p className="mt-2 text-sm text-gray-500">{t('dash.salon.preview.hint')}</p>
           </div>

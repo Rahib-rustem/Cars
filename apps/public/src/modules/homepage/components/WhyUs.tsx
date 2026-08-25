@@ -1,9 +1,6 @@
 'use client';
 
-import {
-  PUBLIC_AI_FEATURES_ENABLED,
-  PUBLIC_SHOWROOM_PROGRAM_ENABLED,
-} from '@cars/shared/product';
+import { PUBLIC_AI_FEATURES_ENABLED } from '@cars/shared/product';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface Feature {
@@ -21,11 +18,9 @@ export function WhyUs() {
     ...(PUBLIC_AI_FEATURES_ENABLED
       ? [{ icon: '🤖', title: t('whyus.ai.title'), desc: t('whyus.ai.desc') }]
       : []),
-    // TEMP: showroom marketing paused — restore when PUBLIC_SHOWROOM_PROGRAM_ENABLED
+    // TEMP: "Verified" card hidden 2026-08-25 — bring back when we want to market it again.
     // { icon: '✅', title: t('whyus.verified.title'), desc: t('whyus.verified.desc') },
-    ...(PUBLIC_SHOWROOM_PROGRAM_ENABLED
-      ? [{ icon: '✅', title: t('whyus.verified.title'), desc: t('whyus.verified.desc') }]
-      : [{ icon: '✅', title: t('whyus.safeChat.title'), desc: t('whyus.safeChat.desc') }]),
+    { icon: '✅', title: t('whyus.safeChat.title'), desc: t('whyus.safeChat.desc') },
     { icon: '📹', title: t('whyus.video.title'), desc: t('whyus.video.desc') },
     { icon: '🔍', title: t('whyus.vin.title'), desc: t('whyus.vin.desc') },
     { icon: '💳', title: t('whyus.credit.title'), desc: t('whyus.credit.desc') },

@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { dealerSchema, withLocale } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
+import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon } from '@cars/ui/icons';
 import type { DealerPublic } from '@cars/types';
 import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkeleton';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
@@ -125,13 +125,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                       <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
                         {dealer.companyName}
                       </h1>
-                      <span
-                        className={`inline-flex ${dealer.verified ? 'text-primary-600' : 'text-gray-300'}`}
-                        title={dealer.verified ? t('dealer.verified') : t('dealer.notVerified')}
-                        aria-label={dealer.verified ? t('dealer.verified') : t('dealer.notVerified')}
-                      >
-                        <VerifiedBadgeIcon size={26} />
-                      </span>
+                      {/* Verified badge temporarily hidden platform-wide, per explicit request. */}
                     </div>
                     <p className="mt-2 text-sm text-gray-500">
                       {t('dealer.active.listings', {
