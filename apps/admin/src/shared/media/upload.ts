@@ -25,7 +25,7 @@ function mutatingHeaders(): Record<string, string> {
 
 export async function uploadFileViaPresign(
   file: File,
-  mediaType: 'IMAGE' | 'VIDEO' | 'LOGO' = 'IMAGE',
+  mediaType: 'IMAGE' | 'VIDEO' | 'LOGO' | 'COVER' = 'IMAGE',
 ): Promise<string> {
   const presignRes = await fetch(`${API_URL}/media/presign`, {
     method: 'POST',
@@ -72,7 +72,7 @@ export async function uploadFileViaPresign(
 /** Backend downloads the remote file and stores it in our S3/local storage. */
 export async function importMediaFromUrl(
   sourceUrl: string,
-  mediaType: 'IMAGE' | 'VIDEO' | 'LOGO' = 'IMAGE',
+  mediaType: 'IMAGE' | 'VIDEO' | 'LOGO' | 'COVER' = 'IMAGE',
 ): Promise<string> {
   const res = await fetch(`${API_URL}/media/import-url`, {
     method: 'POST',

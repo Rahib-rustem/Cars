@@ -3,6 +3,7 @@ package com.cars.dealer;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.common.SlugService;
+import com.cars.dealer.dto.AdminUpdateImporterApplicationRequest;
 import com.cars.dealer.dto.ImporterApplicationRequest;
 import com.cars.dealer.dto.ImporterApplicationResponse;
 import com.cars.media.MediaService;
@@ -109,6 +110,22 @@ public class ImporterApplicationService {
     @Transactional(readOnly = true)
     public long pendingCount() {
         return importerApplicationRepository.countByStatus(ImporterApplicationStatus.PENDING);
+    }
+
+    /** Lets an admin correct typos (company name, tax ID, business reg. no, website, notes)
+     * spotted during review, before deciding. Locked once the application has been reviewed —
+     * a decided application's submitted data is a record of what was actually approved/rejected. */
+    @Transactional
+    public ImporterApplicationResponse adminUpdate(Long id, AdminUpdateImporterApplicationRequest request) {
+        ImporterApplication application = getOrThrow(id);
+        if (application.getStatus() != ImporterApplicationStatus.PENDING) {
+            throw ApiErrors.conflict(ErrorCode.IMPORTER_APPLICATION_NOT_PENDING);
+        }
+        application.setCompanyName(request.companyName().trim());
+        application.setTaxId(trimToNull(request.taxId()));
+        application.setWebsite(trimToNull(request.website()));
+        application.setNotes(trimToNull(request.notes()));
+        return toResponse(importerApplicationRepository.save(application));
     }
 
     @Transactional

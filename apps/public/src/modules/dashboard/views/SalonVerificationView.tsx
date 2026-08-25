@@ -158,20 +158,30 @@ function validateSalonFields(
 }
 
 /** Returns i18n error key for first missing required field, or null if complete. */
-function firstMissingRequiredKey(
+interface MissingRequiredField {
+  field: keyof FormState;
+  message: TranslationKey;
+}
+
+/** Which field is missing, not just a translation key — lets the caller surface the error
+ * right on that field (and scroll to it) instead of only a page-level message the dealer
+ * has to go hunting for, which from the "Aktiv et" button (its own card, well above the
+ * long form) reads as the click having done nothing at all. */
+function firstMissingRequiredField(
   form: FormState,
   hasPendingLogo = false,
   hasPendingCover = false,
-): TranslationKey | null {
-  if (!form.companyName.trim()) return 'error.salon.company_required';
-  if (form.addresses.filter(Boolean).length === 0) return 'error.salon.address_required';
-  if (!form.city.trim()) return 'error.salon.city_required';
-  if (!form.phone.trim()) return 'error.salon.phone_required';
-  if (!form.whatsapp.trim()) return 'error.salon.whatsapp_required';
-  if (!form.workingHours.trim()) return 'error.salon.hours_required';
-  if (!form.description.trim()) return 'error.salon.description_required';
-  if (!form.logoUrl.trim() && !hasPendingLogo) return 'error.salon.logo_required';
-  if (form.coverPhotoUrls.length === 0 && !hasPendingCover) return 'error.salon.cover_required';
+): MissingRequiredField | null {
+  if (!form.companyName.trim()) return { field: 'companyName', message: 'error.salon.company_required' };
+  if (form.addresses.filter(Boolean).length === 0) return { field: 'addresses', message: 'error.salon.address_required' };
+  if (!form.city.trim()) return { field: 'city', message: 'error.salon.city_required' };
+  // Phone/WhatsApp are optional extra contact numbers, not required for activation — the
+  // public salon page falls back to the account's login phone (see backend
+  // DealerSalonResponse.isProfileComplete()). Mirror that here, not a stricter local rule.
+  if (!form.workingHours.trim()) return { field: 'workingHours', message: 'error.salon.hours_required' };
+  if (!form.description.trim()) return { field: 'description', message: 'error.salon.description_required' };
+  if (!form.logoUrl.trim() && !hasPendingLogo) return { field: 'logoUrl', message: 'error.salon.logo_required' };
+  if (form.coverPhotoUrls.length === 0 && !hasPendingCover) return { field: 'coverPhotoUrls', message: 'error.salon.cover_required' };
   return null;
 }
 
@@ -264,7 +274,7 @@ export function SalonVerificationView() {
     if (fieldErrors[key]) setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
   }
 
-  async function handleUploadFile(file: File, mediaType: 'IMAGE' | 'LOGO' = 'IMAGE'): Promise<string> {
+  async function handleUploadFile(file: File, mediaType: 'IMAGE' | 'LOGO' | 'COVER' = 'IMAGE'): Promise<string> {
     const check = validateImageFile(file);
     if (!check.ok) {
       throw new Error(t('dash.verify.error.image'));
@@ -278,7 +288,7 @@ export function SalonVerificationView() {
     }
   }
 
-  async function handleImportUrl(url: string, mediaType: 'IMAGE' | 'LOGO' = 'IMAGE'): Promise<string> {
+  async function handleImportUrl(url: string, mediaType: 'IMAGE' | 'LOGO' | 'COVER' = 'IMAGE'): Promise<string> {
     setMediaBusy(true);
     setActionError('');
     try {
@@ -398,15 +408,13 @@ export function SalonVerificationView() {
                 isLoading={actionKind === 'activate'}
                 disabled={busy}
                 onClick={() => {
-                  const missing = firstMissingRequiredKey({
+                  const missing = firstMissingRequiredField({
                     ...form,
                     companyName: salon.published?.companyName ?? form.companyName,
                     addresses: resolveAddresses(salon.published).length
                       ? resolveAddresses(salon.published)
                       : form.addresses,
                     city: salon.published?.city ?? form.city,
-                    phone: salon.published?.phone ?? form.phone,
-                    whatsapp: salon.published?.whatsapp ?? form.whatsapp,
                     workingHours: salon.published?.workingHours ?? form.workingHours,
                     logoUrl: salon.published?.logoUrl ?? form.logoUrl,
                     coverPhotoUrls: resolveCoverUrls(salon.published).length
@@ -415,7 +423,16 @@ export function SalonVerificationView() {
                     description: salon.published?.description ?? form.description,
                   });
                   if (missing) {
-                    setActionError(t(missing));
+                    setActionError(t(missing.message));
+                    setFieldErrors((prev) => ({ ...prev, [missing.field]: missing.message }));
+                    // The activate button sits in its own card above the long form — without
+                    // this, the actual missing field (and its error text) is off-screen, and
+                    // the click reads as having done nothing at all.
+                    requestAnimationFrame(() => {
+                      const firstInvalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+                      firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      firstInvalid?.focus();
+                    });
                     return;
                   }
                   runAction('activate', () => dashboardApi.activateSalon());
@@ -424,6 +441,11 @@ export function SalonVerificationView() {
                 {t('dash.salon.activate')}
               </Button>
             ) : null}
+            {/* Same actionError shown again down by the full form — but that copy is out of
+             * view from this card, which is exactly what made a blocked activate click look
+             * like it did nothing. Keep both: this one is what the user standing right here
+             * actually sees. */}
+            {actionError && <Alert variant="error">{actionError}</Alert>}
           </CardBody>
         </Card>
       )}
@@ -588,8 +610,8 @@ export function SalonVerificationView() {
                         coverPhotoUrls: Array.isArray(v) ? v : v ? [v] : [],
                       });
                     }}
-                    onUploadFile={handleUploadFile}
-                    onImportUrl={handleImportUrl}
+                    onUploadFile={(file) => handleUploadFile(file, 'COVER')}
+                    onImportUrl={(url) => handleImportUrl(url, 'COVER')}
                     disabled={!canEdit}
                     labels={{
                       dropHint: t('fileUpload.dropHint'),
@@ -621,6 +643,7 @@ export function SalonVerificationView() {
                 rows={4}
                 required
                 disabled={!canEdit}
+                maxLength={4000}
               />
             </section>
 
@@ -630,31 +653,7 @@ export function SalonVerificationView() {
                 title={t('dash.salon.section.contact')}
                 hint={t('dash.salon.section.contactHint')}
               />
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-gray-700">
-                  {t('dash.verify.form.address')} <span className="text-red-500">*</span>
-                </label>
-                <p className="text-xs text-gray-500">{t('dash.salon.form.addressHint')}</p>
-                <AddressChipInput
-                  value={form.addresses}
-                  onChange={(addresses) => {
-                    setForm((prev) => ({ ...prev, addresses, address: addresses[0] ?? '' }));
-                    if (fieldErrors.addresses) setFieldErrors((prev) => ({ ...prev, addresses: undefined }));
-                  }}
-                  placeholder={t('dash.verify.form.addressPlaceholder')}
-                  disabled={!canEdit}
-                  error={fieldErrors.addresses && t(fieldErrors.addresses)}
-                  labels={{ add: t('action.add'), remove: t('action.delete') }}
-                />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-gray-700">{t('dash.salon.loginPhone')}</label>
-                <div className="flex h-11 items-center rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-600">
-                  {user?.phone || '—'}
-                </div>
-                <p className="text-xs text-gray-500">{t('dash.salon.loginPhoneHint')}</p>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-4 rounded-xl border border-gray-100 bg-gray-50/50 p-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-gray-700">
                     {t('dealer.city')} <span className="text-red-500">*</span>
@@ -665,6 +664,32 @@ export function SalonVerificationView() {
                     error={fieldErrors.city && t(fieldErrors.city)}
                   />
                 </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-sm font-medium text-gray-700">
+                    {t('dash.verify.form.address')} <span className="text-red-500">*</span>
+                  </label>
+                  <p className="text-xs text-gray-500">{t('dash.salon.form.addressHint')}</p>
+                  <AddressChipInput
+                    value={form.addresses}
+                    onChange={(addresses) => {
+                      setForm((prev) => ({ ...prev, addresses, address: addresses[0] ?? '' }));
+                      if (fieldErrors.addresses) setFieldErrors((prev) => ({ ...prev, addresses: undefined }));
+                    }}
+                    placeholder={t('dash.verify.form.addressPlaceholder')}
+                    disabled={!canEdit}
+                    error={fieldErrors.addresses && t(fieldErrors.addresses)}
+                    labels={{ add: t('action.add'), remove: t('action.delete') }}
+                  />
+                </div>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-sm font-medium text-gray-700">{t('dash.salon.loginPhone')}</label>
+                <div className="flex h-11 items-center rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-600">
+                  {user?.phone || '—'}
+                </div>
+                <p className="text-xs text-gray-500">{t('dash.salon.loginPhoneHint')}</p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
                 <Input
                   label={t('dash.salon.form.website')}
                   value={form.website}
@@ -708,6 +733,15 @@ export function SalonVerificationView() {
                       from: t('dash.salon.form.hoursFrom'),
                       to: t('dash.salon.form.hoursTo'),
                       select: t('dash.salon.form.hoursSelect'),
+                      days: [
+                        t('dash.salon.form.hoursDay.mon'),
+                        t('dash.salon.form.hoursDay.tue'),
+                        t('dash.salon.form.hoursDay.wed'),
+                        t('dash.salon.form.hoursDay.thu'),
+                        t('dash.salon.form.hoursDay.fri'),
+                        t('dash.salon.form.hoursDay.sat'),
+                        t('dash.salon.form.hoursDay.sun'),
+                      ],
                     }}
                   />
                 </div>

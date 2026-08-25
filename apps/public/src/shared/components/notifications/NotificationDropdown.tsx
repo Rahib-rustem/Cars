@@ -40,7 +40,7 @@ export function NotificationDropdown({
 
   return (
     <div
-      className="absolute right-0 top-full z-50 mt-2 flex max-h-[28rem] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl"
+      className="absolute right-0 top-full z-50 mt-2 flex max-h-[min(28rem,calc(100vh-6rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl"
       role="dialog"
       aria-label={t('nav.notifications')}
     >

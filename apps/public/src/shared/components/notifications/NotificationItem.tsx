@@ -52,8 +52,9 @@ export function NotificationItem({ notification, onClick, onDelete }: Props) {
       <Button
         type="button"
         variant="ghost"
+        size="auto"
         onClick={() => onClick(notification)}
-        className="h-auto min-w-0 flex-1 justify-start gap-3 rounded-none px-4 py-3 text-left hover:bg-transparent"
+        className="min-w-0 flex-1 justify-start gap-3 rounded-none px-4 py-3 text-left hover:bg-transparent"
       >
         <div
           className={cn(
@@ -73,7 +74,7 @@ export function NotificationItem({ notification, onClick, onDelete }: Props) {
           >
             {title}
           </p>
-          <p className="mt-0.5 line-clamp-2 text-xs font-normal text-gray-500">{message}</p>
+          <p className="mt-0.5 line-clamp-3 text-xs font-normal text-gray-500">{message}</p>
           <p className="mt-1 text-xs font-normal text-gray-400">
             {formatRelativeTime(notification.createdAt, t)}
           </p>

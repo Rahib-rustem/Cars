@@ -32,7 +32,7 @@ public class Dealer {
     @Column(nullable = false)
     private String companyName;
 
-    @Column(length = 1000)
+    @Column(length = 4000)
     private String description;
 
     private String logoUrl;

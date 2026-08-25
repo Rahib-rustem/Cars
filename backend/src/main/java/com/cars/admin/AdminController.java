@@ -6,6 +6,7 @@ import com.cars.car.CreateCarRequest;
 import com.cars.user.User;
 import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.ImporterApplicationService;
+import com.cars.dealer.dto.AdminUpdateImporterApplicationRequest;
 import com.cars.dealer.dto.ImporterApplicationResponse;
 import com.cars.dealer.dto.ImporterApplicationReviewRequest;
 import com.cars.report.ListingReportService;
@@ -210,6 +211,15 @@ public class AdminController {
                 "count", (long) ids.size(),
                 "ids", ids
         ));
+    }
+
+    @PatchMapping("/importer-applications/{id}")
+    @RequirePermission("dealers.update")
+    public ResponseEntity<ImporterApplicationResponse> updateImporterApplication(
+            @PathVariable Long id,
+            @Valid @RequestBody AdminUpdateImporterApplicationRequest request
+    ) {
+        return ResponseEntity.ok(importerApplicationService.adminUpdate(id, request));
     }
 
     @PatchMapping("/importer-applications/{id}/approve")
