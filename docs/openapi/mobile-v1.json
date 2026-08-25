@@ -2884,7 +2884,7 @@
           },
           "mediaType" : {
             "minLength" : 1,
-            "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO)$",
+            "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO|COVER)$",
             "type" : "string"
           },
           "fileSize" : {
@@ -2940,7 +2940,7 @@
           },
           "mediaType" : {
             "minLength" : 1,
-            "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO)$",
+            "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO|COVER)$",
             "type" : "string"
           }
         }
@@ -3823,11 +3823,18 @@
       "PageMobileDashboardListingResponse" : {
         "type" : "object",
         "properties" : {
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "totalElements" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "totalPages" : {
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "numberOfElements" : {
             "type" : "integer",
             "format" : "int32"
           },
@@ -3836,13 +3843,6 @@
           },
           "last" : {
             "type" : "boolean"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
           },
           "size" : {
             "type" : "integer",
@@ -3966,11 +3966,18 @@
       "PageDashboardInquiryResponse" : {
         "type" : "object",
         "properties" : {
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "totalElements" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "totalPages" : {
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "numberOfElements" : {
             "type" : "integer",
             "format" : "int32"
           },
@@ -3979,13 +3986,6 @@
           },
           "last" : {
             "type" : "boolean"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
           },
           "size" : {
             "type" : "integer",

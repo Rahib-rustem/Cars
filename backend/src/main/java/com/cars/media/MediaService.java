@@ -130,7 +130,7 @@ public class MediaService {
     public PresignResponse createPresignedUpload(Long userId, PresignRequest request) {
         String contentType = request.getContentType() != null ? request.getContentType() : "image/jpeg";
         String mediaType = request.getMediaType() != null ? request.getMediaType().trim().toUpperCase() : "IMAGE";
-        if (!Set.of("IMAGE", "VIDEO", "DOCUMENT").contains(mediaType)) {
+        if (!Set.of("IMAGE", "VIDEO", "DOCUMENT", "LOGO", "COVER").contains(mediaType)) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
         boolean isVideo = "VIDEO".equals(mediaType);
@@ -1241,7 +1241,11 @@ public class MediaService {
     }
 
     private static int minEdgePxFor(String kind) {
-        return "LOGO".equals(kind) ? ListingMediaLimits.MIN_LOGO_EDGE_PX : ListingMediaLimits.MIN_IMAGE_EDGE_PX;
+        return switch (kind) {
+            case "LOGO" -> ListingMediaLimits.MIN_LOGO_EDGE_PX;
+            case "COVER" -> ListingMediaLimits.MIN_COVER_EDGE_PX;
+            default -> ListingMediaLimits.MIN_IMAGE_EDGE_PX;
+        };
     }
 
     private void assertImageQuality(Path path) {

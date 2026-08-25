@@ -92,6 +92,7 @@ export const ERROR_I18N_KEYS = {
   'staff.cannot_delete_super': 'error.staff.cannot_delete_super',
   'permission.unknown': 'error.permission.unknown',
   'verification.not_pending': 'error.verification.not_pending',
+  'importer_application.not_pending': 'error.importer_application.not_pending',
   'dealer.already_verified': 'error.dealer.already_verified',
   'dealer.already_has_business_type': 'error.dealer.already_has_business_type',
   'dealer.verification_pending': 'error.dealer.verification_pending',

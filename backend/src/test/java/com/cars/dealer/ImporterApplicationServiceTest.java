@@ -2,6 +2,7 @@ package com.cars.dealer;
 
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
+import com.cars.dealer.dto.AdminUpdateImporterApplicationRequest;
 import com.cars.dealer.dto.ImporterApplicationRequest;
 import com.cars.dealer.dto.ImporterApplicationResponse;
 import com.cars.user.Role;
@@ -218,6 +219,63 @@ class ImporterApplicationServiceTest {
                 .findFirstByDealerIdOrderByCreatedAtDesc(dealer.getId()).orElseThrow();
         assertEquals("7654321", verification.getTaxId());
         assertEquals(List.of("https://example.com/doc.pdf"), verification.getDocuments());
+    }
+
+    /**
+     * Regression test for the 409 data.integrity_violation bug: a Showroom's "notes" (up to
+     * 2000 chars, per ImporterApplicationRequest's own @Size) gets copied into dealer.description
+     * on approval, but that column used to be capped at VARCHAR(1000) — approving any application
+     * with notes over 1000 chars threw a generic, undiagnosable 409. The column is now
+     * VARCHAR(4000) (V79 migration), matching the ceiling every description-writing DTO already
+     * validated against.
+     */
+    @Test
+    void approve_showroomWithNotesOverOneThousandChars_noLongerThrowsIntegrityViolation() {
+        User buyer = newBuyer("longnotes");
+        User admin = newAdmin("a5");
+        String longNotes = "A".repeat(1640);
+        ImporterApplicationRequest request = new ImporterApplicationRequest(
+                "Rauf", "Test", buyer.getEmail(),
+                "Long Notes MMC", "9999999", null, "https://longnotes.az",
+                longNotes,
+                DealerBusinessType.SHOWROOM, List.of(), List.of("https://example.com/doc.pdf"));
+        ImporterApplicationResponse submitted = importerApplicationService.submit(buyer.getId(), request);
+
+        importerApplicationService.approve(submitted.id(), admin);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertEquals(longNotes, dealer.getDescription(), "the full 1640-char notes must persist, not be truncated or rejected");
+        assertEquals(1640, dealer.getDescription().length());
+    }
+
+    @Test
+    void adminUpdate_correctsFields_whilePending() {
+        User buyer = newBuyer("adminedit");
+        ImporterApplicationResponse submitted = importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW")));
+
+        ImporterApplicationResponse updated = importerApplicationService.adminUpdate(submitted.id(),
+                new AdminUpdateImporterApplicationRequest("Fixed MMC", "7777777", "https://fixed.az", "Düzəldilmiş qeyd."));
+
+        assertEquals("Fixed MMC", updated.companyName());
+        assertEquals("7777777", updated.taxId());
+        assertEquals("https://fixed.az", updated.website());
+        assertEquals("Düzəldilmiş qeyd.", updated.notes());
+        assertEquals(ImporterApplicationStatus.PENDING, updated.status(), "editing must not change the review status");
+    }
+
+    @Test
+    void adminUpdate_onAlreadyApprovedApplication_rejected() {
+        User buyer = newBuyer("editapproved");
+        User admin = newAdmin("a6");
+        ImporterApplicationResponse submitted = importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW")));
+        importerApplicationService.approve(submitted.id(), admin);
+
+        ApiException ex = assertThrows(ApiException.class, () -> importerApplicationService.adminUpdate(submitted.id(),
+                new AdminUpdateImporterApplicationRequest("Changed", "0000000", null, "Changed notes.")));
+
+        assertEquals(ErrorCode.IMPORTER_APPLICATION_NOT_PENDING, ex.getErrorCode());
     }
 
     @Test
