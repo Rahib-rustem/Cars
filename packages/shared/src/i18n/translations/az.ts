@@ -52,6 +52,12 @@ const az = {
   'seo.hub.popularMakes': 'Populyar markalar',
   'seo.hub.popularModels': 'Populyar modellər',
   'seo.hub.popularCities': 'Populyar şəhərlər',
+  'seo.hub.modelsOfMake': '{{make}} modelləri',
+  // `.one` / `.few` are CLDR plural variants — Azerbaijani keeps one form, but the
+  // keys must exist here because this file defines TranslationKey for all locales.
+  'seo.hub.count': '{{count}} elan',
+  'seo.hub.count.one': '{{count}} elan',
+  'seo.hub.count.few': '{{count}} elan',
 
 
   // ── Auth — general ────────────────────────────────────────────

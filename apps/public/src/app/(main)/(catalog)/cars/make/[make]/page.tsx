@@ -4,6 +4,7 @@ import { buildHubPageMeta, toNextMetadata } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { CatalogHubView } from '@/modules/cars/views/CatalogHubView';
+import { HubModelLinks } from '@/modules/cars/components/HubModelLinks';
 import { seoApi } from '@/modules/cars/services/seoApi';
 
 interface PageProps {
@@ -56,10 +57,15 @@ export default async function MakeHubPage({ params, searchParams }: PageProps) {
       basePath={hub.path}
       h1={h1}
       breadcrumbs={[
-        { name: t('nav.home'), path: '/' },
         { name: t('nav.cars'), path: '/elanlar' },
         { name: hub.makeName ?? hub.name, path: hub.path },
       ]}
+      relatedLinks={
+        <HubModelLinks
+          makeSlug={hub.makeSlug ?? hub.slug}
+          makeName={hub.makeName ?? hub.name}
+        />
+      }
     />
   );
 }

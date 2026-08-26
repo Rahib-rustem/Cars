@@ -52,6 +52,10 @@ const en: TranslationDictionary = {
   'seo.hub.popularMakes': 'Popular makes',
   'seo.hub.popularModels': 'Popular models',
   'seo.hub.popularCities': 'Popular cities',
+  'seo.hub.modelsOfMake': '{{make}} models',
+  'seo.hub.count': '{{count}} listings',
+  'seo.hub.count.one': '{{count}} listing',
+  'seo.hub.count.few': '{{count}} listings',
 
 
   'auth.buyer':  'Buyer',

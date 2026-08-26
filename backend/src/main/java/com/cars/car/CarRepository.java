@@ -304,6 +304,28 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """)
     List<Object[]> findModelLandingStats(@Param("status") CarStatus status);
 
+    /**
+     * Distinct stored make strings — used to resolve a hub slug back to its make
+     * without running the full landing aggregation.
+     */
+    @Query("""
+            SELECT DISTINCT c.make FROM Car c
+            WHERE c.status = :status AND c.make IS NOT NULL AND TRIM(c.make) <> ''
+            """)
+    List<String> findDistinctMakes(@Param("status") CarStatus status);
+
+    /** model, count, lastModified — scoped to one make for the make → model hub mesh */
+    @Query("""
+            SELECT c.model, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status
+              AND c.make = :make
+              AND c.model IS NOT NULL AND TRIM(c.model) <> ''
+            GROUP BY c.model
+            ORDER BY COUNT(c) DESC, c.model ASC
+            """)
+    List<Object[]> findModelLandingStatsByMake(@Param("make") String make, @Param("status") CarStatus status);
+
     /** location, count, lastModified */
     @Query("""
             SELECT c.location, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))

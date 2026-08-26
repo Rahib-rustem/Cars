@@ -25,10 +25,6 @@ export function ErrorView({ reset, digest }: ErrorViewProps) {
       hideSupport
       title={t('page.error.title')}
       subtitle={t('page.error.subtitle')}
-      breadcrumbs={[
-        { label: t('nav.home'), href: localizeHref(locale, '/') },
-        { label: t('page.error.title') },
-      ]}
     >
       <div className="rounded-xl border border-gray-100 bg-white p-8 text-center">
         <p className="text-6xl font-bold text-gray-200">500</p>

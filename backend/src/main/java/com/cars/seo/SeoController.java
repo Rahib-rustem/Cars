@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/seo")
 @RequiredArgsConstructor
@@ -38,6 +40,13 @@ public class SeoController {
     public ResponseEntity<SeoLandingEntry> makeHub(@PathVariable String makeSlug) {
         return ResponseEntity.ok(seoService.resolveMakeHub(makeSlug)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND, "make", makeSlug)));
+    }
+
+    /** Model hubs of one make. The literal segment wins over {modelSlug} in Spring's
+     * pattern ranking, so this does not shadow the model hub endpoint below. */
+    @GetMapping("/hubs/make/{makeSlug}/models")
+    public ResponseEntity<List<SeoLandingEntry>> makeModels(@PathVariable String makeSlug) {
+        return ResponseEntity.ok(seoService.getModelsForMake(makeSlug));
     }
 
     @GetMapping("/hubs/make/{makeSlug}/{modelSlug}")

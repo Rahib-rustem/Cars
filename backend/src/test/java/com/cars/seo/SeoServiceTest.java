@@ -1,5 +1,8 @@
 package com.cars.seo;
 
+import com.cars.car.CarRepository;
+import com.cars.car.CarStatus;
+import com.cars.common.SlugService;
 import com.cars.seo.dto.SeoLandingEntry;
 import com.cars.vehicle.VehicleCatalogService;
 import com.cars.vehicle.dto.VehicleMakeResponse;
@@ -10,7 +13,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
@@ -77,5 +83,45 @@ class SeoServiceTest {
         assertEquals("lada", SeoService.normalizeMakeKey("LADA (VAZ)"));
         assertEquals("landrover", SeoService.normalizeMakeKey("Land Rover"));
         assertEquals("", SeoService.normalizeMakeKey(null));
+    }
+
+    /**
+     * The make → model mesh must stay cheap: it exists precisely so hub pages stop
+     * pulling every make, model and city just to list one make's models.
+     */
+    @Test
+    void getModelsForMake_usesScopedQueryAndSkipsFullLandingAggregation() {
+        CarRepository carRepository = mock(CarRepository.class);
+        SeoService service = new SeoService(carRepository, new SlugService(null, null), vehicleCatalogService);
+
+        when(carRepository.findDistinctMakes(CarStatus.ACTIVE)).thenReturn(List.of("BMW", "Mercedes"));
+        when(carRepository.findModelLandingStatsByMake("Mercedes", CarStatus.ACTIVE)).thenReturn(List.of(
+                new Object[]{"C 220", 3L, LocalDateTime.now()},
+                new Object[]{"E 320", 1L, LocalDateTime.now()}
+        ));
+
+        List<SeoLandingEntry> models = service.getModelsForMake("mercedes");
+
+        assertEquals(
+                List.of("/elanlar/marka/mercedes/c-220", "/elanlar/marka/mercedes/e-320"),
+                models.stream().map(SeoLandingEntry::path).toList()
+        );
+        assertEquals("Mercedes", models.getFirst().makeName());
+        assertEquals(3L, models.getFirst().count());
+
+        verify(carRepository, never()).findMakeLandingStats(any());
+        verify(carRepository, never()).findModelLandingStats(any());
+        verify(carRepository, never()).findCityLandingStats(any());
+    }
+
+    @Test
+    void getModelsForMake_unknownOrBlankSlugReturnsEmpty() {
+        CarRepository carRepository = mock(CarRepository.class);
+        SeoService service = new SeoService(carRepository, new SlugService(null, null), vehicleCatalogService);
+        when(carRepository.findDistinctMakes(CarStatus.ACTIVE)).thenReturn(List.of("BMW"));
+
+        assertEquals(List.of(), service.getModelsForMake("mercedes"));
+        assertEquals(List.of(), service.getModelsForMake(" "));
+        assertEquals(List.of(), service.getModelsForMake(null));
     }
 }

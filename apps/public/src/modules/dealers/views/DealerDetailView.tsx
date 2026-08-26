@@ -60,8 +60,8 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
     : `/avtosalonlar/${dealer.id}`;
   // Importers have no salon catalog to be "part of" (no browse/list page) — the middle
   // "Avtosalonlar" crumb would incorrectly label them as a showroom, so it's omitted.
+  // That leaves them with only their own name, which is why the trail is conditional.
   const crumbItems = [
-    { label: t('nav.home'), href: withLocale(locale, '/') },
     ...(dealer.businessType === 'IMPORTER'
       ? []
       : [{ label: t('dealers.page.title'), href: withLocale(locale, '/avtosalonlar') }]),
@@ -84,11 +84,14 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
 
       <div className="min-h-dvh bg-gray-50 pb-12">
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
-          <Breadcrumbs
-            items={crumbItems}
-            ariaLabel={t('nav.breadcrumb')}
-            className="mb-4"
-          />
+          {crumbItems.length > 1 ? (
+            <Breadcrumbs
+              items={crumbItems}
+              ariaLabel={t('nav.breadcrumb')}
+              className="mb-4"
+              showHomeIcon={false}
+            />
+          ) : null}
 
           <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-5">
             <article className="rounded-xl border border-gray-200 bg-white shadow-sm lg:col-start-1 lg:row-start-1">

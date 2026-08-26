@@ -29,6 +29,16 @@ export const seoApi = {
     });
   },
 
+  /** Model hubs of one make — powers the crawlable mesh on hub pages. */
+  getMakeModels(makeSlug: string): Promise<SeoLandingEntry[]> {
+    return serverApiGet<SeoLandingEntry[]>(
+      `/seo/hubs/make/${encodeURIComponent(makeSlug)}/models`,
+      {
+        tags: [CACHE_TAGS.cars, CACHE_TAGS.hubMake(makeSlug), CACHE_TAGS.seoHubs],
+      },
+    );
+  },
+
   getPopularHubs(): Promise<SeoHubsData> {
     return serverApiGet<SeoHubsData>('/seo/hubs', {
       tags: [CACHE_TAGS.cars, CACHE_TAGS.seoHubs],

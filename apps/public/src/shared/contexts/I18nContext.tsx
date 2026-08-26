@@ -68,7 +68,7 @@ export function I18nProvider({
     [pathname, router],
   );
 
-  const t = useMemo(() => createT(dictionary), [dictionary]);
+  const t = useMemo(() => createT(dictionary, locale), [dictionary, locale]);
 
   const value = useMemo(() => ({ locale, t, setLocale }), [locale, t, setLocale]);
 

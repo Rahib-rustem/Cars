@@ -124,6 +124,43 @@ public class SeoService {
                 .findFirst();
     }
 
+    /**
+     * Model hubs of a single make, for the crawlable mesh rendered on hub pages.
+     * Deliberately avoids {@link #buildLandings()}: that aggregates every make,
+     * model and city in the catalog, which is a lot of work (and payload) when the
+     * caller only needs one make's models.
+     */
+    @Transactional(readOnly = true)
+    public List<SeoLandingEntry> getModelsForMake(String makeSlug) {
+        if (makeSlug == null || makeSlug.isBlank()) {
+            return List.of();
+        }
+        // Slugs are derived from stored names, so there is no reverse lookup —
+        // scan the distinct makes instead. findFirst matches resolveMakeHub.
+        String makeName = carRepository.findDistinctMakes(CarStatus.ACTIVE).stream()
+                .filter(name -> makeSlug.equals(slugService.toSlug(name)))
+                .findFirst()
+                .orElse(null);
+        if (makeName == null) {
+            return List.of();
+        }
+
+        List<SeoLandingEntry> models = new ArrayList<>();
+        for (Object[] row : carRepository.findModelLandingStatsByMake(makeName, CarStatus.ACTIVE)) {
+            String modelName = (String) row[0];
+            long count = (Long) row[1];
+            LocalDateTime updated = (LocalDateTime) row[2];
+            String modelSlug = slugService.toSlug(modelName);
+            if (isReservedHubSlug(modelSlug) || count < 1) continue;
+            models.add(SeoLandingEntry.model(
+                    makeName, makeSlug, modelName, modelSlug,
+                    "/elanlar/marka/" + makeSlug + "/" + modelSlug,
+                    count, updated
+            ));
+        }
+        return models;
+    }
+
     @Transactional(readOnly = true)
     public Optional<SeoLandingEntry> resolveCityHub(String citySlug) {
         if (citySlug == null || citySlug.isBlank()) {

@@ -1,8 +1,6 @@
 import { Suspense } from 'react';
-import { withLocale } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
-import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { CarsListingGrid } from '../components/CarsListingGrid';
 import { CarsListingSkeleton } from '../components/CarsListingSkeleton';
 import { CarFiltersLazy } from '../components/CarFiltersLazy';
@@ -21,14 +19,8 @@ export async function CarsListView({ searchParams }: CarsListViewProps) {
     <>
       <CarFiltersLazy initialParams={params} basePath="/elanlar" />
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
-        <Breadcrumbs
-          items={[
-            { label: t('nav.home'), href: withLocale(locale, '/') },
-            { label: t('nav.cars'), href: withLocale(locale, '/elanlar') },
-          ]}
-          ariaLabel={t('nav.breadcrumb')}
-          className="mb-2"
-        />
+        {/* No breadcrumb: this is the top of the catalog, so the only crumb left
+            after dropping the homepage would link to this page itself. */}
         <header className="sr-only">
           <h1>{t('car.title')}</h1>
           <p>{t('cars.page.desc')}</p>

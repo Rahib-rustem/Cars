@@ -159,8 +159,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const modelPath = withLocale(locale, modelHubPath(car.make, car.model));
   const cityPath = car.location ? withLocale(locale, cityHubPath(car.location)) : null;
 
+  // The trail deliberately ends on the model hub, not this listing: the long
+  // "2019 BMW 320 1.6 / 120 000 km" title reads badly as a crumb. Every crumb
+  // therefore stays a crawlable link (see docs/SEO_DEEP_DIVE.md §5.5) and
+  // `lastIsCurrent={false}` keeps `aria-current` off the model hub.
   const crumbItems = [
-    { label: t('nav.home'), href: withLocale(locale, '/') },
+    { label: t('nav.cars'), href: withLocale(locale, '/elanlar') },
     { label: car.make, href: makePath },
     { label: car.model, href: modelPath },
   ];
@@ -176,6 +180,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
             items={crumbItems}
             ariaLabel={t('nav.breadcrumb')}
             className="mb-0"
+            showHomeIcon={false}
+            lastIsCurrent={false}
           />
           <ListingIdChip listingId={car.id} className="shrink-0" />
         </div>
