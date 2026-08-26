@@ -1,0 +1,39 @@
+---
+description: Branch and merge flow — every task branches off dev, merges into dev, and only dev reaches main
+alwaysApply: true
+---
+
+# Branch flow
+
+Every task gets its own branch cut from `dev`, is merged back into `dev`, and only reaches
+`main` through `dev`.
+
+```
+dev ──┬── feature/<task> ──merge──▶ dev ──merge──▶ main
+      └── fix/<task>     ──merge──▶ dev
+```
+
+## Rules
+
+- **Branch from `dev`** — never from `main`, never from another task branch.
+- Start every task on a fresh, up-to-date branch:
+  ```bash
+  git switch dev && git pull && git switch -c feature/<short-task-name>
+  ```
+- Naming follows the existing history: `feature/<kebab-case>` for new work,
+  `fix/<kebab-case>` for bug fixes. One task per branch.
+- **Never commit directly to `dev` or `main`.**
+- **Never merge a task branch into `main`.** `main` only ever receives `dev`.
+- Keep merge commits (this repo does not squash) with the established messages:
+  - `Merge <branch> into dev`
+  - `Merge dev into main`
+
+## Agent behaviour
+
+- This rule defines *where* work belongs. It does **not** grant permission to run git:
+  still never commit, merge, push, or switch branches unless the user explicitly asks.
+- Before starting a task, check the current branch. If it is `dev`, `main`, or a branch
+  belonging to an unrelated task, say so and propose the correct branch name rather than
+  silently piling the work onto it.
+- When a task spans several TODO items, they share one branch — the branch maps to the
+  task, not to each individual TODO.
