@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
@@ -123,5 +124,89 @@ class SeoServiceTest {
         assertEquals(List.of(), service.getModelsForMake("mercedes"));
         assertEquals(List.of(), service.getModelsForMake(" "));
         assertEquals(List.of(), service.getModelsForMake(null));
+    }
+
+    /**
+     * The model → year mesh must stay just as cheap as the make → model one: scoped queries
+     * only, never the full landing aggregation.
+     */
+    @Test
+    void getYearsForModel_usesScopedQueriesAndSkipsFullLandingAggregation() {
+        CarRepository carRepository = mock(CarRepository.class);
+        SeoService service = new SeoService(carRepository, new SlugService(null, null), vehicleCatalogService);
+
+        when(carRepository.findDistinctMakes(CarStatus.ACTIVE)).thenReturn(List.of("BMW", "Mercedes"));
+        when(carRepository.findModelLandingStatsByMake("Mercedes", CarStatus.ACTIVE)).thenReturn(List.of(
+                new Object[]{"C 220", 3L, LocalDateTime.now()},
+                new Object[]{"E 320", 1L, LocalDateTime.now()}
+        ));
+        when(carRepository.findYearLandingStatsByMakeAndModel("Mercedes", "C 220", CarStatus.ACTIVE)).thenReturn(List.of(
+                new Object[]{2020, 5L, LocalDateTime.now()},
+                new Object[]{2018, 2L, LocalDateTime.now()}
+        ));
+
+        List<SeoLandingEntry> years = service.getYearsForModel("mercedes", "c-220");
+
+        assertEquals(
+                List.of("/elanlar/marka/mercedes/c-220/2020", "/elanlar/marka/mercedes/c-220/2018"),
+                years.stream().map(SeoLandingEntry::path).toList()
+        );
+        assertEquals("Mercedes", years.getFirst().makeName());
+        assertEquals("C 220", years.getFirst().modelName());
+        assertEquals(2020, years.getFirst().year());
+        assertEquals(5L, years.getFirst().count());
+
+        verify(carRepository, never()).findMakeLandingStats(any());
+        verify(carRepository, never()).findModelLandingStats(any());
+        verify(carRepository, never()).findCityLandingStats(any());
+        verify(carRepository, never()).findYearLandingStats(any());
+    }
+
+    @Test
+    void getYearsForModel_unknownMakeOrModelReturnsEmpty() {
+        CarRepository carRepository = mock(CarRepository.class);
+        SeoService service = new SeoService(carRepository, new SlugService(null, null), vehicleCatalogService);
+        when(carRepository.findDistinctMakes(CarStatus.ACTIVE)).thenReturn(List.of("BMW"));
+        when(carRepository.findModelLandingStatsByMake("BMW", CarStatus.ACTIVE)).thenReturn(List.<Object[]>of(
+                new Object[]{"320", 3L, LocalDateTime.now()}
+        ));
+
+        assertEquals(List.of(), service.getYearsForModel("mercedes", "c-220"));
+        assertEquals(List.of(), service.getYearsForModel("bmw", "unknown-model"));
+        assertEquals(List.of(), service.getYearsForModel(null, "320"));
+    }
+
+    @Test
+    void resolveYearHub_matchesExactYearFromTheMesh() {
+        CarRepository carRepository = mock(CarRepository.class);
+        SeoService service = new SeoService(carRepository, new SlugService(null, null), vehicleCatalogService);
+        when(carRepository.findDistinctMakes(CarStatus.ACTIVE)).thenReturn(List.of("BMW"));
+        when(carRepository.findModelLandingStatsByMake("BMW", CarStatus.ACTIVE)).thenReturn(List.<Object[]>of(
+                new Object[]{"320", 3L, LocalDateTime.now()}
+        ));
+        when(carRepository.findYearLandingStatsByMakeAndModel("BMW", "320", CarStatus.ACTIVE)).thenReturn(List.of(
+                new Object[]{2009, 17L, LocalDateTime.now()},
+                new Object[]{2010, 4L, LocalDateTime.now()}
+        ));
+
+        assertEquals(2009, service.resolveYearHub("bmw", "320", "2009").orElseThrow().year());
+        assertEquals(17L, service.resolveYearHub("bmw", "320", "2009").orElseThrow().count());
+    }
+
+    @Test
+    void resolveYearHub_nonNumericOrUnmatchedYearIsEmpty() {
+        CarRepository carRepository = mock(CarRepository.class);
+        SeoService service = new SeoService(carRepository, new SlugService(null, null), vehicleCatalogService);
+        when(carRepository.findDistinctMakes(CarStatus.ACTIVE)).thenReturn(List.of("BMW"));
+        when(carRepository.findModelLandingStatsByMake("BMW", CarStatus.ACTIVE)).thenReturn(List.<Object[]>of(
+                new Object[]{"320", 3L, LocalDateTime.now()}
+        ));
+        when(carRepository.findYearLandingStatsByMakeAndModel("BMW", "320", CarStatus.ACTIVE)).thenReturn(List.<Object[]>of(
+                new Object[]{2009, 17L, LocalDateTime.now()}
+        ));
+
+        assertEquals(Optional.empty(), service.resolveYearHub("bmw", "320", "not-a-year"));
+        assertEquals(Optional.empty(), service.resolveYearHub("bmw", "320", "1999"));
+        assertEquals(Optional.empty(), service.resolveYearHub("bmw", "320", null));
     }
 }

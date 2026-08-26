@@ -33,6 +33,10 @@ export function modelHubPath(make: string, model: string): string {
   return `${PATH_CATALOG}/${PATH_HUB_MAKE}/${toSeoSlug(make)}/${toSeoSlug(model)}`;
 }
 
+export function yearHubPath(make: string, model: string, year: string | number): string {
+  return `${PATH_CATALOG}/${PATH_HUB_MAKE}/${toSeoSlug(make)}/${toSeoSlug(model)}/${year}`;
+}
+
 export function cityHubPath(city: string): string {
   return `${PATH_CATALOG}/${PATH_HUB_CITY}/${toSeoSlug(city)}`;
 }

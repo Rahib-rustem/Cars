@@ -91,7 +91,7 @@ export function pagesSitemapEntries(
 
 export function hubSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {
   if (!data?.landings) return [];
-  return [
+  const topLevel = [
     ...(data.landings.makes ?? []),
     ...(data.landings.models ?? []),
     ...(data.landings.cities ?? []),
@@ -102,6 +102,15 @@ export function hubSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {
       priority: 0.75,
     }),
   );
+  // One tier deeper than make/model/city hubs — same crawlable mesh, lower priority signal.
+  const years = (data.landings.years ?? []).flatMap((entry) =>
+    expandLocales(entry.path, {
+      lastModified: entry.lastModified,
+      changeFrequency: 'daily',
+      priority: 0.6,
+    }),
+  );
+  return [...topLevel, ...years];
 }
 
 export function listingSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {

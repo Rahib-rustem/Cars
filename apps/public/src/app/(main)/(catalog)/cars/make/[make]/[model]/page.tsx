@@ -5,6 +5,7 @@ import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { CatalogHubView } from '@/modules/cars/views/CatalogHubView';
 import { HubModelLinks } from '@/modules/cars/components/HubModelLinks';
+import { HubYearLinks } from '@/modules/cars/components/HubYearLinks';
 import { seoApi } from '@/modules/cars/services/seoApi';
 
 interface PageProps {
@@ -73,11 +74,18 @@ export default async function ModelHubPage({ params, searchParams }: PageProps) 
         { name: hub.modelName ?? '', path: hub.path },
       ]}
       relatedLinks={
-        <HubModelLinks
-          makeSlug={hub.makeSlug ?? make}
-          makeName={hub.makeName ?? ''}
-          excludeModelSlug={hub.modelSlug ?? model}
-        />
+        <>
+          <HubYearLinks
+            makeSlug={hub.makeSlug ?? make}
+            modelSlug={hub.modelSlug ?? model}
+            modelName={hub.modelName ?? ''}
+          />
+          <HubModelLinks
+            makeSlug={hub.makeSlug ?? make}
+            makeName={hub.makeName ?? ''}
+            excludeModelSlug={hub.modelSlug ?? model}
+          />
+        </>
       }
     />
   );

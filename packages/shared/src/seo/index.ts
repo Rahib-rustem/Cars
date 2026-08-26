@@ -51,6 +51,7 @@ export {
   toSeoSlug,
   makeHubPath,
   modelHubPath,
+  yearHubPath,
   cityHubPath,
 } from './slug';
 

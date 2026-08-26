@@ -11,10 +11,11 @@ public record SeoLandingEntry(
         String makeName,
         String makeSlug,
         String modelName,
-        String modelSlug
+        String modelSlug,
+        Integer year
 ) {
     public static SeoLandingEntry make(String name, String slug, String path, long count, LocalDateTime lastModified) {
-        return new SeoLandingEntry(name, slug, path, count, lastModified, name, slug, null, null);
+        return new SeoLandingEntry(name, slug, path, count, lastModified, name, slug, null, null, null);
     }
 
     public static SeoLandingEntry model(
@@ -30,11 +31,30 @@ public record SeoLandingEntry(
                 makeName,
                 makeSlug,
                 modelName,
-                modelSlug
+                modelSlug,
+                null
+        );
+    }
+
+    public static SeoLandingEntry year(
+            String makeName, String makeSlug, String modelName, String modelSlug, Integer year,
+            String path, long count, LocalDateTime lastModified
+    ) {
+        return new SeoLandingEntry(
+                makeName + " " + modelName + " " + year,
+                makeSlug + "/" + modelSlug + "/" + year,
+                path,
+                count,
+                lastModified,
+                makeName,
+                makeSlug,
+                modelName,
+                modelSlug,
+                year
         );
     }
 
     public static SeoLandingEntry city(String name, String slug, String path, long count, LocalDateTime lastModified) {
-        return new SeoLandingEntry(name, slug, path, count, lastModified, null, null, null, null);
+        return new SeoLandingEntry(name, slug, path, count, lastModified, null, null, null, null, null);
     }
 }

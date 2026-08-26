@@ -61,4 +61,32 @@ class SeoControllerRoutingTest {
         verify(seoService).resolveModelHub("mercedes", "c-220");
         verify(seoService, never()).getModelsForMake(any());
     }
+
+    /** Same overlap one level deeper: /hubs/make/{make}/{model}/years vs .../{year}. */
+    @Test
+    void yearsSegmentRoutesToTheMeshEndpoint() throws Exception {
+        when(seoService.getYearsForModel("bmw", "320")).thenReturn(List.of());
+
+        mockMvc.perform(get("/api/seo/hubs/make/bmw/320/years"))
+                .andExpect(status().isOk());
+
+        verify(seoService).getYearsForModel("bmw", "320");
+        verify(seoService, never()).resolveYearHub(any(), any(), any());
+    }
+
+    @Test
+    void realYearStillRoutesToTheYearHub() throws Exception {
+        when(seoService.resolveYearHub("bmw", "320", "2009")).thenReturn(Optional.of(
+                SeoLandingEntry.year(
+                        "BMW", "bmw", "320", "320", 2009,
+                        "/elanlar/marka/bmw/320/2009", 17, LocalDateTime.now()
+                )
+        ));
+
+        mockMvc.perform(get("/api/seo/hubs/make/bmw/320/2009"))
+                .andExpect(status().isOk());
+
+        verify(seoService).resolveYearHub("bmw", "320", "2009");
+        verify(seoService, never()).getYearsForModel(any(), any());
+    }
 }

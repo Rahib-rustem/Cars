@@ -5,6 +5,7 @@ import {
   carListingSchema,
   makeHubPath,
   modelHubPath,
+  yearHubPath,
   cityHubPath,
   withLocale,
 } from '@cars/shared/seo';
@@ -157,16 +158,19 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
 
   const makePath = withLocale(locale, makeHubPath(car.make));
   const modelPath = withLocale(locale, modelHubPath(car.make, car.model));
+  const yearPath = car.year ? withLocale(locale, yearHubPath(car.make, car.model, car.year)) : null;
   const cityPath = car.location ? withLocale(locale, cityHubPath(car.location)) : null;
 
-  // The trail deliberately ends on the model hub, not this listing: the long
-  // "2019 BMW 320 1.6 / 120 000 km" title reads badly as a crumb. Every crumb
-  // therefore stays a crawlable link (see docs/SEO_DEEP_DIVE.md §5.5) and
-  // `lastIsCurrent={false}` keeps `aria-current` off the model hub.
+  // The trail deliberately ends on the year hub (or model hub, if the car has no
+  // year), not this listing: the long "2019 BMW 320 1.6 / 120 000 km" title reads
+  // badly as a crumb. Every crumb therefore stays a crawlable link (see
+  // docs/SEO_DEEP_DIVE.md §5.5) and `lastIsCurrent={false}` keeps `aria-current`
+  // off the trailing hub.
   const crumbItems = [
     { label: t('nav.cars'), href: withLocale(locale, '/elanlar') },
     { label: car.make, href: makePath },
     { label: car.model, href: modelPath },
+    ...(yearPath ? [{ label: String(car.year), href: yearPath }] : []),
   ];
 
   return (

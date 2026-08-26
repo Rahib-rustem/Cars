@@ -45,15 +45,18 @@ export async function CatalogHubView({
   const t = await getServerT(locale);
   const localizedBase = withLocale(locale, basePath);
 
-  const introKey = hub.modelName
-    ? 'seo.hub.model.intro'
-    : hub.makeName
-      ? 'seo.hub.make.intro'
-      : 'seo.hub.city.intro';
+  const introKey = hub.year
+    ? 'seo.hub.year.intro'
+    : hub.modelName
+      ? 'seo.hub.model.intro'
+      : hub.makeName
+        ? 'seo.hub.make.intro'
+        : 'seo.hub.city.intro';
   const introParams = {
     make: hub.makeName ?? '',
     model: hub.modelName ?? '',
     city: hub.name,
+    year: String(hub.year ?? ''),
     count: String(hub.count),
   };
   const cheapest = cheapestListedPrice(carsPage.content);
