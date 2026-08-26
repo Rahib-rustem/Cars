@@ -2,12 +2,16 @@
 
 import * as React from 'react';
 import { cn } from '../cn';
-import { ClockIcon } from './icons';
+import { CalendarIcon, ClockIcon } from './icons';
 
 export interface WorkingHoursPickerLabels {
   from: string;
   to: string;
   select: string;
+  /** Label for the "start day" select — mirrors `from`/`to` but for the day-of-week range. */
+  dayFrom: string;
+  /** Label for the "end day" select. */
+  dayTo: string;
   days: string[];
 }
 
@@ -25,12 +29,22 @@ const TIME_OPTIONS = Array.from({ length: 48 }, (_, i) => {
   return `${hours}:${minutes}`;
 });
 
-/** Monday-first week order — matches how "B.e-C" (Mon-Fri) style ranges read naturally in AZ. */
+/** Monday-first week order — matches how "Bazar ertəsi → Cümə" (Mon-Fri) style ranges read
+ * naturally in AZ. */
 const DAY_KEYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'] as const;
 type DayKey = (typeof DAY_KEYS)[number];
 
-/** Runs of selected days collapse into "First-Last" (contiguous) or "First, Third" (gaps),
- * e.g. Mon-Fri -> "B.e-C", Mon+Wed+Fri -> "B.e, Ç, C". */
+/** The picker originally wrote short abbreviations (B.e, Ç.a, Ç, C.a, C, Ş, B) before switching
+ * to full day names — kept only so values already saved in that shape still parse back into the
+ * right day chips instead of silently losing the selection. Never used for new output. */
+const LEGACY_AZ_DAY_ABBREVIATIONS = ['B.e', 'Ç.a', 'Ç', 'C.a', 'C', 'Ş', 'B'];
+
+/** A plain hyphen reads ambiguously once day names are full multi-word text (e.g. "Çərşənbə
+ * axşamı-Cümə axşamı") — an arrow makes the start/end of the range unmistakable at a glance. */
+const RANGE_ARROW = '→';
+
+/** Runs of selected days collapse into "First → Last" (contiguous) or "First, Third" (gaps),
+ * e.g. Mon-Fri -> "Bazar ertəsi → Cümə", Mon+Wed+Fri -> "Bazar ertəsi, Çərşənbə, Cümə". */
 function formatDays(days: DayKey[], dayLabels: string[]): string {
   const indices = days.map((d) => DAY_KEYS.indexOf(d)).sort((a, b) => a - b);
   const runs: [number, number][] = [];
@@ -40,16 +54,22 @@ function formatDays(days: DayKey[], dayLabels: string[]): string {
     else runs.push([i, i]);
   }
   return runs
-    .map(([start, end]) => (start === end ? dayLabels[start] : `${dayLabels[start]}-${dayLabels[end]}`))
+    .map(([start, end]) => (start === end ? dayLabels[start] : `${dayLabels[start]} ${RANGE_ARROW} ${dayLabels[end]}`))
     .join(', ');
 }
 
-/** Reverses formatDays: expands "B.e-C, Ş" back into the set of day keys it represents. */
+/** Reverses formatDays: expands "Bazar ertəsi → Cümə, Şənbə" (or a legacy value saved with the
+ * old hyphen-abbreviation shape, e.g. "B.e-C") back into the set of day keys it represents. */
 function parseDays(text: string, dayLabels: string[]): DayKey[] {
-  const labelToIndex = new Map(dayLabels.map((label, i) => [label, i]));
+  const labelToIndex = new Map<string, number>();
+  dayLabels.forEach((label, i) => labelToIndex.set(label, i));
+  LEGACY_AZ_DAY_ABBREVIATIONS.forEach((label, i) => {
+    if (!labelToIndex.has(label)) labelToIndex.set(label, i);
+  });
   const days = new Set<DayKey>();
   for (const part of text.split(',').map((p) => p.trim()).filter(Boolean)) {
-    const [fromLabel, toLabel] = part.split('-').map((p) => p.trim());
+    const rangeParts = part.includes(RANGE_ARROW) ? part.split(RANGE_ARROW) : part.split('-');
+    const [fromLabel, toLabel] = rangeParts.map((p) => p.trim());
     const fromIndex = labelToIndex.get(fromLabel);
     const toIndex = toLabel ? labelToIndex.get(toLabel) : fromIndex;
     if (fromIndex === undefined || toIndex === undefined) continue;
@@ -74,14 +94,24 @@ const selectClass =
   'h-11 min-w-0 flex-1 rounded-lg border-0 bg-transparent px-1 text-base text-gray-900 ' +
   'focus:outline-none focus:ring-0 sm:text-sm disabled:cursor-not-allowed disabled:text-gray-400';
 
+/** Widest span of a (possibly non-contiguous, from an older save) day set — a "from day/to day"
+ * pair of selects can only ever express one contiguous range, so loading collapses to its span. */
+function dayRangeIndices(days: DayKey[]): { fromIndex: number | null; toIndex: number | null } {
+  if (days.length === 0) return { fromIndex: null, toIndex: null };
+  const indices = days.map((d) => DAY_KEYS.indexOf(d));
+  return { fromIndex: Math.min(...indices), toIndex: Math.max(...indices) };
+}
+
 /**
- * Structured open/close time + day-of-week picker. Keeps from/to/days as local state so a
- * partial pick (e.g. days chosen but times not yet) stays visible without committing upstream
- * until the value is a complete "<days> | HH:MM - HH:MM" string.
+ * Structured day-range + open/close time picker. Both rows follow the same "from/to select"
+ * shape — days first (which days it's open), then hours — and keep local state so a partial
+ * pick doesn't commit upstream until the value is a complete "<days> | HH:MM - HH:MM" string.
  */
 export function WorkingHoursPicker({ value, onChange, disabled, error, labels }: WorkingHoursPickerProps) {
   const dayLabels = labels.days;
-  const [days, setDays] = React.useState<DayKey[]>(() => parse(value, dayLabels).days);
+  const initialRange = React.useMemo(() => dayRangeIndices(parse(value, dayLabels).days), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [fromDayIndex, setFromDayIndex] = React.useState<number | null>(initialRange.fromIndex);
+  const [toDayIndex, setToDayIndex] = React.useState<number | null>(initialRange.toIndex);
   const [from, setFrom] = React.useState(() => parse(value, dayLabels).from);
   const [to, setTo] = React.useState(() => parse(value, dayLabels).to);
 
@@ -92,10 +122,14 @@ export function WorkingHoursPicker({ value, onChange, disabled, error, labels }:
     [],
   );
 
-  function commit(nextDays: DayKey[], nextFrom: string, nextTo: string) {
-    setDays(nextDays);
+  function commit(nextFromDay: number | null, nextToDay: number | null, nextFrom: string, nextTo: string) {
+    setFromDayIndex(nextFromDay);
+    setToDayIndex(nextToDay);
     setFrom(nextFrom);
     setTo(nextTo);
+    const nextDays = nextFromDay != null && nextToDay != null
+      ? DAY_KEYS.slice(nextFromDay, nextToDay + 1)
+      : [];
     onChange(
       nextDays.length > 0 && nextFrom && nextTo
         ? `${formatDays(nextDays, dayLabels)} | ${nextFrom} - ${nextTo}`
@@ -103,35 +137,55 @@ export function WorkingHoursPicker({ value, onChange, disabled, error, labels }:
     );
   }
 
-  function toggleDay(day: DayKey) {
-    const next = days.includes(day) ? days.filter((d) => d !== day) : DAY_KEYS.filter((d) => d === day || days.includes(d));
-    commit(next, from, to);
+  function handleFromDayChange(raw: string) {
+    const idx = raw === '' ? null : Number(raw);
+    // Keep the range valid — an end day earlier in the week than the new start day makes no
+    // sense, so it follows the start day forward instead of silently going stale.
+    const nextToDay = idx != null && toDayIndex != null && toDayIndex < idx ? idx : toDayIndex;
+    commit(idx, nextToDay, from, to);
+  }
+
+  function handleToDayChange(raw: string) {
+    commit(fromDayIndex, raw === '' ? null : Number(raw), from, to);
   }
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="flex flex-wrap gap-1">
-        {DAY_KEYS.map((day, i) => {
-          const active = days.includes(day);
-          return (
-            <button
-              key={day}
-              type="button"
-              disabled={disabled}
-              onClick={() => toggleDay(day)}
-              aria-pressed={active}
-              className={cn(
-                'h-8 min-w-[2.25rem] rounded-md border px-2 text-xs font-medium transition-colors',
-                active
-                  ? 'border-primary-600 bg-primary-600 text-white'
-                  : 'border-gray-200 bg-white text-gray-600 hover:border-primary-300',
-                disabled && 'cursor-not-allowed opacity-60',
-              )}
-            >
+      <div
+        className={cn(
+          'flex items-center gap-1.5 rounded-xl border bg-white pl-3 pr-2 transition-colors',
+          error ? 'border-red-300' : 'border-gray-200 focus-within:border-primary-600',
+          disabled && 'bg-gray-50',
+        )}
+      >
+        <CalendarIcon size={16} className="shrink-0 text-gray-400" />
+        <select
+          aria-label={labels.dayFrom}
+          value={fromDayIndex ?? ''}
+          onChange={(e) => handleFromDayChange(e.target.value)}
+          disabled={disabled}
+          className={selectClass}
+        >
+          <option value="">{labels.select}</option>
+          {DAY_KEYS.map((_, i) => (
+            <option key={i} value={i}>{dayLabels[i]}</option>
+          ))}
+        </select>
+        <span className="shrink-0 text-gray-300">—</span>
+        <select
+          aria-label={labels.dayTo}
+          value={toDayIndex ?? ''}
+          onChange={(e) => handleToDayChange(e.target.value)}
+          disabled={disabled}
+          className={selectClass}
+        >
+          <option value="">{labels.select}</option>
+          {DAY_KEYS.map((_, i) => (
+            <option key={i} value={i} disabled={fromDayIndex != null && i < fromDayIndex}>
               {dayLabels[i]}
-            </button>
-          );
-        })}
+            </option>
+          ))}
+        </select>
       </div>
       <div
         className={cn(
@@ -144,7 +198,7 @@ export function WorkingHoursPicker({ value, onChange, disabled, error, labels }:
         <select
           aria-label={labels.from}
           value={from}
-          onChange={(e) => commit(days, e.target.value, to)}
+          onChange={(e) => commit(fromDayIndex, toDayIndex, e.target.value, to)}
           disabled={disabled}
           className={selectClass}
         >
@@ -155,7 +209,7 @@ export function WorkingHoursPicker({ value, onChange, disabled, error, labels }:
         <select
           aria-label={labels.to}
           value={to}
-          onChange={(e) => commit(days, from, e.target.value)}
+          onChange={(e) => commit(fromDayIndex, toDayIndex, from, e.target.value)}
           disabled={disabled}
           className={selectClass}
         >

@@ -1,8 +1,11 @@
 'use client';
 
+import { useMemo, useRef, useState } from 'react';
 import { Button, CitySelect, FloatingLabelInput, FloatingLabelSelect, cn } from '@/design-system';
 import { FUEL_TYPE_LABELS, fuelTypeKey } from '@cars/shared';
 import type { FuelType } from '@cars/types';
+import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
+import { ChevronDownIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { FilterSuggestInput } from './FilterSuggestInput';
@@ -11,7 +14,136 @@ import {
   type CarFilterValues,
 } from './carFilterUtils';
 
-/** Min/max pair — joined dual field with floating labels on the outline. */
+const YEAR_LIST_FLOOR = 1970;
+
+function yearOptions(): number[] {
+  const ceiling = new Date().getFullYear() + 1;
+  const years: number[] = [];
+  for (let y = ceiling; y >= YEAR_LIST_FLOOR; y--) years.push(y);
+  return years;
+}
+const YEAR_OPTIONS = yearOptions();
+
+/** One side of a year range: typeable like any number field, but also opens a scrollable
+ * dropdown of real years (narrowed live by whatever's typed) — same "type or pick" contract
+ * as `FilterSuggestInput`, just backed by a static list instead of an API search. */
+function YearComboField({
+  label,
+  value,
+  onChange,
+  roundedClass,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  roundedClass: string;
+}) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [highlight, setHighlight] = useState(0);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const filtered = useMemo(() => {
+    const query = value.trim();
+    if (!query) return YEAR_OPTIONS;
+    return YEAR_OPTIONS.filter((y) => String(y).startsWith(query));
+  }, [value]);
+
+  useDismissOnOutside(open, wrapRef, () => setOpen(false));
+
+  function pick(year: number) {
+    onChange(String(year));
+    setOpen(false);
+    inputRef.current?.blur();
+  }
+
+  return (
+    <div ref={wrapRef} className="relative min-w-0 flex-1">
+      <FloatingLabelInput
+        ref={inputRef}
+        type="text"
+        inputMode="numeric"
+        role="combobox"
+        aria-expanded={open}
+        aria-autocomplete="list"
+        autoComplete="off"
+        label={label}
+        value={value}
+        floatActive={open}
+        onChange={(e) => {
+          onChange(e.target.value.replace(/[^0-9]/g, '').slice(0, 4));
+          setOpen(true);
+          setHighlight(0);
+        }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={(e) => {
+          if (!open || filtered.length === 0) return;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setHighlight((h) => Math.min(h + 1, filtered.length - 1));
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setHighlight((h) => Math.max(h - 1, 0));
+          } else if (e.key === 'Enter' && filtered[highlight] != null) {
+            e.preventDefault();
+            pick(filtered[highlight]);
+          } else if (e.key === 'Escape') {
+            setOpen(false);
+          }
+        }}
+        className={cn('border-0 shadow-none focus:ring-0', roundedClass)}
+        rightIcon={
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            tabIndex={-1}
+            aria-label={label}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => setOpen((v) => !v)}
+            className="h-7 w-7 shadow-none hover:bg-transparent"
+          >
+            <ChevronDownIcon
+              size={14}
+              className={cn('text-gray-400 transition-transform duration-200', open && 'rotate-180')}
+            />
+          </Button>
+        }
+      />
+      {open && (
+        <ul
+          role="listbox"
+          className="absolute z-50 mt-1 max-h-60 w-full min-w-[6rem] overflow-auto rounded-xl border border-gray-200 bg-white py-1 shadow-lg"
+        >
+          {filtered.length === 0 ? (
+            <li className="px-3 py-2 text-xs text-gray-400">{t('listing.filters.suggestEmpty')}</li>
+          ) : (
+            filtered.map((year, index) => (
+              <li key={year} role="option" aria-selected={index === highlight}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onMouseEnter={() => setHighlight(index)}
+                  onClick={() => pick(year)}
+                  className={cn(
+                    'h-auto w-full justify-start rounded-none px-3 py-1.5 text-left text-sm shadow-none',
+                    index === highlight ? 'bg-primary-50 text-primary-800' : 'text-gray-800 hover:bg-gray-50',
+                  )}
+                >
+                  {year}
+                </Button>
+              </li>
+            ))
+          )}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** Min/max pair — joined dual field with floating labels on the outline. `variant="year"`
+ * swaps the plain number inputs for `YearComboField`s (type or pick from a real year list). */
 export function ConnectedRange({
   groupLabel,
   fromPlaceholder,
@@ -20,6 +152,7 @@ export function ConnectedRange({
   toValue,
   onFromChange,
   onToChange,
+  variant = 'number',
 }: {
   groupLabel: string;
   fromPlaceholder: string;
@@ -28,6 +161,7 @@ export function ConnectedRange({
   toValue: string;
   onFromChange: (v: string) => void;
   onToChange: (v: string) => void;
+  variant?: 'number' | 'year';
 }) {
   return (
     <div
@@ -35,26 +169,34 @@ export function ConnectedRange({
       role="group"
       aria-label={groupLabel}
     >
-      <FloatingLabelInput
-        type="number"
-        label={fromPlaceholder}
-        value={fromValue}
-        onChange={(e) => onFromChange(e.target.value)}
-        className="rounded-none rounded-l-[7px] border-0 shadow-none focus:ring-0"
-      />
+      {variant === 'year' ? (
+        <YearComboField label={fromPlaceholder} value={fromValue} onChange={onFromChange} roundedClass="rounded-none rounded-l-[7px]" />
+      ) : (
+        <FloatingLabelInput
+          type="number"
+          label={fromPlaceholder}
+          value={fromValue}
+          onChange={(e) => onFromChange(e.target.value)}
+          className="rounded-none rounded-l-[7px] border-0 shadow-none focus:ring-0"
+        />
+      )}
       <span
         className="flex shrink-0 items-center border-x border-gray-100 bg-gray-50 px-1.5 text-xs text-gray-400"
         aria-hidden
       >
         –
       </span>
-      <FloatingLabelInput
-        type="number"
-        label={toPlaceholder}
-        value={toValue}
-        onChange={(e) => onToChange(e.target.value)}
-        className="rounded-none rounded-r-[7px] border-0 shadow-none focus:ring-0"
-      />
+      {variant === 'year' ? (
+        <YearComboField label={toPlaceholder} value={toValue} onChange={onToChange} roundedClass="rounded-none rounded-r-[7px]" />
+      ) : (
+        <FloatingLabelInput
+          type="number"
+          label={toPlaceholder}
+          value={toValue}
+          onChange={(e) => onToChange(e.target.value)}
+          className="rounded-none rounded-r-[7px] border-0 shadow-none focus:ring-0"
+        />
+      )}
     </div>
   );
 }
@@ -330,6 +472,7 @@ export function PrimaryFilterFields({
               toValue={values.yearMax ?? ''}
               onFromChange={(v) => set('yearMin', v)}
               onToChange={(v) => set('yearMax', v)}
+              variant="year"
             />
           </div>
           <div className="col-span-2">
@@ -447,6 +590,7 @@ export function PrimaryFilterFields({
           toValue={values.yearMax ?? ''}
           onFromChange={(v) => set('yearMin', v)}
           onToChange={(v) => set('yearMax', v)}
+          variant="year"
         />
       </div>
     </div>

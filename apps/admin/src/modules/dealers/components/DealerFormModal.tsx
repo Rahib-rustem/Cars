@@ -543,6 +543,8 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                       from: t('dash.salon.form.hoursFrom'),
                       to: t('dash.salon.form.hoursTo'),
                       select: t('dash.salon.form.hoursSelect'),
+                      dayFrom: t('dash.salon.form.hoursDayFrom'),
+                      dayTo: t('dash.salon.form.hoursDayTo'),
                       days: [
                         t('dash.salon.form.hoursDay.mon'),
                         t('dash.salon.form.hoursDay.tue'),
