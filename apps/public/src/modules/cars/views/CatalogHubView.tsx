@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Car, Page, SeoLandingEntry } from '@cars/types';
 import { formatPrice } from '@cars/shared';
 import {
@@ -20,6 +21,8 @@ interface CatalogHubViewProps {
   basePath: string;
   breadcrumbs: { name: string; path: string }[];
   h1: string;
+  /** Crawlable sibling-hub links rendered under the results (make → models). */
+  relatedLinks?: ReactNode;
 }
 
 /** Real min price observed on the current page of listings — never invented/estimated. */
@@ -36,20 +39,24 @@ export async function CatalogHubView({
   basePath,
   breadcrumbs,
   h1,
+  relatedLinks,
 }: CatalogHubViewProps) {
   const locale = await getLocale();
   const t = await getServerT(locale);
   const localizedBase = withLocale(locale, basePath);
 
-  const introKey = hub.modelName
-    ? 'seo.hub.model.intro'
-    : hub.makeName
-      ? 'seo.hub.make.intro'
-      : 'seo.hub.city.intro';
+  const introKey = hub.year
+    ? 'seo.hub.year.intro'
+    : hub.modelName
+      ? 'seo.hub.model.intro'
+      : hub.makeName
+        ? 'seo.hub.make.intro'
+        : 'seo.hub.city.intro';
   const introParams = {
     make: hub.makeName ?? '',
     model: hub.modelName ?? '',
     city: hub.name,
+    year: String(hub.year ?? ''),
     count: String(hub.count),
   };
   const cheapest = cheapestListedPrice(carsPage.content);
@@ -82,6 +89,7 @@ export async function CatalogHubView({
           items={localizedCrumbs}
           ariaLabel={t('nav.breadcrumb')}
           className="mb-4"
+          showHomeIcon={false}
         />
 
         <header className="mb-6">
@@ -114,6 +122,8 @@ export async function CatalogHubView({
           isLast={carsPage.last}
           hrefForPage={hrefForPage}
         />
+
+        {relatedLinks}
       </div>
     </>
   );

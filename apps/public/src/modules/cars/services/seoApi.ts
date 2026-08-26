@@ -29,6 +29,46 @@ export const seoApi = {
     });
   },
 
+  /** Model hubs of one make — powers the crawlable mesh on hub pages. */
+  getMakeModels(makeSlug: string): Promise<SeoLandingEntry[]> {
+    return serverApiGet<SeoLandingEntry[]>(
+      `/seo/hubs/make/${encodeURIComponent(makeSlug)}/models`,
+      {
+        tags: [CACHE_TAGS.cars, CACHE_TAGS.hubMake(makeSlug), CACHE_TAGS.seoHubs],
+      },
+    );
+  },
+
+  getModelYearHub(makeSlug: string, modelSlug: string, year: string): Promise<SeoLandingEntry> {
+    return serverApiGet<SeoLandingEntry>(
+      `/seo/hubs/make/${encodeURIComponent(makeSlug)}/${encodeURIComponent(modelSlug)}/${encodeURIComponent(year)}`,
+      {
+        tags: [
+          CACHE_TAGS.cars,
+          CACHE_TAGS.hubMake(makeSlug),
+          CACHE_TAGS.hubModel(makeSlug, modelSlug),
+          CACHE_TAGS.hubYear(makeSlug, modelSlug, year),
+          CACHE_TAGS.seoHubs,
+        ],
+      },
+    );
+  },
+
+  /** Year hubs of one make + model — powers the crawlable mesh on the model hub and sibling year hubs. */
+  getModelYears(makeSlug: string, modelSlug: string): Promise<SeoLandingEntry[]> {
+    return serverApiGet<SeoLandingEntry[]>(
+      `/seo/hubs/make/${encodeURIComponent(makeSlug)}/${encodeURIComponent(modelSlug)}/years`,
+      {
+        tags: [
+          CACHE_TAGS.cars,
+          CACHE_TAGS.hubMake(makeSlug),
+          CACHE_TAGS.hubModel(makeSlug, modelSlug),
+          CACHE_TAGS.seoHubs,
+        ],
+      },
+    );
+  },
+
   getPopularHubs(): Promise<SeoHubsData> {
     return serverApiGet<SeoHubsData>('/seo/hubs', {
       tags: [CACHE_TAGS.cars, CACHE_TAGS.seoHubs],

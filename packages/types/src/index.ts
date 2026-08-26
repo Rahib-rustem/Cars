@@ -387,12 +387,14 @@ export interface SeoLandingEntry {
   makeSlug?: string | null;
   modelName?: string | null;
   modelSlug?: string | null;
+  year?: number | null;
 }
 
 export interface SeoLandingsData {
   makes: SeoLandingEntry[];
   models: SeoLandingEntry[];
   cities: SeoLandingEntry[];
+  years: SeoLandingEntry[];
 }
 
 export interface SeoHubsData {

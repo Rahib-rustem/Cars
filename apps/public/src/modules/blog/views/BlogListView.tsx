@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { formatShortDate } from '@cars/shared';
-import { blogPostPath, PATH_BLOG } from '@cars/shared/seo';
+import { blogPostPath } from '@cars/shared/seo';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { StaticPageShell } from '@/modules/info/components/StaticPageShell';
@@ -12,7 +12,7 @@ export function BlogListView({ posts }: { posts: BlogPost[] }) {
   const { t, locale } = useI18n();
 
   return (
-    <StaticPageShell pagePath={PATH_BLOG} title={t('blog.title')} subtitle={t('blog.subtitle')}>
+    <StaticPageShell title={t('blog.title')} subtitle={t('blog.subtitle')}>
       <ul className="flex flex-col gap-4">
         {posts.map((post) => (
           <li key={post.slug}>

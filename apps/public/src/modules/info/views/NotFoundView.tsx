@@ -19,10 +19,6 @@ export function NotFoundView() {
       hideSupport
       title={t('page.notFound.title')}
       subtitle={t('page.notFound.subtitle')}
-      breadcrumbs={[
-        { label: t('nav.home'), href: localizeHref(locale, '/') },
-        { label: t('page.notFound.title') },
-      ]}
     >
       <div className="rounded-xl border border-gray-100 bg-white p-8 text-center">
         <p className="text-6xl font-bold text-gray-200">404</p>

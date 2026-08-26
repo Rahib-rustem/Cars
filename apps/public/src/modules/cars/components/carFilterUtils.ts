@@ -2,7 +2,7 @@ import {
   PUBLIC_ORDER_LISTINGS_ENABLED,
   PUBLIC_SHOWROOM_PROGRAM_ENABLED,
 } from '@cars/shared/product';
-import { cityHubPath, makeHubPath, modelHubPath } from '@cars/shared/seo';
+import { cityHubPath, makeHubPath, modelHubPath, yearHubPath } from '@cars/shared/seo';
 
 export type CarFilterValues = Record<string, string>;
 
@@ -370,10 +370,22 @@ export function resolveFilterHref(basePath: string, values: CarFilterValues): st
   const make = cleaned.make;
   const model = cleaned.model;
   const location = cleaned.location;
+  const yearMin = cleaned.yearMin;
+  const yearMax = cleaned.yearMax;
   const keys = Object.keys(cleaned);
   const hubEligible = basePath === '/elanlar' || basePath === '/';
 
   if (hubEligible) {
+    if (
+      make &&
+      model &&
+      yearMin &&
+      yearMax &&
+      yearMin === yearMax &&
+      keys.every((k) => k === 'make' || k === 'model' || k === 'yearMin' || k === 'yearMax')
+    ) {
+      return yearHubPath(make, model, yearMin);
+    }
     if (make && model && keys.every((k) => k === 'make' || k === 'model')) {
       return modelHubPath(make, model);
     }
@@ -404,10 +416,22 @@ export function catalogQuerySeoPolicy(
   const make = cleaned.make;
   const model = cleaned.model;
   const location = cleaned.location;
+  const yearMin = cleaned.yearMin;
+  const yearMax = cleaned.yearMax;
   const keys = Object.keys(cleaned);
 
   if (keys.length === 0) {
     return { canonicalPath: defaultPath, index: true };
+  }
+  if (
+    make &&
+    model &&
+    yearMin &&
+    yearMax &&
+    yearMin === yearMax &&
+    keys.every((k) => k === 'make' || k === 'model' || k === 'yearMin' || k === 'yearMax')
+  ) {
+    return { canonicalPath: yearHubPath(make, model, yearMin), index: true };
   }
   if (make && model && keys.every((k) => k === 'make' || k === 'model')) {
     return { canonicalPath: modelHubPath(make, model), index: true };

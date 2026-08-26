@@ -41,9 +41,12 @@ const az = {
   'seo.hub.model.desc': '{{make}} {{model}}: {{count}} aktiv elan. İl, qiymət və yürüşə görə müqayisə edin.',
   'seo.hub.city.title': '{{city}} avtomobil elanları',
   'seo.hub.city.desc': '{{city}} şəhərində {{count}} aktiv avtomobil elanı.',
+  'seo.hub.year.title': '{{year}} {{make}} {{model}} satılır',
+  'seo.hub.year.desc': '{{year}} il buraxılışlı {{make}} {{model}}: {{count}} aktiv elan. Qiymət və yürüşə görə müqayisə edin.',
   'seo.hub.make.intro': '{{make}} markası üzrə hazırda {{count}} aktiv elan var. Bakıda və bölgələrdə yeni və işlənmiş {{make}} avtomobillərini qiymətə, ilə və yürüşə görə müqayisə edin.',
   'seo.hub.model.intro': '{{make}} {{model}} modeli üzrə hazırda {{count}} aktiv elan var. İl, qiymət və yürüşə görə filtrləyib özünüzə uyğun {{model}}-i tapın.',
   'seo.hub.city.intro': '{{city}} şəhərində hazırda {{count}} aktiv avtomobil elanı var. Bütün markalar arasından axtarış edin, satıcı ilə birbaşa əlaqə saxlayın.',
+  'seo.hub.year.intro': '{{year}} il buraxılışlı {{make}} {{model}} üzrə hazırda {{count}} aktiv elan var. Qiymət və yürüşə görə filtrləyib özünüzə uyğun {{model}}-i tapın.',
   'seo.hub.priceFrom': 'Qiymətlər {{price}}-dən başlayır.',
   'info.resources.title': 'Xarici resurslar',
   'info.resources.intro': 'Avtoline aşağıdakı resurslarda da təqdim olunur:',
@@ -52,6 +55,13 @@ const az = {
   'seo.hub.popularMakes': 'Populyar markalar',
   'seo.hub.popularModels': 'Populyar modellər',
   'seo.hub.popularCities': 'Populyar şəhərlər',
+  'seo.hub.modelsOfMake': '{{make}} modelləri',
+  'seo.hub.yearsOfModel': '{{model}} buraxılış illəri',
+  // `.one` / `.few` are CLDR plural variants — Azerbaijani keeps one form, but the
+  // keys must exist here because this file defines TranslationKey for all locales.
+  'seo.hub.count': '{{count}} elan',
+  'seo.hub.count.one': '{{count}} elan',
+  'seo.hub.count.few': '{{count}} elan',
 
 
   // ── Auth — general ────────────────────────────────────────────

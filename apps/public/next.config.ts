@@ -15,6 +15,11 @@ const azPathRedirects = [
     destination: '/elanlar/marka/:make/:model',
     permanent: true,
   },
+  {
+    source: '/cars/make/:make/:model/:year',
+    destination: '/elanlar/marka/:make/:model/:year',
+    permanent: true,
+  },
   { source: '/cars/city/:city', destination: '/elanlar/sheher/:city', permanent: true },
   { source: '/cars/:slug', destination: '/elanlar/:slug', permanent: true },
 
@@ -56,6 +61,7 @@ const azPathRewrites = [
   { source: '/elanlar/yarat', destination: '/cars/create' },
   { source: '/elanlar/marka/:make', destination: '/cars/make/:make' },
   { source: '/elanlar/marka/:make/:model', destination: '/cars/make/:make/:model' },
+  { source: '/elanlar/marka/:make/:model/:year', destination: '/cars/make/:make/:model/:year' },
   { source: '/elanlar/sheher/:city', destination: '/cars/city/:city' },
   { source: '/elanlar/:slug', destination: '/cars/:slug' },
 

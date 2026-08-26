@@ -6,8 +6,8 @@ export interface BreadcrumbItem {
   /** Visible label */
   label: string;
   /**
-   * Destination for this crumb. The last item is always rendered as the current
-   * page (not a link); its `href` is kept for JSON-LD / absolute URL builders.
+   * Destination for this crumb. When the last item is the current page it renders as
+   * text, but its `href` is still kept for JSON-LD / absolute URL builders.
    */
   href?: string;
 }
@@ -24,6 +24,13 @@ export interface BreadcrumbsProps {
   linkComponent?: ElementType;
   /** Show a small home icon on the first crumb when it has an href (default true). */
   showHomeIcon?: boolean;
+  /**
+   * Whether the last crumb is the current page (default true).
+   * Set to false when the trail ends on a parent category instead of the page
+   * itself (listing detail ends at the model hub) — the last crumb then stays a
+   * real link and no crumb claims `aria-current="page"`.
+   */
+  lastIsCurrent?: boolean;
 }
 
 /**
@@ -36,6 +43,7 @@ export function Breadcrumbs({
   className,
   linkComponent,
   showHomeIcon = true,
+  lastIsCurrent = true,
 }: BreadcrumbsProps) {
   if (items.length === 0) return null;
 
@@ -47,7 +55,8 @@ export function Breadcrumbs({
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           const isFirst = index === 0;
-          const showLink = Boolean(item.href) && !isLast;
+          const isCurrentPage = isLast && lastIsCurrent;
+          const showLink = Boolean(item.href) && !isCurrentPage;
 
           return (
             <li key={`${item.label}-${index}`} className="flex min-w-0 max-w-full items-center gap-1">
@@ -81,7 +90,7 @@ export function Breadcrumbs({
               ) : (
                 <span
                   className="inline-flex min-w-0 max-w-[14rem] items-center gap-1 truncate font-medium text-gray-900 sm:max-w-md"
-                  aria-current={isLast ? 'page' : undefined}
+                  aria-current={isCurrentPage ? 'page' : undefined}
                   title={item.label}
                 >
                   {isFirst && showHomeIcon && !item.href ? (

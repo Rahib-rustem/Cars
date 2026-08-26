@@ -56,7 +56,6 @@ export default async function CityHubPage({ params, searchParams }: PageProps) {
       basePath={hub.path}
       h1={h1}
       breadcrumbs={[
-        { name: t('nav.home'), path: '/' },
         { name: t('nav.cars'), path: '/elanlar' },
         { name: hub.name, path: hub.path },
       ]}

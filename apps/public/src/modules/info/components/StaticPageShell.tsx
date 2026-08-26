@@ -1,10 +1,8 @@
 'use client';
 
-import { INFO_PAGE_PATHS, type InfoPageId } from '@cars/shared/info';
 import { cn } from '@/design-system';
 import { SITE_SUPPORT_EMAIL } from '@cars/shared/seo';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { localizeHref } from '@/shared/i18n/localizeHref';
 import { Breadcrumbs, type BreadcrumbItem } from '@/shared/components/Breadcrumbs';
 
 interface StaticPageShellProps {
@@ -15,11 +13,10 @@ interface StaticPageShellProps {
   className?: string;
   wide?: boolean;
   document?: boolean;
-  /** Info page id — builds Home → current breadcrumbs */
-  pageId?: InfoPageId;
-  /** Override path when not using pageId (locale-less AZ path) */
-  pagePath?: string;
-  /** Fully custom trail (wins over pageId / pagePath) */
+  /**
+   * Trail for pages that sit under a real parent (e.g. blog post → blog). Top-level
+   * info pages pass nothing: their only crumb would link to the page itself.
+   */
   breadcrumbs?: BreadcrumbItem[];
   /** Hide support email line (e.g. 404) */
   hideSupport?: boolean;
@@ -33,21 +30,11 @@ export function StaticPageShell({
   className,
   wide = false,
   document = false,
-  pageId,
-  pagePath,
   breadcrumbs,
   hideSupport = false,
 }: StaticPageShellProps) {
-  const { t, locale } = useI18n();
-  const path = pagePath ?? (pageId ? INFO_PAGE_PATHS[pageId] : undefined);
-  const crumbs =
-    breadcrumbs ??
-    (path
-      ? [
-          { label: t('nav.home'), href: localizeHref(locale, '/') },
-          { label: title, href: localizeHref(locale, path) },
-        ]
-      : null);
+  const { t } = useI18n();
+  const crumbs = breadcrumbs?.length ? breadcrumbs : null;
 
   return (
     <div className={cn(document ? 'bg-white' : 'bg-gray-50')}>
@@ -58,6 +45,7 @@ export function StaticPageShell({
               items={crumbs}
               ariaLabel={t('nav.breadcrumb')}
               className="mb-5"
+              showHomeIcon={false}
             />
           ) : null}
           {!hideSupport && (

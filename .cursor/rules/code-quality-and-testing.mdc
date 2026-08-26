@@ -1,0 +1,51 @@
+---
+description: Clean, professional code backed by real tests — every case covered, not just the happy path
+alwaysApply: true
+---
+
+# Code quality & testing
+
+Complements `cars-platform-standards.mdc` (structure, i18n, design system). This rule is about
+correctness: **a change is not done until its cases are covered by tests that actually ran.**
+
+## Every change ships with tests
+
+| What changed | Test lives in |
+|---|---|
+| Backend service / controller / repository logic | `backend/src/test/java/com/cars/{domain}/*Test.java` (JUnit 5 + Mockito) |
+| Frontend hook, util, or component behaviour | co-located `*.test.ts` / `*.test.tsx` (Vitest) |
+| A user-visible journey | `apps/e2e/tests/{public,admin}/*.spec.ts` (Playwright) |
+
+A bug fix starts with a test that **fails before** the fix and passes after it.
+
+## Cover the cases, not just the happy path
+
+Walk this list on every change and test what applies:
+
+- happy path
+- empty / zero / missing data (no results, `null`, blank string)
+- boundaries (first, last, limit, limit + 1, pagination edges)
+- invalid or hostile input (wrong type, too long, unknown slug or id)
+- dependency failure (API error, timeout) → graceful degradation, never a crash
+- authorization (wrong role, another user's resource, unauthenticated)
+- locale-dependent logic → `az` + `en` + `ru`
+
+If a case is deliberately left untested, say so in the summary — never silently.
+
+## Clean code
+
+- Minimal diff; no dead code, commented-out blocks, or leftover debug logs
+- Names state intent; no `any`, no unchecked casts
+- Never swallow an error — log it with context or propagate it
+- Extract only real duplication; no speculative abstraction
+
+## Before calling a task done
+
+```bash
+npm run type-check && npm run lint && npm run test   # root (turbo)
+cd backend && mvn test                               # backend changes
+npm run test:e2e                                     # full user journeys
+```
+
+Actually run them and report the real output. Never state that a check passed without
+having executed it.

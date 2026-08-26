@@ -8,6 +8,8 @@ export const CACHE_TAGS = {
   car: (slug: string) => `car:${slug}`,
   hubMake: (makeSlug: string) => `hub:make:${makeSlug}`,
   hubModel: (makeSlug: string, modelSlug: string) => `hub:model:${makeSlug}/${modelSlug}`,
+  hubYear: (makeSlug: string, modelSlug: string, year: string | number) =>
+    `hub:year:${makeSlug}/${modelSlug}/${year}`,
   hubCity: (citySlug: string) => `hub:city:${citySlug}`,
   seoSitemap: 'seo:sitemap',
   seoHubs: 'seo:hubs',

@@ -304,6 +304,28 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """)
     List<Object[]> findModelLandingStats(@Param("status") CarStatus status);
 
+    /**
+     * Distinct stored make strings — used to resolve a hub slug back to its make
+     * without running the full landing aggregation.
+     */
+    @Query("""
+            SELECT DISTINCT c.make FROM Car c
+            WHERE c.status = :status AND c.make IS NOT NULL AND TRIM(c.make) <> ''
+            """)
+    List<String> findDistinctMakes(@Param("status") CarStatus status);
+
+    /** model, count, lastModified — scoped to one make for the make → model hub mesh */
+    @Query("""
+            SELECT c.model, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status
+              AND c.make = :make
+              AND c.model IS NOT NULL AND TRIM(c.model) <> ''
+            GROUP BY c.model
+            ORDER BY COUNT(c) DESC, c.model ASC
+            """)
+    List<Object[]> findModelLandingStatsByMake(@Param("make") String make, @Param("status") CarStatus status);
+
     /** location, count, lastModified */
     @Query("""
             SELECT c.location, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
@@ -313,4 +335,31 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             ORDER BY COUNT(c) DESC
             """)
     List<Object[]> findCityLandingStats(@Param("status") CarStatus status);
+
+    /** make, model, year, count, lastModified — every make/model/year combo, for the sitemap. */
+    @Query("""
+            SELECT c.make, c.model, c.year, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status
+              AND c.make IS NOT NULL AND TRIM(c.make) <> ''
+              AND c.model IS NOT NULL AND TRIM(c.model) <> ''
+              AND c.year IS NOT NULL
+            GROUP BY c.make, c.model, c.year
+            ORDER BY COUNT(c) DESC
+            """)
+    List<Object[]> findYearLandingStats(@Param("status") CarStatus status);
+
+    /** year, count, lastModified — scoped to one make + model for the model → year hub mesh. */
+    @Query("""
+            SELECT c.year, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status
+              AND c.make = :make
+              AND c.model = :model
+              AND c.year IS NOT NULL
+            GROUP BY c.year
+            ORDER BY c.year DESC
+            """)
+    List<Object[]> findYearLandingStatsByMakeAndModel(
+            @Param("make") String make, @Param("model") String model, @Param("status") CarStatus status);
 }

@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/seo")
 @RequiredArgsConstructor
@@ -40,6 +42,13 @@ public class SeoController {
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND, "make", makeSlug)));
     }
 
+    /** Model hubs of one make. The literal segment wins over {modelSlug} in Spring's
+     * pattern ranking, so this does not shadow the model hub endpoint below. */
+    @GetMapping("/hubs/make/{makeSlug}/models")
+    public ResponseEntity<List<SeoLandingEntry>> makeModels(@PathVariable String makeSlug) {
+        return ResponseEntity.ok(seoService.getModelsForMake(makeSlug));
+    }
+
     @GetMapping("/hubs/make/{makeSlug}/{modelSlug}")
     public ResponseEntity<SeoLandingEntry> modelHub(
             @PathVariable String makeSlug,
@@ -47,6 +56,27 @@ public class SeoController {
     ) {
         return ResponseEntity.ok(seoService.resolveModelHub(makeSlug, modelSlug)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND, "model", makeSlug + "/" + modelSlug)));
+    }
+
+    /** Year hubs of one make + model. The literal segment wins over {year} in Spring's
+     * pattern ranking, so this does not shadow the year hub endpoint below. */
+    @GetMapping("/hubs/make/{makeSlug}/{modelSlug}/years")
+    public ResponseEntity<List<SeoLandingEntry>> modelYears(
+            @PathVariable String makeSlug,
+            @PathVariable String modelSlug
+    ) {
+        return ResponseEntity.ok(seoService.getYearsForModel(makeSlug, modelSlug));
+    }
+
+    @GetMapping("/hubs/make/{makeSlug}/{modelSlug}/{year}")
+    public ResponseEntity<SeoLandingEntry> yearHub(
+            @PathVariable String makeSlug,
+            @PathVariable String modelSlug,
+            @PathVariable String year
+    ) {
+        return ResponseEntity.ok(seoService.resolveYearHub(makeSlug, modelSlug, year)
+                .orElseThrow(() -> ApiErrors.notFound(
+                        ErrorCode.RESOURCE_NOT_FOUND, "year", makeSlug + "/" + modelSlug + "/" + year)));
     }
 
     @GetMapping("/hubs/city/{citySlug}")

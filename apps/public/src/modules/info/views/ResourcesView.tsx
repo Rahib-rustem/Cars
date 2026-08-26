@@ -1,6 +1,5 @@
 'use client';
 
-import { PATH_RESOURCES } from '@cars/shared/seo';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { StaticPageShell } from '../components/StaticPageShell';
 
@@ -11,7 +10,7 @@ export function ResourcesView() {
   const { t } = useI18n();
 
   return (
-    <StaticPageShell pagePath={PATH_RESOURCES} title={t('info.resources.title')}>
+    <StaticPageShell title={t('info.resources.title')}>
       <p className="text-sm text-gray-600">{t('info.resources.intro')}</p>
       <ul className="mt-4 flex flex-col gap-2">
         {EXTERNAL_LISTINGS.map((item) => (

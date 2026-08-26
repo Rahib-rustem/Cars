@@ -96,7 +96,7 @@ Use `<JsonLd data={…} />` (supports one object or an array).
 | `Organization` + `WebSite` | Homepage |
 | `ItemList` | First page of listing results (home + `/elanlar`) |
 | `CollectionPage` + `BreadcrumbList` + `ItemList` | Make / model / city hubs |
-| `Car` + `BreadcrumbList` (Home→Cars→Make→Model→Listing) | Car detail |
+| `Car` + `BreadcrumbList` (Cars→Make→Model) | Car detail — the trail ends on the model hub, not the listing, so every crumb stays a crawlable link |
 | `FAQPage` | `/komek/tez-tez-verilen-suallar` |
 | `AutoDealer` | Dealer detail (ready in code; routes currently redirected) |
 
@@ -115,7 +115,8 @@ SearchAction on `WebSite` targets `/cars?make={search_term_string}` (catalog mak
 | Dates | `<time dateTime="…">` on listing cards and detail |
 | Auth | Auth chrome + `<main>`; `noindex` |
 | Footer mesh | Popular make / model / city hub links from `/api/seo/hubs` |
-| Breadcrumbs | `<nav aria-label>` + `<ol>`; current crumb `aria-current="page"` |
+| Hub mesh | `HubModelLinks` lists a make's model hubs (with ACTIVE counts) on the make hub and on sibling model hubs, from `/api/seo/hubs/make/{makeSlug}/models` |
+| Breadcrumbs | `<nav aria-label>` + `<ol>`; current crumb `aria-current="page"`. No trail starts at the homepage (the header logo already goes there), so `showHomeIcon={false}` everywhere. Top-level pages (`/elanlar`, info/legal, 404/500) render no trail at all — their only crumb would link to themselves. Listing detail also passes `lastIsCurrent={false}` |
 | Pagination | `<nav aria-label>` with `rel="prev|next"` on links |
 
 Do not nest `<main>` inside `<main>` (dashboard content uses `<section>`).

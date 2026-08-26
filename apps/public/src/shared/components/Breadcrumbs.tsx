@@ -16,6 +16,8 @@ interface BreadcrumbsProps {
   /** Emit Schema.org BreadcrumbList (default true when ≥2 items) */
   jsonLd?: boolean;
   showHomeIcon?: boolean;
+  /** False when the trail ends on a parent hub rather than the current page. */
+  lastIsCurrent?: boolean;
 }
 
 /** Next.js-aware breadcrumbs + optional JSON-LD for public SEO pages. */
@@ -25,6 +27,7 @@ export function Breadcrumbs({
   className,
   jsonLd = true,
   showHomeIcon = true,
+  lastIsCurrent = true,
 }: BreadcrumbsProps) {
   if (items.length === 0) return null;
 
@@ -43,6 +46,7 @@ export function Breadcrumbs({
         className={className}
         linkComponent={Link}
         showHomeIcon={showHomeIcon}
+        lastIsCurrent={lastIsCurrent}
       />
     </>
   );

@@ -124,6 +124,112 @@ public class SeoService {
                 .findFirst();
     }
 
+    /**
+     * Model hubs of a single make, for the crawlable mesh rendered on hub pages.
+     * Deliberately avoids {@link #buildLandings()}: that aggregates every make,
+     * model and city in the catalog, which is a lot of work (and payload) when the
+     * caller only needs one make's models.
+     */
+    @Transactional(readOnly = true)
+    public List<SeoLandingEntry> getModelsForMake(String makeSlug) {
+        String makeName = resolveMakeName(makeSlug);
+        if (makeName == null) {
+            return List.of();
+        }
+
+        List<SeoLandingEntry> models = new ArrayList<>();
+        for (Object[] row : carRepository.findModelLandingStatsByMake(makeName, CarStatus.ACTIVE)) {
+            String modelName = (String) row[0];
+            long count = (Long) row[1];
+            LocalDateTime updated = (LocalDateTime) row[2];
+            String modelSlug = slugService.toSlug(modelName);
+            if (isReservedHubSlug(modelSlug) || count < 1) continue;
+            models.add(SeoLandingEntry.model(
+                    makeName, makeSlug, modelName, modelSlug,
+                    "/elanlar/marka/" + makeSlug + "/" + modelSlug,
+                    count, updated
+            ));
+        }
+        return models;
+    }
+
+    /**
+     * Year hubs of a single make + model, for the crawlable mesh rendered on the model hub
+     * and on sibling year hub pages. Scoped query, same reasoning as {@link #getModelsForMake}.
+     */
+    @Transactional(readOnly = true)
+    public List<SeoLandingEntry> getYearsForModel(String makeSlug, String modelSlug) {
+        String makeName = resolveMakeName(makeSlug);
+        if (makeName == null) {
+            return List.of();
+        }
+        String modelName = resolveModelName(makeName, makeSlug, modelSlug);
+        if (modelName == null) {
+            return List.of();
+        }
+
+        List<SeoLandingEntry> years = new ArrayList<>();
+        for (Object[] row : carRepository.findYearLandingStatsByMakeAndModel(makeName, modelName, CarStatus.ACTIVE)) {
+            Integer year = (Integer) row[0];
+            long count = (Long) row[1];
+            LocalDateTime updated = (LocalDateTime) row[2];
+            if (count < 1) continue;
+            years.add(SeoLandingEntry.year(
+                    makeName, makeSlug, modelName, modelSlug, year,
+                    "/elanlar/marka/" + makeSlug + "/" + modelSlug + "/" + year,
+                    count, updated
+            ));
+        }
+        return years;
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<SeoLandingEntry> resolveYearHub(String makeSlug, String modelSlug, String yearRaw) {
+        Integer year = parseYear(yearRaw);
+        if (year == null) {
+            return Optional.empty();
+        }
+        return getYearsForModel(makeSlug, modelSlug).stream()
+                .filter(e -> year.equals(e.year()))
+                .findFirst();
+    }
+
+    private static Integer parseYear(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        try {
+            return Integer.valueOf(raw.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    /** Resolves a make slug back to its stored name — slugs are derived, not stored. */
+    private String resolveMakeName(String makeSlug) {
+        if (makeSlug == null || makeSlug.isBlank()) {
+            return null;
+        }
+        return carRepository.findDistinctMakes(CarStatus.ACTIVE).stream()
+                .filter(name -> makeSlug.equals(slugService.toSlug(name)))
+                .findFirst()
+                .orElse(null);
+    }
+
+    /** Resolves a model slug back to its stored name, scoped to one already-resolved make. */
+    private String resolveModelName(String makeName, String makeSlug, String modelSlug) {
+        if (modelSlug == null || modelSlug.isBlank()) {
+            return null;
+        }
+        for (Object[] row : carRepository.findModelLandingStatsByMake(makeName, CarStatus.ACTIVE)) {
+            String modelName = (String) row[0];
+            if (modelSlug.equals(slugService.toSlug(modelName))) {
+                return modelName;
+            }
+        }
+        return null;
+    }
+
     @Transactional(readOnly = true)
     public Optional<SeoLandingEntry> resolveCityHub(String citySlug) {
         if (citySlug == null || citySlug.isBlank()) {
@@ -171,7 +277,24 @@ public class SeoService {
             cities.add(SeoLandingEntry.city(name, slug, "/elanlar/sheher/" + slug, count, updated));
         }
 
-        return new SeoLandingsResponse(makes, models, cities);
+        List<SeoLandingEntry> years = new ArrayList<>();
+        for (Object[] row : carRepository.findYearLandingStats(CarStatus.ACTIVE)) {
+            String makeName = (String) row[0];
+            String modelName = (String) row[1];
+            Integer year = (Integer) row[2];
+            long count = (Long) row[3];
+            LocalDateTime updated = (LocalDateTime) row[4];
+            String makeSlug = slugService.toSlug(makeName);
+            String modelSlug = slugService.toSlug(modelName);
+            if (isReservedHubSlug(makeSlug) || isReservedHubSlug(modelSlug) || count < 1) continue;
+            years.add(SeoLandingEntry.year(
+                    makeName, makeSlug, modelName, modelSlug, year,
+                    "/elanlar/marka/" + makeSlug + "/" + modelSlug + "/" + year,
+                    count, updated
+            ));
+        }
+
+        return new SeoLandingsResponse(makes, models, cities, years);
     }
 
     /** Structural segments under /elanlar — never treat as make/model/city hub slugs. */

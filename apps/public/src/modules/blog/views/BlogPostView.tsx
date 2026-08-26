@@ -25,7 +25,6 @@ export function BlogPostView({ post }: { post: BlogPost }) {
       <StaticPageShell
         title={post.title}
         breadcrumbs={[
-          { label: t('nav.home'), href: localizeHref(locale, '/') },
           { label: t('blog.title'), href: localizeHref(locale, PATH_BLOG) },
           { label: post.title, href: localizeHref(locale, blogPostPath(post.slug)) },
         ]}
