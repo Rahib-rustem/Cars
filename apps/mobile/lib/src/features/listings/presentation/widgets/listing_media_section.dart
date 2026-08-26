@@ -98,6 +98,7 @@ class ListingMediaSection extends StatelessWidget {
         // separately "below" the guides the way a standalone button row
         // would read.
         Wrap(
+          alignment: WrapAlignment.center,
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: [
