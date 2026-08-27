@@ -19,14 +19,6 @@ export const BODY_TYPE_OPTIONS = [
   { value: 'Furqon', labelKey: 'listing.filters.bodyVan' },
 ] as const;
 
-export const SORT_OPTIONS = [
-  { value: 'createdAt,desc', labelKey: 'listing.filters.sortNewest' },
-  { value: 'price,asc', labelKey: 'listing.filters.sortPriceAsc' },
-  { value: 'price,desc', labelKey: 'listing.filters.sortPriceDesc' },
-  { value: 'year,desc', labelKey: 'listing.filters.sortYearDesc' },
-  { value: 'mileage,asc', labelKey: 'listing.filters.sortMileageAsc' },
-] as const;
-
 /** Hamısı / Satışdadır / Sifarişlə — URL uses availableByOrder=true|false */
 export const AVAILABILITY_OPTIONS = [
   { value: '', labelKey: 'listing.filters.availabilityAll' },
@@ -113,6 +105,11 @@ export function buildSearchParams(values: CarFilterValues): URLSearchParams {
       val.split(',').map((s) => s.trim()).filter(Boolean).forEach((extra) => {
         params.append('extras', extra);
       });
+      return;
+    }
+    if (key === 'engineSizeMin' || key === 'engineSizeMax') {
+      const cc = normalizeEngineSizeCc(val);
+      if (cc) params.set(key, cc);
       return;
     }
     params.set(key, val);
@@ -292,6 +289,71 @@ export function toggleExtraValue(current: string | undefined, extra: string): st
   return [...set].join(',');
 }
 
+/** Listings store extras as catalog names or ids — treat both as the same chip. */
+export function isExtraSelected(
+  selected: string[],
+  opt: { id: string; name: string },
+): boolean {
+  return selected.includes(opt.id) || selected.includes(opt.name);
+}
+
+/** URL uses the catalog name so search matches stored listing extras. */
+export function toggleExtraOption(
+  current: string | undefined,
+  opt: { id: string; name: string },
+): string {
+  const set = new Set(parseExtrasParam(current));
+  const selected = set.has(opt.id) || set.has(opt.name);
+  set.delete(opt.id);
+  set.delete(opt.name);
+  if (!selected && opt.name) set.add(opt.name);
+  return [...set].join(',');
+}
+
+/**
+ * Filter field is labelled sm³, listing create uses liters (e.g. 1.6).
+ * Values below 30 are treated as liters and converted to cc.
+ */
+export function normalizeEngineSizeCc(raw: string): string {
+  const n = Number(String(raw).trim().replace(',', '.'));
+  if (!Number.isFinite(n) || n <= 0) return '';
+  const cc = n < 30 ? Math.round(n * 1000) : Math.round(n);
+  return String(cc);
+}
+
+/** Keep a URL-selected value visible before catalog meta loads. */
+export function ensureSelectedOption(
+  options: { value: string; label: string }[],
+  selected: string | undefined,
+): { value: string; label: string }[] {
+  const v = selected?.trim();
+  if (!v || options.some((o) => o.value === v)) return options;
+  return [{ value: v, label: v }, ...options];
+}
+
+export function colorOptionsWithSelected(
+  catalog: { id: string; hex: string; label: string }[],
+  selected: string | undefined,
+): { id: string; hex: string; label: string }[] {
+  const v = selected?.trim();
+  if (!v || catalog.some((c) => c.label.toLowerCase() === v.toLowerCase())) return catalog;
+  return [{ id: '__selected', hex: '#9ca3af', label: v }, ...catalog];
+}
+
+export function extrasOptionsWithSelected<T extends { id: string; name: string }>(
+  catalog: T[],
+  selectedCsv: string | undefined,
+): Array<T | { id: string; name: string }> {
+  const selected = parseExtrasParam(selectedCsv);
+  const extras: Array<T | { id: string; name: string }> = [...catalog];
+  for (const token of selected) {
+    if (!extras.some((o) => o.id === token || o.name === token)) {
+      extras.push({ id: token, name: token });
+    }
+  }
+  return extras;
+}
+
 /** Normalize Next.js searchParams (string | string[]) into flat filter values. */
 export function normalizeFilterParams(
   raw: Record<string, string | string[] | undefined>,
@@ -340,12 +402,10 @@ export const ADVANCED_FILTER_KEYS = [
 ] as const;
 
 export function countAdvancedFilters(values: CarFilterValues): number {
-  let count = ADVANCED_FILTER_KEYS.filter((key) => {
+  return ADVANCED_FILTER_KEYS.filter((key) => {
     if (key === 'sellerType' && !PUBLIC_SHOWROOM_PROGRAM_ENABLED) return false;
     return Boolean(values[key]?.trim());
   }).length;
-  if (values.sort && values.sort !== 'createdAt,desc') count += 1;
-  return count;
 }
 
 /** Toggle a buyer-positive boolean filter stored as "true" | "false" in URL values. */
@@ -354,6 +414,35 @@ export function toggleFlagValue(
   whenOn: 'true' | 'false',
 ): string | undefined {
   return current === whenOn ? undefined : whenOn;
+}
+
+/** Flatten `URLSearchParams` into the record `normalizeFilterParams` expects (repeated keys → arrays). */
+export function recordFromSearchParams(
+  searchParams: Iterable<[string, string]>,
+): Record<string, string | string[] | undefined> {
+  const out: Record<string, string | string[]> = {};
+  for (const [key, value] of searchParams) {
+    const existing = out[key];
+    if (existing == null) {
+      out[key] = value;
+    } else if (Array.isArray(existing)) {
+      existing.push(value);
+    } else {
+      out[key] = [existing, value];
+    }
+  }
+  return out;
+}
+
+/** `''` = Hamısı (omit). `'false'` = Satışdadır. `'true'` = Sifarişlə. */
+export function applyAvailabilityFilter(
+  values: CarFilterValues,
+  availableByOrder: string,
+): CarFilterValues {
+  const next = { ...values };
+  if (!availableByOrder) delete next.availableByOrder;
+  else next.availableByOrder = availableByOrder;
+  return next;
 }
 
 /**

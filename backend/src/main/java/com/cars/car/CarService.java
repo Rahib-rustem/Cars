@@ -74,14 +74,20 @@ public class CarService {
             Pageable pageable
     ) {
         Boolean orderFilter = orderListingsEnabled ? availableByOrder : Boolean.FALSE;
+        java.util.List<java.util.List<String>> extraGroups =
+                extras == null || extras.isEmpty()
+                        ? null
+                        : vehicleCatalogService.extraSearchAliases(extras);
+        Integer engineMin = engineSizeMin;
+        Integer engineMax = engineSizeMax;
         Specification<Car> spec = CarSpecification.filter(
                 id,
                 make, model, yearMin, yearMax, priceMin, priceMax,
                 mileageMin, mileageMax,
                 fuelType, transmission, condition, bodyType, location,
                 orderFilter, creditAvailable, barterPossible,
-                color, drivetrain, engineSizeMin, engineSizeMax,
-                horsepowerMin, horsepowerMax, seats, marketId, sellerType, extras,
+                color, drivetrain, engineMin, engineMax,
+                horsepowerMin, horsepowerMax, seats, marketId, sellerType, extraGroups,
                 hasHit, painted, forParts, vinVerified, doors,
                 CarStatus.ACTIVE
         );

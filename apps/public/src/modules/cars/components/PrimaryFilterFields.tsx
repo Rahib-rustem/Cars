@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Button, CitySelect, FloatingLabelInput, FloatingLabelSelect, cn } from '@/design-system';
 import { FUEL_TYPE_LABELS, fuelTypeKey } from '@cars/shared';
+import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
 import type { FuelType } from '@cars/types';
 import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { ChevronDownIcon } from '@cars/ui/icons';
@@ -10,7 +11,9 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { FilterSuggestInput } from './FilterSuggestInput';
 import {
+  AVAILABILITY_OPTIONS,
   BODY_TYPE_OPTIONS,
+  applyAvailabilityFilter,
   type CarFilterValues,
 } from './carFilterUtils';
 
@@ -153,6 +156,7 @@ export function ConnectedRange({
   onFromChange,
   onToChange,
   variant = 'number',
+  className,
 }: {
   groupLabel: string;
   fromPlaceholder: string;
@@ -162,10 +166,14 @@ export function ConnectedRange({
   onFromChange: (v: string) => void;
   onToChange: (v: string) => void;
   variant?: 'number' | 'year';
+  className?: string;
 }) {
   return (
     <div
-      className="flex rounded-lg border border-gray-200 bg-white focus-within:border-primary-600 focus-within:ring-1 focus-within:ring-primary-600/40"
+      className={cn(
+        'flex rounded-lg border border-gray-200 bg-white focus-within:border-primary-600 focus-within:ring-1 focus-within:ring-primary-600/40',
+        className,
+      )}
       role="group"
       aria-label={groupLabel}
     >
@@ -209,6 +217,7 @@ export function FilterPillGroup({
   className,
   size = 'sm',
   spread = false,
+  ariaLabel,
 }: {
   options: { value: string; label: string }[];
   /** `undefined` = nothing highlighted (default “show all”); `''` = user chose “All”. */
@@ -218,11 +227,16 @@ export function FilterPillGroup({
   size?: 'sm' | 'md';
   /** Grow buttons evenly across available row width */
   spread?: boolean;
+  ariaLabel?: string;
 }) {
   return (
     <div
       role="group"
-      className={cn(spread ? 'flex min-w-0 flex-1 gap-1.5' : 'flex flex-wrap gap-1.5', className)}
+      aria-label={ariaLabel}
+      className={cn(
+        spread ? 'flex w-full min-w-0 gap-1.5' : 'flex flex-wrap gap-1.5',
+        className,
+      )}
     >
       {options.map((opt) => {
         const active = value === opt.value;
@@ -234,8 +248,8 @@ export function FilterPillGroup({
             onClick={() => onChange(opt.value)}
             className={cn(
               'rounded-lg font-semibold shadow-none',
-              size === 'md' ? 'h-10 px-4 text-xs' : 'h-10 px-3.5 text-xs',
-              spread ? 'min-w-0 flex-1 basis-0' : 'shrink-0',
+              size === 'md' ? 'h-10 px-2 text-xs' : 'h-10 px-1.5 text-xs',
+              spread ? 'min-w-0 flex-1 basis-0 justify-center' : 'shrink-0',
               active
                 ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
                 : 'border-gray-200 bg-white text-gray-700 hover:border-primary-200 hover:bg-primary-50/40',
@@ -256,18 +270,25 @@ export function SegmentedControl({
   onChange,
   className,
   size = 'md',
+  ariaLabel,
+  plain = false,
 }: {
   options: { value: string; label: string }[];
   value: string;
   onChange: (value: string) => void;
   className?: string;
   size?: 'md' | 'sm';
+  ariaLabel?: string;
+  /** Text tabs — no box or divider borders (header). */
+  plain?: boolean;
 }) {
   return (
     <div
       role="group"
+      aria-label={ariaLabel}
       className={cn(
-        'inline-flex h-10 w-full overflow-hidden rounded-lg border border-gray-200 bg-white',
+        'inline-flex overflow-hidden bg-transparent',
+        plain ? 'h-8 w-auto items-center gap-1' : 'h-10 w-full rounded-lg border border-gray-200 bg-white',
         className,
       )}
     >
@@ -280,12 +301,21 @@ export function SegmentedControl({
             variant="ghost"
             onClick={() => onChange(opt.value)}
             className={cn(
-              'relative h-full flex-1 rounded-none font-semibold shadow-none',
-              size === 'md' ? 'px-2 text-xs' : 'px-1.5 text-[11px]',
-              i > 0 && 'border-l border-gray-200',
+              'relative h-full font-semibold shadow-none',
+              plain
+                ? 'rounded-md px-2.5 text-sm whitespace-nowrap'
+                : cn(
+                    'flex-1 whitespace-nowrap rounded-none',
+                    size === 'md' ? 'px-2 text-xs' : 'px-1.5 text-[11px]',
+                    i > 0 && 'border-l border-gray-200',
+                  ),
               active
-                ? 'bg-primary-50 text-primary-800 hover:bg-primary-50'
-                : 'bg-white text-gray-700 hover:bg-primary-50/40',
+                ? plain
+                  ? 'bg-transparent text-primary-700 hover:bg-transparent hover:text-primary-800'
+                  : 'bg-primary-50 text-primary-800 hover:bg-primary-50'
+                : plain
+                  ? 'bg-transparent text-gray-500 hover:bg-transparent hover:text-gray-800'
+                  : 'bg-white text-gray-700 hover:bg-primary-50/40',
             )}
           >
             {opt.label}
@@ -328,6 +358,33 @@ export function FilterChipToggle({
     >
       {children}
     </Button>
+  );
+}
+
+/** Boxed Hamısı / Satışdadır / Sifarişlə — used in the mobile filter sheet. */
+export function AvailabilityFilterField({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (next: string) => void;
+}) {
+  const { t } = useI18n();
+  if (!PUBLIC_ORDER_LISTINGS_ENABLED) return null;
+
+  const options = AVAILABILITY_OPTIONS.map((o) => ({
+    value: o.value,
+    label: t(o.labelKey),
+  }));
+
+  return (
+    <SegmentedControl
+      value={value}
+      onChange={onChange}
+      options={options}
+      ariaLabel={t('listing.filters.availability')}
+      className="col-span-2"
+    />
   );
 }
 
@@ -419,6 +476,7 @@ export function PrimaryFilterFields({
             <FilterPillGroup
               spread
               size="md"
+              ariaLabel={t('car.condition')}
               value={values.condition}
               onChange={(v) => set('condition', v)}
               options={conditionOptions}
@@ -502,39 +560,29 @@ export function PrimaryFilterFields({
   }
 
   return (
-    <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <FilterSuggestInput
-          mode="make"
-          placeholder={t('car.make')}
-          value={values.make ?? ''}
-          onChange={(name) => {
-            setValues((prev) => {
-              const next: CarFilterValues = { ...prev, make: name };
-              if (prev.make !== name) delete next.model;
-              return next;
-            });
-          }}
-        />
-        <FilterSuggestInput
-          mode="model"
-          makeId={makeId}
-          disabled={!values.make?.trim()}
-          placeholder={
-            values.make?.trim() ? t('car.model') : t('listing.filters.selectMakeFirst')
-          }
-          value={values.model ?? ''}
-          onChange={(name) => set('model', name)}
-        />
-      </div>
-      <div>
-        <p className="mb-1.5 text-[13px] font-medium text-gray-700">{t('car.condition')}</p>
-        <FilterPillGroup
-          value={values.condition}
-          onChange={(v) => set('condition', v)}
-          options={conditionOptions}
-        />
-      </div>
+    <div className="grid grid-cols-2 gap-1.5">
+      <FilterSuggestInput
+        mode="make"
+        placeholder={t('car.make')}
+        value={values.make ?? ''}
+        onChange={(name) => {
+          setValues((prev) => {
+            const next: CarFilterValues = { ...prev, make: name };
+            if (prev.make !== name) delete next.model;
+            return next;
+          });
+        }}
+      />
+      <FilterSuggestInput
+        mode="model"
+        makeId={makeId}
+        disabled={!values.make?.trim()}
+        placeholder={
+          values.make?.trim() ? t('car.model') : t('listing.filters.selectMakeFirst')
+        }
+        value={values.model ?? ''}
+        onChange={(name) => set('model', name)}
+      />
       <CitySelect
         floatingLabel
         value={values.location ?? ''}
@@ -546,53 +594,67 @@ export function PrimaryFilterFields({
         loadFailedMessage={t('admin.cars.citiesLoadError')}
         clearable
       />
-      <div>
-        <p className="mb-1.5 text-[13px] font-medium text-gray-700">{t('car.price')}</p>
-        <ConnectedRange
-          groupLabel={t('car.price')}
-          fromPlaceholder={t('listing.filters.priceFrom')}
-          toPlaceholder={t('listing.filters.priceTo')}
-          fromValue={values.priceMin ?? ''}
-          toValue={values.priceMax ?? ''}
-          onFromChange={(v) => set('priceMin', v)}
-          onToChange={(v) => set('priceMax', v)}
-        />
-      </div>
-      <div className="flex flex-wrap gap-1.5">
-        <FilterChipToggle active={values.creditAvailable === 'true'} onClick={onToggleCredit}>
-          {t('listing.filters.credit')}
-        </FilterChipToggle>
-        <FilterChipToggle active={values.barterPossible === 'true'} onClick={onToggleBarter}>
-          {t('listing.filters.barter')}
-        </FilterChipToggle>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <FloatingLabelSelect
-          label={t('car.body')}
-          options={bodyOptions}
-          value={values.bodyType ?? ''}
-          onChange={(e) => set('bodyType', e.target.value)}
-        />
-        <FloatingLabelSelect
-          label={t('car.fuel')}
-          options={fuelOptions}
-          value={values.fuelType ?? ''}
-          onChange={(e) => set('fuelType', e.target.value)}
-        />
-      </div>
-      <div>
-        <p className="mb-1.5 text-[13px] font-medium text-gray-700">{t('listing.filters.year')}</p>
-        <ConnectedRange
-          groupLabel={t('listing.filters.year')}
-          fromPlaceholder={t('listing.filters.yearFrom')}
-          toPlaceholder={t('listing.filters.yearTo')}
-          fromValue={values.yearMin ?? ''}
-          toValue={values.yearMax ?? ''}
-          onFromChange={(v) => set('yearMin', v)}
-          onToChange={(v) => set('yearMax', v)}
-          variant="year"
-        />
-      </div>
+      <FilterPillGroup
+        spread
+        className="col-span-2"
+        ariaLabel={t('car.condition')}
+        value={values.condition}
+        onChange={(v) => set('condition', v)}
+        options={conditionOptions}
+      />
+      <FloatingLabelSelect
+        label={t('car.body')}
+        options={bodyOptions}
+        value={values.bodyType ?? ''}
+        onChange={(e) => set('bodyType', e.target.value)}
+      />
+      <FloatingLabelSelect
+        label={t('car.fuel')}
+        options={fuelOptions}
+        value={values.fuelType ?? ''}
+        onChange={(e) => set('fuelType', e.target.value)}
+      />
+      <ConnectedRange
+        className="col-span-2"
+        groupLabel={t('car.price')}
+        fromPlaceholder={t('listing.filters.priceFrom')}
+        toPlaceholder={t('listing.filters.priceTo')}
+        fromValue={values.priceMin ?? ''}
+        toValue={values.priceMax ?? ''}
+        onFromChange={(v) => set('priceMin', v)}
+        onToChange={(v) => set('priceMax', v)}
+      />
+      <ConnectedRange
+        className="col-span-2"
+        groupLabel={t('listing.filters.year')}
+        fromPlaceholder={t('listing.filters.yearFrom')}
+        toPlaceholder={t('listing.filters.yearTo')}
+        fromValue={values.yearMin ?? ''}
+        toValue={values.yearMax ?? ''}
+        onFromChange={(v) => set('yearMin', v)}
+        onToChange={(v) => set('yearMax', v)}
+        variant="year"
+      />
+      <AvailabilityFilterField
+        value={values.availableByOrder ?? ''}
+        onChange={(next) => setValues((prev) => applyAvailabilityFilter(prev, next))}
+      />
+      <FilterChipToggle
+        spread
+        className="w-full justify-center"
+        active={values.creditAvailable === 'true'}
+        onClick={onToggleCredit}
+      >
+        {t('listing.filters.credit')}
+      </FilterChipToggle>
+      <FilterChipToggle
+        spread
+        className="w-full justify-center"
+        active={values.barterPossible === 'true'}
+        onClick={onToggleBarter}
+      >
+        {t('listing.filters.barter')}
+      </FilterChipToggle>
     </div>
   );
 }

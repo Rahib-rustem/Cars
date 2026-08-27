@@ -1,8 +1,8 @@
 'use client';
 
+import { Suspense, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import type { ReactNode } from 'react';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { stripLocalePrefix } from '@cars/shared/seo/localeUrl';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -15,6 +15,7 @@ import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { useSalonCompanyName } from '@/modules/dashboard/hooks/useSalonCompanyName';
+import { AvailabilityHeaderControl } from '@/modules/cars/components/AvailabilityHeaderControl';
 import { formatAzPhoneDisplay } from '@/shared/utils/azPhone';
 
 /** Home + listing index share a continuous white chrome with the filter panel. */
@@ -80,18 +81,26 @@ export function Navbar() {
     <header
       className={cn('bg-white', listingChrome ? 'border-b-0' : 'border-b border-gray-200')}
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
+      <div className="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto] items-center gap-2 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
         {/* Visual size unchanged, tappable area expanded to ~44px via an invisible
             pseudo-element (vertical-only, avoids overlapping the switcher to its right) —
             see docs/SEO_TODO.md's mobile tap-target audit. */}
         <Link
           href={homeHref}
-          className="relative mr-2 flex shrink-0 items-center before:absolute before:-inset-y-2 before:inset-x-0 before:content-['']"
+          className="relative flex min-w-0 shrink-0 items-center justify-self-start before:absolute before:-inset-y-2 before:inset-x-0 before:content-['']"
           aria-label={t('nav.brand')}
         >
           <AvtolineLogo />
         </Link>
 
+        {/* Desktop only — the three labels do not fit in the mobile header bar. */}
+        <div className="hidden justify-self-center lg:block">
+          <Suspense fallback={null}>
+            <AvailabilityHeaderControl />
+          </Suspense>
+        </div>
+
+        <div className="col-start-2 flex min-w-0 items-center justify-end justify-self-end gap-2.5 sm:gap-3 lg:col-start-3">
         <LocaleSwitcher />
 
         {/* Grouped with the locale switcher (browsing-preference tools), not the right-side
@@ -110,7 +119,7 @@ export function Navbar() {
           </Link>
         </Button>
 
-        <nav className="ml-auto flex items-center gap-2.5 sm:gap-3" aria-label={t('nav.primary')}>
+        <nav className="flex items-center gap-2.5 sm:gap-3" aria-label={t('nav.primary')}>
           {/* authHint (cookie-based, available on first render) instead of `user` (resolves
               async after mount) — otherwise the bell mounts a beat late on every refresh,
               same flash `showAccount` already avoids for the avatar button below. */}
@@ -218,6 +227,7 @@ export function Navbar() {
             )}
           </div>
         </nav>
+        </div>
       </div>
     </header>
   );

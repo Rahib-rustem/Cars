@@ -12,28 +12,27 @@ import { Modal } from '@cars/ui/overlays';
 import { ColorSelect } from '@cars/ui/color-picker';
 import { ChevronDownIcon, FilterIcon, SearchIcon } from '@cars/ui/icons';
 import { vehicleCatalogApi } from '@/modules/dashboard/services/vehicleCatalogApi';
-import {
-  PUBLIC_ORDER_LISTINGS_ENABLED,
-  PUBLIC_SHOWROOM_PROGRAM_ENABLED,
-} from '@cars/shared/product';
+import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import {
   FilterChipToggle,
   PrimaryFilterFields,
   SegmentedControl,
 } from './PrimaryFilterFields';
 import {
-  AVAILABILITY_OPTIONS,
   DOOR_OPTIONS,
   POPULAR_MAKES_FALLBACK,
   SELLER_TYPE_OPTIONS,
-  SORT_OPTIONS,
   countActiveFilters,
   countAdvancedFilters,
+  colorOptionsWithSelected,
+  ensureSelectedOption,
+  extrasOptionsWithSelected,
   normalizeFilterParams,
   paramsKeyFrom,
   parseExtrasParam,
   resolveFilterHref,
-  toggleExtraValue,
+  isExtraSelected,
+  toggleExtraOption,
   toggleFlagValue,
   type CarFilterValues,
 } from './carFilterUtils';
@@ -60,6 +59,7 @@ function CompactRange({
   toValue,
   onFromChange,
   onToChange,
+  className,
 }: {
   groupLabel: string;
   fromPlaceholder: string;
@@ -68,10 +68,14 @@ function CompactRange({
   toValue: string;
   onFromChange: (v: string) => void;
   onToChange: (v: string) => void;
+  className?: string;
 }) {
   return (
     <div
-      className="flex min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white"
+      className={cn(
+        'flex min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white',
+        className,
+      )}
       role="group"
       aria-label={groupLabel}
     >
@@ -108,8 +112,8 @@ function AdvancedFiltersPanel({
   apply,
   meta,
   popularMakes,
-  sortValue,
   searchAction,
+  sheet = false,
 }: {
   values: CarFilterValues;
   set: (key: string, val: string) => void;
@@ -117,16 +121,29 @@ function AdvancedFiltersPanel({
   apply: (next?: CarFilterValues) => void;
   meta: VehicleMeta | null;
   popularMakes: string[];
-  sortValue: string;
   searchAction?: React.ReactNode;
+  /** Two-up sheet layout — pairs every control so a row never holds a single field. */
+  sheet?: boolean;
 }) {
   const { t } = useI18n();
   const selectedExtras = parseExtrasParam(values.extras);
-  const colorOptions = (meta?.colors ?? []).map((c) => ({ id: c.id, hex: c.hex, label: c.name }));
-  const drivetrainOptions = (meta?.gears ?? []).map((g) => ({ value: g.name, label: g.name }));
-  const marketOptions = (meta?.markets ?? []).map((m) => ({ value: m.id, label: m.name }));
-  const seatOptions = (meta?.seats ?? []).map((s) => ({ value: s.name, label: s.name }));
-  const extrasOptions = meta?.extras ?? [];
+  const colorOptions = colorOptionsWithSelected(
+    (meta?.colors ?? []).map((c) => ({ id: c.id, hex: c.hex, label: c.name })),
+    values.color,
+  );
+  const drivetrainOptions = ensureSelectedOption(
+    (meta?.gears ?? []).map((g) => ({ value: g.name, label: g.name })),
+    values.drivetrain,
+  );
+  const marketOptions = ensureSelectedOption(
+    (meta?.markets ?? []).map((m) => ({ value: m.id, label: m.name })),
+    values.marketId,
+  );
+  const seatOptions = ensureSelectedOption(
+    (meta?.seats ?? []).map((s) => ({ value: s.name, label: s.name })),
+    values.seats,
+  );
+  const extrasOptions = extrasOptionsWithSelected(meta?.extras ?? [], values.extras);
 
   const transmissionOptions = (Object.keys(TRANSMISSION_LABELS) as Transmission[]).map((v) => ({
     value: v,
@@ -151,21 +168,151 @@ function AdvancedFiltersPanel({
     });
   };
 
+  const idField = (
+    <FloatingLabelInput
+      type="number"
+      aria-label={t('listing.filters.id')}
+      label={t('listing.filters.id')}
+      value={values.id ?? ''}
+      onChange={(e) => set('id', e.target.value)}
+    />
+  );
+  const transmissionField = (
+    <FloatingLabelSelect
+      aria-label={t('car.transmission')}
+      label={t('car.transmission')}
+      options={transmissionOptions}
+      value={values.transmission ?? ''}
+      onChange={(e) => set('transmission', e.target.value)}
+    />
+  );
+  const drivetrainField = (
+    <FloatingLabelSelect
+      aria-label={t('car.drivetrain')}
+      label={t('car.drivetrain')}
+      options={drivetrainOptions}
+      value={values.drivetrain ?? ''}
+      onChange={(e) => set('drivetrain', e.target.value)}
+    />
+  );
+  const colorField = (
+    <ColorSelect
+      floatingLabel
+      aria-label={t('car.color')}
+      options={colorOptions}
+      value={values.color ?? ''}
+      onChange={(color) => set('color', color)}
+      placeholder={t('car.color')}
+      clearLabel={t('common.all')}
+    />
+  );
+  const doorsField = (
+    <FloatingLabelSelect
+      aria-label={t('car.doors')}
+      label={t('car.doors')}
+      options={DOOR_OPTIONS.map((d) => ({ value: d, label: d }))}
+      value={values.doors ?? ''}
+      onChange={(e) => set('doors', e.target.value)}
+    />
+  );
+  const seatsField = (
+    <FloatingLabelSelect
+      aria-label={t('car.seats')}
+      label={t('car.seats')}
+      options={seatOptions}
+      value={values.seats ?? ''}
+      onChange={(e) => set('seats', e.target.value)}
+    />
+  );
+  const marketField = (
+    <FloatingLabelSelect
+      aria-label={t('listing.filters.market')}
+      label={t('listing.filters.market')}
+      options={marketOptions}
+      value={values.marketId ?? ''}
+      onChange={(e) => set('marketId', e.target.value)}
+    />
+  );
+  const mileageField = (
+    <CompactRange
+      className="col-span-2"
+      groupLabel={t('listing.filters.rangeMileage')}
+      fromPlaceholder={t('listing.filters.mileageFrom')}
+      toPlaceholder={t('listing.filters.mileageTo')}
+      fromValue={values.mileageMin ?? ''}
+      toValue={values.mileageMax ?? ''}
+      onFromChange={(v) => set('mileageMin', v)}
+      onToChange={(v) => set('mileageMax', v)}
+    />
+  );
+  const engineField = (
+    <CompactRange
+      className="col-span-2"
+      groupLabel={t('listing.filters.rangeEngine')}
+      fromPlaceholder={t('listing.filters.engineFrom')}
+      toPlaceholder={t('listing.filters.engineTo')}
+      fromValue={values.engineSizeMin ?? ''}
+      toValue={values.engineSizeMax ?? ''}
+      onFromChange={(v) => set('engineSizeMin', v)}
+      onToChange={(v) => set('engineSizeMax', v)}
+    />
+  );
+  const powerField = (
+    <CompactRange
+      className="col-span-2"
+      groupLabel={t('listing.filters.rangePower')}
+      fromPlaceholder={t('listing.filters.powerFrom')}
+      toPlaceholder={t('listing.filters.powerTo')}
+      fromValue={values.horsepowerMin ?? ''}
+      toValue={values.horsepowerMax ?? ''}
+      onFromChange={(v) => set('horsepowerMin', v)}
+      onToChange={(v) => set('horsepowerMax', v)}
+    />
+  );
+  const sellerField =
+    sellerOptions.length > 0 ? (
+      <SegmentedControl
+        size="sm"
+        value={values.sellerType ?? ''}
+        onChange={(v) => set('sellerType', v)}
+        options={sellerOptions}
+      />
+    ) : null;
+
+  const chipClass = sheet ? 'w-full justify-center' : undefined;
+
   return (
     <div className="divide-y divide-gray-100">
-      <section className="pb-2.5">
+      <section className={sheet ? 'pb-2' : 'pb-2.5'}>
         <SectionTitle>{t('listing.filters.sectionHistory')}</SectionTitle>
-        <div className="flex flex-wrap gap-1">
-          <FilterChipToggle active={values.hasHit === 'false'} onClick={() => setFlag('hasHit', 'false')}>
+        <div className={sheet ? 'grid grid-cols-2 gap-1.5' : 'flex flex-wrap gap-1'}>
+          <FilterChipToggle
+            className={chipClass}
+            spread={sheet}
+            active={values.hasHit === 'false'}
+            onClick={() => setFlag('hasHit', 'false')}
+          >
             {t('listing.filters.noHit')}
           </FilterChipToggle>
-          <FilterChipToggle active={values.painted === 'false'} onClick={() => setFlag('painted', 'false')}>
+          <FilterChipToggle
+            className={chipClass}
+            spread={sheet}
+            active={values.painted === 'false'}
+            onClick={() => setFlag('painted', 'false')}
+          >
             {t('listing.filters.noPainted')}
           </FilterChipToggle>
-          <FilterChipToggle active={values.forParts === 'false'} onClick={() => setFlag('forParts', 'false')}>
+          <FilterChipToggle
+            className={chipClass}
+            spread={sheet}
+            active={values.forParts === 'false'}
+            onClick={() => setFlag('forParts', 'false')}
+          >
             {t('listing.filters.noForParts')}
           </FilterChipToggle>
           <FilterChipToggle
+            className={chipClass}
+            spread={sheet}
             active={values.vinVerified === 'true'}
             onClick={() => setFlag('vinVerified', 'true')}
           >
@@ -174,117 +321,45 @@ function AdvancedFiltersPanel({
         </div>
       </section>
 
-      {/* Selects + ranges share one grid: every row fills the full panel width,
-          5 equal columns on desktop keep fields short but labels fully visible. */}
-      <section className="py-2.5">
+      <section className={sheet ? 'py-2' : 'py-2.5'}>
         <SectionTitle>{t('listing.filters.sectionTech')}</SectionTitle>
-        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
-          <FloatingLabelInput
-            type="number"
-            aria-label={t('listing.filters.id')}
-            label={t('listing.filters.id')}
-            value={values.id ?? ''}
-            onChange={(e) => set('id', e.target.value)}
-          />
-          <FloatingLabelSelect
-            aria-label={t('car.transmission')}
-            label={t('car.transmission')}
-            options={transmissionOptions}
-            value={values.transmission ?? ''}
-            onChange={(e) => set('transmission', e.target.value)}
-          />
-          <FloatingLabelSelect
-            aria-label={t('car.drivetrain')}
-            label={t('car.drivetrain')}
-            options={drivetrainOptions}
-            value={values.drivetrain ?? ''}
-            onChange={(e) => set('drivetrain', e.target.value)}
-          />
-          <ColorSelect
-            floatingLabel
-            aria-label={t('car.color')}
-            options={colorOptions}
-            value={values.color ?? ''}
-            onChange={(color) => set('color', color)}
-            placeholder={t('car.color')}
-            clearLabel={t('common.all')}
-          />
-          <FloatingLabelSelect
-            aria-label={t('car.doors')}
-            label={t('car.doors')}
-            options={DOOR_OPTIONS.map((d) => ({ value: d, label: d }))}
-            value={values.doors ?? ''}
-            onChange={(e) => set('doors', e.target.value)}
-          />
-          <FloatingLabelSelect
-            aria-label={t('car.seats')}
-            label={t('car.seats')}
-            options={seatOptions}
-            value={values.seats ?? ''}
-            onChange={(e) => set('seats', e.target.value)}
-          />
-          <FloatingLabelSelect
-            aria-label={t('listing.filters.market')}
-            label={t('listing.filters.market')}
-            options={marketOptions}
-            value={values.marketId ?? ''}
-            onChange={(e) => set('marketId', e.target.value)}
-          />
-          <FloatingLabelSelect
-            aria-label={t('listing.filters.sort')}
-            label={t('listing.filters.sort')}
-            allowEmpty={false}
-            options={SORT_OPTIONS.map((o) => ({
-              value: o.value,
-              label: t(o.labelKey as Parameters<typeof t>[0]),
-            }))}
-            value={sortValue}
-            onChange={(e) => set('sort', e.target.value)}
-          />
-          <CompactRange
-            groupLabel={t('listing.filters.rangeMileage')}
-            fromPlaceholder={t('listing.filters.mileageFrom')}
-            toPlaceholder={t('listing.filters.mileageTo')}
-            fromValue={values.mileageMin ?? ''}
-            toValue={values.mileageMax ?? ''}
-            onFromChange={(v) => set('mileageMin', v)}
-            onToChange={(v) => set('mileageMax', v)}
-          />
-          <CompactRange
-            groupLabel={t('listing.filters.rangeEngine')}
-            fromPlaceholder={t('listing.filters.engineFrom')}
-            toPlaceholder={t('listing.filters.engineTo')}
-            fromValue={values.engineSizeMin ?? ''}
-            toValue={values.engineSizeMax ?? ''}
-            onFromChange={(v) => set('engineSizeMin', v)}
-            onToChange={(v) => set('engineSizeMax', v)}
-          />
-          <CompactRange
-            groupLabel={t('listing.filters.rangePower')}
-            fromPlaceholder={t('listing.filters.powerFrom')}
-            toPlaceholder={t('listing.filters.powerTo')}
-            fromValue={values.horsepowerMin ?? ''}
-            toValue={values.horsepowerMax ?? ''}
-            onFromChange={(v) => set('horsepowerMin', v)}
-            onToChange={(v) => set('horsepowerMax', v)}
-          />
-          {sellerOptions.length > 0 && (
-            <SegmentedControl
-              size="sm"
-              value={values.sellerType ?? ''}
-              onChange={(v) => set('sellerType', v)}
-              options={sellerOptions}
-            />
-          )}
-        </div>
+        {sheet ? (
+          <div className="grid grid-cols-2 gap-1.5 [&>*]:min-w-0">
+            {idField}
+            {transmissionField}
+            {drivetrainField}
+            {colorField}
+            {marketField}
+            {doorsField}
+            {seatsField}
+            {mileageField}
+            {engineField}
+            {powerField}
+            {sellerField}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+            {idField}
+            {transmissionField}
+            {drivetrainField}
+            {colorField}
+            {doorsField}
+            {seatsField}
+            {marketField}
+            {mileageField}
+            {engineField}
+            {powerField}
+            {sellerField}
+          </div>
+        )}
       </section>
 
       {extrasOptions.length > 0 && (
-        <section className="py-2.5">
+        <section className={sheet ? 'py-2' : 'py-2.5'}>
           <SectionTitle>{t('listing.filters.sectionExtras')}</SectionTitle>
-          <div className="flex flex-wrap gap-1">
+          <div className={sheet ? 'grid grid-cols-2 gap-1.5' : 'flex flex-wrap gap-1'}>
             {extrasOptions.map((opt) => {
-              const active = selectedExtras.includes(opt.id);
+              const active = isExtraSelected(selectedExtras, opt);
               return (
                 <Button
                   key={opt.id}
@@ -294,7 +369,7 @@ function AdvancedFiltersPanel({
                   onClick={() =>
                     setValues((prev) => {
                       const next = { ...prev };
-                      const extras = toggleExtraValue(prev.extras, opt.id);
+                      const extras = toggleExtraOption(prev.extras, opt);
                       if (extras) next.extras = extras;
                       else delete next.extras;
                       return next;
@@ -302,6 +377,7 @@ function AdvancedFiltersPanel({
                   }
                   className={cn(
                     'h-10 rounded-lg px-3 text-xs font-semibold shadow-none',
+                    sheet && 'w-full justify-center',
                     active
                       ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
                       : 'border-gray-200 hover:border-primary-200 hover:bg-primary-50/40',
@@ -318,7 +394,13 @@ function AdvancedFiltersPanel({
       <section className="pt-2.5">
         <SectionTitle>{t('listing.filters.popularMakes')}</SectionTitle>
         <div className="flex items-center gap-2">
-          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div
+            className={
+              sheet
+                ? 'grid min-w-0 flex-1 grid-cols-2 gap-1.5'
+                : 'flex min-w-0 flex-1 gap-1 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+            }
+          >
             {popularMakes.map((make) => (
               <Button
                 key={make}
@@ -332,7 +414,8 @@ function AdvancedFiltersPanel({
                   apply(next);
                 }}
                 className={cn(
-                  'h-10 shrink-0 rounded-lg px-3 text-xs font-semibold shadow-none',
+                  'h-10 rounded-lg px-3 text-xs font-semibold shadow-none',
+                  sheet ? 'w-full justify-center' : 'shrink-0',
                   values.make === make
                     ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
                     : 'border-gray-200 hover:border-primary-200 hover:bg-primary-50/40',
@@ -357,6 +440,7 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
   const [makeId, setMakeId] = useState('');
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileAdvancedOpen, setMobileAdvancedOpen] = useState(false);
   const [popularMakes, setPopularMakes] = useState<string[]>([...POPULAR_MAKES_FALLBACK]);
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
 
@@ -450,7 +534,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
   const reset = useCallback(() => {
     setValues({});
     setMakeId('');
-    setMobileOpen(false);
     router.push(localizeHref(locale, basePath));
   }, [basePath, locale, router]);
 
@@ -462,13 +545,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
     { value: 'NEW', label: t('listing.filters.conditionNew') },
     { value: 'USED', label: t('listing.filters.conditionUsed') },
   ];
-
-  const availabilityOptions = AVAILABILITY_OPTIONS.map((o) => ({
-    value: o.value,
-    label: t(o.labelKey as Parameters<typeof t>[0]),
-  }));
-
-  const sortValue = values.sort || 'createdAt,desc';
 
   const toggleCredit = () =>
     setValues((prev) => {
@@ -486,14 +562,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
       return next;
     });
 
-  const setAvailability = (v: string) =>
-    setValues((prev) => {
-      const next = { ...prev };
-      if (!v) delete next.availableByOrder;
-      else next.availableByOrder = v;
-      return next;
-    });
-
   const advancedPanelProps = {
     values,
     set,
@@ -501,7 +569,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
     apply,
     meta,
     popularMakes,
-    sortValue,
   } as const;
 
   return (
@@ -543,15 +610,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
 
           <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex min-w-0 flex-wrap items-center gap-3">
-              {PUBLIC_ORDER_LISTINGS_ENABLED && (
-                <SegmentedControl
-                  size="sm"
-                  className="w-auto min-w-[16rem]"
-                  value={values.availableByOrder ?? ''}
-                  onChange={setAvailability}
-                  options={availabilityOptions}
-                />
-              )}
               {!advancedOpen && (
                 <Button
                   type="button"
@@ -617,20 +675,20 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
           )}
         </form>
 
-        {/* Mobile — open sheet */}
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* Mobile — open sheet. Search lives inside the sheet, not next to this trigger. */}
+        <div className="lg:hidden">
           <Button
             type="button"
             variant="secondary"
-            className="flex-1"
+            className="w-full"
             leftIcon={<FilterIcon size={16} />}
-            onClick={() => setMobileOpen(true)}
+            onClick={() => {
+              setMobileAdvancedOpen(false);
+              setMobileOpen(true);
+            }}
           >
             {t('action.filter')}
             {activeCount > 0 ? ` (${activeCount})` : ''}
-          </Button>
-          <Button type="button" className="flex-1" leftIcon={<SearchIcon size={16} />} onClick={() => apply()}>
-            {t('listing.filters.showResults')}
           </Button>
         </div>
       </div>
@@ -641,8 +699,24 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
         title={t('listing.filters.mobileTitle')}
         className="max-h-[92dvh] max-w-lg"
         bodyClassName="px-4 py-4"
+        footerClassName="px-4 py-3"
+        footer={
+          <div className="flex gap-2">
+            <Button type="button" variant="secondary" className="flex-1" onClick={reset}>
+              {t('listing.filters.reset')}
+            </Button>
+            <Button
+              type="button"
+              className="flex-1"
+              leftIcon={<SearchIcon size={16} />}
+              onClick={() => apply()}
+            >
+              {t('action.search')}
+            </Button>
+          </div>
+        }
       >
-        <div className="space-y-4">
+        <div className="space-y-3">
           <PrimaryFilterFields
             values={values}
             makeId={makeId}
@@ -652,29 +726,33 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
             onToggleCredit={toggleCredit}
             onToggleBarter={toggleBarter}
           />
-          {PUBLIC_ORDER_LISTINGS_ENABLED && (
-            <div>
-              <p className="mb-1 text-[13px] font-medium text-gray-700">
-                {t('listing.filters.availability')}
-              </p>
-              <SegmentedControl
-                value={values.availableByOrder ?? ''}
-                onChange={setAvailability}
-                options={availabilityOptions}
-              />
+          {!mobileAdvancedOpen ? (
+            <Button
+              type="button"
+              variant="link"
+              size="sm"
+              onClick={() => setMobileAdvancedOpen(true)}
+              rightIcon={<ChevronDownIcon size={14} />}
+              className="h-auto px-0 text-sm font-semibold text-primary-700 no-underline shadow-none hover:text-primary-900"
+            >
+              {t('listing.filters.more')}
+              {advancedActiveCount > 0 ? ` · ${advancedActiveCount}` : ''}
+            </Button>
+          ) : (
+            <div className="space-y-3 border-t border-gray-100 pt-3">
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                onClick={() => setMobileAdvancedOpen(false)}
+                rightIcon={<ChevronDownIcon size={14} className="rotate-180" />}
+                className="h-auto px-0 text-sm font-semibold text-primary-700 no-underline shadow-none hover:text-primary-900"
+              >
+                {t('listing.filters.showCompact')}
+              </Button>
+              <AdvancedFiltersPanel {...advancedPanelProps} sheet />
             </div>
           )}
-          <div className="border-t border-gray-100 pt-4">
-            <AdvancedFiltersPanel {...advancedPanelProps} />
-          </div>
-        </div>
-        <div className="mt-6 flex gap-2 border-t border-gray-200 pt-4">
-          <Button type="button" variant="secondary" className="flex-1" onClick={reset}>
-            {t('listing.filters.reset')}
-          </Button>
-          <Button type="button" className="flex-1" onClick={() => apply()}>
-            {t('listing.filters.showResults')}
-          </Button>
         </div>
       </Modal>
     </section>

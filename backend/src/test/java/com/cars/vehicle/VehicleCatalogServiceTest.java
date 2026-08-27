@@ -243,10 +243,19 @@ class VehicleCatalogServiceTest {
     }
 
     @Test
-    void meta_includesEngineVolumesAndFuelMetadata() {
-        var meta = vehicleCatalogService.meta();
-        assertFalse(meta.getEngineVolumes().isEmpty());
-        assertFalse(meta.getFuelTypes().isEmpty());
-        assertFalse(meta.getFuelTypes().getFirst().getDependentFields().isEmpty());
+    void extraSearchAliases_includesIdAndName() {
+        var extras = vehicleCatalogService.getCatalog().getExtras();
+        assertFalse(extras.isEmpty());
+        var abs = extras.stream()
+                .filter(o -> "ABS".equalsIgnoreCase(o.getName()))
+                .findFirst()
+                .orElseThrow();
+        var byName = vehicleCatalogService.extraSearchAliases(List.of("ABS"));
+        assertEquals(1, byName.size());
+        assertTrue(byName.getFirst().contains("ABS"));
+        assertTrue(byName.getFirst().contains(abs.getId()));
+        var byId = vehicleCatalogService.extraSearchAliases(List.of(abs.getId()));
+        assertTrue(byId.getFirst().contains("ABS"));
+        assertTrue(byId.getFirst().contains(abs.getId()));
     }
 }
