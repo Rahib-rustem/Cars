@@ -4,6 +4,7 @@ import com.cars.car.CarCondition;
 import com.cars.car.CarService;
 import com.cars.car.CatalogSort;
 import com.cars.car.ContactPhoneRevealService;
+import com.cars.car.EngineSizeCc;
 import com.cars.car.FuelType;
 import com.cars.car.Transmission;
 import com.cars.location.CityResponse;
@@ -145,8 +146,8 @@ public class MobileCatalogController {
             @RequestParam(required = false) Boolean barterPossible,
             @RequestParam(required = false) String color,
             @RequestParam(required = false) String drivetrain,
-            @RequestParam(required = false) Integer engineSizeMin,
-            @RequestParam(required = false) Integer engineSizeMax,
+            @RequestParam(required = false) String engineSizeMin,
+            @RequestParam(required = false) String engineSizeMax,
             @RequestParam(required = false) Integer horsepowerMin,
             @RequestParam(required = false) Integer horsepowerMax,
             @RequestParam(required = false) Integer seats,
@@ -174,7 +175,7 @@ public class MobileCatalogController {
                 mileageMin, mileageMax,
                 fuelType, transmission, condition, bodyType, location,
                 availableByOrder, creditAvailable, barterPossible,
-                color, drivetrain, engineSizeMin, engineSizeMax,
+                color, drivetrain, EngineSizeCc.parse(engineSizeMin), EngineSizeCc.parse(engineSizeMax),
                 horsepowerMin, horsepowerMax, seats, marketId, sellerType, extras,
                 hasHit, painted, forParts, vinVerified, doors,
                 pageable

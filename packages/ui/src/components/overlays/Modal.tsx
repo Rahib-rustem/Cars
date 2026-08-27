@@ -12,11 +12,26 @@ export interface ModalProps {
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
+  overlayClassName?: string;
+  /** Pinned below the scrollable body — stays visible while content overflows. */
+  footer?: ReactNode;
+  footerClassName?: string;
   /** Accessible label when title is omitted */
   ariaLabel?: string;
 }
 
-export function Modal({ open, onClose, title, children, className, bodyClassName, ariaLabel }: ModalProps) {
+export function Modal({
+  open,
+  onClose,
+  title,
+  children,
+  className,
+  bodyClassName,
+  overlayClassName,
+  footer,
+  footerClassName,
+  ariaLabel,
+}: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,7 +51,10 @@ export function Modal({ open, onClose, title, children, className, bodyClassName
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      className={cn(
+        'fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4',
+        overlayClassName,
+      )}
       role="presentation"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -69,6 +87,11 @@ export function Modal({ open, onClose, title, children, className, bodyClassName
           </div>
         )}
         <div className={cn('min-h-0 flex-1 overflow-y-auto px-5 py-4', bodyClassName)}>{children}</div>
+        {footer != null ? (
+          <div className={cn('shrink-0 border-t border-gray-200 bg-white px-5 py-4', footerClassName)}>
+            {footer}
+          </div>
+        ) : null}
       </div>
     </div>,
     document.body,
