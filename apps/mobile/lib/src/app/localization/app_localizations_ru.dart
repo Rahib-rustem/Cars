@@ -336,6 +336,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailSeller => 'Продавец';
 
   @override
+  String get detailEstimatedPrice => 'Ориентировочная цена';
+
+  @override
   String get detailSellerPrivateFallback => 'Частное лицо';
 
   @override
@@ -404,6 +407,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailHasHit => 'Был в ДТП';
 
   @override
+  String get detailAccidentDamaged => 'После ДТП';
+
+  @override
   String get detailPainted => 'Перекрашен';
 
   @override
@@ -441,6 +447,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailForPartsWarning => 'Продаётся на запчасти';
+
+  @override
+  String get detailSafetyDepositWarning =>
+      'Не вносите задаток до осмотра автомобиля.';
 
   @override
   String get detailSoldBanner => 'Это объявление продано';

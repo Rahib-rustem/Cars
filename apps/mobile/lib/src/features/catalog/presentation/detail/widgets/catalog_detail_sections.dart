@@ -62,10 +62,10 @@ class CatalogDetailSpecifications extends StatelessWidget {
           // everything below it further down the page.
           final columns = constraints.maxWidth >= 600 ? 4 : 3;
           final width =
-              (constraints.maxWidth - AppSpacing.xs * (columns - 1)) / columns;
+              (constraints.maxWidth - AppSpacing.xxs * (columns - 1)) / columns;
           return Wrap(
-            spacing: AppSpacing.xs,
-            runSpacing: AppSpacing.xs,
+            spacing: AppSpacing.xxs,
+            runSpacing: AppSpacing.xxs,
             children: [
               for (final item in items)
                 SizedBox(
@@ -93,7 +93,27 @@ class CatalogDetailExtras extends StatelessWidget {
       child: Wrap(
         spacing: AppSpacing.xxs,
         runSpacing: AppSpacing.xxs,
-        children: [for (final extra in extras) Chip(label: Text(extra))],
+        children: [
+          for (final extra in extras)
+            Chip(
+              label: Text(extra),
+              labelStyle: Theme.of(context).textTheme.labelMedium,
+              backgroundColor: Theme.of(
+                context,
+              ).colorScheme.surfaceContainerLow.withValues(alpha: 0.65),
+              side: BorderSide(
+                color: Theme.of(
+                  context,
+                ).colorScheme.outlineVariant.withValues(alpha: 0.55),
+              ),
+              labelPadding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.xs,
+              ),
+              padding: EdgeInsets.zero,
+              visualDensity: VisualDensity.compact,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+        ],
       ),
     );
   }
@@ -128,8 +148,8 @@ class CatalogDetailHighlights extends StatelessWidget {
     ];
     if (chips.isEmpty) return const SizedBox.shrink();
     return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
+      spacing: AppSpacing.xs,
+      runSpacing: AppSpacing.xs,
       children: chips,
     );
   }
@@ -147,33 +167,71 @@ class _HighlightChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final primary = Theme.of(context).colorScheme.primary;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: primary.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(AppRadii.pill),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.xxs,
+    return CustomPaint(
+      foregroundPainter: _DottedPillBorderPainter(color: primary),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: primary.withValues(alpha: 0.025),
+          borderRadius: BorderRadius.circular(AppRadii.pill),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 14, color: primary),
-            const SizedBox(width: AppSpacing.xxs),
-            Text(
-              label,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: primary,
-                fontWeight: FontWeight.w600,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: AppSpacing.xxs,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 14, color: primary),
+              const SizedBox(width: AppSpacing.xxs),
+              Text(
+                label,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: primary,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _DottedPillBorderPainter extends CustomPainter {
+  const _DottedPillBorderPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          rect.deflate(0.75),
+          const Radius.circular(AppRadii.pill),
+        ),
+      );
+    final paint = Paint()
+      ..color = color.withValues(alpha: 0.38)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..strokeCap = StrokeCap.round;
+
+    for (final metric in path.computeMetrics()) {
+      const dot = 1.2;
+      const gap = 2.8;
+      for (double offset = 0; offset < metric.length; offset += dot + gap) {
+        canvas.drawPath(metric.extractPath(offset, offset + dot), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DottedPillBorderPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class CatalogDetailSection extends StatelessWidget {
@@ -191,8 +249,13 @@ class CatalogDetailSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: AppSpacing.sm),
+        Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: AppSpacing.xs),
         child,
       ],
     );
@@ -210,12 +273,12 @@ class _SpecificationTile extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(AppRadii.md),
+        borderRadius: BorderRadius.circular(AppRadii.sm),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.xs,
+          horizontal: AppSpacing.xs,
+          vertical: AppSpacing.xxs,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

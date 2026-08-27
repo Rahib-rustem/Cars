@@ -117,10 +117,15 @@ void main() {
       find.text('Mercedes-Benz GLE 450 4MATIC, 2.0 L, 2025 il, 12\u00a0000 km'),
       findsOneWidget,
     );
-    expect(find.text('125.000 AZN'), findsOneWidget);
+    expect(find.text('125.000 ₼'), findsOneWidget);
     expect(find.text('Xüsusiyyətlər'), findsOneWidget);
     expect(find.byIcon(Icons.favorite_border), findsOneWidget);
     expect(find.text('№ 42'), findsOneWidget);
+    expect(
+      find.text('Avtomobilə baxış keçirmədən beh verməyin.'),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
     await tester.tap(find.byTooltip('Elan nömrəsini kopyala'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.check), findsOneWidget);
@@ -213,6 +218,13 @@ void main() {
       // dedicated for-parts warning.
       expect(find.textContaining('128'), findsOneWidget);
       expect(find.text('Ehtiyat hissəsi üçün satılır'), findsOneWidget);
+
+      // Accident status stays compact until the user taps its icon.
+      expect(find.byIcon(Icons.car_crash_outlined), findsOneWidget);
+      expect(find.text('Qəzalı'), findsNothing);
+      await tester.tap(find.byIcon(Icons.car_crash_outlined));
+      await tester.pump();
+      expect(find.text('Qəzalı'), findsOneWidget);
 
       expect(tester.takeException(), isNull);
     },
@@ -390,10 +402,60 @@ void main() {
         theme: AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: CatalogDetailScreen(listingId: detail.id),
+        home: CatalogDetailScreen(
+          key: ValueKey(detail.id),
+          listingId: detail.id,
+        ),
       ),
     ),
   );
+
+  testWidgets('shows the matching symbol for AZN, USD, and EUR prices', (
+    tester,
+  ) async {
+    for (final entry in const [
+      ('AZN', '1.000 ₼'),
+      ('USD', r'1.000 $'),
+      ('EUR', '1.000 €'),
+    ]) {
+      await pumpSeller(
+        tester,
+        CatalogDetail(
+          id: entry.$1.hashCode,
+          make: 'BMW',
+          model: 'X5',
+          media: const [],
+          price: 1000,
+          currency: entry.$1,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(entry.$2), findsOneWidget);
+    }
+  });
+
+  testWidgets('marks a by-order listing price as estimated with a clock', (
+    tester,
+  ) async {
+    await pumpSeller(
+      tester,
+      const CatalogDetail(
+        id: 1001,
+        make: 'BMW',
+        model: 'X5',
+        media: [],
+        price: 95000,
+        currency: 'USD',
+        availableByOrder: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Təxmini qiymət'), findsOneWidget);
+    expect(find.text(r'95.000 $'), findsOneWidget);
+    expect(find.byIcon(Icons.schedule_rounded), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
     'a dealer listing shows the full company name, never trimmed to a '
@@ -538,6 +600,10 @@ void main() {
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
       expect(find.text('Profilə bax'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Qiymət razılaşma ilə')).dy,
+        lessThan(tester.getTopLeft(find.text('Profilə bax')).dy),
+      );
 
       await tester.ensureVisible(find.text('Profilə bax'));
       await tester.pumpAndSettle();
@@ -596,7 +662,7 @@ void main() {
         .widgetList<Text>(find.byType(Text))
         .where((text) => text.style?.decoration == TextDecoration.lineThrough);
     expect(struckThrough, hasLength(1));
-    expect(struckThrough.single.data, contains('AZN'));
+    expect(struckThrough.single.data, contains('₼'));
   });
 
   testWidgets(

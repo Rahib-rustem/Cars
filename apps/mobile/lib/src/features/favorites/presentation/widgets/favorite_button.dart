@@ -53,9 +53,20 @@ class FavoriteButton extends ConsumerWidget {
                 )
               : Icon(
                   favorite ? Icons.favorite : Icons.favorite_border,
-                  color: favorite
+                  color: galleryOverlay
+                      ? Colors.white
+                      : favorite
                       ? Theme.of(context).colorScheme.primary
                       : Theme.of(context).colorScheme.onSurface,
+                  shadows: galleryOverlay
+                      ? const [
+                          Shadow(
+                            color: Colors.black54,
+                            blurRadius: 3,
+                            offset: Offset(0, 1),
+                          ),
+                        ]
+                      : null,
                 ),
         ),
       ),

@@ -335,6 +335,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailSeller => 'Seller';
 
   @override
+  String get detailEstimatedPrice => 'Estimated price';
+
+  @override
   String get detailSellerPrivateFallback => 'Private';
 
   @override
@@ -403,6 +406,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailHasHit => 'In an accident';
 
   @override
+  String get detailAccidentDamaged => 'Accident damaged';
+
+  @override
   String get detailPainted => 'Repainted';
 
   @override
@@ -440,6 +446,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailForPartsWarning => 'Sold for parts';
+
+  @override
+  String get detailSafetyDepositWarning =>
+      'Do not pay a deposit before inspecting the vehicle.';
 
   @override
   String get detailSoldBanner => 'This listing has been sold';

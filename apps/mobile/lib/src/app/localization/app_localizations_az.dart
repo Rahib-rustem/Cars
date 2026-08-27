@@ -335,6 +335,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailSeller => 'Satıcı';
 
   @override
+  String get detailEstimatedPrice => 'Təxmini qiymət';
+
+  @override
   String get detailSellerPrivateFallback => 'Fərdi';
 
   @override
@@ -403,6 +406,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailHasHit => 'Zərbə olub';
 
   @override
+  String get detailAccidentDamaged => 'Qəzalı';
+
+  @override
   String get detailPainted => 'Rənglənib';
 
   @override
@@ -440,6 +446,10 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailForPartsWarning => 'Ehtiyat hissəsi üçün satılır';
+
+  @override
+  String get detailSafetyDepositWarning =>
+      'Avtomobilə baxış keçirmədən beh verməyin.';
 
   @override
   String get detailSoldBanner => 'Bu elan satılıb';

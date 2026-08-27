@@ -171,7 +171,7 @@ class _DetailContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final price = detail.price == null
         ? context.l10n.catalogPriceOnRequest
-        : '${NumberFormat.decimalPattern(context.l10n.localeName).format(detail.price)} ${detail.currency ?? ''}'
+        : '${NumberFormat.decimalPattern(context.l10n.localeName).format(detail.price)} ${_currencySymbol(detail.currency)}'
               .trim();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,11 +202,33 @@ class _DetailContent extends StatelessWidget {
           _SoldBanner(),
         ],
         const SizedBox(height: AppSpacing.sm),
-        Text(
-          _listingTitle(context, detail),
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Text(
+                _listingTitle(context, detail),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+            ),
+            if (detail.hasHit) ...[
+              const SizedBox(width: AppSpacing.xs),
+              Tooltip(
+                message: context.l10n.detailAccidentDamaged,
+                triggerMode: TooltipTriggerMode.tap,
+                child: SizedBox.square(
+                  dimension: 28,
+                  child: Icon(
+                    Icons.car_crash_outlined,
+                    size: 17,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ),
+            ],
+          ],
         ),
         if (detail.forParts) ...[
           const SizedBox(height: AppSpacing.xs),
@@ -216,7 +238,10 @@ class _DetailContent extends StatelessWidget {
             color: Theme.of(context).colorScheme.error,
           ),
         ],
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.sm),
+        _PriceSellerCard(detail: detail, price: price),
+        if (detail.dealerSlug?.trim().isNotEmpty ?? false)
+          const SizedBox(height: AppSpacing.sm),
         if (detail.dealerSlug?.trim().isNotEmpty ?? false)
           _SellerDealerCard(
             slug: detail.dealerSlug!.trim(),
@@ -226,9 +251,6 @@ class _DetailContent extends StatelessWidget {
             verified: detail.dealerVerified,
             repository: dealerRepository,
           ),
-        if (detail.dealerSlug?.trim().isNotEmpty ?? false)
-          const SizedBox(height: AppSpacing.sm),
-        _PriceSellerCard(detail: detail, price: price),
         if (detail.isSold) ...[
           const SizedBox(height: AppSpacing.sm),
           _MetaRow(
@@ -236,22 +258,24 @@ class _DetailContent extends StatelessWidget {
             text: context.l10n.detailSoldContactUnavailable,
           ),
         ],
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.sm),
         CatalogDetailSpecifications(detail: detail),
-        const SizedBox(height: AppSpacing.md),
-        CatalogDetailSection(
-          title: context.l10n.detailDescription,
-          child: Text(
-            detail.description?.trim().isNotEmpty ?? false
-                ? detail.description!.trim()
-                : context.l10n.detailNoDescription,
+        if (detail.description?.trim().isNotEmpty ?? false) ...[
+          const SizedBox(height: AppSpacing.sm),
+          CatalogDetailSection(
+            title: context.l10n.detailDescription,
+            child: Text(detail.description!.trim()),
           ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        CatalogDetailExtras(extras: detail.extras),
-        const SizedBox(height: AppSpacing.md),
+        ],
+        if (detail.extras.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.sm),
+          CatalogDetailExtras(extras: detail.extras),
+        ],
+        const SizedBox(height: AppSpacing.sm),
         CatalogSimilarListings(detail: detail, repository: repository),
-        const SizedBox(height: AppSpacing.xxl),
+        const SizedBox(height: AppSpacing.sm),
+        const _SafetyNotice(),
+        const SizedBox(height: AppSpacing.md),
       ],
     );
   }
@@ -275,6 +299,13 @@ class _DetailContent extends StatelessWidget {
       .truncate()
       .toString()
       .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '\u00a0');
+
+  String _currencySymbol(String? currency) => switch (currency?.toUpperCase()) {
+    null || 'AZN' => '₼',
+    'USD' => r'$',
+    'EUR' => '€',
+    final code => code,
+  };
 }
 
 class _ListingIdChip extends StatefulWidget {
@@ -330,6 +361,43 @@ class _ListingIdChipState extends State<_ListingIdChip> {
   );
 }
 
+class _SafetyNotice extends StatelessWidget {
+  const _SafetyNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final warningColor = colors.tertiary;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: warningColor.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: warningColor.withValues(alpha: 0.28)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.warning_amber_rounded, size: 18, color: warningColor),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(
+            child: Text(
+              context.l10n.detailSafetyDepositWarning,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _PriceSellerCard extends StatelessWidget {
   const _PriceSellerCard({required this.detail, required this.price});
 
@@ -340,91 +408,164 @@ class _PriceSellerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final isDealer = detail.dealerSlug?.trim().isNotEmpty ?? false;
+    final hasHighlights =
+        detail.creditAvailable || detail.barterPossible || detail.vinVerified;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        AppSpacing.sm,
+      ),
       decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(AppRadii.md),
-        border: Border.all(color: colors.outlineVariant),
-        boxShadow: [
-          BoxShadow(
-            color: colors.shadow.withValues(alpha: 0.06),
-            blurRadius: 16,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: colors.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(
+          color: colors.outlineVariant.withValues(alpha: 0.72),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            price,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: detail.isSold ? colors.onSurfaceVariant : colors.primary,
-              fontWeight: FontWeight.w800,
-              decoration: detail.isSold ? TextDecoration.lineThrough : null,
-            ),
-          ),
-          CatalogDetailHighlights(detail: detail),
-          if (!isDealer) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Divider(height: 1, color: colors.outlineVariant),
-            const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 17,
-                  backgroundColor: colors.surfaceContainerHighest,
-                  child: Icon(
-                    Icons.person_outline,
-                    size: 18,
-                    color: colors.onSurfaceVariant,
-                  ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                flex: 4,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (detail.availableByOrder) ...[
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.schedule_rounded,
+                            size: 14,
+                            color: colors.onSurfaceVariant,
+                          ),
+                          const SizedBox(width: AppSpacing.xxs),
+                          Flexible(
+                            child: Text(
+                              context.l10n.detailEstimatedPrice,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 1),
+                    ],
+                    Text(
+                      price,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: detail.isSold
+                                ? colors.onSurfaceVariant
+                                : colors.primary,
+                            fontWeight: FontWeight.w800,
+                            decoration: detail.isSold
+                                ? TextDecoration.lineThrough
+                                : null,
+                          ),
+                    ),
+                  ],
                 ),
+              ),
+              if (!isDealer) ...[
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
+                  flex: 5,
                   child: Row(
                     children: [
-                      Flexible(
-                        child: Text(
-                          detail.sellerDisplayName ??
-                              context.l10n.detailSellerPrivateFallback,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                      if (detail.dealerVerified) ...[
-                        const SizedBox(width: AppSpacing.xxs),
-                        Icon(Icons.verified, size: 16, color: colors.primary),
-                      ],
-                      if (detail.location?.trim().isNotEmpty ?? false) ...[
-                        const SizedBox(width: AppSpacing.xs),
-                        Text('·', style: TextStyle(color: colors.outline)),
-                        const SizedBox(width: AppSpacing.xs),
-                        Icon(
-                          Icons.location_on_outlined,
-                          size: 15,
+                      CircleAvatar(
+                        radius: 16,
+                        backgroundColor: colors.surfaceContainerHigh,
+                        child: Icon(
+                          Icons.person_outline,
+                          size: 18,
                           color: colors.onSurfaceVariant,
                         ),
-                        const SizedBox(width: 2),
-                        Flexible(
-                          child: Text(
-                            detail.location!.trim(),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: colors.onSurfaceVariant),
-                          ),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    detail.sellerDisplayName ??
+                                        context
+                                            .l10n
+                                            .detailSellerPrivateFallback,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleSmall
+                                        ?.copyWith(fontWeight: FontWeight.w700),
+                                  ),
+                                ),
+                                if (detail.dealerVerified) ...[
+                                  const SizedBox(width: AppSpacing.xxs),
+                                  Icon(
+                                    Icons.verified,
+                                    size: 15,
+                                    color: colors.primary,
+                                  ),
+                                ],
+                              ],
+                            ),
+                            if (detail.location?.trim().isNotEmpty ??
+                                false) ...[
+                              const SizedBox(height: 1),
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.location_on_outlined,
+                                    size: 14,
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                                  const SizedBox(width: AppSpacing.xxs),
+                                  Expanded(
+                                    child: Text(
+                                      detail.location!.trim(),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                            color: colors.onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ],
                         ),
-                      ],
+                      ),
                     ],
                   ),
                 ),
               ],
-            ),
+            ],
+          ),
+          if (hasHighlights) ...[
+            const SizedBox(height: AppSpacing.xs),
+            CatalogDetailHighlights(detail: detail),
           ],
         ],
       ),
@@ -446,9 +587,20 @@ class _MobileContactBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Material(
-      color: colors.surface.withValues(alpha: 0.97),
-      elevation: 12,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        border: Border(
+          top: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.72)),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(alpha: 0.055),
+            blurRadius: 12,
+            offset: const Offset(0, -3),
+          ),
+        ],
+      ),
       child: SafeArea(
         top: false,
         child: Padding(

@@ -736,6 +736,12 @@ abstract class AppLocalizations {
   /// **'Satıcı'**
   String get detailSeller;
 
+  /// No description provided for @detailEstimatedPrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Təxmini qiymət'**
+  String get detailEstimatedPrice;
+
   /// No description provided for @detailSellerPrivateFallback.
   ///
   /// In az, this message translates to:
@@ -868,6 +874,12 @@ abstract class AppLocalizations {
   /// **'Zərbə olub'**
   String get detailHasHit;
 
+  /// No description provided for @detailAccidentDamaged.
+  ///
+  /// In az, this message translates to:
+  /// **'Qəzalı'**
+  String get detailAccidentDamaged;
+
   /// No description provided for @detailPainted.
   ///
   /// In az, this message translates to:
@@ -945,6 +957,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Ehtiyat hissəsi üçün satılır'**
   String get detailForPartsWarning;
+
+  /// No description provided for @detailSafetyDepositWarning.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobilə baxış keçirmədən beh verməyin.'**
+  String get detailSafetyDepositWarning;
 
   /// No description provided for @detailSoldBanner.
   ///
