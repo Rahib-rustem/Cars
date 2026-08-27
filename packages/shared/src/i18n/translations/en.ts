@@ -20,6 +20,7 @@ const en: TranslationDictionary = {
   'nav.accountNameMissing': 'Name not set',
   'nav.notifications': 'Notifications',
   'nav.breadcrumb': 'Breadcrumb',
+  'nav.breadcrumbMore': 'Show full path',
   'nav.pagination': 'Pagination',
   'nav.brand':     'Avtoline',
   'nav.skipToContent': 'Skip to content',

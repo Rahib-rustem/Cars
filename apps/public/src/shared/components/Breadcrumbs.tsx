@@ -18,6 +18,13 @@ interface BreadcrumbsProps {
   showHomeIcon?: boolean;
   /** False when the trail ends on a parent hub rather than the current page. */
   lastIsCurrent?: boolean;
+  /**
+   * Accessible label for the mobile "…" collapse button (i18n `nav.breadcrumbMore`).
+   * A prop, not fetched here — this wrapper is imported directly by a Client Component
+   * (StaticPageShell), and pulling server-only `getServerT`/`next/headers` in here would
+   * break that boundary. Callers already hold their own `t`.
+   */
+  moreLabel?: string;
 }
 
 /** Next.js-aware breadcrumbs + optional JSON-LD for public SEO pages. */
@@ -28,6 +35,7 @@ export function Breadcrumbs({
   jsonLd = true,
   showHomeIcon = true,
   lastIsCurrent = true,
+  moreLabel,
 }: BreadcrumbsProps) {
   if (items.length === 0) return null;
 
@@ -47,6 +55,7 @@ export function Breadcrumbs({
         linkComponent={Link}
         showHomeIcon={showHomeIcon}
         lastIsCurrent={lastIsCurrent}
+        moreLabel={moreLabel}
       />
     </>
   );

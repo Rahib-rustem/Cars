@@ -90,6 +90,7 @@ export async function CatalogHubView({
           ariaLabel={t('nav.breadcrumb')}
           className="mb-4"
           showHomeIcon={false}
+          moreLabel={t('nav.breadcrumbMore')}
         />
 
         <header className="mb-6">

@@ -720,7 +720,7 @@ export function ListingPhotoGallery({
           {/* Outer frame: fixed height — full width of the shared-cap wrapper above.
               Arrows/counter/expand pin to ITS edges so they never move between photos. */}
           <div
-            className="relative w-full overflow-hidden rounded-2xl bg-gray-950"
+            className="relative isolate w-full overflow-hidden rounded-2xl bg-gray-100"
             style={{ height: 'var(--hero-h)' }}
           >
             {photos.map((photo, photoIndex) =>

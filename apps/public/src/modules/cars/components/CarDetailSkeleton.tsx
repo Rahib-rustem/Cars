@@ -9,7 +9,7 @@ export function CarDetailSkeleton() {
           <Skeleton className="h-4 w-20" />
           <Skeleton className="h-4 w-24" />
         </div>
-        <Skeleton className="h-6 w-24 rounded-full" />
+        <Skeleton className="hidden h-6 w-24 rounded-full lg:block" />
       </div>
 
       <div className="mb-6">
@@ -25,8 +25,9 @@ export function CarDetailSkeleton() {
               width: 'min(100%, calc(var(--hero-h) * 1.5), 640px)',
             }}
           >
-            <div style={{ height: 'var(--hero-h)' }}>
+            <div className="relative" style={{ height: 'var(--hero-h)' }}>
               <Skeleton className="h-full w-full rounded-2xl" />
+              <Skeleton className="absolute right-2 top-2 h-6 w-24 rounded-full lg:hidden" />
             </div>
             <div className="flex gap-0.5">
               {Array.from({ length: 9 }, (_, i) => (

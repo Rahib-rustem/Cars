@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { Button, Skeleton } from '@/design-system';
-import { ArrowLeftIcon, PhoneIcon } from '@cars/ui/icons';
+import { ArrowLeftIcon, PhoneIcon, XIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { InquiryChatThread } from './InquiryChatThread';
 import { InquiryChatComposer } from './InquiryChatComposer';
@@ -35,6 +35,9 @@ export interface InquiryChatPanelProps {
   dealerVerified?: boolean | null;
   unread?: boolean;
   onBack?: () => void;
+  /** Always-visible close (listing detail composer). Distinct from `onBack`, which is
+   * mobile-only and returns to the inquiry list on inbox pages. */
+  onClose?: () => void;
   emptyHint?: string;
   className?: string;
   variant?: 'page' | 'card';
@@ -68,6 +71,7 @@ export function InquiryChatPanel({
   phone,
   dealerSlug,
   onBack,
+  onClose,
   emptyHint,
   className = '',
   variant = 'card',
@@ -136,6 +140,18 @@ export function InquiryChatPanel({
               </Link>
             )}
           </div>
+          {onClose && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={onClose}
+              aria-label={t('action.close')}
+              className="-mr-1 mt-0.5 shrink-0"
+            >
+              <XIcon size={18} />
+            </Button>
+          )}
         </div>
 
         {phone && (

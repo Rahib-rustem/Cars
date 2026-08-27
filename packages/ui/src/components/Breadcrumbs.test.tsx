@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Breadcrumbs, type BreadcrumbItem } from './Breadcrumbs';
 
 const TRAIL: BreadcrumbItem[] = [
@@ -9,6 +9,34 @@ const TRAIL: BreadcrumbItem[] = [
   { label: 'BMW', href: '/elanlar/marka/bmw' },
   { label: '320', href: '/elanlar/marka/bmw/320' },
 ];
+
+const scrollWidthDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollWidth');
+const clientWidthDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
+
+/** jsdom never lays anything out, so scrollWidth/clientWidth are always 0 — stub them
+ * to simulate a trail that does (or doesn't) overflow its container. */
+function mockOverflow(scrollWidth: number, clientWidth: number) {
+  Object.defineProperty(HTMLElement.prototype, 'scrollWidth', { configurable: true, value: scrollWidth });
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: clientWidth });
+}
+
+function mockMatchMedia(matches: boolean) {
+  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+    matches,
+    media: query,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  })) as unknown as typeof window.matchMedia;
+}
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  if (scrollWidthDescriptor) Object.defineProperty(HTMLElement.prototype, 'scrollWidth', scrollWidthDescriptor);
+  if (clientWidthDescriptor) Object.defineProperty(HTMLElement.prototype, 'clientWidth', clientWidthDescriptor);
+});
 
 describe('Breadcrumbs', () => {
   it('marks the last crumb as the current page and leaves it unlinked', () => {
@@ -86,5 +114,64 @@ describe('Breadcrumbs', () => {
     render(<Breadcrumbs items={TRAIL} ariaLabel="Breadcrumb" linkComponent={NextLink} />);
 
     expect(screen.getByRole('link', { name: 'Elanlar' })).toHaveAttribute('data-router', 'next');
+  });
+
+  /**
+   * Wrapping to a second line, or scrolling, both read as broken on a narrow phone screen
+   * next to a sibling on the same row (e.g. the listing ID chip). Collapsing to
+   * first…last-two behind a "…" button is the established mobile pattern instead.
+   */
+  it('collapses to first…last-two crumbs when the trail overflows on a mobile viewport', () => {
+    mockMatchMedia(true);
+    mockOverflow(1000, 300);
+
+    render(<Breadcrumbs items={TRAIL} ariaLabel="Breadcrumb" lastIsCurrent={false} />);
+
+    expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual(['Ana səhifə', 'BMW', '320']);
+    expect(screen.queryByText('Elanlar')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /show full path/i })).toBeInTheDocument();
+  });
+
+  it('reveals the full trail once the collapse button is clicked', () => {
+    mockMatchMedia(true);
+    mockOverflow(1000, 300);
+
+    render(<Breadcrumbs items={TRAIL} ariaLabel="Breadcrumb" lastIsCurrent={false} />);
+    fireEvent.click(screen.getByRole('button', { name: /show full path/i }));
+
+    expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual([
+      'Ana səhifə',
+      'Elanlar',
+      'BMW',
+      '320',
+    ]);
+    expect(screen.queryByRole('button', { name: /show full path/i })).not.toBeInTheDocument();
+  });
+
+  /** Laptop/desktop must never engage the collapse, even if a trail were ever measured
+   * as overflowing there — collapsing is a mobile-only affordance. */
+  it('does not collapse on a non-mobile viewport even if the trail overflows', () => {
+    mockMatchMedia(false);
+    mockOverflow(1000, 300);
+
+    render(<Breadcrumbs items={TRAIL} ariaLabel="Breadcrumb" lastIsCurrent={false} />);
+
+    expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual([
+      'Ana səhifə',
+      'Elanlar',
+      'BMW',
+      '320',
+    ]);
+    expect(screen.queryByRole('button', { name: /show full path/i })).not.toBeInTheDocument();
+  });
+
+  it('does not collapse on mobile when the trail already fits', () => {
+    mockMatchMedia(true);
+    mockOverflow(300, 300);
+
+    render(<Breadcrumbs items={TRAIL} ariaLabel="Breadcrumb" lastIsCurrent={false} />);
+
+    expect(screen.getAllByRole('link')).toHaveLength(4);
+    expect(screen.queryByRole('button', { name: /show full path/i })).not.toBeInTheDocument();
   });
 });

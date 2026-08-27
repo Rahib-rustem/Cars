@@ -20,6 +20,7 @@ const az = {
   'nav.accountNameMissing': 'Ad göstərilməyib',
   'nav.notifications': 'Bildirişlər',
   'nav.breadcrumb': 'Naviqasiya',
+  'nav.breadcrumbMore': 'Tam yolu göstər',
   'nav.pagination': 'Səhifələmə',
   'nav.brand':     'Avtoline',
   'nav.skipToContent': 'Məzmuna keç',

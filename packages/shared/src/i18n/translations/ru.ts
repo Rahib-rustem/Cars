@@ -899,6 +899,7 @@ const ru: TranslationDictionary = {
   'nav.accountNameMissing': 'Имя не указано',
   'nav.notifications': 'Уведомления',
   'nav.breadcrumb': 'Навигация',
+  'nav.breadcrumbMore': 'Показать весь путь',
   'nav.pagination': 'Пагинация',
   'nav.brand':     'Avtoline',
 

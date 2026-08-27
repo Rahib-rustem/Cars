@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Button, ChatPanelSkeleton, Skeleton, cn } from '@/design-system';
+import { Button, Skeleton, cn } from '@/design-system';
 import { LocationIcon, MailIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -213,15 +213,48 @@ export function ContactSellerSection({
     return null;
   }
 
-  // Only while the composer is actually open — `loadingThread` also runs silently in the
-  // background on mount (to check for an existing thread) and again on every poll tick;
-  // gating on it alone made the collapsed card flip to this skeleton and back on every
-  // load, which read as the whole section flashing open-then-closed.
-  if (composerOpen && loadingThread) {
-    return <ChatPanelSkeleton className="rounded-2xl" />;
-  }
-
   if (!composerOpen) {
+    // Shared by both the inline row (desktop/tablet, where the sticky sidebar keeps it in
+    // view) and the fixed mobile bar below (narrow screens have no sticky sidebar, so the
+    // call/message actions would otherwise scroll out of reach) — same handlers, same markup,
+    // rendered twice so it never drifts between the two.
+    const actionButtons = (
+      <>
+        {displayPhone ? (
+          revealedPhone ? (
+            <Button size="md" variant="secondary" className="relative whitespace-nowrap before:absolute before:-inset-0.5 before:content-['']" asChild>
+              <a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a>
+            </Button>
+          ) : (
+            <Button
+              size="md"
+              variant="secondary"
+              className="relative whitespace-nowrap px-3 before:absolute before:-inset-0.5 before:content-['']"
+              isLoading={revealingPhone}
+              onClick={handleRevealPhone}
+            >
+              {t('car.contact.showPhone')}
+            </Button>
+          )
+        ) : null}
+        <Button
+          type="button"
+          size="md"
+          className={cn(
+            'relative before:absolute before:-inset-0.5 before:content-[\'\']',
+            sellerPhone ? 'whitespace-nowrap px-3' : 'w-full whitespace-nowrap',
+          )}
+          onClick={openComposer}
+        >
+          <MailIcon size={16} className="mr-2" />
+          {t('inquiry.message')}
+          {hasUnreadReply && (
+            <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500" />
+          )}
+        </Button>
+      </>
+    );
+
     return (
       <div
         className={cn(
@@ -262,41 +295,19 @@ export function ContactSellerSection({
           ) : null}
         </div>
         {phoneError && <p className="mt-2 text-xs text-red-600">{phoneError}</p>}
-        <div className={displayPhone ? 'mt-4 grid grid-cols-2 gap-2' : 'mt-4'}>
-          {displayPhone ? (
-            revealedPhone ? (
-              <Button size="md" variant="secondary" className="relative whitespace-nowrap before:absolute before:-inset-0.5 before:content-['']" asChild>
-                <a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a>
-              </Button>
-            ) : (
-              <Button
-                size="md"
-                variant="secondary"
-                className="relative whitespace-nowrap px-3 before:absolute before:-inset-0.5 before:content-['']"
-                isLoading={revealingPhone}
-                onClick={handleRevealPhone}
-              >
-                {t('car.contact.showPhone')}
-              </Button>
-            )
-          ) : (
-            null
-          )}
-          <Button
-            type="button"
-            size="md"
-            className={cn(
-              'relative before:absolute before:-inset-0.5 before:content-[\'\']',
-              sellerPhone ? 'whitespace-nowrap px-3' : 'w-full whitespace-nowrap',
-            )}
-            onClick={openComposer}
-          >
-            <MailIcon size={16} className="mr-2" />
-            {t('inquiry.message')}
-            {hasUnreadReply && (
-              <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-red-500" />
-            )}
-          </Button>
+        {/* lg:+ only — below that, the sidebar isn't sticky (see CarDetailView's grid),
+            so the actions live in the fixed mobile bar instead. */}
+        <div className={cn('mt-4 hidden lg:grid', displayPhone ? 'grid-cols-2 gap-2' : '')}>
+          {actionButtons}
+        </div>
+
+        {/* Fixed mobile action bar: the sticky sidebar (lg:sticky) keeps these actions in view
+            on desktop/tablet, but a single-column mobile layout has nothing to stick — without
+            this, call/message would scroll out of reach past the gallery and specs. */}
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm lg:hidden">
+          <div className={cn('mx-auto flex max-w-5xl gap-2', displayPhone ? 'grid grid-cols-2' : '')}>
+            {actionButtons}
+          </div>
         </div>
       </div>
     );
@@ -314,6 +325,7 @@ export function ContactSellerSection({
         onSend={handleSend}
         sending={status === AsyncStatus.LOADING}
         error={error || undefined}
+        loading={loadingThread}
         phone={displayPhone}
         onRevealPhone={handleRevealPhone}
         revealingPhone={revealingPhone}
@@ -323,6 +335,7 @@ export function ContactSellerSection({
         emptyHint={t('inquiry.startHint')}
         variant="card"
         autoFocusComposer
+        onClose={() => setComposerOpen(false)}
       />
 
       <InquiryOtpModal
