@@ -35,14 +35,16 @@ class DealerInfoCard extends StatelessWidget {
     ].where((value) => value?.trim().isNotEmpty ?? false).join(', ');
     return Material(
       color: colors.surface,
-      borderRadius: BorderRadius.circular(AppRadii.md),
+      borderRadius: BorderRadius.circular(AppRadii.lg),
       child: InkWell(
-        borderRadius: BorderRadius.circular(AppRadii.md),
+        borderRadius: BorderRadius.circular(AppRadii.lg),
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadii.md),
-            border: Border.all(color: colors.outlineVariant),
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            border: Border.all(
+              color: colors.outlineVariant.withValues(alpha: 0.72),
+            ),
           ),
           padding: const EdgeInsets.all(AppSpacing.sm),
           child: Row(
@@ -98,8 +100,9 @@ class DealerInfoCard extends StatelessWidget {
                         location,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall
-                            ?.copyWith(color: colors.onSurfaceVariant),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ],

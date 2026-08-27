@@ -13,6 +13,7 @@ import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { PaginationNav } from '@/shared/components/PaginationNav';
 import { CarCard } from '../components/CarCard';
+import { LISTING_CARD_GRID_CLASS } from '../components/listingCardGrid';
 
 interface CatalogHubViewProps {
   hub: SeoLandingEntry;
@@ -90,6 +91,7 @@ export async function CatalogHubView({
           ariaLabel={t('nav.breadcrumb')}
           className="mb-4"
           showHomeIcon={false}
+          moreLabel={t('nav.breadcrumbMore')}
         />
 
         <header className="mb-6">
@@ -104,7 +106,7 @@ export async function CatalogHubView({
           {carsPage.empty ? (
             <EmptyState title={t('common.noResults')} />
           ) : (
-            <ul className="grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className={LISTING_CARD_GRID_CLASS}>
               {carsPage.content.map((car, index) => (
                 <li key={car.id} className="min-w-0 h-full">
                   <CarCard car={car} priority={index < 4} />

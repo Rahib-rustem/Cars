@@ -4,6 +4,7 @@ import { makeHubPath, modelHubPath } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 import { CarCard } from './CarCard';
+import { LISTING_CARD_GRID_CLASS } from './listingCardGrid';
 
 
 async function fetchCars(query: Record<string, string>): Promise<Car[]> {
@@ -69,7 +70,7 @@ export async function SimilarListings({ car }: SimilarListingsProps) {
         </Link>
       </div>
 
-      <ul className="grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4">
+      <ul className={LISTING_CARD_GRID_CLASS}>
         {cars.map((item) => (
           <li key={item.id} className="min-w-0 h-full">
             <CarCard car={item} />

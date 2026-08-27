@@ -307,6 +307,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTitle => 'Детали объявления';
 
   @override
+  String detailListingIdShort(int id) {
+    return '№ $id';
+  }
+
+  @override
+  String get detailListingIdCopy => 'Скопировать номер объявления';
+
+  @override
+  String get detailListingIdCopied => 'Номер объявления скопирован';
+
+  @override
+  String get detailYearSuffix => 'г.';
+
+  @override
+  String get detailKmUnit => 'км';
+
+  @override
   String get detailDescription => 'Описание';
 
   @override
@@ -317,6 +334,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailSeller => 'Продавец';
+
+  @override
+  String get detailEstimatedPrice => 'Ориентировочная цена';
 
   @override
   String get detailSellerPrivateFallback => 'Частное лицо';
@@ -387,6 +407,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailHasHit => 'Был в ДТП';
 
   @override
+  String get detailAccidentDamaged => 'После ДТП';
+
+  @override
   String get detailPainted => 'Перекрашен';
 
   @override
@@ -426,6 +449,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailForPartsWarning => 'Продаётся на запчасти';
 
   @override
+  String get detailSafetyDepositWarning =>
+      'Не вносите задаток до осмотра автомобиля.';
+
+  @override
   String get detailSoldBanner => 'Это объявление продано';
 
   @override
@@ -451,6 +478,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailRevealPhone => 'Показать телефон';
+
+  @override
+  String get detailCall => 'Позвонить';
 
   @override
   String detailCallPhone(String phone) {
@@ -597,6 +627,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Написать продавцу';
+
+  @override
+  String get inquiriesMessageAction => 'Сообщение';
 
   @override
   String get inquiriesViewListing => 'Смотреть объявление';

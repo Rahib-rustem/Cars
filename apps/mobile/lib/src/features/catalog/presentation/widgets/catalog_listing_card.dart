@@ -69,7 +69,7 @@ class CatalogListingCard extends StatelessWidget {
                     AppSpacing.sm,
                     AppSpacing.xs,
                     AppSpacing.sm,
-                    AppSpacing.sm,
+                    AppSpacing.xs,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

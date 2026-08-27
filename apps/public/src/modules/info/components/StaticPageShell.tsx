@@ -46,6 +46,7 @@ export function StaticPageShell({
               ariaLabel={t('nav.breadcrumb')}
               className="mb-5"
               showHomeIcon={false}
+              moreLabel={t('nav.breadcrumbMore')}
             />
           ) : null}
           {!hideSupport && (

@@ -1,6 +1,6 @@
 import { notFound, redirect } from 'next/navigation';
 import type { Car } from '@cars/types';
-import { formatPrice, formatMileage, formatDateTime, formatListingTitle, fuelTypeKey, transmissionTypeKey, conditionTypeKey, carListingSlug } from '@cars/shared';
+import { formatPrice, formatMileage, formatDateTime, formatListingCardTime, formatListingTitle, fuelTypeKey, transmissionTypeKey, conditionTypeKey, carListingSlug } from '@cars/shared';
 import {
   carListingSchema,
   makeHubPath,
@@ -11,18 +11,21 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { AlertIcon, CarIcon, EyeIcon } from '@cars/ui/icons';
+import { AlertIcon, CarIcon, ClockIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
+import { TruncatedText } from '@cars/ui/overlays';
 import { ContactSellerSection } from '../components/ContactSellerSection';
 import { OwnListingBumpCard } from '../components/OwnListingBumpCard';
 import { CarDescriptionSection } from '../components/CarDescriptionSection';
 import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
+import { GalleryMetaOverlay, ListingMetaRow } from '../components/GalleryMetaOverlay';
 import { ListingDetailActions } from '../components/ListingDetailActions';
 import { ListingIdChip } from '../components/ListingIdChip';
+import { GalleryFavoriteOverlay } from '../components/GalleryFavoriteOverlay';
 import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
 import { ViewCountBeacon } from '../components/ViewCountBeacon';
 import { VinLookupRow } from '../components/VinLookupRow';
@@ -156,6 +159,22 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     marketLabel     ? { label: t('car.market'), value: marketLabel } : null,
   ].filter(Boolean) as { label: string; value: string | number }[];
 
+  // turbo.az-style: "Bu gün, HH:mm" / "Dünən, HH:mm" for the last two calendar days,
+  // otherwise a concrete date, always with the time (unlike the card grid's date-only fallback).
+  const postedWhen = car.createdAt
+    ? formatListingCardTime(
+        car.createdAt,
+        {
+          todayAt: (time) => t('time.todayAt', { time }),
+          yesterdayAt: (time) => t('time.yesterdayAt', { time }),
+          fallback: (iso) => formatDateTime(iso, localeTag),
+        },
+        localeTag,
+      )
+    : null;
+  const postedAt = postedWhen ? `${t('car.publishedAt')}: ${postedWhen}` : null;
+  const viewsText = car.viewCount != null ? t('car.views.count', { count: String(car.viewCount) }) : null;
+
   const makePath = withLocale(locale, makeHubPath(car.make));
   const modelPath = withLocale(locale, modelHubPath(car.make, car.model));
   const yearPath = car.year ? withLocale(locale, yearHubPath(car.make, car.model, car.year)) : null;
@@ -178,16 +197,20 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
       <JsonLd data={[carListingSchema(car)]} />
       <ViewCountBeacon carId={car.id} />
 
-      <article className="mx-auto max-w-7xl px-4 pt-4 pb-8 sm:px-6">
-        <div className="mb-3 flex items-center justify-between gap-2">
+      {/* pb-24 on mobile only (lg:pb-8 restores the original) — reserves room for
+          ContactSellerSection's fixed bottom action bar (lg:hidden) so it never covers
+          the page's last content. */}
+      <article className="mx-auto max-w-7xl px-4 pt-2 pb-24 sm:px-6 lg:pt-1 lg:pb-8">
+        <div className="mb-2 flex items-center justify-between gap-2 lg:mb-1">
           <Breadcrumbs
             items={crumbItems}
             ariaLabel={t('nav.breadcrumb')}
-            className="mb-0"
+            className="mb-0 min-w-0 flex-1"
             showHomeIcon={false}
             lastIsCurrent={false}
+            moreLabel={t('nav.breadcrumbMore')}
           />
-          <ListingIdChip listingId={car.id} className="shrink-0" />
+          <ListingIdChip listingId={car.id} />
         </div>
 
         {isSold && (
@@ -198,68 +221,99 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
           />
         )}
 
-        <header className="mb-6">
-          {isSold && (
-            <Badge variant="gray" className="mb-2 border-slate-300 bg-slate-900 text-white">
-              {t('status.sold')}
-            </Badge>
-          )}
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
-            {listingTitle}
-          </h1>
-        </header>
-
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-7">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-7 lg:gap-8">
           <div className="lg:col-span-4">
-            {galleryItems.length > 0 ? (
-              <div className={cn('relative', isSold && '[&_img]:grayscale [&_video]:grayscale')}>
-                <CarPhotoGallery
-                  items={galleryItems}
-                  alt={`${car.year} ${car.make} ${car.model}`}
-                />
-                {isSold && (
-                  <SoldListingStamp
-                    stamp={t('car.sold.stamp')}
-                    className="inset-x-0 bottom-auto top-0 aspect-[16/10] h-auto"
+            {/* Desktop: title sits immediately above the photo. View count /
+                posted date live on the photo (full labels, top-right) — see
+                ListingMetaRow. On mobile this header is hidden; the title copy
+                is right after the gallery, and the compact overlay is top-left. */}
+            <header className="mb-1 hidden lg:block">
+              {isSold && (
+                <Badge variant="gray" className="mb-1 border-slate-300 bg-slate-900 text-white">
+                  {t('status.sold')}
+                </Badge>
+              )}
+              <div className="flex items-center gap-2">
+                <h1 className="min-w-0 text-lg font-bold text-gray-900 sm:text-xl">{listingTitle}</h1>
+                {car.hasHit && <AccidentStatus label={t('badge.accidentDamaged')} />}
+              </div>
+            </header>
+
+            <div
+              className={cn(isSold && '[&_img]:grayscale [&_video]:grayscale')}
+              // Same cap as ListingPhotoGallery's hero.
+              style={{
+                ['--hero-h' as string]: 'clamp(320px, 34vw, 480px)',
+                width: 'min(100%, calc(var(--hero-h) * 1.5), 640px)',
+              }}
+            >
+              {galleryItems.length > 0 ? (
+                <div className="relative">
+                  <CarPhotoGallery
+                    items={galleryItems}
+                    alt={`${car.year} ${car.make} ${car.model}`}
                   />
-                )}
+                  <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
+                  <GalleryFavoriteOverlay carId={car.id} />
+                  <ListingMetaRow viewsText={viewsText} postedAt={postedAt} />
+                  {isSold && (
+                    <SoldListingStamp
+                      stamp={t('car.sold.stamp')}
+                      className="inset-x-0 bottom-auto top-0 aspect-[16/10] h-auto"
+                    />
+                  )}
+                </div>
+              ) : (
+                <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-2xl bg-gray-100 text-gray-300">
+                  <CarIcon size={96} strokeWidth={0.75} />
+                  <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
+                  <GalleryFavoriteOverlay carId={car.id} />
+                  <ListingMetaRow viewsText={viewsText} postedAt={postedAt} />
+                  {isSold && <SoldListingStamp stamp={t('car.sold.stamp')} />}
+                </div>
+              )}
+            </div>
+
+            {/* Mobile-only duplicate of the header above — hidden at lg: and up, where the
+                desktop copy already covers it. Kept as one identical block (not reordered
+                via CSS) so the always-visible desktop header never risks a layout side effect
+                from this change. */}
+            <header className="mt-1.5 lg:hidden">
+              {isSold && (
+                <Badge variant="gray" className="mb-2 border-slate-300 bg-slate-900 text-white">
+                  {t('status.sold')}
+                </Badge>
+              )}
+              <div className="flex items-center gap-2">
+                <h1 className="min-w-0 text-lg font-bold text-gray-900">{listingTitle}</h1>
+                {car.hasHit && <AccidentStatus label={t('badge.accidentDamaged')} />}
               </div>
-            ) : (
-              <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-2xl bg-gray-100 text-gray-300">
-                <CarIcon size={96} strokeWidth={0.75} />
-                {isSold && <SoldListingStamp stamp={t('car.sold.stamp')} />}
-              </div>
-            )}
+            </header>
           </div>
 
           {/* Right after the gallery in DOM order (not last) so mobile — which has no
               lg:grid-cols-3, so the grid falls back to one stacked column — shows contact
               info right below the photos instead of at the very bottom of the page. On
               desktop it takes the 3rd column and spans both content rows. */}
-          <aside className="space-y-4 lg:col-span-3 lg:row-span-2 lg:sticky lg:top-3 lg:self-start">
-            {salonDealer && (
-              <SalonInfoCard
-                dealer={{
-                  slug: salonDealer.slug || String(salonDealer.id),
-                  companyName: salonDealer.companyName,
-                  logoUrl: salonDealer.logoUrl,
-                  address: salonDealer.address,
-                  city: salonDealer.city,
-                }}
-                t={t}
-              />
-            )}
-
-            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-card">
+          <aside className="space-y-2.5 overflow-visible lg:col-span-3 lg:row-span-2 lg:sticky lg:top-3 lg:space-y-4 lg:self-start">
+            <div className="rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-card sm:p-6">
               <div className="flex items-center justify-between gap-3">
-                <p
-                  className={cn(
-                    'min-w-0 truncate text-xl font-bold sm:text-2xl',
-                    isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
+                <div className="min-w-0">
+                  {car.availableByOrder && (
+                    <p className="mb-0.5 flex items-center gap-1 text-xs font-semibold text-gray-500">
+                      <ClockIcon size={14} className="shrink-0" />
+                      <span className="truncate">{t('car.price.estimated')}</span>
+                    </p>
                   )}
-                >
-                  {formatPrice(car.price, priceCurrency)}
-                </p>
+                  <p
+                    className={cn(
+                      'truncate text-xl font-bold sm:text-2xl',
+                      isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
+                    )}
+                  >
+                    {formatPrice(car.price, priceCurrency)}
+                  </p>
+                </div>
                 <ListingDetailActions
                   carId={car.id}
                   slug={canonicalSlug}
@@ -270,38 +324,23 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
               ) : null}
 
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-2 flex flex-wrap items-center gap-2 empty:hidden sm:mt-3">
                 <ListingDetailBadges car={car} />
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-                {/* text-gray-500 not -400: #9ca3af on white is 2.54:1, well under WCAG AA —
-                    see docs/SEO_TODO.md's color-contrast note. */}
-                <p className="flex items-center gap-1 text-xs text-gray-500">
-                  <EyeIcon size={14} className="shrink-0" />
-                  {t('car.views.count', { count: String(car.viewCount) })}
-                </p>
-                {car.forParts && (
+              {/* forParts alert — orthogonal to where view-count/posted-date live
+                  (gallery overlay), so it shows the same way everywhere. */}
+              {car.forParts && (
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 sm:mt-3">
                   <p className="flex items-center gap-1 text-xs font-medium text-red-600">
                     <AlertIcon size={14} className="shrink-0" />
                     {t('badge.accidentDamaged')}
                   </p>
-                )}
-              </div>
-
-              <div className="mt-4 space-y-2 border-t border-gray-100 pt-4 text-sm">
-                {car.createdAt ? (
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-gray-500">{t('car.publishedAt')}</span>
-                    <time className="text-right font-medium text-gray-900" dateTime={car.createdAt}>
-                      {formatDateTime(car.createdAt, localeTag)}
-                    </time>
-                  </div>
-                ) : null}
-              </div>
+                </div>
+              )}
 
               {sideHighlights.length > 0 ? (
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-2.5 flex flex-wrap gap-2 sm:mt-4">
                   {sideHighlights.map((item) => (
                     <span
                       key={item}
@@ -333,6 +372,19 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               )}
             </div>
 
+            {salonDealer && (
+              <SalonInfoCard
+                dealer={{
+                  slug: salonDealer.slug || String(salonDealer.id),
+                  companyName: salonDealer.companyName,
+                  logoUrl: salonDealer.logoUrl,
+                  address: salonDealer.address,
+                  city: salonDealer.city,
+                }}
+                t={t}
+              />
+            )}
+
             {isSold ? (
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
                 <p className="font-semibold text-slate-900">{t('status.sold')}</p>
@@ -350,13 +402,15 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               />
             )}
 
-            <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-specs-heading">
+            <section className="overflow-visible rounded-xl border border-gray-100 bg-white p-4 shadow-card sm:p-6" aria-labelledby="car-specs-heading">
               <h2 id="car-specs-heading" className="mb-3 font-semibold text-gray-900">{t('car.specs')}</h2>
-              <dl className="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
+              <dl className="grid grid-cols-3 gap-x-3 gap-y-2.5 text-sm sm:gap-x-4 sm:gap-y-3">
                 {specs.map((s) => (
-                  <div key={s.label}>
+                  <div key={s.label} className="min-w-0">
                     <dt className="text-xs text-gray-500">{s.label}</dt>
-                    <dd className="mt-0.5 truncate font-medium text-gray-900">{s.value}</dd>
+                    <dd className="mt-0.5 font-medium text-gray-900">
+                      <TruncatedText text={String(s.value)} expandLabel={t('car.specs.showFull')} />
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -372,9 +426,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
             {car.vin && <VinLookupRow vin={car.vin} />}
 
             {extras.length > 0 && (
-              <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-card" aria-labelledby="car-extras-heading">
+              <section className="rounded-xl border border-gray-100 bg-white p-4 shadow-card sm:p-6" aria-labelledby="car-extras-heading">
                 <h2 id="car-extras-heading" className="mb-3 font-semibold text-gray-900">{t('car.extras')}</h2>
-                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {/* grid-cols-2 unconditionally: the original was grid-cols-1 sm:grid-cols-2 —
+                    already 2 columns from 640px up, so this only fixes mobile's single-column
+                    waste and is a no-op at sm: and up (tablet/desktop stay pixel-identical). */}
+                <ul className="grid grid-cols-2 gap-2">
                   {extras.map((item) => (
                     <li key={item} className="flex gap-2 text-sm text-gray-700">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-500" aria-hidden />
@@ -388,7 +445,28 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
         </div>
 
         <SimilarListings car={car} />
+
+        <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/60 px-3 py-2 text-sm font-medium text-gray-700">
+          <AlertIcon size={18} className="shrink-0 text-amber-600" />
+          <p>{t('car.safety.depositWarning')}</p>
+        </div>
       </article>
     </>
+  );
+}
+
+function AccidentStatus({ label }: { label: string }) {
+  return (
+    <details className="group relative shrink-0">
+      <summary
+        className="flex h-7 w-7 cursor-pointer list-none items-center justify-center rounded-full text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 [&::-webkit-details-marker]:hidden"
+        aria-label={label}
+      >
+        <AlertIcon size={17} />
+      </summary>
+      <span className="absolute right-0 top-8 z-20 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white shadow-lg">
+        {label}
+      </span>
+    </details>
   );
 }

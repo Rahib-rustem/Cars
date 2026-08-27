@@ -170,6 +170,7 @@ const ru: TranslationDictionary = {
   'car.market':      'Для какого рынка собран',
   'car.country':     'Страна',
   'car.listingId':   'Объявление № {{id}}',
+  'car.listingId.short': '№ {{id}}',
   'car.listingId.copy': 'Скопировать номер объявления',
   'car.listingId.copied': 'Номер объявления скопирован',
   'car.engine':      'Двигатель',
@@ -308,6 +309,7 @@ const ru: TranslationDictionary = {
   'car.bump.success':    'Объявление поднято',
   'car.found.count': 'Найдено {{count}} объявлений',
   'car.specs':       'Технические характеристики',
+  'car.specs.showFull': 'Показать полностью',
   'car.seller':      'Продавец',
   'car.seller.private': 'Частное лицо',
   'car.dealer.viewSalon': 'Смотреть профиль',
@@ -322,6 +324,8 @@ const ru: TranslationDictionary = {
   'car.market.price':  'Рыночная стоимость: {{price}}',
   'car.credit.rate':   'В кредит — {{rate}}% годовых',
   'car.creditRate.label': 'Процентная ставка (%)',
+  'car.price.estimated': 'Ориентировочная цена',
+  'car.safety.depositWarning': 'Не вносите задаток до осмотра автомобиля.',
   'car.title':         'Автомобили',
   'cars.page.desc':    'Просмотрите все активные объявления. Применяйте фильтры и связывайтесь с продавцами.',
 
@@ -893,6 +897,7 @@ const ru: TranslationDictionary = {
   'nav.accountNameMissing': 'Имя не указано',
   'nav.notifications': 'Уведомления',
   'nav.breadcrumb': 'Навигация',
+  'nav.breadcrumbMore': 'Показать скрытую часть',
   'nav.pagination': 'Пагинация',
   'nav.brand':     'Avtoline',
 

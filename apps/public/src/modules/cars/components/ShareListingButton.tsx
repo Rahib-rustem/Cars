@@ -55,7 +55,7 @@ export function ShareListingButton({ title, slug, className }: ShareListingButto
       disabled={busy}
       // Visual size unchanged, tappable area expanded to ~44px via an invisible
       // pseudo-element — see docs/SEO_TODO.md's mobile tap-target audit.
-      className={cn('relative', "before:absolute before:-inset-1.5 before:content-['']", className)}
+      className={cn('relative !h-8 px-2.5 text-sm', "before:absolute before:-inset-1.5 before:content-['']", className)}
     >
       {t('share.listing')}
     </Button>

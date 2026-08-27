@@ -306,6 +306,23 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailTitle => 'Elan detalları';
 
   @override
+  String detailListingIdShort(int id) {
+    return '№ $id';
+  }
+
+  @override
+  String get detailListingIdCopy => 'Elan nömrəsini kopyala';
+
+  @override
+  String get detailListingIdCopied => 'Elan nömrəsi kopyalandı';
+
+  @override
+  String get detailYearSuffix => 'il';
+
+  @override
+  String get detailKmUnit => 'km';
+
+  @override
   String get detailDescription => 'Təsvir';
 
   @override
@@ -316,6 +333,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailSeller => 'Satıcı';
+
+  @override
+  String get detailEstimatedPrice => 'Təxmini qiymət';
 
   @override
   String get detailSellerPrivateFallback => 'Fərdi';
@@ -386,6 +406,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailHasHit => 'Zərbə olub';
 
   @override
+  String get detailAccidentDamaged => 'Qəzalı';
+
+  @override
   String get detailPainted => 'Rənglənib';
 
   @override
@@ -425,6 +448,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailForPartsWarning => 'Ehtiyat hissəsi üçün satılır';
 
   @override
+  String get detailSafetyDepositWarning =>
+      'Avtomobilə baxış keçirmədən beh verməyin.';
+
+  @override
   String get detailSoldBanner => 'Bu elan satılıb';
 
   @override
@@ -450,6 +477,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailRevealPhone => 'Telefonu göstər';
+
+  @override
+  String get detailCall => 'Zəng et';
 
   @override
   String detailCallPhone(String phone) {
@@ -598,6 +628,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Satıcıya yaz';
+
+  @override
+  String get inquiriesMessageAction => 'Mesaj';
 
   @override
   String get inquiriesViewListing => 'Elana bax';

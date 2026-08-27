@@ -90,6 +90,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
               ariaLabel={t('nav.breadcrumb')}
               className="mb-4"
               showHomeIcon={false}
+              moreLabel={t('nav.breadcrumbMore')}
             />
           ) : null}
 

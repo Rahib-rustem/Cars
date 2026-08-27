@@ -21,10 +21,12 @@ import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dar
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/widgets/dealer_info_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_start_button.dart';
+import 'package:avtoline_mobile/src/features/favorites/presentation/widgets/favorite_button.dart';
 
 class CatalogDetailScreen extends ConsumerStatefulWidget {
   const CatalogDetailScreen({required this.listingId, super.key});
@@ -63,9 +65,28 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final detail = _controller.detail;
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.detailTitle),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                context.l10n.detailTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+              ),
+            ),
+            if (_controller.detail case final detail?) ...[
+              const SizedBox(width: AppSpacing.xs),
+              _ListingIdChip(listingId: detail.id),
+            ],
+          ],
+        ),
         actions: [
           if (_controller.detail case final detail?)
             CatalogShareAction(
@@ -78,6 +99,13 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
         ],
       ),
       body: SafeArea(child: _body()),
+      bottomNavigationBar: detail == null || detail.isSold
+          ? null
+          : _MobileContactBar(
+              detail: detail,
+              repository: ref.read(catalogRepositoryProvider),
+              phoneDialer: ref.read(phoneDialerProvider),
+            ),
     );
   }
 
@@ -107,11 +135,15 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
                   maxWidth: AppSizes.contentMaxWidth,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.md,
+                    AppSpacing.xxs,
+                    AppSpacing.md,
+                    AppSpacing.md,
+                  ),
                   child: _DetailContent(
                     detail: detail,
                     repository: ref.read(catalogRepositoryProvider),
-                    phoneDialer: ref.read(phoneDialerProvider),
                     dealerRepository: ref.read(dealerRepositoryProvider),
                   ),
                 ),
@@ -128,20 +160,18 @@ class _DetailContent extends StatelessWidget {
   const _DetailContent({
     required this.detail,
     required this.repository,
-    required this.phoneDialer,
     required this.dealerRepository,
   });
 
   final CatalogDetail detail;
   final CatalogRepository repository;
-  final PhoneDialer phoneDialer;
   final DealerRepository dealerRepository;
 
   @override
   Widget build(BuildContext context) {
     final price = detail.price == null
         ? context.l10n.catalogPriceOnRequest
-        : '${NumberFormat.decimalPattern(context.l10n.localeName).format(detail.price)} ${detail.currency ?? ''}'
+        : '${NumberFormat.decimalPattern(context.l10n.localeName).format(detail.price)} ${_currencySymbol(detail.currency)}'
               .trim();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -160,6 +190,11 @@ class _DetailContent extends StatelessWidget {
                 left: AppSpacing.sm,
                 child: _GalleryMetaOverlay(detail: detail),
               ),
+            Positioned(
+              top: AppSpacing.sm,
+              right: AppSpacing.sm,
+              child: FavoriteButton(listingId: detail.id, galleryOverlay: true),
+            ),
           ],
         ),
         if (detail.isSold) ...[
@@ -168,25 +203,31 @@ class _DetailContent extends StatelessWidget {
         ],
         const SizedBox(height: AppSpacing.sm),
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
               child: Text(
-                detail.title,
-                style: Theme.of(context).textTheme.titleLarge,
+                _listingTitle(context, detail),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
             ),
-            const SizedBox(width: AppSpacing.sm),
-            Text(
-              price,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: detail.isSold
-                    ? Theme.of(context).colorScheme.onSurfaceVariant
-                    : Theme.of(context).colorScheme.primary,
-                fontWeight: FontWeight.w700,
-                decoration: detail.isSold ? TextDecoration.lineThrough : null,
+            if (detail.hasHit) ...[
+              const SizedBox(width: AppSpacing.xs),
+              Tooltip(
+                message: context.l10n.detailAccidentDamaged,
+                triggerMode: TooltipTriggerMode.tap,
+                child: SizedBox.square(
+                  dimension: 28,
+                  child: Icon(
+                    Icons.car_crash_outlined,
+                    size: 17,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
               ),
-            ),
+            ],
           ],
         ),
         if (detail.forParts) ...[
@@ -198,51 +239,373 @@ class _DetailContent extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AppSpacing.sm),
-        CatalogDetailHighlights(detail: detail),
-        const SizedBox(height: AppSpacing.md),
-        // Who's selling comes before the contact/inquiry actions right
-        // below it — a buyer deciding whether to reach out wants to know
-        // who they'd be contacting first, not after scrolling past specs.
-        // No "Satıcı" section label — the name/card alone is self-
-        // explanatory here, for a private seller, a dealer, or an importer.
+        _PriceSellerCard(detail: detail, price: price),
+        if (detail.dealerSlug?.trim().isNotEmpty ?? false)
+          const SizedBox(height: AppSpacing.sm),
         if (detail.dealerSlug?.trim().isNotEmpty ?? false)
           _SellerDealerCard(
             slug: detail.dealerSlug!.trim(),
-            fallbackName: detail.sellerDisplayName ??
+            fallbackName:
+                detail.sellerDisplayName ??
                 context.l10n.detailSellerPrivateFallback,
             verified: detail.dealerVerified,
             repository: dealerRepository,
-          )
-        else
+          ),
+        if (detail.isSold) ...[
+          const SizedBox(height: AppSpacing.sm),
+          _MetaRow(
+            icon: Icons.block,
+            text: context.l10n.detailSoldContactUnavailable,
+          ),
+        ],
+        const SizedBox(height: AppSpacing.sm),
+        CatalogDetailSpecifications(detail: detail),
+        if (detail.description?.trim().isNotEmpty ?? false) ...[
+          const SizedBox(height: AppSpacing.sm),
+          CatalogDetailSection(
+            title: context.l10n.detailDescription,
+            child: Text(detail.description!.trim()),
+          ),
+        ],
+        if (detail.extras.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.sm),
+          CatalogDetailExtras(extras: detail.extras),
+        ],
+        const SizedBox(height: AppSpacing.sm),
+        CatalogSimilarListings(detail: detail, repository: repository),
+        const SizedBox(height: AppSpacing.sm),
+        const _SafetyNotice(),
+        const SizedBox(height: AppSpacing.md),
+      ],
+    );
+  }
+
+  String _listingTitle(BuildContext context, CatalogDetail detail) {
+    final parts = <String>[detail.title];
+    if (detail.engineSize case final engineSize?) {
+      parts.add('${(engineSize / 1000).toStringAsFixed(1)} L');
+    }
+    if (detail.year case final year?) {
+      parts.add('$year ${context.l10n.detailYearSuffix}');
+    }
+    if (detail.mileage case final mileage?) {
+      parts.add('${_groupDigits(mileage)} ${context.l10n.detailKmUnit}');
+    }
+    return parts.where((part) => part.trim().isNotEmpty).join(', ');
+  }
+
+  String _groupDigits(num value) => value
+      .abs()
+      .truncate()
+      .toString()
+      .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '\u00a0');
+
+  String _currencySymbol(String? currency) => switch (currency?.toUpperCase()) {
+    null || 'AZN' => '₼',
+    'USD' => r'$',
+    'EUR' => '€',
+    final code => code,
+  };
+}
+
+class _ListingIdChip extends StatefulWidget {
+  const _ListingIdChip({required this.listingId});
+
+  final int listingId;
+
+  @override
+  State<_ListingIdChip> createState() => _ListingIdChipState();
+}
+
+class _ListingIdChipState extends State<_ListingIdChip> {
+  bool _copied = false;
+
+  Future<void> _copy() async {
+    setState(() => _copied = true);
+    await Clipboard.setData(ClipboardData(text: '${widget.listingId}'));
+  }
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        context.l10n.detailListingIdShort(widget.listingId),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+      Tooltip(
+        message: _copied
+            ? context.l10n.detailListingIdCopied
+            : context.l10n.detailListingIdCopy,
+        child: Semantics(
+          button: true,
+          label: _copied
+              ? context.l10n.detailListingIdCopied
+              : context.l10n.detailListingIdCopy,
+          child: SizedBox.square(
+            dimension: 28,
+            child: InkResponse(
+              radius: 14,
+              onTap: _copy,
+              child: Icon(
+                _copied ? Icons.check : Icons.copy_outlined,
+                size: 17,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class _SafetyNotice extends StatelessWidget {
+  const _SafetyNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final warningColor = colors.tertiary;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
+      decoration: BoxDecoration(
+        color: warningColor.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: warningColor.withValues(alpha: 0.28)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.warning_amber_rounded, size: 18, color: warningColor),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(
+            child: Text(
+              context.l10n.detailSafetyDepositWarning,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PriceSellerCard extends StatelessWidget {
+  const _PriceSellerCard({required this.detail, required this.price});
+
+  final CatalogDetail detail;
+  final String price;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final isDealer = detail.dealerSlug?.trim().isNotEmpty ?? false;
+    final hasHighlights =
+        detail.creditAvailable || detail.barterPossible || detail.vinVerified;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(
+          color: colors.outlineVariant.withValues(alpha: 0.72),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Flexible(
-                child: Text(
-                  detail.sellerDisplayName ??
-                      context.l10n.detailSellerPrivateFallback,
-                  style: Theme.of(context).textTheme.titleMedium,
+              Expanded(
+                flex: 4,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (detail.availableByOrder) ...[
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.schedule_rounded,
+                            size: 14,
+                            color: colors.onSurfaceVariant,
+                          ),
+                          const SizedBox(width: AppSpacing.xxs),
+                          Flexible(
+                            child: Text(
+                              context.l10n.detailEstimatedPrice,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 1),
+                    ],
+                    Text(
+                      price,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: detail.isSold
+                                ? colors.onSurfaceVariant
+                                : colors.primary,
+                            fontWeight: FontWeight.w800,
+                            decoration: detail.isSold
+                                ? TextDecoration.lineThrough
+                                : null,
+                          ),
+                    ),
+                  ],
                 ),
               ),
-              if (detail.dealerVerified) ...[
-                const SizedBox(width: AppSpacing.xs),
-                Tooltip(
-                  message: context.l10n.detailVerifiedDealer,
-                  child: Icon(
-                    Icons.verified,
-                    color: Theme.of(context).colorScheme.primary,
+              if (!isDealer) ...[
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  flex: 5,
+                  child: Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 16,
+                        backgroundColor: colors.surfaceContainerHigh,
+                        child: Icon(
+                          Icons.person_outline,
+                          size: 18,
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    detail.sellerDisplayName ??
+                                        context
+                                            .l10n
+                                            .detailSellerPrivateFallback,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleSmall
+                                        ?.copyWith(fontWeight: FontWeight.w700),
+                                  ),
+                                ),
+                                if (detail.dealerVerified) ...[
+                                  const SizedBox(width: AppSpacing.xxs),
+                                  Icon(
+                                    Icons.verified,
+                                    size: 15,
+                                    color: colors.primary,
+                                  ),
+                                ],
+                              ],
+                            ),
+                            if (detail.location?.trim().isNotEmpty ??
+                                false) ...[
+                              const SizedBox(height: 1),
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.location_on_outlined,
+                                    size: 14,
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                                  const SizedBox(width: AppSpacing.xxs),
+                                  Expanded(
+                                    child: Text(
+                                      detail.location!.trim(),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                            color: colors.onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ],
           ),
-        const SizedBox(height: AppSpacing.md),
-        if (detail.isSold)
-          _MetaRow(
-            icon: Icons.block,
-            text: context.l10n.detailSoldContactUnavailable,
-          )
-        else
-          Row(
+          if (hasHighlights) ...[
+            const SizedBox(height: AppSpacing.xs),
+            CatalogDetailHighlights(detail: detail),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _MobileContactBar extends StatelessWidget {
+  const _MobileContactBar({
+    required this.detail,
+    required this.repository,
+    required this.phoneDialer,
+  });
+
+  final CatalogDetail detail;
+  final CatalogRepository repository;
+  final PhoneDialer phoneDialer;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        border: Border(
+          top: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.72)),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(alpha: 0.055),
+            blurRadius: 12,
+            offset: const Offset(0, -3),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.sm),
+          child: Row(
             children: [
               Expanded(
                 child: CatalogContactActions(
@@ -252,26 +615,18 @@ class _DetailContent extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Expanded(child: InquiryStartButton(listingId: detail.id)),
+              Expanded(
+                child: InquiryStartButton(
+                  listingId: detail.id,
+                  sellerName:
+                      detail.sellerDisplayName ??
+                      context.l10n.detailSellerPrivateFallback,
+                ),
+              ),
             ],
           ),
-        const SizedBox(height: AppSpacing.md),
-        CatalogDetailSpecifications(detail: detail),
-        const SizedBox(height: AppSpacing.md),
-        CatalogDetailSection(
-          title: context.l10n.detailDescription,
-          child: Text(
-            detail.description?.trim().isNotEmpty ?? false
-                ? detail.description!.trim()
-                : context.l10n.detailNoDescription,
-          ),
         ),
-        const SizedBox(height: AppSpacing.md),
-        CatalogDetailExtras(extras: detail.extras),
-        const SizedBox(height: AppSpacing.md),
-        CatalogSimilarListings(detail: detail, repository: repository),
-        const SizedBox(height: AppSpacing.xxl),
-      ],
+      ),
     );
   }
 }
@@ -366,8 +721,7 @@ class _GalleryMetaOverlay extends StatelessWidget {
     return GalleryOverlayPill(
       label: [
         if (detail.viewCount != null) '${detail.viewCount}',
-        if (detail.createdAt != null)
-          _relativeDate(context, detail.createdAt!),
+        if (detail.createdAt != null) _relativeDate(context, detail.createdAt!),
       ].join('  •  '),
       icon: detail.viewCount != null ? Icons.visibility_outlined : null,
     );
@@ -425,10 +779,26 @@ class _MetaRow extends StatelessWidget {
 /// Standard luminance-preserving greyscale matrix — used on the gallery so
 /// a sold listing's photos read as "archived", not as a live, biddable car.
 const _greyscaleMatrix = <double>[
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0, 0, 0, 1, 0,
+  0.2126,
+  0.7152,
+  0.0722,
+  0,
+  0,
+  0.2126,
+  0.7152,
+  0.0722,
+  0,
+  0,
+  0.2126,
+  0.7152,
+  0.0722,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
 ];
 
 /// A sold listing stays visible (matches web) but must never read as
