@@ -682,6 +682,36 @@ abstract class AppLocalizations {
   /// **'Elan detalları'**
   String get detailTitle;
 
+  /// No description provided for @detailListingIdShort.
+  ///
+  /// In az, this message translates to:
+  /// **'№ {id}'**
+  String detailListingIdShort(int id);
+
+  /// No description provided for @detailListingIdCopy.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan nömrəsini kopyala'**
+  String get detailListingIdCopy;
+
+  /// No description provided for @detailListingIdCopied.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan nömrəsi kopyalandı'**
+  String get detailListingIdCopied;
+
+  /// No description provided for @detailYearSuffix.
+  ///
+  /// In az, this message translates to:
+  /// **'il'**
+  String get detailYearSuffix;
+
+  /// No description provided for @detailKmUnit.
+  ///
+  /// In az, this message translates to:
+  /// **'km'**
+  String get detailKmUnit;
+
   /// No description provided for @detailDescription.
   ///
   /// In az, this message translates to:
@@ -964,6 +994,12 @@ abstract class AppLocalizations {
   /// **'Telefonu göstər'**
   String get detailRevealPhone;
 
+  /// No description provided for @detailCall.
+  ///
+  /// In az, this message translates to:
+  /// **'Zəng et'**
+  String get detailCall;
+
   /// No description provided for @detailCallPhone.
   ///
   /// In az, this message translates to:
@@ -1233,6 +1269,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Satıcıya yaz'**
   String get inquiriesContactSeller;
+
+  /// No description provided for @inquiriesMessageAction.
+  ///
+  /// In az, this message translates to:
+  /// **'Mesaj'**
+  String get inquiriesMessageAction;
 
   /// No description provided for @inquiriesViewListing.
   ///

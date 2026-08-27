@@ -306,6 +306,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailTitle => 'Listing details';
 
   @override
+  String detailListingIdShort(int id) {
+    return 'No. $id';
+  }
+
+  @override
+  String get detailListingIdCopy => 'Copy listing number';
+
+  @override
+  String get detailListingIdCopied => 'Listing number copied';
+
+  @override
+  String get detailYearSuffix => 'year';
+
+  @override
+  String get detailKmUnit => 'km';
+
+  @override
   String get detailDescription => 'Description';
 
   @override
@@ -450,6 +467,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailRevealPhone => 'Show phone';
+
+  @override
+  String get detailCall => 'Call';
 
   @override
   String detailCallPhone(String phone) {
@@ -597,6 +617,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Message seller';
+
+  @override
+  String get inquiriesMessageAction => 'Message';
 
   @override
   String get inquiriesViewListing => 'View listing';

@@ -55,11 +55,12 @@ class _CatalogContactActionsState extends State<CatalogContactActions> {
   }
 
   Future<void> _onPressed() async {
-    final phone = _controller.phone;
+    var phone = _controller.phone;
     if (phone == null) {
       await _controller.reveal();
-      return;
+      phone = _controller.phone;
     }
+    if (phone == null) return;
     final opened = await widget.phoneDialer.call(phone);
     if (!opened && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -78,7 +79,6 @@ class _CatalogContactActionsState extends State<CatalogContactActions> {
 
   @override
   Widget build(BuildContext context) {
-    final phone = _controller.phone;
     return SizedBox(
       width: double.infinity,
       child: FilledButton.icon(
@@ -90,9 +90,7 @@ class _CatalogContactActionsState extends State<CatalogContactActions> {
               )
             : const Icon(Icons.phone_outlined),
         label: Text(
-          phone == null
-              ? context.l10n.detailRevealPhone
-              : context.l10n.detailCallPhone(phone),
+          context.l10n.detailCall,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),

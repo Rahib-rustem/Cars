@@ -306,6 +306,23 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailTitle => 'Elan detalları';
 
   @override
+  String detailListingIdShort(int id) {
+    return '№ $id';
+  }
+
+  @override
+  String get detailListingIdCopy => 'Elan nömrəsini kopyala';
+
+  @override
+  String get detailListingIdCopied => 'Elan nömrəsi kopyalandı';
+
+  @override
+  String get detailYearSuffix => 'il';
+
+  @override
+  String get detailKmUnit => 'km';
+
+  @override
   String get detailDescription => 'Təsvir';
 
   @override
@@ -450,6 +467,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailRevealPhone => 'Telefonu göstər';
+
+  @override
+  String get detailCall => 'Zəng et';
 
   @override
   String detailCallPhone(String phone) {
@@ -598,6 +618,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Satıcıya yaz';
+
+  @override
+  String get inquiriesMessageAction => 'Mesaj';
 
   @override
   String get inquiriesViewListing => 'Elana bax';

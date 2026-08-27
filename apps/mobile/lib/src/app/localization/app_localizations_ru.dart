@@ -307,6 +307,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTitle => 'Детали объявления';
 
   @override
+  String detailListingIdShort(int id) {
+    return '№ $id';
+  }
+
+  @override
+  String get detailListingIdCopy => 'Скопировать номер объявления';
+
+  @override
+  String get detailListingIdCopied => 'Номер объявления скопирован';
+
+  @override
+  String get detailYearSuffix => 'г.';
+
+  @override
+  String get detailKmUnit => 'км';
+
+  @override
   String get detailDescription => 'Описание';
 
   @override
@@ -453,6 +470,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailRevealPhone => 'Показать телефон';
 
   @override
+  String get detailCall => 'Позвонить';
+
+  @override
   String detailCallPhone(String phone) {
     return 'Позвонить по номеру $phone';
   }
@@ -597,6 +617,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get inquiriesContactSeller => 'Написать продавцу';
+
+  @override
+  String get inquiriesMessageAction => 'Сообщение';
 
   @override
   String get inquiriesViewListing => 'Смотреть объявление';

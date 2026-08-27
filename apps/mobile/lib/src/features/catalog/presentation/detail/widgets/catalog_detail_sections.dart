@@ -91,8 +91,8 @@ class CatalogDetailExtras extends StatelessWidget {
     return CatalogDetailSection(
       title: context.l10n.detailExtras,
       child: Wrap(
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.sm,
+        spacing: AppSpacing.xxs,
+        runSpacing: AppSpacing.xxs,
         children: [for (final extra in extras) Chip(label: Text(extra))],
       ),
     );
@@ -231,9 +231,9 @@ class _SpecificationTile extends StatelessWidget {
               value,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
           ],
         ),

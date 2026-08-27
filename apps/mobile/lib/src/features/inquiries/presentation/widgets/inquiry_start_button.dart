@@ -10,8 +10,13 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
 
 class InquiryStartButton extends ConsumerStatefulWidget {
-  const InquiryStartButton({required this.listingId, super.key});
+  const InquiryStartButton({
+    required this.listingId,
+    this.sellerName,
+    super.key,
+  });
   final int listingId;
+  final String? sellerName;
 
   @override
   ConsumerState<InquiryStartButton> createState() => _InquiryStartButtonState();
@@ -31,7 +36,7 @@ class _InquiryStartButtonState extends ConsumerState<InquiryStartButton> {
               child: CircularProgressIndicator(strokeWidth: 2),
             )
           : const Icon(Icons.chat_bubble_outline),
-      label: Text(context.l10n.inquiriesContactSeller),
+      label: Text(context.l10n.inquiriesMessageAction),
     ),
   );
 
@@ -49,7 +54,8 @@ class _InquiryStartButtonState extends ConsumerState<InquiryStartButton> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => const _InquiryComposerSheet(),
+      backgroundColor: Colors.transparent,
+      builder: (_) => _InquiryComposerSheet(sellerName: widget.sellerName),
     );
     if (message == null || !mounted) return;
     setState(() => _sending = true);
@@ -70,7 +76,8 @@ class _InquiryStartButtonState extends ConsumerState<InquiryStartButton> {
 }
 
 class _InquiryComposerSheet extends StatefulWidget {
-  const _InquiryComposerSheet();
+  const _InquiryComposerSheet({this.sellerName});
+  final String? sellerName;
   @override
   State<_InquiryComposerSheet> createState() => _InquiryComposerSheetState();
 }
@@ -84,38 +91,87 @@ class _InquiryComposerSheetState extends State<_InquiryComposerSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.all(AppSpacing.sm),
     padding: EdgeInsets.fromLTRB(
       AppSpacing.md,
-      AppSpacing.md,
+      AppSpacing.sm,
       AppSpacing.md,
       MediaQuery.viewInsetsOf(context).bottom + AppSpacing.md,
+    ),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surface,
+      borderRadius: BorderRadius.circular(AppRadii.lg),
+      boxShadow: const [
+        BoxShadow(color: Colors.black26, blurRadius: 24, offset: Offset(0, 8)),
+      ],
     ),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          context.l10n.inquiriesContactSeller,
-          style: Theme.of(context).textTheme.titleLarge,
+        Center(
+          child: Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.outlineVariant,
+              borderRadius: BorderRadius.circular(AppRadii.pill),
+            ),
+          ),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.xs),
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.inquiriesContactSeller,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (widget.sellerName?.trim().isNotEmpty ?? false)
+                    Text(
+                      widget.sellerName!.trim(),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            IconButton(
+              onPressed: () => Navigator.pop(context),
+              icon: const Icon(Icons.close),
+            ),
+          ],
+        ),
+        const Divider(),
         TextField(
           controller: _controller,
           autofocus: true,
-          minLines: 3,
-          maxLines: 6,
+          minLines: 4,
+          maxLines: 7,
           maxLength: 2000,
           decoration: InputDecoration(
             hintText: context.l10n.inquiriesMessageHint,
+            alignLabelWithHint: true,
           ),
           onChanged: (_) => setState(() {}),
         ),
-        FilledButton(
-          onPressed: _controller.text.trim().isEmpty
-              ? null
-              : () => Navigator.pop(context, _controller.text.trim()),
-          child: Text(context.l10n.inquiriesSend),
+        const SizedBox(height: AppSpacing.xs),
+        Align(
+          alignment: Alignment.centerRight,
+          child: FilledButton.icon(
+            onPressed: _controller.text.trim().isEmpty
+                ? null
+                : () => Navigator.pop(context, _controller.text.trim()),
+            icon: const Icon(Icons.send_outlined, size: 18),
+            label: Text(context.l10n.inquiriesSend),
+          ),
         ),
       ],
     ),
