@@ -1,7 +1,7 @@
 import { EyeIcon } from '@cars/ui/icons';
 import { cn } from '@/design-system';
 
-/** Shared by the mobile photo overlays (views/date + listing id) so both pills
+/** Shared by the mobile photo overlays (views/date + listing meta) so both pills
  * stay the same height, padding, and type size. */
 export const GALLERY_OVERLAY_PILL =
   'items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm';

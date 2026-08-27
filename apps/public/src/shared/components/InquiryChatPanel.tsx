@@ -49,7 +49,7 @@ export interface InquiryChatPanelProps {
    * was never sent to the browser in the first place. Omit for contexts where `phone` is
    * already the real number (e.g. an established authenticated inquiry thread), which keeps
    * the original self-contained reveal-on-click behavior. */
-  onRevealPhone?: () => void;
+  onRevealPhone?: () => void | Promise<string | null>;
   revealingPhone?: boolean;
   /** Only meaningful alongside onRevealPhone — has the caller already fetched the real number? */
   phoneRevealed?: boolean;
@@ -92,18 +92,48 @@ export function InquiryChatPanel({
   // number twice. The reveal/call button still needs to work either way, so only the
   // duplicate number text is suppressed, not the whole row.
   const showPhoneNumber = Boolean(phone) && phone !== counterpartName;
+  const isCard = variant === 'card';
+  const hasThread = loading || messages.length > 0;
+
+  async function handleMobileCall() {
+    const dial = (number: string) => {
+      if (!number || number.includes('•')) return;
+      try {
+        window.location.href = `tel:${number}`;
+      } catch {
+        // jsdom / in-app webviews may reject tel: assignment.
+      }
+    };
+    if (phoneRevealed && phone) {
+      dial(phone);
+      return;
+    }
+    if (externallyManaged) {
+      const number = await onRevealPhone?.();
+      if (typeof number === 'string') dial(number);
+      return;
+    }
+    setLocalPhoneRevealed(true);
+    if (phone) dial(phone);
+  }
 
   return (
     <div
       className={cn(
         'flex flex-col overflow-hidden border border-gray-100 bg-white shadow-card',
-        variant === 'card' && 'h-[18rem] max-h-[50vh] rounded-2xl',
+        isCard && 'rounded-2xl',
+        isCard && hasThread && 'h-[16rem] max-h-[50vh]',
         variant === 'page' && 'h-full max-h-full min-h-0 rounded-none border-0 shadow-none',
         className,
       )}
     >
-      <header className="shrink-0 space-y-2 border-b border-gray-100 px-3 py-2.5">
-        <div className="flex items-start gap-3">
+      <header
+        className={cn(
+          'shrink-0 border-b border-gray-100 px-3',
+          phone ? 'space-y-2 py-2.5' : 'py-2',
+        )}
+      >
+        <div className={cn('flex gap-2', phone ? 'items-start' : 'items-center')}>
           {onBack && (
             <Button
               type="button"
@@ -111,7 +141,7 @@ export function InquiryChatPanel({
               size="icon"
               onClick={onBack}
               aria-label={t('inquiry.backToList')}
-              className="mt-0.5 shrink-0 lg:hidden"
+              className="shrink-0 lg:hidden"
             >
               <ArrowLeftIcon size={18} />
             </Button>
@@ -147,7 +177,7 @@ export function InquiryChatPanel({
               size="icon"
               onClick={onClose}
               aria-label={t('action.close')}
-              className="-mr-1 mt-0.5 shrink-0"
+              className="-mr-1 shrink-0"
             >
               <XIcon size={18} />
             </Button>
@@ -157,7 +187,7 @@ export function InquiryChatPanel({
         {phone && (
           <div className="flex flex-wrap items-center gap-2">
             {showPhoneNumber && (
-              <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-gray-800">
+              <div className="hidden min-w-0 flex-1 items-center gap-2 text-sm text-gray-800 lg:flex">
                 <PhoneIcon size={16} className="shrink-0 text-primary-600" />
                 <span className="font-medium tabular-nums">{displayedPhone}</span>
               </div>
@@ -167,38 +197,54 @@ export function InquiryChatPanel({
                 <a href={`tel:${phone}`}>{t('car.contact.call')}</a>
               </Button>
             ) : (
-              <Button
-                size="sm"
-                variant="secondary"
-                isLoading={revealingPhone}
-                onClick={() => (externallyManaged ? onRevealPhone?.() : setLocalPhoneRevealed(true))}
-              >
-                {t('car.contact.showPhone')}
-              </Button>
+              <>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="hidden lg:inline-flex"
+                  isLoading={revealingPhone}
+                  onClick={() => (externallyManaged ? void onRevealPhone?.() : setLocalPhoneRevealed(true))}
+                >
+                  {t('car.contact.showPhone')}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="lg:hidden"
+                  isLoading={revealingPhone}
+                  onClick={() => void handleMobileCall()}
+                >
+                  {t('car.contact.call')}
+                </Button>
+              </>
             )}
           </div>
         )}
       </header>
 
-      <div className="relative min-h-0 flex-1 overflow-hidden bg-gray-50/60">
-        <div data-chat-scroll className="absolute inset-0 overflow-y-auto overscroll-contain">
-          {loading ? (
-            <div className="flex h-full flex-col gap-3 p-4" aria-busy="true">
-              <Skeleton className="h-10 w-[72%] self-start rounded-2xl" />
-              <Skeleton className="h-10 w-[58%] self-end rounded-2xl" />
-              <Skeleton className="h-14 w-[66%] self-start rounded-2xl" />
-              <Skeleton className="h-10 w-[50%] self-end rounded-2xl" />
-            </div>
-          ) : messages.length === 0 && emptyHint ? (
-            <div className="flex flex-col items-center gap-0.5 px-4 py-5 text-center">
-              <p className="text-sm font-medium text-gray-800">{t('inquiry.startTitle')}</p>
-              <p className="max-w-xs text-xs leading-snug text-gray-500">{emptyHint}</p>
-            </div>
-          ) : (
-            <InquiryChatThread messages={messages} viewer={viewer} />
-          )}
+      {hasThread || !isCard ? (
+        <div className="relative min-h-0 flex-1 overflow-hidden bg-gray-50/60">
+          <div data-chat-scroll className="absolute inset-0 overflow-y-auto overscroll-contain">
+            {loading ? (
+              <div className="flex h-full flex-col gap-3 p-4" aria-busy="true">
+                <Skeleton className="h-10 w-[72%] self-start rounded-2xl" />
+                <Skeleton className="h-10 w-[58%] self-end rounded-2xl" />
+                <Skeleton className="h-14 w-[66%] self-start rounded-2xl" />
+                <Skeleton className="h-10 w-[50%] self-end rounded-2xl" />
+              </div>
+            ) : messages.length === 0 && emptyHint ? (
+              <div className="flex flex-col items-center gap-0.5 px-4 py-5 text-center">
+                <p className="text-sm font-medium text-gray-800">{t('inquiry.startTitle')}</p>
+                <p className="max-w-xs text-xs leading-snug text-gray-500">{emptyHint}</p>
+              </div>
+            ) : (
+              <InquiryChatThread messages={messages} viewer={viewer} />
+            )}
+          </div>
         </div>
-      </div>
+      ) : emptyHint ? (
+        <p className="px-3 py-2 text-xs leading-snug text-gray-500">{emptyHint}</p>
+      ) : null}
 
       <InquiryChatComposer
         value={draft}
@@ -207,6 +253,7 @@ export function InquiryChatPanel({
         sending={sending}
         error={error}
         autoFocus={autoFocusComposer}
+        compact={isCard}
       />
     </div>
   );

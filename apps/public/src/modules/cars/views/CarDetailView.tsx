@@ -11,11 +11,12 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { AlertIcon, CarIcon } from '@cars/ui/icons';
+import { AlertIcon, CarIcon, ClockIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
+import { TruncatedText } from '@cars/ui/overlays';
 import { ContactSellerSection } from '../components/ContactSellerSection';
 import { OwnListingBumpCard } from '../components/OwnListingBumpCard';
 import { CarDescriptionSection } from '../components/CarDescriptionSection';
@@ -23,7 +24,8 @@ import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
 import { GalleryMetaOverlay, ListingMetaRow } from '../components/GalleryMetaOverlay';
 import { ListingDetailActions } from '../components/ListingDetailActions';
-import { GalleryListingIdOverlay, ListingIdChip } from '../components/ListingIdChip';
+import { ListingIdChip } from '../components/ListingIdChip';
+import { GalleryFavoriteOverlay } from '../components/GalleryFavoriteOverlay';
 import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
 import { ViewCountBeacon } from '../components/ViewCountBeacon';
 import { VinLookupRow } from '../components/VinLookupRow';
@@ -203,15 +205,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
           <Breadcrumbs
             items={crumbItems}
             ariaLabel={t('nav.breadcrumb')}
-            className="mb-0 min-w-0"
+            className="mb-0 min-w-0 flex-1"
             showHomeIcon={false}
             lastIsCurrent={false}
             moreLabel={t('nav.breadcrumbMore')}
           />
-          {/* Desktop only — mobile keeps the chip on the photo, top-right. */}
-          <div className="hidden shrink-0 lg:block">
-            <ListingIdChip listingId={car.id} />
-          </div>
+          <ListingIdChip listingId={car.id} />
         </div>
 
         {isSold && (
@@ -222,7 +221,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
           />
         )}
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-7">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-7 lg:gap-8">
           <div className="lg:col-span-4">
             {/* Desktop: title sits immediately above the photo. View count /
                 posted date live on the photo (full labels, top-right) — see
@@ -234,9 +233,10 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   {t('status.sold')}
                 </Badge>
               )}
-              <h1 className="text-lg font-bold text-gray-900 sm:text-xl">
-                {listingTitle}
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="min-w-0 text-lg font-bold text-gray-900 sm:text-xl">{listingTitle}</h1>
+                {car.hasHit && <AccidentStatus label={t('badge.accidentDamaged')} />}
+              </div>
             </header>
 
             <div
@@ -254,7 +254,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                     alt={`${car.year} ${car.make} ${car.model}`}
                   />
                   <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
-                  <GalleryListingIdOverlay listingId={car.id} />
+                  <GalleryFavoriteOverlay carId={car.id} />
                   <ListingMetaRow viewsText={viewsText} postedAt={postedAt} />
                   {isSold && (
                     <SoldListingStamp
@@ -267,7 +267,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-2xl bg-gray-100 text-gray-300">
                   <CarIcon size={96} strokeWidth={0.75} />
                   <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
-                  <GalleryListingIdOverlay listingId={car.id} />
+                  <GalleryFavoriteOverlay carId={car.id} />
                   <ListingMetaRow viewsText={viewsText} postedAt={postedAt} />
                   {isSold && <SoldListingStamp stamp={t('car.sold.stamp')} />}
                 </div>
@@ -278,15 +278,16 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 desktop copy already covers it. Kept as one identical block (not reordered
                 via CSS) so the always-visible desktop header never risks a layout side effect
                 from this change. */}
-            <header className="mt-3 lg:hidden">
+            <header className="mt-1.5 lg:hidden">
               {isSold && (
                 <Badge variant="gray" className="mb-2 border-slate-300 bg-slate-900 text-white">
                   {t('status.sold')}
                 </Badge>
               )}
-              <h1 className="text-lg font-bold text-gray-900">
-                {listingTitle}
-              </h1>
+              <div className="flex items-center gap-2">
+                <h1 className="min-w-0 text-lg font-bold text-gray-900">{listingTitle}</h1>
+                {car.hasHit && <AccidentStatus label={t('badge.accidentDamaged')} />}
+              </div>
             </header>
           </div>
 
@@ -294,30 +295,25 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               lg:grid-cols-3, so the grid falls back to one stacked column — shows contact
               info right below the photos instead of at the very bottom of the page. On
               desktop it takes the 3rd column and spans both content rows. */}
-          <aside className="space-y-4 lg:col-span-3 lg:row-span-2 lg:sticky lg:top-3 lg:self-start">
-            {salonDealer && (
-              <SalonInfoCard
-                dealer={{
-                  slug: salonDealer.slug || String(salonDealer.id),
-                  companyName: salonDealer.companyName,
-                  logoUrl: salonDealer.logoUrl,
-                  address: salonDealer.address,
-                  city: salonDealer.city,
-                }}
-                t={t}
-              />
-            )}
-
-            <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-card sm:p-6">
+          <aside className="space-y-2.5 overflow-visible lg:col-span-3 lg:row-span-2 lg:sticky lg:top-3 lg:space-y-4 lg:self-start">
+            <div className="rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-card sm:p-6">
               <div className="flex items-center justify-between gap-3">
-                <p
-                  className={cn(
-                    'min-w-0 truncate text-xl font-bold sm:text-2xl',
-                    isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
+                <div className="min-w-0">
+                  {car.availableByOrder && (
+                    <p className="mb-0.5 flex items-center gap-1 text-xs font-semibold text-gray-500">
+                      <ClockIcon size={14} className="shrink-0" />
+                      <span className="truncate">{t('car.price.estimated')}</span>
+                    </p>
                   )}
-                >
-                  {formatPrice(car.price, priceCurrency)}
-                </p>
+                  <p
+                    className={cn(
+                      'truncate text-xl font-bold sm:text-2xl',
+                      isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
+                    )}
+                  >
+                    {formatPrice(car.price, priceCurrency)}
+                  </p>
+                </div>
                 <ListingDetailActions
                   carId={car.id}
                   slug={canonicalSlug}
@@ -328,14 +324,14 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
               ) : null}
 
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-2 flex flex-wrap items-center gap-2 empty:hidden sm:mt-3">
                 <ListingDetailBadges car={car} />
               </div>
 
               {/* forParts alert — orthogonal to where view-count/posted-date live
                   (gallery overlay), so it shows the same way everywhere. */}
               {car.forParts && (
-                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 sm:mt-3">
                   <p className="flex items-center gap-1 text-xs font-medium text-red-600">
                     <AlertIcon size={14} className="shrink-0" />
                     {t('badge.accidentDamaged')}
@@ -344,7 +340,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               )}
 
               {sideHighlights.length > 0 ? (
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-2.5 flex flex-wrap gap-2 sm:mt-4">
                   {sideHighlights.map((item) => (
                     <span
                       key={item}
@@ -376,6 +372,19 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               )}
             </div>
 
+            {salonDealer && (
+              <SalonInfoCard
+                dealer={{
+                  slug: salonDealer.slug || String(salonDealer.id),
+                  companyName: salonDealer.companyName,
+                  logoUrl: salonDealer.logoUrl,
+                  address: salonDealer.address,
+                  city: salonDealer.city,
+                }}
+                t={t}
+              />
+            )}
+
             {isSold ? (
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
                 <p className="font-semibold text-slate-900">{t('status.sold')}</p>
@@ -393,13 +402,15 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               />
             )}
 
-            <section className="rounded-xl border border-gray-100 bg-white p-4 shadow-card sm:p-6" aria-labelledby="car-specs-heading">
+            <section className="overflow-visible rounded-xl border border-gray-100 bg-white p-4 shadow-card sm:p-6" aria-labelledby="car-specs-heading">
               <h2 id="car-specs-heading" className="mb-3 font-semibold text-gray-900">{t('car.specs')}</h2>
-              <dl className="grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
+              <dl className="grid grid-cols-3 gap-x-3 gap-y-2.5 text-sm sm:gap-x-4 sm:gap-y-3">
                 {specs.map((s) => (
-                  <div key={s.label}>
+                  <div key={s.label} className="min-w-0">
                     <dt className="text-xs text-gray-500">{s.label}</dt>
-                    <dd className="mt-0.5 truncate font-medium text-gray-900">{s.value}</dd>
+                    <dd className="mt-0.5 font-medium text-gray-900">
+                      <TruncatedText text={String(s.value)} expandLabel={t('car.specs.showFull')} />
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -434,7 +445,28 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
         </div>
 
         <SimilarListings car={car} />
+
+        <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/60 px-3 py-2 text-sm font-medium text-gray-700">
+          <AlertIcon size={18} className="shrink-0 text-amber-600" />
+          <p>{t('car.safety.depositWarning')}</p>
+        </div>
       </article>
     </>
+  );
+}
+
+function AccidentStatus({ label }: { label: string }) {
+  return (
+    <details className="group relative shrink-0">
+      <summary
+        className="flex h-7 w-7 cursor-pointer list-none items-center justify-center rounded-full text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 [&::-webkit-details-marker]:hidden"
+        aria-label={label}
+      >
+        <AlertIcon size={17} />
+      </summary>
+      <span className="absolute right-0 top-8 z-20 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white shadow-lg">
+        {label}
+      </span>
+    </details>
   );
 }

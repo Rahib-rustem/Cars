@@ -42,4 +42,46 @@ describe('InquiryChatPanel', () => {
     await user.click(screen.getByRole('button', { name: az['action.close'] }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it('uses Zəng et on mobile and Nömrəni göstər on desktop before the number is revealed', () => {
+    renderPanel({
+      phone: '+994 •••••• 834',
+      onRevealPhone: vi.fn(),
+      phoneRevealed: false,
+    });
+    expect(screen.getByRole('button', { name: az['car.contact.call'] })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: az['car.contact.showPhone'] })).toBeInTheDocument();
+  });
+
+  it('reveals then dials when mobile Zəng et is pressed', async () => {
+    const user = userEvent.setup();
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: { href: 'http://localhost/' },
+    });
+    const onRevealPhone = vi.fn().mockResolvedValue('+994551112233');
+    renderPanel({
+      phone: '+994 •••••• 834',
+      onRevealPhone,
+      phoneRevealed: false,
+    });
+
+    await user.click(screen.getByRole('button', { name: az['car.contact.call'] }));
+    expect(onRevealPhone).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses a compact empty state on the listing card variant', () => {
+    renderPanel({ emptyHint: az['inquiry.startHint'], variant: 'card', onClose: vi.fn() });
+
+    expect(screen.queryByText(az['inquiry.startTitle'])).not.toBeInTheDocument();
+    expect(screen.getByText(az['inquiry.startHint'])).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: az['car.contact.call'] })).not.toBeInTheDocument();
+  });
+
+  it('keeps the full empty state on the inbox page variant', () => {
+    renderPanel({ emptyHint: az['inquiry.startHint'], variant: 'page' });
+
+    expect(screen.getByText(az['inquiry.startTitle'])).toBeInTheDocument();
+    expect(screen.getByText(az['inquiry.startHint'])).toBeInTheDocument();
+  });
 });
