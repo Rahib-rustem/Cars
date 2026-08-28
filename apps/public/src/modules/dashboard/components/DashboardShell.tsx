@@ -54,7 +54,7 @@ function DashboardLayoutShell({ children }: { children: React.ReactNode }) {
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
-    <AuthGuard roles={['DEALER', 'ADMIN']}>
+    <AuthGuard roles={['DEALER']}>
       <DashboardLayoutShell>{children}</DashboardLayoutShell>
     </AuthGuard>
   );

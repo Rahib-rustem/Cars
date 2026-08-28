@@ -421,9 +421,7 @@ final class ListingFormController extends ChangeNotifier {
 
   List<ListingCatalogOption> _filterForPolicy(
     List<ListingCatalogOption> values,
-  ) => policy.sellerType == ListingSellerType.importer
-      ? values.where((item) => policy.isOrderEligible(item.name)).toList()
-      : values;
+  ) => values;
 
   Future<void> selectMake(ListingCatalogOption? make) async {
     _modelRequest++;

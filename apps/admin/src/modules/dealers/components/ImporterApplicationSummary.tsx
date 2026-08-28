@@ -45,9 +45,14 @@ export function ImporterApplicationSummary({ detail }: { detail: ImporterApplica
           <Field
             label={t('admin.dealers.businessType')}
             value={(
-              <Badge variant={detail.businessType === 'IMPORTER' ? 'blue' : 'gray'}>
-                {t(detail.businessType === 'IMPORTER' ? 'admin.dealers.businessType.importer' : 'admin.dealers.businessType.showroom')}
-              </Badge>
+              <span className="inline-flex flex-wrap items-center gap-1.5">
+                <Badge variant={detail.businessType === 'IMPORTER' ? 'blue' : 'gray'}>
+                  {t(detail.businessType === 'IMPORTER' ? 'admin.dealers.businessType.importer' : 'admin.dealers.businessType.showroom')}
+                </Badge>
+                {detail.officialRequested ? (
+                  <Badge variant="green">{t('admin.business.officialRequested')}</Badge>
+                ) : null}
+              </span>
             )}
           />
           <Field label={t('importer.city')} value={detail.city} />
@@ -61,7 +66,10 @@ export function ImporterApplicationSummary({ detail }: { detail: ImporterApplica
             ) : null}
           />
           {detail.makes.length > 0 && (
-            <Field label={t('importer.makes')} value={detail.makes.join(', ')} />
+            <Field
+              label={detail.officialRequested ? t('admin.business.officialMakes') : t('importer.makes')}
+              value={detail.makes.join(', ')}
+            />
           )}
           <Field label={t('admin.business.submittedAt')} value={formatDateTime(detail.createdAt)} />
         </div>

@@ -20,6 +20,7 @@ public class DealerPublicService {
 
     private final DealerRepository dealerRepository;
     private final CarRepository carRepository;
+    private final DealerBrandAuthorizationRepository dealerBrandAuthorizationRepository;
 
     @Transactional(readOnly = true)
     public Page<DealerPublicResponse> getPublicDealers(String search, Pageable pageable) {
@@ -85,6 +86,11 @@ public class DealerPublicService {
                 .verified(dealer.getBusinessType() == DealerBusinessType.IMPORTER
                         ? dealer.isVerified()
                         : dealer.isSalonActive())
+                .officialRepresentative(detail && dealerBrandAuthorizationRepository
+                        .existsByDealerIdAndAuthorizationTypeAndStatus(
+                                dealer.getId(),
+                                DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE,
+                                DealerBrandAuthorizationStatus.ACTIVE))
                 .tier(dealer.getTier())
                 .offersFinancing(Boolean.TRUE.equals(dealer.getOffersFinancing()))
                 .offersTradeIn(Boolean.TRUE.equals(dealer.getOffersTradeIn()))

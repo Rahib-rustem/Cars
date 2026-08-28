@@ -39,6 +39,8 @@ abstract class _$MobileCatalogListingResponseCWProxy {
 
   MobileCatalogListingResponse dealerVerified(bool? dealerVerified);
 
+  MobileCatalogListingResponse isOfficial(bool? isOfficial);
+
   MobileCatalogListingResponse status(String? status);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -63,6 +65,7 @@ abstract class _$MobileCatalogListingResponseCWProxy {
     bool? forParts,
     bool? availableByOrder,
     bool? dealerVerified,
+    bool? isOfficial,
     String? status,
   });
 }
@@ -129,6 +132,10 @@ class _$MobileCatalogListingResponseCWProxyImpl
       this(dealerVerified: dealerVerified);
 
   @override
+  MobileCatalogListingResponse isOfficial(bool? isOfficial) =>
+      this(isOfficial: isOfficial);
+
+  @override
   MobileCatalogListingResponse status(String? status) => this(status: status);
 
   @override
@@ -154,6 +161,7 @@ class _$MobileCatalogListingResponseCWProxyImpl
     Object? forParts = const $CopyWithPlaceholder(),
     Object? availableByOrder = const $CopyWithPlaceholder(),
     Object? dealerVerified = const $CopyWithPlaceholder(),
+    Object? isOfficial = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
   }) {
     return MobileCatalogListingResponse(
@@ -217,6 +225,10 @@ class _$MobileCatalogListingResponseCWProxyImpl
           ? _value.dealerVerified
           // ignore: cast_nullable_to_non_nullable
           : dealerVerified as bool?,
+      isOfficial: isOfficial == const $CopyWithPlaceholder()
+          ? _value.isOfficial
+          // ignore: cast_nullable_to_non_nullable
+          : isOfficial as bool?,
       status: status == const $CopyWithPlaceholder()
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
@@ -262,6 +274,7 @@ MobileCatalogListingResponse _$MobileCatalogListingResponseFromJson(
     forParts: $checkedConvert('forParts', (v) => v as bool?),
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
+    isOfficial: $checkedConvert('isOfficial', (v) => v as bool?),
     status: $checkedConvert('status', (v) => v as String?),
   );
   return val;
@@ -287,6 +300,7 @@ Map<String, dynamic> _$MobileCatalogListingResponseToJson(
   'forParts': ?instance.forParts,
   'availableByOrder': ?instance.availableByOrder,
   'dealerVerified': ?instance.dealerVerified,
+  'isOfficial': ?instance.isOfficial,
   'status': ?instance.status,
 };
 

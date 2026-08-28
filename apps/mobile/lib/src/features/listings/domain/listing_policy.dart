@@ -30,10 +30,10 @@ final class ListingPolicy {
   final List<String> eligibleOrderMakes;
 
   bool isOrderEligible(String? make) =>
+      orderListingsEnabled &&
+      sellerType != ListingSellerType.personal &&
       make != null &&
-      eligibleOrderMakes.any(
-        (value) => value.trim().toLowerCase() == make.trim().toLowerCase(),
-      );
+      make.trim().isNotEmpty;
 
   int minimumImages({required bool availableByOrder}) =>
       availableByOrder ? orderMinimumImages : regularMinimumImages;

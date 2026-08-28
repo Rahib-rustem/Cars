@@ -318,6 +318,7 @@ ImporterApplicationResponse _$ImporterApplicationResponseFromJson(
       'makes',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
+    officialRequested: $checkedConvert('officialRequested', (v) => v as bool?),
     documents: $checkedConvert(
       'documents',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
@@ -362,6 +363,7 @@ Map<String, dynamic> _$ImporterApplicationResponseToJson(
       ?_$ImporterApplicationResponseBusinessTypeEnumEnumMap[instance
           .businessType],
   'makes': ?instance.makes,
+  'officialRequested': ?instance.officialRequested,
   'documents': ?instance.documents,
   'status': ?_$ImporterApplicationResponseStatusEnumEnumMap[instance.status],
   'reviewNote': ?instance.reviewNote,

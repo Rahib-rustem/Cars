@@ -46,6 +46,8 @@ class MobileDealerProfileResponse {
 
     this.verified,
 
+    this.officialRepresentative,
+
     this.activeListingCount,
   });
 
@@ -91,6 +93,9 @@ class MobileDealerProfileResponse {
   @JsonKey(name: r'verified', required: false, includeIfNull: false)
   final bool? verified;
 
+  @JsonKey(name: r'officialRepresentative', required: false, includeIfNull: false)
+  final bool? officialRepresentative;
+
   @JsonKey(name: r'activeListingCount', required: false, includeIfNull: false)
   final int? activeListingCount;
 
@@ -112,6 +117,7 @@ class MobileDealerProfileResponse {
           other.workingHours == workingHours &&
           other.slug == slug &&
           other.verified == verified &&
+          other.officialRepresentative == officialRepresentative &&
           other.activeListingCount == activeListingCount;
 
   @override
@@ -130,6 +136,7 @@ class MobileDealerProfileResponse {
       workingHours.hashCode +
       slug.hashCode +
       verified.hashCode +
+      officialRepresentative.hashCode +
       activeListingCount.hashCode;
 
   factory MobileDealerProfileResponse.fromJson(Map<String, dynamic> json) =>

@@ -291,6 +291,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogBadgeSalon => 'Салон';
 
   @override
+  String get catalogBadgeOfficial => 'Официальный';
+
+  @override
   String catalogResultsCount(int count) {
     return 'Найдено объявлений: $count';
   }
@@ -339,10 +342,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailEstimatedPrice => 'Ориентировочная цена';
 
   @override
+  String get detailOfficialOrderNotice =>
+      'Автомобиля нет в наличии. Официально поставляется под заказ.';
+
+  @override
   String get detailSellerPrivateFallback => 'Частное лицо';
 
   @override
   String get detailVerifiedDealer => 'Проверенный дилер';
+
+  @override
+  String get detailOfficialDistributor => 'Официальный дистрибьютор';
 
   @override
   String get dealerCardCta => 'Смотреть профиль';
@@ -674,7 +684,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Имя или фамилия содержит недопустимые символы.';
 
   @override
-  String get businessEntryTitle => 'Стать автосалоном или импортёром';
+  String get businessEntryTitle => 'Стать автосалоном';
 
   @override
   String get businessEntryDescription =>
@@ -684,10 +694,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessTitle => 'Бизнес-заявка';
 
   @override
+  String get businessShowroomDesc =>
+      'Если вы не официальный дилер, оставьте галочку пустой — обычный салон и продавец, который привозит автомобили, подают одну и ту же заявку.';
+
+  @override
   String get businessTypeShowroom => 'Автосалон';
 
   @override
   String get businessTypeImporter => 'Импортёр';
+
+  @override
+  String get businessOfficialCheckbox => 'Подать заявку как официальный дилер';
+
+  @override
+  String get businessOfficialHint =>
+      'Отметьте, если вы официальный представитель одной или нескольких марок. После одобрения «Официальный» появится только на объявлениях выбранных марок.';
+
+  @override
+  String get businessOfficialMakesLabel =>
+      'Марки, которые вы официально представляете';
 
   @override
   String get businessCompanyName => 'Название компании';
@@ -705,7 +730,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessNotes => 'О компании';
 
   @override
-  String get businessMakesLabel => 'Импортируемые марки';
+  String get businessMakesLabel =>
+      'Марки, которые вы официально представляете';
 
   @override
   String get businessMakesRequired => 'Выберите хотя бы одну марку.';

@@ -39,6 +39,8 @@ class ImporterApplicationRequest {
     this.makes,
 
     required this.documents,
+
+    this.officialRequested,
   });
 
   @JsonKey(name: r'firstName', required: true, includeIfNull: false)
@@ -74,6 +76,9 @@ class ImporterApplicationRequest {
   @JsonKey(name: r'documents', required: true, includeIfNull: false)
   final List<String> documents;
 
+  @JsonKey(name: r'officialRequested', required: false, includeIfNull: false)
+  final bool? officialRequested;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -88,7 +93,8 @@ class ImporterApplicationRequest {
           other.notes == notes &&
           other.businessType == businessType &&
           other.makes == makes &&
-          other.documents == documents;
+          other.documents == documents &&
+          other.officialRequested == officialRequested;
 
   @override
   int get hashCode =>
@@ -102,7 +108,8 @@ class ImporterApplicationRequest {
       notes.hashCode +
       businessType.hashCode +
       makes.hashCode +
-      documents.hashCode;
+      documents.hashCode +
+      officialRequested.hashCode;
 
   factory ImporterApplicationRequest.fromJson(Map<String, dynamic> json) =>
       _$ImporterApplicationRequestFromJson(json);

@@ -58,7 +58,8 @@ interface DetailBadgesProps {
  *  sidebar next to price/contact (see CarDetailView), not mixed in with feature badges.
  *  hasShowroom (Salon) also doesn't render here — a verified salon gets its own info card
  *  (logo/name/address, linked to the salon page) in the sidebar instead of a plain badge
- *  word in the header, see SalonInfoCard in CarDetailView. */
+ *  word in the header, see SalonInfoCard in CarDetailView. In-stock official listings
+ *  keep Rəsmi; by-order listings show Sifarişlə even when the dealer is official. */
 export function ListingDetailBadges({ car }: DetailBadgesProps) {
   const { t } = useI18n();
   return (

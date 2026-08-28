@@ -14,6 +14,7 @@ final class DealerProfile {
     this.whatsapp,
     this.workingHours,
     this.verified = false,
+    this.officialRepresentative = false,
     this.activeListingCount = 0,
   });
 
@@ -31,6 +32,7 @@ final class DealerProfile {
   final String? whatsapp;
   final String? workingHours;
   final bool verified;
+  final bool officialRepresentative;
   final int activeListingCount;
 
   /// An importer has no physical showroom — an address/hours header would

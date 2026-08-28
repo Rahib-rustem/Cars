@@ -57,7 +57,11 @@ public class ImporterApplication {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private DealerBusinessType businessType = DealerBusinessType.IMPORTER;
+    private DealerBusinessType businessType = DealerBusinessType.SHOWROOM;
+
+    /** Applicant asked to be an official representative for the submitted makes. */
+    @Column(name = "official_requested", nullable = false)
+    private boolean officialRequested = false;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

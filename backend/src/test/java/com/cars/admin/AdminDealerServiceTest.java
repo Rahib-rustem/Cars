@@ -84,7 +84,7 @@ class AdminDealerServiceTest {
                 "Elnur", "Test", buyer.getEmail(),
                 "Admin Lookup Import MMC", "9998887", null, "https://adminlookup.az",
                 "Test şirkəti haqqında.",
-                DealerBusinessType.IMPORTER, List.of("BMW"), List.of("https://example.com/doc.pdf"));
+                DealerBusinessType.IMPORTER, List.of("BMW"), List.of("https://example.com/doc.pdf"), null);
         ImporterApplicationResponse submitted = importerApplicationService.submit(buyer.getId(), request);
         importerApplicationService.approve(submitted.id(), admin);
         Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();

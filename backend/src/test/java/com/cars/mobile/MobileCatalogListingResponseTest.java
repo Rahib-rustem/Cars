@@ -28,6 +28,7 @@ class MobileCatalogListingResponseTest {
                 .forParts(true)
                 .availableByOrder(true)
                 .dealerVerified(true)
+                .isOfficial(true)
                 .build();
 
         MobileCatalogListingResponse mapped = MobileCatalogListingResponse.from(source);
@@ -35,6 +36,7 @@ class MobileCatalogListingResponseTest {
         assertThat(mapped.forParts()).isTrue();
         assertThat(mapped.availableByOrder()).isTrue();
         assertThat(mapped.dealerVerified()).isTrue();
+        assertThat(mapped.isOfficial()).isTrue();
     }
 
     @Test
@@ -48,6 +50,7 @@ class MobileCatalogListingResponseTest {
                 .forParts(false)
                 .availableByOrder(false)
                 .dealerVerified(false)
+                .isOfficial(false)
                 .build();
 
         MobileCatalogListingResponse mapped = MobileCatalogListingResponse.from(source);
@@ -55,6 +58,7 @@ class MobileCatalogListingResponseTest {
         assertThat(mapped.forParts()).isFalse();
         assertThat(mapped.availableByOrder()).isFalse();
         assertThat(mapped.dealerVerified()).isFalse();
+        assertThat(mapped.isOfficial()).isFalse();
     }
 
     /** A sold car looked identical to a live one in the catalog grid too. */

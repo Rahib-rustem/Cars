@@ -39,6 +39,7 @@ final class CatalogDetail {
     this.dealerName,
     this.dealerSlug,
     this.dealerVerified = false,
+    this.isOfficial = false,
     this.contactName,
     this.ownerName,
     this.slug,
@@ -82,6 +83,7 @@ final class CatalogDetail {
   final String? dealerName;
   final String? dealerSlug;
   final bool dealerVerified;
+  final bool isOfficial;
   final String? contactName;
   final String? ownerName;
   final String? slug;

@@ -85,6 +85,7 @@ final class DealerRepositoryImpl implements DealerRepository {
       whatsapp: source.whatsapp,
       workingHours: source.workingHours,
       verified: source.verified ?? false,
+      officialRepresentative: source.officialRepresentative ?? false,
       activeListingCount: source.activeListingCount ?? 0,
     );
   }

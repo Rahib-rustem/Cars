@@ -49,7 +49,8 @@ final class BusinessApplicationRepositoryImpl
         businessType: draft.businessType,
         businessRegNo: draft.businessRegNo?.trim(),
         website: draft.website?.trim(),
-        makes: draft.makes,
+        officialRequested: draft.officialRequested,
+        makes: draft.officialRequested ? draft.makes : const [],
         documents: draft.documents,
       );
       return Success(_map(response));
@@ -128,6 +129,7 @@ final class BusinessApplicationRepositoryImpl
         website: source.website,
         notes: source.notes,
         makes: source.makes ?? const [],
+        officialRequested: source.officialRequested ?? false,
         documents: source.documents ?? const [],
         reviewNote: source.reviewNote,
         reviewedAt: source.reviewedAt,

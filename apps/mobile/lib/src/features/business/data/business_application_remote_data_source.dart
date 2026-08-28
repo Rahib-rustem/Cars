@@ -19,6 +19,7 @@ abstract interface class BusinessApplicationRemoteDataSource {
     String? website,
     required List<String> makes,
     required List<String> documents,
+    bool officialRequested = false,
   });
 }
 
@@ -45,6 +46,7 @@ final class ApiBusinessApplicationRemoteDataSource
     String? website,
     required List<String> makes,
     required List<String> documents,
+    bool officialRequested = false,
   }) async {
     final response = await _api.submitImporterApplication(
       importerApplicationRequest: ImporterApplicationRequest(
@@ -56,9 +58,10 @@ final class ApiBusinessApplicationRemoteDataSource
         businessRegNo: businessRegNo,
         website: website,
         notes: notes,
-        businessType: businessType == BusinessType.importer
-            ? ImporterApplicationRequestBusinessTypeEnum.IMPORTER
-            : ImporterApplicationRequestBusinessTypeEnum.SHOWROOM,
+        businessType: officialRequested || businessType != BusinessType.importer
+            ? ImporterApplicationRequestBusinessTypeEnum.SHOWROOM
+            : ImporterApplicationRequestBusinessTypeEnum.IMPORTER,
+        officialRequested: officialRequested,
         makes: makes,
         documents: documents,
       ),

@@ -247,10 +247,10 @@ class _DealerContent extends StatelessWidget {
                                     ?.copyWith(fontWeight: FontWeight.w700),
                               ),
                             ),
-                            if (profile.verified) ...[
+                            if (profile.officialRepresentative) ...[
                               const SizedBox(width: AppSpacing.xs),
                               Tooltip(
-                                message: context.l10n.detailVerifiedDealer,
+                                message: context.l10n.detailOfficialDistributor,
                                 child: Icon(
                                   Icons.verified,
                                   color: colors.primary,
@@ -259,6 +259,15 @@ class _DealerContent extends StatelessWidget {
                             ],
                           ],
                         ),
+                        if (profile.officialRepresentative)
+                          Text(
+                            context.l10n.detailOfficialDistributor,
+                            style: Theme.of(context).textTheme.labelMedium
+                                ?.copyWith(
+                                  color: colors.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
                         Text(
                           context.l10n.dealerListingsCount(
                             profile.activeListingCount,

@@ -4,14 +4,13 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 
-/// Mirrors web's SalonInfoCard — logo, name, verified badge, address/city,
-/// and a "Profilə bax" CTA, the whole card tappable through to the dealer's
-/// own page. Deliberately compact (no description/hours/listing count —
-/// those live on the dealer's own page, not crammed onto the listing).
+/// Mirrors web's SalonInfoCard — logo, name, official seal (this listing's
+/// make only), address/city, and a "Profilə bax" CTA. Regular salons do not
+/// get the same tick: that mark is official-representative, not "live salon".
 class DealerInfoCard extends StatelessWidget {
   const DealerInfoCard({
     required this.companyName,
-    required this.verified,
+    this.official = false,
     this.logoUrl,
     this.address,
     this.city,
@@ -20,7 +19,7 @@ class DealerInfoCard extends StatelessWidget {
   });
 
   final String companyName;
-  final bool verified;
+  final bool official;
   final String? logoUrl;
   final String? address;
   final String? city;
@@ -81,10 +80,10 @@ class DealerInfoCard extends StatelessWidget {
                                 ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                         ),
-                        if (verified) ...[
+                        if (official) ...[
                           const SizedBox(width: AppSpacing.xxs),
                           Tooltip(
-                            message: context.l10n.detailVerifiedDealer,
+                            message: context.l10n.detailOfficialDistributor,
                             child: Icon(
                               Icons.verified,
                               size: 16,
@@ -94,6 +93,18 @@ class DealerInfoCard extends StatelessWidget {
                         ],
                       ],
                     ),
+                    if (official) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        context.l10n.detailOfficialDistributor,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: colors.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                     if (location.isNotEmpty) ...[
                       const SizedBox(height: 2),
                       Text(

@@ -218,6 +218,7 @@ ImporterApplicationRequest _$ImporterApplicationRequestFromJson(
       'documents',
       (v) => (v as List<dynamic>).map((e) => e as String).toList(),
     ),
+    officialRequested: $checkedConvert('officialRequested', (v) => v as bool?),
   );
   return val;
 });
@@ -238,6 +239,7 @@ Map<String, dynamic> _$ImporterApplicationRequestToJson(
           .businessType],
   'makes': ?instance.makes,
   'documents': instance.documents,
+  'officialRequested': ?instance.officialRequested,
 };
 
 const _$ImporterApplicationRequestBusinessTypeEnumEnumMap = {

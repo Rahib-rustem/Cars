@@ -3,10 +3,6 @@ package com.cars.car;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
 import com.cars.dealer.Dealer;
-import com.cars.dealer.DealerBrandAuthorization;
-import com.cars.dealer.DealerBrandAuthorizationRepository;
-import com.cars.dealer.DealerBrandAuthorizationStatus;
-import com.cars.dealer.DealerBrandAuthorizationType;
 import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.DealerRepository;
 import com.cars.dealer.SalonStatus;
@@ -31,11 +27,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * Both a Showroom and an Importer are restricted to the specific makes they're admin-approved
- * for (a per-brand ORDER_LISTING authorization, submitted on the business application — required
- * for an Importer, optional for a Showroom — and auto-granted on approval). Own SpringBootTest
- * with the feature flag forced on, separate from CarServiceIntegrationTest (which relies on the
- * default off-flag behaviour for its own coverage).
+ * Sifarişlə is a per-listing dealer choice (any make). Private sellers and inactive
+ * salons cannot mark a listing as by-order. Own SpringBootTest with the feature flag
+ * forced on, separate from CarServiceIntegrationTest (which relies on the default
+ * off-flag behaviour for its own coverage).
  */
 @SpringBootTest(properties = "app.product.order-listings-enabled=true")
 class CarServiceOrderListingIntegrationTest {
@@ -43,7 +38,6 @@ class CarServiceOrderListingIntegrationTest {
     @Autowired private CarService carService;
     @Autowired private UserRepository userRepository;
     @Autowired private DealerRepository dealerRepository;
-    @Autowired private DealerBrandAuthorizationRepository brandAuthorizationRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
     @Autowired private MobileListingPolicyService mobileListingPolicyService;
 
@@ -103,15 +97,6 @@ class CarServiceOrderListingIntegrationTest {
         return dealerRepository.save(dealer);
     }
 
-    private void grantOrderListingAuthorization(Dealer dealer, String make) {
-        DealerBrandAuthorization authorization = new DealerBrandAuthorization();
-        authorization.setDealer(dealer);
-        authorization.setMake(make);
-        authorization.setAuthorizationType(DealerBrandAuthorizationType.ORDER_LISTING);
-        authorization.setStatus(DealerBrandAuthorizationStatus.ACTIVE);
-        brandAuthorizationRepository.save(authorization);
-    }
-
     /** Unique year+mileage per call so ListingAbuseGuard's near-duplicate check never trips.
      * Sifarişlə requires >= 7 photos (LISTING_ORDER_MIN_PHOTOS). */
     private CreateCarRequest orderRequest(String make) {
@@ -141,10 +126,9 @@ class CarServiceOrderListingIntegrationTest {
     }
 
     @Test
-    void activeShowroom_withApprovedMake_canMarkThatMakeAsOrderListing() {
+    void activeShowroom_canMarkAnyMakeAsOrderListing() {
         User user = newDealerUser();
-        Dealer dealer = newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
-        grantOrderListingAuthorization(dealer, "Hyundai");
+        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
 
         CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
 
@@ -152,10 +136,9 @@ class CarServiceOrderListingIntegrationTest {
     }
 
     @Test
-    void activeShowroom_withoutApprovedMake_cannotMarkAsOrderListing() {
+    void inactiveShowroom_cannotMarkAsOrderListing() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
-        // Deliberately never granted a DealerBrandAuthorization for this make.
+        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.NONE);
 
         ApiException ex = assertThrows(ApiException.class,
                 () -> carService.createCar(orderRequest("Hyundai"), user.getId()));
@@ -163,30 +146,12 @@ class CarServiceOrderListingIntegrationTest {
     }
 
     @Test
-    void inactiveShowroom_cannotMarkAsOrderListing_evenWithAnApprovedMake() {
+    void importer_anyMake_isForcedByOrder() {
         User user = newDealerUser();
-        Dealer dealer = newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.NONE);
-        grantOrderListingAuthorization(dealer, "Hyundai");
+        newDealer(user, DealerBusinessType.IMPORTER, SalonStatus.NONE);
 
-        ApiException ex = assertThrows(ApiException.class,
-                () -> carService.createCar(orderRequest("Hyundai"), user.getId()));
-        assertEquals(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED, ex.getErrorCode());
-    }
-
-    @Test
-    void importer_restrictedToApprovedMakes_evenThoughEveryListingIsForcedByOrder() {
-        User user = newDealerUser();
-        Dealer dealer = newDealer(user, DealerBusinessType.IMPORTER, SalonStatus.NONE);
-        grantOrderListingAuthorization(dealer, "Kia");
-
-        // Approved make: succeeds.
-        CarResponse approved = carService.createCar(orderRequest("Kia"), user.getId());
-        assertTrue(Boolean.TRUE.equals(approved.getAvailableByOrder()));
-
-        // Unapproved make: rejected, exactly like an unapproved Showroom make.
-        ApiException ex = assertThrows(ApiException.class,
-                () -> carService.createCar(orderRequest("Hyundai"), user.getId()));
-        assertEquals(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED, ex.getErrorCode());
+        CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
+        assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()));
     }
 
     @Test
@@ -201,23 +166,20 @@ class CarServiceOrderListingIntegrationTest {
         assertEquals(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED, buyerOrderError.getErrorCode());
 
         User showroomUser = newDealerUser();
-        Dealer showroom = newDealer(showroomUser, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
-        grantOrderListingAuthorization(showroom, "Hyundai");
+        newDealer(showroomUser, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
         User persistedShowroom = userRepository.findById(showroomUser.getId()).orElseThrow();
         MobileListingPolicyResponse showroomPolicy = mobileListingPolicyService.getPolicy(persistedShowroom);
         assertEquals(MobileListingPolicyResponse.SellerType.SHOWROOM, showroomPolicy.sellerType());
-        assertEquals(List.of("Hyundai"), showroomPolicy.eligibleOrderMakes());
         assertTrue(Boolean.TRUE.equals(
                 carService.createCar(orderRequest("Hyundai"), showroomUser.getId()).getAvailableByOrder()));
 
         User importerUser = newDealerUser();
-        Dealer importer = newDealer(importerUser, DealerBusinessType.IMPORTER, SalonStatus.NONE);
-        grantOrderListingAuthorization(importer, "Kia");
+        newDealer(importerUser, DealerBusinessType.IMPORTER, SalonStatus.NONE);
         User persistedImporter = userRepository.findById(importerUser.getId()).orElseThrow();
         MobileListingPolicyResponse importerPolicy = mobileListingPolicyService.getPolicy(persistedImporter);
         assertEquals(MobileListingPolicyResponse.SellerType.IMPORTER, importerPolicy.sellerType());
         assertTrue(importerPolicy.orderListingRequired());
-        assertEquals(List.of("Kia"), importerPolicy.eligibleOrderMakes());
+        assertTrue(importerPolicy.eligibleOrderMakes().isEmpty());
 
         CreateCarRequest importerRequest = orderRequest("Kia");
         importerRequest.setAvailableByOrder(false);

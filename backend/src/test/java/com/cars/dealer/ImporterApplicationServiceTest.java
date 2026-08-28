@@ -89,22 +89,24 @@ class ImporterApplicationServiceTest {
                 "Elnur", "Test", email,
                 "Test Import MMC", "1234567", null, "https://test.az",
                 "Almaniyadan avtomobil idxal edirik.",
-                DealerBusinessType.IMPORTER, makes, List.of("https://example.com/doc.pdf"));
+                DealerBusinessType.IMPORTER, makes, List.of("https://example.com/doc.pdf"), null);
     }
 
     private ImporterApplicationRequest showroomRequest(String email) {
         return showroomRequest(email, List.of());
     }
 
-    /** A Showroom's makes list is optional (see BusinessApplicationView's makesOptionalHint) —
-     * unlike an Importer, submitting it is not required, but if submitted, approval grants the
-     * same ORDER_LISTING authorization either way. */
+    /** A Showroom without officialRequested stores no makes — they are not a brand grant. */
     private ImporterApplicationRequest showroomRequest(String email, List<String> makes) {
+        return showroomRequest(email, makes, false);
+    }
+
+    private ImporterApplicationRequest showroomRequest(String email, List<String> makes, boolean officialRequested) {
         return new ImporterApplicationRequest(
                 "Rauf", "Test", email,
                 "Test Showroom MMC", "7654321", null, "https://showroom.az",
                 "Bakıda premium avtomobil satışı.",
-                DealerBusinessType.SHOWROOM, makes, List.of("https://example.com/doc.pdf"));
+                DealerBusinessType.SHOWROOM, makes, List.of("https://example.com/doc.pdf"), officialRequested);
     }
 
     @Test
@@ -238,7 +240,7 @@ class ImporterApplicationServiceTest {
                 "Rauf", "Test", buyer.getEmail(),
                 "Long Notes MMC", "9999999", null, "https://longnotes.az",
                 longNotes,
-                DealerBusinessType.SHOWROOM, List.of(), List.of("https://example.com/doc.pdf"));
+                DealerBusinessType.SHOWROOM, List.of(), List.of("https://example.com/doc.pdf"), null);
         ImporterApplicationResponse submitted = importerApplicationService.submit(buyer.getId(), request);
 
         importerApplicationService.approve(submitted.id(), admin);
@@ -279,7 +281,7 @@ class ImporterApplicationServiceTest {
     }
 
     @Test
-    void approve_showroomWithSubmittedMakes_alsoGrantsOrderListingAuthorization() {
+    void approve_showroomWithSubmittedMakes_withoutOfficialFlag_grantsNothing() {
         User buyer = newBuyer("showroommakes");
         User admin = newAdmin("a2b");
         ImporterApplicationResponse submitted = importerApplicationService.submit(
@@ -289,10 +291,55 @@ class ImporterApplicationServiceTest {
 
         Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
         List<DealerBrandAuthorization> auths = authorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId());
-        assertEquals(2, auths.size(), "a Showroom's submitted makes are granted the same as an Importer's");
+        assertEquals(0, auths.size(), "makes on a regular salon application are ignored");
+        assertFalse(submitted.officialRequested());
+    }
+
+    @Test
+    void submit_officialWithoutMakes_rejected() {
+        User buyer = newBuyer("officialnomakes");
+
+        ApiException ex = assertThrows(ApiException.class, () -> importerApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail(), List.of(), true)));
+
+        assertEquals(ErrorCode.VALIDATION_REQUIRED, ex.getErrorCode());
+    }
+
+    @Test
+    void approve_officialShowroom_grantsOfficialRepresentativeForSubmittedMakes() {
+        User buyer = newBuyer("officialmakes");
+        User admin = newAdmin("a2c");
+        ImporterApplicationResponse submitted = importerApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail(), List.of("Changan", "Haval"), true));
+
+        assertTrue(submitted.officialRequested());
+        assertEquals(DealerBusinessType.SHOWROOM, submitted.businessType());
+        assertEquals(List.of("Changan", "Haval"), submitted.makes());
+
+        importerApplicationService.approve(submitted.id(), admin);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        List<DealerBrandAuthorization> auths = authorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId());
+        assertEquals(2, auths.size());
         assertTrue(auths.stream().allMatch(a ->
-                a.getAuthorizationType() == DealerBrandAuthorizationType.ORDER_LISTING
+                a.getAuthorizationType() == DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE
                         && a.getStatus() == DealerBrandAuthorizationStatus.ACTIVE));
+    }
+
+    @Test
+    void submit_officialRequested_forcesShowroomEvenIfImporterTypeSent() {
+        User buyer = newBuyer("officialcoerce");
+        ImporterApplicationRequest request = new ImporterApplicationRequest(
+                "Elnur", "Test", buyer.getEmail(),
+                "Test Import MMC", "1234567", null, "https://test.az",
+                "Almaniyadan avtomobil idxal edirik.",
+                DealerBusinessType.IMPORTER, List.of("BMW"), List.of("https://example.com/doc.pdf"), true);
+
+        ImporterApplicationResponse response = importerApplicationService.submit(buyer.getId(), request);
+
+        assertEquals(DealerBusinessType.SHOWROOM, response.businessType());
+        assertTrue(response.officialRequested());
+        assertEquals(List.of("BMW"), response.makes());
     }
 
     @Test

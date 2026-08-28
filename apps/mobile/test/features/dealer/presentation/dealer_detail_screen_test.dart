@@ -76,8 +76,8 @@ void main() {
   });
 
   testWidgets(
-    'renders the dealer\'s name, verified badge, address, hours, and a '
-    'working call button once loaded',
+    'renders the dealer\'s name, address, hours, and a working call button '
+    'without an official seal when the salon is not an official representative',
     (tester) async {
       await pumpScreen(
         tester,
@@ -88,7 +88,7 @@ void main() {
               companyName: 'Avtoline Motors MMC',
               slug: 'avtoline-motors',
               businessType: 'SHOWROOM',
-              description: 'Rəsmi diler',
+              description: 'Bakıda avtomobil satışı.',
               address: 'Nizami r., 6',
               city: 'Bakı',
               phone: '+994501112233',
@@ -102,12 +102,40 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
-      expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.byIcon(Icons.verified), findsNothing);
+      expect(find.text('Rəsmi distributor'), findsNothing);
       expect(find.textContaining('Nizami r., 6'), findsOneWidget);
       expect(find.text('Hər gün: 10:00-19:00'), findsOneWidget);
-      expect(find.text('Rəsmi diler'), findsOneWidget);
+      expect(find.text('Bakıda avtomobil satışı.'), findsOneWidget);
       expect(find.text('8 elan'), findsOneWidget);
       expect(find.text('+994501112233 nömrəsinə zəng et'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'shows the official seal and distributor line when the dealer has an '
+    'active official-representative grant',
+    (tester) async {
+      await pumpScreen(
+        tester,
+        _FakeDealerRepository(
+          const Success(
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors MMC',
+              slug: 'avtoline-motors',
+              businessType: 'SHOWROOM',
+              officialRepresentative: true,
+              verified: true,
+              activeListingCount: 3,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.text('Rəsmi distributor'), findsOneWidget);
     },
   );
 

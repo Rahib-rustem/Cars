@@ -34,6 +34,9 @@ public class DealerPublicResponse {
     private String workingHours;
     private String slug;
     private boolean verified;
+    /** True when this dealer has at least one ACTIVE official-representative make grant.
+     *  Set on detail endpoints only (list stays false to avoid N+1). */
+    private boolean officialRepresentative;
     private DealerTier tier;
     private boolean offersFinancing;
     private boolean offersTradeIn;

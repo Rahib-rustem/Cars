@@ -153,7 +153,7 @@ void main() {
         catalog: _StallingCatalog(pending),
       );
 
-      await tester.tap(find.text('İdxalçı'));
+      await tester.tap(find.text('Rəsmi diler kimi müraciət et'));
       await tester.pump();
 
       expect(find.byType(ShimmerBox), findsWidgets);
@@ -176,6 +176,13 @@ void main() {
       await pump(tester, repository: _FakeRepository());
 
       expect(find.text('Şirkət adı'), findsOneWidget);
+      expect(
+        find.text(
+          'Rəsmi diler deyilsinizsə qutunu boş buraxın — adi salon və gətirib satan eyni müraciətdir.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Rəsmi diler kimi müraciət et'), findsOneWidget);
       final submitButton = tester.widget<FilledButton>(
         find.widgetWithText(FilledButton, 'Müraciəti göndər'),
       );
@@ -188,22 +195,17 @@ void main() {
   );
 
   testWidgets(
-    'the make picker only appears for Importer, not Showroom',
+    'the make picker only appears after ticking official dealer',
     (tester) async {
       await pump(tester, repository: _FakeRepository());
 
-      expect(find.text('İdxal etdiyiniz markalar'), findsNothing);
+      expect(find.text('Rəsmi təmsil etdiyiniz markalar'), findsNothing);
 
-      await tester.tap(find.text('İdxalçı'));
+      await tester.tap(find.text('Rəsmi diler kimi müraciət et'));
       await tester.pumpAndSettle();
 
-      expect(find.text('İdxal etdiyiniz markalar'), findsOneWidget);
+      expect(find.text('Rəsmi təmsil etdiyiniz markalar'), findsOneWidget);
       expect(find.text('BMW'), findsOneWidget);
-
-      await tester.tap(find.text('Avtosalon'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('İdxal etdiyiniz markalar'), findsNothing);
     },
   );
 

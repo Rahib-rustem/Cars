@@ -10,9 +10,17 @@ interface Props {
   value: string[];
   onChange: (makes: string[]) => void;
   disabled?: boolean;
+  label?: string;
+  hint?: string;
 }
 
-export function MakeMultiChipPicker({ value, onChange, disabled = false }: Props) {
+export function MakeMultiChipPicker({
+  value,
+  onChange,
+  disabled = false,
+  label,
+  hint,
+}: Props) {
   const { t } = useI18n();
   const [popular, setPopular] = useState<VehicleMake[]>([]);
   const [other, setOther] = useState<VehicleMake[]>([]);
@@ -53,8 +61,8 @@ export function MakeMultiChipPicker({ value, onChange, disabled = false }: Props
 
   return (
     <ChipMultiSelect
-      label={t('importer.makes')}
-      hint={t('importer.makesHint')}
+      label={label ?? t('importer.makes')}
+      hint={hint ?? t('importer.makesHint')}
       placeholder={t('importer.makesSearchPlaceholder')}
       emptyMessage={t('common.noResults')}
       options={options}

@@ -84,4 +84,14 @@ describe('InquiryChatPanel', () => {
     expect(screen.getByText(az['inquiry.startTitle'])).toBeInTheDocument();
     expect(screen.getByText(az['inquiry.startHint'])).toBeInTheDocument();
   });
+
+  it('shows the official seal only when the listing dealer is official', () => {
+    renderPanel({ isOfficial: true });
+    expect(screen.getByLabelText(az['car.dealer.officialDistributor'])).toBeInTheDocument();
+  });
+
+  it('hides the official seal for a regular salon or private seller', () => {
+    renderPanel({ isOfficial: false, dealerSlug: 'salon' });
+    expect(screen.queryByLabelText(az['car.dealer.officialDistributor'])).not.toBeInTheDocument();
+  });
 });

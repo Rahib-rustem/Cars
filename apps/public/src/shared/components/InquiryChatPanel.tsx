@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { Button, Skeleton } from '@/design-system';
-import { ArrowLeftIcon, PhoneIcon, XIcon } from '@cars/ui/icons';
+import { ArrowLeftIcon, PhoneIcon, VerifiedBadgeIcon, XIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { InquiryChatThread } from './InquiryChatThread';
 import { InquiryChatComposer } from './InquiryChatComposer';
@@ -32,7 +32,7 @@ export interface InquiryChatPanelProps {
   phone?: string | null;
   email?: string | null;
   dealerSlug?: string | null;
-  dealerVerified?: boolean | null;
+  isOfficial?: boolean | null;
   unread?: boolean;
   onBack?: () => void;
   /** Always-visible close (listing detail composer). Distinct from `onBack`, which is
@@ -70,6 +70,7 @@ export function InquiryChatPanel({
   loading,
   phone,
   dealerSlug,
+  isOfficial,
   onBack,
   onClose,
   emptyHint,
@@ -159,7 +160,15 @@ export function InquiryChatPanel({
               ) : (
                 <h2 className="truncate text-base font-semibold text-gray-900">{counterpartName}</h2>
               )}
-              {/* Verified badge temporarily hidden platform-wide, per explicit request. */}
+              {PUBLIC_SHOWROOM_PROGRAM_ENABLED && isOfficial ? (
+                <span
+                  className="inline-flex shrink-0 text-primary-600"
+                  title={t('car.dealer.officialDistributor')}
+                  aria-label={t('car.dealer.officialDistributor')}
+                >
+                  <VerifiedBadgeIcon size={16} />
+                </span>
+              ) : null}
             </div>
             {listingHref && listingLabel && (
               <Link

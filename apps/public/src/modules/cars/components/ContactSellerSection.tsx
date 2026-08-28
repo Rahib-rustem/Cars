@@ -19,7 +19,8 @@ interface Props {
   showSellerRole?: boolean;
   sellerPhone?: string | null;
   dealerSlug?: string | null;
-  dealerVerified?: boolean | null;
+  /** Official representative for this listing's make — verified seal only then. */
+  isOfficial?: boolean | null;
   dealerId?: number | null;
   ownerId?: number | null;
   location?: string | null;
@@ -36,7 +37,7 @@ export function ContactSellerSection({
   showSellerRole = true,
   sellerPhone,
   dealerSlug,
-  dealerVerified,
+  isOfficial,
   dealerId,
   ownerId,
   location,
@@ -380,7 +381,7 @@ export function ContactSellerSection({
           error={error || undefined}
           loading={loadingThread}
           dealerSlug={dealerSlug}
-          dealerVerified={dealerVerified}
+          isOfficial={isOfficial}
           emptyHint={t('inquiry.startHint')}
           variant="card"
           autoFocusComposer

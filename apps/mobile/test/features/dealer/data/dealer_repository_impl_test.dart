@@ -26,6 +26,7 @@ void main() {
           workingHours: 'Hər gün: 10:00-19:00',
           slug: 'avtoline-motors',
           verified: true,
+          officialRepresentative: true,
           activeListingCount: 8,
         ),
       );
@@ -40,6 +41,7 @@ void main() {
       expect(profile.isImporter, isFalse);
       expect(profile.slug, 'avtoline-motors');
       expect(profile.verified, isTrue);
+      expect(profile.officialRepresentative, isTrue);
       expect(profile.activeListingCount, 8);
     });
 

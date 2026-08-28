@@ -2,9 +2,9 @@ enum BusinessType { showroom, importer }
 
 enum BusinessApplicationStatus { pending, approved, rejected }
 
-/// An applicant's Avtosalon/İdxalçı application and its review state —
-/// mirrors `ImporterApplicationResponse` on web (the same backend record
-/// serves both business types).
+/// An applicant's salon application and its review state — mirrors
+/// `ImporterApplicationResponse` on web. Official-dealer is a checkbox on
+/// the same form, not a separate business type.
 final class BusinessApplication {
   const BusinessApplication({
     required this.companyName,
@@ -15,6 +15,7 @@ final class BusinessApplication {
     this.website,
     this.notes,
     this.makes = const [],
+    this.officialRequested = false,
     this.documents = const [],
     this.reviewNote,
     this.reviewedAt,
@@ -29,6 +30,7 @@ final class BusinessApplication {
   final String? website;
   final String? notes;
   final List<String> makes;
+  final bool officialRequested;
   final List<String> documents;
   final String? reviewNote;
   final DateTime? reviewedAt;
@@ -50,6 +52,7 @@ final class BusinessApplicationDraft {
     this.businessRegNo,
     this.website,
     this.makes = const [],
+    this.officialRequested = false,
     this.documents = const [],
   });
 
@@ -63,6 +66,7 @@ final class BusinessApplicationDraft {
   final String? businessRegNo;
   final String? website;
   final List<String> makes;
+  final bool officialRequested;
   final List<String> documents;
 
   bool get isValid =>
@@ -73,5 +77,5 @@ final class BusinessApplicationDraft {
       taxId.trim().isNotEmpty &&
       notes.trim().isNotEmpty &&
       documents.isNotEmpty &&
-      (businessType == BusinessType.showroom || makes.isNotEmpty);
+      (!officialRequested || makes.isNotEmpty);
 }

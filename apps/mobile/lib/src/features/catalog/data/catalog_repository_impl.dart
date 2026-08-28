@@ -184,6 +184,7 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       dealerName: source.dealerName,
       dealerSlug: source.dealerSlug,
       dealerVerified: source.dealerVerified ?? false,
+      isOfficial: source.isOfficial ?? false,
       contactName: source.contactName,
       ownerName: source.ownerName,
       slug: source.slug,

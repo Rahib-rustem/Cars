@@ -96,6 +96,38 @@ void main() {
   );
 
   testWidgets(
+    'an official in-stock listing shows Rəsmi and hides Salon and Sifarişlə',
+    (tester) async {
+      await pumpCard(
+        tester,
+        baseListing.copyWithBadges(isOfficial: true, dealerVerified: true),
+      );
+
+      expect(find.text('Rəsmi'), findsOneWidget);
+      expect(find.text('Salon'), findsNothing);
+      expect(find.text('Sifarişlə'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'an official by-order listing shows Sifarişlə, not Rəsmi or Salon',
+    (tester) async {
+      await pumpCard(
+        tester,
+        baseListing.copyWithBadges(
+          isOfficial: true,
+          dealerVerified: true,
+          availableByOrder: true,
+        ),
+      );
+
+      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('Rəsmi'), findsNothing);
+      expect(find.text('Salon'), findsNothing);
+    },
+  );
+
+  testWidgets(
     'at most 2 badges show at once, matching web\'s cap',
     (tester) async {
       await pumpCard(
@@ -114,6 +146,7 @@ extension on CatalogListing {
     bool forParts = false,
     bool availableByOrder = false,
     bool dealerVerified = false,
+    bool isOfficial = false,
   }) => CatalogListing(
     id: id,
     make: make,
@@ -121,6 +154,7 @@ extension on CatalogListing {
     forParts: forParts,
     availableByOrder: availableByOrder,
     dealerVerified: dealerVerified,
+    isOfficial: isOfficial,
   );
 }
 

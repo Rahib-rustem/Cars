@@ -243,6 +243,10 @@ MobileDealerProfileResponse _$MobileDealerProfileResponseFromJson(
     workingHours: $checkedConvert('workingHours', (v) => v as String?),
     slug: $checkedConvert('slug', (v) => v as String?),
     verified: $checkedConvert('verified', (v) => v as bool?),
+    officialRepresentative: $checkedConvert(
+      'officialRepresentative',
+      (v) => v as bool?,
+    ),
     activeListingCount: $checkedConvert(
       'activeListingCount',
       (v) => (v as num?)?.toInt(),
@@ -268,5 +272,6 @@ Map<String, dynamic> _$MobileDealerProfileResponseToJson(
   'workingHours': ?instance.workingHours,
   'slug': ?instance.slug,
   'verified': ?instance.verified,
+  'officialRepresentative': ?instance.officialRepresentative,
   'activeListingCount': ?instance.activeListingCount,
 };

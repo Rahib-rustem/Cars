@@ -64,14 +64,23 @@ public class ImporterApplicationService {
         }
         userRepository.save(user);
 
-        DealerBusinessType businessType = request.businessType() != null
-                ? request.businessType()
-                : DealerBusinessType.IMPORTER;
+        DealerBusinessType businessType;
+        boolean officialRequested = Boolean.TRUE.equals(request.officialRequested());
+        if (officialRequested) {
+            businessType = DealerBusinessType.SHOWROOM;
+        } else {
+            businessType = request.businessType() != null
+                    ? request.businessType()
+                    : DealerBusinessType.SHOWROOM;
+        }
         List<String> makes = request.makes() == null
                 ? List.of()
                 : request.makes().stream().map(String::trim).filter(s -> !s.isEmpty()).distinct().toList();
-        if (businessType == DealerBusinessType.IMPORTER && makes.isEmpty()) {
+        if ((officialRequested || businessType == DealerBusinessType.IMPORTER) && makes.isEmpty()) {
             throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
+        }
+        if (!officialRequested && businessType != DealerBusinessType.IMPORTER) {
+            makes = List.of();
         }
         ImporterApplication application = importerApplicationRepository
                 .findFirstByUserIdOrderByCreatedAtDesc(userId)
@@ -79,6 +88,7 @@ public class ImporterApplicationService {
                 .orElseGet(ImporterApplication::new);
         application.setUser(user);
         application.setBusinessType(businessType);
+        application.setOfficialRequested(officialRequested);
         application.setCompanyName(request.companyName().trim());
         application.setTaxId(trimToNull(request.taxId()));
         application.setBusinessRegNo(trimToNull(request.businessRegNo()));
@@ -164,24 +174,22 @@ public class ImporterApplicationService {
             userRepository.save(user);
         }
 
-        // Auto-grant ORDER_LISTING for every submitted make, for either business type — an
-        // Importer requires this list (validated at submit); a Showroom's list is optional
-        // (see BusinessApplicationView's makesOptionalHint), so this loop is simply a no-op
-        // when they chose not to submit any.
-        for (String make : application.getMakes()) {
-            DealerBrandAuthorization authorization = authorizationRepository
-                    .findByDealerIdAndMakeIgnoreCaseAndAuthorizationType(
-                            dealer.getId(), make, DealerBrandAuthorizationType.ORDER_LISTING
-                    )
-                    .orElseGet(DealerBrandAuthorization::new);
-            authorization.setDealer(dealer);
-            authorization.setMake(make);
-            authorization.setAuthorizationType(DealerBrandAuthorizationType.ORDER_LISTING);
-            authorization.setDocuments(String.join("\n", application.getDocuments()));
-            authorization.setStatus(DealerBrandAuthorizationStatus.ACTIVE);
-            authorization.setReviewedBy(admin);
-            authorization.setReviewedAt(LocalDateTime.now());
-            authorizationRepository.save(authorization);
+        // Official makes → OFFICIAL_REPRESENTATIVE. Legacy importer makes → ORDER_LISTING.
+        // A regular salon does not get brand grants from this form — Sifarişlə is a per-listing choice.
+        if (businessType == DealerBusinessType.IMPORTER) {
+            grantMakes(
+                    dealer,
+                    application.getMakes(),
+                    DealerBrandAuthorizationType.ORDER_LISTING,
+                    admin,
+                    application.getDocuments());
+        } else if (application.isOfficialRequested()) {
+            grantMakes(
+                    dealer,
+                    application.getMakes(),
+                    DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE,
+                    admin,
+                    application.getDocuments());
         }
 
         application.setStatus(ImporterApplicationStatus.APPROVED);
@@ -265,6 +273,32 @@ public class ImporterApplicationService {
             ver.setDocuments(new ArrayList<>(application.getDocuments()));
         }
         verificationRepository.save(ver);
+    }
+
+    private void grantMakes(
+            Dealer dealer,
+            List<String> makes,
+            DealerBrandAuthorizationType type,
+            User admin,
+            List<String> documents
+    ) {
+        if (makes == null || makes.isEmpty()) {
+            return;
+        }
+        String joinedDocuments = documents == null ? "" : String.join("\n", documents);
+        for (String make : makes) {
+            DealerBrandAuthorization authorization = authorizationRepository
+                    .findByDealerIdAndMakeIgnoreCaseAndAuthorizationType(dealer.getId(), make, type)
+                    .orElseGet(DealerBrandAuthorization::new);
+            authorization.setDealer(dealer);
+            authorization.setMake(make);
+            authorization.setAuthorizationType(type);
+            authorization.setDocuments(joinedDocuments);
+            authorization.setStatus(DealerBrandAuthorizationStatus.ACTIVE);
+            authorization.setReviewedBy(admin);
+            authorization.setReviewedAt(LocalDateTime.now());
+            authorizationRepository.save(authorization);
+        }
     }
 
     private User requireUser(Long userId) {

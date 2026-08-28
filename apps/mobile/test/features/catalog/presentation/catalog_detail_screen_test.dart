@@ -458,6 +458,34 @@ void main() {
   });
 
   testWidgets(
+    'an official by-order listing keeps estimated price and shows the official order notice',
+    (tester) async {
+      await pumpSeller(
+        tester,
+        const CatalogDetail(
+          id: 1002,
+          make: 'Changan',
+          model: 'UNI-T',
+          media: [],
+          price: 28000,
+          currency: 'AZN',
+          availableByOrder: true,
+          isOfficial: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Təxmini qiymət'), findsOneWidget);
+      expect(
+        find.text(
+          'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
     'a dealer listing shows the full company name, never trimmed to a '
     'first name — mirrors web\'s resolveSellerName priority',
     (tester) async {
@@ -468,7 +496,7 @@ void main() {
         media: [],
         dealerName: 'Avtoline Motors MMC',
         contactName: 'Rahib Rustemzade',
-        dealerVerified: true,
+        isOfficial: true,
       );
 
       await pumpSeller(tester, detail);
@@ -476,6 +504,7 @@ void main() {
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
       expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.text('Rəsmi distributor'), findsNothing);
     },
   );
 
@@ -543,7 +572,7 @@ void main() {
         media: [],
         dealerName: 'Avtoline Motors MMC',
         dealerSlug: 'avtoline-motors',
-        dealerVerified: true,
+        isOfficial: true,
       );
       final router = GoRouter(
         initialLocation: '/',
@@ -599,6 +628,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
+      expect(find.text('Rəsmi distributor'), findsOneWidget);
       expect(find.text('Profilə bax'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('Qiymət razılaşma ilə')).dy,

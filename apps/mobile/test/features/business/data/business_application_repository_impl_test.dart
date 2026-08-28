@@ -110,6 +110,50 @@ void main() {
     expect(remote.lastSubmitLastName, 'Rustemzade');
     expect(remote.lastSubmitEmail, 'rahib@example.com');
     expect(remote.lastSubmitCompanyName, 'Avtoline Motors');
+    expect(remote.lastSubmitOfficialRequested, isFalse);
+    expect(remote.lastSubmitMakes, isEmpty);
+  });
+
+  test('submit forwards officialRequested and only then sends makes', () async {
+    final remote = _FakeRemote();
+    const draft = BusinessApplicationDraft(
+      firstName: 'Rahib',
+      lastName: 'Rustemzade',
+      email: 'rahib@example.com',
+      companyName: 'Avtoline Motors',
+      taxId: '1234567890',
+      notes: 'Rəsmi diler müraciəti.',
+      businessType: BusinessType.showroom,
+      officialRequested: true,
+      makes: ['BMW', 'Audi'],
+      documents: ['https://cdn/doc1.pdf'],
+    );
+
+    await repository(remote).submit(draft);
+
+    expect(remote.lastSubmitOfficialRequested, isTrue);
+    expect(remote.lastSubmitMakes, ['BMW', 'Audi']);
+  });
+
+  test('submit drops makes when officialRequested is off', () async {
+    final remote = _FakeRemote();
+    const draft = BusinessApplicationDraft(
+      firstName: 'Rahib',
+      lastName: 'Rustemzade',
+      email: 'rahib@example.com',
+      companyName: 'Avtoline Motors',
+      taxId: '1234567890',
+      notes: 'Adi salon.',
+      businessType: BusinessType.showroom,
+      officialRequested: false,
+      makes: ['BMW'],
+      documents: ['https://cdn/doc1.pdf'],
+    );
+
+    await repository(remote).submit(draft);
+
+    expect(remote.lastSubmitOfficialRequested, isFalse);
+    expect(remote.lastSubmitMakes, isEmpty);
   });
 
   test('submit maps a remote failure instead of throwing', () async {
@@ -147,6 +191,8 @@ final class _FakeRemote implements BusinessApplicationRemoteDataSource {
   String? lastSubmitLastName;
   String? lastSubmitEmail;
   String? lastSubmitCompanyName;
+  bool? lastSubmitOfficialRequested;
+  List<String>? lastSubmitMakes;
 
   @override
   Future<ImporterApplicationResponse?> getApplication() async {
@@ -167,12 +213,15 @@ final class _FakeRemote implements BusinessApplicationRemoteDataSource {
     String? website,
     required List<String> makes,
     required List<String> documents,
+    bool officialRequested = false,
   }) async {
     if (submitError case final error?) throw error;
     lastSubmitFirstName = firstName;
     lastSubmitLastName = lastName;
     lastSubmitEmail = email;
     lastSubmitCompanyName = companyName;
+    lastSubmitOfficialRequested = officialRequested;
+    lastSubmitMakes = makes;
     return ImporterApplicationResponse(
       companyName: companyName,
       businessType: businessType == BusinessType.importer

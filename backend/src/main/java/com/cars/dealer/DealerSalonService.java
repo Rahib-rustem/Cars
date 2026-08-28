@@ -37,9 +37,9 @@ public class DealerSalonService {
         return toSalonResponse(requireDealer(userId));
     }
 
-    /** Both a Showroom and an Importer are restricted to the specific makes they're
-     * admin-approved for (see CarService#validateByOrderListing) — submitted on the business
-     * application and auto-granted as an ORDER_LISTING brand authorization on approval. */
+    /** Makes previously auto-granted as ORDER_LISTING on a business application.
+     * Sifarişlə itself is no longer gated on this list (any live dealer may tick it);
+     * the endpoint remains for older clients that still query it. */
     @Transactional(readOnly = true)
     public List<String> getOrderEligibleMakes(Long userId) {
         Dealer dealer = requireDealer(userId);

@@ -6,7 +6,8 @@ import {
   LISTING_BADGE_LABEL_KEYS,
   LISTING_BADGE_VARIANTS,
   LISTING_BADGES_ORDER_ENABLED,
-  LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED,
+  isOfficialBadgeActive,
+  isOrderBadgeActive,
   isSalonBadgeActive,
   type ListingBadgeKey,
   type ListingBadgeValues,
@@ -135,11 +136,10 @@ function isBadgeActive(
   key: ListingBadgeKey,
   requireVerifiedDealerForShowroom: boolean,
 ): boolean {
-  if (key === 'isOfficial' || key === 'hasShowroom') {
-    if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
-  }
-  if (key === 'availableByOrder' && !LISTING_BADGES_ORDER_ENABLED) return false;
+  if (key === 'isOfficial') return isOfficialBadgeActive(car);
+  if (key === 'availableByOrder') return isOrderBadgeActive(car);
   if (key === 'hasShowroom') {
+    if (car.isOfficial) return false;
     // “Sifarişlə” and “Salon” labels never appear together
     if (LISTING_BADGES_ORDER_ENABLED && car.availableByOrder) return false;
     return requireVerifiedDealerForShowroom
@@ -194,10 +194,8 @@ const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
 const CARD_TEXT_SURFACE: Record<(typeof CARD_TEXT_KEYS)[number], string> = {
   forParts: 'bg-red-600 text-white',
   isOfficial: 'bg-emerald-700 text-white',
-  // teal-700, not emerald-700: isOfficial already owns emerald-700, and both badges can
-  // render side-by-side (see textBadges.slice(0, 2) below) — reusing the same shade would
-  // make two different badges indistinguishable. teal-700 passes the same contrast fix
-  // (5.47:1 vs emerald-600's 3.77:1) while staying visually distinct.
+  // teal-700, not emerald-700: official identity replaces Salon, but a non-official
+  // showroom still needs a distinct shade from other chips if they ever sit nearby.
   hasShowroom: 'bg-teal-700 text-white',
   availableByOrder: 'bg-violet-600 text-white',
 };

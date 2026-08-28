@@ -98,4 +98,22 @@ describe('ContactSellerSection', () => {
     expect(callButton.closest('.fixed')).not.toBeNull();
     expect(screen.getByRole('heading', { name: 'Əli' }).closest('.max-lg\\:fixed')).not.toBeNull();
   });
+
+  it('shows the official seal in the composer for an official dealer listing', async () => {
+    const user = userEvent.setup();
+    renderSection({ isOfficial: true, dealerSlug: 'changan-az', sellerName: 'Changan Azerbaijan' });
+
+    await user.click(screen.getAllByRole('button', { name: az['inquiry.message'] })[0]);
+
+    expect(screen.getByLabelText(az['car.dealer.officialDistributor'])).toBeInTheDocument();
+  });
+
+  it('hides the official seal in the composer for a regular salon', async () => {
+    const user = userEvent.setup();
+    renderSection({ isOfficial: false, dealerSlug: 'salon', sellerName: 'Şəhər Avtosalon' });
+
+    await user.click(screen.getAllByRole('button', { name: az['inquiry.message'] })[0]);
+
+    expect(screen.queryByLabelText(az['car.dealer.officialDistributor'])).not.toBeInTheDocument();
+  });
 });

@@ -42,6 +42,8 @@ class ImporterApplicationResponse {
 
     this.makes,
 
+    this.officialRequested,
+
     this.documents,
 
     this.status,
@@ -95,6 +97,9 @@ class ImporterApplicationResponse {
   @JsonKey(name: r'makes', required: false, includeIfNull: false)
   final List<String>? makes;
 
+  @JsonKey(name: r'officialRequested', required: false, includeIfNull: false)
+  final bool? officialRequested;
+
   @JsonKey(name: r'documents', required: false, includeIfNull: false)
   final List<String>? documents;
 
@@ -135,6 +140,7 @@ class ImporterApplicationResponse {
           other.notes == notes &&
           other.businessType == businessType &&
           other.makes == makes &&
+          other.officialRequested == officialRequested &&
           other.documents == documents &&
           other.status == status &&
           other.reviewNote == reviewNote &&
@@ -158,6 +164,7 @@ class ImporterApplicationResponse {
       notes.hashCode +
       businessType.hashCode +
       makes.hashCode +
+      officialRequested.hashCode +
       documents.hashCode +
       status.hashCode +
       reviewNote.hashCode +

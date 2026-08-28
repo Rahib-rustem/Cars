@@ -535,19 +535,9 @@ public class CarService {
         if (!orderListingsEnabled) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_DISABLED);
         }
-        // Both a Showroom and an Importer are restricted to the specific makes they're
-        // admin-approved for — submitted on the business application (Importer: required;
-        // Showroom: optional, see BusinessApplicationView's makesOptionalHint) and auto-granted
-        // as an ORDER_LISTING brand authorization on approval (ImporterApplicationService).
-        if (dealer == null || request.getMake() == null
-                || !isEligibleOrderBusiness(dealer)
-                || !dealerBrandAuthorizationRepository
-                .existsByDealerIdAndMakeIgnoreCaseAndAuthorizationTypeAndStatus(
-                        dealer.getId(),
-                        request.getMake().trim(),
-                        DealerBrandAuthorizationType.ORDER_LISTING,
-                        DealerBrandAuthorizationStatus.ACTIVE
-                )) {
+        // Sifarişlə is a per-listing choice for any live dealer. Private sellers cannot
+        // mark a car as by-order; inactive salons are not live dealers yet.
+        if (dealer == null || !isEligibleOrderBusiness(dealer)) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED);
         }
         if (request.getImageUrls() == null || request.getImageUrls().size() < 7) {

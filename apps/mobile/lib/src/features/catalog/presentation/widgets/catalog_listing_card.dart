@@ -104,9 +104,7 @@ class CatalogListingCard extends StatelessWidget {
                       ),
                       const Spacer(),
                       Text(
-                        listing.location?.trim().isNotEmpty == true
-                            ? listing.location!.trim()
-                            : '\u00a0',
+                        _place(context),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
@@ -124,20 +122,23 @@ class CatalogListingCard extends StatelessWidget {
     ),
   );
 
-  /// Mirrors web's CARD_TEXT_KEYS order/cap (forParts, hasShowroom,
-  /// availableByOrder — at most 2 shown at once, same as web's `.slice(0, 2)`).
   List<Widget> _badges(BuildContext context) => [
     if (listing.forParts)
       _CardBadge(
         label: context.l10n.catalogBadgeAccidentDamaged,
         color: Theme.of(context).colorScheme.error,
       ),
+    if (listing.showOfficialBadge)
+      _CardBadge(
+        label: context.l10n.catalogBadgeOfficial,
+        color: const Color(0xFF047857),
+      ),
     if (listing.showSalonBadge)
       _CardBadge(
         label: context.l10n.catalogBadgeSalon,
         color: const Color(0xFF059669),
       ),
-    if (listing.availableByOrder)
+    if (listing.showOrderBadge)
       _CardBadge(
         label: context.l10n.catalogBadgeAvailableByOrder,
         color: const Color(0xFF7C3AED),
@@ -158,6 +159,15 @@ class CatalogListingCard extends StatelessWidget {
         ).format(listing.mileage),
       ),
   ].join(', ');
+
+  /// Mirrors web CarCard: by-order listings replace the city with Sifarişlə.
+  String _place(BuildContext context) {
+    if (listing.availableByOrder) {
+      return context.l10n.catalogBadgeAvailableByOrder;
+    }
+    final location = listing.location?.trim();
+    return location != null && location.isNotEmpty ? location : '\u00a0';
+  }
 }
 
 /// Small colored text pill overlaid on a card's photo — mirrors web's

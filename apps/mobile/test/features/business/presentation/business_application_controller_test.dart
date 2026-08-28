@@ -39,23 +39,22 @@ void main() {
   });
 
   test(
-    'switching to Showroom clears any already-picked import makes — they '
-    'only apply to the Importer type',
+    'turning off official requested clears already-picked makes',
     () async {
       final controller = BusinessApplicationController(_FakeRepository());
-      controller.setBusinessType(BusinessType.importer);
+      controller.setOfficialRequested(true);
       controller.toggleMake('BMW');
       expect(controller.makes, ['BMW']);
 
-      controller.setBusinessType(BusinessType.showroom);
+      controller.setOfficialRequested(false);
 
       expect(controller.makes, isEmpty);
+      expect(controller.officialRequested, isFalse);
     },
   );
 
   test('toggleMake adds and removes a make from the selection', () {
-    final controller = BusinessApplicationController(_FakeRepository())
-      ..setBusinessType(BusinessType.importer);
+    final controller = BusinessApplicationController(_FakeRepository());
 
     controller.toggleMake('BMW');
     controller.toggleMake('Audi');
@@ -86,11 +85,11 @@ void main() {
     });
 
     test(
-      'false for an Importer application with no make picked, even though '
-      'Showroom would be valid with the same fields',
+      'false for an official application with no make picked, even though '
+      'a regular salon would be valid with the same fields',
       () {
         final controller = validShowroomController()
-          ..setBusinessType(BusinessType.importer);
+          ..setOfficialRequested(true);
         expect(controller.canSubmit, isFalse);
 
         controller.toggleMake('BMW');

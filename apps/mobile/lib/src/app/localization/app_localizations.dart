@@ -658,6 +658,12 @@ abstract class AppLocalizations {
   /// **'Salon'**
   String get catalogBadgeSalon;
 
+  /// No description provided for @catalogBadgeOfficial.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəsmi'**
+  String get catalogBadgeOfficial;
+
   /// No description provided for @catalogResultsCount.
   ///
   /// In az, this message translates to:
@@ -742,6 +748,12 @@ abstract class AppLocalizations {
   /// **'Təxmini qiymət'**
   String get detailEstimatedPrice;
 
+  /// No description provided for @detailOfficialOrderNotice.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.'**
+  String get detailOfficialOrderNotice;
+
   /// No description provided for @detailSellerPrivateFallback.
   ///
   /// In az, this message translates to:
@@ -753,6 +765,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Təsdiqlənmiş diler'**
   String get detailVerifiedDealer;
+
+  /// No description provided for @detailOfficialDistributor.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəsmi distributor'**
+  String get detailOfficialDistributor;
 
   /// No description provided for @dealerCardCta.
   ///
@@ -1390,6 +1408,12 @@ abstract class AppLocalizations {
   /// **'Biznes müraciyəti'**
   String get businessTitle;
 
+  /// No description provided for @businessShowroomDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəsmi diler deyilsinizsə qutunu boş buraxın — adi salon və gətirib satan eyni müraciətdir.'**
+  String get businessShowroomDesc;
+
   /// No description provided for @businessTypeShowroom.
   ///
   /// In az, this message translates to:
@@ -1401,6 +1425,24 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'İdxalçı'**
   String get businessTypeImporter;
+
+  /// No description provided for @businessOfficialCheckbox.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəsmi diler kimi müraciət et'**
+  String get businessOfficialCheckbox;
+
+  /// No description provided for @businessOfficialHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Bir və ya bir neçə markanın rəsmi təmsilçisisinizsə işarələyin.'**
+  String get businessOfficialHint;
+
+  /// No description provided for @businessOfficialMakesLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəsmi təmsil etdiyiniz markalar'**
+  String get businessOfficialMakesLabel;
 
   /// No description provided for @businessCompanyName.
   ///

@@ -48,6 +48,8 @@ class MobileCatalogListingResponse {
 
     this.dealerVerified,
 
+    this.isOfficial,
+
     this.status,
   });
 
@@ -96,6 +98,9 @@ class MobileCatalogListingResponse {
   @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
   final bool? dealerVerified;
 
+  @JsonKey(name: r'isOfficial', required: false, includeIfNull: false)
+  final bool? isOfficial;
+
   @JsonKey(name: r'status', required: false, includeIfNull: false)
   final String? status;
 
@@ -118,6 +123,7 @@ class MobileCatalogListingResponse {
           other.forParts == forParts &&
           other.availableByOrder == availableByOrder &&
           other.dealerVerified == dealerVerified &&
+          other.isOfficial == isOfficial &&
           other.status == status;
 
   @override
@@ -137,6 +143,7 @@ class MobileCatalogListingResponse {
       forParts.hashCode +
       availableByOrder.hashCode +
       dealerVerified.hashCode +
+      isOfficial.hashCode +
       status.hashCode;
 
   factory MobileCatalogListingResponse.fromJson(Map<String, dynamic> json) =>

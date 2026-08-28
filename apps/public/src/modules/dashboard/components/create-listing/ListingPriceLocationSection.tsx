@@ -39,7 +39,7 @@ const ERROR_KEYS: Record<'price' | 'mileage' | 'location', TranslationKey> = {
  */
 export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
   const { t } = useI18n();
-  const orderListingEligible = useOrderListingEligible(form.make);
+  const orderListingEligible = useOrderListingEligible();
   const businessType = useDealerBusinessType();
   // An Importer's whole business is order-based — every listing is Sifarişlə, with no plain
   // option (unlike a Salon, where it's a genuine per-listing choice). Backend enforces this

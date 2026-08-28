@@ -1777,16 +1777,14 @@
           "in" : "query",
           "required" : false,
           "schema" : {
-            "type" : "integer",
-            "format" : "int32"
+            "type" : "string"
           }
         }, {
           "name" : "engineSizeMax",
           "in" : "query",
           "required" : false,
           "schema" : {
-            "type" : "integer",
-            "format" : "int32"
+            "type" : "string"
           }
         }, {
           "name" : "horsepowerMin",
@@ -3161,6 +3159,9 @@
               "minLength" : 0,
               "type" : "string"
             }
+          },
+          "officialRequested" : {
+            "type" : "boolean"
           }
         }
       },
@@ -3208,6 +3209,9 @@
             "items" : {
               "type" : "string"
             }
+          },
+          "officialRequested" : {
+            "type" : "boolean"
           },
           "documents" : {
             "type" : "array",
@@ -3607,6 +3611,9 @@
           "dealerVerified" : {
             "type" : "boolean"
           },
+          "isOfficial" : {
+            "type" : "boolean"
+          },
           "status" : {
             "type" : "string"
           }
@@ -3752,6 +3759,9 @@
           "verified" : {
             "type" : "boolean"
           },
+          "officialRepresentative" : {
+            "type" : "boolean"
+          },
           "activeListingCount" : {
             "type" : "integer",
             "format" : "int64"
@@ -3823,16 +3833,13 @@
       "PageMobileDashboardListingResponse" : {
         "type" : "object",
         "properties" : {
-          "totalPages" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
           "totalElements" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
           },
           "numberOfElements" : {
             "type" : "integer",
@@ -3843,6 +3850,9 @@
           },
           "last" : {
             "type" : "boolean"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
           },
           "size" : {
             "type" : "integer",
@@ -3966,16 +3976,13 @@
       "PageDashboardInquiryResponse" : {
         "type" : "object",
         "properties" : {
-          "totalPages" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
           "totalElements" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
           },
           "numberOfElements" : {
             "type" : "integer",
@@ -3986,6 +3993,9 @@
           },
           "last" : {
             "type" : "boolean"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
           },
           "size" : {
             "type" : "integer",
@@ -4526,6 +4536,9 @@
             "type" : "string"
           },
           "dealerVerified" : {
+            "type" : "boolean"
+          },
+          "isOfficial" : {
             "type" : "boolean"
           },
           "contactName" : {

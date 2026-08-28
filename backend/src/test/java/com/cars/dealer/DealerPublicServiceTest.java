@@ -32,6 +32,7 @@ class DealerPublicServiceTest {
     @Autowired private DealerPublicService dealerPublicService;
     @Autowired private UserRepository userRepository;
     @Autowired private DealerRepository dealerRepository;
+    @Autowired private DealerBrandAuthorizationRepository authorizationRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
 
     private final List<Long> createdUserIds = new ArrayList<>();
@@ -39,6 +40,9 @@ class DealerPublicServiceTest {
     @AfterEach
     void cleanUp() {
         for (Long userId : createdUserIds) {
+            jdbcTemplate.update(
+                    "DELETE FROM dealer_brand_authorizations WHERE dealer_id IN (SELECT id FROM dealers WHERE user_id = ?)",
+                    userId);
             jdbcTemplate.update("DELETE FROM dealers WHERE user_id = ?", userId);
             jdbcTemplate.update("DELETE FROM users WHERE id = ?", userId);
         }
@@ -122,5 +126,24 @@ class DealerPublicServiceTest {
 
         boolean anyLeaked = page.getContent().stream().anyMatch(d -> d.getContactEmail() != null);
         assertEquals(false, anyLeaked, "the list endpoint must never expose contact email — only the detail endpoint does");
+    }
+
+    @Test
+    void getPublicBySlug_officialRepresentative_trueOnlyWithActiveGrant() {
+        User user = newUser("official", "+994501112288");
+        Dealer dealer = newActiveDealer("official", user, null, null);
+
+        DealerPublicResponse before = dealerPublicService.getPublicBySlug(dealer.getSlug());
+        assertEquals(false, before.isOfficialRepresentative());
+
+        DealerBrandAuthorization grant = new DealerBrandAuthorization();
+        grant.setDealer(dealer);
+        grant.setMake("Changan");
+        grant.setAuthorizationType(DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE);
+        grant.setStatus(DealerBrandAuthorizationStatus.ACTIVE);
+        authorizationRepository.save(grant);
+
+        DealerPublicResponse after = dealerPublicService.getPublicBySlug(dealer.getSlug());
+        assertEquals(true, after.isOfficialRepresentative());
     }
 }

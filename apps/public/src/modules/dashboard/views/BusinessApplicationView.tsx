@@ -2,19 +2,21 @@
 
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Alert, Button, Card, CardBody, Input, Skeleton, Tabs, Textarea } from '@/design-system';
+import { Alert, Button, Card, CardBody, Checkbox, Input, Skeleton, Textarea } from '@/design-system';
 import { FileUpload } from '@cars/ui/file-upload';
 import { CheckCircleIcon, ClockIcon, XCircleIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { AsyncStatus, type DealerBusinessType, type ImporterApplication } from '@cars/types';
+import { AsyncStatus, type ImporterApplication } from '@cars/types';
 import { dashboardApi } from '../services/dashboardApi';
 import { authApi } from '@/modules/auth/services/authApi';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { validateBusinessDocumentFile } from '@cars/shared/media';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { MakeMultiChipPicker } from '../components/MakeMultiChipPicker';
+import { isValidOptionalEmail } from '../components/create-listing/listingFormSchema';
 import { displayEmail } from '@/shared/utils/otpEmail';
+import axios from 'axios';
 
 interface BusinessApplicationViewProps {
   embedded?: boolean;
@@ -70,10 +72,6 @@ function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
       )}
       <Card>
         <CardBody className="space-y-5">
-          <div className="flex gap-2">
-            <Skeleton className="h-9 w-28 rounded-full" />
-            <Skeleton className="h-9 w-28 rounded-full" />
-          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Skeleton className="h-11 w-full rounded-xl" />
             <Skeleton className="h-11 w-full rounded-xl" />
@@ -94,7 +92,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
   const { t } = useI18n();
   const { user, login, patchUser } = useAuth();
   const [application, setApplication] = useState<ImporterApplication | null>(null);
-  const [businessType, setBusinessType] = useState<DealerBusinessType>('SHOWROOM');
+  const [officialRequested, setOfficialRequested] = useState(false);
   const [companyName, setCompanyName] = useState('');
   const [taxId, setTaxId] = useState('');
   const [website, setWebsite] = useState('');
@@ -119,11 +117,14 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
   }, [user?.firstName, user?.lastName, user?.email]);
 
   useEffect(() => {
-    dashboardApi.getImporterApplication()
-      .then((current) => {
+    let cancelled = false;
+    async function load() {
+      try {
+        const current = await dashboardApi.getImporterApplication();
+        if (cancelled) return;
         setApplication(current);
         if (current) {
-          setBusinessType(current.businessType);
+          setOfficialRequested(Boolean(current.officialRequested));
           setCompanyName(current.companyName);
           setTaxId(current.taxId ?? '');
           setWebsite(current.website ?? '');
@@ -131,10 +132,30 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
           setMakes(current.makes);
           setDocuments(current.documents);
         }
-      })
-      .catch((err: unknown) => setError(getApiErrorMessage(err, t('common.error'), t)))
-      .finally(() => setInitialLoading(false));
-  }, [t]);
+      } catch (err: unknown) {
+        if (cancelled) return;
+        const forbidden = axios.isAxiosError(err) && err.response?.status === 403;
+        if (forbidden) {
+          try {
+            const me = await authApi.me();
+            if (me.userId) login(me);
+            const current = await dashboardApi.getImporterApplication();
+            if (cancelled) return;
+            setApplication(current);
+            return;
+          } catch {
+            setError(t('business.session.wrongAccount'));
+            return;
+          }
+        }
+        setError(getApiErrorMessage(err, t('common.error'), t));
+      } finally {
+        if (!cancelled) setInitialLoading(false);
+      }
+    }
+    void load();
+    return () => { cancelled = true; };
+  }, [t, login]);
 
   // After admin approval, refresh JWT/session so dashboard access works without re-login.
   useEffect(() => {
@@ -151,7 +172,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
     return () => { cancelled = true; };
   }, [application?.status, user?.role, user?.dealerId, login]);
 
-  const isImporter = businessType === 'IMPORTER';
+  const isImporter = application?.businessType === 'IMPORTER';
   const pending = application?.status === 'PENDING';
   const approved = application?.status === 'APPROVED';
   const rejected = application?.status === 'REJECTED';
@@ -167,10 +188,11 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
     if (!firstName.trim()) errors.firstName = required;
     if (!lastName.trim()) errors.lastName = required;
     if (!email.trim()) errors.email = required;
+    else if (!isValidOptionalEmail(email)) errors.email = t('error.validation.email');
     if (!companyName.trim()) errors.companyName = required;
     if (!taxId.trim()) errors.taxId = required;
     if (!notes.trim()) errors.notes = required;
-    if (isImporter && makes.length === 0) errors.makes = required;
+    if (officialRequested && makes.length === 0) errors.makes = required;
     if (documents.length === 0) errors.documents = required;
     return errors;
   }
@@ -183,7 +205,9 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
       // which one, especially when it's below the fold.
       requestAnimationFrame(() => {
         const firstInvalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
-        firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (typeof firstInvalid?.scrollIntoView === 'function') {
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
         firstInvalid?.focus();
       });
       return;
@@ -201,8 +225,9 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
         taxId: taxId.trim(),
         website: website.trim() || undefined,
         notes: notes.trim(),
-        businessType,
-        makes,
+        businessType: 'SHOWROOM',
+        officialRequested,
+        makes: officialRequested ? makes : [],
         documents,
       });
       setApplication(saved);
@@ -254,11 +279,11 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
           icon={<CheckCircleIcon size={22} />}
           title={t('business.status.approved.showroom.title')}
           description={t('business.status.approved.showroom.desc')}
-          action={(
+          action={user?.role === 'DEALER' ? (
             <Button asChild size="sm">
               <Link href="/dashboard/verification">{t('business.status.approved.showroom.cta')}</Link>
             </Button>
-          )}
+          ) : undefined}
         />
       ) : null}
 
@@ -304,20 +329,22 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
       <Card>
         <CardBody className="space-y-4">
           {!alreadyADealer && (
-            <div>
-              <Tabs
-                tabs={[
-                  { key: 'SHOWROOM', label: t('business.type.showroom') },
-                  { key: 'IMPORTER', label: t('business.type.importer') },
-                ]}
-                active={businessType}
-                onChange={(key) => {
-                  if (!locked) setBusinessType(key as DealerBusinessType);
+            <div className="space-y-2">
+              <p className="text-sm text-gray-600">{t('business.showroom.desc')}</p>
+              <Checkbox
+                checked={officialRequested}
+                disabled={locked}
+                onChange={(event) => {
+                  const checked = event.target.checked;
+                  setOfficialRequested(checked);
+                  if (!checked) {
+                    setMakes([]);
+                    setFieldErrors((prev) => ({ ...prev, makes: '' }));
+                  }
                 }}
+                label={t('business.official.checkbox')}
               />
-              <p className="mt-2 text-xs text-gray-500">
-                {isImporter ? t('business.importer.desc') : t('business.showroom.desc')}
-              </p>
+              <p className="text-xs text-gray-500">{t('business.official.hint')}</p>
             </div>
           )}
           <div className="grid gap-4 sm:grid-cols-2">
@@ -367,20 +394,21 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
             />
             <p className="text-xs text-gray-500">{t('importer.notesHint')}</p>
           </div>
-          <div className="space-y-1">
-            <MakeMultiChipPicker
-              value={makes}
-              onChange={(value) => {
-                setMakes(value);
-                setFieldErrors((prev) => ({ ...prev, makes: '' }));
-              }}
-              disabled={locked}
-            />
-            {!isImporter && (
-              <p className="text-xs text-gray-500">{t('business.makesOptionalHint')}</p>
-            )}
-            {fieldErrors.makes ? <p className="text-xs text-red-600">{fieldErrors.makes}</p> : null}
-          </div>
+          {officialRequested ? (
+            <div className="space-y-1">
+              <MakeMultiChipPicker
+                value={makes}
+                onChange={(value) => {
+                  setMakes(value);
+                  setFieldErrors((prev) => ({ ...prev, makes: '' }));
+                }}
+                disabled={locked}
+                label={t('business.official.makes')}
+                hint={t('business.official.makesHint')}
+              />
+              {fieldErrors.makes ? <p className="text-xs text-red-600">{fieldErrors.makes}</p> : null}
+            </div>
+          ) : null}
           <div className="space-y-2">
             <p className="text-sm font-medium text-gray-700">
               {t('importer.documents')}

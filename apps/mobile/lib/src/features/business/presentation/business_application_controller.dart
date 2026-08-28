@@ -29,6 +29,7 @@ final class BusinessApplicationController extends ChangeNotifier {
   String website = '';
   String notes = '';
   BusinessType businessType = BusinessType.showroom;
+  bool officialRequested = false;
   List<String> makes = [];
   List<String> documents = [];
 
@@ -43,6 +44,7 @@ final class BusinessApplicationController extends ChangeNotifier {
     businessRegNo: businessRegNo.trim().isEmpty ? null : businessRegNo,
     website: website.trim().isEmpty ? null : website,
     makes: makes,
+    officialRequested: officialRequested,
     documents: documents,
   );
 
@@ -63,9 +65,15 @@ final class BusinessApplicationController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setOfficialRequested(bool value) {
+    officialRequested = value;
+    if (!value) makes = [];
+    notifyListeners();
+  }
+
   void setBusinessType(BusinessType value) {
     businessType = value;
-    if (value == BusinessType.showroom) makes = [];
+    if (value == BusinessType.showroom && !officialRequested) makes = [];
     notifyListeners();
   }
 

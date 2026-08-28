@@ -364,6 +364,8 @@ export interface Dealer {
 export interface DealerPublic extends Dealer {
   activeListingCount: number;
   contactEmail?: string | null;
+  /** At least one active OFFICIAL_REPRESENTATIVE make-grant. Detail pages only. */
+  officialRepresentative?: boolean;
 }
 
 // ─────────────────────────────────────────────
@@ -661,6 +663,8 @@ export interface ImporterApplication {
   notes: string | null;
   businessType: DealerBusinessType;
   makes: string[];
+  /** Applicant asked to be the official representative for `makes`. */
+  officialRequested?: boolean;
   documents: string[];
   status: ImporterApplicationStatus;
   reviewNote: string | null;

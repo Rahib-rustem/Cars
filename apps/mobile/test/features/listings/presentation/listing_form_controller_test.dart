@@ -205,7 +205,7 @@ void main() {
     },
   );
 
-  test('importer sees only approved makes and order mode is forced', () async {
+  test('importer sees all makes and order mode is forced', () async {
     final controller = ListingFormController(
       ownerId: 42,
       catalog: _Catalog(
@@ -231,13 +231,12 @@ void main() {
 
     await controller.initialize();
 
-    expect(controller.popularMakes, const [bmw]);
-    expect(controller.otherMakes, isEmpty);
+    expect(controller.popularMakes, const [bmw, audi]);
     expect(controller.draft.commercial.availableByOrder, isTrue);
     expect(controller.minimumImages, 7);
   });
 
-  test('showroom order selection follows selected approved make', () async {
+  test('showroom can mark any selected make as by-order', () async {
     final controller = ListingFormController(
       ownerId: 42,
       catalog: _Catalog(
@@ -256,7 +255,7 @@ void main() {
           orderListingRequired: false,
           regularMinimumImages: 3,
           orderMinimumImages: 7,
-          eligibleOrderMakes: ['BMW'],
+          eligibleOrderMakes: [],
         ),
       ),
     );
@@ -268,10 +267,11 @@ void main() {
     expect(controller.draft.commercial.availableByOrder, isTrue);
 
     await controller.selectMake(audi);
+    await controller.setAvailableByOrder(true);
 
-    expect(controller.canSelectOrderListing, isFalse);
-    expect(controller.draft.commercial.availableByOrder, isFalse);
-    expect(controller.minimumImages, 3);
+    expect(controller.canSelectOrderListing, isTrue);
+    expect(controller.draft.commercial.availableByOrder, isTrue);
+    expect(controller.minimumImages, 7);
   });
 
   test(

@@ -248,7 +248,7 @@ class _DetailContent extends StatelessWidget {
             fallbackName:
                 detail.sellerDisplayName ??
                 context.l10n.detailSellerPrivateFallback,
-            verified: detail.dealerVerified,
+            official: detail.isOfficial,
             repository: dealerRepository,
           ),
         if (detail.isSold) ...[
@@ -477,6 +477,15 @@ class _PriceSellerCard extends StatelessWidget {
                                 : null,
                           ),
                     ),
+                    if (detail.isOfficial && detail.availableByOrder) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        context.l10n.detailOfficialOrderNotice,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -517,7 +526,7 @@ class _PriceSellerCard extends StatelessWidget {
                                         ?.copyWith(fontWeight: FontWeight.w700),
                                   ),
                                 ),
-                                if (detail.dealerVerified) ...[
+                                if (detail.isOfficial) ...[
                                   const SizedBox(width: AppSpacing.xxs),
                                   Icon(
                                     Icons.verified,
@@ -641,13 +650,13 @@ class _SellerDealerCard extends StatefulWidget {
   const _SellerDealerCard({
     required this.slug,
     required this.fallbackName,
-    required this.verified,
+    required this.official,
     required this.repository,
   });
 
   final String slug;
   final String fallbackName;
-  final bool verified;
+  final bool official;
   final DealerRepository repository;
 
   @override
@@ -683,10 +692,10 @@ class _SellerDealerCardState extends State<_SellerDealerCard> {
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
-          if (widget.verified) ...[
+          if (widget.official) ...[
             const SizedBox(width: AppSpacing.xs),
             Tooltip(
-              message: context.l10n.detailVerifiedDealer,
+              message: context.l10n.detailOfficialDistributor,
               child: Icon(
                 Icons.verified,
                 color: Theme.of(context).colorScheme.primary,
@@ -698,7 +707,7 @@ class _SellerDealerCardState extends State<_SellerDealerCard> {
     }
     return DealerInfoCard(
       companyName: profile.companyName,
-      verified: profile.verified,
+      official: widget.official,
       logoUrl: profile.logoUrl,
       address: profile.address,
       city: profile.city,
@@ -727,8 +736,8 @@ class _GalleryMetaOverlay extends StatelessWidget {
     );
   }
 
-  /// turbo.az-style: "Bu gün, 14:32" / "Dünən, 14:32" for the last two
-  /// calendar days, otherwise a concrete date — always with the time.
+  /// "Bu gün, 14:32" / "Dünən, 14:32" for the last two calendar days,
+  /// otherwise a concrete date — always with the time.
   String _relativeDate(BuildContext context, DateTime date) {
     final locale = context.l10n.localeName;
     final time = DateFormat.Hm(locale).format(date);

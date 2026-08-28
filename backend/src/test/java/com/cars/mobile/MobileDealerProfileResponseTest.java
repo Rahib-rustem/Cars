@@ -25,6 +25,7 @@ class MobileDealerProfileResponseTest {
                 .workingHours("Hər gün: 10:00-19:00")
                 .slug("avtoline-motors")
                 .verified(true)
+                .officialRepresentative(true)
                 .activeListingCount(8L)
                 .build();
 
@@ -43,6 +44,7 @@ class MobileDealerProfileResponseTest {
         assertThat(mapped.workingHours()).isEqualTo("Hər gün: 10:00-19:00");
         assertThat(mapped.slug()).isEqualTo("avtoline-motors");
         assertThat(mapped.verified()).isTrue();
+        assertThat(mapped.officialRepresentative()).isTrue();
         assertThat(mapped.activeListingCount()).isEqualTo(8L);
     }
 
@@ -57,5 +59,6 @@ class MobileDealerProfileResponseTest {
         MobileDealerProfileResponse mapped = MobileDealerProfileResponse.from(source);
 
         assertThat(mapped.businessType()).isNull();
+        assertThat(mapped.officialRepresentative()).isFalse();
     }
 }

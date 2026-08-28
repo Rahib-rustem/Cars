@@ -87,24 +87,32 @@ class _BusinessApplicationScreenState
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        Wrap(
-          spacing: AppSpacing.sm,
-          children: [
-            ChoiceChip(
-              label: Text(context.l10n.businessTypeShowroom),
-              selected: controller.businessType == BusinessType.showroom,
-              onSelected: (_) =>
-                  controller.setBusinessType(BusinessType.showroom),
-            ),
-            ChoiceChip(
-              label: Text(context.l10n.businessTypeImporter),
-              selected: controller.businessType == BusinessType.importer,
-              onSelected: (_) =>
-                  controller.setBusinessType(BusinessType.importer),
-            ),
-          ],
+        Text(
+          context.l10n.businessShowroomDesc,
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: AppSpacing.md),
+        CheckboxListTile(
+          value: controller.officialRequested,
+          onChanged: (value) =>
+              controller.setOfficialRequested(value ?? false),
+          title: Text(context.l10n.businessOfficialCheckbox),
+          subtitle: Text(context.l10n.businessOfficialHint),
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+        ),
+        if (controller.officialRequested) ...[
+          const SizedBox(height: AppSpacing.lg),
+          Text(
+            context.l10n.businessOfficialMakesLabel,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          _MakesPicker(
+            selected: controller.makes,
+            onToggle: controller.toggleMake,
+          ),
+        ],
         _field(
           label: context.l10n.profileFirstName,
           initialValue: controller.firstName,
@@ -155,18 +163,6 @@ class _BusinessApplicationScreenState
           maxLines: 4,
           onChanged: (value) => controller.notes = value,
         ),
-        if (controller.businessType == BusinessType.importer) ...[
-          const SizedBox(height: AppSpacing.lg),
-          Text(
-            context.l10n.businessMakesLabel,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          _MakesPicker(
-            selected: controller.makes,
-            onToggle: controller.toggleMake,
-          ),
-        ],
         const SizedBox(height: AppSpacing.lg),
         Text(
           context.l10n.businessDocumentsLabel,

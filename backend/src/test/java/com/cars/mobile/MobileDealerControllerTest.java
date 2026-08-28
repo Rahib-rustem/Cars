@@ -69,7 +69,7 @@ class MobileDealerControllerTest {
         var application = new ImporterApplicationResponse(
                 1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null,
                 "Salon proqramına qoşulmaq istəyirik.", DealerBusinessType.SHOWROOM,
-                List.of(), List.of("https://cdn/doc1.pdf"), ImporterApplicationStatus.PENDING,
+                List.of(), false, List.of("https://cdn/doc1.pdf"), ImporterApplicationStatus.PENDING,
                 null, null, LocalDateTime.now(), "Rahib Rustemzade", "+994501112233", "rahib@example.com"
         );
         when(importerApplicationService.getForDealer(42L)).thenReturn(application);
@@ -85,11 +85,11 @@ class MobileDealerControllerTest {
         var request = new ImporterApplicationRequest(
                 "Rahib", "Rustemzade", "rahib@example.com", "Avtoline Motors", "1234567890",
                 null, null, "Salon proqramına qoşulmaq istəyirik.", DealerBusinessType.IMPORTER,
-                List.of("BMW", "Audi"), List.of("https://cdn/doc1.pdf")
+                List.of("BMW", "Audi"), List.of("https://cdn/doc1.pdf"), null
         );
         var expected = new ImporterApplicationResponse(
                 1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null,
-                request.notes(), DealerBusinessType.IMPORTER, request.makes(), request.documents(),
+                request.notes(), DealerBusinessType.IMPORTER, request.makes(), false, request.documents(),
                 ImporterApplicationStatus.PENDING, null, null, LocalDateTime.now(),
                 "Rahib Rustemzade", "+994501112233", "rahib@example.com"
         );
@@ -113,6 +113,7 @@ class MobileDealerControllerTest {
                 .city("Bakı")
                 .slug("avtoline-motors")
                 .verified(true)
+                .officialRepresentative(true)
                 .activeListingCount(8L)
                 .build();
         when(dealerPublicService.getPublicBySlug("avtoline-motors")).thenReturn(dealer);
@@ -125,6 +126,7 @@ class MobileDealerControllerTest {
         assertEquals("SHOWROOM", body.businessType());
         assertEquals("avtoline-motors", body.slug());
         assertTrue(body.verified());
+        assertTrue(body.officialRepresentative());
         assertEquals(8L, body.activeListingCount());
     }
 

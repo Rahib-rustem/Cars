@@ -50,7 +50,7 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
 export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestions = false }: Props) {
   const { t } = useI18n();
   const { user } = useAuth();
-  const orderListingEligible = useOrderListingEligible(form.make);
+  const orderListingEligible = useOrderListingEligible();
   const businessType = useDealerBusinessType();
   // An Importer's whole business is order-based — every listing is Sifarişlə, no plain option
   // (unlike a Salon, a genuine per-listing choice). Backend enforces this too — see

@@ -17,6 +17,7 @@ public record MobileDealerProfileResponse(
         String workingHours,
         String slug,
         boolean verified,
+        boolean officialRepresentative,
         long activeListingCount
 ) {
     public static MobileDealerProfileResponse from(DealerPublicResponse source) {
@@ -35,6 +36,7 @@ public record MobileDealerProfileResponse(
                 source.getWorkingHours(),
                 source.getSlug(),
                 source.isVerified(),
+                source.isOfficialRepresentative(),
                 source.getActiveListingCount()
         );
     }

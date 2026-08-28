@@ -320,6 +320,11 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   title={`${car.year} ${car.make} ${car.model}`}
                 />
               </div>
+              {car.isOfficial && car.availableByOrder && !isSold ? (
+                <p className="mt-2 text-xs leading-snug text-gray-600">
+                  {t('car.price.officialOrderNotice')}
+                </p>
+              ) : null}
               {isSold ? (
                 <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
               ) : null}
@@ -362,7 +367,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   showSellerRole={false}
                   sellerPhone={sellerPhone}
                   dealerSlug={car.dealerSlug}
-                  dealerVerified={car.dealerVerified}
+                  isOfficial={car.isOfficial}
                   dealerId={car.dealerId}
                   ownerId={car.ownerId}
                   location={car.location}
@@ -380,7 +385,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   logoUrl: salonDealer.logoUrl,
                   address: salonDealer.address,
                   city: salonDealer.city,
+                  description: salonDealer.description,
+                  workingHours: salonDealer.workingHours,
+                  activeListingCount: salonDealer.activeListingCount,
+                  businessType: salonDealer.businessType,
                 }}
+                official={Boolean(car.isOfficial)}
                 t={t}
               />
             )}

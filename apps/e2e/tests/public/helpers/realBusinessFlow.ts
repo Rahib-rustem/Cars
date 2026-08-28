@@ -1,5 +1,17 @@
+import { randomInt } from 'node:crypto';
 import fs from 'node:fs';
 import { expect, type Page } from '@playwright/test';
+
+/** Valid AZ prefix 050 + 123… so the login field looks like 050 123 XX XX (not a live
+ * subscriber). Not Date.now()%10000 — that repeats every 10s and re-logins an
+ * already-approved DEALER, which hides "Müraciəti göndər". */
+export function localTestPhone(): string {
+  return `050123${String(randomInt(0, 10_000)).padStart(4, '0')}`;
+}
+
+export function toE164(local: string): string {
+  return local.replace(/^0/, '+994');
+}
 
 /** +994123… — never a real AZ operator prefix (050/051/055/070/077/099), so accidental real
  * SMS sends are impossible even if OTP_EXPOSE_CODE were ever off. Per standing safety rule. */
@@ -37,7 +49,7 @@ function manifestPath(): string {
     ?? `${__dirname}/../../../../../scripts/data/qa-real-photos/manifest.json`;
 }
 
-/** The manifest is gitignored (real turbo.az data must never reach the repo) and CI never runs
+/** The manifest is gitignored (source fixtures must never reach the repo) and CI never runs
  * prep-qa-real-photos.py, so these tests are only ever runnable locally via `npm run
  * qa:real-business` — call this at the top of a describe block so CI reports "skipped", not a
  * hard failure, for a file that was never meant to run there. */
@@ -64,39 +76,87 @@ async function csrfHeaders(page: Page): Promise<Record<string, string>> {
 /** Real OTP flow (not the admin-bypass) — same mechanics as helpers/auth.ts's authenticateBuyer
  * but with a caller-chosen phone, so each business identity gets its own stable number. */
 export async function authenticateAs(page: Page, phone: string): Promise<void> {
-  const sendRes = await page.request.post('/api/auth/otp/send', {
-    headers: await csrfHeaders(page),
-    data: { phone },
-  });
-  if (!sendRes.ok()) throw new Error(`OTP send failed (${sendRes.status()}): ${await sendRes.text()}`);
-  const { code } = await sendRes.json();
-  if (!code) throw new Error('OTP send did not echo a code — backend needs OTP_EXPOSE_CODE=true.');
+  let lastError = '';
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const sendRes = await page.request.post('/api/auth/otp/send', {
+      headers: await csrfHeaders(page),
+      data: { phone },
+    });
+    if (!sendRes.ok()) {
+      lastError = `OTP send failed (${sendRes.status()}): ${await sendRes.text()}`;
+      if (sendRes.status() >= 500) continue;
+      throw new Error(lastError);
+    }
+    const { code } = await sendRes.json();
+    if (!code) throw new Error('OTP send did not echo a code — backend needs OTP_EXPOSE_CODE=true.');
 
-  const verifyRes = await page.request.post('/api/auth/otp/verify', {
-    headers: await csrfHeaders(page),
-    data: { phone, code },
-  });
-  if (!verifyRes.ok()) throw new Error(`OTP verify failed (${verifyRes.status()}): ${await verifyRes.text()}`);
-  const auth = await verifyRes.json();
+    const verifyRes = await page.request.post('/api/auth/otp/verify', {
+      headers: await csrfHeaders(page),
+      data: { phone, code },
+    });
+    if (!verifyRes.ok()) {
+      lastError = `OTP verify failed (${verifyRes.status()}): ${await verifyRes.text()}`;
+      if (verifyRes.status() >= 500) continue;
+      throw new Error(lastError);
+    }
+    const auth = await verifyRes.json();
 
-  await page.addInitScript(
-    ({ key, user }) => window.localStorage.setItem(key, JSON.stringify(user)),
-    {
-      key: 'auth_user',
-      user: {
-        id: auth.userId, email: auth.email, firstName: auth.firstName, lastName: auth.lastName,
-        phone: auth.phone ?? null, role: auth.role, dealerId: auth.dealerId ?? null,
+    await page.addInitScript(
+      ({ key, user }) => {
+        const existing = window.localStorage.getItem(key);
+        if (existing) {
+          try {
+            const parsed = JSON.parse(existing) as { role?: string };
+            // Admin approval promotes BUYER → DEALER in this same browser context.
+            // Re-seeding the original OTP user on every navigation would send AuthGuard
+            // back to the public homepage from /dashboard/*.
+            if (parsed?.role === 'DEALER') return;
+          } catch {
+            /* fall through and seed */
+          }
+        }
+        window.localStorage.setItem(key, JSON.stringify(user));
       },
-    },
-  );
+      {
+        key: 'auth_user',
+        user: {
+          id: auth.userId, email: auth.email, firstName: auth.firstName, lastName: auth.lastName,
+          phone: auth.phone ?? null, role: auth.role, dealerId: auth.dealerId ?? null,
+        },
+      },
+    );
 
-  // The session cookies set just now via page.request don't reliably show up to Next.js
-  // middleware on the very first real browser navigation in a fresh context (observed: a
-  // guarded route's first-ever goto() bounces to /login even though the cookies are already
-  // in the context jar; a second goto() to the same guarded route succeeds). A cheap warm-up
-  // navigation on a public page absorbs that one-time hiccup before the caller hits anything
-  // auth-guarded.
-  await page.goto('/');
+    // The session cookies set just now via page.request don't reliably show up to Next.js
+    // middleware on the very first real browser navigation in a fresh context (observed: a
+    // guarded route's first-ever goto() bounces to /login even though the cookies are already
+    // in the context jar; a second goto() to the same guarded route succeeds). A cheap warm-up
+    // navigation on a public page absorbs that one-time hiccup before the caller hits anything
+    // auth-guarded.
+    await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    return;
+  }
+  throw new Error(lastError || 'OTP authenticate failed after retries');
+}
+
+/** OTP-login a buyer who does not already have a dealer account or application, so the
+ * business form is still unlocked. Retries on the tiny 050123XXXX collision space. */
+export async function authenticateFreshBuyer(page: Page): Promise<{ local: string; e164: string }> {
+  for (let attempt = 0; attempt < 12; attempt += 1) {
+    const local = localTestPhone();
+    const phone = toE164(local);
+    await authenticateAs(page, phone);
+    const meRes = await page.request.get('/api/auth/me');
+    if (!meRes.ok()) {
+      throw new Error(`auth/me failed (${meRes.status()}): ${await meRes.text()}`);
+    }
+    const me = await meRes.json() as { role?: string };
+    if (me.role === 'DEALER') continue;
+    const appRes = await page.request.get('/api/dealers/me/importer-application');
+    if (appRes.status() === 204) return { local, e164: phone };
+    if (appRes.ok()) continue;
+    throw new Error(`importer-application GET failed (${appRes.status()}): ${await appRes.text()}`);
+  }
+  throw new Error('Could not allocate a fresh buyer phone after 12 attempts');
 }
 
 export interface ApplicationInput {
@@ -105,35 +165,35 @@ export interface ApplicationInput {
   taxId: string;
   notes: string;
   makes?: string[];
+  official?: boolean;
   documentPath: string;
   firstName: string;
   lastName: string;
   email: string;
 }
 
-/** Drives the real /account/business form end to end (tabs, all required fields, a real
+/** Drives the real /account/business form end to end (official checkbox, required fields, a real
  * document upload) and submits. Assumes an already-authenticated buyer session. */
 export async function submitBusinessApplication(page: Page, input: ApplicationInput): Promise<void> {
   await page.goto('/account/business');
-  await expect(page.getByRole('heading', { name: 'Biznes müraciəti' })).toBeVisible();
-
-  if (input.type === 'IMPORTER') {
-    // The Tabs component renders real ARIA tab roles, not buttons.
-    await page.getByRole('tab', { name: 'İdxalçı', exact: true }).click();
-  }
+  // AccountShell renders the page h1 immediately; the form lives in the embedded view and
+  // only appears after GET /importer-application. Wait for a real field, not the title.
+  await expect(page.getByLabel('Şirkət adı')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole('button', { name: 'Müraciəti göndər' })).toBeVisible({ timeout: 15000 });
 
   await page.getByLabel('Şirkət adı').fill(input.companyName);
   await page.getByLabel('VÖEN').fill(input.taxId);
   await page.getByLabel('Şirkət haqqında').fill(input.notes);
 
-  if (input.type === 'IMPORTER' && input.makes?.length) {
-    // ChipMultiSelect blanks its placeholder once any chip is selected (selectedOptions.length
-    // === 0 ? placeholder : '') — getByPlaceholder only matches the very first make, not
-    // subsequent ones. role="combobox" stays stable across selections.
-    const makeInput = page.getByRole('combobox');
-    for (const make of input.makes) {
-      await makeInput.fill(make);
-      await page.getByRole('button', { name: make, exact: true }).first().click();
+  const pickOfficialMakes = input.official || input.type === 'IMPORTER' || Boolean(input.makes?.length);
+  if (pickOfficialMakes) {
+    await page.getByLabel('Rəsmi diler kimi müraciət et').click();
+    if (input.makes?.length) {
+      const makeInput = page.getByRole('combobox');
+      for (const make of input.makes) {
+        await makeInput.fill(make);
+        await page.getByRole('button', { name: make, exact: true }).first().click();
+      }
     }
   }
 
@@ -169,9 +229,41 @@ export async function adminApproveBusinessApplication(adminPage: Page, companyNa
 /** Reloads the buyer/dealer page so it re-fetches application status (approval happened in a
  * separate admin browser context — this page has no live push/poll for that). */
 export async function refreshAndSeeApproved(page: Page, ctaName: string): Promise<void> {
+  await expect(async () => {
+    const appRes = await page.request.get('/api/dealers/me/importer-application');
+    expect(appRes.ok(), `importer-application ${appRes.status()}: ${await appRes.text()}`).toBeTruthy();
+    const app = await appRes.json() as { status?: string };
+    expect(app.status, `application status ${app.status}`).toBe('APPROVED');
+  }).toPass({ timeout: 20000 });
+
+  const meRes = await page.request.get('/api/auth/me');
+  if (!meRes.ok()) {
+    throw new Error(`auth/me after approval failed (${meRes.status()}): ${await meRes.text()}`);
+  }
+  const me = await meRes.json() as {
+    userId: number; email: string; firstName: string; lastName: string;
+    phone?: string | null; role: string; dealerId?: number | null;
+  };
+  if (me.role !== 'DEALER') {
+    throw new Error(`auth/me after approval still role=${me.role} dealerId=${me.dealerId ?? 'null'}`);
+  }
+  await page.evaluate((user) => {
+    window.localStorage.setItem('auth_user', JSON.stringify({
+      id: user.userId,
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      phone: user.phone ?? null,
+      role: user.role,
+      dealerId: user.dealerId ?? null,
+    }));
+  }, me);
+
   await page.goto('/account/business');
-  await expect(page.getByRole('link', { name: ctaName })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('link', { name: ctaName })).toBeVisible({ timeout: 45000 });
   await page.getByRole('link', { name: ctaName }).click();
+  await expect(page).toHaveURL(/\/dashboard\/verification/, { timeout: 15000 });
+  await expect(page.getByLabel('Salon adı')).toBeVisible({ timeout: 30000 });
 }
 
 export interface SalonProfileInput {
@@ -190,7 +282,8 @@ export interface SalonProfileInput {
 /** Drives the real /dashboard/verification salon-profile form and submits it for review. */
 export async function submitSalonProfile(page: Page, input: SalonProfileInput): Promise<void> {
   await page.goto('/dashboard/verification');
-  await expect(page.getByLabel('Salon adı')).toBeVisible({ timeout: 15000 });
+  await expect(page).toHaveURL(/\/dashboard\/verification/, { timeout: 15000 });
+  await expect(page.getByLabel('Salon adı')).toBeVisible({ timeout: 30000 });
 
   await page.getByLabel(/^Salon adı\*?$/).fill(input.companyName);
   await page.getByLabel(/^VÖEN\*?$/).fill(input.taxId);
@@ -216,6 +309,8 @@ export async function submitSalonProfile(page: Page, input: SalonProfileInput): 
   await page.getByLabel(/^WhatsApp\*?$/).fill(input.whatsapp);
   await page.getByLabel(/^E-poçt\*?$/).fill(input.email);
 
+  await page.getByLabel('Başlanğıc günü').selectOption({ label: 'Bazar ertəsi' });
+  await page.getByLabel('Son gün').selectOption({ label: 'Cümə' });
   await page.getByLabel('Açılış vaxtı').selectOption('09:00');
   await page.getByLabel('Bağlanış vaxtı').selectOption('18:00');
 
@@ -260,9 +355,9 @@ export async function adminGrantOrderListing(adminPage: Page, companyName: strin
 
 /** Dealer activates the salon (READY -> ACTIVE) on /dashboard/verification. */
 export async function activateSalon(page: Page): Promise<void> {
-  await page.goto('/dashboard/verification');
+  await page.goto('/dashboard/verification', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Aktiv et' }).click();
-  await expect(page.getByText('Təsdiqlənib')).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText('Salon aktivdir')).toBeVisible({ timeout: 15000 });
 }
 
 /** Picks the first available option in a cascading spec section, unless it's already

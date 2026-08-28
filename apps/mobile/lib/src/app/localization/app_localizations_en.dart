@@ -290,6 +290,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogBadgeSalon => 'Showroom';
 
   @override
+  String get catalogBadgeOfficial => 'Official';
+
+  @override
   String catalogResultsCount(int count) {
     return '$count listings found';
   }
@@ -338,10 +341,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailEstimatedPrice => 'Estimated price';
 
   @override
+  String get detailOfficialOrderNotice =>
+      'This car is not in stock. It is sourced officially, to order.';
+
+  @override
   String get detailSellerPrivateFallback => 'Private';
 
   @override
   String get detailVerifiedDealer => 'Verified dealer';
+
+  @override
+  String get detailOfficialDistributor => 'Official distributor';
 
   @override
   String get dealerCardCta => 'View profile';
@@ -674,7 +684,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The first or last name contains invalid characters.';
 
   @override
-  String get businessEntryTitle => 'Become a Dealer or Importer';
+  String get businessEntryTitle => 'Become a showroom';
 
   @override
   String get businessEntryDescription =>
@@ -684,10 +694,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessTitle => 'Business application';
 
   @override
+  String get businessShowroomDesc =>
+      'Leave the box unticked unless you are an official dealer — a regular showroom and a seller who brings cars in use the same application.';
+
+  @override
   String get businessTypeShowroom => 'Dealer';
 
   @override
   String get businessTypeImporter => 'Importer';
+
+  @override
+  String get businessOfficialCheckbox => 'Apply as an official dealer';
+
+  @override
+  String get businessOfficialHint =>
+      'Tick this if you are the official representative of one or more makes. After approval, Official appears only on listings of the makes you select.';
+
+  @override
+  String get businessOfficialMakesLabel => 'Makes you officially represent';
 
   @override
   String get businessCompanyName => 'Company name';
@@ -705,7 +729,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessNotes => 'About the company';
 
   @override
-  String get businessMakesLabel => 'Makes you import';
+  String get businessMakesLabel => 'Makes you officially represent';
 
   @override
   String get businessMakesRequired => 'Pick at least one make.';

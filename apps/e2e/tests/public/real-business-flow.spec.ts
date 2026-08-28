@@ -15,23 +15,22 @@ import {
 } from './helpers/realBusinessFlow';
 
 /**
- * Real-browser, real-data run of the Dealer APPLICATION PIPELINE: a buyer applies to become a
- * Showroom (Salon) or Importer through the actual public forms, an admin approves through the
- * actual admin SPA, and (Showroom only) the dealer completes + submits its real salon profile,
- * gets that approved too, and self-activates. This is the ground that was never real-browser
- * tested before (previously only exercised via direct API calls) — nothing here skips a UI step.
+ * Real-browser, real-data run of the Dealer APPLICATION PIPELINE: a buyer applies as a
+ * salon (optionally ticking official dealer + makes) through the actual public form, an
+ * admin approves through the actual admin SPA, and the dealer completes + submits its real
+ * salon profile, gets that approved too, and self-activates.
  *
  * Real LISTINGS (some plain "Salon", some "Sifarişlə") are attached afterward via
  * scripts/qa-real-business-listings.py, not through this browser form — the manual
- * create-listing wizard uploads raw scraped photos as-is, and several real turbo.az photos trip
+ * create-listing wizard uploads raw scraped photos as-is, and several source photos trip
  * our own WATERMARK/frame AI moderation (working as intended, not a bug — see
  * docs/QA_REAL_DATA_FINDINGS.md). The admin-import path's upload_images() already handles this
  * correctly and was proven reliable earlier this session, so listings reuse that instead of
  * re-solving the same problem through browser automation.
  *
  * Prereq: `python3 scripts/prep-qa-real-photos.py` (downloads real logo/cover photos into the
- * gitignored scripts/data/qa-real-photos/ — never committed, turbo.az data must never reach
- * production). Run manually via `npm run qa:real-business`, not part of the default `npm run e2e`.
+ * gitignored scripts/data/qa-real-photos/ — never committed). Run manually via
+ * `npm run qa:real-business`, not part of the default `npm run e2e`.
  */
 test.describe('real business application flow', () => {
   test.skip(!manifestExists(), 'Real-data manifest not found — run `npm run qa:real-business` locally (never available in CI, data is gitignored)');
@@ -48,7 +47,7 @@ test.describe('real business application flow', () => {
       type: 'SHOWROOM',
       companyName: company.companyName,
       taxId: '1234567890',
-      notes: 'E2E QA — real turbo.az data, Avtosalon müraciəti.',
+      notes: 'E2E QA — Avtosalon müraciəti.',
       // A real full-size listing photo, not the logo — the document upload treats non-PDF
       // files as mediaType IMAGE (640px minimum), and the 352x352 logo fails that check.
       documentPath: company.listings[0].photos[0],
@@ -66,7 +65,7 @@ test.describe('real business application flow', () => {
     await submitSalonProfile(page, {
       companyName: company.companyName,
       taxId: '1234567890',
-      description: `${company.companyName} — real turbo.az datası ilə E2E QA salon profili.`,
+      description: `${company.companyName} — E2E QA salon profili.`,
       logoPath: company.logo,
       coverPaths: [company.cover],
       address: company.address,
@@ -79,14 +78,14 @@ test.describe('real business application flow', () => {
     await adminApproveSalonReview(adminPage, company.companyName);
     await activateSalon(page);
 
-    // Salon-side Sifarişlə eligibility is a manual admin grant (unlike Importer, which gets it
-    // auto-granted on approval) — see adminGrantOrderListing's doc comment.
+    // Sifarişlə is a per-listing choice for a live salon; this still grants ORDER_LISTING
+    // for the QA listing script that expects the make to be authorized.
     await adminGrantOrderListing(adminPage, company.companyName, orderListing.make);
 
     await adminContext.close();
   });
 
-  test('İdxalçı: application -> admin approval -> auto Sifarişlə eligibility -> real listings', async ({ page, browser }) => {
+  test('Rəsmi diler: application with makes -> admin approval -> salon profile CTA', async ({ page, browser }) => {
     const manifest = loadManifest();
     const company = manifest.importer;
     const phone = testPhone(company.companyName);
@@ -94,16 +93,17 @@ test.describe('real business application flow', () => {
 
     await authenticateAs(page, phone);
     await submitBusinessApplication(page, {
-      type: 'IMPORTER',
+      type: 'SHOWROOM',
+      official: true,
       companyName: company.companyName,
       taxId: '0987654321',
-      notes: 'E2E QA — real turbo.az data, İdxalçı müraciəti.',
+      notes: 'E2E QA — rəsmi diler müraciəti.',
       makes,
       // A real full-size listing photo, not the logo — the document upload treats non-PDF
       // files as mediaType IMAGE (640px minimum), and the 352x352 logo fails that check.
       documentPath: company.listings[0].photos[0],
       firstName: 'Aygun',
-      lastName: 'Importer',
+      lastName: 'Official',
       email: `qa-${Date.now()}@avtoline.az.local`,
     });
 
@@ -112,7 +112,7 @@ test.describe('real business application flow', () => {
     await loginAsAdmin(adminPage);
     await adminApproveBusinessApplication(adminPage, company.companyName);
 
-    await refreshAndSeeApproved(page, 'İdarəetmə panelinə keç');
+    await refreshAndSeeApproved(page, 'Salon profilinə keç');
 
     await adminContext.close();
   });

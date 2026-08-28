@@ -290,6 +290,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogBadgeSalon => 'Salon';
 
   @override
+  String get catalogBadgeOfficial => 'Rəsmi';
+
+  @override
   String catalogResultsCount(int count) {
     return '$count elan tapıldı';
   }
@@ -338,10 +341,17 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailEstimatedPrice => 'Təxmini qiymət';
 
   @override
+  String get detailOfficialOrderNotice =>
+      'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.';
+
+  @override
   String get detailSellerPrivateFallback => 'Fərdi';
 
   @override
   String get detailVerifiedDealer => 'Təsdiqlənmiş diler';
+
+  @override
+  String get detailOfficialDistributor => 'Rəsmi distributor';
 
   @override
   String get dealerCardCta => 'Profilə bax';
@@ -673,20 +683,34 @@ class AppLocalizationsAz extends AppLocalizations {
   String get profileNameInvalid => 'Ad və soyadda uyğun olmayan simvollar var.';
 
   @override
-  String get businessEntryTitle => 'Avtosalon və ya İdxalçı olun';
+  String get businessEntryTitle => 'Avtosalon olun';
 
   @override
   String get businessEntryDescription =>
-      'Biznes hesabına keçib daha çox elan yerləşdirin.';
+      'Biznes hesabına keçib elan yerləşdirin.';
 
   @override
   String get businessTitle => 'Biznes müraciyəti';
+
+  @override
+  String get businessShowroomDesc =>
+      'Rəsmi diler deyilsinizsə qutunu boş buraxın — adi salon və gətirib satan eyni müraciətdir.';
 
   @override
   String get businessTypeShowroom => 'Avtosalon';
 
   @override
   String get businessTypeImporter => 'İdxalçı';
+
+  @override
+  String get businessOfficialCheckbox => 'Rəsmi diler kimi müraciət et';
+
+  @override
+  String get businessOfficialHint =>
+      'Bir və ya bir neçə markanın rəsmi təmsilçisisinizsə işarələyin. Təsdiqdən sonra yalnız seçdiyiniz markaların elanlarında Rəsmi görünəcək.';
+
+  @override
+  String get businessOfficialMakesLabel => 'Rəsmi təmsil etdiyiniz markalar';
 
   @override
   String get businessCompanyName => 'Şirkət adı';
@@ -704,7 +728,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get businessNotes => 'Şirkət haqqında';
 
   @override
-  String get businessMakesLabel => 'İdxal etdiyiniz markalar';
+  String get businessMakesLabel => 'Rəsmi təmsil etdiyiniz markalar';
 
   @override
   String get businessMakesRequired => 'Ən azı bir marka seçin.';

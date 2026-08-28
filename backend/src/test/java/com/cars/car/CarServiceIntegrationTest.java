@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * generation) runs for real. Not @Transactional — the create path registers afterCommit
  * hooks, so tests commit for real and clean up precisely.
  */
-@SpringBootTest
+@SpringBootTest(properties = "app.product.order-listings-enabled=false")
 class CarServiceIntegrationTest {
 
     @Autowired private CarService carService;

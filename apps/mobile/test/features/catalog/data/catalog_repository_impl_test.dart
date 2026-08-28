@@ -27,6 +27,7 @@ void main() {
               forParts: true,
               availableByOrder: true,
               dealerVerified: true,
+              isOfficial: true,
               status: 'SOLD',
             ),
           ],
@@ -50,6 +51,7 @@ void main() {
       expect(page.items.single.forParts, isTrue);
       expect(page.items.single.availableByOrder, isTrue);
       expect(page.items.single.dealerVerified, isTrue);
+      expect(page.items.single.isOfficial, isTrue);
       expect(page.items.single.isSold, isTrue);
       expect(page.page, 1);
       expect(page.hasNextPage, isTrue);
