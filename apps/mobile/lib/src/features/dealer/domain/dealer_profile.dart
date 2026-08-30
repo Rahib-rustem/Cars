@@ -5,6 +5,7 @@ final class DealerProfile {
     required this.slug,
     this.businessType,
     this.description,
+    this.tagline,
     this.logoUrl,
     this.coverPhotoUrl,
     this.address,
@@ -23,6 +24,7 @@ final class DealerProfile {
   final String slug;
   final String? businessType;
   final String? description;
+  final String? tagline;
   final String? logoUrl;
   final String? coverPhotoUrl;
   final String? address;

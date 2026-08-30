@@ -284,6 +284,7 @@ SalonProfileData _$SalonProfileDataFromJson(Map<String, dynamic> json) =>
       final val = SalonProfileData(
         companyName: $checkedConvert('companyName', (v) => v as String?),
         description: $checkedConvert('description', (v) => v as String?),
+        tagline: $checkedConvert('tagline', (v) => v as String?),
         logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
         coverPhotoUrl: $checkedConvert('coverPhotoUrl', (v) => v as String?),
         coverPhotoUrls: $checkedConvert(
@@ -319,6 +320,7 @@ Map<String, dynamic> _$SalonProfileDataToJson(SalonProfileData instance) =>
     <String, dynamic>{
       'companyName': ?instance.companyName,
       'description': ?instance.description,
+      'tagline': ?instance.tagline,
       'logoUrl': ?instance.logoUrl,
       'coverPhotoUrl': ?instance.coverPhotoUrl,
       'coverPhotoUrls': ?instance.coverPhotoUrls,

@@ -30,16 +30,15 @@ void main() {
       expect(importerAccount.role, AccountSummaryResponseRoleEnum.DEALER);
       expect(
         importerAccount.businessType,
-        AccountSummaryResponseBusinessTypeEnum.IMPORTER,
+        anyOf(
+          AccountSummaryResponseBusinessTypeEnum.IMPORTER,
+          AccountSummaryResponseBusinessTypeEnum.SHOWROOM,
+        ),
       );
       expect(importerAccount.dealerVerified, isTrue);
       final policy = (await MobileListingsApi(importer).policy()).data!;
       expect(policy.listingCreationAllowed, isTrue);
-      expect(policy.orderListingRequired, isTrue);
-      expect(
-        policy.eligibleOrderMakes,
-        containsAll(['Toyota', 'Mercedes-Benz']),
-      );
+      expect(policy.orderListingRequired, isFalse);
 
       final salonApi = MobileDealerSalonApi(showroom);
       final initial = (await salonApi.getSalon()).data!;
@@ -48,9 +47,7 @@ void main() {
 
       await expectLater(
         salonApi.submit(
-          salonProfileRequest: SalonProfileRequest(
-            companyName: 'Baku Motors Salon QA 1787232050536670',
-          ),
+          salonProfileRequest: SalonProfileRequest(companyName: ''),
         ),
         throwsA(
           isA<DioException>().having(

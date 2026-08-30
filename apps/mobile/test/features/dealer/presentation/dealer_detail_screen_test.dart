@@ -88,6 +88,7 @@ void main() {
               companyName: 'Avtoline Motors MMC',
               slug: 'avtoline-motors',
               businessType: 'SHOWROOM',
+              tagline: 'Avtomobil lizinqi',
               description: 'Bakıda avtomobil satışı.',
               address: 'Nizami r., 6',
               city: 'Bakı',
@@ -102,8 +103,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
+      expect(find.text('Avtomobil lizinqi'), findsOneWidget);
       expect(find.byIcon(Icons.verified), findsNothing);
-      expect(find.text('Rəsmi distributor'), findsNothing);
+      expect(find.text('Rəsmi nümayəndə'), findsNothing);
       expect(find.textContaining('Nizami r., 6'), findsOneWidget);
       expect(find.text('Hər gün: 10:00-19:00'), findsOneWidget);
       expect(find.text('Bakıda avtomobil satışı.'), findsOneWidget);
@@ -135,7 +137,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.verified), findsOneWidget);
-      expect(find.text('Rəsmi distributor'), findsOneWidget);
+      expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
     },
   );
 

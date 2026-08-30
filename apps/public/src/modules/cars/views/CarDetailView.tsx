@@ -1,6 +1,18 @@
 import { notFound, redirect } from 'next/navigation';
 import type { Car } from '@cars/types';
-import { formatPrice, formatMileage, formatDateTime, formatListingCardTime, formatListingTitle, fuelTypeKey, transmissionTypeKey, conditionTypeKey, carListingSlug } from '@cars/shared';
+import {
+  formatPrice,
+  convertUsdToAzn,
+  isUsdPrice,
+  formatMileage,
+  formatDateTime,
+  formatListingCardTime,
+  formatListingTitle,
+  fuelTypeKey,
+  transmissionTypeKey,
+  conditionTypeKey,
+  carListingSlug,
+} from '@cars/shared';
 import {
   carListingSchema,
   makeHubPath,
@@ -88,6 +100,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const sellerName = resolveSellerName(car, t('car.seller.private'));
   const sellerPhone = resolveSellerPhone(car);
   const priceCurrency = car.priceCurrency ?? 'AZN';
+  const usdPosted = isUsdPrice(priceCurrency);
+  // ≈ is USD→AZN display only. By-order uses the separate "Təxmini qiymət" label.
+  const mainPriceLabel = usdPosted
+    ? t('car.price.approxAzn', { price: formatPrice(convertUsdToAzn(car.price), 'AZN') })
+    : formatPrice(car.price, priceCurrency);
+  const originalPriceLabel = usdPosted ? formatPrice(car.price, 'USD') : null;
   const listingTitle = formatListingTitle(car, {
     yearSuffix: t('car.yearSuffix'),
     km: t('listing.unit.km'),
@@ -311,8 +329,11 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                       isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
                     )}
                   >
-                    {formatPrice(car.price, priceCurrency)}
+                    {mainPriceLabel}
                   </p>
+                  {originalPriceLabel ? (
+                    <p className="mt-0.5 truncate text-sm font-medium text-gray-500">{originalPriceLabel}</p>
+                  ) : null}
                 </div>
                 <ListingDetailActions
                   carId={car.id}
@@ -329,7 +350,10 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
               ) : null}
 
-              <div className="mt-2 flex flex-wrap items-center gap-2 empty:hidden sm:mt-3">
+              <div
+                data-testid="listing-detail-badges"
+                className="mt-2 flex flex-wrap items-center gap-2 empty:hidden sm:mt-3"
+              >
                 <ListingDetailBadges car={car} />
               </div>
 
@@ -386,6 +410,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   address: salonDealer.address,
                   city: salonDealer.city,
                   description: salonDealer.description,
+                  tagline: salonDealer.tagline,
                   workingHours: salonDealer.workingHours,
                   activeListingCount: salonDealer.activeListingCount,
                   businessType: salonDealer.businessType,

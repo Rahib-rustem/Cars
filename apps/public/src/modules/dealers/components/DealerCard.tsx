@@ -50,6 +50,9 @@ export async function DealerCard({ dealer }: Props) {
             <h2 className="truncate font-semibold text-gray-900 group-hover:text-primary-600">
               {dealer.companyName}
             </h2>
+            {dealer.tagline?.trim() ? (
+              <p className="mt-0.5 truncate text-sm text-gray-500">{dealer.tagline.trim()}</p>
+            ) : null}
             {(dealer.address || dealer.city) && (
               <p className="mt-1 line-clamp-2 text-sm text-gray-500">
                 {[dealer.address, dealer.city].filter(Boolean).join(', ')}

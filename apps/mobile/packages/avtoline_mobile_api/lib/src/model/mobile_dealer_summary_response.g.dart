@@ -160,6 +160,7 @@ MobileDealerSummaryResponse _$MobileDealerSummaryResponseFromJson(
   final val = MobileDealerSummaryResponse(
     id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
     companyName: $checkedConvert('companyName', (v) => v as String?),
+    tagline: $checkedConvert('tagline', (v) => v as String?),
     businessType: $checkedConvert('businessType', (v) => v as String?),
     logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
     address: $checkedConvert('address', (v) => v as String?),
@@ -179,6 +180,7 @@ Map<String, dynamic> _$MobileDealerSummaryResponseToJson(
 ) => <String, dynamic>{
   'id': ?instance.id,
   'companyName': ?instance.companyName,
+  'tagline': ?instance.tagline,
   'businessType': ?instance.businessType,
   'logoUrl': ?instance.logoUrl,
   'address': ?instance.address,

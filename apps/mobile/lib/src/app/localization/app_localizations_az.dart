@@ -351,7 +351,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailVerifiedDealer => 'Təsdiqlənmiş diler';
 
   @override
-  String get detailOfficialDistributor => 'Rəsmi distributor';
+  String get detailOfficialDistributor => 'Rəsmi nümayəndə';
 
   @override
   String get dealerCardCta => 'Profilə bax';
@@ -694,7 +694,20 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessShowroomDesc =>
-      'Rəsmi diler deyilsinizsə qutunu boş buraxın — adi salon və gətirib satan eyni müraciətdir.';
+      'Rəsmi diler deyilsinizsə qutunu boş buraxın.';
+
+  @override
+  String get businessActivityLabel => 'Fəaliyyət növü';
+
+  @override
+  String get businessActivityHint =>
+      'Fəaliyyət növü yalnız elan nişanına təsir edir. Təsdiqdən sonra profili doldurub dərc edirsiniz və dilerlər siyahısında görünürsünüz.';
+
+  @override
+  String get businessActivitySalon => 'Fiziki salonum var';
+
+  @override
+  String get businessActivityNoSalon => 'Fiziki salonum yoxdur';
 
   @override
   String get businessTypeShowroom => 'Avtosalon';
@@ -742,6 +755,13 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessAddDocument => 'Sənəd əlavə et';
+
+  @override
+  String get businessWhatsapp => 'WhatsApp nömrəsi';
+
+  @override
+  String get businessWhatsappHint =>
+      'Alıcılar sizinlə WhatsApp üzərindən əlaqə saxlaya biləcək.';
 
   @override
   String get businessSubmit => 'Müraciəti göndər';
@@ -796,6 +816,13 @@ class AppLocalizationsAz extends AppLocalizations {
   String get salonCompanyName => 'Şirkət adı';
 
   @override
+  String get salonTagline => 'Fəaliyyət sahəsi';
+
+  @override
+  String get salonTaglineHint =>
+      'Qısa sətir, istəyə bağlıdır. Rəsmi ayrıca təsdiqlənir.';
+
+  @override
   String get salonDescription => 'Təsvir';
 
   @override
@@ -848,7 +875,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Nəzərdən keçirilməyə göndərmək üçün loqo, örtük şəkil, şirkət adı, təsvir, şəhər, ünvan və iş saatlarını doldurun.';
+      'Təsdiqə göndərmək üçün şirkət adı, loqo və örtük şəkli lazımdır.';
 
   @override
   String get salonSaveError => 'Salon profili yenilənmədi. Yenidən cəhd edin.';

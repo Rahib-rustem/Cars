@@ -26,12 +26,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Coverage for the business application → dealer pipeline, in particular the two branches that
- * diverge sharply on approval: an IMPORTER is auto-verified with no salon profile at all (they
- * have no physical showroom to review), while a SHOWROOM stays unverified and gets its salon
- * profile pre-seeded from the application, pending the separate salon review. Also covers that
- * city/address are no longer collected on this first-step request (moved to the salon profile
- * step) and that "notes" (About the company) persists correctly.
+ * Coverage for the business application → dealer pipeline. Every approval seeds a DRAFT
+ * dealer profile (physical salon is optional profile info). Also covers that
+ * city/address are no longer collected on this first-step request (moved to the dealer
+ * profile step) and that "notes" (About the company) persists correctly.
  */
 @SpringBootTest
 class ImporterApplicationServiceTest {
@@ -89,7 +87,7 @@ class ImporterApplicationServiceTest {
                 "Elnur", "Test", email,
                 "Test Import MMC", "1234567", null, "https://test.az",
                 "Almaniyadan avtomobil idxal edirik.",
-                DealerBusinessType.IMPORTER, makes, List.of("https://example.com/doc.pdf"), null);
+                DealerBusinessType.SHOWROOM, makes, List.of(), null, false, "+994501234567");
     }
 
     private ImporterApplicationRequest showroomRequest(String email) {
@@ -106,7 +104,7 @@ class ImporterApplicationServiceTest {
                 "Rauf", "Test", email,
                 "Test Showroom MMC", "7654321", null, "https://showroom.az",
                 "Bakıda premium avtomobil satışı.",
-                DealerBusinessType.SHOWROOM, makes, List.of("https://example.com/doc.pdf"), officialRequested);
+                DealerBusinessType.SHOWROOM, makes, List.of(), officialRequested, true, "+994501234567");
     }
 
     @Test
@@ -119,6 +117,28 @@ class ImporterApplicationServiceTest {
         assertNull(response.city(), "city is no longer part of the first-step request");
         assertNull(response.address(), "address is no longer part of the first-step request");
         assertEquals("Almaniyadan avtomobil idxal edirik.", response.notes());
+        assertEquals("+994501234567", response.whatsapp());
+        assertEquals(List.of(), response.documents());
+    }
+
+    @Test
+    void submit_normalizesLocalWhatsapp_andApproveSeedsDealer() {
+        User buyer = newBuyer("whatsapp");
+        User admin = newAdmin("a-wa");
+        ImporterApplicationRequest request = new ImporterApplicationRequest(
+                "Rauf", "Test", buyer.getEmail(),
+                "WhatsApp Salon MMC", "7654321", null, null,
+                "Bakıda avtomobil satışı.",
+                DealerBusinessType.SHOWROOM, List.of(), List.of(), false, true, "0501234567");
+
+        ImporterApplicationResponse submitted = importerApplicationService.submit(buyer.getId(), request);
+        assertEquals("+994501234567", submitted.whatsapp());
+        assertEquals(List.of(), submitted.documents());
+
+        importerApplicationService.approve(submitted.id(), admin);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertEquals("+994501234567", dealer.getWhatsapp());
     }
 
     @Test
@@ -146,13 +166,16 @@ class ImporterApplicationServiceTest {
     }
 
     @Test
-    void submit_importerWithNoMakes_rejected() {
+    void submit_nonSalonWithoutMakes_accepted() {
         User buyer = newBuyer("nomakes");
 
-        ApiException ex = assertThrows(ApiException.class, () -> importerApplicationService.submit(
-                buyer.getId(), importerRequest(buyer.getEmail(), List.of())));
+        ImporterApplicationResponse response = importerApplicationService.submit(
+                buyer.getId(), importerRequest(buyer.getEmail(), List.of()));
 
-        assertEquals(ErrorCode.VALIDATION_REQUIRED, ex.getErrorCode());
+        assertEquals(ImporterApplicationStatus.PENDING, response.status());
+        assertFalse(response.operatesSalon());
+        assertEquals(DealerBusinessType.SHOWROOM, response.businessType());
+        assertEquals(List.of(), response.makes());
     }
 
     @Test
@@ -175,11 +198,12 @@ class ImporterApplicationServiceTest {
                 buyer.getId(), importerRequest(buyer.getEmail(), List.of("BMW", "Audi")));
 
         assertEquals(first.id(), second.id(), "a still-pending application must be updated in place, not duplicated");
-        assertEquals(List.of("BMW", "Audi"), second.makes());
+        assertFalse(second.operatesSalon());
+        assertEquals(List.of(), second.makes());
     }
 
     @Test
-    void approve_importer_autoVerifies_grantsMakes_noSalonProfile() {
+    void approve_nonSalon_seedsDraftProfile_staysUnverified_noForcedGrants() {
         User buyer = newBuyer("importerapprove");
         User admin = newAdmin("a1");
         ImporterApplicationResponse submitted = importerApplicationService.submit(
@@ -188,14 +212,14 @@ class ImporterApplicationServiceTest {
         importerApplicationService.approve(submitted.id(), admin);
 
         Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
-        assertTrue(dealer.isVerified(), "importers are auto-verified — no salon to review");
-        assertEquals(DealerBusinessType.IMPORTER, dealer.getBusinessType());
-        assertEquals(SalonStatus.NONE, dealer.getSalonStatus(), "importers never get a salon profile seeded");
-        assertNull(dealer.getWebsite(), "salon fields must stay unseeded for importers");
+        assertFalse(dealer.isVerified(), "every dealer completes a profile before going live");
+        assertFalse(dealer.isOperatesSalon());
+        assertEquals(DealerBusinessType.SHOWROOM, dealer.getBusinessType());
+        assertEquals(SalonStatus.DRAFT, dealer.getSalonStatus());
+        assertEquals("https://test.az", dealer.getWebsite(), "website is pre-seeded from the application");
 
         List<DealerBrandAuthorization> auths = authorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId());
-        assertEquals(2, auths.size());
-        assertTrue(auths.stream().allMatch(a -> a.getStatus() == DealerBrandAuthorizationStatus.ACTIVE));
+        assertEquals(0, auths.size());
 
         User reloadedUser = userRepository.findById(buyer.getId()).orElseThrow();
         assertEquals(Role.DEALER, reloadedUser.getRole(), "role must be promoted from BUYER to DEALER on approval");
@@ -211,16 +235,19 @@ class ImporterApplicationServiceTest {
         importerApplicationService.approve(submitted.id(), admin);
 
         Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertTrue(dealer.isOperatesSalon());
         assertFalse(dealer.isVerified(), "showrooms stay unverified — they go through the separate salon review pipeline");
         assertEquals(DealerBusinessType.SHOWROOM, dealer.getBusinessType());
         assertEquals(SalonStatus.DRAFT, dealer.getSalonStatus());
         assertEquals("https://showroom.az", dealer.getWebsite(), "website is pre-seeded from the application");
         assertEquals("Bakıda premium avtomobil satışı.", dealer.getDescription(), "notes seed the initial salon description");
+        assertEquals("+994501234567", dealer.getWhatsapp(), "WhatsApp is pre-seeded from the application");
 
         DealerVerificationRequest verification = verificationRepository
                 .findFirstByDealerIdOrderByCreatedAtDesc(dealer.getId()).orElseThrow();
         assertEquals("7654321", verification.getTaxId());
-        assertEquals(List.of("https://example.com/doc.pdf"), verification.getDocuments());
+        assertTrue(verification.getDocuments() == null || verification.getDocuments().isEmpty(),
+                "new applications no longer attach PDF documents");
     }
 
     /**
@@ -240,7 +267,7 @@ class ImporterApplicationServiceTest {
                 "Rauf", "Test", buyer.getEmail(),
                 "Long Notes MMC", "9999999", null, "https://longnotes.az",
                 longNotes,
-                DealerBusinessType.SHOWROOM, List.of(), List.of("https://example.com/doc.pdf"), null);
+                DealerBusinessType.SHOWROOM, List.of(), List.of(), null, true, "+994501234567");
         ImporterApplicationResponse submitted = importerApplicationService.submit(buyer.getId(), request);
 
         importerApplicationService.approve(submitted.id(), admin);
@@ -333,12 +360,13 @@ class ImporterApplicationServiceTest {
                 "Elnur", "Test", buyer.getEmail(),
                 "Test Import MMC", "1234567", null, "https://test.az",
                 "Almaniyadan avtomobil idxal edirik.",
-                DealerBusinessType.IMPORTER, List.of("BMW"), List.of("https://example.com/doc.pdf"), true);
+                DealerBusinessType.IMPORTER, List.of("BMW"), List.of(), true, false, "+994501234567");
 
         ImporterApplicationResponse response = importerApplicationService.submit(buyer.getId(), request);
 
         assertEquals(DealerBusinessType.SHOWROOM, response.businessType());
         assertTrue(response.officialRequested());
+        assertFalse(response.operatesSalon());
         assertEquals(List.of("BMW"), response.makes());
     }
 

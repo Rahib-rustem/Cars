@@ -17,6 +17,7 @@ public class SalonProfileData {
 
     private String companyName;
     private String description;
+    private String tagline;
     private String logoUrl;
     /** Primary cover — first of coverPhotoUrls when present. */
     private String coverPhotoUrl;

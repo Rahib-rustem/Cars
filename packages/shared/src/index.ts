@@ -30,6 +30,22 @@ export function formatPrice(price: number, currency = 'AZN'): string {
   return `${n < 0 ? '-' : ''}${grouped} ${currency}`;
 }
 
+/**
+ * Official USD/AZN peg (1.70) — used only to show a manat equivalent when a
+ * listing is posted in dollars. This is display, not a live market quote.
+ */
+export const USD_AZN_RATE = 1.7;
+
+export function convertUsdToAzn(usd: number): number {
+  const n = Number(usd);
+  if (!Number.isFinite(n)) return 0;
+  return Math.round(n * USD_AZN_RATE);
+}
+
+export function isUsdPrice(currency?: string | null): boolean {
+  return (currency ?? 'AZN').toUpperCase() === 'USD';
+}
+
 /** International statute mile — used only for secondary display next to km. */
 export const KM_PER_MILE = 1.609344;
 

@@ -28,6 +28,7 @@ void main() {
     businessType: BusinessType.showroom,
     published: const SalonProfile(
       companyName: 'Berlin Avto Test',
+      tagline: 'Avtomobil lizinqi',
       description: 'Etibarlı avtosalon.',
       logoUrl: 'https://cdn/logo.png',
       coverPhotoUrls: ['https://cdn/cover1.jpg'],
@@ -76,6 +77,7 @@ void main() {
       await pump(tester, response: salon());
 
       expect(find.text('Berlin Avto Test'), findsOneWidget);
+      expect(find.text('Avtomobil lizinqi'), findsOneWidget);
       expect(
         find.text('Bu profil hazırda ictimai kataloqda görünür.'),
         findsOneWidget,

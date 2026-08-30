@@ -140,7 +140,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                       ) : null}
                     </div>
                     {dealer.officialRepresentative ? (
-                      <p className="mt-1 text-sm font-medium text-primary-700">
+                      <p className="mt-1 text-sm text-gray-500">
                         {t('car.dealer.officialDistributor')}
                       </p>
                     ) : null}
@@ -206,12 +206,18 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                   )}
                 </div>
 
-                {dealer.description && (
+                {(dealer.tagline?.trim() || dealer.description) && (
                   <div className="border-t border-gray-100 pt-5">
-                    <h2 className="text-sm font-semibold text-gray-900">{t('dealer.about')}</h2>
-                    <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-gray-600 sm:text-[15px]">
-                      {dealer.description}
-                    </p>
+                    {dealer.tagline?.trim() ? (
+                      <p className="text-sm font-semibold text-gray-900">{dealer.tagline.trim()}</p>
+                    ) : (
+                      <h2 className="text-sm font-semibold text-gray-900">{t('dealer.about')}</h2>
+                    )}
+                    {dealer.description ? (
+                      <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-gray-600 sm:text-[15px]">
+                        {dealer.description}
+                      </p>
+                    ) : null}
                   </div>
                 )}
               </div>

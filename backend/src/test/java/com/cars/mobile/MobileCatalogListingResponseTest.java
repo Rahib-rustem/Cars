@@ -28,6 +28,7 @@ class MobileCatalogListingResponseTest {
                 .forParts(true)
                 .availableByOrder(true)
                 .dealerVerified(true)
+                .hasShowroom(true)
                 .isOfficial(true)
                 .build();
 
@@ -36,6 +37,7 @@ class MobileCatalogListingResponseTest {
         assertThat(mapped.forParts()).isTrue();
         assertThat(mapped.availableByOrder()).isTrue();
         assertThat(mapped.dealerVerified()).isTrue();
+        assertThat(mapped.hasShowroom()).isTrue();
         assertThat(mapped.isOfficial()).isTrue();
     }
 
@@ -50,6 +52,7 @@ class MobileCatalogListingResponseTest {
                 .forParts(false)
                 .availableByOrder(false)
                 .dealerVerified(false)
+                .hasShowroom(false)
                 .isOfficial(false)
                 .build();
 
@@ -58,6 +61,7 @@ class MobileCatalogListingResponseTest {
         assertThat(mapped.forParts()).isFalse();
         assertThat(mapped.availableByOrder()).isFalse();
         assertThat(mapped.dealerVerified()).isFalse();
+        assertThat(mapped.hasShowroom()).isFalse();
         assertThat(mapped.isOfficial()).isFalse();
     }
 

@@ -108,16 +108,37 @@ class DealerSalonResponseTest {
     }
 
     @Test
-    void isProfileComplete_falseWhenNoAddressAtAll() {
+    void isProfileComplete_trueWithoutTagline() {
+        SalonProfileData profile = completeProfile();
+        profile.setTagline(null);
+
+        assertTrue(DealerSalonResponse.isProfileComplete(profile),
+                "tagline is an optional subtitle, not a publish gate");
+    }
+
+    @Test
+    void isProfileComplete_trueWithoutAddressHoursOrDescription() {
         SalonProfileData profile = completeProfile();
         profile.setAddress(null);
         profile.setAddresses(List.of());
+        profile.setCity(null);
+        profile.setWorkingHours(null);
+        profile.setDescription(null);
+
+        assertTrue(DealerSalonResponse.isProfileComplete(profile),
+                "address, hours and description stay optional");
+    }
+
+    @Test
+    void isProfileComplete_falseWhenLogoMissing() {
+        SalonProfileData profile = completeProfile();
+        profile.setLogoUrl(null);
 
         assertFalse(DealerSalonResponse.isProfileComplete(profile));
     }
 
     @Test
-    void isProfileComplete_falseWhenNoCover() {
+    void isProfileComplete_falseWhenCoverMissing() {
         SalonProfileData profile = completeProfile();
         profile.setCoverPhotoUrls(List.of());
         profile.setCoverPhotoUrl(null);

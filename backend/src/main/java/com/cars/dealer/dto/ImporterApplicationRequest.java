@@ -1,9 +1,11 @@
 package com.cars.dealer.dto;
 
+import com.cars.common.ValidationMessages;
+import com.cars.common.ValidationPatterns;
 import com.cars.dealer.DealerBusinessType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.util.List;
@@ -22,7 +24,14 @@ public record ImporterApplicationRequest(
         DealerBusinessType businessType,
         /** Official-make request when officialRequested; required for legacy IMPORTER. */
         List<@NotBlank @Size(max = 100) String> makes,
-        @NotEmpty List<@NotBlank @Size(max = 1000) String> documents,
+        /** Kept for older applications; new submissions send an empty list. */
+        List<@NotBlank @Size(max = 1000) String> documents,
         /** Rəsmi diler müraciəti — makes then become OFFICIAL_REPRESENTATIVE grants on approval. */
-        Boolean officialRequested
+        Boolean officialRequested,
+        /** Physical salon / stock. Required. New applications never use IMPORTER. */
+        Boolean operatesSalon,
+        @NotBlank
+        @Pattern(regexp = ValidationPatterns.AZ_MOBILE_PHONE, message = ValidationMessages.PHONE)
+        @Size(max = 20)
+        String whatsapp
 ) {}

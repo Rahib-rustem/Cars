@@ -2,6 +2,7 @@ const KEY = 'salon_preview_draft';
 
 export interface SalonPreviewDraft {
   companyName: string;
+  tagline: string;
   description: string;
   logoUrl: string;
   coverPhotoUrls: string[];

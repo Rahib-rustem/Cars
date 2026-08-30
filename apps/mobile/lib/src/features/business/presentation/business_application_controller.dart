@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -14,7 +12,6 @@ final class BusinessApplicationController extends ChangeNotifier {
 
   bool loading = false;
   bool submitting = false;
-  bool uploadingDocument = false;
   AppFailure? failure;
   BusinessApplication? application;
 
@@ -28,10 +25,11 @@ final class BusinessApplicationController extends ChangeNotifier {
   String businessRegNo = '';
   String website = '';
   String notes = '';
+  String whatsapp = '';
   BusinessType businessType = BusinessType.showroom;
   bool officialRequested = false;
+  bool? operatesSalon;
   List<String> makes = [];
-  List<String> documents = [];
 
   BusinessApplicationDraft get draft => BusinessApplicationDraft(
     firstName: firstName,
@@ -45,7 +43,8 @@ final class BusinessApplicationController extends ChangeNotifier {
     website: website.trim().isEmpty ? null : website,
     makes: makes,
     officialRequested: officialRequested,
-    documents: documents,
+    operatesSalon: operatesSalon,
+    whatsapp: whatsapp,
   );
 
   bool get canSubmit => !submitting && draft.isValid;
@@ -59,9 +58,17 @@ final class BusinessApplicationController extends ChangeNotifier {
     switch (result) {
       case Success(value: final value):
         application = value;
+        if (value?.whatsapp != null && value!.whatsapp!.isNotEmpty) {
+          whatsapp = value.whatsapp!;
+        }
       case Failure(failure: final value):
         failure = value;
     }
+    notifyListeners();
+  }
+
+  void setOperatesSalon(bool value) {
+    operatesSalon = value;
     notifyListeners();
   }
 
@@ -81,26 +88,6 @@ final class BusinessApplicationController extends ChangeNotifier {
     makes = makes.contains(make)
         ? makes.where((item) => item != make).toList()
         : [...makes, make];
-    notifyListeners();
-  }
-
-  Future<void> addDocument(File file) async {
-    uploadingDocument = true;
-    failure = null;
-    notifyListeners();
-    final result = await _repository.uploadDocument(file);
-    uploadingDocument = false;
-    switch (result) {
-      case Success(value: final url):
-        documents = [...documents, url];
-      case Failure(failure: final value):
-        failure = value;
-    }
-    notifyListeners();
-  }
-
-  void removeDocument(String url) {
-    documents = documents.where((item) => item != url).toList();
     notifyListeners();
   }
 

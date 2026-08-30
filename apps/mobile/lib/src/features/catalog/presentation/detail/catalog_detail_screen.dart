@@ -1,5 +1,6 @@
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/core/money/usd_azn.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
@@ -169,10 +170,17 @@ class _DetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final format = NumberFormat.decimalPattern(context.l10n.localeName);
+    final usdPosted = isUsdCurrency(detail.currency) && detail.price != null;
     final price = detail.price == null
         ? context.l10n.catalogPriceOnRequest
-        : '${NumberFormat.decimalPattern(context.l10n.localeName).format(detail.price)} ${_currencySymbol(detail.currency)}'
+        : usdPosted
+        ? '≈ ${format.format(usdToAzn(detail.price!))} ₼'
+        : '${format.format(detail.price)} ${_currencySymbol(detail.currency)}'
               .trim();
+    final originalPrice = usdPosted
+        ? '${format.format(detail.price)} USD'
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -239,7 +247,11 @@ class _DetailContent extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AppSpacing.sm),
-        _PriceSellerCard(detail: detail, price: price),
+        _PriceSellerCard(
+          detail: detail,
+          price: price,
+          originalPrice: originalPrice,
+        ),
         if (detail.dealerSlug?.trim().isNotEmpty ?? false)
           const SizedBox(height: AppSpacing.sm),
         if (detail.dealerSlug?.trim().isNotEmpty ?? false)
@@ -399,10 +411,15 @@ class _SafetyNotice extends StatelessWidget {
 }
 
 class _PriceSellerCard extends StatelessWidget {
-  const _PriceSellerCard({required this.detail, required this.price});
+  const _PriceSellerCard({
+    required this.detail,
+    required this.price,
+    this.originalPrice,
+  });
 
   final CatalogDetail detail;
   final String price;
+  final String? originalPrice;
 
   @override
   Widget build(BuildContext context) {
@@ -477,6 +494,18 @@ class _PriceSellerCard extends StatelessWidget {
                                 : null,
                           ),
                     ),
+                    if (originalPrice != null) ...[
+                      const SizedBox(height: 1),
+                      Text(
+                        originalPrice!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                     if (detail.isOfficial && detail.availableByOrder) ...[
                       const SizedBox(height: AppSpacing.xs),
                       Text(
@@ -707,6 +736,7 @@ class _SellerDealerCardState extends State<_SellerDealerCard> {
     }
     return DealerInfoCard(
       companyName: profile.companyName,
+      tagline: profile.tagline,
       official: widget.official,
       logoUrl: profile.logoUrl,
       address: profile.address,

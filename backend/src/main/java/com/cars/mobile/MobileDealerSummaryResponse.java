@@ -11,6 +11,7 @@ import com.cars.dealer.dto.DealerPublicResponse;
 public record MobileDealerSummaryResponse(
         Long id,
         String companyName,
+        String tagline,
         String businessType,
         String logoUrl,
         String address,
@@ -23,6 +24,7 @@ public record MobileDealerSummaryResponse(
         return new MobileDealerSummaryResponse(
                 source.getId(),
                 source.getCompanyName(),
+                source.getTagline(),
                 source.getBusinessType() == null ? null : source.getBusinessType().name(),
                 source.getLogoUrl(),
                 source.getAddress(),

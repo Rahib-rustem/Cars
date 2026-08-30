@@ -352,7 +352,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailVerifiedDealer => 'Проверенный дилер';
 
   @override
-  String get detailOfficialDistributor => 'Официальный дистрибьютор';
+  String get detailOfficialDistributor => 'Официальный представитель';
 
   @override
   String get dealerCardCta => 'Смотреть профиль';
@@ -695,7 +695,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessShowroomDesc =>
-      'Если вы не официальный дилер, оставьте галочку пустой — обычный салон и продавец, который привозит автомобили, подают одну и ту же заявку.';
+      'Если вы не официальный дилер, оставьте галочку пустой.';
+
+  @override
+  String get businessActivityLabel => 'Вид деятельности';
+
+  @override
+  String get businessActivityHint =>
+      'Вид деятельности влияет только на значок объявления. После одобрения вы заполняете профиль, публикуете его и появляетесь в списке дилеров.';
+
+  @override
+  String get businessActivitySalon => 'У меня есть физический салон';
+
+  @override
+  String get businessActivityNoSalon => 'У меня нет физического салона';
 
   @override
   String get businessTypeShowroom => 'Автосалон';
@@ -730,8 +743,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessNotes => 'О компании';
 
   @override
-  String get businessMakesLabel =>
-      'Марки, которые вы официально представляете';
+  String get businessMakesLabel => 'Марки, которые вы официально представляете';
 
   @override
   String get businessMakesRequired => 'Выберите хотя бы одну марку.';
@@ -745,6 +757,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessAddDocument => 'Добавить документ';
+
+  @override
+  String get businessWhatsapp => 'Номер WhatsApp';
+
+  @override
+  String get businessWhatsappHint =>
+      'Покупатели смогут связаться с вами в WhatsApp.';
 
   @override
   String get businessSubmit => 'Отправить заявку';
@@ -799,6 +818,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get salonCompanyName => 'Название компании';
 
   @override
+  String get salonTagline => 'Сфера деятельности';
+
+  @override
+  String get salonTaglineHint =>
+      'Короткая необязательная строка. Официальный статус подтверждается отдельно.';
+
+  @override
   String get salonDescription => 'Описание';
 
   @override
@@ -851,7 +877,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Заполните логотип, обложку, название компании, описание, город, адрес и часы работы перед отправкой на проверку.';
+      'Перед отправкой укажите название компании и загрузите логотип и обложку.';
 
   @override
   String get salonSaveError =>

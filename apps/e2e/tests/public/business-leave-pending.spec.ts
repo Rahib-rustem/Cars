@@ -1,11 +1,8 @@
-import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import {
   authenticateFreshBuyer,
   submitBusinessApplication,
 } from './helpers/realBusinessFlow';
-
-const PHOTO = path.resolve(__dirname, '../fixtures/car-1-hires.jpg');
 
 /**
  * Submits one official salon application and stops at PENDING so a human can
@@ -27,7 +24,6 @@ test.describe('leave pending official application', () => {
       notes:
         'Bakıda Çin markalarının rəsmi satışı və servisi ilə məşğuluq. Stok və sifarişlə avtomobil təqdim edirik.',
       makes: ['Changan'],
-      documentPath: PHOTO,
       firstName: 'Rauf',
       lastName: 'Əliyev',
       email: `rauf.${stamp}@nargiz-motors.az`,

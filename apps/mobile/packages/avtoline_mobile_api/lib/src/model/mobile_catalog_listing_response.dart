@@ -48,6 +48,8 @@ class MobileCatalogListingResponse {
 
     this.dealerVerified,
 
+    this.hasShowroom,
+
     this.isOfficial,
 
     this.status,
@@ -98,6 +100,9 @@ class MobileCatalogListingResponse {
   @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
   final bool? dealerVerified;
 
+  @JsonKey(name: r'hasShowroom', required: false, includeIfNull: false)
+  final bool? hasShowroom;
+
   @JsonKey(name: r'isOfficial', required: false, includeIfNull: false)
   final bool? isOfficial;
 
@@ -123,6 +128,7 @@ class MobileCatalogListingResponse {
           other.forParts == forParts &&
           other.availableByOrder == availableByOrder &&
           other.dealerVerified == dealerVerified &&
+          other.hasShowroom == hasShowroom &&
           other.isOfficial == isOfficial &&
           other.status == status;
 
@@ -143,6 +149,7 @@ class MobileCatalogListingResponse {
       forParts.hashCode +
       availableByOrder.hashCode +
       dealerVerified.hashCode +
+      hasShowroom.hashCode +
       isOfficial.hashCode +
       status.hashCode;
 

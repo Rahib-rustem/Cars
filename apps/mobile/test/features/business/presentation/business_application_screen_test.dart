@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
@@ -171,17 +170,18 @@ void main() {
 
   testWidgets(
     'shows the empty-state form when the caller has never applied, submit '
-    'stays disabled until every required field and a document are present',
+    'stays disabled until every required field and a WhatsApp number are present',
     (tester) async {
       await pump(tester, repository: _FakeRepository());
 
       expect(find.text('Şirkət adı'), findsOneWidget);
       expect(
-        find.text(
-          'Rəsmi diler deyilsinizsə qutunu boş buraxın — adi salon və gətirib satan eyni müraciətdir.',
-        ),
+        find.text('Rəsmi diler deyilsinizsə qutunu boş buraxın.'),
         findsOneWidget,
       );
+      expect(find.text('Fəaliyyət növü'), findsOneWidget);
+      expect(find.text('Fiziki salonum var'), findsOneWidget);
+      expect(find.text('Fiziki salonum yoxdur'), findsOneWidget);
       expect(find.text('Rəsmi diler kimi müraciət et'), findsOneWidget);
       final submitButton = tester.widget<FilledButton>(
         find.widgetWithText(FilledButton, 'Müraciəti göndər'),
@@ -280,7 +280,8 @@ void main() {
         ..companyName = 'Avtoline Motors'
         ..taxId = '1234567890'
         ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-        ..documents = ['https://cdn/doc1.pdf'];
+        ..operatesSalon = true
+        ..whatsapp = '+994501234567';
       await controller.submit();
       await tester.pumpAndSettle();
 
@@ -372,10 +373,6 @@ final class _StallingRepository implements BusinessApplicationRepository {
   @override
   Future<Result<BusinessApplication>> submit(BusinessApplicationDraft draft) =>
       throw UnimplementedError();
-
-  @override
-  Future<Result<String>> uploadDocument(File file) =>
-      throw UnimplementedError();
 }
 
 final class _FakeRepository implements BusinessApplicationRepository {
@@ -401,10 +398,6 @@ final class _FakeRepository implements BusinessApplicationRepository {
       ),
     );
   }
-
-  @override
-  Future<Result<String>> uploadDocument(File file) async =>
-      const Success('https://cdn/doc.pdf');
 }
 
 /// The session is already authenticated at construction, so none of these

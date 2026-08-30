@@ -106,6 +106,7 @@ void main() {
       const draft = SalonProfile(
         companyName: 'Berlin Avto Test',
         description: 'Yeni təsvir',
+        tagline: 'Lizing',
         logoUrl: 'https://cdn/logo.png',
         coverPhotoUrls: ['https://cdn/cover1.jpg'],
         addresses: ['Bakı, Nərimanov'],
@@ -118,6 +119,7 @@ void main() {
       expect(result, isA<Success<DealerSalon>>());
       expect(remote.lastSaveDraftRequest?.companyName, 'Berlin Avto Test');
       expect(remote.lastSaveDraftRequest?.description, 'Yeni təsvir');
+      expect(remote.lastSaveDraftRequest?.tagline, 'Lizing');
     },
   );
 

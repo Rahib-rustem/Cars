@@ -63,12 +63,12 @@ export function isOrderBadgeActive(car: ListingBadgeValues): boolean {
   return Boolean(car.availableByOrder);
 }
 
-/** Salon badge — verified showroom stock that is neither official nor by-order. */
+/** Salon badge — live dealer in-stock listing that is neither official nor by-order. */
 export function isSalonBadgeActive(car: ListingBadgeValues): boolean {
   if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
   if (car.isOfficial) return false;
   if (car.availableByOrder) return false;
-  return car.dealerVerified === true;
+  return car.hasShowroom === true;
 }
 
 export interface ListingBadgeValues {

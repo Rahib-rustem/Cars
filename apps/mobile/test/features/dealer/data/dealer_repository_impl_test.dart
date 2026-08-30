@@ -16,6 +16,7 @@ void main() {
           companyName: 'Avtoline Motors MMC',
           businessType: 'SHOWROOM',
           description: 'Rəsmi diler',
+          tagline: 'Avtomobil lizinqi',
           logoUrl: 'https://cdn.example/logo.png',
           coverPhotoUrl: 'https://cdn.example/cover.png',
           address: 'Nizami r., 6',
@@ -37,6 +38,7 @@ void main() {
       expect(result, isA<Success>());
       final profile = (result as Success).value;
       expect(profile.companyName, 'Avtoline Motors MMC');
+      expect(profile.tagline, 'Avtomobil lizinqi');
       expect(profile.businessType, 'SHOWROOM');
       expect(profile.isImporter, isFalse);
       expect(profile.slug, 'avtoline-motors');
@@ -95,6 +97,7 @@ void main() {
             MobileDealerSummaryResponse(
               id: 7,
               companyName: 'Avtoline Motors MMC',
+              tagline: 'Avtomobil lizinqi',
               businessType: 'SHOWROOM',
               logoUrl: 'https://cdn.example/logo.png',
               address: 'Nizami r., 6',
@@ -117,6 +120,7 @@ void main() {
       expect(result, isA<Success>());
       final page = (result as Success).value;
       expect(page.items.single.companyName, 'Avtoline Motors MMC');
+      expect(page.items.single.tagline, 'Avtomobil lizinqi');
       expect(page.items.single.verified, isTrue);
       expect(page.items.single.activeListingCount, 8);
       expect(page.totalItems, 13);

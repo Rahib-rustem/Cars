@@ -21,6 +21,7 @@ public record MobileCatalogListingResponse(
         Boolean forParts,
         Boolean availableByOrder,
         Boolean dealerVerified,
+        Boolean hasShowroom,
         Boolean isOfficial,
         String status
 ) {
@@ -41,6 +42,7 @@ public record MobileCatalogListingResponse(
                 source.getForParts(),
                 source.getAvailableByOrder(),
                 source.getDealerVerified(),
+                source.getHasShowroom(),
                 source.getIsOfficial(),
                 source.getStatus() == null ? null : source.getStatus().name()
         );

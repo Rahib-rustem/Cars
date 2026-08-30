@@ -15,6 +15,7 @@ final class CatalogListing {
     this.forParts = false,
     this.availableByOrder = false,
     this.dealerVerified = false,
+    this.hasShowroom = false,
     this.isOfficial = false,
     this.status,
   });
@@ -34,6 +35,7 @@ final class CatalogListing {
   final bool forParts;
   final bool availableByOrder;
   final bool dealerVerified;
+  final bool hasShowroom;
   final bool isOfficial;
   final String? status;
 
@@ -43,7 +45,8 @@ final class CatalogListing {
   /// Mirrors web: Rəsmi = official + in stock; Sifarişlə = by-order (even if official).
   bool get showOfficialBadge => isOfficial && !availableByOrder;
 
-  bool get showSalonBadge => !isOfficial && dealerVerified && !availableByOrder;
+  bool get showSalonBadge =>
+      !isOfficial && hasShowroom && !availableByOrder;
 
   bool get showOrderBadge => availableByOrder;
 

@@ -104,6 +104,7 @@ final class SalonRepositoryImpl implements SalonRepository {
   SalonProfileRequest _toRequest(SalonProfile data) => SalonProfileRequest(
     companyName: data.companyName,
     description: data.description,
+    tagline: data.tagline ?? '',
     logoUrl: data.logoUrl,
     coverPhotoUrls: data.coverPhotoUrls,
     website: data.website,
@@ -153,6 +154,7 @@ final class SalonRepositoryImpl implements SalonRepository {
       : SalonProfile(
           companyName: source.companyName,
           description: source.description,
+          tagline: source.tagline,
           logoUrl: source.logoUrl,
           coverPhotoUrls: source.coverPhotoUrls ?? const [],
           website: source.website,

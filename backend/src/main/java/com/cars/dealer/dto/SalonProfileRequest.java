@@ -16,6 +16,9 @@ public class SalonProfileRequest {
     @Size(max = 4000, message = ValidationMessages.SIZE_MAX)
     private String description;
 
+    @Size(max = 80, message = ValidationMessages.SIZE_MAX)
+    private String tagline;
+
     @Size(max = 1000, message = ValidationMessages.SIZE_MAX)
     private String logoUrl;
 

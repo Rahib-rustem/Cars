@@ -26,8 +26,7 @@ export function Field({ label, value }: { label: string; value: ReactNode }) {
 /**
  * Read-only view of a dealer's business/importer application — used both in the pending-review
  * queue (BusinessApplicationsView) and, read-only, from the dealer edit modal for an already
- * -approved importer (importers have no salon profile, so this is the only record of what they
- * submitted).
+ * -approved dealer (the first-step application, kept next to the later dealer profile).
  */
 export function ImporterApplicationSummary({ detail }: { detail: ImporterApplication }) {
   const email = displayEmail(detail.applicantEmail);
@@ -43,11 +42,15 @@ export function ImporterApplicationSummary({ detail }: { detail: ImporterApplica
             value={<span className="font-mono tracking-wide">{detail.taxId ?? '—'}</span>}
           />
           <Field
-            label={t('admin.dealers.businessType')}
+            label={t('admin.business.activity')}
             value={(
               <span className="inline-flex flex-wrap items-center gap-1.5">
-                <Badge variant={detail.businessType === 'IMPORTER' ? 'blue' : 'gray'}>
-                  {t(detail.businessType === 'IMPORTER' ? 'admin.dealers.businessType.importer' : 'admin.dealers.businessType.showroom')}
+                <Badge variant={
+                  (detail.operatesSalon ?? detail.businessType !== 'IMPORTER') ? 'gray' : 'blue'
+                }>
+                  {t((detail.operatesSalon ?? detail.businessType !== 'IMPORTER')
+                    ? 'admin.business.activity.salon'
+                    : 'admin.business.activity.noSalon')}
                 </Badge>
                 {detail.officialRequested ? (
                   <Badge variant="green">{t('admin.business.officialRequested')}</Badge>
@@ -82,6 +85,7 @@ export function ImporterApplicationSummary({ detail }: { detail: ImporterApplica
           <Field label={t('admin.business.applicant')} value={detail.applicantName} />
           <Field label={t('admin.business.accountPhone')} value={detail.applicantPhone} />
           <Field label={t('admin.business.accountEmail')} value={email} />
+          <Field label={t('importer.whatsapp')} value={detail.whatsapp} />
         </div>
       </div>
 

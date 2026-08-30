@@ -339,6 +339,8 @@ export interface Dealer {
   companyName: string;
   businessType: DealerBusinessType;
   description: string | null;
+  /** Optional one-line activity subtitle. Hidden when empty. */
+  tagline?: string | null;
   logoUrl: string | null;
   coverPhotoUrl: string | null;
   /** Ordered cover photos for header carousel */
@@ -448,6 +450,7 @@ export interface DealerVerificationStatus {
 export interface SalonProfileData {
   companyName?: string | null;
   description?: string | null;
+  tagline?: string | null;
   logoUrl?: string | null;
   coverPhotoUrl?: string | null;
   coverPhotoUrls?: string[] | null;
@@ -665,7 +668,10 @@ export interface ImporterApplication {
   makes: string[];
   /** Applicant asked to be the official representative for `makes`. */
   officialRequested?: boolean;
+  /** Optional physical location. Does not gate the Salon listing chip. */
+  operatesSalon?: boolean;
   documents: string[];
+  whatsapp?: string | null;
   status: ImporterApplicationStatus;
   reviewNote: string | null;
   reviewedAt: string | null;

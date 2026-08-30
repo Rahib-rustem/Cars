@@ -312,9 +312,9 @@ export function BusinessApplicationsView() {
         ),
       },
       {
-        key: 'documents',
-        label: t('importer.documents'),
-        render: (item) => String(item.documents.length),
+        key: 'whatsapp',
+        label: t('importer.whatsapp'),
+        render: (item) => item.whatsapp || '—',
       },
       {
         key: 'createdAt',

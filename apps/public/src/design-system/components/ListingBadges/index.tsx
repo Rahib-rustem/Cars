@@ -66,8 +66,7 @@ export function ListingDetailBadges({ car }: DetailBadgesProps) {
     <ListingFeatureBadges
       car={{
         ...car,
-        // isSalonBadgeActive() derives the Salon badge from dealerVerified, not hasShowroom —
-        // both must be suppressed here, the badge itself is set to false above for good measure.
+        // Salon chip is suppressed here — identity lives on the dealer card.
         hasShowroom: false,
         dealerVerified: false,
         barterPossible: false,

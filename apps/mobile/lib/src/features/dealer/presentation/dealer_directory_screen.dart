@@ -140,6 +140,7 @@ class _DealerDirectoryScreenState
           final dealer = items[index];
           return DealerInfoCard(
             companyName: dealer.companyName,
+            tagline: dealer.tagline,
             logoUrl: dealer.logoUrl,
             address: dealer.address,
             city: dealer.city,

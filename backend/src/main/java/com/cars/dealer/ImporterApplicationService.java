@@ -64,22 +64,18 @@ public class ImporterApplicationService {
         }
         userRepository.save(user);
 
-        DealerBusinessType businessType;
+        DealerBusinessType businessType = DealerBusinessType.SHOWROOM;
         boolean officialRequested = Boolean.TRUE.equals(request.officialRequested());
-        if (officialRequested) {
-            businessType = DealerBusinessType.SHOWROOM;
-        } else {
-            businessType = request.businessType() != null
-                    ? request.businessType()
-                    : DealerBusinessType.SHOWROOM;
-        }
+        boolean operatesSalon = request.operatesSalon() != null
+                ? request.operatesSalon()
+                : request.businessType() != DealerBusinessType.IMPORTER;
         List<String> makes = request.makes() == null
                 ? List.of()
                 : request.makes().stream().map(String::trim).filter(s -> !s.isEmpty()).distinct().toList();
-        if ((officialRequested || businessType == DealerBusinessType.IMPORTER) && makes.isEmpty()) {
+        if (officialRequested && makes.isEmpty()) {
             throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
         }
-        if (!officialRequested && businessType != DealerBusinessType.IMPORTER) {
+        if (!officialRequested) {
             makes = List.of();
         }
         ImporterApplication application = importerApplicationRepository
@@ -89,6 +85,7 @@ public class ImporterApplicationService {
         application.setUser(user);
         application.setBusinessType(businessType);
         application.setOfficialRequested(officialRequested);
+        application.setOperatesSalon(operatesSalon);
         application.setCompanyName(request.companyName().trim());
         application.setTaxId(trimToNull(request.taxId()));
         application.setBusinessRegNo(trimToNull(request.businessRegNo()));
@@ -98,7 +95,10 @@ public class ImporterApplicationService {
         application.setContactPersonName(trimToNull((user.getFirstName() + " " + user.getLastName()).trim()));
         application.setNotes(trimToNull(request.notes()));
         application.setMakes(makes);
-        application.setDocuments(request.documents().stream().map(String::trim).distinct().toList());
+        application.setDocuments(request.documents() == null
+                ? List.of()
+                : request.documents().stream().map(String::trim).filter(s -> !s.isEmpty()).distinct().toList());
+        application.setWhatsapp(normalizeWhatsapp(request.whatsapp()));
         application.setStatus(ImporterApplicationStatus.PENDING);
         application.setReviewNote(null);
         application.setReviewedAt(null);
@@ -153,37 +153,22 @@ public class ImporterApplicationService {
             });
             application.setDealer(dealer);
         }
-        DealerBusinessType businessType = application.getBusinessType() != null
-                ? application.getBusinessType()
-                : DealerBusinessType.IMPORTER;
-        dealer.setBusinessType(businessType);
+        dealer.setBusinessType(DealerBusinessType.SHOWROOM);
+        dealer.setOperatesSalon(application.isOperatesSalon());
         dealer.setCompanyName(application.getCompanyName());
         if (dealer.getSlug() == null || dealer.getSlug().isBlank()) {
             dealer.setSlug(slugService.generateDealerSlug(dealer.getCompanyName(), dealer.getId()));
         }
-        if (businessType == DealerBusinessType.IMPORTER) {
-            // Showrooms stay unverified here — they go through the salon review pipeline.
-            dealer.setVerified(true);
-        } else {
-            // Prefill salon profile basics from the business application; logo/cover come later.
-            seedShowroomProfileFromApplication(dealer, application, user);
-        }
+        // Every dealer completes a profile after this first approval — physical salon
+        // is optional profile info, not a skip of the profile step.
+        seedShowroomProfileFromApplication(dealer, application, user);
         dealerRepository.save(dealer);
         if (user.getRole() == Role.BUYER) {
             user.setRole(Role.DEALER);
             userRepository.save(user);
         }
 
-        // Official makes → OFFICIAL_REPRESENTATIVE. Legacy importer makes → ORDER_LISTING.
-        // A regular salon does not get brand grants from this form — Sifarişlə is a per-listing choice.
-        if (businessType == DealerBusinessType.IMPORTER) {
-            grantMakes(
-                    dealer,
-                    application.getMakes(),
-                    DealerBrandAuthorizationType.ORDER_LISTING,
-                    admin,
-                    application.getDocuments());
-        } else if (application.isOfficialRequested()) {
+        if (application.isOfficialRequested()) {
             grantMakes(
                     dealer,
                     application.getMakes(),
@@ -200,7 +185,7 @@ public class ImporterApplicationService {
         notificationService.businessApplicationApproved(
                 user.getId(),
                 application.getCompanyName(),
-                businessType == DealerBusinessType.IMPORTER
+                false
         );
         return toResponse(saved);
     }
@@ -227,9 +212,9 @@ public class ImporterApplicationService {
     }
 
     /**
-     * After business approval, showroom dealers open salon profile with company fields
+     * After business approval every dealer opens the profile step with company fields
      * (and the "Haqqında" text as a starting description) already filled. Logo / cover
-     * photos are completed on /dashboard/verification.
+     * photos are optional on /dashboard/verification.
      */
     private void seedShowroomProfileFromApplication(Dealer dealer, ImporterApplication application, User user) {
         if (application.getCity() != null && !application.getCity().isBlank()) {
@@ -246,6 +231,10 @@ public class ImporterApplicationService {
         if (application.getNotes() != null && !application.getNotes().isBlank()
                 && (dealer.getDescription() == null || dealer.getDescription().isBlank())) {
             dealer.setDescription(application.getNotes().trim());
+        }
+        if (application.getWhatsapp() != null && !application.getWhatsapp().isBlank()
+                && (dealer.getWhatsapp() == null || dealer.getWhatsapp().isBlank())) {
+            dealer.setWhatsapp(application.getWhatsapp().trim());
         }
         SalonStatus status = dealer.getSalonStatus() != null ? dealer.getSalonStatus() : SalonStatus.NONE;
         if (status == SalonStatus.NONE) {
@@ -313,5 +302,26 @@ public class ImporterApplicationService {
 
     private static String trimToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
+    }
+
+    /** Same local-digit rules as the public/mobile clients: 9 subscriber digits → +994XXXXXXXXX. */
+    static String normalizeWhatsapp(String raw) {
+        if (raw == null || raw.isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_PHONE);
+        }
+        String digits = raw.replaceAll("\\D", "");
+        if (digits.startsWith("994")) {
+            digits = digits.substring(3);
+        }
+        if (digits.startsWith("0")) {
+            digits = digits.substring(1);
+        }
+        if (digits.length() > 9) {
+            digits = digits.substring(0, 9);
+        }
+        if (digits.length() != 9) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_PHONE);
+        }
+        return "+994" + digits;
     }
 }

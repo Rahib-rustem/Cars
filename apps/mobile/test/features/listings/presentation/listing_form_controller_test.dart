@@ -205,37 +205,6 @@ void main() {
     },
   );
 
-  test('importer sees all makes and order mode is forced', () async {
-    final controller = ListingFormController(
-      ownerId: 42,
-      catalog: _Catalog(
-        makes: const [bmw, audi],
-        models: const {
-          'bmw': [x5],
-          'audi': [a6],
-        },
-      ),
-      drafts: _MemoryDraftStore(),
-      policyRepository: const _PolicyRepository(
-        ListingPolicy(
-          sellerType: ListingSellerType.importer,
-          listingCreationAllowed: true,
-          orderListingsEnabled: true,
-          orderListingRequired: true,
-          regularMinimumImages: 3,
-          orderMinimumImages: 7,
-          eligibleOrderMakes: ['BMW'],
-        ),
-      ),
-    );
-
-    await controller.initialize();
-
-    expect(controller.popularMakes, const [bmw, audi]);
-    expect(controller.draft.commercial.availableByOrder, isTrue);
-    expect(controller.minimumImages, 7);
-  });
-
   test('showroom can mark any selected make as by-order', () async {
     final controller = ListingFormController(
       ownerId: 42,
@@ -270,6 +239,42 @@ void main() {
     await controller.setAvailableByOrder(true);
 
     expect(controller.canSelectOrderListing, isTrue);
+    expect(controller.draft.commercial.availableByOrder, isTrue);
+    expect(controller.minimumImages, 7);
+  });
+
+  test('a dealer without a salon is not forced into by-order — same as web', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: _Catalog(
+        makes: const [bmw, audi],
+        models: const {
+          'bmw': [x5],
+          'audi': [a6],
+        },
+      ),
+      drafts: _MemoryDraftStore(),
+      policyRepository: const _PolicyRepository(
+        ListingPolicy(
+          sellerType: ListingSellerType.showroom,
+          listingCreationAllowed: true,
+          orderListingsEnabled: true,
+          orderListingRequired: false,
+          regularMinimumImages: 3,
+          orderMinimumImages: 7,
+          eligibleOrderMakes: [],
+        ),
+      ),
+    );
+
+    await controller.initialize();
+    await controller.selectMake(bmw);
+
+    expect(controller.draft.commercial.availableByOrder, isFalse);
+    expect(controller.canSelectOrderListing, isTrue);
+    expect(controller.minimumImages, 3);
+
+    await controller.setAvailableByOrder(true);
     expect(controller.draft.commercial.availableByOrder, isTrue);
     expect(controller.minimumImages, 7);
   });

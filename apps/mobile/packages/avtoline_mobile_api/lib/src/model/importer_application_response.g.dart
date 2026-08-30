@@ -51,6 +51,8 @@ abstract class _$ImporterApplicationResponseCWProxy {
 
   ImporterApplicationResponse applicantEmail(String? applicantEmail);
 
+  ImporterApplicationResponse whatsapp(String? whatsapp);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ImporterApplicationResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -78,6 +80,7 @@ abstract class _$ImporterApplicationResponseCWProxy {
     String? applicantName,
     String? applicantPhone,
     String? applicantEmail,
+    String? whatsapp,
   });
 }
 
@@ -166,6 +169,10 @@ class _$ImporterApplicationResponseCWProxyImpl
       this(applicantEmail: applicantEmail);
 
   @override
+  ImporterApplicationResponse whatsapp(String? whatsapp) =>
+      this(whatsapp: whatsapp);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ImporterApplicationResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -193,6 +200,7 @@ class _$ImporterApplicationResponseCWProxyImpl
     Object? applicantName = const $CopyWithPlaceholder(),
     Object? applicantPhone = const $CopyWithPlaceholder(),
     Object? applicantEmail = const $CopyWithPlaceholder(),
+    Object? whatsapp = const $CopyWithPlaceholder(),
   }) {
     return ImporterApplicationResponse(
       id: id == const $CopyWithPlaceholder()
@@ -275,6 +283,10 @@ class _$ImporterApplicationResponseCWProxyImpl
           ? _value.applicantEmail
           // ignore: cast_nullable_to_non_nullable
           : applicantEmail as String?,
+      whatsapp: whatsapp == const $CopyWithPlaceholder()
+          ? _value.whatsapp
+          // ignore: cast_nullable_to_non_nullable
+          : whatsapp as String?,
     );
   }
 }
@@ -319,6 +331,7 @@ ImporterApplicationResponse _$ImporterApplicationResponseFromJson(
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
     officialRequested: $checkedConvert('officialRequested', (v) => v as bool?),
+    operatesSalon: $checkedConvert('operatesSalon', (v) => v as bool?),
     documents: $checkedConvert(
       'documents',
       (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
@@ -342,6 +355,7 @@ ImporterApplicationResponse _$ImporterApplicationResponseFromJson(
     applicantName: $checkedConvert('applicantName', (v) => v as String?),
     applicantPhone: $checkedConvert('applicantPhone', (v) => v as String?),
     applicantEmail: $checkedConvert('applicantEmail', (v) => v as String?),
+    whatsapp: $checkedConvert('whatsapp', (v) => v as String?),
   );
   return val;
 });
@@ -364,6 +378,7 @@ Map<String, dynamic> _$ImporterApplicationResponseToJson(
           .businessType],
   'makes': ?instance.makes,
   'officialRequested': ?instance.officialRequested,
+  'operatesSalon': ?instance.operatesSalon,
   'documents': ?instance.documents,
   'status': ?_$ImporterApplicationResponseStatusEnumEnumMap[instance.status],
   'reviewNote': ?instance.reviewNote,
@@ -372,6 +387,7 @@ Map<String, dynamic> _$ImporterApplicationResponseToJson(
   'applicantName': ?instance.applicantName,
   'applicantPhone': ?instance.applicantPhone,
   'applicantEmail': ?instance.applicantEmail,
+  'whatsapp': ?instance.whatsapp,
 };
 
 const _$ImporterApplicationResponseBusinessTypeEnumEnumMap = {

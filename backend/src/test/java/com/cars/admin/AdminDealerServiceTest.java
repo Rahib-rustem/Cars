@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
@@ -84,7 +85,7 @@ class AdminDealerServiceTest {
                 "Elnur", "Test", buyer.getEmail(),
                 "Admin Lookup Import MMC", "9998887", null, "https://adminlookup.az",
                 "Test şirkəti haqqında.",
-                DealerBusinessType.IMPORTER, List.of("BMW"), List.of("https://example.com/doc.pdf"), null);
+                DealerBusinessType.IMPORTER, List.of("BMW"), List.of(), null, false, "+994501234567");
         ImporterApplicationResponse submitted = importerApplicationService.submit(buyer.getId(), request);
         importerApplicationService.approve(submitted.id(), admin);
         Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
@@ -94,7 +95,8 @@ class AdminDealerServiceTest {
         assertEquals("Admin Lookup Import MMC", found.companyName());
         assertEquals("9998887", found.taxId());
         assertEquals("https://adminlookup.az", found.website());
-        assertEquals(List.of("BMW"), found.makes());
+        assertEquals(List.of(), found.makes());
+        assertFalse(found.operatesSalon());
     }
 
     @Test

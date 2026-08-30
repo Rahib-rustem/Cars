@@ -123,7 +123,7 @@ export function InquiryChatPanel({
       className={cn(
         'flex flex-col overflow-hidden border border-gray-100 bg-white shadow-card',
         isCard && 'rounded-2xl',
-        isCard && hasThread && 'h-[16rem] max-h-[50vh]',
+        isCard && hasThread && 'h-[28rem] max-h-[70vh]',
         variant === 'page' && 'h-full max-h-full min-h-0 rounded-none border-0 shadow-none',
         className,
       )}

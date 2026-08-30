@@ -29,6 +29,7 @@ final class SalonController extends ChangeNotifier {
   // Editable form fields — seeded from `salon.editable` on load.
   String companyName = '';
   String description = '';
+  String tagline = '';
   String? logoUrl;
   List<String> coverPhotoUrls = [];
   String website = '';
@@ -47,6 +48,7 @@ final class SalonController extends ChangeNotifier {
   SalonProfile get draft => SalonProfile(
     companyName: companyName.trim(),
     description: description.trim(),
+    tagline: tagline.trim(),
     logoUrl: logoUrl,
     coverPhotoUrls: coverPhotoUrls,
     website: website.trim().isEmpty ? null : website.trim(),
@@ -90,6 +92,7 @@ final class SalonController extends ChangeNotifier {
   void _seedFrom(SalonProfile profile) {
     companyName = profile.companyName ?? '';
     description = profile.description ?? '';
+    tagline = profile.tagline ?? '';
     logoUrl = profile.logoUrl;
     coverPhotoUrls = List.of(profile.coverPhotoUrls);
     website = profile.website ?? '';

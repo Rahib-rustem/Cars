@@ -16,14 +16,6 @@ vi.mock('next/link', () => ({
   ),
 }));
 
-vi.mock('@cars/ui/file-upload', () => ({
-  FileUpload: ({ onChange }: { onChange: (value: string[]) => void }) => (
-    <button type="button" onClick={() => onChange(['https://cdn/doc.pdf'])}>
-      mock-upload
-    </button>
-  ),
-}));
-
 vi.mock('@/shared/contexts/AuthContext', () => ({
   useAuth: () => ({
     user: { firstName: '', lastName: '', email: '', role: 'BUYER' },
@@ -34,11 +26,6 @@ vi.mock('@/shared/contexts/AuthContext', () => ({
 
 vi.mock('@/modules/auth/services/authApi', () => ({
   authApi: { me: vi.fn() },
-}));
-
-vi.mock('@/shared/hooks/useMediaUpload', () => ({
-  uploadFileViaPresign: vi.fn(),
-  importMediaFromUrl: vi.fn(),
 }));
 
 const getImporterApplication = vi.fn();
@@ -68,7 +55,8 @@ describe('BusinessApplicationView', () => {
       businessType: 'SHOWROOM',
       officialRequested: false,
       makes: [],
-      documents: ['https://cdn/doc.pdf'],
+      documents: [],
+      whatsapp: '+994501234567',
       companyName: 'Test Salon MMC',
     });
   });
@@ -82,7 +70,11 @@ describe('BusinessApplicationView', () => {
 
     expect(await screen.findByText(az['business.title'])).toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: az['business.type.importer'] })).not.toBeInTheDocument();
+    expect(screen.getByLabelText(az['business.activity.salon'])).toBeInTheDocument();
+    expect(screen.getByLabelText(az['business.activity.noSalon'])).toBeInTheDocument();
     expect(screen.getByLabelText(az['business.official.checkbox'])).toBeInTheDocument();
+    expect(screen.getByLabelText(/WhatsApp/)).toBeInTheDocument();
+    expect(screen.queryByText(az['importer.documents'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['business.official.makes'])).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByLabelText(az['business.official.checkbox']));
@@ -99,10 +91,11 @@ describe('BusinessApplicationView', () => {
     );
 
     await screen.findByText(az['business.title']);
+    await user.click(screen.getByLabelText(az['business.activity.salon']));
     await user.type(screen.getByLabelText(/Şirkət adı/), 'Test Salon MMC');
     await user.type(screen.getByLabelText(/VÖEN/), '1234567890');
     await user.type(screen.getByLabelText(/Şirkət haqqında/), 'Bakıda avtomobil satışı.');
-    await user.click(screen.getByRole('button', { name: 'mock-upload' }));
+    await user.type(screen.getByLabelText(/WhatsApp/), '0501234567');
     await user.type(screen.getByLabelText(/^Ad\*?$/), 'Rauf');
     await user.type(screen.getByLabelText(/^Soyad\*?$/), 'Test');
     await user.type(screen.getByLabelText(/^E-poçt\*?$/), 'rauf@example.com');
@@ -113,14 +106,16 @@ describe('BusinessApplicationView', () => {
         expect.objectContaining({
           businessType: 'SHOWROOM',
           officialRequested: false,
+          operatesSalon: true,
           makes: [],
           companyName: 'Test Salon MMC',
+          whatsapp: '+994501234567',
         }),
       );
     });
   });
 
-  it('blocks submit until required fields and a document are present', async () => {
+  it('blocks submit until required fields and a WhatsApp number are present', async () => {
     const user = userEvent.setup();
     render(
       <I18nProvider initialDictionary={az}>
@@ -145,10 +140,11 @@ describe('BusinessApplicationView', () => {
 
     await screen.findByText(az['business.title']);
     await user.click(screen.getByLabelText(az['business.official.checkbox']));
+    await user.click(screen.getByLabelText(az['business.activity.salon']));
     await user.type(screen.getByLabelText(/Şirkət adı/), 'Nərgiz Motors MMC');
     await user.type(screen.getByLabelText(/VÖEN/), '1401234561');
     await user.type(screen.getByLabelText(/Şirkət haqqında/), 'Bakıda avtomobil satışı.');
-    await user.click(screen.getByRole('button', { name: 'mock-upload' }));
+    await user.type(screen.getByLabelText(/WhatsApp/), '0501234567');
     await user.type(screen.getByLabelText(/^Ad\*?$/), 'Rauf');
     await user.type(screen.getByLabelText(/^Soyad\*?$/), 'Əliyev');
     await user.type(screen.getByLabelText(/^E-poçt\*?$/), 'rauf@nargiz-motors.az');
@@ -167,10 +163,11 @@ describe('BusinessApplicationView', () => {
     );
 
     await screen.findByText(az['business.title']);
+    await user.click(screen.getByLabelText(az['business.activity.salon']));
     await user.type(screen.getByLabelText(/Şirkət adı/), '   ');
     await user.type(screen.getByLabelText(/VÖEN/), '   ');
     await user.type(screen.getByLabelText(/Şirkət haqqında/), '   ');
-    await user.click(screen.getByRole('button', { name: 'mock-upload' }));
+    await user.type(screen.getByLabelText(/WhatsApp/), '0501234567');
     await user.type(screen.getByLabelText(/^Ad\*?$/), '   ');
     await user.type(screen.getByLabelText(/^Soyad\*?$/), '   ');
     await user.type(screen.getByLabelText(/^E-poçt\*?$/), '   ');
@@ -189,16 +186,40 @@ describe('BusinessApplicationView', () => {
     );
 
     await screen.findByText(az['business.title']);
+    await user.click(screen.getByLabelText(az['business.activity.salon']));
     await user.type(screen.getByLabelText(/Şirkət adı/), 'Nərgiz Motors MMC');
     await user.type(screen.getByLabelText(/VÖEN/), '1401234561');
     await user.type(screen.getByLabelText(/Şirkət haqqında/), 'Bakıda avtomobil satışı.');
-    await user.click(screen.getByRole('button', { name: 'mock-upload' }));
+    await user.type(screen.getByLabelText(/WhatsApp/), '0501234567');
     await user.type(screen.getByLabelText(/^Ad\*?$/), 'Rauf');
     await user.type(screen.getByLabelText(/^Soyad\*?$/), 'Əliyev');
     await user.type(screen.getByLabelText(/^E-poçt\*?$/), 'rauf-not-an-email');
     await user.click(screen.getByRole('button', { name: az['importer.submit'] }));
 
     expect(await screen.findByText(az['error.validation.email'])).toBeInTheDocument();
+    expect(submitBusinessApplication).not.toHaveBeenCalled();
+  });
+
+  it('blocks submit when the WhatsApp number is not a valid mobile', async () => {
+    const user = userEvent.setup();
+    render(
+      <I18nProvider initialDictionary={az}>
+        <BusinessApplicationView />
+      </I18nProvider>,
+    );
+
+    await screen.findByText(az['business.title']);
+    await user.click(screen.getByLabelText(az['business.activity.salon']));
+    await user.type(screen.getByLabelText(/Şirkət adı/), 'Nərgiz Motors MMC');
+    await user.type(screen.getByLabelText(/VÖEN/), '1401234561');
+    await user.type(screen.getByLabelText(/Şirkət haqqında/), 'Bakıda avtomobil satışı.');
+    await user.type(screen.getByLabelText(/WhatsApp/), '123');
+    await user.type(screen.getByLabelText(/^Ad\*?$/), 'Rauf');
+    await user.type(screen.getByLabelText(/^Soyad\*?$/), 'Əliyev');
+    await user.type(screen.getByLabelText(/^E-poçt\*?$/), 'rauf@nargiz-motors.az');
+    await user.click(screen.getByRole('button', { name: az['importer.submit'] }));
+
+    expect(await screen.findByText(az['listing.validation.contactPhone'])).toBeInTheDocument();
     expect(submitBusinessApplication).not.toHaveBeenCalled();
   });
 
@@ -209,7 +230,8 @@ describe('BusinessApplicationView', () => {
       businessType: 'SHOWROOM',
       officialRequested: true,
       makes: ['Changan'],
-      documents: ['https://cdn/doc.pdf'],
+      documents: [],
+      whatsapp: '+994501234567',
       companyName: 'Nərgiz Motors MMC',
     });
 
@@ -220,11 +242,12 @@ describe('BusinessApplicationView', () => {
     );
 
     await screen.findByText(az['business.title']);
+    await user.click(screen.getByLabelText(az['business.activity.salon']));
     await user.click(screen.getByLabelText(az['business.official.checkbox']));
     await user.type(screen.getByLabelText(/Şirkət adı/), 'Nərgiz Motors MMC');
     await user.type(screen.getByLabelText(/VÖEN/), '1401234561');
     await user.type(screen.getByLabelText(/Şirkət haqqında/), 'Bakıda Çin markalarının rəsmi satışı.');
-    await user.click(screen.getByRole('button', { name: 'mock-upload' }));
+    await user.type(screen.getByLabelText(/WhatsApp/), '0501234567');
     await user.type(screen.getByLabelText(/^Ad\*?$/), 'Rauf');
     await user.type(screen.getByLabelText(/^Soyad\*?$/), 'Əliyev');
     await user.type(screen.getByLabelText(/^E-poçt\*?$/), 'rauf.aliyev@nargiz-motors.az');
@@ -237,9 +260,44 @@ describe('BusinessApplicationView', () => {
         expect.objectContaining({
           businessType: 'SHOWROOM',
           officialRequested: true,
+          operatesSalon: true,
           makes: ['Changan'],
           companyName: 'Nərgiz Motors MMC',
           website: undefined,
+          whatsapp: '+994501234567',
+        }),
+      );
+    });
+  });
+
+  it('submits operatesSalon false without forcing by-order or official makes', async () => {
+    const user = userEvent.setup();
+    render(
+      <I18nProvider initialDictionary={az}>
+        <BusinessApplicationView />
+      </I18nProvider>,
+    );
+
+    await screen.findByText(az['business.title']);
+    await user.click(screen.getByLabelText(az['business.activity.noSalon']));
+    await user.type(screen.getByLabelText(/Şirkət adı/), 'Gətirən MMC');
+    await user.type(screen.getByLabelText(/VÖEN/), '1234567890');
+    await user.type(screen.getByLabelText(/Şirkət haqqında/), 'Avtomobil gətirib satırıq.');
+    await user.type(screen.getByLabelText(/WhatsApp/), '0501234567');
+    await user.type(screen.getByLabelText(/^Ad\*?$/), 'Rauf');
+    await user.type(screen.getByLabelText(/^Soyad\*?$/), 'Test');
+    await user.type(screen.getByLabelText(/^E-poçt\*?$/), 'rauf@example.com');
+    await user.click(screen.getByRole('button', { name: az['importer.submit'] }));
+
+    await waitFor(() => {
+      expect(submitBusinessApplication).toHaveBeenCalledWith(
+        expect.objectContaining({
+          businessType: 'SHOWROOM',
+          officialRequested: false,
+          operatesSalon: false,
+          makes: [],
+          companyName: 'Gətirən MMC',
+          whatsapp: '+994501234567',
         }),
       );
     });

@@ -263,10 +263,7 @@ class _DealerContent extends StatelessWidget {
                           Text(
                             context.l10n.detailOfficialDistributor,
                             style: Theme.of(context).textTheme.labelMedium
-                                ?.copyWith(
-                                  color: colors.primary,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                                ?.copyWith(color: colors.onSurfaceVariant),
                           ),
                         Text(
                           context.l10n.dealerListingsCount(
@@ -280,9 +277,24 @@ class _DealerContent extends StatelessWidget {
                   ),
                 ],
               ),
-              if (profile.description?.trim().isNotEmpty ?? false) ...[
+              if ((profile.tagline?.trim().isNotEmpty ?? false) ||
+                  (profile.description?.trim().isNotEmpty ?? false)) ...[
                 const SizedBox(height: AppSpacing.md),
-                Text(profile.description!.trim()),
+                if (profile.tagline?.trim().isNotEmpty ?? false)
+                  Text(
+                    profile.tagline!.trim(),
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                if (profile.description?.trim().isNotEmpty ?? false)
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: profile.tagline?.trim().isNotEmpty ?? false
+                          ? AppSpacing.xs
+                          : 0,
+                    ),
+                    child: Text(profile.description!.trim()),
+                  ),
               ],
               // An importer has no physical showroom — address/hours would
               // be misleading, matching the same rule the backend already

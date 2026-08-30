@@ -55,7 +55,8 @@ void main() {
   testWidgets('availableByOrder shows the by-order badge', (tester) async {
     await pumpCard(tester, baseListing.copyWithBadges(availableByOrder: true));
 
-    expect(find.text('Sifarişlə'), findsOneWidget);
+    // Badge on the photo + location line (web CarCard also replaces city with Sifarişlə).
+    expect(find.text('Sifarişlə'), findsNWidgets(2));
     expect(find.text('Qəzalı'), findsNothing);
   });
 
@@ -66,13 +67,13 @@ void main() {
     );
 
     expect(find.text('Qəzalı'), findsOneWidget);
-    expect(find.text('Sifarişlə'), findsOneWidget);
+    expect(find.text('Sifarişlə'), findsNWidgets(2));
   });
 
   testWidgets(
-    'a verified dealer listing shows the Salon badge',
+    'a live salon listing shows the Salon badge',
     (tester) async {
-      await pumpCard(tester, baseListing.copyWithBadges(dealerVerified: true));
+      await pumpCard(tester, baseListing.copyWithBadges(hasShowroom: true));
 
       expect(find.text('Salon'), findsOneWidget);
     },
@@ -85,13 +86,13 @@ void main() {
       await pumpCard(
         tester,
         baseListing.copyWithBadges(
-          dealerVerified: true,
+          hasShowroom: true,
           availableByOrder: true,
         ),
       );
 
       expect(find.text('Salon'), findsNothing);
-      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('Sifarişlə'), findsNWidgets(2));
     },
   );
 
@@ -121,8 +122,20 @@ void main() {
         ),
       );
 
-      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('Sifarişlə'), findsNWidgets(2));
       expect(find.text('Rəsmi'), findsNothing);
+      expect(find.text('Salon'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'a verified dealer without a showroom listing has no Salon chip',
+    (tester) async {
+      await pumpCard(
+        tester,
+        baseListing.copyWithBadges(dealerVerified: true, hasShowroom: false),
+      );
+
       expect(find.text('Salon'), findsNothing);
     },
   );
@@ -132,11 +145,50 @@ void main() {
     (tester) async {
       await pumpCard(
         tester,
-        baseListing.copyWithBadges(forParts: true, dealerVerified: true),
+        baseListing.copyWithBadges(forParts: true, hasShowroom: true),
       );
 
       expect(find.text('Qəzalı'), findsOneWidget);
       expect(find.text('Salon'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a USD listing shows the converted manat line above the posted dollars',
+    (tester) async {
+      await pumpCard(
+        tester,
+        const CatalogListing(
+          id: 2,
+          make: 'Toyota',
+          model: 'Camry',
+          price: 42700,
+          currency: 'USD',
+        ),
+      );
+
+      expect(find.text('≈ 72.590 ₼'), findsOneWidget);
+      expect(find.text('42.700 USD'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'an AZN by-order listing does not use ≈ — that mark is USD conversion',
+    (tester) async {
+      await pumpCard(
+        tester,
+        const CatalogListing(
+          id: 3,
+          make: 'Toyota',
+          model: 'Camry',
+          price: 80800,
+          currency: 'AZN',
+          availableByOrder: true,
+        ),
+      );
+
+      expect(find.text('80.800 AZN'), findsOneWidget);
+      expect(find.textContaining('≈'), findsNothing);
     },
   );
 }
@@ -146,6 +198,7 @@ extension on CatalogListing {
     bool forParts = false,
     bool availableByOrder = false,
     bool dealerVerified = false,
+    bool hasShowroom = false,
     bool isOfficial = false,
   }) => CatalogListing(
     id: id,
@@ -154,6 +207,7 @@ extension on CatalogListing {
     forParts: forParts,
     availableByOrder: availableByOrder,
     dealerVerified: dealerVerified,
+    hasShowroom: hasShowroom,
     isOfficial: isOfficial,
   );
 }

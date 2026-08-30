@@ -274,6 +274,7 @@ MobileCatalogListingResponse _$MobileCatalogListingResponseFromJson(
     forParts: $checkedConvert('forParts', (v) => v as bool?),
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
+    hasShowroom: $checkedConvert('hasShowroom', (v) => v as bool?),
     isOfficial: $checkedConvert('isOfficial', (v) => v as bool?),
     status: $checkedConvert('status', (v) => v as String?),
   );
@@ -300,6 +301,7 @@ Map<String, dynamic> _$MobileCatalogListingResponseToJson(
   'forParts': ?instance.forParts,
   'availableByOrder': ?instance.availableByOrder,
   'dealerVerified': ?instance.dealerVerified,
+  'hasShowroom': ?instance.hasShowroom,
   'isOfficial': ?instance.isOfficial,
   'status': ?instance.status,
 };
