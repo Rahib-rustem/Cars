@@ -120,6 +120,7 @@ class CarServiceOrderListingIntegrationTest {
         request.setContactName("Order Tester");
         request.setContactPhone("+994511234567");
         request.setAvailableByOrder(true);
+        request.setCustomsIncluded(true);
         // Matches MediaService's owned-upload path shape ({userId}/photos/{file}) so
         // attachMedia's ownership/path check passes — the actual bytes don't need to exist on
         // disk, dimension probing is best-effort and silently no-ops on a missing file.
@@ -139,6 +140,49 @@ class CarServiceOrderListingIntegrationTest {
         CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
 
         assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()));
+        assertTrue(Boolean.TRUE.equals(created.getCustomsIncluded()));
+    }
+
+    @Test
+    void byOrder_withoutCustoms_rejected() {
+        User user = newDealerUser();
+        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+
+        CreateCarRequest request = orderRequest("Hyundai");
+        request.setCustomsIncluded(null);
+
+        ApiException ex = assertThrows(ApiException.class,
+                () -> carService.createCar(request, user.getId()));
+        assertEquals(ErrorCode.LISTING_CUSTOMS_REQUIRED, ex.getErrorCode());
+    }
+
+    @Test
+    void byOrder_persistsCustomsNotIncluded() {
+        User user = newDealerUser();
+        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+
+        CreateCarRequest request = orderRequest("Hyundai");
+        request.setCustomsIncluded(false);
+        CarResponse created = carService.createCar(request, user.getId());
+
+        assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()));
+        assertFalse(Boolean.TRUE.equals(created.getCustomsIncluded()));
+    }
+
+    @Test
+    void turningOffByOrder_clearsCustoms() {
+        User user = newDealerUser();
+        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+
+        CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
+        CreateCarRequest update = orderRequest("Hyundai");
+        update.setAvailableByOrder(false);
+        update.setCustomsIncluded(true);
+
+        CarResponse saved = carService.updateCar(created.getId(), update, user.getId());
+
+        assertFalse(Boolean.TRUE.equals(saved.getAvailableByOrder()));
+        assertEquals(null, saved.getCustomsIncluded());
     }
 
     @Test
@@ -158,6 +202,7 @@ class CarServiceOrderListingIntegrationTest {
 
         CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
         assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()));
+        assertTrue(Boolean.TRUE.equals(created.getCustomsIncluded()));
     }
 
     @Test
@@ -180,6 +225,7 @@ class CarServiceOrderListingIntegrationTest {
         CarResponse created = carService.createCar(request, user.getId());
 
         assertFalse(Boolean.TRUE.equals(created.getAvailableByOrder()));
+        assertEquals(null, created.getCustomsIncluded());
         assertFalse(Boolean.TRUE.equals(created.getHasShowroom()));
     }
 

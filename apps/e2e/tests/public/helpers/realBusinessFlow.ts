@@ -543,6 +543,7 @@ export async function createRealListing(page: Page, listing: RealListing, city: 
     const orderToggle = page.getByLabel('Sifarişlə');
     await expect(orderToggle).toBeVisible({ timeout: 10000 });
     await orderToggle.check();
+    await page.getByRole('radio', { name: 'Qiymətə daxildir' }).check();
   }
 
   await page.getByRole('button', { name: 'Elan yayımla' }).first().click();

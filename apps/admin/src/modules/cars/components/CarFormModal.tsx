@@ -10,6 +10,7 @@ import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/lis
 import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
 import { LISTING_MEDIA, listingImageErrorKey, validateListingImageFile } from '@cars/shared/media';
 import { Alert, Button, Input, Select, PageLoader } from '@cars/ui/components';
+import { RadioGroup, RadioGroupItem } from '@cars/ui/data-table';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import { FileUpload } from '@cars/ui/file-upload';
 import { RichTextEditor } from '@cars/ui/rich-text-editor';
@@ -55,6 +56,7 @@ interface CarFormState {
   hasShowroom: boolean;
   vinVerified: boolean;
   availableByOrder: boolean;
+  customsIncluded: boolean | null;
   barterPossible: boolean;
   creditAvailable: boolean;
   creditRate: string;
@@ -85,6 +87,7 @@ const EMPTY: CarFormState = {
   hasShowroom: false,
   vinVerified: false,
   availableByOrder: false,
+  customsIncluded: null,
   barterPossible: false,
   creditAvailable: false,
   creditRate: '',
@@ -125,6 +128,7 @@ function carToForm(car: AdminCar): CarFormState {
     hasShowroom: car.hasShowroom,
     vinVerified: car.vinVerified,
     availableByOrder: car.availableByOrder,
+    customsIncluded: car.customsIncluded ?? null,
     barterPossible: car.barterPossible,
     creditAvailable: car.creditAvailable,
     creditRate: car.creditRate != null ? String(car.creditRate) : '',
@@ -163,6 +167,7 @@ function toRequest(form: CarFormState): CreateCarRequest | null {
     hasShowroom: form.hasShowroom,
     vinVerified: form.vinVerified,
     availableByOrder: form.availableByOrder,
+    customsIncluded: form.availableByOrder ? form.customsIncluded : null,
     barterPossible: form.barterPossible,
     creditAvailable: form.creditAvailable,
     creditRate: form.creditAvailable && form.creditRate ? Number(form.creditRate) : undefined,
@@ -252,6 +257,10 @@ export function CarFormModal({ car, onClose }: Props) {
         form.imageUrls.length > LISTING_MEDIA.maxImages
       ) {
         setError(t('listing.validation.photos'));
+        return;
+      }
+      if (form.availableByOrder && form.customsIncluded == null) {
+        setError(t('listing.validation.customs'));
         return;
       }
       const body = toRequest(form);
@@ -390,6 +399,7 @@ export function CarFormModal({ car, onClose }: Props) {
                 setForm((p) => ({
                   ...p,
                   ...rest,
+                  ...(patch.availableByOrder === false ? { customsIncluded: null } : {}),
                   ...(creditRate !== undefined
                     ? { creditRate: creditRate != null ? String(creditRate) : '' }
                     : {}),
@@ -399,6 +409,23 @@ export function CarFormModal({ car, onClose }: Props) {
               creditRateLabel={t('car.creditRate.label')}
               hiddenKeys={PUBLIC_ORDER_LISTINGS_ENABLED ? [] : ['availableByOrder']}
             />
+            {form.availableByOrder ? (
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-gray-700">
+                  {t('listing.customs.label')}
+                  <span className="ml-1 text-red-500">*</span>
+                </p>
+                <p className="text-xs text-gray-500">{t('listing.customs.hint')}</p>
+                <RadioGroup
+                  name="adminCustomsIncluded"
+                  value={form.customsIncluded == null ? '' : form.customsIncluded ? 'yes' : 'no'}
+                  onValueChange={(next) => setForm((p) => ({ ...p, customsIncluded: next === 'yes' }))}
+                >
+                  <RadioGroupItem value="yes" label={t('listing.customs.included')} />
+                  <RadioGroupItem value="no" label={t('listing.customs.notIncluded')} />
+                </RadioGroup>
+              </div>
+            ) : null}
           </div>
 
           <div className="sticky bottom-0 z-10 flex justify-end gap-2 border-t border-gray-100 bg-white px-5 py-3">

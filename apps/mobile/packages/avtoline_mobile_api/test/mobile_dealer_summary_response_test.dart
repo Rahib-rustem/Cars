@@ -18,6 +18,11 @@ void main() {
       // TODO
     });
 
+    // String tagline
+    test('to test the property `tagline`', () async {
+      // TODO
+    });
+
     // String businessType
     test('to test the property `businessType`', () async {
       // TODO

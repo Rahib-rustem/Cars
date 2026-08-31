@@ -754,6 +754,18 @@ abstract class AppLocalizations {
   /// **'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.'**
   String get detailOfficialOrderNotice;
 
+  /// No description provided for @detailCustomsIncluded.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük rüsumu qiymətə daxildir'**
+  String get detailCustomsIncluded;
+
+  /// No description provided for @detailCustomsNotIncluded.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük rüsumu qiymətə daxil deyil'**
+  String get detailCustomsNotIncluded;
+
   /// No description provided for @detailSellerPrivateFallback.
   ///
   /// In az, this message translates to:
@@ -2991,6 +3003,30 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu marka üzrə sifarişlə satış icazəniz var.'**
   String get listingAvailableByOrderDescription;
+
+  /// No description provided for @listingCustomsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük rüsumu'**
+  String get listingCustomsTitle;
+
+  /// No description provided for @listingCustomsHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Alıcı qiymətə gömrük rüsumunun daxil olub-olmadığını əvvəlcədən bilsin.'**
+  String get listingCustomsHint;
+
+  /// No description provided for @listingCustomsIncluded.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymətə daxildir'**
+  String get listingCustomsIncluded;
+
+  /// No description provided for @listingCustomsNotIncluded.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymətə daxil deyil'**
+  String get listingCustomsNotIncluded;
 
   /// No description provided for @listingOrderRequiredTitle.
   ///

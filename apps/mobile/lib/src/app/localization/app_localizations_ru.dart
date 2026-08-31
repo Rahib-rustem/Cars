@@ -346,6 +346,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Автомобиля нет в наличии. Официально поставляется под заказ.';
 
   @override
+  String get detailCustomsIncluded => 'Таможенная пошлина включена в цену';
+
+  @override
+  String get detailCustomsNotIncluded => 'Таможенная пошлина не включена в цену';
+
+  @override
   String get detailSellerPrivateFallback => 'Частное лицо';
 
   @override
@@ -1546,6 +1552,19 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get listingAvailableByOrderDescription =>
       'У вас есть разрешение предлагать эту марку под заказ.';
+
+  @override
+  String get listingCustomsTitle => 'Таможенная пошлина';
+
+  @override
+  String get listingCustomsHint =>
+      'Покупатель должен заранее знать, включена ли таможенная пошлина в цену.';
+
+  @override
+  String get listingCustomsIncluded => 'Включена в цену';
+
+  @override
+  String get listingCustomsNotIncluded => 'Не включена в цену';
 
   @override
   String get listingOrderRequiredTitle => 'Объявление импортёра — Под заказ';

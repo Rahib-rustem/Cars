@@ -98,7 +98,11 @@ class MobileDealerProfileResponse {
   @JsonKey(name: r'verified', required: false, includeIfNull: false)
   final bool? verified;
 
-  @JsonKey(name: r'officialRepresentative', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'officialRepresentative',
+    required: false,
+    includeIfNull: false,
+  )
   final bool? officialRepresentative;
 
   @JsonKey(name: r'activeListingCount', required: false, includeIfNull: false)

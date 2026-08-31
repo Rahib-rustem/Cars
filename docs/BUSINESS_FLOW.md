@@ -239,6 +239,7 @@ Nişan və public diler kartı yalnız `ACTIVE` olanda görünür.
 |---|---|
 | Stok min şəkil | 3 |
 | Sifarişlə min şəkil | 7 |
+| Sifarişlə gömrük | qiymətə daxil / daxil deyil — məcburi; detallda info sətri |
 | Max şəkil | fərdi 25, canlı diler 48 |
 | Sifarişlə kim | yalnız `isSalonActive()` diler; fərdi satıcı yox |
 | Əlaqə adı/telefon | dilerdə şirkət adı + salon/login telefon; elanda saxtalaşdırıla bilməz |

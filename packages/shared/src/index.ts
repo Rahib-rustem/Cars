@@ -31,15 +31,34 @@ export function formatPrice(price: number, currency = 'AZN'): string {
 }
 
 /**
- * Official USD/AZN peg (1.70) — used only to show a manat equivalent when a
- * listing is posted in dollars. This is display, not a live market quote.
+ * Official exchange rates for display-only manat equivalents when a listing
+ * is posted in foreign currencies (USD / EUR).
  */
 export const USD_AZN_RATE = 1.7;
+export const EUR_AZN_RATE = 1.85;
 
 export function convertUsdToAzn(usd: number): number {
   const n = Number(usd);
   if (!Number.isFinite(n)) return 0;
   return Math.round(n * USD_AZN_RATE);
+}
+
+export function convertEurToAzn(eur: number): number {
+  const n = Number(eur);
+  if (!Number.isFinite(n)) return 0;
+  return Math.round(n * EUR_AZN_RATE);
+}
+
+export function convertForeignToAzn(price: number, currency?: string | null): number | null {
+  const c = (currency ?? 'AZN').toUpperCase();
+  if (c === 'USD') return convertUsdToAzn(price);
+  if (c === 'EUR') return convertEurToAzn(price);
+  return null;
+}
+
+export function isForeignPrice(currency?: string | null): boolean {
+  const c = (currency ?? 'AZN').toUpperCase();
+  return c === 'USD' || c === 'EUR';
 }
 
 export function isUsdPrice(currency?: string | null): boolean {

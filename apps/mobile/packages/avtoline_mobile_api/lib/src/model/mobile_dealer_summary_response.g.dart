@@ -11,6 +11,8 @@ abstract class _$MobileDealerSummaryResponseCWProxy {
 
   MobileDealerSummaryResponse companyName(String? companyName);
 
+  MobileDealerSummaryResponse tagline(String? tagline);
+
   MobileDealerSummaryResponse businessType(String? businessType);
 
   MobileDealerSummaryResponse logoUrl(String? logoUrl);
@@ -34,6 +36,7 @@ abstract class _$MobileDealerSummaryResponseCWProxy {
   MobileDealerSummaryResponse call({
     int? id,
     String? companyName,
+    String? tagline,
     String? businessType,
     String? logoUrl,
     String? address,
@@ -57,6 +60,10 @@ class _$MobileDealerSummaryResponseCWProxyImpl
   @override
   MobileDealerSummaryResponse companyName(String? companyName) =>
       this(companyName: companyName);
+
+  @override
+  MobileDealerSummaryResponse tagline(String? tagline) =>
+      this(tagline: tagline);
 
   @override
   MobileDealerSummaryResponse businessType(String? businessType) =>
@@ -94,6 +101,7 @@ class _$MobileDealerSummaryResponseCWProxyImpl
   MobileDealerSummaryResponse call({
     Object? id = const $CopyWithPlaceholder(),
     Object? companyName = const $CopyWithPlaceholder(),
+    Object? tagline = const $CopyWithPlaceholder(),
     Object? businessType = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
     Object? address = const $CopyWithPlaceholder(),
@@ -111,6 +119,10 @@ class _$MobileDealerSummaryResponseCWProxyImpl
           ? _value.companyName
           // ignore: cast_nullable_to_non_nullable
           : companyName as String?,
+      tagline: tagline == const $CopyWithPlaceholder()
+          ? _value.tagline
+          // ignore: cast_nullable_to_non_nullable
+          : tagline as String?,
       businessType: businessType == const $CopyWithPlaceholder()
           ? _value.businessType
           // ignore: cast_nullable_to_non_nullable

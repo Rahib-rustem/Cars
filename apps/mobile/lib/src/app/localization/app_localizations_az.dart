@@ -345,6 +345,12 @@ class AppLocalizationsAz extends AppLocalizations {
       'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.';
 
   @override
+  String get detailCustomsIncluded => 'Gömrük rüsumu qiymətə daxildir';
+
+  @override
+  String get detailCustomsNotIncluded => 'Gömrük rüsumu qiymətə daxil deyil';
+
+  @override
   String get detailSellerPrivateFallback => 'Fərdi';
 
   @override
@@ -1541,6 +1547,19 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get listingAvailableByOrderDescription =>
       'Bu marka üzrə sifarişlə satış icazəniz var.';
+
+  @override
+  String get listingCustomsTitle => 'Gömrük rüsumu';
+
+  @override
+  String get listingCustomsHint =>
+      'Alıcı qiymətə gömrük rüsumunun daxil olub-olmadığını əvvəlcədən bilsin.';
+
+  @override
+  String get listingCustomsIncluded => 'Qiymətə daxildir';
+
+  @override
+  String get listingCustomsNotIncluded => 'Qiymətə daxil deyil';
 
   @override
   String get listingOrderRequiredTitle => 'İdxalçı elanı — Sifarişlə';

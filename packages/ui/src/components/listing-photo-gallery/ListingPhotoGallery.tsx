@@ -48,6 +48,7 @@ export interface ListingPhotoGalleryProps {
   labels?: ListingPhotoGalleryLabels;
   renderImage?: (props: GalleryImageRenderProps) => React.ReactNode;
   className?: string;
+  overlay?: React.ReactNode;
 }
 
 /** Used only for the first paint, before the strip's real width is measured —
@@ -627,6 +628,7 @@ export function ListingPhotoGallery({
   labels: labelsProp,
   renderImage = DefaultImage,
   className,
+  overlay,
 }: ListingPhotoGalleryProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
   const [index, setIndex] = React.useState(0);
@@ -823,9 +825,13 @@ export function ListingPhotoGallery({
               </>
             )}
 
-            <span className="pointer-events-none absolute bottom-3 left-3 z-[2] hidden rounded-full bg-black/45 p-2 text-white backdrop-blur-sm sm:inline-flex">
-              {isVideoItem(active) ? <VideoIcon size={16} /> : <ExpandIcon size={16} />}
-            </span>
+            {overlay}
+
+            {!overlay && (
+              <span className="pointer-events-none absolute bottom-3 left-3 z-[2] hidden rounded-full bg-black/45 p-2 text-white backdrop-blur-sm sm:inline-flex">
+                {isVideoItem(active) ? <VideoIcon size={16} /> : <ExpandIcon size={16} />}
+              </span>
+            )}
           </div>
         </div>
 

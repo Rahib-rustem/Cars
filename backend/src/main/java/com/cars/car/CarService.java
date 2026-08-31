@@ -345,6 +345,7 @@ public class CarService {
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
                 .availableByOrder(byOrder)
+                .customsIncluded(byOrder ? request.getCustomsIncluded() : null)
                 .creditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()))
                 .creditRate(request.getCreditRate())
                 .barterPossible(Boolean.TRUE.equals(request.getBarterPossible()))
@@ -467,6 +468,7 @@ public class CarService {
         car.setHasShowroom(salonShowroomFlag(dealer, byOrder));
         // Ignore client vinVerified — sellers cannot self-assert; keep existing admin/system flag.
         car.setAvailableByOrder(byOrder);
+        car.setCustomsIncluded(byOrder ? request.getCustomsIncluded() : null);
         car.setCreditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()));
         // Public clients omit creditRate; only overwrite when a value is sent (admin).
         if (request.getCreditRate() != null) {
@@ -544,6 +546,9 @@ public class CarService {
         }
         if (request.getImageUrls() == null || request.getImageUrls().size() < 7) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_MIN_PHOTOS);
+        }
+        if (request.getCustomsIncluded() == null) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_CUSTOMS_REQUIRED);
         }
     }
 

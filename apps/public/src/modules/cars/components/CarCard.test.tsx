@@ -61,6 +61,7 @@ function makeCar(overrides: Partial<Car> = {}): Car {
     hasShowroom: false,
     vinVerified: false,
     availableByOrder: false,
+    customsIncluded: null,
     creditAvailable: false,
     creditRate: null,
     barterPossible: false,
@@ -158,13 +159,20 @@ describe('CarCard identity chips and place line', () => {
     expect(text).toContain('42 700 USD');
   });
 
-  it('does not put ≈ on an AZN by-order price — that mark is FX conversion, not Sifarişlə', () => {
+  it('shows an approximate manat line above the posted EUR price', () => {
+    const { container } = renderCard(makeCar({ price: 20000, priceCurrency: 'EUR' }));
+    const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
+
+    expect(text).toContain('≈ 37 000 AZN');
+    expect(text).toContain('20 000 EUR');
+  });
+
+  it('shows ≈ on an AZN by-order price for estimated pricing', () => {
     const { container } = renderCard(
       makeCar({ availableByOrder: true, price: 80800, priceCurrency: 'AZN' }),
     );
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
-    expect(text).toContain('80 800 AZN');
-    expect(text).not.toContain('≈');
+    expect(text).toContain('≈ 80 800 AZN');
   });
 });

@@ -2,8 +2,8 @@ import { notFound, redirect } from 'next/navigation';
 import type { Car } from '@cars/types';
 import {
   formatPrice,
-  convertUsdToAzn,
-  isUsdPrice,
+  convertForeignToAzn,
+  isForeignPrice,
   formatMileage,
   formatDateTime,
   formatListingCardTime,
@@ -23,7 +23,7 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { AlertIcon, CarIcon, ClockIcon } from '@cars/ui/icons';
+import { AlertIcon, CarIcon, InfoIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
@@ -100,12 +100,13 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const sellerName = resolveSellerName(car, t('car.seller.private'));
   const sellerPhone = resolveSellerPhone(car);
   const priceCurrency = car.priceCurrency ?? 'AZN';
-  const usdPosted = isUsdPrice(priceCurrency);
-  // ≈ is USD→AZN display only. By-order uses the separate "Təxmini qiymət" label.
-  const mainPriceLabel = usdPosted
-    ? t('car.price.approxAzn', { price: formatPrice(convertUsdToAzn(car.price), 'AZN') })
+  const foreignPosted = isForeignPrice(priceCurrency);
+  const convertedAzn = foreignPosted ? convertForeignToAzn(car.price, priceCurrency) : null;
+  const isApprox = foreignPosted || car.availableByOrder;
+  const mainPriceLabel = isApprox
+    ? t('car.price.approxAzn', { price: formatPrice(convertedAzn ?? car.price, 'AZN') })
     : formatPrice(car.price, priceCurrency);
-  const originalPriceLabel = usdPosted ? formatPrice(car.price, 'USD') : null;
+  const originalPriceLabel = foreignPosted ? formatPrice(car.price, priceCurrency) : null;
   const listingTitle = formatListingTitle(car, {
     yearSuffix: t('car.yearSuffix'),
     km: t('listing.unit.km'),
@@ -270,6 +271,15 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   <CarPhotoGallery
                     items={galleryItems}
                     alt={`${car.year} ${car.make} ${car.model}`}
+                    overlay={
+                      car.availableByOrder ? (
+                        <div className="pointer-events-none absolute left-3 bottom-3 z-[2]">
+                          <span className="inline-flex items-center rounded-md bg-purple-950/85 px-2.5 py-1 text-xs font-bold text-white shadow-sm backdrop-blur-sm border border-purple-400/30">
+                            {t('badge.order')}
+                          </span>
+                        </div>
+                      ) : null
+                    }
                   />
                   <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
                   <GalleryFavoriteOverlay carId={car.id} />
@@ -284,6 +294,13 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               ) : (
                 <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden rounded-2xl bg-gray-100 text-gray-300">
                   <CarIcon size={96} strokeWidth={0.75} />
+                  {car.availableByOrder && (
+                    <div className="pointer-events-none absolute left-3 bottom-3 z-20">
+                      <span className="inline-flex items-center rounded-md bg-purple-950/85 px-2.5 py-1 text-xs font-bold text-white shadow-sm backdrop-blur-sm border border-purple-400/30">
+                        {t('badge.order')}
+                      </span>
+                    </div>
+                  )}
                   <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
                   <GalleryFavoriteOverlay carId={car.id} />
                   <ListingMetaRow viewsText={viewsText} postedAt={postedAt} />
@@ -318,10 +335,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   {car.availableByOrder && (
-                    <p className="mb-0.5 flex items-center gap-1 text-xs font-semibold text-gray-500">
-                      <ClockIcon size={14} className="shrink-0" />
+                    <div className="mb-1.5 inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 border border-amber-200/70">
                       <span className="truncate">{t('car.price.estimated')}</span>
-                    </p>
+                    </div>
                   )}
                   <p
                     className={cn(
@@ -332,7 +348,27 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                     {mainPriceLabel}
                   </p>
                   {originalPriceLabel ? (
-                    <p className="mt-0.5 truncate text-sm font-medium text-gray-500">{originalPriceLabel}</p>
+                    <p className="mt-0.5 truncate text-sm font-semibold text-gray-500">{originalPriceLabel}</p>
+                  ) : null}
+                  {car.availableByOrder && car.customsIncluded != null ? (
+                    <div
+                      className={cn(
+                        'mt-2.5 flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium',
+                        car.customsIncluded
+                          ? 'border-emerald-200/80 bg-emerald-50/90 text-emerald-800'
+                          : 'border-amber-200/80 bg-amber-50/90 text-amber-800',
+                      )}
+                    >
+                      <InfoIcon
+                        size={14}
+                        className={cn('shrink-0', car.customsIncluded ? 'text-emerald-600' : 'text-amber-600')}
+                      />
+                      <span>
+                        {car.customsIncluded
+                          ? t('car.price.customsIncluded')
+                          : t('car.price.customsNotIncluded')}
+                      </span>
+                    </div>
                   ) : null}
                 </div>
                 <ListingDetailActions
@@ -342,9 +378,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 />
               </div>
               {car.isOfficial && car.availableByOrder && !isSold ? (
-                <p className="mt-2 text-xs leading-snug text-gray-600">
-                  {t('car.price.officialOrderNotice')}
-                </p>
+                <div className="mt-2.5 rounded-lg border border-sky-100 bg-sky-50/70 p-2.5 text-xs text-sky-900">
+                  <p className="font-medium leading-relaxed">{t('car.price.officialOrderNotice')}</p>
+                </div>
               ) : null}
               {isSold ? (
                 <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>

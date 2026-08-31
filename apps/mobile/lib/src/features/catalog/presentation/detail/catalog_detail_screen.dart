@@ -171,15 +171,17 @@ class _DetailContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final format = NumberFormat.decimalPattern(context.l10n.localeName);
-    final usdPosted = isUsdCurrency(detail.currency) && detail.price != null;
+    final foreignPosted = isForeignCurrency(detail.currency) && detail.price != null;
+    final convertedAzn = foreignPosted ? foreignToAzn(detail.price!, detail.currency) : null;
+    final isApprox = (foreignPosted || detail.availableByOrder) && detail.price != null;
     final price = detail.price == null
         ? context.l10n.catalogPriceOnRequest
-        : usdPosted
-        ? '≈ ${format.format(usdToAzn(detail.price!))} ₼'
+        : isApprox
+        ? '≈ ${format.format(convertedAzn ?? detail.price!)} ₼'
         : '${format.format(detail.price)} ${_currencySymbol(detail.currency)}'
               .trim();
-    final originalPrice = usdPosted
-        ? '${format.format(detail.price)} USD'
+    final originalPrice = foreignPosted
+        ? '${format.format(detail.price)} ${detail.currency ?? ''}'.trim()
         : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,6 +199,28 @@ class _DetailContent extends StatelessWidget {
                 top: AppSpacing.sm,
                 left: AppSpacing.sm,
                 child: _GalleryMetaOverlay(detail: detail),
+              ),
+            if (detail.availableByOrder)
+              Positioned(
+                bottom: AppSpacing.sm,
+                left: AppSpacing.sm,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs,
+                    vertical: AppSpacing.xxs,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF7C3AED).withValues(alpha: 0.9),
+                    borderRadius: BorderRadius.circular(AppRadii.sm),
+                  ),
+                  child: Text(
+                    context.l10n.catalogBadgeAvailableByOrder,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
+                ),
               ),
             Positioned(
               top: AppSpacing.sm,
@@ -455,27 +479,17 @@ class _PriceSellerCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (detail.availableByOrder) ...[
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.schedule_rounded,
-                            size: 14,
-                            color: colors.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: AppSpacing.xxs),
-                          Flexible(
-                            child: Text(
-                              context.l10n.detailEstimatedPrice,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(
-                                    color: colors.onSurfaceVariant,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                            ),
-                          ),
-                        ],
+                      Flexible(
+                        child: Text(
+                          context.l10n.detailEstimatedPrice,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: colors.onSurfaceVariant,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
                       ),
                       const SizedBox(height: 1),
                     ],
@@ -504,6 +518,30 @@ class _PriceSellerCard extends StatelessWidget {
                           color: colors.onSurfaceVariant,
                           fontWeight: FontWeight.w600,
                         ),
+                      ),
+                    ],
+                    if (detail.availableByOrder &&
+                        detail.customsIncluded != null) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.info_outline_rounded,
+                            size: 14,
+                            color: colors.onSurfaceVariant,
+                          ),
+                          const SizedBox(width: AppSpacing.xxs),
+                          Expanded(
+                            child: Text(
+                              detail.customsIncluded!
+                                  ? context.l10n.detailCustomsIncluded
+                                  : context.l10n.detailCustomsNotIncluded,
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(color: colors.onSurfaceVariant),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                     if (detail.isOfficial && detail.availableByOrder) ...[

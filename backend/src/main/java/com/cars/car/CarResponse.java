@@ -60,6 +60,7 @@ public class CarResponse {
     private Boolean hasShowroom;
     private Boolean vinVerified;
     private Boolean availableByOrder;
+    private Boolean customsIncluded;
     private Boolean creditAvailable;
     private java.math.BigDecimal creditRate;
     private Boolean barterPossible;
@@ -164,6 +165,7 @@ public class CarResponse {
                 .hasShowroom(car.getHasShowroom())
                 .vinVerified(car.getVinVerified())
                 .availableByOrder(car.getAvailableByOrder())
+                .customsIncluded(car.getCustomsIncluded())
                 .creditAvailable(car.getCreditAvailable())
                 .creditRate(car.getCreditRate())
                 .barterPossible(car.getBarterPossible())

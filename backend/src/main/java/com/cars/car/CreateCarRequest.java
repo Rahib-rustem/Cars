@@ -83,6 +83,8 @@ public class CreateCarRequest {
     private Boolean hasShowroom;
     private Boolean vinVerified;
     private Boolean availableByOrder;
+    /** Required when availableByOrder is true. Ignored (cleared) for in-stock listings. */
+    private Boolean customsIncluded;
     private Boolean creditAvailable;
 
     @DecimalMin(value = "0.0", message = ValidationMessages.MIN)

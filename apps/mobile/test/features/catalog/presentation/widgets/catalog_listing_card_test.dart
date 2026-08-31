@@ -173,7 +173,7 @@ void main() {
   );
 
   testWidgets(
-    'an AZN by-order listing does not use ≈ — that mark is USD conversion',
+    'an AZN by-order listing uses ≈ for estimated price',
     (tester) async {
       await pumpCard(
         tester,
@@ -187,8 +187,7 @@ void main() {
         ),
       );
 
-      expect(find.text('80.800 AZN'), findsOneWidget);
-      expect(find.textContaining('≈'), findsNothing);
+      expect(find.text('≈ 80.800 ₼'), findsOneWidget);
     },
   );
 }

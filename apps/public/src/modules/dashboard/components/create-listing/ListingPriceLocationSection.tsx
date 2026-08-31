@@ -11,6 +11,7 @@ import { FormGroup, FormSection } from './ListingDetailsForm';
 import { PriceCurrencyField } from './PriceCurrencyField';
 import { MileageUnitField } from './MileageUnitField';
 import { CityGridPicker } from './CityGridPicker';
+import { ListingCustomsField } from './ListingCustomsField';
 
 interface Props {
   form: ListingFormState;
@@ -41,7 +42,7 @@ export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
 
   useEffect(() => {
     if (!orderListingEligible && form.availableByOrder) {
-      onChange({ availableByOrder: false });
+      onChange({ availableByOrder: false, customsIncluded: null });
     }
   }, [orderListingEligible, form.availableByOrder, onChange]);
 
@@ -96,12 +97,19 @@ export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
           onChange({
             ...rest,
             vinVerified: false,
+            ...(patch.availableByOrder === false ? { customsIncluded: null } : {}),
           });
         }}
         getLabel={(key) => badgeLabel(key, t)}
         hiddenKeys={
           orderListingEligible ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
         }
+      />
+      <ListingCustomsField
+        availableByOrder={form.availableByOrder}
+        value={form.customsIncluded}
+        error={errors.includes('customs') ? t('listing.validation.customs') : undefined}
+        onChange={(customsIncluded) => onChange({ customsIncluded })}
       />
     </FormGroup>
   );

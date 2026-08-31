@@ -227,6 +227,8 @@ export interface Car {
   hasShowroom: boolean;
   vinVerified: boolean;
   availableByOrder: boolean;
+  /** True when a by-order price includes customs. Null if not by-order or unknown. */
+  customsIncluded: boolean | null;
   creditAvailable: boolean;
   creditRate: number | null;
   barterPossible: boolean;
@@ -293,6 +295,8 @@ export interface CreateCarRequest {
   hasShowroom?: boolean;
   vinVerified?: boolean;
   availableByOrder?: boolean;
+  /** Required when availableByOrder is true. Cleared for in-stock listings. */
+  customsIncluded?: boolean | null;
   creditAvailable?: boolean;
   creditRate?: number;
   barterPossible?: boolean;
@@ -608,6 +612,7 @@ export interface AdminCar {
   hasShowroom: boolean;
   vinVerified: boolean;
   availableByOrder: boolean;
+  customsIncluded: boolean | null;
   creditAvailable: boolean;
   creditRate: number | null;
   barterPossible: boolean;

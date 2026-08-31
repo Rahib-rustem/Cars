@@ -20,6 +20,7 @@ import { PriceCurrencyField } from './PriceCurrencyField';
 import { MileageUnitField } from './MileageUnitField';
 import { VehicleConditionFields } from './VehicleConditionFields';
 import { ListingContactFields } from './ListingContactFields';
+import { ListingCustomsField } from './ListingCustomsField';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { apiClient } from '@/shared/libs/api';
 import { formatPrice } from '@cars/shared';
@@ -67,7 +68,7 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
 
   useEffect(() => {
     if (!orderListingEligible && form.availableByOrder) {
-      onChange({ availableByOrder: false });
+      onChange({ availableByOrder: false, customsIncluded: null });
     }
   }, [orderListingEligible, form.availableByOrder, onChange]);
 
@@ -240,12 +241,20 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
           onChange({
             ...rest,
             vinVerified: false,
+            ...(patch.availableByOrder === false ? { customsIncluded: null } : {}),
           });
         }}
         getLabel={(key) => badgeLabel(key, t)}
         hiddenKeys={
           orderListingEligible ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
         }
+      />
+
+      <ListingCustomsField
+        availableByOrder={form.availableByOrder}
+        value={form.customsIncluded}
+        error={errors.includes('customs') ? t('listing.validation.customs') : undefined}
+        onChange={(customsIncluded) => onChange({ customsIncluded })}
       />
 
       <ListingContactFields

@@ -29,7 +29,11 @@ abstract class _$ImporterApplicationRequestCWProxy {
 
   ImporterApplicationRequest makes(List<String>? makes);
 
-  ImporterApplicationRequest documents(List<String> documents);
+  ImporterApplicationRequest documents(List<String>? documents);
+
+  ImporterApplicationRequest officialRequested(bool? officialRequested);
+
+  ImporterApplicationRequest operatesSalon(bool? operatesSalon);
 
   ImporterApplicationRequest whatsapp(String whatsapp);
 
@@ -50,7 +54,9 @@ abstract class _$ImporterApplicationRequestCWProxy {
     String notes,
     ImporterApplicationRequestBusinessTypeEnum? businessType,
     List<String>? makes,
-    List<String> documents,
+    List<String>? documents,
+    bool? officialRequested,
+    bool? operatesSalon,
     String whatsapp,
   });
 }
@@ -99,8 +105,16 @@ class _$ImporterApplicationRequestCWProxyImpl
   ImporterApplicationRequest makes(List<String>? makes) => this(makes: makes);
 
   @override
-  ImporterApplicationRequest documents(List<String> documents) =>
+  ImporterApplicationRequest documents(List<String>? documents) =>
       this(documents: documents);
+
+  @override
+  ImporterApplicationRequest officialRequested(bool? officialRequested) =>
+      this(officialRequested: officialRequested);
+
+  @override
+  ImporterApplicationRequest operatesSalon(bool? operatesSalon) =>
+      this(operatesSalon: operatesSalon);
 
   @override
   ImporterApplicationRequest whatsapp(String whatsapp) =>
@@ -125,6 +139,8 @@ class _$ImporterApplicationRequestCWProxyImpl
     Object? businessType = const $CopyWithPlaceholder(),
     Object? makes = const $CopyWithPlaceholder(),
     Object? documents = const $CopyWithPlaceholder(),
+    Object? officialRequested = const $CopyWithPlaceholder(),
+    Object? operatesSalon = const $CopyWithPlaceholder(),
     Object? whatsapp = const $CopyWithPlaceholder(),
   }) {
     return ImporterApplicationRequest(
@@ -171,7 +187,15 @@ class _$ImporterApplicationRequestCWProxyImpl
       documents: documents == const $CopyWithPlaceholder()
           ? _value.documents
           // ignore: cast_nullable_to_non_nullable
-          : documents as List<String>,
+          : documents as List<String>?,
+      officialRequested: officialRequested == const $CopyWithPlaceholder()
+          ? _value.officialRequested
+          // ignore: cast_nullable_to_non_nullable
+          : officialRequested as bool?,
+      operatesSalon: operatesSalon == const $CopyWithPlaceholder()
+          ? _value.operatesSalon
+          // ignore: cast_nullable_to_non_nullable
+          : operatesSalon as bool?,
       whatsapp: whatsapp == const $CopyWithPlaceholder()
           ? _value.whatsapp
           // ignore: cast_nullable_to_non_nullable
@@ -228,9 +252,7 @@ ImporterApplicationRequest _$ImporterApplicationRequestFromJson(
     ),
     documents: $checkedConvert(
       'documents',
-      (v) =>
-          (v as List<dynamic>?)?.map((e) => e as String).toList() ??
-          const <String>[],
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
     officialRequested: $checkedConvert('officialRequested', (v) => v as bool?),
     operatesSalon: $checkedConvert('operatesSalon', (v) => v as bool?),
@@ -254,7 +276,7 @@ Map<String, dynamic> _$ImporterApplicationRequestToJson(
       ?_$ImporterApplicationRequestBusinessTypeEnumEnumMap[instance
           .businessType],
   'makes': ?instance.makes,
-  'documents': instance.documents,
+  'documents': ?instance.documents,
   'officialRequested': ?instance.officialRequested,
   'operatesSalon': ?instance.operatesSalon,
   'whatsapp': instance.whatsapp,

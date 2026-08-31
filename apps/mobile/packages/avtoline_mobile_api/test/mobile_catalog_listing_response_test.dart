@@ -83,6 +83,16 @@ void main() {
       // TODO
     });
 
+    // bool hasShowroom
+    test('to test the property `hasShowroom`', () async {
+      // TODO
+    });
+
+    // bool isOfficial
+    test('to test the property `isOfficial`', () async {
+      // TODO
+    });
+
     // String status
     test('to test the property `status`', () async {
       // TODO

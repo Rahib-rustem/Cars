@@ -66,8 +66,11 @@ export function ListingDetailBadges({ car }: DetailBadgesProps) {
     <ListingFeatureBadges
       car={{
         ...car,
-        // Salon chip is suppressed here — identity lives on the dealer card.
+        // Salon and Sifarişlə are suppressed here — Sifarişlə lives on the photo & price block.
+        // In-stock official keeps Rəsmi; by-order suppresses both Rəsmi and Salon.
+        isOfficial: !car.availableByOrder && Boolean(car.isOfficial),
         hasShowroom: false,
+        availableByOrder: false,
         dealerVerified: false,
         barterPossible: false,
         creditAvailable: false,

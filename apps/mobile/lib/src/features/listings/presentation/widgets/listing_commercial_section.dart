@@ -173,6 +173,40 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
             onChanged: widget.controller.setAvailableByOrder,
           ),
         ],
+        if (details.availableByOrder) ...[
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            context.l10n.listingCustomsTitle,
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
+          const SizedBox(height: AppSpacing.xxs),
+          Text(
+            context.l10n.listingCustomsHint,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+          RadioListTile<bool>(
+            key: const Key('listingCustomsIncluded'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(context.l10n.listingCustomsIncluded),
+            value: true,
+            groupValue: details.customsIncluded,
+            onChanged: (value) {
+              if (value != null) widget.controller.setCustomsIncluded(value);
+            },
+          ),
+          RadioListTile<bool>(
+            key: const Key('listingCustomsNotIncluded'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(context.l10n.listingCustomsNotIncluded),
+            value: false,
+            groupValue: details.customsIncluded,
+            onChanged: (value) {
+              if (value != null) widget.controller.setCustomsIncluded(value);
+            },
+          ),
+        ],
       ],
     );
   }

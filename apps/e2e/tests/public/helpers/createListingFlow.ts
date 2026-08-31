@@ -127,6 +127,7 @@ export async function fillAndPublishDealerListing(
   await expect(orderToggle).toBeVisible({ timeout: 10000 });
   if (opts.availableByOrder) {
     await orderToggle.check();
+    await page.getByRole('radio', { name: 'Qiymətə daxildir' }).check();
   }
 
   await expect(page.getByText('İrəliləyiş: 5/5')).toBeVisible({ timeout: 60000 });

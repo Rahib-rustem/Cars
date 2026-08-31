@@ -2,15 +2,21 @@ import 'package:avtoline_mobile/src/core/money/usd_azn.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('converts at the official 1.70 peg', () {
+  test('converts USD at the official 1.70 peg', () {
     expect(usdToAzn(42700), 72590);
     expect(usdToAzn(49500), 84150);
   });
 
-  test('treats only USD as convertible', () {
-    expect(isUsdCurrency('USD'), isTrue);
-    expect(isUsdCurrency('usd'), isTrue);
-    expect(isUsdCurrency('AZN'), isFalse);
-    expect(isUsdCurrency(null), isFalse);
+  test('converts EUR at the official 1.85 rate', () {
+    expect(eurToAzn(30000), 55500);
+  });
+
+  test('treats USD and EUR as convertible foreign currencies', () {
+    expect(isForeignCurrency('USD'), isTrue);
+    expect(isForeignCurrency('usd'), isTrue);
+    expect(isForeignCurrency('EUR'), isTrue);
+    expect(isForeignCurrency('eur'), isTrue);
+    expect(isForeignCurrency('AZN'), isFalse);
+    expect(isForeignCurrency(null), isFalse);
   });
 }

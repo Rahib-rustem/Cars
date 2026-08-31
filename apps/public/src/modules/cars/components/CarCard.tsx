@@ -6,8 +6,8 @@ import type { Car } from '@cars/types';
 import { CarIcon, VideoIcon } from '@cars/ui/icons';
 import {
   formatPrice,
-  convertUsdToAzn,
-  isUsdPrice,
+  convertForeignToAzn,
+  isForeignPrice,
   formatMileage,
   formatListingCardTime,
   formatListingTitle,
@@ -75,11 +75,14 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
       )
     : null;
   const place = car.availableByOrder ? t('badge.order') : location;
-  const usdPosted = isUsdPrice(car.priceCurrency);
-  const mainPrice = usdPosted
-    ? t('car.price.approxAzn', { price: formatPrice(convertUsdToAzn(car.price), 'AZN') })
-    : formatPrice(car.price, car.priceCurrency ?? 'AZN');
-  const originalPrice = usdPosted ? formatPrice(car.price, 'USD') : null;
+  const priceCurrency = car.priceCurrency ?? 'AZN';
+  const foreignPosted = isForeignPrice(priceCurrency);
+  const convertedAzn = foreignPosted ? convertForeignToAzn(car.price, priceCurrency) : null;
+  const isApprox = foreignPosted || car.availableByOrder;
+  const mainPrice = isApprox
+    ? t('car.price.approxAzn', { price: formatPrice(convertedAzn ?? car.price, 'AZN') })
+    : formatPrice(car.price, priceCurrency);
+  const originalPrice = foreignPosted ? formatPrice(car.price, priceCurrency) : null;
 
   return (
     <article

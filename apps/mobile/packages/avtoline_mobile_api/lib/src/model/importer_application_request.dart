@@ -38,7 +38,7 @@ class ImporterApplicationRequest {
 
     this.makes,
 
-    this.documents = const [],
+    this.documents,
 
     this.officialRequested,
 
@@ -78,7 +78,7 @@ class ImporterApplicationRequest {
   final List<String>? makes;
 
   @JsonKey(name: r'documents', required: false, includeIfNull: false)
-  final List<String> documents;
+  final List<String>? documents;
 
   @JsonKey(name: r'officialRequested', required: false, includeIfNull: false)
   final bool? officialRequested;

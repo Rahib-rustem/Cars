@@ -165,16 +165,18 @@ class CatalogListingCard extends StatelessWidget {
   String _price(BuildContext context) {
     if (listing.price == null) return context.l10n.catalogPriceOnRequest;
     final format = NumberFormat.decimalPattern(context.l10n.localeName);
-    if (isUsdCurrency(listing.currency)) {
-      return '≈ ${format.format(usdToAzn(listing.price!))} ₼';
+    final isApprox = isForeignCurrency(listing.currency) || listing.availableByOrder;
+    if (isApprox) {
+      final azn = foreignToAzn(listing.price!, listing.currency) ?? listing.price!;
+      return '≈ ${format.format(azn)} ₼';
     }
     return '${format.format(listing.price)} ${listing.currency ?? ''}'.trim();
   }
 
   String? _originalUsdPrice(BuildContext context) {
-    if (listing.price == null || !isUsdCurrency(listing.currency)) return null;
+    if (listing.price == null || !isForeignCurrency(listing.currency)) return null;
     final format = NumberFormat.decimalPattern(context.l10n.localeName);
-    return '${format.format(listing.price)} USD';
+    return '${format.format(listing.price)} ${listing.currency ?? ''}'.trim();
   }
 
   String _metadata(BuildContext context) => [

@@ -345,6 +345,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'This car is not in stock. It is sourced officially, to order.';
 
   @override
+  String get detailCustomsIncluded => 'Customs is included in the price';
+
+  @override
+  String get detailCustomsNotIncluded => 'Customs is not included in the price';
+
+  @override
   String get detailSellerPrivateFallback => 'Private';
 
   @override
@@ -1544,6 +1550,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listingAvailableByOrderDescription =>
       'You are authorized to offer this make by order.';
+
+  @override
+  String get listingCustomsTitle => 'Customs';
+
+  @override
+  String get listingCustomsHint =>
+      'Buyers should know in advance whether the price includes customs.';
+
+  @override
+  String get listingCustomsIncluded => 'Included in the price';
+
+  @override
+  String get listingCustomsNotIncluded => 'Not included in the price';
 
   @override
   String get listingOrderRequiredTitle => 'Importer listing — By order';

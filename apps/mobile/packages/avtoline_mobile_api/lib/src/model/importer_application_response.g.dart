@@ -33,6 +33,10 @@ abstract class _$ImporterApplicationResponseCWProxy {
 
   ImporterApplicationResponse makes(List<String>? makes);
 
+  ImporterApplicationResponse officialRequested(bool? officialRequested);
+
+  ImporterApplicationResponse operatesSalon(bool? operatesSalon);
+
   ImporterApplicationResponse documents(List<String>? documents);
 
   ImporterApplicationResponse status(
@@ -72,6 +76,8 @@ abstract class _$ImporterApplicationResponseCWProxy {
     String? notes,
     ImporterApplicationResponseBusinessTypeEnum? businessType,
     List<String>? makes,
+    bool? officialRequested,
+    bool? operatesSalon,
     List<String>? documents,
     ImporterApplicationResponseStatusEnum? status,
     String? reviewNote,
@@ -136,6 +142,14 @@ class _$ImporterApplicationResponseCWProxyImpl
   ImporterApplicationResponse makes(List<String>? makes) => this(makes: makes);
 
   @override
+  ImporterApplicationResponse officialRequested(bool? officialRequested) =>
+      this(officialRequested: officialRequested);
+
+  @override
+  ImporterApplicationResponse operatesSalon(bool? operatesSalon) =>
+      this(operatesSalon: operatesSalon);
+
+  @override
   ImporterApplicationResponse documents(List<String>? documents) =>
       this(documents: documents);
 
@@ -192,6 +206,8 @@ class _$ImporterApplicationResponseCWProxyImpl
     Object? notes = const $CopyWithPlaceholder(),
     Object? businessType = const $CopyWithPlaceholder(),
     Object? makes = const $CopyWithPlaceholder(),
+    Object? officialRequested = const $CopyWithPlaceholder(),
+    Object? operatesSalon = const $CopyWithPlaceholder(),
     Object? documents = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
     Object? reviewNote = const $CopyWithPlaceholder(),
@@ -251,6 +267,14 @@ class _$ImporterApplicationResponseCWProxyImpl
           ? _value.makes
           // ignore: cast_nullable_to_non_nullable
           : makes as List<String>?,
+      officialRequested: officialRequested == const $CopyWithPlaceholder()
+          ? _value.officialRequested
+          // ignore: cast_nullable_to_non_nullable
+          : officialRequested as bool?,
+      operatesSalon: operatesSalon == const $CopyWithPlaceholder()
+          ? _value.operatesSalon
+          // ignore: cast_nullable_to_non_nullable
+          : operatesSalon as bool?,
       documents: documents == const $CopyWithPlaceholder()
           ? _value.documents
           // ignore: cast_nullable_to_non_nullable

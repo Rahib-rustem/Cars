@@ -11,6 +11,8 @@ abstract class _$SalonProfileDataCWProxy {
 
   SalonProfileData description(String? description);
 
+  SalonProfileData tagline(String? tagline);
+
   SalonProfileData logoUrl(String? logoUrl);
 
   SalonProfileData coverPhotoUrl(String? coverPhotoUrl);
@@ -56,6 +58,7 @@ abstract class _$SalonProfileDataCWProxy {
   SalonProfileData call({
     String? companyName,
     String? description,
+    String? tagline,
     String? logoUrl,
     String? coverPhotoUrl,
     List<String>? coverPhotoUrls,
@@ -90,6 +93,9 @@ class _$SalonProfileDataCWProxyImpl implements _$SalonProfileDataCWProxy {
   @override
   SalonProfileData description(String? description) =>
       this(description: description);
+
+  @override
+  SalonProfileData tagline(String? tagline) => this(tagline: tagline);
 
   @override
   SalonProfileData logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
@@ -165,6 +171,7 @@ class _$SalonProfileDataCWProxyImpl implements _$SalonProfileDataCWProxy {
   SalonProfileData call({
     Object? companyName = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),
+    Object? tagline = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
     Object? coverPhotoUrl = const $CopyWithPlaceholder(),
     Object? coverPhotoUrls = const $CopyWithPlaceholder(),
@@ -193,6 +200,10 @@ class _$SalonProfileDataCWProxyImpl implements _$SalonProfileDataCWProxy {
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
           : description as String?,
+      tagline: tagline == const $CopyWithPlaceholder()
+          ? _value.tagline
+          // ignore: cast_nullable_to_non_nullable
+          : tagline as String?,
       logoUrl: logoUrl == const $CopyWithPlaceholder()
           ? _value.logoUrl
           // ignore: cast_nullable_to_non_nullable
