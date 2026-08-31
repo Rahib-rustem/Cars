@@ -2242,6 +2242,9 @@
           "availableByOrder" : {
             "type" : "boolean"
           },
+          "customsIncluded" : {
+            "type" : "boolean"
+          },
           "creditAvailable" : {
             "type" : "boolean"
           },
@@ -2450,6 +2453,9 @@
           "availableByOrder" : {
             "type" : "boolean"
           },
+          "customsIncluded" : {
+            "type" : "boolean"
+          },
           "creditAvailable" : {
             "type" : "boolean"
           },
@@ -2571,6 +2577,11 @@
           },
           "description" : {
             "maxLength" : 4000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "tagline" : {
+            "maxLength" : 80,
             "minLength" : 0,
             "type" : "string"
           },
@@ -2724,6 +2735,9 @@
             "type" : "string"
           },
           "description" : {
+            "type" : "string"
+          },
+          "tagline" : {
             "type" : "string"
           },
           "logoUrl" : {
@@ -3096,7 +3110,7 @@
         }
       },
       "ImporterApplicationRequest" : {
-        "required" : [ "companyName", "documents", "email", "firstName", "lastName", "notes", "taxId" ],
+        "required" : [ "companyName", "email", "firstName", "lastName", "notes", "taxId", "whatsapp" ],
         "type" : "object",
         "properties" : {
           "firstName" : {
@@ -3152,7 +3166,6 @@
             }
           },
           "documents" : {
-            "minItems" : 1,
             "type" : "array",
             "items" : {
               "maxLength" : 1000,
@@ -3162,6 +3175,15 @@
           },
           "officialRequested" : {
             "type" : "boolean"
+          },
+          "operatesSalon" : {
+            "type" : "boolean"
+          },
+          "whatsapp" : {
+            "maxLength" : 20,
+            "minLength" : 0,
+            "pattern" : "^(\\+?994|0)?(50|51|55|70|77|99)\\d{7}$",
+            "type" : "string"
           }
         }
       },
@@ -3213,6 +3235,9 @@
           "officialRequested" : {
             "type" : "boolean"
           },
+          "operatesSalon" : {
+            "type" : "boolean"
+          },
           "documents" : {
             "type" : "array",
             "items" : {
@@ -3241,6 +3266,9 @@
             "type" : "string"
           },
           "applicantEmail" : {
+            "type" : "string"
+          },
+          "whatsapp" : {
             "type" : "string"
           }
         }
@@ -3611,6 +3639,9 @@
           "dealerVerified" : {
             "type" : "boolean"
           },
+          "hasShowroom" : {
+            "type" : "boolean"
+          },
           "isOfficial" : {
             "type" : "boolean"
           },
@@ -3689,6 +3720,9 @@
           "companyName" : {
             "type" : "string"
           },
+          "tagline" : {
+            "type" : "string"
+          },
           "businessType" : {
             "type" : "string"
           },
@@ -3727,6 +3761,9 @@
             "type" : "string"
           },
           "description" : {
+            "type" : "string"
+          },
+          "tagline" : {
             "type" : "string"
           },
           "logoUrl" : {
@@ -4504,6 +4541,9 @@
             "type" : "boolean"
           },
           "availableByOrder" : {
+            "type" : "boolean"
+          },
+          "customsIncluded" : {
             "type" : "boolean"
           },
           "creditAvailable" : {

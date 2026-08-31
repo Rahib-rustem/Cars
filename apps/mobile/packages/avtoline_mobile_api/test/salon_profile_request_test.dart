@@ -17,6 +17,11 @@ void main() {
       // TODO
     });
 
+    // String tagline
+    test('to test the property `tagline`', () async {
+      // TODO
+    });
+
     // String logoUrl
     test('to test the property `logoUrl`', () async {
       // TODO

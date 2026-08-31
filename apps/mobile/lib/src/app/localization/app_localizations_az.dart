@@ -345,13 +345,19 @@ class AppLocalizationsAz extends AppLocalizations {
       'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.';
 
   @override
+  String get detailCustomsIncluded => 'Gömrük rüsumu qiymətə daxildir';
+
+  @override
+  String get detailCustomsNotIncluded => 'Gömrük rüsumu qiymətə daxil deyil';
+
+  @override
   String get detailSellerPrivateFallback => 'Fərdi';
 
   @override
   String get detailVerifiedDealer => 'Təsdiqlənmiş diler';
 
   @override
-  String get detailOfficialDistributor => 'Rəsmi distributor';
+  String get detailOfficialDistributor => 'Rəsmi nümayəndə';
 
   @override
   String get dealerCardCta => 'Profilə bax';
@@ -694,7 +700,20 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessShowroomDesc =>
-      'Rəsmi diler deyilsinizsə qutunu boş buraxın — adi salon və gətirib satan eyni müraciətdir.';
+      'Rəsmi diler deyilsinizsə qutunu boş buraxın.';
+
+  @override
+  String get businessActivityLabel => 'Fəaliyyət növü';
+
+  @override
+  String get businessActivityHint =>
+      'Fəaliyyət növü yalnız elan nişanına təsir edir. Təsdiqdən sonra profili doldurub dərc edirsiniz və dilerlər siyahısında görünürsünüz.';
+
+  @override
+  String get businessActivitySalon => 'Fiziki salonum var';
+
+  @override
+  String get businessActivityNoSalon => 'Fiziki salonum yoxdur';
 
   @override
   String get businessTypeShowroom => 'Avtosalon';
@@ -742,6 +761,13 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessAddDocument => 'Sənəd əlavə et';
+
+  @override
+  String get businessWhatsapp => 'WhatsApp nömrəsi';
+
+  @override
+  String get businessWhatsappHint =>
+      'Alıcılar sizinlə WhatsApp üzərindən əlaqə saxlaya biləcək.';
 
   @override
   String get businessSubmit => 'Müraciəti göndər';
@@ -796,6 +822,13 @@ class AppLocalizationsAz extends AppLocalizations {
   String get salonCompanyName => 'Şirkət adı';
 
   @override
+  String get salonTagline => 'Fəaliyyət sahəsi';
+
+  @override
+  String get salonTaglineHint =>
+      'Qısa sətir, istəyə bağlıdır. Rəsmi ayrıca təsdiqlənir.';
+
+  @override
   String get salonDescription => 'Təsvir';
 
   @override
@@ -848,7 +881,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Nəzərdən keçirilməyə göndərmək üçün loqo, örtük şəkil, şirkət adı, təsvir, şəhər, ünvan və iş saatlarını doldurun.';
+      'Təsdiqə göndərmək üçün şirkət adı, loqo və örtük şəkli lazımdır.';
 
   @override
   String get salonSaveError => 'Salon profili yenilənmədi. Yenidən cəhd edin.';
@@ -1514,6 +1547,19 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get listingAvailableByOrderDescription =>
       'Bu marka üzrə sifarişlə satış icazəniz var.';
+
+  @override
+  String get listingCustomsTitle => 'Gömrük rüsumu';
+
+  @override
+  String get listingCustomsHint =>
+      'Alıcı qiymətə gömrük rüsumunun daxil olub-olmadığını əvvəlcədən bilsin.';
+
+  @override
+  String get listingCustomsIncluded => 'Qiymətə daxildir';
+
+  @override
+  String get listingCustomsNotIncluded => 'Qiymətə daxil deyil';
 
   @override
   String get listingOrderRequiredTitle => 'İdxalçı elanı — Sifarişlə';

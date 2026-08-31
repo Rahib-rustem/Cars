@@ -406,4 +406,21 @@ class ListingModerationPipelineTest {
 
         assertEquals(CarStatus.REJECTED, result.getStatus());
     }
+
+    @Test
+    void lateVisionRejectDoesNotOverwriteAdminApprove() {
+        givenSafetyClean();
+        Car car = newPendingListing(newSeller(ListingTrust.UNTRUSTED), 3);
+        when(openAiPolicyFallbackClient.moderate(any(Car.class))).thenAnswer(invocation -> {
+            jdbcTemplate.update(
+                    "UPDATE cars SET status = 'ACTIVE', rejection_reason = NULL WHERE id = ?",
+                    car.getId());
+            return policyResult(ModerationDecision.REJECT, "0.99");
+        });
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.ACTIVE, result.getStatus());
+        assertEquals(CarStatus.ACTIVE, carRepository.findById(car.getId()).orElseThrow().getStatus());
+    }
 }

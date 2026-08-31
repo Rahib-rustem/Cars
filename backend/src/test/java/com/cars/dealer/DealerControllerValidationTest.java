@@ -59,6 +59,7 @@ class DealerControllerValidationTest {
                                   "taxId": "1234567",
                                   "businessType": "IMPORTER",
                                   "makes": ["BMW"],
+                                  "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
                                 """))
@@ -80,6 +81,7 @@ class DealerControllerValidationTest {
                                   "notes": "Biz avtomobil idxal edirik.",
                                   "businessType": "IMPORTER",
                                   "makes": ["BMW"],
+                                  "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
                                 """))
@@ -98,7 +100,7 @@ class DealerControllerValidationTest {
                 .andExpect(jsonPath("$.errors.companyName").value("validation.required"))
                 .andExpect(jsonPath("$.errors.taxId").value("validation.required"))
                 .andExpect(jsonPath("$.errors.notes").value("validation.required"))
-                .andExpect(jsonPath("$.errors.documents").exists());
+                .andExpect(jsonPath("$.errors.whatsapp").value("validation.required"));
     }
 
     @Test
@@ -140,6 +142,7 @@ class DealerControllerValidationTest {
                                   "taxId": "1401234561",
                                   "notes": "Bakıda avtomobil satışı.",
                                   "businessType": "SHOWROOM",
+                                  "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
                                 """))
@@ -161,6 +164,7 @@ class DealerControllerValidationTest {
                                   "taxId": "1401234561",
                                   "notes": "Bakıda avtomobil satışı.",
                                   "businessType": "SHOWROOM",
+                                  "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
                                 """.formatted(tooLong)))
@@ -182,6 +186,7 @@ class DealerControllerValidationTest {
                                   "taxId": "1401234561",
                                   "notes": "%s",
                                   "businessType": "SHOWROOM",
+                                  "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
                                 """.formatted(tooLong)))
@@ -190,7 +195,7 @@ class DealerControllerValidationTest {
     }
 
     @Test
-    void submitImporterApplication_emptyDocuments_rejected() throws Exception {
+    void submitImporterApplication_emptyDocuments_allowed() throws Exception {
         mockMvc.perform(post("/api/dealers/me/importer-application")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -202,11 +207,11 @@ class DealerControllerValidationTest {
                                   "taxId": "1401234561",
                                   "notes": "Bakıda avtomobil satışı.",
                                   "businessType": "SHOWROOM",
+                                  "whatsapp": "0501234567",
                                   "documents": []
                                 }
                                 """))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.documents").exists());
+                .andExpect(status().isOk());
     }
 
     @Test

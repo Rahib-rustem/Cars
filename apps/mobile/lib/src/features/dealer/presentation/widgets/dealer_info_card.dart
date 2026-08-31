@@ -10,6 +10,7 @@ import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 class DealerInfoCard extends StatelessWidget {
   const DealerInfoCard({
     required this.companyName,
+    this.tagline,
     this.official = false,
     this.logoUrl,
     this.address,
@@ -19,6 +20,7 @@ class DealerInfoCard extends StatelessWidget {
   });
 
   final String companyName;
+  final String? tagline;
   final bool official;
   final String? logoUrl;
   final String? address;
@@ -100,7 +102,18 @@ class DealerInfoCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: colors.primary,
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                    if (tagline?.trim().isNotEmpty ?? false) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        tagline!.trim(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.onSurface,
                           fontWeight: FontWeight.w600,
                         ),
                       ),

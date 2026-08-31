@@ -41,8 +41,8 @@ describe('ListingDetailBadges', () => {
     expect(screen.queryByText(az['badge.accidentDamaged'])).not.toBeInTheDocument();
   });
 
-  it('shows Sifarişlə (not Rəsmi) when an official dealer lists by order', () => {
-    renderDetail({
+  it('suppresses Sifarişlə and Rəsmi in the sidebar badges when an official dealer lists by order', () => {
+    const { container } = renderDetail({
       isOfficial: true,
       dealerVerified: true,
       availableByOrder: true,
@@ -54,9 +54,10 @@ describe('ListingDetailBadges', () => {
       forParts: false,
     });
 
-    expect(screen.getByText(az['badge.order'])).toBeInTheDocument();
+    expect(screen.queryByText(az['badge.order'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['badge.official'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['badge.showroom'])).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('does not put Salon in the detail header — that identity lives on the dealer card', () => {

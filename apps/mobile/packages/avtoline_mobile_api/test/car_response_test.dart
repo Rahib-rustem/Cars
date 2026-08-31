@@ -217,6 +217,11 @@ void main() {
       // TODO
     });
 
+    // bool customsIncluded
+    test('to test the property `customsIncluded`', () async {
+      // TODO
+    });
+
     // bool creditAvailable
     test('to test the property `creditAvailable`', () async {
       // TODO

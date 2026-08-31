@@ -26,7 +26,13 @@ export {
   AuthCardSkeleton,
 } from '@cars/ui/components';
 export { CitySelect, SearchableSelect, ChipMultiSelect, type SearchableSelectOption, type ChipMultiSelectOption } from '@cars/ui/searchable-select';
-export { Checkbox, type CheckboxProps } from '@cars/ui/data-table';
+export {
+  Checkbox,
+  RadioGroup,
+  RadioGroupItem,
+  type CheckboxProps,
+  type RadioGroupProps,
+} from '@cars/ui/data-table';
 export { cn } from './utils/cn';
 
 // ── App-specific components (public app only) ──────────────────────────────

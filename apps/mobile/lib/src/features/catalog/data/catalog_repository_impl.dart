@@ -174,6 +174,7 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       forParts: source.forParts ?? false,
       vinVerified: source.vinVerified ?? false,
       availableByOrder: source.availableByOrder ?? false,
+      customsIncluded: source.customsIncluded,
       creditAvailable: source.creditAvailable ?? false,
       barterPossible: source.barterPossible ?? false,
       sellerType: source.sellerType,

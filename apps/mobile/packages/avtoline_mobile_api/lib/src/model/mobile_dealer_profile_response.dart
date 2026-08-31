@@ -26,6 +26,8 @@ class MobileDealerProfileResponse {
 
     this.description,
 
+    this.tagline,
+
     this.logoUrl,
 
     this.coverPhotoUrl,
@@ -63,6 +65,9 @@ class MobileDealerProfileResponse {
   @JsonKey(name: r'description', required: false, includeIfNull: false)
   final String? description;
 
+  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
+  final String? tagline;
+
   @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
   final String? logoUrl;
 
@@ -93,7 +98,11 @@ class MobileDealerProfileResponse {
   @JsonKey(name: r'verified', required: false, includeIfNull: false)
   final bool? verified;
 
-  @JsonKey(name: r'officialRepresentative', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'officialRepresentative',
+    required: false,
+    includeIfNull: false,
+  )
   final bool? officialRepresentative;
 
   @JsonKey(name: r'activeListingCount', required: false, includeIfNull: false)
@@ -107,6 +116,7 @@ class MobileDealerProfileResponse {
           other.companyName == companyName &&
           other.businessType == businessType &&
           other.description == description &&
+          other.tagline == tagline &&
           other.logoUrl == logoUrl &&
           other.coverPhotoUrl == coverPhotoUrl &&
           other.address == address &&
@@ -126,6 +136,7 @@ class MobileDealerProfileResponse {
       companyName.hashCode +
       businessType.hashCode +
       description.hashCode +
+      tagline.hashCode +
       logoUrl.hashCode +
       coverPhotoUrl.hashCode +
       address.hashCode +

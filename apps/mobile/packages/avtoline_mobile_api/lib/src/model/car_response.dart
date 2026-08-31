@@ -103,6 +103,8 @@ class CarResponse {
 
     this.availableByOrder,
 
+    this.customsIncluded,
+
     this.creditAvailable,
 
     this.creditRate,
@@ -272,6 +274,9 @@ class CarResponse {
   @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
   final bool? availableByOrder;
 
+  @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
+  final bool? customsIncluded;
+
   @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
   final bool? creditAvailable;
 
@@ -381,6 +386,7 @@ class CarResponse {
           other.hasShowroom == hasShowroom &&
           other.vinVerified == vinVerified &&
           other.availableByOrder == availableByOrder &&
+          other.customsIncluded == customsIncluded &&
           other.creditAvailable == creditAvailable &&
           other.creditRate == creditRate &&
           other.barterPossible == barterPossible &&
@@ -447,6 +453,7 @@ class CarResponse {
       hasShowroom.hashCode +
       vinVerified.hashCode +
       availableByOrder.hashCode +
+      customsIncluded.hashCode +
       creditAvailable.hashCode +
       creditRate.hashCode +
       barterPossible.hashCode +

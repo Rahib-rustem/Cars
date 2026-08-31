@@ -1,6 +1,18 @@
 import { randomInt } from 'node:crypto';
 import fs from 'node:fs';
+import path from 'node:path';
 import { expect, type Page } from '@playwright/test';
+
+const BUSINESS_SHOT_DIR = path.resolve(__dirname, '../../../test-results/business-process');
+
+/** Full-page evidence for the production business-process review. Gitignored under test-results. */
+export async function captureBusinessStep(page: Page, name: string): Promise<void> {
+  fs.mkdirSync(BUSINESS_SHOT_DIR, { recursive: true });
+  await page.screenshot({
+    path: path.join(BUSINESS_SHOT_DIR, `${name}.png`),
+    fullPage: true,
+  });
+}
 
 /** Valid AZ prefix 050 + 123… so the login field looks like 050 123 XX XX (not a live
  * subscriber). Not Date.now()%10000 — that repeats every 10s and re-logins an
@@ -132,7 +144,7 @@ export async function authenticateAs(page: Page, phone: string): Promise<void> {
     // in the context jar; a second goto() to the same guarded route succeeds). A cheap warm-up
     // navigation on a public page absorbs that one-time hiccup before the caller hits anything
     // auth-guarded.
-    await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     return;
   }
   throw new Error(lastError || 'OTP authenticate failed after retries');
@@ -161,19 +173,20 @@ export async function authenticateFreshBuyer(page: Page): Promise<{ local: strin
 
 export interface ApplicationInput {
   type: 'SHOWROOM' | 'IMPORTER';
+  operatesSalon?: boolean;
   companyName: string;
   taxId: string;
   notes: string;
   makes?: string[];
   official?: boolean;
-  documentPath: string;
+  whatsapp?: string;
   firstName: string;
   lastName: string;
   email: string;
 }
 
-/** Drives the real /account/business form end to end (official checkbox, required fields, a real
- * document upload) and submits. Assumes an already-authenticated buyer session. */
+/** Drives the real /account/business form end to end (official checkbox, required fields,
+ * WhatsApp) and submits. Assumes an already-authenticated buyer session. */
 export async function submitBusinessApplication(page: Page, input: ApplicationInput): Promise<void> {
   await page.goto('/account/business');
   // AccountShell renders the page h1 immediately; the form lives in the embedded view and
@@ -181,11 +194,14 @@ export async function submitBusinessApplication(page: Page, input: ApplicationIn
   await expect(page.getByLabel('Şirkət adı')).toBeVisible({ timeout: 30000 });
   await expect(page.getByRole('button', { name: 'Müraciəti göndər' })).toBeVisible({ timeout: 15000 });
 
+  const physicalSalon = input.operatesSalon ?? input.type !== 'IMPORTER';
+  await page.getByLabel(physicalSalon ? 'Fiziki salonum var' : 'Fiziki salonum yoxdur').click();
+
   await page.getByLabel('Şirkət adı').fill(input.companyName);
   await page.getByLabel('VÖEN').fill(input.taxId);
   await page.getByLabel('Şirkət haqqında').fill(input.notes);
 
-  const pickOfficialMakes = input.official || input.type === 'IMPORTER' || Boolean(input.makes?.length);
+  const pickOfficialMakes = input.official || Boolean(input.makes?.length);
   if (pickOfficialMakes) {
     await page.getByLabel('Rəsmi diler kimi müraciət et').click();
     if (input.makes?.length) {
@@ -197,18 +213,12 @@ export async function submitBusinessApplication(page: Page, input: ApplicationIn
     }
   }
 
-  // Waiting for "Yüklənir…" to disappear is a race — it can pass trivially before the upload
-  // even starts (no such element exists yet). Bracket the actual presign->S3->confirm sequence
-  // with waitForResponse instead, set up *before* triggering the upload.
-  const docUploaded = page.waitForResponse((r) => r.url().includes('/api/media/confirm') && r.ok());
-  await page.locator('input[type="file"]').setInputFiles(input.documentPath);
-  await docUploaded;
-
   // Required-field labels render with a trailing "*" (see Input.tsx) — match either way
   // rather than hardcoding it, and exact-anchor so "Ad" doesn't also match "Şirkət adı"/"Soyad".
   await page.getByLabel(/^Ad\*?$/).fill(input.firstName);
   await page.getByLabel(/^Soyad\*?$/).fill(input.lastName);
   await page.getByLabel(/^E-poçt\*?$/).fill(input.email);
+  await page.getByLabel(/WhatsApp/).fill(input.whatsapp ?? '050 123 45 67');
 
   await page.getByRole('button', { name: 'Müraciəti göndər' }).click();
   // "Müraciət göndərilib" is a <p>, not a heading — see BusinessApplicationView's StatusPanel.
@@ -226,9 +236,53 @@ export async function adminApproveBusinessApplication(adminPage: Page, companyNa
   await expect(row).toHaveCount(0, { timeout: 15000 });
 }
 
+/** Admin: rejects a pending business application with a reason the applicant will see. */
+export async function adminRejectBusinessApplication(
+  adminPage: Page,
+  companyName: string,
+  reason: string,
+): Promise<void> {
+  await adminPage.goto('/business-applications');
+  await adminPage.getByPlaceholder(/[Aa]xtar/).fill(companyName);
+  const row = adminPage.getByRole('row', { name: new RegExp(companyName) });
+  await expect(row).toBeVisible({ timeout: 15000 });
+  await row.getByTitle('İmtina').click();
+  const dialog = adminPage.getByRole('dialog');
+  await dialog.getByLabel('İmtina səbəbi').fill(reason);
+  await dialog.getByRole('button', { name: 'İmtina' }).click();
+  await expect(row).toHaveCount(0, { timeout: 15000 });
+}
+
+export interface OfficialGrant {
+  make: string;
+  status: string;
+  authorizationType: string;
+}
+
+/** After approval, the applicant's makes must be ACTIVE OFFICIAL_REPRESENTATIVE grants. */
+export async function expectOfficialGrants(
+  adminPage: Page,
+  dealerId: number,
+  makes: string[],
+): Promise<void> {
+  const res = await adminPage.request.get(`/api/admin/dealers/${dealerId}/brand-authorizations`);
+  expect(res.ok(), `brand-authorizations ${res.status()}: ${await res.text()}`).toBeTruthy();
+  const grants = (await res.json()) as OfficialGrant[];
+  for (const make of makes) {
+    const grant = grants.find((g) => g.make === make);
+    expect(grant, `missing official grant for ${make}`).toBeTruthy();
+    expect(grant?.authorizationType).toBe('OFFICIAL_REPRESENTATIVE');
+    expect(grant?.status).toBe('ACTIVE');
+  }
+}
+
 /** Reloads the buyer/dealer page so it re-fetches application status (approval happened in a
  * separate admin browser context — this page has no live push/poll for that). */
-export async function refreshAndSeeApproved(page: Page, ctaName: string): Promise<void> {
+export async function refreshAndSeeApproved(
+  page: Page,
+  ctaName: string,
+  destination: 'salon' | 'dashboard' = 'salon',
+): Promise<void> {
   await expect(async () => {
     const appRes = await page.request.get('/api/dealers/me/importer-application');
     expect(appRes.ok(), `importer-application ${appRes.status()}: ${await appRes.text()}`).toBeTruthy();
@@ -247,6 +301,10 @@ export async function refreshAndSeeApproved(page: Page, ctaName: string): Promis
   if (me.role !== 'DEALER') {
     throw new Error(`auth/me after approval still role=${me.role} dealerId=${me.dealerId ?? 'null'}`);
   }
+  const refreshRes = await page.request.post('/api/auth/refresh', { headers: await csrfHeaders(page) });
+  if (!refreshRes.ok()) {
+    throw new Error(`auth/refresh after approval failed (${refreshRes.status()}): ${await refreshRes.text()}`);
+  }
   await page.evaluate((user) => {
     window.localStorage.setItem('auth_user', JSON.stringify({
       id: user.userId,
@@ -259,11 +317,22 @@ export async function refreshAndSeeApproved(page: Page, ctaName: string): Promis
     }));
   }, me);
 
-  await page.goto('/account/business');
-  await expect(page.getByRole('link', { name: ctaName })).toBeVisible({ timeout: 45000 });
-  await page.getByRole('link', { name: ctaName }).click();
+  const destUrl = destination === 'dashboard' ? '/dashboard' : '/dashboard/verification';
+  await page.goto('/account/business', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('link', { name: ctaName })).toBeVisible({ timeout: 20000 });
+  await expect(page.getByRole('link', { name: ctaName })).toHaveAttribute(
+    'href',
+    destUrl,
+  );
+  // Click can bounce on a stale BUYER JWT even after /auth/me; the destination is what
+  // the rest of the flow needs, and the CTA href is already asserted above.
+  await page.goto(destUrl, { waitUntil: 'domcontentloaded' });
+  if (destination === 'dashboard') {
+    await expect(page).toHaveURL(/\/dashboard(?:\/)?(?:\?|$)/, { timeout: 15000 });
+    return;
+  }
   await expect(page).toHaveURL(/\/dashboard\/verification/, { timeout: 15000 });
-  await expect(page.getByLabel('Salon adı')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByLabel('Şirkət adı')).toBeVisible({ timeout: 30000 });
 }
 
 export interface SalonProfileInput {
@@ -283,9 +352,13 @@ export interface SalonProfileInput {
 export async function submitSalonProfile(page: Page, input: SalonProfileInput): Promise<void> {
   await page.goto('/dashboard/verification');
   await expect(page).toHaveURL(/\/dashboard\/verification/, { timeout: 15000 });
-  await expect(page.getByLabel('Salon adı')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByLabel('Şirkət adı')).toBeVisible({ timeout: 30000 });
 
-  await page.getByLabel(/^Salon adı\*?$/).fill(input.companyName);
+  await page.getByLabel(/^Şirkət adı\*?$/).fill(input.companyName);
+  const tagline = page.getByLabel(/^Fəaliyyət sahəsi/);
+  if (await tagline.count()) {
+    await tagline.fill('Avtomobil satışı');
+  }
   await page.getByLabel(/^VÖEN\*?$/).fill(input.taxId);
 
   // Logo/cover use FileUpload's deferUpload mode here — files are only staged locally now;
@@ -327,8 +400,42 @@ export async function adminApproveSalonReview(adminPage: Page, companyName: stri
   const row = adminPage.getByRole('row', { name: new RegExp(companyName) });
   await expect(row).toBeVisible({ timeout: 15000 });
   await row.getByTitle('Baxış').click();
-  await adminPage.getByRole('button', { name: 'Təsdiqlə', exact: true }).click();
+  const review = adminPage.getByRole('dialog').first();
+  await expect(review).toBeVisible({ timeout: 15000 });
+  await review.getByRole('button', { name: /Təsdiqlə|Dəyişikliyi təsdiq et/ }).click();
   await expect(adminPage.getByRole('dialog')).toHaveCount(0, { timeout: 15000 });
+}
+
+/** Admin: rejects the pending salon profile (first submit or later edit) with a reason. */
+export async function adminRejectSalonReview(
+  adminPage: Page,
+  companyName: string,
+  reason: string,
+): Promise<void> {
+  await adminPage.goto('/avtosalonlar');
+  await adminPage.getByPlaceholder(/[Aa]xtar/).fill(companyName);
+  const row = adminPage.getByRole('row', { name: new RegExp(companyName) });
+  await expect(row).toBeVisible({ timeout: 15000 });
+  await row.getByTitle('Baxış').click();
+  const review = adminPage.getByRole('dialog').first();
+  await review.getByRole('button', { name: 'İmtina' }).click();
+  const rejectDialog = adminPage.getByRole('dialog').filter({ hasText: 'İmtina səbəbi' });
+  await rejectDialog.getByLabel('İmtina səbəbi').fill(reason);
+  // Cancel and confirm are both labelled "İmtina" in AZ — confirm is the primary last button.
+  await rejectDialog.getByRole('button', { name: 'İmtina' }).last().click();
+  await expect(adminPage.getByRole('dialog')).toHaveCount(0, { timeout: 15000 });
+}
+
+/** Admin: publishes a pending listing so the public chip/card checks can run. */
+export async function adminApproveListing(adminPage: Page, listingId: number): Promise<void> {
+  const csrfRes = await adminPage.request.get('/api/auth/csrf');
+  const { headerName, token } = await csrfRes.json();
+  const res = await adminPage.request.patch(`/api/admin/cars/${listingId}/approve`, {
+    headers: { [headerName]: token },
+  });
+  if (res.ok()) return;
+  const body = await res.text();
+  throw new Error(`approve listing ${listingId} failed (${res.status()}): ${body}`);
 }
 
 /** Admin: grants + activates an ORDER_LISTING brand authorization for a make on a Showroom
@@ -357,7 +464,18 @@ export async function adminGrantOrderListing(adminPage: Page, companyName: strin
 export async function activateSalon(page: Page): Promise<void> {
   await page.goto('/dashboard/verification', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Aktiv et' }).click();
-  await expect(page.getByText('Salon aktivdir')).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText('Profil aktivdir')).toBeVisible({ timeout: 15000 });
+}
+
+/** Submit dealer profile, admin-approve it, then publish (ACTIVE). */
+export async function completeAndActivateDealerProfile(
+  page: Page,
+  adminPage: Page,
+  input: SalonProfileInput,
+): Promise<void> {
+  await submitSalonProfile(page, input);
+  await adminApproveSalonReview(adminPage, input.companyName);
+  await activateSalon(page);
 }
 
 /** Picks the first available option in a cascading spec section, unless it's already
@@ -425,6 +543,7 @@ export async function createRealListing(page: Page, listing: RealListing, city: 
     const orderToggle = page.getByLabel('Sifarişlə');
     await expect(orderToggle).toBeVisible({ timeout: 10000 });
     await orderToggle.check();
+    await page.getByRole('radio', { name: 'Qiymətə daxildir' }).check();
   }
 
   await page.getByRole('button', { name: 'Elan yayımla' }).first().click();

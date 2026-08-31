@@ -91,6 +91,12 @@ class SalonPreviewScreen extends ConsumerWidget {
                           ],
                         ],
                       ),
+                      if (controller.tagline.trim().isNotEmpty)
+                        Text(
+                          controller.tagline.trim(),
+                          style: Theme.of(context).textTheme.bodySmall,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       if (salon?.businessType != null)
                         Text(
                           salon!.businessType == BusinessType.importer

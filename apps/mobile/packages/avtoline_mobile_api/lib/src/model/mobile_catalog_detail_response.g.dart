@@ -61,6 +61,8 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
 
   MobileCatalogDetailResponse availableByOrder(bool? availableByOrder);
 
+  MobileCatalogDetailResponse customsIncluded(bool? customsIncluded);
+
   MobileCatalogDetailResponse creditAvailable(bool? creditAvailable);
 
   MobileCatalogDetailResponse barterPossible(bool? barterPossible);
@@ -126,6 +128,7 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     bool? forParts,
     bool? vinVerified,
     bool? availableByOrder,
+    bool? customsIncluded,
     bool? creditAvailable,
     bool? barterPossible,
     String? sellerType,
@@ -247,6 +250,10 @@ class _$MobileCatalogDetailResponseCWProxyImpl
       this(availableByOrder: availableByOrder);
 
   @override
+  MobileCatalogDetailResponse customsIncluded(bool? customsIncluded) =>
+      this(customsIncluded: customsIncluded);
+
+  @override
   MobileCatalogDetailResponse creditAvailable(bool? creditAvailable) =>
       this(creditAvailable: creditAvailable);
 
@@ -342,6 +349,7 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? forParts = const $CopyWithPlaceholder(),
     Object? vinVerified = const $CopyWithPlaceholder(),
     Object? availableByOrder = const $CopyWithPlaceholder(),
+    Object? customsIncluded = const $CopyWithPlaceholder(),
     Object? creditAvailable = const $CopyWithPlaceholder(),
     Object? barterPossible = const $CopyWithPlaceholder(),
     Object? sellerType = const $CopyWithPlaceholder(),
@@ -464,6 +472,10 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.availableByOrder
           // ignore: cast_nullable_to_non_nullable
           : availableByOrder as bool?,
+      customsIncluded: customsIncluded == const $CopyWithPlaceholder()
+          ? _value.customsIncluded
+          // ignore: cast_nullable_to_non_nullable
+          : customsIncluded as bool?,
       creditAvailable: creditAvailable == const $CopyWithPlaceholder()
           ? _value.creditAvailable
           // ignore: cast_nullable_to_non_nullable
@@ -582,6 +594,7 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
     forParts: $checkedConvert('forParts', (v) => v as bool?),
     vinVerified: $checkedConvert('vinVerified', (v) => v as bool?),
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
+    customsIncluded: $checkedConvert('customsIncluded', (v) => v as bool?),
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
     barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
     sellerType: $checkedConvert('sellerType', (v) => v as String?),
@@ -644,6 +657,7 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'forParts': ?instance.forParts,
   'vinVerified': ?instance.vinVerified,
   'availableByOrder': ?instance.availableByOrder,
+  'customsIncluded': ?instance.customsIncluded,
   'creditAvailable': ?instance.creditAvailable,
   'barterPossible': ?instance.barterPossible,
   'sellerType': ?instance.sellerType,

@@ -64,6 +64,7 @@ public class AdminCarResponse {
     private Boolean hasShowroom;
     private Boolean vinVerified;
     private Boolean availableByOrder;
+    private Boolean customsIncluded;
     private Boolean creditAvailable;
     private BigDecimal creditRate;
     private Boolean barterPossible;
@@ -164,6 +165,7 @@ public class AdminCarResponse {
                 .hasShowroom(car.getHasShowroom())
                 .vinVerified(car.getVinVerified())
                 .availableByOrder(car.getAvailableByOrder())
+                .customsIncluded(car.getCustomsIncluded())
                 .creditAvailable(car.getCreditAvailable())
                 .creditRate(car.getCreditRate())
                 .barterPossible(car.getBarterPossible())

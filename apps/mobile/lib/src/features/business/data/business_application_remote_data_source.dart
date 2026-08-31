@@ -18,8 +18,9 @@ abstract interface class BusinessApplicationRemoteDataSource {
     String? businessRegNo,
     String? website,
     required List<String> makes,
-    required List<String> documents,
+    required String whatsapp,
     bool officialRequested = false,
+    bool? operatesSalon,
   });
 }
 
@@ -45,8 +46,9 @@ final class ApiBusinessApplicationRemoteDataSource
     String? businessRegNo,
     String? website,
     required List<String> makes,
-    required List<String> documents,
+    required String whatsapp,
     bool officialRequested = false,
+    bool? operatesSalon,
   }) async {
     final response = await _api.submitImporterApplication(
       importerApplicationRequest: ImporterApplicationRequest(
@@ -58,12 +60,13 @@ final class ApiBusinessApplicationRemoteDataSource
         businessRegNo: businessRegNo,
         website: website,
         notes: notes,
-        businessType: officialRequested || businessType != BusinessType.importer
-            ? ImporterApplicationRequestBusinessTypeEnum.SHOWROOM
-            : ImporterApplicationRequestBusinessTypeEnum.IMPORTER,
+        // New applications never use IMPORTER; activity is operatesSalon.
+        businessType: ImporterApplicationRequestBusinessTypeEnum.SHOWROOM,
         officialRequested: officialRequested,
+        operatesSalon: operatesSalon,
         makes: makes,
-        documents: documents,
+        documents: const [],
+        whatsapp: whatsapp,
       ),
     );
     final data = response.data;

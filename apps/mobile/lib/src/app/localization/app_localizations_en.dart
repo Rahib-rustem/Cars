@@ -345,13 +345,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'This car is not in stock. It is sourced officially, to order.';
 
   @override
+  String get detailCustomsIncluded => 'Customs is included in the price';
+
+  @override
+  String get detailCustomsNotIncluded => 'Customs is not included in the price';
+
+  @override
   String get detailSellerPrivateFallback => 'Private';
 
   @override
   String get detailVerifiedDealer => 'Verified dealer';
 
   @override
-  String get detailOfficialDistributor => 'Official distributor';
+  String get detailOfficialDistributor => 'Official representative';
 
   @override
   String get dealerCardCta => 'View profile';
@@ -695,10 +701,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessShowroomDesc =>
-      'Leave the box unticked unless you are an official dealer — a regular showroom and a seller who brings cars in use the same application.';
+      'Leave the box unticked unless you are an official dealer.';
 
   @override
-  String get businessTypeShowroom => 'Dealer';
+  String get businessActivityLabel => 'Type of activity';
+
+  @override
+  String get businessActivityHint =>
+      'Activity type only affects the listing badge. After approval you fill in the profile, publish it, and appear in the dealers list.';
+
+  @override
+  String get businessActivitySalon => 'I have a physical showroom';
+
+  @override
+  String get businessActivityNoSalon => 'I do not have a physical showroom';
+
+  @override
+  String get businessTypeShowroom => 'Showroom';
 
   @override
   String get businessTypeImporter => 'Importer';
@@ -743,6 +762,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessAddDocument => 'Add document';
+
+  @override
+  String get businessWhatsapp => 'WhatsApp number';
+
+  @override
+  String get businessWhatsappHint =>
+      'Buyers will be able to reach you on WhatsApp.';
 
   @override
   String get businessSubmit => 'Submit application';
@@ -797,6 +823,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salonCompanyName => 'Company name';
 
   @override
+  String get salonTagline => 'Line of business';
+
+  @override
+  String get salonTaglineHint =>
+      'A short optional line. Official status is granted separately.';
+
+  @override
   String get salonDescription => 'Description';
 
   @override
@@ -849,7 +882,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Fill in logo, cover photo, company name, description, city, address, and working hours before submitting for review.';
+      'Enter the company name and upload a logo and cover photo before submitting.';
 
   @override
   String get salonSaveError =>
@@ -1517,6 +1550,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listingAvailableByOrderDescription =>
       'You are authorized to offer this make by order.';
+
+  @override
+  String get listingCustomsTitle => 'Customs';
+
+  @override
+  String get listingCustomsHint =>
+      'Buyers should know in advance whether the price includes customs.';
+
+  @override
+  String get listingCustomsIncluded => 'Included in the price';
+
+  @override
+  String get listingCustomsNotIncluded => 'Not included in the price';
 
   @override
   String get listingOrderRequiredTitle => 'Importer listing — By order';

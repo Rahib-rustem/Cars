@@ -42,9 +42,9 @@ describe('ListingCardFeatureIcons identity chips', () => {
     expect(screen.queryByText('Salon')).not.toBeInTheDocument();
   });
 
-  it('shows Salon only for a verified non-official in-stock listing', () => {
+  it('shows Salon only for a live non-official in-stock listing', () => {
     render(
-      <ListingCardFeatureIcons car={{ dealerVerified: true }} getLabel={getLabel} />,
+      <ListingCardFeatureIcons car={{ hasShowroom: true }} getLabel={getLabel} />,
     );
 
     expect(screen.getByText('Salon')).toBeInTheDocument();

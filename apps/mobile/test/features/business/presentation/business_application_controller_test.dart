@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -73,14 +72,25 @@ void main() {
           ..companyName = 'Avtoline Motors'
           ..taxId = '1234567890'
           ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-          ..documents = ['https://cdn/doc1.pdf'];
+          ..operatesSalon = true
+          ..whatsapp = '+994501234567';
 
-    test('true once every required field and a document are present', () {
+    test('true once every required field and a WhatsApp number are present', () {
       expect(validShowroomController().canSubmit, isTrue);
     });
 
-    test('false without a document, even with every other field filled', () {
-      final controller = validShowroomController()..documents = [];
+    test('false until the applicant chooses whether they operate a salon', () {
+      final controller = validShowroomController()..operatesSalon = null;
+      expect(controller.canSubmit, isFalse);
+    });
+
+    test('false without a WhatsApp number, even with every other field filled', () {
+      final controller = validShowroomController()..whatsapp = '';
+      expect(controller.canSubmit, isFalse);
+    });
+
+    test('false when the WhatsApp number is not a valid mobile', () {
+      final controller = validShowroomController()..whatsapp = '123';
       expect(controller.canSubmit, isFalse);
     });
 
@@ -106,45 +116,14 @@ void main() {
         ..companyName = 'Avtoline Motors'
         ..taxId = '1234567890'
         ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-        ..documents = ['https://cdn/doc1.pdf'];
+        ..operatesSalon = true
+        ..whatsapp = '+994501234567';
 
       final submission = controller.submit();
       expect(controller.canSubmit, isFalse);
       repository.completeSubmit();
       await submission;
     });
-  });
-
-  test('addDocument appends the uploaded URL and tracks upload state', () async {
-    final repository = _FakeRepository(uploadUrl: 'https://cdn/doc1.pdf');
-    final controller = BusinessApplicationController(repository);
-
-    final upload = controller.addDocument(File('irrelevant.jpg'));
-    expect(controller.uploadingDocument, isTrue);
-    await upload;
-
-    expect(controller.uploadingDocument, isFalse);
-    expect(controller.documents, ['https://cdn/doc1.pdf']);
-  });
-
-  test('addDocument surfaces an upload failure without adding a document', () async {
-    final controller = BusinessApplicationController(
-      _FakeRepository(uploadFailure: const NetworkFailure()),
-    );
-
-    await controller.addDocument(File('irrelevant.jpg'));
-
-    expect(controller.documents, isEmpty);
-    expect(controller.failure, isA<NetworkFailure>());
-  });
-
-  test('removeDocument removes exactly the given URL', () {
-    final controller = BusinessApplicationController(_FakeRepository())
-      ..documents = ['https://cdn/a.pdf', 'https://cdn/b.pdf'];
-
-    controller.removeDocument('https://cdn/a.pdf');
-
-    expect(controller.documents, ['https://cdn/b.pdf']);
   });
 
   test('submit returns true and stores the created application on success', () async {
@@ -162,7 +141,8 @@ void main() {
       ..companyName = 'Avtoline Motors'
       ..taxId = '1234567890'
       ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-      ..documents = ['https://cdn/doc1.pdf'];
+      ..operatesSalon = true
+      ..whatsapp = '+994501234567';
 
     final submitted = await controller.submit();
 
@@ -190,7 +170,8 @@ void main() {
       ..companyName = 'Avtoline Motors'
       ..taxId = '1234567890'
       ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-      ..documents = ['https://cdn/doc1.pdf'];
+      ..operatesSalon = true
+      ..whatsapp = '+994501234567';
 
     final submitted = await controller.submit();
 
@@ -211,8 +192,6 @@ final class _FakeRepository implements BusinessApplicationRepository {
     this.getFailure,
     this.submitResult,
     this.submitFailure,
-    this.uploadUrl,
-    this.uploadFailure,
     this.submitDelay = false,
   });
 
@@ -220,8 +199,6 @@ final class _FakeRepository implements BusinessApplicationRepository {
   final AppFailure? getFailure;
   final BusinessApplication? submitResult;
   final AppFailure? submitFailure;
-  final String? uploadUrl;
-  final AppFailure? uploadFailure;
   final bool submitDelay;
 
   final _submitGate = <void Function()>[];
@@ -256,8 +233,4 @@ final class _FakeRepository implements BusinessApplicationRepository {
           ),
     );
   }
-
-  @override
-  Future<Result<String>> uploadDocument(File file) async =>
-      uploadFailure != null ? Failure(uploadFailure!) : Success(uploadUrl!);
 }

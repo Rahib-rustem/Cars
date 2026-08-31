@@ -24,8 +24,8 @@ public class MobileListingPolicyService {
         }
 
         DealerBusinessType businessType = dealer.getBusinessType();
-        boolean orderRequired = businessType == DealerBusinessType.IMPORTER;
-        boolean creationAllowed = !orderRequired || orderListingsEnabled;
+        boolean orderRequired = false;
+        boolean creationAllowed = true;
         // Sifarişlə is a per-listing dealer choice, not a per-make admin grant.
         return response(businessType, creationAllowed, orderRequired, List.of());
     }

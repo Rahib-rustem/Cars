@@ -201,7 +201,7 @@ export function InquiriesView() {
       ) : !page || page.empty ? (
         <EmptyState icon="💬" title={t('common.noResults')} description={t('inquiry.inbox.empty')} />
       ) : (
-        <div className="grid h-[min(55vh,32rem)] min-h-0 grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <div className="grid h-[min(70vh,40rem)] min-h-0 grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:grid-cols-[22rem_minmax(0,1fr)]">
           <aside
             className={`min-h-0 flex-col overflow-hidden lg:border-r lg:border-gray-200 ${
               selectedId != null ? 'hidden lg:flex' : 'flex'

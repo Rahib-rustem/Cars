@@ -32,25 +32,25 @@ class MobileListingPolicyServiceTest {
     }
 
     @Test
-    void importerRequiresOrderListingWithoutMakeGrant() {
+    void nonSalonDealerDoesNotRequireOrderListing() {
         var response = service.getPolicy(businessUser(2L, DealerBusinessType.IMPORTER));
 
         assertEquals(MobileListingPolicyResponse.SellerType.IMPORTER, response.sellerType());
         assertTrue(response.listingCreationAllowed());
-        assertTrue(response.orderListingRequired());
+        assertFalse(response.orderListingRequired());
         assertTrue(response.eligibleOrderMakes().isEmpty());
         assertEquals(7, response.orderMinimumImages());
     }
 
     @Test
-    void importerCannotCreateWhenOrderFeatureIsUnavailable() {
+    void nonSalonDealerCanStillCreateWhenOrderFeatureIsUnavailable() {
         ReflectionTestUtils.setField(service, "orderListingsEnabled", false);
 
         var response = service.getPolicy(businessUser(3L, DealerBusinessType.IMPORTER));
 
-        assertFalse(response.listingCreationAllowed());
+        assertTrue(response.listingCreationAllowed());
         assertFalse(response.orderListingsEnabled());
-        assertTrue(response.orderListingRequired());
+        assertFalse(response.orderListingRequired());
         assertTrue(response.eligibleOrderMakes().isEmpty());
     }
 

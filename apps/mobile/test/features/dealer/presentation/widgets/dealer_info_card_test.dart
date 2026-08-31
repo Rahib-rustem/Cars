@@ -1,0 +1,64 @@
+import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/features/dealer/presentation/widgets/dealer_info_card.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  Future<void> pumpCard(
+    WidgetTester tester, {
+    String? tagline,
+    bool official = false,
+  }) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('az'),
+        theme: AppTheme.light(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: DealerInfoCard(
+            companyName: 'Nərgiz Motors',
+            tagline: tagline,
+            official: official,
+          ),
+        ),
+      ),
+    );
+  }
+
+  testWidgets('shows an optional subtitle even when the dealer is official', (
+    tester,
+  ) async {
+    await pumpCard(tester, tagline: 'Avtomobillərdən daha çoxu.', official: true);
+
+    expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
+    expect(find.text('Avtomobillərdən daha çoxu.'), findsOneWidget);
+  });
+
+  testWidgets('keeps official identity when the subtitle is blank', (
+    tester,
+  ) async {
+    await pumpCard(tester, official: true);
+
+    expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
+    expect(find.text('Avtomobillərdən daha çoxu.'), findsNothing);
+  });
+
+  testWidgets('shows an optional activity line for a regular salon', (
+    tester,
+  ) async {
+    await pumpCard(tester, tagline: 'Avtomobil lizinqi');
+
+    expect(find.text('Nərgiz Motors'), findsOneWidget);
+    expect(find.text('Avtomobil lizinqi'), findsOneWidget);
+    expect(find.text('Rəsmi nümayəndə'), findsNothing);
+  });
+
+  testWidgets('hides the line when it is blank', (tester) async {
+    await pumpCard(tester, tagline: '   ');
+
+    expect(find.text('Nərgiz Motors'), findsOneWidget);
+    expect(find.text('Avtomobil lizinqi'), findsNothing);
+  });
+}

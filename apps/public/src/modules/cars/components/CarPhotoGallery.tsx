@@ -7,9 +7,10 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 interface CarPhotoGalleryProps {
   items: ListingPhotoGalleryItem[];
   alt: string;
+  overlay?: React.ReactNode;
 }
 
-export function CarPhotoGallery({ items, alt }: CarPhotoGalleryProps) {
+export function CarPhotoGallery({ items, alt, overlay }: CarPhotoGalleryProps) {
   const { t } = useI18n();
 
   if (items.length === 0) return null;
@@ -18,6 +19,7 @@ export function CarPhotoGallery({ items, alt }: CarPhotoGalleryProps) {
     <ListingPhotoGallery
       photos={items}
       alt={alt}
+      overlay={overlay}
       labels={{
         previous: t('common.previous'),
         next: t('common.next'),

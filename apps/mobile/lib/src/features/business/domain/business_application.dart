@@ -1,3 +1,5 @@
+import 'package:avtoline_mobile/src/core/phone/az_phone.dart';
+
 enum BusinessType { showroom, importer }
 
 enum BusinessApplicationStatus { pending, approved, rejected }
@@ -16,6 +18,8 @@ final class BusinessApplication {
     this.notes,
     this.makes = const [],
     this.officialRequested = false,
+    this.operatesSalon = true,
+    this.whatsapp,
     this.documents = const [],
     this.reviewNote,
     this.reviewedAt,
@@ -31,6 +35,8 @@ final class BusinessApplication {
   final String? notes;
   final List<String> makes;
   final bool officialRequested;
+  final bool operatesSalon;
+  final String? whatsapp;
   final List<String> documents;
   final String? reviewNote;
   final DateTime? reviewedAt;
@@ -53,6 +59,8 @@ final class BusinessApplicationDraft {
     this.website,
     this.makes = const [],
     this.officialRequested = false,
+    this.operatesSalon,
+    this.whatsapp = '',
     this.documents = const [],
   });
 
@@ -67,6 +75,8 @@ final class BusinessApplicationDraft {
   final String? website;
   final List<String> makes;
   final bool officialRequested;
+  final bool? operatesSalon;
+  final String whatsapp;
   final List<String> documents;
 
   bool get isValid =>
@@ -76,6 +86,7 @@ final class BusinessApplicationDraft {
       companyName.trim().isNotEmpty &&
       taxId.trim().isNotEmpty &&
       notes.trim().isNotEmpty &&
-      documents.isNotEmpty &&
+      normalizeAzPhone(whatsapp).isNotEmpty &&
+      operatesSalon != null &&
       (!officialRequested || makes.isNotEmpty);
 }

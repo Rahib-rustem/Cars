@@ -308,9 +308,7 @@ public class CarService {
             PersonNameGuard.assertClean(contactName);
         }
         String contactPhone = dealer != null ? resolveDealerContactPhone(dealer) : trimToNull(request.getContactPhone());
-        // Salon and Sifarişlə are mutually exclusive labels
-        boolean salonBadge = !byOrder && (Boolean.TRUE.equals(request.getHasShowroom())
-                || (dealer != null && dealer.isSalonActive()));
+        boolean salonBadge = salonShowroomFlag(dealer, byOrder);
 
         Car car = Car.builder()
                 .make(request.getMake())
@@ -347,6 +345,7 @@ public class CarService {
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
                 .availableByOrder(byOrder)
+                .customsIncluded(byOrder ? request.getCustomsIncluded() : null)
                 .creditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()))
                 .creditRate(request.getCreditRate())
                 .barterPossible(Boolean.TRUE.equals(request.getBarterPossible()))
@@ -466,13 +465,10 @@ public class CarService {
         car.setContactPhone(dealer != null ? resolveDealerContactPhone(dealer) : trimToNull(request.getContactPhone()));
         car.setContactEmail(trimToNull(request.getContactEmail()));
         car.setIsOfficial(isOfficialDealerListing(dealer, request.getMake()));
-        // Salon label never coexists with Sifarişlə
-        car.setHasShowroom(!byOrder && (
-                Boolean.TRUE.equals(request.getHasShowroom())
-                        || (dealer != null && dealer.isSalonActive())
-        ));
+        car.setHasShowroom(salonShowroomFlag(dealer, byOrder));
         // Ignore client vinVerified — sellers cannot self-assert; keep existing admin/system flag.
         car.setAvailableByOrder(byOrder);
+        car.setCustomsIncluded(byOrder ? request.getCustomsIncluded() : null);
         car.setCreditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()));
         // Public clients omit creditRate; only overwrite when a value is sent (admin).
         if (request.getCreditRate() != null) {
@@ -507,25 +503,33 @@ public class CarService {
         }
     }
 
-    private boolean isOfficialDealerListing(Dealer dealer, String make) {
-        return dealer != null
-                && dealer.isSalonActive()
-                && make != null
-                && dealerBrandAuthorizationRepository.existsByDealerIdAndMakeIgnoreCaseAndAuthorizationTypeAndStatus(
-                        dealer.getId(),
-                        make.trim(),
-                        DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE,
-                        DealerBrandAuthorizationStatus.ACTIVE
-                );
+    /**
+     * Salon chip stamp: live commercial dealer + in-stock listing.
+     * Physical building ({@code operatesSalon}) is optional profile info, not this gate.
+     * Official in-stock listings may also get this flag; the card still shows Rəsmi only.
+     */
+    private static boolean salonShowroomFlag(Dealer dealer, boolean byOrder) {
+        return !byOrder && dealer != null && dealer.isSalonActive();
     }
 
-    /** An Importer's whole business is order-based — every listing it creates is Sifarişlə,
-     * with no plain/unbadged option (unlike a Salon, where it's a genuine per-listing choice).
-     * Forcing this here (not just in the frontend form) means the rule holds even for direct
-     * API calls or an out-of-date client. */
+    private boolean isOfficialDealerListing(Dealer dealer, String make) {
+        if (dealer == null || make == null) {
+            return false;
+        }
+        if (!dealer.isSalonActive()) {
+            return false;
+        }
+        return dealerBrandAuthorizationRepository.existsByDealerIdAndMakeIgnoreCaseAndAuthorizationTypeAndStatus(
+                dealer.getId(),
+                make.trim(),
+                DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE,
+                DealerBrandAuthorizationStatus.ACTIVE
+        );
+    }
+
+    /** Sifarişlə is a per-listing tick for every live dealer — never inferred from type. */
     private static boolean effectiveAvailableByOrder(CreateCarRequest request, Dealer dealer) {
-        return Boolean.TRUE.equals(request.getAvailableByOrder())
-                || (dealer != null && dealer.getBusinessType() == DealerBusinessType.IMPORTER);
+        return Boolean.TRUE.equals(request.getAvailableByOrder());
     }
 
     private void validateByOrderListing(CreateCarRequest request, Dealer dealer, boolean byOrder) {
@@ -543,11 +547,12 @@ public class CarService {
         if (request.getImageUrls() == null || request.getImageUrls().size() < 7) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_MIN_PHOTOS);
         }
+        if (request.getCustomsIncluded() == null) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_CUSTOMS_REQUIRED);
+        }
     }
 
-    /** dealers.phone (business contact) when set, else the dealer's own login phone — covers
-     * Importer dealers, which currently have no profile step to set a separate business phone
-     * (dealers.phone stays blank for them until that's built). */
+    /** dealers.phone (business contact) when set, else the dealer's own login phone. */
     private static String resolveDealerContactPhone(Dealer dealer) {
         String phone = trimToNull(dealer.getPhone());
         if (phone != null) {
@@ -557,7 +562,7 @@ public class CarService {
     }
 
     private static boolean isEligibleOrderBusiness(Dealer dealer) {
-        return dealer.getBusinessType() == DealerBusinessType.IMPORTER || dealer.isSalonActive();
+        return dealer.isSalonActive();
     }
 
     /** Ensure the listing row + media are committed before background AI runs. */

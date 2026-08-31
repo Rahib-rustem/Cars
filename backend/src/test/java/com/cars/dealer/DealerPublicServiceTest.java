@@ -17,14 +17,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The buyer-facing salon page — same login-phone-fallback / no-email-fallback contract as
  * DealerSalonResponseTest, but on the actual public-listing code path (a separate mapping, so a
- * fix in one doesn't guarantee the other stays correct). Also pins that an inactive salon
- * (salonStatus != ACTIVE — includes importers, who never activate a salon) is simply not found.
+ * fix in one doesn't guarantee the other stays correct). Inactive physical salons stay hidden.
+ * Verified dealers without a physical salon are still reachable by slug so listing detail can
+ * show their card.
  */
 @SpringBootTest
 class DealerPublicServiceTest {
@@ -145,5 +148,66 @@ class DealerPublicServiceTest {
 
         DealerPublicResponse after = dealerPublicService.getPublicBySlug(dealer.getSlug());
         assertEquals(true, after.isOfficialRepresentative());
+    }
+
+    @Test
+    void getPublicBySlug_activeDealerWithoutPhysicalSalon_isVisibleAndInDirectory() {
+        User user = newUser("nosalon", "+994501112299");
+        Dealer dealer = dealerRepository.save(Dealer.builder()
+                .companyName("No Salon Motors")
+                .user(user)
+                .slug("no-salon-motors-" + System.nanoTime())
+                .salonStatus(SalonStatus.ACTIVE)
+                .operatesSalon(false)
+                .verified(true)
+                .build());
+
+        DealerPublicResponse response = dealerPublicService.getPublicBySlug(dealer.getSlug());
+        assertEquals("No Salon Motors", response.getCompanyName());
+        assertTrue(response.isVerified());
+        assertTrue(dealerPublicService.getPublicDealers(dealer.getCompanyName(), PageRequest.of(0, 20))
+                .getContent().stream().anyMatch(d -> d.getId().equals(dealer.getId())),
+                "published dealers appear in the directory even without a physical salon");
+    }
+
+    @Test
+    void getPublicBySlug_draftDealerWithoutPhysicalSalon_notFound() {
+        User user = newUser("nosalon-unverified", "+994501112200");
+        Dealer dealer = dealerRepository.save(Dealer.builder()
+                .companyName("Unverified No Salon")
+                .user(user)
+                .slug("unverified-no-salon-" + System.nanoTime())
+                .salonStatus(SalonStatus.DRAFT)
+                .operatesSalon(false)
+                .verified(false)
+                .build());
+
+        ApiException ex = assertThrows(ApiException.class, () -> dealerPublicService.getPublicBySlug(dealer.getSlug()));
+        assertEquals(ErrorCode.DEALER_NOT_FOUND, ex.getErrorCode());
+    }
+
+    @Test
+    void getPublicBySlug_exposesOptionalTagline_onDetailAndDirectory() {
+        User user = newUser("tagline", "+994501112201");
+        Dealer dealer = dealerRepository.save(Dealer.builder()
+                .companyName("Tagline Motors")
+                .user(user)
+                .slug("tagline-motors-" + System.nanoTime())
+                .salonStatus(SalonStatus.ACTIVE)
+                .tagline("Avtomobil lizinqi")
+                .build());
+
+        DealerPublicResponse detail = dealerPublicService.getPublicBySlug(dealer.getSlug());
+        assertEquals("Avtomobil lizinqi", detail.getTagline());
+        assertTrue(dealerPublicService.getPublicDealers(dealer.getCompanyName(), PageRequest.of(0, 20))
+                .getContent().stream().anyMatch(d -> "Avtomobil lizinqi".equals(d.getTagline())));
+    }
+
+    @Test
+    void getPublicBySlug_taglineStaysNullWhenTheDealerLeftItBlank() {
+        User user = newUser("notagline", "+994501112202");
+        Dealer dealer = newActiveDealer("notagline", user, null, null);
+
+        assertNull(dealerPublicService.getPublicBySlug(dealer.getSlug()).getTagline());
     }
 }

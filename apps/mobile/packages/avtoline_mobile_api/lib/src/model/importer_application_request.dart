@@ -38,9 +38,13 @@ class ImporterApplicationRequest {
 
     this.makes,
 
-    required this.documents,
+    this.documents,
 
     this.officialRequested,
+
+    this.operatesSalon,
+
+    required this.whatsapp,
   });
 
   @JsonKey(name: r'firstName', required: true, includeIfNull: false)
@@ -73,11 +77,17 @@ class ImporterApplicationRequest {
   @JsonKey(name: r'makes', required: false, includeIfNull: false)
   final List<String>? makes;
 
-  @JsonKey(name: r'documents', required: true, includeIfNull: false)
-  final List<String> documents;
+  @JsonKey(name: r'documents', required: false, includeIfNull: false)
+  final List<String>? documents;
 
   @JsonKey(name: r'officialRequested', required: false, includeIfNull: false)
   final bool? officialRequested;
+
+  @JsonKey(name: r'operatesSalon', required: false, includeIfNull: false)
+  final bool? operatesSalon;
+
+  @JsonKey(name: r'whatsapp', required: true, includeIfNull: false)
+  final String whatsapp;
 
   @override
   bool operator ==(Object other) =>
@@ -94,7 +104,9 @@ class ImporterApplicationRequest {
           other.businessType == businessType &&
           other.makes == makes &&
           other.documents == documents &&
-          other.officialRequested == officialRequested;
+          other.officialRequested == officialRequested &&
+          other.operatesSalon == operatesSalon &&
+          other.whatsapp == whatsapp;
 
   @override
   int get hashCode =>
@@ -109,7 +121,9 @@ class ImporterApplicationRequest {
       businessType.hashCode +
       makes.hashCode +
       documents.hashCode +
-      officialRequested.hashCode;
+      officialRequested.hashCode +
+      operatesSalon.hashCode +
+      whatsapp.hashCode;
 
   factory ImporterApplicationRequest.fromJson(Map<String, dynamic> json) =>
       _$ImporterApplicationRequestFromJson(json);

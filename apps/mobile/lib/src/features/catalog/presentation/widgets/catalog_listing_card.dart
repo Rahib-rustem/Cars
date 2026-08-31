@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
+import 'package:avtoline_mobile/src/core/money/usd_azn.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/widgets/favorite_button.dart';
 
@@ -86,6 +87,22 @@ class CatalogListingCard extends StatelessWidget {
                               ],
                             ),
                       ),
+                      if (_originalUsdPrice(context) case final original?) ...[
+                        Text(
+                          original,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                        ),
+                      ],
                       const SizedBox(height: AppSpacing.xxs),
                       Text(
                         listing.title,
@@ -145,10 +162,22 @@ class CatalogListingCard extends StatelessWidget {
       ),
   ].take(2).toList();
 
-  String _price(BuildContext context) => listing.price == null
-      ? context.l10n.catalogPriceOnRequest
-      : '${NumberFormat.decimalPattern(context.l10n.localeName).format(listing.price)} ${listing.currency ?? ''}'
-            .trim();
+  String _price(BuildContext context) {
+    if (listing.price == null) return context.l10n.catalogPriceOnRequest;
+    final format = NumberFormat.decimalPattern(context.l10n.localeName);
+    final isApprox = isForeignCurrency(listing.currency) || listing.availableByOrder;
+    if (isApprox) {
+      final azn = foreignToAzn(listing.price!, listing.currency) ?? listing.price!;
+      return '≈ ${format.format(azn)} ₼';
+    }
+    return '${format.format(listing.price)} ${listing.currency ?? ''}'.trim();
+  }
+
+  String? _originalUsdPrice(BuildContext context) {
+    if (listing.price == null || !isForeignCurrency(listing.currency)) return null;
+    final format = NumberFormat.decimalPattern(context.l10n.localeName);
+    return '${format.format(listing.price)} ${listing.currency ?? ''}'.trim();
+  }
 
   String _metadata(BuildContext context) => [
     if (listing.year != null) '${listing.year}',

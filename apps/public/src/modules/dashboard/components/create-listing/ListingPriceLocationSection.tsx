@@ -1,18 +1,17 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Alert } from '@/design-system';
 import { ListingBadgePicker } from '@cars/ui/listing-badges';
 import { LISTING_BADGE_LABEL_KEYS, type ListingBadgeKey } from '@cars/shared/listing-badges';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
-import { useDealerBusinessType } from '@/modules/dashboard/hooks/useDealerBusinessType';
 import type { ListingFormState } from './listingFormSchema';
 import { FormGroup, FormSection } from './ListingDetailsForm';
 import { PriceCurrencyField } from './PriceCurrencyField';
 import { MileageUnitField } from './MileageUnitField';
 import { CityGridPicker } from './CityGridPicker';
+import { ListingCustomsField } from './ListingCustomsField';
 
 interface Props {
   form: ListingFormState;
@@ -40,21 +39,12 @@ const ERROR_KEYS: Record<'price' | 'mileage' | 'location', TranslationKey> = {
 export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
   const { t } = useI18n();
   const orderListingEligible = useOrderListingEligible();
-  const businessType = useDealerBusinessType();
-  // An Importer's whole business is order-based — every listing is Sifarişlə, with no plain
-  // option (unlike a Salon, where it's a genuine per-listing choice). Backend enforces this
-  // too (CarService.effectiveAvailableByOrder) — this just keeps the form honest about it.
-  const isImporter = businessType === 'IMPORTER';
 
   useEffect(() => {
-    if (isImporter) {
-      if (!form.availableByOrder) onChange({ availableByOrder: true });
-      return;
-    }
     if (!orderListingEligible && form.availableByOrder) {
-      onChange({ availableByOrder: false });
+      onChange({ availableByOrder: false, customsIncluded: null });
     }
-  }, [isImporter, orderListingEligible, form.availableByOrder, onChange]);
+  }, [orderListingEligible, form.availableByOrder, onChange]);
 
   function err(key: 'price' | 'mileage' | 'location'): string | undefined {
     return errors.includes(key) ? t(ERROR_KEYS[key]) : undefined;
@@ -92,8 +82,6 @@ export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
         />
       </FormSection>
 
-      {isImporter && <Alert variant="info">{t('listing.importer.orderForced')}</Alert>}
-
       <ListingBadgePicker
         title={t('car.listingBadges')}
         value={{
@@ -109,14 +97,19 @@ export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
           onChange({
             ...rest,
             vinVerified: false,
+            ...(patch.availableByOrder === false ? { customsIncluded: null } : {}),
           });
         }}
         getLabel={(key) => badgeLabel(key, t)}
         hiddenKeys={
-          isImporter || !orderListingEligible
-            ? ['availableByOrder', 'vinVerified']
-            : ['vinVerified']
+          orderListingEligible ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
         }
+      />
+      <ListingCustomsField
+        availableByOrder={form.availableByOrder}
+        value={form.customsIncluded}
+        error={errors.includes('customs') ? t('listing.validation.customs') : undefined}
+        onChange={(customsIncluded) => onChange({ customsIncluded })}
       />
     </FormGroup>
   );

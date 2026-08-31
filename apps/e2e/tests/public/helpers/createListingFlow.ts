@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { expect, type Page } from '@playwright/test';
 
@@ -5,6 +7,17 @@ const FIXTURES = path.resolve(__dirname, '../../fixtures');
 // 960x720 (min edge must be ≥640 — packages/shared/src/media/constants.ts) with a
 // high-frequency block-noise pattern so the blur/sharpness probe accepts them too.
 export const CREATE_LISTING_PHOTOS = [1, 2, 3].map((i) => path.join(FIXTURES, `car-${i}-hires.jpg`));
+
+/** By-order listings need 7 photos — copy the 3 fixtures under unique names so uploads don't collide. */
+export function duplicateListingPhotos(count: number): string[] {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'e2e-listing-photos-'));
+  return Array.from({ length: count }, (_, i) => {
+    const src = CREATE_LISTING_PHOTOS[i % CREATE_LISTING_PHOTOS.length];
+    const dest = path.join(tmp, `car-${i + 1}.jpg`);
+    fs.copyFileSync(src, dest);
+    return dest;
+  });
+}
 
 /** Accessible name of a SelectedChip's clear button — see ListingDetailsForm.tsx SelectedChip. */
 const CLEAR_SELECTION_LABEL = 'Seçimi ləğv et';
@@ -49,7 +62,7 @@ export async function fillVehicleDetailsUpToMedia(
   opts: { price?: string; mileage?: string } = {},
 ): Promise<void> {
   await page.getByPlaceholder('Marka axtar...').fill('Toyota');
-  await page.getByRole('button', { name: 'Toyota', exact: true }).click();
+  await page.getByRole('button', { name: 'Toyota', exact: true }).click({ timeout: 30000 });
 
   await pickFirstOption(page, 'model');
   await pickFirstOption(page, 'year');
@@ -69,7 +82,7 @@ export async function fillVehicleDetailsUpToMedia(
   await numericInputs.nth(1).fill(opts.mileage ?? '50000'); // keeps condition = USED by default
 
   await page.locator('#listing-section-location').getByRole('button', { name: 'Şəhər seçin' }).click();
-  await page.getByRole('button', { name: 'Bakı', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Bakı', exact: true }).first().click({ timeout: 30000 });
 }
 
 /**
@@ -86,6 +99,8 @@ export async function fillAndPublishListing(page: Page): Promise<void> {
   await expect(page.locator('#listing-section-photos img')).toHaveCount(3, { timeout: 30000 });
   await expect(page.getByText('Yüklənir…')).toHaveCount(0, { timeout: 30000 });
 
+  await expect(page.getByLabel('Sifarişlə')).toHaveCount(0);
+
   await page.getByLabel('Adınız *').fill('Test Buyer');
   await page.getByLabel('Mobil nömrə *').fill('0501234567');
 
@@ -95,13 +110,52 @@ export async function fillAndPublishListing(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Anladım' }).click();
 }
 
+export async function fillAndPublishDealerListing(
+  page: Page,
+  opts: { availableByOrder?: boolean; price?: string; mileage?: string } = {},
+): Promise<void> {
+  await page.goto('/dashboard/create');
+  await fillVehicleDetailsUpToMedia(page, { price: opts.price, mileage: opts.mileage });
+
+  const photos = opts.availableByOrder ? duplicateListingPhotos(7) : CREATE_LISTING_PHOTOS;
+  const fileInput = page.locator('input[type="file"][accept="image/jpeg,image/png,image/webp"]');
+  await fileInput.setInputFiles(photos);
+  await expect(page.locator('#listing-section-photos img')).toHaveCount(photos.length, { timeout: 60000 });
+  await expect(page.getByText('Yüklənir…')).toHaveCount(0, { timeout: 60000 });
+
+  const orderToggle = page.getByLabel('Sifarişlə');
+  await expect(orderToggle).toBeVisible({ timeout: 10000 });
+  if (opts.availableByOrder) {
+    await orderToggle.check();
+    await page.getByRole('radio', { name: 'Qiymətə daxildir' }).check();
+  }
+
+  await expect(page.getByText('İrəliləyiş: 5/5')).toBeVisible({ timeout: 60000 });
+  await page.getByRole('button', { name: 'Elan yayımla' }).first().click();
+  await expect(page.getByRole('heading', { name: 'Elan yaradıldı' })).toBeVisible({ timeout: 20000 });
+  await page.getByRole('button', { name: 'Anladım' }).click();
+}
+
 /**
  * Most-recently-created listing for the currently authenticated user. /api/dashboard/listings
  * is DEALER-only (@PreAuthorize hasRole('DEALER') on the whole controller) — buyers use the
  * separate /api/account/listings endpoint (BuyerAccountView, not MyListingsView).
  */
-export async function getMyLatestListingId(page: Page): Promise<number> {
-  const res = await page.request.get('/api/account/listings?size=1&page=0&sort=createdAt,desc');
+export async function getMyLatestListing(
+  page: Page,
+  source: 'account' | 'dashboard' = 'account',
+): Promise<{
+  id: number;
+  slug: string;
+  status: string;
+  isOfficial?: boolean;
+  hasShowroom?: boolean;
+  availableByOrder?: boolean;
+}> {
+  const url = source === 'dashboard'
+    ? '/api/dashboard/listings?size=1&page=0&sort=createdAt,desc'
+    : '/api/account/listings?size=1&page=0&sort=createdAt,desc';
+  const res = await page.request.get(url);
   if (!res.ok()) {
     throw new Error(`Fetching my listings failed (${res.status()}): ${await res.text()}`);
   }
@@ -110,5 +164,9 @@ export async function getMyLatestListingId(page: Page): Promise<number> {
   if (!first) {
     throw new Error('No listings found for the current user.');
   }
-  return first.id;
+  return first;
+}
+
+export async function getMyLatestListingId(page: Page): Promise<number> {
+  return (await getMyLatestListing(page, 'account')).id;
 }

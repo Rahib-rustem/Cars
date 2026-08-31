@@ -30,7 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard', labelKey: 'dash.overview', Icon: BarChartIcon, exact: true },
   { href: '/dashboard/listings', labelKey: 'dash.listings', Icon: CarIcon },
   { href: '/dashboard/inquiries', labelKey: 'dash.inquiries', Icon: ChatBubbleIcon },
-  { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon, forType: 'SHOWROOM' },
+  { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon },
   { href: '/dashboard/account', labelKey: 'dash.account', Icon: UserIcon },
 ];
 
@@ -66,9 +66,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
   const typeLabel = !PUBLIC_SHOWROOM_PROGRAM_ENABLED
     ? t('dash.account')
-    : businessType === 'IMPORTER'
-      ? t('business.type.importer')
-      : t('business.type.showroom');
+    : t('dash.dealer');
   const displayName = companyName || personName || typeLabel;
 
   return (

@@ -15,6 +15,8 @@ abstract class _$MobileDealerProfileResponseCWProxy {
 
   MobileDealerProfileResponse description(String? description);
 
+  MobileDealerProfileResponse tagline(String? tagline);
+
   MobileDealerProfileResponse logoUrl(String? logoUrl);
 
   MobileDealerProfileResponse coverPhotoUrl(String? coverPhotoUrl);
@@ -35,6 +37,10 @@ abstract class _$MobileDealerProfileResponseCWProxy {
 
   MobileDealerProfileResponse verified(bool? verified);
 
+  MobileDealerProfileResponse officialRepresentative(
+    bool? officialRepresentative,
+  );
+
   MobileDealerProfileResponse activeListingCount(int? activeListingCount);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileDealerProfileResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -48,6 +54,7 @@ abstract class _$MobileDealerProfileResponseCWProxy {
     String? companyName,
     String? businessType,
     String? description,
+    String? tagline,
     String? logoUrl,
     String? coverPhotoUrl,
     String? address,
@@ -58,6 +65,7 @@ abstract class _$MobileDealerProfileResponseCWProxy {
     String? workingHours,
     String? slug,
     bool? verified,
+    bool? officialRepresentative,
     int? activeListingCount,
   });
 }
@@ -83,6 +91,10 @@ class _$MobileDealerProfileResponseCWProxyImpl
   @override
   MobileDealerProfileResponse description(String? description) =>
       this(description: description);
+
+  @override
+  MobileDealerProfileResponse tagline(String? tagline) =>
+      this(tagline: tagline);
 
   @override
   MobileDealerProfileResponse logoUrl(String? logoUrl) =>
@@ -122,6 +134,11 @@ class _$MobileDealerProfileResponseCWProxyImpl
       this(verified: verified);
 
   @override
+  MobileDealerProfileResponse officialRepresentative(
+    bool? officialRepresentative,
+  ) => this(officialRepresentative: officialRepresentative);
+
+  @override
   MobileDealerProfileResponse activeListingCount(int? activeListingCount) =>
       this(activeListingCount: activeListingCount);
 
@@ -137,6 +154,7 @@ class _$MobileDealerProfileResponseCWProxyImpl
     Object? companyName = const $CopyWithPlaceholder(),
     Object? businessType = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),
+    Object? tagline = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
     Object? coverPhotoUrl = const $CopyWithPlaceholder(),
     Object? address = const $CopyWithPlaceholder(),
@@ -147,6 +165,7 @@ class _$MobileDealerProfileResponseCWProxyImpl
     Object? workingHours = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
     Object? verified = const $CopyWithPlaceholder(),
+    Object? officialRepresentative = const $CopyWithPlaceholder(),
     Object? activeListingCount = const $CopyWithPlaceholder(),
   }) {
     return MobileDealerProfileResponse(
@@ -166,6 +185,10 @@ class _$MobileDealerProfileResponseCWProxyImpl
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
           : description as String?,
+      tagline: tagline == const $CopyWithPlaceholder()
+          ? _value.tagline
+          // ignore: cast_nullable_to_non_nullable
+          : tagline as String?,
       logoUrl: logoUrl == const $CopyWithPlaceholder()
           ? _value.logoUrl
           // ignore: cast_nullable_to_non_nullable
@@ -206,6 +229,11 @@ class _$MobileDealerProfileResponseCWProxyImpl
           ? _value.verified
           // ignore: cast_nullable_to_non_nullable
           : verified as bool?,
+      officialRepresentative:
+          officialRepresentative == const $CopyWithPlaceholder()
+          ? _value.officialRepresentative
+          // ignore: cast_nullable_to_non_nullable
+          : officialRepresentative as bool?,
       activeListingCount: activeListingCount == const $CopyWithPlaceholder()
           ? _value.activeListingCount
           // ignore: cast_nullable_to_non_nullable
@@ -233,6 +261,7 @@ MobileDealerProfileResponse _$MobileDealerProfileResponseFromJson(
     companyName: $checkedConvert('companyName', (v) => v as String?),
     businessType: $checkedConvert('businessType', (v) => v as String?),
     description: $checkedConvert('description', (v) => v as String?),
+    tagline: $checkedConvert('tagline', (v) => v as String?),
     logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
     coverPhotoUrl: $checkedConvert('coverPhotoUrl', (v) => v as String?),
     address: $checkedConvert('address', (v) => v as String?),
@@ -262,6 +291,7 @@ Map<String, dynamic> _$MobileDealerProfileResponseToJson(
   'companyName': ?instance.companyName,
   'businessType': ?instance.businessType,
   'description': ?instance.description,
+  'tagline': ?instance.tagline,
   'logoUrl': ?instance.logoUrl,
   'coverPhotoUrl': ?instance.coverPhotoUrl,
   'address': ?instance.address,

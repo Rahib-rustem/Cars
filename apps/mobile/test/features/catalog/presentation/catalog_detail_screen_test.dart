@@ -415,8 +415,8 @@ void main() {
   ) async {
     for (final entry in const [
       ('AZN', '1.000 ₼'),
-      ('USD', r'1.000 $'),
-      ('EUR', '1.000 €'),
+      ('USD', '≈ 1.700 ₼'),
+      ('EUR', '≈ 1.850 ₼'),
     ]) {
       await pumpSeller(
         tester,
@@ -431,6 +431,11 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text(entry.$2), findsOneWidget);
+      if (entry.$1 == 'USD') {
+        expect(find.text('1.000 USD'), findsOneWidget);
+      } else if (entry.$1 == 'EUR') {
+        expect(find.text('1.000 EUR'), findsOneWidget);
+      }
     }
   });
 
@@ -452,8 +457,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Təxmini qiymət'), findsOneWidget);
-    expect(find.text(r'95.000 $'), findsOneWidget);
-    expect(find.byIcon(Icons.schedule_rounded), findsOneWidget);
+    expect(find.text('≈ 161.500 ₼'), findsOneWidget);
+    expect(find.text('95.000 USD'), findsOneWidget);
+    expect(find.text('Sifarişlə'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
@@ -476,6 +482,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Təxmini qiymət'), findsOneWidget);
+      expect(find.text('≈ 28.000 ₼'), findsOneWidget);
       expect(
         find.text(
           'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.',
@@ -504,7 +511,7 @@ void main() {
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
       expect(find.byIcon(Icons.verified), findsOneWidget);
-      expect(find.text('Rəsmi distributor'), findsNothing);
+      expect(find.text('Rəsmi nümayəndə'), findsNothing);
     },
   );
 
@@ -628,7 +635,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
-      expect(find.text('Rəsmi distributor'), findsOneWidget);
+      expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
       expect(find.text('Profilə bax'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('Qiymət razılaşma ilə')).dy,

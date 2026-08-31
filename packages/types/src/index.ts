@@ -227,6 +227,8 @@ export interface Car {
   hasShowroom: boolean;
   vinVerified: boolean;
   availableByOrder: boolean;
+  /** True when a by-order price includes customs. Null if not by-order or unknown. */
+  customsIncluded: boolean | null;
   creditAvailable: boolean;
   creditRate: number | null;
   barterPossible: boolean;
@@ -293,6 +295,8 @@ export interface CreateCarRequest {
   hasShowroom?: boolean;
   vinVerified?: boolean;
   availableByOrder?: boolean;
+  /** Required when availableByOrder is true. Cleared for in-stock listings. */
+  customsIncluded?: boolean | null;
   creditAvailable?: boolean;
   creditRate?: number;
   barterPossible?: boolean;
@@ -339,6 +343,8 @@ export interface Dealer {
   companyName: string;
   businessType: DealerBusinessType;
   description: string | null;
+  /** Optional one-line activity subtitle. Hidden when empty. */
+  tagline?: string | null;
   logoUrl: string | null;
   coverPhotoUrl: string | null;
   /** Ordered cover photos for header carousel */
@@ -448,6 +454,7 @@ export interface DealerVerificationStatus {
 export interface SalonProfileData {
   companyName?: string | null;
   description?: string | null;
+  tagline?: string | null;
   logoUrl?: string | null;
   coverPhotoUrl?: string | null;
   coverPhotoUrls?: string[] | null;
@@ -605,6 +612,7 @@ export interface AdminCar {
   hasShowroom: boolean;
   vinVerified: boolean;
   availableByOrder: boolean;
+  customsIncluded: boolean | null;
   creditAvailable: boolean;
   creditRate: number | null;
   barterPossible: boolean;
@@ -665,7 +673,10 @@ export interface ImporterApplication {
   makes: string[];
   /** Applicant asked to be the official representative for `makes`. */
   officialRequested?: boolean;
+  /** Optional physical location. Does not gate the Salon listing chip. */
+  operatesSalon?: boolean;
   documents: string[];
+  whatsapp?: string | null;
   status: ImporterApplicationStatus;
   reviewNote: string | null;
   reviewedAt: string | null;

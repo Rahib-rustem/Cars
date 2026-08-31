@@ -1,5 +1,4 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
@@ -8,20 +7,9 @@ import 'package:avtoline_mobile/src/features/business/data/business_application_
 import 'package:avtoline_mobile/src/features/business/data/business_application_repository_impl.dart';
 import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 
-// uploadDocument's HTTP flow isn't unit-tested here, same call as
-// ApiListingMediaUploader (test/features/listings/data/api_listing_media_uploader_test.dart)
-// — a real presigned PUT against Dio isn't meaningfully fakeable without a
-// full HTTP adapter stub, and the codebase's existing convention leaves that
-// transport layer to real device/integration testing while unit tests cover
-// the deterministic mapping/error-handling logic instead.
 void main() {
   BusinessApplicationRepositoryImpl repository(_FakeRemote remote) =>
-      BusinessApplicationRepositoryImpl(
-        remote,
-        MobileMediaApi(Dio()),
-        Dio(),
-        const FailureMapper(),
-      );
+      BusinessApplicationRepositoryImpl(remote, const FailureMapper());
 
   test('getApplication maps null (no prior application) to a null domain value', () async {
     final result = await repository(_FakeRemote(application: null)).getApplication();
@@ -39,6 +27,7 @@ void main() {
       notes: 'Salon proqramına qoşulmaq istəyirik.',
       businessType: ImporterApplicationResponseBusinessTypeEnum.IMPORTER,
       makes: const ['BMW', 'Audi'],
+      whatsapp: '+994501234567',
       documents: const ['https://cdn/doc1.pdf'],
       status: ImporterApplicationResponseStatusEnum.PENDING,
       createdAt: DateTime(2026, 1, 15),
@@ -53,6 +42,7 @@ void main() {
     expect(application.businessType, BusinessType.importer);
     expect(application.status, BusinessApplicationStatus.pending);
     expect(application.makes, ['BMW', 'Audi']);
+    expect(application.whatsapp, '+994501234567');
     expect(application.documents, ['https://cdn/doc1.pdf']);
     expect(application.createdAt, DateTime(2026, 1, 15));
   });
@@ -100,7 +90,8 @@ void main() {
       taxId: ' 1234567890 ',
       notes: ' Salon proqramına qoşulmaq istəyirik. ',
       businessType: BusinessType.showroom,
-      documents: ['https://cdn/doc1.pdf'],
+      operatesSalon: true,
+      whatsapp: '0501234567',
     );
 
     final result = await repository(remote).submit(draft);
@@ -111,7 +102,9 @@ void main() {
     expect(remote.lastSubmitEmail, 'rahib@example.com');
     expect(remote.lastSubmitCompanyName, 'Avtoline Motors');
     expect(remote.lastSubmitOfficialRequested, isFalse);
+    expect(remote.lastSubmitOperatesSalon, isTrue);
     expect(remote.lastSubmitMakes, isEmpty);
+    expect(remote.lastSubmitWhatsapp, '+994501234567');
   });
 
   test('submit forwards officialRequested and only then sends makes', () async {
@@ -125,8 +118,9 @@ void main() {
       notes: 'Rəsmi diler müraciəti.',
       businessType: BusinessType.showroom,
       officialRequested: true,
+      operatesSalon: true,
       makes: ['BMW', 'Audi'],
-      documents: ['https://cdn/doc1.pdf'],
+      whatsapp: '+994501234567',
     );
 
     await repository(remote).submit(draft);
@@ -146,8 +140,9 @@ void main() {
       notes: 'Adi salon.',
       businessType: BusinessType.showroom,
       officialRequested: false,
+      operatesSalon: true,
       makes: ['BMW'],
-      documents: ['https://cdn/doc1.pdf'],
+      whatsapp: '+994501234567',
     );
 
     await repository(remote).submit(draft);
@@ -168,7 +163,8 @@ void main() {
         taxId: 'D',
         notes: 'E',
         businessType: BusinessType.showroom,
-        documents: ['https://cdn/doc1.pdf'],
+        operatesSalon: true,
+        whatsapp: '+994501234567',
       ),
     );
 
@@ -192,7 +188,9 @@ final class _FakeRemote implements BusinessApplicationRemoteDataSource {
   String? lastSubmitEmail;
   String? lastSubmitCompanyName;
   bool? lastSubmitOfficialRequested;
+  bool? lastSubmitOperatesSalon;
   List<String>? lastSubmitMakes;
+  String? lastSubmitWhatsapp;
 
   @override
   Future<ImporterApplicationResponse?> getApplication() async {
@@ -212,8 +210,9 @@ final class _FakeRemote implements BusinessApplicationRemoteDataSource {
     String? businessRegNo,
     String? website,
     required List<String> makes,
-    required List<String> documents,
+    required String whatsapp,
     bool officialRequested = false,
+    bool? operatesSalon,
   }) async {
     if (submitError case final error?) throw error;
     lastSubmitFirstName = firstName;
@@ -221,13 +220,16 @@ final class _FakeRemote implements BusinessApplicationRemoteDataSource {
     lastSubmitEmail = email;
     lastSubmitCompanyName = companyName;
     lastSubmitOfficialRequested = officialRequested;
+    lastSubmitOperatesSalon = operatesSalon;
     lastSubmitMakes = makes;
+    lastSubmitWhatsapp = whatsapp;
     return ImporterApplicationResponse(
       companyName: companyName,
       businessType: businessType == BusinessType.importer
           ? ImporterApplicationResponseBusinessTypeEnum.IMPORTER
           : ImporterApplicationResponseBusinessTypeEnum.SHOWROOM,
       status: ImporterApplicationResponseStatusEnum.PENDING,
+      whatsapp: whatsapp,
     );
   }
 }

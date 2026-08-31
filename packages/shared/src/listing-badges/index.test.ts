@@ -61,11 +61,18 @@ describe('listing chip identity — mutually exclusive Rəsmi / Salon / Sifariş
     expect(activeListingBadgeKeys(car)).toEqual(['availableByOrder']);
   });
 
-  it('shows Salon only for a verified showroom that is neither official nor by-order', () => {
-    const car = { isOfficial: false, dealerVerified: true, availableByOrder: false };
+  it('shows Salon for a live dealer in-stock listing that is neither official nor by-order', () => {
+    const car = { isOfficial: false, hasShowroom: true, availableByOrder: false };
 
     expect(isSalonBadgeActive(car)).toBe(true);
     expect(activeListingBadgeKeys(car)).toEqual(['hasShowroom']);
+  });
+
+  it('hides Salon when the dealer is verified but the listing has no showroom flag', () => {
+    const car = { isOfficial: false, dealerVerified: true, hasShowroom: false, availableByOrder: false };
+
+    expect(isSalonBadgeActive(car)).toBe(false);
+    expect(activeListingBadgeKeys(car)).toEqual([]);
   });
 
   it('shows no identity chip for a private seller', () => {

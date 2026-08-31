@@ -39,6 +39,8 @@ abstract class _$MobileCatalogListingResponseCWProxy {
 
   MobileCatalogListingResponse dealerVerified(bool? dealerVerified);
 
+  MobileCatalogListingResponse hasShowroom(bool? hasShowroom);
+
   MobileCatalogListingResponse isOfficial(bool? isOfficial);
 
   MobileCatalogListingResponse status(String? status);
@@ -65,6 +67,7 @@ abstract class _$MobileCatalogListingResponseCWProxy {
     bool? forParts,
     bool? availableByOrder,
     bool? dealerVerified,
+    bool? hasShowroom,
     bool? isOfficial,
     String? status,
   });
@@ -132,6 +135,10 @@ class _$MobileCatalogListingResponseCWProxyImpl
       this(dealerVerified: dealerVerified);
 
   @override
+  MobileCatalogListingResponse hasShowroom(bool? hasShowroom) =>
+      this(hasShowroom: hasShowroom);
+
+  @override
   MobileCatalogListingResponse isOfficial(bool? isOfficial) =>
       this(isOfficial: isOfficial);
 
@@ -161,6 +168,7 @@ class _$MobileCatalogListingResponseCWProxyImpl
     Object? forParts = const $CopyWithPlaceholder(),
     Object? availableByOrder = const $CopyWithPlaceholder(),
     Object? dealerVerified = const $CopyWithPlaceholder(),
+    Object? hasShowroom = const $CopyWithPlaceholder(),
     Object? isOfficial = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
   }) {
@@ -225,6 +233,10 @@ class _$MobileCatalogListingResponseCWProxyImpl
           ? _value.dealerVerified
           // ignore: cast_nullable_to_non_nullable
           : dealerVerified as bool?,
+      hasShowroom: hasShowroom == const $CopyWithPlaceholder()
+          ? _value.hasShowroom
+          // ignore: cast_nullable_to_non_nullable
+          : hasShowroom as bool?,
       isOfficial: isOfficial == const $CopyWithPlaceholder()
           ? _value.isOfficial
           // ignore: cast_nullable_to_non_nullable
@@ -274,6 +286,7 @@ MobileCatalogListingResponse _$MobileCatalogListingResponseFromJson(
     forParts: $checkedConvert('forParts', (v) => v as bool?),
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
+    hasShowroom: $checkedConvert('hasShowroom', (v) => v as bool?),
     isOfficial: $checkedConvert('isOfficial', (v) => v as bool?),
     status: $checkedConvert('status', (v) => v as String?),
   );
@@ -300,6 +313,7 @@ Map<String, dynamic> _$MobileCatalogListingResponseToJson(
   'forParts': ?instance.forParts,
   'availableByOrder': ?instance.availableByOrder,
   'dealerVerified': ?instance.dealerVerified,
+  'hasShowroom': ?instance.hasShowroom,
   'isOfficial': ?instance.isOfficial,
   'status': ?instance.status,
 };

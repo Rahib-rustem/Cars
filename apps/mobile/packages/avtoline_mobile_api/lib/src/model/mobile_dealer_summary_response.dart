@@ -22,6 +22,8 @@ class MobileDealerSummaryResponse {
 
     this.companyName,
 
+    this.tagline,
+
     this.businessType,
 
     this.logoUrl,
@@ -42,6 +44,9 @@ class MobileDealerSummaryResponse {
 
   @JsonKey(name: r'companyName', required: false, includeIfNull: false)
   final String? companyName;
+
+  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
+  final String? tagline;
 
   @JsonKey(name: r'businessType', required: false, includeIfNull: false)
   final String? businessType;
@@ -70,6 +75,7 @@ class MobileDealerSummaryResponse {
       other is MobileDealerSummaryResponse &&
           other.id == id &&
           other.companyName == companyName &&
+          other.tagline == tagline &&
           other.businessType == businessType &&
           other.logoUrl == logoUrl &&
           other.address == address &&
@@ -82,6 +88,7 @@ class MobileDealerSummaryResponse {
   int get hashCode =>
       id.hashCode +
       companyName.hashCode +
+      tagline.hashCode +
       businessType.hashCode +
       logoUrl.hashCode +
       address.hashCode +

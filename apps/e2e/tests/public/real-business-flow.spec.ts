@@ -48,9 +48,6 @@ test.describe('real business application flow', () => {
       companyName: company.companyName,
       taxId: '1234567890',
       notes: 'E2E QA — Avtosalon müraciəti.',
-      // A real full-size listing photo, not the logo — the document upload treats non-PDF
-      // files as mediaType IMAGE (640px minimum), and the 352x352 logo fails that check.
-      documentPath: company.listings[0].photos[0],
       firstName: 'Elvin',
       lastName: 'Salon',
       email: `qa-${Date.now()}@avtoline.az.local`,
@@ -61,7 +58,7 @@ test.describe('real business application flow', () => {
     await loginAsAdmin(adminPage);
     await adminApproveBusinessApplication(adminPage, company.companyName);
 
-    await refreshAndSeeApproved(page, 'Salon profilinə keç');
+    await refreshAndSeeApproved(page, 'Diler profilinə keç');
     await submitSalonProfile(page, {
       companyName: company.companyName,
       taxId: '1234567890',
@@ -99,9 +96,6 @@ test.describe('real business application flow', () => {
       taxId: '0987654321',
       notes: 'E2E QA — rəsmi diler müraciəti.',
       makes,
-      // A real full-size listing photo, not the logo — the document upload treats non-PDF
-      // files as mediaType IMAGE (640px minimum), and the 352x352 logo fails that check.
-      documentPath: company.listings[0].photos[0],
       firstName: 'Aygun',
       lastName: 'Official',
       email: `qa-${Date.now()}@avtoline.az.local`,
@@ -112,7 +106,7 @@ test.describe('real business application flow', () => {
     await loginAsAdmin(adminPage);
     await adminApproveBusinessApplication(adminPage, company.companyName);
 
-    await refreshAndSeeApproved(page, 'Salon profilinə keç');
+    await refreshAndSeeApproved(page, 'Diler profilinə keç');
 
     await adminContext.close();
   });

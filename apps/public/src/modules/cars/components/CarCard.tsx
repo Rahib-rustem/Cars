@@ -6,6 +6,8 @@ import type { Car } from '@cars/types';
 import { CarIcon, VideoIcon } from '@cars/ui/icons';
 import {
   formatPrice,
+  convertForeignToAzn,
+  isForeignPrice,
   formatMileage,
   formatListingCardTime,
   formatListingTitle,
@@ -73,6 +75,14 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
       )
     : null;
   const place = car.availableByOrder ? t('badge.order') : location;
+  const priceCurrency = car.priceCurrency ?? 'AZN';
+  const foreignPosted = isForeignPrice(priceCurrency);
+  const convertedAzn = foreignPosted ? convertForeignToAzn(car.price, priceCurrency) : null;
+  const isApprox = foreignPosted || car.availableByOrder;
+  const mainPrice = isApprox
+    ? t('car.price.approxAzn', { price: formatPrice(convertedAzn ?? car.price, 'AZN') })
+    : formatPrice(car.price, priceCurrency);
+  const originalPrice = foreignPosted ? formatPrice(car.price, priceCurrency) : null;
 
   return (
     <article
@@ -131,8 +141,13 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
 
         <div className="flex flex-1 flex-col px-2.5 py-2">
           <p className="truncate text-base font-bold tabular-nums leading-tight text-gray-900">
-            {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
+            {mainPrice}
           </p>
+          {originalPrice ? (
+            <p className="truncate text-xs font-medium tabular-nums leading-tight text-gray-500">
+              {originalPrice}
+            </p>
+          ) : null}
 
           <h2
             className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"

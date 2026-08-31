@@ -73,6 +73,24 @@ void main() {
     },
   );
 
+  test('tagline is optional and is sent even when cleared so the published line can be wiped', () async {
+    final controller = SalonController(_FakeRepository(salonResult: salon()));
+    await controller.load();
+    controller.companyName = 'Berlin Avto Test';
+    controller.tagline = '  Lizing  ';
+
+    expect(controller.isComplete, isFalse);
+    expect(controller.draft.tagline, 'Lizing');
+
+    controller.logoUrl = 'https://cdn/logo.png';
+    controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
+    expect(controller.isComplete, isTrue);
+
+    controller.tagline = '   ';
+    expect(controller.draft.tagline, '');
+    expect(controller.isComplete, isTrue);
+  });
+
   test('isComplete mirrors the backend completeness gate exactly', () async {
     final controller = SalonController(_FakeRepository(salonResult: salon()));
     await controller.load();
@@ -80,13 +98,10 @@ void main() {
     expect(controller.isComplete, isFalse);
 
     controller.companyName = 'Berlin Avto Test';
-    controller.description = 'Etibarlı avtosalon';
+    expect(controller.isComplete, isFalse);
+
     controller.logoUrl = 'https://cdn/logo.png';
     controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
-    controller.addAddress('Bakı, Nərimanov');
-    controller.setCity('Bakı');
-    controller.workingHours = '09:00 - 18:00';
-
     expect(controller.isComplete, isTrue);
   });
 

@@ -7,6 +7,7 @@ final class DealerSummary {
     required this.companyName,
     required this.slug,
     this.businessType,
+    this.tagline,
     this.logoUrl,
     this.address,
     this.city,
@@ -18,6 +19,7 @@ final class DealerSummary {
   final String companyName;
   final String slug;
   final String? businessType;
+  final String? tagline;
   final String? logoUrl;
   final String? address;
   final String? city;

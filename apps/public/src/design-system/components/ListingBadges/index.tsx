@@ -66,9 +66,11 @@ export function ListingDetailBadges({ car }: DetailBadgesProps) {
     <ListingFeatureBadges
       car={{
         ...car,
-        // isSalonBadgeActive() derives the Salon badge from dealerVerified, not hasShowroom —
-        // both must be suppressed here, the badge itself is set to false above for good measure.
+        // Salon and Sifarişlə are suppressed here — Sifarişlə lives on the photo & price block.
+        // In-stock official keeps Rəsmi; by-order suppresses both Rəsmi and Salon.
+        isOfficial: !car.availableByOrder && Boolean(car.isOfficial),
         hasShowroom: false,
+        availableByOrder: false,
         dealerVerified: false,
         barterPossible: false,
         creditAvailable: false,

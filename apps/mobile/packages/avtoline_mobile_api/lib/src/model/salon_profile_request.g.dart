@@ -11,6 +11,8 @@ abstract class _$SalonProfileRequestCWProxy {
 
   SalonProfileRequest description(String? description);
 
+  SalonProfileRequest tagline(String? tagline);
+
   SalonProfileRequest logoUrl(String? logoUrl);
 
   SalonProfileRequest coverPhotoUrl(String? coverPhotoUrl);
@@ -56,6 +58,7 @@ abstract class _$SalonProfileRequestCWProxy {
   SalonProfileRequest call({
     String? companyName,
     String? description,
+    String? tagline,
     String? logoUrl,
     String? coverPhotoUrl,
     List<String>? coverPhotoUrls,
@@ -90,6 +93,9 @@ class _$SalonProfileRequestCWProxyImpl implements _$SalonProfileRequestCWProxy {
   @override
   SalonProfileRequest description(String? description) =>
       this(description: description);
+
+  @override
+  SalonProfileRequest tagline(String? tagline) => this(tagline: tagline);
 
   @override
   SalonProfileRequest logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
@@ -165,6 +171,7 @@ class _$SalonProfileRequestCWProxyImpl implements _$SalonProfileRequestCWProxy {
   SalonProfileRequest call({
     Object? companyName = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),
+    Object? tagline = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
     Object? coverPhotoUrl = const $CopyWithPlaceholder(),
     Object? coverPhotoUrls = const $CopyWithPlaceholder(),
@@ -193,6 +200,10 @@ class _$SalonProfileRequestCWProxyImpl implements _$SalonProfileRequestCWProxy {
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
           : description as String?,
+      tagline: tagline == const $CopyWithPlaceholder()
+          ? _value.tagline
+          // ignore: cast_nullable_to_non_nullable
+          : tagline as String?,
       logoUrl: logoUrl == const $CopyWithPlaceholder()
           ? _value.logoUrl
           // ignore: cast_nullable_to_non_nullable
@@ -285,6 +296,7 @@ SalonProfileRequest _$SalonProfileRequestFromJson(Map<String, dynamic> json) =>
       final val = SalonProfileRequest(
         companyName: $checkedConvert('companyName', (v) => v as String?),
         description: $checkedConvert('description', (v) => v as String?),
+        tagline: $checkedConvert('tagline', (v) => v as String?),
         logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
         coverPhotoUrl: $checkedConvert('coverPhotoUrl', (v) => v as String?),
         coverPhotoUrls: $checkedConvert(
@@ -321,6 +333,7 @@ Map<String, dynamic> _$SalonProfileRequestToJson(
 ) => <String, dynamic>{
   'companyName': ?instance.companyName,
   'description': ?instance.description,
+  'tagline': ?instance.tagline,
   'logoUrl': ?instance.logoUrl,
   'coverPhotoUrl': ?instance.coverPhotoUrl,
   'coverPhotoUrls': ?instance.coverPhotoUrls,

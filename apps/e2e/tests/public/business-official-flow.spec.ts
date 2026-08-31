@@ -6,10 +6,13 @@ import {
   localTestPhone,
   submitBusinessApplication,
   adminApproveBusinessApplication,
+  adminRejectBusinessApplication,
+  expectOfficialGrants,
   refreshAndSeeApproved,
   submitSalonProfile,
   adminApproveSalonReview,
   activateSalon,
+  captureBusinessStep,
 } from './helpers/realBusinessFlow';
 
 const PHOTO = path.resolve(__dirname, '../fixtures/car-1-hires.jpg');
@@ -47,6 +50,7 @@ test.describe('business official flow — real OTP', () => {
     await page.getByRole('button', { name: 'Təsdiq et' }).click();
     await expect(page.getByText('Kod yanlışdır. Yenidən cəhd edin.')).toBeVisible();
     await expect(page).toHaveURL(/login/);
+    await captureBusinessStep(page, '01-login-wrong-otp');
   });
 
   test('empty submit and official-without-makes stay on the form', async ({ page }) => {
@@ -86,6 +90,7 @@ test.describe('business official flow — real OTP', () => {
     await page.getByRole('button', { name: 'Müraciəti göndər' }).click();
     await expect(page.getByText('Bu sahə tələb olunur').first()).toBeVisible();
     await expect(page.getByText('Müraciət göndərilib')).toHaveCount(0);
+    await captureBusinessStep(page, '02-form-official-without-makes');
   });
 
   test('official application -> admin approve -> salon profile -> activate', async ({
@@ -103,23 +108,52 @@ test.describe('business official flow — real OTP', () => {
       notes:
         'Bakıda Çin markalarının rəsmi satışı və servisi ilə məşğuluq. Stok və sifarişlə avtomobil təqdim edirik.',
       makes: ['Changan'],
-      documentPath: PHOTO,
       firstName: 'Rauf',
       lastName: 'Əliyev',
       email: `rauf.${stamp}@nargiz-motors.az`,
     });
 
+    const pendingApp = await page.request.get('/api/dealers/me/importer-application');
+    expect(pendingApp.ok()).toBeTruthy();
+    const pendingBody = await pendingApp.json() as {
+      status?: string;
+      officialRequested?: boolean;
+      makes?: string[];
+      businessType?: string;
+    };
+    expect(pendingBody.status).toBe('PENDING');
+    expect(pendingBody.officialRequested).toBe(true);
+    expect(pendingBody.makes).toEqual(['Changan']);
+    expect(pendingBody.businessType).toBe('SHOWROOM');
+    await captureBusinessStep(page, '03-submitted-pending');
+
     const adminContext = await browser.newContext({ baseURL: 'http://localhost:3001' });
     const adminPage = await adminContext.newPage();
     await loginAsAdmin(adminPage);
+    await adminPage.goto('/business-applications');
+    await adminPage.getByPlaceholder(/[Aa]xtar/).fill(company);
+    await expect(adminPage.getByRole('row', { name: new RegExp(company) })).toBeVisible({ timeout: 15000 });
+    await captureBusinessStep(adminPage, '04-admin-queue-official');
     await adminApproveBusinessApplication(adminPage, company);
 
-    await refreshAndSeeApproved(page, 'Salon profilinə keç');
+    await refreshAndSeeApproved(page, 'Diler profilinə keç');
+    const approvedApp = await page.request.get('/api/dealers/me/importer-application');
+    expect(approvedApp.ok()).toBeTruthy();
+    const approvedBody = await approvedApp.json() as {
+      status?: string;
+      dealerId?: number;
+      officialRequested?: boolean;
+      makes?: string[];
+    };
+    expect(approvedBody.status).toBe('APPROVED');
+    expect(approvedBody.officialRequested).toBe(true);
+    expect(approvedBody.dealerId).toEqual(expect.any(Number));
+    await expectOfficialGrants(adminPage, approvedBody.dealerId as number, ['Changan']);
+    await captureBusinessStep(page, '05-approved-salon-profile');
 
+    await page.getByLabel(/^Şirkət adı\*?$/).fill('');
     await page.getByRole('button', { name: 'Təsdiqə göndər' }).click();
-    await expect(
-      page.getByText('Salon loqosunu yükləyin').or(page.getByText('Salon haqqında təsvir yazın')),
-    ).toBeVisible();
+    await expect(page.getByText('Şirkət adını daxil edin')).toBeVisible();
 
     await submitSalonProfile(page, {
       companyName: company,
@@ -135,8 +169,45 @@ test.describe('business official flow — real OTP', () => {
       email: `salon.${stamp}@nargiz-motors.az`,
     });
 
+    await captureBusinessStep(page, '06-salon-profile-submitted');
     await adminApproveSalonReview(adminPage, company);
     await adminContext.close();
     await activateSalon(page);
+    await captureBusinessStep(page, '07-salon-active');
+  });
+
+  test('admin reject shows the reason and leaves the form unlocked', async ({ page, browser }) => {
+    const stamp = Date.now();
+    const company = `Nərgiz Motors Reject ${stamp}`;
+    await authenticateFreshBuyer(page);
+    await submitBusinessApplication(page, {
+      type: 'SHOWROOM',
+      official: true,
+      companyName: company,
+      taxId: '1401234561',
+      notes: 'Bakıda Çin markalarının rəsmi satışı və servisi ilə məşğuluq.',
+      makes: ['Changan'],
+      firstName: 'Rauf',
+      lastName: 'Əliyev',
+      email: `rauf.reject.${stamp}@nargiz-motors.az`,
+    });
+
+    const adminContext = await browser.newContext({ baseURL: 'http://localhost:3001' });
+    const adminPage = await adminContext.newPage();
+    await loginAsAdmin(adminPage);
+    await adminRejectBusinessApplication(
+      adminPage,
+      company,
+      'Sənədlər natamamdır. VÖEN şəhadətnaməsini yenidən yükləyin.',
+    );
+    await adminContext.close();
+
+    await page.goto('/account/business');
+    await expect(page.getByText('Sənədlər natamamdır. VÖEN şəhadətnaməsini yenidən yükləyin.')).toBeVisible({
+      timeout: 20000,
+    });
+    await expect(page.getByRole('button', { name: 'Müraciəti göndər' })).toBeVisible();
+    await expect(page.getByLabel('Şirkət adı')).toBeEnabled();
+    await captureBusinessStep(page, '08-rejected-can-reapply');
   });
 });

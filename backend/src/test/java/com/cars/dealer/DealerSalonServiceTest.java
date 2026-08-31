@@ -22,12 +22,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * Coverage for requireCompleteProfile() (indirectly, via submit() — the only way to exercise the
- * private validation) — company/address/city/hours/description/logo/cover are required to
- * submit a salon profile for review, but phone/whatsapp/email are deliberately optional extras
- * (a salon always shows *some* contact via the login-phone fallback, see
- * DealerSalonResponseTest). Regressing any of these either blocks a legitimate dealer or lets an
- * incomplete profile through to review.
+ * Coverage for requireCompleteProfile() (indirectly, via submit()). Company name,
+ * logo and at least one cover are required; address, hours and description stay optional.
  */
 @SpringBootTest
 class DealerSalonServiceTest {
@@ -95,39 +91,39 @@ class DealerSalonServiceTest {
     }
 
     @Test
-    void submit_missingAddress_rejected() {
-        User user = newDealerUser("noaddr");
-        submitAndExpect(user, r -> { r.setAddresses(List.of()); r.setAddress(null); }, ErrorCode.SALON_ADDRESS_REQUIRED);
+    void submit_missingCompanyName_rejected() {
+        User user = newDealerUser("nocompany");
+        submitAndExpect(user, r -> r.setCompanyName("   "), ErrorCode.SALON_COMPANY_REQUIRED);
     }
 
     @Test
-    void submit_missingCity_rejected() {
-        User user = newDealerUser("nocity");
-        submitAndExpect(user, r -> r.setCity(null), ErrorCode.SALON_CITY_REQUIRED);
-    }
+    void submit_missingOptionalFields_stillSucceeds() {
+        User user = newDealerUser("optional");
+        SalonProfileRequest request = completeRequest();
+        request.setAddresses(List.of());
+        request.setAddress(null);
+        request.setCity(null);
+        request.setWorkingHours(null);
+        request.setDescription(null);
 
-    @Test
-    void submit_missingWorkingHours_rejected() {
-        User user = newDealerUser("nohours");
-        submitAndExpect(user, r -> r.setWorkingHours(null), ErrorCode.SALON_HOURS_REQUIRED);
-    }
+        DealerSalonResponse response = dealerSalonService.submit(user.getId(), request);
 
-    @Test
-    void submit_missingDescription_rejected() {
-        User user = newDealerUser("nodesc");
-        submitAndExpect(user, r -> r.setDescription(null), ErrorCode.SALON_DESCRIPTION_REQUIRED);
+        assertEquals(SalonStatus.PENDING_REVIEW, response.getSalonStatus());
     }
 
     @Test
     void submit_missingLogo_rejected() {
         User user = newDealerUser("nologo");
-        submitAndExpect(user, r -> r.setLogoUrl(null), ErrorCode.SALON_LOGO_REQUIRED);
+        submitAndExpect(user, r -> r.setLogoUrl("   "), ErrorCode.SALON_LOGO_REQUIRED);
     }
 
     @Test
     void submit_missingCover_rejected() {
         User user = newDealerUser("nocover");
-        submitAndExpect(user, r -> r.setCoverPhotoUrls(List.of()), ErrorCode.SALON_COVER_REQUIRED);
+        submitAndExpect(user, r -> {
+            r.setCoverPhotoUrl(null);
+            r.setCoverPhotoUrls(List.of());
+        }, ErrorCode.SALON_COVER_REQUIRED);
     }
 
     @Test

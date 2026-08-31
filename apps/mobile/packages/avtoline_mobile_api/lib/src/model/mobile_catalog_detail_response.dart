@@ -71,6 +71,8 @@ class MobileCatalogDetailResponse {
 
     this.availableByOrder,
 
+    this.customsIncluded,
+
     this.creditAvailable,
 
     this.barterPossible,
@@ -182,6 +184,9 @@ class MobileCatalogDetailResponse {
   @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
   final bool? availableByOrder;
 
+  @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
+  final bool? customsIncluded;
+
   @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
   final bool? creditAvailable;
 
@@ -260,6 +265,7 @@ class MobileCatalogDetailResponse {
           other.forParts == forParts &&
           other.vinVerified == vinVerified &&
           other.availableByOrder == availableByOrder &&
+          other.customsIncluded == customsIncluded &&
           other.creditAvailable == creditAvailable &&
           other.barterPossible == barterPossible &&
           other.sellerType == sellerType &&
@@ -305,6 +311,7 @@ class MobileCatalogDetailResponse {
       forParts.hashCode +
       vinVerified.hashCode +
       availableByOrder.hashCode +
+      customsIncluded.hashCode +
       creditAvailable.hashCode +
       barterPossible.hashCode +
       sellerType.hashCode +

@@ -33,35 +33,19 @@ import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { validateImageFile } from '@cars/shared/media';
 import { CityGridPicker } from '@/modules/dashboard/components/create-listing/CityGridPicker';
-import { isValidOptionalEmail } from '@/modules/dashboard/components/create-listing/listingFormSchema';
 import { writeSalonPreviewDraft } from '@/modules/dashboard/services/salonPreviewDraft';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
+import {
+  TAGLINE_MAX,
+  firstMissingRequiredField,
+  toPayload,
+  validateSalonFields,
+  type FormState,
+} from './salonFormUtils';
 
 const MAX_COVERS = 5;
 
 type SalonAction = 'draft' | 'submit' | 'activate' | 'deactivate';
-
-type FormState = {
-  companyName: string;
-  description: string;
-  logoUrl: string;
-  coverPhotoUrls: string[];
-  website: string;
-  address: string;
-  addresses: string[];
-  city: string;
-  phone: string;
-  email: string;
-  whatsapp: string;
-  workingHours: string;
-  businessRegNo: string;
-  taxId: string;
-  documents: string[];
-  offersFinancing: boolean;
-  offersTradeIn: boolean;
-  offersWarranty: boolean;
-  offersTestDrive: boolean;
-};
 
 function resolveCoverUrls(p?: SalonProfileData | null): string[] {
   const fromList = (p?.coverPhotoUrls ?? [])
@@ -86,6 +70,7 @@ function fromProfile(p?: SalonProfileData | null, fallbackName = ''): FormState 
   return {
     companyName: p?.companyName ?? fallbackName,
     description: p?.description ?? '',
+    tagline: p?.tagline ?? '',
     logoUrl: p?.logoUrl ?? '',
     coverPhotoUrls: resolveCoverUrls(p),
     website: p?.website ?? '',
@@ -104,85 +89,6 @@ function fromProfile(p?: SalonProfileData | null, fallbackName = ''): FormState 
     offersWarranty: Boolean(p?.offersWarranty),
     offersTestDrive: Boolean(p?.offersTestDrive),
   };
-}
-
-function toPayload(form: FormState) {
-  const covers = form.coverPhotoUrls.filter(Boolean);
-  const addresses = form.addresses.filter(Boolean);
-  return {
-    companyName: form.companyName.trim() || undefined,
-    description: form.description.trim() || undefined,
-    logoUrl: form.logoUrl || undefined,
-    coverPhotoUrl: covers[0] || undefined,
-    coverPhotoUrls: covers,
-    website: form.website.trim() || undefined,
-    address: addresses[0] || undefined,
-    addresses,
-    city: form.city.trim() || undefined,
-    phone: form.phone.trim() || undefined,
-    email: form.email.trim() || undefined,
-    whatsapp: form.whatsapp.trim() || undefined,
-    workingHours: form.workingHours.trim() || undefined,
-    businessRegNo: form.businessRegNo.trim() || undefined,
-    taxId: form.taxId.trim() || undefined,
-    // Preserve verification docs (no longer edited in UI)
-    documents: form.documents,
-    offersFinancing: form.offersFinancing,
-    offersTradeIn: form.offersTradeIn,
-    offersWarranty: form.offersWarranty,
-    offersTestDrive: form.offersTestDrive,
-  };
-}
-
-/**
- * Returns an i18n error key per missing required field (not just the first), so the whole
- * form lights up at once instead of a one-at-a-time reveal across repeated submit attempts.
- * Logo/cover may be staged (picked but not yet uploaded) — `hasPendingLogo`/`hasPendingCover`
- * count those as present, since the actual upload only runs on submit.
- */
-function validateSalonFields(
-  form: FormState,
-  hasPendingLogo = false,
-  hasPendingCover = false,
-): Partial<Record<keyof FormState, TranslationKey>> {
-  const errors: Partial<Record<keyof FormState, TranslationKey>> = {};
-  if (!form.companyName.trim()) errors.companyName = 'error.salon.company_required';
-  if (form.addresses.filter(Boolean).length === 0) errors.addresses = 'error.salon.address_required';
-  if (!form.city.trim()) errors.city = 'error.salon.city_required';
-  if (!form.workingHours.trim()) errors.workingHours = 'error.salon.hours_required';
-  if (!form.description.trim()) errors.description = 'error.salon.description_required';
-  if (!isValidOptionalEmail(form.email)) errors.email = 'error.salon.email_invalid';
-  if (!form.logoUrl.trim() && !hasPendingLogo) errors.logoUrl = 'error.salon.logo_required';
-  if (form.coverPhotoUrls.length === 0 && !hasPendingCover) errors.coverPhotoUrls = 'error.salon.cover_required';
-  return errors;
-}
-
-/** Returns i18n error key for first missing required field, or null if complete. */
-interface MissingRequiredField {
-  field: keyof FormState;
-  message: TranslationKey;
-}
-
-/** Which field is missing, not just a translation key — lets the caller surface the error
- * right on that field (and scroll to it) instead of only a page-level message the dealer
- * has to go hunting for, which from the "Aktiv et" button (its own card, well above the
- * long form) reads as the click having done nothing at all. */
-function firstMissingRequiredField(
-  form: FormState,
-  hasPendingLogo = false,
-  hasPendingCover = false,
-): MissingRequiredField | null {
-  if (!form.companyName.trim()) return { field: 'companyName', message: 'error.salon.company_required' };
-  if (form.addresses.filter(Boolean).length === 0) return { field: 'addresses', message: 'error.salon.address_required' };
-  if (!form.city.trim()) return { field: 'city', message: 'error.salon.city_required' };
-  // Phone/WhatsApp are optional extra contact numbers, not required for activation — the
-  // public salon page falls back to the account's login phone (see backend
-  // DealerSalonResponse.isProfileComplete()). Mirror that here, not a stricter local rule.
-  if (!form.workingHours.trim()) return { field: 'workingHours', message: 'error.salon.hours_required' };
-  if (!form.description.trim()) return { field: 'description', message: 'error.salon.description_required' };
-  if (!form.logoUrl.trim() && !hasPendingLogo) return { field: 'logoUrl', message: 'error.salon.logo_required' };
-  if (form.coverPhotoUrls.length === 0 && !hasPendingCover) return { field: 'coverPhotoUrls', message: 'error.salon.cover_required' };
-  return null;
 }
 
 /** Icon + title (+ optional hint) — same shape for every section so the long form reads as clear steps, not a wall of inputs. */
@@ -320,6 +226,7 @@ export function SalonVerificationView() {
   function openPreview() {
     writeSalonPreviewDraft({
       companyName: form.companyName,
+      tagline: form.tagline,
       description: form.description,
       logoUrl: form.logoUrl,
       coverPhotoUrls: form.coverPhotoUrls,
@@ -408,20 +315,24 @@ export function SalonVerificationView() {
                 isLoading={actionKind === 'activate'}
                 disabled={busy}
                 onClick={() => {
-                  const missing = firstMissingRequiredField({
-                    ...form,
-                    companyName: salon.published?.companyName ?? form.companyName,
-                    addresses: resolveAddresses(salon.published).length
-                      ? resolveAddresses(salon.published)
-                      : form.addresses,
-                    city: salon.published?.city ?? form.city,
-                    workingHours: salon.published?.workingHours ?? form.workingHours,
-                    logoUrl: salon.published?.logoUrl ?? form.logoUrl,
-                    coverPhotoUrls: resolveCoverUrls(salon.published).length
-                      ? resolveCoverUrls(salon.published)
-                      : form.coverPhotoUrls,
-                    description: salon.published?.description ?? form.description,
-                  });
+                  const missing = firstMissingRequiredField(
+                    {
+                      ...form,
+                      companyName: salon.published?.companyName ?? form.companyName,
+                      addresses: resolveAddresses(salon.published).length
+                        ? resolveAddresses(salon.published)
+                        : form.addresses,
+                      city: salon.published?.city ?? form.city,
+                      workingHours: salon.published?.workingHours ?? form.workingHours,
+                      logoUrl: salon.published?.logoUrl ?? form.logoUrl,
+                      coverPhotoUrls: resolveCoverUrls(salon.published).length
+                        ? resolveCoverUrls(salon.published)
+                        : form.coverPhotoUrls,
+                      description: salon.published?.description ?? form.description,
+                    },
+                    logoUploadRef.current?.hasPending() ?? false,
+                    coverUploadRef.current?.hasPending() ?? false,
+                  );
                   if (missing) {
                     setActionError(t(missing.message));
                     setFieldErrors((prev) => ({ ...prev, [missing.field]: missing.message }));
@@ -495,8 +406,8 @@ export function SalonVerificationView() {
               if (busy) return;
               const errors = validateSalonFields(
                 form,
-                logoUploadRef.current?.hasPending(),
-                coverUploadRef.current?.hasPending(),
+                logoUploadRef.current?.hasPending() ?? false,
+                coverUploadRef.current?.hasPending() ?? false,
               );
               if (Object.keys(errors).length > 0) {
                 setFieldErrors(errors);
@@ -531,22 +442,29 @@ export function SalonVerificationView() {
                 title={t('dash.salon.section.basic')}
                 hint={t('dash.salon.section.basicHint')}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  label={t('dash.salon.form.companyName')}
-                  value={form.companyName}
-                  error={fieldErrors.companyName && t(fieldErrors.companyName)}
-                  onChange={(e) => setField('companyName', e.target.value)}
-                  required
-                  disabled={!canEdit}
-                />
-                <Input
-                  label={t('dash.verify.form.taxId')}
-                  value={form.taxId}
-                  onChange={(e) => setField('taxId', e.target.value)}
-                  disabled={!canEdit}
-                />
-              </div>
+              <Input
+                label={t('dash.salon.form.companyName')}
+                value={form.companyName}
+                error={fieldErrors.companyName && t(fieldErrors.companyName)}
+                onChange={(e) => setField('companyName', e.target.value)}
+                required
+                disabled={!canEdit}
+              />
+              <Input
+                label={t('dash.salon.form.tagline')}
+                value={form.tagline}
+                hint={t('dash.salon.form.taglineHint')}
+                error={fieldErrors.tagline && t(fieldErrors.tagline)}
+                onChange={(e) => setField('tagline', e.target.value)}
+                maxLength={TAGLINE_MAX}
+                disabled={!canEdit}
+              />
+              <Input
+                label={t('dash.verify.form.taxId')}
+                value={form.taxId}
+                onChange={(e) => setField('taxId', e.target.value)}
+                disabled={!canEdit}
+              />
             </section>
 
             <section className="space-y-4 border-t border-gray-100 pt-6">
@@ -561,6 +479,7 @@ export function SalonVerificationView() {
                     {t('dash.salon.form.logo')}
                     <span className="ml-1 text-red-500">*</span>
                   </p>
+                  <p className="text-xs text-gray-500">{t('dash.salon.form.logoHint')}</p>
                   <FileUpload
                     ref={logoUploadRef}
                     deferUpload
@@ -641,7 +560,6 @@ export function SalonVerificationView() {
                 error={fieldErrors.description && t(fieldErrors.description)}
                 onChange={(e) => setField('description', e.target.value)}
                 rows={4}
-                required
                 disabled={!canEdit}
                 maxLength={4000}
               />
@@ -656,7 +574,7 @@ export function SalonVerificationView() {
               <div className="space-y-4 rounded-xl border border-gray-100 bg-gray-50/50 p-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-gray-700">
-                    {t('dealer.city')} <span className="text-red-500">*</span>
+                    {t('dealer.city')}
                   </label>
                   <CityGridPicker
                     value={form.city}
@@ -666,7 +584,7 @@ export function SalonVerificationView() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-gray-700">
-                    {t('dash.verify.form.address')} <span className="text-red-500">*</span>
+                    {t('dash.verify.form.address')}
                   </label>
                   <p className="text-xs text-gray-500">{t('dash.salon.form.addressHint')}</p>
                   <AddressChipInput
@@ -722,7 +640,7 @@ export function SalonVerificationView() {
                 />
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-gray-700">
-                    {t('dash.salon.form.hours')} <span className="text-red-500">*</span>
+                    {t('dash.salon.form.hours')}
                   </label>
                   <WorkingHoursPicker
                     value={form.workingHours}

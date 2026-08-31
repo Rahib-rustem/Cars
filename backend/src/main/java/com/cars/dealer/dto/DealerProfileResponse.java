@@ -19,6 +19,7 @@ public class DealerProfileResponse {
     private Long id;
     private String companyName;
     private String description;
+    private String tagline;
     private String logoUrl;
     private String coverPhotoUrl;
     private List<String> coverPhotoUrls;
@@ -43,6 +44,7 @@ public class DealerProfileResponse {
                 .id(dealer.getId())
                 .companyName(dealer.getCompanyName())
                 .description(dealer.getDescription())
+                .tagline(dealer.getTagline())
                 .logoUrl(dealer.getLogoUrl())
                 .coverPhotoUrl(dealer.getCoverPhotoUrl())
                 .coverPhotoUrls(dealer.getCoverPhotoUrls())

@@ -57,6 +57,7 @@ export interface ListingFormState {
   hasShowroom:      boolean;
   vinVerified:      boolean;
   availableByOrder: boolean;
+  customsIncluded: boolean | null;
   creditAvailable:  boolean;
   barterPossible:   boolean;
 
@@ -75,7 +76,7 @@ export const EMPTY_FORM: ListingFormState = {
   hasHit: false, painted: false, forParts: false,
   contactName: '', contactPhone: '', contactEmail: '',
   isOfficial: false, hasShowroom: false, vinVerified: false,
-  availableByOrder: false, creditAvailable: false, barterPossible: false,
+  availableByOrder: false, customsIncluded: null, creditAvailable: false, barterPossible: false,
   imageUrls: [], videoUrl: '',
 };
 
@@ -119,6 +120,7 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     hasShowroom:      f.hasShowroom,
     vinVerified:      false,
     availableByOrder: f.availableByOrder,
+    customsIncluded:  f.availableByOrder ? f.customsIncluded : null,
     creditAvailable:  f.creditAvailable,
     barterPossible:   f.barterPossible,
     hasHit:   f.hasHit,
@@ -213,6 +215,7 @@ export function validateStep2(f: ListingFormState): string[] {
     errors.push('contactNameProfane');
   }
   if (!normalizeAzPhone(f.contactPhone)) errors.push('contactPhone');
+  if (f.availableByOrder && f.customsIncluded == null) errors.push('customs');
   return errors;
 }
 

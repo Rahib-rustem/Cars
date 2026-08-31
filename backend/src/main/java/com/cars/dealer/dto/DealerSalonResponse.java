@@ -94,6 +94,7 @@ public class DealerSalonResponse {
         return SalonProfileData.builder()
                 .companyName(dealer.getCompanyName())
                 .description(dealer.getDescription())
+                .tagline(dealer.getTagline())
                 .logoUrl(dealer.getLogoUrl())
                 .coverPhotoUrl(covers.isEmpty() ? null : covers.get(0))
                 .coverPhotoUrls(covers)
@@ -120,15 +121,9 @@ public class DealerSalonResponse {
 
     public static boolean isProfileComplete(SalonProfileData profile) {
         if (profile == null) return false;
-        boolean hasAddress = (profile.getAddresses() != null && !profile.getAddresses().isEmpty())
-                || hasText(profile.getAddress());
-        // Phone/WhatsApp are optional extra contact numbers — see publishedFrom()'s
-        // login-phone fallback — so completeness doesn't require them.
+        // Company name, logo and at least one cover are required so the public
+        // card is never a blank placeholder. Address, hours and description stay optional.
         return hasText(profile.getCompanyName())
-                && hasAddress
-                && hasText(profile.getCity())
-                && hasText(profile.getWorkingHours())
-                && hasText(profile.getDescription())
                 && hasText(profile.getLogoUrl())
                 && hasCover(profile);
     }

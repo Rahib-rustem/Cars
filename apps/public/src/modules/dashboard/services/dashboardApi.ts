@@ -119,8 +119,10 @@ export const dashboardApi = {
     notes: string;
     businessType: DealerBusinessType;
     officialRequested?: boolean;
+    operatesSalon: boolean;
     makes: string[];
-    documents: string[];
+    whatsapp: string;
+    documents?: string[];
   }): Promise<ImporterApplication> {
     return apiClient.post<ImporterApplication>('/dealers/me/importer-application', data).then((r) => r.data);
   },

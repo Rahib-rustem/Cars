@@ -68,6 +68,16 @@ void main() {
       // TODO
     });
 
+    // bool officialRequested
+    test('to test the property `officialRequested`', () async {
+      // TODO
+    });
+
+    // bool operatesSalon
+    test('to test the property `operatesSalon`', () async {
+      // TODO
+    });
+
     // List<String> documents
     test('to test the property `documents`', () async {
       // TODO
@@ -105,6 +115,11 @@ void main() {
 
     // String applicantEmail
     test('to test the property `applicantEmail`', () async {
+      // TODO
+    });
+
+    // String whatsapp
+    test('to test the property `whatsapp`', () async {
       // TODO
     });
   });
