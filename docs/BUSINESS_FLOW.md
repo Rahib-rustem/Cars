@@ -84,8 +84,7 @@ Strategiya sənədindəki «proqram pauzadadır» qeydi bu flag-lərdən geridə
 | Sahə | Məcburi | Qeyd |
 |---|---|---|
 | Fəaliyyət növü (`operatesSalon`) | Bəli | «Fiziki salonum var» / «Fiziki salonum yoxdur». Elan nişanına təsir etmir — yalnız profil məlumatı. Profil addımını atlamır. |
-| Rəsmi diler (`officialRequested`) | Xeyr | Checkbox. İşarələnəndə markalar məcburidir. |
-| Rəsmi markalar | Rəsmi seçilibsə | Təsdiqdən sonra `OFFICIAL_REPRESENTATIVE` qrant |
+| Rəsmi diler (`officialRequested`) | Xeyr | Checkbox. İşarələnəndə diler rəsmi distribütor kimi qeyd olunur. Marka seçimi tələb olunmur — təsdiqdən sonra bütün stok elanları «Rəsmi» nişanı alır. |
 | Şirkət adı | Bəli | |
 | VÖEN | Bəli | |
 | Veb sayt | Xeyr | |
@@ -136,7 +135,7 @@ Təsdiqdən sonra web `authApi.me()` çağırır ki, JWT-də `DEALER` + `dealerI
 3. Profil seed: website, notes→description, whatsapp (boşdursa), `salonStatus` NONE→**DRAFT**
 4. Verification sidecar: VÖEN, köhnə sənədlər
 5. Rol `BUYER` → `DEALER`
-6. `officialRequested` isə hər markaya `OFFICIAL_REPRESENTATIVE` + `ACTIVE`
+6. `officialRequested` isə `dealer.officialRepresentative = true` təyin olunur (bütün stok elanları avtomatik Rəsmi çıxır)
 7. Bildiriş `businessApplicationApproved`
 
 **Etmədiyi:** public profili açmır, elan hüququnu «canlı diler» etmir.

@@ -99,6 +99,11 @@ public class Dealer {
     @Builder.Default
     private DealerBusinessType businessType = DealerBusinessType.SHOWROOM;
 
+    /** Official distributor / representative status. Stamps isOfficial = true on all in-stock listings. */
+    @Column(name = "official_representative", nullable = false)
+    @Builder.Default
+    private boolean officialRepresentative = false;
+
     /** Optional physical location. Does not gate the Salon listing chip. */
     @Column(name = "operates_salon", nullable = false)
     @Builder.Default

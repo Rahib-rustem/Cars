@@ -43,11 +43,13 @@ class MobileCatalogDetailResponseTest {
                 .priceCurrency(PriceCurrency.AZN)
                 .price(BigDecimal.valueOf(25000))
                 .isOfficial(true)
+                .dealerOfficialRepresentative(true)
                 .build();
 
         MobileCatalogDetailResponse mapped = MobileCatalogDetailResponse.from(source);
 
         assertThat(mapped.isOfficial()).isTrue();
+        assertThat(mapped.dealerOfficialRepresentative()).isTrue();
     }
 
     /** The mobile detail page had no way to tell a SOLD listing from a live one — it rendered

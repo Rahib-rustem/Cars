@@ -206,9 +206,9 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                   )}
                 </div>
 
-                {(dealer.tagline?.trim() || dealer.description) && (
+                {((!dealer.officialRepresentative && dealer.tagline?.trim()) || dealer.description) && (
                   <div className="border-t border-gray-100 pt-5">
-                    {dealer.tagline?.trim() ? (
+                    {!dealer.officialRepresentative && dealer.tagline?.trim() ? (
                       <p className="text-sm font-semibold text-gray-900">{dealer.tagline.trim()}</p>
                     ) : (
                       <h2 className="text-sm font-semibold text-gray-900">{t('dealer.about')}</h2>

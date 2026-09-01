@@ -12,6 +12,7 @@ final class DealerSummary {
     this.address,
     this.city,
     this.verified = false,
+    this.officialRepresentative = false,
     this.activeListingCount = 0,
   });
 
@@ -24,5 +25,6 @@ final class DealerSummary {
   final String? address;
   final String? city;
   final bool verified;
+  final bool officialRepresentative;
   final int activeListingCount;
 }

@@ -193,6 +193,11 @@ void main() {
       // TODO
     });
 
+    // bool dealerOfficialRepresentative
+    test('to test the property `dealerOfficialRepresentative`', () async {
+      // TODO
+    });
+
     // bool isOfficial
     test('to test the property `isOfficial`', () async {
       // TODO

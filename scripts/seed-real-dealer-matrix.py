@@ -135,7 +135,7 @@ def parse_salon_page(path: str) -> dict[str, Any]:
         raise RuntimeError(f"Incomplete salon page {path}: title={bool(title)} logo={bool(logo)} covers={len(covers)}")
     return {
         "path": path,
-        "companyName": clean_text(title.group(1)),
+        "companyName": clean_text(title.group(1)).replace("– İkinci əl", "").replace("- İkinci əl", "").strip(),
         "address": clean_text(location.group(1)) if location else "Bakı",
         "city": "Bakı",
         "logoUrl": html_lib.unescape(logo.group(1).strip().strip("\"'")),
@@ -152,7 +152,7 @@ DEALERS: list[dict[str, Any]] = [
         "sourcePath": "/avtosalonlar/avtosalon-otokoc-azerbaijan",
         "operatesSalon": True,
         "official": True,
-        "tagline": "İkinci əl avtomobil",
+        "tagline": "",
         "phone": "+994509903201",
         "email": "seed.otokoc@avtoline.az.local",
         "firstName": "Orxan",
@@ -262,7 +262,6 @@ class SeedApi(imp.ApiClient):
 
 
 KEEP_COMPANIES = (
-    "Otokoç Azerbaijan – İkinci əl",
     "Otokoç Azerbaijan",
     "Seres Azərbaycan",
     "111 Xəzər",
@@ -470,7 +469,10 @@ def import_listing(
     payload = imp.listing_to_payload(listing, photos)
     payload["dealerId"] = dealer_id
     _, from_abroad = imp.resolve_listing_place(listing.location)
-    payload["availableByOrder"] = True if from_abroad else by_order
+    is_by_order = True if from_abroad else by_order
+    payload["availableByOrder"] = is_by_order
+    if is_by_order:
+        payload["customsIncluded"] = True
     payload["contactName"] = company
     payload["contactPhone"] = phone
     payload["description"] = (payload.get("description") or company)[:400]
@@ -538,6 +540,9 @@ def seed_listings_for(
     phone = spec["phone"]
     used: set[str] = set()
 
+    if spec["official"]:
+        psql(f"UPDATE dealers SET official_representative = true WHERE id = {dealer_id};")
+
     first = import_first_success(
         api,
         dealer_id,
@@ -571,7 +576,7 @@ def seed_listings_for(
         used=used,
     )
 
-    third_expect = "Salon"
+    third_expect = "Rəsmi" if spec["official"] else "Salon"
     import_first_success(
         api,
         dealer_id,
@@ -678,7 +683,6 @@ def print_matrix() -> None:
         FROM cars c
         JOIN dealers d ON d.id = c.dealer_id
         WHERE d.company_name IN (
-            'Otokoç Azerbaijan – İkinci əl',
             'Otokoç Azerbaijan',
             'Seres Azərbaycan',
             '111 Xəzər',

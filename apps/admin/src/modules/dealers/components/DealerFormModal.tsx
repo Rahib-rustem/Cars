@@ -130,6 +130,7 @@ interface FormState {
   offersTestDrive: boolean;
   taxId: string;
   businessRegNo: string;
+  officialRepresentative: boolean;
 }
 
 const EMPTY: FormState = {
@@ -157,6 +158,7 @@ const EMPTY: FormState = {
   offersTestDrive: false,
   taxId: '',
   businessRegNo: '',
+  officialRepresentative: false,
 };
 
 function coverUrlsFromProfile(
@@ -223,6 +225,7 @@ function dealerToForm(d: AdminDealer): FormState {
     offersTestDrive: Boolean(profile?.offersTestDrive),
     taxId: profile?.taxId ?? '',
     businessRegNo: profile?.businessRegNo ?? '',
+    officialRepresentative: Boolean(d.officialRepresentative),
   };
 }
 
@@ -316,6 +319,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
       offersTestDrive: form.offersTestDrive,
       taxId: form.taxId.trim() || undefined,
       businessRegNo: form.businessRegNo.trim() || undefined,
+      officialRepresentative: form.officialRepresentative,
       ...(form.password ? { password: form.password } : {}),
     };
   }
@@ -466,11 +470,18 @@ export function DealerFormModal({ dealer, onClose }: Props) {
             required={!isEdit}
           />
           {isEdit && (
-            <Checkbox
-              label={t('status.active')}
-              checked={form.enabled}
-              onChange={(e) => setField('enabled', e.target.checked)}
-            />
+            <div className="flex flex-col gap-2 pt-1">
+              <Checkbox
+                label={t('status.active')}
+                checked={form.enabled}
+                onChange={(e) => setField('enabled', e.target.checked)}
+              />
+              <Checkbox
+                label={t('admin.business.officialRequested')}
+                checked={form.officialRepresentative}
+                onChange={(e) => setField('officialRepresentative', e.target.checked)}
+              />
+            </div>
           )}
         </section>
 

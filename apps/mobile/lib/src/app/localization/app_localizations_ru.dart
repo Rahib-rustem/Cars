@@ -343,13 +343,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailOfficialOrderNotice =>
-      'Автомобиля нет в наличии. Официально поставляется под заказ.';
+      'Нет в наличии. Поставляется под заказ официальным представителем.';
 
   @override
-  String get detailCustomsIncluded => 'Таможенная пошлина включена в цену';
+  String get detailOrderNotice =>
+      'Нет в наличии. Поставляется под заказ.';
 
   @override
-  String get detailCustomsNotIncluded => 'Таможенная пошлина не включена в цену';
+  String get detailCustomsIncluded => 'Таможенная пошлина включена';
+
+  @override
+  String get detailCustomsNotIncluded => 'Таможенная пошлина не включена';
 
   @override
   String get detailSellerPrivateFallback => 'Частное лицо';
@@ -361,7 +365,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailOfficialDistributor => 'Официальный представитель';
 
   @override
-  String get dealerCardCta => 'Смотреть профиль';
+  String get dealerCardCta => 'Подробнее';
 
   @override
   String get dealerProfileTitle => 'Профиль дилера';

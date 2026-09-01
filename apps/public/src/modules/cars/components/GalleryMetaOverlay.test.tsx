@@ -30,7 +30,7 @@ describe('GalleryMetaOverlay', () => {
   it('stays a mobile-only top-left overlay and does not show on desktop', () => {
     const { container } = render(<GalleryMetaOverlay viewCount={3} postedAt="Dünən, 09:00" />);
     const overlay = container.firstElementChild;
-    expect(overlay).toHaveClass('left-2', 'top-2', 'lg:hidden', 'py-1');
+    expect(overlay).toHaveClass('left-2', 'top-2', 'hidden', 'max-lg:flex', 'py-1');
     expect(overlay).not.toHaveClass('lg:right-2');
   });
 });

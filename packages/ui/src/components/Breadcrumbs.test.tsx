@@ -266,9 +266,9 @@ describe('Breadcrumbs', () => {
     expect(screen.queryByRole('button', { name: /hidden breadcrumbs/i })).not.toBeInTheDocument();
   });
 
-  /** Laptop/desktop must never engage the collapse, even if a trail were ever measured
-   * as overflowing there — collapsing is a mobile-only affordance. */
-  it('does not collapse on a non-mobile viewport even if the trail overflows', () => {
+  /** Desktop listing detail shares the row with the listing-id chip — collapse when
+   * the full trail would overflow, keeping the year crumb visible at the end. */
+  it('collapses on desktop too when the trail overflows', () => {
     mockMatchMedia(false);
     mockOverflow(1000, 300);
 
@@ -276,11 +276,10 @@ describe('Breadcrumbs', () => {
 
     expect(screen.getAllByRole('link').map((a) => a.textContent)).toEqual([
       'Ana səhifə',
-      'Elanlar',
       'BMW',
       '320',
     ]);
-    expect(screen.queryByRole('button', { name: /hidden breadcrumbs/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /hidden breadcrumbs/i })).toHaveTextContent('Elanlar');
   });
 
   it('re-measures when the trail changes so a short path is not left collapsed', () => {

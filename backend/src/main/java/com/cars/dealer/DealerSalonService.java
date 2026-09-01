@@ -520,8 +520,14 @@ public class DealerSalonService {
     private void syncListingShowroomFlags(Dealer dealer) {
         if (dealer.getSalonStatus() == SalonStatus.ACTIVE) {
             carRepository.markShowroomForDealer(dealer.getId());
+            if (dealer.isOfficialRepresentative()) {
+                carRepository.markOfficialForDealer(dealer.getId());
+            } else {
+                carRepository.clearOfficialForDealer(dealer.getId());
+            }
         } else {
             carRepository.clearShowroomForDealer(dealer.getId());
+            carRepository.clearOfficialForDealer(dealer.getId());
         }
     }
 

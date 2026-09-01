@@ -141,6 +141,7 @@ class _DealerDirectoryScreenState
           return DealerInfoCard(
             companyName: dealer.companyName,
             tagline: dealer.tagline,
+            official: dealer.officialRepresentative,
             logoUrl: dealer.logoUrl,
             address: dealer.address,
             city: dealer.city,

@@ -25,6 +25,10 @@ abstract class _$MobileDealerSummaryResponseCWProxy {
 
   MobileDealerSummaryResponse verified(bool? verified);
 
+  MobileDealerSummaryResponse officialRepresentative(
+    bool? officialRepresentative,
+  );
+
   MobileDealerSummaryResponse activeListingCount(int? activeListingCount);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileDealerSummaryResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -43,6 +47,7 @@ abstract class _$MobileDealerSummaryResponseCWProxy {
     String? city,
     String? slug,
     bool? verified,
+    bool? officialRepresentative,
     int? activeListingCount,
   });
 }
@@ -88,6 +93,11 @@ class _$MobileDealerSummaryResponseCWProxyImpl
       this(verified: verified);
 
   @override
+  MobileDealerSummaryResponse officialRepresentative(
+    bool? officialRepresentative,
+  ) => this(officialRepresentative: officialRepresentative);
+
+  @override
   MobileDealerSummaryResponse activeListingCount(int? activeListingCount) =>
       this(activeListingCount: activeListingCount);
 
@@ -108,6 +118,7 @@ class _$MobileDealerSummaryResponseCWProxyImpl
     Object? city = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
     Object? verified = const $CopyWithPlaceholder(),
+    Object? officialRepresentative = const $CopyWithPlaceholder(),
     Object? activeListingCount = const $CopyWithPlaceholder(),
   }) {
     return MobileDealerSummaryResponse(
@@ -147,6 +158,11 @@ class _$MobileDealerSummaryResponseCWProxyImpl
           ? _value.verified
           // ignore: cast_nullable_to_non_nullable
           : verified as bool?,
+      officialRepresentative:
+          officialRepresentative == const $CopyWithPlaceholder()
+          ? _value.officialRepresentative
+          // ignore: cast_nullable_to_non_nullable
+          : officialRepresentative as bool?,
       activeListingCount: activeListingCount == const $CopyWithPlaceholder()
           ? _value.activeListingCount
           // ignore: cast_nullable_to_non_nullable
@@ -179,6 +195,10 @@ MobileDealerSummaryResponse _$MobileDealerSummaryResponseFromJson(
     city: $checkedConvert('city', (v) => v as String?),
     slug: $checkedConvert('slug', (v) => v as String?),
     verified: $checkedConvert('verified', (v) => v as bool?),
+    officialRepresentative: $checkedConvert(
+      'officialRepresentative',
+      (v) => v as bool?,
+    ),
     activeListingCount: $checkedConvert(
       'activeListingCount',
       (v) => (v as num?)?.toInt(),
@@ -199,5 +219,6 @@ Map<String, dynamic> _$MobileDealerSummaryResponseToJson(
   'city': ?instance.city,
   'slug': ?instance.slug,
   'verified': ?instance.verified,
+  'officialRepresentative': ?instance.officialRepresentative,
   'activeListingCount': ?instance.activeListingCount,
 };

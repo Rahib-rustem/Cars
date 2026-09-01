@@ -24,7 +24,7 @@ export function GalleryMetaOverlay({
 }) {
   if (viewCount == null && !postedAt) return null;
   return (
-    <div className={cn('absolute left-2 top-2 z-20 flex lg:hidden', GALLERY_OVERLAY_PILL)}>
+    <div className={cn('absolute left-2 top-2 z-20 hidden max-lg:flex', GALLERY_OVERLAY_PILL)}>
       {viewCount != null && (
         <span className="flex items-center gap-1">
           <EyeIcon size={13} className="shrink-0" />

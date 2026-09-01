@@ -20,7 +20,6 @@ public class DealerPublicService {
 
     private final DealerRepository dealerRepository;
     private final CarRepository carRepository;
-    private final DealerBrandAuthorizationRepository dealerBrandAuthorizationRepository;
 
     @Transactional(readOnly = true)
     public Page<DealerPublicResponse> getPublicDealers(String search, Pageable pageable) {
@@ -79,11 +78,7 @@ public class DealerPublicService {
                 .workingHours(dealer.getWorkingHours())
                 .slug(dealer.getSlug())
                 .verified(dealer.isSalonActive())
-                .officialRepresentative(detail && dealerBrandAuthorizationRepository
-                        .existsByDealerIdAndAuthorizationTypeAndStatus(
-                                dealer.getId(),
-                                DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE,
-                                DealerBrandAuthorizationStatus.ACTIVE))
+                .officialRepresentative(dealer.isOfficialRepresentative())
                 .tier(dealer.getTier())
                 .offersFinancing(Boolean.TRUE.equals(dealer.getOffersFinancing()))
                 .offersTradeIn(Boolean.TRUE.equals(dealer.getOffersTradeIn()))

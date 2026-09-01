@@ -275,6 +275,7 @@ class _DetailContent extends StatelessWidget {
           detail: detail,
           price: price,
           originalPrice: originalPrice,
+          isApprox: isApprox,
         ),
         if (detail.dealerSlug?.trim().isNotEmpty ?? false)
           const SizedBox(height: AppSpacing.sm),
@@ -439,11 +440,13 @@ class _PriceSellerCard extends StatelessWidget {
     required this.detail,
     required this.price,
     this.originalPrice,
+    this.isApprox = false,
   });
 
   final CatalogDetail detail;
   final String price;
   final String? originalPrice;
+  final bool isApprox;
 
   @override
   Widget build(BuildContext context) {
@@ -479,35 +482,75 @@ class _PriceSellerCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (detail.availableByOrder) ...[
-                      Flexible(
-                        child: Text(
-                          context.l10n.detailEstimatedPrice,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.labelSmall
-                              ?.copyWith(
-                                color: colors.onSurfaceVariant,
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                        decoration: BoxDecoration(
+                          color: colors.secondaryContainer.withValues(alpha: 0.4),
+                          borderRadius: BorderRadius.circular(AppRadii.sm),
+                          border: Border.all(
+                            color: colors.secondary.withValues(alpha: 0.15),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.schedule_rounded,
+                              size: 12,
+                              color: colors.secondary,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              context.l10n.catalogBadgeAvailableByOrder,
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
                                 fontWeight: FontWeight.w600,
+                                fontSize: 11,
+                                color: colors.secondary,
                               ),
+                            ),
+                            const SizedBox(width: 4),
+                            Tooltip(
+                              message: (detail.isOfficial || detail.dealerOfficialRepresentative)
+                                  ? context.l10n.detailOfficialOrderNotice
+                                  : context.l10n.detailOrderNotice,
+                              triggerMode: TooltipTriggerMode.tap,
+                              child: Icon(
+                                Icons.info_outline_rounded,
+                                size: 13,
+                                color: colors.secondary.withValues(alpha: 0.8),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 1),
+                      const SizedBox(height: 3),
                     ],
-                    Text(
-                      price,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(
-                            color: detail.isSold
-                                ? colors.onSurfaceVariant
-                                : colors.primary,
+                    if (isApprox && !detail.isSold) ...[
+                      Tooltip(
+                        message: context.l10n.detailEstimatedPrice,
+                        triggerMode: TooltipTriggerMode.tap,
+                        child: Text(
+                          price,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                            color: colors.primary,
                             fontWeight: FontWeight.w800,
-                            decoration: detail.isSold
-                                ? TextDecoration.lineThrough
-                                : null,
                           ),
-                    ),
+                        ),
+                      ),
+                    ] else ...[
+                      Text(
+                        price,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          color: detail.isSold ? colors.onSurfaceVariant : colors.primary,
+                          fontWeight: FontWeight.w800,
+                          decoration: detail.isSold ? TextDecoration.lineThrough : null,
+                        ),
+                      ),
+                    ],
                     if (originalPrice != null) ...[
                       const SizedBox(height: 1),
                       Text(
@@ -517,39 +560,6 @@ class _PriceSellerCard extends StatelessWidget {
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: colors.onSurfaceVariant,
                           fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                    if (detail.availableByOrder &&
-                        detail.customsIncluded != null) ...[
-                      const SizedBox(height: AppSpacing.xs),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.info_outline_rounded,
-                            size: 14,
-                            color: colors.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: AppSpacing.xxs),
-                          Expanded(
-                            child: Text(
-                              detail.customsIncluded!
-                                  ? context.l10n.detailCustomsIncluded
-                                  : context.l10n.detailCustomsNotIncluded,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(color: colors.onSurfaceVariant),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                    if (detail.isOfficial && detail.availableByOrder) ...[
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        context.l10n.detailOfficialOrderNotice,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colors.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -775,7 +785,8 @@ class _SellerDealerCardState extends State<_SellerDealerCard> {
     return DealerInfoCard(
       companyName: profile.companyName,
       tagline: profile.tagline,
-      official: widget.official,
+      description: profile.description,
+      official: widget.official || profile.officialRepresentative,
       logoUrl: profile.logoUrl,
       address: profile.address,
       city: profile.city,

@@ -323,34 +323,35 @@ class ImporterApplicationServiceTest {
     }
 
     @Test
-    void submit_officialWithoutMakes_rejected() {
+    void submit_officialWithoutMakes_acceptedAndApproveSetsOfficialRepresentative() {
         User buyer = newBuyer("officialnomakes");
+        User admin = newAdmin("a2c");
 
-        ApiException ex = assertThrows(ApiException.class, () -> importerApplicationService.submit(
-                buyer.getId(), showroomRequest(buyer.getEmail(), List.of(), true)));
+        ImporterApplicationResponse submitted = importerApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail(), List.of(), true));
 
-        assertEquals(ErrorCode.VALIDATION_REQUIRED, ex.getErrorCode());
+        assertTrue(submitted.officialRequested());
+
+        importerApplicationService.approve(submitted.id(), admin);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertTrue(dealer.isOfficialRepresentative(), "dealer gets officialRepresentative = true");
     }
 
     @Test
-    void approve_officialShowroom_grantsOfficialRepresentativeForSubmittedMakes() {
+    void approve_officialShowroom_setsOfficialRepresentative() {
         User buyer = newBuyer("officialmakes");
-        User admin = newAdmin("a2c");
+        User admin = newAdmin("a2d");
         ImporterApplicationResponse submitted = importerApplicationService.submit(
                 buyer.getId(), showroomRequest(buyer.getEmail(), List.of("Changan", "Haval"), true));
 
         assertTrue(submitted.officialRequested());
         assertEquals(DealerBusinessType.SHOWROOM, submitted.businessType());
-        assertEquals(List.of("Changan", "Haval"), submitted.makes());
 
         importerApplicationService.approve(submitted.id(), admin);
 
         Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
-        List<DealerBrandAuthorization> auths = authorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId());
-        assertEquals(2, auths.size());
-        assertTrue(auths.stream().allMatch(a ->
-                a.getAuthorizationType() == DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE
-                        && a.getStatus() == DealerBrandAuthorizationStatus.ACTIVE));
+        assertTrue(dealer.isOfficialRepresentative(), "dealer gets officialRepresentative = true");
     }
 
     @Test

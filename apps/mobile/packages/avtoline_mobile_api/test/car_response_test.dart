@@ -292,6 +292,11 @@ void main() {
       // TODO
     });
 
+    // bool dealerOfficialRepresentative
+    test('to test the property `dealerOfficialRepresentative`', () async {
+      // TODO
+    });
+
     // String dealerPhone
     test('to test the property `dealerPhone`', () async {
       // TODO

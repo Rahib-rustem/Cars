@@ -54,7 +54,7 @@ type VisibleEntry =
 type BreadcrumbHide = 'none' | 'a' | 'b';
 
 function readIsMobile(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
   return window.matchMedia(MOBILE_QUERY).matches;
 }
 
@@ -64,10 +64,9 @@ function longerMiddle(items: BreadcrumbItem[]): 'a' | 'b' {
   return modelLen >= makeLen ? 'b' : 'a';
 }
 
-function defaultHide(items: BreadcrumbItem[], mobile: boolean): BreadcrumbHide {
-  if (!mobile || items.length < 3) return 'none';
-  if (items.length === 3) return 'none';
-  return longerMiddle(items);
+/** Start with the full trail; layout effect collapses only when it does not fit. */
+function defaultHide(_items: BreadcrumbItem[], _mobile: boolean): BreadcrumbHide {
+  return 'none';
 }
 
 function visibleBreadcrumbEntries(
@@ -113,11 +112,9 @@ function BreadcrumbChevron() {
 }
 
 /**
- * On narrow viewports the last crumb (year) always stays in full. Make / model
- * shrink first, keeping a readable prefix. If a long model still leaves no room
- * for the other middle crumb's prefix, the catalog crumb ("Avtomobillər") may
- * shrink a little too. Tapping the truncated crumb swaps which middle label
- * gets the leftover space.
+ * When the trail does not fit (common on listing detail beside the listing-id chip),
+ * shrink make/model first and keep the year crumb at the end. Tapping a truncated
+ * middle crumb swaps which label gets the leftover space.
  */
 export function Breadcrumbs({
   items,
@@ -148,10 +145,6 @@ export function Breadcrumbs({
     const check = () => {
       const mobile = Boolean(mq?.matches);
       setIsMobile(mobile);
-      if (!mobile) {
-        setHide('none');
-        return;
-      }
       if (!full) return;
       const fitsFull = full.scrollWidth <= full.clientWidth + 1;
       if (fitsFull) {

@@ -456,7 +456,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Təxmini qiymət'), findsOneWidget);
+    expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
     expect(find.text('≈ 161.500 ₼'), findsOneWidget);
     expect(find.text('95.000 USD'), findsOneWidget);
     expect(find.text('Sifarişlə'), findsWidgets);
@@ -464,7 +464,7 @@ void main() {
   });
 
   testWidgets(
-    'an official by-order listing keeps estimated price and shows the official order notice',
+    'an official by-order listing keeps estimated price and order badge',
     (tester) async {
       await pumpSeller(
         tester,
@@ -476,19 +476,15 @@ void main() {
           price: 28000,
           currency: 'AZN',
           availableByOrder: true,
+          customsIncluded: true,
           isOfficial: true,
         ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Təxmini qiymət'), findsOneWidget);
+      expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
       expect(find.text('≈ 28.000 ₼'), findsOneWidget);
-      expect(
-        find.text(
-          'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.',
-        ),
-        findsOneWidget,
-      );
+      expect(find.text('Sifarişlə'), findsWidgets);
     },
   );
 
@@ -635,16 +631,17 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
+      expect(find.byIcon(Icons.verified), findsOneWidget);
       expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
-      expect(find.text('Profilə bax'), findsOneWidget);
+      expect(find.text('Daha ətraflı'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('Qiymət razılaşma ilə')).dy,
-        lessThan(tester.getTopLeft(find.text('Profilə bax')).dy),
+        lessThan(tester.getTopLeft(find.text('Daha ətraflı')).dy),
       );
 
-      await tester.ensureVisible(find.text('Profilə bax'));
+      await tester.ensureVisible(find.text('Daha ətraflı'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Profilə bax'));
+      await tester.tap(find.text('Daha ətraflı'));
       await tester.pumpAndSettle();
 
       expect(find.text('dealer-page-avtoline-motors'), findsOneWidget);

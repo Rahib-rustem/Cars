@@ -2500,6 +2500,9 @@
           "dealerVerified" : {
             "type" : "boolean"
           },
+          "dealerOfficialRepresentative" : {
+            "type" : "boolean"
+          },
           "dealerPhone" : {
             "type" : "string"
           },
@@ -3741,6 +3744,9 @@
           "verified" : {
             "type" : "boolean"
           },
+          "officialRepresentative" : {
+            "type" : "boolean"
+          },
           "activeListingCount" : {
             "type" : "integer",
             "format" : "int64"
@@ -3870,23 +3876,23 @@
       "PageMobileDashboardListingResponse" : {
         "type" : "object",
         "properties" : {
-          "totalElements" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
           },
-          "numberOfElements" : {
+          "totalElements" : {
             "type" : "integer",
-            "format" : "int32"
+            "format" : "int64"
           },
           "first" : {
             "type" : "boolean"
           },
           "last" : {
             "type" : "boolean"
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
           },
           "pageable" : {
             "$ref" : "#/components/schemas/PageableObject"
@@ -4013,23 +4019,23 @@
       "PageDashboardInquiryResponse" : {
         "type" : "object",
         "properties" : {
-          "totalElements" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
           },
-          "numberOfElements" : {
+          "totalElements" : {
             "type" : "integer",
-            "format" : "int32"
+            "format" : "int64"
           },
           "first" : {
             "type" : "boolean"
           },
           "last" : {
             "type" : "boolean"
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
           },
           "pageable" : {
             "$ref" : "#/components/schemas/PageableObject"
@@ -4576,6 +4582,9 @@
             "type" : "string"
           },
           "dealerVerified" : {
+            "type" : "boolean"
+          },
+          "dealerOfficialRepresentative" : {
             "type" : "boolean"
           },
           "isOfficial" : {

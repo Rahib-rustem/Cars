@@ -18,6 +18,7 @@ public record MobileDealerSummaryResponse(
         String city,
         String slug,
         boolean verified,
+        boolean officialRepresentative,
         long activeListingCount
 ) {
     public static MobileDealerSummaryResponse from(DealerPublicResponse source) {
@@ -31,6 +32,7 @@ public record MobileDealerSummaryResponse(
                 source.getCity(),
                 source.getSlug(),
                 source.isVerified(),
+                source.isOfficialRepresentative(),
                 source.getActiveListingCount()
         );
     }

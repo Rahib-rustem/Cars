@@ -249,6 +249,7 @@ export interface Car {
   dealerName: string | null;
   dealerSlug: string | null;
   dealerVerified: boolean | null;
+  dealerOfficialRepresentative?: boolean | null;
   dealerPhone: string | null;
 
   // Private seller
@@ -358,6 +359,8 @@ export interface Dealer {
   workingHours: string | null;
   slug: string | null;
   verified: boolean;
+  /** Official distributor / representative status */
+  officialRepresentative?: boolean;
   tier: DealerTier;
   offersFinancing: boolean;
   offersTradeIn: boolean;
@@ -718,6 +721,7 @@ export interface AdminDealer {
   slug: string | null;
   verified: boolean;
   businessType: DealerBusinessType;
+  officialRepresentative?: boolean;
   tier: DealerTier;
   salonStatus?: SalonStatus;
   profileChangeStatus?: ProfileChangeStatus;

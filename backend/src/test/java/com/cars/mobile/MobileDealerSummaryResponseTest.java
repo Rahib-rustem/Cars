@@ -21,6 +21,7 @@ class MobileDealerSummaryResponseTest {
                 .city("Bakı")
                 .slug("avtoline-motors")
                 .verified(true)
+                .officialRepresentative(true)
                 .activeListingCount(8L)
                 .build();
 
@@ -34,6 +35,7 @@ class MobileDealerSummaryResponseTest {
         assertThat(mapped.city()).isEqualTo("Bakı");
         assertThat(mapped.slug()).isEqualTo("avtoline-motors");
         assertThat(mapped.verified()).isTrue();
+        assertThat(mapped.officialRepresentative()).isTrue();
         assertThat(mapped.activeListingCount()).isEqualTo(8L);
     }
 

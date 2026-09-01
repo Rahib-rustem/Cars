@@ -72,9 +72,6 @@ public class ImporterApplicationService {
         List<String> makes = request.makes() == null
                 ? List.of()
                 : request.makes().stream().map(String::trim).filter(s -> !s.isEmpty()).distinct().toList();
-        if (officialRequested && makes.isEmpty()) {
-            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
-        }
         if (!officialRequested) {
             makes = List.of();
         }
@@ -155,6 +152,7 @@ public class ImporterApplicationService {
         }
         dealer.setBusinessType(DealerBusinessType.SHOWROOM);
         dealer.setOperatesSalon(application.isOperatesSalon());
+        dealer.setOfficialRepresentative(application.isOfficialRequested());
         dealer.setCompanyName(application.getCompanyName());
         if (dealer.getSlug() == null || dealer.getSlug().isBlank()) {
             dealer.setSlug(slugService.generateDealerSlug(dealer.getCompanyName(), dealer.getId()));

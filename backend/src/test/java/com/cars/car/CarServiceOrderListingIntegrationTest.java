@@ -278,4 +278,37 @@ class CarServiceOrderListingIntegrationTest {
         assertTrue(Boolean.TRUE.equals(inStock.getHasShowroom()),
                 "live importer in-stock listing is a Salon listing");
     }
+
+    @Test
+    void officialDealer_inStockListing_stampsBothOfficialAndShowroom() {
+        User user = newDealerUser();
+        Dealer dealer = newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        dealer.setOfficialRepresentative(true);
+        dealerRepository.save(dealer);
+
+        CreateCarRequest request = orderRequest("BMW");
+        request.setAvailableByOrder(false);
+        CarResponse created = carService.createCar(request, user.getId());
+
+        assertFalse(Boolean.TRUE.equals(created.getAvailableByOrder()));
+        assertTrue(Boolean.TRUE.equals(created.getIsOfficial()), "in-stock listing of official dealer is official");
+        assertTrue(Boolean.TRUE.equals(created.getHasShowroom()), "in-stock listing also gets Salon stamp");
+    }
+
+    @Test
+    void officialDealer_byOrderListing_stampsOrder_andNotOfficial() {
+        User user = newDealerUser();
+        Dealer dealer = newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        dealer.setOfficialRepresentative(true);
+        dealerRepository.save(dealer);
+
+        CreateCarRequest request = orderRequest("BMW");
+        request.setAvailableByOrder(true);
+        request.setCustomsIncluded(true);
+        CarResponse created = carService.createCar(request, user.getId());
+
+        assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()));
+        assertFalse(Boolean.TRUE.equals(created.getIsOfficial()), "by-order listing is never marked official");
+        assertFalse(Boolean.TRUE.equals(created.getHasShowroom()), "by-order listing never gets Salon stamp");
+    }
 }

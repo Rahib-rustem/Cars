@@ -745,14 +745,20 @@ abstract class AppLocalizations {
   /// No description provided for @detailEstimatedPrice.
   ///
   /// In az, this message translates to:
-  /// **'Təxmini qiymət'**
+  /// **'Təxmin edilən qiymət'**
   String get detailEstimatedPrice;
 
   /// No description provided for @detailOfficialOrderNotice.
   ///
   /// In az, this message translates to:
-  /// **'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.'**
+  /// **'Stokda yoxdur. Rəsmi nümayəndəlik tərəfindən sifarişlə gətirilir.'**
   String get detailOfficialOrderNotice;
+
+  /// No description provided for @detailOrderNotice.
+  ///
+  /// In az, this message translates to:
+  /// **'Stokda yoxdur. Sifarişlə gətirilir.'**
+  String get detailOrderNotice;
 
   /// No description provided for @detailCustomsIncluded.
   ///

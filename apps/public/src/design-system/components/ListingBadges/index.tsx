@@ -66,9 +66,9 @@ export function ListingDetailBadges({ car }: DetailBadgesProps) {
     <ListingFeatureBadges
       car={{
         ...car,
-        // Salon and Sifarişlə are suppressed here — Sifarişlə lives on the photo & price block.
-        // In-stock official keeps Rəsmi; by-order suppresses both Rəsmi and Salon.
-        isOfficial: !car.availableByOrder && Boolean(car.isOfficial),
+        // Official identity lives on the dealer card (SalonInfoCard) rather than
+        // a duplicate badge under the price block.
+        isOfficial: false,
         hasShowroom: false,
         availableByOrder: false,
         dealerVerified: false,

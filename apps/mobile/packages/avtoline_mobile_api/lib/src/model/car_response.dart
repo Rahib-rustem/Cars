@@ -133,6 +133,8 @@ class CarResponse {
 
     this.dealerVerified,
 
+    this.dealerOfficialRepresentative,
+
     this.dealerPhone,
 
     this.ownerId,
@@ -319,6 +321,13 @@ class CarResponse {
   @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
   final bool? dealerVerified;
 
+  @JsonKey(
+    name: r'dealerOfficialRepresentative',
+    required: false,
+    includeIfNull: false,
+  )
+  final bool? dealerOfficialRepresentative;
+
   @JsonKey(name: r'dealerPhone', required: false, includeIfNull: false)
   final String? dealerPhone;
 
@@ -401,6 +410,7 @@ class CarResponse {
           other.dealerName == dealerName &&
           other.dealerSlug == dealerSlug &&
           other.dealerVerified == dealerVerified &&
+          other.dealerOfficialRepresentative == dealerOfficialRepresentative &&
           other.dealerPhone == dealerPhone &&
           other.ownerId == ownerId &&
           other.ownerName == ownerName &&
@@ -468,6 +478,7 @@ class CarResponse {
       dealerName.hashCode +
       dealerSlug.hashCode +
       dealerVerified.hashCode +
+      dealerOfficialRepresentative.hashCode +
       dealerPhone.hashCode +
       ownerId.hashCode +
       ownerName.hashCode +

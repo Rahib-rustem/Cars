@@ -20,8 +20,8 @@ function renderDetail(
 }
 
 describe('ListingDetailBadges', () => {
-  it('keeps Rəsmi on an official in-stock listing and never shows Salon in the header', () => {
-    renderDetail({
+  it('suppresses Rəsmi and Salon in the sidebar badges — official identity lives on the dealer card', () => {
+    const { container } = renderDetail({
       isOfficial: true,
       dealerVerified: true,
       availableByOrder: false,
@@ -33,12 +33,13 @@ describe('ListingDetailBadges', () => {
       forParts: true,
     });
 
-    expect(screen.getByText(az['badge.official'])).toBeInTheDocument();
+    expect(screen.queryByText(az['badge.official'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['badge.showroom'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['badge.order'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['badge.barter'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['badge.credit'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['badge.accidentDamaged'])).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('suppresses Sifarişlə and Rəsmi in the sidebar badges when an official dealer lists by order', () => {

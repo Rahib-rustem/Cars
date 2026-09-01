@@ -81,6 +81,7 @@ public class CarResponse {
     private String dealerName;
     private String dealerSlug;
     private Boolean dealerVerified;
+    private Boolean dealerOfficialRepresentative;
     private String dealerPhone;
 
     private Long ownerId;
@@ -182,6 +183,7 @@ public class CarResponse {
                 // Live dealer identity for the listing-detail dealer card. Salon chip itself
                 // keys off hasShowroom (in-stock + isSalonActive), not this field.
                 .dealerVerified(car.getDealer() != null ? car.getDealer().isSalonActive() : null)
+                .dealerOfficialRepresentative(car.getDealer() != null ? car.getDealer().isOfficialRepresentative() : null)
                 .dealerPhone(car.getDealer() != null ? car.getDealer().getPhone() : null)
                 .ownerId(car.getOwner() != null ? car.getOwner().getId() : null)
                 .ownerName(car.getOwner() != null

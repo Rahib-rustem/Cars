@@ -4,9 +4,6 @@ import com.cars.ai.ListingModerationService;
 import com.cars.common.SlugService;
 import com.cars.content.FrontendRevalidateService;
 import com.cars.dealer.Dealer;
-import com.cars.dealer.DealerBrandAuthorizationRepository;
-import com.cars.dealer.DealerBrandAuthorizationStatus;
-import com.cars.dealer.DealerBrandAuthorizationType;
 import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.DealerRepository;
 import com.cars.common.ApiErrors;
@@ -40,7 +37,6 @@ public class CarService {
 
     private final CarRepository carRepository;
     private final DealerRepository dealerRepository;
-    private final DealerBrandAuthorizationRepository dealerBrandAuthorizationRepository;
     private final UserRepository userRepository;
     private final CarMediaRepository carMediaRepository;
     private final MediaService mediaService;
@@ -341,7 +337,7 @@ public class CarService {
                 .contactEmail(trimToNull(request.getContactEmail()))
                 .mobileSubmissionUserId(mobileSubmissionUserId)
                 .mobileSubmissionKey(mobileSubmissionKey)
-                .isOfficial(isOfficialDealerListing(dealer, request.getMake()))
+                .isOfficial(isOfficialDealerListing(dealer, byOrder))
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
                 .availableByOrder(byOrder)
@@ -464,7 +460,7 @@ public class CarService {
         }
         car.setContactPhone(dealer != null ? resolveDealerContactPhone(dealer) : trimToNull(request.getContactPhone()));
         car.setContactEmail(trimToNull(request.getContactEmail()));
-        car.setIsOfficial(isOfficialDealerListing(dealer, request.getMake()));
+        car.setIsOfficial(isOfficialDealerListing(dealer, byOrder));
         car.setHasShowroom(salonShowroomFlag(dealer, byOrder));
         // Ignore client vinVerified — sellers cannot self-assert; keep existing admin/system flag.
         car.setAvailableByOrder(byOrder);
@@ -512,19 +508,8 @@ public class CarService {
         return !byOrder && dealer != null && dealer.isSalonActive();
     }
 
-    private boolean isOfficialDealerListing(Dealer dealer, String make) {
-        if (dealer == null || make == null) {
-            return false;
-        }
-        if (!dealer.isSalonActive()) {
-            return false;
-        }
-        return dealerBrandAuthorizationRepository.existsByDealerIdAndMakeIgnoreCaseAndAuthorizationTypeAndStatus(
-                dealer.getId(),
-                make.trim(),
-                DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE,
-                DealerBrandAuthorizationStatus.ACTIVE
-        );
+    private static boolean isOfficialDealerListing(Dealer dealer, boolean byOrder) {
+        return !byOrder && dealer != null && dealer.isOfficialRepresentative() && dealer.isSalonActive();
     }
 
     /** Sifarişlə is a per-listing tick for every live dealer — never inferred from type. */

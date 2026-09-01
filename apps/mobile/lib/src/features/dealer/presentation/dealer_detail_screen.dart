@@ -277,10 +277,10 @@ class _DealerContent extends StatelessWidget {
                   ),
                 ],
               ),
-              if ((profile.tagline?.trim().isNotEmpty ?? false) ||
+              if ((!profile.officialRepresentative && (profile.tagline?.trim().isNotEmpty ?? false)) ||
                   (profile.description?.trim().isNotEmpty ?? false)) ...[
                 const SizedBox(height: AppSpacing.md),
-                if (profile.tagline?.trim().isNotEmpty ?? false)
+                if (!profile.officialRepresentative && (profile.tagline?.trim().isNotEmpty ?? false))
                   Text(
                     profile.tagline!.trim(),
                     style: Theme.of(context).textTheme.titleSmall

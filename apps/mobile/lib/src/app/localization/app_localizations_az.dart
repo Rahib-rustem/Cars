@@ -338,17 +338,20 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailSeller => 'Satıcı';
 
   @override
-  String get detailEstimatedPrice => 'Təxmini qiymət';
+  String get detailEstimatedPrice => 'Təxmin edilən qiymət';
 
   @override
   String get detailOfficialOrderNotice =>
-      'Avtomobil stokda yoxdur. Rəsmi formada, sifarişlə gətirilir.';
+      'Stokda yoxdur. Rəsmi nümayəndəlik tərəfindən sifarişlə gətirilir.';
 
   @override
-  String get detailCustomsIncluded => 'Gömrük rüsumu qiymətə daxildir';
+  String get detailOrderNotice => 'Stokda yoxdur. Sifarişlə gətirilir.';
 
   @override
-  String get detailCustomsNotIncluded => 'Gömrük rüsumu qiymətə daxil deyil';
+  String get detailCustomsIncluded => 'Gömrük rüsumu daxildir';
+
+  @override
+  String get detailCustomsNotIncluded => 'Gömrük rüsumu daxil deyil';
 
   @override
   String get detailSellerPrivateFallback => 'Fərdi';
@@ -360,7 +363,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailOfficialDistributor => 'Rəsmi nümayəndə';
 
   @override
-  String get dealerCardCta => 'Profilə bax';
+  String get dealerCardCta => 'Daha ətraflı';
 
   @override
   String get dealerProfileTitle => 'Diler profili';

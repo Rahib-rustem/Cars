@@ -121,6 +121,8 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse dealerVerified(bool? dealerVerified);
 
+  CarResponse dealerOfficialRepresentative(bool? dealerOfficialRepresentative);
+
   CarResponse dealerPhone(String? dealerPhone);
 
   CarResponse ownerId(int? ownerId);
@@ -199,6 +201,7 @@ abstract class _$CarResponseCWProxy {
     String? dealerName,
     String? dealerSlug,
     bool? dealerVerified,
+    bool? dealerOfficialRepresentative,
     String? dealerPhone,
     int? ownerId,
     String? ownerName,
@@ -409,6 +412,11 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
       this(dealerVerified: dealerVerified);
 
   @override
+  CarResponse dealerOfficialRepresentative(
+    bool? dealerOfficialRepresentative,
+  ) => this(dealerOfficialRepresentative: dealerOfficialRepresentative);
+
+  @override
   CarResponse dealerPhone(String? dealerPhone) =>
       this(dealerPhone: dealerPhone);
 
@@ -496,6 +504,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? dealerName = const $CopyWithPlaceholder(),
     Object? dealerSlug = const $CopyWithPlaceholder(),
     Object? dealerVerified = const $CopyWithPlaceholder(),
+    Object? dealerOfficialRepresentative = const $CopyWithPlaceholder(),
     Object? dealerPhone = const $CopyWithPlaceholder(),
     Object? ownerId = const $CopyWithPlaceholder(),
     Object? ownerName = const $CopyWithPlaceholder(),
@@ -733,6 +742,11 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.dealerVerified
           // ignore: cast_nullable_to_non_nullable
           : dealerVerified as bool?,
+      dealerOfficialRepresentative:
+          dealerOfficialRepresentative == const $CopyWithPlaceholder()
+          ? _value.dealerOfficialRepresentative
+          // ignore: cast_nullable_to_non_nullable
+          : dealerOfficialRepresentative as bool?,
       dealerPhone: dealerPhone == const $CopyWithPlaceholder()
           ? _value.dealerPhone
           // ignore: cast_nullable_to_non_nullable
@@ -866,6 +880,10 @@ CarResponse _$CarResponseFromJson(
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
     dealerSlug: $checkedConvert('dealerSlug', (v) => v as String?),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
+    dealerOfficialRepresentative: $checkedConvert(
+      'dealerOfficialRepresentative',
+      (v) => v as bool?,
+    ),
     dealerPhone: $checkedConvert('dealerPhone', (v) => v as String?),
     ownerId: $checkedConvert('ownerId', (v) => (v as num?)?.toInt()),
     ownerName: $checkedConvert('ownerName', (v) => v as String?),
@@ -946,6 +964,7 @@ Map<String, dynamic> _$CarResponseToJson(
   'dealerName': ?instance.dealerName,
   'dealerSlug': ?instance.dealerSlug,
   'dealerVerified': ?instance.dealerVerified,
+  'dealerOfficialRepresentative': ?instance.dealerOfficialRepresentative,
   'dealerPhone': ?instance.dealerPhone,
   'ownerId': ?instance.ownerId,
   'ownerName': ?instance.ownerName,

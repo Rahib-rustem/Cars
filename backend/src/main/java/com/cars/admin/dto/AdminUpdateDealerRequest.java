@@ -28,6 +28,7 @@ public class AdminUpdateDealerRequest {
 
     private Boolean enabled;
     private DealerBusinessType businessType;
+    private Boolean officialRepresentative;
 
     @Size(max = 200, message = ValidationMessages.SIZE_MAX)
     private String companyName;

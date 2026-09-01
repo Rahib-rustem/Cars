@@ -369,6 +369,7 @@ public class AdminService {
                 .city(blankToNull(request.getCity()))
                 .website(blankToNull(request.getWebsite()))
                 .address(blankToNull(request.getAddress()))
+                .officialRepresentative(Boolean.TRUE.equals(request.getOfficialRepresentative()))
                 .user(user)
                 .build();
         dealer = dealerRepository.save(dealer);
@@ -408,6 +409,16 @@ public class AdminService {
         }
         if (request.getBusinessType() != null) {
             dealer.setBusinessType(request.getBusinessType());
+        }
+        if (request.getOfficialRepresentative() != null) {
+            dealer.setOfficialRepresentative(request.getOfficialRepresentative());
+            if (dealer.isSalonActive()) {
+                if (dealer.isOfficialRepresentative()) {
+                    carRepository.markOfficialForDealer(dealer.getId());
+                } else {
+                    carRepository.clearOfficialForDealer(dealer.getId());
+                }
+            }
         }
         if (request.getCompanyName() != null && !request.getCompanyName().isBlank()) {
             dealer.setCompanyName(request.getCompanyName().trim());

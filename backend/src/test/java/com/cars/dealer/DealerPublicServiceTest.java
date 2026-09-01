@@ -132,19 +132,15 @@ class DealerPublicServiceTest {
     }
 
     @Test
-    void getPublicBySlug_officialRepresentative_trueOnlyWithActiveGrant() {
+    void getPublicBySlug_officialRepresentative_reflectsDealerOfficialRepresentative() {
         User user = newUser("official", "+994501112288");
         Dealer dealer = newActiveDealer("official", user, null, null);
 
         DealerPublicResponse before = dealerPublicService.getPublicBySlug(dealer.getSlug());
         assertEquals(false, before.isOfficialRepresentative());
 
-        DealerBrandAuthorization grant = new DealerBrandAuthorization();
-        grant.setDealer(dealer);
-        grant.setMake("Changan");
-        grant.setAuthorizationType(DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE);
-        grant.setStatus(DealerBrandAuthorizationStatus.ACTIVE);
-        authorizationRepository.save(grant);
+        dealer.setOfficialRepresentative(true);
+        dealerRepository.save(dealer);
 
         DealerPublicResponse after = dealerPublicService.getPublicBySlug(dealer.getSlug());
         assertEquals(true, after.isOfficialRepresentative());

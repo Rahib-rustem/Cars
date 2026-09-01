@@ -61,7 +61,7 @@ describe('BusinessApplicationView', () => {
     });
   });
 
-  it('is a single salon form — no importer tab — and hides makes until official is ticked', async () => {
+  it('is a single salon form — no importer tab — and toggles official requested', async () => {
     render(
       <I18nProvider initialDictionary={az}>
         <BusinessApplicationView />
@@ -78,8 +78,7 @@ describe('BusinessApplicationView', () => {
     expect(screen.queryByText(az['business.official.makes'])).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByLabelText(az['business.official.checkbox']));
-
-    expect(await screen.findByText(az['business.official.makes'])).toBeInTheDocument();
+    expect(screen.getByLabelText(az['business.official.checkbox'])).toBeChecked();
   });
 
   it('submits a regular salon application without official makes', async () => {
@@ -127,30 +126,6 @@ describe('BusinessApplicationView', () => {
     await user.click(screen.getByRole('button', { name: az['importer.submit'] }));
 
     expect(await screen.findAllByText(az['common.fieldRequired'])).not.toHaveLength(0);
-    expect(submitBusinessApplication).not.toHaveBeenCalled();
-  });
-
-  it('requires makes only after official dealer is ticked', async () => {
-    const user = userEvent.setup();
-    render(
-      <I18nProvider initialDictionary={az}>
-        <BusinessApplicationView />
-      </I18nProvider>,
-    );
-
-    await screen.findByText(az['business.title']);
-    await user.click(screen.getByLabelText(az['business.official.checkbox']));
-    await user.click(screen.getByLabelText(az['business.activity.salon']));
-    await user.type(screen.getByLabelText(/Şirkət adı/), 'Nərgiz Motors MMC');
-    await user.type(screen.getByLabelText(/VÖEN/), '1401234561');
-    await user.type(screen.getByLabelText(/Şirkət haqqında/), 'Bakıda avtomobil satışı.');
-    await user.type(screen.getByLabelText(/WhatsApp/), '0501234567');
-    await user.type(screen.getByLabelText(/^Ad\*?$/), 'Rauf');
-    await user.type(screen.getByLabelText(/^Soyad\*?$/), 'Əliyev');
-    await user.type(screen.getByLabelText(/^E-poçt\*?$/), 'rauf@nargiz-motors.az');
-    await user.click(screen.getByRole('button', { name: az['importer.submit'] }));
-
-    expect(await screen.findByText(az['common.fieldRequired'])).toBeInTheDocument();
     expect(submitBusinessApplication).not.toHaveBeenCalled();
   });
 
@@ -223,13 +198,13 @@ describe('BusinessApplicationView', () => {
     expect(submitBusinessApplication).not.toHaveBeenCalled();
   });
 
-  it('submits officialRequested with selected makes when the official box is ticked', async () => {
+  it('submits officialRequested without requiring makes when the official box is ticked', async () => {
     const user = userEvent.setup();
     submitBusinessApplication.mockResolvedValue({
       status: 'PENDING',
       businessType: 'SHOWROOM',
       officialRequested: true,
-      makes: ['Changan'],
+      makes: [],
       documents: [],
       whatsapp: '+994501234567',
       companyName: 'Nərgiz Motors MMC',
@@ -251,8 +226,6 @@ describe('BusinessApplicationView', () => {
     await user.type(screen.getByLabelText(/^Ad\*?$/), 'Rauf');
     await user.type(screen.getByLabelText(/^Soyad\*?$/), 'Əliyev');
     await user.type(screen.getByLabelText(/^E-poçt\*?$/), 'rauf.aliyev@nargiz-motors.az');
-    await user.type(screen.getByPlaceholderText(az['importer.makesSearchPlaceholder']), 'Changan');
-    await user.click(await screen.findByRole('button', { name: /^Changan$/ }));
     await user.click(screen.getByRole('button', { name: az['importer.submit'] }));
 
     await waitFor(() => {
@@ -261,7 +234,7 @@ describe('BusinessApplicationView', () => {
           businessType: 'SHOWROOM',
           officialRequested: true,
           operatesSalon: true,
-          makes: ['Changan'],
+          makes: [],
           companyName: 'Nərgiz Motors MMC',
           website: undefined,
           whatsapp: '+994501234567',

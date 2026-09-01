@@ -29,7 +29,7 @@ const dealer = {
 };
 
 describe('SalonInfoCard', () => {
-  it('shows the official seal and distributor line only when official', () => {
+  it('shows the official seal icon and distributor line under the name when official', () => {
     render(<SalonInfoCard dealer={dealer} official t={t} />);
 
     expect(screen.getByLabelText(az['car.dealer.officialDistributor'])).toBeInTheDocument();
@@ -44,28 +44,25 @@ describe('SalonInfoCard', () => {
     expect(screen.getByText(az['car.dealer.officialDistributor'])).toBeInTheDocument();
   });
 
-  it('shows an optional subtitle in the about block, including when the dealer is official', () => {
-    const { rerender } = render(
+  it('shows official distributor line instead of tagline on official dealer, description is shown', () => {
+    render(
       <SalonInfoCard dealer={{ ...dealer, tagline: 'Avtomobil lizinqi' }} official t={t} />,
     );
-    expect(screen.getByText(az['car.dealer.officialDistributor'])).toBeInTheDocument();
-    expect(screen.getByText('Avtomobil lizinqi')).toBeInTheDocument();
-    expect(screen.getByText(dealer.description)).toBeInTheDocument();
-
-    rerender(<SalonInfoCard dealer={{ ...dealer, tagline: '   ' }} official t={t} />);
+    expect(screen.getByLabelText(az['car.dealer.officialDistributor'])).toBeInTheDocument();
     expect(screen.getByText(az['car.dealer.officialDistributor'])).toBeInTheDocument();
     expect(screen.queryByText('Avtomobil lizinqi')).not.toBeInTheDocument();
     expect(screen.getByText(dealer.description)).toBeInTheDocument();
   });
 
-  it('hides the official seal on a regular salon', () => {
+  it('hides the official seal and line on a regular salon', () => {
     render(<SalonInfoCard dealer={dealer} official={false} t={t} />);
 
     expect(screen.queryByLabelText(az['car.dealer.officialDistributor'])).not.toBeInTheDocument();
+    expect(screen.queryByText(az['car.dealer.officialDistributor'])).not.toBeInTheDocument();
     expect(screen.getByText(dealer.companyName)).toBeInTheDocument();
   });
 
-  it('still shows subtitle and description on a regular dealer', () => {
+  it('shows tagline and description on a regular dealer', () => {
     render(
       <SalonInfoCard
         dealer={{ ...dealer, tagline: 'Avtomobillərdən daha çoxu.' }}
@@ -74,15 +71,16 @@ describe('SalonInfoCard', () => {
       />,
     );
 
+    expect(screen.queryByLabelText(az['car.dealer.officialDistributor'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['car.dealer.officialDistributor'])).not.toBeInTheDocument();
     expect(screen.getByText('Avtomobillərdən daha çoxu.')).toBeInTheDocument();
     expect(screen.getByText(dealer.description)).toBeInTheDocument();
   });
 
-  it('stays compact for a legacy importer profile, but still shows official identity when granted', () => {
+  it('shows official identity and description on official dealer card', () => {
     render(
       <SalonInfoCard
-        dealer={{ ...dealer, businessType: 'IMPORTER', description: 'Gizli idxalçı mətni' }}
+        dealer={{ ...dealer, businessType: 'IMPORTER', description: 'Rəsmi distribütor haqqında ətraflı məlumat' }}
         official
         t={t}
       />,
@@ -90,7 +88,7 @@ describe('SalonInfoCard', () => {
 
     expect(screen.getByLabelText(az['car.dealer.officialDistributor'])).toBeInTheDocument();
     expect(screen.getByText(az['car.dealer.officialDistributor'])).toBeInTheDocument();
-    expect(screen.queryByText('Gizli idxalçı mətni')).not.toBeInTheDocument();
-    expect(screen.queryByText(az['dealer.active.listings'].replace('{{count}}', '12'))).not.toBeInTheDocument();
+    expect(screen.getByText('Rəsmi distribütor haqqında ətraflı məlumat')).toBeInTheDocument();
+    expect(screen.getByText(az['dealer.active.listings'].replace('{{count}}', '12'))).toBeInTheDocument();
   });
 });

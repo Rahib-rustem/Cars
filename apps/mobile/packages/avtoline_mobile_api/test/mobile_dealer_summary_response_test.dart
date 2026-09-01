@@ -53,6 +53,11 @@ void main() {
       // TODO
     });
 
+    // bool officialRepresentative
+    test('to test the property `officialRepresentative`', () async {
+      // TODO
+    });
+
     // int activeListingCount
     test('to test the property `activeListingCount`', () async {
       // TODO

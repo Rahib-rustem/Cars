@@ -8,6 +8,7 @@ void main() {
   Future<void> pumpCard(
     WidgetTester tester, {
     String? tagline,
+    String? description,
     bool official = false,
   }) async {
     await tester.pumpWidget(
@@ -20,6 +21,7 @@ void main() {
           body: DealerInfoCard(
             companyName: 'Nərgiz Motors',
             tagline: tagline,
+            description: description,
             official: official,
           ),
         ),
@@ -27,20 +29,22 @@ void main() {
     );
   }
 
-  testWidgets('shows an optional subtitle even when the dealer is official', (
+  testWidgets('shows verified icon and official distributor text when official', (
     tester,
   ) async {
     await pumpCard(tester, tagline: 'Avtomobillərdən daha çoxu.', official: true);
 
+    expect(find.byIcon(Icons.verified), findsOneWidget);
     expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
-    expect(find.text('Avtomobillərdən daha çoxu.'), findsOneWidget);
+    expect(find.text('Avtomobillərdən daha çoxu.'), findsNothing);
   });
 
-  testWidgets('keeps official identity when the subtitle is blank', (
+  testWidgets('keeps official distributor text when tagline is blank', (
     tester,
   ) async {
     await pumpCard(tester, official: true);
 
+    expect(find.byIcon(Icons.verified), findsOneWidget);
     expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
     expect(find.text('Avtomobillərdən daha çoxu.'), findsNothing);
   });
@@ -52,6 +56,7 @@ void main() {
 
     expect(find.text('Nərgiz Motors'), findsOneWidget);
     expect(find.text('Avtomobil lizinqi'), findsOneWidget);
+    expect(find.byIcon(Icons.verified), findsNothing);
     expect(find.text('Rəsmi nümayəndə'), findsNothing);
   });
 
@@ -60,5 +65,20 @@ void main() {
 
     expect(find.text('Nərgiz Motors'), findsOneWidget);
     expect(find.text('Avtomobil lizinqi'), findsNothing);
+  });
+
+  testWidgets('shows description when provided', (tester) async {
+    await pumpCard(
+      tester,
+      tagline: 'Avtomobil lizinqi',
+      description: 'Geniş çeşidli avtomobillərin satışı və lizinqi.',
+    );
+
+    expect(find.text('Nərgiz Motors'), findsOneWidget);
+    expect(find.text('Avtomobil lizinqi'), findsOneWidget);
+    expect(
+      find.text('Geniş çeşidli avtomobillərin satışı və lizinqi.'),
+      findsOneWidget,
+    );
   });
 }

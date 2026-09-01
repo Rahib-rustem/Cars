@@ -342,13 +342,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailOfficialOrderNotice =>
-      'This car is not in stock. It is sourced officially, to order.';
+      'Not in stock. Delivered to order by the official representative.';
 
   @override
-  String get detailCustomsIncluded => 'Customs is included in the price';
+  String get detailOrderNotice =>
+      'Not in stock. Delivered to order.';
 
   @override
-  String get detailCustomsNotIncluded => 'Customs is not included in the price';
+  String get detailCustomsIncluded => 'Customs duty included';
+
+  @override
+  String get detailCustomsNotIncluded => 'Customs duty not included';
 
   @override
   String get detailSellerPrivateFallback => 'Private';
@@ -360,7 +364,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailOfficialDistributor => 'Official representative';
 
   @override
-  String get dealerCardCta => 'View profile';
+  String get dealerCardCta => 'Learn more';
 
   @override
   String get dealerProfileTitle => 'Dealer profile';

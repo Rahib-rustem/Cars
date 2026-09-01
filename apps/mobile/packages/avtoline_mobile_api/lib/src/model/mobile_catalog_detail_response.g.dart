@@ -83,6 +83,10 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
 
   MobileCatalogDetailResponse dealerVerified(bool? dealerVerified);
 
+  MobileCatalogDetailResponse dealerOfficialRepresentative(
+    bool? dealerOfficialRepresentative,
+  );
+
   MobileCatalogDetailResponse isOfficial(bool? isOfficial);
 
   MobileCatalogDetailResponse contactName(String? contactName);
@@ -139,6 +143,7 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     String? dealerName,
     String? dealerSlug,
     bool? dealerVerified,
+    bool? dealerOfficialRepresentative,
     bool? isOfficial,
     String? contactName,
     String? ownerName,
@@ -294,6 +299,11 @@ class _$MobileCatalogDetailResponseCWProxyImpl
       this(dealerVerified: dealerVerified);
 
   @override
+  MobileCatalogDetailResponse dealerOfficialRepresentative(
+    bool? dealerOfficialRepresentative,
+  ) => this(dealerOfficialRepresentative: dealerOfficialRepresentative);
+
+  @override
   MobileCatalogDetailResponse isOfficial(bool? isOfficial) =>
       this(isOfficial: isOfficial);
 
@@ -360,6 +370,7 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? dealerName = const $CopyWithPlaceholder(),
     Object? dealerSlug = const $CopyWithPlaceholder(),
     Object? dealerVerified = const $CopyWithPlaceholder(),
+    Object? dealerOfficialRepresentative = const $CopyWithPlaceholder(),
     Object? isOfficial = const $CopyWithPlaceholder(),
     Object? contactName = const $CopyWithPlaceholder(),
     Object? ownerName = const $CopyWithPlaceholder(),
@@ -516,6 +527,11 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.dealerVerified
           // ignore: cast_nullable_to_non_nullable
           : dealerVerified as bool?,
+      dealerOfficialRepresentative:
+          dealerOfficialRepresentative == const $CopyWithPlaceholder()
+          ? _value.dealerOfficialRepresentative
+          // ignore: cast_nullable_to_non_nullable
+          : dealerOfficialRepresentative as bool?,
       isOfficial: isOfficial == const $CopyWithPlaceholder()
           ? _value.isOfficial
           // ignore: cast_nullable_to_non_nullable
@@ -608,6 +624,10 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
     dealerSlug: $checkedConvert('dealerSlug', (v) => v as String?),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
+    dealerOfficialRepresentative: $checkedConvert(
+      'dealerOfficialRepresentative',
+      (v) => v as bool?,
+    ),
     isOfficial: $checkedConvert('isOfficial', (v) => v as bool?),
     contactName: $checkedConvert('contactName', (v) => v as String?),
     ownerName: $checkedConvert('ownerName', (v) => v as String?),
@@ -668,6 +688,7 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'dealerName': ?instance.dealerName,
   'dealerSlug': ?instance.dealerSlug,
   'dealerVerified': ?instance.dealerVerified,
+  'dealerOfficialRepresentative': ?instance.dealerOfficialRepresentative,
   'isOfficial': ?instance.isOfficial,
   'contactName': ?instance.contactName,
   'ownerName': ?instance.ownerName,

@@ -10,7 +10,6 @@ import { AsyncStatus, type ImporterApplication } from '@cars/types';
 import { dashboardApi } from '../services/dashboardApi';
 import { authApi } from '@/modules/auth/services/authApi';
 import { getApiErrorMessage } from '@cars/shared/errors';
-import { MakeMultiChipPicker } from '../components/MakeMultiChipPicker';
 import { isValidOptionalEmail } from '../components/create-listing/listingFormSchema';
 import { displayEmail } from '@/shared/utils/otpEmail';
 import { formatAzPhoneDisplay, normalizeAzPhone, parseAzPhoneInput } from '@/shared/utils/azPhone';
@@ -99,7 +98,6 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
-  const [makes, setMakes] = useState<string[]>([]);
   const [whatsapp, setWhatsapp] = useState('');
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
@@ -133,7 +131,6 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
           setTaxId(current.taxId ?? '');
           setWebsite(current.website ?? '');
           setNotes(current.notes ?? '');
-          setMakes(current.makes);
           setWhatsapp(current.whatsapp ?? '');
         }
       } catch (err: unknown) {
@@ -196,7 +193,6 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
     if (!taxId.trim()) errors.taxId = required;
     if (!notes.trim()) errors.notes = required;
     if (operatesSalon == null) errors.operatesSalon = required;
-    if (officialRequested && makes.length === 0) errors.makes = required;
     if (!whatsapp.trim()) errors.whatsapp = required;
     else if (!normalizeAzPhone(whatsapp)) errors.whatsapp = t('listing.validation.contactPhone');
     return errors;
@@ -233,7 +229,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
         businessType: 'SHOWROOM',
         officialRequested,
         operatesSalon: operatesSalon === true,
-        makes: officialRequested ? makes : [],
+        makes: [],
         whatsapp: normalizeAzPhone(whatsapp),
         documents: [],
       });
@@ -341,14 +337,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
               <Checkbox
                 checked={officialRequested}
                 disabled={locked}
-                onChange={(event) => {
-                  const checked = event.target.checked;
-                  setOfficialRequested(checked);
-                  if (!checked) {
-                    setMakes([]);
-                    setFieldErrors((prev) => ({ ...prev, makes: '' }));
-                  }
-                }}
+                onChange={(event) => setOfficialRequested(event.target.checked)}
                 label={t('business.official.checkbox')}
               />
               <p className="text-xs text-gray-500">{t('business.official.hint')}</p>
@@ -401,21 +390,6 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
             />
             <p className="text-xs text-gray-500">{t('importer.notesHint')}</p>
           </div>
-          {officialRequested ? (
-            <div className="space-y-1">
-              <MakeMultiChipPicker
-                value={makes}
-                onChange={(value) => {
-                  setMakes(value);
-                  setFieldErrors((prev) => ({ ...prev, makes: '' }));
-                }}
-                disabled={locked}
-                label={t('business.official.makes')}
-                hint={t('business.official.makesHint')}
-              />
-              {fieldErrors.makes ? <p className="text-xs text-red-600">{fieldErrors.makes}</p> : null}
-            </div>
-          ) : null}
           <div className="space-y-3 border-t border-gray-100 pt-4">
             <h3 className="text-sm font-semibold text-gray-900">{t('business.contactPerson')}</h3>
             <div className="grid gap-4 sm:grid-cols-2">

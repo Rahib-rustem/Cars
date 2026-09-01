@@ -68,6 +68,16 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     @Query("UPDATE Car c SET c.hasShowroom = false WHERE c.dealer.id = :dealerId AND c.hasShowroom = true")
     int clearShowroomForDealer(@Param("dealerId") Long dealerId);
 
+    /** After official dealer activation — mark in-stock listings as official. */
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+            UPDATE Car c SET c.isOfficial = true
+            WHERE c.dealer.id = :dealerId
+              AND c.isOfficial = false
+              AND (c.availableByOrder IS NULL OR c.availableByOrder = false)
+            """)
+    int markOfficialForDealer(@Param("dealerId") Long dealerId);
+
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("UPDATE Car c SET c.isOfficial = false WHERE c.dealer.id = :dealerId AND c.isOfficial = true")
     int clearOfficialForDealer(@Param("dealerId") Long dealerId);

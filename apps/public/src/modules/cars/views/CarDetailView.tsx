@@ -23,7 +23,7 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { AlertIcon, CarIcon, InfoIcon } from '@cars/ui/icons';
+import { AlertIcon, CarIcon, ClockIcon, InfoIcon } from '@cars/ui/icons';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
@@ -97,6 +97,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   // is the single source of truth for whether the info card renders. Do NOT gate this on
   // car.dealerVerified — that field is narrowly salon-only (see CarResponse.java).
   const salonDealer = car.dealerSlug ? await getDealer(car.dealerSlug) : null;
+  const isOfficialDealer = Boolean(car.dealerOfficialRepresentative || salonDealer?.officialRepresentative || car.isOfficial);
   const sellerName = resolveSellerName(car, t('car.seller.private'));
   const sellerPhone = resolveSellerPhone(car);
   const priceCurrency = car.priceCurrency ?? 'AZN';
@@ -267,7 +268,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               }}
             >
               {galleryItems.length > 0 ? (
-                <div className="relative">
+                <div className="relative min-h-[var(--hero-h)]">
                   <CarPhotoGallery
                     items={galleryItems}
                     alt={`${car.year} ${car.make} ${car.model}`}
@@ -334,41 +335,70 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
             <div className="rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-card sm:p-6">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  {car.availableByOrder && (
-                    <div className="mb-1.5 inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 border border-amber-200/70">
-                      <span className="truncate">{t('car.price.estimated')}</span>
-                    </div>
-                  )}
-                  <p
-                    className={cn(
-                      'truncate text-xl font-bold sm:text-2xl',
-                      isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
-                    )}
-                  >
-                    {mainPriceLabel}
-                  </p>
-                  {originalPriceLabel ? (
-                    <p className="mt-0.5 truncate text-sm font-semibold text-gray-500">{originalPriceLabel}</p>
-                  ) : null}
-                  {car.availableByOrder && car.customsIncluded != null ? (
-                    <div
-                      className={cn(
-                        'mt-2.5 flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium',
-                        car.customsIncluded
-                          ? 'border-emerald-200/80 bg-emerald-50/90 text-emerald-800'
-                          : 'border-amber-200/80 bg-amber-50/90 text-amber-800',
-                      )}
-                    >
-                      <InfoIcon
-                        size={14}
-                        className={cn('shrink-0', car.customsIncluded ? 'text-emerald-600' : 'text-amber-600')}
-                      />
-                      <span>
-                        {car.customsIncluded
-                          ? t('car.price.customsIncluded')
-                          : t('car.price.customsNotIncluded')}
+                  {car.availableByOrder && !isSold && (
+                    <div className="mb-2 flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200/80 bg-indigo-50/80 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-900 shadow-2xs">
+                        <ClockIcon size={13} className="shrink-0 text-indigo-600" />
+                        <span>{t('badge.order')}</span>
+                        <span
+                          tabIndex={0}
+                          role="note"
+                          aria-label={
+                            isOfficialDealer
+                              ? t('car.price.officialOrderNotice')
+                              : t('car.price.orderNotice')
+                          }
+                          className="group/order-info relative ml-0.5 inline-flex cursor-help items-center justify-center text-indigo-500 transition-colors hover:text-indigo-800 focus:outline-hidden"
+                        >
+                          <InfoIcon size={14} className="shrink-0" />
+                          <span
+                            role="tooltip"
+                            className={cn(
+                              'pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2',
+                              'w-max max-w-xs rounded-lg bg-slate-900 px-2.5 py-1.5',
+                              'text-center text-xs font-medium leading-snug text-white shadow-lg',
+                              'opacity-0 transition-opacity duration-150 group-hover/order-info:opacity-100 group-focus-within/order-info:opacity-100',
+                              'after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-4',
+                              'after:border-transparent after:border-t-slate-900',
+                            )}
+                          >
+                            {isOfficialDealer
+                              ? t('car.price.officialOrderNotice')
+                              : t('car.price.orderNotice')}
+                          </span>
+                        </span>
                       </span>
                     </div>
+                  )}
+                  <div className={cn('relative', isApprox && !isSold && 'group/price inline-block')}>
+                    <p
+                      className={cn(
+                        'truncate text-xl font-bold sm:text-2xl',
+                        isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
+                        isApprox && !isSold && 'cursor-help',
+                      )}
+                      title={isApprox ? t('car.price.estimated') : undefined}
+                    >
+                      {mainPriceLabel}
+                    </p>
+                    {isApprox && !isSold && (
+                      <span
+                        role="tooltip"
+                        className={cn(
+                          'pointer-events-none absolute bottom-full left-0 z-50 mb-1.5',
+                          'whitespace-nowrap rounded-md bg-slate-900 px-2 py-1',
+                          'text-[11px] font-medium leading-none text-white shadow-lg',
+                          'opacity-0 transition-opacity duration-150 group-hover/price:opacity-100',
+                          'after:absolute after:top-full after:left-3 after:border-4',
+                          'after:border-transparent after:border-t-slate-900',
+                        )}
+                      >
+                        {t('car.price.estimated')}
+                      </span>
+                    )}
+                  </div>
+                  {originalPriceLabel ? (
+                    <p className="mt-0.5 truncate text-sm font-semibold text-gray-500">{originalPriceLabel}</p>
                   ) : null}
                 </div>
                 <ListingDetailActions
@@ -377,11 +407,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   title={`${car.year} ${car.make} ${car.model}`}
                 />
               </div>
-              {car.isOfficial && car.availableByOrder && !isSold ? (
-                <div className="mt-2.5 rounded-lg border border-sky-100 bg-sky-50/70 p-2.5 text-xs text-sky-900">
-                  <p className="font-medium leading-relaxed">{t('car.price.officialOrderNotice')}</p>
-                </div>
-              ) : null}
               {isSold ? (
                 <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
               ) : null}
@@ -451,7 +476,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   activeListingCount: salonDealer.activeListingCount,
                   businessType: salonDealer.businessType,
                 }}
-                official={Boolean(car.isOfficial)}
+                official={isOfficialDealer}
                 t={t}
               />
             )}
