@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/order_listing_badge.dart';
 
 /// Web `ListingCardFeatureIcons` parity — icon chips top-left, text chips bottom-right.
 class ListingCardBadges extends StatelessWidget {
@@ -69,7 +70,7 @@ class ListingCardBadges extends StatelessWidget {
       add(l10n.catalogBadgeSalon, const Color(0xFF0F766E));
     }
     if (listing.showOrderBadgeFor(config)) {
-      add(l10n.catalogBadgeAvailableByOrder, const Color(0xFF7C3AED));
+      chips.add(const OrderListingBadge(style: OrderListingBadgeStyle.card));
     }
 
     return chips.take(2).toList();

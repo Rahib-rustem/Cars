@@ -139,14 +139,12 @@ class CatalogListingCard extends ConsumerWidget {
 
   Widget _priceBlock(BuildContext context, CatalogConfig config) {
     final l10n = context.l10n;
-    final format = NumberFormat.decimalPattern(l10n.localeName);
     final row = buildListingCardPriceRow(
       price: listing.price,
       currency: listing.currency,
       availableByOrder: listing.availableByOrder,
       orderListingsEnabled: config.effectiveOrderListingsEnabled,
       approxAzn: l10n.catalogPriceApproxAzn,
-      format: format,
       onRequestLabel: l10n.catalogPriceOnRequest,
     );
     if (row == null) {
@@ -164,14 +162,12 @@ class CatalogListingCard extends ConsumerWidget {
   }
 
   String _priceSemantics(BuildContext context, CatalogConfig config) {
-    final format = NumberFormat.decimalPattern(context.l10n.localeName);
     final row = buildListingCardPriceRow(
       price: listing.price,
       currency: listing.currency,
       availableByOrder: listing.availableByOrder,
       orderListingsEnabled: config.effectiveOrderListingsEnabled,
       approxAzn: context.l10n.catalogPriceApproxAzn,
-      format: format,
     );
     if (row == null) return context.l10n.catalogPriceOnRequest;
     if (row.foreignLabel == null) return row.primaryLabel;
@@ -203,9 +199,6 @@ class CatalogListingCard extends ConsumerWidget {
   }
 
   String _place(BuildContext context, CatalogConfig config) {
-    if (config.effectiveOrderListingsEnabled && listing.availableByOrder) {
-      return context.l10n.catalogBadgeAvailableByOrder;
-    }
     final location = listing.location?.trim();
     return location != null && location.isNotEmpty ? location : '';
   }

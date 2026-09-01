@@ -458,6 +458,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.byIcon(Icons.access_time_rounded), findsOneWidget);
     expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
     expect(find.text('≈ 161.500 ₼'), findsOneWidget);
     expect(find.text('95.000 USD'), findsOneWidget);
@@ -484,7 +485,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.access_time_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
       expect(find.text('≈ 28.000 ₼'), findsOneWidget);
       expect(find.text('Sifarişlə'), findsWidgets);
     },

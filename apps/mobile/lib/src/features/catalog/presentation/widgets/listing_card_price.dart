@@ -1,6 +1,16 @@
-import 'package:intl/intl.dart';
-
 import 'package:avtoline_mobile/src/core/money/usd_azn.dart';
+
+/// Dot-grouped digits — matches `@cars/shared` `formatListingCardDigits`.
+String formatListingCardDigits(num value) {
+  final digits = value.round().toString().replaceAll(RegExp(r'\D'), '');
+  if (digits.isEmpty) return '0';
+  return digits.replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (_) => '.',
+  );
+}
+
+String formatListingCardAzn(num value) => '${formatListingCardDigits(value)} ₼';
 
 class ListingCardPriceRowData {
   const ListingCardPriceRowData({
@@ -21,7 +31,6 @@ ListingCardPriceRowData? buildListingCardPriceRow({
   required bool availableByOrder,
   required bool orderListingsEnabled,
   required String Function(String aznWithSymbol) approxAzn,
-  required NumberFormat format,
   String? onRequestLabel,
 }) {
   if (price == null) {
@@ -37,16 +46,16 @@ ListingCardPriceRowData? buildListingCardPriceRow({
     final azn = foreign ? (foreignToAzn(price, currency) ?? price) : price;
     return ListingCardPriceRowData(
       foreignLabel: foreign
-          ? '${format.format(price)} ${currency ?? ''}'.trim()
+          ? '${formatListingCardDigits(price)} ${currency ?? ''}'.trim()
           : null,
-      primaryLabel: approxAzn('${format.format(azn)} ₼'),
+      primaryLabel: approxAzn(formatListingCardAzn(azn)),
       isApprox: true,
     );
   }
 
   final suffix = _currencySuffix(currency);
   return ListingCardPriceRowData(
-    primaryLabel: '${format.format(price)} $suffix'.trim(),
+    primaryLabel: '${formatListingCardDigits(price)} $suffix'.trim(),
   );
 }
 

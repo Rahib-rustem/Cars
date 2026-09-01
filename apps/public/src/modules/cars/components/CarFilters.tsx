@@ -593,6 +593,12 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
   const activeCount = countActiveFilters(values);
   const advancedActiveCount = countAdvancedFilters(values);
 
+  const conditionOptions = [
+    { value: '', label: t('listing.filters.conditionAll') },
+    { value: 'NEW', label: t('listing.filters.conditionNew') },
+    { value: 'USED', label: t('listing.filters.conditionUsed') },
+  ];
+
   const toggleCredit = () =>
     setValues((prev) => {
       const next = { ...prev };
@@ -636,6 +642,7 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
             makeId={makeId}
             set={set}
             setValues={setValues}
+            conditionOptions={conditionOptions}
             onToggleCredit={toggleCredit}
             onToggleBarter={toggleBarter}
             trailing={

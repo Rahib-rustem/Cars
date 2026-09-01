@@ -85,7 +85,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.catalogTitle),
+        automaticallyImplyLeading: false,
       ),
       body: SafeArea(child: _body()),
       floatingActionButton: FloatingActionButton(

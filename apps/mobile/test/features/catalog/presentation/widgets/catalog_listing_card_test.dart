@@ -66,8 +66,7 @@ void main() {
   testWidgets('availableByOrder shows the by-order badge', (tester) async {
     await pumpCard(tester, baseListing.copyWithBadges(availableByOrder: true));
 
-    // Badge on the photo + location line (web CarCard also replaces city with Sifarişlə).
-    expect(find.text('Sifarişlə'), findsNWidgets(2));
+    expect(find.text('Sifarişlə'), findsOneWidget);
     expect(find.text('Qəzalı'), findsNothing);
   });
 
@@ -78,7 +77,7 @@ void main() {
     );
 
     expect(find.text('Qəzalı'), findsOneWidget);
-    expect(find.text('Sifarişlə'), findsNWidgets(2));
+    expect(find.text('Sifarişlə'), findsOneWidget);
   });
 
   testWidgets(
@@ -103,7 +102,7 @@ void main() {
       );
 
       expect(find.text('Salon'), findsNothing);
-      expect(find.text('Sifarişlə'), findsNWidgets(2));
+      expect(find.text('Sifarişlə'), findsOneWidget);
     },
   );
 
@@ -133,7 +132,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Sifarişlə'), findsNWidgets(2));
+      expect(find.text('Sifarişlə'), findsOneWidget);
       expect(find.text('Rəsmi'), findsNothing);
       expect(find.text('Salon'), findsNothing);
     },
@@ -234,7 +233,27 @@ void main() {
   );
 
   testWidgets(
-    'a large USD listing scales down to fit a catalog grid cell',
+    'a by-order listing with a city keeps the city in the footer',
+    (tester) async {
+      await pumpCard(
+        tester,
+        CatalogListing(
+          id: 5,
+          make: 'Toyota',
+          model: 'Camry',
+          location: 'Bakı',
+          availableByOrder: true,
+          createdAt: DateTime(2026, 3, 15, 11, 30),
+        ),
+      );
+
+      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('Bakı, 15.03.2026 11:30'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a large USD listing truncates instead of scaling the price row',
     (tester) async {
       const cellWidth = 171.0;
       const cellHeight = 248.0;
@@ -281,9 +300,7 @@ void main() {
 
       expect(find.textContaining('9.999.999 USD'), findsOneWidget);
       expect(tester.takeException(), isNull);
-
-      final fittedBoxes = tester.widgetList<FittedBox>(find.byType(FittedBox));
-      expect(fittedBoxes.any((box) => box.fit == BoxFit.scaleDown), isTrue);
+      expect(find.byType(FittedBox), findsNothing);
     },
   );
 

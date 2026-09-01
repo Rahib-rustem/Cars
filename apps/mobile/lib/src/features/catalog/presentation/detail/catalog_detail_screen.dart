@@ -16,6 +16,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_similar_listings.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/order_listing_badge.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
@@ -177,14 +178,12 @@ class _DetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final format = NumberFormat.decimalPattern(context.l10n.localeName);
     final priceRow = buildListingCardPriceRow(
       price: detail.price,
       currency: detail.currency,
       availableByOrder: detail.availableByOrder,
       orderListingsEnabled: config.effectiveOrderListingsEnabled,
       approxAzn: context.l10n.catalogPriceApproxAzn,
-      format: format,
       onRequestLabel: context.l10n.catalogPriceOnRequest,
     );
     final isApprox =
@@ -207,26 +206,10 @@ class _DetailContent extends StatelessWidget {
                 child: _GalleryMetaOverlay(detail: detail),
               ),
             if (config.effectiveOrderListingsEnabled && detail.availableByOrder)
-              Positioned(
+              const Positioned(
                 bottom: AppSpacing.sm,
                 left: AppSpacing.sm,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.xs,
-                    vertical: AppSpacing.xxs,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF7C3AED).withValues(alpha: 0.9),
-                    borderRadius: BorderRadius.circular(AppRadii.sm),
-                  ),
-                  child: Text(
-                    context.l10n.catalogBadgeAvailableByOrder,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
-                  ),
-                ),
+                child: OrderListingBadge(style: OrderListingBadgeStyle.gallery),
               ),
             Positioned(
               top: AppSpacing.sm,
@@ -479,46 +462,12 @@ class _PriceSellerCard extends StatelessWidget {
                   children: [
                     if (config.effectiveOrderListingsEnabled &&
                         detail.availableByOrder) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
-                        decoration: BoxDecoration(
-                          color: colors.secondaryContainer.withValues(alpha: 0.4),
-                          borderRadius: BorderRadius.circular(AppRadii.sm),
-                          border: Border.all(
-                            color: colors.secondary.withValues(alpha: 0.15),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.schedule_rounded,
-                              size: 12,
-                              color: colors.secondary,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              context.l10n.catalogBadgeAvailableByOrder,
-                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 11,
-                                color: colors.secondary,
-                              ),
-                            ),
-                            const SizedBox(width: 4),
-                            Tooltip(
-                              message: (detail.isOfficial || detail.dealerOfficialRepresentative)
-                                  ? context.l10n.detailOfficialOrderNotice
-                                  : context.l10n.detailOrderNotice,
-                              triggerMode: TooltipTriggerMode.tap,
-                              child: Icon(
-                                Icons.info_outline_rounded,
-                                size: 13,
-                                color: colors.secondary.withValues(alpha: 0.8),
-                              ),
-                            ),
-                          ],
-                        ),
+                      OrderListingBadge(
+                        style: OrderListingBadgeStyle.priceChip,
+                        infoTooltip: (detail.isOfficial ||
+                                detail.dealerOfficialRepresentative)
+                            ? context.l10n.detailOfficialOrderNotice
+                            : context.l10n.detailOrderNotice,
                       ),
                       const SizedBox(height: 3),
                     ],

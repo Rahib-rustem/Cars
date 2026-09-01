@@ -1,14 +1,16 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { Button, CitySelect, FloatingLabelInput, cn } from '@/design-system';
+import { Button, CitySelect, FloatingLabelInput, FloatingLabelSelect, cn } from '@/design-system';
+import { FUEL_TYPE_LABELS, fuelTypeKey } from '@cars/shared';
+import type { FuelType } from '@cars/types';
 import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { ChevronDownIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { FilterSuggestInput } from './FilterSuggestInput';
 import { QuickFilterChips } from './QuickFilterChips';
-import { type CarFilterValues } from './carFilterUtils';
+import { BODY_TYPE_OPTIONS, type CarFilterValues } from './carFilterUtils';
 
 const YEAR_LIST_FLOOR = 1970;
 
@@ -359,6 +361,8 @@ interface PrimaryFilterFieldsProps {
   makeId: string;
   set: (key: string, val: string) => void;
   setValues: React.Dispatch<React.SetStateAction<CarFilterValues>>;
+  /** Desktop row 1 — Hamısı / Yeni / Sürülmüş */
+  conditionOptions?: { value: string; label: string }[];
   onToggleCredit: () => void;
   onToggleBarter: () => void;
   /** Desktop search composition vs stacked mobile sheet */
@@ -376,6 +380,7 @@ export function PrimaryFilterFields({
   makeId,
   set,
   setValues,
+  conditionOptions = [],
   onToggleCredit,
   onToggleBarter,
   dense = false,
@@ -384,16 +389,21 @@ export function PrimaryFilterFields({
   const { t } = useI18n();
   const loadCities = useLoadCities();
 
+  const bodyOptions = BODY_TYPE_OPTIONS.map((o) => ({
+    value: o.value,
+    label: t(o.labelKey as Parameters<typeof t>[0]),
+  }));
+  const fuelOptions = (Object.keys(FUEL_TYPE_LABELS) as FuelType[]).map((v) => ({
+    value: v,
+    label: t(fuelTypeKey(v)),
+  }));
+
   if (dense) {
     return (
       <div className="space-y-2">
-        <div
-          className={cn(
-            'grid items-center gap-1.5',
-            trailing ? 'grid-cols-12' : 'grid-cols-10',
-          )}
-        >
-          <div className="col-span-2 min-w-0">
+        {/* Row 1: make / model / city / condition / credit+barter */}
+        <div className="grid grid-cols-5 items-center gap-1.5">
+          <div className="min-w-0">
             <FilterSuggestInput
               mode="make"
               placeholder={t('car.make')}
@@ -407,7 +417,7 @@ export function PrimaryFilterFields({
               }}
             />
           </div>
-          <div className="col-span-2 min-w-0">
+          <div className="min-w-0">
             <FilterSuggestInput
               mode="model"
               makeId={makeId}
@@ -417,7 +427,7 @@ export function PrimaryFilterFields({
               onChange={(name) => set('model', name)}
             />
           </div>
-          <div className="col-span-2 min-w-0">
+          <div className="min-w-0">
             <CitySelect
               floatingLabel
               value={values.location ?? ''}
@@ -430,7 +440,45 @@ export function PrimaryFilterFields({
               clearable
             />
           </div>
-          <div className="col-span-4 min-w-0">
+
+          <div className="min-w-0">
+            <FilterPillGroup
+              spread
+              size="md"
+              value={values.condition}
+              onChange={(v) => set('condition', v)}
+              options={conditionOptions}
+            />
+          </div>
+
+          <div className="flex min-w-0 gap-1.5 border-l border-gray-200 pl-2">
+            <FilterChipToggle
+              size="md"
+              spread
+              active={values.creditAvailable === 'true'}
+              onClick={onToggleCredit}
+            >
+              {t('listing.filters.credit')}
+            </FilterChipToggle>
+            <FilterChipToggle
+              size="md"
+              spread
+              active={values.barterPossible === 'true'}
+              onClick={onToggleBarter}
+            >
+              {t('listing.filters.barter')}
+            </FilterChipToggle>
+          </div>
+        </div>
+
+        {/* Row 2: price / year / body / fuel / search */}
+        <div
+          className={cn(
+            'grid items-center gap-2',
+            trailing ? 'grid-cols-12' : 'grid-cols-10',
+          )}
+        >
+          <div className="col-span-3">
             <ConnectedRange
               groupLabel={t('car.price')}
               fromPlaceholder={t('listing.filters.priceFrom')}
@@ -441,17 +489,40 @@ export function PrimaryFilterFields({
               onToChange={(v) => set('priceMax', v)}
             />
           </div>
+          <div className="col-span-3">
+            <ConnectedRange
+              groupLabel={t('listing.filters.year')}
+              fromPlaceholder={t('listing.filters.yearFrom')}
+              toPlaceholder={t('listing.filters.yearTo')}
+              fromValue={values.yearMin ?? ''}
+              toValue={values.yearMax ?? ''}
+              onFromChange={(v) => set('yearMin', v)}
+              onToChange={(v) => set('yearMax', v)}
+              variant="year"
+            />
+          </div>
+          <div className="col-span-2">
+            <FloatingLabelSelect
+              aria-label={t('car.body')}
+              label={t('car.body')}
+              options={bodyOptions}
+              value={values.bodyType ?? ''}
+              onChange={(e) => set('bodyType', e.target.value)}
+            />
+          </div>
+          <div className="col-span-2">
+            <FloatingLabelSelect
+              aria-label={t('car.fuel')}
+              label={t('car.fuel')}
+              options={fuelOptions}
+              value={values.fuelType ?? ''}
+              onChange={(e) => set('fuelType', e.target.value)}
+            />
+          </div>
           {trailing ? (
-            <div className="col-span-2 flex min-w-0 items-center [&_button]:w-full">{trailing}</div>
+            <div className="col-span-2 flex items-center [&_button]:w-full">{trailing}</div>
           ) : null}
         </div>
-
-        <QuickFilterChips
-          values={values}
-          setValues={setValues}
-          onToggleCredit={onToggleCredit}
-          onToggleBarter={onToggleBarter}
-        />
       </div>
     );
   }

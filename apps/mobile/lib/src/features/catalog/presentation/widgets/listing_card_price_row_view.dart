@@ -37,27 +37,37 @@ class ListingCardPriceRowView extends StatelessWidget {
           fontFeatures: const [FontFeature.tabularFigures()],
         );
 
-    final rowContent = Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.baseline,
-      textBaseline: TextBaseline.alphabetic,
-      children: [
-        if (row.foreignLabel != null) ...[
-          Text(row.foreignLabel!, style: foreign),
-          const SizedBox(width: 8),
-        ],
-        Text(row.primaryLabel, style: primary),
-      ],
-    );
-
     if (compact) {
-      return SizedBox(
-        width: double.infinity,
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: rowContent,
-        ),
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          if (row.foreignLabel != null)
+            Expanded(
+              child: Text(
+                row.foreignLabel!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: foreign,
+              ),
+            )
+          else
+            const Spacer(),
+          const SizedBox(width: 8),
+          Flexible(
+            flex: 0,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 106),
+              child: Text(
+                row.primaryLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.right,
+                style: primary,
+              ),
+            ),
+          ),
+        ],
       );
     }
 
