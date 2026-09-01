@@ -139,6 +139,7 @@
   "@dealerListingsCount": {"placeholders": {"count": {"type": "int"}}},
   "dealerListingsSectionTitle": "Listings",
   "dealerListingsLoadError": "Unable to load listings",
+  "dealerNoListings": "No active listings",
   "detailYear": "Model year",
   "detailMileage": "Mileage",
   "detailFuel": "Fuel",

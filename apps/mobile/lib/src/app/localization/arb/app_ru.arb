@@ -139,6 +139,7 @@
   "@dealerListingsCount": {"placeholders": {"count": {"type": "int"}}},
   "dealerListingsSectionTitle": "Объявления",
   "dealerListingsLoadError": "Не удалось загрузить объявления",
+  "dealerNoListings": "Нет активных объявлений",
   "detailYear": "Год выпуска",
   "detailMileage": "Пробег",
   "detailFuel": "Топливо",

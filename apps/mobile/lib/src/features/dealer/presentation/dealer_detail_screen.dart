@@ -142,7 +142,31 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
       ];
     }
     final items = listings.page?.items ?? const [];
-    if (items.isEmpty) return const [];
+    if (items.isEmpty) {
+      return [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            0,
+            AppSpacing.md,
+            AppSpacing.lg,
+          ),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.l10n.dealerListingsSectionTitle,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                _DealerListingsEmpty(message: context.l10n.dealerNoListings),
+              ],
+            ),
+          ),
+        ),
+      ];
+    }
     return [
       SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -184,6 +208,49 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
       if (listings.loadingMore)
         const SliverToBoxAdapter(child: CatalogLoadMoreSkeleton()),
     ];
+  }
+}
+
+class _DealerListingsEmpty extends StatelessWidget {
+  const _DealerListingsEmpty({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.65)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.lg,
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.inventory_2_outlined,
+              size: 28,
+              color: colors.onSurfaceVariant,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                message,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: colors.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

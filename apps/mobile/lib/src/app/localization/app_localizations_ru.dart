@@ -425,6 +425,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dealerListingsLoadError => 'Не удалось загрузить объявления';
 
   @override
+  String get dealerNoListings => 'Нет активных объявлений';
+
+  @override
   String get detailYear => 'Год выпуска';
 
   @override

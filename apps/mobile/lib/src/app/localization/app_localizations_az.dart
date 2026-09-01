@@ -424,6 +424,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dealerListingsLoadError => 'Elanları yükləmək mümkün olmadı';
 
   @override
+  String get dealerNoListings => 'Hazırda aktiv elan yoxdur';
+
+  @override
   String get detailYear => 'Buraxılış ili';
 
   @override

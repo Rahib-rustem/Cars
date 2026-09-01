@@ -139,6 +139,7 @@
   "@dealerListingsCount": {"placeholders": {"count": {"type": "int"}}},
   "dealerListingsSectionTitle": "Elanlar",
   "dealerListingsLoadError": "Elanları yükləmək mümkün olmadı",
+  "dealerNoListings": "Hazırda aktiv elan yoxdur",
   "detailYear": "Buraxılış ili",
   "detailMileage": "Yürüş",
   "detailFuel": "Yanacaq",

@@ -424,6 +424,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dealerListingsLoadError => 'Unable to load listings';
 
   @override
+  String get dealerNoListings => 'No active listings';
+
+  @override
   String get detailYear => 'Model year';
 
   @override

@@ -204,8 +204,8 @@ void main() {
   );
 
   testWidgets(
-    'renders no listings section at all when the dealer has none — no '
-    'empty-state clutter on an otherwise complete profile page',
+    'shows an empty listings section when the dealer has no active stock, '
+    'matching web\'s dealer storefront empty state',
     (tester) async {
       await pumpScreen(
         tester,
@@ -218,7 +218,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Elanlar'), findsNothing);
+      expect(find.text('Elanlar'), findsOneWidget);
+      expect(find.text('Hazırda aktiv elan yoxdur'), findsOneWidget);
     },
   );
 

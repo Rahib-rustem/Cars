@@ -904,6 +904,12 @@ abstract class AppLocalizations {
   /// **'Elanları yükləmək mümkün olmadı'**
   String get dealerListingsLoadError;
 
+  /// No description provided for @dealerNoListings.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırda aktiv elan yoxdur'**
+  String get dealerNoListings;
+
   /// No description provided for @detailYear.
   ///
   /// In az, this message translates to:

@@ -6,6 +6,7 @@ import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/platform/content_sharer.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link.dart';
@@ -145,6 +146,8 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
                   ),
                   child: _DetailContent(
                     detail: detail,
+                    config: ref.watch(catalogConfigProvider).value ??
+                        const CatalogConfig.fallback(),
                     repository: ref.read(catalogRepositoryProvider),
                     dealerRepository: ref.read(dealerRepositoryProvider),
                   ),
@@ -161,11 +164,13 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
 class _DetailContent extends StatelessWidget {
   const _DetailContent({
     required this.detail,
+    required this.config,
     required this.repository,
     required this.dealerRepository,
   });
 
   final CatalogDetail detail;
+  final CatalogConfig config;
   final CatalogRepository repository;
   final DealerRepository dealerRepository;
 
@@ -201,7 +206,7 @@ class _DetailContent extends StatelessWidget {
                 left: AppSpacing.sm,
                 child: _GalleryMetaOverlay(detail: detail),
               ),
-            if (detail.availableByOrder)
+            if (config.effectiveOrderListingsEnabled && detail.availableByOrder)
               Positioned(
                 bottom: AppSpacing.sm,
                 left: AppSpacing.sm,
@@ -274,6 +279,7 @@ class _DetailContent extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         _PriceSellerCard(
           detail: detail,
+          config: config,
           price: price,
           originalPrice: originalPrice,
           isApprox: isApprox,
@@ -283,9 +289,6 @@ class _DetailContent extends StatelessWidget {
         if (detail.dealerSlug?.trim().isNotEmpty ?? false)
           _SellerDealerCard(
             slug: detail.dealerSlug!.trim(),
-            fallbackName:
-                detail.sellerDisplayName ??
-                context.l10n.detailSellerPrivateFallback,
             official: detail.isOfficial,
             repository: dealerRepository,
           ),
@@ -439,12 +442,14 @@ class _SafetyNotice extends StatelessWidget {
 class _PriceSellerCard extends StatelessWidget {
   const _PriceSellerCard({
     required this.detail,
+    required this.config,
     required this.price,
     this.originalPrice,
     this.isApprox = false,
   });
 
   final CatalogDetail detail;
+  final CatalogConfig config;
   final String price;
   final String? originalPrice;
   final bool isApprox;
@@ -482,7 +487,8 @@ class _PriceSellerCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (detail.availableByOrder) ...[
+                    if (config.effectiveOrderListingsEnabled &&
+                        detail.availableByOrder) ...[
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
                         decoration: BoxDecoration(
@@ -721,19 +727,16 @@ class _MobileContactBar extends StatelessWidget {
 /// Fetches the dealer's public profile (needed for the compact card's
 /// logo/address — not carried on the listing itself, same reason web's
 /// SalonInfoCard does its own separate getDealer(slug) call) and shows it
-/// as a tappable card through to the dealer's own page. Falls back to the
-/// plain seller name while loading or if the fetch fails, rather than
-/// blocking the whole listing page on a secondary request.
+/// as a tappable card through to the dealer's own page. Hidden when the
+/// profile is unavailable, matching web's getDealer() → null gate.
 class _SellerDealerCard extends StatefulWidget {
   const _SellerDealerCard({
     required this.slug,
-    required this.fallbackName,
     required this.official,
     required this.repository,
   });
 
   final String slug;
-  final String fallbackName;
   final bool official;
   final DealerRepository repository;
 
@@ -743,6 +746,7 @@ class _SellerDealerCard extends StatefulWidget {
 
 class _SellerDealerCardState extends State<_SellerDealerCard> {
   DealerProfile? _profile;
+  bool _loadFinished = false;
 
   @override
   void initState() {
@@ -753,36 +757,18 @@ class _SellerDealerCardState extends State<_SellerDealerCard> {
   Future<void> _load() async {
     final result = await widget.repository.getProfile(widget.slug);
     if (!mounted) return;
-    if (result case Success(value: final profile)) {
-      setState(() => _profile = profile);
-    }
+    setState(() {
+      _loadFinished = true;
+      if (result case Success(value: final profile)) {
+        _profile = profile;
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final profile = _profile;
-    if (profile == null) {
-      return Row(
-        children: [
-          Flexible(
-            child: Text(
-              widget.fallbackName,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ),
-          if (widget.official) ...[
-            const SizedBox(width: AppSpacing.xs),
-            Tooltip(
-              message: context.l10n.detailOfficialDistributor,
-              child: Icon(
-                Icons.verified,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-            ),
-          ],
-        ],
-      );
-    }
+    if (!_loadFinished || _profile == null) return const SizedBox.shrink();
+    final profile = _profile!;
     return DealerInfoCard(
       companyName: profile.companyName,
       tagline: profile.tagline,
