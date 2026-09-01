@@ -139,14 +139,16 @@ class CatalogListingCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final primaryStyle = theme.textTheme.titleMedium?.copyWith(
       fontWeight: FontWeight.w700,
-      height: 1.2,
+      height: 1.25,
       color: AppColors.ink,
+      fontSize: 16,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
     final secondaryStyle = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
       fontWeight: FontWeight.w500,
-      height: 1.2,
+      height: 1.25,
+      fontSize: 12,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
 

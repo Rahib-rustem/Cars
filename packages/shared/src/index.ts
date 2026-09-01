@@ -118,6 +118,17 @@ export function formatMileage(
   return `${formatGroupedDigits(abs)} ${units.km}`;
 }
 
+/** Card/grid price grouping — dot thousands like the mobile app (`72.590`). */
+export function formatListingCardDigits(value: string | number): string {
+  const digits = String(value ?? '').replace(/\D/g, '');
+  if (!digits) return '0';
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+export function formatListingCardAzn(price: number): string {
+  return `${formatListingCardDigits(Math.round(Number(price)))} ₼`;
+}
+
 /** Digits only → "10 000" (thin space groups for AZ readability). */
 export function formatGroupedDigits(value: string | number): string {
   const digits = String(value ?? '').replace(/\D/g, '');

@@ -35,7 +35,13 @@ void main() {
           locale: const Locale('az'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(body: CatalogListingCard(listing: listing)),
+          home: Scaffold(
+            body: SizedBox(
+              width: 171,
+              height: 248,
+              child: CatalogListingCard(listing: listing),
+            ),
+          ),
         ),
       ),
     );

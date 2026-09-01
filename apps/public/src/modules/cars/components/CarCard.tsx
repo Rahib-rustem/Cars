@@ -5,8 +5,9 @@ import { useState } from 'react';
 import type { Car } from '@cars/types';
 import { CarIcon, VideoIcon } from '@cars/ui/icons';
 import {
-  formatPrice,
   convertForeignToAzn,
+  formatListingCardAzn,
+  formatListingCardDigits,
   isForeignPrice,
   formatMileage,
   formatListingCardTime,
@@ -80,9 +81,13 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
   const convertedAzn = foreignPosted ? convertForeignToAzn(car.price, priceCurrency) : null;
   const isApprox = foreignPosted || car.availableByOrder;
   const mainPrice = isApprox
-    ? t('car.price.approxAzn', { price: formatPrice(convertedAzn ?? car.price, 'AZN') })
-    : formatPrice(car.price, priceCurrency);
-  const originalPrice = foreignPosted ? formatPrice(car.price, priceCurrency) : null;
+    ? t('car.price.approxAzn', {
+        price: formatListingCardAzn(convertedAzn ?? car.price),
+      })
+    : `${formatListingCardDigits(car.price)} ${priceCurrency}`;
+  const originalPrice = foreignPosted
+    ? `${formatListingCardDigits(car.price)} ${priceCurrency}`
+    : null;
 
   return (
     <article

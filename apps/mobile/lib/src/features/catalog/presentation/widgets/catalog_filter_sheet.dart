@@ -275,34 +275,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       _buildSheetHeader(context),
       const SizedBox(height: AppSpacing.xs),
       ..._mainSection(context, compact: true),
-      _filterGap(),
-      _filterRow([
-        CatalogYearComboField(
-          label: context.l10n.catalogMinYear,
-          controller: _yearMin,
-        ),
-        CatalogYearComboField(
-          label: context.l10n.catalogMaxYear,
-          controller: _yearMax,
-        ),
-      ]),
-      _filterGap(),
-      _filterRow([
-        _optionDropdown(
-          label: context.l10n.catalogFilterBodyType,
-          selectedId: _bodyType,
-          options: _bodyTypeOptions(context),
-          onSelected: (value) => setState(() => _bodyType = value),
-        ),
-        _optionDropdown(
-          label: context.l10n.catalogFilterFuelType,
-          selectedId: _fuelType,
-          options: _fuelTypeOptions(context),
-          onSelected: (value) => setState(() => _fuelType = value),
-        ),
-      ]),
-      _filterGap(),
-      _historyChips(context, compact: true),
       const SizedBox(height: AppSpacing.xxs),
       Align(
         alignment: Alignment.centerLeft,
@@ -319,6 +291,43 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     ],
   );
 
+  List<Widget> _advancedSpecsSection(BuildContext context) => [
+    _SectionLabel(context.l10n.catalogFilterSectionSpecs),
+    const SizedBox(height: AppSpacing.xs),
+    _filterRow([
+      CatalogYearComboField(
+        label: context.l10n.catalogMinYear,
+        controller: _yearMin,
+      ),
+      CatalogYearComboField(
+        label: context.l10n.catalogMaxYear,
+        controller: _yearMax,
+      ),
+    ]),
+    _filterGap(),
+    _filterRow([
+      _optionDropdown(
+        label: context.l10n.catalogFilterBodyType,
+        selectedId: _bodyType,
+        options: _bodyTypeOptions(context),
+        onSelected: (value) => setState(() => _bodyType = value),
+      ),
+      _optionDropdown(
+        label: context.l10n.catalogFilterFuelType,
+        selectedId: _fuelType,
+        options: _fuelTypeOptions(context),
+        onSelected: (value) => setState(() => _fuelType = value),
+      ),
+    ]),
+  ];
+
+  List<Widget> _advancedHistorySection(BuildContext context) => [
+    const SizedBox(height: AppSpacing.md),
+    _SectionLabel(context.l10n.catalogFilterSectionHistory),
+    const SizedBox(height: AppSpacing.xs),
+    _historyChips(context, compact: true),
+  ];
+
   Widget _buildScrollBody(BuildContext context) => SingleChildScrollView(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -326,7 +335,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
         _buildSheetHeader(context),
         const SizedBox(height: AppSpacing.sm),
         ..._mainSection(context, compact: true),
-        const Divider(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.sm),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
@@ -339,6 +348,9 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
             ),
           ),
         ),
+        ..._advancedSpecsSection(context),
+        ..._advancedHistorySection(context),
+        const SizedBox(height: AppSpacing.md),
         _SectionLabel(context.l10n.catalogFilterSectionTech),
         const SizedBox(height: AppSpacing.xs),
         ..._techSection(context),

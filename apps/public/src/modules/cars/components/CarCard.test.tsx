@@ -155,16 +155,16 @@ describe('CarCard identity chips and place line', () => {
     const { container } = renderCard(makeCar({ price: 42700, priceCurrency: 'USD' }));
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
-    expect(text).toContain('≈ 72 590 AZN');
-    expect(text).toContain('42 700 USD');
+    expect(text).toContain('≈ 72.590 ₼');
+    expect(text).toContain('42.700 USD');
   });
 
   it('shows an approximate manat line above the posted EUR price', () => {
     const { container } = renderCard(makeCar({ price: 20000, priceCurrency: 'EUR' }));
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
-    expect(text).toContain('≈ 37 000 AZN');
-    expect(text).toContain('20 000 EUR');
+    expect(text).toContain('≈ 37.000 ₼');
+    expect(text).toContain('20.000 EUR');
   });
 
   it('shows ≈ on an AZN by-order price for estimated pricing', () => {
@@ -173,6 +173,6 @@ describe('CarCard identity chips and place line', () => {
     );
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
-    expect(text).toContain('≈ 80 800 AZN');
+    expect(text).toContain('≈ 80.800 ₼');
   });
 });

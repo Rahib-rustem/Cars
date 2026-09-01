@@ -114,12 +114,13 @@ void main() {
   );
 
   testWidgets(
-    "the no-hit/no-painted/no-for-parts chips mean the field must be false, "
+    'the no-hit/no-painted/no-for-parts chips mean the field must be false, '
     'not true — tapping them narrows to accident-free listings',
     (tester) async {
       final filter = await openAndApply(
         tester,
         repository: _FakeCatalogRepository(richMeta),
+        openAdvanced: true,
         interact: (tester) async {
           await _tapVisible(tester, find.text('Zərbəsiz'));
           await _tapVisible(tester, find.text('Rənglənməmiş'));
@@ -146,6 +147,7 @@ void main() {
       final filter = await openAndApply(
         tester,
         repository: _FakeCatalogRepository(richMeta),
+        openAdvanced: true,
         interact: (tester) async =>
             _tapVisible(tester, find.text('VIN təsdiqlənib')),
       );
@@ -160,6 +162,7 @@ void main() {
     final filter = await openAndApply(
       tester,
       repository: _FakeCatalogRepository(richMeta),
+      openAdvanced: true,
       interact: (tester) async {
         await _tapVisible(tester, find.text('Zərbəsiz'));
         await tester.pump();
@@ -320,13 +323,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('VIN təsdiqlənib'), findsOneWidget);
+      expect(find.text('VIN təsdiqlənib'), findsNothing);
       expect(find.byKey(const Key('catalogFilterListingId')), findsNothing);
       expect(find.text('Ətraflı axtarış'), findsOneWidget);
 
       await _tapVisible(tester, find.text('Ətraflı axtarış'));
       await tester.pumpAndSettle();
 
+      expect(find.text('VIN təsdiqlənib'), findsOneWidget);
       expect(find.byKey(const Key('catalogFilterListingId')), findsOneWidget);
       expect(find.text('Ətraflı axtarış'), findsNothing);
 
