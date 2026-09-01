@@ -165,7 +165,7 @@ void main() {
   );
 
   testWidgets(
-    'a USD listing shows manat first, then original foreign currency on a second line',
+    'a USD listing shows foreign currency on the left and manat on the right',
     (tester) async {
       await pumpCard(
         tester,
@@ -283,7 +283,7 @@ void main() {
       expect(tester.takeException(), isNull);
 
       final fittedBoxes = tester.widgetList<FittedBox>(find.byType(FittedBox));
-      expect(fittedBoxes.any((box) => box.fit == BoxFit.scaleDown), isFalse);
+      expect(fittedBoxes.any((box) => box.fit == BoxFit.scaleDown), isTrue);
     },
   );
 

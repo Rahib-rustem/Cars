@@ -14,6 +14,19 @@ is available, or install the exact stable SDK version directly.
 ## Run
 
 ```bash
+# From repo root — starts backend + web + mobile app (when a simulator/device is available)
+npm run dev
+
+# Flutter only (backend must already be on :8080)
+npm run dev:mobile
+
+# Web stack only
+npm run dev:web
+```
+
+Direct Flutter commands (same as dev:mobile uses):
+
+```bash
 flutter run --flavor dev -t lib/main_dev.dart
 flutter run --flavor staging -t lib/main_staging.dart
 flutter run --flavor production -t lib/main_production.dart

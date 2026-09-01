@@ -28,6 +28,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogFilter => 'Фильтр';
 
   @override
+  String get catalogFiltersTitle => 'Фильтры';
+
+  @override
+  String get catalogFilterReset => 'Сбросить';
+
+  @override
   String get catalogFilterOptionsError =>
       'Не удалось загрузить марки и модели.';
 

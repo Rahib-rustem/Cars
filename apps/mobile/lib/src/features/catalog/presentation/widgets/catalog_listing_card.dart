@@ -11,6 +11,8 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart'
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_badges.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_spec_labels.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/widgets/favorite_button.dart';
 
@@ -136,76 +138,44 @@ class CatalogListingCard extends ConsumerWidget {
   }
 
   Widget _priceBlock(BuildContext context, CatalogConfig config) {
-    final theme = Theme.of(context);
-    final primaryStyle = theme.textTheme.titleMedium?.copyWith(
-      fontWeight: FontWeight.w700,
-      height: 1.25,
-      color: AppColors.ink,
-      fontSize: 16,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-    final secondaryStyle = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-      fontWeight: FontWeight.w500,
-      height: 1.25,
-      fontSize: 12,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-
-    final mainPrice = _mainPriceLabel(context, config);
-    final originalPrice = _originalForeignPrice(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          mainPrice,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: primaryStyle,
-        ),
-        if (originalPrice != null) ...[
-          const SizedBox(height: 2),
-          Text(
-            originalPrice,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: secondaryStyle,
-          ),
-        ],
-      ],
-    );
-  }
-
-  String _mainPriceLabel(BuildContext context, CatalogConfig config) {
     final l10n = context.l10n;
-    if (listing.price == null) return l10n.catalogPriceOnRequest;
-
     final format = NumberFormat.decimalPattern(l10n.localeName);
-    final foreign = isForeignCurrency(listing.currency);
-    final approx = foreign || (config.effectiveOrderListingsEnabled && listing.availableByOrder);
-
-    if (approx) {
-      final azn = foreign
-          ? (foreignToAzn(listing.price!, listing.currency) ?? listing.price!)
-          : listing.price!;
-      return l10n.catalogPriceApproxAzn('${format.format(azn)} ₼');
+    final row = buildListingCardPriceRow(
+      price: listing.price,
+      currency: listing.currency,
+      availableByOrder: listing.availableByOrder,
+      orderListingsEnabled: config.effectiveOrderListingsEnabled,
+      approxAzn: l10n.catalogPriceApproxAzn,
+      format: format,
+      onRequestLabel: l10n.catalogPriceOnRequest,
+    );
+    if (row == null) {
+      return Text(
+        l10n.catalogPriceOnRequest,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+          fontSize: 16,
+        ),
+      );
     }
-
-    return '${format.format(listing.price)} ${listing.currency ?? ''}'.trim();
-  }
-
-  String? _originalForeignPrice(BuildContext context) {
-    if (listing.price == null || !isForeignCurrency(listing.currency)) return null;
-    final format = NumberFormat.decimalPattern(context.l10n.localeName);
-    return '${format.format(listing.price)} ${listing.currency ?? ''}'.trim();
+    return ListingCardPriceRowView(row: row, compact: true);
   }
 
   String _priceSemantics(BuildContext context, CatalogConfig config) {
-    final original = _originalForeignPrice(context);
-    final main = _mainPriceLabel(context, config);
-    if (original == null) return main;
-    return '$main $original';
+    final format = NumberFormat.decimalPattern(context.l10n.localeName);
+    final row = buildListingCardPriceRow(
+      price: listing.price,
+      currency: listing.currency,
+      availableByOrder: listing.availableByOrder,
+      orderListingsEnabled: config.effectiveOrderListingsEnabled,
+      approxAzn: context.l10n.catalogPriceApproxAzn,
+      format: format,
+    );
+    if (row == null) return context.l10n.catalogPriceOnRequest;
+    if (row.foreignLabel == null) return row.primaryLabel;
+    return '${row.foreignLabel} ${row.primaryLabel}';
   }
 
   String _titleLine(BuildContext context) {

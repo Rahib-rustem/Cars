@@ -206,15 +206,18 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
             if (_advancedOpen)
               Expanded(child: _buildScrollBody(context))
             else
-              _buildCompactBody(context),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: _buildCompactBody(context),
+                ),
+              ),
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: () =>
-                        Navigator.pop(context, const CatalogFilter()),
-                    child: Text(context.l10n.catalogClearFilter),
+                    onPressed: _resetForm,
+                    child: Text(context.l10n.catalogFilterReset),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
@@ -252,7 +255,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
         children: [
           Expanded(
             child: Text(
-              context.l10n.catalogFilter,
+              context.l10n.catalogFiltersTitle,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -281,7 +284,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
         child: TextButton.icon(
           onPressed: () => setState(() => _advancedOpen = true),
           icon: const Icon(Icons.expand_more, size: 20),
-          label: Text(context.l10n.catalogFilterAdvancedMore),
+          label: Text(_advancedMoreLabel(context)),
           style: TextButton.styleFrom(
             visualDensity: VisualDensity.compact,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
@@ -778,6 +781,49 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       );
     }
     return sections;
+  }
+
+  void _resetForm() {
+    _vehicles.reset();
+    _yearMin.clear();
+    _yearMax.clear();
+    _priceMin.clear();
+    _priceMax.clear();
+    _mileageMin.clear();
+    _mileageMax.clear();
+    _engineMin.clear();
+    _engineMax.clear();
+    _horsepowerMin.clear();
+    _horsepowerMax.clear();
+    _listingId.clear();
+    setState(() {
+      _location = null;
+      _condition = null;
+      _fuelType = null;
+      _transmission = null;
+      _drivetrain = null;
+      _color = null;
+      _doors = null;
+      _seats = null;
+      _marketId = null;
+      _bodyType = null;
+      _sellerType = null;
+      _extras = {};
+      _hasHit = null;
+      _painted = null;
+      _forParts = null;
+      _vinVerified = null;
+      _availableByOrder = null;
+      _creditAvailable = false;
+      _barterPossible = false;
+      _advancedOpen = false;
+    });
+  }
+
+  String _advancedMoreLabel(BuildContext context) {
+    final count = _filter.advancedCount;
+    if (count <= 0) return context.l10n.catalogFilterAdvancedMore;
+    return '${context.l10n.catalogFilterAdvancedMore} · $count';
   }
 
   CatalogFilter get _filter => CatalogFilter(

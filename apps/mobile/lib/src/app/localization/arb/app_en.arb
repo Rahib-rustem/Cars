@@ -6,6 +6,8 @@
   "browseListings": "Browse listings",
   "catalogTitle": "Vehicles",
   "catalogFilter": "Filter",
+  "catalogFiltersTitle": "Filters",
+  "catalogFilterReset": "Reset",
   "catalogFilterOptionsError": "Makes and models could not be loaded.",
   "catalogEmptyTitle": "No matching listings",
   "catalogEmptyDescription": "Adjust the filters and try again.",

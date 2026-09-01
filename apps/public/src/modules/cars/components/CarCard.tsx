@@ -5,10 +5,7 @@ import { useState } from 'react';
 import type { Car } from '@cars/types';
 import { CarIcon, VideoIcon } from '@cars/ui/icons';
 import {
-  convertForeignToAzn,
-  formatListingCardAzn,
-  formatListingCardDigits,
-  isForeignPrice,
+  buildListingCardPriceRow,
   formatMileage,
   formatListingCardTime,
   formatListingTitle,
@@ -23,6 +20,7 @@ import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { CarCardHoverVideo } from './CarCardHoverVideo';
+import { ListingCardPriceRow } from './ListingCardPriceRow';
 
 interface CarCardProps {
   car: Car;
@@ -76,18 +74,12 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
       )
     : null;
   const place = car.availableByOrder ? t('badge.order') : location;
-  const priceCurrency = car.priceCurrency ?? 'AZN';
-  const foreignPosted = isForeignPrice(priceCurrency);
-  const convertedAzn = foreignPosted ? convertForeignToAzn(car.price, priceCurrency) : null;
-  const isApprox = foreignPosted || car.availableByOrder;
-  const mainPrice = isApprox
-    ? t('car.price.approxAzn', {
-        price: formatListingCardAzn(convertedAzn ?? car.price),
-      })
-    : `${formatListingCardDigits(car.price)} ${priceCurrency}`;
-  const originalPrice = foreignPosted
-    ? `${formatListingCardDigits(car.price)} ${priceCurrency}`
-    : null;
+  const priceRow = buildListingCardPriceRow({
+    price: car.price,
+    priceCurrency: car.priceCurrency,
+    availableByOrder: car.availableByOrder,
+    approxAzn: (formatted) => t('car.price.approxAzn', { price: formatted }),
+  });
 
   return (
     <article
@@ -145,14 +137,10 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
         </div>
 
         <div className="flex flex-1 flex-col px-2.5 py-2">
-          <p className="truncate text-base font-bold tabular-nums leading-tight text-gray-900">
-            {mainPrice}
-          </p>
-          {originalPrice ? (
-            <p className="truncate text-xs font-medium tabular-nums leading-tight text-gray-500">
-              {originalPrice}
-            </p>
-          ) : null}
+          <ListingCardPriceRow
+            foreignLabel={priceRow.foreignLabel}
+            primaryLabel={priceRow.primaryLabel}
+          />
 
           <h2
             className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"

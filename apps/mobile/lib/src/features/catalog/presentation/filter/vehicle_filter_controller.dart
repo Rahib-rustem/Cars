@@ -121,6 +121,19 @@ final class VehicleFilterController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void reset() {
+    selectedMake = null;
+    selectedModel = null;
+    makeDisplay = '';
+    modelDisplay = '';
+    selectedMakeLogoUrl = null;
+    models = const [];
+    failure = null;
+    loading = false;
+    loadingModels = false;
+    notifyListeners();
+  }
+
   String? get appliedMake {
     final trimmed = makeDisplay.trim();
     return trimmed.isEmpty ? null : trimmed;

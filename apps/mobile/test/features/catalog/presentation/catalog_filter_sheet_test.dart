@@ -358,20 +358,19 @@ void main() {
     expect(filter?.id, 12345);
   });
 
-  testWidgets('clear resets to an entirely empty filter', (tester) async {
+  testWidgets('reset clears the form but keeps the sheet open', (tester) async {
     final filter = await openAndApply(
       tester,
       repository: _FakeCatalogRepository(richMeta),
       initial: const CatalogFilter(hasHit: false, creditAvailable: true),
       tapApply: false,
       interact: (tester) async {
-        await _tapVisible(tester, find.text('Təmizlə'));
+        await _tapVisible(tester, find.text('Sıfırla'));
       },
     );
 
-    expect(filter!.isEmpty, isTrue);
-    expect(filter.hasHit, isNull);
-    expect(filter.creditAvailable, isNull);
+    expect(filter, isNull);
+    expect(find.text('Filtrlər'), findsOneWidget);
   });
 }
 

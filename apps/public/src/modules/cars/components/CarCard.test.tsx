@@ -151,12 +151,15 @@ describe('CarCard identity chips and place line', () => {
     expect(screen.queryByText('Xaricdən gətirilir')).not.toBeInTheDocument();
   });
 
-  it('shows an approximate manat line above the posted USD price', () => {
+  it('shows an approximate manat line with posted foreign currency on the same row', () => {
     const { container } = renderCard(makeCar({ price: 42700, priceCurrency: 'USD' }));
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
     expect(text).toContain('≈ 72.590 ₼');
     expect(text).toContain('42.700 USD');
+    const foreign = screen.getByText('42.700 USD');
+    const azn = screen.getByText('≈ 72.590 ₼');
+    expect(foreign.compareDocumentPosition(azn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('shows an approximate manat line above the posted EUR price', () => {

@@ -1,6 +1,5 @@
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
-import 'package:avtoline_mobile/src/core/money/usd_azn.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
@@ -15,6 +14,8 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_share_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_detail_sections.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_similar_listings.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
@@ -177,18 +178,17 @@ class _DetailContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final format = NumberFormat.decimalPattern(context.l10n.localeName);
-    final foreignPosted = isForeignCurrency(detail.currency) && detail.price != null;
-    final convertedAzn = foreignPosted ? foreignToAzn(detail.price!, detail.currency) : null;
-    final isApprox = (foreignPosted || detail.availableByOrder) && detail.price != null;
-    final price = detail.price == null
-        ? context.l10n.catalogPriceOnRequest
-        : isApprox
-        ? '≈ ${format.format(convertedAzn ?? detail.price!)} ₼'
-        : '${format.format(detail.price)} ${_currencySymbol(detail.currency)}'
-              .trim();
-    final originalPrice = foreignPosted
-        ? '${format.format(detail.price)} ${detail.currency ?? ''}'.trim()
-        : null;
+    final priceRow = buildListingCardPriceRow(
+      price: detail.price,
+      currency: detail.currency,
+      availableByOrder: detail.availableByOrder,
+      orderListingsEnabled: config.effectiveOrderListingsEnabled,
+      approxAzn: context.l10n.catalogPriceApproxAzn,
+      format: format,
+      onRequestLabel: context.l10n.catalogPriceOnRequest,
+    );
+    final isApprox =
+        priceRow?.isApprox ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -280,8 +280,7 @@ class _DetailContent extends StatelessWidget {
         _PriceSellerCard(
           detail: detail,
           config: config,
-          price: price,
-          originalPrice: originalPrice,
+          priceRow: priceRow,
           isApprox: isApprox,
         ),
         if (detail.dealerSlug?.trim().isNotEmpty ?? false)
@@ -340,13 +339,6 @@ class _DetailContent extends StatelessWidget {
       .truncate()
       .toString()
       .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '\u00a0');
-
-  String _currencySymbol(String? currency) => switch (currency?.toUpperCase()) {
-    null || 'AZN' => '₼',
-    'USD' => r'$',
-    'EUR' => '€',
-    final code => code,
-  };
 }
 
 class _ListingIdChip extends StatefulWidget {
@@ -443,15 +435,13 @@ class _PriceSellerCard extends StatelessWidget {
   const _PriceSellerCard({
     required this.detail,
     required this.config,
-    required this.price,
-    this.originalPrice,
+    required this.priceRow,
     this.isApprox = false,
   });
 
   final CatalogDetail detail;
   final CatalogConfig config;
-  final String price;
-  final String? originalPrice;
+  final ListingCardPriceRowData? priceRow;
   final bool isApprox;
 
   @override
@@ -532,41 +522,57 @@ class _PriceSellerCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                     ],
-                    if (isApprox && !detail.isSold) ...[
+                    if (isApprox && !detail.isSold && priceRow != null) ...[
                       Tooltip(
                         message: context.l10n.detailEstimatedPrice,
                         triggerMode: TooltipTriggerMode.tap,
-                        child: Text(
-                          price,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            color: colors.primary,
-                            fontWeight: FontWeight.w800,
-                          ),
+                        child: ListingCardPriceRowView(
+                          row: priceRow!,
+                          primaryStyle: Theme.of(context)
+                              .textTheme
+                              .headlineSmall
+                              ?.copyWith(
+                                color: colors.primary,
+                                fontWeight: FontWeight.w800,
+                              ),
+                          foreignStyle: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                color: colors.onSurfaceVariant,
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
+                      ),
+                    ] else if (priceRow != null) ...[
+                      ListingCardPriceRowView(
+                        row: priceRow!,
+                        primaryStyle: Theme.of(context)
+                            .textTheme
+                            .headlineSmall
+                            ?.copyWith(
+                              color: detail.isSold
+                                  ? colors.onSurfaceVariant
+                                  : colors.primary,
+                              fontWeight: FontWeight.w800,
+                              decoration: detail.isSold
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                            ),
+                        foreignStyle: Theme.of(context)
+                            .textTheme
+                            .bodyMedium
+                            ?.copyWith(
+                              color: colors.onSurfaceVariant,
+                              fontWeight: FontWeight.w600,
+                            ),
                       ),
                     ] else ...[
                       Text(
-                        price,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        context.l10n.catalogPriceOnRequest,
                         style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: detail.isSold ? colors.onSurfaceVariant : colors.primary,
+                          color: colors.primary,
                           fontWeight: FontWeight.w800,
-                          decoration: detail.isSold ? TextDecoration.lineThrough : null,
-                        ),
-                      ),
-                    ],
-                    if (originalPrice != null) ...[
-                      const SizedBox(height: 1),
-                      Text(
-                        originalPrice!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colors.onSurfaceVariant,
-                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],

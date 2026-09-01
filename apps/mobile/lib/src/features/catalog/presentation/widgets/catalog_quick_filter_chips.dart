@@ -99,7 +99,7 @@ class CatalogQuickFilterChips extends StatelessWidget {
     }
 
     return GridView.count(
-      crossAxisCount: compact ? 3 : 2,
+      crossAxisCount: 2,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       crossAxisSpacing: AppSpacing.xxs,

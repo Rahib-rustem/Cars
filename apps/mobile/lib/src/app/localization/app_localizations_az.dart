@@ -27,6 +27,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilter => 'Filtr';
 
   @override
+  String get catalogFiltersTitle => 'Filtrlər';
+
+  @override
+  String get catalogFilterReset => 'Sıfırla';
+
+  @override
   String get catalogFilterOptionsError => 'Marka və modellər yüklənmədi.';
 
   @override

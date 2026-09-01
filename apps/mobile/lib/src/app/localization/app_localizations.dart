@@ -136,6 +136,18 @@ abstract class AppLocalizations {
   /// **'Filtr'**
   String get catalogFilter;
 
+  /// No description provided for @catalogFiltersTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Filtrlər'**
+  String get catalogFiltersTitle;
+
+  /// No description provided for @catalogFilterReset.
+  ///
+  /// In az, this message translates to:
+  /// **'Sıfırla'**
+  String get catalogFilterReset;
+
   /// No description provided for @catalogFilterOptionsError.
   ///
   /// In az, this message translates to:

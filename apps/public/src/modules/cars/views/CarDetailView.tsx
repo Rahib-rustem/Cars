@@ -1,8 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
 import type { Car } from '@cars/types';
 import {
-  formatPrice,
-  convertForeignToAzn,
+  buildListingCardPriceRow,
   isForeignPrice,
   formatMileage,
   formatDateTime,
@@ -37,6 +36,7 @@ import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhot
 import { GalleryMetaOverlay, ListingMetaRow } from '../components/GalleryMetaOverlay';
 import { ListingDetailActions } from '../components/ListingDetailActions';
 import { ListingIdChip } from '../components/ListingIdChip';
+import { ListingCardPriceRow } from '../components/ListingCardPriceRow';
 import { GalleryFavoriteOverlay } from '../components/GalleryFavoriteOverlay';
 import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
 import { ViewCountBeacon } from '../components/ViewCountBeacon';
@@ -102,12 +102,13 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const sellerPhone = resolveSellerPhone(car);
   const priceCurrency = car.priceCurrency ?? 'AZN';
   const foreignPosted = isForeignPrice(priceCurrency);
-  const convertedAzn = foreignPosted ? convertForeignToAzn(car.price, priceCurrency) : null;
   const isApprox = foreignPosted || car.availableByOrder;
-  const mainPriceLabel = isApprox
-    ? t('car.price.approxAzn', { price: formatPrice(convertedAzn ?? car.price, 'AZN') })
-    : formatPrice(car.price, priceCurrency);
-  const originalPriceLabel = foreignPosted ? formatPrice(car.price, priceCurrency) : null;
+  const priceRow = buildListingCardPriceRow({
+    price: car.price,
+    priceCurrency,
+    availableByOrder: car.availableByOrder,
+    approxAzn: (formatted) => t('car.price.approxAzn', { price: formatted }),
+  });
   const listingTitle = formatListingTitle(car, {
     yearSuffix: t('car.yearSuffix'),
     km: t('listing.unit.km'),
@@ -370,26 +371,28 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                       </span>
                     </div>
                   )}
-                  <div className={cn('relative', isApprox && !isSold && 'group/price inline-block')}>
-                    <p
-                      className={cn(
-                        'truncate text-xl font-bold sm:text-2xl',
-                        isSold ? 'text-gray-400 line-through decoration-slate-400' : 'text-primary-600',
+                  <div className={cn('relative', isApprox && !isSold && 'group/price')}>
+                    <ListingCardPriceRow
+                      foreignLabel={priceRow.foreignLabel}
+                      primaryLabel={priceRow.primaryLabel}
+                      primaryClassName={cn(
+                        'text-xl sm:text-2xl',
+                        isSold
+                          ? 'text-gray-400 line-through decoration-slate-400'
+                          : 'text-primary-600',
                         isApprox && !isSold && 'cursor-help',
                       )}
-                      title={isApprox ? t('car.price.estimated') : undefined}
-                    >
-                      {mainPriceLabel}
-                    </p>
+                      foreignClassName="text-sm font-semibold sm:text-base"
+                    />
                     {isApprox && !isSold && (
                       <span
                         role="tooltip"
                         className={cn(
-                          'pointer-events-none absolute bottom-full left-0 z-50 mb-1.5',
+                          'pointer-events-none absolute bottom-full right-0 z-50 mb-1.5',
                           'whitespace-nowrap rounded-md bg-slate-900 px-2 py-1',
                           'text-[11px] font-medium leading-none text-white shadow-lg',
                           'opacity-0 transition-opacity duration-150 group-hover/price:opacity-100',
-                          'after:absolute after:top-full after:left-3 after:border-4',
+                          'after:absolute after:top-full after:right-3 after:border-4',
                           'after:border-transparent after:border-t-slate-900',
                         )}
                       >
@@ -397,9 +400,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                       </span>
                     )}
                   </div>
-                  {originalPriceLabel ? (
-                    <p className="mt-0.5 truncate text-sm font-semibold text-gray-500">{originalPriceLabel}</p>
-                  ) : null}
                 </div>
                 <ListingDetailActions
                   carId={car.id}

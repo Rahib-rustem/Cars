@@ -129,6 +129,50 @@ export function formatListingCardAzn(price: number): string {
   return `${formatListingCardDigits(Math.round(Number(price)))} ₼`;
 }
 
+export interface ListingCardPriceRowLabels {
+  /** Posted foreign amount — left column when listing is in USD/EUR */
+  foreignLabel: string | null;
+  /** Primary price on the right (≈ manat or single-currency amount) */
+  primaryLabel: string;
+  isApprox: boolean;
+}
+
+/** Card/detail price row — foreign left, AZN right; dot-grouped digits (`72.590 ₼`). */
+export function buildListingCardPriceRow(input: {
+  price: number;
+  priceCurrency?: string | null;
+  availableByOrder?: boolean;
+  /** e.g. `t('car.price.approxAzn', { price })` */
+  approxAzn: (formattedAzn: string) => string;
+}): ListingCardPriceRowLabels {
+  const priceCurrency = input.priceCurrency ?? 'AZN';
+  const foreignPosted = isForeignPrice(priceCurrency);
+  const convertedAzn = foreignPosted
+    ? convertForeignToAzn(input.price, priceCurrency)
+    : null;
+  const isApprox = foreignPosted || Boolean(input.availableByOrder);
+
+  if (isApprox) {
+    return {
+      foreignLabel: foreignPosted
+        ? `${formatListingCardDigits(input.price)} ${priceCurrency}`
+        : null,
+      primaryLabel: input.approxAzn(
+        formatListingCardAzn(convertedAzn ?? input.price),
+      ),
+      isApprox: true,
+    };
+  }
+
+  const suffix =
+    priceCurrency.toUpperCase() === 'AZN' ? '₼' : priceCurrency;
+  return {
+    foreignLabel: null,
+    primaryLabel: `${formatListingCardDigits(input.price)} ${suffix}`.trim(),
+    isApprox: false,
+  };
+}
+
 /** Digits only → "10 000" (thin space groups for AZ readability). */
 export function formatGroupedDigits(value: string | number): string {
   const digits = String(value ?? '').replace(/\D/g, '');

@@ -7,6 +7,7 @@ import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
@@ -121,7 +122,10 @@ void main() {
 
     await _pumpCatalog(tester, repository);
 
-    expect(find.text('Mercedes-Benz GLE 450 4MATIC'), findsOneWidget);
+    expect(
+      find.text('Mercedes-Benz GLE 450 4MATIC, 2025 il, 12.000 km'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -184,7 +188,7 @@ void main() {
     },
   );
 
-  testWidgets('filter icon lives in the app bar next to the title', (
+  testWidgets('filter icon lives in a full-width bar below the title', (
     tester,
   ) async {
     final repository = _FakeCatalogRepository([
@@ -203,10 +207,10 @@ void main() {
 
     await _pumpCatalog(tester, repository);
 
+    expect(find.widgetWithIcon(OutlinedButton, Icons.tune), findsOneWidget);
     expect(find.byIcon(Icons.tune), findsOneWidget);
-    expect(find.widgetWithText(OutlinedButton, 'Filtr'), findsNothing);
 
-    await tester.tap(find.byIcon(Icons.tune));
+    await tester.tap(find.widgetWithIcon(OutlinedButton, Icons.tune));
     await tester.pumpAndSettle();
     expect(find.text('Marka'), findsWidgets);
   });
@@ -375,6 +379,9 @@ Future<void> _pumpCatalog(
     ProviderScope(
       overrides: [
         catalogRepositoryProvider.overrideWithValue(repository),
+        catalogConfigProvider.overrideWith(
+          (ref) async => const CatalogConfig.fallback(),
+        ),
         favoritesControllerProvider.overrideWith(
           (ref) => FavoritesController(
             const _FakeFavoritesRepository(),

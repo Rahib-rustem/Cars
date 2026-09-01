@@ -27,6 +27,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogFilter => 'Filter';
 
   @override
+  String get catalogFiltersTitle => 'Filters';
+
+  @override
+  String get catalogFilterReset => 'Reset';
+
+  @override
   String get catalogFilterOptionsError =>
       'Makes and models could not be loaded.';
 

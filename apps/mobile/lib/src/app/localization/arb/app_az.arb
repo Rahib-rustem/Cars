@@ -6,6 +6,8 @@
   "browseListings": "Elanlara bax",
   "catalogTitle": "Avtomobillər",
   "catalogFilter": "Filtr",
+  "catalogFiltersTitle": "Filtrlər",
+  "catalogFilterReset": "Sıfırla",
   "catalogFilterOptionsError": "Marka və modellər yüklənmədi.",
   "catalogEmptyTitle": "Uyğun elan tapılmadı",
   "catalogEmptyDescription": "Filterləri dəyişərək yenidən yoxlayın.",

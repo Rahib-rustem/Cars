@@ -6,6 +6,8 @@
   "browseListings": "Смотреть объявления",
   "catalogTitle": "Автомобили",
   "catalogFilter": "Фильтр",
+  "catalogFiltersTitle": "Фильтры",
+  "catalogFilterReset": "Сбросить",
   "catalogFilterOptionsError": "Не удалось загрузить марки и модели.",
   "catalogEmptyTitle": "Подходящих объявлений нет",
   "catalogEmptyDescription": "Измените фильтры и попробуйте снова.",
