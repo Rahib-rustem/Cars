@@ -1603,17 +1603,19 @@ class AppLocalizationsAz extends AppLocalizations {
       'Bu marka üzrə sifarişlə satış icazəniz var.';
 
   @override
-  String get listingCustomsTitle => 'Gömrük rüsumu';
+  String get listingCustomsTitle => 'Gömrük və nəqliyyat';
 
   @override
   String get listingCustomsHint =>
-      'Alıcı qiymətə gömrük rüsumunun daxil olub-olmadığını əvvəlcədən bilsin.';
+      'Alıcı qiymətə nə daxil olduğunu bilsin. Ətraflı şərtləri elan təsvirində yaza bilərsiniz.';
 
   @override
-  String get listingCustomsIncluded => 'Qiymətə daxildir';
+  String get listingCustomsIncluded =>
+      'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir';
 
   @override
-  String get listingCustomsNotIncluded => 'Qiymətə daxil deyil';
+  String get listingCustomsNotIncluded =>
+      'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxil deyil';
 
   @override
   String get listingOrderRequiredTitle => 'İdxalçı elanı — Sifarişlə';

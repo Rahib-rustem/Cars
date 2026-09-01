@@ -29,18 +29,26 @@ function renderField(props: Partial<Parameters<typeof ListingCustomsField>[0]> =
 describe('ListingCustomsField', () => {
   it('stays hidden until the listing is marked Sifarişlə', () => {
     renderField({ availableByOrder: false });
-    expect(screen.queryByText('Gömrük rüsumu')).not.toBeInTheDocument();
+    expect(screen.queryByText('Gömrük və nəqliyyat')).not.toBeInTheDocument();
   });
 
-  it('lets the seller say whether customs is in the price', async () => {
+  it('lets the seller say whether transport and customs are in the price', async () => {
     const user = userEvent.setup();
     const { onChange } = renderField();
 
-    expect(screen.getByText('Gömrük rüsumu')).toBeInTheDocument();
-    await user.click(screen.getByLabelText('Qiymətə daxildir'));
+    expect(screen.getByText('Gömrük və nəqliyyat')).toBeInTheDocument();
+    await user.click(
+      screen.getByLabelText(
+        'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir',
+      ),
+    );
     expect(onChange).toHaveBeenCalledWith(true);
 
-    await user.click(screen.getByLabelText('Qiymətə daxil deyil'));
+    await user.click(
+      screen.getByLabelText(
+        'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxil deyil',
+      ),
+    );
     expect(onChange).toHaveBeenCalledWith(false);
   });
 });

@@ -173,7 +173,7 @@ class CatalogListingCard extends ConsumerWidget {
     if (row.foreignAmount == null || row.foreignCurrency == null) {
       return row.primaryLabel;
     }
-    return '${row.foreignAmount} ${row.foreignCurrency} ${row.primaryLabel}';
+    return '${row.primaryLabel} ${row.foreignAmount} ${row.foreignCurrency}';
   }
 
   String _titleLine(BuildContext context) {

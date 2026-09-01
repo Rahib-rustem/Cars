@@ -1608,17 +1608,19 @@ class AppLocalizationsRu extends AppLocalizations {
       'У вас есть разрешение предлагать эту марку под заказ.';
 
   @override
-  String get listingCustomsTitle => 'Таможенная пошлина';
+  String get listingCustomsTitle => 'Доставка и таможня';
 
   @override
   String get listingCustomsHint =>
-      'Покупатель должен заранее знать, включена ли таможенная пошлина в цену.';
+      'Покупатель должен знать, что входит в цену. Подробности — в описании объявления.';
 
   @override
-  String get listingCustomsIncluded => 'Включена в цену';
+  String get listingCustomsIncluded =>
+      'В цену включены доставка и таможенная пошлина';
 
   @override
-  String get listingCustomsNotIncluded => 'Не включена в цену';
+  String get listingCustomsNotIncluded =>
+      'Доставка и таможенная пошлина не включены в цену';
 
   @override
   String get listingOrderRequiredTitle => 'Объявление импортёра — Под заказ';

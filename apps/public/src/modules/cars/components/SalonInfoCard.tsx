@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { BuildingIcon, ChevronRightIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
 import { ListingImage } from '@/shared/components/ListingImage';
 import type { getServerT } from '@/shared/i18n/getServerT';
@@ -21,12 +22,13 @@ interface Props {
   /** Per-listing official grant (this make), not salon-verified. */
   official: boolean;
   t: Awaited<ReturnType<typeof getServerT>>;
+  actions?: ReactNode;
 }
 
 /** Dealer identity on listing detail. Official is per listing make (grant),
  *  independent of whether the dealer has a physical salon. Legacy importer
  *  rows stay compact (no hours / about) because they never filled a salon profile. */
-export function SalonInfoCard({ dealer, official, t }: Props) {
+export function SalonInfoCard({ dealer, official, t, actions }: Props) {
   const location = [dealer.address, dealer.city].filter(Boolean).join(', ');
   const showOfficial = official;
   const tagline = dealer.tagline?.trim() || '';
@@ -37,11 +39,8 @@ export function SalonInfoCard({ dealer, official, t }: Props) {
   const showTagline = !showOfficial && Boolean(tagline);
 
   return (
-    <Link
-      href={`/avtosalonlar/${dealer.slug}`}
-      className="flex flex-col gap-3.5 rounded-2xl border border-gray-200/90 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5"
-    >
-      <div className="flex min-w-0 flex-1 items-start gap-3.5 sm:items-center">
+    <section className="rounded-2xl border border-gray-200/90 bg-white p-4 shadow-sm sm:p-5">
+      <Link href={`/avtosalonlar/${dealer.slug}`} className="flex min-w-0 items-start gap-3.5 sm:items-center">
         <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-gray-50/80 shadow-xs sm:h-16 sm:w-16">
           {dealer.logoUrl ? (
             <ListingImage
@@ -89,36 +88,44 @@ export function SalonInfoCard({ dealer, official, t }: Props) {
             ) : null}
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+          <div className="mt-2 flex min-w-0 flex-col gap-1 text-xs text-gray-500">
             {location ? (
-              <span className="flex items-center gap-1 truncate font-medium">
+              <span className="flex min-w-0 items-center gap-1 font-medium">
                 <LocationIcon size={13} className="shrink-0 text-gray-400" />
-                <span>{location}</span>
+                <span className="truncate">{location}</span>
               </span>
             ) : null}
 
             {hours ? (
-              <span className="flex items-center gap-1 truncate font-medium">
+              <span className="flex min-w-0 items-center gap-1 font-medium">
                 <ClockIcon size={13} className="shrink-0 text-gray-400" />
-                <span>{hours}</span>
+                <span className="truncate">{hours}</span>
               </span>
             ) : null}
 
             {listingCount > 0 ? (
-              <span className="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-700">
-                {t('dealer.active.listings', { count: String(listingCount) })}
-              </span>
+              <div className="pt-0.5">
+                <span className="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-700">
+                  {t('dealer.active.listings', { count: String(listingCount) })}
+                </span>
+              </div>
             ) : null}
           </div>
         </div>
-      </div>
+      </Link>
 
-      <div className="flex shrink-0 items-center justify-end sm:self-center">
-        <span className="inline-flex items-center gap-1.5 rounded-xl border border-primary-100 bg-primary-50 px-3.5 py-2 text-xs font-bold text-primary-700">
-          <span>{t('car.dealer.viewSalon')}</span>
-          <ChevronRightIcon size={14} />
-        </span>
+      <div className="relative mt-3">
+        <div className="min-w-0">{actions}</div>
+        <Link
+          href={`/avtosalonlar/${dealer.slug}`}
+          className="ml-auto flex w-fit shrink-0 items-center lg:absolute lg:right-0 lg:top-0"
+        >
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-primary-100 bg-primary-50 px-3.5 py-2 text-xs font-bold text-primary-700">
+            <span>{t('car.dealer.viewSalon')}</span>
+            <ChevronRightIcon size={14} />
+          </span>
+        </Link>
       </div>
-    </Link>
+    </section>
   );
 }

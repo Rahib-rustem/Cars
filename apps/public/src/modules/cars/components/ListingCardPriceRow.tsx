@@ -7,6 +7,7 @@ import { cn } from '@/design-system';
 interface ListingCardPriceRowProps {
   foreignAmount?: string | null;
   foreignCurrency?: string | null;
+  foreignIsApprox?: boolean;
   primaryLabel: string;
   primaryClassName?: string;
   foreignClassName?: string;
@@ -39,11 +40,16 @@ function ForeignCurrencyGlyph({
 function ForeignLine({
   foreignAmount,
   foreignCurrency,
+  foreignIsApprox,
   foreignClassName,
   foreignSymbolClassName,
 }: Pick<
   ListingCardPriceRowProps,
-  'foreignAmount' | 'foreignCurrency' | 'foreignClassName' | 'foreignSymbolClassName'
+  | 'foreignAmount'
+  | 'foreignCurrency'
+  | 'foreignIsApprox'
+  | 'foreignClassName'
+  | 'foreignSymbolClassName'
 >) {
   if (!foreignAmount || !foreignCurrency) return null;
   return (
@@ -53,6 +59,7 @@ function ForeignLine({
         foreignClassName,
       )}
     >
+      {foreignIsApprox ? <span>≈</span> : null}
       <span>{foreignAmount}</span>
       <ForeignCurrencyGlyph
         currency={foreignCurrency}
@@ -100,10 +107,11 @@ function ScaleToFitPrice({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Dual currency on one line: foreign + glyph, then AZN — grouped left, no ellipsis. */
+/** AZN large on top; foreign currency small below — grouped left, no ellipsis. */
 export function ListingCardPriceRow({
   foreignAmount,
   foreignCurrency,
+  foreignIsApprox = false,
   primaryLabel,
   primaryClassName,
   foreignClassName,
@@ -128,21 +136,22 @@ export function ListingCardPriceRow({
 
   return (
     <ScaleToFitPrice>
-      <div className="flex w-fit flex-nowrap items-baseline gap-2">
-        <ForeignLine
-          foreignAmount={foreignAmount}
-          foreignCurrency={foreignCurrency}
-          foreignClassName={foreignClassName}
-          foreignSymbolClassName={foreignSymbolClassName}
-        />
+      <div className="flex w-fit flex-col items-start gap-0.5">
         <p
           className={cn(
-            'shrink-0 text-sm font-bold tabular-nums leading-tight text-gray-900',
+            'text-base font-bold tabular-nums leading-tight text-gray-900',
             primaryClassName,
           )}
         >
           {primaryLabel}
         </p>
+        <ForeignLine
+          foreignAmount={foreignAmount}
+          foreignCurrency={foreignCurrency}
+          foreignIsApprox={foreignIsApprox}
+          foreignClassName={foreignClassName}
+          foreignSymbolClassName={foreignSymbolClassName}
+        />
       </div>
     </ScaleToFitPrice>
   );

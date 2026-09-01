@@ -26,15 +26,17 @@ class ListingCardPriceRowData {
     this.foreignAmount,
     this.foreignCurrency,
     this.isApprox = false,
+    this.foreignIsApprox = false,
   });
 
   final String? foreignAmount;
   final String? foreignCurrency;
   final String primaryLabel;
   final bool isApprox;
+  final bool foreignIsApprox;
 }
 
-/// Card/detail price row — foreign + glyph, then AZN on **one line**, grouped left.
+/// Card/detail price — AZN large on top, foreign small below; ≈ only for Sifarişlə.
 ListingCardPriceRowData? buildListingCardPriceRow({
   required num? price,
   required String? currency,
@@ -50,14 +52,25 @@ ListingCardPriceRowData? buildListingCardPriceRow({
   }
 
   final foreign = isForeignCurrency(currency);
-  final approx = foreign || (orderListingsEnabled && availableByOrder);
+  final isByOrderApprox = orderListingsEnabled && availableByOrder;
 
-  if (approx) {
-    final azn = foreign ? (foreignToAzn(price, currency) ?? price) : price;
+  if (foreign) {
+    final azn = foreignToAzn(price, currency) ?? price;
+    final aznLabel = isByOrderApprox
+        ? approxAzn(formatListingCardAzn(azn))
+        : formatListingCardAzn(azn);
     return ListingCardPriceRowData(
-      foreignAmount: foreign ? formatListingCardDigits(price) : null,
-      foreignCurrency: foreign ? currency?.toUpperCase() : null,
-      primaryLabel: approxAzn(formatListingCardAzn(azn)),
+      foreignAmount: formatListingCardDigits(price),
+      foreignCurrency: currency?.toUpperCase(),
+      primaryLabel: aznLabel,
+      isApprox: isByOrderApprox,
+      foreignIsApprox: isByOrderApprox,
+    );
+  }
+
+  if (isByOrderApprox) {
+    return ListingCardPriceRowData(
+      primaryLabel: approxAzn(formatListingCardAzn(price)),
       isApprox: true,
     );
   }

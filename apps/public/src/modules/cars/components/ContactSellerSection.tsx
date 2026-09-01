@@ -313,11 +313,20 @@ export function ContactSellerSection({
       <div
         className={cn(
           embedded
-            ? 'mt-2 border-t border-gray-100 pt-2 lg:mt-4 lg:pt-4'
+            ? showIdentityRow
+              ? 'mt-2 border-t border-gray-100 pt-2 lg:mt-4 lg:pt-4'
+              : 'min-w-0'
             : 'rounded-2xl border border-gray-100 bg-white p-5 shadow-card',
         )}
       >
-        <div className={cn('flex items-center gap-2 lg:gap-3', showIdentityRow ? 'justify-between' : 'justify-end')}>
+        <div
+          className={cn(
+            'flex items-center gap-2 lg:gap-3',
+            showIdentityRow ? 'justify-between' : 'justify-end',
+            embedded && !showIdentityRow &&
+              'lg:min-h-9 lg:justify-start lg:pl-[78px]',
+          )}
+        >
           {showIdentityRow && (
             <div className="flex min-w-0 items-center gap-2 lg:gap-3">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 lg:h-9 lg:w-9">
@@ -356,7 +365,14 @@ export function ContactSellerSection({
         {phoneError && <p className="mt-2 hidden text-xs text-red-600 lg:block">{phoneError}</p>}
         {/* lg:+ only — below that, the sidebar isn't sticky (see CarDetailView's grid),
             so the actions live in the fixed mobile bar instead. */}
-        <div className={cn('mt-4 hidden lg:grid', displayPhone ? 'grid-cols-2 gap-2' : '')}>
+        <div
+          className={cn(
+            'mt-4 hidden lg:grid',
+            displayPhone ? 'grid-cols-2 gap-2' : '',
+            embedded && !showIdentityRow &&
+              'border-t border-gray-100 pt-4 lg:ml-[78px]',
+          )}
+        >
           {desktopPhoneButton}
           {messageButton}
         </div>

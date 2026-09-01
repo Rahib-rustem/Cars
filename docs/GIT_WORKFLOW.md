@@ -16,6 +16,7 @@
 
 ## Vacib qeydlər
 
+- **`dev` və `main` branch-larında birbaşa kod və ya sənəd dəyişikliyi etmək qəti qadağandır.** Hər işə başlamazdan əvvəl aktiv branch yoxlanılmalı; aktiv branch `dev` və ya `main` olarsa, ilk dəyişiklikdən əvvəl həmin branch-dan ayrıca lokal feature branch açılmalıdır.
 - **Heç bir merge (nə `dev`-ə, nə `main`-a) istifadəçinin təsdiqi olmadan edilmir** — bu, standing qaydadır, hər dəfə xatırlanmalıdır.
 - Hazırda `dev` üçün ayrıca deploy olunmuş server/mühit YOXDUR — bu, yalnız git-səviyyəli inteqrasiya addımıdır. Əgər gələcəkdə real dev server qurulsa, bu sənəd yenilənməlidir.
 - `main`-a push/merge edən zaman `.husky/pre-push` avtomatik tam monorepo type-check + backend test suite-i işə salır (Testcontainers ilə, bir neçə dəqiqə çəkə bilər) — bu, hook-u bypass etmədən gözlənilməlidir.

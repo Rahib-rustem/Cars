@@ -1606,17 +1606,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'You are authorized to offer this make by order.';
 
   @override
-  String get listingCustomsTitle => 'Customs';
+  String get listingCustomsTitle => 'Transport & customs';
 
   @override
   String get listingCustomsHint =>
-      'Buyers should know in advance whether the price includes customs.';
+      'Buyers should know what the price includes. Add extra terms in the listing description.';
 
   @override
-  String get listingCustomsIncluded => 'Included in the price';
+  String get listingCustomsIncluded =>
+      'Price includes transport and customs duty';
 
   @override
-  String get listingCustomsNotIncluded => 'Not included in the price';
+  String get listingCustomsNotIncluded =>
+      'Price excludes transport and customs duty';
 
   @override
   String get listingOrderRequiredTitle => 'Importer listing — By order';

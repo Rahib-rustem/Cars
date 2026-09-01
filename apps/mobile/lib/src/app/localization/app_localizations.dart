@@ -3103,25 +3103,25 @@ abstract class AppLocalizations {
   /// No description provided for @listingCustomsTitle.
   ///
   /// In az, this message translates to:
-  /// **'Gömrük rüsumu'**
+  /// **'Gömrük və nəqliyyat'**
   String get listingCustomsTitle;
 
   /// No description provided for @listingCustomsHint.
   ///
   /// In az, this message translates to:
-  /// **'Alıcı qiymətə gömrük rüsumunun daxil olub-olmadığını əvvəlcədən bilsin.'**
+  /// **'Alıcı qiymətə nə daxil olduğunu bilsin. Ətraflı şərtləri elan təsvirində yaza bilərsiniz.'**
   String get listingCustomsHint;
 
   /// No description provided for @listingCustomsIncluded.
   ///
   /// In az, this message translates to:
-  /// **'Qiymətə daxildir'**
+  /// **'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir'**
   String get listingCustomsIncluded;
 
   /// No description provided for @listingCustomsNotIncluded.
   ///
   /// In az, this message translates to:
-  /// **'Qiymətə daxil deyil'**
+  /// **'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxil deyil'**
   String get listingCustomsNotIncluded;
 
   /// No description provided for @listingOrderRequiredTitle.

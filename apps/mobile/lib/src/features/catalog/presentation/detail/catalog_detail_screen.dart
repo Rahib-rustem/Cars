@@ -17,6 +17,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/order_listing_badge.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/order_listing_detail_chip.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
@@ -148,7 +149,8 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
                   ),
                   child: _DetailContent(
                     detail: detail,
-                    config: ref.watch(catalogConfigProvider).value ??
+                    config:
+                        ref.watch(catalogConfigProvider).value ??
                         const CatalogConfig.fallback(),
                     repository: ref.read(catalogRepositoryProvider),
                     dealerRepository: ref.read(dealerRepositoryProvider),
@@ -186,8 +188,7 @@ class _DetailContent extends StatelessWidget {
       approxAzn: context.l10n.catalogPriceApproxAzn,
       onRequestLabel: context.l10n.catalogPriceOnRequest,
     );
-    final isApprox =
-        priceRow?.isApprox ?? false;
+    final isApprox = priceRow?.isApprox ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -414,6 +415,68 @@ class _SafetyNotice extends StatelessWidget {
   }
 }
 
+class _DetailPriceRow extends StatelessWidget {
+  const _DetailPriceRow({
+    required this.detail,
+    required this.priceRow,
+    required this.isApprox,
+    required this.colors,
+  });
+
+  final CatalogDetail detail;
+  final ListingCardPriceRowData? priceRow;
+  final bool isApprox;
+  final ColorScheme colors;
+
+  @override
+  Widget build(BuildContext context) {
+    if (isApprox && !detail.isSold && priceRow != null) {
+      return Tooltip(
+        message: context.l10n.detailEstimatedPrice,
+        triggerMode: TooltipTriggerMode.tap,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: ListingCardPriceRowView(
+            row: priceRow!,
+            primaryStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              color: colors.primary,
+              fontWeight: FontWeight.w800,
+            ),
+            foreignStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: colors.onSurfaceVariant,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      );
+    }
+    if (priceRow != null) {
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: ListingCardPriceRowView(
+          row: priceRow!,
+          primaryStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
+            color: detail.isSold ? colors.onSurfaceVariant : colors.primary,
+            fontWeight: FontWeight.w800,
+            decoration: detail.isSold ? TextDecoration.lineThrough : null,
+          ),
+          foreignStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: colors.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      );
+    }
+    return Text(
+      context.l10n.catalogPriceOnRequest,
+      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+        color: colors.primary,
+        fontWeight: FontWeight.w800,
+      ),
+    );
+  }
+}
+
 class _PriceSellerCard extends StatelessWidget {
   const _PriceSellerCard({
     required this.detail,
@@ -460,77 +523,31 @@ class _PriceSellerCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (config.effectiveOrderListingsEnabled &&
-                        detail.availableByOrder) ...[
-                      OrderListingBadge(
-                        style: OrderListingBadgeStyle.priceChip,
-                        infoTooltip: (detail.isOfficial ||
-                                detail.dealerOfficialRepresentative)
-                            ? context.l10n.detailOfficialOrderNotice
-                            : context.l10n.detailOrderNotice,
-                      ),
-                      const SizedBox(height: 3),
-                    ],
-                    if (isApprox && !detail.isSold && priceRow != null) ...[
-                      Tooltip(
-                        message: context.l10n.detailEstimatedPrice,
-                        triggerMode: TooltipTriggerMode.tap,
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: ListingCardPriceRowView(
-                            row: priceRow!,
-                          primaryStyle: Theme.of(context)
-                              .textTheme
-                              .headlineSmall
-                              ?.copyWith(
-                                color: colors.primary,
-                                fontWeight: FontWeight.w800,
-                              ),
-                          foreignStyle: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                color: colors.onSurfaceVariant,
-                                fontWeight: FontWeight.w600,
-                              ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (config.effectiveOrderListingsEnabled &&
+                            detail.availableByOrder &&
+                            !detail.isSold) ...[
+                          OrderListingWaitingBadge(
+                            label: context.l10n.catalogBadgeAvailableByOrder,
+                            estimatedLabel: context.l10n.detailEstimatedPrice,
+                            inclusionsTooltip: detail.customsIncluded == null
+                                ? null
+                                : detail.customsIncluded!
+                                ? context.l10n.listingCustomsIncluded
+                                : context.l10n.listingCustomsNotIncluded,
                           ),
+                          const SizedBox(height: 4),
+                        ],
+                        _DetailPriceRow(
+                          detail: detail,
+                          priceRow: priceRow,
+                          isApprox: isApprox,
+                          colors: colors,
                         ),
-                      ),
-                    ] else if (priceRow != null) ...[
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: ListingCardPriceRowView(
-                          row: priceRow!,
-                          primaryStyle: Theme.of(context)
-                              .textTheme
-                              .headlineSmall
-                              ?.copyWith(
-                                color: detail.isSold
-                                    ? colors.onSurfaceVariant
-                                    : colors.primary,
-                                fontWeight: FontWeight.w800,
-                                decoration: detail.isSold
-                                    ? TextDecoration.lineThrough
-                                    : null,
-                              ),
-                          foreignStyle: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                color: colors.onSurfaceVariant,
-                                fontWeight: FontWeight.w600,
-                              ),
-                        ),
-                      ),
-                    ] else ...[
-                      Text(
-                        context.l10n.catalogPriceOnRequest,
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: colors.primary,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ],
                 ),
               ),

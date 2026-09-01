@@ -22,7 +22,11 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { AlertIcon, CarIcon, ClockIcon, InfoIcon } from '@cars/ui/icons';
+import { AlertIcon, CarIcon } from '@cars/ui/icons';
+import {
+  OrderListingGalleryBadge,
+  OrderListingWaitingBadge,
+} from '@cars/ui/listing-badges';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
@@ -277,9 +281,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                     overlay={
                       car.availableByOrder ? (
                         <div className="pointer-events-none absolute left-3 bottom-3 z-[2]">
-                          <span className="inline-flex items-center rounded-md bg-purple-950/85 px-2.5 py-1 text-xs font-bold text-white shadow-sm backdrop-blur-sm border border-purple-400/30">
-                            {t('badge.order')}
-                          </span>
+                          <OrderListingGalleryBadge label={t('badge.order')} />
                         </div>
                       ) : null
                     }
@@ -299,9 +301,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   <CarIcon size={96} strokeWidth={0.75} />
                   {car.availableByOrder && (
                     <div className="pointer-events-none absolute left-3 bottom-3 z-20">
-                      <span className="inline-flex items-center rounded-md bg-purple-950/85 px-2.5 py-1 text-xs font-bold text-white shadow-sm backdrop-blur-sm border border-purple-400/30">
-                        {t('badge.order')}
-                      </span>
+                      <OrderListingGalleryBadge label={t('badge.order')} />
                     </div>
                   )}
                   <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
@@ -337,77 +337,59 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
             <div className="rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-card sm:p-6">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  {car.availableByOrder && !isSold && (
-                    <div className="mb-2 flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200/80 bg-indigo-50/80 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-900 shadow-2xs">
-                        <ClockIcon size={13} className="shrink-0 text-indigo-600" />
-                        <span>{t('badge.order')}</span>
-                        <span
-                          tabIndex={0}
-                          role="note"
-                          aria-label={
-                            isOfficialDealer
-                              ? t('car.price.officialOrderNotice')
-                              : t('car.price.orderNotice')
-                          }
-                          className="group/order-info relative ml-0.5 inline-flex cursor-help items-center justify-center text-indigo-500 transition-colors hover:text-indigo-800 focus:outline-hidden"
-                        >
-                          <InfoIcon size={14} className="shrink-0" />
-                          <span
-                            role="tooltip"
-                            className={cn(
-                              'pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2',
-                              'w-max max-w-xs rounded-lg bg-slate-900 px-2.5 py-1.5',
-                              'text-center text-xs font-medium leading-snug text-white shadow-lg',
-                              'opacity-0 transition-opacity duration-150 group-hover/order-info:opacity-100 group-focus-within/order-info:opacity-100',
-                              'after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-4',
-                              'after:border-transparent after:border-t-slate-900',
-                            )}
-                          >
-                            {isOfficialDealer
-                              ? t('car.price.officialOrderNotice')
-                              : t('car.price.orderNotice')}
-                          </span>
-                        </span>
-                      </span>
-                    </div>
-                  )}
-                  <div
-                    className={cn(
-                      'relative w-fit max-w-full self-start',
-                      isApprox && !isSold && 'group/price',
+                  <div className="min-w-0">
+                    {car.availableByOrder && !isSold && (
+                      <OrderListingWaitingBadge
+                        label={t('badge.order')}
+                        estimatedLabel={t('car.price.estimated')}
+                        className="mb-1 max-w-full"
+                        inclusionsTooltip={
+                          car.customsIncluded == null
+                            ? null
+                            : car.customsIncluded
+                              ? t('car.price.customsIncluded')
+                              : t('car.price.customsNotIncluded')
+                        }
+                      />
                     )}
-                    tabIndex={isApprox && !isSold ? 0 : undefined}
-                  >
-                    <ListingCardPriceRow
-                      foreignAmount={priceRow?.foreignAmount}
-                      foreignCurrency={priceRow?.foreignCurrency}
-                      primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
-                      primaryClassName={cn(
-                        'text-xl sm:text-2xl',
-                        isSold
-                          ? 'text-gray-400 line-through decoration-slate-400'
-                          : 'text-primary-600',
-                        isApprox && !isSold && 'cursor-help',
+                    <div
+                      className={cn(
+                        'relative w-fit max-w-full min-w-0 self-start',
+                        isApprox && !isSold && 'group/price',
                       )}
-                      foreignClassName="text-sm font-semibold sm:text-base"
-                      foreignSymbolClassName="text-sm sm:text-base"
-                    />
-                    {isApprox && !isSold && (
-                      <span
-                        role="tooltip"
-                        className={cn(
-                          'pointer-events-none absolute bottom-full right-0 z-50 mb-1.5',
-                          'whitespace-nowrap rounded-md bg-slate-900 px-2 py-1',
-                          'text-[11px] font-medium leading-none text-white shadow-lg',
-                          'opacity-0 transition-opacity duration-150 group-hover/price:opacity-100 group-focus-within/price:opacity-100',
-                          'after:absolute after:top-full after:right-3 after:border-4',
-                          'after:border-transparent after:border-t-slate-900',
+                      tabIndex={isApprox && !isSold ? 0 : undefined}
+                    >
+                      <ListingCardPriceRow
+                        foreignAmount={priceRow?.foreignAmount}
+                        foreignCurrency={priceRow?.foreignCurrency}
+                        foreignIsApprox={priceRow?.foreignIsApprox}
+                        primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
+                        primaryClassName={cn(
+                          'text-xl sm:text-2xl',
+                          isSold
+                            ? 'text-gray-400 line-through decoration-slate-400'
+                            : 'text-primary-600',
+                          isApprox && !isSold && 'cursor-help',
                         )}
-                      >
-                        {t('car.price.estimated')}
-                      </span>
-                    )}
+                        foreignClassName="text-sm font-semibold sm:text-base"
+                        foreignSymbolClassName="text-sm sm:text-base"
+                      />
+                      {isApprox && !isSold && (
+                        <span
+                          role="tooltip"
+                          className={cn(
+                            'pointer-events-none absolute bottom-full right-0 z-50 mb-1.5',
+                            'whitespace-nowrap rounded-md bg-slate-900 px-2 py-1',
+                            'text-[11px] font-medium leading-none text-white shadow-lg',
+                            'opacity-0 transition-opacity duration-150 group-hover/price:opacity-100 group-focus-within/price:opacity-100',
+                            'after:absolute after:top-full after:right-3 after:border-4',
+                            'after:border-transparent after:border-t-slate-900',
+                          )}
+                        >
+                          {t('car.price.estimated')}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
                 <ListingDetailActions
@@ -454,7 +436,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               {/* Merged into this same card (not a separate box) — the seller/contact block
                   supplies its own top divider, and disappears together with it when the
                   viewer is the listing's own owner (see ContactSellerSection's embedded mode). */}
-              {!isSold && (
+              {!isSold && !salonDealer && (
                 <ContactSellerSection
                   listingId={car.id}
                   sellerName={sellerName}
@@ -487,6 +469,21 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 }}
                 official={isOfficialDealer}
                 t={t}
+                actions={!isSold ? (
+                  <ContactSellerSection
+                    listingId={car.id}
+                    sellerName={sellerName}
+                    showSellerRole={false}
+                    sellerPhone={sellerPhone}
+                    dealerSlug={car.dealerSlug}
+                    isOfficial={car.isOfficial}
+                    dealerId={car.dealerId}
+                    ownerId={car.ownerId}
+                    location={car.location}
+                    locationHref={cityPath}
+                    embedded
+                  />
+                ) : null}
               />
             )}
 

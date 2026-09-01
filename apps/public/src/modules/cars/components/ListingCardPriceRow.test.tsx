@@ -3,20 +3,20 @@ import { describe, expect, it } from 'vitest';
 import { ListingCardPriceRow } from './ListingCardPriceRow';
 
 describe('ListingCardPriceRow', () => {
-  it('shows foreign then AZN on one grouped line', () => {
+  it('stacks AZN on top and foreign below', () => {
     render(
       <div style={{ width: 171 }}>
         <ListingCardPriceRow
           foreignAmount="44.700"
           foreignCurrency="USD"
-          primaryLabel="≈ 75.990 ₼"
+          primaryLabel="75.990 ₼"
         />
       </div>,
     );
 
     expect(screen.getByText('44.700')).toBeInTheDocument();
     expect(screen.getByText('$')).toBeInTheDocument();
-    expect(screen.getByText('≈ 75.990 ₼')).toBeInTheDocument();
+    expect(screen.getByText('75.990 ₼')).toBeInTheDocument();
     expect(screen.getByTitle('USD')).toBeInTheDocument();
   });
 
@@ -31,29 +31,43 @@ describe('ListingCardPriceRow', () => {
         <ListingCardPriceRow
           foreignAmount="44.700"
           foreignCurrency="USD"
-          primaryLabel="≈ 75.990 ₼"
+          primaryLabel="75.990 ₼"
         />
       </div>,
     );
 
     expect(container.querySelector('.justify-between')).toBeNull();
-    expect(container.querySelector('.flex-col')).toBeNull();
+    expect(container.querySelector('.flex-col')).toBeTruthy();
     expect(container.querySelector('.truncate')).toBeNull();
   });
 
-  it('keeps foreign immediately before AZN on the same row', () => {
+  it('keeps AZN above foreign in stacked layout', () => {
     render(
       <ListingCardPriceRow
         foreignAmount="9.999.999"
         foreignCurrency="USD"
-        primaryLabel="≈ 16.999.998 ₼"
+        primaryLabel="16.999.998 ₼"
       />,
     );
 
+    const azn = screen.getByText('16.999.998 ₼');
     const foreign = screen.getByText('9.999.999');
-    const azn = screen.getByText('≈ 16.999.998 ₼');
     expect(
-      foreign.compareDocumentPosition(azn) & Node.DOCUMENT_POSITION_FOLLOWING,
+      azn.compareDocumentPosition(foreign) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+  });
+
+  it('prepends ≈ on foreign line for by-order listings', () => {
+    render(
+      <ListingCardPriceRow
+        foreignAmount="95.000"
+        foreignCurrency="USD"
+        foreignIsApprox
+        primaryLabel="≈ 161.500 ₼"
+      />,
+    );
+
+    expect(screen.getByText('≈ 161.500 ₼')).toBeInTheDocument();
+    expect(screen.getByText('95.000').previousSibling?.textContent).toBe('≈');
   });
 });

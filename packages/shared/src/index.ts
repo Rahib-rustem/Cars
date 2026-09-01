@@ -144,18 +144,21 @@ export function listingCardCurrencySymbol(currency: string | null | undefined): 
 }
 
 export interface ListingCardPriceRowLabels {
-  /** Posted foreign digits — shown left of AZN on the same row (USD/EUR) */
+  /** Posted foreign digits — small line below AZN (USD/EUR). */
   foreignAmount: string | null;
   /** ISO code for tooltip (`USD`, `EUR`) */
   foreignCurrency: string | null;
-  /** Manat (or single-currency price) — immediately right of foreign on one line */
+  /** Manat (or single-currency price) — large primary line. */
   primaryLabel: string;
+  /** Sifarişlə only — estimated-price tooltip on detail/card. */
   isApprox: boolean;
+  /** Sifarişlə + foreign — prepend ≈ on the secondary line. */
+  foreignIsApprox: boolean;
 }
 
 /**
- * Card/detail price data — UI on every client:
- * one horizontal row, foreign + glyph then AZN, grouped left (`w-fit`), never stacked, never `space-between`.
+ * Card/detail price data — stacked layout: AZN large on top, foreign small below.
+ * ≈ only when `availableByOrder` (Sifarişlə), never for in-stock foreign listings.
  */
 export function buildListingCardPriceRow(input: {
   price?: number | null;
@@ -175,6 +178,7 @@ export function buildListingCardPriceRow(input: {
           foreignCurrency: null,
           primaryLabel: input.onRequestLabel,
           isApprox: false,
+          foreignIsApprox: false,
         }
       : null;
   }
@@ -185,17 +189,28 @@ export function buildListingCardPriceRow(input: {
     ? convertForeignToAzn(input.price, priceCurrency)
     : null;
   const orderEnabled = input.orderListingsEnabled ?? true;
-  const isApprox =
-    foreignPosted || (orderEnabled && Boolean(input.availableByOrder));
+  const isByOrderApprox = orderEnabled && Boolean(input.availableByOrder);
 
-  if (isApprox) {
+  if (foreignPosted) {
+    const aznLabel = isByOrderApprox
+      ? input.approxAzn(formatListingCardAzn(convertedAzn ?? input.price))
+      : formatListingCardAzn(convertedAzn ?? input.price);
     return {
-      foreignAmount: foreignPosted ? formatListingCardDigits(input.price) : null,
-      foreignCurrency: foreignPosted ? priceCurrency.toUpperCase() : null,
-      primaryLabel: input.approxAzn(
-        formatListingCardAzn(convertedAzn ?? input.price),
-      ),
+      foreignAmount: formatListingCardDigits(input.price),
+      foreignCurrency: priceCurrency.toUpperCase(),
+      primaryLabel: aznLabel,
+      isApprox: isByOrderApprox,
+      foreignIsApprox: isByOrderApprox,
+    };
+  }
+
+  if (isByOrderApprox) {
+    return {
+      foreignAmount: null,
+      foreignCurrency: null,
+      primaryLabel: input.approxAzn(formatListingCardAzn(input.price)),
       isApprox: true,
+      foreignIsApprox: false,
     };
   }
 
@@ -206,6 +221,7 @@ export function buildListingCardPriceRow(input: {
     foreignCurrency: null,
     primaryLabel: `${formatListingCardDigits(input.price)} ${suffix}`.trim(),
     isApprox: false,
+    foreignIsApprox: false,
   };
 }
 

@@ -16,28 +16,22 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: OrderListingBadge(
-            style: style,
-            infoTooltip: style == OrderListingBadgeStyle.priceChip
-                ? 'Stokda yoxdur.'
-                : null,
-          ),
+          body: OrderListingBadge(style: style),
         ),
       ),
     );
     await tester.pumpAndSettle();
   }
 
-  testWidgets('card style shows violet text chip', (tester) async {
+  testWidgets('card style shows violet text chip without icons', (tester) async {
     await pumpBadge(tester, OrderListingBadgeStyle.card);
     expect(find.text('Sifarişlə'), findsOneWidget);
-    expect(find.byIcon(Icons.access_time_rounded), findsNothing);
+    expect(find.byType(Icon), findsNothing);
   });
 
-  testWidgets('price chip style shows clock and info icons', (tester) async {
-    await pumpBadge(tester, OrderListingBadgeStyle.priceChip);
+  testWidgets('gallery style shows purple pill without icons', (tester) async {
+    await pumpBadge(tester, OrderListingBadgeStyle.gallery);
     expect(find.text('Sifarişlə'), findsOneWidget);
-    expect(find.byIcon(Icons.access_time_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
+    expect(find.byType(Icon), findsNothing);
   });
 }

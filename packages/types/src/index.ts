@@ -227,7 +227,7 @@ export interface Car {
   hasShowroom: boolean;
   vinVerified: boolean;
   availableByOrder: boolean;
-  /** True when a by-order price includes customs. Null if not by-order or unknown. */
+  /** True when a by-order price includes transport and customs; false when extra. Null if not by-order. */
   customsIncluded: boolean | null;
   creditAvailable: boolean;
   creditRate: number | null;

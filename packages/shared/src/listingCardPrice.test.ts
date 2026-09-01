@@ -15,7 +15,7 @@ describe('listingCardCurrencySymbol', () => {
 describe('buildListingCardPriceRow', () => {
   const approxAzn = (price: string) => `≈ ${price}`;
 
-  it('puts foreign currency on the left and manat on the right', () => {
+  it('stacks foreign below manat without ≈ for in-stock USD listings', () => {
     expect(
       buildListingCardPriceRow({
         price: 42700,
@@ -25,12 +25,13 @@ describe('buildListingCardPriceRow', () => {
     ).toEqual({
       foreignAmount: '42.700',
       foreignCurrency: 'USD',
-      primaryLabel: '≈ 72.590 ₼',
-      isApprox: true,
+      primaryLabel: '72.590 ₼',
+      isApprox: false,
+      foreignIsApprox: false,
     });
   });
 
-  it('shows a single AZN price on the right when not foreign', () => {
+  it('shows a single AZN price when not foreign', () => {
     expect(
       buildListingCardPriceRow({
         price: 125000,
@@ -42,6 +43,7 @@ describe('buildListingCardPriceRow', () => {
       foreignCurrency: null,
       primaryLabel: '125.000 ₼',
       isApprox: false,
+      foreignIsApprox: false,
     });
   });
 
@@ -58,10 +60,11 @@ describe('buildListingCardPriceRow', () => {
       foreignCurrency: null,
       primaryLabel: '≈ 80.800 ₼',
       isApprox: true,
+      foreignIsApprox: false,
     });
   });
 
-  it('formats 300.000 EUR with manat equivalent', () => {
+  it('formats 300.000 EUR with manat on top and no ≈ when not by-order', () => {
     expect(
       buildListingCardPriceRow({
         price: 300000,
@@ -71,8 +74,26 @@ describe('buildListingCardPriceRow', () => {
     ).toEqual({
       foreignAmount: '300.000',
       foreignCurrency: 'EUR',
-      primaryLabel: '≈ 555.000 ₼',
+      primaryLabel: '555.000 ₼',
+      isApprox: false,
+      foreignIsApprox: false,
+    });
+  });
+
+  it('marks both lines approximate for by-order foreign listings', () => {
+    expect(
+      buildListingCardPriceRow({
+        price: 95000,
+        priceCurrency: 'USD',
+        availableByOrder: true,
+        approxAzn,
+      }),
+    ).toEqual({
+      foreignAmount: '95.000',
+      foreignCurrency: 'USD',
+      primaryLabel: '≈ 161.500 ₼',
       isApprox: true,
+      foreignIsApprox: true,
     });
   });
 
@@ -90,6 +111,7 @@ describe('buildListingCardPriceRow', () => {
       foreignCurrency: null,
       primaryLabel: '80.800 ₼',
       isApprox: false,
+      foreignIsApprox: false,
     });
   });
 
@@ -105,6 +127,7 @@ describe('buildListingCardPriceRow', () => {
       foreignCurrency: null,
       primaryLabel: 'Price on request',
       isApprox: false,
+      foreignIsApprox: false,
     });
   });
 });

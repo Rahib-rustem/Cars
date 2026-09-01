@@ -13,7 +13,7 @@ void main() {
     expect(listingCardCurrencySymbol('AZN'), '₼');
   });
 
-  test('USD listing puts foreign left and manat right', () {
+  test('USD listing stacks manat on top without ≈ when not by-order', () {
     final row = buildListingCardPriceRow(
       price: 42700,
       currency: 'USD',
@@ -24,10 +24,12 @@ void main() {
 
     expect(row?.foreignAmount, '42.700');
     expect(row?.foreignCurrency, 'USD');
-    expect(row?.primaryLabel, '≈ 72.590 ₼');
+    expect(row?.primaryLabel, '72.590 ₼');
+    expect(row?.isApprox, isFalse);
+    expect(row?.foreignIsApprox, isFalse);
   });
 
-  test('300.000 EUR listing formats dual currency without text codes', () {
+  test('300.000 EUR listing stacks dual currency without ≈ when not by-order', () {
     final row = buildListingCardPriceRow(
       price: 300000,
       currency: 'EUR',
@@ -38,10 +40,27 @@ void main() {
 
     expect(row?.foreignAmount, '300.000');
     expect(row?.foreignCurrency, 'EUR');
-    expect(row?.primaryLabel, '≈ 555.000 ₼');
+    expect(row?.primaryLabel, '555.000 ₼');
+    expect(row?.isApprox, isFalse);
+    expect(row?.foreignIsApprox, isFalse);
   });
 
-  test('AZN listing shows single price on the right', () {
+  test('by-order foreign marks both lines approximate', () {
+    final row = buildListingCardPriceRow(
+      price: 95000,
+      currency: 'USD',
+      availableByOrder: true,
+      orderListingsEnabled: true,
+      approxAzn: (azn) => '≈ $azn',
+    );
+
+    expect(row?.primaryLabel, '≈ 161.500 ₼');
+    expect(row?.foreignAmount, '95.000');
+    expect(row?.isApprox, isTrue);
+    expect(row?.foreignIsApprox, isTrue);
+  });
+
+  test('AZN listing shows single price when not by-order', () {
     final row = buildListingCardPriceRow(
       price: 125000,
       currency: 'AZN',

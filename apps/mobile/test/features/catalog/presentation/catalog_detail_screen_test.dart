@@ -413,7 +413,9 @@ void main() {
     ),
   );
 
-  testWidgets('USD detail keeps foreign and AZN on one line', (tester) async {
+  testWidgets('USD detail stacks AZN above the posted foreign price', (
+    tester,
+  ) async {
     await pumpSeller(
       tester,
       const CatalogDetail(
@@ -431,18 +433,16 @@ void main() {
     expect(priceRow, findsOneWidget);
     expect(
       find.descendant(of: priceRow, matching: find.byType(Column)),
-      findsNothing,
+      findsOneWidget,
     );
 
     final foreignBox = tester.getRect(
       find.descendant(of: priceRow, matching: find.text('44.700')),
     );
     final aznBox = tester.getRect(
-      find.descendant(of: priceRow, matching: find.text('≈ 75.990 ₼')),
+      find.descendant(of: priceRow, matching: find.text('75.990 ₼')),
     );
-    expect(foreignBox.left, lessThan(aznBox.left));
-    expect(foreignBox.bottom, greaterThan(aznBox.top));
-    expect(aznBox.bottom, greaterThan(foreignBox.top));
+    expect(aznBox.top, lessThan(foreignBox.top));
   });
 
   testWidgets('shows the matching symbol for AZN, USD, and EUR prices', (
@@ -450,8 +450,8 @@ void main() {
   ) async {
     for (final entry in const [
       ('AZN', '1.000 ₼'),
-      ('USD', '≈ 1.700 ₼'),
-      ('EUR', '≈ 1.850 ₼'),
+      ('USD', '1.700 ₼'),
+      ('EUR', '1.850 ₼'),
     ]) {
       await pumpSeller(
         tester,
@@ -476,7 +476,7 @@ void main() {
     }
   });
 
-  testWidgets('marks a by-order listing price as estimated with a clock', (
+  testWidgets('by-order detail shows order chip and estimated price on tap', (
     tester,
   ) async {
     await pumpSeller(
@@ -489,16 +489,20 @@ void main() {
         price: 95000,
         currency: 'USD',
         availableByOrder: true,
+        customsIncluded: true,
       ),
     );
     await tester.pumpAndSettle();
 
     expect(find.byIcon(Icons.access_time_rounded), findsOneWidget);
     expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
+    expect(find.text('Təxmin edilən qiymət'), findsNothing);
+    expect(find.textContaining('nəqliyyat xərcləri'), findsNothing);
     expect(find.text('≈ 161.500 ₼'), findsOneWidget);
-    expect(find.text('95.000'), findsOneWidget);
+    expect(find.text('≈ 95.000'), findsOneWidget);
     expect(find.text(r'$'), findsOneWidget);
     expect(find.text('Sifarişlə'), findsWidgets);
+    expect(find.byType(Tooltip), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
@@ -522,7 +526,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.access_time_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
+      expect(find.text('Təxmin edilən qiymət'), findsNothing);
+      expect(find.textContaining('nəqliyyat xərcləri'), findsNothing);
       expect(find.text('≈ 28.000 ₼'), findsOneWidget);
       expect(find.text('Sifarişlə'), findsWidgets);
     },

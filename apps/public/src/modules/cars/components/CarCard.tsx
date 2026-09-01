@@ -144,6 +144,7 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
             <ListingCardPriceRow
               foreignAmount={priceRow?.foreignAmount}
               foreignCurrency={priceRow?.foreignCurrency}
+              foreignIsApprox={priceRow?.foreignIsApprox}
               primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
             />
           </div>

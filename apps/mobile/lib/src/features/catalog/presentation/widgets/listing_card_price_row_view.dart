@@ -31,7 +31,7 @@ class _ForeignCurrencyGlyph extends StatelessWidget {
   }
 }
 
-/// One line: foreign + glyph, then AZN — grouped left; never ellipsis, scale down if tight.
+/// AZN large on top; foreign small below — grouped left; never ellipsis, scale down if tight.
 class ListingCardPriceRowView extends StatelessWidget {
   const ListingCardPriceRowView({
     required this.row,
@@ -74,15 +74,15 @@ class ListingCardPriceRowView extends StatelessWidget {
         theme.textTheme.bodySmall?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
           fontWeight: FontWeight.w500,
-          height: 1.25,
-          fontSize: showForeign ? 11 : 12,
+          height: 1.2,
+          fontSize: 11,
           fontFeatures: const [FontFeature.tabularFigures()],
         );
     final primary = primaryStyle ??
         theme.textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.w700,
           height: 1.25,
-          fontSize: showForeign ? 14 : 16,
+          fontSize: showForeign ? 16 : 16,
           fontFeatures: const [FontFeature.tabularFigures()],
         );
 
@@ -90,21 +90,29 @@ class ListingCardPriceRowView extends StatelessWidget {
       return _scaleToFit(_priceText(row.primaryLabel, primary));
     }
 
+    final foreignLine = row.foreignIsApprox
+        ? '≈ ${row.foreignAmount}'
+        : row.foreignAmount!;
+
     return _scaleToFit(
-      Row(
+      Column(
         mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _priceText(row.foreignAmount!, foreign),
-          const SizedBox(width: 2),
-          _ForeignCurrencyGlyph(
-            currency: row.foreignCurrency!,
-            style: foreign,
-          ),
-          const SizedBox(width: 8),
           _priceText(row.primaryLabel, primary),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              _priceText(foreignLine, foreign),
+              const SizedBox(width: 2),
+              _ForeignCurrencyGlyph(
+                currency: row.foreignCurrency!,
+                style: foreign,
+              ),
+            ],
+          ),
         ],
       ),
     );
