@@ -2,7 +2,6 @@ import { notFound, redirect } from 'next/navigation';
 import type { Car } from '@cars/types';
 import {
   buildListingCardPriceRow,
-  isForeignPrice,
   formatMileage,
   formatDateTime,
   formatListingCardTime,
@@ -12,6 +11,7 @@ import {
   conditionTypeKey,
   carListingSlug,
 } from '@cars/shared';
+import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
 import {
   carListingSchema,
   makeHubPath,
@@ -101,14 +101,15 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const sellerName = resolveSellerName(car, t('car.seller.private'));
   const sellerPhone = resolveSellerPhone(car);
   const priceCurrency = car.priceCurrency ?? 'AZN';
-  const foreignPosted = isForeignPrice(priceCurrency);
-  const isApprox = foreignPosted || car.availableByOrder;
   const priceRow = buildListingCardPriceRow({
     price: car.price,
     priceCurrency,
     availableByOrder: car.availableByOrder,
+    orderListingsEnabled: PUBLIC_ORDER_LISTINGS_ENABLED,
     approxAzn: (formatted) => t('car.price.approxAzn', { price: formatted }),
+    onRequestLabel: t('car.price.onRequest'),
   });
+  const isApprox = priceRow?.isApprox ?? false;
   const listingTitle = formatListingTitle(car, {
     yearSuffix: t('car.yearSuffix'),
     km: t('listing.unit.km'),
@@ -371,10 +372,17 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                       </span>
                     </div>
                   )}
-                  <div className={cn('relative', isApprox && !isSold && 'group/price')}>
+                  <div
+                    className={cn(
+                      'relative w-fit max-w-full self-start',
+                      isApprox && !isSold && 'group/price',
+                    )}
+                    tabIndex={isApprox && !isSold ? 0 : undefined}
+                  >
                     <ListingCardPriceRow
-                      foreignLabel={priceRow.foreignLabel}
-                      primaryLabel={priceRow.primaryLabel}
+                      foreignAmount={priceRow?.foreignAmount}
+                      foreignCurrency={priceRow?.foreignCurrency}
+                      primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
                       primaryClassName={cn(
                         'text-xl sm:text-2xl',
                         isSold
@@ -383,6 +391,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                         isApprox && !isSold && 'cursor-help',
                       )}
                       foreignClassName="text-sm font-semibold sm:text-base"
+                      foreignSymbolClassName="text-sm sm:text-base"
                     />
                     {isApprox && !isSold && (
                       <span
@@ -391,7 +400,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                           'pointer-events-none absolute bottom-full right-0 z-50 mb-1.5',
                           'whitespace-nowrap rounded-md bg-slate-900 px-2 py-1',
                           'text-[11px] font-medium leading-none text-white shadow-lg',
-                          'opacity-0 transition-opacity duration-150 group-hover/price:opacity-100',
+                          'opacity-0 transition-opacity duration-150 group-hover/price:opacity-100 group-focus-within/price:opacity-100',
                           'after:absolute after:top-full after:right-3 after:border-4',
                           'after:border-transparent after:border-t-slate-900',
                         )}

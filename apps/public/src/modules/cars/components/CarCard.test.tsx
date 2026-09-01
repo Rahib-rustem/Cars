@@ -151,23 +151,30 @@ describe('CarCard identity chips and place line', () => {
     expect(screen.queryByText('Xaricdən gətirilir')).not.toBeInTheDocument();
   });
 
-  it('shows an approximate manat line with posted foreign currency on the same row', () => {
+  it('shows foreign and AZN grouped on one line', () => {
     const { container } = renderCard(makeCar({ price: 42700, priceCurrency: 'USD' }));
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
     expect(text).toContain('≈ 72.590 ₼');
-    expect(text).toContain('42.700 USD');
-    const foreign = screen.getByText('42.700 USD');
+    expect(text).toContain('42.700');
+    expect(text).toContain('$');
+    const foreign = screen.getByText('42.700');
     const azn = screen.getByText('≈ 72.590 ₼');
-    expect(foreign.compareDocumentPosition(azn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      foreign.compareDocumentPosition(azn) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(screen.getByTitle('USD')).toBeInTheDocument();
+    expect(container.querySelector('.flex-nowrap')).toBeTruthy();
   });
 
-  it('shows an approximate manat line above the posted EUR price', () => {
+  it('shows approximate manat grouped with posted EUR price', () => {
     const { container } = renderCard(makeCar({ price: 20000, priceCurrency: 'EUR' }));
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
     expect(text).toContain('≈ 37.000 ₼');
-    expect(text).toContain('20.000 EUR');
+    expect(text).toContain('20.000');
+    expect(text).toContain('€');
+    expect(screen.getByTitle('EUR')).toBeInTheDocument();
   });
 
   it('shows ≈ on an AZN by-order price for estimated pricing', () => {

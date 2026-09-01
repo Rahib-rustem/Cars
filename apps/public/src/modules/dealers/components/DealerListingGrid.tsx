@@ -4,6 +4,7 @@ import { EmptyState } from '@/design-system';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { PaginationNav } from '@/shared/components/PaginationNav';
 import { CarCard } from '@/modules/cars/components/CarCard';
+import { LISTING_CARD_GRID_CLASS } from '@/modules/cars/components/listingCardGrid';
 
 
 interface Props {
@@ -35,7 +36,7 @@ export async function DealerListingGrid({ dealerId, page = 0 }: Props) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={LISTING_CARD_GRID_CLASS}>
         {result.content.map((car, index) => (
           <CarCard key={car.id} car={car} priority={index < 4} />
         ))}

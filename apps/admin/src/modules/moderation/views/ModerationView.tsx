@@ -118,7 +118,7 @@ export function ModerationView() {
         key: 'price',
         label: t('car.price'),
         sortable: true,
-        render: (car) => formatPrice(car.price),
+        render: (car) => formatPrice(car.price, car.priceCurrency ?? 'AZN'),
       },
       {
         key: 'dealerName',
@@ -273,7 +273,9 @@ export function ModerationView() {
                         <h3 className="truncate text-sm font-semibold text-gray-900">
                           {car.make} {car.model} {car.year}
                         </h3>
-                        <p className="mt-0.5 text-sm font-semibold text-primary-700">{formatPrice(car.price)}</p>
+                        <p className="mt-0.5 text-sm font-semibold text-primary-700">
+                          {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
+                        </p>
                       </div>
                     </div>
 

@@ -359,6 +359,7 @@ const en: TranslationDictionary = {
   'car.creditRate.label': 'Credit rate (%)',
   'car.price.estimated': 'Estimated price',
   'car.price.approxAzn': '≈ {{price}}',
+  'car.price.onRequest': 'Price on request',
   'car.price.officialOrderNotice': 'Not in stock. Delivered to order by the official representative.',
   'car.price.orderNotice': 'Not in stock. Delivered to order.',
   'car.price.customsIncluded': 'Customs duty included',

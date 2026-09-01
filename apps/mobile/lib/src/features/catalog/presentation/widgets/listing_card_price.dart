@@ -12,19 +12,29 @@ String formatListingCardDigits(num value) {
 
 String formatListingCardAzn(num value) => '${formatListingCardDigits(value)} ₼';
 
+/// Compact glyph for listing card/detail prices — full code goes in tooltip/semantics.
+String listingCardCurrencySymbol(String? currency) => switch (currency?.toUpperCase()) {
+  'USD' => r'$',
+  'EUR' => '€',
+  'AZN' => '₼',
+  final code => code ?? '',
+};
+
 class ListingCardPriceRowData {
   const ListingCardPriceRowData({
     required this.primaryLabel,
-    this.foreignLabel,
+    this.foreignAmount,
+    this.foreignCurrency,
     this.isApprox = false,
   });
 
-  final String? foreignLabel;
+  final String? foreignAmount;
+  final String? foreignCurrency;
   final String primaryLabel;
   final bool isApprox;
 }
 
-/// Card/detail price row — foreign currency left, AZN right (dot-grouped digits).
+/// Card/detail price row — foreign + glyph, then AZN on **one line**, grouped left.
 ListingCardPriceRowData? buildListingCardPriceRow({
   required num? price,
   required String? currency,
@@ -45,9 +55,8 @@ ListingCardPriceRowData? buildListingCardPriceRow({
   if (approx) {
     final azn = foreign ? (foreignToAzn(price, currency) ?? price) : price;
     return ListingCardPriceRowData(
-      foreignLabel: foreign
-          ? '${formatListingCardDigits(price)} ${currency ?? ''}'.trim()
-          : null,
+      foreignAmount: foreign ? formatListingCardDigits(price) : null,
+      foreignCurrency: foreign ? currency?.toUpperCase() : null,
       primaryLabel: approxAzn(formatListingCardAzn(azn)),
       isApprox: true,
     );

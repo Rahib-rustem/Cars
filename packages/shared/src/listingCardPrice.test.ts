@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { buildListingCardPriceRow } from './index';
+import {
+  buildListingCardPriceRow,
+  listingCardCurrencySymbol,
+} from './index';
+
+describe('listingCardCurrencySymbol', () => {
+  it('maps ISO codes to compact glyphs', () => {
+    expect(listingCardCurrencySymbol('USD')).toBe('$');
+    expect(listingCardCurrencySymbol('EUR')).toBe('€');
+    expect(listingCardCurrencySymbol('AZN')).toBe('₼');
+  });
+});
 
 describe('buildListingCardPriceRow', () => {
   const approxAzn = (price: string) => `≈ ${price}`;
@@ -12,7 +23,8 @@ describe('buildListingCardPriceRow', () => {
         approxAzn,
       }),
     ).toEqual({
-      foreignLabel: '42.700 USD',
+      foreignAmount: '42.700',
+      foreignCurrency: 'USD',
       primaryLabel: '≈ 72.590 ₼',
       isApprox: true,
     });
@@ -26,7 +38,8 @@ describe('buildListingCardPriceRow', () => {
         approxAzn,
       }),
     ).toEqual({
-      foreignLabel: null,
+      foreignAmount: null,
+      foreignCurrency: null,
       primaryLabel: '125.000 ₼',
       isApprox: false,
     });
@@ -41,9 +54,57 @@ describe('buildListingCardPriceRow', () => {
         approxAzn,
       }),
     ).toEqual({
-      foreignLabel: null,
+      foreignAmount: null,
+      foreignCurrency: null,
       primaryLabel: '≈ 80.800 ₼',
       isApprox: true,
+    });
+  });
+
+  it('formats 300.000 EUR with manat equivalent', () => {
+    expect(
+      buildListingCardPriceRow({
+        price: 300000,
+        priceCurrency: 'EUR',
+        approxAzn,
+      }),
+    ).toEqual({
+      foreignAmount: '300.000',
+      foreignCurrency: 'EUR',
+      primaryLabel: '≈ 555.000 ₼',
+      isApprox: true,
+    });
+  });
+
+  it('omits ≈ on by-order AZN when order listings are disabled', () => {
+    expect(
+      buildListingCardPriceRow({
+        price: 80800,
+        priceCurrency: 'AZN',
+        availableByOrder: true,
+        orderListingsEnabled: false,
+        approxAzn,
+      }),
+    ).toEqual({
+      foreignAmount: null,
+      foreignCurrency: null,
+      primaryLabel: '80.800 ₼',
+      isApprox: false,
+    });
+  });
+
+  it('returns on-request label when price is null', () => {
+    expect(
+      buildListingCardPriceRow({
+        price: null,
+        approxAzn,
+        onRequestLabel: 'Price on request',
+      }),
+    ).toEqual({
+      foreignAmount: null,
+      foreignCurrency: null,
+      primaryLabel: 'Price on request',
+      isApprox: false,
     });
   });
 });

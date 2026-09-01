@@ -344,6 +344,7 @@ const ru: TranslationDictionary = {
   'car.creditRate.label': 'Процентная ставка (%)',
   'car.price.estimated': 'Ориентировочная цена',
   'car.price.approxAzn': '≈ {{price}}',
+  'car.price.onRequest': 'Цена по запросу',
   'car.price.officialOrderNotice': 'Нет в наличии. Поставляется под заказ официальным представителем.',
   'car.price.orderNotice': 'Нет в наличии. Поставляется под заказ.',
   'car.price.customsIncluded': 'Таможенная пошлина включена',

@@ -151,14 +151,14 @@ class CatalogListingCard extends ConsumerWidget {
       return Text(
         l10n.catalogPriceOnRequest,
         maxLines: 1,
-        overflow: TextOverflow.ellipsis,
+        softWrap: false,
         style: Theme.of(context).textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.w700,
           fontSize: 16,
         ),
       );
     }
-    return ListingCardPriceRowView(row: row, compact: true);
+    return ListingCardPriceRowView(row: row);
   }
 
   String _priceSemantics(BuildContext context, CatalogConfig config) {
@@ -170,8 +170,10 @@ class CatalogListingCard extends ConsumerWidget {
       approxAzn: context.l10n.catalogPriceApproxAzn,
     );
     if (row == null) return context.l10n.catalogPriceOnRequest;
-    if (row.foreignLabel == null) return row.primaryLabel;
-    return '${row.foreignLabel} ${row.primaryLabel}';
+    if (row.foreignAmount == null || row.foreignCurrency == null) {
+      return row.primaryLabel;
+    }
+    return '${row.foreignAmount} ${row.foreignCurrency} ${row.primaryLabel}';
   }
 
   String _titleLine(BuildContext context) {
@@ -199,6 +201,10 @@ class CatalogListingCard extends ConsumerWidget {
   }
 
   String _place(BuildContext context, CatalogConfig config) {
+    // By-order cars are not in a city lot — never show dealer/seller city (web CarCard parity).
+    if (config.effectiveOrderListingsEnabled && listing.availableByOrder) {
+      return context.l10n.catalogBadgeAvailableByOrder;
+    }
     final location = listing.location?.trim();
     return location != null && location.isNotEmpty ? location : '';
   }

@@ -116,7 +116,11 @@ export function CarsView() {
         label: t('car.price'),
         sortable: true,
         align: 'right',
-        render: (car) => <span className="font-medium">{formatPrice(car.price)}</span>,
+        render: (car) => (
+          <span className="font-medium">
+            {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
+          </span>
+        ),
       },
       {
         key: 'dealerName',

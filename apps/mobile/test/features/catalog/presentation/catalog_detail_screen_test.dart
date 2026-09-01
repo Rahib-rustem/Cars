@@ -17,6 +17,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_provid
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
@@ -412,6 +413,38 @@ void main() {
     ),
   );
 
+  testWidgets('USD detail keeps foreign and AZN on one line', (tester) async {
+    await pumpSeller(
+      tester,
+      const CatalogDetail(
+        id: 10790,
+        make: 'BYD',
+        model: 'Leopard 7',
+        media: [],
+        price: 44700,
+        currency: 'USD',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final priceRow = find.byType(ListingCardPriceRowView);
+    expect(priceRow, findsOneWidget);
+    expect(
+      find.descendant(of: priceRow, matching: find.byType(Column)),
+      findsNothing,
+    );
+
+    final foreignBox = tester.getRect(
+      find.descendant(of: priceRow, matching: find.text('44.700')),
+    );
+    final aznBox = tester.getRect(
+      find.descendant(of: priceRow, matching: find.text('≈ 75.990 ₼')),
+    );
+    expect(foreignBox.left, lessThan(aznBox.left));
+    expect(foreignBox.bottom, greaterThan(aznBox.top));
+    expect(aznBox.bottom, greaterThan(foreignBox.top));
+  });
+
   testWidgets('shows the matching symbol for AZN, USD, and EUR prices', (
     tester,
   ) async {
@@ -434,9 +467,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(entry.$2), findsOneWidget);
       if (entry.$1 == 'USD') {
-        expect(find.text('1.000 USD'), findsOneWidget);
+        expect(find.text('1.000'), findsOneWidget);
+        expect(find.text(r'$'), findsOneWidget);
       } else if (entry.$1 == 'EUR') {
-        expect(find.text('1.000 EUR'), findsOneWidget);
+        expect(find.text('1.000'), findsOneWidget);
+        expect(find.text('€'), findsOneWidget);
       }
     }
   });
@@ -461,7 +496,8 @@ void main() {
     expect(find.byIcon(Icons.access_time_rounded), findsOneWidget);
     expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
     expect(find.text('≈ 161.500 ₼'), findsOneWidget);
-    expect(find.text('95.000 USD'), findsOneWidget);
+    expect(find.text('95.000'), findsOneWidget);
+    expect(find.text(r'$'), findsOneWidget);
     expect(find.text('Sifarişlə'), findsWidgets);
     expect(tester.takeException(), isNull);
   });

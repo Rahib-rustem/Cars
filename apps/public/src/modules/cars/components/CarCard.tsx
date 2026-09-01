@@ -14,6 +14,7 @@ import {
   transmissionTypeKey,
   carListingSlug,
 } from '@cars/shared';
+import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
 import { ListingImageBadges } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
@@ -78,7 +79,9 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
     price: car.price,
     priceCurrency: car.priceCurrency,
     availableByOrder: car.availableByOrder,
+    orderListingsEnabled: PUBLIC_ORDER_LISTINGS_ENABLED,
     approxAzn: (formatted) => t('car.price.approxAzn', { price: formatted }),
+    onRequestLabel: t('car.price.onRequest'),
   });
 
   return (
@@ -137,10 +140,13 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
         </div>
 
         <div className="flex flex-1 flex-col px-2.5 py-2">
-          <ListingCardPriceRow
-            foreignLabel={priceRow.foreignLabel}
-            primaryLabel={priceRow.primaryLabel}
-          />
+          <div className="w-fit max-w-full self-start">
+            <ListingCardPriceRow
+              foreignAmount={priceRow?.foreignAmount}
+              foreignCurrency={priceRow?.foreignCurrency}
+              primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
+            />
+          </div>
 
           <h2
             className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"

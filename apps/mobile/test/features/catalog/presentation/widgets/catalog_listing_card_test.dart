@@ -66,7 +66,8 @@ void main() {
   testWidgets('availableByOrder shows the by-order badge', (tester) async {
     await pumpCard(tester, baseListing.copyWithBadges(availableByOrder: true));
 
-    expect(find.text('Sifarişlə'), findsOneWidget);
+    // Photo badge + footer line — web CarCard replaces city with Sifarişlə.
+    expect(find.text('Sifarişlə'), findsNWidgets(2));
     expect(find.text('Qəzalı'), findsNothing);
   });
 
@@ -77,7 +78,7 @@ void main() {
     );
 
     expect(find.text('Qəzalı'), findsOneWidget);
-    expect(find.text('Sifarişlə'), findsOneWidget);
+    expect(find.text('Sifarişlə'), findsNWidgets(2));
   });
 
   testWidgets(
@@ -102,7 +103,7 @@ void main() {
       );
 
       expect(find.text('Salon'), findsNothing);
-      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('Sifarişlə'), findsNWidgets(2));
     },
   );
 
@@ -132,7 +133,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('Sifarişlə'), findsNWidgets(2));
       expect(find.text('Rəsmi'), findsNothing);
       expect(find.text('Salon'), findsNothing);
     },
@@ -164,7 +165,7 @@ void main() {
   );
 
   testWidgets(
-    'a USD listing shows foreign currency on the left and manat on the right',
+    'a USD listing shows foreign and AZN grouped on one line',
     (tester) async {
       await pumpCard(
         tester,
@@ -178,7 +179,13 @@ void main() {
       );
 
       expect(find.text('≈ 72.590 ₼'), findsOneWidget);
-      expect(find.text('42.700 USD'), findsOneWidget);
+      expect(find.text('42.700'), findsOneWidget);
+      expect(find.text(r'$'), findsOneWidget);
+
+      final foreignBox = tester.getRect(find.text('42.700'));
+      final aznBox = tester.getRect(find.text('≈ 72.590 ₼'));
+      expect(foreignBox.left, lessThan(aznBox.left));
+      expect(aznBox.top, closeTo(foreignBox.top, 4));
     },
   );
 
@@ -233,7 +240,7 @@ void main() {
   );
 
   testWidgets(
-    'a by-order listing with a city keeps the city in the footer',
+    'a by-order listing shows Sifarişlə in the footer instead of the city',
     (tester) async {
       await pumpCard(
         tester,
@@ -248,12 +255,55 @@ void main() {
       );
 
       expect(find.text('Sifarişlə'), findsOneWidget);
-      expect(find.text('Bakı, 15.03.2026 11:30'), findsOneWidget);
+      expect(find.textContaining('Bakı'), findsNothing);
+      expect(find.text('Sifarişlə, 15.03.2026 11:30'), findsOneWidget);
     },
   );
 
   testWidgets(
-    'a large USD listing truncates instead of scaling the price row',
+    'a USD listing keeps foreign left of AZN on one line',
+    (tester) async {
+      await pumpCard(
+        tester,
+        const CatalogListing(
+          id: 10,
+          make: 'Toyota',
+          model: 'Camry',
+          price: 42700,
+          currency: 'USD',
+        ),
+      );
+
+      final foreignBox = tester.getRect(find.text('42.700'));
+      final aznBox = tester.getRect(find.text('≈ 72.590 ₼'));
+      expect(foreignBox.left, lessThan(aznBox.left));
+      expect(aznBox.top, closeTo(foreignBox.top, 4));
+    },
+  );
+
+  testWidgets(
+    '300.000 EUR listing fits a catalog grid cell without overflow',
+    (tester) async {
+      await pumpCard(
+        tester,
+        const CatalogListing(
+          id: 11,
+          make: 'Mercedes-Benz',
+          model: 'S-Class',
+          price: 300000,
+          currency: 'EUR',
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('≈ 555.000 ₼'), findsOneWidget);
+      expect(find.text('300.000'), findsOneWidget);
+      expect(find.text('€'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a large USD listing scales down the price row instead of ellipsis',
     (tester) async {
       const cellWidth = 171.0;
       const cellHeight = 248.0;
@@ -298,9 +348,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('9.999.999 USD'), findsOneWidget);
+      expect(find.textContaining('9.999.999'), findsOneWidget);
+      expect(find.textContaining('16.999.998'), findsOneWidget);
+      expect(find.text(r'$'), findsOneWidget);
       expect(tester.takeException(), isNull);
-      expect(find.byType(FittedBox), findsNothing);
+      expect(find.byType(FittedBox), findsOneWidget);
     },
   );
 

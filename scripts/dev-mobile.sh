@@ -25,23 +25,21 @@ if preferred:
     print(preferred)
     raise SystemExit(0)
 
-raw = subprocess.check_output(["flutter", "devices", "--machine"], text=True)
+raw = subprocess.check_output(
+    ["flutter", "devices", "--machine", "--device-timeout=5"],
+    text=True,
+    timeout=15,
+)
 devices = json.loads(raw or "[]")
 
+# Daily dev: simulators only — never auto-pick a physical device (needs code signing).
+# Set FLUTTER_DEVICE=<id> explicitly to run on a plugged-in phone.
 for d in devices:
     if d.get("emulator") and d.get("targetPlatform") == "ios":
         print(d["id"])
         raise SystemExit(0)
 for d in devices:
     if d.get("emulator") and d.get("targetPlatform") == "android":
-        print(d["id"])
-        raise SystemExit(0)
-for d in devices:
-    if d.get("targetPlatform") == "ios":
-        print(d["id"])
-        raise SystemExit(0)
-for d in devices:
-    if d.get("targetPlatform") == "android":
         print(d["id"])
         raise SystemExit(0)
 
@@ -80,7 +78,17 @@ if [[ -n "${API_HOST:-}" ]]; then
 fi
 
 echo "[mobile] flutter run --flavor dev -d $DEVICE${API_HOST:+ API_HOST=$API_HOST}"
+RUN_ARGS=(run --flavor dev -t lib/main_dev.dart -d "$DEVICE")
 if ((${#EXTRA_ARGS[@]})); then
-  exec flutter run --flavor dev -t lib/main_dev.dart -d "$DEVICE" "${EXTRA_ARGS[@]}"
+  RUN_ARGS+=("${EXTRA_ARGS[@]}")
 fi
-exec flutter run --flavor dev -t lib/main_dev.dart -d "$DEVICE"
+
+flutter "${RUN_ARGS[@]}"
+code=$?
+if (( code != 0 )); then
+  echo "[mobile] Flutter run failed (exit $code) — keeping backend/public/admin up"
+  echo "[mobile]   Simulator: npm run dev (opens iOS Simulator when none booted)"
+  echo "[mobile]   Web only: DEV_MOBILE=0 npm run dev  or  npm run dev:web"
+  echo "[mobile]   Physical device: FLUTTER_DEVICE=<id> + Xcode Development Team"
+  exit 0
+fi

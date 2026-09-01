@@ -367,6 +367,7 @@ const az = {
   'car.creditRate.label': 'Kredit faizi (%)',
   'car.price.estimated': 'Təxmin edilən qiymət',
   'car.price.approxAzn': '≈ {{price}}',
+  'car.price.onRequest': 'Qiymət razılaşma ilə',
   'car.price.officialOrderNotice': 'Stokda yoxdur. Rəsmi nümayəndəlik tərəfindən sifarişlə gətirilir.',
   'car.price.orderNotice': 'Stokda yoxdur. Sifarişlə gətirilir.',
   'car.price.customsIncluded': 'Gömrük rüsumu daxildir',

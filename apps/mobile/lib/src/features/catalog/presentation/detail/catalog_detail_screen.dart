@@ -475,8 +475,10 @@ class _PriceSellerCard extends StatelessWidget {
                       Tooltip(
                         message: context.l10n.detailEstimatedPrice,
                         triggerMode: TooltipTriggerMode.tap,
-                        child: ListingCardPriceRowView(
-                          row: priceRow!,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: ListingCardPriceRowView(
+                            row: priceRow!,
                           primaryStyle: Theme.of(context)
                               .textTheme
                               .headlineSmall
@@ -491,30 +493,34 @@ class _PriceSellerCard extends StatelessWidget {
                                 color: colors.onSurfaceVariant,
                                 fontWeight: FontWeight.w600,
                               ),
+                          ),
                         ),
                       ),
                     ] else if (priceRow != null) ...[
-                      ListingCardPriceRowView(
-                        row: priceRow!,
-                        primaryStyle: Theme.of(context)
-                            .textTheme
-                            .headlineSmall
-                            ?.copyWith(
-                              color: detail.isSold
-                                  ? colors.onSurfaceVariant
-                                  : colors.primary,
-                              fontWeight: FontWeight.w800,
-                              decoration: detail.isSold
-                                  ? TextDecoration.lineThrough
-                                  : null,
-                            ),
-                        foreignStyle: Theme.of(context)
-                            .textTheme
-                            .bodyMedium
-                            ?.copyWith(
-                              color: colors.onSurfaceVariant,
-                              fontWeight: FontWeight.w600,
-                            ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: ListingCardPriceRowView(
+                          row: priceRow!,
+                          primaryStyle: Theme.of(context)
+                              .textTheme
+                              .headlineSmall
+                              ?.copyWith(
+                                color: detail.isSold
+                                    ? colors.onSurfaceVariant
+                                    : colors.primary,
+                                fontWeight: FontWeight.w800,
+                                decoration: detail.isSold
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                              ),
+                          foreignStyle: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(
+                                color: colors.onSurfaceVariant,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
                       ),
                     ] else ...[
                       Text(
