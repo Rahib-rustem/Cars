@@ -506,6 +506,8 @@ const en: TranslationDictionary = {
   'listing.filters.more':             'Advanced search',
   'listing.filters.showCompact':      'Show compact',
   'listing.filters.clearAll':         'Clear all filters',
+  'listing.filters.removeChip':       'Remove {{label}} filter',
+  'listing.filters.quickToggles':     'Quick filters',
   'listing.filters.active':           'Active',
   'listing.filters.popularMakes':     'Popular makes',
   'listing.filters.allMakes':         'All other makes',

@@ -673,7 +673,9 @@ public class CarService {
     @Transactional(readOnly = true)
     public Page<CarResponse> getDealerCars(Long dealerId, CarStatus status, Pageable pageable) {
         CarStatus effective = status != null && isPubliclyVisible(status) ? status : CarStatus.ACTIVE;
-        return carRepository.findByDealerIdAndStatus(dealerId, effective, pageable)
+        Specification<Car> spec = CarSpecification.dealerPublicStorefront(
+                dealerId, effective, orderListingsEnabled);
+        return carRepository.findAll(spec, pageable)
                 .map(car -> CarResponse.from(car).maskContactPhones());
     }
 

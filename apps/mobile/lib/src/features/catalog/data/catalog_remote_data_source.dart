@@ -15,9 +15,22 @@ abstract interface class CatalogRemoteDataSource {
 
   Future<List<VehicleMakeResponse>> getMakes();
 
+  Future<List<VehicleMakeResponse>> searchMakes(String query);
+
+  Future<VehicleMakesGroupedResponse> getGroupedMakes();
+
   Future<List<VehicleModelResponse>> getModels(String makeId);
 
+  Future<List<VehicleModelResponse>> searchModels(
+    String makeId, {
+    String query = '',
+  });
+
   Future<VehicleMetaResponse> getMeta();
+
+  Future<List<CityResponse>> getCities({String? search});
+
+  Future<MobileCatalogConfigResponse> getConfig();
 }
 
 final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
@@ -91,16 +104,47 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
 
   @override
   Future<List<VehicleMakeResponse>> getMakes() async =>
-      (await _api.makes()).data ?? const [];
+      (await _api.makes(limit: 100)).data ?? const [];
+
+  @override
+  Future<List<VehicleMakeResponse>> searchMakes(String query) async =>
+      (await _api.makes(q: query.trim(), limit: 100)).data ?? const [];
+
+  @override
+  Future<VehicleMakesGroupedResponse> getGroupedMakes() async {
+    final data = (await _api.groupedMakes()).data;
+    if (data == null) throw const FormatException('Empty grouped makes');
+    return data;
+  }
 
   @override
   Future<List<VehicleModelResponse>> getModels(String makeId) async =>
-      (await _api.models(makeId: makeId)).data ?? const [];
+      (await _api.models(makeId: makeId, limit: 100)).data ?? const [];
+
+  @override
+  Future<List<VehicleModelResponse>> searchModels(
+    String makeId, {
+    String query = '',
+  }) async =>
+      (await _api.models(makeId: makeId, q: query.trim(), limit: 100)).data ??
+      const [];
 
   @override
   Future<VehicleMetaResponse> getMeta() async {
     final data = (await _api.meta()).data;
     if (data == null) throw const FormatException('Empty meta response');
+    return data;
+  }
+
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async =>
+      (await _api.cities(search: search)).data ?? const [];
+
+  @override
+  Future<MobileCatalogConfigResponse> getConfig() async {
+    final response = await _api.config();
+    final data = response.data;
+    if (data == null) throw const FormatException('Empty catalog config response');
     return data;
   }
 }

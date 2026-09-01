@@ -43,6 +43,7 @@ export 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
 export 'package:avtoline_mobile_api/src/model/media_item.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_account_delete_request.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
+export 'package:avtoline_mobile_api/src/model/mobile_catalog_config_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_catalog_listing_response.dart';
 export 'package:avtoline_mobile_api/src/model/mobile_catalog_media_response.dart';

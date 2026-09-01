@@ -136,6 +136,44 @@ class MobileCatalogControllerTest {
      * order-listings feature flag, which getCars() forces to false regardless of the
      * listing's real value whenever the flag is off — unrelated to what this DTO does. */
     @Test
+    void config_exposesRuntimeProductFlags() throws Exception {
+        mockMvc.perform(get("/api/mobile/v1/catalog/config"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.orderListingsEnabled").isBoolean())
+                .andExpect(jsonPath("$.showroomProgramEnabled").value(true));
+    }
+
+    @Test
+    void listings_exposeFuelTypeAndTransmissionOnCardDto() throws Exception {
+        User seller = newBuyer();
+        CreateCarRequest request = new CreateCarRequest();
+        request.setMake("Toyota");
+        request.setModel("Camry");
+        request.setYear(2020);
+        request.setPrice(BigDecimal.valueOf(25000));
+        request.setMileage(50000);
+        request.setColor("Qara");
+        request.setFuelType(FuelType.GASOLINE);
+        request.setTransmission(Transmission.AUTOMATIC);
+        request.setCondition(CarCondition.USED);
+        request.setLocation("Bakı");
+        request.setContactName("Mobile Catalog Tester");
+        request.setContactPhone("+994511234569");
+        request.setCreditAvailable(true);
+        request.setBarterPossible(true);
+        CarResponse car = carService.updateStatus(
+                carService.createCar(request, seller.getId()).getId(), CarStatus.ACTIVE);
+
+        mockMvc.perform(get("/api/mobile/v1/catalog/listings")
+                        .param("id", String.valueOf(car.getId())))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].fuelType").value("GASOLINE"))
+                .andExpect(jsonPath("$.items[0].transmission").value("AUTOMATIC"))
+                .andExpect(jsonPath("$.items[0].creditAvailable").value(true))
+                .andExpect(jsonPath("$.items[0].barterPossible").value(true));
+    }
+
+    @Test
     void listings_exposeForPartsBadgeField() throws Exception {
         User seller = newBuyer();
         CreateCarRequest request = new CreateCarRequest();

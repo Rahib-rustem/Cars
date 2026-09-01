@@ -86,6 +86,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogFilterSectionMain => 'Main';
 
   @override
+  String get catalogFilterSectionSpecs => 'Specifications';
+
+  @override
+  String get catalogFilterAnyCity => 'Any city';
+
+  @override
   String get catalogFilterAdvancedMore => 'Advanced search';
 
   @override
@@ -281,6 +287,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogFilterId => 'Listing ID';
 
   @override
+  String get catalogFilterSuggestLoading => 'Searching…';
+
+  @override
+  String get catalogFilterSuggestEmpty => 'No results';
+
+  @override
+  String get catalogFilterPopularMakes => 'Popular makes';
+
+  @override
   String get catalogBadgeAccidentDamaged => 'Accident-damaged';
 
   @override
@@ -291,6 +306,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogBadgeOfficial => 'Official';
+
+  @override
+  String get catalogBadgeBarter => 'Barter available';
+
+  @override
+  String get catalogBadgeCredit => 'Credit available';
+
+  @override
+  String get catalogBadgeVin => 'VIN';
+
+  @override
+  String catalogPriceApproxAzn(String price) {
+    return '≈ $price';
+  }
+
+  @override
+  String get catalogYearSuffix => 'yr';
 
   @override
   String catalogResultsCount(int count) {
@@ -345,8 +377,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not in stock. Delivered to order by the official representative.';
 
   @override
-  String get detailOrderNotice =>
-      'Not in stock. Delivered to order.';
+  String get detailOrderNotice => 'Not in stock. Delivered to order.';
 
   @override
   String get detailCustomsIncluded => 'Customs duty included';
@@ -491,6 +522,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dateYesterday => 'Yesterday';
+
+  @override
+  String listingCardTodayAt(String time) {
+    return 'today $time';
+  }
+
+  @override
+  String listingCardYesterdayAt(String time) {
+    return 'yesterday $time';
+  }
 
   @override
   String get detailNoDescription => 'No description provided';

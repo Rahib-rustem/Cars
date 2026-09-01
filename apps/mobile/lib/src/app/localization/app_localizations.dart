@@ -250,6 +250,18 @@ abstract class AppLocalizations {
   /// **'Əsas'**
   String get catalogFilterSectionMain;
 
+  /// No description provided for @catalogFilterSectionSpecs.
+  ///
+  /// In az, this message translates to:
+  /// **'Xüsusiyyətlər'**
+  String get catalogFilterSectionSpecs;
+
+  /// No description provided for @catalogFilterAnyCity.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün şəhərlər'**
+  String get catalogFilterAnyCity;
+
   /// No description provided for @catalogFilterAdvancedMore.
   ///
   /// In az, this message translates to:
@@ -640,6 +652,24 @@ abstract class AppLocalizations {
   /// **'Elan ID'**
   String get catalogFilterId;
 
+  /// No description provided for @catalogFilterSuggestLoading.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarılır…'**
+  String get catalogFilterSuggestLoading;
+
+  /// No description provided for @catalogFilterSuggestEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəticə yoxdur'**
+  String get catalogFilterSuggestEmpty;
+
+  /// No description provided for @catalogFilterPopularMakes.
+  ///
+  /// In az, this message translates to:
+  /// **'Populyar markalar'**
+  String get catalogFilterPopularMakes;
+
   /// No description provided for @catalogBadgeAccidentDamaged.
   ///
   /// In az, this message translates to:
@@ -663,6 +693,36 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Rəsmi'**
   String get catalogBadgeOfficial;
+
+  /// No description provided for @catalogBadgeBarter.
+  ///
+  /// In az, this message translates to:
+  /// **'Barter mümkündür'**
+  String get catalogBadgeBarter;
+
+  /// No description provided for @catalogBadgeCredit.
+  ///
+  /// In az, this message translates to:
+  /// **'Kreditlə'**
+  String get catalogBadgeCredit;
+
+  /// No description provided for @catalogBadgeVin.
+  ///
+  /// In az, this message translates to:
+  /// **'VİN'**
+  String get catalogBadgeVin;
+
+  /// No description provided for @catalogPriceApproxAzn.
+  ///
+  /// In az, this message translates to:
+  /// **'≈ {price}'**
+  String catalogPriceApproxAzn(String price);
+
+  /// No description provided for @catalogYearSuffix.
+  ///
+  /// In az, this message translates to:
+  /// **'il'**
+  String get catalogYearSuffix;
 
   /// No description provided for @catalogResultsCount.
   ///
@@ -763,13 +823,13 @@ abstract class AppLocalizations {
   /// No description provided for @detailCustomsIncluded.
   ///
   /// In az, this message translates to:
-  /// **'Gömrük rüsumu qiymətə daxildir'**
+  /// **'Gömrük rüsumu daxildir'**
   String get detailCustomsIncluded;
 
   /// No description provided for @detailCustomsNotIncluded.
   ///
   /// In az, this message translates to:
-  /// **'Gömrük rüsumu qiymətə daxil deyil'**
+  /// **'Gömrük rüsumu daxil deyil'**
   String get detailCustomsNotIncluded;
 
   /// No description provided for @detailSellerPrivateFallback.
@@ -793,7 +853,7 @@ abstract class AppLocalizations {
   /// No description provided for @dealerCardCta.
   ///
   /// In az, this message translates to:
-  /// **'Profilə bax'**
+  /// **'Daha ətraflı'**
   String get dealerCardCta;
 
   /// No description provided for @dealerProfileTitle.
@@ -1035,6 +1095,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Dünən'**
   String get dateYesterday;
+
+  /// No description provided for @listingCardTodayAt.
+  ///
+  /// In az, this message translates to:
+  /// **'bugün {time}'**
+  String listingCardTodayAt(String time);
+
+  /// No description provided for @listingCardYesterdayAt.
+  ///
+  /// In az, this message translates to:
+  /// **'dünən {time}'**
+  String listingCardYesterdayAt(String time);
 
   /// No description provided for @detailNoDescription.
   ///

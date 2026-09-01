@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { VehicleMeta } from '@cars/types';
 import { Button, FloatingLabelInput, FloatingLabelSelect, Input, cn } from '@/design-system';
-import { TRANSMISSION_LABELS, transmissionTypeKey } from '@cars/shared';
-import type { Transmission } from '@cars/types';
+import { TRANSMISSION_LABELS, transmissionTypeKey, FUEL_TYPE_LABELS, fuelTypeKey } from '@cars/shared';
+import type { FuelType, Transmission } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { Modal } from '@cars/ui/overlays';
@@ -17,11 +17,14 @@ import {
   FilterChipToggle,
   PrimaryFilterFields,
   SegmentedControl,
+  ConnectedRange,
 } from './PrimaryFilterFields';
+import { ActiveFilterChips } from './ActiveFilterChips';
 import {
   DOOR_OPTIONS,
   POPULAR_MAKES_FALLBACK,
   SELLER_TYPE_OPTIONS,
+  BODY_TYPE_OPTIONS,
   countActiveFilters,
   countAdvancedFilters,
   colorOptionsWithSelected,
@@ -148,6 +151,15 @@ function AdvancedFiltersPanel({
   const transmissionOptions = (Object.keys(TRANSMISSION_LABELS) as Transmission[]).map((v) => ({
     value: v,
     label: t(transmissionTypeKey(v)),
+  }));
+
+  const bodyOptions = BODY_TYPE_OPTIONS.map((o) => ({
+    value: o.value,
+    label: t(o.labelKey as Parameters<typeof t>[0]),
+  }));
+  const fuelOptions = (Object.keys(FUEL_TYPE_LABELS) as FuelType[]).map((v) => ({
+    value: v,
+    label: t(fuelTypeKey(v)),
   }));
 
   /** Only meaningful when showrooms exist — otherwise Hamısı/Şəxsi is a no-op. */
@@ -281,9 +293,50 @@ function AdvancedFiltersPanel({
 
   const chipClass = sheet ? 'w-full justify-center' : undefined;
 
+  const yearField = (
+    <ConnectedRange
+      className="col-span-2"
+      groupLabel={t('listing.filters.year')}
+      fromPlaceholder={t('listing.filters.yearFrom')}
+      toPlaceholder={t('listing.filters.yearTo')}
+      fromValue={values.yearMin ?? ''}
+      toValue={values.yearMax ?? ''}
+      onFromChange={(v) => set('yearMin', v)}
+      onToChange={(v) => set('yearMax', v)}
+      variant="year"
+    />
+  );
+  const bodyField = (
+    <FloatingLabelSelect
+      aria-label={t('car.body')}
+      label={t('car.body')}
+      options={bodyOptions}
+      value={values.bodyType ?? ''}
+      onChange={(e) => set('bodyType', e.target.value)}
+    />
+  );
+  const fuelField = (
+    <FloatingLabelSelect
+      aria-label={t('car.fuel')}
+      label={t('car.fuel')}
+      options={fuelOptions}
+      value={values.fuelType ?? ''}
+      onChange={(e) => set('fuelType', e.target.value)}
+    />
+  );
+
   return (
     <div className="divide-y divide-gray-100">
       <section className={sheet ? 'pb-2' : 'pb-2.5'}>
+        <SectionTitle>{t('listing.filters.sectionSpecs')}</SectionTitle>
+        <div className={sheet ? 'grid grid-cols-2 gap-1.5 [&>*]:min-w-0' : 'grid grid-cols-2 gap-1.5 lg:grid-cols-4 [&>*]:min-w-0'}>
+          {yearField}
+          {bodyField}
+          {fuelField}
+        </div>
+      </section>
+
+      <section className={sheet ? 'py-2' : 'py-2.5'}>
         <SectionTitle>{t('listing.filters.sectionHistory')}</SectionTitle>
         <div className={sheet ? 'grid grid-cols-2 gap-1.5' : 'flex flex-wrap gap-1'}>
           <FilterChipToggle
@@ -540,12 +593,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
   const activeCount = countActiveFilters(values);
   const advancedActiveCount = countAdvancedFilters(values);
 
-  const conditionOptions = [
-    { value: '', label: t('listing.filters.conditionAll') },
-    { value: 'NEW', label: t('listing.filters.conditionNew') },
-    { value: 'USED', label: t('listing.filters.conditionUsed') },
-  ];
-
   const toggleCredit = () =>
     setValues((prev) => {
       const next = { ...prev };
@@ -589,7 +636,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
             makeId={makeId}
             set={set}
             setValues={setValues}
-            conditionOptions={conditionOptions}
             onToggleCredit={toggleCredit}
             onToggleBarter={toggleBarter}
             trailing={
@@ -722,7 +768,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
             makeId={makeId}
             set={set}
             setValues={setValues}
-            conditionOptions={conditionOptions}
             onToggleCredit={toggleCredit}
             onToggleBarter={toggleBarter}
           />
@@ -755,6 +800,14 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
           )}
         </div>
       </Modal>
+
+      <div className="mx-auto max-w-7xl">
+        <ActiveFilterChips
+          values={values}
+          onRemove={(next) => navigate(next)}
+          onClearAll={reset}
+        />
+      </div>
     </section>
   );
 }

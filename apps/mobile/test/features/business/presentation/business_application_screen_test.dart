@@ -24,6 +24,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../catalog/test_support/catalog_repository_vehicle_search_stubs.dart';
+
 void main() {
   Future<void> pump(
     WidgetTester tester, {
@@ -296,7 +298,9 @@ void main() {
   );
 }
 
-final class _FakeCatalog implements CatalogRepository {
+final class _FakeCatalog
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   const _FakeCatalog();
 
   @override
@@ -311,6 +315,10 @@ final class _FakeCatalog implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) {
@@ -332,7 +340,9 @@ final class _FakeCatalog implements CatalogRepository {
   }
 }
 
-final class _StallingCatalog implements CatalogRepository {
+final class _StallingCatalog
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   _StallingCatalog(this._pending);
 
   final Completer<Result<List<VehicleOption>>> _pending;
@@ -346,6 +356,10 @@ final class _StallingCatalog implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();

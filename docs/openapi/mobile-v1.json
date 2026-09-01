@@ -1893,7 +1893,7 @@
           "schema" : {
             "type" : "integer",
             "format" : "int32",
-            "default" : 20
+            "default" : 12
           }
         } ],
         "responses" : {
@@ -1957,6 +1957,24 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/MobileContactPhoneResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mobile/v1/catalog/config" : {
+      "get" : {
+        "tags" : [ "mobile-catalog-controller" ],
+        "operationId" : "config",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MobileCatalogConfigResponse"
                 }
               }
             }
@@ -3648,8 +3666,27 @@
           "isOfficial" : {
             "type" : "boolean"
           },
+          "fuelType" : {
+            "type" : "string"
+          },
+          "transmission" : {
+            "type" : "string"
+          },
+          "creditAvailable" : {
+            "type" : "boolean"
+          },
+          "barterPossible" : {
+            "type" : "boolean"
+          },
+          "vinVerified" : {
+            "type" : "boolean"
+          },
           "status" : {
             "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
           }
         }
       },
@@ -3884,19 +3921,6 @@
             "type" : "integer",
             "format" : "int64"
           },
-          "first" : {
-            "type" : "boolean"
-          },
-          "last" : {
-            "type" : "boolean"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
-          },
           "size" : {
             "type" : "integer",
             "format" : "int32"
@@ -3914,6 +3938,19 @@
           "sort" : {
             "$ref" : "#/components/schemas/SortObject"
           },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
           "empty" : {
             "type" : "boolean"
           }
@@ -3922,6 +3959,13 @@
       "PageableObject" : {
         "type" : "object",
         "properties" : {
+          "offset" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "sort" : {
+            "$ref" : "#/components/schemas/SortObject"
+          },
           "paged" : {
             "type" : "boolean"
           },
@@ -3935,26 +3979,19 @@
           },
           "unpaged" : {
             "type" : "boolean"
-          },
-          "offset" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "sort" : {
-            "$ref" : "#/components/schemas/SortObject"
           }
         }
       },
       "SortObject" : {
         "type" : "object",
         "properties" : {
+          "empty" : {
+            "type" : "boolean"
+          },
           "sorted" : {
             "type" : "boolean"
           },
           "unsorted" : {
-            "type" : "boolean"
-          },
-          "empty" : {
             "type" : "boolean"
           }
         }
@@ -4027,19 +4064,6 @@
             "type" : "integer",
             "format" : "int64"
           },
-          "first" : {
-            "type" : "boolean"
-          },
-          "last" : {
-            "type" : "boolean"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
-          },
           "size" : {
             "type" : "integer",
             "format" : "int32"
@@ -4056,6 +4080,19 @@
           },
           "sort" : {
             "$ref" : "#/components/schemas/SortObject"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
           },
           "empty" : {
             "type" : "boolean"
@@ -4590,6 +4627,9 @@
           "isOfficial" : {
             "type" : "boolean"
           },
+          "hasShowroom" : {
+            "type" : "boolean"
+          },
           "contactName" : {
             "type" : "string"
           },
@@ -4646,6 +4686,17 @@
         "properties" : {
           "phone" : {
             "type" : "string"
+          }
+        }
+      },
+      "MobileCatalogConfigResponse" : {
+        "type" : "object",
+        "properties" : {
+          "orderListingsEnabled" : {
+            "type" : "boolean"
+          },
+          "showroomProgramEnabled" : {
+            "type" : "boolean"
           }
         }
       },

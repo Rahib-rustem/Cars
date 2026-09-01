@@ -203,6 +203,11 @@ void main() {
       // TODO
     });
 
+    // bool hasShowroom
+    test('to test the property `hasShowroom`', () async {
+      // TODO
+    });
+
     // String contactName
     test('to test the property `contactName`', () async {
       // TODO

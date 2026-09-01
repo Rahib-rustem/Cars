@@ -45,6 +45,7 @@ public class MobileCatalogController {
     private final ContactPhoneRevealService contactPhoneRevealService;
     private final VehicleCatalogService vehicleCatalogService;
     private final CityService cityService;
+    private final MobileCatalogConfigService catalogConfigService;
 
     @GetMapping("/makes")
     public ResponseEntity<List<VehicleMakeResponse>> makes(
@@ -115,6 +116,12 @@ public class MobileCatalogController {
         return ResponseEntity.ok(cityService.listCities(search, acceptLanguage));
     }
 
+    /** Runtime catalog flags — mobile gates Sifarişlə/Salon filters and badges against backend truth. */
+    @GetMapping("/config")
+    public ResponseEntity<MobileCatalogConfigResponse> config() {
+        return ResponseEntity.ok(catalogConfigService.getConfig());
+    }
+
     /** Mirrors web's CarFilters sort options — whitelisted so an arbitrary field/direction
      * pair can't be used to probe entity internals or force an unindexed sort. */
     private static final java.util.Map<String, Sort> SORT_OPTIONS = java.util.Map.of(
@@ -161,14 +168,18 @@ public class MobileCatalogController {
             @RequestParam(required = false) Integer doors,
             @RequestParam(required = false) String sort,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size
+            @RequestParam(defaultValue = "12") int size
     ) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), MAX_PAGE_SIZE);
         Sort resolvedSort = sort != null && SORT_OPTIONS.containsKey(sort)
                 ? SORT_OPTIONS.get(sort)
                 : SORT_OPTIONS.get("createdAt,desc");
-        PageRequest pageable = PageRequest.of(safePage, safeSize, resolvedSort);
+        PageRequest pageable = PageRequest.of(
+                safePage,
+                safeSize,
+                CatalogSort.withBumpPriority(resolvedSort)
+        );
         return ResponseEntity.ok(MobileCatalogPageResponse.from(carService.getCars(
                 id,
                 make, model, yearMin, yearMax, priceMin, priceMax,

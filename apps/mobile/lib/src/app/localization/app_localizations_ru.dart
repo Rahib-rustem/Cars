@@ -87,6 +87,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogFilterSectionMain => 'Основное';
 
   @override
+  String get catalogFilterSectionSpecs => 'Характеристики';
+
+  @override
+  String get catalogFilterAnyCity => 'Все города';
+
+  @override
   String get catalogFilterAdvancedMore => 'Расширенный поиск';
 
   @override
@@ -282,6 +288,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogFilterId => 'ID объявления';
 
   @override
+  String get catalogFilterSuggestLoading => 'Поиск…';
+
+  @override
+  String get catalogFilterSuggestEmpty => 'Нет результатов';
+
+  @override
+  String get catalogFilterPopularMakes => 'Популярные марки';
+
+  @override
   String get catalogBadgeAccidentDamaged => 'Аварийный';
 
   @override
@@ -292,6 +307,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get catalogBadgeOfficial => 'Официальный';
+
+  @override
+  String get catalogBadgeBarter => 'Возможен бартер';
+
+  @override
+  String get catalogBadgeCredit => 'В кредит';
+
+  @override
+  String get catalogBadgeVin => 'VIN';
+
+  @override
+  String catalogPriceApproxAzn(String price) {
+    return '≈ $price';
+  }
+
+  @override
+  String get catalogYearSuffix => 'г.';
 
   @override
   String catalogResultsCount(int count) {
@@ -346,8 +378,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Нет в наличии. Поставляется под заказ официальным представителем.';
 
   @override
-  String get detailOrderNotice =>
-      'Нет в наличии. Поставляется под заказ.';
+  String get detailOrderNotice => 'Нет в наличии. Поставляется под заказ.';
 
   @override
   String get detailCustomsIncluded => 'Таможенная пошлина включена';
@@ -492,6 +523,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dateYesterday => 'Вчера';
+
+  @override
+  String listingCardTodayAt(String time) {
+    return 'сегодня $time';
+  }
+
+  @override
+  String listingCardYesterdayAt(String time) {
+    return 'вчера $time';
+  }
 
   @override
   String get detailNoDescription => 'Описание не добавлено';

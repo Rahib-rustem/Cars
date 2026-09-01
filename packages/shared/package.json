@@ -25,6 +25,7 @@
     "./media": "./src/media/index.ts",
     "./listing-colors": "./src/listing-colors/index.ts",
     "./listing-suggestions": "./src/listing-suggestions/index.ts",
+    "./catalog/listings-api-contract": "./src/catalog/listingsApiContract.ts",
     "./errors": "./src/errors/index.ts",
     "./info": "./src/info/index.ts",
     "./security": "./src/security/safeInternalPath.ts"

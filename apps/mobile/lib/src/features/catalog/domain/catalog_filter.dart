@@ -1,5 +1,7 @@
 /// Mirrors web's full filter set (apps/public CarFilters.tsx / carFilterUtils.ts) —
 /// every field CarSpecification already supports server-side.
+const catalogDefaultSort = 'createdAt,desc';
+
 final class CatalogFilter {
   const CatalogFilter({
     this.id,
@@ -34,7 +36,7 @@ final class CatalogFilter {
     this.forParts,
     this.vinVerified,
     this.doors,
-    this.sort,
+    this.sort = catalogDefaultSort,
   });
 
   final int? id;

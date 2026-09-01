@@ -11,6 +11,11 @@ void main() {
       // TODO
     });
 
+    //Future<MobileCatalogConfigResponse> config() async
+    test('test config', () async {
+      // TODO
+    });
+
     //Future<VehicleMakesGroupedResponse> groupedMakes() async
     test('test groupedMakes', () async {
       // TODO

@@ -25,6 +25,8 @@ import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inqu
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../test_support/catalog_repository_vehicle_search_stubs.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
@@ -786,7 +788,9 @@ final class _FakePhoneDialer implements PhoneDialer {
   }
 }
 
-final class _PendingDetailRepository implements CatalogRepository {
+final class _PendingDetailRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   const _PendingDetailRepository(this._pending);
 
   final Future<Result<CatalogDetail>> _pending;
@@ -800,6 +804,10 @@ final class _PendingDetailRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) => _pending;
@@ -824,7 +832,9 @@ final class _PendingDetailRepository implements CatalogRepository {
   );
 }
 
-final class _DetailRepository implements CatalogRepository {
+final class _DetailRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   const _DetailRepository(this.detail);
 
   final CatalogDetail detail;
@@ -838,6 +848,10 @@ final class _DetailRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) async => Success(detail);

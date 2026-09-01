@@ -9,42 +9,97 @@ final class VehicleFilterController extends ChangeNotifier {
   VehicleFilterController(this._repository);
 
   final CatalogRepository _repository;
-  List<VehicleOption> makes = const [];
   List<VehicleOption> models = const [];
   VehicleOption? selectedMake;
   VehicleOption? selectedModel;
+  String makeDisplay = '';
+  String modelDisplay = '';
+  String? selectedMakeLogoUrl;
   AppFailure? failure;
-  bool loadingMakes = false;
+  bool loading = false;
   bool loadingModels = false;
 
   Future<void> initialize({String? make, String? model}) async {
-    loadingMakes = true;
+    loading = true;
     notifyListeners();
-    final result = await _repository.getMakes();
-    switch (result) {
-      case Success(value: final loaded):
-        makes = loaded;
-        selectedMake = _byName(loaded, make);
-        failure = null;
-      case Failure(failure: final nextFailure):
-        failure = nextFailure;
+    makeDisplay = make?.trim() ?? '';
+    modelDisplay = model?.trim() ?? '';
+    selectedMake = null;
+    selectedModel = null;
+    selectedMakeLogoUrl = null;
+    models = const [];
+    failure = null;
+
+    if (makeDisplay.isNotEmpty) {
+      final result = await _repository.searchMakes(makeDisplay);
+      switch (result) {
+        case Success(value: final options):
+          selectedMake = _byName(options, makeDisplay);
+          selectedMakeLogoUrl = selectedMake?.logoUrl;
+        case Failure(failure: final nextFailure):
+          failure = nextFailure;
+      }
     }
-    loadingMakes = false;
-    notifyListeners();
+
     if (selectedMake != null) {
-      await selectMake(selectedMake, initialModel: model);
+      await _loadModels(
+        selectedMake!,
+        initialModel: modelDisplay.isEmpty ? null : modelDisplay,
+      );
     }
+
+    loading = false;
+    notifyListeners();
+  }
+
+  void setMakeText(String text) {
+    makeDisplay = text;
+    if (selectedMake?.name.toLowerCase() != text.trim().toLowerCase()) {
+      selectedMake = null;
+      selectedModel = null;
+      selectedMakeLogoUrl = null;
+      modelDisplay = '';
+      models = const [];
+    }
+    notifyListeners();
+  }
+
+  void setModelText(String text) {
+    modelDisplay = text;
+    if (selectedModel?.name.toLowerCase() != text.trim().toLowerCase()) {
+      selectedModel = null;
+    }
+    notifyListeners();
+  }
+
+  Future<void> pickMake(VehicleOption make) async {
+    makeDisplay = make.name;
+    selectedMakeLogoUrl = make.logoUrl;
+    await selectMake(make);
+  }
+
+  void pickModel(VehicleOption model) {
+    modelDisplay = model.name;
+    selectModel(model);
   }
 
   Future<void> selectMake(VehicleOption? make, {String? initialModel}) async {
     selectedMake = make;
     selectedModel = null;
+    modelDisplay = '';
     models = const [];
     failure = null;
     if (make == null) {
+      selectedMakeLogoUrl = null;
       notifyListeners();
       return;
     }
+    makeDisplay = make.name;
+    selectedMakeLogoUrl = make.logoUrl;
+    await _loadModels(make, initialModel: initialModel);
+  }
+
+  Future<void> _loadModels(VehicleOption make, {String? initialModel}) async {
     loadingModels = true;
     notifyListeners();
     final result = await _repository.getModels(make.id);
@@ -52,6 +107,7 @@ final class VehicleFilterController extends ChangeNotifier {
       case Success(value: final loaded):
         models = loaded;
         selectedModel = _byName(loaded, initialModel);
+        modelDisplay = selectedModel?.name ?? initialModel ?? '';
       case Failure(failure: final nextFailure):
         failure = nextFailure;
     }
@@ -61,7 +117,19 @@ final class VehicleFilterController extends ChangeNotifier {
 
   void selectModel(VehicleOption? model) {
     selectedModel = model;
+    modelDisplay = model?.name ?? '';
     notifyListeners();
+  }
+
+  String? get appliedMake {
+    final trimmed = makeDisplay.trim();
+    return trimmed.isEmpty ? null : trimmed;
+  }
+
+  String? get appliedModel {
+    if (selectedMake == null) return null;
+    final trimmed = modelDisplay.trim();
+    return trimmed.isEmpty ? null : trimmed;
   }
 
   VehicleOption? _byName(List<VehicleOption> options, String? name) {

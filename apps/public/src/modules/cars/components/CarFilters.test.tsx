@@ -55,7 +55,10 @@ describe('CarFilters mobile sheet', () => {
     expect(reset).toBeInTheDocument();
     expect(scroll?.contains(search)).toBe(false);
     expect(scroll?.contains(reset)).toBe(false);
-    expect(inDialog.getByRole('group', { name: az['listing.filters.availability'] })).toBeInTheDocument();
+    expect(inDialog.getByRole('group', { name: az['listing.filters.quickToggles'] })).toBeInTheDocument();
+    expect(
+      inDialog.getByRole('button', { name: az['listing.filters.availabilityInStock'] }),
+    ).toBeInTheDocument();
     expect(inDialog.getByRole('button', { name: az['listing.filters.more'] })).toBeInTheDocument();
     expect(inDialog.queryByRole('button', { name: az['listing.filters.vinVerified'] })).toBeNull();
     expect(inDialog.queryByText('Sıralama')).toBeNull();
@@ -81,7 +84,7 @@ describe('CarFilters mobile sheet', () => {
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(
-      inDialog.getByRole('group', { name: az['listing.filters.availability'] }),
+      inDialog.getByRole('group', { name: az['listing.filters.quickToggles'] }),
     ).toBeInTheDocument();
   });
 });

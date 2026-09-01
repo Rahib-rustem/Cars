@@ -517,6 +517,8 @@ const az = {
   'listing.filters.more':             'Ətraflı axtarış',
   'listing.filters.showCompact':      'Yığcam göstər',
   'listing.filters.clearAll':         'Filtrləri təmizlə',
+  'listing.filters.removeChip':       '{{label}} filterini sil',
+  'listing.filters.quickToggles':     'Tez filterlər',
   'listing.filters.active':           'Seçilmiş',
   'listing.filters.popularMakes':     'Populyar markalar',
   'listing.filters.allMakes':         'Bütün digər markalar',

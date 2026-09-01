@@ -11,6 +11,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_provid
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_sheet.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_chip_display.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_results_header.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
@@ -81,8 +82,28 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final showFilterAction =
+        !_controller.loading && _controller.failure == null;
+    final activeFilterCount = showFilterAction
+        ? catalogFilterChipDisplays(_controller.filter, context.l10n).length
+        : 0;
+
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.catalogTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.catalogTitle),
+        actions: [
+          if (showFilterAction)
+            Badge(
+              isLabelVisible: activeFilterCount > 0,
+              label: Text('$activeFilterCount'),
+              child: IconButton(
+                onPressed: _openFilters,
+                icon: const Icon(Icons.tune),
+                tooltip: context.l10n.catalogFilter,
+              ),
+            ),
+        ],
+      ),
       body: SafeArea(child: _body()),
       floatingActionButton: FloatingActionButton(
         onPressed: _createListing,
@@ -124,8 +145,8 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             child: CatalogResultsHeader(
               totalItems: catalog.totalItems,
               filter: _controller.filter,
-              onFilter: _openFilters,
               onClear: _clearFilters,
+              onRemoveChip: _controller.applyFilter,
             ),
           ),
           if (_controller.partialFailure)
@@ -148,7 +169,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                     crossAxisCount: columns,
                     mainAxisSpacing: AppSpacing.md,
                     crossAxisSpacing: AppSpacing.md,
-                    mainAxisExtent: width >= 700 ? 270 : 238,
+                    mainAxisExtent: width >= 700 ? 278 : 248,
                   ),
                   itemBuilder: (context, index) => CatalogListingCard(
                     listing: catalog.items[index],

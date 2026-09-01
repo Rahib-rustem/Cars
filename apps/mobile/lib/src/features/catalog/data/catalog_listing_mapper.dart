@@ -27,6 +27,12 @@ CatalogListing mapCatalogListing(MobileCatalogListingResponse source) {
     dealerVerified: source.dealerVerified ?? false,
     hasShowroom: source.hasShowroom ?? false,
     isOfficial: source.isOfficial ?? false,
+    fuelType: source.fuelType,
+    transmission: source.transmission,
+    creditAvailable: source.creditAvailable ?? false,
+    barterPossible: source.barterPossible ?? false,
+    vinVerified: source.vinVerified ?? false,
     status: source.status,
+    createdAt: source.createdAt,
   );
 }

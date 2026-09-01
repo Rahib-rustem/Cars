@@ -25,6 +25,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:avtoline_mobile/src/core/datetime/listing_posted_time.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_start_button.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/widgets/favorite_button.dart';
@@ -809,29 +810,11 @@ class _GalleryMetaOverlay extends StatelessWidget {
     return GalleryOverlayPill(
       label: [
         if (detail.viewCount != null) '${detail.viewCount}',
-        if (detail.createdAt != null) _relativeDate(context, detail.createdAt!),
+        if (detail.createdAt != null)
+          formatListingPostedTime(context.l10n, detail.createdAt!),
       ].join('  •  '),
       icon: detail.viewCount != null ? Icons.visibility_outlined : null,
     );
-  }
-
-  /// "Bu gün, 14:32" / "Dünən, 14:32" for the last two calendar days,
-  /// otherwise a concrete date — always with the time.
-  String _relativeDate(BuildContext context, DateTime date) {
-    final locale = context.l10n.localeName;
-    final time = DateFormat.Hm(locale).format(date);
-    final now = DateTime.now();
-    final daysAgo = DateTime(
-      now.year,
-      now.month,
-      now.day,
-    ).difference(DateTime(date.year, date.month, date.day)).inDays;
-    final day = switch (daysAgo) {
-      0 => context.l10n.dateToday,
-      1 => context.l10n.dateYesterday,
-      _ => DateFormat.MMMd(locale).format(date),
-    };
-    return '$day, $time';
   }
 }
 

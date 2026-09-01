@@ -89,6 +89,8 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
 
   MobileCatalogDetailResponse isOfficial(bool? isOfficial);
 
+  MobileCatalogDetailResponse hasShowroom(bool? hasShowroom);
+
   MobileCatalogDetailResponse contactName(String? contactName);
 
   MobileCatalogDetailResponse ownerName(String? ownerName);
@@ -145,6 +147,7 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     bool? dealerVerified,
     bool? dealerOfficialRepresentative,
     bool? isOfficial,
+    bool? hasShowroom,
     String? contactName,
     String? ownerName,
     String? slug,
@@ -308,6 +311,10 @@ class _$MobileCatalogDetailResponseCWProxyImpl
       this(isOfficial: isOfficial);
 
   @override
+  MobileCatalogDetailResponse hasShowroom(bool? hasShowroom) =>
+      this(hasShowroom: hasShowroom);
+
+  @override
   MobileCatalogDetailResponse contactName(String? contactName) =>
       this(contactName: contactName);
 
@@ -372,6 +379,7 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? dealerVerified = const $CopyWithPlaceholder(),
     Object? dealerOfficialRepresentative = const $CopyWithPlaceholder(),
     Object? isOfficial = const $CopyWithPlaceholder(),
+    Object? hasShowroom = const $CopyWithPlaceholder(),
     Object? contactName = const $CopyWithPlaceholder(),
     Object? ownerName = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
@@ -536,6 +544,10 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.isOfficial
           // ignore: cast_nullable_to_non_nullable
           : isOfficial as bool?,
+      hasShowroom: hasShowroom == const $CopyWithPlaceholder()
+          ? _value.hasShowroom
+          // ignore: cast_nullable_to_non_nullable
+          : hasShowroom as bool?,
       contactName: contactName == const $CopyWithPlaceholder()
           ? _value.contactName
           // ignore: cast_nullable_to_non_nullable
@@ -629,6 +641,7 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
       (v) => v as bool?,
     ),
     isOfficial: $checkedConvert('isOfficial', (v) => v as bool?),
+    hasShowroom: $checkedConvert('hasShowroom', (v) => v as bool?),
     contactName: $checkedConvert('contactName', (v) => v as String?),
     ownerName: $checkedConvert('ownerName', (v) => v as String?),
     slug: $checkedConvert('slug', (v) => v as String?),
@@ -690,6 +703,7 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'dealerVerified': ?instance.dealerVerified,
   'dealerOfficialRepresentative': ?instance.dealerOfficialRepresentative,
   'isOfficial': ?instance.isOfficial,
+  'hasShowroom': ?instance.hasShowroom,
   'contactName': ?instance.contactName,
   'ownerName': ?instance.ownerName,
   'slug': ?instance.slug,

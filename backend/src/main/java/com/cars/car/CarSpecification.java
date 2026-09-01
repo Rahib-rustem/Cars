@@ -185,6 +185,26 @@ public class CarSpecification {
         };
     }
 
+    /** Public dealer storefront — same order-listing gate as {@link CarService#getCars}. */
+    public static Specification<Car> dealerPublicStorefront(
+            Long dealerId,
+            CarStatus status,
+            boolean orderListingsEnabled
+    ) {
+        return (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(cb.equal(root.get("dealer").get("id"), dealerId));
+            predicates.add(cb.equal(root.get("status"), status));
+            if (!orderListingsEnabled) {
+                predicates.add(cb.or(
+                        cb.isFalse(root.get("availableByOrder")),
+                        cb.isNull(root.get("availableByOrder"))
+                ));
+            }
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+    }
+
     /** Comma-separated extras column — match a whole token, not a substring of another id. */
     private static Predicate extrasContainsToken(
             jakarta.persistence.criteria.CriteriaBuilder cb,

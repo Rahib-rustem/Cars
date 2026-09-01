@@ -3,28 +3,31 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import az from '@cars/shared/i18n/translations/az';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
-import { AvailabilityFilterField } from './PrimaryFilterFields';
+import { QuickFilterChips } from './QuickFilterChips';
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }),
   usePathname: () => '/',
 }));
 
-function renderField(value = '', onChange = vi.fn()) {
-  return render(
+function renderChips(values: Record<string, string> = {}) {
+  const setValues = vi.fn();
+  render(
     <I18nProvider initialDictionary={az}>
-      <AvailabilityFilterField value={value} onChange={onChange} />
+      <QuickFilterChips
+        values={values}
+        setValues={setValues}
+        onToggleCredit={vi.fn()}
+        onToggleBarter={vi.fn()}
+      />
     </I18nProvider>,
   );
+  return setValues;
 }
 
-describe('AvailabilityFilterField', () => {
-  it('renders Hamısı / Satışdadır / Sifarişlə inside the filter sheet', () => {
-    renderField();
-    const group = screen.getByRole('group', { name: az['listing.filters.availability'] });
-    expect(group).toBeInTheDocument();
-    expect(group).toHaveClass('border');
-    expect(screen.getByRole('button', { name: az['listing.filters.availabilityAll'] })).toBeInTheDocument();
+describe('QuickFilterChips availability', () => {
+  it('renders Satışdadır and Sifarişlə toggles in the filter sheet', () => {
+    renderChips();
     expect(
       screen.getByRole('button', { name: az['listing.filters.availabilityInStock'] }),
     ).toBeInTheDocument();
@@ -33,11 +36,11 @@ describe('AvailabilityFilterField', () => {
     ).toBeInTheDocument();
   });
 
-  it('reports Satışdadır as in-stock (availableByOrder=false)', async () => {
+  it('sets availableByOrder=false when Satışdadır is chosen', async () => {
     const user = userEvent.setup();
-    const onChange = vi.fn();
-    renderField('', onChange);
+    const setValues = renderChips();
     await user.click(screen.getByRole('button', { name: az['listing.filters.availabilityInStock'] }));
-    expect(onChange).toHaveBeenCalledWith('false');
+    const updater = setValues.mock.calls[0][0] as (prev: Record<string, string>) => Record<string, string>;
+    expect(updater({})).toEqual({ availableByOrder: 'false' });
   });
 });

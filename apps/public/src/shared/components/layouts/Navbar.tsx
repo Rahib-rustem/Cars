@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
@@ -15,7 +15,6 @@ import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { useSalonCompanyName } from '@/modules/dashboard/hooks/useSalonCompanyName';
-import { AvailabilityHeaderControl } from '@/modules/cars/components/AvailabilityHeaderControl';
 import { formatAzPhoneDisplay } from '@/shared/utils/azPhone';
 
 /** Home + listing index share a continuous white chrome with the filter panel. */
@@ -93,12 +92,8 @@ export function Navbar() {
           <AvtolineLogo />
         </Link>
 
-        {/* Desktop only — the three labels do not fit in the mobile header bar. */}
-        <div className="hidden justify-self-center lg:block">
-          <Suspense fallback={null}>
-            <AvailabilityHeaderControl />
-          </Suspense>
-        </div>
+        {/* Listing filters live in the catalog filter bar — not duplicated in the header. */}
+        <div className="hidden justify-self-center lg:block" aria-hidden />
 
         <div className="col-start-2 flex min-w-0 items-center justify-end justify-self-end gap-2.5 sm:gap-3 lg:col-start-3">
         <LocaleSwitcher />

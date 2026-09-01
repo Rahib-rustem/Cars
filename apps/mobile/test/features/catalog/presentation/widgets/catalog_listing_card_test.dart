@@ -1,8 +1,10 @@
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
 import 'package:avtoline_mobile/src/features/favorites/domain/favorites_repository.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_controller.dart';
@@ -18,6 +20,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          catalogConfigProvider.overrideWith(
+            (ref) async => const CatalogConfig.fallback(),
+          ),
           favoritesControllerProvider.overrideWith(
             (ref) => FavoritesController(
               const _FakeFavoritesRepository(),
@@ -154,7 +159,7 @@ void main() {
   );
 
   testWidgets(
-    'a USD listing shows the converted manat line above the posted dollars',
+    'a USD listing shows manat first, then original foreign currency on a second line',
     (tester) async {
       await pumpCard(
         tester,
@@ -169,6 +174,128 @@ void main() {
 
       expect(find.text('≈ 72.590 ₼'), findsOneWidget);
       expect(find.text('42.700 USD'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a USD listing fits a catalog grid cell without overflow',
+    (tester) async {
+      const cellWidth = 171.0;
+      const cellHeight = 248.0;
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogConfigProvider.overrideWith(
+              (ref) async => const CatalogConfig.fallback(),
+            ),
+            favoritesControllerProvider.overrideWith(
+              (ref) => FavoritesController(
+                const _FakeFavoritesRepository(),
+                authenticated: false,
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('az'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: SizedBox(
+                width: cellWidth,
+                height: cellHeight,
+                child: const CatalogListingCard(
+                  listing: CatalogListing(
+                    id: 2,
+                    make: 'Changan',
+                    model: 'CS 55 Plus',
+                    year: 2026,
+                    mileage: 0,
+                    price: 19800,
+                    currency: 'USD',
+                    location: 'Bakı',
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'a large USD listing scales down to fit a catalog grid cell',
+    (tester) async {
+      const cellWidth = 171.0;
+      const cellHeight = 248.0;
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogConfigProvider.overrideWith(
+              (ref) async => const CatalogConfig.fallback(),
+            ),
+            favoritesControllerProvider.overrideWith(
+              (ref) => FavoritesController(
+                const _FakeFavoritesRepository(),
+                authenticated: false,
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('az'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: SizedBox(
+                width: cellWidth,
+                height: cellHeight,
+                child: const CatalogListingCard(
+                  listing: CatalogListing(
+                    id: 9,
+                    make: 'Mercedes-Benz',
+                    model: 'S-Class',
+                    year: 2024,
+                    mileage: 0,
+                    price: 9999999,
+                    currency: 'USD',
+                    location: 'Bakı',
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('9.999.999 USD'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      final fittedBoxes = tester.widgetList<FittedBox>(find.byType(FittedBox));
+      expect(fittedBoxes.any((box) => box.fit == BoxFit.scaleDown), isFalse);
+    },
+  );
+
+  testWidgets(
+    'shows city and publish date on the footer line',
+    (tester) async {
+      await pumpCard(
+        tester,
+        CatalogListing(
+          id: 4,
+          make: 'Toyota',
+          model: 'Camry',
+          location: 'Bakı',
+          createdAt: DateTime(2026, 3, 15, 11, 30),
+        ),
+      );
+
+      expect(find.text('Bakı, 15.03.2026 11:30'), findsOneWidget);
     },
   );
 

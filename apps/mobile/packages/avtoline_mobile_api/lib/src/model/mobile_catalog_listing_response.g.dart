@@ -43,7 +43,19 @@ abstract class _$MobileCatalogListingResponseCWProxy {
 
   MobileCatalogListingResponse isOfficial(bool? isOfficial);
 
+  MobileCatalogListingResponse fuelType(String? fuelType);
+
+  MobileCatalogListingResponse transmission(String? transmission);
+
+  MobileCatalogListingResponse creditAvailable(bool? creditAvailable);
+
+  MobileCatalogListingResponse barterPossible(bool? barterPossible);
+
+  MobileCatalogListingResponse vinVerified(bool? vinVerified);
+
   MobileCatalogListingResponse status(String? status);
+
+  MobileCatalogListingResponse createdAt(DateTime? createdAt);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -69,7 +81,13 @@ abstract class _$MobileCatalogListingResponseCWProxy {
     bool? dealerVerified,
     bool? hasShowroom,
     bool? isOfficial,
+    String? fuelType,
+    String? transmission,
+    bool? creditAvailable,
+    bool? barterPossible,
+    bool? vinVerified,
     String? status,
+    DateTime? createdAt,
   });
 }
 
@@ -143,7 +161,31 @@ class _$MobileCatalogListingResponseCWProxyImpl
       this(isOfficial: isOfficial);
 
   @override
+  MobileCatalogListingResponse fuelType(String? fuelType) =>
+      this(fuelType: fuelType);
+
+  @override
+  MobileCatalogListingResponse transmission(String? transmission) =>
+      this(transmission: transmission);
+
+  @override
+  MobileCatalogListingResponse creditAvailable(bool? creditAvailable) =>
+      this(creditAvailable: creditAvailable);
+
+  @override
+  MobileCatalogListingResponse barterPossible(bool? barterPossible) =>
+      this(barterPossible: barterPossible);
+
+  @override
+  MobileCatalogListingResponse vinVerified(bool? vinVerified) =>
+      this(vinVerified: vinVerified);
+
+  @override
   MobileCatalogListingResponse status(String? status) => this(status: status);
+
+  @override
+  MobileCatalogListingResponse createdAt(DateTime? createdAt) =>
+      this(createdAt: createdAt);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -170,7 +212,13 @@ class _$MobileCatalogListingResponseCWProxyImpl
     Object? dealerVerified = const $CopyWithPlaceholder(),
     Object? hasShowroom = const $CopyWithPlaceholder(),
     Object? isOfficial = const $CopyWithPlaceholder(),
+    Object? fuelType = const $CopyWithPlaceholder(),
+    Object? transmission = const $CopyWithPlaceholder(),
+    Object? creditAvailable = const $CopyWithPlaceholder(),
+    Object? barterPossible = const $CopyWithPlaceholder(),
+    Object? vinVerified = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
+    Object? createdAt = const $CopyWithPlaceholder(),
   }) {
     return MobileCatalogListingResponse(
       id: id == const $CopyWithPlaceholder()
@@ -241,10 +289,34 @@ class _$MobileCatalogListingResponseCWProxyImpl
           ? _value.isOfficial
           // ignore: cast_nullable_to_non_nullable
           : isOfficial as bool?,
+      fuelType: fuelType == const $CopyWithPlaceholder()
+          ? _value.fuelType
+          // ignore: cast_nullable_to_non_nullable
+          : fuelType as String?,
+      transmission: transmission == const $CopyWithPlaceholder()
+          ? _value.transmission
+          // ignore: cast_nullable_to_non_nullable
+          : transmission as String?,
+      creditAvailable: creditAvailable == const $CopyWithPlaceholder()
+          ? _value.creditAvailable
+          // ignore: cast_nullable_to_non_nullable
+          : creditAvailable as bool?,
+      barterPossible: barterPossible == const $CopyWithPlaceholder()
+          ? _value.barterPossible
+          // ignore: cast_nullable_to_non_nullable
+          : barterPossible as bool?,
+      vinVerified: vinVerified == const $CopyWithPlaceholder()
+          ? _value.vinVerified
+          // ignore: cast_nullable_to_non_nullable
+          : vinVerified as bool?,
       status: status == const $CopyWithPlaceholder()
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as String?,
+      createdAt: createdAt == const $CopyWithPlaceholder()
+          ? _value.createdAt
+          // ignore: cast_nullable_to_non_nullable
+          : createdAt as DateTime?,
     );
   }
 }
@@ -288,7 +360,16 @@ MobileCatalogListingResponse _$MobileCatalogListingResponseFromJson(
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
     hasShowroom: $checkedConvert('hasShowroom', (v) => v as bool?),
     isOfficial: $checkedConvert('isOfficial', (v) => v as bool?),
+    fuelType: $checkedConvert('fuelType', (v) => v as String?),
+    transmission: $checkedConvert('transmission', (v) => v as String?),
+    creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
+    barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
+    vinVerified: $checkedConvert('vinVerified', (v) => v as bool?),
     status: $checkedConvert('status', (v) => v as String?),
+    createdAt: $checkedConvert(
+      'createdAt',
+      (v) => v == null ? null : DateTime.parse(v as String),
+    ),
   );
   return val;
 });
@@ -315,7 +396,13 @@ Map<String, dynamic> _$MobileCatalogListingResponseToJson(
   'dealerVerified': ?instance.dealerVerified,
   'hasShowroom': ?instance.hasShowroom,
   'isOfficial': ?instance.isOfficial,
+  'fuelType': ?instance.fuelType,
+  'transmission': ?instance.transmission,
+  'creditAvailable': ?instance.creditAvailable,
+  'barterPossible': ?instance.barterPossible,
+  'vinVerified': ?instance.vinVerified,
   'status': ?instance.status,
+  'createdAt': ?instance.createdAt?.toIso8601String(),
 };
 
 const _$MobileCatalogListingResponsePriceCurrencyEnumEnumMap = {

@@ -1,21 +1,14 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { Button, CitySelect, FloatingLabelInput, FloatingLabelSelect, cn } from '@/design-system';
-import { FUEL_TYPE_LABELS, fuelTypeKey } from '@cars/shared';
-import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
-import type { FuelType } from '@cars/types';
+import { Button, CitySelect, FloatingLabelInput, cn } from '@/design-system';
 import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { ChevronDownIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { FilterSuggestInput } from './FilterSuggestInput';
-import {
-  AVAILABILITY_OPTIONS,
-  BODY_TYPE_OPTIONS,
-  applyAvailabilityFilter,
-  type CarFilterValues,
-} from './carFilterUtils';
+import { QuickFilterChips } from './QuickFilterChips';
+import { type CarFilterValues } from './carFilterUtils';
 
 const YEAR_LIST_FLOOR = 1970;
 
@@ -361,39 +354,11 @@ export function FilterChipToggle({
   );
 }
 
-/** Boxed Hamısı / Satışdadır / Sifarişlə — used in the mobile filter sheet. */
-export function AvailabilityFilterField({
-  value,
-  onChange,
-}: {
-  value: string;
-  onChange: (next: string) => void;
-}) {
-  const { t } = useI18n();
-  if (!PUBLIC_ORDER_LISTINGS_ENABLED) return null;
-
-  const options = AVAILABILITY_OPTIONS.map((o) => ({
-    value: o.value,
-    label: t(o.labelKey),
-  }));
-
-  return (
-    <SegmentedControl
-      value={value}
-      onChange={onChange}
-      options={options}
-      ariaLabel={t('listing.filters.availability')}
-      className="col-span-2"
-    />
-  );
-}
-
 interface PrimaryFilterFieldsProps {
   values: CarFilterValues;
   makeId: string;
   set: (key: string, val: string) => void;
   setValues: React.Dispatch<React.SetStateAction<CarFilterValues>>;
-  conditionOptions: { value: string; label: string }[];
   onToggleCredit: () => void;
   onToggleBarter: () => void;
   /** Desktop search composition vs stacked mobile sheet */
@@ -411,7 +376,6 @@ export function PrimaryFilterFields({
   makeId,
   set,
   setValues,
-  conditionOptions,
   onToggleCredit,
   onToggleBarter,
   dense = false,
@@ -420,21 +384,16 @@ export function PrimaryFilterFields({
   const { t } = useI18n();
   const loadCities = useLoadCities();
 
-  const bodyOptions = BODY_TYPE_OPTIONS.map((o) => ({
-    value: o.value,
-    label: t(o.labelKey as Parameters<typeof t>[0]),
-  }));
-  const fuelOptions = (Object.keys(FUEL_TYPE_LABELS) as FuelType[]).map((v) => ({
-    value: v,
-    label: t(fuelTypeKey(v)),
-  }));
-
   if (dense) {
     return (
       <div className="space-y-2">
-        {/* Row 1: make / model / city / condition / credit+barter */}
-        <div className="grid grid-cols-5 items-center gap-1.5">
-          <div className="min-w-0">
+        <div
+          className={cn(
+            'grid items-center gap-1.5',
+            trailing ? 'grid-cols-12' : 'grid-cols-10',
+          )}
+        >
+          <div className="col-span-2 min-w-0">
             <FilterSuggestInput
               mode="make"
               placeholder={t('car.make')}
@@ -448,7 +407,7 @@ export function PrimaryFilterFields({
               }}
             />
           </div>
-          <div className="min-w-0">
+          <div className="col-span-2 min-w-0">
             <FilterSuggestInput
               mode="model"
               makeId={makeId}
@@ -458,7 +417,7 @@ export function PrimaryFilterFields({
               onChange={(name) => set('model', name)}
             />
           </div>
-          <div className="min-w-0">
+          <div className="col-span-2 min-w-0">
             <CitySelect
               floatingLabel
               value={values.location ?? ''}
@@ -471,46 +430,7 @@ export function PrimaryFilterFields({
               clearable
             />
           </div>
-
-          <div className="min-w-0">
-            <FilterPillGroup
-              spread
-              size="md"
-              ariaLabel={t('car.condition')}
-              value={values.condition}
-              onChange={(v) => set('condition', v)}
-              options={conditionOptions}
-            />
-          </div>
-
-          <div className="flex min-w-0 gap-1.5 border-l border-gray-200 pl-2">
-            <FilterChipToggle
-              size="md"
-              spread
-              active={values.creditAvailable === 'true'}
-              onClick={onToggleCredit}
-            >
-              {t('listing.filters.credit')}
-            </FilterChipToggle>
-            <FilterChipToggle
-              size="md"
-              spread
-              active={values.barterPossible === 'true'}
-              onClick={onToggleBarter}
-            >
-              {t('listing.filters.barter')}
-            </FilterChipToggle>
-          </div>
-        </div>
-
-        {/* Row 2: price / year / body / fuel / search — captions omitted to free above-the-fold space */}
-        <div
-          className={cn(
-            'grid items-center gap-2',
-            trailing ? 'grid-cols-12' : 'grid-cols-10',
-          )}
-        >
-          <div className="col-span-3">
+          <div className="col-span-4 min-w-0">
             <ConnectedRange
               groupLabel={t('car.price')}
               fromPlaceholder={t('listing.filters.priceFrom')}
@@ -521,140 +441,77 @@ export function PrimaryFilterFields({
               onToChange={(v) => set('priceMax', v)}
             />
           </div>
-          <div className="col-span-3">
-            <ConnectedRange
-              groupLabel={t('listing.filters.year')}
-              fromPlaceholder={t('listing.filters.yearFrom')}
-              toPlaceholder={t('listing.filters.yearTo')}
-              fromValue={values.yearMin ?? ''}
-              toValue={values.yearMax ?? ''}
-              onFromChange={(v) => set('yearMin', v)}
-              onToChange={(v) => set('yearMax', v)}
-              variant="year"
-            />
-          </div>
-          <div className="col-span-2">
-            <FloatingLabelSelect
-              aria-label={t('car.body')}
-              label={t('car.body')}
-              options={bodyOptions}
-              value={values.bodyType ?? ''}
-              onChange={(e) => set('bodyType', e.target.value)}
-            />
-          </div>
-          <div className="col-span-2">
-            <FloatingLabelSelect
-              aria-label={t('car.fuel')}
-              label={t('car.fuel')}
-              options={fuelOptions}
-              value={values.fuelType ?? ''}
-              onChange={(e) => set('fuelType', e.target.value)}
-            />
-          </div>
           {trailing ? (
-            <div className="col-span-2 flex items-center [&_button]:w-full">{trailing}</div>
+            <div className="col-span-2 flex min-w-0 items-center [&_button]:w-full">{trailing}</div>
           ) : null}
         </div>
+
+        <QuickFilterChips
+          values={values}
+          setValues={setValues}
+          onToggleCredit={onToggleCredit}
+          onToggleBarter={onToggleBarter}
+        />
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-2 gap-1.5">
-      <FilterSuggestInput
-        mode="make"
-        placeholder={t('car.make')}
-        value={values.make ?? ''}
-        onChange={(name) => {
-          setValues((prev) => {
-            const next: CarFilterValues = { ...prev, make: name };
-            if (prev.make !== name) delete next.model;
-            return next;
-          });
-        }}
-      />
-      <FilterSuggestInput
-        mode="model"
-        makeId={makeId}
-        disabled={!values.make?.trim()}
-        placeholder={
-          values.make?.trim() ? t('car.model') : t('listing.filters.selectMakeFirst')
-        }
-        value={values.model ?? ''}
-        onChange={(name) => set('model', name)}
-      />
-      <CitySelect
-        floatingLabel
-        value={values.location ?? ''}
-        onChange={(location) => set('location', location)}
-        loadCities={loadCities}
-        placeholder={t('car.location')}
-        searchPlaceholder={t('action.search')}
-        emptyMessage={t('listing.filters.suggestEmpty')}
-        loadFailedMessage={t('admin.cars.citiesLoadError')}
-        clearable
-      />
-      <FilterPillGroup
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-1.5">
+        <FilterSuggestInput
+          mode="make"
+          placeholder={t('car.make')}
+          value={values.make ?? ''}
+          onChange={(name) => {
+            setValues((prev) => {
+              const next: CarFilterValues = { ...prev, make: name };
+              if (prev.make !== name) delete next.model;
+              return next;
+            });
+          }}
+        />
+        <FilterSuggestInput
+          mode="model"
+          makeId={makeId}
+          disabled={!values.make?.trim()}
+          placeholder={
+            values.make?.trim() ? t('car.model') : t('listing.filters.selectMakeFirst')
+          }
+          value={values.model ?? ''}
+          onChange={(name) => set('model', name)}
+        />
+        <div className="col-span-2">
+          <CitySelect
+            floatingLabel
+            value={values.location ?? ''}
+            onChange={(location) => set('location', location)}
+            loadCities={loadCities}
+            placeholder={t('car.location')}
+            searchPlaceholder={t('action.search')}
+            emptyMessage={t('listing.filters.suggestEmpty')}
+            loadFailedMessage={t('admin.cars.citiesLoadError')}
+            clearable
+          />
+        </div>
+        <ConnectedRange
+          className="col-span-2"
+          groupLabel={t('car.price')}
+          fromPlaceholder={t('listing.filters.priceFrom')}
+          toPlaceholder={t('listing.filters.priceTo')}
+          fromValue={values.priceMin ?? ''}
+          toValue={values.priceMax ?? ''}
+          onFromChange={(v) => set('priceMin', v)}
+          onToChange={(v) => set('priceMax', v)}
+        />
+      </div>
+      <QuickFilterChips
         spread
-        className="col-span-2"
-        ariaLabel={t('car.condition')}
-        value={values.condition}
-        onChange={(v) => set('condition', v)}
-        options={conditionOptions}
+        values={values}
+        setValues={setValues}
+        onToggleCredit={onToggleCredit}
+        onToggleBarter={onToggleBarter}
       />
-      <FloatingLabelSelect
-        label={t('car.body')}
-        options={bodyOptions}
-        value={values.bodyType ?? ''}
-        onChange={(e) => set('bodyType', e.target.value)}
-      />
-      <FloatingLabelSelect
-        label={t('car.fuel')}
-        options={fuelOptions}
-        value={values.fuelType ?? ''}
-        onChange={(e) => set('fuelType', e.target.value)}
-      />
-      <ConnectedRange
-        className="col-span-2"
-        groupLabel={t('car.price')}
-        fromPlaceholder={t('listing.filters.priceFrom')}
-        toPlaceholder={t('listing.filters.priceTo')}
-        fromValue={values.priceMin ?? ''}
-        toValue={values.priceMax ?? ''}
-        onFromChange={(v) => set('priceMin', v)}
-        onToChange={(v) => set('priceMax', v)}
-      />
-      <ConnectedRange
-        className="col-span-2"
-        groupLabel={t('listing.filters.year')}
-        fromPlaceholder={t('listing.filters.yearFrom')}
-        toPlaceholder={t('listing.filters.yearTo')}
-        fromValue={values.yearMin ?? ''}
-        toValue={values.yearMax ?? ''}
-        onFromChange={(v) => set('yearMin', v)}
-        onToChange={(v) => set('yearMax', v)}
-        variant="year"
-      />
-      <AvailabilityFilterField
-        value={values.availableByOrder ?? ''}
-        onChange={(next) => setValues((prev) => applyAvailabilityFilter(prev, next))}
-      />
-      <FilterChipToggle
-        spread
-        className="w-full justify-center"
-        active={values.creditAvailable === 'true'}
-        onClick={onToggleCredit}
-      >
-        {t('listing.filters.credit')}
-      </FilterChipToggle>
-      <FilterChipToggle
-        spread
-        className="w-full justify-center"
-        active={values.barterPossible === 'true'}
-        onClick={onToggleBarter}
-      >
-        {t('listing.filters.barter')}
-      </FilterChipToggle>
     </div>
   );
 }

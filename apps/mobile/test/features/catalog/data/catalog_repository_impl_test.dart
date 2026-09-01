@@ -12,6 +12,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CatalogRepositoryImpl', () {
+    test('requests newest listings first by default', () async {
+      final remote = _FakeCatalogRemote(
+        page: MobileCatalogPageResponse(items: const []),
+      );
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      await repository.getListings();
+
+      expect(remote.lastFilter.sort, catalogDefaultSort);
+    });
+
     test('maps generated catalog page into stable domain models', () async {
       final remote = _FakeCatalogRemote(
         page: MobileCatalogPageResponse(
@@ -164,10 +175,28 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
   Future<List<VehicleMakeResponse>> getMakes() async => const [];
 
   @override
+  Future<List<VehicleMakeResponse>> searchMakes(String query) async =>
+      getMakes();
+
+  @override
+  Future<VehicleMakesGroupedResponse> getGroupedMakes() async =>
+      VehicleMakesGroupedResponse();
+
+  @override
   Future<List<VehicleModelResponse>> getModels(String makeId) async => const [];
 
   @override
+  Future<List<VehicleModelResponse>> searchModels(
+    String makeId, {
+    String query = '',
+  }) async =>
+      getModels(makeId);
+
+  @override
   Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();
+
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
 
   @override
   Future<MobileCatalogDetailResponse> getListing(int id) async {

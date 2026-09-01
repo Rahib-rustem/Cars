@@ -86,6 +86,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilterSectionMain => 'Əsas';
 
   @override
+  String get catalogFilterSectionSpecs => 'Xüsusiyyətlər';
+
+  @override
+  String get catalogFilterAnyCity => 'Bütün şəhərlər';
+
+  @override
   String get catalogFilterAdvancedMore => 'Ətraflı axtarış';
 
   @override
@@ -281,6 +287,15 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilterId => 'Elan ID';
 
   @override
+  String get catalogFilterSuggestLoading => 'Axtarılır…';
+
+  @override
+  String get catalogFilterSuggestEmpty => 'Nəticə yoxdur';
+
+  @override
+  String get catalogFilterPopularMakes => 'Populyar markalar';
+
+  @override
   String get catalogBadgeAccidentDamaged => 'Qəzalı';
 
   @override
@@ -291,6 +306,23 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get catalogBadgeOfficial => 'Rəsmi';
+
+  @override
+  String get catalogBadgeBarter => 'Barter mümkündür';
+
+  @override
+  String get catalogBadgeCredit => 'Kreditlə';
+
+  @override
+  String get catalogBadgeVin => 'VİN';
+
+  @override
+  String catalogPriceApproxAzn(String price) {
+    return '≈ $price';
+  }
+
+  @override
+  String get catalogYearSuffix => 'il';
 
   @override
   String catalogResultsCount(int count) {
@@ -490,6 +522,16 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get dateYesterday => 'Dünən';
+
+  @override
+  String listingCardTodayAt(String time) {
+    return 'bugün $time';
+  }
+
+  @override
+  String listingCardYesterdayAt(String time) {
+    return 'dünən $time';
+  }
 
   @override
   String get detailNoDescription => 'Təsvir əlavə edilməyib';

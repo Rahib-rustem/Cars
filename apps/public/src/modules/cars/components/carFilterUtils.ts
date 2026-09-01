@@ -380,6 +380,10 @@ export function normalizeFilterParams(
 }
 
 export const ADVANCED_FILTER_KEYS = [
+  'yearMin',
+  'yearMax',
+  'bodyType',
+  'fuelType',
   'id',
   'mileageMin',
   'mileageMax',

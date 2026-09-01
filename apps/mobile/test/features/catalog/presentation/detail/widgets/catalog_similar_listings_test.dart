@@ -15,6 +15,8 @@ import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_pr
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../../test_support/catalog_repository_vehicle_search_stubs.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
@@ -142,7 +144,9 @@ void main() {
   });
 }
 
-final class _FakeCatalogRepository implements CatalogRepository {
+final class _FakeCatalogRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   const _FakeCatalogRepository({required this.byModel, required this.byMake});
 
   final List<CatalogListing> byModel;
@@ -157,6 +161,10 @@ final class _FakeCatalogRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) async =>

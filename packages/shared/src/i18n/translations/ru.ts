@@ -491,6 +491,8 @@ const ru: TranslationDictionary = {
   'listing.filters.more':             'Расширенный поиск',
   'listing.filters.showCompact':      'Свернуть',
   'listing.filters.clearAll':         'Сбросить фильтры',
+  'listing.filters.removeChip':       'Убрать фильтр «{{label}}»',
+  'listing.filters.quickToggles':     'Быстрые фильтры',
   'listing.filters.active':           'Выбрано',
   'listing.filters.popularMakes':     'Популярные марки',
   'listing.filters.allMakes':         'Все остальные марки',

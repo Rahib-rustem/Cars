@@ -2,6 +2,10 @@ package com.cars.car;
 
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
+import com.cars.dealer.Dealer;
+import com.cars.dealer.DealerBusinessType;
+import com.cars.dealer.DealerRepository;
+import com.cars.dealer.SalonStatus;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
@@ -9,6 +13,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.math.BigDecimal;
@@ -37,6 +42,7 @@ class CarServiceIntegrationTest {
     @Autowired private CarService carService;
     @Autowired private CarRepository carRepository;
     @Autowired private UserRepository userRepository;
+    @Autowired private DealerRepository dealerRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean
@@ -53,6 +59,7 @@ class CarServiceIntegrationTest {
             jdbcTemplate.update(
                     "DELETE FROM car_media WHERE car_id IN (SELECT id FROM cars WHERE owner_id = ?)", userId);
             jdbcTemplate.update("DELETE FROM cars WHERE owner_id = ?", userId);
+            jdbcTemplate.update("DELETE FROM dealers WHERE user_id = ?", userId);
             jdbcTemplate.update("DELETE FROM notifications WHERE user_id = ?", userId);
             jdbcTemplate.update("DELETE FROM users WHERE id = ?", userId);
         }
@@ -321,6 +328,38 @@ class CarServiceIntegrationTest {
 
         CarResponse bumped = carService.bumpListing(created.getId(), seller.getId());
         assertTrue(bumped.getBumpedAt().isAfter(car.getBumpedAt()));
+    }
+
+    // ─── Dealer storefront ─────────────────────────────────────────────────
+
+    @Test
+    void getDealerCars_excludesByOrderListingsWhenFeatureFlagOff() {
+        User seller = newBuyer();
+        seller.setRole(Role.DEALER);
+        userRepository.save(seller);
+
+        Dealer dealer = new Dealer();
+        dealer.setUser(seller);
+        dealer.setCompanyName("Storefront Test Dealer");
+        dealer.setBusinessType(DealerBusinessType.SHOWROOM);
+        dealer.setSalonStatus(SalonStatus.ACTIVE);
+        dealer.setOperatesSalon(true);
+        dealer = dealerRepository.save(dealer);
+
+        CarResponse stock = carService.updateStatus(create(seller, validRequest()).getId(), CarStatus.ACTIVE);
+        CarResponse order = carService.updateStatus(create(seller, validRequest()).getId(), CarStatus.ACTIVE);
+        jdbcTemplate.update("UPDATE cars SET dealer_id = ? WHERE id = ?", dealer.getId(), stock.getId());
+        jdbcTemplate.update(
+                "UPDATE cars SET dealer_id = ?, available_by_order = true WHERE id = ?",
+                dealer.getId(),
+                order.getId());
+
+        var page = carService.getDealerCars(dealer.getId(), CarStatus.ACTIVE, PageRequest.of(0, 20));
+
+        assertEquals(1, page.getTotalElements());
+        assertEquals(stock.getId(), page.getContent().getFirst().getId());
+        assertTrue(Boolean.FALSE.equals(page.getContent().getFirst().getAvailableByOrder())
+                || page.getContent().getFirst().getAvailableByOrder() == null);
     }
 
     // ─── Sold / delete ──────────────────────────────────────────────────────
