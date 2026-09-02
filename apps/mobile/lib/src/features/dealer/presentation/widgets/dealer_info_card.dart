@@ -131,7 +131,7 @@ class DealerInfoCard extends StatelessWidget {
                       const SizedBox(height: 3),
                       Text(
                         description!.trim(),
-                        maxLines: 2,
+                        maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: colors.onSurfaceVariant,
@@ -187,9 +187,9 @@ class DealerInfoCard extends StatelessWidget {
                     Text(
                       context.l10n.dealerCardCta,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: colors.primary,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        color: colors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(width: 2),
                     Icon(

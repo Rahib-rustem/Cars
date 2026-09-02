@@ -247,7 +247,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-7 lg:gap-8">
           <div className="lg:col-span-4">
             {/* Desktop: title sits immediately above the photo. View count /
-                posted date live on the photo (full labels, top-right) — see
+                posted date live on the photo (full labels, top-left) — see
                 ListingMetaRow. On mobile this header is hidden; the title copy
                 is right after the gallery, and the compact overlay is top-left. */}
             <header className="mb-1 hidden lg:block">

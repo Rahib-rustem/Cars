@@ -126,9 +126,8 @@ void main() {
     expect(find.text('№ 42'), findsOneWidget);
     expect(
       find.text('Avtomobilə baxış keçirmədən beh verməyin.'),
-      findsOneWidget,
+      findsNothing,
     );
-    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
     await tester.tap(find.byTooltip('Elan nömrəsini kopyala'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.check), findsOneWidget);

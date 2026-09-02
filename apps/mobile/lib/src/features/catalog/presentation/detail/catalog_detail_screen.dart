@@ -295,8 +295,6 @@ class _DetailContent extends StatelessWidget {
         ],
         const SizedBox(height: AppSpacing.sm),
         CatalogSimilarListings(detail: detail, repository: repository),
-        const SizedBox(height: AppSpacing.sm),
-        const _SafetyNotice(),
         const SizedBox(height: AppSpacing.md),
       ],
     );
@@ -374,43 +372,6 @@ class _ListingIdChipState extends State<_ListingIdChip> {
       ),
     ],
   );
-}
-
-class _SafetyNotice extends StatelessWidget {
-  const _SafetyNotice();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final warningColor = colors.tertiary;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: warningColor.withValues(alpha: 0.07),
-        borderRadius: BorderRadius.circular(AppRadii.md),
-        border: Border.all(color: warningColor.withValues(alpha: 0.28)),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.warning_amber_rounded, size: 18, color: warningColor),
-          const SizedBox(width: AppSpacing.xs),
-          Expanded(
-            child: Text(
-              context.l10n.detailSafetyDepositWarning,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colors.onSurfaceVariant,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class _DetailPriceRow extends StatelessWidget {
@@ -743,9 +704,7 @@ class _SellerDealerCardState extends State<_SellerDealerCard> {
 }
 
 /// View-count and published date+time, overlaid at the top-left of the
-/// hero image as one pill — a deliberate departure from web (which shows
-/// these as plain sidebar text), requested explicitly so they read at a
-/// glance without scrolling past the gallery.
+/// hero image as one pill, matching the web detail gallery placement.
 class _GalleryMetaOverlay extends StatelessWidget {
   const _GalleryMetaOverlay({required this.detail});
 
