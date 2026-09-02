@@ -476,7 +476,7 @@ void main() {
     }
   });
 
-  testWidgets('by-order detail shows order chip and estimated price on tap', (
+  testWidgets('by-order detail omits the provisional estimated-price label', (
     tester,
   ) async {
     await pumpSeller(
@@ -494,8 +494,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(Icons.access_time_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.access_time_rounded), findsNothing);
+    expect(find.byIcon(Icons.info_outline_rounded), findsNothing);
     expect(find.text('Təxmin edilən qiymət'), findsNothing);
     expect(find.textContaining('nəqliyyat xərcləri'), findsNothing);
     expect(find.text('≈ 161.500 ₼'), findsOneWidget);
@@ -507,7 +507,7 @@ void main() {
   });
 
   testWidgets(
-    'an official by-order listing keeps estimated price and order badge',
+    'an official by-order listing omits the provisional detail label',
     (tester) async {
       await pumpSeller(
         tester,
@@ -525,8 +525,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.access_time_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.access_time_rounded), findsNothing);
+      expect(find.byIcon(Icons.info_outline_rounded), findsNothing);
       expect(find.text('Təxmin edilən qiymət'), findsNothing);
       expect(find.textContaining('nəqliyyat xərcləri'), findsNothing);
       expect(find.text('≈ 28.000 ₼'), findsOneWidget);

@@ -17,7 +17,6 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/order_listing_badge.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/order_listing_detail_chip.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
@@ -263,7 +262,6 @@ class _DetailContent extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         _PriceSellerCard(
           detail: detail,
-          config: config,
           priceRow: priceRow,
           isApprox: isApprox,
         ),
@@ -480,13 +478,11 @@ class _DetailPriceRow extends StatelessWidget {
 class _PriceSellerCard extends StatelessWidget {
   const _PriceSellerCard({
     required this.detail,
-    required this.config,
     required this.priceRow,
     this.isApprox = false,
   });
 
   final CatalogDetail detail;
-  final CatalogConfig config;
   final ListingCardPriceRowData? priceRow;
   final bool isApprox;
 
@@ -526,20 +522,6 @@ class _PriceSellerCard extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (config.effectiveOrderListingsEnabled &&
-                            detail.availableByOrder &&
-                            !detail.isSold) ...[
-                          OrderListingWaitingBadge(
-                            label: context.l10n.catalogBadgeAvailableByOrder,
-                            estimatedLabel: context.l10n.detailEstimatedPrice,
-                            inclusionsTooltip: detail.customsIncluded == null
-                                ? null
-                                : detail.customsIncluded!
-                                ? context.l10n.listingCustomsIncluded
-                                : context.l10n.listingCustomsNotIncluded,
-                          ),
-                          const SizedBox(height: 4),
-                        ],
                         _DetailPriceRow(
                           detail: detail,
                           priceRow: priceRow,

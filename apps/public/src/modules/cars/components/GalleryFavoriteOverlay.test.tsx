@@ -21,7 +21,7 @@ vi.mock('@/shared/contexts/FavoritesContext', () => ({
 }));
 
 describe('GalleryFavoriteOverlay', () => {
-  it('pins the favorite control to the photo top-right on mobile web only', () => {
+  it('pins the favorite control to the photo top-right on mobile and desktop', () => {
     const { container } = render(
       <ToastProvider>
         <I18nProvider initialDictionary={az}>
@@ -29,8 +29,8 @@ describe('GalleryFavoriteOverlay', () => {
         </I18nProvider>
       </ToastProvider>,
     );
-    expect(container.firstElementChild).toHaveClass('right-2', 'top-2', 'lg:hidden');
-    expect(container.firstElementChild).not.toHaveClass('lg:flex');
+    expect(container.firstElementChild).toHaveClass('right-2', 'top-2');
+    expect(container.firstElementChild).not.toHaveClass('lg:hidden');
     const button = container.querySelector('button');
     expect(button).not.toHaveClass('bg-black/50');
     expect(button).toHaveClass('bg-transparent', 'h-8', 'w-8');

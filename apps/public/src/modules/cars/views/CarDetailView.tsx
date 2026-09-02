@@ -23,10 +23,7 @@ import {
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { AlertIcon, CarIcon } from '@cars/ui/icons';
-import {
-  OrderListingGalleryBadge,
-  OrderListingWaitingBadge,
-} from '@cars/ui/listing-badges';
+import { OrderListingGalleryBadge } from '@cars/ui/listing-badges';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
@@ -338,20 +335,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="min-w-0">
-                    {car.availableByOrder && !isSold && (
-                      <OrderListingWaitingBadge
-                        label={t('badge.order')}
-                        estimatedLabel={t('car.price.estimated')}
-                        className="mb-1 max-w-full"
-                        inclusionsTooltip={
-                          car.customsIncluded == null
-                            ? null
-                            : car.customsIncluded
-                              ? t('car.price.customsIncluded')
-                              : t('car.price.customsNotIncluded')
-                        }
-                      />
-                    )}
                     <div
                       className={cn(
                         'relative w-fit max-w-full min-w-0 self-start',
@@ -393,7 +376,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   </div>
                 </div>
                 <ListingDetailActions
-                  carId={car.id}
                   slug={canonicalSlug}
                   title={`${car.year} ${car.make} ${car.model}`}
                 />
@@ -547,11 +529,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
         </div>
 
         <SimilarListings car={car} />
-
-        <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/60 px-3 py-2 text-sm font-medium text-gray-700">
-          <AlertIcon size={18} className="shrink-0 text-amber-600" />
-          <p>{t('car.safety.depositWarning')}</p>
-        </div>
       </article>
     </>
   );

@@ -40,7 +40,7 @@ export function GalleryMetaOverlay({
 /**
  * Same view count + posted date as the old under-title row, including the full
  * labels ("N baxış", "Yayımlanıb: …"). Desktop only — pinned to the photo's
- * top-right so it sits on the image without changing mobile.
+ * top-left, opposite the favorite control.
  */
 export function ListingMetaRow({
   viewsText,
@@ -55,7 +55,7 @@ export function ListingMetaRow({
   return (
     <div
       className={cn(
-        'absolute right-2 top-2 z-20 hidden lg:flex',
+        'absolute left-2 top-2 z-20 hidden lg:flex',
         GALLERY_OVERLAY_PILL,
         className,
       )}
