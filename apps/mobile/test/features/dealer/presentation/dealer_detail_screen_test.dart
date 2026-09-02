@@ -21,7 +21,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 const _emptyListings = Success(
-  CatalogPage(items: [], page: 0, totalPages: 0, totalItems: 0, hasNextPage: false),
+  CatalogPage(
+    items: [],
+    page: 0,
+    totalPages: 0,
+    totalItems: 0,
+    hasNextPage: false,
+  ),
 );
 
 void main() {
@@ -110,7 +116,8 @@ void main() {
       expect(find.text('Hər gün: 10:00-19:00'), findsOneWidget);
       expect(find.text('Bakıda avtomobil satışı.'), findsOneWidget);
       expect(find.text('8 elan'), findsOneWidget);
-      expect(find.text('+994501112233 nömrəsinə zəng et'), findsOneWidget);
+      expect(find.text('Zəng et'), findsOneWidget);
+      expect(find.textContaining('+994501112233'), findsNothing);
     },
   );
 
@@ -185,7 +192,11 @@ void main() {
         tester,
         _FakeDealerRepository(
           const Success(
-            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ),
           listings: pending.future,
         ),
@@ -211,7 +222,11 @@ void main() {
         tester,
         _FakeDealerRepository(
           const Success(
-            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ),
           listings: _emptyListings,
         ),
@@ -231,7 +246,11 @@ void main() {
         tester,
         _FakeDealerRepository(
           const Success(
-            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ),
           listings: const Success(
             CatalogPage(
@@ -264,7 +283,11 @@ void main() {
         tester,
         _FakeDealerRepository(
           const Success(
-            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ),
           listings: const Failure(NetworkFailure()),
         ),
