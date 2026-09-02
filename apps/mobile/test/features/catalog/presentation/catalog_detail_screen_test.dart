@@ -4,6 +4,7 @@ import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
+import 'package:avtoline_mobile/src/core/platform/whatsapp_launcher.dart';
 import 'package:avtoline_mobile/src/core/platform/content_sharer.dart';
 import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
@@ -16,13 +17,13 @@ import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart'
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_whatsapp_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
-import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_start_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -93,6 +94,7 @@ void main() {
       dealerVerified: true,
     );
     final phoneDialer = _FakePhoneDialer();
+    final whatsappLauncher = _FakeWhatsAppLauncher();
     final sharer = _FakeContentSharer();
 
     await tester.pumpWidget(
@@ -102,6 +104,7 @@ void main() {
             _DetailRepository(detail),
           ),
           phoneDialerProvider.overrideWithValue(phoneDialer),
+          whatsappLauncherProvider.overrideWithValue(whatsappLauncher),
           contentSharerProvider.overrideWithValue(sharer),
           appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
         ],
@@ -132,6 +135,15 @@ void main() {
     await tester.tap(find.text('Zəng et'));
     await tester.pump();
     expect(phoneDialer.calls, ['+994501234567']);
+
+    await tester.tap(find.text('WhatsApp'));
+    await tester.pump();
+    expect(whatsappLauncher.phone, '+994501234567');
+    expect(whatsappLauncher.message, contains('Mercedes-Benz GLE 450 4MATIC'));
+    expect(
+      whatsappLauncher.message,
+      contains('https://avtoline.az/elanlar/42-mercedes-benz-gle-450-4matic-2025'),
+    );
 
     await tester.tap(find.byTooltip('Elanı paylaş'));
     await tester.pump();
@@ -732,7 +744,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(CatalogContactActions), findsNothing);
-    expect(find.byType(InquiryStartButton), findsNothing);
+    expect(find.byType(CatalogWhatsAppAction), findsNothing);
 
     final struckThrough = tester
         .widgetList<Text>(find.byType(Text))
@@ -780,7 +792,7 @@ void main() {
 
       expect(find.text('Bu elan satılıb'), findsNothing);
       expect(find.byType(CatalogContactActions), findsOneWidget);
-      expect(find.byType(InquiryStartButton), findsOneWidget);
+      expect(find.byType(CatalogWhatsAppAction), findsOneWidget);
     },
   );
 }
@@ -824,6 +836,18 @@ final class _FakePhoneDialer implements PhoneDialer {
   @override
   Future<bool> call(String phone) async {
     calls.add(phone);
+    return true;
+  }
+}
+
+final class _FakeWhatsAppLauncher implements WhatsAppLauncher {
+  String? phone;
+  String? message;
+
+  @override
+  Future<bool> open({required String phone, required String message}) async {
+    this.phone = phone;
+    this.message = message;
     return true;
   }
 }

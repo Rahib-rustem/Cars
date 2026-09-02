@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { BuildingIcon, ChatBubbleIcon, HeartIcon, ListIcon, UserIcon } from '@cars/ui/icons';
-import { useInquiriesUnread } from '../contexts/InquiriesUnreadContext';
+import { BuildingIcon, HeartIcon, ListIcon, UserIcon } from '@cars/ui/icons';
 import { useBusinessTabAttention } from '../hooks/useBusinessTabAttention';
 import type { TranslationKey } from '@cars/shared/i18n';
 
@@ -20,7 +19,6 @@ interface NavItem {
 const TABS: NavItem[] = [
   { href: '/account', labelKey: 'account.myListings', Icon: ListIcon, exact: true },
   { href: '/account/favorites', labelKey: 'favorites.title', Icon: HeartIcon },
-  { href: '/account/inquiries', labelKey: 'account.inquiries', Icon: ChatBubbleIcon },
   { href: '/account/profile', labelKey: 'account.personalInfo', Icon: UserIcon },
   { href: '/account/business', labelKey: 'business.nav', Icon: BuildingIcon },
 ];
@@ -28,7 +26,6 @@ const TABS: NavItem[] = [
 export function AccountTabs() {
   const pathname = usePathname();
   const { t } = useI18n();
-  const { unreadCount } = useInquiriesUnread();
   const { showBadge: businessAttention, kind: businessKind } = useBusinessTabAttention();
 
   return (
@@ -38,7 +35,6 @@ export function AccountTabs() {
     >
       {TABS.map(({ href, labelKey, Icon, exact }) => {
         const isActive = exact ? pathname === href : pathname.startsWith(href);
-        const showBadge = href === '/account/inquiries' && unreadCount > 0;
         const showBusinessBadge = href === '/account/business' && businessAttention;
         return (
           <Link
@@ -53,11 +49,6 @@ export function AccountTabs() {
           >
             <span className="relative">
               <Icon size={16} className={isActive ? 'text-primary-600' : 'text-gray-400'} />
-              {showBadge && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-semibold leading-none text-white">
-                  {unreadCount > 9 ? '9+' : unreadCount}
-                </span>
-              )}
             </span>
             {t(labelKey)}
             {showBusinessBadge && (

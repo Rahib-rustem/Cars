@@ -421,6 +421,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               {!isSold && !salonDealer && (
                 <ContactSellerSection
                   listingId={car.id}
+                  listingTitle={`${car.year} ${car.make} ${car.model}`}
                   sellerName={sellerName}
                   showSellerRole={false}
                   sellerPhone={sellerPhone}

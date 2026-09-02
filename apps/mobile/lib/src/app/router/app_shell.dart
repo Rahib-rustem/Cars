@@ -5,8 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
-import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
-import 'package:avtoline_mobile/src/features/inquiries/presentation/unread_badge_controller.dart';
 
 /// The persistent bottom-tab chrome wrapping Ana səhifə/Katalog/Elan
 /// yarat/Sorğular/Profil — every branch keeps its own Navigator (and thus
@@ -33,8 +31,7 @@ class AppShell extends ConsumerStatefulWidget {
 
   /// Branch indices matching `app_router.dart`'s branch declaration order:
   /// 0 Home, 1 Catalog, 2 CreateListing, 3 Inquiries, 4 Profile.
-  static const _loginGatedBranches = {3, 4};
-  static const _inquiriesBranch = 3;
+  static const _loginGatedBranches = {4};
 
   @override
   ConsumerState<AppShell> createState() => _AppShellState();
@@ -44,25 +41,11 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   void didUpdateWidget(covariant AppShell oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _acknowledgeIfOnInquiries();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _acknowledgeIfOnInquiries();
-  }
-
-  void _acknowledgeIfOnInquiries() {
-    if (widget.navigationShell.currentIndex != AppShell._inquiriesBranch) {
-      return;
-    }
-    // Deferred: this can run during a build (didUpdateWidget/
-    // didChangeDependencies), and the controller's notifyListeners must not
-    // fire mid-build.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(unreadBadgeControllerProvider).acknowledge();
-    });
   }
 
   @override
@@ -70,11 +53,10 @@ class _AppShellState extends ConsumerState<AppShell> {
     final authenticated =
         ref.watch(sessionControllerProvider).status ==
         SessionStatus.authenticated;
-    final badge = ref.watch(unreadBadgeControllerProvider);
-    _acknowledgeIfOnInquiries();
     final visibleBranches = [
       for (var branch = 0; branch < widget.children.length; branch++)
-        if (authenticated || !AppShell._loginGatedBranches.contains(branch))
+        if (branch != 3 &&
+            (authenticated || !AppShell._loginGatedBranches.contains(branch)))
           branch,
     ];
     final selectedIndex = visibleBranches.indexOf(
@@ -101,70 +83,33 @@ class _AppShellState extends ConsumerState<AppShell> {
         labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
         destinations: [
           for (final branch in visibleBranches)
-            _destinationFor(context, branch, badge),
+            _destinationFor(context, branch),
         ],
       ),
     );
   }
 
-  NavigationDestination _destinationFor(
-    BuildContext context,
-    int branch,
-    UnreadBadgeController badge,
-  ) => switch (branch) {
-    0 => NavigationDestination(
-      icon: const Icon(Icons.home_outlined),
-      selectedIcon: const Icon(Icons.home_rounded),
-      label: context.l10n.navHome,
-    ),
-    1 => NavigationDestination(
-      icon: const Icon(Icons.directions_car_outlined),
-      selectedIcon: const Icon(Icons.directions_car_rounded),
-      label: context.l10n.catalogTitle,
-    ),
-    2 => NavigationDestination(
-      icon: const Icon(Icons.add_circle_outline),
-      selectedIcon: const Icon(Icons.add_circle_rounded),
-      label: context.l10n.listingCreateTitle,
-    ),
-    3 => NavigationDestination(
-      icon: _WithUnreadBadge(mode: badge.mode, count: badge.count),
-      selectedIcon: _WithUnreadBadge(
-        mode: badge.mode,
-        count: badge.count,
-        selected: true,
-      ),
-      label: context.l10n.inquiriesTitle,
-    ),
-    _ => NavigationDestination(
-      icon: const Icon(Icons.person_outline),
-      selectedIcon: const Icon(Icons.person_rounded),
-      label: context.l10n.profileTitle,
-    ),
-  };
-}
-
-class _WithUnreadBadge extends StatelessWidget {
-  const _WithUnreadBadge({
-    required this.mode,
-    required this.count,
-    this.selected = false,
-  });
-
-  final UnreadBadgeMode mode;
-  final int count;
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) {
-    final icon = Icon(selected ? Icons.message_rounded : Icons.message_outlined);
-    return switch (mode) {
-      UnreadBadgeMode.none => icon,
-      UnreadBadgeMode.dot => Badge(child: icon),
-      UnreadBadgeMode.count => Badge(
-        label: Text(count > 99 ? '99+' : '$count'),
-        child: icon,
-      ),
-    };
-  }
+  NavigationDestination _destinationFor(BuildContext context, int branch) =>
+      switch (branch) {
+        0 => NavigationDestination(
+          icon: const Icon(Icons.home_outlined),
+          selectedIcon: const Icon(Icons.home_rounded),
+          label: context.l10n.navHome,
+        ),
+        1 => NavigationDestination(
+          icon: const Icon(Icons.directions_car_outlined),
+          selectedIcon: const Icon(Icons.directions_car_rounded),
+          label: context.l10n.catalogTitle,
+        ),
+        2 => NavigationDestination(
+          icon: const Icon(Icons.add_circle_outline),
+          selectedIcon: const Icon(Icons.add_circle_rounded),
+          label: context.l10n.listingCreateTitle,
+        ),
+        _ => NavigationDestination(
+          icon: const Icon(Icons.person_outline),
+          selectedIcon: const Icon(Icons.person_rounded),
+          label: context.l10n.profileTitle,
+        ),
+      };
 }

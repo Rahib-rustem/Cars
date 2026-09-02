@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button, Badge, Alert, DashboardSkeleton } from '@/design-system';
-import { CarIcon, EyeIcon, ChatBubbleIcon, ClockIcon, PlusIcon } from '@cars/ui/icons';
+import { CarIcon, EyeIcon, ClockIcon, PlusIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
@@ -12,8 +12,7 @@ import { formatPrice, formatMileage } from '@cars/shared';
 import { dashboardApi } from '../services/dashboardApi';
 import { useSalonCompanyName } from '../hooks/useSalonCompanyName';
 import { StatCard } from '../components/StatCard';
-import { ListingImage } from '@/shared/components/ListingImage';
-import type { Car, Inquiry } from '@cars/types';
+import type { Car } from '@cars/types';
 import type { DealerStats } from '@cars/types';
 
 const STATUS_COLOR = {
@@ -30,7 +29,6 @@ export function DashboardView() {
 
   const [stats, setStats]           = useState<DealerStats | null>(null);
   const [recentListings, setListings] = useState<Car[]>([]);
-  const [recentInquiries, setInquiries] = useState<(Inquiry & { carTitle: string; carSlug: string })[]>([]);
   const [loading, setLoading]       = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -38,12 +36,10 @@ export function DashboardView() {
     Promise.all([
       dashboardApi.getStats(),
       dashboardApi.getMyListings({ size: 5, sort: 'createdAt,desc' }),
-      dashboardApi.getMyInquiries({ size: 3, sort: 'createdAt,desc' }),
     ])
-      .then(([s, listPage, inqPage]) => {
+      .then(([s, listPage]) => {
         setStats(s);
         setListings(listPage.content);
-        setInquiries(inqPage.content);
       })
       .catch((err: unknown) => setErrorMessage(getApiErrorMessage(err, t('common.noData'), t)))
       .finally(() => setLoading(false));
@@ -70,11 +66,10 @@ export function DashboardView() {
       </div>
 
       {/* KPI row */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label={t('status.active')}    value={stats.activeListings}     icon={<CarIcon size={18} />}         color="green" />
         <StatCard label={t('status.pending')}   value={stats.pendingListings}    icon={<ClockIcon size={18} />}       color="orange" />
         <StatCard label={t('car.views')}        value={stats.totalViews}         icon={<EyeIcon size={18} />}         color="blue" />
-        <StatCard label={t('dash.inquiries')}   value={stats.inquiriesThisMonth} icon={<ChatBubbleIcon size={18} />}  color="purple" />
       </div>
 
       {/* Recent listings */}
@@ -115,62 +110,6 @@ export function DashboardView() {
         </div>
       </section>
 
-      {/* Recent inquiries */}
-      <section>
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-semibold text-gray-900">{t('dash.inquiries')}</h2>
-          <Link href="/dashboard/inquiries" className="text-sm font-medium text-primary-600 hover:underline">
-            {t('action.loadMore')} →
-          </Link>
-        </div>
-        <div className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-card">
-          {recentInquiries.length === 0 ? (
-            <div className="py-10 text-center text-sm text-gray-400">{t('common.noResults')}</div>
-          ) : (
-            <ul className="divide-y divide-gray-50">
-              {recentInquiries.map((inq) => {
-                const initials =
-                  inq.contactName.trim().slice(0, 2).toUpperCase() || '?';
-                return (
-                <li key={inq.id} className={`flex items-start gap-3 px-4 py-3 ${!inq.read ? 'bg-blue-50/40' : ''}`}>
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-200 text-xs font-semibold text-gray-600">
-                    {initials}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-gray-900">{inq.contactName}</p>
-                    <p className="truncate text-xs text-gray-500">{inq.message.slice(0, 80)}…</p>
-                    <Link
-                      href={`/elanlar/${inq.carSlug}`}
-                      className="mt-1 inline-flex max-w-full items-center gap-1.5 text-xs text-primary-600 hover:underline"
-                    >
-                      <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded bg-gray-100 ring-1 ring-gray-200">
-                        {inq.carImageUrl ? (
-                          <ListingImage
-                            src={inq.carImageUrl}
-                            alt={inq.carTitle ?? ''}
-                            fill
-                            className="object-cover"
-                            sizes="24px"
-                          />
-                        ) : (
-                          <span className="flex h-full w-full items-center justify-center text-gray-400">
-                            <CarIcon size={12} />
-                          </span>
-                        )}
-                      </span>
-                      <span className="truncate">{inq.carTitle}</span>
-                    </Link>
-                  </div>
-                  {!inq.read && (
-                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary-500" />
-                  )}
-                </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-      </section>
     </div>
   );
 }

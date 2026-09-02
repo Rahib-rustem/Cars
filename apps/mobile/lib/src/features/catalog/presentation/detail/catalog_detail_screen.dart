@@ -4,6 +4,7 @@ import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/platform/content_sharer.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
+import 'package:avtoline_mobile/src/core/platform/whatsapp_launcher.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
@@ -14,6 +15,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_share_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_detail_sections.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_similar_listings.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_whatsapp_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/order_listing_badge.dart';
@@ -28,7 +30,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:avtoline_mobile/src/core/datetime/listing_posted_time.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
-import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_start_button.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/widgets/favorite_button.dart';
 
 class CatalogDetailScreen extends ConsumerStatefulWidget {
@@ -121,6 +122,10 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
               detail: detail,
               repository: ref.read(catalogRepositoryProvider),
               phoneDialer: ref.read(phoneDialerProvider),
+              whatsappLauncher: ref.read(whatsappLauncherProvider),
+              listingUri: CatalogListingLink(
+                ref.read(appEnvironmentProvider).publicSiteUri,
+              ).forDetail(detail),
             ),
     );
   }
@@ -583,11 +588,15 @@ class _MobileContactBar extends StatelessWidget {
     required this.detail,
     required this.repository,
     required this.phoneDialer,
+    required this.whatsappLauncher,
+    required this.listingUri,
   });
 
   final CatalogDetail detail;
   final CatalogRepository repository;
   final PhoneDialer phoneDialer;
+  final WhatsAppLauncher whatsappLauncher;
+  final Uri listingUri;
 
   @override
   Widget build(BuildContext context) {
@@ -621,11 +630,16 @@ class _MobileContactBar extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
-                child: InquiryStartButton(
+                child: CatalogWhatsAppAction(
                   listingId: detail.id,
-                  sellerName:
-                      detail.sellerDisplayName ??
-                      context.l10n.detailSellerPrivateFallback,
+                  listingTitle: [detail.year, detail.make, detail.model]
+                      .where(
+                        (value) => value != null && '$value'.trim().isNotEmpty,
+                      )
+                      .join(' '),
+                  listingUri: listingUri,
+                  repository: repository,
+                  launcher: whatsappLauncher,
                 ),
               ),
             ],
