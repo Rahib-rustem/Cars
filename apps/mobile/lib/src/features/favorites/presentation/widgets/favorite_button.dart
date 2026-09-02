@@ -35,12 +35,12 @@ class FavoriteButton extends ConsumerWidget {
         elevation: galleryOverlay ? 0 : 1,
         child: IconButton(
           tooltip: label,
-          iconSize: galleryOverlay ? 19 : 14,
+          iconSize: galleryOverlay ? 16 : 14,
           // Material's default 48dp tap-target padding is disabled here —
           // at that size the button visually dominates a ~160px grid card.
           style: IconButton.styleFrom(
             minimumSize: galleryOverlay
-                ? const Size.square(34)
+                ? const Size.square(30)
                 : const Size.square(26),
             padding: EdgeInsets.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -53,20 +53,9 @@ class FavoriteButton extends ConsumerWidget {
                 )
               : Icon(
                   favorite ? Icons.favorite : Icons.favorite_border,
-                  color: galleryOverlay
-                      ? Colors.white
-                      : favorite
+                  color: favorite
                       ? Theme.of(context).colorScheme.primary
                       : Theme.of(context).colorScheme.onSurface,
-                  shadows: galleryOverlay
-                      ? const [
-                          Shadow(
-                            color: Colors.black54,
-                            blurRadius: 3,
-                            offset: Offset(0, 1),
-                          ),
-                        ]
-                      : null,
                 ),
         ),
       ),

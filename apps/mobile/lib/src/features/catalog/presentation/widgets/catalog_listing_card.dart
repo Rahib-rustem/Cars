@@ -6,7 +6,6 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/datetime/listing_posted_time.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
-import 'package:avtoline_mobile/src/core/money/usd_azn.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
@@ -29,7 +28,9 @@ class CatalogListingCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
-    final config = ref.watch(catalogConfigProvider).value ?? const CatalogConfig.fallback();
+    final config =
+        ref.watch(catalogConfigProvider).value ??
+        const CatalogConfig.fallback();
 
     return Semantics(
       button: true,
@@ -194,16 +195,18 @@ class CatalogListingCard extends ConsumerWidget {
     final format = NumberFormat.decimalPattern(l10n.localeName);
     return [
       if (listing.year != null) '${listing.year}',
-      if (listing.mileage != null) l10n.catalogMileage(format.format(listing.mileage)),
+      if (listing.mileage != null)
+        l10n.catalogMileage(format.format(listing.mileage)),
       catalogFuelTypeLabel(l10n, listing.fuelType),
       catalogTransmissionLabel(l10n, listing.transmission),
     ].whereType<String>().join(', ');
   }
 
   String _place(BuildContext context, CatalogConfig config) {
-    // By-order cars are not in a city lot — never show dealer/seller city (web CarCard parity).
+    // The photo already carries the “Sifarişlə” badge. Repeating it here
+    // steals the only line available for the full publication date.
     if (config.effectiveOrderListingsEnabled && listing.availableByOrder) {
-      return context.l10n.catalogBadgeAvailableByOrder;
+      return '';
     }
     final location = listing.location?.trim();
     return location != null && location.isNotEmpty ? location : '';

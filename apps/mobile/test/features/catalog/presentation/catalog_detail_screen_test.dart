@@ -123,15 +123,11 @@ void main() {
     expect(find.text('125.000 ₼'), findsOneWidget);
     expect(find.text('Xüsusiyyətlər'), findsOneWidget);
     expect(find.byIcon(Icons.favorite_border), findsOneWidget);
-    expect(find.text('№ 42'), findsOneWidget);
+    expect(find.text('№ 42'), findsNothing);
     expect(
       find.text('Avtomobilə baxış keçirmədən beh verməyin.'),
       findsNothing,
     );
-    await tester.tap(find.byTooltip('Elan nömrəsini kopyala'));
-    await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.check), findsOneWidget);
-
     expect(find.text('Zəng et'), findsOneWidget);
     await tester.tap(find.text('Zəng et'));
     await tester.pump();
@@ -215,15 +211,16 @@ void main() {
       expect(find.text('Barter mümkündür'), findsOneWidget);
       expect(find.text('VIN təsdiqlənib'), findsOneWidget);
 
-      // View count + published date/time (a compact single pill overlaid on
-      // the gallery now, not the old "128 baxış" sentence) and the
-      // dedicated for-parts warning.
+      // View count + published date/time in the metadata row below the
+      // gallery, plus the dedicated for-parts warning.
       expect(find.textContaining('128'), findsOneWidget);
       expect(find.text('Ehtiyat hissəsi üçün satılır'), findsOneWidget);
 
       // Accident status stays compact until the user taps its icon.
       expect(find.byIcon(Icons.car_crash_outlined), findsOneWidget);
       expect(find.text('Qəzalı'), findsNothing);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -160));
+      await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.car_crash_outlined));
       await tester.pump();
       expect(find.text('Qəzalı'), findsOneWidget);

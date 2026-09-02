@@ -66,8 +66,9 @@ void main() {
   testWidgets('availableByOrder shows the by-order badge', (tester) async {
     await pumpCard(tester, baseListing.copyWithBadges(availableByOrder: true));
 
-    // Photo badge + footer line — web CarCard replaces city with Sifarişlə.
-    expect(find.text('Sifarişlə'), findsNWidgets(2));
+    // “Sifarişlə” appears only once on the photo; the footer is reserved
+    // for the full publication date.
+    expect(find.text('Sifarişlə'), findsOneWidget);
     expect(find.text('Qəzalı'), findsNothing);
   });
 
@@ -78,17 +79,14 @@ void main() {
     );
 
     expect(find.text('Qəzalı'), findsOneWidget);
-    expect(find.text('Sifarişlə'), findsNWidgets(2));
+    expect(find.text('Sifarişlə'), findsOneWidget);
   });
 
-  testWidgets(
-    'a live salon listing shows the Salon badge',
-    (tester) async {
-      await pumpCard(tester, baseListing.copyWithBadges(hasShowroom: true));
+  testWidgets('a live salon listing shows the Salon badge', (tester) async {
+    await pumpCard(tester, baseListing.copyWithBadges(hasShowroom: true));
 
-      expect(find.text('Salon'), findsOneWidget);
-    },
-  );
+    expect(find.text('Salon'), findsOneWidget);
+  });
 
   testWidgets(
     'Salon is suppressed on an order (Sifarişlə) listing — the two labels '
@@ -96,14 +94,11 @@ void main() {
     (tester) async {
       await pumpCard(
         tester,
-        baseListing.copyWithBadges(
-          hasShowroom: true,
-          availableByOrder: true,
-        ),
+        baseListing.copyWithBadges(hasShowroom: true, availableByOrder: true),
       );
 
       expect(find.text('Salon'), findsNothing);
-      expect(find.text('Sifarişlə'), findsNWidgets(2));
+      expect(find.text('Sifarişlə'), findsOneWidget);
     },
   );
 
@@ -133,7 +128,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Sifarişlə'), findsNWidgets(2));
+      expect(find.text('Sifarişlə'), findsOneWidget);
       expect(find.text('Rəsmi'), findsNothing);
       expect(find.text('Salon'), findsNothing);
     },
@@ -151,96 +146,93 @@ void main() {
     },
   );
 
-  testWidgets(
-    'at most 2 badges show at once, matching web\'s cap',
-    (tester) async {
-      await pumpCard(
-        tester,
-        baseListing.copyWithBadges(forParts: true, hasShowroom: true),
-      );
+  testWidgets('at most 2 badges show at once, matching web\'s cap', (
+    tester,
+  ) async {
+    await pumpCard(
+      tester,
+      baseListing.copyWithBadges(forParts: true, hasShowroom: true),
+    );
 
-      expect(find.text('Qəzalı'), findsOneWidget);
-      expect(find.text('Salon'), findsOneWidget);
-    },
-  );
+    expect(find.text('Qəzalı'), findsOneWidget);
+    expect(find.text('Salon'), findsOneWidget);
+  });
 
-  testWidgets(
-    'a USD listing shows foreign and AZN grouped on one line',
-    (tester) async {
-      await pumpCard(
-        tester,
-        const CatalogListing(
-          id: 2,
-          make: 'Toyota',
-          model: 'Camry',
-          price: 42700,
-          currency: 'USD',
-        ),
-      );
+  testWidgets('a USD listing shows foreign and AZN grouped on one line', (
+    tester,
+  ) async {
+    await pumpCard(
+      tester,
+      const CatalogListing(
+        id: 2,
+        make: 'Toyota',
+        model: 'Camry',
+        price: 42700,
+        currency: 'USD',
+      ),
+    );
 
-      expect(find.text('≈ 72.590 ₼'), findsOneWidget);
-      expect(find.text('42.700'), findsOneWidget);
-      expect(find.text(r'$'), findsOneWidget);
+    expect(find.text('72.590 ₼'), findsOneWidget);
+    expect(find.text('42.700'), findsOneWidget);
+    expect(find.text(r'$'), findsOneWidget);
 
-      final foreignBox = tester.getRect(find.text('42.700'));
-      final aznBox = tester.getRect(find.text('≈ 72.590 ₼'));
-      expect(foreignBox.left, lessThan(aznBox.left));
-      expect(aznBox.top, closeTo(foreignBox.top, 4));
-    },
-  );
+    final foreignBox = tester.getRect(find.text('42.700'));
+    final aznBox = tester.getRect(find.text('72.590 ₼'));
+    expect(aznBox.top, lessThan(foreignBox.top));
+    expect(foreignBox.left, closeTo(aznBox.left, 4));
+  });
 
-  testWidgets(
-    'a USD listing fits a catalog grid cell without overflow',
-    (tester) async {
-      const cellWidth = 171.0;
-      const cellHeight = 248.0;
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            catalogConfigProvider.overrideWith(
-              (ref) async => const CatalogConfig.fallback(),
+  testWidgets('a USD listing fits a catalog grid cell without overflow', (
+    tester,
+  ) async {
+    const cellWidth = 171.0;
+    const cellHeight = 248.0;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          catalogConfigProvider.overrideWith(
+            (ref) async => const CatalogConfig.fallback(),
+          ),
+          favoritesControllerProvider.overrideWith(
+            (ref) => FavoritesController(
+              const _FakeFavoritesRepository(),
+              authenticated: false,
             ),
-            favoritesControllerProvider.overrideWith(
-              (ref) => FavoritesController(
-                const _FakeFavoritesRepository(),
-                authenticated: false,
-              ),
-            ),
-          ],
-          child: MaterialApp(
-            theme: AppTheme.light(),
-            locale: const Locale('az'),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: Scaffold(
-              body: SizedBox(
-                width: cellWidth,
-                height: cellHeight,
-                child: const CatalogListingCard(
-                  listing: CatalogListing(
-                    id: 2,
-                    make: 'Changan',
-                    model: 'CS 55 Plus',
-                    year: 2026,
-                    mileage: 0,
-                    price: 19800,
-                    currency: 'USD',
-                    location: 'Bakı',
-                  ),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SizedBox(
+              width: cellWidth,
+              height: cellHeight,
+              child: const CatalogListingCard(
+                listing: CatalogListing(
+                  id: 2,
+                  make: 'Changan',
+                  model: 'CS 55 Plus',
+                  year: 2026,
+                  mileage: 0,
+                  price: 19800,
+                  currency: 'USD',
+                  location: 'Bakı',
                 ),
               ),
             ),
           ),
         ),
-      );
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      expect(tester.takeException(), isNull);
-    },
-  );
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets(
-    'a by-order listing shows Sifarişlə in the footer instead of the city',
+    'a by-order listing reserves the footer for the full publish date',
     (tester) async {
       await pumpCard(
         tester,
@@ -256,51 +248,74 @@ void main() {
 
       expect(find.text('Sifarişlə'), findsOneWidget);
       expect(find.textContaining('Bakı'), findsNothing);
-      expect(find.text('Sifarişlə, 15.03.2026 11:30'), findsOneWidget);
-    },
-  );
-
-  testWidgets(
-    'a USD listing keeps foreign left of AZN on one line',
-    (tester) async {
-      await pumpCard(
-        tester,
-        const CatalogListing(
-          id: 10,
-          make: 'Toyota',
-          model: 'Camry',
-          price: 42700,
-          currency: 'USD',
-        ),
-      );
-
-      final foreignBox = tester.getRect(find.text('42.700'));
-      final aznBox = tester.getRect(find.text('≈ 72.590 ₼'));
-      expect(foreignBox.left, lessThan(aznBox.left));
-      expect(aznBox.top, closeTo(foreignBox.top, 4));
-    },
-  );
-
-  testWidgets(
-    '300.000 EUR listing fits a catalog grid cell without overflow',
-    (tester) async {
-      await pumpCard(
-        tester,
-        const CatalogListing(
-          id: 11,
-          make: 'Mercedes-Benz',
-          model: 'S-Class',
-          price: 300000,
-          currency: 'EUR',
-        ),
-      );
-
+      expect(find.text('15.03.2026 11:30'), findsOneWidget);
       expect(tester.takeException(), isNull);
-      expect(find.text('≈ 555.000 ₼'), findsOneWidget);
-      expect(find.text('300.000'), findsOneWidget);
-      expect(find.text('€'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'a by-order foreign-price card fits while keeping the full date',
+    (tester) async {
+      await pumpCard(
+        tester,
+        CatalogListing(
+          id: 6,
+          make: 'Changan',
+          model: 'Qiyuan Q07',
+          year: 2026,
+          mileage: 0,
+          price: 26500,
+          currency: 'USD',
+          availableByOrder: true,
+          createdAt: DateTime(2026, 8, 30, 12, 50),
+        ),
+      );
+
+      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('30.08.2026 12:50'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('a USD listing keeps AZN above the foreign price', (
+    tester,
+  ) async {
+    await pumpCard(
+      tester,
+      const CatalogListing(
+        id: 10,
+        make: 'Toyota',
+        model: 'Camry',
+        price: 42700,
+        currency: 'USD',
+      ),
+    );
+
+    final foreignBox = tester.getRect(find.text('42.700'));
+    final aznBox = tester.getRect(find.text('72.590 ₼'));
+    expect(aznBox.top, lessThan(foreignBox.top));
+    expect(foreignBox.left, closeTo(aznBox.left, 4));
+  });
+
+  testWidgets('300.000 EUR listing fits a catalog grid cell without overflow', (
+    tester,
+  ) async {
+    await pumpCard(
+      tester,
+      const CatalogListing(
+        id: 11,
+        make: 'Mercedes-Benz',
+        model: 'S-Class',
+        price: 300000,
+        currency: 'EUR',
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('555.000 ₼'), findsOneWidget);
+    expect(find.text('300.000'), findsOneWidget);
+    expect(find.text('€'), findsOneWidget);
+  });
 
   testWidgets(
     'a large USD listing scales down the price row instead of ellipsis',
@@ -356,42 +371,38 @@ void main() {
     },
   );
 
-  testWidgets(
-    'shows city and publish date on the footer line',
-    (tester) async {
-      await pumpCard(
-        tester,
-        CatalogListing(
-          id: 4,
-          make: 'Toyota',
-          model: 'Camry',
-          location: 'Bakı',
-          createdAt: DateTime(2026, 3, 15, 11, 30),
-        ),
-      );
+  testWidgets('shows city and publish date on the footer line', (tester) async {
+    await pumpCard(
+      tester,
+      CatalogListing(
+        id: 4,
+        make: 'Toyota',
+        model: 'Camry',
+        location: 'Bakı',
+        createdAt: DateTime(2026, 3, 15, 11, 30),
+      ),
+    );
 
-      expect(find.text('Bakı, 15.03.2026 11:30'), findsOneWidget);
-    },
-  );
+    expect(find.text('Bakı, 15.03.2026 11:30'), findsOneWidget);
+  });
 
-  testWidgets(
-    'an AZN by-order listing uses ≈ for estimated price',
-    (tester) async {
-      await pumpCard(
-        tester,
-        const CatalogListing(
-          id: 3,
-          make: 'Toyota',
-          model: 'Camry',
-          price: 80800,
-          currency: 'AZN',
-          availableByOrder: true,
-        ),
-      );
+  testWidgets('an AZN by-order listing uses ≈ for estimated price', (
+    tester,
+  ) async {
+    await pumpCard(
+      tester,
+      const CatalogListing(
+        id: 3,
+        make: 'Toyota',
+        model: 'Camry',
+        price: 80800,
+        currency: 'AZN',
+        availableByOrder: true,
+      ),
+    );
 
-      expect(find.text('≈ 80.800 ₼'), findsOneWidget);
-    },
-  );
+    expect(find.text('≈ 80.800 ₼'), findsOneWidget);
+  });
 }
 
 extension on CatalogListing {

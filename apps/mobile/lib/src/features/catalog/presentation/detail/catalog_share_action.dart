@@ -10,12 +10,14 @@ class CatalogShareAction extends StatelessWidget {
     required this.detail,
     required this.linkBuilder,
     required this.sharer,
+    this.compact = false,
     super.key,
   });
 
   final CatalogDetail detail;
   final CatalogListingLink linkBuilder;
   final ContentSharer sharer;
+  final bool compact;
 
   Future<void> _share(BuildContext context) async {
     final shared = await sharer.share(
@@ -34,6 +36,14 @@ class CatalogShareAction extends StatelessWidget {
     return IconButton(
       tooltip: context.l10n.detailShare,
       onPressed: () => _share(context),
+      iconSize: compact ? 16 : null,
+      style: compact
+          ? IconButton.styleFrom(
+              minimumSize: const Size.square(30),
+              padding: EdgeInsets.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            )
+          : null,
       icon: const Icon(Icons.ios_share_outlined),
     );
   }
