@@ -91,6 +91,8 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse availableByOrder(bool? availableByOrder);
 
+  CarResponse customsIncluded(bool? customsIncluded);
+
   CarResponse creditAvailable(bool? creditAvailable);
 
   CarResponse creditRate(num? creditRate);
@@ -118,6 +120,8 @@ abstract class _$CarResponseCWProxy {
   CarResponse dealerSlug(String? dealerSlug);
 
   CarResponse dealerVerified(bool? dealerVerified);
+
+  CarResponse dealerOfficialRepresentative(bool? dealerOfficialRepresentative);
 
   CarResponse dealerPhone(String? dealerPhone);
 
@@ -182,6 +186,7 @@ abstract class _$CarResponseCWProxy {
     bool? hasShowroom,
     bool? vinVerified,
     bool? availableByOrder,
+    bool? customsIncluded,
     bool? creditAvailable,
     num? creditRate,
     bool? barterPossible,
@@ -196,6 +201,7 @@ abstract class _$CarResponseCWProxy {
     String? dealerName,
     String? dealerSlug,
     bool? dealerVerified,
+    bool? dealerOfficialRepresentative,
     String? dealerPhone,
     int? ownerId,
     String? ownerName,
@@ -354,6 +360,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
       this(availableByOrder: availableByOrder);
 
   @override
+  CarResponse customsIncluded(bool? customsIncluded) =>
+      this(customsIncluded: customsIncluded);
+
+  @override
   CarResponse creditAvailable(bool? creditAvailable) =>
       this(creditAvailable: creditAvailable);
 
@@ -400,6 +410,11 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   @override
   CarResponse dealerVerified(bool? dealerVerified) =>
       this(dealerVerified: dealerVerified);
+
+  @override
+  CarResponse dealerOfficialRepresentative(
+    bool? dealerOfficialRepresentative,
+  ) => this(dealerOfficialRepresentative: dealerOfficialRepresentative);
 
   @override
   CarResponse dealerPhone(String? dealerPhone) =>
@@ -474,6 +489,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? hasShowroom = const $CopyWithPlaceholder(),
     Object? vinVerified = const $CopyWithPlaceholder(),
     Object? availableByOrder = const $CopyWithPlaceholder(),
+    Object? customsIncluded = const $CopyWithPlaceholder(),
     Object? creditAvailable = const $CopyWithPlaceholder(),
     Object? creditRate = const $CopyWithPlaceholder(),
     Object? barterPossible = const $CopyWithPlaceholder(),
@@ -488,6 +504,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? dealerName = const $CopyWithPlaceholder(),
     Object? dealerSlug = const $CopyWithPlaceholder(),
     Object? dealerVerified = const $CopyWithPlaceholder(),
+    Object? dealerOfficialRepresentative = const $CopyWithPlaceholder(),
     Object? dealerPhone = const $CopyWithPlaceholder(),
     Object? ownerId = const $CopyWithPlaceholder(),
     Object? ownerName = const $CopyWithPlaceholder(),
@@ -665,6 +682,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.availableByOrder
           // ignore: cast_nullable_to_non_nullable
           : availableByOrder as bool?,
+      customsIncluded: customsIncluded == const $CopyWithPlaceholder()
+          ? _value.customsIncluded
+          // ignore: cast_nullable_to_non_nullable
+          : customsIncluded as bool?,
       creditAvailable: creditAvailable == const $CopyWithPlaceholder()
           ? _value.creditAvailable
           // ignore: cast_nullable_to_non_nullable
@@ -721,6 +742,11 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.dealerVerified
           // ignore: cast_nullable_to_non_nullable
           : dealerVerified as bool?,
+      dealerOfficialRepresentative:
+          dealerOfficialRepresentative == const $CopyWithPlaceholder()
+          ? _value.dealerOfficialRepresentative
+          // ignore: cast_nullable_to_non_nullable
+          : dealerOfficialRepresentative as bool?,
       dealerPhone: dealerPhone == const $CopyWithPlaceholder()
           ? _value.dealerPhone
           // ignore: cast_nullable_to_non_nullable
@@ -836,6 +862,7 @@ CarResponse _$CarResponseFromJson(
     hasShowroom: $checkedConvert('hasShowroom', (v) => v as bool?),
     vinVerified: $checkedConvert('vinVerified', (v) => v as bool?),
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
+    customsIncluded: $checkedConvert('customsIncluded', (v) => v as bool?),
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
     creditRate: $checkedConvert('creditRate', (v) => v as num?),
     barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
@@ -853,6 +880,10 @@ CarResponse _$CarResponseFromJson(
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
     dealerSlug: $checkedConvert('dealerSlug', (v) => v as String?),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
+    dealerOfficialRepresentative: $checkedConvert(
+      'dealerOfficialRepresentative',
+      (v) => v as bool?,
+    ),
     dealerPhone: $checkedConvert('dealerPhone', (v) => v as String?),
     ownerId: $checkedConvert('ownerId', (v) => (v as num?)?.toInt()),
     ownerName: $checkedConvert('ownerName', (v) => v as String?),
@@ -918,6 +949,7 @@ Map<String, dynamic> _$CarResponseToJson(
   'hasShowroom': ?instance.hasShowroom,
   'vinVerified': ?instance.vinVerified,
   'availableByOrder': ?instance.availableByOrder,
+  'customsIncluded': ?instance.customsIncluded,
   'creditAvailable': ?instance.creditAvailable,
   'creditRate': ?instance.creditRate,
   'barterPossible': ?instance.barterPossible,
@@ -932,6 +964,7 @@ Map<String, dynamic> _$CarResponseToJson(
   'dealerName': ?instance.dealerName,
   'dealerSlug': ?instance.dealerSlug,
   'dealerVerified': ?instance.dealerVerified,
+  'dealerOfficialRepresentative': ?instance.dealerOfficialRepresentative,
   'dealerPhone': ?instance.dealerPhone,
   'ownerId': ?instance.ownerId,
   'ownerName': ?instance.ownerName,

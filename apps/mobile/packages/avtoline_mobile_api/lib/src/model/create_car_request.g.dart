@@ -73,6 +73,8 @@ abstract class _$CreateCarRequestCWProxy {
 
   CreateCarRequest availableByOrder(bool? availableByOrder);
 
+  CreateCarRequest customsIncluded(bool? customsIncluded);
+
   CreateCarRequest creditAvailable(bool? creditAvailable);
 
   CreateCarRequest creditRate(num? creditRate);
@@ -130,6 +132,7 @@ abstract class _$CreateCarRequestCWProxy {
     bool? hasShowroom,
     bool? vinVerified,
     bool? availableByOrder,
+    bool? customsIncluded,
     bool? creditAvailable,
     num? creditRate,
     bool? barterPossible,
@@ -262,6 +265,10 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
       this(availableByOrder: availableByOrder);
 
   @override
+  CreateCarRequest customsIncluded(bool? customsIncluded) =>
+      this(customsIncluded: customsIncluded);
+
+  @override
   CreateCarRequest creditAvailable(bool? creditAvailable) =>
       this(creditAvailable: creditAvailable);
 
@@ -332,6 +339,7 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
     Object? hasShowroom = const $CopyWithPlaceholder(),
     Object? vinVerified = const $CopyWithPlaceholder(),
     Object? availableByOrder = const $CopyWithPlaceholder(),
+    Object? customsIncluded = const $CopyWithPlaceholder(),
     Object? creditAvailable = const $CopyWithPlaceholder(),
     Object? creditRate = const $CopyWithPlaceholder(),
     Object? barterPossible = const $CopyWithPlaceholder(),
@@ -471,6 +479,10 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
           ? _value.availableByOrder
           // ignore: cast_nullable_to_non_nullable
           : availableByOrder as bool?,
+      customsIncluded: customsIncluded == const $CopyWithPlaceholder()
+          ? _value.customsIncluded
+          // ignore: cast_nullable_to_non_nullable
+          : customsIncluded as bool?,
       creditAvailable: creditAvailable == const $CopyWithPlaceholder()
           ? _value.creditAvailable
           // ignore: cast_nullable_to_non_nullable
@@ -592,6 +604,7 @@ CreateCarRequest _$CreateCarRequestFromJson(
     hasShowroom: $checkedConvert('hasShowroom', (v) => v as bool?),
     vinVerified: $checkedConvert('vinVerified', (v) => v as bool?),
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
+    customsIncluded: $checkedConvert('customsIncluded', (v) => v as bool?),
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
     creditRate: $checkedConvert('creditRate', (v) => v as num?),
     barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
@@ -651,6 +664,7 @@ Map<String, dynamic> _$CreateCarRequestToJson(
   'hasShowroom': ?instance.hasShowroom,
   'vinVerified': ?instance.vinVerified,
   'availableByOrder': ?instance.availableByOrder,
+  'customsIncluded': ?instance.customsIncluded,
   'creditAvailable': ?instance.creditAvailable,
   'creditRate': ?instance.creditRate,
   'barterPossible': ?instance.barterPossible,

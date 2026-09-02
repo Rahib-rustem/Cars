@@ -8,6 +8,8 @@ import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart'
 import 'package:avtoline_mobile/src/features/catalog/presentation/filter/vehicle_filter_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../test_support/catalog_repository_vehicle_search_stubs.dart';
+
 void main() {
   test('loads models from the selected make and resets stale model', () async {
     final repository = _VehicleRepository();
@@ -32,10 +34,14 @@ void main() {
 
     expect(controller.selectedMake, repository.toyota);
     expect(controller.selectedModel, repository.corolla);
+    expect(controller.makeDisplay, 'Toyota');
+    expect(controller.modelDisplay, 'Corolla');
   });
 }
 
-final class _VehicleRepository implements CatalogRepository {
+final class _VehicleRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   final toyota = const VehicleOption(id: 'toyota', name: 'Toyota');
   final bmw = const VehicleOption(id: 'bmw', name: 'BMW');
   final corolla = const VehicleOption(id: 'corolla', name: 'Corolla');
@@ -47,6 +53,23 @@ final class _VehicleRepository implements CatalogRepository {
       Success([toyota, bmw]);
 
   @override
+  Future<Result<List<VehicleOption>>> searchMakes(String query) async {
+    final makes = await getMakes();
+    if (query.trim().isEmpty) return makes;
+    return switch (makes) {
+      Success(value: final items) => Success(
+        items
+            .where(
+              (item) =>
+                  item.name.toLowerCase().contains(query.trim().toLowerCase()),
+            )
+            .toList(),
+      ),
+      Failure(failure: final failure) => Failure(failure),
+    };
+  }
+
+  @override
   Future<Result<List<VehicleOption>>> getModels(String makeId) async {
     requestedMakeIds.add(makeId);
     return Success(makeId == toyota.id ? [corolla] : [x5]);
@@ -54,6 +77,10 @@ final class _VehicleRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) =>

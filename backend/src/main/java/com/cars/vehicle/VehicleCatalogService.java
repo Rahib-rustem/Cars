@@ -1917,6 +1917,46 @@ public class VehicleCatalogService {
         return names;
     }
 
+    /**
+     * Each selected extra becomes a group of aliases (catalog id + display name) so search
+     * matches listings stored with either form. Groups are AND; aliases within a group are OR.
+     */
+    public List<List<String>> extraSearchAliases(List<String> extras) {
+        if (extras == null || extras.isEmpty()) {
+            return List.of();
+        }
+        List<VehicleOptionEntry> catalogExtras =
+                catalog != null && catalog.getExtras() != null ? catalog.getExtras() : List.of();
+        List<List<String>> groups = new ArrayList<>();
+        for (String raw : extras) {
+            if (!StringUtils.hasText(raw)) {
+                continue;
+            }
+            String trimmed = raw.trim();
+            LinkedHashSet<String> aliases = new LinkedHashSet<>();
+            aliases.add(trimmed);
+            for (VehicleOptionEntry option : catalogExtras) {
+                if (option == null) {
+                    continue;
+                }
+                boolean same = trimmed.equals(option.getId())
+                        || (StringUtils.hasText(option.getName())
+                            && trimmed.equalsIgnoreCase(option.getName()));
+                if (!same) {
+                    continue;
+                }
+                if (StringUtils.hasText(option.getId())) {
+                    aliases.add(option.getId());
+                }
+                if (StringUtils.hasText(option.getName())) {
+                    aliases.add(option.getName());
+                }
+            }
+            groups.add(List.copyOf(aliases));
+        }
+        return groups;
+    }
+
     private String findMakeIdByName(String makeName) {
         if (!StringUtils.hasText(makeName) || catalog == null || catalog.getMakes() == null) {
             return null;

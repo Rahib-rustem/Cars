@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { dealerSchema, withLocale } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon } from '@cars/ui/icons';
+import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
 import type { DealerPublic } from '@cars/types';
 import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkeleton';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
@@ -90,6 +90,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
               ariaLabel={t('nav.breadcrumb')}
               className="mb-4"
               showHomeIcon={false}
+              moreLabel={t('nav.breadcrumbMore')}
             />
           ) : null}
 
@@ -128,8 +129,21 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                       <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
                         {dealer.companyName}
                       </h1>
-                      {/* Verified badge temporarily hidden platform-wide, per explicit request. */}
+                      {dealer.officialRepresentative ? (
+                        <span
+                          className="inline-flex text-primary-600"
+                          title={t('car.dealer.officialDistributor')}
+                          aria-label={t('car.dealer.officialDistributor')}
+                        >
+                          <VerifiedBadgeIcon size={26} />
+                        </span>
+                      ) : null}
                     </div>
+                    {dealer.officialRepresentative ? (
+                      <p className="mt-1 text-sm text-gray-500">
+                        {t('car.dealer.officialDistributor')}
+                      </p>
+                    ) : null}
                     <p className="mt-2 text-sm text-gray-500">
                       {t('dealer.active.listings', {
                         count: String(dealer.activeListingCount),
@@ -192,12 +206,18 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                   )}
                 </div>
 
-                {dealer.description && (
+                {((!dealer.officialRepresentative && dealer.tagline?.trim()) || dealer.description) && (
                   <div className="border-t border-gray-100 pt-5">
-                    <h2 className="text-sm font-semibold text-gray-900">{t('dealer.about')}</h2>
-                    <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-gray-600 sm:text-[15px]">
-                      {dealer.description}
-                    </p>
+                    {!dealer.officialRepresentative && dealer.tagline?.trim() ? (
+                      <p className="text-sm font-semibold text-gray-900">{dealer.tagline.trim()}</p>
+                    ) : (
+                      <h2 className="text-sm font-semibold text-gray-900">{t('dealer.about')}</h2>
+                    )}
+                    {dealer.description ? (
+                      <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-gray-600 sm:text-[15px]">
+                        {dealer.description}
+                      </p>
+                    ) : null}
                   </div>
                 )}
               </div>

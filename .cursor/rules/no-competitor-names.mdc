@@ -1,0 +1,17 @@
+---
+description: Never name competitor marketplaces in chat, UI copy, or seeded content
+alwaysApply: true
+---
+
+# No competitor platform names
+
+Never name another car marketplace, classifieds site, or competitor brand in:
+
+- replies to the user
+- user-visible copy (public site, admin UI, emails, toasts, i18n)
+- salon/listing descriptions, notes, or any seeded/QA data a person can see
+- new code comments that explain product UX by pointing at another site
+
+Talk about **our** rules only (Rəsmi, Salon, Sifarişlə, stok, təxmini qiymət).
+
+The only exception is existing backend moderation that blocks **watermarks/logos on uploaded photos**. Do not extend that exception to UI, chat, or sample content.

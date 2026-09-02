@@ -27,6 +27,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogFilter => 'Filter';
 
   @override
+  String get catalogFiltersTitle => 'Filters';
+
+  @override
+  String get catalogFilterReset => 'Reset';
+
+  @override
   String get catalogFilterOptionsError =>
       'Makes and models could not be loaded.';
 
@@ -84,6 +90,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogFilterSectionMain => 'Main';
+
+  @override
+  String get catalogFilterSectionSpecs => 'Specifications';
+
+  @override
+  String get catalogFilterAnyCity => 'Any city';
 
   @override
   String get catalogFilterAdvancedMore => 'Advanced search';
@@ -281,6 +293,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogFilterId => 'Listing ID';
 
   @override
+  String get catalogFilterSuggestLoading => 'Searching…';
+
+  @override
+  String get catalogFilterSuggestEmpty => 'No results';
+
+  @override
+  String get catalogFilterPopularMakes => 'Popular makes';
+
+  @override
   String get catalogBadgeAccidentDamaged => 'Accident-damaged';
 
   @override
@@ -288,6 +309,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogBadgeSalon => 'Showroom';
+
+  @override
+  String get catalogBadgeOfficial => 'Official';
+
+  @override
+  String get catalogBadgeBarter => 'Barter available';
+
+  @override
+  String get catalogBadgeCredit => 'Credit available';
+
+  @override
+  String get catalogBadgeVin => 'VIN';
+
+  @override
+  String catalogPriceApproxAzn(String price) {
+    return '≈ $price';
+  }
+
+  @override
+  String get catalogYearSuffix => 'yr';
 
   @override
   String catalogResultsCount(int count) {
@@ -306,6 +347,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailTitle => 'Listing details';
 
   @override
+  String detailListingIdShort(int id) {
+    return 'No. $id';
+  }
+
+  @override
+  String get detailListingIdCopy => 'Copy listing number';
+
+  @override
+  String get detailListingIdCopied => 'Listing number copied';
+
+  @override
+  String get detailYearSuffix => 'year';
+
+  @override
+  String get detailKmUnit => 'km';
+
+  @override
   String get detailDescription => 'Description';
 
   @override
@@ -318,13 +376,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailSeller => 'Seller';
 
   @override
+  String get detailEstimatedPrice => 'Estimated price';
+
+  @override
+  String get detailOfficialOrderNotice =>
+      'Not in stock. Delivered to order by the official representative.';
+
+  @override
+  String get detailOrderNotice => 'Not in stock. Delivered to order.';
+
+  @override
+  String get detailCustomsIncluded => 'Customs duty included';
+
+  @override
+  String get detailCustomsNotIncluded => 'Customs duty not included';
+
+  @override
   String get detailSellerPrivateFallback => 'Private';
 
   @override
   String get detailVerifiedDealer => 'Verified dealer';
 
   @override
-  String get dealerCardCta => 'View profile';
+  String get detailOfficialDistributor => 'Official representative';
+
+  @override
+  String get dealerCardCta => 'Learn more';
 
   @override
   String get dealerProfileTitle => 'Dealer profile';
@@ -351,6 +428,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dealerListingsLoadError => 'Unable to load listings';
+
+  @override
+  String get dealerNoListings => 'No active listings';
 
   @override
   String get detailYear => 'Model year';
@@ -384,6 +464,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailHasHit => 'In an accident';
+
+  @override
+  String get detailAccidentDamaged => 'Accident damaged';
 
   @override
   String get detailPainted => 'Repainted';
@@ -425,6 +508,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailForPartsWarning => 'Sold for parts';
 
   @override
+  String get detailSafetyDepositWarning =>
+      'Do not pay a deposit before inspecting the vehicle.';
+
+  @override
   String get detailSoldBanner => 'This listing has been sold';
 
   @override
@@ -446,10 +533,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dateYesterday => 'Yesterday';
 
   @override
+  String listingCardTodayAt(String time) {
+    return 'today $time';
+  }
+
+  @override
+  String listingCardYesterdayAt(String time) {
+    return 'yesterday $time';
+  }
+
+  @override
   String get detailNoDescription => 'No description provided';
 
   @override
   String get detailRevealPhone => 'Show phone';
+
+  @override
+  String get detailCall => 'Call';
 
   @override
   String detailCallPhone(String phone) {
@@ -599,6 +699,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inquiriesContactSeller => 'Message seller';
 
   @override
+  String get inquiriesMessageAction => 'Message';
+
+  @override
   String get inquiriesViewListing => 'View listing';
 
   @override
@@ -641,7 +744,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The first or last name contains invalid characters.';
 
   @override
-  String get businessEntryTitle => 'Become a Dealer or Importer';
+  String get businessEntryTitle => 'Become a showroom';
 
   @override
   String get businessEntryDescription =>
@@ -651,10 +754,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessTitle => 'Business application';
 
   @override
-  String get businessTypeShowroom => 'Dealer';
+  String get businessShowroomDesc =>
+      'Leave the box unticked unless you are an official dealer.';
+
+  @override
+  String get businessActivityLabel => 'Type of activity';
+
+  @override
+  String get businessActivityHint =>
+      'Activity type only affects the listing badge. After approval you fill in the profile, publish it, and appear in the dealers list.';
+
+  @override
+  String get businessActivitySalon => 'I have a physical showroom';
+
+  @override
+  String get businessActivityNoSalon => 'I do not have a physical showroom';
+
+  @override
+  String get businessTypeShowroom => 'Showroom';
 
   @override
   String get businessTypeImporter => 'Importer';
+
+  @override
+  String get businessOfficialCheckbox => 'Apply as an official dealer';
+
+  @override
+  String get businessOfficialHint =>
+      'Tick this if you are the official representative of one or more makes. After approval, Official appears only on listings of the makes you select.';
+
+  @override
+  String get businessOfficialMakesLabel => 'Makes you officially represent';
 
   @override
   String get businessCompanyName => 'Company name';
@@ -672,7 +802,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessNotes => 'About the company';
 
   @override
-  String get businessMakesLabel => 'Makes you import';
+  String get businessMakesLabel => 'Makes you officially represent';
 
   @override
   String get businessMakesRequired => 'Pick at least one make.';
@@ -686,6 +816,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessAddDocument => 'Add document';
+
+  @override
+  String get businessWhatsapp => 'WhatsApp number';
+
+  @override
+  String get businessWhatsappHint =>
+      'Buyers will be able to reach you on WhatsApp.';
 
   @override
   String get businessSubmit => 'Submit application';
@@ -740,6 +877,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salonCompanyName => 'Company name';
 
   @override
+  String get salonTagline => 'Line of business';
+
+  @override
+  String get salonTaglineHint =>
+      'A short optional line. Official status is granted separately.';
+
+  @override
   String get salonDescription => 'Description';
 
   @override
@@ -792,7 +936,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Fill in logo, cover photo, company name, description, city, address, and working hours before submitting for review.';
+      'Enter the company name and upload a logo and cover photo before submitting.';
 
   @override
   String get salonSaveError =>
@@ -1460,6 +1604,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listingAvailableByOrderDescription =>
       'You are authorized to offer this make by order.';
+
+  @override
+  String get listingCustomsTitle => 'Transport & customs';
+
+  @override
+  String get listingCustomsHint =>
+      'Buyers should know what the price includes. Add extra terms in the listing description.';
+
+  @override
+  String get listingCustomsIncluded =>
+      'Price includes transport and customs duty';
+
+  @override
+  String get listingCustomsNotIncluded =>
+      'Price excludes transport and customs duty';
 
   @override
   String get listingOrderRequiredTitle => 'Importer listing — By order';

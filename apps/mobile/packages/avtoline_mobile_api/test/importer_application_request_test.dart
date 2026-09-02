@@ -62,5 +62,20 @@ void main() {
     test('to test the property `documents`', () async {
       // TODO
     });
+
+    // bool officialRequested
+    test('to test the property `officialRequested`', () async {
+      // TODO
+    });
+
+    // bool operatesSalon
+    test('to test the property `operatesSalon`', () async {
+      // TODO
+    });
+
+    // String whatsapp
+    test('to test the property `whatsapp`', () async {
+      // TODO
+    });
   });
 }

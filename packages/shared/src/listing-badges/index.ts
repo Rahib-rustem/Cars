@@ -42,14 +42,33 @@ export const LISTING_BADGE_PICKER_KEYS: ListingBadgeKey[] = [
   'creditAvailable',
 ];
 
-/** Salon badge — only for admin-verified dealers, and never with “Sifarişlə”.
- *  order listings show “Sifarişlə” instead of “Salon” (mutually exclusive labels).
- *  Credit/barter remain allowed with order — Avtoline order-listing rule.
+/** Listing-card “Rəsmi” chip — official dealer + in stock.
+ *  Official identity on a by-order listing lives on the dealer card, not here.
  */
-export function isSalonBadgeActive(car: ListingBadgeValues): boolean {
+export function isOfficialBadgeActive(car: ListingBadgeValues): boolean {
   if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
   if (car.availableByOrder) return false;
-  return car.dealerVerified === true;
+  return Boolean(car.isOfficial);
+}
+
+/** Official dealer listed this car by order — estimated price + dealer-card identity. */
+export function isOfficialByOrderListing(car: ListingBadgeValues): boolean {
+  if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
+  return Boolean(car.isOfficial) && Boolean(car.availableByOrder);
+}
+
+/** “Sifarişlə” chip — this listing is not in stock, including official dealers. */
+export function isOrderBadgeActive(car: ListingBadgeValues): boolean {
+  if (!LISTING_BADGES_ORDER_ENABLED) return false;
+  return Boolean(car.availableByOrder);
+}
+
+/** Salon badge — live dealer in-stock listing that is neither official nor by-order. */
+export function isSalonBadgeActive(car: ListingBadgeValues): boolean {
+  if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
+  if (car.isOfficial) return false;
+  if (car.availableByOrder) return false;
+  return car.hasShowroom === true;
 }
 
 export interface ListingBadgeValues {
@@ -87,11 +106,9 @@ export const LISTING_BADGE_VARIANTS: Record<ListingBadgeKey, ListingBadgeVariant
 
 export function activeListingBadgeKeys(car: ListingBadgeValues): ListingBadgeKey[] {
   return LISTING_BADGE_KEYS.filter((key) => {
-    if (key === 'isOfficial' || key === 'hasShowroom') {
-      if (!LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED) return false;
-    }
-    if (key === 'availableByOrder' && !LISTING_BADGES_ORDER_ENABLED) return false;
+    if (key === 'isOfficial') return isOfficialBadgeActive(car);
     if (key === 'hasShowroom') return isSalonBadgeActive(car);
+    if (key === 'availableByOrder') return isOrderBadgeActive(car);
     return Boolean(car[key]);
   });
 }

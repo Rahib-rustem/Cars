@@ -217,6 +217,11 @@ void main() {
       // TODO
     });
 
+    // bool customsIncluded
+    test('to test the property `customsIncluded`', () async {
+      // TODO
+    });
+
     // bool creditAvailable
     test('to test the property `creditAvailable`', () async {
       // TODO
@@ -284,6 +289,11 @@ void main() {
 
     // bool dealerVerified
     test('to test the property `dealerVerified`', () async {
+      // TODO
+    });
+
+    // bool dealerOfficialRepresentative
+    test('to test the property `dealerOfficialRepresentative`', () async {
       // TODO
     });
 

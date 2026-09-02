@@ -7,3 +7,7 @@ export {
   type ListingFeatureBadgesProps,
   type ListingCardFeatureIconsProps,
 } from './ListingBadges';
+export {
+  OrderListingGalleryBadge,
+  type OrderListingGalleryBadgeProps,
+} from './OrderListingGalleryBadge';

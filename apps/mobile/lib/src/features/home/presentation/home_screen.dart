@@ -86,12 +86,6 @@ class HomeScreen extends ConsumerWidget {
                                 .push<void>(context),
                           ),
                           _QuickActionTile(
-                            icon: Icons.chat_bubble_outline,
-                            label: context.l10n.inquiriesTitle,
-                            onTap: () =>
-                                const InquiriesRoute().push<void>(context),
-                          ),
-                          _QuickActionTile(
                             icon: Icons.person_outline,
                             label: context.l10n.profileTitle,
                             onTap: () =>
@@ -134,9 +128,8 @@ class _NotificationBell extends ConsumerWidget {
     // unread state — counted or not — renders as a plain dot for now.
     final bell = switch (badge.mode) {
       NotificationsBadgeMode.none => icon,
-      NotificationsBadgeMode.dot || NotificationsBadgeMode.count => Badge(
-        child: icon,
-      ),
+      NotificationsBadgeMode.dot ||
+      NotificationsBadgeMode.count => Badge(child: icon),
     };
     return IconButton(
       tooltip: context.l10n.notificationsListTitle,
@@ -145,7 +138,6 @@ class _NotificationBell extends ConsumerWidget {
     );
   }
 }
-
 
 class _QuickActionTile extends StatelessWidget {
   const _QuickActionTile({

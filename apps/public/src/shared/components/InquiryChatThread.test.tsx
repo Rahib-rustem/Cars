@@ -47,6 +47,20 @@ describe('InquiryChatThread', () => {
     expect(screen.getByText('Salam, buyurun')).toBeInTheDocument();
   });
 
+  it('renders a long thread without dropping the latest message', () => {
+    const messages: InquiryMessage[] = Array.from({ length: 24 }, (_, i) => ({
+      id: i + 1,
+      sender: i % 2 === 0 ? 'BUYER' : 'SELLER',
+      body: `Mesaj ${i + 1}`,
+      createdAt: `2026-08-12T09:${String(i).padStart(2, '0')}:00+04:00`,
+    }));
+    renderThread(messages);
+
+    expect(screen.getByText('Mesaj 1')).toBeInTheDocument();
+    expect(screen.getByText('Mesaj 24')).toBeInTheDocument();
+    expect(screen.getByRole('log', { name: az['inquiry.chat'] }).querySelectorAll('p')).toHaveLength(24);
+  });
+
   it('renders message timestamps with machine-readable dateTime values', () => {
     const createdAt = '2026-08-11T18:45:00+04:00';
     renderThread([{ id: 3, sender: 'SELLER', body: 'Avtomobil satılıb', createdAt }]);

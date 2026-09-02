@@ -285,6 +285,11 @@ function SalonReviewDetailModal({
                 pending={pending?.email}
               />
               <DiffField
+                label={t('dash.salon.form.tagline')}
+                published={published?.tagline}
+                pending={pending?.tagline}
+              />
+              <DiffField
                 label={t('dash.salon.form.description')}
                 published={published?.description}
                 pending={pending?.description}
@@ -385,6 +390,13 @@ function SalonReviewDetailModal({
                 <p className="mb-1 text-sm font-medium text-gray-700">{t('dash.salon.section.services')}</p>
                 <p className="text-sm text-gray-600">{formatServices(pending)}</p>
               </div>
+
+              {pending?.tagline && (
+                <div>
+                  <p className="mb-1 text-sm font-medium text-gray-700">{t('dash.salon.form.tagline')}</p>
+                  <p className="text-sm text-gray-600">{pending.tagline}</p>
+                </div>
+              )}
 
               {pending?.description && (
                 <div>

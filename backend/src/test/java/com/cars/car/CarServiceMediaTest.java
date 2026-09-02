@@ -33,7 +33,7 @@ class CarServiceMediaTest {
         mediaService = mock(MediaService.class);
         carMediaRepository = mock(CarMediaRepository.class);
         carService = new CarService(
-                null, null, null, null,
+                null, null, null,
                 carMediaRepository, mediaService, null, null, null, null, null, null
         );
         when(carMediaRepository.save(any(CarMedia.class))).thenAnswer(inv -> inv.getArgument(0));

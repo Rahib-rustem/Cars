@@ -112,7 +112,7 @@ const az: InfoPageContentMap = {
             id: 'inquiry',
             question: 'Satıcıya necə mesaj göndərə bilərəm?',
             answer:
-              'Elan səhifəsində «Mesaj» düyməsini istifadə edin. Gündə 5 sorğu göndərə bilərsiniz. Satıcı panelində cavab görünəcək.',
+              'Elan səhifəsində «Zəng et» və ya «WhatsApp» düyməsindən istifadə edin. WhatsApp keçidi avtomobilin adı və elan linki ilə hazır mesaj açır.',
           },
           {
             id: 'otp',

@@ -22,6 +22,8 @@ class SalonProfileData {
 
     this.description,
 
+    this.tagline,
+
     this.logoUrl,
 
     this.coverPhotoUrl,
@@ -64,6 +66,9 @@ class SalonProfileData {
 
   @JsonKey(name: r'description', required: false, includeIfNull: false)
   final String? description;
+
+  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
+  final String? tagline;
 
   @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
   final String? logoUrl;
@@ -125,6 +130,7 @@ class SalonProfileData {
       other is SalonProfileData &&
           other.companyName == companyName &&
           other.description == description &&
+          other.tagline == tagline &&
           other.logoUrl == logoUrl &&
           other.coverPhotoUrl == coverPhotoUrl &&
           other.coverPhotoUrls == coverPhotoUrls &&
@@ -148,6 +154,7 @@ class SalonProfileData {
   int get hashCode =>
       companyName.hashCode +
       description.hashCode +
+      tagline.hashCode +
       logoUrl.hashCode +
       coverPhotoUrl.hashCode +
       coverPhotoUrls.hashCode +

@@ -103,6 +103,8 @@ class CarResponse {
 
     this.availableByOrder,
 
+    this.customsIncluded,
+
     this.creditAvailable,
 
     this.creditRate,
@@ -130,6 +132,8 @@ class CarResponse {
     this.dealerSlug,
 
     this.dealerVerified,
+
+    this.dealerOfficialRepresentative,
 
     this.dealerPhone,
 
@@ -272,6 +276,9 @@ class CarResponse {
   @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
   final bool? availableByOrder;
 
+  @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
+  final bool? customsIncluded;
+
   @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
   final bool? creditAvailable;
 
@@ -313,6 +320,13 @@ class CarResponse {
 
   @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
   final bool? dealerVerified;
+
+  @JsonKey(
+    name: r'dealerOfficialRepresentative',
+    required: false,
+    includeIfNull: false,
+  )
+  final bool? dealerOfficialRepresentative;
 
   @JsonKey(name: r'dealerPhone', required: false, includeIfNull: false)
   final String? dealerPhone;
@@ -381,6 +395,7 @@ class CarResponse {
           other.hasShowroom == hasShowroom &&
           other.vinVerified == vinVerified &&
           other.availableByOrder == availableByOrder &&
+          other.customsIncluded == customsIncluded &&
           other.creditAvailable == creditAvailable &&
           other.creditRate == creditRate &&
           other.barterPossible == barterPossible &&
@@ -395,6 +410,7 @@ class CarResponse {
           other.dealerName == dealerName &&
           other.dealerSlug == dealerSlug &&
           other.dealerVerified == dealerVerified &&
+          other.dealerOfficialRepresentative == dealerOfficialRepresentative &&
           other.dealerPhone == dealerPhone &&
           other.ownerId == ownerId &&
           other.ownerName == ownerName &&
@@ -447,6 +463,7 @@ class CarResponse {
       hasShowroom.hashCode +
       vinVerified.hashCode +
       availableByOrder.hashCode +
+      customsIncluded.hashCode +
       creditAvailable.hashCode +
       creditRate.hashCode +
       barterPossible.hashCode +
@@ -461,6 +478,7 @@ class CarResponse {
       dealerName.hashCode +
       dealerSlug.hashCode +
       dealerVerified.hashCode +
+      dealerOfficialRepresentative.hashCode +
       dealerPhone.hashCode +
       ownerId.hashCode +
       ownerName.hashCode +

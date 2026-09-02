@@ -2,19 +2,18 @@
 
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Alert, Button, Card, CardBody, Input, Skeleton, Tabs, Textarea } from '@/design-system';
-import { FileUpload } from '@cars/ui/file-upload';
+import { Alert, Button, Card, CardBody, Checkbox, Input, RadioGroup, RadioGroupItem, Skeleton, Textarea } from '@/design-system';
 import { CheckCircleIcon, ClockIcon, XCircleIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { AsyncStatus, type DealerBusinessType, type ImporterApplication } from '@cars/types';
+import { AsyncStatus, type ImporterApplication } from '@cars/types';
 import { dashboardApi } from '../services/dashboardApi';
 import { authApi } from '@/modules/auth/services/authApi';
 import { getApiErrorMessage } from '@cars/shared/errors';
-import { validateBusinessDocumentFile } from '@cars/shared/media';
-import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
-import { MakeMultiChipPicker } from '../components/MakeMultiChipPicker';
+import { isValidOptionalEmail } from '../components/create-listing/listingFormSchema';
 import { displayEmail } from '@/shared/utils/otpEmail';
+import { formatAzPhoneDisplay, normalizeAzPhone, parseAzPhoneInput } from '@/shared/utils/azPhone';
+import axios from 'axios';
 
 interface BusinessApplicationViewProps {
   embedded?: boolean;
@@ -58,7 +57,7 @@ function StatusPanel({
   );
 }
 
-/** Mirrors the real form's shape (tabs, 2 paired rows, notes, upload) — no title when embedded. */
+/** Mirrors the real form's shape (activity, company rows, notes, contact) — no title when embedded. */
 function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
   return (
     <div className="mx-auto max-w-2xl space-y-6" aria-busy="true" aria-live="polite">
@@ -70,10 +69,6 @@ function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
       )}
       <Card>
         <CardBody className="space-y-5">
-          <div className="flex gap-2">
-            <Skeleton className="h-9 w-28 rounded-full" />
-            <Skeleton className="h-9 w-28 rounded-full" />
-          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <Skeleton className="h-11 w-full rounded-xl" />
             <Skeleton className="h-11 w-full rounded-xl" />
@@ -83,7 +78,7 @@ function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
             <Skeleton className="h-11 w-full rounded-xl" />
           </div>
           <Skeleton className="h-28 w-full rounded-xl" />
-          <Skeleton className="h-32 w-full rounded-xl" />
+          <Skeleton className="h-11 w-full rounded-xl" />
         </CardBody>
       </Card>
     </div>
@@ -94,7 +89,8 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
   const { t } = useI18n();
   const { user, login, patchUser } = useAuth();
   const [application, setApplication] = useState<ImporterApplication | null>(null);
-  const [businessType, setBusinessType] = useState<DealerBusinessType>('SHOWROOM');
+  const [officialRequested, setOfficialRequested] = useState(false);
+  const [operatesSalon, setOperatesSalon] = useState<boolean | null>(null);
   const [companyName, setCompanyName] = useState('');
   const [taxId, setTaxId] = useState('');
   const [website, setWebsite] = useState('');
@@ -102,8 +98,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
-  const [makes, setMakes] = useState<string[]>([]);
-  const [documents, setDocuments] = useState<string[]>([]);
+  const [whatsapp, setWhatsapp] = useState('');
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -119,22 +114,49 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
   }, [user?.firstName, user?.lastName, user?.email]);
 
   useEffect(() => {
-    dashboardApi.getImporterApplication()
-      .then((current) => {
+    let cancelled = false;
+    async function load() {
+      try {
+        const current = await dashboardApi.getImporterApplication();
+        if (cancelled) return;
         setApplication(current);
         if (current) {
-          setBusinessType(current.businessType);
+          setOfficialRequested(Boolean(current.officialRequested));
+          setOperatesSalon(
+            current.operatesSalon != null
+              ? current.operatesSalon
+              : current.businessType !== 'IMPORTER',
+          );
           setCompanyName(current.companyName);
           setTaxId(current.taxId ?? '');
           setWebsite(current.website ?? '');
           setNotes(current.notes ?? '');
-          setMakes(current.makes);
-          setDocuments(current.documents);
+          setWhatsapp(current.whatsapp ?? '');
         }
-      })
-      .catch((err: unknown) => setError(getApiErrorMessage(err, t('common.error'), t)))
-      .finally(() => setInitialLoading(false));
-  }, [t]);
+      } catch (err: unknown) {
+        if (cancelled) return;
+        const forbidden = axios.isAxiosError(err) && err.response?.status === 403;
+        if (forbidden) {
+          try {
+            const me = await authApi.me();
+            if (me.userId) login(me);
+            const current = await dashboardApi.getImporterApplication();
+            if (cancelled) return;
+            setApplication(current);
+            return;
+          } catch {
+            setError(t('business.session.wrongAccount'));
+            return;
+          }
+        }
+        setError(getApiErrorMessage(err, t('common.error'), t));
+      } finally {
+        if (!cancelled) setInitialLoading(false);
+      }
+    }
+    void load();
+    return () => { cancelled = true; };
+  }, [t, login]);
 
   // After admin approval, refresh JWT/session so dashboard access works without re-login.
   useEffect(() => {
@@ -151,7 +173,6 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
     return () => { cancelled = true; };
   }, [application?.status, user?.role, user?.dealerId, login]);
 
-  const isImporter = businessType === 'IMPORTER';
   const pending = application?.status === 'PENDING';
   const approved = application?.status === 'APPROVED';
   const rejected = application?.status === 'REJECTED';
@@ -167,11 +188,13 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
     if (!firstName.trim()) errors.firstName = required;
     if (!lastName.trim()) errors.lastName = required;
     if (!email.trim()) errors.email = required;
+    else if (!isValidOptionalEmail(email)) errors.email = t('error.validation.email');
     if (!companyName.trim()) errors.companyName = required;
     if (!taxId.trim()) errors.taxId = required;
     if (!notes.trim()) errors.notes = required;
-    if (isImporter && makes.length === 0) errors.makes = required;
-    if (documents.length === 0) errors.documents = required;
+    if (operatesSalon == null) errors.operatesSalon = required;
+    if (!whatsapp.trim()) errors.whatsapp = required;
+    else if (!normalizeAzPhone(whatsapp)) errors.whatsapp = t('listing.validation.contactPhone');
     return errors;
   }
 
@@ -183,7 +206,9 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
       // which one, especially when it's below the fold.
       requestAnimationFrame(() => {
         const firstInvalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
-        firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (typeof firstInvalid?.scrollIntoView === 'function') {
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
         firstInvalid?.focus();
       });
       return;
@@ -201,9 +226,12 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
         taxId: taxId.trim(),
         website: website.trim() || undefined,
         notes: notes.trim(),
-        businessType,
-        makes,
-        documents,
+        businessType: 'SHOWROOM',
+        officialRequested,
+        operatesSalon: operatesSalon === true,
+        makes: [],
+        whatsapp: normalizeAzPhone(whatsapp),
+        documents: [],
       });
       setApplication(saved);
       setJustSubmitted(true);
@@ -213,13 +241,6 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
       setError(getApiErrorMessage(err, t('common.error'), t));
       setStatus(AsyncStatus.ERROR);
     }
-  }
-
-  async function uploadDocument(file: File): Promise<string> {
-    const validation = validateBusinessDocumentFile(file);
-    if (!validation.ok) throw new Error(t('importer.documents.error.type'));
-    const mediaType = file.type === 'application/pdf' ? 'DOCUMENT' : 'IMAGE';
-    return uploadFileViaPresign(file, mediaType);
   }
 
   if (initialLoading) {
@@ -248,31 +269,17 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
         />
       ) : null}
 
-      {approved && !isImporter ? (
+      {approved ? (
         <StatusPanel
           tone="approved"
           icon={<CheckCircleIcon size={22} />}
           title={t('business.status.approved.showroom.title')}
           description={t('business.status.approved.showroom.desc')}
-          action={(
+          action={user?.role === 'DEALER' ? (
             <Button asChild size="sm">
               <Link href="/dashboard/verification">{t('business.status.approved.showroom.cta')}</Link>
             </Button>
-          )}
-        />
-      ) : null}
-
-      {approved && isImporter ? (
-        <StatusPanel
-          tone="approved"
-          icon={<CheckCircleIcon size={22} />}
-          title={t('business.status.approved.importer.title')}
-          description={t('business.status.approved.importer.desc')}
-          action={(
-            <Button asChild size="sm">
-              <Link href="/dashboard">{t('business.status.approved.importer.cta')}</Link>
-            </Button>
-          )}
+          ) : undefined}
         />
       ) : null}
 
@@ -304,20 +311,36 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
       <Card>
         <CardBody className="space-y-4">
           {!alreadyADealer && (
-            <div>
-              <Tabs
-                tabs={[
-                  { key: 'SHOWROOM', label: t('business.type.showroom') },
-                  { key: 'IMPORTER', label: t('business.type.importer') },
-                ]}
-                active={businessType}
-                onChange={(key) => {
-                  if (!locked) setBusinessType(key as DealerBusinessType);
-                }}
-              />
-              <p className="mt-2 text-xs text-gray-500">
-                {isImporter ? t('business.importer.desc') : t('business.showroom.desc')}
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-gray-700">
+                {t('business.activity.label')}
+                <span className="ml-1 text-red-500">*</span>
               </p>
+              <p className="text-xs text-gray-500">{t('business.activity.hint')}</p>
+              <RadioGroup
+                name="operatesSalon"
+                value={operatesSalon == null ? '' : operatesSalon ? 'yes' : 'no'}
+                disabled={locked}
+                aria-invalid={Boolean(fieldErrors.operatesSalon) || undefined}
+                onValueChange={(value) => {
+                  setOperatesSalon(value === 'yes');
+                  setFieldErrors((prev) => ({ ...prev, operatesSalon: '' }));
+                }}
+              >
+                <RadioGroupItem value="yes" label={t('business.activity.salon')} />
+                <RadioGroupItem value="no" label={t('business.activity.noSalon')} />
+              </RadioGroup>
+              {fieldErrors.operatesSalon ? (
+                <p className="text-xs text-red-600">{fieldErrors.operatesSalon}</p>
+              ) : null}
+              <p className="text-sm text-gray-600">{t('business.showroom.desc')}</p>
+              <Checkbox
+                checked={officialRequested}
+                disabled={locked}
+                onChange={(event) => setOfficialRequested(event.target.checked)}
+                label={t('business.official.checkbox')}
+              />
+              <p className="text-xs text-gray-500">{t('business.official.hint')}</p>
             </div>
           )}
           <div className="grid gap-4 sm:grid-cols-2">
@@ -367,53 +390,6 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
             />
             <p className="text-xs text-gray-500">{t('importer.notesHint')}</p>
           </div>
-          <div className="space-y-1">
-            <MakeMultiChipPicker
-              value={makes}
-              onChange={(value) => {
-                setMakes(value);
-                setFieldErrors((prev) => ({ ...prev, makes: '' }));
-              }}
-              disabled={locked}
-            />
-            {!isImporter && (
-              <p className="text-xs text-gray-500">{t('business.makesOptionalHint')}</p>
-            )}
-            {fieldErrors.makes ? <p className="text-xs text-red-600">{fieldErrors.makes}</p> : null}
-          </div>
-          <div className="space-y-2">
-            <p className="text-sm font-medium text-gray-700">
-              {t('importer.documents')}
-              <span className="ml-1 text-red-500">*</span>
-            </p>
-            <p className="text-xs text-gray-500">{t('importer.documentsHint')}</p>
-            <FileUpload
-              multiple
-              maxFiles={8}
-              accept="image/jpeg,image/png,image/webp,application/pdf"
-              value={documents}
-              onChange={(value) => {
-                setDocuments(Array.isArray(value) ? value : value ? [value] : []);
-                setFieldErrors((prev) => ({ ...prev, documents: '' }));
-              }}
-              onUploadFile={uploadDocument}
-              onImportUrl={(url) => importMediaFromUrl(url)}
-              disabled={locked}
-              labels={{
-                dropHint: t('fileUpload.dropHint'),
-                browse: t('fileUpload.browse'),
-                orPasteUrl: t('fileUpload.orPasteUrl'),
-                urlPlaceholder: t('fileUpload.urlPlaceholder'),
-                addUrl: t('fileUpload.addUrl'),
-                uploading: t('fileUpload.uploading'),
-                remove: t('action.delete'),
-                maxReached: t('fileUpload.maxReached'),
-                invalidUrl: t('fileUpload.invalidUrl'),
-              }}
-              onError={setError}
-            />
-            {fieldErrors.documents ? <p className="text-xs text-red-600">{fieldErrors.documents}</p> : null}
-          </div>
           <div className="space-y-3 border-t border-gray-100 pt-4">
             <h3 className="text-sm font-semibold text-gray-900">{t('business.contactPerson')}</h3>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -450,6 +426,22 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                 disabled={locked}
                 required
                 error={fieldErrors.email}
+              />
+              <Input
+                label={t('importer.whatsapp')}
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel-national"
+                placeholder={t('auth.phone.placeholder')}
+                hint={t('importer.whatsappHint')}
+                value={formatAzPhoneDisplay(whatsapp)}
+                onChange={(event) => {
+                  setWhatsapp(parseAzPhoneInput(event.target.value));
+                  setFieldErrors((prev) => ({ ...prev, whatsapp: '' }));
+                }}
+                disabled={locked}
+                required
+                error={fieldErrors.whatsapp}
               />
             </div>
           </div>

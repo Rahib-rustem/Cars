@@ -59,6 +59,7 @@ final class DealerRepositoryImpl implements DealerRepository {
       companyName: source.companyName?.trim() ?? '',
       slug: source.slug ?? '',
       businessType: source.businessType,
+      tagline: source.tagline,
       logoUrl: source.logoUrl,
       address: source.address,
       city: source.city,
@@ -76,6 +77,7 @@ final class DealerRepositoryImpl implements DealerRepository {
       slug: source.slug ?? '',
       businessType: source.businessType,
       description: source.description,
+      tagline: source.tagline,
       logoUrl: source.logoUrl,
       coverPhotoUrl: source.coverPhotoUrl,
       address: source.address,
@@ -85,6 +87,7 @@ final class DealerRepositoryImpl implements DealerRepository {
       whatsapp: source.whatsapp,
       workingHours: source.workingHours,
       verified: source.verified ?? false,
+      officialRepresentative: source.officialRepresentative ?? false,
       activeListingCount: source.activeListingCount ?? 0,
     );
   }

@@ -4,6 +4,8 @@ enum ListingMileageUnit { km, mi }
 
 enum ListingCondition { newVehicle, used, certifiedPreOwned }
 
+const Object _unset = Object();
+
 final class ListingCommercialDetails {
   const ListingCommercialDetails({
     this.price = '',
@@ -12,6 +14,7 @@ final class ListingCommercialDetails {
     this.mileageUnit = ListingMileageUnit.km,
     this.condition,
     this.availableByOrder = false,
+    this.customsIncluded,
     this.barterPossible = false,
     this.creditAvailable = false,
   });
@@ -22,12 +25,14 @@ final class ListingCommercialDetails {
   final ListingMileageUnit mileageUnit;
   final ListingCondition? condition;
   final bool availableByOrder;
+  final bool? customsIncluded;
   final bool barterPossible;
   final bool creditAvailable;
 
   bool get isValid {
     final parsedPrice = double.tryParse(price.replaceAll(',', '.'));
     final parsedMileage = int.tryParse(mileage);
+    if (availableByOrder && customsIncluded == null) return false;
     return parsedPrice != null &&
         parsedPrice > 0 &&
         parsedMileage != null &&
@@ -42,6 +47,7 @@ final class ListingCommercialDetails {
     ListingMileageUnit? mileageUnit,
     ListingCondition? condition,
     bool? availableByOrder,
+    Object? customsIncluded = _unset,
     bool? barterPossible,
     bool? creditAvailable,
   }) => ListingCommercialDetails(
@@ -51,6 +57,9 @@ final class ListingCommercialDetails {
     mileageUnit: mileageUnit ?? this.mileageUnit,
     condition: condition ?? this.condition,
     availableByOrder: availableByOrder ?? this.availableByOrder,
+    customsIncluded: identical(customsIncluded, _unset)
+        ? this.customsIncluded
+        : customsIncluded as bool?,
     barterPossible: barterPossible ?? this.barterPossible,
     creditAvailable: creditAvailable ?? this.creditAvailable,
   );
@@ -62,6 +71,7 @@ final class ListingCommercialDetails {
     'mileageUnit': mileageUnit.name,
     'condition': condition?.name,
     'availableByOrder': availableByOrder,
+    'customsIncluded': customsIncluded,
     'barterPossible': barterPossible,
     'creditAvailable': creditAvailable,
   };
@@ -81,6 +91,7 @@ final class ListingCommercialDetails {
           _ => null,
         },
         availableByOrder: json['availableByOrder'] as bool? ?? false,
+        customsIncluded: json['customsIncluded'] as bool?,
         barterPossible: json['barterPossible'] as bool? ?? false,
         creditAvailable: json['creditAvailable'] as bool? ?? false,
       );

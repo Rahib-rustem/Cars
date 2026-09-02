@@ -19,6 +19,7 @@ import 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
 import 'package:avtoline_mobile_api/src/model/media_item.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_account_delete_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_catalog_config_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_listing_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_media_response.dart';
@@ -144,6 +145,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'MobileAppConfigResponse':
       return MobileAppConfigResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MobileCatalogConfigResponse':
+      return MobileCatalogConfigResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MobileCatalogDetailResponse':
       return MobileCatalogDetailResponse.fromJson(value as Map<String, dynamic>)

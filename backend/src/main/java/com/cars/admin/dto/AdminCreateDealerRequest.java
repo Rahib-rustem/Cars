@@ -37,4 +37,6 @@ public class AdminCreateDealerRequest {
 
     @Size(max = 500, message = ValidationMessages.SIZE_MAX)
     private String address;
+
+    private Boolean officialRepresentative;
 }

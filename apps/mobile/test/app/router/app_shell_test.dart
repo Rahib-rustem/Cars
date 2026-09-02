@@ -107,20 +107,20 @@ void main() {
     },
   );
 
-  testWidgets(
-    'a signed-in session sees all five destinations and can switch branches',
-    (tester) async {
-      await pumpShell(tester, authenticated: true);
+  testWidgets('a signed-in session sees four destinations without Messages', (
+    tester,
+  ) async {
+    await pumpShell(tester, authenticated: true);
 
-      expect(find.byIcon(Icons.message_outlined), findsOneWidget);
-      expect(find.byIcon(Icons.person_outline), findsOneWidget);
+    expect(find.byType(NavigationDestination), findsNWidgets(4));
+    expect(find.byIcon(Icons.message_outlined), findsNothing);
+    expect(find.byIcon(Icons.person_outline), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.directions_car_outlined));
-      await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.directions_car_outlined));
+    await tester.pumpAndSettle();
 
-      expect(find.byType(_Catalog), findsOneWidget);
-    },
-  );
+    expect(find.byType(_Catalog), findsOneWidget);
+  });
 
   testWidgets(
     'signing out while on a now-hidden branch falls back to Home in the '
@@ -132,41 +132,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(_Home), findsOneWidget);
-    },
-  );
-
-  testWidgets(
-    'unread inquiries show the exact count on the Sorğular icon before it '
-    'has been opened',
-    (tester) async {
-      await pumpShell(tester, authenticated: true, unreadCount: 3);
-
-      expect(find.byType(Badge), findsOneWidget);
-      expect(find.text('3'), findsOneWidget);
-    },
-  );
-
-  testWidgets(
-    'opening Sorğular quiets the count down to a plain dot',
-    (tester) async {
-      await pumpShell(tester, authenticated: true, unreadCount: 3);
-      expect(find.text('3'), findsOneWidget);
-
-      await tester.tap(find.byIcon(Icons.message_outlined));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(_Inquiries), findsOneWidget);
-      expect(find.byType(Badge), findsOneWidget);
-      expect(find.text('3'), findsNothing);
-    },
-  );
-
-  testWidgets(
-    'no unread inquiries means no badge at all',
-    (tester) async {
-      await pumpShell(tester, authenticated: true, unreadCount: 0);
-
-      expect(find.byType(Badge), findsNothing);
     },
   );
 }
@@ -184,7 +149,8 @@ class _FakeInquiriesRepository implements InquiriesRepository {
       throw UnimplementedError();
 
   @override
-  Future<Result<InquiryThread>> getInquiry(int id) => throw UnimplementedError();
+  Future<Result<InquiryThread>> getInquiry(int id) =>
+      throw UnimplementedError();
 
   @override
   Future<Result<InquiryThread>> sendMessage(

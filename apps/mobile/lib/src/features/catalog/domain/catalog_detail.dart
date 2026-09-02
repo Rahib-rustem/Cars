@@ -29,6 +29,7 @@ final class CatalogDetail {
     this.forParts = false,
     this.vinVerified = false,
     this.availableByOrder = false,
+    this.customsIncluded,
     this.creditAvailable = false,
     this.barterPossible = false,
     this.sellerType,
@@ -39,6 +40,9 @@ final class CatalogDetail {
     this.dealerName,
     this.dealerSlug,
     this.dealerVerified = false,
+    this.dealerOfficialRepresentative = false,
+    this.isOfficial = false,
+    this.hasShowroom = false,
     this.contactName,
     this.ownerName,
     this.slug,
@@ -72,6 +76,7 @@ final class CatalogDetail {
   final bool forParts;
   final bool vinVerified;
   final bool availableByOrder;
+  final bool? customsIncluded;
   final bool creditAvailable;
   final bool barterPossible;
   final String? sellerType;
@@ -82,6 +87,9 @@ final class CatalogDetail {
   final String? dealerName;
   final String? dealerSlug;
   final bool dealerVerified;
+  final bool dealerOfficialRepresentative;
+  final bool isOfficial;
+  final bool hasShowroom;
   final String? contactName;
   final String? ownerName;
   final String? slug;

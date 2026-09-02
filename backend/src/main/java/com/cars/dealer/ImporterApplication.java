@@ -44,6 +44,9 @@ public class ImporterApplication {
     private String website;
     @Column(length = 150)
     private String contactPersonName;
+    /** Applicant WhatsApp, stored E.164 (+994XXXXXXXXX). */
+    @Column(length = 20)
+    private String whatsapp;
     @Column(columnDefinition = "TEXT")
     private String notes;
 
@@ -57,7 +60,15 @@ public class ImporterApplication {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private DealerBusinessType businessType = DealerBusinessType.IMPORTER;
+    private DealerBusinessType businessType = DealerBusinessType.SHOWROOM;
+
+    /** Applicant asked to be an official representative for the submitted makes. */
+    @Column(name = "official_requested", nullable = false)
+    private boolean officialRequested = false;
+
+    /** Optional physical location. Does not gate the Salon listing chip. */
+    @Column(name = "operates_salon", nullable = false)
+    private boolean operatesSalon = true;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

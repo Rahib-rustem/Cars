@@ -1,0 +1,43 @@
+---
+description: Restart local dev apps after making app/runtime changes
+alwaysApply: true
+---
+
+# Restart after app changes
+
+After editing code that affects runtime behaviour (backend, public, admin, or mobile app), **restart the affected local dev process** before calling the task done or reporting results to the user.
+
+## When to restart
+
+- Backend Java/Spring changes → restart backend (or full `npm run dev`)
+- Public/admin Next/Vite changes → restart or rely on HMR only when the change is hot-reload safe; **restart when unsure** (env, server components, middleware, shared packages)
+- Mobile Flutter changes → hot restart / re-run the app (`R` in `flutter run`, or restart the simulator session)
+- Shared package changes used at runtime (`@cars/shared`, `@cars/ui`, `@cars/types`) → restart consuming apps
+
+## How (this repo)
+
+**Only one `npm run dev` at a time.** A second restart runs `dev:kill-ports` (`kill -9` on 8080/3000/3001) and will SIGKILL the first stack — `concurrently --kill-others-on-fail` then tears down backend/public too (exit 137).
+
+Before starting dev:
+
+1. Check ports: `lsof -i :8080 -i :3000 -i :3001`
+2. If the user's terminal already runs `npm run dev`, **do not** start another in background — ask them to `Ctrl+C` and rerun there, **or** kill that session first, then start exactly one stack.
+
+```bash
+# Full stack (backend + public + admin + Flutter dev app when a device/simulator is available)
+npm run dev:kill-ports && npm run dev
+
+# Web only — no Flutter (CI, or when DEV_MOBILE=0)
+npm run dev:web
+
+# Flutter only (backend already running)
+npm run dev:mobile
+```
+
+**Mobile with `npm run dev`:** the `mobile` process runs `scripts/dev-mobile.sh` — it stops any prior `flutter run … main_dev.dart`, picks `FLUTTER_DEVICE` or the first booted iOS/Android simulator (opens Simulator on macOS if needed), then `flutter run --flavor dev`. Skip with `DEV_MOBILE=0 npm run dev`. Physical device on LAN: `API_HOST=192.168.x.x npm run dev`.
+
+## Agent behaviour
+
+- Do this **at the end of each app-related task**, not only when the user asks.
+- Briefly tell the user the stack was restarted (or which app was restarted).
+- Do not skip restart in favour of “tests passed” alone when runtime verification matters.

@@ -91,7 +91,7 @@ class CatalogSkeleton extends StatelessWidget {
             crossAxisCount: columns,
             mainAxisSpacing: AppSpacing.md,
             crossAxisSpacing: AppSpacing.md,
-            mainAxisExtent: width >= 700 ? 270 : 238,
+            mainAxisExtent: width >= 700 ? 278 : 248,
           ),
           itemBuilder: (context, index) => const CatalogSkeletonCard(),
         );

@@ -1,6 +1,7 @@
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
@@ -13,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../test_support/catalog_repository_vehicle_search_stubs.dart';
+
 /// The sheet only exists to build one CatalogFilter — every case here opens
 /// it, drives an interaction, taps Apply, and asserts on the exact filter
 /// that came back, since a wrong field or an inverted boolean here silently
@@ -21,11 +24,17 @@ import 'package:flutter_test/flutter_test.dart';
 /// surface once every field is present, same as a real phone — scroll to
 /// a target before tapping it instead of assuming it's already on-screen.
 Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
-  await tester.dragUntilVisible(
-    finder,
-    find.byType(Scrollable).first,
-    const Offset(0, -200),
-  );
+  await tester.pumpAndSettle();
+  final scrollables = find.byType(Scrollable);
+  if (scrollables.evaluate().isNotEmpty) {
+    await tester.dragUntilVisible(
+      finder,
+      scrollables.first,
+      const Offset(0, -200),
+    );
+  } else {
+    await tester.ensureVisible(finder);
+  }
   await tester.pumpAndSettle();
   await tester.tap(finder);
 }
@@ -36,8 +45,7 @@ void main() {
     required CatalogRepository repository,
     required Future<void> Function(WidgetTester tester) interact,
     CatalogFilter initial = const CatalogFilter(),
-    // The Clear button already pops the sheet with its result — pressing
-    // Apply afterwards would tap a widget that no longer exists.
+    bool openAdvanced = false,
     bool tapApply = true,
   }) async {
     CatalogFilter? result;
@@ -49,7 +57,12 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [catalogRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          catalogRepositoryProvider.overrideWithValue(repository),
+          catalogConfigProvider.overrideWith(
+            (ref) async => const CatalogConfig.fallback(),
+          ),
+        ],
         child: MaterialApp(
           locale: const Locale('az'),
           theme: AppTheme.light(),
@@ -77,11 +90,10 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    // Most cases below target tech/history/other fields, which live behind
-    // the "Ətraflı axtarış" (advanced search) toggle and aren't in the tree
-    // until it's opened — mirrors web's collapsed-by-default advanced panel.
-    await _tapVisible(tester, find.text('Ətraflı axtarış'));
-    await tester.pumpAndSettle();
+    if (openAdvanced) {
+      await _tapVisible(tester, find.text('Ətraflı axtarış'));
+      await tester.pumpAndSettle();
+    }
     await interact(tester);
     if (tapApply) {
       await _tapVisible(tester, find.text('Axtar'));
@@ -102,12 +114,13 @@ void main() {
   );
 
   testWidgets(
-    "the no-hit/no-painted/no-for-parts chips mean the field must be false, "
+    'the no-hit/no-painted/no-for-parts chips mean the field must be false, '
     'not true — tapping them narrows to accident-free listings',
     (tester) async {
       final filter = await openAndApply(
         tester,
         repository: _FakeCatalogRepository(richMeta),
+        openAdvanced: true,
         interact: (tester) async {
           await _tapVisible(tester, find.text('Zərbəsiz'));
           await _tapVisible(tester, find.text('Rənglənməmiş'));
@@ -134,6 +147,7 @@ void main() {
       final filter = await openAndApply(
         tester,
         repository: _FakeCatalogRepository(richMeta),
+        openAdvanced: true,
         interact: (tester) async =>
             _tapVisible(tester, find.text('VIN təsdiqlənib')),
       );
@@ -148,6 +162,7 @@ void main() {
     final filter = await openAndApply(
       tester,
       repository: _FakeCatalogRepository(richMeta),
+      openAdvanced: true,
       interact: (tester) async {
         await _tapVisible(tester, find.text('Zərbəsiz'));
         await tester.pump();
@@ -189,6 +204,7 @@ void main() {
     final filter = await openAndApply(
       tester,
       repository: _FakeCatalogRepository(richMeta),
+      openAdvanced: true,
       interact: (tester) async => _tapVisible(tester, find.text('Salon')),
     );
 
@@ -201,6 +217,7 @@ void main() {
     final filter = await openAndApply(
       tester,
       repository: _FakeCatalogRepository(richMeta),
+      openAdvanced: true,
       interact: (tester) async {
         await _tapVisible(tester, find.text('Kondisioner'));
         await _tapVisible(tester, find.text('Dəri salon'));
@@ -217,6 +234,7 @@ void main() {
     final filter = await openAndApply(
       tester,
       repository: _FakeCatalogRepository(richMeta),
+      openAdvanced: true,
       interact: (tester) async {
         await tester.enterText(
           find.widgetWithText(TextField, 'min').first,
@@ -288,6 +306,9 @@ void main() {
             catalogRepositoryProvider.overrideWithValue(
               _FakeCatalogRepository(richMeta),
             ),
+            catalogConfigProvider.overrideWith(
+              (ref) async => const CatalogConfig.fallback(),
+            ),
           ],
           child: MaterialApp(
             locale: const Locale('az'),
@@ -303,40 +324,59 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('VIN təsdiqlənib'), findsNothing);
+      expect(find.byKey(const Key('catalogFilterListingId')), findsNothing);
       expect(find.text('Ətraflı axtarış'), findsOneWidget);
 
       await _tapVisible(tester, find.text('Ətraflı axtarış'));
       await tester.pumpAndSettle();
 
       expect(find.text('VIN təsdiqlənib'), findsOneWidget);
+      expect(find.byKey(const Key('catalogFilterListingId')), findsOneWidget);
       expect(find.text('Ətraflı axtarış'), findsNothing);
 
       await _tapVisible(tester, find.text('Yığcam göstər'));
       await tester.pumpAndSettle();
 
-      expect(find.text('VIN təsdiqlənib'), findsNothing);
+      expect(find.byKey(const Key('catalogFilterListingId')), findsNothing);
       expect(find.text('Ətraflı axtarış'), findsOneWidget);
     },
   );
 
-  testWidgets('clear resets to an entirely empty filter', (tester) async {
+  testWidgets('listing id filter parses into the applied filter', (tester) async {
+    final filter = await openAndApply(
+      tester,
+      repository: _FakeCatalogRepository(richMeta),
+      openAdvanced: true,
+      interact: (tester) async {
+        await tester.enterText(
+          find.byKey(const Key('catalogFilterListingId')),
+          '12345',
+        );
+      },
+    );
+
+    expect(filter?.id, 12345);
+  });
+
+  testWidgets('reset clears the form but keeps the sheet open', (tester) async {
     final filter = await openAndApply(
       tester,
       repository: _FakeCatalogRepository(richMeta),
       initial: const CatalogFilter(hasHit: false, creditAvailable: true),
       tapApply: false,
       interact: (tester) async {
-        await _tapVisible(tester, find.text('Təmizlə'));
+        await _tapVisible(tester, find.text('Sıfırla'));
       },
     );
 
-    expect(filter!.isEmpty, isTrue);
-    expect(filter.hasHit, isNull);
-    expect(filter.creditAvailable, isNull);
+    expect(filter, isNull);
+    expect(find.text('Filtrlər'), findsOneWidget);
   });
 }
 
-final class _FakeCatalogRepository implements CatalogRepository {
+final class _FakeCatalogRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   const _FakeCatalogRepository(this._meta);
 
   final CatalogMeta _meta;
@@ -369,4 +409,11 @@ final class _FakeCatalogRepository implements CatalogRepository {
   }) {
     throw UnimplementedError();
   }
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([
+        VehicleOption(id: 'Bakı', name: 'Bakı'),
+        VehicleOption(id: 'Gəncə', name: 'Gəncə'),
+      ]);
 }

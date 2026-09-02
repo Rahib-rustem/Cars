@@ -98,7 +98,7 @@ void main() {
     expect(find.text('Avtosalon'), findsOneWidget);
     expect(find.byIcon(Icons.verified), findsOneWidget);
     expect(
-      find.text('Avtosalon və ya İdxalçı olun'),
+      find.text('Avtosalon olun'),
       findsNothing,
       reason: 'must not invite an existing dealer to "become" a business',
     );
@@ -145,7 +145,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Avtosalon və ya İdxalçı olun'), findsOneWidget);
+    expect(find.text('Avtosalon olun'), findsOneWidget);
     expect(find.byIcon(Icons.storefront), findsNothing);
   });
 

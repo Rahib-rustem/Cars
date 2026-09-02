@@ -35,6 +35,10 @@ public class Dealer {
     @Column(length = 4000)
     private String description;
 
+    /** Optional one-line activity subtitle on the public dealer card. */
+    @Column(length = 80)
+    private String tagline;
+
     private String logoUrl;
     private String website;
     /** Primary/first location — mirrors addresses[0] for list cards & legacy clients. */
@@ -94,6 +98,16 @@ public class Dealer {
     @Column(name = "business_type", nullable = false)
     @Builder.Default
     private DealerBusinessType businessType = DealerBusinessType.SHOWROOM;
+
+    /** Official distributor / representative status. Stamps isOfficial = true on all in-stock listings. */
+    @Column(name = "official_representative", nullable = false)
+    @Builder.Default
+    private boolean officialRepresentative = false;
+
+    /** Optional physical location. Does not gate the Salon listing chip. */
+    @Column(name = "operates_salon", nullable = false)
+    @Builder.Default
+    private boolean operatesSalon = true;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "pending_profile", columnDefinition = "jsonb")

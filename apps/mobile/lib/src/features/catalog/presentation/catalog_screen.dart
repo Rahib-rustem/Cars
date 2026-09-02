@@ -11,6 +11,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_provid
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_sheet.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_chip_display.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_results_header.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
@@ -27,6 +28,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   @override
   void initState() {
     super.initState();
+    ref.read(catalogConfigProvider.future);
     _controller = CatalogController(ref.read(catalogRepositoryProvider))
       ..addListener(_refresh);
     _scrollController.addListener(_maybeLoadMore);
@@ -82,7 +84,9 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.catalogTitle)),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+      ),
       body: SafeArea(child: _body()),
       floatingActionButton: FloatingActionButton(
         onPressed: _createListing,
@@ -92,26 +96,76 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     );
   }
 
+  Widget _filterTriggerBar() {
+    final count = catalogFilterChipDisplays(
+      _controller.filter,
+      context.l10n,
+    ).length;
+    final label = count > 0
+        ? '${context.l10n.catalogFilter} ($count)'
+        : context.l10n.catalogFilter;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.xs,
+        AppSpacing.md,
+        AppSpacing.xs,
+      ),
+      child: OutlinedButton.icon(
+        onPressed: _openFilters,
+        icon: const Icon(Icons.tune, size: 18),
+        label: Text(label),
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(44),
+        ),
+      ),
+    );
+  }
+
   Widget _body() {
-    if (_controller.loading) return const CatalogSkeleton();
+    if (_controller.loading) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _filterTriggerBar(),
+          const Expanded(child: CatalogSkeleton()),
+        ],
+      );
+    }
     if (_controller.failure case final failure?) {
-      return CatalogMessage(
-        icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,
-        title: failure is NetworkFailure
-            ? context.l10n.catalogOfflineTitle
-            : context.l10n.catalogErrorTitle,
-        actionLabel: context.l10n.catalogRetry,
-        onAction: _controller.loadFirstPage,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _filterTriggerBar(),
+          Expanded(
+            child: CatalogMessage(
+              icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,
+              title: failure is NetworkFailure
+                  ? context.l10n.catalogOfflineTitle
+                  : context.l10n.catalogErrorTitle,
+              actionLabel: context.l10n.catalogRetry,
+              onAction: _controller.loadFirstPage,
+            ),
+          ),
+        ],
       );
     }
     final catalog = _controller.catalog;
     if (catalog == null || catalog.items.isEmpty) {
-      return CatalogMessage(
-        icon: Icons.directions_car_outlined,
-        title: context.l10n.catalogEmptyTitle,
-        description: context.l10n.catalogEmptyDescription,
-        actionLabel: context.l10n.catalogFilter,
-        onAction: _openFilters,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _filterTriggerBar(),
+          Expanded(
+            child: CatalogMessage(
+              icon: Icons.directions_car_outlined,
+              title: context.l10n.catalogEmptyTitle,
+              description: context.l10n.catalogEmptyDescription,
+              actionLabel: context.l10n.catalogFilter,
+              onAction: _openFilters,
+            ),
+          ),
+        ],
       );
     }
     return RefreshIndicator(
@@ -120,12 +174,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
+          SliverToBoxAdapter(child: _filterTriggerBar()),
           SliverToBoxAdapter(
             child: CatalogResultsHeader(
               totalItems: catalog.totalItems,
               filter: _controller.filter,
-              onFilter: _openFilters,
               onClear: _clearFilters,
+              onRemoveChip: _controller.applyFilter,
             ),
           ),
           if (_controller.partialFailure)
@@ -148,7 +203,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                     crossAxisCount: columns,
                     mainAxisSpacing: AppSpacing.md,
                     crossAxisSpacing: AppSpacing.md,
-                    mainAxisExtent: width >= 700 ? 270 : 238,
+                    mainAxisExtent: width >= 700 ? 278 : 248,
                   ),
                   itemBuilder: (context, index) => CatalogListingCard(
                     listing: catalog.items[index],

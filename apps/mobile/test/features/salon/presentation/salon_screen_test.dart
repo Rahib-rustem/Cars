@@ -136,6 +136,7 @@ void main() {
       await pump(tester, repository: _FakeRepository(response: salon()));
 
       expect(find.text('Şirkət adı'), findsOneWidget);
+      expect(find.text('Fəaliyyət sahəsi'), findsOneWidget);
       final submitButton = tester.widget<FilledButton>(
         find.widgetWithText(FilledButton, 'Təsdiqə göndər'),
       );

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import type { Car } from '@cars/types';
 import { CarIcon, VideoIcon } from '@cars/ui/icons';
 import {
-  formatPrice,
+  buildListingCardPriceRow,
   formatMileage,
   formatListingCardTime,
   formatListingTitle,
@@ -14,12 +14,14 @@ import {
   transmissionTypeKey,
   carListingSlug,
 } from '@cars/shared';
+import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
 import { ListingImageBadges } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { CarCardHoverVideo } from './CarCardHoverVideo';
+import { ListingCardPriceRow } from './ListingCardPriceRow';
 
 interface CarCardProps {
   car: Car;
@@ -73,6 +75,14 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
       )
     : null;
   const place = car.availableByOrder ? t('badge.order') : location;
+  const priceRow = buildListingCardPriceRow({
+    price: car.price,
+    priceCurrency: car.priceCurrency,
+    availableByOrder: car.availableByOrder,
+    orderListingsEnabled: PUBLIC_ORDER_LISTINGS_ENABLED,
+    approxAzn: (formatted) => t('car.price.approxAzn', { price: formatted }),
+    onRequestLabel: t('car.price.onRequest'),
+  });
 
   return (
     <article
@@ -130,9 +140,14 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
         </div>
 
         <div className="flex flex-1 flex-col px-2.5 py-2">
-          <p className="truncate text-base font-bold tabular-nums leading-tight text-gray-900">
-            {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
-          </p>
+          <div className="w-fit max-w-full self-start">
+            <ListingCardPriceRow
+              foreignAmount={priceRow?.foreignAmount}
+              foreignCurrency={priceRow?.foreignCurrency}
+              foreignIsApprox={priceRow?.foreignIsApprox}
+              primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
+            />
+          </div>
 
           <h2
             className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"

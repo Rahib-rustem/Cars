@@ -129,6 +129,8 @@ public class Car {
     private Boolean hasShowroom      = false;
     private Boolean vinVerified      = false;
     private Boolean availableByOrder = false;
+    /** True when a by-order price includes customs; false when the buyer pays extra. Null if not by-order or unknown. */
+    private Boolean customsIncluded;
     private Boolean creditAvailable  = false;
     private BigDecimal creditRate;
     private Boolean barterPossible   = false;

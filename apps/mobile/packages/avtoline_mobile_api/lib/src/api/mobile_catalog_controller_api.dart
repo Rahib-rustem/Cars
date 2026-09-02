@@ -10,6 +10,7 @@ import 'package:avtoline_mobile_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:avtoline_mobile_api/src/model/city_response.dart';
+import 'package:avtoline_mobile_api/src/model/mobile_catalog_config_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_detail_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_contact_phone_response.dart';
@@ -96,6 +97,75 @@ class MobileCatalogControllerApi {
     }
 
     return Response<List<CityResponse>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// config
+  ///
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [MobileCatalogConfigResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<MobileCatalogConfigResponse>> config({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mobile/v1/catalog/config';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    MobileCatalogConfigResponse? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              MobileCatalogConfigResponse,
+              MobileCatalogConfigResponse
+            >(rawData, 'MobileCatalogConfigResponse', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MobileCatalogConfigResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -320,8 +390,8 @@ class MobileCatalogControllerApi {
     bool? barterPossible,
     String? color,
     String? drivetrain,
-    int? engineSizeMin,
-    int? engineSizeMax,
+    String? engineSizeMin,
+    String? engineSizeMax,
     int? horsepowerMin,
     int? horsepowerMax,
     int? seats,
@@ -335,7 +405,7 @@ class MobileCatalogControllerApi {
     int? doors,
     String? sort,
     int? page = 0,
-    int? size = 20,
+    int? size = 12,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,

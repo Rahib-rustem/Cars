@@ -15,6 +15,7 @@ class MobileDealerProfileResponseTest {
                 .companyName("Avtoline Motors MMC")
                 .businessType(DealerBusinessType.IMPORTER)
                 .description("Rəsmi idxalçı")
+                .tagline("Avtomobil lizinqi")
                 .logoUrl("https://cdn/logo.png")
                 .coverPhotoUrl("https://cdn/cover.png")
                 .address("Nizami r., 6")
@@ -25,6 +26,7 @@ class MobileDealerProfileResponseTest {
                 .workingHours("Hər gün: 10:00-19:00")
                 .slug("avtoline-motors")
                 .verified(true)
+                .officialRepresentative(true)
                 .activeListingCount(8L)
                 .build();
 
@@ -33,6 +35,7 @@ class MobileDealerProfileResponseTest {
         assertThat(mapped.companyName()).isEqualTo("Avtoline Motors MMC");
         assertThat(mapped.businessType()).isEqualTo("IMPORTER");
         assertThat(mapped.description()).isEqualTo("Rəsmi idxalçı");
+        assertThat(mapped.tagline()).isEqualTo("Avtomobil lizinqi");
         assertThat(mapped.logoUrl()).isEqualTo("https://cdn/logo.png");
         assertThat(mapped.coverPhotoUrl()).isEqualTo("https://cdn/cover.png");
         assertThat(mapped.address()).isEqualTo("Nizami r., 6");
@@ -43,6 +46,7 @@ class MobileDealerProfileResponseTest {
         assertThat(mapped.workingHours()).isEqualTo("Hər gün: 10:00-19:00");
         assertThat(mapped.slug()).isEqualTo("avtoline-motors");
         assertThat(mapped.verified()).isTrue();
+        assertThat(mapped.officialRepresentative()).isTrue();
         assertThat(mapped.activeListingCount()).isEqualTo(8L);
     }
 
@@ -57,5 +61,7 @@ class MobileDealerProfileResponseTest {
         MobileDealerProfileResponse mapped = MobileDealerProfileResponse.from(source);
 
         assertThat(mapped.businessType()).isNull();
+        assertThat(mapped.tagline()).isNull();
+        assertThat(mapped.officialRepresentative()).isFalse();
     }
 }

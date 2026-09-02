@@ -37,13 +37,13 @@ public class DealerSalonService {
         return toSalonResponse(requireDealer(userId));
     }
 
-    /** Both a Showroom and an Importer are restricted to the specific makes they're
-     * admin-approved for (see CarService#validateByOrderListing) — submitted on the business
-     * application and auto-granted as an ORDER_LISTING brand authorization on approval. */
+    /** Makes previously auto-granted as ORDER_LISTING on a business application.
+     * Sifarişlə itself is no longer gated on this list (any live dealer may tick it);
+     * the endpoint remains for older clients that still query it. */
     @Transactional(readOnly = true)
     public List<String> getOrderEligibleMakes(Long userId) {
         Dealer dealer = requireDealer(userId);
-        if (dealer.getBusinessType() != DealerBusinessType.IMPORTER && !dealer.isSalonActive()) {
+        if (!dealer.isSalonActive()) {
             return List.of();
         }
         return dealerBrandAuthorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId()).stream()
@@ -120,7 +120,7 @@ public class DealerSalonService {
         ensureSlug(dealer);
         // flush before bulk car update — markShowroom clears the persistence context
         Dealer saved = dealerRepository.saveAndFlush(dealer);
-        carRepository.markShowroomForDealer(saved.getId());
+        syncListingShowroomFlags(saved);
         return toSalonResponse(saved);
     }
 
@@ -252,7 +252,7 @@ public class DealerSalonService {
             ensureSlug(dealer);
             Dealer saved = dealerRepository.saveAndFlush(dealer);
             if (saved.getSalonStatus() == SalonStatus.ACTIVE) {
-                carRepository.markShowroomForDealer(saved.getId());
+                syncListingShowroomFlags(saved);
             }
             notificationService.dealerProfileChangeApproved(saved.getUser().getId(), saved.getCompanyName());
             return toSalonResponse(saved);
@@ -302,7 +302,7 @@ public class DealerSalonService {
         if (activateImmediately) {
             dealer.setSalonStatus(SalonStatus.ACTIVE);
             dealerRepository.saveAndFlush(dealer);
-            carRepository.markShowroomForDealer(dealer.getId());
+            syncListingShowroomFlags(dealer);
         } else {
             dealer.setSalonStatus(SalonStatus.READY);
             dealerRepository.save(dealer);
@@ -324,6 +324,7 @@ public class DealerSalonService {
             dealer.setCompanyName(p.getCompanyName().trim());
         }
         if (p.getDescription() != null) dealer.setDescription(blankToNull(p.getDescription()));
+        if (p.getTagline() != null) dealer.setTagline(blankToNull(p.getTagline()));
         if (p.getLogoUrl() != null) dealer.setLogoUrl(blankToNull(p.getLogoUrl()));
         List<String> covers = DealerSalonResponse.resolveCoverUrls(p.getCoverPhotoUrls(), p.getCoverPhotoUrl());
         if (p.getCoverPhotoUrls() != null || p.getCoverPhotoUrl() != null) {
@@ -401,6 +402,7 @@ public class DealerSalonService {
         SalonProfileData.SalonProfileDataBuilder b = SalonProfileData.builder()
                 .companyName(coalesce(request.getCompanyName(), base.getCompanyName(), dealer.getCompanyName()))
                 .description(coalesce(request.getDescription(), base.getDescription()))
+                .tagline(request.getTagline() != null ? blankToNull(request.getTagline()) : base.getTagline())
                 .logoUrl(coalesce(request.getLogoUrl(), base.getLogoUrl()))
                 .coverPhotoUrl(covers.isEmpty() ? null : covers.get(0))
                 .coverPhotoUrls(new ArrayList<>(covers))
@@ -503,34 +505,29 @@ public class DealerSalonService {
     }
 
     private void requireCompleteProfile(SalonProfileData profile) {
-        if (profile == null) {
+        if (profile == null || profile.getCompanyName() == null || profile.getCompanyName().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_COMPANY_REQUIRED);
-        }
-        if (profile.getCompanyName() == null || profile.getCompanyName().isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_COMPANY_REQUIRED);
-        }
-        boolean hasAddress = (profile.getAddresses() != null && !profile.getAddresses().isEmpty())
-                || (profile.getAddress() != null && !profile.getAddress().isBlank());
-        if (!hasAddress) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_ADDRESS_REQUIRED);
-        }
-        if (profile.getCity() == null || profile.getCity().isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_CITY_REQUIRED);
-        }
-        // Phone/WhatsApp here are optional extra contact numbers — the dealer's login
-        // phone is always shown too (see DealerSalonResponse.publishedFrom), so a salon
-        // is never contactless even without filling these in.
-        if (profile.getWorkingHours() == null || profile.getWorkingHours().isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_HOURS_REQUIRED);
-        }
-        if (profile.getDescription() == null || profile.getDescription().isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.SALON_DESCRIPTION_REQUIRED);
         }
         if (profile.getLogoUrl() == null || profile.getLogoUrl().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_LOGO_REQUIRED);
         }
         if (!DealerSalonResponse.hasCover(profile)) {
             throw ApiErrors.badRequest(ErrorCode.SALON_COVER_REQUIRED);
+        }
+    }
+
+    /** Salon chip = live dealer + in-stock listing. Physical building is not required. */
+    private void syncListingShowroomFlags(Dealer dealer) {
+        if (dealer.getSalonStatus() == SalonStatus.ACTIVE) {
+            carRepository.markShowroomForDealer(dealer.getId());
+            if (dealer.isOfficialRepresentative()) {
+                carRepository.markOfficialForDealer(dealer.getId());
+            } else {
+                carRepository.clearOfficialForDealer(dealer.getId());
+            }
+        } else {
+            carRepository.clearShowroomForDealer(dealer.getId());
+            carRepository.clearOfficialForDealer(dealer.getId());
         }
     }
 

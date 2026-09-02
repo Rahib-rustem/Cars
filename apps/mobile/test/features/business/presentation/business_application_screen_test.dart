@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
@@ -24,6 +23,8 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_provid
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../catalog/test_support/catalog_repository_vehicle_search_stubs.dart';
 
 void main() {
   Future<void> pump(
@@ -153,7 +154,7 @@ void main() {
         catalog: _StallingCatalog(pending),
       );
 
-      await tester.tap(find.text('İdxalçı'));
+      await tester.tap(find.text('Rəsmi diler kimi müraciət et'));
       await tester.pump();
 
       expect(find.byType(ShimmerBox), findsWidgets);
@@ -171,11 +172,19 @@ void main() {
 
   testWidgets(
     'shows the empty-state form when the caller has never applied, submit '
-    'stays disabled until every required field and a document are present',
+    'stays disabled until every required field and a WhatsApp number are present',
     (tester) async {
       await pump(tester, repository: _FakeRepository());
 
       expect(find.text('Şirkət adı'), findsOneWidget);
+      expect(
+        find.text('Rəsmi diler deyilsinizsə qutunu boş buraxın.'),
+        findsOneWidget,
+      );
+      expect(find.text('Fəaliyyət növü'), findsOneWidget);
+      expect(find.text('Fiziki salonum var'), findsOneWidget);
+      expect(find.text('Fiziki salonum yoxdur'), findsOneWidget);
+      expect(find.text('Rəsmi diler kimi müraciət et'), findsOneWidget);
       final submitButton = tester.widget<FilledButton>(
         find.widgetWithText(FilledButton, 'Müraciəti göndər'),
       );
@@ -188,22 +197,17 @@ void main() {
   );
 
   testWidgets(
-    'the make picker only appears for Importer, not Showroom',
+    'the make picker only appears after ticking official dealer',
     (tester) async {
       await pump(tester, repository: _FakeRepository());
 
-      expect(find.text('İdxal etdiyiniz markalar'), findsNothing);
+      expect(find.text('Rəsmi təmsil etdiyiniz markalar'), findsNothing);
 
-      await tester.tap(find.text('İdxalçı'));
+      await tester.tap(find.text('Rəsmi diler kimi müraciət et'));
       await tester.pumpAndSettle();
 
-      expect(find.text('İdxal etdiyiniz markalar'), findsOneWidget);
+      expect(find.text('Rəsmi təmsil etdiyiniz markalar'), findsOneWidget);
       expect(find.text('BMW'), findsOneWidget);
-
-      await tester.tap(find.text('Avtosalon'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('İdxal etdiyiniz markalar'), findsNothing);
     },
   );
 
@@ -278,7 +282,8 @@ void main() {
         ..companyName = 'Avtoline Motors'
         ..taxId = '1234567890'
         ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-        ..documents = ['https://cdn/doc1.pdf'];
+        ..operatesSalon = true
+        ..whatsapp = '+994501234567';
       await controller.submit();
       await tester.pumpAndSettle();
 
@@ -293,7 +298,9 @@ void main() {
   );
 }
 
-final class _FakeCatalog implements CatalogRepository {
+final class _FakeCatalog
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   const _FakeCatalog();
 
   @override
@@ -308,6 +315,10 @@ final class _FakeCatalog implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) {
@@ -329,7 +340,9 @@ final class _FakeCatalog implements CatalogRepository {
   }
 }
 
-final class _StallingCatalog implements CatalogRepository {
+final class _StallingCatalog
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   _StallingCatalog(this._pending);
 
   final Completer<Result<List<VehicleOption>>> _pending;
@@ -343,6 +356,10 @@ final class _StallingCatalog implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();
@@ -370,10 +387,6 @@ final class _StallingRepository implements BusinessApplicationRepository {
   @override
   Future<Result<BusinessApplication>> submit(BusinessApplicationDraft draft) =>
       throw UnimplementedError();
-
-  @override
-  Future<Result<String>> uploadDocument(File file) =>
-      throw UnimplementedError();
 }
 
 final class _FakeRepository implements BusinessApplicationRepository {
@@ -399,10 +412,6 @@ final class _FakeRepository implements BusinessApplicationRepository {
       ),
     );
   }
-
-  @override
-  Future<Result<String>> uploadDocument(File file) async =>
-      const Success('https://cdn/doc.pdf');
 }
 
 /// The session is already authenticated at construction, so none of these

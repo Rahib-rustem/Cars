@@ -13,6 +13,7 @@ export interface SalonPreviewData {
   city?: string | null;
   phone?: string | null;
   workingHours?: string | null;
+  tagline?: string | null;
   description?: string | null;
   verified?: boolean;
 }
@@ -20,7 +21,7 @@ export interface SalonPreviewData {
 /** Mirrors the real public salon page (DealerDetailView) so the preview matches 1:1. */
 export function SalonPreviewCard({ data }: { data: SalonPreviewData }) {
   const { t } = useI18n();
-  const { coverUrls, logoUrl, companyName, address, city, phone, workingHours, description } = data;
+  const { coverUrls, logoUrl, companyName, tagline, address, city, phone, workingHours, description } = data;
 
   return (
     <article className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
@@ -111,12 +112,18 @@ export function SalonPreviewCard({ data }: { data: SalonPreviewData }) {
           )}
         </div>
 
-        {description && (
+        {(tagline?.trim() || description) && (
           <div className="border-t border-gray-100 pt-5">
-            <h3 className="text-sm font-semibold text-gray-900">{t('dealer.about')}</h3>
-            <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-gray-600 sm:text-[15px]">
-              {description}
-            </p>
+            {tagline?.trim() ? (
+              <h3 className="text-sm font-semibold text-gray-900">{tagline.trim()}</h3>
+            ) : (
+              <h3 className="text-sm font-semibold text-gray-900">{t('dealer.about')}</h3>
+            )}
+            {description ? (
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-gray-600 sm:text-[15px]">
+                {description}
+              </p>
+            ) : null}
           </div>
         )}
       </div>

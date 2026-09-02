@@ -59,6 +59,7 @@ class DealerControllerValidationTest {
                                   "taxId": "1234567",
                                   "businessType": "IMPORTER",
                                   "makes": ["BMW"],
+                                  "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
                                 """))
@@ -80,6 +81,7 @@ class DealerControllerValidationTest {
                                   "notes": "Biz avtomobil idxal edirik.",
                                   "businessType": "IMPORTER",
                                   "makes": ["BMW"],
+                                  "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
                                 """))
@@ -98,7 +100,7 @@ class DealerControllerValidationTest {
                 .andExpect(jsonPath("$.errors.companyName").value("validation.required"))
                 .andExpect(jsonPath("$.errors.taxId").value("validation.required"))
                 .andExpect(jsonPath("$.errors.notes").value("validation.required"))
-                .andExpect(jsonPath("$.errors.documents").exists());
+                .andExpect(jsonPath("$.errors.whatsapp").value("validation.required"));
     }
 
     @Test
@@ -125,5 +127,119 @@ class DealerControllerValidationTest {
                                 }
                                 """))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void submitImporterApplication_invalidEmail_rejected() throws Exception {
+        mockMvc.perform(post("/api/dealers/me/importer-application")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "firstName": "Rauf",
+                                  "lastName": "Əliyev",
+                                  "email": "not-an-email",
+                                  "companyName": "Nərgiz Motors MMC",
+                                  "taxId": "1401234561",
+                                  "notes": "Bakıda avtomobil satışı.",
+                                  "businessType": "SHOWROOM",
+                                  "whatsapp": "0501234567",
+                                  "documents": ["https://example.com/doc.pdf"]
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.email").value("validation.email"));
+    }
+
+    @Test
+    void submitImporterApplication_companyNameOverMax_rejected() throws Exception {
+        String tooLong = "N".repeat(201);
+        mockMvc.perform(post("/api/dealers/me/importer-application")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "firstName": "Rauf",
+                                  "lastName": "Əliyev",
+                                  "email": "rauf@example.com",
+                                  "companyName": "%s",
+                                  "taxId": "1401234561",
+                                  "notes": "Bakıda avtomobil satışı.",
+                                  "businessType": "SHOWROOM",
+                                  "whatsapp": "0501234567",
+                                  "documents": ["https://example.com/doc.pdf"]
+                                }
+                                """.formatted(tooLong)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.companyName").value("validation.size_max"));
+    }
+
+    @Test
+    void submitImporterApplication_notesOverMax_rejected() throws Exception {
+        String tooLong = "A".repeat(2001);
+        mockMvc.perform(post("/api/dealers/me/importer-application")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "firstName": "Rauf",
+                                  "lastName": "Əliyev",
+                                  "email": "rauf@example.com",
+                                  "companyName": "Nərgiz Motors MMC",
+                                  "taxId": "1401234561",
+                                  "notes": "%s",
+                                  "businessType": "SHOWROOM",
+                                  "whatsapp": "0501234567",
+                                  "documents": ["https://example.com/doc.pdf"]
+                                }
+                                """.formatted(tooLong)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.notes").value("validation.size_max"));
+    }
+
+    @Test
+    void submitImporterApplication_emptyDocuments_allowed() throws Exception {
+        mockMvc.perform(post("/api/dealers/me/importer-application")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "firstName": "Rauf",
+                                  "lastName": "Əliyev",
+                                  "email": "rauf@example.com",
+                                  "companyName": "Nərgiz Motors MMC",
+                                  "taxId": "1401234561",
+                                  "notes": "Bakıda avtomobil satışı.",
+                                  "businessType": "SHOWROOM",
+                                  "whatsapp": "0501234567",
+                                  "documents": []
+                                }
+                                """))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void saveSalonDraft_descriptionOverMax_rejected() throws Exception {
+        String tooLong = "A".repeat(4001);
+        mockMvc.perform(put("/api/dealers/me/salon")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "companyName": "Nərgiz Motors MMC",
+                                  "description": "%s"
+                                }
+                                """.formatted(tooLong)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.description").value("validation.size_max"));
+    }
+
+    @Test
+    void saveSalonDraft_phoneOverMax_rejected() throws Exception {
+        mockMvc.perform(put("/api/dealers/me/salon")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "companyName": "Nərgiz Motors MMC",
+                                  "phone": "0501234567890123456789012345678"
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.phone").value("validation.size_max"));
     }
 }

@@ -12,6 +12,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CatalogRepositoryImpl', () {
+    test('requests newest listings first by default', () async {
+      final remote = _FakeCatalogRemote(
+        page: MobileCatalogPageResponse(items: const []),
+      );
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      await repository.getListings();
+
+      expect(remote.lastFilter.sort, catalogDefaultSort);
+    });
+
     test('maps generated catalog page into stable domain models', () async {
       final remote = _FakeCatalogRemote(
         page: MobileCatalogPageResponse(
@@ -27,6 +38,7 @@ void main() {
               forParts: true,
               availableByOrder: true,
               dealerVerified: true,
+              isOfficial: true,
               status: 'SOLD',
             ),
           ],
@@ -50,6 +62,7 @@ void main() {
       expect(page.items.single.forParts, isTrue);
       expect(page.items.single.availableByOrder, isTrue);
       expect(page.items.single.dealerVerified, isTrue);
+      expect(page.items.single.isOfficial, isTrue);
       expect(page.items.single.isSold, isTrue);
       expect(page.page, 1);
       expect(page.hasNextPage, isTrue);
@@ -159,13 +172,34 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
   CatalogFilter lastFilter = const CatalogFilter();
 
   @override
+  Future<MobileCatalogConfigResponse> getConfig() async =>
+      MobileCatalogConfigResponse();
+
+  @override
   Future<List<VehicleMakeResponse>> getMakes() async => const [];
+
+  @override
+  Future<List<VehicleMakeResponse>> searchMakes(String query) async =>
+      getMakes();
+
+  @override
+  Future<VehicleMakesGroupedResponse> getGroupedMakes() async =>
+      VehicleMakesGroupedResponse();
 
   @override
   Future<List<VehicleModelResponse>> getModels(String makeId) async => const [];
 
   @override
+  Future<List<VehicleModelResponse>> searchModels(
+    String makeId, {
+    String query = '',
+  }) async => getModels(makeId);
+
+  @override
   Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();
+
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
 
   @override
   Future<MobileCatalogDetailResponse> getListing(int id) async {

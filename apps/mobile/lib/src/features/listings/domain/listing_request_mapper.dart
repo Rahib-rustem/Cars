@@ -93,6 +93,9 @@ final class ListingRequestMapper {
           )
           .toList(),
       availableByOrder: commercial.availableByOrder,
+      customsIncluded: commercial.availableByOrder
+          ? commercial.customsIncluded
+          : null,
       barterPossible: commercial.barterPossible,
       creditAvailable: commercial.creditAvailable,
       marketId: disclosure.marketId,

@@ -89,6 +89,7 @@ public enum ErrorCode {
     LISTING_ORDER_NOT_AUTHORIZED("listing.order_not_authorized"),
     LISTING_ORDER_DISABLED("listing.order_disabled"),
     LISTING_ORDER_MIN_PHOTOS("listing.order_min_photos"),
+    LISTING_CUSTOMS_REQUIRED("listing.customs_required"),
     LISTING_NEW_CONDITION_CONFLICT("listing.new_condition_conflict"),
     /** Too many listing creates in the hourly/daily window */
     LISTING_CREATE_RATE_LIMIT("listing.create_rate_limit"),

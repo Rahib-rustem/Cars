@@ -11,6 +11,11 @@ void main() {
       // TODO
     });
 
+    //Future<MobileCatalogConfigResponse> config() async
+    test('test config', () async {
+      // TODO
+    });
+
     //Future<VehicleMakesGroupedResponse> groupedMakes() async
     test('test groupedMakes', () async {
       // TODO
@@ -21,7 +26,7 @@ void main() {
       // TODO
     });
 
-    //Future<MobileCatalogPageResponse> listings({ int id, String make, String model, int yearMin, int yearMax, num priceMin, num priceMax, int mileageMin, int mileageMax, String fuelType, String transmission, String condition, String bodyType, String location, bool availableByOrder, bool creditAvailable, bool barterPossible, String color, String drivetrain, int engineSizeMin, int engineSizeMax, int horsepowerMin, int horsepowerMax, int seats, String marketId, String sellerType, List<String> extras, bool hasHit, bool painted, bool forParts, bool vinVerified, int doors, String sort, int page, int size }) async
+    //Future<MobileCatalogPageResponse> listings({ int id, String make, String model, int yearMin, int yearMax, num priceMin, num priceMax, int mileageMin, int mileageMax, String fuelType, String transmission, String condition, String bodyType, String location, bool availableByOrder, bool creditAvailable, bool barterPossible, String color, String drivetrain, String engineSizeMin, String engineSizeMax, int horsepowerMin, int horsepowerMax, int seats, String marketId, String sellerType, List<String> extras, bool hasHit, bool painted, bool forParts, bool vinVerified, int doors, String sort, int page, int size }) async
     test('test listings', () async {
       // TODO
     });

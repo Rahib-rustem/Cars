@@ -21,6 +21,8 @@ public class DealerPublicResponse {
      * labels itself "Avtosalon" (breadcrumb, etc.); see docs/DEALERS.md §1. */
     private DealerBusinessType businessType;
     private String description;
+    /** Optional one-line activity subtitle. Empty means hidden. */
+    private String tagline;
     private String logoUrl;
     private String coverPhotoUrl;
     /** Ordered cover photos for header carousel (detail + list may include). */
@@ -34,6 +36,9 @@ public class DealerPublicResponse {
     private String workingHours;
     private String slug;
     private boolean verified;
+    /** True when this dealer has at least one ACTIVE official-representative make grant.
+     *  Set on detail endpoints only (list stays false to avoid N+1). */
+    private boolean officialRepresentative;
     private DealerTier tier;
     private boolean offersFinancing;
     private boolean offersTradeIn;

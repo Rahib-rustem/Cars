@@ -29,7 +29,13 @@ abstract class _$ImporterApplicationRequestCWProxy {
 
   ImporterApplicationRequest makes(List<String>? makes);
 
-  ImporterApplicationRequest documents(List<String> documents);
+  ImporterApplicationRequest documents(List<String>? documents);
+
+  ImporterApplicationRequest officialRequested(bool? officialRequested);
+
+  ImporterApplicationRequest operatesSalon(bool? operatesSalon);
+
+  ImporterApplicationRequest whatsapp(String whatsapp);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ImporterApplicationRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -48,7 +54,10 @@ abstract class _$ImporterApplicationRequestCWProxy {
     String notes,
     ImporterApplicationRequestBusinessTypeEnum? businessType,
     List<String>? makes,
-    List<String> documents,
+    List<String>? documents,
+    bool? officialRequested,
+    bool? operatesSalon,
+    String whatsapp,
   });
 }
 
@@ -96,8 +105,20 @@ class _$ImporterApplicationRequestCWProxyImpl
   ImporterApplicationRequest makes(List<String>? makes) => this(makes: makes);
 
   @override
-  ImporterApplicationRequest documents(List<String> documents) =>
+  ImporterApplicationRequest documents(List<String>? documents) =>
       this(documents: documents);
+
+  @override
+  ImporterApplicationRequest officialRequested(bool? officialRequested) =>
+      this(officialRequested: officialRequested);
+
+  @override
+  ImporterApplicationRequest operatesSalon(bool? operatesSalon) =>
+      this(operatesSalon: operatesSalon);
+
+  @override
+  ImporterApplicationRequest whatsapp(String whatsapp) =>
+      this(whatsapp: whatsapp);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ImporterApplicationRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -118,6 +139,9 @@ class _$ImporterApplicationRequestCWProxyImpl
     Object? businessType = const $CopyWithPlaceholder(),
     Object? makes = const $CopyWithPlaceholder(),
     Object? documents = const $CopyWithPlaceholder(),
+    Object? officialRequested = const $CopyWithPlaceholder(),
+    Object? operatesSalon = const $CopyWithPlaceholder(),
+    Object? whatsapp = const $CopyWithPlaceholder(),
   }) {
     return ImporterApplicationRequest(
       firstName: firstName == const $CopyWithPlaceholder()
@@ -163,7 +187,19 @@ class _$ImporterApplicationRequestCWProxyImpl
       documents: documents == const $CopyWithPlaceholder()
           ? _value.documents
           // ignore: cast_nullable_to_non_nullable
-          : documents as List<String>,
+          : documents as List<String>?,
+      officialRequested: officialRequested == const $CopyWithPlaceholder()
+          ? _value.officialRequested
+          // ignore: cast_nullable_to_non_nullable
+          : officialRequested as bool?,
+      operatesSalon: operatesSalon == const $CopyWithPlaceholder()
+          ? _value.operatesSalon
+          // ignore: cast_nullable_to_non_nullable
+          : operatesSalon as bool?,
+      whatsapp: whatsapp == const $CopyWithPlaceholder()
+          ? _value.whatsapp
+          // ignore: cast_nullable_to_non_nullable
+          : whatsapp as String,
     );
   }
 }
@@ -191,7 +227,7 @@ ImporterApplicationRequest _$ImporterApplicationRequestFromJson(
       'companyName',
       'taxId',
       'notes',
-      'documents',
+      'whatsapp',
     ],
   );
   final val = ImporterApplicationRequest(
@@ -216,8 +252,11 @@ ImporterApplicationRequest _$ImporterApplicationRequestFromJson(
     ),
     documents: $checkedConvert(
       'documents',
-      (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
     ),
+    officialRequested: $checkedConvert('officialRequested', (v) => v as bool?),
+    operatesSalon: $checkedConvert('operatesSalon', (v) => v as bool?),
+    whatsapp: $checkedConvert('whatsapp', (v) => v as String),
   );
   return val;
 });
@@ -237,7 +276,10 @@ Map<String, dynamic> _$ImporterApplicationRequestToJson(
       ?_$ImporterApplicationRequestBusinessTypeEnumEnumMap[instance
           .businessType],
   'makes': ?instance.makes,
-  'documents': instance.documents,
+  'documents': ?instance.documents,
+  'officialRequested': ?instance.officialRequested,
+  'operatesSalon': ?instance.operatesSalon,
+  'whatsapp': instance.whatsapp,
 };
 
 const _$ImporterApplicationRequestBusinessTypeEnumEnumMap = {

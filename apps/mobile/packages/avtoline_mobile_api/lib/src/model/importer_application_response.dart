@@ -42,6 +42,10 @@ class ImporterApplicationResponse {
 
     this.makes,
 
+    this.officialRequested,
+
+    this.operatesSalon,
+
     this.documents,
 
     this.status,
@@ -57,6 +61,8 @@ class ImporterApplicationResponse {
     this.applicantPhone,
 
     this.applicantEmail,
+
+    this.whatsapp,
   });
 
   @JsonKey(name: r'id', required: false, includeIfNull: false)
@@ -95,6 +101,12 @@ class ImporterApplicationResponse {
   @JsonKey(name: r'makes', required: false, includeIfNull: false)
   final List<String>? makes;
 
+  @JsonKey(name: r'officialRequested', required: false, includeIfNull: false)
+  final bool? officialRequested;
+
+  @JsonKey(name: r'operatesSalon', required: false, includeIfNull: false)
+  final bool? operatesSalon;
+
   @JsonKey(name: r'documents', required: false, includeIfNull: false)
   final List<String>? documents;
 
@@ -119,6 +131,9 @@ class ImporterApplicationResponse {
   @JsonKey(name: r'applicantEmail', required: false, includeIfNull: false)
   final String? applicantEmail;
 
+  @JsonKey(name: r'whatsapp', required: false, includeIfNull: false)
+  final String? whatsapp;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -135,6 +150,8 @@ class ImporterApplicationResponse {
           other.notes == notes &&
           other.businessType == businessType &&
           other.makes == makes &&
+          other.officialRequested == officialRequested &&
+          other.operatesSalon == operatesSalon &&
           other.documents == documents &&
           other.status == status &&
           other.reviewNote == reviewNote &&
@@ -142,7 +159,8 @@ class ImporterApplicationResponse {
           other.createdAt == createdAt &&
           other.applicantName == applicantName &&
           other.applicantPhone == applicantPhone &&
-          other.applicantEmail == applicantEmail;
+          other.applicantEmail == applicantEmail &&
+          other.whatsapp == whatsapp;
 
   @override
   int get hashCode =>
@@ -158,6 +176,8 @@ class ImporterApplicationResponse {
       notes.hashCode +
       businessType.hashCode +
       makes.hashCode +
+      officialRequested.hashCode +
+      operatesSalon.hashCode +
       documents.hashCode +
       status.hashCode +
       reviewNote.hashCode +
@@ -165,7 +185,8 @@ class ImporterApplicationResponse {
       createdAt.hashCode +
       applicantName.hashCode +
       applicantPhone.hashCode +
-      applicantEmail.hashCode;
+      applicantEmail.hashCode +
+      whatsapp.hashCode;
 
   factory ImporterApplicationResponse.fromJson(Map<String, dynamic> json) =>
       _$ImporterApplicationResponseFromJson(json);

@@ -421,9 +421,7 @@ final class ListingFormController extends ChangeNotifier {
 
   List<ListingCatalogOption> _filterForPolicy(
     List<ListingCatalogOption> values,
-  ) => policy.sellerType == ListingSellerType.importer
-      ? values.where((item) => policy.isOrderEligible(item.name)).toList()
-      : values;
+  ) => values;
 
   Future<void> selectMake(ListingCatalogOption? make) async {
     _modelRequest++;
@@ -436,7 +434,10 @@ final class ListingFormController extends ChangeNotifier {
         !policy.isOrderEligible(make?.name) &&
         draft.commercial.availableByOrder) {
       draft = draft.copyWith(
-        commercial: draft.commercial.copyWith(availableByOrder: false),
+        commercial: draft.commercial.copyWith(
+          availableByOrder: false,
+          customsIncluded: null,
+        ),
       );
     }
     await _persistDraft();
@@ -455,7 +456,18 @@ final class ListingFormController extends ChangeNotifier {
   Future<void> setAvailableByOrder(bool value) async {
     if (policy.orderListingRequired) value = true;
     if (value && !canSelectOrderListing && !policy.orderListingRequired) return;
-    await updateCommercial(draft.commercial.copyWith(availableByOrder: value));
+    await updateCommercial(
+      draft.commercial.copyWith(
+        availableByOrder: value,
+        customsIncluded: value ? draft.commercial.customsIncluded : null,
+      ),
+    );
+  }
+
+  Future<void> setCustomsIncluded(bool value) async {
+    await updateCommercial(
+      draft.commercial.copyWith(customsIncluded: value),
+    );
   }
 
   Future<void> selectModel(ListingCatalogOption? model) async {

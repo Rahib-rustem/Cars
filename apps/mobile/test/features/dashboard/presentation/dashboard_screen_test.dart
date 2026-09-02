@@ -69,7 +69,7 @@ void main() {
     },
   );
 
-  testWidgets('renders KPI cards, the recent listing, and the recent inquiry', (
+  testWidgets('renders KPI cards and the recent listing without inquiries', (
     tester,
   ) async {
     await pump(
@@ -108,12 +108,12 @@ void main() {
     expect(find.text('3'), findsOneWidget);
     expect(find.text('8'), findsOneWidget);
     expect(find.textContaining('Toyota Camry'), findsOneWidget);
-    expect(find.text('Elvin'), findsOneWidget);
-    expect(find.text('Salam, hələ satılırmı?'), findsOneWidget);
+    expect(find.text('Elvin'), findsNothing);
+    expect(find.text('Salam, hələ satılırmı?'), findsNothing);
   });
 
   testWidgets(
-    'a failed inquiries section shows a retry button without hiding stats',
+    'a failed hidden inquiries request does not affect visible dashboard',
     (tester) async {
       await pump(
         tester,
@@ -129,36 +129,35 @@ void main() {
       );
 
       expect(find.text('3'), findsOneWidget);
-      expect(find.text('Yenidən yoxla'), findsOneWidget);
+      expect(find.text('Yenidən yoxla'), findsNothing);
     },
   );
 
-  testWidgets(
-    'a failed stats section shows a retry button without hiding the listing/inquiry sections',
-    (tester) async {
-      await pump(
-        tester,
-        repository: _FakeRepository(
-          statsError: const UnexpectedFailure(),
-          inquiries: const [
-            InquiryThread(
-              id: 9,
-              role: InquiryRole.seller,
-              messages: [],
-              read: false,
-              canSend: true,
-              awaitingYourReply: false,
-              contactName: 'Elvin',
-              preview: 'Salam, hələ satılırmı?',
-            ),
-          ],
-        ),
-      );
+  testWidgets('a failed stats section shows a retry without inquiry content', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      repository: _FakeRepository(
+        statsError: const UnexpectedFailure(),
+        inquiries: const [
+          InquiryThread(
+            id: 9,
+            role: InquiryRole.seller,
+            messages: [],
+            read: false,
+            canSend: true,
+            awaitingYourReply: false,
+            contactName: 'Elvin',
+            preview: 'Salam, hələ satılırmı?',
+          ),
+        ],
+      ),
+    );
 
-      expect(find.text('Yenidən yoxla'), findsOneWidget);
-      expect(find.text('Elvin'), findsOneWidget);
-    },
-  );
+    expect(find.text('Yenidən yoxla'), findsOneWidget);
+    expect(find.text('Elvin'), findsNothing);
+  });
 
   testWidgets('empty sections show the localized empty state', (tester) async {
     await pump(
@@ -173,7 +172,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Nəticə yoxdur.'), findsNWidgets(2));
+    expect(find.text('Nəticə yoxdur.'), findsOneWidget);
   });
 }
 

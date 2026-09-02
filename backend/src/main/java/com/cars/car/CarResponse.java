@@ -60,6 +60,7 @@ public class CarResponse {
     private Boolean hasShowroom;
     private Boolean vinVerified;
     private Boolean availableByOrder;
+    private Boolean customsIncluded;
     private Boolean creditAvailable;
     private java.math.BigDecimal creditRate;
     private Boolean barterPossible;
@@ -80,6 +81,7 @@ public class CarResponse {
     private String dealerName;
     private String dealerSlug;
     private Boolean dealerVerified;
+    private Boolean dealerOfficialRepresentative;
     private String dealerPhone;
 
     private Long ownerId;
@@ -164,6 +166,7 @@ public class CarResponse {
                 .hasShowroom(car.getHasShowroom())
                 .vinVerified(car.getVinVerified())
                 .availableByOrder(car.getAvailableByOrder())
+                .customsIncluded(car.getCustomsIncluded())
                 .creditAvailable(car.getCreditAvailable())
                 .creditRate(car.getCreditRate())
                 .barterPossible(car.getBarterPossible())
@@ -177,13 +180,10 @@ public class CarResponse {
                 .dealerId(car.getDealer() != null ? car.getDealer().getId() : null)
                 .dealerName(car.getDealer() != null ? car.getDealer().getCompanyName() : null)
                 .dealerSlug(car.getDealer() != null ? car.getDealer().getSlug() : null)
-                // Narrow, salon-only meaning — the Salon badge system (isSalonBadgeActive in
-                // packages/shared/src/listing-badges) keys directly off this field. Do NOT widen
-                // it to "any verified business" here — that leaked the Salon badge onto importer
-                // listings once already (2026-08-09). A verified importer's own clickable info
-                // card on the listing detail page is driven by DealerPublicResponse.verified
-                // (businessType-aware, a separate DTO) instead — see CarDetailView.tsx.
+                // Live dealer identity for the listing-detail dealer card. Salon chip itself
+                // keys off hasShowroom (in-stock + isSalonActive), not this field.
                 .dealerVerified(car.getDealer() != null ? car.getDealer().isSalonActive() : null)
+                .dealerOfficialRepresentative(car.getDealer() != null ? car.getDealer().isOfficialRepresentative() : null)
                 .dealerPhone(car.getDealer() != null ? car.getDealer().getPhone() : null)
                 .ownerId(car.getOwner() != null ? car.getOwner().getId() : null)
                 .ownerName(car.getOwner() != null

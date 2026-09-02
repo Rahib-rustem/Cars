@@ -83,8 +83,48 @@ void main() {
       // TODO
     });
 
+    // bool hasShowroom
+    test('to test the property `hasShowroom`', () async {
+      // TODO
+    });
+
+    // bool isOfficial
+    test('to test the property `isOfficial`', () async {
+      // TODO
+    });
+
+    // String fuelType
+    test('to test the property `fuelType`', () async {
+      // TODO
+    });
+
+    // String transmission
+    test('to test the property `transmission`', () async {
+      // TODO
+    });
+
+    // bool creditAvailable
+    test('to test the property `creditAvailable`', () async {
+      // TODO
+    });
+
+    // bool barterPossible
+    test('to test the property `barterPossible`', () async {
+      // TODO
+    });
+
+    // bool vinVerified
+    test('to test the property `vinVerified`', () async {
+      // TODO
+    });
+
     // String status
     test('to test the property `status`', () async {
+      // TODO
+    });
+
+    // DateTime createdAt
+    test('to test the property `createdAt`', () async {
       // TODO
     });
   });

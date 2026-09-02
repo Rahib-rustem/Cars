@@ -21,6 +21,8 @@ public record ImporterApplicationResponse(
         String notes,
         DealerBusinessType businessType,
         List<String> makes,
+        boolean officialRequested,
+        boolean operatesSalon,
         List<String> documents,
         ImporterApplicationStatus status,
         String reviewNote,
@@ -28,7 +30,8 @@ public record ImporterApplicationResponse(
         LocalDateTime createdAt,
         String applicantName,
         String applicantPhone,
-        String applicantEmail
+        String applicantEmail,
+        String whatsapp
 ) {
     public static ImporterApplicationResponse from(ImporterApplication application) {
         User applicant = application.getUser();
@@ -49,6 +52,8 @@ public record ImporterApplicationResponse(
                 application.getNotes(),
                 application.getBusinessType(),
                 application.getMakes(),
+                application.isOfficialRequested(),
+                application.isOperatesSalon(),
                 application.getDocuments(),
                 application.getStatus(),
                 application.getReviewNote(),
@@ -56,7 +61,8 @@ public record ImporterApplicationResponse(
                 application.getCreatedAt(),
                 applicantName == null || applicantName.isEmpty() ? null : applicantName,
                 applicant == null ? null : applicant.getPhone(),
-                applicant == null ? null : applicant.getEmail()
+                applicant == null ? null : applicant.getEmail(),
+                application.getWhatsapp()
         );
     }
 
@@ -74,6 +80,8 @@ public record ImporterApplicationResponse(
                 notes,
                 businessType,
                 makes,
+                officialRequested,
+                operatesSalon,
                 readableDocuments,
                 status,
                 reviewNote,
@@ -81,7 +89,8 @@ public record ImporterApplicationResponse(
                 createdAt,
                 applicantName,
                 applicantPhone,
-                applicantEmail
+                applicantEmail,
+                whatsapp
         );
     }
 }

@@ -1,9 +1,8 @@
 package com.cars.media;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -12,17 +11,22 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * of the bucket: new URLs are built under the CDN host, and both the new CDN-hosted form and
  * old rows' raw S3 URLs (from before the CDN existed) still have to resolve back to the correct
  * storage key — nothing rewrites already-stored car media rows when the CDN is turned on.
+ *
+ * Kept as a unit test (no Spring context) so the suite does not spin a second Testcontainers
+ * Postgres just to inject four @Value fields.
  */
-@SpringBootTest
-@TestPropertySource(properties = {
-        "app.aws.enabled=true",
-        "app.aws.s3.bucket-name=test-bucket",
-        "app.aws.region=eu-north-1",
-        "app.media.cdn-base-url=https://media.example.com",
-})
 class MediaServiceCdnUrlTest {
 
-    @Autowired private MediaService mediaService;
+    private MediaService mediaService;
+
+    @BeforeEach
+    void setUp() {
+        mediaService = new MediaService(null, null, null, null);
+        ReflectionTestUtils.setField(mediaService, "awsEnabled", true);
+        ReflectionTestUtils.setField(mediaService, "bucketName", "test-bucket");
+        ReflectionTestUtils.setField(mediaService, "region", "eu-north-1");
+        ReflectionTestUtils.setField(mediaService, "cdnBaseUrl", "https://media.example.com");
+    }
 
     @Test
     void publicUrlForKey_usesCdnHost_whenConfigured() {

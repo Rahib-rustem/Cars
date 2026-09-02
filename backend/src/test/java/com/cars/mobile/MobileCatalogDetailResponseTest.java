@@ -31,6 +31,42 @@ class MobileCatalogDetailResponseTest {
 
         assertThat(mapped.contactName()).isEqualTo("Rahib Rustemzade");
         assertThat(mapped.ownerName()).isEqualTo("Rahib Owner");
+        assertThat(mapped.isOfficial()).isNull();
+    }
+
+    @Test
+    void from_mapsIsOfficial() {
+        CarResponse source = CarResponse.builder()
+                .id(1L)
+                .make("Toyota")
+                .model("Camry")
+                .priceCurrency(PriceCurrency.AZN)
+                .price(BigDecimal.valueOf(25000))
+                .isOfficial(true)
+                .dealerOfficialRepresentative(true)
+                .build();
+
+        MobileCatalogDetailResponse mapped = MobileCatalogDetailResponse.from(source);
+
+        assertThat(mapped.isOfficial()).isTrue();
+        assertThat(mapped.dealerOfficialRepresentative()).isTrue();
+    }
+
+    @Test
+    void from_mapsHasShowroom() {
+        CarResponse source = CarResponse.builder()
+                .id(1L)
+                .make("Toyota")
+                .model("Camry")
+                .priceCurrency(PriceCurrency.AZN)
+                .price(BigDecimal.valueOf(25000))
+                .hasShowroom(true)
+                .isOfficial(false)
+                .build();
+
+        MobileCatalogDetailResponse mapped = MobileCatalogDetailResponse.from(source);
+
+        assertThat(mapped.hasShowroom()).isTrue();
     }
 
     /** The mobile detail page had no way to tell a SOLD listing from a live one — it rendered

@@ -7,6 +7,7 @@ import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
@@ -23,6 +24,8 @@ import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_pr
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../test_support/catalog_repository_vehicle_search_stubs.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
@@ -119,7 +122,10 @@ void main() {
 
     await _pumpCatalog(tester, repository);
 
-    expect(find.text('Mercedes-Benz GLE 450 4MATIC'), findsOneWidget);
+    expect(
+      find.text('Mercedes-Benz GLE 450 4MATIC, 2025 il, 12.000 km'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
@@ -181,6 +187,33 @@ void main() {
       await tester.pumpAndSettle();
     },
   );
+
+  testWidgets('filter icon lives in a full-width bar below the title', (
+    tester,
+  ) async {
+    final repository = _FakeCatalogRepository([
+      const Success(
+        CatalogPage(
+          items: [
+            CatalogListing(id: 1, make: 'BMW', model: 'X5'),
+          ],
+          page: 0,
+          totalPages: 1,
+          totalItems: 1,
+          hasNextPage: false,
+        ),
+      ),
+    ]);
+
+    await _pumpCatalog(tester, repository);
+
+    expect(find.widgetWithIcon(OutlinedButton, Icons.tune), findsOneWidget);
+    expect(find.byIcon(Icons.tune), findsOneWidget);
+
+    await tester.tap(find.widgetWithIcon(OutlinedButton, Icons.tune));
+    await tester.pumpAndSettle();
+    expect(find.text('Marka'), findsWidgets);
+  });
 
   testWidgets('shows localized empty state and opens filters', (tester) async {
     final repository = _FakeCatalogRepository([
@@ -346,6 +379,9 @@ Future<void> _pumpCatalog(
     ProviderScope(
       overrides: [
         catalogRepositoryProvider.overrideWithValue(repository),
+        catalogConfigProvider.overrideWith(
+          (ref) async => const CatalogConfig.fallback(),
+        ),
         favoritesControllerProvider.overrideWith(
           (ref) => FavoritesController(
             const _FakeFavoritesRepository(),
@@ -382,7 +418,9 @@ final class _FakeFavoritesRepository implements FavoritesRepository {
       throw UnimplementedError();
 }
 
-final class _StallingFirstPageCatalogRepository implements CatalogRepository {
+final class _StallingFirstPageCatalogRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   _StallingFirstPageCatalogRepository(this._pending);
 
   final Completer<Result<CatalogPage>> _pending;
@@ -396,6 +434,10 @@ final class _StallingFirstPageCatalogRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();
@@ -412,7 +454,9 @@ final class _StallingFirstPageCatalogRepository implements CatalogRepository {
   }) => _pending.future;
 }
 
-final class _StallingSecondPageCatalogRepository implements CatalogRepository {
+final class _StallingSecondPageCatalogRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   _StallingSecondPageCatalogRepository({
     required this.firstPage,
     required this.secondPage,
@@ -433,6 +477,10 @@ final class _StallingSecondPageCatalogRepository implements CatalogRepository {
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
 
   @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
+
+  @override
   Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();
 
   @override
@@ -450,7 +498,9 @@ final class _StallingSecondPageCatalogRepository implements CatalogRepository {
   }
 }
 
-final class _FakeCatalogRepository implements CatalogRepository {
+final class _FakeCatalogRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   _FakeCatalogRepository(this._results);
 
   final List<Result<CatalogPage>> _results;
@@ -465,6 +515,10 @@ final class _FakeCatalogRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) {

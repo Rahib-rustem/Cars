@@ -223,6 +223,9 @@
                     <systemPropertyVariables>
                         <spring.profiles.active>test</spring.profiles.active>
                     </systemPropertyVariables>
+                    <excludes>
+                        <exclude>**/*ManualTest.java</exclude>
+                    </excludes>
                 </configuration>
             </plugin>
             <plugin>

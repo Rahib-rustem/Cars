@@ -129,7 +129,7 @@ class _FavoritesListScreenState extends ConsumerState<FavoritesListScreen> {
                     crossAxisCount: columns,
                     mainAxisSpacing: AppSpacing.md,
                     crossAxisSpacing: AppSpacing.md,
-                    mainAxisExtent: width >= 700 ? 270 : 238,
+                    mainAxisExtent: width >= 700 ? 278 : 248,
                   ),
                   itemBuilder: (context, index) => CatalogListingCard(
                     listing: items[index],

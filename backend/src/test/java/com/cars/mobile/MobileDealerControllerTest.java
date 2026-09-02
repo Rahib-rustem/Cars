@@ -69,8 +69,9 @@ class MobileDealerControllerTest {
         var application = new ImporterApplicationResponse(
                 1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null,
                 "Salon proqramına qoşulmaq istəyirik.", DealerBusinessType.SHOWROOM,
-                List.of(), List.of("https://cdn/doc1.pdf"), ImporterApplicationStatus.PENDING,
-                null, null, LocalDateTime.now(), "Rahib Rustemzade", "+994501112233", "rahib@example.com"
+                List.of(), false, true, List.of(), ImporterApplicationStatus.PENDING,
+                null, null, LocalDateTime.now(), "Rahib Rustemzade", "+994501112233", "rahib@example.com",
+                "+994501112233"
         );
         when(importerApplicationService.getForDealer(42L)).thenReturn(application);
 
@@ -84,14 +85,14 @@ class MobileDealerControllerTest {
     void submitImporterApplication_delegatesToServiceForThisUser() {
         var request = new ImporterApplicationRequest(
                 "Rahib", "Rustemzade", "rahib@example.com", "Avtoline Motors", "1234567890",
-                null, null, "Salon proqramına qoşulmaq istəyirik.", DealerBusinessType.IMPORTER,
-                List.of("BMW", "Audi"), List.of("https://cdn/doc1.pdf")
+                null, null, "Salon proqramına qoşulmaq istəyirik.", DealerBusinessType.SHOWROOM,
+                List.of("BMW", "Audi"), List.of(), null, true, "+994501112233"
         );
         var expected = new ImporterApplicationResponse(
                 1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null,
-                request.notes(), DealerBusinessType.IMPORTER, request.makes(), request.documents(),
+                request.notes(), DealerBusinessType.SHOWROOM, request.makes(), false, true, request.documents(),
                 ImporterApplicationStatus.PENDING, null, null, LocalDateTime.now(),
-                "Rahib Rustemzade", "+994501112233", "rahib@example.com"
+                "Rahib Rustemzade", "+994501112233", "rahib@example.com", request.whatsapp()
         );
         when(importerApplicationService.submit(42L, request)).thenReturn(expected);
 
@@ -113,6 +114,7 @@ class MobileDealerControllerTest {
                 .city("Bakı")
                 .slug("avtoline-motors")
                 .verified(true)
+                .officialRepresentative(true)
                 .activeListingCount(8L)
                 .build();
         when(dealerPublicService.getPublicBySlug("avtoline-motors")).thenReturn(dealer);
@@ -125,6 +127,7 @@ class MobileDealerControllerTest {
         assertEquals("SHOWROOM", body.businessType());
         assertEquals("avtoline-motors", body.slug());
         assertTrue(body.verified());
+        assertTrue(body.officialRepresentative());
         assertEquals(8L, body.activeListingCount());
     }
 

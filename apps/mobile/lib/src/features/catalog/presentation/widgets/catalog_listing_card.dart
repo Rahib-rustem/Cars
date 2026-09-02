@@ -1,190 +1,225 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/core/datetime/listing_posted_time.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_badges.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_spec_labels.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/widgets/favorite_button.dart';
 
-class CatalogListingCard extends StatelessWidget {
+/// Buyer listing card — layout mirrors web `CarCard.tsx` / `ListingCardFeatureIcons`.
+class CatalogListingCard extends ConsumerWidget {
   const CatalogListingCard({required this.listing, this.onTap, super.key});
 
   final CatalogListing listing;
   final VoidCallback? onTap;
 
+  static const _contentPadding = EdgeInsets.fromLTRB(10, 8, 10, 8);
+
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: '${listing.title}, ${_price(context)}',
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: BorderRadius.circular(AppRadii.md),
-        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
-        boxShadow: AppShadows.card,
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(AppRadii.md),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Stack(
-                children: [
-                  AspectRatio(
-                    aspectRatio: 4 / 3,
-                    child: ColoredBox(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.surfaceContainerHighest,
-                      child: AppNetworkImage(
-                        url: listing.primaryImageUrl,
-                        memoryWidth: 480,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final config =
+        ref.watch(catalogConfigProvider).value ??
+        const CatalogConfig.fallback();
+
+    return Semantics(
+      button: true,
+      label: '${_titleLine(context)}, ${_priceSemantics(context, config)}',
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface,
+          borderRadius: BorderRadius.circular(AppRadii.sm),
+          border: Border.all(color: AppColors.border),
+          boxShadow: AppShadows.card,
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(AppRadii.sm),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Stack(
+                  children: [
+                    AspectRatio(
+                      aspectRatio: 4 / 3,
+                      child: ColoredBox(
+                        color: theme.colorScheme.surfaceContainerHighest,
+                        child: AppNetworkImage(
+                          url: listing.primaryImageUrl,
+                          memoryWidth: 480,
+                        ),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    top: AppSpacing.xs,
-                    right: AppSpacing.xs,
-                    child: FavoriteButton(listingId: listing.id),
-                  ),
-                  if (_badges(context).isNotEmpty)
+                    Positioned(
+                      top: AppSpacing.xs,
+                      right: AppSpacing.xs,
+                      child: FavoriteButton(listingId: listing.id),
+                    ),
                     Positioned(
                       top: AppSpacing.xs,
                       left: AppSpacing.xs,
-                      child: Wrap(
-                        spacing: AppSpacing.xxs,
-                        children: _badges(context),
+                      child: ListingCardBadges(
+                        listing: listing,
+                        config: config,
+                        display: ListingCardBadgeDisplay.icons,
                       ),
                     ),
-                ],
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.sm,
-                    AppSpacing.xs,
-                    AppSpacing.sm,
-                    AppSpacing.sm,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _price(context),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
+                    Positioned(
+                      right: AppSpacing.xs,
+                      bottom: AppSpacing.xs,
+                      child: ListingCardBadges(
+                        listing: listing,
+                        config: config,
+                        display: ListingCardBadgeDisplay.text,
                       ),
-                      const SizedBox(height: AppSpacing.xxs),
-                      Text(
-                        listing.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: _contentPadding,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _priceBlock(context, config),
+                        const SizedBox(height: 2),
+                        Text(
+                          _titleLine(context),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            height: 1.35,
+                            color: AppColors.ink,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: AppSpacing.xxs),
-                      Text(
-                        _metadata(context),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      const Spacer(),
-                      Text(
-                        listing.location?.trim().isNotEmpty == true
-                            ? listing.location!.trim()
-                            : '\u00a0',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        const SizedBox(height: 4),
+                        Text(
+                          _specLine(context),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            height: 1.35,
+                            color: AppColors.ink,
+                          ),
                         ),
-                      ),
-                    ],
+                        const Spacer(),
+                        Text(
+                          _footerLine(context, config),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            height: 1.35,
+                            color: muted,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
-  /// Mirrors web's CARD_TEXT_KEYS order/cap (forParts, hasShowroom,
-  /// availableByOrder — at most 2 shown at once, same as web's `.slice(0, 2)`).
-  List<Widget> _badges(BuildContext context) => [
-    if (listing.forParts)
-      _CardBadge(
-        label: context.l10n.catalogBadgeAccidentDamaged,
-        color: Theme.of(context).colorScheme.error,
-      ),
-    if (listing.showSalonBadge)
-      _CardBadge(
-        label: context.l10n.catalogBadgeSalon,
-        color: const Color(0xFF059669),
-      ),
-    if (listing.availableByOrder)
-      _CardBadge(
-        label: context.l10n.catalogBadgeAvailableByOrder,
-        color: const Color(0xFF7C3AED),
-      ),
-  ].take(2).toList();
-
-  String _price(BuildContext context) => listing.price == null
-      ? context.l10n.catalogPriceOnRequest
-      : '${NumberFormat.decimalPattern(context.l10n.localeName).format(listing.price)} ${listing.currency ?? ''}'
-            .trim();
-
-  String _metadata(BuildContext context) => [
-    if (listing.year != null) '${listing.year}',
-    if (listing.mileage != null)
-      context.l10n.catalogMileage(
-        NumberFormat.decimalPattern(
-          context.l10n.localeName,
-        ).format(listing.mileage),
-      ),
-  ].join(', ');
-}
-
-/// Small colored text pill overlaid on a card's photo — mirrors web's
-/// CARD_TEXT_KEYS badges (forParts/availableByOrder).
-class _CardBadge extends StatelessWidget {
-  const _CardBadge({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: color,
-      borderRadius: BorderRadius.circular(4),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 0.5),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
+  Widget _priceBlock(BuildContext context, CatalogConfig config) {
+    final l10n = context.l10n;
+    final row = buildListingCardPriceRow(
+      price: listing.price,
+      currency: listing.currency,
+      availableByOrder: listing.availableByOrder,
+      orderListingsEnabled: config.effectiveOrderListingsEnabled,
+      approxAzn: l10n.catalogPriceApproxAzn,
+      onRequestLabel: l10n.catalogPriceOnRequest,
+    );
+    if (row == null) {
+      return Text(
+        l10n.catalogPriceOnRequest,
+        maxLines: 1,
+        softWrap: false,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.w700,
-          fontSize: 10,
-          height: 1.2,
+          fontSize: 16,
         ),
-      ),
-    ),
-  );
+      );
+    }
+    return ListingCardPriceRowView(row: row);
+  }
+
+  String _priceSemantics(BuildContext context, CatalogConfig config) {
+    final row = buildListingCardPriceRow(
+      price: listing.price,
+      currency: listing.currency,
+      availableByOrder: listing.availableByOrder,
+      orderListingsEnabled: config.effectiveOrderListingsEnabled,
+      approxAzn: context.l10n.catalogPriceApproxAzn,
+    );
+    if (row == null) return context.l10n.catalogPriceOnRequest;
+    if (row.foreignAmount == null || row.foreignCurrency == null) {
+      return row.primaryLabel;
+    }
+    return '${row.primaryLabel} ${row.foreignAmount} ${row.foreignCurrency}';
+  }
+
+  String _titleLine(BuildContext context) {
+    final l10n = context.l10n;
+    final format = NumberFormat.decimalPattern(l10n.localeName);
+    final parts = <String>[listing.title];
+    if (listing.year != null) {
+      parts.add('${listing.year} ${l10n.catalogYearSuffix}');
+    }
+    if (listing.mileage != null) {
+      parts.add(l10n.catalogMileage(format.format(listing.mileage)));
+    }
+    return parts.join(', ');
+  }
+
+  String _specLine(BuildContext context) {
+    final l10n = context.l10n;
+    final format = NumberFormat.decimalPattern(l10n.localeName);
+    return [
+      if (listing.year != null) '${listing.year}',
+      if (listing.mileage != null)
+        l10n.catalogMileage(format.format(listing.mileage)),
+      catalogFuelTypeLabel(l10n, listing.fuelType),
+      catalogTransmissionLabel(l10n, listing.transmission),
+    ].whereType<String>().join(', ');
+  }
+
+  String _place(BuildContext context, CatalogConfig config) {
+    // The photo already carries the “Sifarişlə” badge. Repeating it here
+    // steals the only line available for the full publication date.
+    if (config.effectiveOrderListingsEnabled && listing.availableByOrder) {
+      return '';
+    }
+    final location = listing.location?.trim();
+    return location != null && location.isNotEmpty ? location : '';
+  }
+
+  String _footerLine(BuildContext context, CatalogConfig config) {
+    final place = _place(context, config);
+    final when = listing.createdAt == null
+        ? null
+        : formatListingPostedTime(context.l10n, listing.createdAt!);
+    if (place.isNotEmpty && when != null) return '$place, $when';
+    if (when != null) return when;
+    if (place.isNotEmpty) return place;
+    return '\u00a0';
+  }
 }

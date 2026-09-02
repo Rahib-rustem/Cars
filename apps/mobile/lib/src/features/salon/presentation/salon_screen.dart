@@ -165,6 +165,15 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
+          label: context.l10n.salonTagline,
+          initialValue: controller.tagline,
+          enabled: editable,
+          helperText: context.l10n.salonTaglineHint,
+          maxLength: 80,
+          onChanged: (value) => controller.tagline = value,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _field(
           label: context.l10n.businessTaxId,
           initialValue: controller.taxId,
           enabled: editable,
@@ -354,6 +363,8 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
     bool enabled = true,
     TextInputType? keyboardType,
     int maxLines = 1,
+    int? maxLength,
+    String? helperText,
     String? errorText,
   }) => TextFormField(
     initialValue: initialValue,
@@ -361,7 +372,12 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
     onChanged: onChanged,
     keyboardType: keyboardType,
     maxLines: maxLines,
-    decoration: InputDecoration(labelText: label, errorText: errorText),
+    maxLength: maxLength,
+    decoration: InputDecoration(
+      labelText: label,
+      helperText: helperText,
+      errorText: errorText,
+    ),
   );
 
   void _addAddress(SalonController controller) {
@@ -390,12 +406,27 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
 }
 
 class _SectionLabel extends StatelessWidget {
-  const _SectionLabel(this.label);
+  const _SectionLabel(this.label, {this.required = false});
   final String label;
+  final bool required;
 
   @override
-  Widget build(BuildContext context) =>
-      Text(label, style: Theme.of(context).textTheme.titleSmall);
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.titleSmall;
+    if (!required) return Text(label, style: style);
+    return Text.rich(
+      TextSpan(
+        text: label,
+        style: style,
+        children: [
+          TextSpan(
+            text: ' *',
+            style: style?.copyWith(color: Theme.of(context).colorScheme.error),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _StatusBanner extends StatelessWidget {
@@ -509,7 +540,7 @@ class _CoverAndLogoSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionLabel(context.l10n.salonCoverPhotos),
+        _SectionLabel(context.l10n.salonCoverPhotos, required: true),
         const SizedBox(height: AppSpacing.xs),
         Stack(
           clipBehavior: Clip.none,

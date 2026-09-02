@@ -1,5 +1,7 @@
 /// Mirrors web's full filter set (apps/public CarFilters.tsx / carFilterUtils.ts) —
 /// every field CarSpecification already supports server-side.
+const catalogDefaultSort = 'createdAt,desc';
+
 final class CatalogFilter {
   const CatalogFilter({
     this.id,
@@ -34,7 +36,7 @@ final class CatalogFilter {
     this.forParts,
     this.vinVerified,
     this.doors,
-    this.sort,
+    this.sort = catalogDefaultSort,
   });
 
   final int? id;
@@ -74,6 +76,31 @@ final class CatalogFilter {
   bool get isEmpty => activeValues.isEmpty;
 
   int get activeCount => activeValues.length;
+
+  /// Advanced-only fields — mirrors web `countAdvancedFilters` / `ADVANCED_FILTER_KEYS`.
+  int get advancedCount {
+    var count = 0;
+    if (yearMin != null || yearMax != null) count += 1;
+    if (bodyType?.trim().isNotEmpty ?? false) count += 1;
+    if (fuelType?.trim().isNotEmpty ?? false) count += 1;
+    if (id != null) count += 1;
+    if (mileageMin != null || mileageMax != null) count += 1;
+    if (transmission?.trim().isNotEmpty ?? false) count += 1;
+    if (color?.trim().isNotEmpty ?? false) count += 1;
+    if (drivetrain?.trim().isNotEmpty ?? false) count += 1;
+    if (engineSizeMin != null || engineSizeMax != null) count += 1;
+    if (horsepowerMin != null || horsepowerMax != null) count += 1;
+    if (seats != null) count += 1;
+    if (doors != null) count += 1;
+    if (marketId?.trim().isNotEmpty ?? false) count += 1;
+    if (sellerType?.trim().isNotEmpty ?? false) count += 1;
+    if (extras.isNotEmpty) count += 1;
+    if (hasHit != null) count += 1;
+    if (painted != null) count += 1;
+    if (forParts != null) count += 1;
+    if (vinVerified != null) count += 1;
+    return count;
+  }
 
   List<String> get activeValues => [
     ?make,

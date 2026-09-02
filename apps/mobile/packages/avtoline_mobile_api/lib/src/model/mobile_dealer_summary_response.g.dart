@@ -11,6 +11,8 @@ abstract class _$MobileDealerSummaryResponseCWProxy {
 
   MobileDealerSummaryResponse companyName(String? companyName);
 
+  MobileDealerSummaryResponse tagline(String? tagline);
+
   MobileDealerSummaryResponse businessType(String? businessType);
 
   MobileDealerSummaryResponse logoUrl(String? logoUrl);
@@ -23,6 +25,10 @@ abstract class _$MobileDealerSummaryResponseCWProxy {
 
   MobileDealerSummaryResponse verified(bool? verified);
 
+  MobileDealerSummaryResponse officialRepresentative(
+    bool? officialRepresentative,
+  );
+
   MobileDealerSummaryResponse activeListingCount(int? activeListingCount);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileDealerSummaryResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -34,12 +40,14 @@ abstract class _$MobileDealerSummaryResponseCWProxy {
   MobileDealerSummaryResponse call({
     int? id,
     String? companyName,
+    String? tagline,
     String? businessType,
     String? logoUrl,
     String? address,
     String? city,
     String? slug,
     bool? verified,
+    bool? officialRepresentative,
     int? activeListingCount,
   });
 }
@@ -57,6 +65,10 @@ class _$MobileDealerSummaryResponseCWProxyImpl
   @override
   MobileDealerSummaryResponse companyName(String? companyName) =>
       this(companyName: companyName);
+
+  @override
+  MobileDealerSummaryResponse tagline(String? tagline) =>
+      this(tagline: tagline);
 
   @override
   MobileDealerSummaryResponse businessType(String? businessType) =>
@@ -81,6 +93,11 @@ class _$MobileDealerSummaryResponseCWProxyImpl
       this(verified: verified);
 
   @override
+  MobileDealerSummaryResponse officialRepresentative(
+    bool? officialRepresentative,
+  ) => this(officialRepresentative: officialRepresentative);
+
+  @override
   MobileDealerSummaryResponse activeListingCount(int? activeListingCount) =>
       this(activeListingCount: activeListingCount);
 
@@ -94,12 +111,14 @@ class _$MobileDealerSummaryResponseCWProxyImpl
   MobileDealerSummaryResponse call({
     Object? id = const $CopyWithPlaceholder(),
     Object? companyName = const $CopyWithPlaceholder(),
+    Object? tagline = const $CopyWithPlaceholder(),
     Object? businessType = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
     Object? address = const $CopyWithPlaceholder(),
     Object? city = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
     Object? verified = const $CopyWithPlaceholder(),
+    Object? officialRepresentative = const $CopyWithPlaceholder(),
     Object? activeListingCount = const $CopyWithPlaceholder(),
   }) {
     return MobileDealerSummaryResponse(
@@ -111,6 +130,10 @@ class _$MobileDealerSummaryResponseCWProxyImpl
           ? _value.companyName
           // ignore: cast_nullable_to_non_nullable
           : companyName as String?,
+      tagline: tagline == const $CopyWithPlaceholder()
+          ? _value.tagline
+          // ignore: cast_nullable_to_non_nullable
+          : tagline as String?,
       businessType: businessType == const $CopyWithPlaceholder()
           ? _value.businessType
           // ignore: cast_nullable_to_non_nullable
@@ -135,6 +158,11 @@ class _$MobileDealerSummaryResponseCWProxyImpl
           ? _value.verified
           // ignore: cast_nullable_to_non_nullable
           : verified as bool?,
+      officialRepresentative:
+          officialRepresentative == const $CopyWithPlaceholder()
+          ? _value.officialRepresentative
+          // ignore: cast_nullable_to_non_nullable
+          : officialRepresentative as bool?,
       activeListingCount: activeListingCount == const $CopyWithPlaceholder()
           ? _value.activeListingCount
           // ignore: cast_nullable_to_non_nullable
@@ -160,12 +188,17 @@ MobileDealerSummaryResponse _$MobileDealerSummaryResponseFromJson(
   final val = MobileDealerSummaryResponse(
     id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
     companyName: $checkedConvert('companyName', (v) => v as String?),
+    tagline: $checkedConvert('tagline', (v) => v as String?),
     businessType: $checkedConvert('businessType', (v) => v as String?),
     logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
     address: $checkedConvert('address', (v) => v as String?),
     city: $checkedConvert('city', (v) => v as String?),
     slug: $checkedConvert('slug', (v) => v as String?),
     verified: $checkedConvert('verified', (v) => v as bool?),
+    officialRepresentative: $checkedConvert(
+      'officialRepresentative',
+      (v) => v as bool?,
+    ),
     activeListingCount: $checkedConvert(
       'activeListingCount',
       (v) => (v as num?)?.toInt(),
@@ -179,11 +212,13 @@ Map<String, dynamic> _$MobileDealerSummaryResponseToJson(
 ) => <String, dynamic>{
   'id': ?instance.id,
   'companyName': ?instance.companyName,
+  'tagline': ?instance.tagline,
   'businessType': ?instance.businessType,
   'logoUrl': ?instance.logoUrl,
   'address': ?instance.address,
   'city': ?instance.city,
   'slug': ?instance.slug,
   'verified': ?instance.verified,
+  'officialRepresentative': ?instance.officialRepresentative,
   'activeListingCount': ?instance.activeListingCount,
 };

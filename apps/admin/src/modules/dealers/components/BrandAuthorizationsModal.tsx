@@ -65,6 +65,15 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
     }
   }
 
+  async function updateOfficial(officialRepresentative: boolean) {
+    if (!dealerId) return;
+    try {
+      await updateDealer({ id: dealerId, body: { officialRepresentative } }).unwrap();
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, t('common.error'), t));
+    }
+  }
+
   async function updateStatus(id: number, action: 'approve' | 'revoke') {
     try {
       if (action === 'approve') await approve(id).unwrap();
@@ -93,6 +102,21 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
               </Button>
             ))}
           </div>
+        </div>
+        <div className="flex items-center justify-between rounded-lg border border-gray-100 bg-gray-50/50 p-3">
+          <div>
+            <p className="text-sm font-medium text-gray-900">{t('admin.business.officialRequested')}</p>
+            <p className="text-xs text-gray-500">{t('business.official.hint')}</p>
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            variant={dealer?.officialRepresentative ? 'primary' : 'secondary'}
+            onClick={() => void updateOfficial(!dealer?.officialRepresentative)}
+            isLoading={isUpdatingDealer}
+          >
+            {dealer?.officialRepresentative ? t('status.active') : t('status.inactive')}
+          </Button>
         </div>
         <div className="flex gap-2">
           <Input

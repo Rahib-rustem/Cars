@@ -7,6 +7,7 @@ public record MobileDealerProfileResponse(
         String companyName,
         String businessType,
         String description,
+        String tagline,
         String logoUrl,
         String coverPhotoUrl,
         String address,
@@ -17,6 +18,7 @@ public record MobileDealerProfileResponse(
         String workingHours,
         String slug,
         boolean verified,
+        boolean officialRepresentative,
         long activeListingCount
 ) {
     public static MobileDealerProfileResponse from(DealerPublicResponse source) {
@@ -25,6 +27,7 @@ public record MobileDealerProfileResponse(
                 source.getCompanyName(),
                 source.getBusinessType() == null ? null : source.getBusinessType().name(),
                 source.getDescription(),
+                source.getTagline(),
                 source.getLogoUrl(),
                 source.getCoverPhotoUrl(),
                 source.getAddress(),
@@ -35,6 +38,7 @@ public record MobileDealerProfileResponse(
                 source.getWorkingHours(),
                 source.getSlug(),
                 source.isVerified(),
+                source.isOfficialRepresentative(),
                 source.getActiveListingCount()
         );
     }

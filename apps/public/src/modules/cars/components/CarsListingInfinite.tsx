@@ -8,6 +8,7 @@ import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll';
 import { useCarsInfiniteListing } from '../hooks/useCarsInfiniteListing';
 import { CarCard } from './CarCard';
 import { CarCardSkeleton } from './CarCardSkeleton';
+import { LISTING_CARD_GRID_CLASS } from './listingCardGrid';
 
 interface CarsListingInfiniteProps {
   initialPage: Page<Car>;
@@ -63,7 +64,7 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
         )}
       </div>
 
-      <ul className="grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4">
+      <ul className={LISTING_CARD_GRID_CLASS}>
         {cars.map((car, index) => (
           <li key={car.id} className="min-w-0 h-full" style={{ contain: 'layout' }}>
             {/* First row (≤4) is the LCP candidate; rest stay lazy. */}

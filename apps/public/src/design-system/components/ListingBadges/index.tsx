@@ -58,16 +58,19 @@ interface DetailBadgesProps {
  *  sidebar next to price/contact (see CarDetailView), not mixed in with feature badges.
  *  hasShowroom (Salon) also doesn't render here — a verified salon gets its own info card
  *  (logo/name/address, linked to the salon page) in the sidebar instead of a plain badge
- *  word in the header, see SalonInfoCard in CarDetailView. */
+ *  word in the header, see SalonInfoCard in CarDetailView. In-stock official listings
+ *  keep Rəsmi; by-order listings show Sifarişlə even when the dealer is official. */
 export function ListingDetailBadges({ car }: DetailBadgesProps) {
   const { t } = useI18n();
   return (
     <ListingFeatureBadges
       car={{
         ...car,
-        // isSalonBadgeActive() derives the Salon badge from dealerVerified, not hasShowroom —
-        // both must be suppressed here, the badge itself is set to false above for good measure.
+        // Official identity lives on the dealer card (SalonInfoCard) rather than
+        // a duplicate badge under the price block.
+        isOfficial: false,
         hasShowroom: false,
+        availableByOrder: false,
         dealerVerified: false,
         barterPossible: false,
         creditAvailable: false,

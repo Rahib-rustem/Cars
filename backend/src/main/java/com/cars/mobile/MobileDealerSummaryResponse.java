@@ -11,24 +11,28 @@ import com.cars.dealer.dto.DealerPublicResponse;
 public record MobileDealerSummaryResponse(
         Long id,
         String companyName,
+        String tagline,
         String businessType,
         String logoUrl,
         String address,
         String city,
         String slug,
         boolean verified,
+        boolean officialRepresentative,
         long activeListingCount
 ) {
     public static MobileDealerSummaryResponse from(DealerPublicResponse source) {
         return new MobileDealerSummaryResponse(
                 source.getId(),
                 source.getCompanyName(),
+                source.getTagline(),
                 source.getBusinessType() == null ? null : source.getBusinessType().name(),
                 source.getLogoUrl(),
                 source.getAddress(),
                 source.getCity(),
                 source.getSlug(),
                 source.isVerified(),
+                source.isOfficialRepresentative(),
                 source.getActiveListingCount()
         );
     }

@@ -301,15 +301,20 @@ export function BusinessApplicationsView() {
         key: 'businessType',
         label: t('admin.dealers.businessType'),
         render: (item) => (
-          <Badge variant={item.businessType === 'IMPORTER' ? 'blue' : 'gray'}>
-            {t(item.businessType === 'IMPORTER' ? 'admin.dealers.businessType.importer' : 'admin.dealers.businessType.showroom')}
-          </Badge>
+          <span className="inline-flex flex-wrap items-center gap-1">
+            <Badge variant={item.businessType === 'IMPORTER' ? 'blue' : 'gray'}>
+              {t(item.businessType === 'IMPORTER' ? 'admin.dealers.businessType.importer' : 'admin.dealers.businessType.showroom')}
+            </Badge>
+            {item.officialRequested ? (
+              <Badge variant="green">{t('admin.business.officialRequested')}</Badge>
+            ) : null}
+          </span>
         ),
       },
       {
-        key: 'documents',
-        label: t('importer.documents'),
-        render: (item) => String(item.documents.length),
+        key: 'whatsapp',
+        label: t('importer.whatsapp'),
+        render: (item) => item.whatsapp || '—',
       },
       {
         key: 'createdAt',

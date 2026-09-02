@@ -48,7 +48,23 @@ class MobileCatalogListingResponse {
 
     this.dealerVerified,
 
+    this.hasShowroom,
+
+    this.isOfficial,
+
+    this.fuelType,
+
+    this.transmission,
+
+    this.creditAvailable,
+
+    this.barterPossible,
+
+    this.vinVerified,
+
     this.status,
+
+    this.createdAt,
   });
 
   @JsonKey(name: r'id', required: false, includeIfNull: false)
@@ -96,8 +112,32 @@ class MobileCatalogListingResponse {
   @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
   final bool? dealerVerified;
 
+  @JsonKey(name: r'hasShowroom', required: false, includeIfNull: false)
+  final bool? hasShowroom;
+
+  @JsonKey(name: r'isOfficial', required: false, includeIfNull: false)
+  final bool? isOfficial;
+
+  @JsonKey(name: r'fuelType', required: false, includeIfNull: false)
+  final String? fuelType;
+
+  @JsonKey(name: r'transmission', required: false, includeIfNull: false)
+  final String? transmission;
+
+  @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
+  final bool? creditAvailable;
+
+  @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
+  final bool? barterPossible;
+
+  @JsonKey(name: r'vinVerified', required: false, includeIfNull: false)
+  final bool? vinVerified;
+
   @JsonKey(name: r'status', required: false, includeIfNull: false)
   final String? status;
+
+  @JsonKey(name: r'createdAt', required: false, includeIfNull: false)
+  final DateTime? createdAt;
 
   @override
   bool operator ==(Object other) =>
@@ -118,7 +158,15 @@ class MobileCatalogListingResponse {
           other.forParts == forParts &&
           other.availableByOrder == availableByOrder &&
           other.dealerVerified == dealerVerified &&
-          other.status == status;
+          other.hasShowroom == hasShowroom &&
+          other.isOfficial == isOfficial &&
+          other.fuelType == fuelType &&
+          other.transmission == transmission &&
+          other.creditAvailable == creditAvailable &&
+          other.barterPossible == barterPossible &&
+          other.vinVerified == vinVerified &&
+          other.status == status &&
+          other.createdAt == createdAt;
 
   @override
   int get hashCode =>
@@ -137,7 +185,15 @@ class MobileCatalogListingResponse {
       forParts.hashCode +
       availableByOrder.hashCode +
       dealerVerified.hashCode +
-      status.hashCode;
+      hasShowroom.hashCode +
+      isOfficial.hashCode +
+      fuelType.hashCode +
+      transmission.hashCode +
+      creditAvailable.hashCode +
+      barterPossible.hashCode +
+      vinVerified.hashCode +
+      status.hashCode +
+      createdAt.hashCode;
 
   factory MobileCatalogListingResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileCatalogListingResponseFromJson(json);

@@ -13,7 +13,6 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 import 'package:avtoline_mobile/src/features/dashboard/domain/dashboard_listing.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_controller.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_providers.dart';
-import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
 
@@ -71,8 +70,6 @@ class DashboardScreen extends ConsumerWidget {
               _StatsSection(controller: controller),
               const SizedBox(height: AppSpacing.lg),
               _RecentListingsSection(controller: controller),
-              const SizedBox(height: AppSpacing.lg),
-              _RecentInquiriesSection(controller: controller),
             ],
           ),
         ),
@@ -121,12 +118,6 @@ class _StatsSection extends StatelessWidget {
           value: stats.totalViews,
           icon: Icons.visibility_outlined,
           color: AppColors.info,
-        ),
-        _StatCard(
-          label: context.l10n.dashboardInquiriesThisMonth,
-          value: stats.inquiriesThisMonth,
-          icon: Icons.chat_bubble_outline,
-          color: AppColors.accent,
         ),
       ],
     );
@@ -343,136 +334,6 @@ class _StatusChip extends StatelessWidget {
         context.l10n.managedListingStatusArchived,
     }),
   );
-}
-
-class _RecentInquiriesSection extends StatelessWidget {
-  const _RecentInquiriesSection({required this.controller});
-
-  final DashboardController controller;
-
-  @override
-  Widget build(BuildContext context) => _Section(
-    title: context.l10n.dashboardRecentInquiries,
-    onViewAll: () => const InquiriesRoute().push<void>(context),
-    child: controller.inquiriesLoading && controller.inquiries.isEmpty
-        ? const _RowSkeleton()
-        : controller.inquiriesFailure != null && controller.inquiries.isEmpty
-        ? _SectionError(onRetry: controller.load)
-        : controller.inquiries.isEmpty
-        ? Text(context.l10n.dashboardNoResults)
-        : Column(
-            children: [
-              for (final inquiry in controller.inquiries)
-                _InquiryRow(inquiry: inquiry),
-            ],
-          ),
-  );
-}
-
-/// The car photo is the thing a dealer actually recognizes at a glance —
-/// it leads the row at a real, legible size. The contact identity is a
-/// small badge overlapping its corner instead of competing for the same
-/// visual weight, the way item-inquiry rows work in Vinted/Carousell-style
-/// apps. A full-row colour tint for "unread" fought with that photo, so
-/// unread state is now just the bold title + a small brand-colour dot,
-/// matching how most inbox UIs (Gmail, WhatsApp) signal it.
-class _InquiryRow extends StatelessWidget {
-  const _InquiryRow({required this.inquiry});
-
-  final InquiryThread inquiry;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    leading: _CarThumbWithContactBadge(inquiry: inquiry),
-    title: Text(
-      inquiry.contactName.isEmpty ? inquiry.listingTitle : inquiry.contactName,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: TextStyle(
-        fontWeight: inquiry.read ? FontWeight.w500 : FontWeight.w800,
-      ),
-    ),
-    subtitle: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (inquiry.listingTitle.isNotEmpty)
-          Text(
-            inquiry.listingTitle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        Text(inquiry.preview, maxLines: 1, overflow: TextOverflow.ellipsis),
-      ],
-    ),
-    isThreeLine: true,
-    trailing: inquiry.read
-        ? null
-        : Icon(
-            Icons.circle,
-            size: 10,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-    onTap: () => InquiryDetailRoute(inquiryId: inquiry.id).push<void>(context),
-  );
-}
-
-class _CarThumbWithContactBadge extends StatelessWidget {
-  const _CarThumbWithContactBadge({required this.inquiry});
-
-  final InquiryThread inquiry;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 56,
-    height: 56,
-    child: Stack(
-      clipBehavior: Clip.none,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadii.sm),
-          child: AppNetworkImage(
-            url: inquiry.listingImageUrl,
-            memoryWidth: 160,
-          ),
-        ),
-        Positioned(
-          bottom: -4,
-          right: -4,
-          child: Container(
-            padding: const EdgeInsets.all(1.5),
-            decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              shape: BoxShape.circle,
-            ),
-            child: CircleAvatar(
-              radius: 11,
-              child: switch (_contactInitial()) {
-                final letter? => Text(
-                  letter,
-          style: Theme.of(context).textTheme.labelSmall,
-                ),
-                null => const Icon(Icons.person, size: 12),
-              },
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
-
-  /// The first *letter* of the contact's name — falls back to a person
-  /// icon (via a null return) when there isn't one, e.g. a name that's
-  /// actually just a phone number ("+994...") would otherwise show a
-  /// confusing "+" as the avatar.
-  String? _contactInitial() {
-    final match = RegExp(
-      r'\p{L}',
-      unicode: true,
-    ).firstMatch(inquiry.contactName);
-    return match?.group(0)?.toUpperCase();
-  }
 }
 
 class _Section extends StatelessWidget {

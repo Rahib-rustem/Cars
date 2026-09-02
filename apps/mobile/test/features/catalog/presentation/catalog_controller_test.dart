@@ -10,6 +10,8 @@ import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart'
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../test_support/catalog_repository_vehicle_search_stubs.dart';
+
 void main() {
   test('loadMore appends items and preserves pagination metadata', () async {
     final repository = _QueuedCatalogRepository([
@@ -86,7 +88,9 @@ void main() {
   });
 }
 
-final class _QueuedCatalogRepository implements CatalogRepository {
+final class _QueuedCatalogRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   _QueuedCatalogRepository(this._results);
 
   final List<Result<CatalogPage>> _results;
@@ -103,6 +107,10 @@ final class _QueuedCatalogRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) {

@@ -25,14 +25,6 @@ class PageDashboardInquiryResponse {
 
     this.totalElements,
 
-    this.pageable,
-
-    this.numberOfElements,
-
-    this.first,
-
-    this.last,
-
     this.size,
 
     this.content,
@@ -40,6 +32,14 @@ class PageDashboardInquiryResponse {
     this.number,
 
     this.sort,
+
+    this.pageable,
+
+    this.numberOfElements,
+
+    this.first,
+
+    this.last,
 
     this.empty,
   });
@@ -49,18 +49,6 @@ class PageDashboardInquiryResponse {
 
   @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
   final int? totalElements;
-
-  @JsonKey(name: r'pageable', required: false, includeIfNull: false)
-  final PageableObject? pageable;
-
-  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
-  final int? numberOfElements;
-
-  @JsonKey(name: r'first', required: false, includeIfNull: false)
-  final bool? first;
-
-  @JsonKey(name: r'last', required: false, includeIfNull: false)
-  final bool? last;
 
   @JsonKey(name: r'size', required: false, includeIfNull: false)
   final int? size;
@@ -74,6 +62,18 @@ class PageDashboardInquiryResponse {
   @JsonKey(name: r'sort', required: false, includeIfNull: false)
   final SortObject? sort;
 
+  @JsonKey(name: r'pageable', required: false, includeIfNull: false)
+  final PageableObject? pageable;
+
+  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
+  final int? numberOfElements;
+
+  @JsonKey(name: r'first', required: false, includeIfNull: false)
+  final bool? first;
+
+  @JsonKey(name: r'last', required: false, includeIfNull: false)
+  final bool? last;
+
   @JsonKey(name: r'empty', required: false, includeIfNull: false)
   final bool? empty;
 
@@ -83,28 +83,28 @@ class PageDashboardInquiryResponse {
       other is PageDashboardInquiryResponse &&
           other.totalPages == totalPages &&
           other.totalElements == totalElements &&
-          other.pageable == pageable &&
-          other.numberOfElements == numberOfElements &&
-          other.first == first &&
-          other.last == last &&
           other.size == size &&
           other.content == content &&
           other.number == number &&
           other.sort == sort &&
+          other.pageable == pageable &&
+          other.numberOfElements == numberOfElements &&
+          other.first == first &&
+          other.last == last &&
           other.empty == empty;
 
   @override
   int get hashCode =>
       totalPages.hashCode +
       totalElements.hashCode +
-      pageable.hashCode +
-      numberOfElements.hashCode +
-      first.hashCode +
-      last.hashCode +
       size.hashCode +
       content.hashCode +
       number.hashCode +
       sort.hashCode +
+      pageable.hashCode +
+      numberOfElements.hashCode +
+      first.hashCode +
+      last.hashCode +
       empty.hashCode;
 
   factory PageDashboardInquiryResponse.fromJson(Map<String, dynamic> json) =>

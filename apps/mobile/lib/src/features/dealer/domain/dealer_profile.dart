@@ -5,6 +5,7 @@ final class DealerProfile {
     required this.slug,
     this.businessType,
     this.description,
+    this.tagline,
     this.logoUrl,
     this.coverPhotoUrl,
     this.address,
@@ -14,6 +15,7 @@ final class DealerProfile {
     this.whatsapp,
     this.workingHours,
     this.verified = false,
+    this.officialRepresentative = false,
     this.activeListingCount = 0,
   });
 
@@ -22,6 +24,7 @@ final class DealerProfile {
   final String slug;
   final String? businessType;
   final String? description;
+  final String? tagline;
   final String? logoUrl;
   final String? coverPhotoUrl;
   final String? address;
@@ -31,6 +34,7 @@ final class DealerProfile {
   final String? whatsapp;
   final String? workingHours;
   final bool verified;
+  final bool officialRepresentative;
   final int activeListingCount;
 
   /// An importer has no physical showroom — an address/hours header would

@@ -212,6 +212,7 @@ export interface AdminUpdateDealerPayload {
   taxId?: string;
   businessRegNo?: string;
   businessType?: DealerBusinessType;
+  officialRepresentative?: boolean;
 }
 
 export const {

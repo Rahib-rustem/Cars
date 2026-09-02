@@ -48,6 +48,7 @@ export interface ListingPhotoGalleryProps {
   labels?: ListingPhotoGalleryLabels;
   renderImage?: (props: GalleryImageRenderProps) => React.ReactNode;
   className?: string;
+  overlay?: React.ReactNode;
 }
 
 /** Used only for the first paint, before the strip's real width is measured —
@@ -627,6 +628,7 @@ export function ListingPhotoGallery({
   labels: labelsProp,
   renderImage = DefaultImage,
   className,
+  overlay,
 }: ListingPhotoGalleryProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
   const [index, setIndex] = React.useState(0);
@@ -720,7 +722,7 @@ export function ListingPhotoGallery({
           {/* Outer frame: fixed height — full width of the shared-cap wrapper above.
               Arrows/counter/expand pin to ITS edges so they never move between photos. */}
           <div
-            className="relative w-full overflow-hidden rounded-2xl bg-gray-950"
+            className="relative isolate w-full overflow-hidden rounded-2xl bg-gray-100"
             style={{ height: 'var(--hero-h)' }}
           >
             {photos.map((photo, photoIndex) =>
@@ -823,9 +825,13 @@ export function ListingPhotoGallery({
               </>
             )}
 
-            <span className="pointer-events-none absolute bottom-3 left-3 z-[2] hidden rounded-full bg-black/45 p-2 text-white backdrop-blur-sm sm:inline-flex">
-              {isVideoItem(active) ? <VideoIcon size={16} /> : <ExpandIcon size={16} />}
-            </span>
+            {overlay}
+
+            {!overlay && (
+              <span className="pointer-events-none absolute bottom-3 left-3 z-[2] hidden rounded-full bg-black/45 p-2 text-white backdrop-blur-sm sm:inline-flex">
+                {isVideoItem(active) ? <VideoIcon size={16} /> : <ExpandIcon size={16} />}
+              </span>
+            )}
           </div>
         </div>
 

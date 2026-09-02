@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,8 +23,7 @@ class DealerDetailScreen extends ConsumerStatefulWidget {
   final String slug;
 
   @override
-  ConsumerState<DealerDetailScreen> createState() =>
-      _DealerDetailScreenState();
+  ConsumerState<DealerDetailScreen> createState() => _DealerDetailScreenState();
 }
 
 class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
@@ -62,9 +63,10 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
     // grid is a second, independent fetch keyed by the dealer's id.
     final profile = _controller.profile;
     if (profile != null && _listingsController == null) {
-      _listingsController =
-          DealerListingsController(ref.read(dealerRepositoryProvider), profile.id)
-            ..addListener(_refresh);
+      _listingsController = DealerListingsController(
+        ref.read(dealerRepositoryProvider),
+        profile.id,
+      )..addListener(_refresh);
       Future<void>.microtask(_listingsController!.load);
     }
     setState(() {});
@@ -81,8 +83,22 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.dealerProfileTitle)),
-      body: SafeArea(child: _body()),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        toolbarHeight: 44,
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: Colors.transparent,
+        elevation: 0,
+        leadingWidth: 52,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: AppSpacing.sm),
+          child: _DealerBackButton(
+            onPressed: () => Navigator.maybePop(context),
+          ),
+        ),
+      ),
+      body: SafeArea(top: false, child: _body()),
     );
   }
 
@@ -142,7 +158,31 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
       ];
     }
     final items = listings.page?.items ?? const [];
-    if (items.isEmpty) return const [];
+    if (items.isEmpty) {
+      return [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            0,
+            AppSpacing.md,
+            AppSpacing.lg,
+          ),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.l10n.dealerListingsSectionTitle,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                _DealerListingsEmpty(message: context.l10n.dealerNoListings),
+              ],
+            ),
+          ),
+        ),
+      ];
+    }
     return [
       SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -169,7 +209,7 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
                 crossAxisCount: columns,
                 mainAxisSpacing: AppSpacing.md,
                 crossAxisSpacing: AppSpacing.md,
-                mainAxisExtent: width >= 700 ? 270 : 238,
+                mainAxisExtent: width >= 700 ? 278 : 248,
               ),
               itemBuilder: (context, index) => CatalogListingCard(
                 listing: items[index],
@@ -187,6 +227,82 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
   }
 }
 
+class _DealerBackButton extends StatelessWidget {
+  const _DealerBackButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 38,
+    child: Center(
+      child: Material(
+        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.94),
+        elevation: 1.5,
+        shadowColor: Colors.black26,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: SizedBox.square(
+          dimension: 32,
+          child: IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: onPressed,
+            iconSize: 16,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+            icon: const Icon(Icons.arrow_back_ios_new_rounded),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _DealerListingsEmpty extends StatelessWidget {
+  const _DealerListingsEmpty({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        border: Border.all(
+          color: colors.outlineVariant.withValues(alpha: 0.65),
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.lg,
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.inventory_2_outlined,
+              size: 28,
+              color: colors.onSurfaceVariant,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                message,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: colors.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _DealerContent extends StatelessWidget {
   const _DealerContent({required this.profile, required this.phoneDialer});
 
@@ -201,10 +317,7 @@ class _DealerContent extends StatelessWidget {
       children: [
         AspectRatio(
           aspectRatio: 16 / 9,
-          child: ColoredBox(
-            color: colors.surfaceContainerHighest,
-            child: AppNetworkImage(url: profile.coverPhotoUrl),
-          ),
+          child: _DealerCoverImage(url: profile.coverPhotoUrl),
         ),
         Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
@@ -243,14 +356,16 @@ class _DealerContent extends StatelessWidget {
                             Flexible(
                               child: Text(
                                 profile.companyName,
-                                style: Theme.of(context).textTheme.titleLarge
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleMedium
                                     ?.copyWith(fontWeight: FontWeight.w700),
                               ),
                             ),
-                            if (profile.verified) ...[
+                            if (profile.officialRepresentative) ...[
                               const SizedBox(width: AppSpacing.xs),
                               Tooltip(
-                                message: context.l10n.detailVerifiedDealer,
+                                message: context.l10n.detailOfficialDistributor,
                                 child: Icon(
                                   Icons.verified,
                                   color: colors.primary,
@@ -259,6 +374,12 @@ class _DealerContent extends StatelessWidget {
                             ],
                           ],
                         ),
+                        if (profile.officialRepresentative)
+                          Text(
+                            context.l10n.detailOfficialDistributor,
+                            style: Theme.of(context).textTheme.labelMedium
+                                ?.copyWith(color: colors.onSurfaceVariant),
+                          ),
                         Text(
                           context.l10n.dealerListingsCount(
                             profile.activeListingCount,
@@ -271,16 +392,34 @@ class _DealerContent extends StatelessWidget {
                   ),
                 ],
               ),
-              if (profile.description?.trim().isNotEmpty ?? false) ...[
+              if ((!profile.officialRepresentative &&
+                      (profile.tagline?.trim().isNotEmpty ?? false)) ||
+                  (profile.description?.trim().isNotEmpty ?? false)) ...[
                 const SizedBox(height: AppSpacing.md),
-                Text(profile.description!.trim()),
+                if (!profile.officialRepresentative &&
+                    (profile.tagline?.trim().isNotEmpty ?? false))
+                  Text(
+                    profile.tagline!.trim(),
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                if (profile.description?.trim().isNotEmpty ?? false)
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: profile.tagline?.trim().isNotEmpty ?? false
+                          ? AppSpacing.xs
+                          : 0,
+                    ),
+                    child: Text(profile.description!.trim()),
+                  ),
               ],
               // An importer has no physical showroom — address/hours would
               // be misleading, matching the same rule the backend already
               // applies to what counts as "active" for one at all.
               if (!profile.isImporter) ...[
-                if (profile.address?.trim().isNotEmpty ?? false ||
-                    (profile.city?.trim().isNotEmpty ?? false)) ...[
+                if (profile.address?.trim().isNotEmpty ??
+                    false || (profile.city?.trim().isNotEmpty ?? false)) ...[
                   const SizedBox(height: AppSpacing.md),
                   _InfoRow(
                     icon: Icons.location_on_outlined,
@@ -305,9 +444,7 @@ class _DealerContent extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: () => phoneDialer.call(profile.phone!),
                     icon: const Icon(Icons.phone_outlined),
-                    label: Text(
-                      context.l10n.detailCallPhone(profile.phone!),
-                    ),
+                    label: Text(context.l10n.detailCall),
                   ),
                 ),
               ],
@@ -316,6 +453,40 @@ class _DealerContent extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _DealerCoverImage extends StatelessWidget {
+  const _DealerCoverImage({required this.url});
+
+  final String? url;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasImage = url?.trim().isNotEmpty ?? false;
+    if (!hasImage) {
+      return ColoredBox(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        child: const Center(child: Icon(Icons.storefront_outlined, size: 40)),
+      );
+    }
+
+    return ClipRect(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          ImageFiltered(
+            imageFilter: ui.ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+            child: Transform.scale(
+              scale: 1.08,
+              child: AppNetworkImage(url: url, fit: BoxFit.cover),
+            ),
+          ),
+          ColoredBox(color: Colors.black.withValues(alpha: 0.06)),
+          AppNetworkImage(url: url, fit: BoxFit.contain),
+        ],
+      ),
     );
   }
 }

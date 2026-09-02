@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "description": "Single source of truth for web (/api/cars) vs mobile (/api/mobile/v1/catalog/listings) buyer catalog parity. CI audits fail when either side drifts.",
+  "endpoints": {
+    "webListings": "GET /api/cars",
+    "mobileListings": "GET /api/mobile/v1/catalog/listings",
+    "webDealerListings": "GET /api/cars/dealer/{dealerId}",
+    "mobileDealerListings": "GET /api/mobile/v1/dealer/{dealerId}/listings"
+  },
+  "filterParams": [
+    "id",
+    "make",
+    "model",
+    "yearMin",
+    "yearMax",
+    "priceMin",
+    "priceMax",
+    "mileageMin",
+    "mileageMax",
+    "fuelType",
+    "transmission",
+    "condition",
+    "bodyType",
+    "location",
+    "availableByOrder",
+    "creditAvailable",
+    "barterPossible",
+    "color",
+    "drivetrain",
+    "engineSizeMin",
+    "engineSizeMax",
+    "horsepowerMin",
+    "horsepowerMax",
+    "seats",
+    "marketId",
+    "sellerType",
+    "extras",
+    "hasHit",
+    "painted",
+    "forParts",
+    "vinVerified",
+    "doors"
+  ],
+  "mobilePaginationParams": ["sort", "page", "size"],
+  "pagination": {
+    "webDefaultPageSize": 12,
+    "mobileDefaultPageSize": 12,
+    "mobileMaxPageSize": 50
+  },
+  "sortOptions": [
+    "createdAt,desc",
+    "price,asc",
+    "price,desc",
+    "year,desc",
+    "mileage,asc"
+  ],
+  "listingCardFields": [
+    "id",
+    "make",
+    "model",
+    "year",
+    "price",
+    "priceCurrency",
+    "mileage",
+    "location",
+    "primaryImageUrl",
+    "dealerName",
+    "slug",
+    "description",
+    "forParts",
+    "availableByOrder",
+    "dealerVerified",
+    "hasShowroom",
+    "isOfficial",
+    "fuelType",
+    "transmission",
+    "creditAvailable",
+    "barterPossible",
+    "vinVerified",
+    "status",
+    "createdAt"
+  ],
+  "detailOnlyFields": [
+    "doors",
+    "seats",
+    "drivetrain",
+    "extras",
+    "hasHit",
+    "painted",
+    "creditAvailable",
+    "barterPossible",
+    "sellerType",
+    "condition",
+    "viewCount",
+    "dealerSlug",
+    "dealerOfficialRepresentative",
+    "hasShowroom"
+  ],
+  "productFlags": {
+    "PUBLIC_SHOWROOM_PROGRAM_ENABLED": true,
+    "PUBLIC_ORDER_LISTINGS_ENABLED": true
+  },
+  "uiGates": {
+    "availabilityFilterRequires": "PUBLIC_ORDER_LISTINGS_ENABLED",
+    "sellerTypeFilterRequires": "PUBLIC_SHOWROOM_PROGRAM_ENABLED",
+    "salonBadgeRequires": "PUBLIC_SHOWROOM_PROGRAM_ENABLED",
+    "orderBadgeRequires": "PUBLIC_ORDER_LISTINGS_ENABLED"
+  },
+  "backendRuntimeFlags": {
+    "ORDER_LISTINGS_ENABLED": "app.product.order-listings-enabled — must be true in prod when PUBLIC_ORDER_LISTINGS_ENABLED is true"
+  }
+}

@@ -15,12 +15,12 @@ import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { CascadeSpecFields } from './CascadeSpecFields';
 import { EngineSpecCascade } from './EngineSpecCascade';
 import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
-import { useDealerBusinessType } from '@/modules/dashboard/hooks/useDealerBusinessType';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { PriceCurrencyField } from './PriceCurrencyField';
 import { MileageUnitField } from './MileageUnitField';
 import { VehicleConditionFields } from './VehicleConditionFields';
 import { ListingContactFields } from './ListingContactFields';
+import { ListingCustomsField } from './ListingCustomsField';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { apiClient } from '@/shared/libs/api';
 import { formatPrice } from '@cars/shared';
@@ -50,12 +50,7 @@ function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): s
 export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestions = false }: Props) {
   const { t } = useI18n();
   const { user } = useAuth();
-  const orderListingEligible = useOrderListingEligible(form.make);
-  const businessType = useDealerBusinessType();
-  // An Importer's whole business is order-based — every listing is Sifarişlə, no plain option
-  // (unlike a Salon, a genuine per-listing choice). Backend enforces this too — see
-  // CarService.effectiveAvailableByOrder.
-  const isImporter = businessType === 'IMPORTER';
+  const orderListingEligible = useOrderListingEligible();
   const loadCities = useLoadCities();
   const [priceAssessment, setPriceAssessment] = useState<PriceAssessment | null>(null);
   const { profile, loading: profileLoading } = useVehicleCascadeProfile(form);
@@ -72,14 +67,10 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
   );
 
   useEffect(() => {
-    if (isImporter) {
-      if (!form.availableByOrder) onChange({ availableByOrder: true });
-      return;
-    }
     if (!orderListingEligible && form.availableByOrder) {
-      onChange({ availableByOrder: false });
+      onChange({ availableByOrder: false, customsIncluded: null });
     }
-  }, [isImporter, orderListingEligible, form.availableByOrder, onChange]);
+  }, [orderListingEligible, form.availableByOrder, onChange]);
 
   useEffect(() => {
     const price = Number(form.price);
@@ -235,8 +226,6 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
         />
       )}
 
-      {isImporter && <Alert variant="info">{t('listing.importer.orderForced')}</Alert>}
-
       <ListingBadgePicker
         title={t('car.listingBadges')}
         value={{
@@ -252,14 +241,20 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
           onChange({
             ...rest,
             vinVerified: false,
+            ...(patch.availableByOrder === false ? { customsIncluded: null } : {}),
           });
         }}
         getLabel={(key) => badgeLabel(key, t)}
         hiddenKeys={
-          isImporter || !orderListingEligible
-            ? ['availableByOrder', 'vinVerified']
-            : ['vinVerified']
+          orderListingEligible ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
         }
+      />
+
+      <ListingCustomsField
+        availableByOrder={form.availableByOrder}
+        value={form.customsIncluded}
+        error={errors.includes('customs') ? t('listing.validation.customs') : undefined}
+        onChange={(customsIncluded) => onChange({ customsIncluded })}
       />
 
       <ListingContactFields

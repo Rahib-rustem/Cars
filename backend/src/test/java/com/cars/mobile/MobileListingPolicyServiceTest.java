@@ -2,33 +2,22 @@ package com.cars.mobile;
 
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerBusinessType;
-import com.cars.dealer.DealerSalonService;
 import com.cars.user.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
-
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
 class MobileListingPolicyServiceTest {
-
-    @Mock
-    private DealerSalonService dealerSalonService;
 
     private MobileListingPolicyService service;
 
     @BeforeEach
     void setUp() {
-        service = new MobileListingPolicyService(dealerSalonService);
+        service = new MobileListingPolicyService();
         ReflectionTestUtils.setField(service, "orderListingsEnabled", true);
     }
 
@@ -43,28 +32,25 @@ class MobileListingPolicyServiceTest {
     }
 
     @Test
-    void importerRequiresOrderListingAndApprovedMake() {
-        User importer = businessUser(2L, DealerBusinessType.IMPORTER);
-        when(dealerSalonService.getOrderEligibleMakes(2L)).thenReturn(List.of("Toyota"));
-
-        var response = service.getPolicy(importer);
+    void nonSalonDealerDoesNotRequireOrderListing() {
+        var response = service.getPolicy(businessUser(2L, DealerBusinessType.IMPORTER));
 
         assertEquals(MobileListingPolicyResponse.SellerType.IMPORTER, response.sellerType());
         assertTrue(response.listingCreationAllowed());
-        assertTrue(response.orderListingRequired());
-        assertEquals(List.of("Toyota"), response.eligibleOrderMakes());
+        assertFalse(response.orderListingRequired());
+        assertTrue(response.eligibleOrderMakes().isEmpty());
         assertEquals(7, response.orderMinimumImages());
     }
 
     @Test
-    void importerCannotCreateWhenOrderFeatureIsUnavailable() {
+    void nonSalonDealerCanStillCreateWhenOrderFeatureIsUnavailable() {
         ReflectionTestUtils.setField(service, "orderListingsEnabled", false);
 
         var response = service.getPolicy(businessUser(3L, DealerBusinessType.IMPORTER));
 
-        assertFalse(response.listingCreationAllowed());
+        assertTrue(response.listingCreationAllowed());
         assertFalse(response.orderListingsEnabled());
-        assertTrue(response.orderListingRequired());
+        assertFalse(response.orderListingRequired());
         assertTrue(response.eligibleOrderMakes().isEmpty());
     }
 

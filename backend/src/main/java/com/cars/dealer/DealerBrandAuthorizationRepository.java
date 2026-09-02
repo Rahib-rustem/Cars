@@ -29,4 +29,10 @@ public interface DealerBrandAuthorizationRepository extends JpaRepository<Dealer
             DealerBrandAuthorizationType authorizationType,
             DealerBrandAuthorizationStatus status
     );
+
+    boolean existsByDealerIdAndAuthorizationTypeAndStatus(
+            Long dealerId,
+            DealerBrandAuthorizationType authorizationType,
+            DealerBrandAuthorizationStatus status
+    );
 }

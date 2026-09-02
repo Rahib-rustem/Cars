@@ -51,8 +51,8 @@ final class NotificationNavigationCoordinator {
       switch (destination) {
         case ListingNotificationDestination(:final listingId):
           _router.go(CatalogDetailRoute(listingId: listingId).location);
-        case InquiryNotificationDestination(:final inquiryId):
-          _router.go(InquiryDetailRoute(inquiryId: inquiryId).location);
+        case InquiryNotificationDestination():
+          _router.go(const ProfileRoute().location);
         case ManagedListingsNotificationDestination():
           _router.go(const ManagedListingsRoute().location);
         case ProfileNotificationDestination():

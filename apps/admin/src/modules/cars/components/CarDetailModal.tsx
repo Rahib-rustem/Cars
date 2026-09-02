@@ -204,7 +204,9 @@ export function CarDetailModal({ carId, onClose, onEdit }: Props) {
             <div className="max-h-[min(70dvh,40rem)] space-y-5 overflow-y-auto px-5 py-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={STATUS_COLORS[car.status]}>{STATUS_LABELS[car.status]}</Badge>
-                <span className="text-lg font-semibold text-gray-900">{formatPrice(car.price)}</span>
+                <span className="text-lg font-semibold text-gray-900">
+                  {formatPrice(car.price, car.priceCurrency ?? 'AZN')}
+                </span>
                 <Badge variant={isSalon ? 'green' : 'gray'}>
                   {isSalon ? t('admin.cars.seller.salon') : t('admin.cars.seller.private')}
                 </Badge>

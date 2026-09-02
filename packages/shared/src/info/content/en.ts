@@ -70,7 +70,7 @@ const en: InfoPageContentMap = {
         items: [
           { id: 'search', question: 'Is browsing free?', answer: 'Yes. Browsing and filtering are free.' },
           { id: 'favorites', question: 'How do I save listings?', answer: 'Tap the heart icon on a listing card. Without signing in, saved listings stay in this browser; when you sign in with your mobile number, they move to your account and sync across devices. Up to 50 listings.' },
-          { id: 'inquiry', question: 'How do I contact a seller?', answer: 'Use the "Message" button on the listing page. You can send up to 5 inquiries per day. Replies appear in the seller dashboard.' },
+          { id: 'inquiry', question: 'How do I contact a seller?', answer: 'Use the “Call” or “WhatsApp” button on the listing page. WhatsApp opens a prepared message containing the vehicle name and listing link.' },
           { id: 'otp', question: 'Why is an SMS code required?', answer: 'A one-time SMS code verifies real users and reduces fake requests. Your number is not shared with third parties.' },
         ],
       },

@@ -61,6 +61,8 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
 
   MobileCatalogDetailResponse availableByOrder(bool? availableByOrder);
 
+  MobileCatalogDetailResponse customsIncluded(bool? customsIncluded);
+
   MobileCatalogDetailResponse creditAvailable(bool? creditAvailable);
 
   MobileCatalogDetailResponse barterPossible(bool? barterPossible);
@@ -80,6 +82,14 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
   MobileCatalogDetailResponse dealerSlug(String? dealerSlug);
 
   MobileCatalogDetailResponse dealerVerified(bool? dealerVerified);
+
+  MobileCatalogDetailResponse dealerOfficialRepresentative(
+    bool? dealerOfficialRepresentative,
+  );
+
+  MobileCatalogDetailResponse isOfficial(bool? isOfficial);
+
+  MobileCatalogDetailResponse hasShowroom(bool? hasShowroom);
 
   MobileCatalogDetailResponse contactName(String? contactName);
 
@@ -124,6 +134,7 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     bool? forParts,
     bool? vinVerified,
     bool? availableByOrder,
+    bool? customsIncluded,
     bool? creditAvailable,
     bool? barterPossible,
     String? sellerType,
@@ -134,6 +145,9 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     String? dealerName,
     String? dealerSlug,
     bool? dealerVerified,
+    bool? dealerOfficialRepresentative,
+    bool? isOfficial,
+    bool? hasShowroom,
     String? contactName,
     String? ownerName,
     String? slug,
@@ -244,6 +258,10 @@ class _$MobileCatalogDetailResponseCWProxyImpl
       this(availableByOrder: availableByOrder);
 
   @override
+  MobileCatalogDetailResponse customsIncluded(bool? customsIncluded) =>
+      this(customsIncluded: customsIncluded);
+
+  @override
   MobileCatalogDetailResponse creditAvailable(bool? creditAvailable) =>
       this(creditAvailable: creditAvailable);
 
@@ -282,6 +300,19 @@ class _$MobileCatalogDetailResponseCWProxyImpl
   @override
   MobileCatalogDetailResponse dealerVerified(bool? dealerVerified) =>
       this(dealerVerified: dealerVerified);
+
+  @override
+  MobileCatalogDetailResponse dealerOfficialRepresentative(
+    bool? dealerOfficialRepresentative,
+  ) => this(dealerOfficialRepresentative: dealerOfficialRepresentative);
+
+  @override
+  MobileCatalogDetailResponse isOfficial(bool? isOfficial) =>
+      this(isOfficial: isOfficial);
+
+  @override
+  MobileCatalogDetailResponse hasShowroom(bool? hasShowroom) =>
+      this(hasShowroom: hasShowroom);
 
   @override
   MobileCatalogDetailResponse contactName(String? contactName) =>
@@ -335,6 +366,7 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? forParts = const $CopyWithPlaceholder(),
     Object? vinVerified = const $CopyWithPlaceholder(),
     Object? availableByOrder = const $CopyWithPlaceholder(),
+    Object? customsIncluded = const $CopyWithPlaceholder(),
     Object? creditAvailable = const $CopyWithPlaceholder(),
     Object? barterPossible = const $CopyWithPlaceholder(),
     Object? sellerType = const $CopyWithPlaceholder(),
@@ -345,6 +377,9 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? dealerName = const $CopyWithPlaceholder(),
     Object? dealerSlug = const $CopyWithPlaceholder(),
     Object? dealerVerified = const $CopyWithPlaceholder(),
+    Object? dealerOfficialRepresentative = const $CopyWithPlaceholder(),
+    Object? isOfficial = const $CopyWithPlaceholder(),
+    Object? hasShowroom = const $CopyWithPlaceholder(),
     Object? contactName = const $CopyWithPlaceholder(),
     Object? ownerName = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
@@ -456,6 +491,10 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.availableByOrder
           // ignore: cast_nullable_to_non_nullable
           : availableByOrder as bool?,
+      customsIncluded: customsIncluded == const $CopyWithPlaceholder()
+          ? _value.customsIncluded
+          // ignore: cast_nullable_to_non_nullable
+          : customsIncluded as bool?,
       creditAvailable: creditAvailable == const $CopyWithPlaceholder()
           ? _value.creditAvailable
           // ignore: cast_nullable_to_non_nullable
@@ -496,6 +535,19 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.dealerVerified
           // ignore: cast_nullable_to_non_nullable
           : dealerVerified as bool?,
+      dealerOfficialRepresentative:
+          dealerOfficialRepresentative == const $CopyWithPlaceholder()
+          ? _value.dealerOfficialRepresentative
+          // ignore: cast_nullable_to_non_nullable
+          : dealerOfficialRepresentative as bool?,
+      isOfficial: isOfficial == const $CopyWithPlaceholder()
+          ? _value.isOfficial
+          // ignore: cast_nullable_to_non_nullable
+          : isOfficial as bool?,
+      hasShowroom: hasShowroom == const $CopyWithPlaceholder()
+          ? _value.hasShowroom
+          // ignore: cast_nullable_to_non_nullable
+          : hasShowroom as bool?,
       contactName: contactName == const $CopyWithPlaceholder()
           ? _value.contactName
           // ignore: cast_nullable_to_non_nullable
@@ -570,6 +622,7 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
     forParts: $checkedConvert('forParts', (v) => v as bool?),
     vinVerified: $checkedConvert('vinVerified', (v) => v as bool?),
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
+    customsIncluded: $checkedConvert('customsIncluded', (v) => v as bool?),
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
     barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
     sellerType: $checkedConvert('sellerType', (v) => v as String?),
@@ -583,6 +636,12 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
     dealerSlug: $checkedConvert('dealerSlug', (v) => v as String?),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
+    dealerOfficialRepresentative: $checkedConvert(
+      'dealerOfficialRepresentative',
+      (v) => v as bool?,
+    ),
+    isOfficial: $checkedConvert('isOfficial', (v) => v as bool?),
+    hasShowroom: $checkedConvert('hasShowroom', (v) => v as bool?),
     contactName: $checkedConvert('contactName', (v) => v as String?),
     ownerName: $checkedConvert('ownerName', (v) => v as String?),
     slug: $checkedConvert('slug', (v) => v as String?),
@@ -631,6 +690,7 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'forParts': ?instance.forParts,
   'vinVerified': ?instance.vinVerified,
   'availableByOrder': ?instance.availableByOrder,
+  'customsIncluded': ?instance.customsIncluded,
   'creditAvailable': ?instance.creditAvailable,
   'barterPossible': ?instance.barterPossible,
   'sellerType': ?instance.sellerType,
@@ -641,6 +701,9 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'dealerName': ?instance.dealerName,
   'dealerSlug': ?instance.dealerSlug,
   'dealerVerified': ?instance.dealerVerified,
+  'dealerOfficialRepresentative': ?instance.dealerOfficialRepresentative,
+  'isOfficial': ?instance.isOfficial,
+  'hasShowroom': ?instance.hasShowroom,
   'contactName': ?instance.contactName,
   'ownerName': ?instance.ownerName,
   'slug': ?instance.slug,

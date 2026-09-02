@@ -22,6 +22,8 @@ class MobileDealerSummaryResponse {
 
     this.companyName,
 
+    this.tagline,
+
     this.businessType,
 
     this.logoUrl,
@@ -34,6 +36,8 @@ class MobileDealerSummaryResponse {
 
     this.verified,
 
+    this.officialRepresentative,
+
     this.activeListingCount,
   });
 
@@ -42,6 +46,9 @@ class MobileDealerSummaryResponse {
 
   @JsonKey(name: r'companyName', required: false, includeIfNull: false)
   final String? companyName;
+
+  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
+  final String? tagline;
 
   @JsonKey(name: r'businessType', required: false, includeIfNull: false)
   final String? businessType;
@@ -61,6 +68,13 @@ class MobileDealerSummaryResponse {
   @JsonKey(name: r'verified', required: false, includeIfNull: false)
   final bool? verified;
 
+  @JsonKey(
+    name: r'officialRepresentative',
+    required: false,
+    includeIfNull: false,
+  )
+  final bool? officialRepresentative;
+
   @JsonKey(name: r'activeListingCount', required: false, includeIfNull: false)
   final int? activeListingCount;
 
@@ -70,24 +84,28 @@ class MobileDealerSummaryResponse {
       other is MobileDealerSummaryResponse &&
           other.id == id &&
           other.companyName == companyName &&
+          other.tagline == tagline &&
           other.businessType == businessType &&
           other.logoUrl == logoUrl &&
           other.address == address &&
           other.city == city &&
           other.slug == slug &&
           other.verified == verified &&
+          other.officialRepresentative == officialRepresentative &&
           other.activeListingCount == activeListingCount;
 
   @override
   int get hashCode =>
       id.hashCode +
       companyName.hashCode +
+      tagline.hashCode +
       businessType.hashCode +
       logoUrl.hashCode +
       address.hashCode +
       city.hashCode +
       slug.hashCode +
       verified.hashCode +
+      officialRepresentative.hashCode +
       activeListingCount.hashCode;
 
   factory MobileDealerSummaryResponse.fromJson(Map<String, dynamic> json) =>

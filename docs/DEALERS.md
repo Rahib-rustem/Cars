@@ -1,8 +1,14 @@
 # Dealers, Salon & Importer System
 
-This document describes the **current, as-built** system — every field, endpoint, status
-transition and business rule below has been verified directly against the code and the live
-database schema. It replaces an earlier version of this file that was written as a pre-build
+> **2026-08-30:** The live product is a **single dealer path**. Official is a make grant;
+> Salon chip = live dealer + in-stock listing (physical salon is optional profile info);
+> PDF is gone; WhatsApp is required on apply.
+> Read **[BUSINESS_FLOW.md](./BUSINESS_FLOW.md)** for the current model. This file still
+> describes the older SHOWROOM vs IMPORTER split and will drift if used as the source of truth.
+
+This document describes the **as-built system at the time it was written** — every field, endpoint, status
+transition and business rule below was verified against the code and the live
+database schema at that time. It replaced an earlier version of this file that was written as a pre-build
 spec and had drifted completely from what actually shipped (wrong table names, a fictional
 single-tier verification model, no mention of importers at all).
 
@@ -406,13 +412,9 @@ typecheck + lint + frontend tests + this full backend suite before any push is a
   separate product decision, not a technical blocker.
   - The dealer dashboard preview (`/dashboard/verification/preview`) is deliberately still fully
     usable even with the flag off, so a dealer can complete their profile ahead of launch.
-- **"Rəsmi" (official representative) badge** — `DealerBrandAuthorization` with
-  `authorizationType = OFFICIAL_REPRESENTATIVE`. Entirely admin-initiated, per listing/make, not
-  part of any dealer-facing application form. Do not conflate with the importer's
-  `ORDER_LISTING` grants, which *are* self-service via the business application.
-  - Backend: `CarService.java` (search for `DealerBrandAuthorization` usages around listing
-    creation) is where this actually gates listing badges — not documented in depth here as it's
-    outside the application-pipeline scope of this file.
+- **"Rəsmi" (official representative / distributor) status** — set directly on `Dealer.officialRepresentative`.
+  When true and the dealer is active, all in-stock listings automatically get `isOfficial = true` (Rəsmi),
+  without requiring make-by-make authorization. Sifarişlə listings continue to show `Sifarişlə`.
 - **`dealer_overrides` table** — schema exists, zero backing code. Don't reference it as a
   working feature.
 - **`/admin/verification-requests`** — legacy, unused by any current screen; see §7.

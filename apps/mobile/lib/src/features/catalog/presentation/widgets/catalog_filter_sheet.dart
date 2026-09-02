@@ -1,15 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter_defaults.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_grouped_makes.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/filter/vehicle_filter_controller.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/filter/vehicle_option_dropdown.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_suggest_field.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_city_picker.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_connected_range.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_toggle_chip.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_color_select.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_field.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_quick_filter_chips.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_year_combo_field.dart';
 
 class CatalogFilterSheet extends ConsumerStatefulWidget {
   const CatalogFilterSheet({required this.initial, super.key});
@@ -32,10 +44,13 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
   late final TextEditingController _engineMax;
   late final TextEditingController _horsepowerMin;
   late final TextEditingController _horsepowerMax;
-  late final TextEditingController _location;
+  late final TextEditingController _listingId;
+
+  String? _location;
 
   CatalogMeta _meta = const CatalogMeta();
   bool _loadingMeta = true;
+  List<String> _popularMakes = catalogPopularMakeNamesFallback;
 
   String? _condition;
   String? _fuelType;
@@ -47,7 +62,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
   String? _marketId;
   String? _bodyType;
   String? _sellerType;
-  String? _sort;
   late Set<String> _extras;
   bool? _hasHit;
   bool? _painted;
@@ -57,6 +71,9 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
   bool _creditAvailable = false;
   bool _barterPossible = false;
   bool _advancedOpen = false;
+
+  CatalogConfig get _catalogConfig =>
+      ref.watch(catalogConfigProvider).value ?? const CatalogConfig.fallback();
 
   @override
   void initState() {
@@ -68,6 +85,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       () => _vehicles.initialize(make: initial.make, model: initial.model),
     );
     Future<void>.microtask(_loadMeta);
+    Future<void>.microtask(_loadPopularMakes);
 
     _yearMin = TextEditingController(text: initial.yearMin?.toString());
     _yearMax = TextEditingController(text: initial.yearMax?.toString());
@@ -83,7 +101,8 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     _horsepowerMax = TextEditingController(
       text: initial.horsepowerMax?.toString(),
     );
-    _location = TextEditingController(text: initial.location);
+    _listingId = TextEditingController(text: initial.id?.toString());
+    _location = initial.location;
 
     _condition = initial.condition;
     _fuelType = initial.fuelType;
@@ -95,7 +114,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     _marketId = initial.marketId;
     _bodyType = initial.bodyType;
     _sellerType = initial.sellerType;
-    _sort = initial.sort;
     _extras = initial.extras.toSet();
     _hasHit = initial.hasHit;
     _painted = initial.painted;
@@ -115,6 +133,36 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     });
   }
 
+  Future<void> _loadPopularMakes() async {
+    final result = await ref.read(catalogRepositoryProvider).getGroupedMakes();
+    if (!mounted) return;
+    if (result case Success(value: final grouped)) {
+      final names = grouped.popular.map((item) => item.name).toList();
+      if (names.isNotEmpty) {
+        setState(() => _popularMakes = names);
+      }
+    }
+  }
+
+  Future<void> _applyPopularMake(String makeName) async {
+    final result = await ref.read(catalogRepositoryProvider).searchMakes(makeName);
+    if (!mounted) return;
+    switch (result) {
+      case Success(value: final options):
+        final match = options
+            .where((item) => item.name.toLowerCase() == makeName.toLowerCase())
+            .firstOrNull;
+        if (match != null) {
+          await _vehicles.pickMake(match);
+        } else {
+          _vehicles.setMakeText(makeName);
+        }
+      case Failure():
+        _vehicles.setMakeText(makeName);
+    }
+    setState(() {});
+  }
+
   @override
   void dispose() {
     _vehicles
@@ -130,7 +178,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     _engineMax.dispose();
     _horsepowerMin.dispose();
     _horsepowerMax.dispose();
-    _location.dispose();
+    _listingId.dispose();
     super.dispose();
   }
 
@@ -147,99 +195,29 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.md,
-          AppSpacing.xs,
+          AppSpacing.xxs,
           AppSpacing.md,
-          MediaQuery.viewInsetsOf(context).bottom + AppSpacing.md,
+          MediaQuery.viewInsetsOf(context).bottom + AppSpacing.sm,
         ),
-        // Clear/Search stay pinned to the sheet's bottom edge instead of
-        // scrolling away with the filter fields — they're the two actions a
-        // user needs reachable at any scroll position.
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.outlineVariant,
-                          borderRadius: BorderRadius.circular(AppRadii.pill),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            context.l10n.catalogFilter,
-                            style: Theme.of(context).textTheme.headlineSmall
-                                ?.copyWith(fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: MaterialLocalizations.of(
-                            context,
-                          ).closeButtonTooltip,
-                          onPressed: () => Navigator.pop(context),
-                          icon: const Icon(Icons.close),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    ..._mainSection(context),
-                    const SizedBox(height: AppSpacing.md),
-                    if (!_advancedOpen)
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: TextButton.icon(
-                          onPressed: () =>
-                              setState(() => _advancedOpen = true),
-                          icon: const Icon(Icons.expand_more),
-                          label: Text(context.l10n.catalogFilterAdvancedMore),
-                        ),
-                      ),
-                    if (_advancedOpen) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      _SectionLabel(context.l10n.catalogFilterSectionTech),
-                      const SizedBox(height: AppSpacing.sm),
-                      ..._techSection(context),
-                      const SizedBox(height: AppSpacing.lg),
-                      _SectionLabel(context.l10n.catalogFilterSectionHistory),
-                      const SizedBox(height: AppSpacing.sm),
-                      _historyChips(context),
-                      const SizedBox(height: AppSpacing.lg),
-                      _SectionLabel(context.l10n.catalogFilterSectionOther),
-                      const SizedBox(height: AppSpacing.sm),
-                      ..._otherSection(context),
-                      const SizedBox(height: AppSpacing.sm),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: TextButton.icon(
-                          onPressed: () =>
-                              setState(() => _advancedOpen = false),
-                          icon: const Icon(Icons.expand_less),
-                          label: Text(context.l10n.catalogFilterShowCompact),
-                        ),
-                      ),
-                    ],
-                  ],
+            if (_advancedOpen)
+              Expanded(child: _buildScrollBody(context))
+            else
+              Flexible(
+                child: SingleChildScrollView(
+                  child: _buildCompactBody(context),
                 ),
               ),
-            ),
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: () =>
-                        Navigator.pop(context, const CatalogFilter()),
-                    child: Text(context.l10n.catalogClearFilter),
+                    onPressed: _resetForm,
+                    child: Text(context.l10n.catalogFilterReset),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
@@ -259,28 +237,170 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     );
   }
 
-  List<Widget> _mainSection(BuildContext context) => [
-    VehicleOptionDropdown(
-      label: context.l10n.catalogMake,
-      options: _vehicles.makes,
-      selected: _vehicles.selectedMake,
-      enabled: !_vehicles.loadingMakes,
-      onSelected: _vehicles.selectMake,
-    ),
+  Widget _buildSheetHeader(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Center(
+        child: Container(
+          width: 40,
+          height: 4,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.outlineVariant,
+            borderRadius: BorderRadius.circular(AppRadii.pill),
+          ),
+        ),
+      ),
+      const SizedBox(height: AppSpacing.xs),
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              context.l10n.catalogFiltersTitle,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.close),
+            visualDensity: VisualDensity.compact,
+          ),
+        ],
+      ),
+    ],
+  );
+
+  Widget _buildCompactBody(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _buildSheetHeader(context),
+      const SizedBox(height: AppSpacing.xs),
+      ..._mainSection(context, compact: true),
+      const SizedBox(height: AppSpacing.xxs),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          onPressed: () => setState(() => _advancedOpen = true),
+          icon: const Icon(Icons.expand_more, size: 20),
+          label: Text(_advancedMoreLabel(context)),
+          style: TextButton.styleFrom(
+            visualDensity: VisualDensity.compact,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  List<Widget> _advancedSpecsSection(BuildContext context) => [
+    _SectionLabel(context.l10n.catalogFilterSectionSpecs),
+    const SizedBox(height: AppSpacing.xs),
+    _filterRow([
+      CatalogYearComboField(
+        label: context.l10n.catalogMinYear,
+        controller: _yearMin,
+      ),
+      CatalogYearComboField(
+        label: context.l10n.catalogMaxYear,
+        controller: _yearMax,
+      ),
+    ]),
+    _filterGap(),
+    _filterRow([
+      _optionDropdown(
+        label: context.l10n.catalogFilterBodyType,
+        selectedId: _bodyType,
+        options: _bodyTypeOptions(context),
+        onSelected: (value) => setState(() => _bodyType = value),
+      ),
+      _optionDropdown(
+        label: context.l10n.catalogFilterFuelType,
+        selectedId: _fuelType,
+        options: _fuelTypeOptions(context),
+        onSelected: (value) => setState(() => _fuelType = value),
+      ),
+    ]),
+  ];
+
+  List<Widget> _advancedHistorySection(BuildContext context) => [
     const SizedBox(height: AppSpacing.md),
-    VehicleOptionDropdown(
-      label: context.l10n.catalogModel,
-      options: _vehicles.models,
-      selected: _vehicles.selectedModel,
-      enabled: _vehicles.selectedMake != null && !_vehicles.loadingModels,
-      onSelected: _vehicles.selectModel,
+    _SectionLabel(context.l10n.catalogFilterSectionHistory),
+    const SizedBox(height: AppSpacing.xs),
+    _historyChips(context, compact: true),
+  ];
+
+  Widget _buildScrollBody(BuildContext context) => SingleChildScrollView(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildSheetHeader(context),
+        const SizedBox(height: AppSpacing.sm),
+        ..._mainSection(context, compact: true),
+        const SizedBox(height: AppSpacing.sm),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () => setState(() => _advancedOpen = false),
+            icon: const Icon(Icons.expand_less, size: 20),
+            label: Text(context.l10n.catalogFilterShowCompact),
+            style: TextButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+            ),
+          ),
+        ),
+        ..._advancedSpecsSection(context),
+        ..._advancedHistorySection(context),
+        const SizedBox(height: AppSpacing.md),
+        _SectionLabel(context.l10n.catalogFilterSectionTech),
+        const SizedBox(height: AppSpacing.xs),
+        ..._techSection(context),
+        if (_meta.extras.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          _SectionLabel(context.l10n.catalogFilterExtras),
+          const SizedBox(height: AppSpacing.xs),
+          _extrasGrid(context, compact: true),
+        ],
+        const SizedBox(height: AppSpacing.md),
+        _SectionLabel(context.l10n.catalogFilterPopularMakes),
+        const SizedBox(height: AppSpacing.xs),
+        _popularMakesGrid(context, compact: true),
+        const SizedBox(height: AppSpacing.xs),
+      ],
     ),
-    if (_vehicles.loadingMakes || _vehicles.loadingModels) ...[
-      const SizedBox(height: AppSpacing.sm),
+  );
+
+  List<Widget> _mainSection(BuildContext context, {bool compact = false}) => [
+    _filterRow([
+      CatalogFilterSuggestField(
+        label: context.l10n.catalogMake,
+        value: _vehicles.makeDisplay,
+        disabled: _vehicles.loading,
+        logoUrl: _vehicles.selectedMakeLogoUrl,
+        onChanged: (text) => setState(() => _vehicles.setMakeText(text)),
+        onSelected: (make) async {
+          await _vehicles.pickMake(make);
+          if (mounted) setState(() {});
+        },
+        loadSections: _loadMakeSections,
+      ),
+      CatalogFilterSuggestField(
+        label: context.l10n.catalogModel,
+        value: _vehicles.modelDisplay,
+        disabled: _vehicles.selectedMake == null || _vehicles.loadingModels,
+        onChanged: (text) => setState(() => _vehicles.setModelText(text)),
+        onSelected: (model) => setState(() => _vehicles.pickModel(model)),
+        loadSections: _loadModelSections,
+      ),
+    ]),
+    if (_vehicles.loading || _vehicles.loadingModels) ...[
+      _filterGap(),
       const LinearProgressIndicator(),
     ],
     if (_vehicles.failure != null) ...[
-      const SizedBox(height: AppSpacing.sm),
+      _filterGap(),
       Row(
         children: [
           Expanded(
@@ -296,298 +416,261 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
         ],
       ),
     ],
-    const SizedBox(height: AppSpacing.md),
-    Wrap(
-      spacing: AppSpacing.sm,
-      children: [
-        ChoiceChip(
-          label: Text(context.l10n.catalogConditionNew),
-          selected: _condition == 'NEW',
-          onSelected: (selected) =>
-              setState(() => _condition = selected ? 'NEW' : null),
-        ),
-        ChoiceChip(
-          label: Text(context.l10n.catalogConditionUsed),
-          selected: _condition == 'USED',
-          onSelected: (selected) =>
-              setState(() => _condition = selected ? 'USED' : null),
-        ),
-      ],
+    _filterGap(),
+    CatalogCityPicker(
+      value: _location,
+      searchCities: (query) =>
+          ref.read(catalogRepositoryProvider).searchCities(query),
+      onChanged: (next) => setState(() => _location = next),
     ),
-    const SizedBox(height: AppSpacing.md),
-    Row(
-      children: [
-        Expanded(
-          child: _numberField(
-            controller: _yearMin,
-            label: context.l10n.catalogMinYear,
-          ),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: _numberField(
-            controller: _yearMax,
-            label: context.l10n.catalogMaxYear,
-          ),
-        ),
-      ],
+    _filterGap(),
+    CatalogConnectedRange(
+      fromController: _priceMin,
+      toController: _priceMax,
+      fromLabel: context.l10n.catalogMinPrice,
+      toLabel: context.l10n.catalogMaxPrice,
     ),
-    const SizedBox(height: AppSpacing.md),
-    Row(
-      children: [
-        Expanded(
-          child: _numberField(
-            controller: _priceMin,
-            label: context.l10n.catalogMinPrice,
-          ),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: _numberField(
-            controller: _priceMax,
-            label: context.l10n.catalogMaxPrice,
-          ),
-        ),
-      ],
-    ),
-    const SizedBox(height: AppSpacing.md),
-    Wrap(
-      spacing: AppSpacing.sm,
-      children: [
-        FilterChip(
-          label: Text(context.l10n.catalogFilterCredit),
-          selected: _creditAvailable,
-          onSelected: (selected) => setState(() => _creditAvailable = selected),
-        ),
-        FilterChip(
-          label: Text(context.l10n.catalogFilterBarter),
-          selected: _barterPossible,
-          onSelected: (selected) => setState(() => _barterPossible = selected),
-        ),
-      ],
-    ),
-    const SizedBox(height: AppSpacing.md),
-    _optionDropdown(
-      label: context.l10n.catalogFilterBodyType,
-      selectedId: _bodyType,
-      options: _bodyTypeOptions(context),
-      onSelected: (value) => setState(() => _bodyType = value),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    _optionDropdown(
-      label: context.l10n.catalogFilterFuelType,
-      selectedId: _fuelType,
-      options: _fuelTypeOptions(context),
-      onSelected: (value) => setState(() => _fuelType = value),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    TextField(
-      controller: _location,
-      textInputAction: TextInputAction.next,
-      decoration: InputDecoration(
-        labelText: context.l10n.catalogFilterLocation,
-      ),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    Align(
-      alignment: Alignment.centerLeft,
-      child: Text(
-        context.l10n.catalogFilterAvailability,
-        style: Theme.of(context).textTheme.labelLarge,
-      ),
-    ),
-    const SizedBox(height: AppSpacing.xs),
-    Wrap(
-      spacing: AppSpacing.sm,
-      children: [
-        ChoiceChip(
-          label: Text(context.l10n.catalogAvailabilityInStock),
-          selected: _availableByOrder == false,
-          onSelected: (selected) =>
-              setState(() => _availableByOrder = selected ? false : null),
-        ),
-        ChoiceChip(
-          label: Text(context.l10n.catalogAvailabilityByOrder),
-          selected: _availableByOrder == true,
-          onSelected: (selected) =>
-              setState(() => _availableByOrder = selected ? true : null),
-        ),
-      ],
+    _filterGap(AppSpacing.xxs),
+    CatalogQuickFilterChips(
+      spread: true,
+      compact: compact,
+      config: _catalogConfig,
+      condition: _condition,
+      availableByOrder: _availableByOrder,
+      creditAvailable: _creditAvailable,
+      barterPossible: _barterPossible,
+      onConditionChanged: (next) => setState(() => _condition = next),
+      onAvailabilityChanged: (next) => setState(() => _availableByOrder = next),
+      onCreditChanged: (next) => setState(() => _creditAvailable = next),
+      onBarterChanged: (next) => setState(() => _barterPossible = next),
     ),
   ];
 
   List<Widget> _techSection(BuildContext context) => [
-    _optionDropdown(
-      label: context.l10n.catalogFilterTransmission,
-      selectedId: _transmission,
-      options: _transmissionOptions(context),
-      onSelected: (value) => setState(() => _transmission = value),
+    _filterRow([
+      _listingIdField(context),
+      _optionDropdown(
+        label: context.l10n.catalogFilterTransmission,
+        selectedId: _transmission,
+        options: _transmissionOptions(context),
+        onSelected: (value) => setState(() => _transmission = value),
+      ),
+    ]),
+    _filterGap(),
+    _filterRow([
+      _optionDropdown(
+        label: context.l10n.catalogFilterDrivetrain,
+        selectedId: _drivetrain,
+        options: _meta.drivetrains
+            .map((option) => VehicleOption(id: option.name, name: option.name))
+            .toList(),
+        enabled: !_loadingMeta,
+        onSelected: (value) => setState(() => _drivetrain = value),
+      ),
+      CatalogFilterColorSelect(
+        label: context.l10n.catalogFilterColor,
+        colors: _meta.colors,
+        value: _color,
+        enabled: !_loadingMeta,
+        onChanged: (value) => setState(() => _color = value),
+      ),
+    ]),
+    _filterGap(),
+    _filterRow([
+      _optionDropdown(
+        label: context.l10n.catalogFilterMarket,
+        selectedId: _marketId,
+        options: _meta.markets,
+        enabled: !_loadingMeta,
+        onSelected: (value) => setState(() => _marketId = value),
+      ),
+      _optionDropdown(
+        label: context.l10n.catalogFilterDoors,
+        selectedId: _doors?.toString(),
+        options: const ['2', '3', '4', '5']
+            .map((value) => VehicleOption(id: value, name: value))
+            .toList(),
+        onSelected: (value) =>
+            setState(() => _doors = value == null ? null : int.tryParse(value)),
+      ),
+    ]),
+    _filterGap(),
+    SizedBox(
+      width: double.infinity,
+      child: _optionDropdown(
+        label: context.l10n.catalogFilterSeats,
+        selectedId: _seats?.toString(),
+        options: _meta.seats
+            .where((option) => int.tryParse(option.name) != null)
+            .map((option) => VehicleOption(id: option.name, name: option.name))
+            .toList(),
+        enabled: !_loadingMeta,
+        onSelected: (value) =>
+            setState(() => _seats = value == null ? null : int.tryParse(value)),
+      ),
     ),
-    const SizedBox(height: AppSpacing.md),
-    _optionDropdown(
-      label: context.l10n.catalogFilterDrivetrain,
-      selectedId: _drivetrain,
-      options: _meta.drivetrains
-          .map((option) => VehicleOption(id: option.name, name: option.name))
-          .toList(),
-      enabled: !_loadingMeta,
-      onSelected: (value) => setState(() => _drivetrain = value),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    _optionDropdown(
-      label: context.l10n.catalogFilterColor,
-      selectedId: _color,
-      options: _meta.colors
-          .map((color) => VehicleOption(id: color.name, name: color.name))
-          .toList(),
-      enabled: !_loadingMeta,
-      onSelected: (value) => setState(() => _color = value),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    _optionDropdown(
-      label: context.l10n.catalogFilterDoors,
-      selectedId: _doors?.toString(),
-      options: const [
-        '2',
-        '3',
-        '4',
-        '5',
-      ].map((value) => VehicleOption(id: value, name: value)).toList(),
-      onSelected: (value) =>
-          setState(() => _doors = value == null ? null : int.tryParse(value)),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    _optionDropdown(
-      label: context.l10n.catalogFilterSeats,
-      selectedId: _seats?.toString(),
-      options: _meta.seats
-          .where((option) => int.tryParse(option.name) != null)
-          .map((option) => VehicleOption(id: option.name, name: option.name))
-          .toList(),
-      enabled: !_loadingMeta,
-      onSelected: (value) =>
-          setState(() => _seats = value == null ? null : int.tryParse(value)),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    _optionDropdown(
-      label: context.l10n.catalogFilterMarket,
-      selectedId: _marketId,
-      options: _meta.markets,
-      enabled: !_loadingMeta,
-      onSelected: (value) => setState(() => _marketId = value),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    _RangeFields(
-      groupLabel: context.l10n.catalogFilterMileageRange,
+    _filterGap(),
+    CatalogConnectedRange(
+      leadingLabel: context.l10n.catalogFilterMileageRange,
       fromController: _mileageMin,
       toController: _mileageMax,
       fromLabel: context.l10n.catalogFilterFrom,
       toLabel: context.l10n.catalogFilterTo,
     ),
-    const SizedBox(height: AppSpacing.md),
-    _RangeFields(
-      groupLabel: context.l10n.catalogFilterEngineRange,
+    _filterGap(),
+    CatalogConnectedRange(
+      leadingLabel: context.l10n.catalogFilterEngineRange,
       fromController: _engineMin,
       toController: _engineMax,
       fromLabel: context.l10n.catalogFilterFrom,
       toLabel: context.l10n.catalogFilterTo,
     ),
-    const SizedBox(height: AppSpacing.md),
-    _RangeFields(
-      groupLabel: context.l10n.catalogFilterPowerRange,
+    _filterGap(),
+    CatalogConnectedRange(
+      leadingLabel: context.l10n.catalogFilterPowerRange,
       fromController: _horsepowerMin,
       toController: _horsepowerMax,
       fromLabel: context.l10n.catalogFilterFrom,
       toLabel: context.l10n.catalogFilterTo,
     ),
+    _filterGap(),
+    if (_catalogConfig.effectiveShowroomProgramEnabled) ...[
+      _sellerTypeRow(context),
+      _filterGap(),
+    ],
   ];
 
-  Widget _historyChips(BuildContext context) => Wrap(
-    spacing: AppSpacing.sm,
-    runSpacing: AppSpacing.sm,
+  Widget _historyChips(BuildContext context, {bool compact = false}) =>
+      GridView.count(
+    crossAxisCount: 2,
+    shrinkWrap: true,
+    physics: const NeverScrollableScrollPhysics(),
+    crossAxisSpacing: AppSpacing.xxs,
+    mainAxisSpacing: AppSpacing.xxs,
+    childAspectRatio: compact ? 3.8 : 2.8,
     children: [
-      FilterChip(
-        label: Text(context.l10n.catalogFilterNoHit),
-        selected: _hasHit == false,
-        onSelected: (selected) =>
-            setState(() => _hasHit = selected ? false : null),
+      CatalogFilterToggleChip(
+        label: context.l10n.catalogFilterNoHit,
+        active: _hasHit == false,
+        compact: compact,
+        onPressed: () => setState(() => _hasHit = _hasHit == false ? null : false),
       ),
-      FilterChip(
-        label: Text(context.l10n.catalogFilterNoPainted),
-        selected: _painted == false,
-        onSelected: (selected) =>
-            setState(() => _painted = selected ? false : null),
+      CatalogFilterToggleChip(
+        label: context.l10n.catalogFilterNoPainted,
+        active: _painted == false,
+        compact: compact,
+        onPressed: () =>
+            setState(() => _painted = _painted == false ? null : false),
       ),
-      FilterChip(
-        label: Text(context.l10n.catalogFilterNoForParts),
-        selected: _forParts == false,
-        onSelected: (selected) =>
-            setState(() => _forParts = selected ? false : null),
+      CatalogFilterToggleChip(
+        label: context.l10n.catalogFilterNoForParts,
+        active: _forParts == false,
+        compact: compact,
+        onPressed: () =>
+            setState(() => _forParts = _forParts == false ? null : false),
       ),
-      FilterChip(
-        label: Text(context.l10n.catalogFilterVinVerified),
-        selected: _vinVerified == true,
-        onSelected: (selected) =>
-            setState(() => _vinVerified = selected ? true : null),
+      CatalogFilterToggleChip(
+        label: context.l10n.catalogFilterVinVerified,
+        active: _vinVerified == true,
+        compact: compact,
+        onPressed: () =>
+            setState(() => _vinVerified = _vinVerified == true ? null : true),
       ),
     ],
   );
 
-  List<Widget> _otherSection(BuildContext context) => [
-    Wrap(
-      spacing: AppSpacing.sm,
-      children: [
-        ChoiceChip(
-          label: Text(context.l10n.catalogFilterSellerDealer),
-          selected: _sellerType == 'dealer',
-          onSelected: (selected) =>
-              setState(() => _sellerType = selected ? 'dealer' : null),
+  Widget _extrasGrid(BuildContext context, {bool compact = false}) =>
+      GridView.count(
+    crossAxisCount: 2,
+    shrinkWrap: true,
+    physics: const NeverScrollableScrollPhysics(),
+    crossAxisSpacing: AppSpacing.xxs,
+    mainAxisSpacing: AppSpacing.xxs,
+    childAspectRatio: compact ? 3.8 : 2.8,
+    children: [
+      for (final extra in _meta.extras)
+        CatalogFilterToggleChip(
+          label: extra.name,
+          active: _extras.contains(extra.name),
+          compact: compact,
+          onPressed: () => setState(() {
+            if (_extras.contains(extra.name)) {
+              _extras.remove(extra.name);
+            } else {
+              _extras.add(extra.name);
+            }
+          }),
         ),
-        ChoiceChip(
-          label: Text(context.l10n.catalogFilterSellerPrivate),
-          selected: _sellerType == 'private',
-          onSelected: (selected) =>
-              setState(() => _sellerType = selected ? 'private' : null),
+    ],
+  );
+
+  Widget _popularMakesGrid(BuildContext context, {bool compact = false}) =>
+      GridView.count(
+    crossAxisCount: 2,
+    shrinkWrap: true,
+    physics: const NeverScrollableScrollPhysics(),
+    crossAxisSpacing: AppSpacing.xxs,
+    mainAxisSpacing: AppSpacing.xxs,
+    childAspectRatio: compact ? 3.8 : 2.8,
+    children: [
+      for (final make in _popularMakes)
+        CatalogFilterToggleChip(
+          label: make,
+          active: _vehicles.makeDisplay.toLowerCase() == make.toLowerCase(),
+          compact: compact,
+          onPressed: () => _applyPopularMake(make),
         ),
-      ],
+    ],
+  );
+
+  Widget _listingIdField(BuildContext context) => TextField(
+    key: const Key('catalogFilterListingId'),
+    controller: _listingId,
+    keyboardType: TextInputType.number,
+    textInputAction: TextInputAction.next,
+    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    decoration: catalogFilterInputDecoration(
+      context,
+      label: context.l10n.catalogFilterId,
+      floatLabel: _listingId.text.trim().isNotEmpty,
     ),
-    const SizedBox(height: AppSpacing.md),
-    _optionDropdown(
-      label: context.l10n.catalogFilterSort,
-      selectedId: _sort,
-      options: _sortOptions(context),
-      onSelected: (value) => setState(() => _sort = value),
-    ),
-    if (_meta.extras.isNotEmpty) ...[
-      const SizedBox(height: AppSpacing.md),
-      Align(
-        alignment: Alignment.centerLeft,
-        child: Text(
-          context.l10n.catalogFilterExtras,
-          style: Theme.of(context).textTheme.labelLarge,
+  );
+
+  Widget _sellerTypeRow(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: CatalogFilterToggleChip(
+          label: context.l10n.catalogFilterSellerDealer,
+          active: _sellerType == 'dealer',
+          onPressed: () => setState(
+            () => _sellerType = _sellerType == 'dealer' ? null : 'dealer',
+          ),
         ),
       ),
-      const SizedBox(height: AppSpacing.xs),
-      Wrap(
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.sm,
-        children: [
-          for (final extra in _meta.extras)
-            FilterChip(
-              label: Text(extra.name),
-              selected: _extras.contains(extra.name),
-              onSelected: (selected) => setState(() {
-                if (selected) {
-                  _extras.add(extra.name);
-                } else {
-                  _extras.remove(extra.name);
-                }
-              }),
-            ),
-        ],
+      const SizedBox(width: AppSpacing.xxs + 2),
+      Expanded(
+        child: CatalogFilterToggleChip(
+          label: context.l10n.catalogFilterSellerPrivate,
+          active: _sellerType == 'private',
+          onPressed: () => setState(
+            () => _sellerType = _sellerType == 'private' ? null : 'private',
+          ),
+        ),
       ),
     ],
-  ];
+  );
+
+  Widget _filterRow(List<Widget> children) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (var i = 0; i < children.length; i++) ...[
+        if (i > 0) const SizedBox(width: AppSpacing.xxs + 2),
+        Expanded(child: children[i]),
+      ],
+    ],
+  );
+
+  SizedBox _filterGap([double height = AppSpacing.xxs]) => SizedBox(height: height);
 
   Widget _optionDropdown({
     required String label,
@@ -647,27 +730,106 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     ),
   ];
 
-  List<VehicleOption> _sortOptions(BuildContext context) => [
-    VehicleOption(id: 'createdAt,desc', name: context.l10n.catalogSortNewest),
-    VehicleOption(id: 'price,asc', name: context.l10n.catalogSortPriceAsc),
-    VehicleOption(id: 'price,desc', name: context.l10n.catalogSortPriceDesc),
-    VehicleOption(id: 'year,desc', name: context.l10n.catalogSortYearDesc),
-    VehicleOption(id: 'mileage,asc', name: context.l10n.catalogSortMileageAsc),
-  ];
+  Future<List<CatalogSuggestSection>> _loadMakeSections(String query) async {
+    final repository = ref.read(catalogRepositoryProvider);
+    if (query.trim().isEmpty) {
+      final result = await repository.getGroupedMakes();
+      if (result case Success(value: final grouped)) {
+        return _groupedMakeSections(grouped);
+      }
+      return const [];
+    }
+    final result = await repository.searchMakes(query);
+    if (result case Success(value: final items)) {
+      if (items.isEmpty) return const [];
+      return [CatalogSuggestSection(key: 'search', title: '', items: items)];
+    }
+    return const [];
+  }
 
-  Widget _numberField({
-    required TextEditingController controller,
-    required String label,
-  }) => TextField(
-    controller: controller,
-    keyboardType: TextInputType.number,
-    textInputAction: TextInputAction.next,
-    decoration: InputDecoration(labelText: label),
-  );
+  Future<List<CatalogSuggestSection>> _loadModelSections(String query) async {
+    final make = _vehicles.selectedMake;
+    if (make == null) return const [];
+    final result = await ref
+        .read(catalogRepositoryProvider)
+        .searchModels(make.id, query: query);
+    if (result case Success(value: final items)) {
+      if (items.isEmpty) return const [];
+      return [CatalogSuggestSection(key: 'models', title: '', items: items)];
+    }
+    return const [];
+  }
+
+  List<CatalogSuggestSection> _groupedMakeSections(CatalogGroupedMakes grouped) {
+    final sections = <CatalogSuggestSection>[];
+    if (grouped.popular.isNotEmpty) {
+      sections.add(
+        CatalogSuggestSection(
+          key: 'popular',
+          title: context.l10n.catalogFilterPopularMakes,
+          items: grouped.popular,
+        ),
+      );
+    }
+    if (grouped.other.isNotEmpty) {
+      sections.add(
+        CatalogSuggestSection(
+          key: 'other',
+          title: context.l10n.catalogAllOtherMakes,
+          items: grouped.other,
+        ),
+      );
+    }
+    return sections;
+  }
+
+  void _resetForm() {
+    _vehicles.reset();
+    _yearMin.clear();
+    _yearMax.clear();
+    _priceMin.clear();
+    _priceMax.clear();
+    _mileageMin.clear();
+    _mileageMax.clear();
+    _engineMin.clear();
+    _engineMax.clear();
+    _horsepowerMin.clear();
+    _horsepowerMax.clear();
+    _listingId.clear();
+    setState(() {
+      _location = null;
+      _condition = null;
+      _fuelType = null;
+      _transmission = null;
+      _drivetrain = null;
+      _color = null;
+      _doors = null;
+      _seats = null;
+      _marketId = null;
+      _bodyType = null;
+      _sellerType = null;
+      _extras = {};
+      _hasHit = null;
+      _painted = null;
+      _forParts = null;
+      _vinVerified = null;
+      _availableByOrder = null;
+      _creditAvailable = false;
+      _barterPossible = false;
+      _advancedOpen = false;
+    });
+  }
+
+  String _advancedMoreLabel(BuildContext context) {
+    final count = _filter.advancedCount;
+    if (count <= 0) return context.l10n.catalogFilterAdvancedMore;
+    return '${context.l10n.catalogFilterAdvancedMore} · $count';
+  }
 
   CatalogFilter get _filter => CatalogFilter(
-    make: _vehicles.selectedMake?.name,
-    model: _vehicles.selectedModel?.name,
+    id: int.tryParse(_listingId.text.trim()),
+    make: _vehicles.appliedMake,
+    model: _vehicles.appliedModel,
     yearMin: int.tryParse(_yearMin.text),
     yearMax: int.tryParse(_yearMax.text),
     priceMin: num.tryParse(_priceMin.text),
@@ -678,7 +840,10 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     transmission: _transmission,
     condition: _condition,
     bodyType: _bodyType,
-    location: _location.text.trim().isEmpty ? null : _location.text.trim(),
+    location: () {
+      final city = _location?.trim();
+      return city == null || city.isEmpty ? null : city;
+    }(),
     availableByOrder: _availableByOrder,
     creditAvailable: _creditAvailable ? true : null,
     barterPossible: _barterPossible ? true : null,
@@ -697,7 +862,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     forParts: _forParts,
     vinVerified: _vinVerified,
     doors: _doors,
-    sort: _sort,
+    sort: catalogDefaultSort,
   );
 }
 
@@ -708,56 +873,11 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    text,
-    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-      color: Theme.of(context).colorScheme.primary,
+    text.toUpperCase(),
+    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0.6,
     ),
-  );
-}
-
-/// Two number fields sharing a group label — mirrors web's CompactRange.
-class _RangeFields extends StatelessWidget {
-  const _RangeFields({
-    required this.groupLabel,
-    required this.fromController,
-    required this.toController,
-    required this.fromLabel,
-    required this.toLabel,
-  });
-
-  final String groupLabel;
-  final TextEditingController fromController;
-  final TextEditingController toController;
-  final String fromLabel;
-  final String toLabel;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(groupLabel, style: Theme.of(context).textTheme.labelLarge),
-      const SizedBox(height: AppSpacing.xs),
-      Row(
-        children: [
-          Expanded(
-            child: TextField(
-              controller: fromController,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: fromLabel),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: TextField(
-              controller: toController,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: toLabel),
-            ),
-          ),
-        ],
-      ),
-    ],
   );
 }

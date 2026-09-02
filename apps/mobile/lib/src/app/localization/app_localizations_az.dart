@@ -27,6 +27,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilter => 'Filtr';
 
   @override
+  String get catalogFiltersTitle => 'Filtrlər';
+
+  @override
+  String get catalogFilterReset => 'Sıfırla';
+
+  @override
   String get catalogFilterOptionsError => 'Marka və modellər yüklənmədi.';
 
   @override
@@ -84,6 +90,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get catalogFilterSectionMain => 'Əsas';
+
+  @override
+  String get catalogFilterSectionSpecs => 'Xüsusiyyətlər';
+
+  @override
+  String get catalogFilterAnyCity => 'Bütün şəhərlər';
 
   @override
   String get catalogFilterAdvancedMore => 'Ətraflı axtarış';
@@ -281,6 +293,15 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilterId => 'Elan ID';
 
   @override
+  String get catalogFilterSuggestLoading => 'Axtarılır…';
+
+  @override
+  String get catalogFilterSuggestEmpty => 'Nəticə yoxdur';
+
+  @override
+  String get catalogFilterPopularMakes => 'Populyar markalar';
+
+  @override
   String get catalogBadgeAccidentDamaged => 'Qəzalı';
 
   @override
@@ -288,6 +309,26 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get catalogBadgeSalon => 'Salon';
+
+  @override
+  String get catalogBadgeOfficial => 'Rəsmi';
+
+  @override
+  String get catalogBadgeBarter => 'Barter mümkündür';
+
+  @override
+  String get catalogBadgeCredit => 'Kreditlə';
+
+  @override
+  String get catalogBadgeVin => 'VİN';
+
+  @override
+  String catalogPriceApproxAzn(String price) {
+    return '≈ $price';
+  }
+
+  @override
+  String get catalogYearSuffix => 'il';
 
   @override
   String catalogResultsCount(int count) {
@@ -306,6 +347,23 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailTitle => 'Elan detalları';
 
   @override
+  String detailListingIdShort(int id) {
+    return '№ $id';
+  }
+
+  @override
+  String get detailListingIdCopy => 'Elan nömrəsini kopyala';
+
+  @override
+  String get detailListingIdCopied => 'Elan nömrəsi kopyalandı';
+
+  @override
+  String get detailYearSuffix => 'il';
+
+  @override
+  String get detailKmUnit => 'km';
+
+  @override
   String get detailDescription => 'Təsvir';
 
   @override
@@ -318,13 +376,32 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailSeller => 'Satıcı';
 
   @override
+  String get detailEstimatedPrice => 'Təxmin edilən qiymət';
+
+  @override
+  String get detailOfficialOrderNotice =>
+      'Stokda yoxdur. Rəsmi nümayəndəlik tərəfindən sifarişlə gətirilir.';
+
+  @override
+  String get detailOrderNotice => 'Stokda yoxdur. Sifarişlə gətirilir.';
+
+  @override
+  String get detailCustomsIncluded => 'Gömrük rüsumu daxildir';
+
+  @override
+  String get detailCustomsNotIncluded => 'Gömrük rüsumu daxil deyil';
+
+  @override
   String get detailSellerPrivateFallback => 'Fərdi';
 
   @override
   String get detailVerifiedDealer => 'Təsdiqlənmiş diler';
 
   @override
-  String get dealerCardCta => 'Profilə bax';
+  String get detailOfficialDistributor => 'Rəsmi nümayəndə';
+
+  @override
+  String get dealerCardCta => 'Daha ətraflı';
 
   @override
   String get dealerProfileTitle => 'Diler profili';
@@ -351,6 +428,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get dealerListingsLoadError => 'Elanları yükləmək mümkün olmadı';
+
+  @override
+  String get dealerNoListings => 'Hazırda aktiv elan yoxdur';
 
   @override
   String get detailYear => 'Buraxılış ili';
@@ -384,6 +464,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailHasHit => 'Zərbə olub';
+
+  @override
+  String get detailAccidentDamaged => 'Qəzalı';
 
   @override
   String get detailPainted => 'Rənglənib';
@@ -425,6 +508,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailForPartsWarning => 'Ehtiyat hissəsi üçün satılır';
 
   @override
+  String get detailSafetyDepositWarning =>
+      'Avtomobilə baxış keçirmədən beh verməyin.';
+
+  @override
   String get detailSoldBanner => 'Bu elan satılıb';
 
   @override
@@ -446,10 +533,23 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dateYesterday => 'Dünən';
 
   @override
+  String listingCardTodayAt(String time) {
+    return 'bugün $time';
+  }
+
+  @override
+  String listingCardYesterdayAt(String time) {
+    return 'dünən $time';
+  }
+
+  @override
   String get detailNoDescription => 'Təsvir əlavə edilməyib';
 
   @override
   String get detailRevealPhone => 'Telefonu göstər';
+
+  @override
+  String get detailCall => 'Zəng et';
 
   @override
   String detailCallPhone(String phone) {
@@ -600,6 +700,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get inquiriesContactSeller => 'Satıcıya yaz';
 
   @override
+  String get inquiriesMessageAction => 'Mesaj';
+
+  @override
   String get inquiriesViewListing => 'Elana bax';
 
   @override
@@ -640,20 +743,47 @@ class AppLocalizationsAz extends AppLocalizations {
   String get profileNameInvalid => 'Ad və soyadda uyğun olmayan simvollar var.';
 
   @override
-  String get businessEntryTitle => 'Avtosalon və ya İdxalçı olun';
+  String get businessEntryTitle => 'Avtosalon olun';
 
   @override
   String get businessEntryDescription =>
-      'Biznes hesabına keçib daha çox elan yerləşdirin.';
+      'Biznes hesabına keçib elan yerləşdirin.';
 
   @override
   String get businessTitle => 'Biznes müraciyəti';
+
+  @override
+  String get businessShowroomDesc =>
+      'Rəsmi diler deyilsinizsə qutunu boş buraxın.';
+
+  @override
+  String get businessActivityLabel => 'Fəaliyyət növü';
+
+  @override
+  String get businessActivityHint =>
+      'Fəaliyyət növü yalnız elan nişanına təsir edir. Təsdiqdən sonra profili doldurub dərc edirsiniz və dilerlər siyahısında görünürsünüz.';
+
+  @override
+  String get businessActivitySalon => 'Fiziki salonum var';
+
+  @override
+  String get businessActivityNoSalon => 'Fiziki salonum yoxdur';
 
   @override
   String get businessTypeShowroom => 'Avtosalon';
 
   @override
   String get businessTypeImporter => 'İdxalçı';
+
+  @override
+  String get businessOfficialCheckbox => 'Rəsmi diler kimi müraciət et';
+
+  @override
+  String get businessOfficialHint =>
+      'Bir və ya bir neçə markanın rəsmi təmsilçisisinizsə işarələyin. Təsdiqdən sonra yalnız seçdiyiniz markaların elanlarında Rəsmi görünəcək.';
+
+  @override
+  String get businessOfficialMakesLabel => 'Rəsmi təmsil etdiyiniz markalar';
 
   @override
   String get businessCompanyName => 'Şirkət adı';
@@ -671,7 +801,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get businessNotes => 'Şirkət haqqında';
 
   @override
-  String get businessMakesLabel => 'İdxal etdiyiniz markalar';
+  String get businessMakesLabel => 'Rəsmi təmsil etdiyiniz markalar';
 
   @override
   String get businessMakesRequired => 'Ən azı bir marka seçin.';
@@ -685,6 +815,13 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessAddDocument => 'Sənəd əlavə et';
+
+  @override
+  String get businessWhatsapp => 'WhatsApp nömrəsi';
+
+  @override
+  String get businessWhatsappHint =>
+      'Alıcılar sizinlə WhatsApp üzərindən əlaqə saxlaya biləcək.';
 
   @override
   String get businessSubmit => 'Müraciəti göndər';
@@ -739,6 +876,13 @@ class AppLocalizationsAz extends AppLocalizations {
   String get salonCompanyName => 'Şirkət adı';
 
   @override
+  String get salonTagline => 'Fəaliyyət sahəsi';
+
+  @override
+  String get salonTaglineHint =>
+      'Qısa sətir, istəyə bağlıdır. Rəsmi ayrıca təsdiqlənir.';
+
+  @override
   String get salonDescription => 'Təsvir';
 
   @override
@@ -791,7 +935,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Nəzərdən keçirilməyə göndərmək üçün loqo, örtük şəkil, şirkət adı, təsvir, şəhər, ünvan və iş saatlarını doldurun.';
+      'Təsdiqə göndərmək üçün şirkət adı, loqo və örtük şəkli lazımdır.';
 
   @override
   String get salonSaveError => 'Salon profili yenilənmədi. Yenidən cəhd edin.';
@@ -1457,6 +1601,21 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get listingAvailableByOrderDescription =>
       'Bu marka üzrə sifarişlə satış icazəniz var.';
+
+  @override
+  String get listingCustomsTitle => 'Gömrük və nəqliyyat';
+
+  @override
+  String get listingCustomsHint =>
+      'Alıcı qiymətə nə daxil olduğunu bilsin. Ətraflı şərtləri elan təsvirində yaza bilərsiniz.';
+
+  @override
+  String get listingCustomsIncluded =>
+      'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir';
+
+  @override
+  String get listingCustomsNotIncluded =>
+      'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxil deyil';
 
   @override
   String get listingOrderRequiredTitle => 'İdxalçı elanı — Sifarişlə';

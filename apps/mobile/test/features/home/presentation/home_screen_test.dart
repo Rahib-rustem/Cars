@@ -45,33 +45,32 @@ void main() {
   }
 
   testWidgets(
-    'authenticated quick actions render as a 2-column grid — listings, '
-    'inquiries, profile, and settings — and sign-out is not offered here '
+    'authenticated quick actions omit Messages and keep listings, profile, '
+    'and settings — sign-out remains on the Profile screen '
     "(it's on the Profile screen)",
     (tester) async {
       await pumpApp(tester);
 
       expect(find.byType(GridView), findsOneWidget);
       expect(find.text('Elanlarım'), findsOneWidget);
-      expect(find.text('Mesajlar'), findsOneWidget);
+      expect(find.text('Mesajlar'), findsNothing);
       expect(find.text('Profil'), findsOneWidget);
       expect(find.text('Tənzimləmələr'), findsOneWidget);
       expect(find.text('Çıxış et'), findsNothing);
     },
   );
 
-  testWidgets(
-    'the notification bell shows a plain dot (no digit) once unread '
-    'notifications load, and opens the notifications list on tap',
-    (tester) async {
-      await pumpApp(tester, unreadCount: 3);
+  testWidgets('the notification bell shows a plain dot (no digit) once unread '
+      'notifications load, and opens the notifications list on tap', (
+    tester,
+  ) async {
+    await pumpApp(tester, unreadCount: 3);
 
-      expect(find.text('3'), findsNothing);
-      expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
-      final badge = tester.widget<Badge>(find.byType(Badge));
-      expect(badge.label, isNull);
-    },
-  );
+    expect(find.text('3'), findsNothing);
+    expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
+    final badge = tester.widget<Badge>(find.byType(Badge));
+    expect(badge.label, isNull);
+  });
 }
 
 final class _FakeNotificationsRepository implements NotificationsRepository {

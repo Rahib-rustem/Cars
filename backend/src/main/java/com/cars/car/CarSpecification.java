@@ -37,7 +37,7 @@ public class CarSpecification {
             Integer seats,
             String marketId,
             String sellerType,
-            List<String> extras,
+            List<List<String>> extras,
             Boolean hasHit,
             Boolean painted,
             Boolean forParts,
@@ -135,10 +135,22 @@ public class CarSpecification {
                 }
             }
             if (extras != null) {
-                for (String extra : extras) {
-                    if (!StringUtils.hasText(extra)) continue;
-                    String needle = extra.trim().toLowerCase();
-                    predicates.add(cb.like(cb.lower(root.get("extras")), "%" + needle + "%"));
+                for (List<String> group : extras) {
+                    if (group == null || group.isEmpty()) {
+                        continue;
+                    }
+                    List<Predicate> aliases = new ArrayList<>();
+                    for (String extra : group) {
+                        if (!StringUtils.hasText(extra)) {
+                            continue;
+                        }
+                        aliases.add(extrasContainsToken(cb, root.get("extras"), extra.trim()));
+                    }
+                    if (aliases.size() == 1) {
+                        predicates.add(aliases.get(0));
+                    } else if (aliases.size() > 1) {
+                        predicates.add(cb.or(aliases.toArray(new Predicate[0])));
+                    }
                 }
             }
             if (hasHit != null) {
@@ -171,5 +183,45 @@ public class CarSpecification {
 
             return cb.and(predicates.toArray(new Predicate[0]));
         };
+    }
+
+    /** Public dealer storefront — same order-listing gate as {@link CarService#getCars}. */
+    public static Specification<Car> dealerPublicStorefront(
+            Long dealerId,
+            CarStatus status,
+            boolean orderListingsEnabled
+    ) {
+        return (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            predicates.add(cb.equal(root.get("dealer").get("id"), dealerId));
+            predicates.add(cb.equal(root.get("status"), status));
+            if (!orderListingsEnabled) {
+                predicates.add(cb.or(
+                        cb.isFalse(root.get("availableByOrder")),
+                        cb.isNull(root.get("availableByOrder"))
+                ));
+            }
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+    }
+
+    /** Comma-separated extras column — match a whole token, not a substring of another id. */
+    private static Predicate extrasContainsToken(
+            jakarta.persistence.criteria.CriteriaBuilder cb,
+            jakarta.persistence.criteria.Path<String> extrasCol,
+            String token
+    ) {
+        String needle = token.toLowerCase(java.util.Locale.ROOT)
+                .replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
+        var col = cb.lower(cb.coalesce(extrasCol, ""));
+        char escape = '\\';
+        return cb.or(
+                cb.equal(col, needle),
+                cb.like(col, needle + ",%", escape),
+                cb.like(col, "%," + needle + ",%", escape),
+                cb.like(col, "%," + needle, escape)
+        );
     }
 }

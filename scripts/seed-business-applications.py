@@ -3,7 +3,7 @@
 Seed realistic pending business applications for local/dev QA.
 
 Creates 6 Avtosalon (SHOWROOM) + 6 İdxalçı (IMPORTER) applications via the
-public OTP + dealer API flow, each with a PDF supporting document and a real
+public OTP + dealer API flow, each with a WhatsApp number and a real
 contact person name on the buyer account.
 
 Logo / cover belong to salon profile AFTER admin approves a SHOWROOM application
@@ -34,17 +34,6 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-
-# Minimal valid PDF (one blank page) — production-like document attachment.
-MINI_PDF = (
-    b"%PDF-1.4\n"
-    b"1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj\n"
-    b"2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj\n"
-    b"3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >>endobj\n"
-    b"xref\n0 4\n0000000000 65535 f \n0000000009 00000 n \n"
-    b"0000000058 00000 n \n0000000115 00000 n \n"
-    b"trailer<< /Size 4 /Root 1 0 R >>\nstartxref\n190\n%%EOF\n"
-)
 
 # Real / external source-style showrooms (including previous seeded salons).
 SHOWROOMS: list[dict[str, Any]] = [
@@ -300,21 +289,6 @@ def api_json(
         raise RuntimeError(f"{method} {url} → {e.code}: {detail}") from e
 
 
-def put_bytes(url: str, content: bytes, content_type: str, token: str) -> None:
-    headers = {"Content-Type": content_type}
-    # Local media PUT requires JWT; S3 presigned URLs must NOT send Authorization.
-    if "/api/media/local/" in url:
-        headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(url, data=content, headers=headers, method="PUT")
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            if resp.status not in (200, 201, 204):
-                raise RuntimeError(f"PUT {url} → {resp.status}")
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"PUT {url} → {e.code}: {detail}") from e
-
-
 def login_otp(api: str, phone: str) -> str:
     send = api_json("POST", f"{api}/auth/otp/send", {"phone": phone})
     code = send.get("code") if isinstance(send, dict) else None
@@ -333,63 +307,26 @@ def login_otp(api: str, phone: str) -> str:
     return token
 
 
-def upload_bytes(
-    api: str,
-    token: str,
-    *,
-    filename: str,
-    content: bytes,
-    content_type: str,
-    media_type: str,
-) -> str:
-    presign = api_json(
-        "POST",
-        f"{api}/media/presign",
-        {
-            "filename": filename,
-            "contentType": content_type,
-            "mediaType": media_type,
-            "fileSize": len(content),
-        },
-        token=token,
-    )
-    put_bytes(presign["uploadUrl"], content, content_type, token)
-    return presign["publicUrl"]
-
-
-def upload_application_documents(api: str, token: str, row: dict[str, Any]) -> list[str]:
-    """Upload a supporting PDF for admin business-application review (not salon branding)."""
-    base = row["docName"].rsplit(".", 1)[0]
-    pdf_url = upload_bytes(
-        api,
-        token,
-        filename=row["docName"] if row["docName"].endswith(".pdf") else f"{base}.pdf",
-        content=MINI_PDF,
-        content_type="application/pdf",
-        media_type="DOCUMENT",
-    )
-    return [pdf_url]
-
-
 def submit_application(
     api: str,
     token: str,
     *,
     business_type: str,
     row: dict[str, Any],
-    documents: list[str],
 ) -> dict[str, Any]:
     body: dict[str, Any] = {
+        "firstName": row["firstName"],
+        "lastName": row["lastName"],
+        "email": row.get("email") or f"{row['phone'].lstrip('+')}@qa.avtoline.az",
         "companyName": row["companyName"],
         "taxId": row["taxId"],
-        "city": row["city"],
-        "address": row.get("address") or None,
         "website": row.get("website") or None,
-        "contactPersonName": row["contactPersonName"],
         "notes": row.get("notes") or None,
         "businessType": business_type,
+        "operatesSalon": business_type != "IMPORTER",
         "makes": row.get("makes") or [],
-        "documents": documents,
+        "whatsapp": row["phone"],
+        "documents": [],
     }
     return api_json("POST", f"{api}/dealers/me/importer-application", body, token=token)
 
@@ -398,13 +335,11 @@ def seed_one(api: str, row: dict[str, Any], business_type: str) -> dict[str, Any
     phone = row["phone"]
     token = login_otp(api, phone)
     set_user_name(phone, row["firstName"], row["lastName"])
-    docs = upload_application_documents(api, token, row)
     app = submit_application(
         api,
         token,
         business_type=business_type,
         row=row,
-        documents=docs,
     )
     return {
         "phone": phone,
@@ -415,7 +350,7 @@ def seed_one(api: str, row: dict[str, Any], business_type: str) -> dict[str, Any
         "businessType": business_type,
         "applicationId": app.get("id"),
         "status": app.get("status"),
-        "documents": docs,
+        "whatsapp": row["phone"],
         "makes": row.get("makes") or [],
     }
 

@@ -28,6 +28,11 @@ void main() {
       // TODO
     });
 
+    // String tagline
+    test('to test the property `tagline`', () async {
+      // TODO
+    });
+
     // String logoUrl
     test('to test the property `logoUrl`', () async {
       // TODO
@@ -75,6 +80,11 @@ void main() {
 
     // bool verified
     test('to test the property `verified`', () async {
+      // TODO
+    });
+
+    // bool officialRepresentative
+    test('to test the property `officialRepresentative`', () async {
       // TODO
     });
 

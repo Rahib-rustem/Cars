@@ -40,44 +40,52 @@ void main() {
       expect(complete.isComplete, isTrue);
     });
 
-    for (final MapEntry(:key, :value) in {
-      'companyName': const SalonProfile(
-        description: 'x',
-        logoUrl: 'x',
-        coverPhotoUrls: ['x'],
-        addresses: ['x'],
-        city: 'x',
-        workingHours: 'x',
-      ),
-      'addresses': const SalonProfile(
-        companyName: 'x',
-        description: 'x',
-        logoUrl: 'x',
-        coverPhotoUrls: ['x'],
-        city: 'x',
-        workingHours: 'x',
-      ),
-      'logoUrl': const SalonProfile(
-        companyName: 'x',
-        description: 'x',
-        coverPhotoUrls: ['x'],
-        addresses: ['x'],
-        city: 'x',
-        workingHours: 'x',
-      ),
-      'coverPhotoUrls': const SalonProfile(
-        companyName: 'x',
-        description: 'x',
-        logoUrl: 'x',
-        addresses: ['x'],
-        city: 'x',
-        workingHours: 'x',
-      ),
-    }.entries) {
-      test('is false when $key is missing', () {
-        expect(value.isComplete, isFalse);
-      });
-    }
+    test('is false when companyName is missing', () {
+      expect(
+        const SalonProfile(
+          description: 'x',
+          logoUrl: 'x',
+          coverPhotoUrls: ['x'],
+          addresses: ['x'],
+          city: 'x',
+          workingHours: 'x',
+        ).isComplete,
+        isFalse,
+      );
+    });
+
+    test('is false with only a company name', () {
+      expect(const SalonProfile(companyName: 'x').isComplete, isFalse);
+    });
+
+    test('is false when logo or cover is missing', () {
+      expect(
+        const SalonProfile(
+          companyName: 'x',
+          logoUrl: 'https://cdn/logo.png',
+        ).isComplete,
+        isFalse,
+      );
+      expect(
+        const SalonProfile(
+          companyName: 'x',
+          coverPhotoUrls: ['https://cdn/cover.jpg'],
+        ).isComplete,
+        isFalse,
+      );
+    });
+
+    test('tagline is optional and does not affect completeness', () {
+      expect(
+        const SalonProfile(
+          companyName: 'x',
+          logoUrl: 'https://cdn/logo.png',
+          coverPhotoUrls: ['https://cdn/cover.jpg'],
+          tagline: 'Lizing',
+        ).isComplete,
+        isTrue,
+      );
+    });
   });
 
   group('hasValidEmail', () {

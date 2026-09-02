@@ -70,6 +70,7 @@ final class ListingRepositoryImpl implements ListingRepository {
           null => null,
         },
         availableByOrder: source.availableByOrder ?? false,
+        customsIncluded: source.customsIncluded,
       ),
       contact: ListingContactDetails(
         colorName: source.color,

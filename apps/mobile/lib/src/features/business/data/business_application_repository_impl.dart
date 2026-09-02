@@ -1,27 +1,20 @@
-import 'dart:io';
-
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
-import 'package:dio/dio.dart';
 
-import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
+import 'package:avtoline_mobile/src/core/phone/az_phone.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/business/data/business_application_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/business/domain/business_application_repository.dart';
-import 'package:avtoline_mobile/src/features/business/domain/business_document_validator.dart';
+import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 
 final class BusinessApplicationRepositoryImpl
     implements BusinessApplicationRepository {
   const BusinessApplicationRepositoryImpl(
     this._remote,
-    this._media,
-    this._uploadDio,
     this._failureMapper,
   );
 
   final BusinessApplicationRemoteDataSource _remote;
-  final MobileMediaApi _media;
-  final Dio _uploadDio;
   final FailureMapper _failureMapper;
 
   @override
@@ -49,60 +42,12 @@ final class BusinessApplicationRepositoryImpl
         businessType: draft.businessType,
         businessRegNo: draft.businessRegNo?.trim(),
         website: draft.website?.trim(),
-        makes: draft.makes,
-        documents: draft.documents,
+        officialRequested: draft.officialRequested,
+        operatesSalon: draft.operatesSalon,
+        makes: draft.officialRequested ? draft.makes : const [],
+        whatsapp: normalizeAzPhone(draft.whatsapp),
       );
       return Success(_map(response));
-    } on Object catch (error) {
-      return Failure(_failureMapper.from(error));
-    }
-  }
-
-  @override
-  Future<Result<String>> uploadDocument(File file) async {
-    try {
-      final bytes = await file.length();
-      final filename = file.uri.pathSegments.last;
-      if (await BusinessDocumentValidator.validate(file) != null) {
-        throw const FormatException(
-          'Only PDF documents up to 3 MB are allowed',
-        );
-      }
-      const contentType = 'application/pdf';
-      final presigned = (await _media.presign(
-        presignRequest: PresignRequest(
-          filename: filename,
-          contentType: contentType,
-          mediaType: 'DOCUMENT',
-          fileSize: bytes,
-        ),
-      )).data;
-      final uploadUrl = presigned?.uploadUrl;
-      final publicUrl = presigned?.publicUrl;
-      if (uploadUrl == null || publicUrl == null) {
-        throw const FormatException('Incomplete presign response');
-      }
-      await _uploadDio.putUri<void>(
-        Uri.parse(uploadUrl),
-        data: file.openRead(),
-        options: Options(
-          headers: {
-            Headers.contentTypeHeader: contentType,
-            Headers.contentLengthHeader: bytes,
-          },
-        ),
-      );
-      final confirmed = (await _media.confirm(
-        confirmUploadRequest: ConfirmUploadRequest(
-          publicUrl: publicUrl,
-          mediaType: 'DOCUMENT',
-        ),
-      )).data;
-      final confirmedUrl = confirmed?.publicUrl;
-      if (confirmedUrl == null) {
-        throw const FormatException('Incomplete confirm response');
-      }
-      return Success(confirmedUrl);
     } on Object catch (error) {
       return Failure(_failureMapper.from(error));
     }
@@ -128,6 +73,11 @@ final class BusinessApplicationRepositoryImpl
         website: source.website,
         notes: source.notes,
         makes: source.makes ?? const [],
+        officialRequested: source.officialRequested ?? false,
+        operatesSalon: source.operatesSalon ??
+            source.businessType !=
+                ImporterApplicationResponseBusinessTypeEnum.IMPORTER,
+        whatsapp: source.whatsapp,
         documents: source.documents ?? const [],
         reviewNote: source.reviewNote,
         reviewedAt: source.reviewedAt,

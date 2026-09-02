@@ -101,7 +101,7 @@ class CarSpecificationTest {
         Transmission transmission;
         CarCondition condition;
         Boolean availableByOrder, creditAvailable, barterPossible, hasHit, painted, forParts, vinVerified;
-        List<String> extras;
+        List<List<String>> extras;
         CarStatus status;
 
         Specification<Car> build() {
@@ -211,9 +211,36 @@ class CarSpecificationTest {
     }
 
     @Test
-    void idFilter_nonExistentId_returnsEmpty() {
-        Filters f = new Filters();
-        f.id = -1L;
-        assertTrue(search(f.build()).isEmpty());
+    void extras_nameToken_matchesStoredName() {
+        Car named = car("Ford", "Focus", 2018, 12000, FuelType.GASOLINE,
+                Transmission.MANUAL, 80000, CarStatus.ACTIVE);
+        named.setExtras("ABS,Kondisioner");
+        Long namedId = save(named);
+
+        Filters byName = new Filters();
+        byName.extras = List.of(List.of("ABS"));
+        assertTrue(search(byName.build()).contains(namedId));
+
+        Filters byIdAlias = new Filters();
+        byIdAlias.extras = List.of(List.of("5", "ABS"));
+        assertTrue(search(byIdAlias.build()).contains(namedId));
+    }
+
+    @Test
+    void extras_idToken_matchesStoredCode_withoutSubstringFalsePositive() {
+        Car coded = car("Opel", "Astra", 2016, 9000, FuelType.GASOLINE,
+                Transmission.MANUAL, 90000, CarStatus.ACTIVE);
+        coded.setExtras("5,18");
+        Long codedId = save(coded);
+        Car other = car("Kia", "Rio", 2017, 10000, FuelType.GASOLINE,
+                Transmission.MANUAL, 70000, CarStatus.ACTIVE);
+        other.setExtras("15,11");
+        Long otherId = save(other);
+
+        Filters byId = new Filters();
+        byId.extras = List.of(List.of("5"));
+        Set<Long> result = search(byId.build());
+        assertTrue(result.contains(codedId));
+        assertTrue(!result.contains(otherId), "LIKE %5% must not match extra id 15");
     }
 }

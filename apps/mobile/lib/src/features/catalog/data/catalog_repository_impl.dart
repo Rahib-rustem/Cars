@@ -2,7 +2,9 @@ import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_grouped_makes.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_media.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
@@ -22,7 +24,7 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   Future<Result<CatalogPage>> getListings({
     CatalogFilter filter = const CatalogFilter(),
     int page = 0,
-    int size = 20,
+    int size = 12,
   }) async {
     try {
       final response = await _remote.getListings(
@@ -69,13 +71,49 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   @override
   Future<Result<List<VehicleOption>>> getMakes() => _options(
     () => _remote.getMakes(),
-    (item) => VehicleOption(id: item.id!, name: item.name!),
+    _makeOption,
   );
+
+  @override
+  Future<Result<List<VehicleOption>>> searchMakes(String query) => _options(
+    () => _remote.searchMakes(query),
+    _makeOption,
+  );
+
+  @override
+  Future<Result<CatalogGroupedMakes>> getGroupedMakes() async {
+    try {
+      final grouped = await _remote.getGroupedMakes();
+      return Success(
+        CatalogGroupedMakes(
+          popular: (grouped.popular ?? const [])
+              .where((item) => item.id != null && item.name != null)
+              .map(_makeOption)
+              .toList(),
+          other: (grouped.other ?? const [])
+              .where((item) => item.id != null && item.name != null)
+              .map(_makeOption)
+              .toList(),
+        ),
+      );
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
 
   @override
   Future<Result<List<VehicleOption>>> getModels(String makeId) => _options(
     () => _remote.getModels(makeId),
-    (item) => VehicleOption(id: item.id!, name: item.name!),
+    _modelOption,
+  );
+
+  @override
+  Future<Result<List<VehicleOption>>> searchModels(
+    String makeId, {
+    String query = '',
+  }) => _options(
+    () => _remote.searchModels(makeId, query: query),
+    _modelOption,
   );
 
   @override
@@ -105,11 +143,54 @@ final class CatalogRepositoryImpl implements CatalogRepository {
     }
   }
 
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async {
+    try {
+      final cities = await _remote.getCities(
+        search: query.trim().isEmpty ? null : query.trim(),
+      );
+      return Success(
+        cities
+            .where((city) => city.name?.trim().isNotEmpty ?? false)
+            .map((city) => VehicleOption(id: city.name!, name: city.name!))
+            .toList(),
+      );
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  @override
+  Future<Result<CatalogConfig>> getConfig() async {
+    try {
+      final response = await _remote.getConfig();
+      return Success(
+        CatalogConfig(
+          orderListingsEnabled: response.orderListingsEnabled ?? false,
+          showroomProgramEnabled: response.showroomProgramEnabled ?? true,
+        ),
+      );
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
   List<VehicleOption> _vehicleOptions(List<VehicleOptionResponse>? source) =>
       (source ?? const [])
           .where((item) => item.id != null && item.name != null)
           .map((item) => VehicleOption(id: item.id!, name: item.name!))
           .toList();
+
+  VehicleOption _makeOption(VehicleMakeResponse item) => VehicleOption(
+    id: item.id!,
+    name: item.name!,
+    logoUrl: item.logoUrl,
+  );
+
+  VehicleOption _modelOption(VehicleModelResponse item) => VehicleOption(
+    id: item.id!,
+    name: item.name!,
+  );
 
   Future<Result<List<VehicleOption>>> _options<T>(
     Future<List<T>> Function() load,
@@ -174,6 +255,7 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       forParts: source.forParts ?? false,
       vinVerified: source.vinVerified ?? false,
       availableByOrder: source.availableByOrder ?? false,
+      customsIncluded: source.customsIncluded,
       creditAvailable: source.creditAvailable ?? false,
       barterPossible: source.barterPossible ?? false,
       sellerType: source.sellerType,
@@ -184,6 +266,9 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       dealerName: source.dealerName,
       dealerSlug: source.dealerSlug,
       dealerVerified: source.dealerVerified ?? false,
+      dealerOfficialRepresentative: source.dealerOfficialRepresentative ?? false,
+      isOfficial: source.isOfficial ?? false,
+      hasShowroom: source.hasShowroom ?? false,
       contactName: source.contactName,
       ownerName: source.ownerName,
       slug: source.slug,

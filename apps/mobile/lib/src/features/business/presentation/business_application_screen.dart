@@ -1,6 +1,3 @@
-import 'dart:io';
-
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -87,24 +84,57 @@ class _BusinessApplicationScreenState
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        Wrap(
-          spacing: AppSpacing.sm,
-          children: [
-            ChoiceChip(
-              label: Text(context.l10n.businessTypeShowroom),
-              selected: controller.businessType == BusinessType.showroom,
-              onSelected: (_) =>
-                  controller.setBusinessType(BusinessType.showroom),
-            ),
-            ChoiceChip(
-              label: Text(context.l10n.businessTypeImporter),
-              selected: controller.businessType == BusinessType.importer,
-              onSelected: (_) =>
-                  controller.setBusinessType(BusinessType.importer),
-            ),
-          ],
+        Text(
+          context.l10n.businessShowroomDesc,
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: AppSpacing.md),
+        Text(
+          context.l10n.businessActivityLabel,
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        RadioListTile<bool>(
+          value: true,
+          groupValue: controller.operatesSalon,
+          onChanged: (value) {
+            if (value != null) controller.setOperatesSalon(value);
+          },
+          title: Text(context.l10n.businessActivitySalon),
+          contentPadding: EdgeInsets.zero,
+        ),
+        RadioListTile<bool>(
+          value: false,
+          groupValue: controller.operatesSalon,
+          onChanged: (value) {
+            if (value != null) controller.setOperatesSalon(value);
+          },
+          title: Text(context.l10n.businessActivityNoSalon),
+          subtitle: Text(context.l10n.businessActivityHint),
+          contentPadding: EdgeInsets.zero,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        CheckboxListTile(
+          value: controller.officialRequested,
+          onChanged: (value) =>
+              controller.setOfficialRequested(value ?? false),
+          title: Text(context.l10n.businessOfficialCheckbox),
+          subtitle: Text(context.l10n.businessOfficialHint),
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+        ),
+        if (controller.officialRequested) ...[
+          const SizedBox(height: AppSpacing.lg),
+          Text(
+            context.l10n.businessOfficialMakesLabel,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          _MakesPicker(
+            selected: controller.makes,
+            onToggle: controller.toggleMake,
+          ),
+        ],
         _field(
           label: context.l10n.profileFirstName,
           initialValue: controller.firstName,
@@ -122,6 +152,13 @@ class _BusinessApplicationScreenState
           initialValue: controller.email,
           keyboardType: TextInputType.emailAddress,
           onChanged: (value) => controller.email = value,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.businessWhatsapp,
+          initialValue: controller.whatsapp,
+          keyboardType: TextInputType.phone,
+          onChanged: (value) => controller.whatsapp = value,
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
@@ -155,57 +192,6 @@ class _BusinessApplicationScreenState
           maxLines: 4,
           onChanged: (value) => controller.notes = value,
         ),
-        if (controller.businessType == BusinessType.importer) ...[
-          const SizedBox(height: AppSpacing.lg),
-          Text(
-            context.l10n.businessMakesLabel,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          _MakesPicker(
-            selected: controller.makes,
-            onToggle: controller.toggleMake,
-          ),
-        ],
-        const SizedBox(height: AppSpacing.lg),
-        Text(
-          context.l10n.businessDocumentsLabel,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          context.l10n.businessDocumentsHint,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (final url in controller.documents)
-              Chip(
-                avatar: const Icon(Icons.description_outlined, size: 18),
-                label: Text(
-                  url.split('/').last,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                onDeleted: () => controller.removeDocument(url),
-              ),
-            ActionChip(
-              avatar: controller.uploadingDocument
-                  ? const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.add, size: 18),
-              label: Text(context.l10n.businessAddDocument),
-              onPressed: controller.uploadingDocument
-                  ? null
-                  : () => _pickDocument(controller),
-            ),
-          ],
-        ),
         const SizedBox(height: AppSpacing.lg),
         FilledButton(
           onPressed: controller.canSubmit ? () => _submit(controller) : null,
@@ -228,16 +214,6 @@ class _BusinessApplicationScreenState
     maxLines: maxLines,
     decoration: InputDecoration(labelText: label),
   );
-
-  Future<void> _pickDocument(BusinessApplicationController controller) async {
-    final result = await FilePicker.pickFile(
-      type: FileType.custom,
-      allowedExtensions: const ['pdf'],
-    );
-    final path = result?.path;
-    if (path == null) return;
-    await controller.addDocument(File(path));
-  }
 
   Future<void> _submit(BusinessApplicationController controller) async {
     final submitted = await controller.submit();

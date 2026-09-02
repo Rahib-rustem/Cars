@@ -248,6 +248,27 @@ def link_car_owner(car_id: int, user_id: int) -> None:
     run_psql(f"UPDATE cars SET owner_id = {int(user_id)} WHERE id = {int(car_id)};")
 
 
+# Source "Şəhər" values that are not cities — they mean the car is not here.
+# Our listing place line is either a real city (in stock) or Sifarişlə (by order).
+NON_CITY_LOCATION_LABELS = frozenset(
+    {
+        "xaricdən gətirilir",
+        "xaricden getirilir",
+    }
+)
+DEFAULT_LISTING_CITY = "Bakı"
+
+
+def resolve_listing_place(location: str | None, fallback_city: str = DEFAULT_LISTING_CITY) -> tuple[str, bool]:
+    """Return (city, by_order). Non-city import labels become by-order + fallback city."""
+    raw = (location or "").strip()
+    if not raw:
+        return fallback_city, False
+    if raw.casefold() in NON_CITY_LOCATION_LABELS:
+        return fallback_city, True
+    return raw, False
+
+
 @dataclass
 class SourceListing:
     url: str
@@ -980,6 +1001,7 @@ def upload_images(
 
 
 def listing_to_payload(listing: SourceListing, image_urls: list[str]) -> dict[str, Any]:
+    city, from_abroad = resolve_listing_place(listing.location)
     payload: dict[str, Any] = {
         "make": listing.make,
         "model": listing.model,
@@ -990,7 +1012,7 @@ def listing_to_payload(listing: SourceListing, image_urls: list[str]) -> dict[st
         "fuelType": listing.fuel_type,
         "transmission": listing.transmission,
         "condition": listing.condition,
-        "location": listing.location,
+        "location": city,
         "country": "AZ",
         "description": listing.description,
         "imageUrls": image_urls,
@@ -1020,6 +1042,8 @@ def listing_to_payload(listing: SourceListing, image_urls: list[str]) -> dict[st
         payload["hasHit"] = listing.has_hit
     if listing.painted is not None:
         payload["painted"] = listing.painted
+    if from_abroad:
+        payload["availableByOrder"] = True
     return payload
 
 

@@ -18,6 +18,11 @@ void main() {
       // TODO
     });
 
+    // String tagline
+    test('to test the property `tagline`', () async {
+      // TODO
+    });
+
     // String businessType
     test('to test the property `businessType`', () async {
       // TODO
@@ -45,6 +50,11 @@ void main() {
 
     // bool verified
     test('to test the property `verified`', () async {
+      // TODO
+    });
+
+    // bool officialRepresentative
+    test('to test the property `officialRepresentative`', () async {
       // TODO
     });
 

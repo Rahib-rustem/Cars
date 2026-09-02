@@ -4,6 +4,7 @@ import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
+import 'package:avtoline_mobile/src/core/platform/whatsapp_launcher.dart';
 import 'package:avtoline_mobile/src/core/platform/content_sharer.dart';
 import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
@@ -16,15 +17,18 @@ import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart'
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_whatsapp_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
-import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_start_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../test_support/catalog_repository_vehicle_search_stubs.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
@@ -82,6 +86,7 @@ void main() {
       price: 125000,
       currency: 'AZN',
       mileage: 12000,
+      engineSize: 2000,
       fuelType: 'GASOLINE',
       transmission: 'AUTOMATIC',
       description: 'Rəsmi servis tarixçəsi mövcuddur.',
@@ -89,6 +94,7 @@ void main() {
       dealerVerified: true,
     );
     final phoneDialer = _FakePhoneDialer();
+    final whatsappLauncher = _FakeWhatsAppLauncher();
     final sharer = _FakeContentSharer();
 
     await tester.pumpWidget(
@@ -98,6 +104,7 @@ void main() {
             _DetailRepository(detail),
           ),
           phoneDialerProvider.overrideWithValue(phoneDialer),
+          whatsappLauncherProvider.overrideWithValue(whatsappLauncher),
           contentSharerProvider.overrideWithValue(sharer),
           appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
         ],
@@ -112,19 +119,31 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Mercedes-Benz GLE 450 4MATIC'), findsOneWidget);
-    expect(find.text('125.000 AZN'), findsOneWidget);
+    expect(
+      find.text('Mercedes-Benz GLE 450 4MATIC, 2.0 L, 2025 il, 12\u00a0000 km'),
+      findsOneWidget,
+    );
+    expect(find.text('125.000 ₼'), findsOneWidget);
     expect(find.text('Xüsusiyyətlər'), findsOneWidget);
-
-    await tester.ensureVisible(find.text('Telefonu göstər'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Telefonu göstər'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('+994501234567 nömrəsinə zəng et'), findsOneWidget);
-    await tester.tap(find.text('+994501234567 nömrəsinə zəng et'));
+    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+    expect(find.text('№ 42'), findsNothing);
+    expect(
+      find.text('Avtomobilə baxış keçirmədən beh verməyin.'),
+      findsNothing,
+    );
+    expect(find.text('Zəng et'), findsOneWidget);
+    await tester.tap(find.text('Zəng et'));
     await tester.pump();
     expect(phoneDialer.calls, ['+994501234567']);
+
+    await tester.tap(find.text('WhatsApp'));
+    await tester.pump();
+    expect(whatsappLauncher.phone, '+994501234567');
+    expect(whatsappLauncher.message, contains('Mercedes-Benz GLE 450 4MATIC'));
+    expect(
+      whatsappLauncher.message,
+      contains('https://avtoline.az/elanlar/42-mercedes-benz-gle-450-4matic-2025'),
+    );
 
     await tester.tap(find.byTooltip('Elanı paylaş'));
     await tester.pump();
@@ -204,11 +223,19 @@ void main() {
       expect(find.text('Barter mümkündür'), findsOneWidget);
       expect(find.text('VIN təsdiqlənib'), findsOneWidget);
 
-      // View count + published date/time (a compact single pill overlaid on
-      // the gallery now, not the old "128 baxış" sentence) and the
-      // dedicated for-parts warning.
+      // View count + published date/time in the metadata row below the
+      // gallery, plus the dedicated for-parts warning.
       expect(find.textContaining('128'), findsOneWidget);
       expect(find.text('Ehtiyat hissəsi üçün satılır'), findsOneWidget);
+
+      // Accident status stays compact until the user taps its icon.
+      expect(find.byIcon(Icons.car_crash_outlined), findsOneWidget);
+      expect(find.text('Qəzalı'), findsNothing);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -160));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.car_crash_outlined));
+      await tester.pump();
+      expect(find.text('Qəzalı'), findsOneWidget);
 
       expect(tester.takeException(), isNull);
     },
@@ -218,7 +245,12 @@ void main() {
     'omits extras/highlights/meta row entirely for a plain listing with none '
     'of it set, instead of rendering an empty section',
     (tester) async {
-      const detail = CatalogDetail(id: 7, make: 'Toyota', model: 'Corolla', media: []);
+      const detail = CatalogDetail(
+        id: 7,
+        make: 'Toyota',
+        model: 'Corolla',
+        media: [],
+      );
 
       await tester.pumpWidget(
         ProviderScope(
@@ -290,43 +322,40 @@ void main() {
     },
   );
 
-  testWidgets(
-    'a listing published yesterday shows "Dünən" with the time',
-    (tester) async {
-      final detail = CatalogDetail(
-        id: 6,
-        make: 'BMW',
-        model: 'X5',
-        media: const [],
-        createdAt: DateTime.now().subtract(const Duration(days: 1)),
-      );
+  testWidgets('a listing published yesterday shows "Dünən" with the time', (
+    tester,
+  ) async {
+    final detail = CatalogDetail(
+      id: 6,
+      make: 'BMW',
+      model: 'X5',
+      media: const [],
+      createdAt: DateTime.now().subtract(const Duration(days: 1)),
+    );
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            catalogRepositoryProvider.overrideWithValue(
-              _DetailRepository(detail),
-            ),
-            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
-            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
-            appEnvironmentProvider.overrideWithValue(
-              AppEnvironment.development,
-            ),
-          ],
-          child: MaterialApp(
-            locale: const Locale('az'),
-            theme: AppTheme.light(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const CatalogDetailScreen(listingId: 6),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          catalogRepositoryProvider.overrideWithValue(
+            _DetailRepository(detail),
           ),
+          phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+          contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+          appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
+        ],
+        child: MaterialApp(
+          locale: const Locale('az'),
+          theme: AppTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const CatalogDetailScreen(listingId: 6),
         ),
-      );
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      expect(find.textContaining('Dünən'), findsOneWidget);
-    },
-  );
+    expect(find.textContaining('Dünən'), findsOneWidget);
+  });
 
   testWidgets(
     'a listing published more than a day ago shows a concrete date, not '
@@ -368,28 +397,150 @@ void main() {
     },
   );
 
-  Future<void> pumpSeller(WidgetTester tester, CatalogDetail detail) =>
-      tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            catalogRepositoryProvider.overrideWithValue(
-              _DetailRepository(detail),
-            ),
-            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
-            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
-            appEnvironmentProvider.overrideWithValue(
-              AppEnvironment.development,
-            ),
-          ],
-          child: MaterialApp(
-            locale: const Locale('az'),
-            theme: AppTheme.light(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: CatalogDetailScreen(listingId: detail.id),
-          ),
+  Future<void> pumpSeller(
+    WidgetTester tester,
+    CatalogDetail detail,
+  ) => tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        catalogRepositoryProvider.overrideWithValue(_DetailRepository(detail)),
+        phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+        contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+        appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
+      ],
+      child: MaterialApp(
+        locale: const Locale('az'),
+        theme: AppTheme.light(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: CatalogDetailScreen(
+          key: ValueKey(detail.id),
+          listingId: detail.id,
+        ),
+      ),
+    ),
+  );
+
+  testWidgets('USD detail stacks AZN above the posted foreign price', (
+    tester,
+  ) async {
+    await pumpSeller(
+      tester,
+      const CatalogDetail(
+        id: 10790,
+        make: 'BYD',
+        model: 'Leopard 7',
+        media: [],
+        price: 44700,
+        currency: 'USD',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final priceRow = find.byType(ListingCardPriceRowView);
+    expect(priceRow, findsOneWidget);
+    expect(
+      find.descendant(of: priceRow, matching: find.byType(Column)),
+      findsOneWidget,
+    );
+
+    final foreignBox = tester.getRect(
+      find.descendant(of: priceRow, matching: find.text('44.700')),
+    );
+    final aznBox = tester.getRect(
+      find.descendant(of: priceRow, matching: find.text('75.990 ₼')),
+    );
+    expect(aznBox.top, lessThan(foreignBox.top));
+  });
+
+  testWidgets('shows the matching symbol for AZN, USD, and EUR prices', (
+    tester,
+  ) async {
+    for (final entry in const [
+      ('AZN', '1.000 ₼'),
+      ('USD', '1.700 ₼'),
+      ('EUR', '1.850 ₼'),
+    ]) {
+      await pumpSeller(
+        tester,
+        CatalogDetail(
+          id: entry.$1.hashCode,
+          make: 'BMW',
+          model: 'X5',
+          media: const [],
+          price: 1000,
+          currency: entry.$1,
         ),
       );
+      await tester.pumpAndSettle();
+      expect(find.text(entry.$2), findsOneWidget);
+      if (entry.$1 == 'USD') {
+        expect(find.text('1.000'), findsOneWidget);
+        expect(find.text(r'$'), findsOneWidget);
+      } else if (entry.$1 == 'EUR') {
+        expect(find.text('1.000'), findsOneWidget);
+        expect(find.text('€'), findsOneWidget);
+      }
+    }
+  });
+
+  testWidgets('by-order detail omits the provisional estimated-price label', (
+    tester,
+  ) async {
+    await pumpSeller(
+      tester,
+      const CatalogDetail(
+        id: 1001,
+        make: 'BMW',
+        model: 'X5',
+        media: [],
+        price: 95000,
+        currency: 'USD',
+        availableByOrder: true,
+        customsIncluded: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.access_time_rounded), findsNothing);
+    expect(find.byIcon(Icons.info_outline_rounded), findsNothing);
+    expect(find.text('Təxmin edilən qiymət'), findsNothing);
+    expect(find.textContaining('nəqliyyat xərcləri'), findsNothing);
+    expect(find.text('≈ 161.500 ₼'), findsOneWidget);
+    expect(find.text('≈ 95.000'), findsOneWidget);
+    expect(find.text(r'$'), findsOneWidget);
+    expect(find.text('Sifarişlə'), findsWidgets);
+    expect(find.byType(Tooltip), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'an official by-order listing omits the provisional detail label',
+    (tester) async {
+      await pumpSeller(
+        tester,
+        const CatalogDetail(
+          id: 1002,
+          make: 'Changan',
+          model: 'UNI-T',
+          media: [],
+          price: 28000,
+          currency: 'AZN',
+          availableByOrder: true,
+          customsIncluded: true,
+          isOfficial: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.access_time_rounded), findsNothing);
+      expect(find.byIcon(Icons.info_outline_rounded), findsNothing);
+      expect(find.text('Təxmin edilən qiymət'), findsNothing);
+      expect(find.textContaining('nəqliyyat xərcləri'), findsNothing);
+      expect(find.text('≈ 28.000 ₼'), findsOneWidget);
+      expect(find.text('Sifarişlə'), findsWidgets);
+    },
+  );
 
   testWidgets(
     'a dealer listing shows the full company name, never trimmed to a '
@@ -402,7 +553,7 @@ void main() {
         media: [],
         dealerName: 'Avtoline Motors MMC',
         contactName: 'Rahib Rustemzade',
-        dealerVerified: true,
+        isOfficial: true,
       );
 
       await pumpSeller(tester, detail);
@@ -410,6 +561,7 @@ void main() {
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
       expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.text('Rəsmi nümayəndə'), findsNothing);
     },
   );
 
@@ -477,7 +629,7 @@ void main() {
         media: [],
         dealerName: 'Avtoline Motors MMC',
         dealerSlug: 'avtoline-motors',
-        dealerVerified: true,
+        isOfficial: true,
       );
       final router = GoRouter(
         initialLocation: '/',
@@ -533,70 +685,73 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
-      expect(find.text('Profilə bax'), findsOneWidget);
+      expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
+      expect(find.text('Daha ətraflı'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Qiymət razılaşma ilə')).dy,
+        lessThan(tester.getTopLeft(find.text('Daha ətraflı')).dy),
+      );
 
-      await tester.ensureVisible(find.text('Profilə bax'));
+      await tester.ensureVisible(find.text('Daha ətraflı'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Profilə bax'));
+      await tester.tap(find.text('Daha ətraflı'));
       await tester.pumpAndSettle();
 
       expect(find.text('dealer-page-avtoline-motors'), findsOneWidget);
     },
   );
 
-  testWidgets(
-    'a sold listing shows a sold banner, a struck-through price, a '
-    'greyscaled gallery, and hides the contact/inquiry actions entirely — '
-    'previously a sold car rendered exactly like a live, callable one',
-    (tester) async {
-      const detail = CatalogDetail(
-        id: 9,
-        make: 'BMW',
-        model: 'X5',
-        media: [],
-        price: 20000,
-        currency: 'AZN',
-        status: 'SOLD',
-      );
+  testWidgets('a sold listing shows a sold banner, a struck-through price, a '
+      'greyscaled gallery, and hides the contact/inquiry actions entirely — '
+      'previously a sold car rendered exactly like a live, callable one', (
+    tester,
+  ) async {
+    const detail = CatalogDetail(
+      id: 9,
+      make: 'BMW',
+      model: 'X5',
+      media: [],
+      price: 20000,
+      currency: 'AZN',
+      status: 'SOLD',
+    );
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            catalogRepositoryProvider.overrideWithValue(
-              _DetailRepository(detail),
-            ),
-            phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
-            contentSharerProvider.overrideWithValue(_FakeContentSharer()),
-            appEnvironmentProvider.overrideWithValue(
-              AppEnvironment.development,
-            ),
-          ],
-          child: MaterialApp(
-            locale: const Locale('az'),
-            theme: AppTheme.light(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const CatalogDetailScreen(listingId: 9),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          catalogRepositoryProvider.overrideWithValue(
+            _DetailRepository(detail),
           ),
+          phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+          contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+          appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
+        ],
+        child: MaterialApp(
+          locale: const Locale('az'),
+          theme: AppTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const CatalogDetailScreen(listingId: 9),
         ),
-      );
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      expect(find.text('Bu elan satılıb'), findsOneWidget);
-      expect(
-        find.text('Satılmış elanla əlaqə saxlamaq mümkün deyil.'),
-        findsOneWidget,
-      );
-      expect(find.byType(CatalogContactActions), findsNothing);
-      expect(find.byType(InquiryStartButton), findsNothing);
+    expect(find.text('Bu elan satılıb'), findsOneWidget);
+    expect(
+      find.text('Satılmış elanla əlaqə saxlamaq mümkün deyil.'),
+      findsOneWidget,
+    );
+    expect(find.byType(CatalogContactActions), findsNothing);
+    expect(find.byType(CatalogWhatsAppAction), findsNothing);
 
-      final struckThrough = tester
-          .widgetList<Text>(find.byType(Text))
-          .where((text) => text.style?.decoration == TextDecoration.lineThrough);
-      expect(struckThrough, hasLength(1));
-      expect(struckThrough.single.data, contains('AZN'));
-    },
-  );
+    final struckThrough = tester
+        .widgetList<Text>(find.byType(Text))
+        .where((text) => text.style?.decoration == TextDecoration.lineThrough);
+    expect(struckThrough, hasLength(1));
+    expect(struckThrough.single.data, contains('₼'));
+  });
 
   testWidgets(
     'a live (non-sold) listing shows no sold banner and keeps the normal '
@@ -637,7 +792,7 @@ void main() {
 
       expect(find.text('Bu elan satılıb'), findsNothing);
       expect(find.byType(CatalogContactActions), findsOneWidget);
-      expect(find.byType(InquiryStartButton), findsOneWidget);
+      expect(find.byType(CatalogWhatsAppAction), findsOneWidget);
     },
   );
 }
@@ -685,7 +840,21 @@ final class _FakePhoneDialer implements PhoneDialer {
   }
 }
 
-final class _PendingDetailRepository implements CatalogRepository {
+final class _FakeWhatsAppLauncher implements WhatsAppLauncher {
+  String? phone;
+  String? message;
+
+  @override
+  Future<bool> open({required String phone, required String message}) async {
+    this.phone = phone;
+    this.message = message;
+    return true;
+  }
+}
+
+final class _PendingDetailRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   const _PendingDetailRepository(this._pending);
 
   final Future<Result<CatalogDetail>> _pending;
@@ -699,6 +868,10 @@ final class _PendingDetailRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) => _pending;
@@ -723,7 +896,9 @@ final class _PendingDetailRepository implements CatalogRepository {
   );
 }
 
-final class _DetailRepository implements CatalogRepository {
+final class _DetailRepository
+    with CatalogRepositoryVehicleSearchStubs
+    implements CatalogRepository {
   const _DetailRepository(this.detail);
 
   final CatalogDetail detail;
@@ -737,6 +912,10 @@ final class _DetailRepository implements CatalogRepository {
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => const Success(CatalogMeta());
+
+  @override
+  Future<Result<List<VehicleOption>>> searchCities(String query) async =>
+      const Success([]);
 
   @override
   Future<Result<CatalogDetail>> getListing(int id) async => Success(detail);

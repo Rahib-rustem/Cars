@@ -13,6 +13,8 @@ import com.cars.user.User;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -40,6 +42,9 @@ public class ListingModerationService {
     private final MediaService mediaService;
     private final FrontendRevalidateService frontendRevalidateService;
     private final ObjectMapper objectMapper;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @Value("${app.ai.moderation.enabled:true}")
     private boolean moderationEnabledProp;
@@ -233,6 +238,11 @@ public class ListingModerationService {
                 null);
 
         if (trusted && autoPublish) {
+            Car queued = reloadIfStillQueued(car);
+            if (queued == null) {
+                return publishedOrCurrent(car);
+            }
+            car = queued;
             // Originals were inspected above. Stamp only at the publication boundary so a
             // user-supplied Avtoline watermark can never masquerade as a system watermark.
             if (!mediaService.watermarkApprovedListing(car)) {
@@ -269,6 +279,11 @@ public class ListingModerationService {
      */
     private Car reject(Car car, String provider, String reason, BigDecimal confidence,
                        List<String> codes, String rawJson) {
+        Car queued = reloadIfStillQueued(car);
+        if (queued == null) {
+            return publishedOrCurrent(car);
+        }
+        car = queued;
         String userFacing = RejectionReasons.sanitizeUserFacing(reason);
         car.setStatus(CarStatus.REJECTED);
         car.setRejectionReason(userFacing);
@@ -287,10 +302,35 @@ public class ListingModerationService {
     }
 
     /**
-     * @param internalLogMessage admin/event log only — may mention AI. Never shown to sellers.
+     * Admin (or an earlier trusted publish) may have already taken the listing live while
+     * this long AI call was still in flight. Drop the persistence-context copy so we see
+     * that commit, and never overwrite ACTIVE/SOLD.
      */
+    private Car reloadIfStillQueued(Car car) {
+        Long id = car.getId();
+        entityManager.detach(car);
+        entityManager.clear();
+        Car latest = carRepository.findById(id).orElse(null);
+        if (latest == null || latest.getStatus() != CarStatus.PENDING_REVIEW) {
+            log.info("Automated moderation write skipped — car {} is {}",
+                    id, latest == null ? "missing" : latest.getStatus());
+            return null;
+        }
+        return latest;
+    }
+
+    private Car publishedOrCurrent(Car car) {
+        return car.getId() == null ? car : carRepository.findById(car.getId()).orElse(car);
+    }
+
+    /** @param internalLogMessage admin/event log only — may mention AI. Never shown to sellers. */
     private Car pending(Car car, String provider, ModerationDecision decision,
                         BigDecimal confidence, String rawJson, String internalLogMessage) {
+        Car queued = reloadIfStillQueued(car);
+        if (queued == null) {
+            return publishedOrCurrent(car);
+        }
+        car = queued;
         car.setStatus(CarStatus.PENDING_REVIEW);
         car.setRejectionReason(null);
         car.setModerationDecision(decision.name());

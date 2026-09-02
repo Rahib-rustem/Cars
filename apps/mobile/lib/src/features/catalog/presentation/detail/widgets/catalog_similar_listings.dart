@@ -26,8 +26,7 @@ class CatalogSimilarListings extends StatefulWidget {
   final CatalogRepository repository;
 
   @override
-  State<CatalogSimilarListings> createState() =>
-      _CatalogSimilarListingsState();
+  State<CatalogSimilarListings> createState() => _CatalogSimilarListingsState();
 }
 
 class _CatalogSimilarListingsState extends State<CatalogSimilarListings> {
@@ -78,12 +77,11 @@ class _CatalogSimilarListingsState extends State<CatalogSimilarListings> {
         builder: (context, constraints) {
           final columns = constraints.maxWidth >= 700 ? 4 : 2;
           final width =
-              (constraints.maxWidth - AppSpacing.sm * (columns - 1)) /
-              columns;
-          // Narrower cards wrap more text, so the 4-column layout needs
-          // more height than the 2-column one — mirrors the catalog grid's
-          // own mainAxisExtent split in catalog_screen.dart.
-          final height = constraints.maxWidth >= 700 ? 270.0 : 238.0;
+              (constraints.maxWidth - AppSpacing.sm * (columns - 1)) / columns;
+          // Keep the exact same card extents as the main catalog grid. The
+          // previous 238px mobile extent was 10px shorter and caused the
+          // footer to overflow when both price rows were present.
+          final height = constraints.maxWidth >= 700 ? 278.0 : 248.0;
           return Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,

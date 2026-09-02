@@ -28,6 +28,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogFilter => 'Фильтр';
 
   @override
+  String get catalogFiltersTitle => 'Фильтры';
+
+  @override
+  String get catalogFilterReset => 'Сбросить';
+
+  @override
   String get catalogFilterOptionsError =>
       'Не удалось загрузить марки и модели.';
 
@@ -85,6 +91,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get catalogFilterSectionMain => 'Основное';
+
+  @override
+  String get catalogFilterSectionSpecs => 'Характеристики';
+
+  @override
+  String get catalogFilterAnyCity => 'Все города';
 
   @override
   String get catalogFilterAdvancedMore => 'Расширенный поиск';
@@ -282,6 +294,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogFilterId => 'ID объявления';
 
   @override
+  String get catalogFilterSuggestLoading => 'Поиск…';
+
+  @override
+  String get catalogFilterSuggestEmpty => 'Нет результатов';
+
+  @override
+  String get catalogFilterPopularMakes => 'Популярные марки';
+
+  @override
   String get catalogBadgeAccidentDamaged => 'Аварийный';
 
   @override
@@ -289,6 +310,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get catalogBadgeSalon => 'Салон';
+
+  @override
+  String get catalogBadgeOfficial => 'Официальный';
+
+  @override
+  String get catalogBadgeBarter => 'Возможен бартер';
+
+  @override
+  String get catalogBadgeCredit => 'В кредит';
+
+  @override
+  String get catalogBadgeVin => 'VIN';
+
+  @override
+  String catalogPriceApproxAzn(String price) {
+    return '≈ $price';
+  }
+
+  @override
+  String get catalogYearSuffix => 'г.';
 
   @override
   String catalogResultsCount(int count) {
@@ -307,6 +348,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailTitle => 'Детали объявления';
 
   @override
+  String detailListingIdShort(int id) {
+    return '№ $id';
+  }
+
+  @override
+  String get detailListingIdCopy => 'Скопировать номер объявления';
+
+  @override
+  String get detailListingIdCopied => 'Номер объявления скопирован';
+
+  @override
+  String get detailYearSuffix => 'г.';
+
+  @override
+  String get detailKmUnit => 'км';
+
+  @override
   String get detailDescription => 'Описание';
 
   @override
@@ -319,13 +377,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailSeller => 'Продавец';
 
   @override
+  String get detailEstimatedPrice => 'Ориентировочная цена';
+
+  @override
+  String get detailOfficialOrderNotice =>
+      'Нет в наличии. Поставляется под заказ официальным представителем.';
+
+  @override
+  String get detailOrderNotice => 'Нет в наличии. Поставляется под заказ.';
+
+  @override
+  String get detailCustomsIncluded => 'Таможенная пошлина включена';
+
+  @override
+  String get detailCustomsNotIncluded => 'Таможенная пошлина не включена';
+
+  @override
   String get detailSellerPrivateFallback => 'Частное лицо';
 
   @override
   String get detailVerifiedDealer => 'Проверенный дилер';
 
   @override
-  String get dealerCardCta => 'Смотреть профиль';
+  String get detailOfficialDistributor => 'Официальный представитель';
+
+  @override
+  String get dealerCardCta => 'Подробнее';
 
   @override
   String get dealerProfileTitle => 'Профиль дилера';
@@ -352,6 +429,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dealerListingsLoadError => 'Не удалось загрузить объявления';
+
+  @override
+  String get dealerNoListings => 'Нет активных объявлений';
 
   @override
   String get detailYear => 'Год выпуска';
@@ -385,6 +465,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailHasHit => 'Был в ДТП';
+
+  @override
+  String get detailAccidentDamaged => 'После ДТП';
 
   @override
   String get detailPainted => 'Перекрашен';
@@ -426,6 +509,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailForPartsWarning => 'Продаётся на запчасти';
 
   @override
+  String get detailSafetyDepositWarning =>
+      'Не вносите задаток до осмотра автомобиля.';
+
+  @override
   String get detailSoldBanner => 'Это объявление продано';
 
   @override
@@ -447,10 +534,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dateYesterday => 'Вчера';
 
   @override
+  String listingCardTodayAt(String time) {
+    return 'сегодня $time';
+  }
+
+  @override
+  String listingCardYesterdayAt(String time) {
+    return 'вчера $time';
+  }
+
+  @override
   String get detailNoDescription => 'Описание не добавлено';
 
   @override
   String get detailRevealPhone => 'Показать телефон';
+
+  @override
+  String get detailCall => 'Позвонить';
 
   @override
   String detailCallPhone(String phone) {
@@ -599,6 +699,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get inquiriesContactSeller => 'Написать продавцу';
 
   @override
+  String get inquiriesMessageAction => 'Сообщение';
+
+  @override
   String get inquiriesViewListing => 'Смотреть объявление';
 
   @override
@@ -641,7 +744,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Имя или фамилия содержит недопустимые символы.';
 
   @override
-  String get businessEntryTitle => 'Стать автосалоном или импортёром';
+  String get businessEntryTitle => 'Стать автосалоном';
 
   @override
   String get businessEntryDescription =>
@@ -651,10 +754,38 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessTitle => 'Бизнес-заявка';
 
   @override
+  String get businessShowroomDesc =>
+      'Если вы не официальный дилер, оставьте галочку пустой.';
+
+  @override
+  String get businessActivityLabel => 'Вид деятельности';
+
+  @override
+  String get businessActivityHint =>
+      'Вид деятельности влияет только на значок объявления. После одобрения вы заполняете профиль, публикуете его и появляетесь в списке дилеров.';
+
+  @override
+  String get businessActivitySalon => 'У меня есть физический салон';
+
+  @override
+  String get businessActivityNoSalon => 'У меня нет физического салона';
+
+  @override
   String get businessTypeShowroom => 'Автосалон';
 
   @override
   String get businessTypeImporter => 'Импортёр';
+
+  @override
+  String get businessOfficialCheckbox => 'Подать заявку как официальный дилер';
+
+  @override
+  String get businessOfficialHint =>
+      'Отметьте, если вы официальный представитель одной или нескольких марок. После одобрения «Официальный» появится только на объявлениях выбранных марок.';
+
+  @override
+  String get businessOfficialMakesLabel =>
+      'Марки, которые вы официально представляете';
 
   @override
   String get businessCompanyName => 'Название компании';
@@ -672,7 +803,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessNotes => 'О компании';
 
   @override
-  String get businessMakesLabel => 'Импортируемые марки';
+  String get businessMakesLabel => 'Марки, которые вы официально представляете';
 
   @override
   String get businessMakesRequired => 'Выберите хотя бы одну марку.';
@@ -686,6 +817,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessAddDocument => 'Добавить документ';
+
+  @override
+  String get businessWhatsapp => 'Номер WhatsApp';
+
+  @override
+  String get businessWhatsappHint =>
+      'Покупатели смогут связаться с вами в WhatsApp.';
 
   @override
   String get businessSubmit => 'Отправить заявку';
@@ -740,6 +878,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get salonCompanyName => 'Название компании';
 
   @override
+  String get salonTagline => 'Сфера деятельности';
+
+  @override
+  String get salonTaglineHint =>
+      'Короткая необязательная строка. Официальный статус подтверждается отдельно.';
+
+  @override
   String get salonDescription => 'Описание';
 
   @override
@@ -792,7 +937,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Заполните логотип, обложку, название компании, описание, город, адрес и часы работы перед отправкой на проверку.';
+      'Перед отправкой укажите название компании и загрузите логотип и обложку.';
 
   @override
   String get salonSaveError =>
@@ -1461,6 +1606,21 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get listingAvailableByOrderDescription =>
       'У вас есть разрешение предлагать эту марку под заказ.';
+
+  @override
+  String get listingCustomsTitle => 'Доставка и таможня';
+
+  @override
+  String get listingCustomsHint =>
+      'Покупатель должен знать, что входит в цену. Подробности — в описании объявления.';
+
+  @override
+  String get listingCustomsIncluded =>
+      'В цену включены доставка и таможенная пошлина';
+
+  @override
+  String get listingCustomsNotIncluded =>
+      'Доставка и таможенная пошлина не включены в цену';
 
   @override
   String get listingOrderRequiredTitle => 'Объявление импортёра — Под заказ';

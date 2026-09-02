@@ -7,6 +7,16 @@ void main() {
   // TODO add properties to the entity
 
   group(PageableObject, () {
+    // int offset
+    test('to test the property `offset`', () async {
+      // TODO
+    });
+
+    // SortObject sort
+    test('to test the property `sort`', () async {
+      // TODO
+    });
+
     // bool paged
     test('to test the property `paged`', () async {
       // TODO
@@ -24,16 +34,6 @@ void main() {
 
     // bool unpaged
     test('to test the property `unpaged`', () async {
-      // TODO
-    });
-
-    // int offset
-    test('to test the property `offset`', () async {
-      // TODO
-    });
-
-    // SortObject sort
-    test('to test the property `sort`', () async {
       // TODO
     });
   });

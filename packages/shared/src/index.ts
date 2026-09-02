@@ -30,6 +30,41 @@ export function formatPrice(price: number, currency = 'AZN'): string {
   return `${n < 0 ? '-' : ''}${grouped} ${currency}`;
 }
 
+/**
+ * Official exchange rates for display-only manat equivalents when a listing
+ * is posted in foreign currencies (USD / EUR).
+ */
+export const USD_AZN_RATE = 1.7;
+export const EUR_AZN_RATE = 1.85;
+
+export function convertUsdToAzn(usd: number): number {
+  const n = Number(usd);
+  if (!Number.isFinite(n)) return 0;
+  return Math.round(n * USD_AZN_RATE);
+}
+
+export function convertEurToAzn(eur: number): number {
+  const n = Number(eur);
+  if (!Number.isFinite(n)) return 0;
+  return Math.round(n * EUR_AZN_RATE);
+}
+
+export function convertForeignToAzn(price: number, currency?: string | null): number | null {
+  const c = (currency ?? 'AZN').toUpperCase();
+  if (c === 'USD') return convertUsdToAzn(price);
+  if (c === 'EUR') return convertEurToAzn(price);
+  return null;
+}
+
+export function isForeignPrice(currency?: string | null): boolean {
+  const c = (currency ?? 'AZN').toUpperCase();
+  return c === 'USD' || c === 'EUR';
+}
+
+export function isUsdPrice(currency?: string | null): boolean {
+  return (currency ?? 'AZN').toUpperCase() === 'USD';
+}
+
 /** International statute mile — used only for secondary display next to km. */
 export const KM_PER_MILE = 1.609344;
 
@@ -81,6 +116,113 @@ export function formatMileage(
     return `${formatGroupedDigits(kmToMiles(abs))} ${units.mi}`;
   }
   return `${formatGroupedDigits(abs)} ${units.km}`;
+}
+
+/** Card/grid price grouping — dot thousands like the mobile app (`72.590`). */
+export function formatListingCardDigits(value: string | number): string {
+  const digits = String(value ?? '').replace(/\D/g, '');
+  if (!digits) return '0';
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+export function formatListingCardAzn(price: number): string {
+  return `${formatListingCardDigits(Math.round(Number(price)))} ₼`;
+}
+
+/** Compact glyph for listing card/detail prices — full code goes in tooltip/aria. */
+export function listingCardCurrencySymbol(currency: string | null | undefined): string {
+  switch ((currency ?? 'AZN').toUpperCase()) {
+    case 'USD':
+      return '$';
+    case 'EUR':
+      return '€';
+    case 'AZN':
+      return '₼';
+    default:
+      return currency ?? '';
+  }
+}
+
+export interface ListingCardPriceRowLabels {
+  /** Posted foreign digits — small line below AZN (USD/EUR). */
+  foreignAmount: string | null;
+  /** ISO code for tooltip (`USD`, `EUR`) */
+  foreignCurrency: string | null;
+  /** Manat (or single-currency price) — large primary line. */
+  primaryLabel: string;
+  /** Sifarişlə only — estimated-price tooltip on detail/card. */
+  isApprox: boolean;
+  /** Sifarişlə + foreign — prepend ≈ on the secondary line. */
+  foreignIsApprox: boolean;
+}
+
+/**
+ * Card/detail price data — stacked layout: AZN large on top, foreign small below.
+ * ≈ only when `availableByOrder` (Sifarişlə), never for in-stock foreign listings.
+ */
+export function buildListingCardPriceRow(input: {
+  price?: number | null;
+  priceCurrency?: string | null;
+  availableByOrder?: boolean;
+  /** When false, by-order AZN listings show exact price (no ≈). Default true. */
+  orderListingsEnabled?: boolean;
+  /** e.g. `t('car.price.approxAzn', { price })` */
+  approxAzn: (formattedAzn: string) => string;
+  /** Shown when `price` is null/undefined — e.g. `t('car.price.onRequest')`. */
+  onRequestLabel?: string;
+}): ListingCardPriceRowLabels | null {
+  if (input.price == null) {
+    return input.onRequestLabel
+      ? {
+          foreignAmount: null,
+          foreignCurrency: null,
+          primaryLabel: input.onRequestLabel,
+          isApprox: false,
+          foreignIsApprox: false,
+        }
+      : null;
+  }
+
+  const priceCurrency = input.priceCurrency ?? 'AZN';
+  const foreignPosted = isForeignPrice(priceCurrency);
+  const convertedAzn = foreignPosted
+    ? convertForeignToAzn(input.price, priceCurrency)
+    : null;
+  const orderEnabled = input.orderListingsEnabled ?? true;
+  const isByOrderApprox = orderEnabled && Boolean(input.availableByOrder);
+
+  if (foreignPosted) {
+    const aznLabel = isByOrderApprox
+      ? input.approxAzn(formatListingCardAzn(convertedAzn ?? input.price))
+      : formatListingCardAzn(convertedAzn ?? input.price);
+    return {
+      foreignAmount: formatListingCardDigits(input.price),
+      foreignCurrency: priceCurrency.toUpperCase(),
+      primaryLabel: aznLabel,
+      isApprox: isByOrderApprox,
+      foreignIsApprox: isByOrderApprox,
+    };
+  }
+
+  if (isByOrderApprox) {
+    return {
+      foreignAmount: null,
+      foreignCurrency: null,
+      primaryLabel: input.approxAzn(formatListingCardAzn(input.price)),
+      isApprox: true,
+      foreignIsApprox: false,
+    };
+  }
+
+  const suffix =
+    priceCurrency.toUpperCase() === 'AZN' ? '₼' : priceCurrency;
+  return {
+    foreignAmount: null,
+    foreignCurrency: null,
+    primaryLabel: `${formatListingCardDigits(input.price)} ${suffix}`.trim(),
+    isApprox: false,
+    foreignIsApprox: false,
+  };
 }
 
 /** Digits only → "10 000" (thin space groups for AZ readability). */

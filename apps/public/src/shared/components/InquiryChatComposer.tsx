@@ -14,6 +14,8 @@ interface Props {
   error?: string;
   maxLength?: number;
   autoFocus?: boolean;
+  /** Tighter padding and a single-line field — listing-detail composer. */
+  compact?: boolean;
 }
 
 export function InquiryChatComposer({
@@ -25,6 +27,7 @@ export function InquiryChatComposer({
   error,
   maxLength = 2000,
   autoFocus = false,
+  compact = false,
 }: Props) {
   const { t } = useI18n();
   const locked = Boolean(disabled);
@@ -50,7 +53,11 @@ export function InquiryChatComposer({
           <Alert variant="error">{error}</Alert>
         </div>
       )}
-      <form noValidate onSubmit={handleSubmit} className="flex items-end gap-2 p-3">
+      <form
+        noValidate
+        onSubmit={handleSubmit}
+        className={compact ? 'flex items-end gap-2 p-2' : 'flex items-end gap-2 p-3'}
+      >
         <div className="min-w-0 flex-1">
           <Textarea
             aria-label={t('inquiry.message')}
@@ -58,10 +65,10 @@ export function InquiryChatComposer({
             value={value}
             onChange={(e) => onChange(e.target.value.slice(0, maxLength))}
             onKeyDown={handleKeyDown}
-            rows={2}
+            rows={compact ? 1 : 2}
             disabled={sending || locked}
             autoFocus={autoFocus}
-            className="min-h-[2.75rem] resize-none"
+            className={compact ? 'min-h-10 resize-none py-2' : 'min-h-[2.75rem] resize-none'}
           />
         </div>
         <Button
@@ -70,7 +77,7 @@ export function InquiryChatComposer({
           isLoading={sending}
           disabled={sending || locked || !value.trim()}
           aria-label={t('inquiry.send')}
-          className="h-11 w-11 shrink-0"
+          className={compact ? 'h-10 w-10 shrink-0' : 'h-11 w-11 shrink-0'}
         >
           <SendIcon size={18} />
         </Button>

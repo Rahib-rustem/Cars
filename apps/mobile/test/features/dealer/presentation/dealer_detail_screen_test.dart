@@ -21,7 +21,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 const _emptyListings = Success(
-  CatalogPage(items: [], page: 0, totalPages: 0, totalItems: 0, hasNextPage: false),
+  CatalogPage(
+    items: [],
+    page: 0,
+    totalPages: 0,
+    totalItems: 0,
+    hasNextPage: false,
+  ),
 );
 
 void main() {
@@ -76,8 +82,8 @@ void main() {
   });
 
   testWidgets(
-    'renders the dealer\'s name, verified badge, address, hours, and a '
-    'working call button once loaded',
+    'renders the dealer\'s name, address, hours, and a working call button '
+    'without an official seal when the salon is not an official representative',
     (tester) async {
       await pumpScreen(
         tester,
@@ -88,7 +94,8 @@ void main() {
               companyName: 'Avtoline Motors MMC',
               slug: 'avtoline-motors',
               businessType: 'SHOWROOM',
-              description: 'Rəsmi diler',
+              tagline: 'Avtomobil lizinqi',
+              description: 'Bakıda avtomobil satışı.',
               address: 'Nizami r., 6',
               city: 'Bakı',
               phone: '+994501112233',
@@ -102,12 +109,42 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
-      expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.text('Avtomobil lizinqi'), findsOneWidget);
+      expect(find.byIcon(Icons.verified), findsNothing);
+      expect(find.text('Rəsmi nümayəndə'), findsNothing);
       expect(find.textContaining('Nizami r., 6'), findsOneWidget);
       expect(find.text('Hər gün: 10:00-19:00'), findsOneWidget);
-      expect(find.text('Rəsmi diler'), findsOneWidget);
+      expect(find.text('Bakıda avtomobil satışı.'), findsOneWidget);
       expect(find.text('8 elan'), findsOneWidget);
-      expect(find.text('+994501112233 nömrəsinə zəng et'), findsOneWidget);
+      expect(find.text('Zəng et'), findsOneWidget);
+      expect(find.textContaining('+994501112233'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'shows the official seal and distributor line when the dealer has an '
+    'active official-representative grant',
+    (tester) async {
+      await pumpScreen(
+        tester,
+        _FakeDealerRepository(
+          const Success(
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors MMC',
+              slug: 'avtoline-motors',
+              businessType: 'SHOWROOM',
+              officialRepresentative: true,
+              verified: true,
+              activeListingCount: 3,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
     },
   );
 
@@ -155,7 +192,11 @@ void main() {
         tester,
         _FakeDealerRepository(
           const Success(
-            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ),
           listings: pending.future,
         ),
@@ -174,21 +215,26 @@ void main() {
   );
 
   testWidgets(
-    'renders no listings section at all when the dealer has none — no '
-    'empty-state clutter on an otherwise complete profile page',
+    'shows an empty listings section when the dealer has no active stock, '
+    'matching web\'s dealer storefront empty state',
     (tester) async {
       await pumpScreen(
         tester,
         _FakeDealerRepository(
           const Success(
-            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ),
           listings: _emptyListings,
         ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Elanlar'), findsNothing);
+      expect(find.text('Elanlar'), findsOneWidget);
+      expect(find.text('Hazırda aktiv elan yoxdur'), findsOneWidget);
     },
   );
 
@@ -200,7 +246,11 @@ void main() {
         tester,
         _FakeDealerRepository(
           const Success(
-            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ),
           listings: const Success(
             CatalogPage(
@@ -233,7 +283,11 @@ void main() {
         tester,
         _FakeDealerRepository(
           const Success(
-            DealerProfile(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerProfile(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ),
           listings: const Failure(NetworkFailure()),
         ),

@@ -8,4 +8,11 @@ for port in "${PORTS[@]}"; do
     kill -9 $pids 2>/dev/null || true
   fi
 done
+
+# Prior npm run dev / flutter run dev session — mobile restarts with the web stack.
+if pgrep -f "flutter run.*main_dev.dart" >/dev/null 2>&1; then
+  echo "Stopping prior Flutter dev run (main_dev.dart)…"
+  pkill -f "flutter run.*main_dev.dart" 2>/dev/null || true
+fi
+
 echo "Dev ports ready: backend=8080, public=3000, admin=3001"

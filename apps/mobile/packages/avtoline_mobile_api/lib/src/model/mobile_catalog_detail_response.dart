@@ -71,6 +71,8 @@ class MobileCatalogDetailResponse {
 
     this.availableByOrder,
 
+    this.customsIncluded,
+
     this.creditAvailable,
 
     this.barterPossible,
@@ -90,6 +92,12 @@ class MobileCatalogDetailResponse {
     this.dealerSlug,
 
     this.dealerVerified,
+
+    this.dealerOfficialRepresentative,
+
+    this.isOfficial,
+
+    this.hasShowroom,
 
     this.contactName,
 
@@ -180,6 +188,9 @@ class MobileCatalogDetailResponse {
   @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
   final bool? availableByOrder;
 
+  @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
+  final bool? customsIncluded;
+
   @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
   final bool? creditAvailable;
 
@@ -209,6 +220,19 @@ class MobileCatalogDetailResponse {
 
   @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
   final bool? dealerVerified;
+
+  @JsonKey(
+    name: r'dealerOfficialRepresentative',
+    required: false,
+    includeIfNull: false,
+  )
+  final bool? dealerOfficialRepresentative;
+
+  @JsonKey(name: r'isOfficial', required: false, includeIfNull: false)
+  final bool? isOfficial;
+
+  @JsonKey(name: r'hasShowroom', required: false, includeIfNull: false)
+  final bool? hasShowroom;
 
   @JsonKey(name: r'contactName', required: false, includeIfNull: false)
   final String? contactName;
@@ -255,6 +279,7 @@ class MobileCatalogDetailResponse {
           other.forParts == forParts &&
           other.vinVerified == vinVerified &&
           other.availableByOrder == availableByOrder &&
+          other.customsIncluded == customsIncluded &&
           other.creditAvailable == creditAvailable &&
           other.barterPossible == barterPossible &&
           other.sellerType == sellerType &&
@@ -265,6 +290,9 @@ class MobileCatalogDetailResponse {
           other.dealerName == dealerName &&
           other.dealerSlug == dealerSlug &&
           other.dealerVerified == dealerVerified &&
+          other.dealerOfficialRepresentative == dealerOfficialRepresentative &&
+          other.isOfficial == isOfficial &&
+          other.hasShowroom == hasShowroom &&
           other.contactName == contactName &&
           other.ownerName == ownerName &&
           other.slug == slug &&
@@ -299,6 +327,7 @@ class MobileCatalogDetailResponse {
       forParts.hashCode +
       vinVerified.hashCode +
       availableByOrder.hashCode +
+      customsIncluded.hashCode +
       creditAvailable.hashCode +
       barterPossible.hashCode +
       sellerType.hashCode +
@@ -309,6 +338,9 @@ class MobileCatalogDetailResponse {
       dealerName.hashCode +
       dealerSlug.hashCode +
       dealerVerified.hashCode +
+      dealerOfficialRepresentative.hashCode +
+      isOfficial.hashCode +
+      hasShowroom.hashCode +
       contactName.hashCode +
       ownerName.hashCode +
       slug.hashCode +

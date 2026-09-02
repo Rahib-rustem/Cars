@@ -37,6 +37,7 @@ public class AdminDealerResponse {
     private boolean verified;
     private DealerTier tier;
     private DealerBusinessType businessType;
+    private boolean officialRepresentative;
     private SalonStatus salonStatus;
     private ProfileChangeStatus profileChangeStatus;
     private SalonProfileData pendingProfile;
@@ -67,6 +68,7 @@ public class AdminDealerResponse {
                 .verified(dealer.isVerified())
                 .tier(dealer.getTier())
                 .businessType(dealer.getBusinessType())
+                .officialRepresentative(dealer.isOfficialRepresentative())
                 .salonStatus(dealer.getSalonStatus())
                 .profileChangeStatus(dealer.getProfileChangeStatus())
                 .pendingProfile(normalizeProfileCovers(dealer.getPendingProfile()))

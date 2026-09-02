@@ -22,6 +22,7 @@ final class SalonProfile {
   const SalonProfile({
     this.companyName,
     this.description,
+    this.tagline,
     this.logoUrl,
     this.coverPhotoUrls = const [],
     this.website,
@@ -40,6 +41,7 @@ final class SalonProfile {
 
   final String? companyName;
   final String? description;
+  final String? tagline;
   final String? logoUrl;
   final List<String> coverPhotoUrls;
   final String? website;
@@ -55,19 +57,11 @@ final class SalonProfile {
   final bool offersWarranty;
   final bool offersTestDrive;
 
-  /// Same completeness gate as `DealerSalonResponse.isProfileComplete` on
-  /// the backend — phone/whatsapp/taxId are deliberately NOT required (the
-  /// backend falls back to the dealer's account login phone for a public
-  /// profile's contact number, and taxId isn't part of the server's
-  /// completeness check either).
+  /// Same completeness gate as `DealerSalonResponse.isProfileComplete` —
+  /// company name, logo and at least one cover are required. Address, hours
+  /// and description stay optional.
   bool get isComplete =>
-      _hasText(companyName) &&
-      addresses.isNotEmpty &&
-      _hasText(city) &&
-      _hasText(workingHours) &&
-      _hasText(description) &&
-      _hasText(logoUrl) &&
-      coverPhotoUrls.isNotEmpty;
+      _hasText(companyName) && _hasText(logoUrl) && coverPhotoUrls.any(_hasText);
 
   /// Same optional-but-must-be-valid-if-present rule as web's
   /// `isValidOptionalEmail` — an empty email is fine, a malformed one isn't.
