@@ -113,7 +113,7 @@ test.describe('business official flow — real OTP', () => {
       email: `rauf.${stamp}@nargiz-motors.az`,
     });
 
-    const pendingApp = await page.request.get('/api/dealers/me/importer-application');
+    const pendingApp = await page.request.get('/api/dealers/me/business-application');
     expect(pendingApp.ok()).toBeTruthy();
     const pendingBody = await pendingApp.json() as {
       status?: string;
@@ -137,7 +137,7 @@ test.describe('business official flow — real OTP', () => {
     await adminApproveBusinessApplication(adminPage, company);
 
     await refreshAndSeeApproved(page, 'Diler profilinə keç');
-    const approvedApp = await page.request.get('/api/dealers/me/importer-application');
+    const approvedApp = await page.request.get('/api/dealers/me/business-application');
     expect(approvedApp.ok()).toBeTruthy();
     const approvedBody = await approvedApp.json() as {
       status?: string;

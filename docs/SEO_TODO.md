@@ -95,8 +95,13 @@
   Startup.az) istifadəçi tərəfindən qeydiyyata alınır. Diler tərəfdaşlıq nişanı (backlink
   mənbəyi) **bilərəkdən qurulmayıb** — real diler danışıqları başlamayana qədər istifadəsiz
   infrastruktur qurmaq mənasızdır.
-- [ ] **Blog məzmunu davam etdirilməlidir** — hazırda 4 məqalə var (`modules/blog/data/posts.ts`
-  massivinə yeni obyekt əlavə etməklə genişlənir, CMS/admin lazım deyil).
+- [-] **Çin avtomobilləri üzrə mövcud blog kontentinin auditi və inkişafı** — hələlik
+  dayandırılıb və mövcud materiallar olduğu kimi saxlanılır. İş branch-i:
+  `feature/vehicle-model-content-guides`. Davam etdikdə yeni model əlavə edilməyəcək;
+  repository-də artıq olan BYD, Li Auto, Zeekr, Xiaomi, Changan, Haval, Geely, Chery,
+  GWM və Jetour materialları yerli idxal, zəmanət, servis, app/OTA, şarj standartı,
+  batareya və recall baxımından təkmilləşdiriləcək. Ətraflı audit növbəsi həmin branch-də
+  `docs/MODEL_CONTENT_AUDIT.md` faylındadır.
 
 ---
 

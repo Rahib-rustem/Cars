@@ -58,17 +58,17 @@
     },
     {
       "id": "business",
-      "title": "Avtosalon və idxalçılar üçün",
+      "title": "Avtosalonlar üçün",
       "items": [
         {
           "id": "business-apply",
           "question": "Biznes hesabına necə müraciət edə bilərəm?",
-          "answer": "Hesabınıza daxil olun, Hesabım → Biznes bölməsindən «Avtosalon» və ya «İdxalçı» növünü seçin, şirkət məlumatlarını və tələb olunan sənədləri təqdim edin. Müraciətin vəziyyətini eyni bölmədən izləyə bilərsiniz."
+          "answer": "Avtosalonlar → «Qoşul» səhifəsindən müraciət edin: fəaliyyət növü, ad, mobil nömrə və şirkət adını qeyd edin. Admin təsdiqindən sonra səhifəniz dərhal yayımlanır. Müraciətin vəziyyətini eyni səhifədən izləyə bilərsiniz."
         },
         {
           "id": "business-types",
-          "question": "Avtosalon və İdxalçı hesablarının fərqi nədir?",
-          "answer": "Avtosalon hesabı fiziki satış ünvanı və salon profili olan bizneslər üçündür. İdxalçı hesabı avtomobilləri əvvəlcədən sifariş əsasında gətirən bizneslər üçündür və təsdiqlənmiş markalar üzrə elanlar «Sifarişlə» göstərilir."
+          "question": "Diler və Distributor arasında fərq nədir?",
+          "answer": "Hər ikisi Avtosalon hesabıdır. Diler adi avtosalondur. Distributor rəsmi nümayəndədir — təmsil etdiyi markalar üzrə elanlarında «Rəsmi» nişanı görünür. Hər iki halda elanı «Sifarişlə» kimi işarələmək mümkündür."
         },
         {
           "id": "business-cost",

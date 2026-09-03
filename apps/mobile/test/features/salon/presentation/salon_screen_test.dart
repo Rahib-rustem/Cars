@@ -13,7 +13,6 @@ import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_repository.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_providers.dart';
@@ -34,7 +33,6 @@ void main() {
     profileChangeStatus: profileChangeStatus,
     verified: false,
     tier: SalonTier.tier1,
-    businessType: BusinessType.showroom,
     published: published,
     canActivate: canActivate,
     canDeactivate: canDeactivate,

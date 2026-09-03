@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_repository.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_controller.dart';
@@ -23,7 +22,6 @@ void main() {
     profileChangeStatus: SalonProfileChangeStatus.none,
     verified: false,
     tier: SalonTier.tier1,
-    businessType: BusinessType.showroom,
     published: published,
     pending: pending,
     canActivate: canActivate,

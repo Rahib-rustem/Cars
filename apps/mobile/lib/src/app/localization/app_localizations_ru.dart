@@ -414,6 +414,34 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Поиск салонов';
 
   @override
+  String get autoServicesTitle => 'Автоуслуги';
+
+  @override
+  String get autoServicesBannerTitle => 'Откройте автосалон на Avtoline';
+
+  @override
+  String get autoServicesBannerDesc =>
+      'Бесплатная страница автосалона: весь ваш сток в одном месте, перед тысячами покупателей.';
+
+  @override
+  String get autoServicesCreatePage => 'Создать автосалон';
+
+  @override
+  String get autoServicesBannerSoon => 'Магазин, сервис и аренда — скоро';
+
+  @override
+  String get autoServicesComingSoon => 'скоро';
+
+  @override
+  String get autoServicesTabStore => 'Магазин';
+
+  @override
+  String get autoServicesTabService => 'Сервис';
+
+  @override
+  String get autoServicesTabRental => 'Аренда';
+
+  @override
   String get dealerDirectoryEmptyTitle => 'Салоны не найдены';
 
   @override
@@ -774,9 +802,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessTypeShowroom => 'Автосалон';
 
   @override
-  String get businessTypeImporter => 'Импортёр';
-
-  @override
   String get businessOfficialCheckbox => 'Подать заявку как официальный дилер';
 
   @override
@@ -786,6 +811,12 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get businessOfficialMakesLabel =>
       'Марки, которые вы официально представляете';
+
+  @override
+  String get businessApplicantName => 'Имя заявителя';
+
+  @override
+  String get businessTagline => 'Краткое описание';
 
   @override
   String get businessCompanyName => 'Название компании';
@@ -826,6 +857,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Покупатели смогут связаться с вами в WhatsApp.';
 
   @override
+  String get businessPublishGuestHint =>
+      'Заполните форму — в конце вы подтвердите номер телефона кодом из SMS. Код автоматически создаёт аккаунт.';
+
+  @override
+  String get businessOtpPrompt =>
+      'Подтвердите номер телефона, чтобы отправить заявку';
+
+  @override
   String get businessSubmit => 'Отправить заявку';
 
   @override
@@ -834,6 +873,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get businessAlreadyHasType =>
       'У этого аккаунта уже есть тип бизнеса. Чтобы сменить его, удалите аккаунт и подайте заявку заново.';
+
+  @override
+  String get businessCompanyNameTaken =>
+      'Страница с таким названием уже существует. Выберите другое название.';
 
   @override
   String get businessStatusPending => 'На рассмотрении';
@@ -1623,11 +1666,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Доставка и таможенная пошлина не включены в цену';
 
   @override
-  String get listingOrderRequiredTitle => 'Объявление импортёра — Под заказ';
+  String get listingOrderRequiredTitle => 'Объявление под заказ';
 
   @override
   String get listingOrderRequiredDescription =>
-      'Объявления импортёра публикуются под заказ и только для одобренных марок.';
+      'Это объявление публикуется под заказ и только для одобренных марок.';
 
   @override
   String listingMediaMinimumDescription(int count) {
@@ -1640,5 +1683,5 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingPolicyCreationBlocked =>
-      'Публикация объявлений импортёра сейчас недоступна. Проверьте одобренные марки и доступность услуги «Под заказ».';
+      'Публикация объявлений сейчас недоступна. Проверьте одобренные марки и доступность услуги «Под заказ».';
 }

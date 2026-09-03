@@ -5,10 +5,11 @@ import com.cars.car.CarStatus;
 import com.cars.car.CreateCarRequest;
 import com.cars.user.User;
 import com.cars.dealer.DealerBusinessType;
-import com.cars.dealer.ImporterApplicationService;
-import com.cars.dealer.dto.AdminUpdateImporterApplicationRequest;
-import com.cars.dealer.dto.ImporterApplicationResponse;
-import com.cars.dealer.dto.ImporterApplicationReviewRequest;
+import com.cars.dealer.BusinessApplicationService;
+import com.cars.dealer.BusinessApplicationStatus;
+import com.cars.dealer.dto.AdminUpdateBusinessApplicationRequest;
+import com.cars.dealer.dto.BusinessApplicationResponse;
+import com.cars.dealer.dto.BusinessApplicationReviewRequest;
 import com.cars.report.ListingReportService;
 import com.cars.report.dto.ListingReportResponse;
 import jakarta.validation.Valid;
@@ -30,7 +31,7 @@ public class AdminController {
 
     private final AdminService adminService;
     private final AdminPermissionService adminPermissionService;
-    private final ImporterApplicationService importerApplicationService;
+    private final BusinessApplicationService businessApplicationService;
     private final ListingReportService listingReportService;
 
     // ─────────────────────────────────────────────
@@ -149,11 +150,11 @@ public class AdminController {
         return ResponseEntity.ok(adminService.getDealer(id));
     }
 
-    /** The importer/business application this dealer was created from — importers have no salon profile, so this is the only record of what they submitted. */
+    /** The business application this dealer was created from — the only record of what they originally submitted. */
     @GetMapping("/dealers/{id}/application")
     @RequirePermission("dealers.read")
-    public ResponseEntity<ImporterApplicationResponse> getDealerApplication(@PathVariable Long id) {
-        ImporterApplicationResponse response = adminService.getDealerApplication(id);
+    public ResponseEntity<BusinessApplicationResponse> getDealerApplication(@PathVariable Long id) {
+        BusinessApplicationResponse response = adminService.getDealerApplication(id);
         return response == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(response);
     }
 
@@ -195,50 +196,51 @@ public class AdminController {
         return ResponseEntity.ok(adminService.disableDealer(id));
     }
 
-    @GetMapping("/importer-applications")
+    @GetMapping("/business-applications")
     @RequirePermission("dealers.read")
-    public ResponseEntity<Page<ImporterApplicationResponse>> getImporterApplications(
+    public ResponseEntity<Page<BusinessApplicationResponse>> getBusinessApplications(
+            @RequestParam(defaultValue = "PENDING") BusinessApplicationStatus status,
             @PageableDefault(size = 20, sort = "createdAt") Pageable pageable
     ) {
-        return ResponseEntity.ok(importerApplicationService.pending(pageable));
+        return ResponseEntity.ok(businessApplicationService.byStatus(status, pageable));
     }
 
-    @GetMapping("/importer-applications/count")
+    @GetMapping("/business-applications/count")
     @RequirePermission("dealers.read")
-    public ResponseEntity<java.util.Map<String, Object>> getImporterApplicationsCount() {
-        java.util.List<Long> ids = importerApplicationService.pendingIds();
+    public ResponseEntity<java.util.Map<String, Object>> getBusinessApplicationsCount() {
+        java.util.List<Long> ids = businessApplicationService.pendingIds();
         return ResponseEntity.ok(java.util.Map.of(
                 "count", (long) ids.size(),
                 "ids", ids
         ));
     }
 
-    @PatchMapping("/importer-applications/{id}")
+    @PatchMapping("/business-applications/{id}")
     @RequirePermission("dealers.update")
-    public ResponseEntity<ImporterApplicationResponse> updateImporterApplication(
+    public ResponseEntity<BusinessApplicationResponse> updateBusinessApplication(
             @PathVariable Long id,
-            @Valid @RequestBody AdminUpdateImporterApplicationRequest request
+            @Valid @RequestBody AdminUpdateBusinessApplicationRequest request
     ) {
-        return ResponseEntity.ok(importerApplicationService.adminUpdate(id, request));
+        return ResponseEntity.ok(businessApplicationService.adminUpdate(id, request));
     }
 
-    @PatchMapping("/importer-applications/{id}/approve")
+    @PatchMapping("/business-applications/{id}/approve")
     @RequirePermission("dealers.update")
-    public ResponseEntity<ImporterApplicationResponse> approveImporterApplication(
+    public ResponseEntity<BusinessApplicationResponse> approveBusinessApplication(
             @PathVariable Long id,
             @AuthenticationPrincipal User admin
     ) {
-        return ResponseEntity.ok(importerApplicationService.approve(id, admin));
+        return ResponseEntity.ok(businessApplicationService.approve(id, admin));
     }
 
-    @PatchMapping("/importer-applications/{id}/reject")
+    @PatchMapping("/business-applications/{id}/reject")
     @RequirePermission("dealers.update")
-    public ResponseEntity<ImporterApplicationResponse> rejectImporterApplication(
+    public ResponseEntity<BusinessApplicationResponse> rejectBusinessApplication(
             @PathVariable Long id,
-            @Valid @RequestBody ImporterApplicationReviewRequest request,
+            @Valid @RequestBody BusinessApplicationReviewRequest request,
             @AuthenticationPrincipal User admin
     ) {
-        return ResponseEntity.ok(importerApplicationService.reject(id, request.reason(), admin));
+        return ResponseEntity.ok(businessApplicationService.reject(id, request.reason(), admin));
     }
 
     // ─────────────────────────────────────────────

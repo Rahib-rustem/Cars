@@ -1,0 +1,852 @@
+# Task: Avto xidmətlər hub-u + sadə avtosalon qoşulma axını
+
+> **Branch:** `codex/auto-services-flow`
+> **Status:** `[~]` implementasiya başlamayıb — bu fayl razılaşdırılmış scope-dur
+> **Ümumi sənədlər:** [`docs/SHOWROOM_JOIN_FLOW.md`](../../docs/SHOWROOM_JOIN_FLOW.md) (cari scope),
+> [`docs/AUTO_SERVICES_PRODUCT_FLOW.md`](../../docs/AUTO_SERVICES_PRODUCT_FLOW.md) (gələcək genişlənmə)
+> **Prinsip:** web və mobil eyni contract, eyni mətn, eyni status dili. Hər case
+> aşağıda ayrıca sətirdə göstərilir — heç bir hal "sonra baxarıq" kimi qalmır.
+
+---
+
+## 0. Qərar jurnalı (2026-09-03)
+
+| # | Mövzu | Əvvəl | İndi (qərar) |
+|---|---|---|---|
+| D1 | Hub adı | — | **Avto xidmətlər** (dəyişmir) |
+| D2 | Marşrut | `/xidmetler` təklifi | `/avtosalonlar` saxlanılır; `/xidmetler` yalnız 2-ci real kateqoriya çıxanda |
+| D3 | Kateqoriya sayı | 5 (Avtosalon, Servis, Mağaza, İcarə, Usta) | **4** — Usta ilkin versiyadan çıxarıldı, MVP-dən sonraya |
+| D4 | Tab görünüşü | Gələcək tab-lar gizli, "Tezliklə" işlədilmir | **4 tab da görünür**; yalnız Avtosalon aktiv, qalan 3 "Tezliklə" ilə passiv |
+| D5 | Banner | Sadə "Qoşul" mətni | ~~kateqoriya çipləri + "Səhifə yarat"~~ → **yenidən işləndi** (§3): tək konkret Avtosalon copy-si, "Avtosalon yarat" CTA, çiplər əvəzinə "…— tezliklə" sətri |
+| D6 | Banner çipləri | — | ~~Dekorativ çiplər~~ → silindi; kateqoriya seçimi tab-larda (`AutoServicesTabs`) |
+| D7 | Kart statistikası | İzləyici/Paylaşım qadağan idi | tunel **kopyalanmır**; hələlik mövcud sadə `DealerCard` qalır, sonra öz versiyamızda təkmilləşdirmə |
+| D8 | Köhnə kabinet girişi | `/account/business` route + kabinet menyusu | **Silinir**. Redirect **yoxdur** (heç işlədilməyib, Google index yoxdur) |
+| D9 | Ödəniş | — | Bütün Avto xidmətlər səthi **tam pulsuz**; banner-də "pulsuz" açıq yazılır; heç bir tarif/premium copy-si yoxdur |
+| D10 | Sadə forma | ad/soyad/e-poçt/website/notes/fəaliyyət növü radio/marka/sənəd | **Yenidən işlənir (§6.2):** required = fəaliyyət növü (select, 4 seçim/3 disabled), müraciət edən şəxsin adı (tək sahə, hesaba yazılır), mobil (read-only, hesabdan), Avtosalon adı (dublikat blok). Optional = WhatsApp, ünvan, **VÖEN**, logo, cover, "Rəsmi nümayəndəyik", "Əlavə xidmətlər" açılan bölmə. |
+| D11 | Təsdiq mərhələləri | İki mərhələ: müraciət approve + salon profili approve (§6.1) | **Bir mərhələ:** tək müraciət → tək admin approve → salon dərhal `ACTIVE`. İkinci salon-profili baxışı ləğv. `verified` etimad nişanı ayrı/sonra qalır. |
+| D12 | Admin növbəsi | — | **Dəyişmir**; mövcud "Biznes müraciətləri" növbəsi (yalnız Avtosalon tipi). "Düzəliş tələb et" (REJECTED + səbəb) qalır. |
+| D13 | İcazə sərhədi | — | `DealerBusinessType`-a yeni tip **əlavə edilmir**; `businessType` həmişə `SHOWROOM` (IMPORTER silinir → D19); `operatesSalon` radio geri qaytarılmır. Servis/mağaza/icarə gələcəkdə ayrı `business_profiles` modelində, `DEALER` elan səlahiyyəti almadan |
+| D14 | "Rəsmi nümayəndə" → marka seçimi | Bizim son edit-də silinmişdi (`makes: []`) | **Əvvəlki məntiqə qayıdış (§6.5):** checkbox işarələnəndə tam marka siyahısı multi-select; admin approve-da `OFFICIAL_REPRESENTATIVE` qrantı. İşarələnməyibsə adi salon. |
+| D15 | Dublikat Avtosalon adı | Yoxlama yoxdur | **Yeni (§6.4):** `submit`-də `companyName` böyük/kiçik hərf + boşluqdan asılı olmadan yoxlanılır — **canlı `Dealer` + `PENDING` müraciətə qarşı**; yeni `ErrorCode` + mesaj; birbaşa blok |
+| D16 | Logo / cover fallback | `BuildingIcon` / gradient | **Yeni (§6.3):** logo yoxdursa adın baş hərfi dairədə; cover yoxdursa ad mətn kimi. Ortaq komponent (web + mobil) |
+| D17 | Elan kartı nişanları (Rəsmi / Salon / Sifarişlə) | — | **Dəyişmir — artıq mövcud (§6.7).** Sifarişlə prioritetlidir; adi user-də heç bir nişan yoxdur |
+| D18 | Admin — biznes müraciətləri (§15) | 3 ayrı bölmə (`/avtosalonlar`, `/idxalcilar`, `/business-applications`) | **Vahid "Səhifə müraciətləri" növbəsi + tip/status çipləri.** Tipə görə detal bloku. Gələcək tiplər eyni növbəyə düşür — yeni view yox. Route dəyişmir. |
+| D19 | Model: Avtosalon vs İmporter (§15A) | İki ayrı biznes tipi (SHOWROOM / IMPORTER) | **"İmporter" tam ləğv.** Bir tip — **Avtosalon** (`businessType = SHOWROOM`). İçində iki **rol**: **Diler** (adi) və **Distributor** (`officialRepresentative` + `OFFICIAL_REPRESENTATIVE` marka qrantı). Mövcud IMPORTER dealer-lər Flyway ilə `SHOWROOM`-a (qrantlar qalır). Admin `/idxalcilar`, `help/importer`, importer i18n, footer `İdxalçı üçün` linki, mobil seller-type IMPORTER — silinir. `DealerBusinessType` enum və `ImporterApplication*` adları **saxlanılır**. |
+| D20 | Subtitle sahəsi (§6.2 #5) | Yalnız salon profilində (`tagline`) | Müraciət formasında **optional subtitle** sahəsi (mövcud `tagline`). "İdxal edirəm" kimi fəaliyyət ayrıca tip deyil — burada mətn kimi yazılır. Avtosalon kartı/səhifəsi + elan detalı (`SalonInfoCard`) göstərir. |
+
+### Açıq suallar — vəziyyət
+
+**Biznes müraciəti (§6.6):** Q1–Q8 ✅ həll olundu (2026-09-03).
+**Admin panel (§15) və IMPORTER silinməsi (§15A):** dizayn + bütün texniki qərarlar
+qapalıdır (§15A.6). Açıq sual yoxdur.
+
+**Footer (istifadəçi: "buna sonra qayıdacayıq" — task-da açıq qeyd):**
+
+| # | Sual | Vəziyyət / təklif |
+|---|---|---|
+| Q1 | `footer.businessApply` ("Biznes hesabına müraciət" → `/account/business`) route silinir — link nə olsun? | Meyl: **Avto xidmətlər hub-una (`/avtosalonlar`)** yönləndirmək. **Yekun deyil — istifadəçi hələ düşünür**, label və son davranış sonra. |
+| Q2 | Köhnə guide (`footer.dealersHelp` → `/komek/avtosalonlar`) → **Avto xidmətlər guide-i olmalıdır**, yeni marşrut: **`/komek/avto-xidmetler`**. Səhifə 4 kateqoriya + pulsuz + sadə formanı əhatə edəcək. | **Açıq — sonra qayıdılacaq.** Marşrut qərarı verilib (`/komek/avto-xidmetler`); məzmun, köhnə `/komek/avtosalonlar` route-unun redirect/silinməsi və `PATH_DEALERS_HELP` sabitinin yenilənməsi sonraya. |
+
+---
+
+## 1. Ad, marşrut, başlıq
+
+- [ ] Hub adı: **Avto xidmətlər** (`autoServices.title`)
+- [ ] Alt mətn: **Avtosalonlar, servislər və mağazalar bir arada** (`autoServices.subtitle`)
+- [ ] Web route: `/avtosalonlar` — **dəyişmir** (SEO + paylaşılmış linklər)
+- [ ] `/avtosalonlar/{slug}` — **dəyişmir**
+- [ ] Canonical URL dəyişmir
+- [ ] Mobil: mövcud `dealer_directory_screen.dart` eyni struktura gətirilir
+- [ ] Yeni `/xidmetler*` route **yaradılmır** (2-ci real kateqoriyaya qədər)
+
+---
+
+> **✅ Web tamamlandı (2026-09-03):** `DealersListView` → başlıq "Avto xidmətlər"
+> (`autoServices.title/subtitle`), `AutoServicesBanner` (client — CTA matrisi: guest/BUYER
+> → `/avtosalonlar/qosul`, DEALER → `/dashboard`), `AutoServicesTabs` (server — Avtosalon
+> aktiv, Mağaza/Servis/İcarə passiv + "tezliklə"). i18n `autoServices.*` (az/en/ru).
+> Testlər: `AutoServicesBanner.test.tsx` (2). Keçid nöqtələri §10-da: Navbar linki + yeni
+> `footer.autoServices` (→ `/avtosalonlar`); `footer.businessApply` → `/avtosalonlar/qosul`;
+> `footer.importerHelp` silindi + `/komek/idxalcilar` səhifəsi tam silindi (§15A.4).
+> Mobil: Home giriş bloku + Profil kartı (§10, §14).
+
+## 2. Kataloq ekranı — quruluş (web + mobil eyni sıra)
+
+1. [ ] Başlıq + alt mətn
+2. [ ] Axtarış — placeholder: **Səhifə, xidmət və ya mağaza axtar** (`autoServices.search.placeholder`); ad + şəhər + (gələcəkdə) xidmət üzrə axtarır
+3. [ ] **Banner** (aşağıda §3)
+4. [ ] **Tab-lar** (aşağıda §4)
+5. [ ] Profil kartları (aşağıda §7)
+
+- [ ] Desktop: banner axtarışdan sonra, tam enli, alçaq hündürlük
+- [ ] Mobil web + app: banner scroll-un ilk elementi; AppBar hündürləşdirilmir
+- [ ] Mobil: əsas tab-lar horizontal ikon+etiketli çubuqda (tunel kimi)
+
+---
+
+## 3. Banner — peşəkar / biznesə yönəlik copy ✅ (yenidən işləndi 2026-09-03 — istifadəçi "junior level, anlaşılan deyil" dedi)
+
+**Əvvəl → İndi (səbəb: "Səhifə yarat, hansı, nə?" — CTA konkret deyildi; "Avtomobil biznesi"
+Mağaza/Servis üçün yanlış idi; 4 bərabər çip yalnız 1-i işlədiyi halda çaşdırıcı idi):**
+
+| Element | Əvvəl | İndi |
+|---|---|---|
+| `autoServices.banner.title` | "Avtomobil biznesinizi Avtoline-da böyüdün" | **"Avtosalonunuzu Avtoline-da açın"** — tək konkret şey |
+| `autoServices.banner.desc` | "Avtosalon, mağaza, servis və ya icarə səhifənizi pulsuz yaradın…" | **"Pulsuz avtosalon səhifəsi: bütün stok elanlarınız bir yerdə, hər gün minlərlə alıcının qarşısında."** |
+| çiplər (4 bərabər) | Avtosalon · Mağaza · Servis · İcarə | **silindi** — əvəzinə tək kiçik, solğun sətir `autoServices.banner.soon` = **"Mağaza, servis və icarə — tezliklə"** |
+| `autoServices.banner.cta` | "Səhifə yarat →" | **"Avtosalon yarat →"** — konkret |
+| `autoServices.banner.descShort` | (mobil qısa variant) | **silindi** — tək desc bəs edir |
+
+- [x] "Pulsuz" sözü başlıq/desc-də qalır
+- [x] Banner heç bir vəziyyətdə tam gizlənmir (empty/error daxil)
+- [x] Daxili terminlər (`Biznes müraciəti`, `idxalçı`, `dealer`) mətndə yoxdur
+- [x] Kateqoriya seçimi işi **tab-lara** aiddir (`AutoServicesTabs`), banner artıq təkrar etmir
+- [x] Mobil `_AutoServicesHeader` eyni copy + `autoServicesBannerSoon` sətri; CTA "Avtosalon yarat"
+
+### Alternativ copy (fallback — istifadə olunmur, saxlanılır)
+
+| Ton | Başlıq | Alt mətn |
+|---|---|---|
+| Birbaşa | Biznesinizi Avtoline-da təqdim edin | Peşəkar səhifə yaradın, elan və xidmətlərinizi alıcılara göstərin. |
+| Nəticəyönlü | Daha çox müştəri, bir səhifə ilə | Avtosalon, mağaza, servis və icarə fəaliyyətinizi tək profildə birləşdirin. |
+| Qısa | Peşəkar biznes səhifənizi yaradın | Bir neçə dəqiqədə — tamamilə pulsuz. |
+
+---
+
+## 4. Tab-lar — hər case
+
+| Tab | Açar | Vəziyyət | Klik davranışı |
+|---|---|---|---|
+| Avtosalon | `autoServices.tab.showroom` | **Aktiv**, default seçili | Avtosalon kartlarını göstərir |
+| Mağaza | `autoServices.tab.store` | Passiv + "Tezliklə" nişanı | `disabled` — seçilmir |
+| Servis | `autoServices.tab.service` | Passiv + "Tezliklə" nişanı | `disabled` — seçilmir |
+| İcarə | `autoServices.tab.rental` | Passiv + "Tezliklə" nişanı | `disabled` — seçilmir |
+
+- [ ] "Tezliklə" mətni: `autoServices.tab.comingSoon`
+- [ ] Passiv tab-lar `aria-disabled="true"`, fokusa alına bilər amma seçim state-i dəyişmir
+- [ ] Default aktiv tab: Avtosalon
+- [ ] URL-də tab parametri saxlanmır (yalnız 1 aktiv tab var); gələcəkdə `?tab=` əlavə oluna bilər
+- [ ] Usta tab-ı **yoxdur** (MVP-dən sonraya)
+
+---
+
+## 5. Banner CTA davranış matrisi — hər auth/müraciət vəziyyəti
+
+| Vəziyyət | CTA mətni (açar) | Klik hədəfi |
+|---|---|---|
+| Giriş etməmiş | `autoServices.cta.create` "Səhifə yarat" | **Forma birbaşa açılır** (giriş tələb olunmur). İstifadəçi doldurur → "Müraciəti göndər" → **mobil nömrə + OTP addımı** → təsdiq → müraciət göndərilir, hesab yaradılır/bağlanır, yazdığı ad hesaba yazılır (§6.1.1) |
+| BUYER, müraciəti yox | `autoServices.cta.create` | Sadə Avtosalon müraciət forması (mobil nömrə hesabdan, read-only) |
+| Müraciət `PENDING` | `autoServices.cta.status` "Müraciətin vəziyyəti" | Status ekranı (PENDING panel) — yeni müraciət **açılmır** |
+| Müraciət `REJECTED` | `autoServices.cta.reapply` "Müraciətə bax" | Status ekranı + forma yenidən açıq; imtina səbəbi (`reviewNote`) göstərilir |
+| Müraciət `APPROVED` (tək mərhələ → salon dərhal `ACTIVE`) | `autoServices.cta.dashboard` "İdarəetmə panelinə keç" | `/dashboard` (profili istənilən vaxt edit edir; ayrıca "profili tamamla" gate-i yoxdur) |
+| `alreadyADealer` (application row yoxdur, legacy) | `autoServices.cta.dashboard` | `/dashboard` |
+
+> **Qeyd (§6.1):** tək mərhələli axında `APPROVED` = salon canlıdır. Köhnə
+> "Profili tamamla" → `/dashboard/verification` gate-i CTA matrisindən çıxır.
+> `autoServices.cta.completeProfile` açarı yalnız migration keçid dövründə köhnə
+> DRAFT/READY dealer-lər üçün lazım ola bilər (§11 Migration).
+
+- [ ] Eyni istifadəçiyə **ikinci müraciət** yaratmaq imkanı verilmir
+- [ ] Bütün mətnlər web + mobil eyni açarlardan gəlir
+
+---
+
+## 6. Biznes müraciətinin sadələşdirilməsi (əsas proses)
+
+> **Vəziyyət (2026-09-03):** bütün suallar həll olundu (§6.6 Q1–Q8, admin §15,
+> IMPORTER §15A). Keçid nöqtələri §10 tamamlandı (Navbar + footer + mobil Home).
+> Yalnız Q2 (`/komek/avto-xidmetler` guide səhifəsi) ayrıca buraxılışa saxlanılıb.
+
+### 6.1 İki mərhələ → bir mərhələ
+
+**Əvvəl (mövcud):**
+```
+müraciət → PENDING → admin approve → Dealer + Role.DEALER + salonStatus=DRAFT
+  → dealer salon profilini doldurur → İKİNCİ admin baxışı (salon profili)
+  → READY → istifadəçi əl ilə aktivləşdirir → ACTIVE → /avtosalonlar-da görünür
+```
+
+**İndi (hədəf):**
+```
+müraciət (əsas + istəyə bağlı sahələr birlikdə) → PENDING → admin approve (BİR dəfə)
+  → Dealer + Role.DEALER + salon dərhal ACTIVE + /avtosalonlar-da görünür
+  → sahib istənilən vaxt profili edit edir (admin təkrar baxışı yoxdur;
+     yalnız ümumi məzmun moderasiyası)
+```
+
+### 6.1.1 OTP / auth axını ✅ (web + mobil, 2026-09-03 — istifadəçi "yarat vuranda login-ə yönləndirir" dedi)
+
+- [x] Forma **giriş etməmiş istifadəçiyə də açılır** — login-ə yönləndirmə yoxdur.
+  Web: `/avtosalonlar/qosul/page.tsx`-dən `AuthGuard` çıxarıldı, server component-dir,
+  `BusinessApplicationView` birbaşa render olunur (`AccountShell`/`AccountTabs` yox).
+  Mobil: `business_application_screen.dart`-dan `SignInRequiredView` gate çıxarıldı.
+- [x] Giriş etməmiş: formanı doldurur → "Müraciəti göndər" → **OTP addımı** (web `BusinessApplicationOtpModal`
+  = `OtpAuthFlow`; mobil `InlineOtpSheet` `prompt: businessOtpPrompt`) → təsdiq → **eyni axında** müraciət göndərilir.
+  Web: `submit()` guest-də `setShowOtpGate(true)`; `handleOtpVerified` → `login()` → `doSubmit()`.
+  Mobil: `_submit` → `InlineOtpSheet.show` → `true`-dursa `controller.submit()`.
+- [x] OTP-dən sonra hesab yaradılır (`Role` = BUYER), forma draft-ı **itmir**
+  (web: prefill effekti artıq boş ad üçün stomp etmir; mobil: `dioProvider` session-a bağlı deyil,
+  `AccessTokenInterceptor` token-i request başına oxuyur → controller yenidən qurulmur).
+- [x] Yazdığı **ad hesaba yazılır** — backend `applyAccountFields` (`applicantName` → first/last split).
+- [x] Guest hint: web `business.publish.guestHint` (Alert), mobil `businessPublishGuestHint` (Card).
+  Mobil nömrə sahəsi guest-də dəyərsiz + `business.mobile.otpHint`.
+- [x] Giriş etmiş istifadəçi: mobil nömrə hesabdan, **read-only**, OTP addımı yoxdur — dəyişməyib.
+- [x] Guest üçün `getBusinessApplication()` (`/dealers/me/...`, 401/403 verərdi) **çağırılmır**.
+- [x] Testlər: `BusinessApplicationView.test.tsx` +2 (guest: forma açılır, submit → OTP gate → verify → POST);
+  `business_application_screen_test.dart` köhnə "sign-in prompt" testi → guest forma + OTP-at-submit testi.
+- [x] Yan düzəliş: mobil `BusinessApplicationController` mətn sahələri artıq `notifyListeners()` edən
+  setter-lərdir — "Müraciəti göndər" düyməsi yazdıqca canlı aktivləşir (əvvəl plain field idi, rebuild olmurdu).
+
+### 6.1.2 Tək mərhələli təsdiq
+
+- [ ] İkinci admin baxış mərhələsi (`salonStatus` DRAFT→PENDING→READY axını, `/dashboard/verification` submit gate) **ləğv olunur**
+- [x] **Q5 həll:** approve anında salon birbaşa `ACTIVE`-ə qoyulur (state machine tam silinmir, sadəcə DRAFT/PENDING/READY keçidləri istifadə olunmur). Mövcud `salonStatus IN (DRAFT, PENDING, READY)` dealer-lər üçün **bir dəfəlik migration** — bax §11 "Migration"
+- [ ] "Təsdiqlənmiş" (`verified`) etimad nişanı — **ayrı, sonrakı, istəyə bağlı** admin prosesi olaraq qalır (`DealerVerificationRequest`, VÖEN/sənəd yoxlaması). Salon bu nişan olmadan da canlıdır. Bax [[salon-review-vs-verify-systems]]
+
+### 6.2 Forma sahələri — yeni model (Q1–Q8 həll olundu)
+
+| # | Sahə | Tələb | Qeyd |
+|---|---|---|---|
+| 1 | **Fəaliyyət növü** (select) | **required** | 4 seçim: Avtosalon (aktiv) + Mağaza / Servis / İcarə (disabled "Tezliklə"). Yalnız Avtosalon seçilə bilir. Daxili: `businessType = SHOWROOM` (yeganə dəyər) |
+| 2 | **Müraciət edən şəxsin adı** | **required** | Tək "Ad Soyad" sahəsi; giriş etmiş istifadəçidə prefill; submit-də hesaba yazılır (giriş etməmiş üçün OTP-dən sonra) |
+| 3 | **Mobil nömrə** | **required** | Giriş etmiş: hesabdan, form-da **read-only**, OTP yox. Giriş etməmiş: formada göstərilmir — "Müraciəti göndər"-dən sonra **OTP addımında** toplanır (§6.1.1) |
+| 4 | **Avtosalon adı** | **required** | `trim`, max 200; **dublikat ad yoxlanışı** (§6.4) |
+| 5 | **Subtitle** / fəaliyyət təsviri | optional | Qısa bir sətir (`tagline` — mövcud sahə), məs. "Avtomobillərin xaricdən gətirilməsi". Avtosalon kartında/səhifəsində və **elan detalında** (`SalonInfoCard`) göstərilir. Max ~120 simvol. Bu, "importer" tipini əvəz edir — kim idxal edirsə bunu yazır |
+| 6 | WhatsApp nömrə | optional | `normalizeAzPhone` yalnız doldurulubsa |
+| 7 | Ünvan | optional | Salon profilinə də yazılır |
+| 8 | VÖEN | optional | `verified` etimad nişanı üçün sonra toplanır; DTO-da `@NotBlank` götürülür |
+| 9 | Logo şəkli | optional | Yoxdursa §6.3 fallback |
+| 10 | Cover şəkli | optional | Yoxdursa §6.3 fallback |
+| 11 | **"Rəsmi nümayəndəyik" (Distributor)** checkbox | optional, default `false` | İşarələnir → **Distributor**; işarələnmir → **Diler** (adi avtosalon). İşarələnəndə §6.5 marka multi-select açılır |
+| 12 | **"Əlavə xidmətlər"** düyməsi | optional | Kliklədikdə açılan bölmə: test-drive, kredit/lizinq, trade-in/barter, zəmanət, avtomobil alışı, yeni/işlənmiş satış və s. İstəyən müraciət zamanı doldurur, istəməyən sonra profil editində. Doldurulmayan = "yox" |
+
+- [ ] CTA: **Müraciəti göndər** (`importer.submit`)
+- [ ] "Əlavə xidmətlər" default bağlıdır; forma qısa görünür, açılan bölmə yalnız istəyənə görünür
+- [ ] İlk yanlış sahəyə `scrollIntoView` + `focus` saxlanılır
+- [ ] `locked = pending || approved || alreadyADealer`; `REJECTED` locked deyil
+- [ ] `BusinessApplicationSkeleton` yeni forma uzunluğuna uyğunlaşdırılır
+
+### 6.3 Logo / cover fallback — ✅ WEB TAMAMLANDI
+
+- [x] Ortaq komponent: `apps/public/src/modules/dealers/components/DealerLogo.tsx` — `DealerLogo` (baş hərf fallback + deterministik rəng) + `DealerCoverFallback` + `dealerInitial()` (`/[\p{L}\p{N}]/u` + `toLocaleUpperCase('az')`, "i"→"İ")
+- [x] `DealerCard` — logo → `DealerLogo`; cover yoxdursa ad mətn kimi
+- [x] `SalonInfoCard` (elan detalı) — `DealerLogo`; `BuildingIcon`/`ListingImage` importları getdi
+- [x] `DealerDetailView` header — `DealerLogo`; `DealerCoverSlider` (count===0) → ad mətn fallback
+- [x] Test: `DealerLogo.test.tsx` (4)
+- [ ] Mobil ekvivalent — §14 ilə
+
+### 6.4 Dublikat ad yoxlanışı (yeni)
+
+- [ ] Backend: `submit` içində `companyName` üçün yoxlama
+- [ ] Yeni `ErrorCode` (məs. `DEALER_COMPANY_NAME_TAKEN`) + `az/en/ru` mesaj
+- [ ] Repo: `Dealer.existsByCompanyNameIgnoreCase(trim)` **və** `ImporterApplication`-da `status = PENDING` üçün eyni yoxlama
+- [ ] Müqayisə: `trim` + çoxlu boşluğu tək boşluğa endirmə + böyük/kiçik hərfdən asılı olmayan (`IgnoreCase`)
+- [ ] Davranış: **birbaşa blok** — `DEALER_COMPANY_NAME_TAKEN`, aydın mesaj; admin flag yox
+- [ ] Frontend: xətanı ad sahəsinə bağlamaq, `getApiErrorMessage` ilə real mesaj
+- [ ] Öz PENDING müraciətini yenidən göndərmək istisna (eyni user, eyni ad → blok deyil)
+
+### 6.5 Diler vs Distributor (Avtosalon daxilində — **İMPORTER YOXDUR**)
+
+Köhnə "Avtosalon vs İmporter" bölgüsü **ləğv**. İndi Avtosalonun bir tipi var,
+onun içində iki rol:
+
+| Rol | Necə seçilir | Elan səlahiyyəti | Elan nişanı (aşağıda §6.7 matrisi) |
+|---|---|---|---|
+| **Diler** (adi avtosalon) | "Rəsmi nümayəndəyik" **işarələnmir** | Sifarişlə seçimi var | `Salon` (adi) / `Sifarişlə` (by-order seçiləndə) |
+| **Distributor** (rəsmi nümayəndə) | "Rəsmi nümayəndəyik" **işarələnir** + markalar seçilir | Sifarişlə seçimi var **+** seçdiyi markalar üzrə `Rəsmi` talonu | `Rəsmi` (marka uyğun & by-order deyil) / `Sifarişlə` (by-order seçiləndə — marka və rəsmi statusdan asılı olmayaraq, **prioritetli**) |
+
+- [ ] Checkbox işarələnəndə: **tam marka siyahısı, multi-select** + etiket **"Rəsmi nümayəndəsi olacağınız markaları seçin"** (`business.official.makes`)
+- [ ] Submit → `makes` payload; admin approve → `grantMakes(..., OFFICIAL_REPRESENTATIVE)` (mövcud kod)
+- [ ] İşarələnmirsə: `officialRepresentative = false`, `makes = []`
+- [ ] `businessType` **hər iki halda `SHOWROOM`** — Distributor ayrıca tip DEYİL, `officialRepresentative` bayrağıdır
+- [ ] `IMPORTER` biznes tipi, `operatesSalon` radio — **geri qaytarılmır / silinir** (§15A)
+- [ ] "Rəsmi" nişanı yalnız admin marka qrantından sonra — checkbox avtomatik nişan vermir
+- [ ] "İdxalçı" kimi fəaliyyət → ayrıca tip deyil, **subtitle** sahəsində mətn kimi (§6.2 #5)
+
+### 6.6 Açıq suallar — biznes müraciəti
+
+| # | Sual | Cavab (2026-09-03) |
+|---|---|---|
+| Q1 | VÖEN required, yoxsa optional? | ✅ **Optional** — `verified` nişanı üçün sonra toplanır |
+| Q2 | Müraciət edən şəxsin adı — tək sahə? prefill? hesaba yazılır? | ✅ Tək "Ad Soyad" sahəsi, prefill, submit-də hesaba yazılır |
+| Q3 | Mobil nömrə — read-only, yoxsa redaktə? | ✅ **Read-only**, hesabdan; redaktə "Hesab" bölməsində |
+| Q4 | Fəaliyyət növü select — 1 seçim, yoxsa 4? | ✅ **4 seçim**, 3-ü disabled "Tezliklə" |
+| Q5 | `salonStatus` — silinir, yoxsa approve-da `ACTIVE`? migration? | ✅ Approve-da `ACTIVE`; mövcud DRAFT/PENDING/READY dealer-lər üçün **bir dəfəlik migration** |
+| Q6 | Fəaliyyət detalları — formada, yoxsa yalnız sonra? | ✅ **"Əlavə xidmətlər" düyməsi** — kliklədikdə açılan bölmə; istəyən müraciət zamanı doldurur, istəməyən sonra profil editində |
+| Q7 | Dublikat ad — yoxlama scope-u və davranışı | ✅ **Blok: canlı `Dealer` + `PENDING` müraciət**-ə qarşı; böyük/kiçik hərf + boşluqdan asılı olmayan; birbaşa blok, aydın xəta; admin flag yox |
+| Q8 | "Düzəliş tələb et" (CHANGES_REQUIRED) qalsın? | ✅ **Bəli** — `REJECTED` + səbəb, forma yenidən açıq (mövcud) |
+
+### 6.6.2 Admin panel
+
+**Dizayn qərarı verildi — bax §15** (vahid "Səhifə müraciətləri" növbəsi + tip
+filtri) və **§15A** (IMPORTER tipinin silinməsi). Bütün suallar qapalıdır:
+
+- [x] `DealerBusinessType` enum **saxlanılır** (tək `SHOWROOM`); gələcək `primaryType` üçün anchor. Silmək yalnız kosmetik + migration riski.
+- [x] `ImporterApplication*` adları **saxlanılır** — bu buraxılışda yalnız IMPORTER *tipi* + ona aid ölü kod silinir. Endpoint `/dealers/me/importer-application` qalır. Rename istənilsə ayrıca, endpoint alias-lı PR.
+
+### 6.7 Elan kartı nişanları — dəqiq matris (artıq mövcud məntiq, dəyişmir)
+
+| Elan sahibi | Elanın by-order seçimi | Elanın markası | Görünən talon |
+|---|---|---|---|
+| **Diler** (adi avtosalon) | yox | — | **Salon** |
+| **Diler** | **bəli** | — | **Sifarişlə** |
+| **Distributor** | yox | rəsmi qrant olan markadan | **Rəsmi** |
+| **Distributor** | yox | qrant olmayan marka | **Salon** |
+| **Distributor** | **bəli** | istənilən (rəsmi statusdan asılı deyil) | **Sifarişlə** *(prioritetli — Rəsmi-ni üstələyir)* |
+| **Adi user (BUYER)** | — | — | **heç nə** (salon/dist/rəsmi kartı yoxdur) |
+
+- [ ] Bu davranış `ListingDetailBadges`, `CarCard`, `ListingImageBadges`-də **artıq mövcuddur** — toxunulmur, yalnız test-lə qorunur
+- [ ] `Salon` nişanı üçün dealer `verified` olmalıdır (`requireVerifiedDealerForShowroom`)
+- [ ] Elan detalında rəsmi kimlik ayrıca `SalonInfoCard`-da (header badge deyil); `SalonInfoCard`-da **subtitle** (`tagline`) da göstərilir (§6.2 #5)
+- [ ] `Sifarişlə` seçimi elan yaradan zaman qoyulur — rəsmi statusdan asılı deyil
+
+---
+
+## 7. Profil kartı — hər element
+
+- [ ] `DealerCard`: logo (yoxdursa §6.3 baş hərf), şirkət adı, fəaliyyət/tagline, ünvan + şəhər, `Rəsmi nümayəndə` nişanı, profilə keçid
+- [ ] Cover yoxdursa §6.3 mətn fallback
+- [ ] İzləyici / Paylaşım / reytinq **əlavə edilmir** (tunel kopyalanmır)
+- [ ] Grid: 2 sütun mobil, 3 md, 4 xl (mövcud)
+- [ ] Yalnız `ACTIVE` avtosalonlar
+
+---
+
+## 8. Empty / error state-lər
+
+| Hal | Davranış |
+|---|---|
+| Axtarış nəticəsi 0 | Banner + tab qalır; altda "Uyğun avtosalon tapılmadı" (`dealers.empty` / `.desc`) |
+| Kataloq API xətası | Banner + tab qalır (müraciət axını nəticələrdən asılı deyil); kartların yerində sakit boş state |
+| Passiv tab | Seçilmir; seçilsə belə "Tezliklə" placeholder |
+| Forma submit xətası | `getApiErrorMessage` ilə real səbəb göstərilir — generic "yenidən yoxlayın" **yox** |
+
+---
+
+## 9. Köhnə kabinet girişinin silinməsi — ✅ TAMAMLANDI
+
+- [x] Silindi: `apps/public/src/app/(main)/account/business/page.tsx` (+ qovluq)
+- [x] `AccountTabs.tsx` — "Biznes" bəndi + `showBusinessBadge` + `useBusinessTabAttention` istifadəsi silindi
+- [x] `useBusinessTabAttention.ts` (+ `.test.ts`) silindi
+- [x] **Yeni form route:** `apps/public/src/app/(main)/avtosalonlar/qosul/page.tsx` → server component, `AuthGuard` **YOX** — `BusinessApplicationView` birbaşa (guest OTP-at-submit §6.1.1 ✅)
+- [x] `AccountTabs.test.tsx` yeniləndi (3 tab, Biznes yox)
+- [ ] Mobil "Biznes" girişi — §14 ilə birlikdə
+
+---
+
+## 10. Keçid nöqtələri (nav) + Footer ✅ (public 148 · shared 44 · mobil 52 — yaşıl)
+
+**Qərar (istifadəçi):** Web Navbar linki + Mobil Home giriş bloku + Footer etiketi düzəlişi.
+(Mobil bottom-nav-a 5-ci tab **əlavə edilmir**.)
+
+### Web
+- **`Navbar.tsx`** — sağ nav klasterində "Avto xidmətlər" ghost link (`t('autoServices.title')`) →
+  `localizeHref(locale, '/avtosalonlar')`. `hidden lg:inline-flex` (dar ekranda bar-da yer yoxdur; footer örtür).
+- **`FooterChrome.tsx`** — `footer.corporate` bölməsi yenidən sıralandı:
+
+| Link | Əvvəl | İndi |
+|---|---|---|
+| `footer.autoServices` (**yeni açar**) | — | `/avtosalonlar` — "Avto xidmətlər" (hub) |
+| `footer.dealersHelp` | `/komek/avtosalonlar` | dəyişmir (Q2 — Avto xidmətlər guide-i sonraya) |
+| `footer.businessApply` | `/avtosalonlar` | **`/avtosalonlar/qosul`** — etiket "Biznes hesabına müraciət" qalır, indi birbaşa formaya aparır |
+| ~~`footer.importerHelp`~~ | `/komek/idxalcilar` | silindi (§15A.4) |
+
+- i18n: `footer.autoServices` (az "Avto xidmətlər" / en "Auto services" / ru "Автоуслуги")
+
+### Mobil
+- **`home_screen.dart`** — "Elan yerləşdir" düyməsindən sonra `OutlinedButton.icon`
+  (`Icons.storefront_outlined` + `l10n.autoServicesTitle`) → `DealerDirectoryRoute().push`.
+  Auth `if` blokundan kənarda — **hər kəsə görünür**. Test: `home_screen_test.dart` +1.
+- **`dealer_directory_screen.dart`** — AppBar başlığı `dealerDirectoryTitle` ("Avtosalonlar") →
+  **`autoServicesTitle`** ("Avto xidmətlər") — web H1 ilə parity. İlk tab yenə "Avtosalonlar" (aktiv).
+- l10n: yeni `autoServicesTitle` (az/en/ru) + `flutter gen-l10n`.
+- Profil-dəki "Avtosalonlar" alət kartı da qalır (ikinci keçid).
+
+### Hələ qalan
+- Q2: `/komek/avto-xidmetler` guide səhifəsi (`PATH_DEALERS_HELP` marşrutu, məzmun, redirect, sitemap) — ayrıca buraxılış
+
+---
+
+## 11. Backend — ✅ TAMAMLANDI (564 test yaşıl, 2026-09-03)
+
+### `BusinessApplicationRequest.java` (DTO — `ImporterApplicationRequest`-dən rename)
+
+- [x] `firstName`/`lastName`/`email`/`notes` — `@NotBlank`-siz (optional, köhnə client)
+- [x] `companyName` — `@NotBlank` qalır
+- [x] `taxId` — optional (`@Size(max=50)`)
+- [x] `businessType` və `operatesSalon` sahələri **silindi**
+- [x] `applicantName` (`@Size(max=150)`) — tək "Ad Soyad", `applyAccountFields` boşluqla bölür
+- [x] `tagline` (`@Size(max=80)` — `Dealer.tagline` ilə eyni) — subtitle
+- [x] `whatsapp` — optional; format `normalizeOptionalWhatsapp`-də (blank → null)
+- [x] `makes` — `officialRequested` olduqda dolur, əks halda `[]`
+
+### `BusinessApplicationService.submit(...)`
+
+- [x] `applyAccountFields` — `applicantName` → `firstName`/`lastName` (ilk boşluqla bölünür); köhnə client `firstName`/`lastName`/`email` göndərə bilər; dəyişməyibsə `save` çağırılmır
+- [x] `normalizeCompanyName` (trim + `\s+`→` `) → dublikat yoxlanışı → `DEALER_COMPANY_NAME_TAKEN`
+- [x] `makes` yalnız `officialRequested` olduqda saxlanılır
+- [x] `tagline` → application-a yazılır
+- [x] `businessType` həmişə `SHOWROOM`; `operatesSalon` daxili `true` sabit
+- [x] `email` köhnə client-də başqasında varsa → `AUTH_EMAIL_IN_USE`
+
+### `BusinessApplicationService.approve(...)` — tək mərhələ (§6.1)
+
+- [x] `seedShowroomProfileFromApplication` — `salonStatus` → `ACTIVE` (DRAFT əvəzinə); `tagline` seed olunur; ünvan/website/notes/whatsapp seed-i saxlanılır
+- [x] `DealerVerificationRequest` (verified axını) approve-u bloklamır — ayrı qalır
+- [x] `grantMakes(..., OFFICIAL_REPRESENTATIVE)` — dəyişmir
+- [x] `NotificationService.businessApplicationApproved` — sadələşdi (importer branch silindi), link `/dashboard`
+
+### `ErrorCode` + repo
+
+- [x] `ErrorCode.DEALER_COMPANY_NAME_TAKEN("dealer.company_name_taken")` + `errorMessages.ts` (az/en/ru)
+- [x] `DealerRepository.existsByCompanyNameIgnoreCase` + `BusinessApplicationRepository.existsPendingWithCompanyNameForOtherUser`
+
+### Flyway
+
+- [x] `V87__business_application_tagline.sql` (əvvəl `importer_...`) — `tagline VARCHAR(80)`
+- [x] `V88__drop_importer_business_type.sql` — `business_type='IMPORTER'` → `'SHOWROOM'` (dealers + applications)
+- [x] `V89__salon_single_stage_activate.sql` — `salon_status IN (DRAFT,PENDING_REVIEW,READY)` → `ACTIVE`
+- [x] `V90__rename_importer_applications_table.sql` — cədvəl + indekslər `business_applications`
+
+### IMPORTER + rename (§15A)
+
+- [x] `DealerBusinessType.IMPORTER` silindi; `MobileListingPolicyResponse.SellerType.IMPORTER` silindi
+- [x] Bütün `Importer*` siniflər/identifikatorlar → `Business*` (main + test)
+- [x] Endpoint `/dealers/me/business-application` (web + mobil), admin `/admin/business-applications`
+- [x] `docs/openapi/mobile-v1.json` yenidən generasiya olundu
+- [x] Testlər: `BusinessApplicationServiceTest` (26, yeni testlərlə), `DealerControllerValidationTest`, `CarServiceOrderListingIntegrationTest`, mobil response testləri — hamısı yaşıl
+- [ ] Elan kartı nişan məntiqi (`isOfficial`/`hasShowroom`/`availableByOrder`) — **dəyişmir** (§6.7)
+- [ ] Admin controller endpoint-ləri — `/dealers/me/importer-application` adı **qalır** (qərar §15A.6); approve davranışı §6.1
+
+---
+
+## 12. Frontend — types + public form — ✅ TAMAMLANDI (public: 147 test yaşıl)
+
+- [x] `packages/types` — `DealerBusinessType = 'SHOWROOM'` (IMPORTER silindi); `ImporterApplication` → `BusinessApplication` (+ `tagline`); `ImporterApplicationStatus` → `BusinessApplicationStatus`
+- [x] `dashboardApi.submitBusinessApplication` payload: `{ applicantName, companyName, tagline?, taxId?, address?, officialRequested?, makes, whatsapp? }` — endpoint `/dealers/me/business-application`
+- [x] `BusinessApplicationView.tsx` yenidən quruldu (§6.2): fəaliyyət növü **Select** (4 seçim, yalnız Avtosalon; digərləri disabled "tezliklə"), "Ad Soyad" (prefill + `patchUser` split), mobil **read-only** hesabdan, **subtitle** (`tagline`), VÖEN/ünvan optional, WhatsApp optional, "Rəsmi nümayəndəyik" → `MakeMultiChipPicker`
+- [x] `Select` komponentinə `options[].disabled` dəstəyi (`@cars/ui`)
+- [x] i18n: 10 yeni `business.*` açar (az/en/ru): `applicantName`, `mobile(.hint)`, `tagline(.hint)`, `activity.comingSoon/store/service/rental`, `formHint`
+- [x] `DealerDetailView` — `businessType === 'IMPORTER'` breadcrumb branch silindi
+- [x] `BusinessApplicationView.test.tsx` — 9 test (qısa forma, dublikat-yox validation, WhatsApp optional, Diler submit + patchUser, Distributor picker göstər/gizlə, PENDING/REJECTED panel)
+- [ ] **Logo/cover fallback komponenti (§6.3)** — hələ deyil (deferred; fallback backend-də ACTIVE-siz salon üçün lazımdır, kart tərəfində)
+- [ ] **"Əlavə xidmətlər" açılan bölmə (§6.2 #12)** — backend model yoxdur (dealer service flags); deferred
+
+## 12A. Admin — IMPORTER təmizliyi ✅ (admin: 12 test yaşıl, tip-check 0 xəta)
+
+- [x] `adminUnseen.ts` — `UNSEEN_DEALERS_KEY` yalnız `SHOWROOM`
+- [x] `sidebarSlice` + `useSidebarPendingCounts` + `Sidebar.tsx` — `unseenBusinessDealers` / `/idxalcilar` badge mexanizmi silindi
+- [x] `App.tsx` — `/idxalcilar` route → `/avtosalonlar`-a redirect; `<DealersView />` prop-suz
+- [x] `adminNav.ts` — `/idxalcilar` nav bəndi + `GlobeIcon` silindi
+- [x] `DealersView` — `businessType` prop-u getdi (daxili `'SHOWROOM'` sabit); title/tab/storageKey sadələşdi
+- [x] `BrandAuthorizationsModal` — "biznes tipi seç" (SHOWROOM/IMPORTER) düymələri + `updateBusinessType` silindi
+- [x] `BusinessApplicationSummary` — "fiziki salon var/yox" badge → **Diler / Distributor rol badge**; `tagline` sahəsi əlavə; i18n `admin.business.role.diler/.distributor` (az/en/ru)
+- [x] `BusinessApplicationsView` — tip sütunu: `Avtosalon` + rol badge
+- [x] `DealerFormModal` — IMPORTER/SHOWROOM branşları → `isEdit && source`
+- [x] `BusinessApplicationSummary.test.tsx` — yeni fixture (`tagline`) + rol testləri
+
+### §15 vahid növbə redizaynı — ✅ ƏSAS HİSSƏ TAMAMLANDI
+
+- [x] Başlıq **"Səhifə müraciətləri"** (`admin.business.title` az/en/ru yeniləndi)
+- [x] **Tip çipi:** `Avtosalon` (tək aktiv; gələcək tiplər üçün yer)
+- [x] **Status çipləri:** Yoxlanılır (PENDING, default) · Aktiv (APPROVED) · İmtina edilib (REJECTED) — `status.*` açarları reuse
+- [x] Backend: `AdminController` GET `/business-applications?status=` (default PENDING); `BusinessApplicationService.byStatus(status, pageable)`; test `byStatus_filtersTheAdminQueue`
+- [x] Frontend: `useGetBusinessApplicationsQuery({ ...queryParams, status })`; RTK query tipi genişləndi
+- [x] Approve/reject/edit yalnız PENDING çipində görünür (cədvəl + detal modalı `reviewable` prop)
+- [x] Detal modalında approve xəbərdarlığı: "Təsdiqdən sonra səhifə dərhal yayımlanır" (`admin.business.approveGoesLive`)
+
+### §15 qalan (kiçik / sonra)
+
+- [ ] **"Bloklu" statusu** — yeni `BusinessApplicationStatus.BLOCKED` + `block()` endpoint + migration + "bloklanmış user resubmit edə bilmir" məntiqi (ayrıca domen işi)
+- [ ] Tip-fərqli detal bloku (Mağaza/Servis gələndə)
+- [x] Köhnə i18n açarları + `/komek/idxalcilar` content page təmizliyi — bax §15A.4 ✅
+
+---
+
+## 13. i18n açarları
+
+### Əlavə (`autoServices.*`)
+
+```
+autoServices.title              = Avto xidmətlər
+autoServices.subtitle           = Avtosalonlar, servislər və mağazalar bir arada
+autoServices.search.placeholder = Səhifə, xidmət və ya mağaza axtar
+autoServices.banner.title       = Avtosalonunuzu Avtoline-da açın
+autoServices.banner.desc        = Pulsuz avtosalon səhifəsi: bütün stok elanlarınız bir yerdə, hər gün minlərlə alıcının qarşısında.
+autoServices.banner.soon        = Mağaza, servis və icarə — tezliklə
+autoServices.banner.cta         = Avtosalon yarat
+autoServices.tab.showroom       = Avtosalon
+autoServices.tab.store          = Mağaza
+autoServices.tab.service        = Servis
+autoServices.tab.rental         = İcarə
+autoServices.tab.comingSoon     = Tezliklə
+autoServices.cta.create         = Səhifə yarat
+autoServices.cta.status         = Müraciətin vəziyyəti
+autoServices.cta.reapply        = Müraciətə bax
+autoServices.cta.completeProfile= Profili tamamla
+autoServices.cta.dashboard      = İdarəetmə panelinə keç
+```
+
+Forma (§6.2) üçün əlavə/dəyişən açarlar:
+
+```
+business.activity.type          = Fəaliyyət növü            (select label; köhnə operatesSalon radio açarları əvəzinə)
+business.applicantName          = Müraciət edən şəxsin adı
+business.mobile                 = Mobil nömrə
+business.mobile.readonlyHint    = Hesabınıza bağlı nömrə. Dəyişmək üçün Hesab bölməsinə keçin.
+business.tagline.label          = Qısa təsvir   (mövcud `business.subtitle` kabinet açarı ilə qarışdırma)
+business.tagline.hint           = İstəyə bağlı — fəaliyyətinizi bir cümlə ilə (məs. "Avtomobillərin xaricdən gətirilməsi"). Səhifədə və elanlarda görünür.
+business.additionalServices     = Əlavə xidmətlər
+business.additionalServices.hint= İstəyə bağlı — indi doldura və ya sonra profildə əlavə edə bilərsiniz.
+business.official.makes         = Rəsmi nümayəndəsi olacağınız markaları seçin   (mövcud açar — bərpa)
+error.dealer.companyNameTaken   = Bu adla artıq bir səhifə var. Başqa ad seçin.
+```
+
+- [ ] `az.ts`, `en.ts`, `ru.ts` — üçü də
+- [ ] Backend `ErrorCode.DEALER_COMPANY_NAME_TAKEN` mesajı `errorMessages.ts`-ə də
+
+### Public formada artıq işlənməyən (silinmir — admin köhnə müraciətləri göstərir)
+
+- `business.activity.label` / `.hint` / `.salon` / `.noSalon`
+- `importer.website`, `importer.notes`, `importer.notesHint`
+- `business.contactPerson`
+
+> Qeyd: `admin.business.activity*` və admin summary `detail.operatesSalon`/`notes` göstərməyə davam edir — bu açarları silmək **olmaz**.
+
+### Dəyişən
+
+- `footer.businessApply` — Q1 təsdiqinə görə
+- `business.title` / `business.subtitle` — kabinet başlığı idi; indi yalnız banner/forma başlığında; mətn saxlanıla bilər
+
+---
+
+## 14. Mobil parity (Flutter) — ✅ TAMAMLANDI (554 app testi + generated package yaşıl)
+
+- [x] `avtoline_mobile_api` — `scripts/generate-mobile-api.sh` ilə tam regen: `Importer*` → `Business*` model/api/doc; `BusinessApplicationRequest` (applicantName/tagline, businessType/operatesSalon yox); OpenAPI JSON yeniləndi
+- [x] `business/domain/business_application.dart` — `BusinessType` enum silindi; `BusinessApplication` (+ tagline, - businessType); `BusinessApplicationDraft` v2 (applicantName/companyName required, tagline/taxId/address/whatsapp optional, official+makes)
+- [x] `business/data/*` + `controller` — v2 payload; `applyAccountFields` yerinə tək `applicantName`; `dealer.company_name_taken` → `businessCompanyNameTaken` mesaj
+- [x] `business_application_screen.dart` — yeni forma: müraciət edən şəxsin adı, Avtosalon adı, qısa təsvir, VÖEN, WhatsApp, "Rəsmi diler kimi müraciət et" + markalar; fəaliyyət radio / firstName/lastName/email/notes/regNo/website sahələri silindi
+- [x] `dealer_directory_screen.dart` — `_AutoServicesHeader` (tünd banner + yenilənmiş copy + `autoServicesBannerSoon` sətri + "Avtosalon yarat" CTA + 4 tab: Avtosalon aktiv, 3-ü "tezliklə"); empty state-də də görünür. AppBar başlığı `autoServicesTitle` ("Avto xidmətlər")
+- [x] `dealer_info_card.dart` — logo yoxdursa **adın baş hərfi** (`/[\p{L}\p{N}]/u` + upper) (§6.3)
+- [x] `profile_screen.dart` — `_BusinessEntryCard` (Hesab-dan "Avtosalon olun" girişi) **silindi**; giriş nöqtəsi yalnız kataloq banneri
+- [x] IMPORTER təmizliyi: `salon_profile`/`salon_repository`/`salon_preview_screen` (`BusinessType`), `dealer_profile.isImporter`, `profile_screen` businessType branch, `listing_policy` `SellerType.importer` — hamısı silindi
+- [x] l10n: `businessApplicantName`, `businessTagline`, `businessCompanyNameTaken`, `autoServices*` (az/en/ru) + `flutter gen-l10n`
+- [x] Testlər: `business/**` (33), salon/dealer/profile/listings importer test-ləri adaptasiya; `dart analyze lib test` 0 xəta/xəbərdarlıq
+- [ ] Deep link + push bildiriş mətnləri (təsdiq/düzəliş) — mövcud, dəyişmir; ayrıca yoxlanış sonra
+
+---
+
+## 15. Admin panel — vahid müraciət növbəsi
+
+> **Qərar (2026-09-03):** ayrı-ayrı bölmələr YOX. **Bir "Səhifə müraciətləri"
+> növbəsi + tip filtri.** Gələcək tiplər (Mağaza, Servis, İcarə) eyni növbəyə
+> düşür — yeni view/route yaradılmır.
+
+### 15.1 Struktur
+
+- [ ] Route `/business-applications` **qalır**; sidebar label `admin.business.title`
+  → **"Səhifə müraciətləri"**
+- [ ] **Tip çipləri** (üstdə): `Hamısı · Avtosalon` (hələlik). Mağaza/Servis/İcarə
+  tip qurulanda çip əlavə olunur. `?type=` query param → `useServerTable.queryParams`
+- [ ] **Status çipləri**: `Gözləyir · Təsdiqləndi · Düzəliş tələb olunub · İmtina · Bloklu`.
+  Default `Gözləyir`
+- [ ] Axtarış: ad / VÖEN / telefon (mövcud)
+- [ ] Cədvəl sütunları: Ad · **Tip** (badge) · Müraciətçi (ad + telefon) · Tarix ·
+  əməliyyatlar (👁 baxış · ✎ redaktə · ✓ təsdiq · ✕ imtina · ⛔ blok)
+- [ ] "Bloklu" statusu **yeni** — spam / saxta biznes üçün (`REJECTED`-dən ayrı)
+
+### 15.2 Tip-fərqli detal paneli
+
+- [ ] **Ümumi blok (həmişə):** ad, müraciətçi, telefon, submit tarixi, status,
+  dublikat ad xəbərdarlığı (varsa), admin qeydi
+- [ ] **Tipə görə blok** (`primaryType` üzrə switch):
+  - Avtosalon → **rol** (Diler / Distributor), VÖEN, ünvan, subtitle, "Rəsmi nümayəndə" + seçilmiş markalar, "Əlavə xidmətlər" seçimləri
+  - Mağaza / Servis / İcarə → sonradan (öz kateqoriya blokları)
+- [ ] Əməliyyatlar: **Təsdiqlə · Düzəliş tələb et · Blokla**
+- [ ] Approve → salon **dərhal canlı** (§6.1). Approve dialoq mətni bunu açıq deyir
+- [ ] Köhnə "salon profili yoxlaması" admin ekranı **silinir** (yalnız `verified`
+  etimad axını üçün ayrı ekran qalır — bax [[salon-review-vs-verify-systems]])
+
+### 15.3 `ImporterApplicationSummary` komponenti
+
+- [ ] Tip-fərqli bloka refaktor (switch on type); köhnə IMPORTER-only sahələr silinir
+- [ ] Köhnə müraciətlərdə boş `notes`/`operatesSalon` → bölmə gizlədilir
+- [ ] "Əlavə xidmətlər" seçimləri göstərilir (doldurulubsa)
+
+### 15.4 Təsdiqlənmiş varlıqların idarəsi (sonrakı iş — bu scope-da deyil)
+
+- [ ] `/avtosalonlar` + `/idxalcilar` admin view-ları uzunmüddətdə eyni cür
+  "Səhifələr" + tip filtri altında birləşdirilir (böyük refaktor, ayrıca task)
+
+---
+
+## 15A. IMPORTER biznes tipinin silinməsi
+
+> **Model (2026-09-03):** köhnə "Avtosalon vs İmporter" bölgüsü **ləğv**. İndi:
+> **Avtosalon** (yeganə tip, daxili `businessType = SHOWROOM`), onun içində iki rol
+> — **Diler** (adi) və **Distributor** (rəsmi nümayəndə = `officialRepresentative`
+> + marka qrantı). "İdxal edirəm" kimi fəaliyyət ayrıca tip deyil, **subtitle**
+> mətnidir (§6.2 #5). `DealerBusinessType.IMPORTER` və onun bütün ayrıca axını silinir.
+>
+> **Qapalı qərarlar:** (1) `DealerBusinessType` **enum saxlanılır** (tək `SHOWROOM`)
+> — gələcək `primaryType` üçün anchor, silmək kosmetik + migration riski.
+> (2) `ImporterApplication*` **adları saxlanılır** — yalnız IMPORTER *tipi* + ölü
+> kod silinir; endpoint `/dealers/me/importer-application` qalır; rename istənilsə
+> ayrıca alias-lı PR.
+
+### 15A.1 Backend
+
+- [ ] `DealerBusinessType` — `IMPORTER` dəyəri silinir; enum tək `SHOWROOM` qalır (saxlanılır)
+- [ ] `ImporterApplicationService.submit` — `request.businessType()` istifadəsi silinir; həmişə `SHOWROOM`
+- [ ] `ImporterApplicationRequest.businessType` sahəsi silinir
+- [ ] `DealerPublicResponse.businessType` — SHOWROOM sabit; importer-only şərhlər/branşlar silinir
+- [ ] `MobileListingPolicyResponse.SellerType.IMPORTER` + `case IMPORTER` silinir
+- [ ] `NotificationService` — "importer approval final" branch/şərh sadələşir (bütün approve eyni)
+- [ ] `ErrorCode.IMPORTER_APPLICATION_NOT_PENDING` — **kod və key olduğu kimi qalır** (rename yox)
+- [ ] **Data migration (Flyway):** mövcud `businessType = 'IMPORTER'` dealer-lər → `'SHOWROOM'`; `officialRepresentative` + mövcud `OFFICIAL_REPRESENTATIVE` qrantları saxlanılır (onlar onsuz da "Rəsmi" + per-elan "Sifarişlə" verir)
+- [ ] Bu dealer-lərdə `tagline` (subtitle) toxunulmur
+
+### 15A.2 Admin app
+
+- [ ] `/idxalcilar` route + `admin.importers.title` sidebar bəndi **silinir**
+- [ ] `DealersView` — importer filtri/sütunu/branşları silinir
+- [ ] `adminNav.ts`, `Sidebar.tsx`, `useSidebarPendingCounts.ts`, `adminUnseen.ts`,
+  `sidebarSlice.ts` — `unseenImporterDealers` və `/idxalcilar` məntiqi silinir
+- [ ] `BusinessApplicationsView` — `businessType` IMPORTER badge (blue) silinir; tip
+  sütunu yeni `primaryType` göstərir
+- [ ] `DealerFormModal` — businessType seçimi/IMPORTER halı silinir
+- [ ] `dealersApi.ts` / `baseApi.ts` — importer-specific endpoint tag/query silinir
+
+### 15A.3 Public app
+
+- [ ] `/help/importer/page.tsx` — silinir (məzmun lazımdırsa `/komek/avto-xidmetler`-ə köçür — footer Q2)
+- [ ] `DealerDetailView`, `CarDetailView`, `SalonInfoCard` — `businessType === 'IMPORTER'`
+  branşları silinir; "minimal importer profile" xüsusi halı götürülür
+- [ ] `SalonInfoCard` + avtosalon səhifəsi — **subtitle (`tagline`)** göstərilir (§6.2 #5)
+- [ ] `MakeMultiChipPicker` — importer-only mətn/rejim varsa sadələşir
+- [ ] `LegalPageView` və digər statik mətnlərdə "idxalçı" istinadları nəzərdən keçirilir
+
+### 15A.4 i18n + content təmizliyi ✅ (shared 44 · public 148 · admin 12 · mobil 282 · backend content/mobile/dealer 164 — hamısı yaşıl)
+
+**Silinən i18n açarları** (`packages/shared/src/i18n/translations/{az,en,ru}.ts`, hər üç dildə):
+`admin.importers.title`, `admin.dealers.businessType.importer`, `business.type.importer`,
+`business.importer.desc`, `business.status.approved.importer.{title,desc,cta}`,
+`listing.importer.orderForced`, `footer.importerHelp`, `admin.content.pages.importerHelp`,
+`auth.business.hint` (istifadə edilmirdi), `importer.{contactPerson,notesHint,documents,documentsHint,documents.error.type}`.
+
+**Yenidən adlandırılan açarlar** (`importer.*` → `business.*`, dəyər eyni qalır — köhnə ad "importer" izi idi):
+`companyName`, `taxId`, `city`, `address`, `website`, `notes`, `makes`, `makesHint`,
+`makesSearchPlaceholder`, `whatsapp`, `whatsappHint`, `submit`;
+`importer.status.approved` → `business.toast.approved`, `importer.status.updated` → `business.toast.updated`.
+Çağırış yerləri: `BusinessApplicationView.tsx`, `MakeMultiChipPicker.tsx` (public);
+`BusinessApplicationSummary.tsx`, `BusinessApplicationsView.tsx` (admin — `importer.contactPerson` → mövcud `business.contactPerson`).
+
+**Reword (açar qalır, mətndən "importer/idxalçı" çıxdı):**
+`admin.dash.dealers` "Avtosalonlar və İdxalçılar" → "Avtosalonlar"; `admin.permissionResourceDealers`,
+`admin.users.companyRequired` eyni cür (en/ru daxil); `listing.contact.name.dealerLocked`
+"Salon/İdxalçı adı…" → "Salon adı…".
+
+**Error açarı:** `error.importer_application.not_pending` → `error.business_application.not_pending`
+(`errorMessages.ts` ×3 + `mapApiError.ts` map açarı `importer_application.not_pending` → `business_application.not_pending`)
+— backend artıq `business_application.not_pending` göndərir (`ErrorCode` §15A.1).
+
+**`/komek/idxalcilar` (`importer-help`) content səhifəsi — tam silindi:**
+- `apps/public/src/app/(main)/help/importer/` qovluğu silindi
+- `packages/shared/src/info/{types.ts,sanitizePublicContent.ts,index.ts}` — `'importer-help'` union/set/path map çıxarıldı
+- `packages/shared/src/seo/{paths.ts,index.ts}` — `PATH_IMPORTER_HELP` çıxarıldı
+- `packages/shared/src/info/content/{az,en,ru}.ts` — `'importer-help'` bloku silindi
+- `apps/public/src/modules/info/views/LegalPageView.tsx` — union üzvü + `hideSupport` şərti
+- `apps/public/next.config.ts` — `/help/importer` redirect + `/komek/idxalcilar` rewrite silindi
+- `apps/admin/src/shared/config/contentNav.ts` — `importer-help` nav bəndi
+- `apps/admin/src/App.tsx` — `/idxalcilar` → `/avtosalonlar` legacy redirect də silindi
+- Backend: `ContentPageService`/`FrontendRevalidateService` — `importer-help` page-id + path map;
+  `content-seed/{az,en,ru}/importer-help.json` ×3 silindi; **Flyway `V90__retire_importer_help_content_page.sql`**
+  (`DELETE FROM content_pages WHERE page_id='importer-help'`); `ContentPageServiceTest` —
+  `sitemapEntries_includesImporterHelp` → `sitemapEntries_omitImporterHelp_pageWasRetired`
+
+**FAQ + hüquqi mətn (product model dəyişikliyi):**
+- FAQ `business` kateqoriyası (shared `info/content/*` + `content-seed/*/faq.json`): başlıq "…və idxalçılar üçün" → "…üçün";
+  `business-apply` cavabı Avtosalonlar → «Qoşul» axınına yeniləndi; `business-types` sualı
+  "Avtosalon vs İdxalçı" → **"Diler vs Distributor"**
+- Hüquqi (`az-legal-pages.ts` + `content-seed/az/{terms,privacy,posting-rules}.json`):
+  Terms 1.2.6/1.2.7/1.2.8 (İdxalçı tərifi → Distributor rolu), 4.1/4.2/4.3;
+  Privacy 3.5; Posting-rules 1.7/1.8 — bənd nömrələri saxlanıldı, "İdxalçı hesabı" ifadələri
+  Avtosalon/Distributor modelinə uyğunlaşdırıldı ⚠️ *hüquqi mətn — istifadəçi/hüquq baxışı tövsiyə olunur*
+
+**Mobil ARB** (`app_{az,en,ru}.arb` + `flutter gen-l10n`): `businessTypeImporter` açarı silindi (istifadə edilmirdi);
+`listingOrderRequiredTitle/Description`, `listingPolicyCreationBlocked` — "İdxalçı elanı" → generik "Sifarişlə elan" mətni
+(`orderListingRequired` sahəsi backend-də daimi `false`, sahə contract-da qalır).
+
+**Şərhlər:** `SalonInfoCard.tsx`, `CarDetailView.tsx`, `listing-badges/index.ts`, `product/flags.ts`,
+`seo/site.ts`, `MobileDealerControllerTest.java` — "importer" sözü şərhlərdən təmizləndi.
+
+### 15A.5 Mobil ✅
+
+- [x] `avtoline_mobile_api` generated model-lərdə `businessType` / seller type
+  IMPORTER dəyəri — OpenAPI yenidən generasiya (§14)
+- [x] `business_application` Flutter axınında IMPORTER seçimi/branşı silinir (§14)
+- [x] ARB: `businessTypeImporter` silindi, `listingOrderRequired*` mətni generikləşdi (§15A.4)
+
+### 15A.6 Qərarlar (qapalı)
+
+- ✅ `DealerBusinessType` enum **saxlanılır** (tək `SHOWROOM`) — gələcək `primaryType` üçün anchor.
+- ✅ **DƏYİŞDİ (istifadəçi tələbi):** "importer" izi tamamilə silinir. `ImporterApplication*`
+  → **`BusinessApplication*`** (entity, DTO-lar, service, repo, status, review request),
+  endpoint `/dealers/me/importer-application` → **`/business-application`** (web + mobil),
+  DB cədvəli `importer_applications` → **`business_applications`** (Flyway V90),
+  `ErrorCode.IMPORTER_APPLICATION_NOT_PENDING` → **`BUSINESS_APPLICATION_NOT_PENDING`**
+  (key `business_application.not_pending`). ✅ Backend tamamlandı, 564 test yaşıl.
+
+---
+
+## 16. Ödəniş / pulsuz qaydası
+
+- [ ] Avto xidmətlər hub-u, banner, forma, kartlar, mobil ekvivalent — heç bir yerdə qiymət / tarif / "premium" / ödəniş copy-si **yoxdur**
+- [ ] Banner-də "pulsuz" açıq yazılır
+- [ ] `business.subtitle` "proses pulsuzdur" mətni saxlanılır
+
+---
+
+## 17. Testlər (strict coverage — hər case)
+
+### Frontend unit — `BusinessApplicationView.test.tsx` (§6.2 modelinə görə)
+
+- [ ] Required sahələr render: fəaliyyət növü select, müraciət edən şəxsin adı, mobil, Avtosalon adı
+- [ ] Optional sahələr render: WhatsApp, ünvan, VÖEN, logo, cover, "Rəsmi nümayəndəyik", "Əlavə xidmətlər" düyməsi
+- [ ] `notes` textarea / köhnə `operatesSalon` yes-no radio DOM-da **yoxdur**
+- [ ] Boş göndəriş → yalnız required sahələrdə xəta (ad, mobil, Avtosalon adı; fəaliyyət növü)
+- [ ] Yanlış telefon (yalnız doldurulubsa) → `listing.validation.contactPhone`
+- [x] Giriş etmiş: mobil sahə **read-only** (hesab nömrəsi), OTP addımı yoxdur
+- [x] Giriş etməmiş: forma açılır (login redirect yox); "Müraciəti göndər" → mobil nömrə + OTP addımı → təsdiq → müraciət göndərilir; forma məlumatı itmir; ad hesaba yazılır (§6.1.1 ✅)
+- [ ] "Əlavə xidmətlər" default bağlı; düyməyə klik → bölmə açılır; doldurulmadan submit → xəta yox (optional)
+- [ ] "Rəsmi nümayəndəyik" işarələnir → marka multi-select görünür; işarə götürülür → gizlənir, `makes` sıfırlanır
+- [ ] Uğurlu göndəriş (Diler) → payload: `officialRequested:false`, `makes:[]` (payload-da `businessType` yoxdur — §15A)
+- [ ] Uğurlu göndəriş (Distributor) → `officialRequested:true`, seçilmiş `makes` payload-da
+- [ ] Subtitle doldurulub → payload-da `tagline`; boş → göndərilmir
+- [ ] Dublikat ad → backend `DEALER_COMPANY_NAME_TAKEN` xətası ad sahəsində göstərilir
+- [ ] Logo yoxdursa kartda/preview-də baş hərf; cover yoxdursa ad mətn (§6.3)
+- [ ] `PENDING` → forma kilidli + status panel, düymə gizli
+- [ ] `REJECTED` → `reviewNote` göstərilir, forma açıq
+- [ ] `APPROVED` → status panel + dashboard CTA (tək mərhələ — "profili tamamla" yox)
+- [ ] `alreadyADealer` → forma yox, dashboard CTA
+- [ ] 403 → `authApi.me()` ilə session refresh cəhdi
+
+### Frontend unit — yeni kataloq/hub test faylı
+
+- [ ] 4 tab render; yalnız Avtosalon `aria-selected`, digər 3 `aria-disabled` + "Tezliklə"
+- [ ] Banner bütün auth vəziyyətlərində görünür; CTA mətni §5 matrisinə uyğun
+- [ ] Çipə klik → navigation olmur
+- [ ] 0 nəticə → banner + empty state
+- [ ] API error → banner qalır
+
+### Backend — `ImporterApplicationServiceTest.java`
+
+- [ ] `firstName/lastName/email/notes` = null göndəriş → uğurlu; `user` dəyişmir; `userRepository.save` **çağırılmır**
+- [ ] Yalnız `firstName` göndərilir → yalnız o yenilənir; `save` çağırılır
+- [ ] `DEALER_ALREADY_HAS_BUSINESS_TYPE` konflikt
+- [ ] **Yeni:** eyni `companyName` (fərqli böyük-kiçik hərf/boşluq) ilə → `DEALER_COMPANY_NAME_TAKEN`
+- [ ] **Yeni:** `officialRequested=true` + `makes` → application-da `makes` saxlanılır; `false` → `makes=[]`
+- [ ] **Yeni (§6.1):** `approve` → `Dealer` yaranır, `Role.DEALER`, `salonStatus=ACTIVE`, `/avtosalonlar` read-model-də görünür; ikinci gate yoxdur
+- [ ] **Yeni:** `approve` + `officialRequested` → `grantMakes(OFFICIAL_REPRESENTATIVE)` çağırılır
+- [ ] `verified` nişanı approve-dan **asılı deyil** (ayrı `DealerVerificationRequest`)
+- [ ] Köhnə client `email` göndərir, başqasında var → `AUTH_EMAIL_IN_USE`
+
+### Backend — DTO validation testi
+
+- [ ] `firstName/lastName/email/notes/website` olmadan `@Valid` keçir
+- [ ] `taxId` olmadan `@Valid` keçir (optional)
+- [ ] `companyName` boş → 400
+
+### Backend/frontend — elan nişanı matrisi (§6.7, regr.)
+
+- [ ] Diler, by-order deyil → **Salon**
+- [ ] Diler, by-order → **Sifarişlə**
+- [ ] Distributor, qrant markası, by-order deyil → **Rəsmi**
+- [ ] Distributor, **qrant OLMAYAN marka**, by-order deyil → **Salon** (Rəsmi yox)
+- [ ] Distributor, by-order → **Sifarişlə** (marka/rəsmi statusdan asılı olmadan, prioritetli)
+- [ ] Adi user (BUYER) → heç bir nişan yoxdur
+
+### Backend — `AdminImporterApplicationControllerTest.java`
+
+- [ ] Mövcud testlər keçir (köhnə müraciətlərdə `notes`/`operatesSalon` göstərilir)
+- [ ] `?type=` filtri: yalnız uyğun tip qaytarılır
+- [ ] `?status=` filtri: hər status dəyəri üçün düzgün nəticə; "Bloklu" yeni status
+- [ ] Approve → dealer `salonStatus = ACTIVE` (ikinci gate yoxdur)
+
+### Backend — IMPORTER silinməsi (§15A)
+
+- [ ] `DealerBusinessType`-da `IMPORTER` yoxdur; kod kompilyasiya olunur
+- [ ] Flyway migration testi: `businessType='IMPORTER'` dealer → `'SHOWROOM'`; `officialRepresentative` və `OFFICIAL_REPRESENTATIVE` qrantları qorunur
+- [ ] `MobileListingPolicyResponse` — `SellerType.IMPORTER` yoxdur; mövcud policy testləri yenilənir
+- [ ] `ImporterApplicationRequest.businessType` silinib; köhnə payload `businessType:'IMPORTER'` göndərsə də `SHOWROOM` yaranır (geriyə uyğunluq)
+
+### Admin app — unit
+
+- [ ] `BusinessApplicationsView` — tip + status çipləri render; çip dəyişəndə `queryParams` yenilənir
+- [ ] Detal modalı: ümumi blok həmişə; Avtosalon bloku `primaryType`-a görə
+- [ ] `/idxalcilar` route + sidebar bəndi **yoxdur**; `admin.importers.title` açarı işlədilmir
+- [ ] `ImporterApplicationSummary` — IMPORTER-only sahələr yoxdur; boş bölmələr gizli
+
+### Mobil — dart
+
+- [ ] `importer_application_request_test.dart` — optional identity sahələri ilə serializasiya; `businessType` yoxdur
+- [ ] `business_application_screen` widget test — yeni forma modeli (§6.2), IMPORTER seçimi yoxdur
+- [ ] `dealer_directory_screen` — banner + 4 tab, passiv tab-lar disabled
+
+### e2e — `helpers/realBusinessFlow.ts` — ✅ HELPER UYĞUNLAŞDIRILDI (tip-check təmiz)
+
+- [x] `submitBusinessApplication` — `/avtosalonlar/qosul` route; yeni v2 forma sahələri (fəaliyyət select, müraciət edən şəxsin adı, Avtosalon adı, optional VÖEN/subtitle/WhatsApp, "Rəsmi diler kimi müraciət et" + markalar); köhnə `Fiziki salon` radio / notes / firstName/lastName/email doldurması silindi
+- [x] `ApplicationInput` — yeni forma; köhnə v1 sahələr (`type`/`operatesSalon`/`notes`/`firstName`/`lastName`/`email`) `@deprecated` optional (köhnə call-site-lar tip-check keçir)
+- [x] `refreshAndSeeApproved` — tək mərhələ: approve → yalnız `/dashboard` (CTA "İdarəetmə panelinə keç"); köhnə `/dashboard/verification` "salon" branch-ı çıxdı
+- [x] `adminApproveBusinessApplication` / `adminRejectBusinessApplication` — dəyişmir (yeni admin çipləri ilə işləyir; default PENDING görünüş)
+- [ ] **Spec body-ləri** (`business-lifecycle-deep`, `business-official-flow`, `real-business-flow` və s.) — 2-mərhələli "profil tamamla" addımlarını silmək + banner/tab görünüş assertion-ları əlavə etmək — canlı infra ilə işləyən ayrıca pass (pre-push gate-ə düşmür)
+
+---
+
+## 18. Docs sinxronu (docs/code birlikdə)
+
+- [x] `docs/SHOWROOM_JOIN_FLOW.md` — qərar jurnalı + dəyişən bölmələr (before→after)
+- [x] `docs/AUTO_SERVICES_PRODUCT_FLOW.md` — 5→4 kateqoriya, Usta təxiri, tab görünüşü, banner copy, admin, IMPORTER
+- [x] `docs/BUSINESS_FLOW.md` — "planlaşdırılan dəyişiklik" banneri (tək mərhələ, IMPORTER silinməsi, admin vahid növbə)
+- [x] `tasks/README.md` — bu faylın pointer-i
+- [ ] **İmplementasiyadan sonra:** `docs/BUSINESS_FLOW.md` tam yenidən yazılır (kodla doğrulanmış); `docs/DEALERS.md`-də IMPORTER istinadları təmizlənir; `docs/I18N.md` yeni/silinən açarlar; `docs/MOBILE_API_CONTRACT.md` seller-type IMPORTER silinməsi
+
+---
+
+## 19. Qəbul meyarları
+
+- [ ] Web + mobil kataloqda banner + 4 tab görünür; yalnız Avtosalon aktiv
+- [ ] Passiv 3 tab "Tezliklə" ilə, seçilmir
+- [ ] Banner çipləri klik ediləndə heç nə olmur
+- [ ] Banner bütün auth vəziyyətlərində (empty/error daxil) görünür; CTA mətni §5 matrisinə uyğun
+- [ ] Giriş etməmiş istifadəçi formanı birbaşa açır, doldurur, submit-də mobil nömrə + OTP verir; müraciət eyni axında göndərilir
+- [ ] Forma məcburi sahələri: fəaliyyət növü, müraciət edən şəxsin adı, mobil (read-only), Avtosalon adı; marka seçimi yalnız "Rəsmi nümayəndə" işarələnəndə
+- [ ] "Rəsmi nümayəndəyik" checkbox avtomatik status/marka qrantı vermir
+- [ ] Dublikat Avtosalon adı (canlı dealer + PENDING) → müraciət göndərilmir, aydın xəta
+- [ ] Approve **bir mərhələ** — salon dərhal `ACTIVE`, `/avtosalonlar`-da görünür; ikinci yoxlama yoxdur
+- [ ] Logo yoxdursa baş hərf, cover yoxdursa ad mətn (web + mobil + admin preview)
+- [ ] `PENDING` istifadəçi yeni müraciət yox, statusunu görür
+- [ ] `DEALER` istifadəçi yeni müraciət yox, dashboard keçidi görür
+- [ ] **"İmporter" tipi heç yerdə yoxdur** — bir tip (Avtosalon), içində Diler / Distributor rolları. `DealerBusinessType.IMPORTER`, admin `/idxalcilar`, `help/importer`, importer i18n, footer `İdxalçı üçün`, mobil seller-type IMPORTER — silinib. Mövcud IMPORTER dealer-lər `SHOWROOM` kimi işləyir, `OFFICIAL_REPRESENTATIVE` qrantları qorunub
+- [ ] Elan nişanları §6.7 matrisinə tam uyğun (Diler→Salon/Sifarişlə; Distributor→Rəsmi/Sifarişlə; Sifarişlə həmişə prioritetli; BUYER→heç nə)
+- [ ] Subtitle (`tagline`) müraciətdə optional; avtosalon kartı/səhifəsi + elan detalı (`SalonInfoCard`) göstərir
+- [ ] Admin: **bir "Səhifə müraciətləri" növbəsi** + tip/status çipləri; detal panelində rol + tipə görə blok
+- [ ] Servis/mağaza/icarə sahibi konsepti `DEALER` elan səlahiyyəti **qazanmır** (gələcək model)
+- [ ] Mövcud avtosalon URL-ləri, elanları, `Rəsmi nümayəndə` qrantları dəyişmir
+- [ ] Köhnə `/account/business` route-u və kabinet menyusu silinib; redirect yoxdur
+- [ ] Heç bir səthdə ödəniş/tarif copy-si yoxdur; banner-də "pulsuz" var
+- [ ] Web və mobil eyni API contract, eyni mətn açarları, eyni status dili
+- [ ] Bütün §17 testləri yaşıl; pre-push hook keçir
+
+---
+
+## 20. Bu mərhələnin scope-u DEYİL
+
+- Usta kateqoriyası (MVP-dən sonraya)
+- Servis / Mağaza / İcarə funksional tab-ları və `business_profiles` modeli
+- Xidmət alt kateqoriyaları kataloqu
+- İzləyici / paylaşım / reytinq
+- Onlayn rezervasiya, qiymət siyahısı, inventar
+- Xəritədə radius axtarışı
+- Avtosalon kartlarının redesign-ı
+- Mövcud salon profil tamamlama formasının dəyişdirilməsi

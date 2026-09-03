@@ -13,7 +13,7 @@ class MobileDealerSummaryResponseTest {
         DealerPublicResponse source = DealerPublicResponse.builder()
                 .id(1L)
                 .companyName("Avtoline Motors MMC")
-                .businessType(DealerBusinessType.IMPORTER)
+                .businessType(DealerBusinessType.SHOWROOM)
                 .description("Rəsmi idxalçı")
                 .tagline("Avtomobil lizinqi")
                 .logoUrl("https://cdn/logo.png")
@@ -29,7 +29,7 @@ class MobileDealerSummaryResponseTest {
 
         assertThat(mapped.companyName()).isEqualTo("Avtoline Motors MMC");
         assertThat(mapped.tagline()).isEqualTo("Avtomobil lizinqi");
-        assertThat(mapped.businessType()).isEqualTo("IMPORTER");
+        assertThat(mapped.businessType()).isEqualTo("SHOWROOM");
         assertThat(mapped.logoUrl()).isEqualTo("https://cdn/logo.png");
         assertThat(mapped.address()).isEqualTo("Nizami r., 6");
         assertThat(mapped.city()).isEqualTo("Bakı");

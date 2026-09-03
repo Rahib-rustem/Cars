@@ -63,13 +63,17 @@ class DealerInfoCard extends StatelessWidget {
                     color: colors.outlineVariant.withValues(alpha: 0.5),
                   ),
                 ),
+                alignment: Alignment.center,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(AppRadii.md),
                   child: logoUrl == null
-                      ? Icon(
-                          Icons.storefront_outlined,
-                          size: 26,
-                          color: colors.onSurfaceVariant,
+                      ? Text(
+                          _initial(companyName),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: colors.onSurfaceVariant,
+                              ),
                         )
                       : AppNetworkImage(url: logoUrl, memoryWidth: 104),
                 ),
@@ -205,5 +209,11 @@ class DealerInfoCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// First letter/digit of the name (§6.3 fallback when there's no logo).
+  static String _initial(String name) {
+    final match = RegExp(r'[\p{L}\p{N}]', unicode: true).firstMatch(name.trim());
+    return (match?.group(0) ?? '?').toUpperCase();
   }
 }

@@ -17,8 +17,7 @@ import java.util.List;
 public class DealerPublicResponse {
     private Long id;
     private String companyName;
-    /** SHOWROOM vs IMPORTER — frontend needs this so an importer's minimal profile page never
-     * labels itself "Avtosalon" (breadcrumb, etc.); see docs/DEALERS.md §1. */
+    /** Always SHOWROOM — kept in the payload for older clients. */
     private DealerBusinessType businessType;
     private String description;
     /** Optional one-line activity subtitle. Empty means hidden. */

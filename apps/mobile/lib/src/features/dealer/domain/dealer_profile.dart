@@ -36,8 +36,4 @@ final class DealerProfile {
   final bool verified;
   final bool officialRepresentative;
   final int activeListingCount;
-
-  /// An importer has no physical showroom — an address/hours header would
-  /// be misleading for them, matching web's businessType-aware labeling.
-  bool get isImporter => businessType == 'IMPORTER';
 }

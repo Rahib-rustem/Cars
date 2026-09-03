@@ -12,7 +12,6 @@ import type { InfoPageContent, InfoPageId, LegalSection } from './types';
 /** Info pages that must not be public while the showroom program is off. */
 export const HIDDEN_PUBLIC_INFO_PAGE_IDS: ReadonlySet<InfoPageId> = new Set([
   'dealers-help',
-  'importer-help',
 ]);
 
 export function isPublicInfoPageId(pageId: InfoPageId): boolean {

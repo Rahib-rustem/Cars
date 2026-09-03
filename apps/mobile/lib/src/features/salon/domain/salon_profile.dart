@@ -1,4 +1,3 @@
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 
 /// Mirrors backend `SalonStatus` — see `DealerSalonService`'s state machine
 /// (NONE → DRAFT → PENDING_REVIEW → READY → ACTIVE; deactivate goes
@@ -85,7 +84,6 @@ final class DealerSalon {
     this.profileRejectReason,
     required this.verified,
     required this.tier,
-    required this.businessType,
     this.slug,
     required this.published,
     this.pending,
@@ -101,7 +99,6 @@ final class DealerSalon {
   final String? profileRejectReason;
   final bool verified;
   final SalonTier tier;
-  final BusinessType businessType;
   final String? slug;
   final SalonProfile published;
   final SalonProfile? pending;

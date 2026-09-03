@@ -441,7 +441,7 @@ class InquiryServiceTest {
     }
 
     @Test
-    void showroomAndImporter_canManageInquiriesOnlyForTheirOwnListings() {
+    void businessDealers_canManageInquiriesOnlyForTheirOwnListings() {
         for (DealerBusinessType businessType : DealerBusinessType.values()) {
             User businessUser = userRepository.save(User.builder()
                     .email("inquiry-business-" + businessType + "-" + System.nanoTime() + "@example.com")

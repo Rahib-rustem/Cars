@@ -22,9 +22,9 @@
         "1.2.3. İstifadəçi — Platformaya daxil olan və ya elanlara baxan hər bir şəxs.",
         "1.2.4. Satıcı — Platformada avtomobil elanı yerləşdirən istifadəçi.",
         "1.2.5. Kabinet — istifadəçinin şəxsi paneli (elanlar, sorğular, parametrlər).",
-        "1.2.6. Biznes hesabı — Operatorun yoxlamasından keçmiş Avtosalon və ya İdxalçı statuslu hesab.",
-        "1.2.7. Avtosalon — fiziki satış ünvanı və şirkət məlumatları təsdiqlənmiş avtomobil satışı biznesi.",
-        "1.2.8. İdxalçı — avtomobilləri sifariş əsasında gətirən və təsdiqlənmiş markalar üzrə «Sifarişlə» elan yerləşdirən biznes.",
+        "1.2.6. Biznes hesabı — Operatorun yoxlamasından keçmiş Avtosalon statuslu hesab.",
+        "1.2.7. Avtosalon — şirkət məlumatları təsdiqlənmiş avtomobil satışı biznesi. İki rol var: Diler (adi avtosalon) və Distributor (rəsmi nümayəndə).",
+        "1.2.8. Distributor — təmsil etdiyi markalar üzrə rəsmi nümayəndə statusu təsdiqlənmiş Avtosalon; həmin markalar üzrə elanlarında «Rəsmi» nişanı göstərilir.",
         "1.3. Platformadan istifadə Azərbaycan Respublikasının qanunvericiliyinə və bu razılaşmaya tabedir.",
         "1.4. Xidmət ictimai oferta kimi təqdim olunur; istifadə şərtlərinin qəbulu qeydiyyat və ya SMS kodu ilə təsdiq zamanı baş verir.",
         "1.5. Operator razılaşmaya dəyişiklik edə bilər; yenilənmiş versiya saytda dərc olunduqdan sonra tətbiq edilir."
@@ -35,9 +35,9 @@
       "title": "4. Biznes hesabları",
       "variant": "section",
       "paragraphs": [
-        "4.1. Avtosalon və İdxalçı statusu üçün təqdim edilən şirkət məlumatları, VÖEN və təsdiq sənədləri düzgün və aktual olmalıdır.",
+        "4.1. Avtosalon statusu üçün təqdim edilən şirkət məlumatları, VÖEN və təsdiq sənədləri düzgün və aktual olmalıdır.",
         "4.2. Biznes statusunun təsdiqi rəsmi nümayəndəlik statusu demək deyil. Rəsmi nümayəndəlik yalnız ayrıca təsdiqləyici sənədlər yoxlanıldıqdan sonra göstərilə bilər.",
-        "4.3. İdxalçı hesabından yaradılan elanlar «Sifarişlə» kimi göstərilir və yalnız təsdiqlənmiş markalar üzrə yerləşdirilə bilər.",
+        "4.3. Distributor statusu yalnız təsdiqlənmiş markalar üzrə verilir; istənilən Avtosalon elanı «Sifarişlə» kimi işarələnə bilər.",
         "4.4. Operator yanlış, vaxtı keçmiş və ya yanıltıcı biznes məlumatlarına görə statusu dayandıra və ya ləğv edə bilər.",
         "4.5. Biznes müraciətləri ilə bağlı əlaqə ünvanı: businesses@avtoline.az."
       ]

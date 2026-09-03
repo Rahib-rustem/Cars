@@ -52,10 +52,7 @@ class ProfileScreen extends ConsumerWidget {
                     title: context.l10n.dashboardTitle,
                     onTap: () => const DashboardRoute().push<void>(context),
                   ),
-                  // Same restriction as web's dashboard sidebar (NAV_ITEMS
-                  // forType: 'SHOWROOM') — an Importer has no salon/public
-                  // storefront concept, only order-eligible-brand listings.
-                  if (profile.businessType != 'IMPORTER') ...[
+                  ...[
                     const SizedBox(height: AppSpacing.xs),
                     _DealerToolCard(
                       icon: Icons.storefront_outlined,
@@ -63,12 +60,6 @@ class ProfileScreen extends ConsumerWidget {
                       onTap: () => const SalonRoute().push<void>(context),
                     ),
                   ],
-                  const SizedBox(height: AppSpacing.lg),
-                ] else ...[
-                  _BusinessEntryCard(
-                    onTap: () =>
-                        const BusinessApplicationRoute().push<void>(context),
-                  ),
                   const SizedBox(height: AppSpacing.lg),
                 ],
                 _ListingSummary(profile: profile),
@@ -223,9 +214,7 @@ class _DealerIdentityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final typeLabel = profile.businessType == 'IMPORTER'
-        ? context.l10n.businessTypeImporter
-        : context.l10n.businessTypeShowroom;
+    final typeLabel = context.l10n.businessTypeShowroom;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -276,23 +265,6 @@ class _DealerToolCard extends StatelessWidget {
     child: ListTile(
       leading: Icon(icon),
       title: Text(title),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: onTap,
-    ),
-  );
-}
-
-class _BusinessEntryCard extends StatelessWidget {
-  const _BusinessEntryCard({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Card(
-    child: ListTile(
-      leading: const Icon(Icons.storefront_outlined),
-      title: Text(context.l10n.businessEntryTitle),
-      subtitle: Text(context.l10n.businessEntryDescription),
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     ),

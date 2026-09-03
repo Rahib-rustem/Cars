@@ -25,10 +25,10 @@ class ContentPageServiceTest {
     }
 
     @Test
-    void sitemapEntries_includesImporterHelp() {
+    void sitemapEntries_omitImporterHelp_pageWasRetired() {
         var entries = contentPageService.sitemapEntries();
 
-        assertTrue(entries.stream().anyMatch(e -> "importer-help".equals(e.pageId())),
-                "the seeded, published importer-help page must appear in the sitemap");
+        assertTrue(entries.stream().noneMatch(e -> "importer-help".equals(e.pageId())),
+                "importer-help was retired with the single-type Avtosalon model — it must not appear in the sitemap");
     }
 }

@@ -413,6 +413,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Search dealers';
 
   @override
+  String get autoServicesTitle => 'Auto services';
+
+  @override
+  String get autoServicesBannerTitle => 'Open your showroom on Avtoline';
+
+  @override
+  String get autoServicesBannerDesc =>
+      'A free showroom page: all your stock in one place, in front of thousands of buyers.';
+
+  @override
+  String get autoServicesCreatePage => 'Create showroom';
+
+  @override
+  String get autoServicesBannerSoon =>
+      'Store, service and rental — coming soon';
+
+  @override
+  String get autoServicesComingSoon => 'coming soon';
+
+  @override
+  String get autoServicesTabStore => 'Parts store';
+
+  @override
+  String get autoServicesTabService => 'Service';
+
+  @override
+  String get autoServicesTabRental => 'Rental';
+
+  @override
   String get dealerDirectoryEmptyTitle => 'No dealers found';
 
   @override
@@ -774,9 +803,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessTypeShowroom => 'Showroom';
 
   @override
-  String get businessTypeImporter => 'Importer';
-
-  @override
   String get businessOfficialCheckbox => 'Apply as an official dealer';
 
   @override
@@ -785,6 +811,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessOfficialMakesLabel => 'Makes you officially represent';
+
+  @override
+  String get businessApplicantName => 'Applicant name';
+
+  @override
+  String get businessTagline => 'Short description';
 
   @override
   String get businessCompanyName => 'Company name';
@@ -825,6 +857,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Buyers will be able to reach you on WhatsApp.';
 
   @override
+  String get businessPublishGuestHint =>
+      'Fill in the form — at the end you\'ll confirm your mobile number with an SMS code. The code creates your account automatically.';
+
+  @override
+  String get businessOtpPrompt =>
+      'Confirm your mobile number to send the application';
+
+  @override
   String get businessSubmit => 'Submit application';
 
   @override
@@ -833,6 +873,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get businessAlreadyHasType =>
       'This account already has a business type. To switch, delete the account and reapply.';
+
+  @override
+  String get businessCompanyNameTaken =>
+      'A page with this name already exists. Choose a different name.';
 
   @override
   String get businessStatusPending => 'Under review';
@@ -1621,11 +1665,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Price excludes transport and customs duty';
 
   @override
-  String get listingOrderRequiredTitle => 'Importer listing — By order';
+  String get listingOrderRequiredTitle => 'By-order listing';
 
   @override
   String get listingOrderRequiredDescription =>
-      'Importer listings are published by order and only for approved makes.';
+      'This listing is published by order and only for approved makes.';
 
   @override
   String listingMediaMinimumDescription(int count) {
@@ -1638,5 +1682,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingPolicyCreationBlocked =>
-      'Importer listing creation is currently unavailable. Check your approved makes and whether the By order service is active.';
+      'Listing creation is currently unavailable. Check your approved makes and whether the By order service is active.';
 }

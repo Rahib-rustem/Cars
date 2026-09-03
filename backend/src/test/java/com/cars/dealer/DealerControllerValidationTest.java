@@ -18,10 +18,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Request-body validation for the two dealer application-shape DTOs. Pins down the exact field
- * changes from this session: the business application no longer requires city/address (moved to
- * the salon profile step) but does require "notes" (About the company); the salon profile's new
- * optional email field must still reject a malformed address if one is given.
+ * Request-body validation for the dealer application DTO. The single-step business
+ * (Avtosalon) application only requires {@code companyName} — the applicant name and phone
+ * are collected on the account / via OTP, and identity, notes, VÖEN and WhatsApp are all
+ * optional. The salon profile's optional email field must still reject a malformed address.
  */
 @ExtendWith(MockitoExtension.class)
 class DealerControllerValidationTest {
@@ -31,7 +31,7 @@ class DealerControllerValidationTest {
     @Mock private DealerService dealerService;
     @Mock private DealerPublicService dealerPublicService;
     @Mock private DealerSalonService dealerSalonService;
-    @Mock private ImporterApplicationService importerApplicationService;
+    @Mock private BusinessApplicationService businessApplicationService;
 
     @InjectMocks
     private DealerController dealerController;
@@ -47,60 +47,38 @@ class DealerControllerValidationTest {
     }
 
     @Test
-    void submitImporterApplication_withoutNotes_rejected() throws Exception {
-        mockMvc.perform(post("/api/dealers/me/importer-application")
+    void submitBusinessApplication_withOnlyCompanyName_accepted() throws Exception {
+        mockMvc.perform(post("/api/dealers/me/business-application")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
-                                  "firstName": "Elnur",
-                                  "lastName": "Test",
-                                  "email": "elnur@example.com",
-                                  "companyName": "Test MMC",
-                                  "taxId": "1234567",
-                                  "businessType": "IMPORTER",
-                                  "makes": ["BMW"],
-                                  "whatsapp": "0501234567",
-                                  "documents": ["https://example.com/doc.pdf"]
-                                }
-                                """))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.notes").value("validation.required"));
-    }
-
-    @Test
-    void submitImporterApplication_withoutCityOrAddress_noLongerRejected() throws Exception {
-        mockMvc.perform(post("/api/dealers/me/importer-application")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "firstName": "Elnur",
-                                  "lastName": "Test",
-                                  "email": "elnur@example.com",
-                                  "companyName": "Test MMC",
-                                  "taxId": "1234567",
-                                  "notes": "Biz avtomobil idxal edirik.",
-                                  "businessType": "IMPORTER",
-                                  "makes": ["BMW"],
-                                  "whatsapp": "0501234567",
-                                  "documents": ["https://example.com/doc.pdf"]
+                                  "companyName": "Test MMC"
                                 }
                                 """))
                 .andExpect(status().isOk());
     }
 
     @Test
-    void submitImporterApplication_missingIdentityFields_rejected() throws Exception {
-        mockMvc.perform(post("/api/dealers/me/importer-application")
+    void submitBusinessApplication_withOptionalFieldsOmitted_accepted() throws Exception {
+        mockMvc.perform(post("/api/dealers/me/business-application")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "applicantName": "Elnur Test",
+                                  "companyName": "Test MMC",
+                                  "tagline": "Avtomobillərin xaricdən gətirilməsi"
+                                }
+                                """))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void submitBusinessApplication_missingCompanyName_rejected() throws Exception {
+        mockMvc.perform(post("/api/dealers/me/business-application")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.firstName").value("validation.required"))
-                .andExpect(jsonPath("$.errors.lastName").value("validation.required"))
-                .andExpect(jsonPath("$.errors.email").value("validation.required"))
-                .andExpect(jsonPath("$.errors.companyName").value("validation.required"))
-                .andExpect(jsonPath("$.errors.taxId").value("validation.required"))
-                .andExpect(jsonPath("$.errors.notes").value("validation.required"))
-                .andExpect(jsonPath("$.errors.whatsapp").value("validation.required"));
+                .andExpect(jsonPath("$.errors.companyName").value("validation.required"));
     }
 
     @Test
@@ -130,8 +108,8 @@ class DealerControllerValidationTest {
     }
 
     @Test
-    void submitImporterApplication_invalidEmail_rejected() throws Exception {
-        mockMvc.perform(post("/api/dealers/me/importer-application")
+    void submitBusinessApplication_invalidEmail_rejected() throws Exception {
+        mockMvc.perform(post("/api/dealers/me/business-application")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -141,7 +119,6 @@ class DealerControllerValidationTest {
                                   "companyName": "Nərgiz Motors MMC",
                                   "taxId": "1401234561",
                                   "notes": "Bakıda avtomobil satışı.",
-                                  "businessType": "SHOWROOM",
                                   "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
@@ -151,9 +128,9 @@ class DealerControllerValidationTest {
     }
 
     @Test
-    void submitImporterApplication_companyNameOverMax_rejected() throws Exception {
+    void submitBusinessApplication_companyNameOverMax_rejected() throws Exception {
         String tooLong = "N".repeat(201);
-        mockMvc.perform(post("/api/dealers/me/importer-application")
+        mockMvc.perform(post("/api/dealers/me/business-application")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -163,7 +140,6 @@ class DealerControllerValidationTest {
                                   "companyName": "%s",
                                   "taxId": "1401234561",
                                   "notes": "Bakıda avtomobil satışı.",
-                                  "businessType": "SHOWROOM",
                                   "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
@@ -173,9 +149,9 @@ class DealerControllerValidationTest {
     }
 
     @Test
-    void submitImporterApplication_notesOverMax_rejected() throws Exception {
+    void submitBusinessApplication_notesOverMax_rejected() throws Exception {
         String tooLong = "A".repeat(2001);
-        mockMvc.perform(post("/api/dealers/me/importer-application")
+        mockMvc.perform(post("/api/dealers/me/business-application")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -185,7 +161,6 @@ class DealerControllerValidationTest {
                                   "companyName": "Nərgiz Motors MMC",
                                   "taxId": "1401234561",
                                   "notes": "%s",
-                                  "businessType": "SHOWROOM",
                                   "whatsapp": "0501234567",
                                   "documents": ["https://example.com/doc.pdf"]
                                 }
@@ -195,8 +170,8 @@ class DealerControllerValidationTest {
     }
 
     @Test
-    void submitImporterApplication_emptyDocuments_allowed() throws Exception {
-        mockMvc.perform(post("/api/dealers/me/importer-application")
+    void submitBusinessApplication_emptyDocuments_allowed() throws Exception {
+        mockMvc.perform(post("/api/dealers/me/business-application")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -206,7 +181,6 @@ class DealerControllerValidationTest {
                                   "companyName": "Nərgiz Motors MMC",
                                   "taxId": "1401234561",
                                   "notes": "Bakıda avtomobil satışı.",
-                                  "businessType": "SHOWROOM",
                                   "whatsapp": "0501234567",
                                   "documents": []
                                 }

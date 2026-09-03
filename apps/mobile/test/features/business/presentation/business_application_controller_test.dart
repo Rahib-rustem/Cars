@@ -12,7 +12,6 @@ void main() {
   test('load populates the existing application from the repository', () async {
     const application = BusinessApplication(
       companyName: 'Avtoline Motors',
-      businessType: BusinessType.showroom,
       status: BusinessApplicationStatus.pending,
     );
     final controller = BusinessApplicationController(
@@ -23,6 +22,7 @@ void main() {
 
     expect(controller.loading, isFalse);
     expect(controller.application, application);
+    expect(controller.companyName, 'Avtoline Motors');
     expect(controller.failure, isNull);
   });
 
@@ -37,20 +37,25 @@ void main() {
     expect(controller.application, isNull);
   });
 
-  test(
-    'turning off official requested clears already-picked makes',
-    () async {
-      final controller = BusinessApplicationController(_FakeRepository());
-      controller.setOfficialRequested(true);
-      controller.toggleMake('BMW');
-      expect(controller.makes, ['BMW']);
+  test('the applicant name is seeded from the account', () {
+    final controller = BusinessApplicationController(
+      _FakeRepository(),
+      accountName: 'Rəşad Məmmədov',
+    );
+    expect(controller.applicantName, 'Rəşad Məmmədov');
+  });
 
-      controller.setOfficialRequested(false);
+  test('turning off official requested clears already-picked makes', () {
+    final controller = BusinessApplicationController(_FakeRepository());
+    controller.setOfficialRequested(true);
+    controller.toggleMake('BMW');
+    expect(controller.makes, ['BMW']);
 
-      expect(controller.makes, isEmpty);
-      expect(controller.officialRequested, isFalse);
-    },
-  );
+    controller.setOfficialRequested(false);
+
+    expect(controller.makes, isEmpty);
+    expect(controller.officialRequested, isFalse);
+  });
 
   test('toggleMake adds and removes a make from the selection', () {
     final controller = BusinessApplicationController(_FakeRepository());
@@ -64,60 +69,39 @@ void main() {
   });
 
   group('canSubmit', () {
-    BusinessApplicationController validShowroomController() =>
+    BusinessApplicationController validController() =>
         BusinessApplicationController(_FakeRepository())
-          ..firstName = 'Rahib'
-          ..lastName = 'Rustemzade'
-          ..email = 'rahib@example.com'
-          ..companyName = 'Avtoline Motors'
-          ..taxId = '1234567890'
-          ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-          ..operatesSalon = true
-          ..whatsapp = '+994501234567';
+          ..applicantName = 'Rəşad Məmmədov'
+          ..companyName = 'Avtoline Motors';
 
-    test('true once every required field and a WhatsApp number are present', () {
-      expect(validShowroomController().canSubmit, isTrue);
+    test('true with just the applicant name and company name', () {
+      expect(validController().canSubmit, isTrue);
     });
 
-    test('false until the applicant chooses whether they operate a salon', () {
-      final controller = validShowroomController()..operatesSalon = null;
+    test('false without a company name', () {
+      expect((validController()..companyName = '').canSubmit, isFalse);
+    });
+
+    test('true when the WhatsApp field is left blank (it is optional)', () {
+      expect((validController()..whatsapp = '').canSubmit, isTrue);
+    });
+
+    test('false when a filled WhatsApp number is not a valid mobile', () {
+      expect((validController()..whatsapp = '123').canSubmit, isFalse);
+    });
+
+    test('false for a Distributor with no make picked', () {
+      final controller = validController()..setOfficialRequested(true);
       expect(controller.canSubmit, isFalse);
+      controller.toggleMake('BMW');
+      expect(controller.canSubmit, isTrue);
     });
-
-    test('false without a WhatsApp number, even with every other field filled', () {
-      final controller = validShowroomController()..whatsapp = '';
-      expect(controller.canSubmit, isFalse);
-    });
-
-    test('false when the WhatsApp number is not a valid mobile', () {
-      final controller = validShowroomController()..whatsapp = '123';
-      expect(controller.canSubmit, isFalse);
-    });
-
-    test(
-      'false for an official application with no make picked, even though '
-      'a regular salon would be valid with the same fields',
-      () {
-        final controller = validShowroomController()
-          ..setOfficialRequested(true);
-        expect(controller.canSubmit, isFalse);
-
-        controller.toggleMake('BMW');
-        expect(controller.canSubmit, isTrue);
-      },
-    );
 
     test('false while a submission is already in flight', () async {
       final repository = _FakeRepository(submitDelay: true);
       final controller = BusinessApplicationController(repository)
-        ..firstName = 'Rahib'
-        ..lastName = 'Rustemzade'
-        ..email = 'rahib@example.com'
-        ..companyName = 'Avtoline Motors'
-        ..taxId = '1234567890'
-        ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-        ..operatesSalon = true
-        ..whatsapp = '+994501234567';
+        ..applicantName = 'Rəşad'
+        ..companyName = 'Avtoline Motors';
 
       final submission = controller.submit();
       expect(controller.canSubmit, isFalse);
@@ -129,20 +113,13 @@ void main() {
   test('submit returns true and stores the created application on success', () async {
     const created = BusinessApplication(
       companyName: 'Avtoline Motors',
-      businessType: BusinessType.showroom,
       status: BusinessApplicationStatus.pending,
     );
     final controller = BusinessApplicationController(
       _FakeRepository(submitResult: created),
     )
-      ..firstName = 'Rahib'
-      ..lastName = 'Rustemzade'
-      ..email = 'rahib@example.com'
-      ..companyName = 'Avtoline Motors'
-      ..taxId = '1234567890'
-      ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-      ..operatesSalon = true
-      ..whatsapp = '+994501234567';
+      ..applicantName = 'Rəşad'
+      ..companyName = 'Avtoline Motors';
 
     final submitted = await controller.submit();
 
@@ -151,38 +128,23 @@ void main() {
     expect(controller.submitting, isFalse);
   });
 
-  test('submit returns false and keeps the failure when the draft is invalid', () async {
-    final controller = BusinessApplicationController(_FakeRepository());
-
-    final submitted = await controller.submit();
-
+  test('submit returns false when the draft is invalid', () async {
+    final submitted = await BusinessApplicationController(_FakeRepository()).submit();
     expect(submitted, isFalse);
-    expect(controller.application, isNull);
   });
 
   test('submit returns false and surfaces the failure on a remote error', () async {
     final controller = BusinessApplicationController(
       _FakeRepository(submitFailure: const NetworkFailure()),
     )
-      ..firstName = 'Rahib'
-      ..lastName = 'Rustemzade'
-      ..email = 'rahib@example.com'
-      ..companyName = 'Avtoline Motors'
-      ..taxId = '1234567890'
-      ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-      ..operatesSalon = true
-      ..whatsapp = '+994501234567';
+      ..applicantName = 'Rəşad'
+      ..companyName = 'Avtoline Motors';
 
     final submitted = await controller.submit();
 
     expect(submitted, isFalse);
     expect(controller.failure, isA<NetworkFailure>());
-    expect(controller.application, isNull);
-    expect(
-      controller.submitting,
-      isFalse,
-      reason: 'the loading flag must clear even on failure',
-    );
+    expect(controller.submitting, isFalse);
   });
 }
 
@@ -228,7 +190,6 @@ final class _FakeRepository implements BusinessApplicationRepository {
       submitResult ??
           BusinessApplication(
             companyName: draft.companyName,
-            businessType: draft.businessType,
             status: BusinessApplicationStatus.pending,
           ),
     );

@@ -134,19 +134,11 @@ function AppRoutes() {
           path="avtosalonlar"
           element={
             <ProtectedRoute requiredPermission="dealers.read">
-              <DealersView businessType="SHOWROOM" />
+              <DealersView />
             </ProtectedRoute>
           }
         />
         <Route path="dealers" element={<Navigate to="/avtosalonlar" replace />} />
-        <Route
-          path="idxalcilar"
-          element={
-            <ProtectedRoute requiredPermission="dealers.read">
-              <DealersView businessType="IMPORTER" />
-            </ProtectedRoute>
-          }
-        />
         <Route
           path="business-applications"
           element={

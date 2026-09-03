@@ -145,9 +145,9 @@ public class SecurityConfig {
                 // application's outcome. Submitting a *new* one (POST) is BUYER-only: business
                 // type is exclusive, an existing DEALER can't add/switch in place (see
                 // MobileDealerController javadoc).
-                auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer/me/importer-application")
+                auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer/me/business-application")
                         .hasAnyRole("BUYER", "DEALER");
-                auth.requestMatchers(HttpMethod.POST, "/api/mobile/v1/dealer/me/importer-application")
+                auth.requestMatchers(HttpMethod.POST, "/api/mobile/v1/dealer/me/business-application")
                         .hasRole("BUYER");
                 auth.requestMatchers("/api/mobile/v1/dealer/me/salon", "/api/mobile/v1/dealer/me/salon/**")
                         .hasRole("DEALER");
@@ -166,7 +166,7 @@ public class SecurityConfig {
                 auth.requestMatchers("/api/telegram/webhook").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cities", "/api/cities/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/vehicle/**").permitAll();
-                auth.requestMatchers("/api/dealers/me/importer-application").hasAnyRole("BUYER", "DEALER");
+                auth.requestMatchers("/api/dealers/me/business-application").hasAnyRole("BUYER", "DEALER");
                 auth.requestMatchers("/api/dealers/me/**").hasRole("DEALER");
                 auth.requestMatchers(HttpMethod.GET, "/api/dealers/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/seo/**").permitAll();

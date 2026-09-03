@@ -16,7 +16,7 @@ export const baseApi = createApi({
     'Permissions',
     'VerificationRequests',
     'SalonReviews',
-    'ImporterApplications',
+    'BusinessApplications',
     'ListingReports',
     'AdminStaff',
     'ContentPages',

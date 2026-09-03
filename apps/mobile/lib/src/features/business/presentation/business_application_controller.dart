@@ -6,7 +6,8 @@ import 'package:avtoline_mobile/src/features/business/domain/business_applicatio
 import 'package:avtoline_mobile/src/features/business/domain/business_application_repository.dart';
 
 final class BusinessApplicationController extends ChangeNotifier {
-  BusinessApplicationController(this._repository);
+  BusinessApplicationController(this._repository, {String? accountName})
+    : _applicantName = accountName?.trim() ?? '';
 
   final BusinessApplicationRepository _repository;
 
@@ -16,34 +17,48 @@ final class BusinessApplicationController extends ChangeNotifier {
   BusinessApplication? application;
 
   // Form state — only meaningful while there's no existing application yet
-  // (or the applicant is amending a rejected one).
-  String firstName = '';
-  String lastName = '';
-  String email = '';
-  String companyName = '';
-  String taxId = '';
-  String businessRegNo = '';
-  String website = '';
-  String notes = '';
-  String whatsapp = '';
-  BusinessType businessType = BusinessType.showroom;
+  // (or the applicant is amending a rejected one). Each text field notifies so
+  // the submit button's enabled state tracks what's been typed, live.
+  String _applicantName;
+  String _companyName = '';
+  String _tagline = '';
+  String _taxId = '';
+  String _address = '';
+  String _whatsapp = '';
   bool officialRequested = false;
-  bool? operatesSalon;
   List<String> makes = [];
 
+  String get applicantName => _applicantName;
+  set applicantName(String value) => _setField(() => _applicantName = value);
+
+  String get companyName => _companyName;
+  set companyName(String value) => _setField(() => _companyName = value);
+
+  String get tagline => _tagline;
+  set tagline(String value) => _setField(() => _tagline = value);
+
+  String get taxId => _taxId;
+  set taxId(String value) => _setField(() => _taxId = value);
+
+  String get address => _address;
+  set address(String value) => _setField(() => _address = value);
+
+  String get whatsapp => _whatsapp;
+  set whatsapp(String value) => _setField(() => _whatsapp = value);
+
+  void _setField(VoidCallback apply) {
+    apply();
+    notifyListeners();
+  }
+
   BusinessApplicationDraft get draft => BusinessApplicationDraft(
-    firstName: firstName,
-    lastName: lastName,
-    email: email,
+    applicantName: applicantName,
     companyName: companyName,
+    tagline: tagline,
     taxId: taxId,
-    notes: notes,
-    businessType: businessType,
-    businessRegNo: businessRegNo.trim().isEmpty ? null : businessRegNo,
-    website: website.trim().isEmpty ? null : website,
+    address: address,
     makes: makes,
     officialRequested: officialRequested,
-    operatesSalon: operatesSalon,
     whatsapp: whatsapp,
   );
 
@@ -58,8 +73,16 @@ final class BusinessApplicationController extends ChangeNotifier {
     switch (result) {
       case Success(value: final value):
         application = value;
-        if (value?.whatsapp != null && value!.whatsapp!.isNotEmpty) {
-          whatsapp = value.whatsapp!;
+        if (value != null) {
+          companyName = value.companyName;
+          tagline = value.tagline ?? '';
+          taxId = value.taxId ?? '';
+          address = value.address ?? '';
+          officialRequested = value.officialRequested;
+          makes = value.makes.toList();
+          if (value.whatsapp != null && value.whatsapp!.isNotEmpty) {
+            whatsapp = value.whatsapp!;
+          }
         }
       case Failure(failure: final value):
         failure = value;
@@ -67,20 +90,9 @@ final class BusinessApplicationController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setOperatesSalon(bool value) {
-    operatesSalon = value;
-    notifyListeners();
-  }
-
   void setOfficialRequested(bool value) {
     officialRequested = value;
     if (!value) makes = [];
-    notifyListeners();
-  }
-
-  void setBusinessType(BusinessType value) {
-    businessType = value;
-    if (value == BusinessType.showroom && !officialRequested) makes = [];
     notifyListeners();
   }
 

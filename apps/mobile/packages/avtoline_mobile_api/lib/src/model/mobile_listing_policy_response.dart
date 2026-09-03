@@ -95,9 +95,7 @@ enum MobileListingPolicyResponseSellerTypeEnum {
   @JsonValue(r'PERSONAL')
   PERSONAL(r'PERSONAL'),
   @JsonValue(r'SHOWROOM')
-  SHOWROOM(r'SHOWROOM'),
-  @JsonValue(r'IMPORTER')
-  IMPORTER(r'IMPORTER');
+  SHOWROOM(r'SHOWROOM');
 
   const MobileListingPolicyResponseSellerTypeEnum(this.value);
 

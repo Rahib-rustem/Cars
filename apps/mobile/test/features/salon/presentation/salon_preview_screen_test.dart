@@ -7,7 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_repository.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_controller.dart';
@@ -25,7 +24,6 @@ void main() {
     profileChangeStatus: SalonProfileChangeStatus.none,
     verified: verified,
     tier: SalonTier.tier2,
-    businessType: BusinessType.showroom,
     published: const SalonProfile(
       companyName: 'Berlin Avto Test',
       tagline: 'Avtomobil lizinqi',
@@ -116,7 +114,6 @@ void main() {
         profileChangeStatus: withThreeCovers.profileChangeStatus,
         verified: withThreeCovers.verified,
         tier: withThreeCovers.tier,
-        businessType: withThreeCovers.businessType,
         published: const SalonProfile(
           companyName: 'Berlin Avto Test',
           coverPhotoUrls: [

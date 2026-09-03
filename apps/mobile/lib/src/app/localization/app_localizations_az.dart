@@ -413,6 +413,34 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Salon axtar';
 
   @override
+  String get autoServicesTitle => 'Avto xidmətlər';
+
+  @override
+  String get autoServicesBannerTitle => 'Avtosalonunuzu Avtoline-da açın';
+
+  @override
+  String get autoServicesBannerDesc =>
+      'Pulsuz avtosalon səhifəsi: bütün stok elanlarınız bir yerdə, minlərlə alıcının qarşısında.';
+
+  @override
+  String get autoServicesCreatePage => 'Avtosalon yarat';
+
+  @override
+  String get autoServicesBannerSoon => 'Mağaza, servis və icarə — tezliklə';
+
+  @override
+  String get autoServicesComingSoon => 'tezliklə';
+
+  @override
+  String get autoServicesTabStore => 'Mağaza';
+
+  @override
+  String get autoServicesTabService => 'Servis';
+
+  @override
+  String get autoServicesTabRental => 'İcarə';
+
+  @override
   String get dealerDirectoryEmptyTitle => 'Salon tapılmadı';
 
   @override
@@ -773,9 +801,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get businessTypeShowroom => 'Avtosalon';
 
   @override
-  String get businessTypeImporter => 'İdxalçı';
-
-  @override
   String get businessOfficialCheckbox => 'Rəsmi diler kimi müraciət et';
 
   @override
@@ -784,6 +809,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessOfficialMakesLabel => 'Rəsmi təmsil etdiyiniz markalar';
+
+  @override
+  String get businessApplicantName => 'Müraciət edən şəxsin adı';
+
+  @override
+  String get businessTagline => 'Qısa təsvir';
 
   @override
   String get businessCompanyName => 'Şirkət adı';
@@ -824,6 +855,14 @@ class AppLocalizationsAz extends AppLocalizations {
       'Alıcılar sizinlə WhatsApp üzərindən əlaqə saxlaya biləcək.';
 
   @override
+  String get businessPublishGuestHint =>
+      'Formanı doldurun — sonda mobil nömrənizi SMS kodu ilə təsdiqləyəcəksiniz. Kod avtomatik hesab yaradır.';
+
+  @override
+  String get businessOtpPrompt =>
+      'Müraciəti göndərmək üçün mobil nömrənizi təsdiqləyin';
+
+  @override
   String get businessSubmit => 'Müraciəti göndər';
 
   @override
@@ -832,6 +871,10 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get businessAlreadyHasType =>
       'Hesabınız artıq biznes tipinə malikdir. Digər tipə keçmək üçün hesabı silib yenidən müraciət etməlisiniz.';
+
+  @override
+  String get businessCompanyNameTaken =>
+      'Bu adla artıq bir səhifə var. Başqa ad seçin.';
 
   @override
   String get businessStatusPending => 'Nəzərdən keçirilir';
@@ -1618,11 +1661,11 @@ class AppLocalizationsAz extends AppLocalizations {
       'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxil deyil';
 
   @override
-  String get listingOrderRequiredTitle => 'İdxalçı elanı — Sifarişlə';
+  String get listingOrderRequiredTitle => 'Sifarişlə elan';
 
   @override
   String get listingOrderRequiredDescription =>
-      'İdxalçı elanları yalnız təsdiqlənmiş markalar üzrə və sifarişlə yerləşdirilir.';
+      'Bu elan yalnız sifarişlə və təsdiqlənmiş markalar üzrə yerləşdirilir.';
 
   @override
   String listingMediaMinimumDescription(int count) {
@@ -1635,5 +1678,5 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingPolicyCreationBlocked =>
-      'İdxalçı elanlarının yerləşdirilməsi hazırda mümkün deyil. Təsdiqlənmiş markalarınızı və Sifarişlə xidmətinin aktivliyini yoxlayın.';
+      'Elan yerləşdirmək hazırda mümkün deyil. Təsdiqlənmiş markalarınızı və Sifarişlə xidmətinin aktivliyini yoxlayın.';
 }

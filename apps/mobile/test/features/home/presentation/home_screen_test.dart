@@ -71,6 +71,19 @@ void main() {
     final badge = tester.widget<Badge>(find.byType(Badge));
     expect(badge.label, isNull);
   });
+
+  testWidgets(
+    'the Avto xidmətlər hub has a top-level entry on Home (rendered outside '
+    'the authenticated-only quick-actions grid)',
+    (tester) async {
+      await pumpApp(tester);
+
+      expect(
+        find.widgetWithText(OutlinedButton, 'Avto xidmətlər'),
+        findsOneWidget,
+      );
+    },
+  );
 }
 
 final class _FakeNotificationsRepository implements NotificationsRepository {

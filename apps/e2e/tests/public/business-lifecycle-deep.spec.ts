@@ -204,7 +204,7 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
 
     const admin = await openAdmin(browser);
     await adminApproveBusinessApplication(admin.page, company);
-    const approved = await page.request.get('/api/dealers/me/importer-application');
+    const approved = await page.request.get('/api/dealers/me/business-application');
     const body = await approved.json() as { dealerId?: number };
     await expectOfficialGrants(admin.page, body.dealerId as number, ['Toyota']);
 

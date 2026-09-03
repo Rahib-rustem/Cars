@@ -79,7 +79,7 @@ class _DealerDirectoryScreenState
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(context.l10n.dealerDirectoryTitle),
+      title: Text(context.l10n.autoServicesTitle),
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(56),
         child: Padding(
@@ -120,11 +120,20 @@ class _DealerDirectoryScreenState
     }
     final items = _controller.page?.items ?? const [];
     if (items.isEmpty) {
-      return CatalogMessage(
-        icon: Icons.storefront_outlined,
-        title: context.l10n.dealerDirectoryEmptyTitle,
-        actionLabel: context.l10n.catalogRetry,
-        onAction: _controller.load,
+      return ListView(
+        controller: _scrollController,
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(AppSpacing.md),
+        children: [
+          const _AutoServicesHeader(),
+          const SizedBox(height: AppSpacing.lg),
+          CatalogMessage(
+            icon: Icons.storefront_outlined,
+            title: context.l10n.dealerDirectoryEmptyTitle,
+            actionLabel: context.l10n.catalogRetry,
+            onAction: _controller.load,
+          ),
+        ],
       );
     }
     return RefreshIndicator(
@@ -133,11 +142,14 @@ class _DealerDirectoryScreenState
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(AppSpacing.md),
-        itemCount: items.length + (_controller.loadingMore ? 1 : 0),
-        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
+        itemCount: items.length + 1 + (_controller.loadingMore ? 1 : 0),
+        separatorBuilder: (_, index) =>
+            SizedBox(height: index == 0 ? AppSpacing.lg : AppSpacing.sm),
         itemBuilder: (context, index) {
-          if (index >= items.length) return const _DealerRowSkeleton();
-          final dealer = items[index];
+          if (index == 0) return const _AutoServicesHeader();
+          final itemIndex = index - 1;
+          if (itemIndex >= items.length) return const _DealerRowSkeleton();
+          final dealer = items[itemIndex];
           return DealerInfoCard(
             companyName: dealer.companyName,
             tagline: dealer.tagline,
@@ -149,6 +161,113 @@ class _DealerDirectoryScreenState
           );
         },
       ),
+    );
+  }
+}
+
+/// tunel.az üslubunda banner + kateqoriya tab-ları. Yalnız "Avtosalon" aktivdir;
+/// qalanları "tezliklə". CTA → müraciət forması.
+class _AutoServicesHeader extends StatelessWidget {
+  const _AutoServicesHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final tabs = [
+      (context.l10n.dealerDirectoryTitle, true),
+      (context.l10n.autoServicesTabStore, false),
+      (context.l10n.autoServicesTabService, false),
+      (context.l10n.autoServicesTabRental, false),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          decoration: BoxDecoration(
+            color: scheme.inverseSurface,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.l10n.autoServicesBannerTitle,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: scheme.onInverseSurface,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                context.l10n.autoServicesBannerDesc,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: scheme.onInverseSurface.withValues(alpha: 0.8),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                context.l10n.autoServicesBannerSoon,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: scheme.onInverseSurface.withValues(alpha: 0.55),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FilledButton(
+                  onPressed: () =>
+                      const BusinessApplicationRoute().push<void>(context),
+                  child: Text(context.l10n.autoServicesCreatePage),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final (label, active) in tabs)
+                Padding(
+                  padding: const EdgeInsets.only(right: AppSpacing.md),
+                  child: Column(
+                    children: [
+                      Text(
+                        label,
+                        style: TextStyle(
+                          fontWeight: active
+                              ? FontWeight.bold
+                              : FontWeight.normal,
+                          color: active
+                              ? scheme.primary
+                              : scheme.onSurfaceVariant,
+                        ),
+                      ),
+                      if (!active)
+                        Text(
+                          context.l10n.autoServicesComingSoon,
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurfaceVariant.withValues(
+                              alpha: 0.6,
+                            ),
+                          ),
+                        ),
+                      if (active)
+                        Container(
+                          margin: const EdgeInsets.only(top: 4),
+                          height: 2,
+                          width: 24,
+                          color: scheme.primary,
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import type { DealerPublic } from '@cars/types';
 import { Card, CardBody, Skeleton } from '@/design-system';
-import { BuildingIcon, ChevronRightIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
+import { ChevronRightIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { ListingImage } from '@/shared/components/ListingImage';
+import { DealerLogo } from './DealerLogo';
 
 interface Props {
   dealer: DealerPublic;
@@ -18,32 +19,30 @@ export async function DealerCard({ dealer }: Props) {
   return (
     <Link href={href} className="block h-full">
       <Card className="h-full overflow-hidden rounded-2xl border border-gray-200/80 bg-white">
-        <div className="relative h-36 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-100">
+        <div className="relative h-36">
           {dealer.coverPhotoUrl ? (
-            <ListingImage
-              src={dealer.coverPhotoUrl}
-              alt=""
-              fill
-              className="object-cover"
-              sizes="(max-width: 640px) 100vw, 25vw"
-            />
-          ) : null}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-          
-          <div className="absolute -bottom-7 left-4">
-            <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border-2 border-white bg-white shadow-md">
-              {dealer.logoUrl ? (
-                <ListingImage
-                  src={dealer.logoUrl}
-                  alt={dealer.companyName}
-                  fill
-                  className="object-contain p-1.5"
-                  sizes="64px"
-                />
-              ) : (
-                <BuildingIcon size={28} className="text-gray-300" />
-              )}
+            <>
+              <ListingImage
+                src={dealer.coverPhotoUrl}
+                alt=""
+                fill
+                className="object-cover"
+                sizes="(max-width: 640px) 100vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            </>
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-100 via-slate-200 to-slate-100 px-6 text-center">
+              <span className="line-clamp-2 text-sm font-semibold text-slate-500">{dealer.companyName}</span>
             </div>
+          )}
+
+          <div className="absolute -bottom-7 left-4">
+            <DealerLogo
+              url={dealer.logoUrl}
+              name={dealer.companyName}
+              className="h-16 w-16 rounded-xl border-2 border-white text-xl shadow-md"
+            />
           </div>
         </div>
 

@@ -7,8 +7,6 @@ interface SidebarState {
   unseenSalonReviews: number;
   /** Approved SHOWROOM dealers admin hasn't opened yet. */
   unseenShowroomDealers: number;
-  /** Approved IMPORTER dealers admin hasn't opened yet. */
-  unseenImporterDealers: number;
 }
 
 const sidebarSlice = createSlice({
@@ -18,7 +16,6 @@ const sidebarSlice = createSlice({
     unseenBusinessApplications: 0,
     unseenSalonReviews: 0,
     unseenShowroomDealers: 0,
-    unseenImporterDealers: 0,
   } as SidebarState,
   reducers: {
     setPendingModeration(state, action: PayloadAction<number>) {
@@ -39,9 +36,6 @@ const sidebarSlice = createSlice({
     setUnseenShowroomDealers(state, action: PayloadAction<number>) {
       state.unseenShowroomDealers = action.payload;
     },
-    setUnseenImporterDealers(state, action: PayloadAction<number>) {
-      state.unseenImporterDealers = action.payload;
-    },
   },
 });
 
@@ -52,7 +46,6 @@ export const {
   setUnseenBusinessApplications,
   setUnseenSalonReviews,
   setUnseenShowroomDealers,
-  setUnseenImporterDealers,
 } = sidebarSlice.actions;
 
 export default sidebarSlice.reducer;
@@ -64,5 +57,3 @@ export const selectUnseenBusinessApplications = (s: SidebarSliceState) =>
 export const selectUnseenSalonReviews = (s: SidebarSliceState) => s.sidebar.unseenSalonReviews;
 export const selectUnseenShowroomDealers = (s: SidebarSliceState) =>
   s.sidebar.unseenShowroomDealers;
-export const selectUnseenImporterDealers = (s: SidebarSliceState) =>
-  s.sidebar.unseenImporterDealers;

@@ -148,31 +148,6 @@ void main() {
     },
   );
 
-  testWidgets(
-    'an importer shows no address/hours section — no physical showroom',
-    (tester) async {
-      await pumpScreen(
-        tester,
-        _FakeDealerRepository(
-          const Success(
-            DealerProfile(
-              id: 2,
-              companyName: 'Global Import',
-              slug: 'global-import',
-              businessType: 'IMPORTER',
-              address: 'Should not show',
-              workingHours: 'Should not show either',
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('Should not show'), findsNothing);
-      expect(find.text('Should not show either'), findsNothing);
-    },
-  );
-
   testWidgets('shows an error state with retry on failure', (tester) async {
     await pumpScreen(
       tester,

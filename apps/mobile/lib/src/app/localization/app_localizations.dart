@@ -886,6 +886,60 @@ abstract class AppLocalizations {
   /// **'Salon axtar'**
   String get dealerDirectorySearchHint;
 
+  /// No description provided for @autoServicesTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Avto xidmətlər'**
+  String get autoServicesTitle;
+
+  /// No description provided for @autoServicesBannerTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalonunuzu Avtoline-da açın'**
+  String get autoServicesBannerTitle;
+
+  /// No description provided for @autoServicesBannerDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Pulsuz avtosalon səhifəsi: bütün stok elanlarınız bir yerdə, minlərlə alıcının qarşısında.'**
+  String get autoServicesBannerDesc;
+
+  /// No description provided for @autoServicesCreatePage.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalon yarat'**
+  String get autoServicesCreatePage;
+
+  /// No description provided for @autoServicesBannerSoon.
+  ///
+  /// In az, this message translates to:
+  /// **'Mağaza, servis və icarə — tezliklə'**
+  String get autoServicesBannerSoon;
+
+  /// No description provided for @autoServicesComingSoon.
+  ///
+  /// In az, this message translates to:
+  /// **'tezliklə'**
+  String get autoServicesComingSoon;
+
+  /// No description provided for @autoServicesTabStore.
+  ///
+  /// In az, this message translates to:
+  /// **'Mağaza'**
+  String get autoServicesTabStore;
+
+  /// No description provided for @autoServicesTabService.
+  ///
+  /// In az, this message translates to:
+  /// **'Servis'**
+  String get autoServicesTabService;
+
+  /// No description provided for @autoServicesTabRental.
+  ///
+  /// In az, this message translates to:
+  /// **'İcarə'**
+  String get autoServicesTabRental;
+
   /// No description provided for @dealerDirectoryEmptyTitle.
   ///
   /// In az, this message translates to:
@@ -1552,12 +1606,6 @@ abstract class AppLocalizations {
   /// **'Avtosalon'**
   String get businessTypeShowroom;
 
-  /// No description provided for @businessTypeImporter.
-  ///
-  /// In az, this message translates to:
-  /// **'İdxalçı'**
-  String get businessTypeImporter;
-
   /// No description provided for @businessOfficialCheckbox.
   ///
   /// In az, this message translates to:
@@ -1575,6 +1623,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Rəsmi təmsil etdiyiniz markalar'**
   String get businessOfficialMakesLabel;
+
+  /// No description provided for @businessApplicantName.
+  ///
+  /// In az, this message translates to:
+  /// **'Müraciət edən şəxsin adı'**
+  String get businessApplicantName;
+
+  /// No description provided for @businessTagline.
+  ///
+  /// In az, this message translates to:
+  /// **'Qısa təsvir'**
+  String get businessTagline;
 
   /// No description provided for @businessCompanyName.
   ///
@@ -1648,6 +1708,18 @@ abstract class AppLocalizations {
   /// **'Alıcılar sizinlə WhatsApp üzərindən əlaqə saxlaya biləcək.'**
   String get businessWhatsappHint;
 
+  /// No description provided for @businessPublishGuestHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Formanı doldurun — sonda mobil nömrənizi SMS kodu ilə təsdiqləyəcəksiniz. Kod avtomatik hesab yaradır.'**
+  String get businessPublishGuestHint;
+
+  /// No description provided for @businessOtpPrompt.
+  ///
+  /// In az, this message translates to:
+  /// **'Müraciəti göndərmək üçün mobil nömrənizi təsdiqləyin'**
+  String get businessOtpPrompt;
+
   /// No description provided for @businessSubmit.
   ///
   /// In az, this message translates to:
@@ -1665,6 +1737,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Hesabınız artıq biznes tipinə malikdir. Digər tipə keçmək üçün hesabı silib yenidən müraciət etməlisiniz.'**
   String get businessAlreadyHasType;
+
+  /// No description provided for @businessCompanyNameTaken.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu adla artıq bir səhifə var. Başqa ad seçin.'**
+  String get businessCompanyNameTaken;
 
   /// No description provided for @businessStatusPending.
   ///
@@ -3127,13 +3205,13 @@ abstract class AppLocalizations {
   /// No description provided for @listingOrderRequiredTitle.
   ///
   /// In az, this message translates to:
-  /// **'İdxalçı elanı — Sifarişlə'**
+  /// **'Sifarişlə elan'**
   String get listingOrderRequiredTitle;
 
   /// No description provided for @listingOrderRequiredDescription.
   ///
   /// In az, this message translates to:
-  /// **'İdxalçı elanları yalnız təsdiqlənmiş markalar üzrə və sifarişlə yerləşdirilir.'**
+  /// **'Bu elan yalnız sifarişlə və təsdiqlənmiş markalar üzrə yerləşdirilir.'**
   String get listingOrderRequiredDescription;
 
   /// No description provided for @listingMediaMinimumDescription.
@@ -3151,7 +3229,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingPolicyCreationBlocked.
   ///
   /// In az, this message translates to:
-  /// **'İdxalçı elanlarının yerləşdirilməsi hazırda mümkün deyil. Təsdiqlənmiş markalarınızı və Sifarişlə xidmətinin aktivliyini yoxlayın.'**
+  /// **'Elan yerləşdirmək hazırda mümkün deyil. Təsdiqlənmiş markalarınızı və Sifarişlə xidmətinin aktivliyini yoxlayın.'**
   String get listingPolicyCreationBlocked;
 }
 

@@ -9,7 +9,7 @@ import type {
   DealerTier,
   DealerBusinessType,
   DealerBrandAuthorizationType,
-  ImporterApplication,
+  BusinessApplication,
 } from '@cars/types';
 
 export interface DealersQueryParams {
@@ -77,28 +77,31 @@ export const dealersApi = baseApi.injectEndpoints({
       query: (id) => ({ url: `/admin/dealer-brand-authorizations/${id}/revoke`, method: 'PATCH' }),
       invalidatesTags: ['Dealers', 'Cars'],
     }),
-    getImporterApplications: builder.query<Page<ImporterApplication>, { page?: number; size?: number } | void>({
-      query: (params) => ({ url: '/admin/importer-applications', params: params ?? {} }),
-      providesTags: ['ImporterApplications'],
+    getBusinessApplications: builder.query<
+      Page<BusinessApplication>,
+      { page?: number; size?: number; search?: string; sort?: string; status?: string } | void
+    >({
+      query: (params) => ({ url: '/admin/business-applications', params: params ?? {} }),
+      providesTags: ['BusinessApplications'],
     }),
-    getImporterApplicationsCount: builder.query<{ count: number; ids: number[] }, void>({
-      query: () => '/admin/importer-applications/count',
-      providesTags: ['ImporterApplications'],
+    getBusinessApplicationsCount: builder.query<{ count: number; ids: number[] }, void>({
+      query: () => '/admin/business-applications/count',
+      providesTags: ['BusinessApplications'],
     }),
-    updateImporterApplication: builder.mutation<
-      ImporterApplication,
+    updateBusinessApplication: builder.mutation<
+      BusinessApplication,
       { id: number; companyName: string; taxId: string; website?: string; notes: string }
     >({
-      query: ({ id, ...body }) => ({ url: `/admin/importer-applications/${id}`, method: 'PATCH', body }),
-      invalidatesTags: ['ImporterApplications'],
+      query: ({ id, ...body }) => ({ url: `/admin/business-applications/${id}`, method: 'PATCH', body }),
+      invalidatesTags: ['BusinessApplications'],
     }),
-    approveImporterApplication: builder.mutation<ImporterApplication, number>({
-      query: (id) => ({ url: `/admin/importer-applications/${id}/approve`, method: 'PATCH' }),
-      invalidatesTags: ['Dealers', 'ImporterApplications'],
+    approveBusinessApplication: builder.mutation<BusinessApplication, number>({
+      query: (id) => ({ url: `/admin/business-applications/${id}/approve`, method: 'PATCH' }),
+      invalidatesTags: ['Dealers', 'BusinessApplications'],
     }),
-    rejectImporterApplication: builder.mutation<ImporterApplication, { id: number; reason: string }>({
-      query: ({ id, reason }) => ({ url: `/admin/importer-applications/${id}/reject`, method: 'PATCH', body: { reason } }),
-      invalidatesTags: ['ImporterApplications'],
+    rejectBusinessApplication: builder.mutation<BusinessApplication, { id: number; reason: string }>({
+      query: ({ id, reason }) => ({ url: `/admin/business-applications/${id}/reject`, method: 'PATCH', body: { reason } }),
+      invalidatesTags: ['BusinessApplications'],
     }),
     getVerificationRequests: builder.query<Page<DealerVerificationRequestDto>, VerificationQueryParams | void>({
       query: (params) => ({
@@ -152,10 +155,10 @@ export const dealersApi = baseApi.injectEndpoints({
       query: (id) => `/admin/dealers/${id}`,
       providesTags: (_r, _e, id) => [{ type: 'Dealers', id }],
     }),
-    /** Importers have no salon profile — this is the business application they were approved from. 204 (no application on file) resolves to null. */
-    getDealerApplication: builder.query<ImporterApplication | null, number>({
+    /** Dealers have no salon profile — this is the business application they were approved from. 204 (no application on file) resolves to null. */
+    getDealerApplication: builder.query<BusinessApplication | null, number>({
       query: (id) => `/admin/dealers/${id}/application`,
-      transformResponse: (response: ImporterApplication | undefined | '') => response || null,
+      transformResponse: (response: BusinessApplication | undefined | '') => response || null,
       providesTags: (_r, _e, id) => [{ type: 'Dealers', id }],
     }),
     createDealer: builder.mutation<AdminDealer, AdminCreateDealerPayload>({
@@ -226,11 +229,11 @@ export const {
   useCreateDealerBrandAuthorizationMutation,
   useApproveDealerBrandAuthorizationMutation,
   useRevokeDealerBrandAuthorizationMutation,
-  useGetImporterApplicationsQuery,
-  useGetImporterApplicationsCountQuery,
-  useUpdateImporterApplicationMutation,
-  useApproveImporterApplicationMutation,
-  useRejectImporterApplicationMutation,
+  useGetBusinessApplicationsQuery,
+  useGetBusinessApplicationsCountQuery,
+  useUpdateBusinessApplicationMutation,
+  useApproveBusinessApplicationMutation,
+  useRejectBusinessApplicationMutation,
   useCreateDealerMutation,
   useUpdateDealerMutation,
   useDeleteDealerMutation,

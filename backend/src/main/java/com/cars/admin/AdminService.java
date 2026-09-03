@@ -14,7 +14,7 @@ import com.cars.common.SlugService;
 import com.cars.content.FrontendRevalidateService;
 import com.cars.dealer.*;
 import com.cars.dealer.dto.DealerSalonResponse;
-import com.cars.dealer.dto.ImporterApplicationResponse;
+import com.cars.dealer.dto.BusinessApplicationResponse;
 import com.cars.notification.NotificationService;
 import com.cars.media.MediaService;
 import com.cars.user.Role;
@@ -47,7 +47,7 @@ public class AdminService {
     private final DealerBrandAuthorizationRepository dealerBrandAuthorizationRepository;
     private final DealerService dealerService;
     private final DealerSalonService dealerSalonService;
-    private final ImporterApplicationService importerApplicationService;
+    private final BusinessApplicationService businessApplicationService;
     private final UserRepository userRepository;
     private final DealerVerificationRepository verificationRepository;
     private final NotificationService notificationService;
@@ -313,9 +313,9 @@ public class AdminService {
         return mapDealer(getDealerOrThrow(id));
     }
 
-    public ImporterApplicationResponse getDealerApplication(Long id) {
+    public BusinessApplicationResponse getDealerApplication(Long id) {
         Dealer dealer = getDealerOrThrow(id);
-        return importerApplicationService.getForDealer(dealer.getUser().getId());
+        return businessApplicationService.getForDealer(dealer.getUser().getId());
     }
 
     @Transactional

@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_controller.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_providers.dart';
@@ -97,11 +96,9 @@ class SalonPreviewScreen extends ConsumerWidget {
                           style: Theme.of(context).textTheme.bodySmall,
                           overflow: TextOverflow.ellipsis,
                         ),
-                      if (salon?.businessType != null)
+                      if (salon != null)
                         Text(
-                          salon!.businessType == BusinessType.importer
-                              ? context.l10n.businessTypeImporter
-                              : context.l10n.businessTypeShowroom,
+                          context.l10n.businessTypeShowroom,
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                     ],

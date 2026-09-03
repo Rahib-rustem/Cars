@@ -89,17 +89,13 @@ class CarServiceOrderListingIntegrationTest {
         return user;
     }
 
-    private Dealer newDealer(User user, DealerBusinessType businessType, SalonStatus salonStatus) {
+    private Dealer newDealer(User user, SalonStatus salonStatus) {
         Dealer dealer = new Dealer();
         dealer.setUser(user);
         dealer.setCompanyName("Order Listing Test Co");
-        dealer.setBusinessType(businessType);
+        dealer.setBusinessType(DealerBusinessType.SHOWROOM);
         dealer.setSalonStatus(salonStatus);
-        boolean physicalSalon = businessType != DealerBusinessType.IMPORTER;
-        dealer.setOperatesSalon(physicalSalon);
-        if (!physicalSalon) {
-            dealer.setVerified(true);
-        }
+        dealer.setOperatesSalon(true);
         return dealerRepository.save(dealer);
     }
 
@@ -135,7 +131,7 @@ class CarServiceOrderListingIntegrationTest {
     @Test
     void activeShowroom_canMarkAnyMakeAsOrderListing() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        newDealer(user, SalonStatus.ACTIVE);
 
         CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
 
@@ -146,7 +142,7 @@ class CarServiceOrderListingIntegrationTest {
     @Test
     void byOrder_withoutCustoms_rejected() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        newDealer(user, SalonStatus.ACTIVE);
 
         CreateCarRequest request = orderRequest("Hyundai");
         request.setCustomsIncluded(null);
@@ -159,7 +155,7 @@ class CarServiceOrderListingIntegrationTest {
     @Test
     void byOrder_persistsCustomsNotIncluded() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        newDealer(user, SalonStatus.ACTIVE);
 
         CreateCarRequest request = orderRequest("Hyundai");
         request.setCustomsIncluded(false);
@@ -172,7 +168,7 @@ class CarServiceOrderListingIntegrationTest {
     @Test
     void turningOffByOrder_clearsCustoms() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        newDealer(user, SalonStatus.ACTIVE);
 
         CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
         CreateCarRequest update = orderRequest("Hyundai");
@@ -188,7 +184,7 @@ class CarServiceOrderListingIntegrationTest {
     @Test
     void inactiveShowroom_cannotMarkAsOrderListing() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.NONE);
+        newDealer(user, SalonStatus.NONE);
 
         ApiException ex = assertThrows(ApiException.class,
                 () -> carService.createCar(orderRequest("Hyundai"), user.getId()));
@@ -196,19 +192,9 @@ class CarServiceOrderListingIntegrationTest {
     }
 
     @Test
-    void nonSalon_canCreateOptionalOrderListing() {
+    void draftShowroom_cannotMarkAsOrderListing() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.IMPORTER, SalonStatus.ACTIVE);
-
-        CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
-        assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()));
-        assertTrue(Boolean.TRUE.equals(created.getCustomsIncluded()));
-    }
-
-    @Test
-    void nonSalon_inactive_cannotMarkAsOrderListing() {
-        User user = newDealerUser();
-        newDealer(user, DealerBusinessType.IMPORTER, SalonStatus.DRAFT);
+        newDealer(user, SalonStatus.DRAFT);
 
         ApiException ex = assertThrows(ApiException.class,
                 () -> carService.createCar(orderRequest("Hyundai"), user.getId()));
@@ -218,7 +204,7 @@ class CarServiceOrderListingIntegrationTest {
     @Test
     void inactiveDealer_inStockListing_hasNoSalonChip() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.NONE);
+        newDealer(user, SalonStatus.NONE);
 
         CreateCarRequest request = orderRequest("Hyundai");
         request.setAvailableByOrder(false);
@@ -230,9 +216,9 @@ class CarServiceOrderListingIntegrationTest {
     }
 
     @Test
-    void nonSalon_inStockListing_isNotForcedByOrder_andGetsSalonChip() {
+    void activeShowroom_inStockListing_isNotForcedByOrder_andGetsSalonChip() {
         User user = newDealerUser();
-        newDealer(user, DealerBusinessType.IMPORTER, SalonStatus.ACTIVE);
+        newDealer(user, SalonStatus.ACTIVE);
 
         CreateCarRequest request = orderRequest("Hyundai");
         request.setAvailableByOrder(false);
@@ -244,7 +230,7 @@ class CarServiceOrderListingIntegrationTest {
     }
 
     @Test
-    void buyer_showroom_importer_matrix_matchesMobilePolicyAndServerEnforcement() {
+    void buyer_vs_showroom_matrix_matchesMobilePolicyAndServerEnforcement() {
         User buyer = newBuyer();
         MobileListingPolicyResponse buyerPolicy = mobileListingPolicyService.getPolicy(buyer);
         assertEquals(MobileListingPolicyResponse.SellerType.PERSONAL, buyerPolicy.sellerType());
@@ -255,34 +241,31 @@ class CarServiceOrderListingIntegrationTest {
         assertEquals(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED, buyerOrderError.getErrorCode());
 
         User showroomUser = newDealerUser();
-        newDealer(showroomUser, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        newDealer(showroomUser, SalonStatus.ACTIVE);
         User persistedShowroom = userRepository.findById(showroomUser.getId()).orElseThrow();
         MobileListingPolicyResponse showroomPolicy = mobileListingPolicyService.getPolicy(persistedShowroom);
         assertEquals(MobileListingPolicyResponse.SellerType.SHOWROOM, showroomPolicy.sellerType());
+        assertFalse(showroomPolicy.orderListingRequired());
+        assertTrue(showroomPolicy.eligibleOrderMakes().isEmpty());
+
+        // by-order listing → Sifarişlə, no Salon stamp
         CarResponse showroomOrder = carService.createCar(orderRequest("Hyundai"), showroomUser.getId());
         assertTrue(Boolean.TRUE.equals(showroomOrder.getAvailableByOrder()));
         assertFalse(Boolean.TRUE.equals(showroomOrder.getHasShowroom()));
 
-        User importerUser = newDealerUser();
-        newDealer(importerUser, DealerBusinessType.IMPORTER, SalonStatus.ACTIVE);
-        User persistedImporter = userRepository.findById(importerUser.getId()).orElseThrow();
-        MobileListingPolicyResponse importerPolicy = mobileListingPolicyService.getPolicy(persistedImporter);
-        assertEquals(MobileListingPolicyResponse.SellerType.IMPORTER, importerPolicy.sellerType());
-        assertFalse(importerPolicy.orderListingRequired());
-        assertTrue(importerPolicy.eligibleOrderMakes().isEmpty());
-
-        CreateCarRequest importerRequest = orderRequest("Kia");
-        importerRequest.setAvailableByOrder(false);
-        CarResponse inStock = carService.createCar(importerRequest, importerUser.getId());
+        // in-stock listing of the same live dealer → Salon stamp
+        CreateCarRequest inStockRequest = orderRequest("Kia");
+        inStockRequest.setAvailableByOrder(false);
+        CarResponse inStock = carService.createCar(inStockRequest, showroomUser.getId());
         assertFalse(Boolean.TRUE.equals(inStock.getAvailableByOrder()));
         assertTrue(Boolean.TRUE.equals(inStock.getHasShowroom()),
-                "live importer in-stock listing is a Salon listing");
+                "any live dealer in-stock listing is a Salon listing");
     }
 
     @Test
     void officialDealer_inStockListing_stampsBothOfficialAndShowroom() {
         User user = newDealerUser();
-        Dealer dealer = newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        Dealer dealer = newDealer(user, SalonStatus.ACTIVE);
         dealer.setOfficialRepresentative(true);
         dealerRepository.save(dealer);
 
@@ -298,7 +281,7 @@ class CarServiceOrderListingIntegrationTest {
     @Test
     void officialDealer_byOrderListing_stampsOrder_andNotOfficial() {
         User user = newDealerUser();
-        Dealer dealer = newDealer(user, DealerBusinessType.SHOWROOM, SalonStatus.ACTIVE);
+        Dealer dealer = newDealer(user, SalonStatus.ACTIVE);
         dealer.setOfficialRepresentative(true);
         dealerRepository.save(dealer);
 

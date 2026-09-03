@@ -1,22 +1,31 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState, type ReactNode } from 'react';
-import { Alert, Button, Card, CardBody, Checkbox, Input, RadioGroup, RadioGroupItem, Skeleton, Textarea } from '@/design-system';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Alert, Button, Card, CardBody, Checkbox, Input, Select, Skeleton } from '@/design-system';
 import { CheckCircleIcon, ClockIcon, XCircleIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { AsyncStatus, type ImporterApplication } from '@cars/types';
+import { AsyncStatus, type AuthResponse, type BusinessApplication } from '@cars/types';
 import { dashboardApi } from '../services/dashboardApi';
 import { authApi } from '@/modules/auth/services/authApi';
 import { getApiErrorMessage } from '@cars/shared/errors';
-import { isValidOptionalEmail } from '../components/create-listing/listingFormSchema';
-import { displayEmail } from '@/shared/utils/otpEmail';
 import { formatAzPhoneDisplay, normalizeAzPhone, parseAzPhoneInput } from '@/shared/utils/azPhone';
+import { MakeMultiChipPicker } from '../components/MakeMultiChipPicker';
+import { BusinessApplicationOtpModal } from '../components/BusinessApplicationOtpModal';
 import axios from 'axios';
 
 interface BusinessApplicationViewProps {
   embedded?: boolean;
+}
+
+/** Split a single "Ad Soyad" field the same way the backend does. */
+function splitName(full: string): { firstName: string; lastName: string } {
+  const trimmed = full.trim().replace(/\s+/g, ' ');
+  const sep = trimmed.indexOf(' ');
+  return sep < 0
+    ? { firstName: trimmed, lastName: '' }
+    : { firstName: trimmed.slice(0, sep), lastName: trimmed.slice(sep + 1) };
 }
 
 function StatusPanel({
@@ -57,7 +66,7 @@ function StatusPanel({
   );
 }
 
-/** Mirrors the real form's shape (activity, company rows, notes, contact) — no title when embedded. */
+/** Mirrors the real (short) form: activity + name/mobile row + company + subtitle + submit. */
 function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
   return (
     <div className="mx-auto max-w-2xl space-y-6" aria-busy="true" aria-live="polite">
@@ -69,16 +78,13 @@ function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
       )}
       <Card>
         <CardBody className="space-y-5">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Skeleton className="h-11 w-full rounded-xl" />
-            <Skeleton className="h-11 w-full rounded-xl" />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Skeleton className="h-11 w-full rounded-xl" />
-            <Skeleton className="h-11 w-full rounded-xl" />
-          </div>
-          <Skeleton className="h-28 w-full rounded-xl" />
           <Skeleton className="h-11 w-full rounded-xl" />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Skeleton className="h-11 w-full rounded-xl" />
+            <Skeleton className="h-11 w-full rounded-xl" />
+          </div>
+          <Skeleton className="h-11 w-full rounded-xl" />
+          <Skeleton className="h-11 w-40 rounded-xl" />
         </CardBody>
       </Card>
     </div>
@@ -87,50 +93,54 @@ function BusinessApplicationSkeleton({ embedded }: { embedded: boolean }) {
 
 export function BusinessApplicationView({ embedded = false }: BusinessApplicationViewProps) {
   const { t } = useI18n();
-  const { user, login, patchUser } = useAuth();
-  const [application, setApplication] = useState<ImporterApplication | null>(null);
-  const [officialRequested, setOfficialRequested] = useState(false);
-  const [operatesSalon, setOperatesSalon] = useState<boolean | null>(null);
+  const { user, isLoading: authLoading, login, patchUser } = useAuth();
+  const isGuest = !authLoading && !user;
+
+  const [application, setApplication] = useState<BusinessApplication | null>(null);
+  const [applicantName, setApplicantName] = useState('');
   const [companyName, setCompanyName] = useState('');
+  const [tagline, setTagline] = useState('');
   const [taxId, setTaxId] = useState('');
-  const [website, setWebsite] = useState('');
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [email, setEmail] = useState('');
-  const [notes, setNotes] = useState('');
+  const [address, setAddress] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
+  const [officialRequested, setOfficialRequested] = useState(false);
+  const [makes, setMakes] = useState<string[]>([]);
+
   const [status, setStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [justSubmitted, setJustSubmitted] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
+  const [showOtpGate, setShowOtpGate] = useState(false);
 
-  // Name/email live on the account, not the application — prefill from whatever's on
-  // the session already (real values after a first submit, blank for a fresh OTP signup).
+  // Prefill the applicant name from the account. A fresh OTP signup has no name yet, so
+  // never overwrite what a guest already typed before the OTP step.
   useEffect(() => {
-    setFirstName(user?.firstName ?? '');
-    setLastName(user?.lastName ?? '');
-    setEmail(displayEmail(user?.email) ?? '');
-  }, [user?.firstName, user?.lastName, user?.email]);
+    const accountName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
+    if (accountName) setApplicantName(accountName);
+  }, [user?.firstName, user?.lastName]);
 
   useEffect(() => {
+    // A guest has no /dealers/me application yet — skip the fetch (it would 403) and
+    // go straight to a blank form; the phone is collected via OTP at submit.
+    if (authLoading) return;
+    if (!user) {
+      setInitialLoading(false);
+      return;
+    }
     let cancelled = false;
     async function load() {
       try {
-        const current = await dashboardApi.getImporterApplication();
+        const current = await dashboardApi.getBusinessApplication();
         if (cancelled) return;
         setApplication(current);
         if (current) {
           setOfficialRequested(Boolean(current.officialRequested));
-          setOperatesSalon(
-            current.operatesSalon != null
-              ? current.operatesSalon
-              : current.businessType !== 'IMPORTER',
-          );
+          setMakes(current.makes ?? []);
           setCompanyName(current.companyName);
+          setTagline(current.tagline ?? '');
           setTaxId(current.taxId ?? '');
-          setWebsite(current.website ?? '');
-          setNotes(current.notes ?? '');
+          setAddress(current.address ?? '');
           setWhatsapp(current.whatsapp ?? '');
         }
       } catch (err: unknown) {
@@ -140,7 +150,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
           try {
             const me = await authApi.me();
             if (me.userId) login(me);
-            const current = await dashboardApi.getImporterApplication();
+            const current = await dashboardApi.getBusinessApplication();
             if (cancelled) return;
             setApplication(current);
             return;
@@ -156,9 +166,10 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
     }
     void load();
     return () => { cancelled = true; };
-  }, [t, login]);
+  }, [t, login, authLoading, user]);
 
-  // After admin approval, refresh JWT/session so dashboard access works without re-login.
+  // After admin approval the salon is already live — refresh the session so the dashboard
+  // opens without a re-login.
   useEffect(() => {
     if (application?.status !== 'APPROVED') return;
     if (user?.role === 'DEALER' && user.dealerId != null) return;
@@ -168,7 +179,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
         if (!cancelled && me.userId) login(me);
       })
       .catch(() => {
-        /* keep current session; user can still see approved state */
+        /* keep current session; user can still see the approved state */
       });
     return () => { cancelled = true; };
   }, [application?.status, user?.role, user?.dealerId, login]);
@@ -176,34 +187,65 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
   const pending = application?.status === 'PENDING';
   const approved = application?.status === 'APPROVED';
   const rejected = application?.status === 'REJECTED';
-  // Business type is exclusive and permanent once granted — a user who is already a dealer
-  // can't resubmit or switch type here even if their stored application row is REJECTED or
-  // missing (e.g. a legacy dealer). They'd need to delete the account and reapply fresh.
+  // Business type is exclusive and permanent — an existing dealer can't resubmit here.
   const alreadyADealer = user?.role === 'DEALER';
   const locked = pending || approved || alreadyADealer;
+
+  const activityOptions = useMemo(() => {
+    const soon = ` (${t('business.activity.comingSoon')})`;
+    return [
+      { value: 'showroom', label: t('business.type.showroom') },
+      { value: 'store', label: t('business.activity.store') + soon, disabled: true },
+      { value: 'service', label: t('business.activity.service') + soon, disabled: true },
+      { value: 'rental', label: t('business.activity.rental') + soon, disabled: true },
+    ];
+  }, [t]);
 
   function validate(): Record<string, string> {
     const required = t('common.fieldRequired');
     const errors: Record<string, string> = {};
-    if (!firstName.trim()) errors.firstName = required;
-    if (!lastName.trim()) errors.lastName = required;
-    if (!email.trim()) errors.email = required;
-    else if (!isValidOptionalEmail(email)) errors.email = t('error.validation.email');
+    if (!applicantName.trim()) errors.applicantName = required;
     if (!companyName.trim()) errors.companyName = required;
-    if (!taxId.trim()) errors.taxId = required;
-    if (!notes.trim()) errors.notes = required;
-    if (operatesSalon == null) errors.operatesSalon = required;
-    if (!whatsapp.trim()) errors.whatsapp = required;
-    else if (!normalizeAzPhone(whatsapp)) errors.whatsapp = t('listing.validation.contactPhone');
+    if (whatsapp.trim() && !normalizeAzPhone(whatsapp)) {
+      errors.whatsapp = t('listing.validation.contactPhone');
+    }
     return errors;
   }
 
-  async function submit() {
+  /** Fires the actual POST — reached directly for an authed user, or after OTP for a guest. */
+  async function doSubmit() {
+    setStatus(AsyncStatus.LOADING);
+    setError('');
+    setJustSubmitted(false);
+    const trimmedWhatsapp = whatsapp.trim();
+    try {
+      const saved = await dashboardApi.submitBusinessApplication({
+        applicantName: applicantName.trim(),
+        companyName: companyName.trim(),
+        tagline: tagline.trim() || undefined,
+        taxId: taxId.trim() || undefined,
+        address: address.trim() || undefined,
+        officialRequested,
+        makes: officialRequested ? makes : [],
+        whatsapp: trimmedWhatsapp ? normalizeAzPhone(trimmedWhatsapp) : undefined,
+      });
+      setShowOtpGate(false);
+      setApplication(saved);
+      setJustSubmitted(true);
+      setStatus(AsyncStatus.SUCCESS);
+      patchUser(splitName(applicantName));
+    } catch (err: unknown) {
+      // Keep the OTP modal open on failure so the real cause is visible, not hidden behind it.
+      setShowOtpGate(false);
+      setError(getApiErrorMessage(err, t('common.error'), t));
+      setStatus(AsyncStatus.ERROR);
+    }
+  }
+
+  function submit() {
     const errors = validate();
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
-      // Focus/scroll to the first invalid field so the user isn't left guessing
-      // which one, especially when it's below the fold.
       requestAnimationFrame(() => {
         const firstInvalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
         if (typeof firstInvalid?.scrollIntoView === 'function') {
@@ -214,33 +256,19 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
       return;
     }
     setFieldErrors({});
-    setStatus(AsyncStatus.LOADING);
-    setError('');
-    setJustSubmitted(false);
-    try {
-      const saved = await dashboardApi.submitBusinessApplication({
-        firstName: firstName.trim(),
-        lastName: lastName.trim(),
-        email: email.trim(),
-        companyName: companyName.trim(),
-        taxId: taxId.trim(),
-        website: website.trim() || undefined,
-        notes: notes.trim(),
-        businessType: 'SHOWROOM',
-        officialRequested,
-        operatesSalon: operatesSalon === true,
-        makes: [],
-        whatsapp: normalizeAzPhone(whatsapp),
-        documents: [],
-      });
-      setApplication(saved);
-      setJustSubmitted(true);
-      setStatus(AsyncStatus.SUCCESS);
-      patchUser({ firstName: firstName.trim(), lastName: lastName.trim(), email: email.trim() });
-    } catch (err: unknown) {
-      setError(getApiErrorMessage(err, t('common.error'), t));
-      setStatus(AsyncStatus.ERROR);
+    // A guest confirms a mobile number via OTP first — that becomes their account, then the
+    // application is posted on the fresh session.
+    if (isGuest) {
+      setError('');
+      setShowOtpGate(true);
+      return;
     }
+    void doSubmit();
+  }
+
+  async function handleOtpVerified(response: AuthResponse) {
+    login(response);
+    await doSubmit();
   }
 
   if (initialLoading) {
@@ -277,7 +305,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
           description={t('business.status.approved.showroom.desc')}
           action={user?.role === 'DEALER' ? (
             <Button asChild size="sm">
-              <Link href="/dashboard/verification">{t('business.status.approved.showroom.cta')}</Link>
+              <Link href="/dashboard">{t('business.status.alreadyDealer.cta')}</Link>
             </Button>
           ) : undefined}
         />
@@ -308,150 +336,134 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
 
       {error ? <Alert variant="error">{error}</Alert> : null}
 
-      <Card>
-        <CardBody className="space-y-4">
-          {!alreadyADealer && (
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-gray-700">
-                {t('business.activity.label')}
-                <span className="ml-1 text-red-500">*</span>
-              </p>
-              <p className="text-xs text-gray-500">{t('business.activity.hint')}</p>
-              <RadioGroup
-                name="operatesSalon"
-                value={operatesSalon == null ? '' : operatesSalon ? 'yes' : 'no'}
-                disabled={locked}
-                aria-invalid={Boolean(fieldErrors.operatesSalon) || undefined}
-                onValueChange={(value) => {
-                  setOperatesSalon(value === 'yes');
-                  setFieldErrors((prev) => ({ ...prev, operatesSalon: '' }));
+      {!locked && (
+        <Card>
+          <CardBody className="space-y-4">
+            <p className="text-sm text-gray-500">{t('business.formHint')}</p>
+
+            {isGuest ? (
+              <Alert variant="info">{t('business.publish.guestHint')}</Alert>
+            ) : null}
+
+            <Select
+              label={t('business.activity.label')}
+              options={activityOptions}
+              value="showroom"
+              disabled
+              onChange={() => { /* only Avtosalon is selectable for now */ }}
+            />
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input
+                label={t('business.applicantName')}
+                value={applicantName}
+                onChange={(event) => {
+                  setApplicantName(event.target.value);
+                  setFieldErrors((prev) => ({ ...prev, applicantName: '' }));
                 }}
-              >
-                <RadioGroupItem value="yes" label={t('business.activity.salon')} />
-                <RadioGroupItem value="no" label={t('business.activity.noSalon')} />
-              </RadioGroup>
-              {fieldErrors.operatesSalon ? (
-                <p className="text-xs text-red-600">{fieldErrors.operatesSalon}</p>
-              ) : null}
-              <p className="text-sm text-gray-600">{t('business.showroom.desc')}</p>
-              <Checkbox
-                checked={officialRequested}
-                disabled={locked}
-                onChange={(event) => setOfficialRequested(event.target.checked)}
-                label={t('business.official.checkbox')}
+                required
+                error={fieldErrors.applicantName}
               />
-              <p className="text-xs text-gray-500">{t('business.official.hint')}</p>
+              {isGuest ? (
+                <Input
+                  label={t('business.mobile')}
+                  value=""
+                  readOnly
+                  disabled
+                  placeholder={t('auth.phone.placeholder')}
+                  hint={t('business.mobile.otpHint')}
+                />
+              ) : (
+                <Input
+                  label={t('business.mobile')}
+                  value={user?.phone ? formatAzPhoneDisplay(user.phone) : ''}
+                  readOnly
+                  disabled
+                  hint={t('business.mobile.hint')}
+                />
+              )}
             </div>
-          )}
-          <div className="grid gap-4 sm:grid-cols-2">
+
             <Input
-              label={t('importer.companyName')}
+              label={t('business.companyName')}
               value={companyName}
               onChange={(event) => {
                 setCompanyName(event.target.value);
                 setFieldErrors((prev) => ({ ...prev, companyName: '' }));
               }}
-              disabled={locked}
               required
               error={fieldErrors.companyName}
             />
+
             <Input
-              label={t('importer.taxId')}
-              value={taxId}
-              onChange={(event) => {
-                setTaxId(event.target.value);
-                setFieldErrors((prev) => ({ ...prev, taxId: '' }));
-              }}
-              disabled={locked}
-              required
-              error={fieldErrors.taxId}
+              label={t('business.tagline')}
+              value={tagline}
+              onChange={(event) => setTagline(event.target.value)}
+              maxLength={80}
+              hint={t('business.tagline.hint')}
             />
-            <Input
-              label={t('importer.website')}
-              value={website}
-              onChange={(event) => setWebsite(event.target.value)}
-              disabled={locked}
-              placeholder={t('common.placeholder.url')}
-            />
-          </div>
-          <div className="space-y-1">
-            <Textarea
-              label={t('importer.notes')}
-              value={notes}
-              onChange={(event) => {
-                setNotes(event.target.value);
-                setFieldErrors((prev) => ({ ...prev, notes: '' }));
-              }}
-              disabled={locked}
-              required
-              error={fieldErrors.notes}
-              rows={3}
-              maxLength={2000}
-            />
-            <p className="text-xs text-gray-500">{t('importer.notesHint')}</p>
-          </div>
-          <div className="space-y-3 border-t border-gray-100 pt-4">
-            <h3 className="text-sm font-semibold text-gray-900">{t('business.contactPerson')}</h3>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <Input
-                label={t('auth.name.first')}
-                value={firstName}
-                onChange={(event) => {
-                  setFirstName(event.target.value);
-                  setFieldErrors((prev) => ({ ...prev, firstName: '' }));
-                }}
-                disabled={locked}
-                required
-                error={fieldErrors.firstName}
+                label={t('business.taxId')}
+                value={taxId}
+                onChange={(event) => setTaxId(event.target.value)}
               />
               <Input
-                label={t('auth.name.last')}
-                value={lastName}
-                onChange={(event) => {
-                  setLastName(event.target.value);
-                  setFieldErrors((prev) => ({ ...prev, lastName: '' }));
-                }}
-                disabled={locked}
-                required
-                error={fieldErrors.lastName}
-              />
-              <Input
-                label={t('auth.email')}
-                type="email"
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  setFieldErrors((prev) => ({ ...prev, email: '' }));
-                }}
-                disabled={locked}
-                required
-                error={fieldErrors.email}
-              />
-              <Input
-                label={t('importer.whatsapp')}
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel-national"
-                placeholder={t('auth.phone.placeholder')}
-                hint={t('importer.whatsappHint')}
-                value={formatAzPhoneDisplay(whatsapp)}
-                onChange={(event) => {
-                  setWhatsapp(parseAzPhoneInput(event.target.value));
-                  setFieldErrors((prev) => ({ ...prev, whatsapp: '' }));
-                }}
-                disabled={locked}
-                required
-                error={fieldErrors.whatsapp}
+                label={t('business.address')}
+                value={address}
+                onChange={(event) => setAddress(event.target.value)}
               />
             </div>
-          </div>
-          {!locked && (
-            <Button type="button" onClick={() => void submit()} isLoading={status === AsyncStatus.LOADING}>
-              {t('importer.submit')}
+
+            <Input
+              label={t('business.whatsapp')}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
+              placeholder={t('auth.phone.placeholder')}
+              hint={t('business.whatsappHint')}
+              value={formatAzPhoneDisplay(whatsapp)}
+              onChange={(event) => {
+                setWhatsapp(parseAzPhoneInput(event.target.value));
+                setFieldErrors((prev) => ({ ...prev, whatsapp: '' }));
+              }}
+              error={fieldErrors.whatsapp}
+            />
+
+            <div className="space-y-2 border-t border-gray-100 pt-4">
+              <Checkbox
+                checked={officialRequested}
+                onChange={(event) => {
+                  setOfficialRequested(event.target.checked);
+                  if (!event.target.checked) setMakes([]);
+                }}
+                label={t('business.official.checkbox')}
+              />
+              <p className="text-xs text-gray-500">{t('business.official.hint')}</p>
+              {officialRequested ? (
+                <MakeMultiChipPicker
+                  value={makes}
+                  onChange={setMakes}
+                  label={t('business.official.makes')}
+                  hint={t('business.official.makesHint')}
+                />
+              ) : null}
+            </div>
+
+            <Button type="button" onClick={submit} isLoading={status === AsyncStatus.LOADING}>
+              {t('business.submit')}
             </Button>
-          )}
-        </CardBody>
-      </Card>
+          </CardBody>
+        </Card>
+      )}
+
+      <BusinessApplicationOtpModal
+        open={showOtpGate}
+        onClose={() => setShowOtpGate(false)}
+        onVerified={handleOtpVerified}
+        submitting={status === AsyncStatus.LOADING}
+      />
     </div>
   );
 }

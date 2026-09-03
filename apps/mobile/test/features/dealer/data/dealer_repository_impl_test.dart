@@ -40,27 +40,10 @@ void main() {
       expect(profile.companyName, 'Avtoline Motors MMC');
       expect(profile.tagline, 'Avtomobil lizinqi');
       expect(profile.businessType, 'SHOWROOM');
-      expect(profile.isImporter, isFalse);
       expect(profile.slug, 'avtoline-motors');
       expect(profile.verified, isTrue);
       expect(profile.officialRepresentative, isTrue);
       expect(profile.activeListingCount, 8);
-    });
-
-    test('an IMPORTER businessType is exposed via isImporter', () async {
-      final remote = _FakeDealerRemote(
-        profile: MobileDealerProfileResponse(
-          id: 8,
-          companyName: 'Global Import',
-          businessType: 'IMPORTER',
-          slug: 'global-import',
-        ),
-      );
-      final repository = DealerRepositoryImpl(remote, const FailureMapper());
-
-      final result = await repository.getProfile('global-import');
-
-      expect((result as Success).value.isImporter, isTrue);
     });
 
     test('maps transport errors to typed failures', () async {

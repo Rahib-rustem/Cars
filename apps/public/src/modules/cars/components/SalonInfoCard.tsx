@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { BuildingIcon, ChevronRightIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
-import { ListingImage } from '@/shared/components/ListingImage';
+import { ChevronRightIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
+import { DealerLogo } from '@/modules/dealers/components/DealerLogo';
 import type { getServerT } from '@/shared/i18n/getServerT';
 
 interface SalonInfoCardDealer {
@@ -26,8 +26,8 @@ interface Props {
 }
 
 /** Dealer identity on listing detail. Official is per listing make (grant),
- *  independent of whether the dealer has a physical salon. Legacy importer
- *  rows stay compact (no hours / about) because they never filled a salon profile. */
+ *  independent of whether the dealer has a physical salon. Dealers that never
+ *  filled a salon profile stay compact (no hours / about). */
 export function SalonInfoCard({ dealer, official, t, actions }: Props) {
   const location = [dealer.address, dealer.city].filter(Boolean).join(', ');
   const showOfficial = official;
@@ -41,19 +41,11 @@ export function SalonInfoCard({ dealer, official, t, actions }: Props) {
   return (
     <section className="rounded-2xl border border-gray-200/90 bg-white p-4 shadow-sm sm:p-5">
       <Link href={`/avtosalonlar/${dealer.slug}`} className="flex min-w-0 items-start gap-3.5 sm:items-center">
-        <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-gray-50/80 shadow-xs sm:h-16 sm:w-16">
-          {dealer.logoUrl ? (
-            <ListingImage
-              src={dealer.logoUrl}
-              alt={dealer.companyName}
-              fill
-              className="object-contain p-1.5"
-              sizes="64px"
-            />
-          ) : (
-            <BuildingIcon size={26} className="text-gray-300" />
-          )}
-        </div>
+        <DealerLogo
+          url={dealer.logoUrl}
+          name={dealer.companyName}
+          className="h-14 w-14 shrink-0 rounded-xl border border-gray-100 text-lg shadow-xs sm:h-16 sm:w-16 sm:text-xl"
+        />
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">

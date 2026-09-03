@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/core/config/app_environment.dart';
+import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
@@ -59,44 +61,103 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets(
-    'an anonymous caller sees a sign-in prompt instead of the form — the '
-    'application endpoint requires an authenticated session',
-    (tester) async {
-      tester.view.physicalSize = const Size(400, 2400);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+  Future<void> pumpGuest(
+    WidgetTester tester, {
+    required BusinessApplicationRepository repository,
+    AuthRepository auth = const _FakeAuth(),
+  }) async {
+    tester.view.physicalSize = const Size(400, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            businessApplicationRepositoryProvider.overrideWithValue(
-              _FakeRepository(),
-            ),
-            catalogRepositoryProvider.overrideWithValue(const _FakeCatalog()),
-            // Never authenticated() — stays at the default `restoring`
-            // status, which the screen's gate treats the same as
-            // unauthenticated. Its AuthRepository is never touched: this
-            // controller's restore() is only invoked elsewhere, not from
-            // this screen.
-            sessionControllerProvider.overrideWith(
-              (ref) => SessionController(_UnusedAuthRepository()),
-            ),
-          ],
-          child: MaterialApp(
-            locale: const Locale('az'),
-            theme: AppTheme.light(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const BusinessApplicationScreen(),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          businessApplicationRepositoryProvider.overrideWithValue(repository),
+          catalogRepositoryProvider.overrideWithValue(const _FakeCatalog()),
+          authRepositoryProvider.overrideWithValue(auth),
+          appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
+          // Never authenticated() — a guest opening the form straight from
+          // the Avto xidmətlər banner.
+          sessionControllerProvider.overrideWith(
+            (ref) => SessionController(auth),
           ),
+        ],
+        child: MaterialApp(
+          locale: const Locale('az'),
+          theme: AppTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const BusinessApplicationScreen(),
         ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'a guest opens the form directly — no sign-in wall — with a hint that the '
+    'phone is confirmed via OTP at submit',
+    (tester) async {
+      await pumpGuest(tester, repository: _FakeRepository());
+
+      expect(find.text('Şirkət adı'), findsOneWidget);
+      expect(find.text('Müraciət edən şəxsin adı'), findsOneWidget);
+      expect(
+        find.textContaining('SMS kodu ilə təsdiqləyəcəksiniz'),
+        findsOneWidget,
+      );
+      expect(find.text('Daxil ol'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'a guest fills the form, confirms a number via inline OTP at submit, and '
+    'the application is posted on the fresh session',
+    (tester) async {
+      final repo = _FakeRepository();
+      await pumpGuest(tester, repository: repo);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Müraciət edən şəxsin adı'),
+        'Rəşad Məmmədov',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Şirkət adı'),
+        'Test Salon MMC',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'WhatsApp nömrəsi'),
+        '+994505556677',
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Daxil ol'), findsOneWidget);
-      expect(find.text('Şirkət adı'), findsNothing);
+      await tester.tap(find.widgetWithText(FilledButton, 'Müraciəti göndər'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      // The OTP sheet, not a posted application.
+      expect(repo.lastDraft, isNull);
+      expect(find.text('Mobil nömrənizi daxil edin'), findsOneWidget);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Mobil nömrə'),
+        '+994505556677',
+      );
+      await tester.tap(find.text('Kodu göndər'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.enterText(
+        find.widgetWithText(TextFormField, '6 rəqəmli kod'),
+        '123456',
+      );
+      await tester.tap(find.text('Təsdiqlə'));
+      await tester.pumpAndSettle();
+
+      expect(repo.lastDraft, isNotNull);
+      expect(repo.lastDraft!.companyName, 'Test Salon MMC');
+      expect(repo.lastDraft!.applicantName, 'Rəşad Məmmədov');
     },
   );
 
@@ -143,7 +204,7 @@ void main() {
   );
 
   testWidgets(
-    'the importer makes picker shows placeholder pills, not a thin '
+    'the distributor makes picker shows placeholder pills, not a thin '
     'progress bar, while the make list loads — a bare LinearProgressIndicator '
     'reserved too little height and the Documents section below it jumped',
     (tester) async {
@@ -177,13 +238,9 @@ void main() {
       await pump(tester, repository: _FakeRepository());
 
       expect(find.text('Şirkət adı'), findsOneWidget);
-      expect(
-        find.text('Rəsmi diler deyilsinizsə qutunu boş buraxın.'),
-        findsOneWidget,
-      );
-      expect(find.text('Fəaliyyət növü'), findsOneWidget);
-      expect(find.text('Fiziki salonum var'), findsOneWidget);
-      expect(find.text('Fiziki salonum yoxdur'), findsOneWidget);
+      expect(find.text('Müraciət edən şəxsin adı'), findsOneWidget);
+      expect(find.text('Qısa təsvir'), findsOneWidget);
+      expect(find.text('Fiziki salonum var'), findsNothing);
       expect(find.text('Rəsmi diler kimi müraciət et'), findsOneWidget);
       final submitButton = tester.widget<FilledButton>(
         find.widgetWithText(FilledButton, 'Müraciəti göndər'),
@@ -220,7 +277,6 @@ void main() {
         repository: _FakeRepository(
           existing: const BusinessApplication(
             companyName: 'Avtoline Motors',
-            businessType: BusinessType.showroom,
             status: BusinessApplicationStatus.pending,
           ),
         ),
@@ -241,7 +297,6 @@ void main() {
         repository: _FakeRepository(
           existing: const BusinessApplication(
             companyName: 'Avtoline Motors',
-            businessType: BusinessType.showroom,
             status: BusinessApplicationStatus.rejected,
             reviewNote: 'Sənədlər natamamdır.',
           ),
@@ -276,14 +331,8 @@ void main() {
         tester.element(find.byType(BusinessApplicationScreen)),
       ).read(businessApplicationControllerProvider);
       controller
-        ..firstName = 'Rahib'
-        ..lastName = 'Rustemzade'
-        ..email = 'rahib@example.com'
-        ..companyName = 'Avtoline Motors'
-        ..taxId = '1234567890'
-        ..notes = 'Salon proqramına qoşulmaq istəyirik.'
-        ..operatesSalon = true
-        ..whatsapp = '+994501234567';
+        ..applicantName = 'Rəşad Məmmədov'
+        ..companyName = 'Avtoline Motors';
       await controller.submit();
       await tester.pumpAndSettle();
 
@@ -394,6 +443,7 @@ final class _FakeRepository implements BusinessApplicationRepository {
 
   final BusinessApplication? existing;
   final AppFailure? submitFailure;
+  BusinessApplicationDraft? lastDraft;
 
   @override
   Future<Result<BusinessApplication?>> getApplication() async =>
@@ -403,15 +453,45 @@ final class _FakeRepository implements BusinessApplicationRepository {
   Future<Result<BusinessApplication>> submit(
     BusinessApplicationDraft draft,
   ) async {
+    lastDraft = draft;
     if (submitFailure != null) return Failure(submitFailure!);
     return Success(
       BusinessApplication(
         companyName: draft.companyName,
-        businessType: draft.businessType,
         status: BusinessApplicationStatus.pending,
       ),
     );
   }
+}
+
+/// Guest OTP round-trip for the inline sheet — any code verifies.
+final class _FakeAuth implements AuthRepository {
+  const _FakeAuth();
+
+  @override
+  Future<Result<String?>> sendOtp(String phone) async => const Success(null);
+
+  @override
+  Future<Result<AuthUser>> verifyOtp({
+    required String phone,
+    required String code,
+  }) async => Success(AuthUser(id: 42, phone: phone));
+
+  @override
+  Future<Result<AuthUser?>> restoreSession() async => const Success(null);
+
+  @override
+  Future<Result<AuthUser>> validateSession() =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<void>> logout() async => const Success(null);
+
+  @override
+  Future<Result<void>> logoutAll() async => const Success(null);
+
+  @override
+  Future<void> clearLocalSession() async {}
 }
 
 /// The session is already authenticated at construction, so none of these

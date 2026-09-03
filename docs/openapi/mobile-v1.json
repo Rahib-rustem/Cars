@@ -19,6 +19,9 @@
     "name" : "Mobile media",
     "description" : "Authenticated presign, direct PUT, and confirmation contract"
   }, {
+    "name" : "Mobile dealer",
+    "description" : "Business (Avtosalon) application and public profile"
+  }, {
     "name" : "Mobile dealer salon",
     "description" : "Salon profile (verification) draft/submit/activate"
   }, {
@@ -27,9 +30,6 @@
   }, {
     "name" : "Mobile devices",
     "description" : "Authenticated push subscription lifecycle"
-  }, {
-    "name" : "Mobile dealer",
-    "description" : "Business (Showroom/Importer) application and public profile"
   }, {
     "name" : "Mobile bootstrap",
     "description" : "Version gate and maintenance state before authentication"
@@ -653,17 +653,17 @@
         } ]
       }
     },
-    "/api/mobile/v1/dealer/me/importer-application" : {
+    "/api/mobile/v1/dealer/me/business-application" : {
       "get" : {
         "tags" : [ "Mobile dealer" ],
-        "operationId" : "getImporterApplication",
+        "operationId" : "getBusinessApplication",
         "responses" : {
           "200" : {
             "description" : "OK",
             "content" : {
               "*/*" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/ImporterApplicationResponse"
+                  "$ref" : "#/components/schemas/BusinessApplicationResponse"
                 }
               }
             }
@@ -675,12 +675,12 @@
       },
       "post" : {
         "tags" : [ "Mobile dealer" ],
-        "operationId" : "submitImporterApplication",
+        "operationId" : "submitBusinessApplication",
         "requestBody" : {
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/ImporterApplicationRequest"
+                "$ref" : "#/components/schemas/BusinessApplicationRequest"
               }
             }
           },
@@ -692,7 +692,7 @@
             "content" : {
               "*/*" : {
                 "schema" : {
-                  "$ref" : "#/components/schemas/ImporterApplicationResponse"
+                  "$ref" : "#/components/schemas/BusinessApplicationResponse"
                 }
               }
             }
@@ -2724,7 +2724,7 @@
           },
           "businessType" : {
             "type" : "string",
-            "enum" : [ "SHOWROOM", "IMPORTER" ]
+            "enum" : [ "SHOWROOM" ]
           },
           "slug" : {
             "type" : "string"
@@ -2896,7 +2896,7 @@
           },
           "businessType" : {
             "type" : "string",
-            "enum" : [ "SHOWROOM", "IMPORTER" ]
+            "enum" : [ "SHOWROOM" ]
           },
           "dealerVerified" : {
             "type" : "boolean"
@@ -3130,8 +3130,8 @@
           }
         }
       },
-      "ImporterApplicationRequest" : {
-        "required" : [ "companyName", "email", "firstName", "lastName", "notes", "taxId", "whatsapp" ],
+      "BusinessApplicationRequest" : {
+        "required" : [ "companyName" ],
         "type" : "object",
         "properties" : {
           "firstName" : {
@@ -3146,6 +3146,11 @@
           },
           "email" : {
             "maxLength" : 255,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "applicantName" : {
+            "maxLength" : 150,
             "minLength" : 0,
             "type" : "string"
           },
@@ -3169,14 +3174,15 @@
             "minLength" : 0,
             "type" : "string"
           },
+          "tagline" : {
+            "maxLength" : 80,
+            "minLength" : 0,
+            "type" : "string"
+          },
           "notes" : {
             "maxLength" : 2000,
             "minLength" : 0,
             "type" : "string"
-          },
-          "businessType" : {
-            "type" : "string",
-            "enum" : [ "SHOWROOM", "IMPORTER" ]
           },
           "makes" : {
             "type" : "array",
@@ -3197,18 +3203,14 @@
           "officialRequested" : {
             "type" : "boolean"
           },
-          "operatesSalon" : {
-            "type" : "boolean"
-          },
           "whatsapp" : {
             "maxLength" : 20,
             "minLength" : 0,
-            "pattern" : "^(\\+?994|0)?(50|51|55|70|77|99)\\d{7}$",
             "type" : "string"
           }
         }
       },
-      "ImporterApplicationResponse" : {
+      "BusinessApplicationResponse" : {
         "type" : "object",
         "properties" : {
           "id" : {
@@ -3237,6 +3239,9 @@
           "website" : {
             "type" : "string"
           },
+          "tagline" : {
+            "type" : "string"
+          },
           "contactPersonName" : {
             "type" : "string"
           },
@@ -3245,7 +3250,7 @@
           },
           "businessType" : {
             "type" : "string",
-            "enum" : [ "SHOWROOM", "IMPORTER" ]
+            "enum" : [ "SHOWROOM" ]
           },
           "makes" : {
             "type" : "array",
@@ -3542,7 +3547,7 @@
         "properties" : {
           "sellerType" : {
             "type" : "string",
-            "enum" : [ "PERSONAL", "SHOWROOM", "IMPORTER" ]
+            "enum" : [ "PERSONAL", "SHOWROOM" ]
           },
           "listingCreationAllowed" : {
             "type" : "boolean"
@@ -3913,13 +3918,26 @@
       "PageMobileDashboardListingResponse" : {
         "type" : "object",
         "properties" : {
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
           },
-          "totalElements" : {
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "numberOfElements" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
           },
           "size" : {
             "type" : "integer",
@@ -3938,19 +3956,6 @@
           "sort" : {
             "$ref" : "#/components/schemas/SortObject"
           },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "first" : {
-            "type" : "boolean"
-          },
-          "last" : {
-            "type" : "boolean"
-          },
           "empty" : {
             "type" : "boolean"
           }
@@ -3959,13 +3964,6 @@
       "PageableObject" : {
         "type" : "object",
         "properties" : {
-          "offset" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "sort" : {
-            "$ref" : "#/components/schemas/SortObject"
-          },
           "paged" : {
             "type" : "boolean"
           },
@@ -3979,19 +3977,26 @@
           },
           "unpaged" : {
             "type" : "boolean"
+          },
+          "offset" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "sort" : {
+            "$ref" : "#/components/schemas/SortObject"
           }
         }
       },
       "SortObject" : {
         "type" : "object",
         "properties" : {
-          "empty" : {
-            "type" : "boolean"
-          },
           "sorted" : {
             "type" : "boolean"
           },
           "unsorted" : {
+            "type" : "boolean"
+          },
+          "empty" : {
             "type" : "boolean"
           }
         }
@@ -4056,13 +4061,26 @@
       "PageDashboardInquiryResponse" : {
         "type" : "object",
         "properties" : {
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
           },
-          "totalElements" : {
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "numberOfElements" : {
             "type" : "integer",
-            "format" : "int64"
+            "format" : "int32"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
           },
           "size" : {
             "type" : "integer",
@@ -4080,19 +4098,6 @@
           },
           "sort" : {
             "$ref" : "#/components/schemas/SortObject"
-          },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "first" : {
-            "type" : "boolean"
-          },
-          "last" : {
-            "type" : "boolean"
           },
           "empty" : {
             "type" : "boolean"

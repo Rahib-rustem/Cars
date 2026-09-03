@@ -30,7 +30,6 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
     unseenBusinessApplications,
     unseenSalonReviews,
     unseenShowroomDealers,
-    unseenImporterDealers,
   } = useSidebarPendingCounts();
   const location = useLocation();
   const onContentSection = isContentAdminPath(location.pathname);
@@ -101,11 +100,6 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
                   {unseenSalonReviews + unseenShowroomDealers > 99
                     ? '99+'
                     : unseenSalonReviews + unseenShowroomDealers}
-                </span>
-              )}
-              {to === '/idxalcilar' && unseenImporterDealers > 0 && (
-                <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
-                  {unseenImporterDealers > 99 ? '99+' : unseenImporterDealers}
                 </span>
               )}
             </NavLink>

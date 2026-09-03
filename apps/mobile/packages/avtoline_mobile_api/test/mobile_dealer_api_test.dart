@@ -6,6 +6,11 @@ void main() {
   final instance = AvtolineMobileApi().getMobileDealerApi();
 
   group(MobileDealerApi, () {
+    //Future<BusinessApplicationResponse> getBusinessApplication() async
+    test('test getBusinessApplication', () async {
+      // TODO
+    });
+
     //Future<MobileCatalogPageResponse> getDealerListings(int dealerId, Pageable pageable) async
     test('test getDealerListings', () async {
       // TODO
@@ -16,18 +21,13 @@ void main() {
       // TODO
     });
 
-    //Future<ImporterApplicationResponse> getImporterApplication() async
-    test('test getImporterApplication', () async {
-      // TODO
-    });
-
     //Future<MobileDealerProfileResponse> getProfile(String slug) async
     test('test getProfile', () async {
       // TODO
     });
 
-    //Future<ImporterApplicationResponse> submitImporterApplication(ImporterApplicationRequest importerApplicationRequest) async
-    test('test submitImporterApplication', () async {
+    //Future<BusinessApplicationResponse> submitBusinessApplication(BusinessApplicationRequest businessApplicationRequest) async
+    test('test submitBusinessApplication', () async {
       // TODO
     });
   });

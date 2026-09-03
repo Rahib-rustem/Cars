@@ -163,62 +163,60 @@ export async function authenticateFreshBuyer(page: Page): Promise<{ local: strin
     }
     const me = await meRes.json() as { role?: string };
     if (me.role === 'DEALER') continue;
-    const appRes = await page.request.get('/api/dealers/me/importer-application');
+    const appRes = await page.request.get('/api/dealers/me/business-application');
     if (appRes.status() === 204) return { local, e164: phone };
     if (appRes.ok()) continue;
-    throw new Error(`importer-application GET failed (${appRes.status()}): ${await appRes.text()}`);
+    throw new Error(`business-application GET failed (${appRes.status()}): ${await appRes.text()}`);
   }
   throw new Error('Could not allocate a fresh buyer phone after 12 attempts');
 }
 
 export interface ApplicationInput {
-  type: 'SHOWROOM' | 'IMPORTER';
-  operatesSalon?: boolean;
   companyName: string;
-  taxId: string;
-  notes: string;
+  /** Single "Ad Soyad" field. Defaults to a stable test name. */
+  applicantName?: string;
+  taxId?: string;
+  tagline?: string;
   makes?: string[];
   official?: boolean;
   whatsapp?: string;
-  firstName: string;
-  lastName: string;
-  email: string;
+  /** @deprecated v1 fields — ignored by the v2 form, kept so old call sites still type-check. */
+  type?: 'SHOWROOM' | 'IMPORTER';
+  operatesSalon?: boolean;
+  notes?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
 }
 
-/** Drives the real /account/business form end to end (official checkbox, required fields,
- * WhatsApp) and submits. Assumes an already-authenticated buyer session. */
+/** Drives the real /avtosalonlar/qosul form end to end (short v2 form: activity select,
+ * applicant name, company name, optional VÖEN/subtitle/WhatsApp, official checkbox + makes)
+ * and submits. Assumes an already-authenticated buyer session. */
 export async function submitBusinessApplication(page: Page, input: ApplicationInput): Promise<void> {
-  await page.goto('/account/business');
-  // AccountShell renders the page h1 immediately; the form lives in the embedded view and
-  // only appears after GET /importer-application. Wait for a real field, not the title.
-  await expect(page.getByLabel('Şirkət adı')).toBeVisible({ timeout: 30000 });
+  await page.goto('/avtosalonlar/qosul');
+  // The form only appears after GET /business-application — wait for a real field, not the title.
+  await expect(page.getByLabel(/^Müraciət edən şəxsin adı/)).toBeVisible({ timeout: 30000 });
   await expect(page.getByRole('button', { name: 'Müraciəti göndər' })).toBeVisible({ timeout: 15000 });
 
-  const physicalSalon = input.operatesSalon ?? input.type !== 'IMPORTER';
-  await page.getByLabel(physicalSalon ? 'Fiziki salonum var' : 'Fiziki salonum yoxdur').click();
+  const applicantName = input.applicantName
+    || [input.firstName, input.lastName].filter(Boolean).join(' ').trim()
+    || 'Rauf Test';
+  await page.getByLabel(/^Müraciət edən şəxsin adı/).fill(applicantName);
+  await page.getByLabel(/^Şirkət adı/).fill(input.companyName);
+  if (input.tagline) await page.getByLabel(/^Qısa təsvir/).fill(input.tagline);
+  if (input.taxId) await page.getByLabel(/^VÖEN/).fill(input.taxId);
+  if (input.whatsapp) await page.getByLabel(/WhatsApp/).fill(input.whatsapp);
 
-  await page.getByLabel('Şirkət adı').fill(input.companyName);
-  await page.getByLabel('VÖEN').fill(input.taxId);
-  await page.getByLabel('Şirkət haqqında').fill(input.notes);
-
-  const pickOfficialMakes = input.official || Boolean(input.makes?.length);
-  if (pickOfficialMakes) {
+  if (input.official || input.makes?.length) {
     await page.getByLabel('Rəsmi diler kimi müraciət et').click();
     if (input.makes?.length) {
-      const makeInput = page.getByRole('combobox');
+      const makeInput = page.getByRole('combobox').last();
       for (const make of input.makes) {
         await makeInput.fill(make);
         await page.getByRole('button', { name: make, exact: true }).first().click();
       }
     }
   }
-
-  // Required-field labels render with a trailing "*" (see Input.tsx) — match either way
-  // rather than hardcoding it, and exact-anchor so "Ad" doesn't also match "Şirkət adı"/"Soyad".
-  await page.getByLabel(/^Ad\*?$/).fill(input.firstName);
-  await page.getByLabel(/^Soyad\*?$/).fill(input.lastName);
-  await page.getByLabel(/^E-poçt\*?$/).fill(input.email);
-  await page.getByLabel(/WhatsApp/).fill(input.whatsapp ?? '050 123 45 67');
 
   await page.getByRole('button', { name: 'Müraciəti göndər' }).click();
   // "Müraciət göndərilib" is a <p>, not a heading — see BusinessApplicationView's StatusPanel.
@@ -276,16 +274,20 @@ export async function expectOfficialGrants(
   }
 }
 
-/** Reloads the buyer/dealer page so it re-fetches application status (approval happened in a
- * separate admin browser context — this page has no live push/poll for that). */
+/**
+ * Reloads the applicant page so it re-fetches the approved status (approval happens in a
+ * separate admin browser context). Single-stage: approval takes the salon live, so the only
+ * post-approval destination is the dashboard. `_ignored` args are kept for call-site
+ * compatibility.
+ */
 export async function refreshAndSeeApproved(
   page: Page,
-  ctaName: string,
-  destination: 'salon' | 'dashboard' = 'salon',
+  _ctaName?: string,
+  _destination?: 'salon' | 'dashboard',
 ): Promise<void> {
   await expect(async () => {
-    const appRes = await page.request.get('/api/dealers/me/importer-application');
-    expect(appRes.ok(), `importer-application ${appRes.status()}: ${await appRes.text()}`).toBeTruthy();
+    const appRes = await page.request.get('/api/dealers/me/business-application');
+    expect(appRes.ok(), `business-application ${appRes.status()}: ${await appRes.text()}`).toBeTruthy();
     const app = await appRes.json() as { status?: string };
     expect(app.status, `application status ${app.status}`).toBe('APPROVED');
   }).toPass({ timeout: 20000 });
@@ -317,22 +319,15 @@ export async function refreshAndSeeApproved(
     }));
   }, me);
 
-  const destUrl = destination === 'dashboard' ? '/dashboard' : '/dashboard/verification';
-  await page.goto('/account/business', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('link', { name: ctaName })).toBeVisible({ timeout: 20000 });
-  await expect(page.getByRole('link', { name: ctaName })).toHaveAttribute(
-    'href',
-    destUrl,
-  );
-  // Click can bounce on a stale BUYER JWT even after /auth/me; the destination is what
-  // the rest of the flow needs, and the CTA href is already asserted above.
-  await page.goto(destUrl, { waitUntil: 'domcontentloaded' });
-  if (destination === 'dashboard') {
-    await expect(page).toHaveURL(/\/dashboard(?:\/)?(?:\?|$)/, { timeout: 15000 });
-    return;
-  }
-  await expect(page).toHaveURL(/\/dashboard\/verification/, { timeout: 15000 });
-  await expect(page.getByLabel('Şirkət adı')).toBeVisible({ timeout: 30000 });
+  await page.goto('/avtosalonlar/qosul', { waitUntil: 'domcontentloaded' });
+  // Approved panel CTA → dashboard (single-stage: the salon is already live).
+  const cta = page.getByRole('link', { name: 'İdarəetmə panelinə keç' });
+  await expect(cta).toBeVisible({ timeout: 20000 });
+  await expect(cta).toHaveAttribute('href', '/dashboard');
+
+  // Click can bounce on a stale BUYER JWT even after /auth/me; the destination is what matters.
+  await page.goto('/dashboard', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveURL(/\/dashboard(?:\/)?(?:\?|$)/, { timeout: 15000 });
 }
 
 export interface SalonProfileInput {
@@ -438,9 +433,10 @@ export async function adminApproveListing(adminPage: Page, listingId: number): P
   throw new Error(`approve listing ${listingId} failed (${res.status()}): ${body}`);
 }
 
-/** Admin: grants + activates an ORDER_LISTING brand authorization for a make on a Showroom
- * dealer — the manual step a Salon needs for Sifarişlə eligibility (an Importer gets this
- * auto-granted on approval instead, see ImporterApplicationService.approve()). */
+/** Admin: grants + activates an ORDER_LISTING brand authorization for a make on a dealer.
+ * (Sifarişlə is a per-listing choice for any live dealer now; OFFICIAL_REPRESENTATIVE grants
+ * are auto-created on approval when the applicant ticks "Rəsmi nümayəndə" — see
+ * BusinessApplicationService.approve().) */
 export async function adminGrantOrderListing(adminPage: Page, companyName: string, make: string): Promise<void> {
   await adminPage.goto('/avtosalonlar');
   await adminPage.getByPlaceholder(/[Aa]xtar/).fill(companyName);

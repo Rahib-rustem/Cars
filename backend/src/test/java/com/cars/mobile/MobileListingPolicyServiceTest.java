@@ -32,10 +32,10 @@ class MobileListingPolicyServiceTest {
     }
 
     @Test
-    void nonSalonDealerDoesNotRequireOrderListing() {
-        var response = service.getPolicy(businessUser(2L, DealerBusinessType.IMPORTER));
+    void businessDealerNeverRequiresOrderListing() {
+        var response = service.getPolicy(businessUser(2L, DealerBusinessType.SHOWROOM));
 
-        assertEquals(MobileListingPolicyResponse.SellerType.IMPORTER, response.sellerType());
+        assertEquals(MobileListingPolicyResponse.SellerType.SHOWROOM, response.sellerType());
         assertTrue(response.listingCreationAllowed());
         assertFalse(response.orderListingRequired());
         assertTrue(response.eligibleOrderMakes().isEmpty());
@@ -43,10 +43,10 @@ class MobileListingPolicyServiceTest {
     }
 
     @Test
-    void nonSalonDealerCanStillCreateWhenOrderFeatureIsUnavailable() {
+    void businessDealerCanStillCreateWhenOrderFeatureIsUnavailable() {
         ReflectionTestUtils.setField(service, "orderListingsEnabled", false);
 
-        var response = service.getPolicy(businessUser(3L, DealerBusinessType.IMPORTER));
+        var response = service.getPolicy(businessUser(3L, DealerBusinessType.SHOWROOM));
 
         assertTrue(response.listingCreationAllowed());
         assertFalse(response.orderListingsEnabled());

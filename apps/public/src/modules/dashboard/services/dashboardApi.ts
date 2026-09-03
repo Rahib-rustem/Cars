@@ -4,7 +4,7 @@ import type {
   DealerProfileUpdate, CreateCarRequest,
   DealerVerificationRequest, DealerVerificationStatus,
   DealerSalon, SalonProfileData,
-  ImporterApplication, DealerBusinessType,
+  BusinessApplication,
 } from '@cars/types';
 import type { DealerStats } from '@cars/types';
 
@@ -100,31 +100,29 @@ export const dashboardApi = {
     return apiClient.get<string[]>('/dealers/me/order-eligible-makes').then((r) => r.data);
   },
 
-  getImporterApplication(): Promise<ImporterApplication | null> {
+  getBusinessApplication(): Promise<BusinessApplication | null> {
     return apiClient
-      .get<ImporterApplication>('/dealers/me/importer-application', {
+      .get<BusinessApplication>('/dealers/me/business-application', {
         validateStatus: (status) => status === 200 || status === 204,
       })
       .then((response) => (response.status === 204 ? null : response.data));
   },
 
   submitBusinessApplication(data: {
-    firstName: string;
-    lastName: string;
-    email: string;
+    /** Single "Ad Soyad" field — written to the account on submit. */
+    applicantName: string;
     companyName: string;
-    taxId: string;
+    /** One-line activity subtitle. */
+    tagline?: string;
+    taxId?: string;
+    address?: string;
     website?: string;
-    /** "About the company" — required, so admin knows who they're approving. */
-    notes: string;
-    businessType: DealerBusinessType;
     officialRequested?: boolean;
-    operatesSalon: boolean;
+    /** Full brand list when officialRequested (Distributor); otherwise empty. */
     makes: string[];
-    whatsapp: string;
-    documents?: string[];
-  }): Promise<ImporterApplication> {
-    return apiClient.post<ImporterApplication>('/dealers/me/importer-application', data).then((r) => r.data);
+    whatsapp?: string;
+  }): Promise<BusinessApplication> {
+    return apiClient.post<BusinessApplication>('/dealers/me/business-application', data).then((r) => r.data);
   },
 
   saveSalonDraft(data: SalonProfileData): Promise<DealerSalon> {

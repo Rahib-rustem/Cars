@@ -18,7 +18,6 @@ export const CONTENT_NAV_ITEMS: ContentNavItem[] = [
   { pageId: 'faq', labelKey: 'admin.content.pages.faq', group: 'help', to: '/content/faq', publicPath: INFO_PAGE_PATHS.faq },
   { pageId: 'safety', labelKey: 'admin.content.pages.safety', group: 'help', to: '/content/safety', publicPath: INFO_PAGE_PATHS.safety },
   { pageId: 'dealers-help', labelKey: 'admin.content.pages.dealersHelp', group: 'help', to: '/content/dealers-help', publicPath: INFO_PAGE_PATHS['dealers-help'] },
-  { pageId: 'importer-help', labelKey: 'admin.content.pages.importerHelp', group: 'help', to: '/content/importer-help', publicPath: INFO_PAGE_PATHS['importer-help'] },
   { pageId: 'terms', labelKey: 'admin.content.pages.terms', group: 'legal', to: '/content/terms', publicPath: INFO_PAGE_PATHS.terms },
   { pageId: 'privacy', labelKey: 'admin.content.pages.privacy', group: 'legal', to: '/content/privacy', publicPath: INFO_PAGE_PATHS.privacy },
   { pageId: 'cookies', labelKey: 'admin.content.pages.cookies', group: 'legal', to: '/content/cookies', publicPath: INFO_PAGE_PATHS.cookies },

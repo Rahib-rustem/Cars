@@ -70,6 +70,15 @@ class HomeScreen extends ConsumerWidget {
                       label: Text(context.l10n.listingCreateTitle),
                     ),
                     const SizedBox(height: AppSpacing.sm),
+                    // The Avto xidmətlər hub — open to everyone, mirrors web's
+                    // navbar link. Profile also has a card for it.
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          const DealerDirectoryRoute().push<void>(context),
+                      icon: const Icon(Icons.storefront_outlined),
+                      label: Text(context.l10n.autoServicesTitle),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
                     if (session.status == SessionStatus.authenticated)
                       GridView.count(
                         crossAxisCount: 2,

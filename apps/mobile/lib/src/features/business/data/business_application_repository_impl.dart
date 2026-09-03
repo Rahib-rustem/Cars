@@ -32,20 +32,15 @@ final class BusinessApplicationRepositoryImpl
     BusinessApplicationDraft draft,
   ) async {
     try {
+      final whatsapp = draft.whatsapp.trim();
       final response = await _remote.submit(
-        firstName: draft.firstName.trim(),
-        lastName: draft.lastName.trim(),
-        email: draft.email.trim(),
+        applicantName: draft.applicantName.trim(),
         companyName: draft.companyName.trim(),
-        taxId: draft.taxId.trim(),
-        notes: draft.notes.trim(),
-        businessType: draft.businessType,
-        businessRegNo: draft.businessRegNo?.trim(),
-        website: draft.website?.trim(),
+        tagline: _blankToNull(draft.tagline),
+        taxId: _blankToNull(draft.taxId),
         officialRequested: draft.officialRequested,
-        operatesSalon: draft.operatesSalon,
         makes: draft.officialRequested ? draft.makes : const [],
-        whatsapp: normalizeAzPhone(draft.whatsapp),
+        whatsapp: whatsapp.isEmpty ? null : normalizeAzPhone(whatsapp),
       );
       return Success(_map(response));
     } on Object catch (error) {
@@ -53,32 +48,28 @@ final class BusinessApplicationRepositoryImpl
     }
   }
 
-  BusinessApplication _map(ImporterApplicationResponse source) =>
+  static String? _blankToNull(String value) =>
+      value.trim().isEmpty ? null : value.trim();
+
+  BusinessApplication _map(BusinessApplicationResponse source) =>
       BusinessApplication(
         companyName: source.companyName ?? '',
-        businessType:
-            source.businessType ==
-                ImporterApplicationResponseBusinessTypeEnum.IMPORTER
-            ? BusinessType.importer
-            : BusinessType.showroom,
         status: switch (source.status) {
-          ImporterApplicationResponseStatusEnum.APPROVED =>
+          BusinessApplicationResponseStatusEnum.APPROVED =>
             BusinessApplicationStatus.approved,
-          ImporterApplicationResponseStatusEnum.REJECTED =>
+          BusinessApplicationResponseStatusEnum.REJECTED =>
             BusinessApplicationStatus.rejected,
           _ => BusinessApplicationStatus.pending,
         },
+        tagline: source.tagline,
         taxId: source.taxId,
         businessRegNo: source.businessRegNo,
+        address: source.address,
         website: source.website,
         notes: source.notes,
-        makes: source.makes ?? const [],
+        makes: source.makes?.toList() ?? const [],
         officialRequested: source.officialRequested ?? false,
-        operatesSalon: source.operatesSalon ??
-            source.businessType !=
-                ImporterApplicationResponseBusinessTypeEnum.IMPORTER,
         whatsapp: source.whatsapp,
-        documents: source.documents ?? const [],
         reviewNote: source.reviewNote,
         reviewedAt: source.reviewedAt,
         createdAt: source.createdAt,

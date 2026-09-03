@@ -414,10 +414,7 @@ class _DealerContent extends StatelessWidget {
                     child: Text(profile.description!.trim()),
                   ),
               ],
-              // An importer has no physical showroom — address/hours would
-              // be misleading, matching the same rule the backend already
-              // applies to what counts as "active" for one at all.
-              if (!profile.isImporter) ...[
+              ...[
                 if (profile.address?.trim().isNotEmpty ??
                     false || (profile.city?.trim().isNotEmpty ?? false)) ...[
                   const SizedBox(height: AppSpacing.md),

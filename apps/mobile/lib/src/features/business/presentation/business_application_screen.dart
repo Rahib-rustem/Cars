@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
-import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
-import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/otp/widgets/inline_otp_sheet.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/business/presentation/business_application_controller.dart';
@@ -27,27 +26,39 @@ class _BusinessApplicationScreenState
     extends ConsumerState<BusinessApplicationScreen> {
   bool _showForm = false;
 
+  bool get _authenticated =>
+      ref.read(sessionControllerProvider).status ==
+      SessionStatus.authenticated;
+
   @override
-  Widget build(BuildContext context) {
-    final authenticated =
-        ref.watch(sessionControllerProvider).status ==
-        SessionStatus.authenticated;
-    if (!authenticated) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.l10n.businessTitle)),
-        body: SignInRequiredView(
-          onSignIn: () => const OtpRoute().push<void>(context),
-        ),
+  void initState() {
+    super.initState();
+    // A guest has no /dealers/me application yet — skip the load (it 401s) and go
+    // straight to a blank form; the phone is confirmed via OTP at submit.
+    if (_authenticated) {
+      Future<void>.microtask(
+        () => ref.read(businessApplicationControllerProvider).load(),
       );
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final controller = ref.watch(businessApplicationControllerProvider);
+    final authed =
+        ref.watch(sessionControllerProvider).status ==
+        SessionStatus.authenticated;
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.businessTitle)),
-      body: SafeArea(child: _body(context, controller)),
+      body: SafeArea(child: _body(context, controller, authed: authed)),
     );
   }
 
-  Widget _body(BuildContext context, BusinessApplicationController controller) {
+  Widget _body(
+    BuildContext context,
+    BusinessApplicationController controller, {
+    required bool authed,
+  }) {
     if (controller.loading) {
       return const _BusinessApplicationSkeleton();
     }
@@ -65,10 +76,14 @@ class _BusinessApplicationScreenState
         onReapply: () => setState(() => _showForm = true),
       );
     }
-    return _form(context, controller);
+    return _form(context, controller, authed: authed);
   }
 
-  Widget _form(BuildContext context, BusinessApplicationController controller) {
+  Widget _form(
+    BuildContext context,
+    BusinessApplicationController controller, {
+    required bool authed,
+  }) {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
@@ -84,34 +99,54 @@ class _BusinessApplicationScreenState
           ),
           const SizedBox(height: AppSpacing.md),
         ],
+        if (!authed) ...[
+          Card(
+            margin: EdgeInsets.zero,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Text(
+                context.l10n.businessPublishGuestHint,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
         Text(
           context.l10n.businessShowroomDesc,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: AppSpacing.md),
-        Text(
-          context.l10n.businessActivityLabel,
-          style: Theme.of(context).textTheme.titleSmall,
+        _field(
+          label: context.l10n.businessApplicantName,
+          initialValue: controller.applicantName,
+          onChanged: (value) => controller.applicantName = value,
         ),
-        const SizedBox(height: AppSpacing.xs),
-        RadioListTile<bool>(
-          value: true,
-          groupValue: controller.operatesSalon,
-          onChanged: (value) {
-            if (value != null) controller.setOperatesSalon(value);
-          },
-          title: Text(context.l10n.businessActivitySalon),
-          contentPadding: EdgeInsets.zero,
+        const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.businessCompanyName,
+          initialValue: controller.companyName,
+          onChanged: (value) => controller.companyName = value,
         ),
-        RadioListTile<bool>(
-          value: false,
-          groupValue: controller.operatesSalon,
-          onChanged: (value) {
-            if (value != null) controller.setOperatesSalon(value);
-          },
-          title: Text(context.l10n.businessActivityNoSalon),
-          subtitle: Text(context.l10n.businessActivityHint),
-          contentPadding: EdgeInsets.zero,
+        const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.businessTagline,
+          initialValue: controller.tagline,
+          maxLines: 2,
+          onChanged: (value) => controller.tagline = value,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.businessTaxId,
+          initialValue: controller.taxId,
+          onChanged: (value) => controller.taxId = value,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.businessWhatsapp,
+          initialValue: controller.whatsapp,
+          keyboardType: TextInputType.phone,
+          onChanged: (value) => controller.whatsapp = value,
         ),
         const SizedBox(height: AppSpacing.md),
         CheckboxListTile(
@@ -135,63 +170,6 @@ class _BusinessApplicationScreenState
             onToggle: controller.toggleMake,
           ),
         ],
-        _field(
-          label: context.l10n.profileFirstName,
-          initialValue: controller.firstName,
-          onChanged: (value) => controller.firstName = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.profileLastName,
-          initialValue: controller.lastName,
-          onChanged: (value) => controller.lastName = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.profileEmail,
-          initialValue: controller.email,
-          keyboardType: TextInputType.emailAddress,
-          onChanged: (value) => controller.email = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessWhatsapp,
-          initialValue: controller.whatsapp,
-          keyboardType: TextInputType.phone,
-          onChanged: (value) => controller.whatsapp = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessCompanyName,
-          initialValue: controller.companyName,
-          onChanged: (value) => controller.companyName = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessTaxId,
-          initialValue: controller.taxId,
-          onChanged: (value) => controller.taxId = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessRegNo,
-          initialValue: controller.businessRegNo,
-          onChanged: (value) => controller.businessRegNo = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessWebsite,
-          initialValue: controller.website,
-          keyboardType: TextInputType.url,
-          onChanged: (value) => controller.website = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessNotes,
-          initialValue: controller.notes,
-          maxLines: 4,
-          onChanged: (value) => controller.notes = value,
-        ),
         const SizedBox(height: AppSpacing.lg),
         FilledButton(
           onPressed: controller.canSubmit ? () => _submit(controller) : null,
@@ -216,17 +194,26 @@ class _BusinessApplicationScreenState
   );
 
   Future<void> _submit(BusinessApplicationController controller) async {
+    if (!_authenticated) {
+      // Confirm a mobile number via OTP first — it becomes the applicant's
+      // account, then the filled-in draft is posted on that fresh session
+      // (the form state on `controller` is preserved across this).
+      final ok = await InlineOtpSheet.show(
+        context,
+        prompt: context.l10n.businessOtpPrompt,
+      );
+      if (!ok || !mounted) return;
+    }
     final submitted = await controller.submit();
     if (submitted && mounted) setState(() => _showForm = false);
   }
 
   String _errorMessage(BuildContext context, AppFailure failure) =>
       switch (failure.code) {
-        'auth.email_in_use' => context.l10n.profileEmailInUse,
-        'validation.email' => context.l10n.profileEmailInvalid,
         'network.unavailable' => context.l10n.profileNetworkError,
         'dealer.already_has_business_type' =>
           context.l10n.businessAlreadyHasType,
+        'dealer.company_name_taken' => context.l10n.businessCompanyNameTaken,
         _ => context.l10n.businessSubmitError,
       };
 }

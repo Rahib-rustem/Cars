@@ -33,7 +33,6 @@ const azPathRedirects = [
   },
   { source: '/help/safety', destination: '/komek/alici-tehlukesizliyi', permanent: true },
   { source: '/help/dealers', destination: '/komek/avtosalonlar', permanent: true },
-  { source: '/help/importer', destination: '/komek/idxalcilar', permanent: true },
   { source: '/help/posting-rules', destination: '/sehifeler/qaydalar', permanent: true },
 
   { source: '/pages/terms-and-conditions', destination: '/sehifeler/istifade-shertleri', permanent: true },
@@ -70,7 +69,6 @@ const azPathRewrites = [
   { source: '/komek/tez-tez-verilen-suallar', destination: '/help/popular_questions' },
   { source: '/komek/alici-tehlukesizliyi', destination: '/help/safety' },
   { source: '/komek/avtosalonlar', destination: '/help/dealers' },
-  { source: '/komek/idxalcilar', destination: '/help/importer' },
   { source: '/sehifeler/istifade-shertleri', destination: '/pages/terms-and-conditions' },
   { source: '/sehifeler/mexfilik', destination: '/pages/privacy' },
   { source: '/sehifeler/qaydalar', destination: '/pages/rules' },

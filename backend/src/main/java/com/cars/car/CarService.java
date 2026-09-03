@@ -298,7 +298,7 @@ public class CarService {
         validateByOrderListing(request, dealer, byOrder);
         // A dealer's displayed name/phone are its verified identity, not free-text fields the
         // form happens to prefill — letting them be edited per-listing would let a listing show
-        // a different (or fake) name/number than the actual verified salon/importer behind it.
+        // a different (or fake) name/number than the actual verified salon behind it.
         String contactName = dealer != null ? dealer.getCompanyName() : trimToNull(request.getContactName());
         if (dealer == null && contactName != null) {
             PersonNameGuard.assertClean(contactName);

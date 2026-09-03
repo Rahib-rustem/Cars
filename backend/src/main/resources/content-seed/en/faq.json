@@ -58,17 +58,17 @@
     },
     {
       "id": "business",
-      "title": "For showrooms and importers",
+      "title": "For showrooms",
       "items": [
         {
           "id": "business-apply",
           "question": "How do I apply for a business account?",
-          "answer": "Sign in and open Account → Business. Choose “Showroom” or “Importer”, then submit your company details and the required documents. You can track the application from the same section."
+          "answer": "Open Avtosalonlar → “Join” and submit your activity type, name, mobile number and company name. Once an admin approves it, your page goes live immediately. You can track the application from the same page."
         },
         {
           "id": "business-types",
-          "question": "What is the difference between Showroom and Importer accounts?",
-          "answer": "A Showroom account is for businesses with a physical sales location and showroom profile. An Importer account is for businesses bringing vehicles to order; listings for approved makes are marked “By order”."
+          "question": "What is the difference between a Diler and a Distributor?",
+          "answer": "Both are Avtosalon (showroom) accounts. A Diler is a regular showroom. A Distributor is an official representative — its listings for represented makes show an “Official” badge. Either can mark a listing as “By order”."
         },
         {
           "id": "business-cost",

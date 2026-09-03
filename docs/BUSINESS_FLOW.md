@@ -6,6 +6,34 @@
 > **Bu sənəd** `docs/DEALERS.md`-dəki köhnə iki-yol (SHOWROOM vs IMPORTER) modelini
 > əvəz edir. Köhnə sənəd tarixçi qalır; yeni qərar üçün buranı oxuyun.
 
+> ### ⚠️ Planlaşdırılan dəyişiklik (2026-09-03) — hələ tətbiq olunmayıb
+>
+> Aşağıdakı axın **cari kodu** təsvir edir. `codex/auto-services-flow` branch-ında
+> biznes müraciətini **iki mərhələdən bir mərhələyə** endirmək planlaşdırılır:
+>
+> - **Əvvəl:** müraciət → admin təsdiqi → diler profili (loqo+cover məcburi) →
+>   **admin salon yoxlaması** → diler aktivləşdirir → siyahıda görünür.
+> - **Sonra:** müraciət (əsas + istəyə bağlı sahələr birlikdə) → **admin təsdiqi
+>   (bir dəfə)** → salon dərhal `ACTIVE` → sahib profili sonradan edit edir
+>   (admin təkrar baxışı yoxdur). `verified` etimad nişanı ayrı/sonrakı proses.
+> - Forma sahələri yenidən işlənir; loqo/cover **optional** olur (yoxdursa adın
+>   baş hərfi / ad mətn kimi göstərilir); dublikat Avtosalon adı yoxlanılır;
+>   "Rəsmi nümayəndə" marka multi-select bərpa olunur.
+> - **"Avtosalon vs İmporter" bölgüsü ləğv** — bir tip (Avtosalon, `SHOWROOM`),
+>   içində iki rol: **Diler** (adi) və **Distributor** (`officialRepresentative`
+>   + `OFFICIAL_REPRESENTATIVE` marka qrantı). "İdxal edirəm" fəaliyyəti ayrıca tip
+>   deyil — optional **subtitle** (`tagline`) mətnidir. Mövcud IMPORTER dealer-lər
+>   Flyway ilə `SHOWROOM`-a (qrantlar qalır). `DealerBusinessType.IMPORTER`, admin
+>   `/idxalcilar`, `help/importer`, importer i18n, footer `İdxalçı üçün`, mobil
+>   seller-type IMPORTER — silinir. `DealerBusinessType` enum + `ImporterApplication*`
+>   adları saxlanılır (task §15A).
+> - **Admin:** 3 ayrı bölmə → **bir "Səhifə müraciətləri" növbəsi + tip/status
+>   çipləri** (task §15). Gələcək tiplər eyni növbəyə düşür.
+>
+> Detal və açıq suallar: [`SHOWROOM_JOIN_FLOW.md`](./SHOWROOM_JOIN_FLOW.md) §0/§5/§6,
+> [`tasks/phase-4-public-app/07-auto-services-hub.md`](../tasks/phase-4-public-app/07-auto-services-hub.md) §6, §15, §15A.
+> Bu sənəd implementasiyadan sonra yenilənəcək.
+
 ---
 
 ## 0. Məhsul qərarı (bir cümlə)

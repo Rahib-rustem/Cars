@@ -25,7 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * Proves /api/mobile/v1/dealer/profile/{slug} is real, unauthenticated (no Authorization
  * header sent below — SecurityConfig's permitAll would otherwise 401/403 this), and returns
  * 404 for a dealer that isn't public. DealerPublicServiceTest already covers the underlying
- * visibility rules in depth (inactive salon, importer verification, email fallback); this
+ * visibility rules in depth (inactive salon, salon verification, email fallback); this
  * only needs to prove the mobile controller + security wiring are actually connected.
  */
 @SpringBootTest

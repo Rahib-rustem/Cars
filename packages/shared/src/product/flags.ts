@@ -5,8 +5,8 @@
 export const PUBLIC_SHOWROOM_PROGRAM_ENABLED = true;
 
 /**
- * By-order listings (“Sifarişlə” / importer). Re-enabled 2026-08-09 together with the
- * showroom/importer program. Needs the matching backend flag too:
+ * By-order listings (“Sifarişlə”). Re-enabled 2026-08-09 together with the
+ * showroom / Avtosalon program. Needs the matching backend flag too:
  * `ORDER_LISTINGS_ENABLED=true` in the backend's env (Spring property
  * `app.product.order-listings-enabled`) — requires a backend restart to take effect.
  */

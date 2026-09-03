@@ -297,5 +297,4 @@ const _$AccountSummaryResponseRoleEnumEnumMap = {
 
 const _$AccountSummaryResponseBusinessTypeEnumEnumMap = {
   AccountSummaryResponseBusinessTypeEnum.SHOWROOM: 'SHOWROOM',
-  AccountSummaryResponseBusinessTypeEnum.IMPORTER: 'IMPORTER',
 };

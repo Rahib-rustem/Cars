@@ -316,5 +316,4 @@ const _$DealerSalonResponseTierEnumEnumMap = {
 
 const _$DealerSalonResponseBusinessTypeEnumEnumMap = {
   DealerSalonResponseBusinessTypeEnum.SHOWROOM: 'SHOWROOM',
-  DealerSalonResponseBusinessTypeEnum.IMPORTER: 'IMPORTER',
 };

@@ -28,9 +28,12 @@ final businessApplicationRepositoryProvider =
       ),
     );
 
+/// Not auto-loaded: a guest reaches this screen without a session, so the screen
+/// calls `load()` itself only once authenticated (see BusinessApplicationScreen).
+/// Loading here would 401 and surface a stale error banner on the guest form.
 final businessApplicationControllerProvider =
     ChangeNotifierProvider.autoDispose<BusinessApplicationController>(
       (ref) => BusinessApplicationController(
         ref.watch(businessApplicationRepositoryProvider),
-      )..load(),
+      ),
     );
