@@ -3207,6 +3207,59 @@
             "maxLength" : 20,
             "minLength" : 0,
             "type" : "string"
+          },
+          "phone" : {
+            "maxLength" : 30,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "addresses" : {
+            "type" : "array",
+            "items" : {
+              "maxLength" : 500,
+              "minLength" : 0,
+              "type" : "string"
+            }
+          },
+          "city" : {
+            "maxLength" : 100,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "workingHours" : {
+            "maxLength" : 2000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "maxLength" : 500,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "coverPhotoUrls" : {
+            "type" : "array",
+            "items" : {
+              "maxLength" : 500,
+              "minLength" : 0,
+              "type" : "string"
+            }
+          },
+          "offersFinancing" : {
+            "type" : "boolean"
+          },
+          "offersTradeIn" : {
+            "type" : "boolean"
+          },
+          "offersWarranty" : {
+            "type" : "boolean"
+          },
+          "offersTestDrive" : {
+            "type" : "boolean"
+          },
+          "contactEmail" : {
+            "maxLength" : 255,
+            "minLength" : 0,
+            "type" : "string"
           }
         }
       },
@@ -3236,7 +3289,16 @@
           "address" : {
             "type" : "string"
           },
+          "addresses" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
           "website" : {
+            "type" : "string"
+          },
+          "contactEmail" : {
             "type" : "string"
           },
           "tagline" : {
@@ -3245,8 +3307,35 @@
           "contactPersonName" : {
             "type" : "string"
           },
+          "phone" : {
+            "type" : "string"
+          },
           "notes" : {
             "type" : "string"
+          },
+          "workingHours" : {
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "coverPhotoUrls" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "offersFinancing" : {
+            "type" : "boolean"
+          },
+          "offersTradeIn" : {
+            "type" : "boolean"
+          },
+          "offersWarranty" : {
+            "type" : "boolean"
+          },
+          "offersTestDrive" : {
+            "type" : "boolean"
           },
           "businessType" : {
             "type" : "string",
@@ -3918,11 +4007,18 @@
       "PageMobileDashboardListingResponse" : {
         "type" : "object",
         "properties" : {
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "totalElements" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "totalPages" : {
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "numberOfElements" : {
             "type" : "integer",
             "format" : "int32"
           },
@@ -3931,13 +4027,6 @@
           },
           "last" : {
             "type" : "boolean"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
           },
           "size" : {
             "type" : "integer",
@@ -3964,6 +4053,9 @@
       "PageableObject" : {
         "type" : "object",
         "properties" : {
+          "unpaged" : {
+            "type" : "boolean"
+          },
           "paged" : {
             "type" : "boolean"
           },
@@ -3974,9 +4066,6 @@
           "pageSize" : {
             "type" : "integer",
             "format" : "int32"
-          },
-          "unpaged" : {
-            "type" : "boolean"
           },
           "offset" : {
             "type" : "integer",
@@ -3990,10 +4079,10 @@
       "SortObject" : {
         "type" : "object",
         "properties" : {
-          "sorted" : {
+          "unsorted" : {
             "type" : "boolean"
           },
-          "unsorted" : {
+          "sorted" : {
             "type" : "boolean"
           },
           "empty" : {
@@ -4061,11 +4150,18 @@
       "PageDashboardInquiryResponse" : {
         "type" : "object",
         "properties" : {
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "totalElements" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "totalPages" : {
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "numberOfElements" : {
             "type" : "integer",
             "format" : "int32"
           },
@@ -4074,13 +4170,6 @@
           },
           "last" : {
             "type" : "boolean"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
           },
           "size" : {
             "type" : "integer",

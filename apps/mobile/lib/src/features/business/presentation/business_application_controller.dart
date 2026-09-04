@@ -23,9 +23,17 @@ final class BusinessApplicationController extends ChangeNotifier {
   String _companyName = '';
   String _tagline = '';
   String _taxId = '';
+  String _phone = '';
   String _address = '';
+  String _city = '';
+  String _workingHours = '';
+  String _about = '';
   String _whatsapp = '';
   bool officialRequested = false;
+  bool offersFinancing = false;
+  bool offersTradeIn = false;
+  bool offersWarranty = false;
+  bool offersTestDrive = false;
   List<String> makes = [];
 
   String get applicantName => _applicantName;
@@ -40,8 +48,20 @@ final class BusinessApplicationController extends ChangeNotifier {
   String get taxId => _taxId;
   set taxId(String value) => _setField(() => _taxId = value);
 
+  String get phone => _phone;
+  set phone(String value) => _setField(() => _phone = value);
+
   String get address => _address;
   set address(String value) => _setField(() => _address = value);
+
+  String get city => _city;
+  set city(String value) => _setField(() => _city = value);
+
+  String get workingHours => _workingHours;
+  set workingHours(String value) => _setField(() => _workingHours = value);
+
+  String get about => _about;
+  set about(String value) => _setField(() => _about = value);
 
   String get whatsapp => _whatsapp;
   set whatsapp(String value) => _setField(() => _whatsapp = value);
@@ -51,12 +71,25 @@ final class BusinessApplicationController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setOffersFinancing(bool value) => _setField(() => offersFinancing = value);
+  void setOffersTradeIn(bool value) => _setField(() => offersTradeIn = value);
+  void setOffersWarranty(bool value) => _setField(() => offersWarranty = value);
+  void setOffersTestDrive(bool value) => _setField(() => offersTestDrive = value);
+
   BusinessApplicationDraft get draft => BusinessApplicationDraft(
     applicantName: applicantName,
     companyName: companyName,
     tagline: tagline,
     taxId: taxId,
+    phone: phone,
     address: address,
+    city: city,
+    workingHours: workingHours,
+    about: about,
+    offersFinancing: offersFinancing,
+    offersTradeIn: offersTradeIn,
+    offersWarranty: offersWarranty,
+    offersTestDrive: offersTestDrive,
     makes: makes,
     officialRequested: officialRequested,
     whatsapp: whatsapp,
@@ -77,7 +110,15 @@ final class BusinessApplicationController extends ChangeNotifier {
           companyName = value.companyName;
           tagline = value.tagline ?? '';
           taxId = value.taxId ?? '';
+          phone = value.phone ?? '';
           address = value.address ?? '';
+          city = value.city ?? '';
+          workingHours = value.workingHours ?? '';
+          about = value.notes ?? '';
+          offersFinancing = value.offersFinancing;
+          offersTradeIn = value.offersTradeIn;
+          offersWarranty = value.offersWarranty;
+          offersTestDrive = value.offersTestDrive;
           officialRequested = value.officialRequested;
           makes = value.makes.toList();
           if (value.whatsapp != null && value.whatsapp!.isNotEmpty) {

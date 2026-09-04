@@ -113,15 +113,41 @@ public class DealerSalonService {
         if (dealer.getProfileChangeStatus() == ProfileChangeStatus.PENDING) {
             throw ApiErrors.conflict(ErrorCode.SALON_PROFILE_PENDING);
         }
-        requireCompleteProfile(DealerSalonResponse.publishedFrom(dealer));
-
-        dealer.setSalonStatus(SalonStatus.ACTIVE);
-        dealer.setVerified(true);
-        ensureSlug(dealer);
-        // flush before bulk car update — markShowroom clears the persistence context
+        // Publishing is intentionally low-friction: a name and a reachable phone are enough.
+        // Missing logo/cover fall back to the car glyph / name text on every public surface.
+        requirePublishable(DealerSalonResponse.publishedFrom(dealer));
+        markActive(dealer);
         Dealer saved = dealerRepository.saveAndFlush(dealer);
         syncListingShowroomFlags(saved);
         return toSalonResponse(saved);
+    }
+
+    /**
+     * Admin "approve &amp; publish now" path for a freshly-seeded business application: the
+     * salon is already at {@link SalonStatus#READY}, so this just runs the same minimal gate
+     * and flips it live. Returns {@code false} (leaving it READY for the owner to publish)
+     * when the minimal data isn't there yet.
+     */
+    @Transactional
+    public boolean publishSeededSalon(Dealer dealer) {
+        if (dealer.getSalonStatus() != SalonStatus.READY) {
+            return dealer.getSalonStatus() == SalonStatus.ACTIVE;
+        }
+        try {
+            requirePublishable(DealerSalonResponse.publishedFrom(dealer));
+        } catch (RuntimeException incomplete) {
+            return false;
+        }
+        markActive(dealer);
+        Dealer saved = dealerRepository.saveAndFlush(dealer);
+        syncListingShowroomFlags(saved);
+        return true;
+    }
+
+    private void markActive(Dealer dealer) {
+        dealer.setSalonStatus(SalonStatus.ACTIVE);
+        dealer.setVerified(true);
+        ensureSlug(dealer);
     }
 
     @Transactional
@@ -513,6 +539,20 @@ public class DealerSalonService {
         }
         if (!DealerSalonResponse.hasCover(profile)) {
             throw ApiErrors.badRequest(ErrorCode.SALON_COVER_REQUIRED);
+        }
+    }
+
+    /**
+     * Gate for taking a salon live from the dashboard. Deliberately minimal — a public name
+     * and a phone customers can call. Everything else (logo, cover, address, hours, about)
+     * is optional and has a graceful fallback on the public pages.
+     */
+    private void requirePublishable(SalonProfileData profile) {
+        if (profile == null || profile.getCompanyName() == null || profile.getCompanyName().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_COMPANY_REQUIRED);
+        }
+        if (profile.getPhone() == null || profile.getPhone().isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.SALON_PHONE_REQUIRED);
         }
     }
 

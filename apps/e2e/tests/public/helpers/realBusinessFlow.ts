@@ -179,7 +179,14 @@ export interface ApplicationInput {
   tagline?: string;
   makes?: string[];
   official?: boolean;
+  /** Public salon contact number (buyer-facing) — distinct from the applicant's own account phone. */
+  phone?: string;
   whatsapp?: string;
+  /** Optional salon profile — in the "Avtosalon məlumatları" section. */
+  address?: string;
+  city?: string;
+  about?: string;
+  offersFinancing?: boolean;
   /** @deprecated v1 fields — ignored by the v2 form, kept so old call sites still type-check. */
   type?: 'SHOWROOM' | 'IMPORTER';
   operatesSalon?: boolean;
@@ -204,8 +211,13 @@ export async function submitBusinessApplication(page: Page, input: ApplicationIn
   await page.getByLabel(/^Müraciət edən şəxsin adı/).fill(applicantName);
   await page.getByLabel(/^Şirkət adı/).fill(input.companyName);
   if (input.tagline) await page.getByLabel(/^Qısa təsvir/).fill(input.tagline);
+  if (input.phone) await page.getByLabel(/^Avtosalonun əlaqə nömrəsi/).fill(input.phone);
+  if (input.whatsapp) await page.getByLabel(/^WhatsApp nömrəsi/).fill(input.whatsapp);
   if (input.taxId) await page.getByLabel(/^VÖEN/).fill(input.taxId);
-  if (input.whatsapp) await page.getByLabel(/WhatsApp/).fill(input.whatsapp);
+  if (input.address) await page.getByLabel(/^Ünvan/).fill(input.address);
+  if (input.city) await page.getByLabel(/^Şəhər/).fill(input.city);
+  if (input.about) await page.getByLabel(/^Haqqında/).fill(input.about);
+  if (input.offersFinancing) await page.getByLabel('Kreditlə satış').check();
 
   if (input.official || input.makes?.length) {
     await page.getByLabel('Rəsmi diler kimi müraciət et').click();

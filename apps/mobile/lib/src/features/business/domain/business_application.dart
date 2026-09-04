@@ -13,9 +13,18 @@ final class BusinessApplication {
     this.tagline,
     this.taxId,
     this.businessRegNo,
+    this.phone,
     this.address,
+    this.city,
     this.website,
     this.notes,
+    this.workingHours,
+    this.logoUrl,
+    this.coverPhotoUrls,
+    this.offersFinancing = false,
+    this.offersTradeIn = false,
+    this.offersWarranty = false,
+    this.offersTestDrive = false,
     this.makes = const [],
     this.officialRequested = false,
     this.whatsapp,
@@ -29,9 +38,19 @@ final class BusinessApplication {
   final String? tagline;
   final String? taxId;
   final String? businessRegNo;
+  /// Public salon contact number (buyer-facing) — not the applicant's account phone.
+  final String? phone;
   final String? address;
+  final String? city;
   final String? website;
   final String? notes;
+  final String? workingHours;
+  final String? logoUrl;
+  final List<String>? coverPhotoUrls;
+  final bool offersFinancing;
+  final bool offersTradeIn;
+  final bool offersWarranty;
+  final bool offersTestDrive;
   final List<String> makes;
   final bool officialRequested;
   final String? whatsapp;
@@ -48,7 +67,15 @@ final class BusinessApplicationDraft {
     required this.companyName,
     this.tagline = '',
     this.taxId = '',
+    this.phone = '',
     this.address = '',
+    this.city = '',
+    this.workingHours = '',
+    this.about = '',
+    this.offersFinancing = false,
+    this.offersTradeIn = false,
+    this.offersWarranty = false,
+    this.offersTestDrive = false,
     this.makes = const [],
     this.officialRequested = false,
     this.whatsapp = '',
@@ -58,7 +85,15 @@ final class BusinessApplicationDraft {
   final String companyName;
   final String tagline;
   final String taxId;
+  final String phone;
   final String address;
+  final String city;
+  final String workingHours;
+  final String about;
+  final bool offersFinancing;
+  final bool offersTradeIn;
+  final bool offersWarranty;
+  final bool offersTestDrive;
   final List<String> makes;
   final bool officialRequested;
   final String whatsapp;
@@ -66,6 +101,7 @@ final class BusinessApplicationDraft {
   bool get isValid =>
       applicantName.trim().isNotEmpty &&
       companyName.trim().isNotEmpty &&
+      (phone.trim().isEmpty || normalizeAzPhone(phone).isNotEmpty) &&
       (whatsapp.trim().isEmpty || normalizeAzPhone(whatsapp).isNotEmpty) &&
       (!officialRequested || makes.isNotEmpty);
 }

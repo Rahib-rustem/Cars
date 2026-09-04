@@ -112,17 +112,22 @@ class _BusinessApplicationScreenState
           ),
           const SizedBox(height: AppSpacing.md),
         ],
+        _sectionLabel(context, context.l10n.businessSectionApplicant),
         Text(
-          context.l10n.businessShowroomDesc,
-          style: Theme.of(context).textTheme.bodyMedium,
+          authed
+              ? context.l10n.businessMobileHint
+              : context.l10n.businessMobileOtpHint,
+          style: Theme.of(context).textTheme.bodySmall,
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.sm),
         _field(
           label: context.l10n.businessApplicantName,
           initialValue: controller.applicantName,
           onChanged: (value) => controller.applicantName = value,
         ),
-        const SizedBox(height: AppSpacing.md),
+
+        const SizedBox(height: AppSpacing.lg),
+        _sectionLabel(context, context.l10n.businessSectionBusiness),
         _field(
           label: context.l10n.businessCompanyName,
           initialValue: controller.companyName,
@@ -137,9 +142,10 @@ class _BusinessApplicationScreenState
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
-          label: context.l10n.businessTaxId,
-          initialValue: controller.taxId,
-          onChanged: (value) => controller.taxId = value,
+          label: context.l10n.businessPhone,
+          initialValue: controller.phone,
+          keyboardType: TextInputType.phone,
+          onChanged: (value) => controller.phone = value,
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
@@ -149,6 +155,65 @@ class _BusinessApplicationScreenState
           onChanged: (value) => controller.whatsapp = value,
         ),
         const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.businessTaxId,
+          initialValue: controller.taxId,
+          onChanged: (value) => controller.taxId = value,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.businessAddress,
+          initialValue: controller.address,
+          onChanged: (value) => controller.address = value,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.salonCity,
+          initialValue: controller.city,
+          onChanged: (value) => controller.city = value,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.salonWorkingHours,
+          initialValue: controller.workingHours,
+          onChanged: (value) => controller.workingHours = value,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _field(
+          label: context.l10n.salonDescription,
+          initialValue: controller.about,
+          maxLines: 3,
+          onChanged: (value) => controller.about = value,
+        ),
+
+        const SizedBox(height: AppSpacing.lg),
+        _sectionLabel(context, context.l10n.salonServices),
+        SwitchListTile(
+          value: controller.offersFinancing,
+          onChanged: controller.setOffersFinancing,
+          title: Text(context.l10n.salonOffersFinancing),
+          contentPadding: EdgeInsets.zero,
+        ),
+        SwitchListTile(
+          value: controller.offersTradeIn,
+          onChanged: controller.setOffersTradeIn,
+          title: Text(context.l10n.salonOffersTradeIn),
+          contentPadding: EdgeInsets.zero,
+        ),
+        SwitchListTile(
+          value: controller.offersWarranty,
+          onChanged: controller.setOffersWarranty,
+          title: Text(context.l10n.salonOffersWarranty),
+          contentPadding: EdgeInsets.zero,
+        ),
+        SwitchListTile(
+          value: controller.offersTestDrive,
+          onChanged: controller.setOffersTestDrive,
+          title: Text(context.l10n.salonOffersTestDrive),
+          contentPadding: EdgeInsets.zero,
+        ),
+
+        const SizedBox(height: AppSpacing.lg),
         CheckboxListTile(
           value: controller.officialRequested,
           onChanged: (value) =>
@@ -178,6 +243,11 @@ class _BusinessApplicationScreenState
       ],
     );
   }
+
+  Widget _sectionLabel(BuildContext context, String label) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+    child: Text(label, style: Theme.of(context).textTheme.titleSmall),
+  );
 
   Widget _field({
     required String label,

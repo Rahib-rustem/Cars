@@ -77,5 +77,60 @@ void main() {
     test('to test the property `whatsapp`', () async {
       // TODO
     });
+
+    // String phone
+    test('to test the property `phone`', () async {
+      // TODO
+    });
+
+    // List<String> addresses
+    test('to test the property `addresses`', () async {
+      // TODO
+    });
+
+    // String city
+    test('to test the property `city`', () async {
+      // TODO
+    });
+
+    // String workingHours
+    test('to test the property `workingHours`', () async {
+      // TODO
+    });
+
+    // String logoUrl
+    test('to test the property `logoUrl`', () async {
+      // TODO
+    });
+
+    // List<String> coverPhotoUrls
+    test('to test the property `coverPhotoUrls`', () async {
+      // TODO
+    });
+
+    // bool offersFinancing
+    test('to test the property `offersFinancing`', () async {
+      // TODO
+    });
+
+    // bool offersTradeIn
+    test('to test the property `offersTradeIn`', () async {
+      // TODO
+    });
+
+    // bool offersWarranty
+    test('to test the property `offersWarranty`', () async {
+      // TODO
+    });
+
+    // bool offersTestDrive
+    test('to test the property `offersTestDrive`', () async {
+      // TODO
+    });
+
+    // String contactEmail
+    test('to test the property `contactEmail`', () async {
+      // TODO
+    });
   });
 }

@@ -7,7 +7,7 @@ import {
 } from '@/services/endpoints/dealers/dealersApi';
 import type { BusinessApplication } from '@cars/types';
 import { Badge, Button, Input, Textarea } from '@cars/ui/components';
-import { DataTable, type DataTableColumn } from '@cars/ui/data-table';
+import { Checkbox, DataTable, type DataTableColumn } from '@cars/ui/data-table';
 import { Modal, useToast } from '@cars/ui/overlays';
 import { CheckIcon, EditIcon, EyeIcon, XCircleIcon } from '@cars/ui/icons';
 import { formatShortDate } from '@cars/shared';
@@ -145,7 +145,7 @@ function BusinessApplicationDetailModal({
   /** Only a PENDING application can be edited / approved / rejected. */
   reviewable: boolean;
   onClose: () => void;
-  onApprove: (id: number) => void;
+  onApprove: (id: number, publish: boolean) => void;
   onRequestReject: () => void;
   onSave: (id: number, form: EditFormState) => Promise<void>;
 }) {
@@ -153,6 +153,7 @@ function BusinessApplicationDetailModal({
   const rejecting = loadingAction?.id === detail.id && loadingAction.action === 'reject';
   const busy = approving || rejecting || saving;
 
+  const [publishNow, setPublishNow] = useState(false);
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<EditFormState>(() => toEditForm(detail));
   const [errors, setErrors] = useState<Partial<Record<keyof EditFormState, string>>>({});
@@ -188,6 +189,18 @@ function BusinessApplicationDetailModal({
         {!editing && reviewable && (
           <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
             {t('admin.business.verifyHint')} {t('admin.business.approveGoesLive')}
+          </div>
+        )}
+
+        {!editing && reviewable && (
+          <div className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2">
+            <Checkbox
+              checked={publishNow}
+              onChange={(e) => setPublishNow(e.target.checked)}
+              label={t('admin.business.publishNowCheckbox')}
+              disabled={busy}
+            />
+            <p className="mt-1 pl-6 text-xs text-gray-500">{t('admin.business.publishNowHint')}</p>
           </div>
         )}
 
@@ -228,7 +241,7 @@ function BusinessApplicationDetailModal({
                   <Button
                     isLoading={approving}
                     disabled={busy}
-                    onClick={() => onApprove(detail.id)}
+                    onClick={() => onApprove(detail.id, publishNow)}
                   >
                     {t('action.approve')}
                   </Button>
@@ -334,11 +347,11 @@ export function BusinessApplicationsView() {
     [seenIds],
   );
 
-  async function handleApprove(id: number) {
+  async function handleApprove(id: number, publish = false) {
     setLoadingAction({ id, action: 'approve' });
     try {
       markBusinessAppSeen(id);
-      const saved = await approve(id).unwrap();
+      const saved = await approve(publish ? { id, publish } : id).unwrap();
       if (saved.dealerId != null) queueNewDealer(saved.dealerId, saved.businessType);
       toast.success(t('business.toast.approved'));
       setDetail(null);
@@ -455,7 +468,7 @@ export function BusinessApplicationsView() {
           saving={saving}
           reviewable={status === 'PENDING'}
           onClose={() => setDetail(null)}
-          onApprove={(id) => void handleApprove(id)}
+          onApprove={(id, publish) => void handleApprove(id, publish)}
           onRequestReject={() => setRejectTargetId(detail.id)}
           onSave={handleSave}
         />

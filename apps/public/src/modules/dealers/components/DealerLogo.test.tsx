@@ -21,10 +21,11 @@ describe('DealerLogo', () => {
     expect(screen.getByRole('img', { name: 'Mitsubishi Azerbaijan' })).toHaveAttribute('src', 'https://cdn/logo.png');
   });
 
-  it('falls back to the name initial when there is no logo', () => {
+  it('falls back to a default car glyph when there is no logo', () => {
     render(<DealerLogo url={null} name="Mitsubishi Azerbaijan" />);
     const el = screen.getByRole('img', { name: 'Mitsubishi Azerbaijan' });
-    expect(el).toHaveTextContent('M');
+    expect(el.querySelector('svg')).toBeInTheDocument();
+    expect(el).toHaveTextContent('');
   });
 });
 

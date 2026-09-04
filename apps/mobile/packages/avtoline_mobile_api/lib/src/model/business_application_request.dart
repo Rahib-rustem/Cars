@@ -45,6 +45,28 @@ class BusinessApplicationRequest {
     this.officialRequested,
 
     this.whatsapp,
+
+    this.phone,
+
+    this.addresses,
+
+    this.city,
+
+    this.workingHours,
+
+    this.logoUrl,
+
+    this.coverPhotoUrls,
+
+    this.offersFinancing,
+
+    this.offersTradeIn,
+
+    this.offersWarranty,
+
+    this.offersTestDrive,
+
+    this.contactEmail,
   });
 
   @JsonKey(name: r'firstName', required: false, includeIfNull: false)
@@ -89,6 +111,39 @@ class BusinessApplicationRequest {
   @JsonKey(name: r'whatsapp', required: false, includeIfNull: false)
   final String? whatsapp;
 
+  @JsonKey(name: r'phone', required: false, includeIfNull: false)
+  final String? phone;
+
+  @JsonKey(name: r'addresses', required: false, includeIfNull: false)
+  final List<String>? addresses;
+
+  @JsonKey(name: r'city', required: false, includeIfNull: false)
+  final String? city;
+
+  @JsonKey(name: r'workingHours', required: false, includeIfNull: false)
+  final String? workingHours;
+
+  @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
+  final String? logoUrl;
+
+  @JsonKey(name: r'coverPhotoUrls', required: false, includeIfNull: false)
+  final List<String>? coverPhotoUrls;
+
+  @JsonKey(name: r'offersFinancing', required: false, includeIfNull: false)
+  final bool? offersFinancing;
+
+  @JsonKey(name: r'offersTradeIn', required: false, includeIfNull: false)
+  final bool? offersTradeIn;
+
+  @JsonKey(name: r'offersWarranty', required: false, includeIfNull: false)
+  final bool? offersWarranty;
+
+  @JsonKey(name: r'offersTestDrive', required: false, includeIfNull: false)
+  final bool? offersTestDrive;
+
+  @JsonKey(name: r'contactEmail', required: false, includeIfNull: false)
+  final String? contactEmail;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -106,7 +161,18 @@ class BusinessApplicationRequest {
           other.makes == makes &&
           other.documents == documents &&
           other.officialRequested == officialRequested &&
-          other.whatsapp == whatsapp;
+          other.whatsapp == whatsapp &&
+          other.phone == phone &&
+          other.addresses == addresses &&
+          other.city == city &&
+          other.workingHours == workingHours &&
+          other.logoUrl == logoUrl &&
+          other.coverPhotoUrls == coverPhotoUrls &&
+          other.offersFinancing == offersFinancing &&
+          other.offersTradeIn == offersTradeIn &&
+          other.offersWarranty == offersWarranty &&
+          other.offersTestDrive == offersTestDrive &&
+          other.contactEmail == contactEmail;
 
   @override
   int get hashCode =>
@@ -123,7 +189,18 @@ class BusinessApplicationRequest {
       makes.hashCode +
       documents.hashCode +
       officialRequested.hashCode +
-      whatsapp.hashCode;
+      whatsapp.hashCode +
+      phone.hashCode +
+      addresses.hashCode +
+      city.hashCode +
+      workingHours.hashCode +
+      logoUrl.hashCode +
+      coverPhotoUrls.hashCode +
+      offersFinancing.hashCode +
+      offersTradeIn.hashCode +
+      offersWarranty.hashCode +
+      offersTestDrive.hashCode +
+      contactEmail.hashCode;
 
   factory BusinessApplicationRequest.fromJson(Map<String, dynamic> json) =>
       _$BusinessApplicationRequestFromJson(json);

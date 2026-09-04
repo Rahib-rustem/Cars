@@ -34,7 +34,7 @@ public record BusinessApplicationRequest(
         @Size(max = 300) String website,
         /** One-line activity subtitle, shown on the salon page and listing detail. */
         @Size(max = 80) String tagline,
-        /** "About the company" — optional context for the admin. */
+        /** "About the company" — free text, seeded onto Dealer.description. */
         @Size(max = 2000) String notes,
         /** Official-representative makes — become OFFICIAL_REPRESENTATIVE grants on approval. */
         List<@NotBlank @Size(max = 100) String> makes,
@@ -43,5 +43,21 @@ public record BusinessApplicationRequest(
         /** Distributor request (the "Rəsmi nümayəndəyik" checkbox). */
         Boolean officialRequested,
         /** WhatsApp — optional; format is validated in the service. */
-        @Size(max = 20) String whatsapp
+        @Size(max = 20) String whatsapp,
+
+        // ── Full (optional) salon profile — collected up front, completed later if left blank ──
+        /** Public salon contact number — buyer-facing, not the applicant's own account phone. */
+        @Size(max = 30) String phone,
+        List<@NotBlank @Size(max = 500) String> addresses,
+        @Size(max = 100) String city,
+        @Size(max = 2000) String workingHours,
+        @Size(max = 500) String logoUrl,
+        List<@NotBlank @Size(max = 500) String> coverPhotoUrls,
+        /** "Əlavə xidmətlər" toggles — null/false both mean "not offered". */
+        Boolean offersFinancing,
+        Boolean offersTradeIn,
+        Boolean offersWarranty,
+        Boolean offersTestDrive,
+        /** Public salon email (buyer-facing) — seeded onto Dealer.email on approval. */
+        @Email @Size(max = 255) String contactEmail
 ) {}

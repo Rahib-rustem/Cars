@@ -823,6 +823,33 @@ class AppLocalizationsAz extends AppLocalizations {
   String get businessTaxId => 'VÖEN';
 
   @override
+  String get businessAddress => 'Ünvan';
+
+  @override
+  String get businessSectionApplicant => 'Müraciət edən şəxs';
+
+  @override
+  String get businessSectionBusiness => 'Avtosalon məlumatları';
+
+  @override
+  String get businessPhone => 'Avtosalonun əlaqə nömrəsi';
+
+  @override
+  String get businessMobileHint =>
+      'Şəxsi mobil nömrəniz hesabınızdan götürülür. Səhifədə görünmür.';
+
+  @override
+  String get businessMobileOtpHint =>
+      'Şəxsi mobil nömrənizi sonda SMS kodu ilə təsdiqləyəcəksiniz. Səhifədə görünmür.';
+
+  @override
+  String get businessSectionDetails => 'Ətraflı məlumat';
+
+  @override
+  String get businessSectionDetailsHint =>
+      'İstəyə bağlı — indi doldurun və ya təsdiqdən sonra profildən tamamlayın.';
+
+  @override
   String get businessRegNo => 'Qeydiyyat nömrəsi';
 
   @override

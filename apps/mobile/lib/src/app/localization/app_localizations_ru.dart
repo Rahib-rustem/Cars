@@ -825,6 +825,33 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessTaxId => 'ИНН';
 
   @override
+  String get businessAddress => 'Адрес';
+
+  @override
+  String get businessSectionApplicant => 'Заявитель';
+
+  @override
+  String get businessSectionBusiness => 'Данные автосалона';
+
+  @override
+  String get businessPhone => 'Контактный номер автосалона';
+
+  @override
+  String get businessMobileHint =>
+      'Ваш личный номер берётся из аккаунта. На странице не показывается.';
+
+  @override
+  String get businessMobileOtpHint =>
+      'Личный номер вы подтвердите кодом из SMS в конце. На странице не показывается.';
+
+  @override
+  String get businessSectionDetails => 'Подробнее';
+
+  @override
+  String get businessSectionDetailsHint =>
+      'Необязательно — заполните сейчас или позже в профиле после одобрения.';
+
+  @override
   String get businessRegNo => 'Регистрационный номер';
 
   @override

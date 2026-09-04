@@ -138,14 +138,18 @@ public class NotificationService {
     }
 
     /**
-     * Single-stage approval: the salon goes live immediately, so this is a completed
-     * confirmation — SUCCESS/green. The owner can enrich the profile any time from the
-     * dashboard; the verified-trust badge is a separate, optional flow ({@link #dealerVerified}).
+     * Single-stage approval. The salon page is <b>not</b> published automatically — the owner
+     * previews the seeded profile and publishes it themselves ({@code published == false}),
+     * unless the admin ticked "publish now" ({@code published == true}). The verified-trust
+     * badge is a separate, optional flow ({@link #dealerVerified}).
      */
-    public void businessApplicationApproved(Long userId, String companyName) {
+    public void businessApplicationApproved(Long userId, String companyName, boolean published) {
+        String message = published
+                ? "\"" + companyName + "\" təsdiqləndi və yayımlandı. Profili idarəetmə panelindən istənilən vaxt tamamlaya bilərsiniz."
+                : "\"" + companyName + "\" təsdiqləndi. Səhifəniz hazırdır — idarəetmə panelindən nəzərdən keçirib \"Yayımla\" düyməsi ilə canlıya çıxarın.";
         send(userId, NotificationType.SUCCESS, NotificationCategory.BUSINESS_APPROVED,
                 "Səhifəniz təsdiqləndi",
-                "\"" + companyName + "\" təsdiqləndi və yayımlandı. Profili idarəetmə panelindən istənilən vaxt tamamlaya bilərsiniz.",
+                message,
                 "/dashboard",
                 Map.of("companyName", companyName));
     }

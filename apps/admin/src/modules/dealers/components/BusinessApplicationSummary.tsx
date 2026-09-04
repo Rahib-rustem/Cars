@@ -51,7 +51,12 @@ export function BusinessApplicationSummary({ detail }: { detail: BusinessApplica
           />
           <Field label={t('business.tagline')} value={detail.tagline} />
           <Field label={t('business.city')} value={detail.city} />
-          <Field label={t('business.address')} value={detail.address} />
+          <Field
+            label={t('business.address')}
+            value={(detail.addresses?.length ? detail.addresses : [detail.address].filter(Boolean))
+              .map((a, i) => <div key={i}>{a}</div>)}
+          />
+          <Field label={t('account.workingHours')} value={detail.workingHours} />
           <Field
             label={t('business.website')}
             value={detail.website ? (
@@ -73,13 +78,44 @@ export function BusinessApplicationSummary({ detail }: { detail: BusinessApplica
       <div>
         <h3 className="mb-2 text-sm font-semibold text-gray-900">{t('admin.business.section.contact')}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label={t('business.contactPerson')} value={detail.contactPersonName} />
           <Field label={t('admin.business.applicant')} value={detail.applicantName} />
           <Field label={t('admin.business.accountPhone')} value={detail.applicantPhone} />
           <Field label={t('admin.business.accountEmail')} value={email} />
+          <Field label={t('business.phone')} value={detail.phone} />
           <Field label={t('business.whatsapp')} value={detail.whatsapp} />
         </div>
       </div>
+
+      {(detail.offersFinancing || detail.offersTradeIn || detail.offersWarranty || detail.offersTestDrive
+        || detail.logoUrl || (detail.coverPhotoUrls?.length ?? 0) > 0) ? (
+        <div>
+          <h3 className="mb-2 text-sm font-semibold text-gray-900">{t('business.section.services')}</h3>
+          <div className="flex flex-wrap gap-2">
+            {detail.offersFinancing && <Badge variant="gray">{t('dealer.finance')}</Badge>}
+            {detail.offersTradeIn && <Badge variant="gray">{t('dealer.tradeIn')}</Badge>}
+            {detail.offersWarranty && <Badge variant="gray">{t('dealer.warranty')}</Badge>}
+            {detail.offersTestDrive && <Badge variant="gray">{t('dealer.testDrive')}</Badge>}
+          </div>
+          {(detail.logoUrl || (detail.coverPhotoUrls?.length ?? 0) > 0) && (
+            <div className="mt-3 flex flex-wrap gap-3">
+              {detail.logoUrl && (
+                <div>
+                  <p className="mb-1 text-xs text-gray-500">{t('dash.salon.form.logo')}</p>
+                  <img src={detail.logoUrl} alt={t('dash.salon.form.logo')}
+                    className="h-16 w-16 rounded-md border border-gray-200 object-cover" />
+                </div>
+              )}
+              {(detail.coverPhotoUrls ?? []).map((url, i) => (
+                <div key={url}>
+                  <p className="mb-1 text-xs text-gray-500">{t('business.cover')} {i + 1}</p>
+                  <img src={url} alt={t('business.cover')}
+                    className="h-16 w-28 rounded-md border border-gray-200 object-cover" />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : null}
 
       {detail.notes?.trim() ? (
         <div>

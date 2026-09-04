@@ -84,7 +84,9 @@ class AdminDealerServiceTest {
                 "Elnur", "Test", buyer.getEmail(), null,
                 "Admin Lookup Salon MMC", "9998887", null, "https://adminlookup.az",
                 null, "Test şirkəti haqqında.",
-                List.of("BMW"), List.of(), null, "+994501234567");
+                List.of("BMW"), List.of(), null, "+994501234567",
+                null, null, null, null, null, null, null, null, null, null, null
+        );
         BusinessApplicationResponse submitted = businessApplicationService.submit(buyer.getId(), request);
         businessApplicationService.approve(submitted.id(), admin);
         Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();

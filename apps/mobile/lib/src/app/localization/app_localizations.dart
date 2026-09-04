@@ -1648,6 +1648,54 @@ abstract class AppLocalizations {
   /// **'VÖEN'**
   String get businessTaxId;
 
+  /// No description provided for @businessAddress.
+  ///
+  /// In az, this message translates to:
+  /// **'Ünvan'**
+  String get businessAddress;
+
+  /// No description provided for @businessSectionApplicant.
+  ///
+  /// In az, this message translates to:
+  /// **'Müraciət edən şəxs'**
+  String get businessSectionApplicant;
+
+  /// No description provided for @businessSectionBusiness.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalon məlumatları'**
+  String get businessSectionBusiness;
+
+  /// No description provided for @businessPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalonun əlaqə nömrəsi'**
+  String get businessPhone;
+
+  /// No description provided for @businessMobileHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəxsi mobil nömrəniz hesabınızdan götürülür. Səhifədə görünmür.'**
+  String get businessMobileHint;
+
+  /// No description provided for @businessMobileOtpHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəxsi mobil nömrənizi sonda SMS kodu ilə təsdiqləyəcəksiniz. Səhifədə görünmür.'**
+  String get businessMobileOtpHint;
+
+  /// No description provided for @businessSectionDetails.
+  ///
+  /// In az, this message translates to:
+  /// **'Ətraflı məlumat'**
+  String get businessSectionDetails;
+
+  /// No description provided for @businessSectionDetailsHint.
+  ///
+  /// In az, this message translates to:
+  /// **'İstəyə bağlı — indi doldurun və ya təsdiqdən sonra profildən tamamlayın.'**
+  String get businessSectionDetailsHint;
+
   /// No description provided for @businessRegNo.
   ///
   /// In az, this message translates to:

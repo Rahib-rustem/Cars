@@ -825,6 +825,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessTaxId => 'Tax ID';
 
   @override
+  String get businessAddress => 'Address';
+
+  @override
+  String get businessSectionApplicant => 'Applicant';
+
+  @override
+  String get businessSectionBusiness => 'Showroom details';
+
+  @override
+  String get businessPhone => 'Showroom contact number';
+
+  @override
+  String get businessMobileHint =>
+      'Your personal mobile number comes from your account. Not shown on the page.';
+
+  @override
+  String get businessMobileOtpHint =>
+      'You\'ll confirm your personal mobile number with an SMS code at the end. Not shown on the page.';
+
+  @override
+  String get businessSectionDetails => 'More details';
+
+  @override
+  String get businessSectionDetailsHint =>
+      'Optional — add it now or complete it from your profile after approval.';
+
+  @override
   String get businessRegNo => 'Registration number';
 
   @override

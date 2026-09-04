@@ -58,6 +58,28 @@ void main() {
     expect(remote.lastMakes, isEmpty);
   });
 
+  test('submit forwards the full (optional) salon profile, trimming blanks to null', () async {
+    final remote = _FakeRemote();
+    await repository(remote).submit(
+      const BusinessApplicationDraft(
+        applicantName: 'Rəşad',
+        companyName: 'Prime Auto',
+        address: '  Nizami küç. 10  ',
+        city: 'Bakı',
+        workingHours: '10:00–19:00',
+        about: '  Premium salon.  ',
+        offersFinancing: true,
+        offersTestDrive: true,
+      ),
+    );
+
+    expect(remote.lastAddress, 'Nizami küç. 10');
+    expect(remote.lastCity, 'Bakı');
+    expect(remote.lastWorkingHours, '10:00–19:00');
+    expect(remote.lastAbout, 'Premium salon.');
+    expect(remote.lastOffersFinancing, isTrue);
+  });
+
   test('submit keeps makes for a Distributor and normalizes an entered WhatsApp', () async {
     final remote = _FakeRemote();
     await repository(remote).submit(
@@ -98,6 +120,12 @@ final class _FakeRemote implements BusinessApplicationRemoteDataSource {
   String? lastCompanyName;
   String? lastTagline;
   String? lastTaxId;
+  String? lastPhone;
+  String? lastAddress;
+  String? lastCity;
+  String? lastWorkingHours;
+  String? lastAbout;
+  bool? lastOffersFinancing;
   bool? lastOfficialRequested;
   List<String>? lastMakes;
   String? lastWhatsapp;
@@ -112,6 +140,15 @@ final class _FakeRemote implements BusinessApplicationRemoteDataSource {
     String? tagline,
     String? taxId,
     String? businessRegNo,
+    String? phone,
+    String? address,
+    String? city,
+    String? workingHours,
+    String? about,
+    bool offersFinancing = false,
+    bool offersTradeIn = false,
+    bool offersWarranty = false,
+    bool offersTestDrive = false,
     required List<String> makes,
     String? whatsapp,
     bool officialRequested = false,
@@ -121,6 +158,12 @@ final class _FakeRemote implements BusinessApplicationRemoteDataSource {
     lastCompanyName = companyName;
     lastTagline = tagline;
     lastTaxId = taxId;
+    lastPhone = phone;
+    lastAddress = address;
+    lastCity = city;
+    lastWorkingHours = workingHours;
+    lastAbout = about;
+    lastOffersFinancing = offersFinancing;
     lastOfficialRequested = officialRequested;
     lastMakes = makes;
     lastWhatsapp = whatsapp;

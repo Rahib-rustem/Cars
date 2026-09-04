@@ -95,8 +95,15 @@ export const dealersApi = baseApi.injectEndpoints({
       query: ({ id, ...body }) => ({ url: `/admin/business-applications/${id}`, method: 'PATCH', body }),
       invalidatesTags: ['BusinessApplications'],
     }),
-    approveBusinessApplication: builder.mutation<BusinessApplication, number>({
-      query: (id) => ({ url: `/admin/business-applications/${id}/approve`, method: 'PATCH' }),
+    approveBusinessApplication: builder.mutation<BusinessApplication, number | { id: number; publish?: boolean }>({
+      query: (arg) => {
+        const { id, publish } = typeof arg === 'number' ? { id: arg, publish: undefined } : arg;
+        return {
+          url: `/admin/business-applications/${id}/approve`,
+          method: 'PATCH',
+          body: publish ? { publish } : undefined,
+        };
+      },
       invalidatesTags: ['Dealers', 'BusinessApplications'],
     }),
     rejectBusinessApplication: builder.mutation<BusinessApplication, { id: number; reason: string }>({

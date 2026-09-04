@@ -38,20 +38,53 @@ public class BusinessApplication {
     private String businessRegNo;
     @Column(length = 100)
     private String city;
+    /** Legacy single address — kept in sync with {@code addresses[0]}. */
     @Column(length = 500)
     private String address;
+    /** Salon addresses — seeded onto {@code Dealer.addresses} on approval. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "addresses", columnDefinition = "jsonb")
+    private List<String> addresses;
     @Column(length = 300)
     private String website;
+    /** Public salon email (buyer-facing) — seeded onto {@code Dealer.email} on approval. */
+    @Column(name = "email", length = 255)
+    private String contactEmail;
     /** One-line activity subtitle, seeded onto {@code Dealer.tagline} on approval. */
     @Column(length = 80)
     private String tagline;
     @Column(length = 150)
     private String contactPersonName;
-    /** Applicant WhatsApp, stored E.164 (+994XXXXXXXXX). */
+    /** Public salon contact number (buyer-facing) — distinct from the applicant's own
+     * verified account phone. Seeded onto {@code Dealer.phone} on approval. */
+    @Column(length = 30)
+    private String phone;
+    /** Salon WhatsApp (buyer-facing), stored E.164 (+994XXXXXXXXX). */
     @Column(length = 20)
     private String whatsapp;
     @Column(columnDefinition = "TEXT")
     private String notes;
+
+    /** Salon opening hours, free text — seeded onto {@code Dealer.workingHours} on approval. */
+    @Column(name = "working_hours", columnDefinition = "TEXT")
+    private String workingHours;
+    /** Brand logo URL — seeded onto {@code Dealer.logoUrl} on approval. */
+    @Column(name = "logo_url", length = 500)
+    private String logoUrl;
+    /** Cover photos — seeded onto {@code Dealer.coverPhotoUrls} (first mirrors {@code coverPhotoUrl}). */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "cover_photo_urls", columnDefinition = "jsonb")
+    private List<String> coverPhotoUrls;
+
+    /** "Əlavə xidmətlər" toggles — seeded onto the matching {@code Dealer.offers*} flags. */
+    @Column(name = "offers_financing", nullable = false)
+    private boolean offersFinancing = false;
+    @Column(name = "offers_trade_in", nullable = false)
+    private boolean offersTradeIn = false;
+    @Column(name = "offers_warranty", nullable = false)
+    private boolean offersWarranty = false;
+    @Column(name = "offers_test_drive", nullable = false)
+    private boolean offersTestDrive = false;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(nullable = false, columnDefinition = "jsonb")

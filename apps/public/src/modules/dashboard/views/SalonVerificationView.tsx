@@ -32,7 +32,6 @@ import type { TranslationKey } from '@cars/shared/i18n';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { validateImageFile } from '@cars/shared/media';
-import { CityGridPicker } from '@/modules/dashboard/components/create-listing/CityGridPicker';
 import { writeSalonPreviewDraft } from '@/modules/dashboard/services/salonPreviewDraft';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import {
@@ -574,16 +573,6 @@ export function SalonVerificationView() {
               <div className="space-y-4 rounded-xl border border-gray-100 bg-gray-50/50 p-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-medium text-gray-700">
-                    {t('dealer.city')}
-                  </label>
-                  <CityGridPicker
-                    value={form.city}
-                    onChange={(city) => setField('city', city)}
-                    error={fieldErrors.city && t(fieldErrors.city)}
-                  />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium text-gray-700">
                     {t('dash.verify.form.address')}
                   </label>
                   <p className="text-xs text-gray-500">{t('dash.salon.form.addressHint')}</p>
@@ -653,6 +642,7 @@ export function SalonVerificationView() {
                       select: t('dash.salon.form.hoursSelect'),
                       dayFrom: t('dash.salon.form.hoursDayFrom'),
                       dayTo: t('dash.salon.form.hoursDayTo'),
+                      everyDay: t('dash.salon.form.hoursEveryDay'),
                       days: [
                         t('dash.salon.form.hoursDay.mon'),
                         t('dash.salon.form.hoursDay.tue'),

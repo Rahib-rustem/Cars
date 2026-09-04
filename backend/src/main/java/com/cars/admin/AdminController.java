@@ -8,6 +8,7 @@ import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.BusinessApplicationService;
 import com.cars.dealer.BusinessApplicationStatus;
 import com.cars.dealer.dto.AdminUpdateBusinessApplicationRequest;
+import com.cars.dealer.dto.ApproveBusinessApplicationRequest;
 import com.cars.dealer.dto.BusinessApplicationResponse;
 import com.cars.dealer.dto.BusinessApplicationReviewRequest;
 import com.cars.report.ListingReportService;
@@ -228,9 +229,11 @@ public class AdminController {
     @RequirePermission("dealers.update")
     public ResponseEntity<BusinessApplicationResponse> approveBusinessApplication(
             @PathVariable Long id,
+            @RequestBody(required = false) ApproveBusinessApplicationRequest request,
             @AuthenticationPrincipal User admin
     ) {
-        return ResponseEntity.ok(businessApplicationService.approve(id, admin));
+        boolean publishNow = request != null && request.publishNow();
+        return ResponseEntity.ok(businessApplicationService.approve(id, admin, publishNow));
     }
 
     @PatchMapping("/business-applications/{id}/reject")

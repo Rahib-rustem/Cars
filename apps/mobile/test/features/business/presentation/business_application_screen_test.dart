@@ -104,9 +104,12 @@ void main() {
 
       expect(find.text('Şirkət adı'), findsOneWidget);
       expect(find.text('Müraciət edən şəxsin adı'), findsOneWidget);
+      // Grouped sections + the OTP-at-submit hint (shown at least once).
+      expect(find.text('Müraciət edən şəxs'), findsOneWidget);
+      expect(find.text('Avtosalon məlumatları'), findsOneWidget);
       expect(
         find.textContaining('SMS kodu ilə təsdiqləyəcəksiniz'),
-        findsOneWidget,
+        findsWidgets,
       );
       expect(find.text('Daxil ol'), findsNothing);
     },
@@ -250,6 +253,51 @@ void main() {
         isNull,
         reason: 'no fields filled in yet',
       );
+    },
+  );
+
+  testWidgets(
+    'the form is grouped into "Applicant" and "Showroom" sections; the salon '
+    'phone, address and services are sent with the application',
+    (tester) async {
+      final repo = _FakeRepository();
+      await pump(tester, repository: repo);
+
+      // Sectioned — applicant vs business, not a flat list.
+      expect(find.text('Müraciət edən şəxs'), findsOneWidget);
+      expect(find.text('Avtosalon məlumatları'), findsOneWidget);
+      // The salon phone and WhatsApp are distinct, both editable, in the business section.
+      expect(find.widgetWithText(TextFormField, 'Avtosalonun əlaqə nömrəsi'), findsOneWidget);
+      expect(find.widgetWithText(TextFormField, 'WhatsApp nömrəsi'), findsOneWidget);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Müraciət edən şəxsin adı'),
+        'Aygün Hüseynli',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Şirkət adı'),
+        'Prime Auto MMC',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Avtosalonun əlaqə nömrəsi'),
+        '0559998877',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Ünvan'),
+        'Nizami küç. 10',
+      );
+      await tester.tap(find.widgetWithText(SwitchListTile, 'Kredit'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.widgetWithText(FilledButton, 'Müraciəti göndər'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Müraciəti göndər'));
+      await tester.pumpAndSettle();
+
+      expect(repo.lastDraft, isNotNull);
+      expect(repo.lastDraft!.phone, '0559998877');
+      expect(repo.lastDraft!.address, 'Nizami küç. 10');
+      expect(repo.lastDraft!.offersFinancing, isTrue);
+      expect(repo.lastDraft!.offersTradeIn, isFalse);
     },
   );
 

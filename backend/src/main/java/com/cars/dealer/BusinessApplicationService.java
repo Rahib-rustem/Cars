@@ -32,6 +32,7 @@ public class BusinessApplicationService {
     private final NotificationService notificationService;
     private final MediaService mediaService;
     private final DealerVerificationRepository verificationRepository;
+    private final DealerSalonService dealerSalonService;
 
     @Transactional(readOnly = true)
     public BusinessApplicationResponse getForDealer(Long userId) {
@@ -83,8 +84,26 @@ public class BusinessApplicationService {
         application.setCompanyName(companyName);
         application.setTaxId(trimToNull(request.taxId()));
         application.setBusinessRegNo(trimToNull(request.businessRegNo()));
-        // City/address are not collected here — the dealer sets them on the salon profile.
+        // Full (optional) salon profile is collected up front now — whatever's left blank
+        // the owner completes later from the dashboard.
+        application.setPhone(trimToNull(request.phone()));
+        application.setCity(trimToNull(request.city()));
+        List<String> addresses = request.addresses() == null
+                ? null
+                : request.addresses().stream().map(String::trim).filter(s -> !s.isEmpty()).distinct().toList();
+        application.setAddresses(addresses);
+        application.setAddress(addresses == null || addresses.isEmpty() ? null : addresses.get(0));
+        application.setWorkingHours(trimToNull(request.workingHours()));
+        application.setLogoUrl(trimToNull(request.logoUrl()));
+        application.setCoverPhotoUrls(request.coverPhotoUrls() == null
+                ? null
+                : request.coverPhotoUrls().stream().map(String::trim).filter(s -> !s.isEmpty()).distinct().toList());
+        application.setOffersFinancing(Boolean.TRUE.equals(request.offersFinancing()));
+        application.setOffersTradeIn(Boolean.TRUE.equals(request.offersTradeIn()));
+        application.setOffersWarranty(Boolean.TRUE.equals(request.offersWarranty()));
+        application.setOffersTestDrive(Boolean.TRUE.equals(request.offersTestDrive()));
         application.setWebsite(trimToNull(request.website()));
+        application.setContactEmail(trimToNull(request.contactEmail()));
         application.setTagline(trimToNull(request.tagline()));
         application.setContactPersonName(trimToNull((user.getFirstName() + " " + user.getLastName()).trim()));
         application.setNotes(trimToNull(request.notes()));
@@ -140,6 +159,11 @@ public class BusinessApplicationService {
 
     @Transactional
     public BusinessApplicationResponse approve(Long id, User admin) {
+        return approve(id, admin, false);
+    }
+
+    @Transactional
+    public BusinessApplicationResponse approve(Long id, User admin, boolean publishNow) {
         BusinessApplication application = getOrThrow(id);
         User user = application.getUser();
         Dealer dealer = application.getDealer();
@@ -160,9 +184,10 @@ public class BusinessApplicationService {
         if (dealer.getSlug() == null || dealer.getSlug().isBlank()) {
             dealer.setSlug(slugService.generateDealerSlug(dealer.getCompanyName(), dealer.getId()));
         }
-        // Single-stage: approval takes the salon live immediately. The owner enriches the
-        // profile any time afterwards (no second admin review); the verified-trust badge is
-        // a separate, optional flow (DealerVerificationRequest).
+        // Single-stage review, but the page is NOT auto-published: the profile is seeded and
+        // left at SalonStatus.READY so the owner previews it and hits "Yayımla" themselves.
+        // The admin can opt into publishing right away (publishNow) when the seeded data is
+        // enough; the verified-trust badge stays a separate, optional flow.
         seedShowroomProfileFromApplication(dealer, application, user);
         dealerRepository.save(dealer);
         if (user.getRole() == Role.BUYER) {
@@ -179,12 +204,14 @@ public class BusinessApplicationService {
                     application.getDocuments());
         }
 
+        boolean published = publishNow && dealerSalonService.publishSeededSalon(dealer);
+
         application.setStatus(BusinessApplicationStatus.APPROVED);
         application.setReviewNote(null);
         application.setReviewedBy(admin);
         application.setReviewedAt(LocalDateTime.now());
         BusinessApplication saved = businessApplicationRepository.save(application);
-        notificationService.businessApplicationApproved(user.getId(), application.getCompanyName());
+        notificationService.businessApplicationApproved(user.getId(), application.getCompanyName(), published);
         return toResponse(saved);
     }
 
@@ -210,26 +237,41 @@ public class BusinessApplicationService {
     }
 
     /**
-     * Copies whatever the applicant gave us onto the fresh dealer profile and takes the
-     * salon live. Address, logo, cover, hours and the rest stay optional — the owner fills
-     * them in later; an empty logo/cover falls back to the name initial / name text.
+     * Copies whatever the applicant gave us onto the fresh dealer profile and marks it
+     * {@link SalonStatus#READY} (seeded, not yet public). Address, logo, cover, hours and the
+     * rest stay optional — the owner fills them in later; an empty logo/cover falls back to
+     * the car glyph / name text on the public pages.
      */
     private void seedShowroomProfileFromApplication(Dealer dealer, BusinessApplication application, User user) {
         if (application.getCity() != null && !application.getCity().isBlank()) {
             dealer.setCity(application.getCity().trim());
         }
-        if (application.getAddress() != null && !application.getAddress().isBlank()) {
+        if (application.getAddresses() != null && !application.getAddresses().isEmpty()
+                && (dealer.getAddresses() == null || dealer.getAddresses().isEmpty())) {
+            List<String> addrs = new ArrayList<>(application.getAddresses());
+            dealer.setAddresses(addrs);
+            dealer.setAddress(addrs.get(0));
+        } else if (application.getAddress() != null && !application.getAddress().isBlank()
+                && (dealer.getAddress() == null || dealer.getAddress().isBlank())) {
             dealer.setAddress(application.getAddress().trim());
         }
         if (application.getWebsite() != null && !application.getWebsite().isBlank()) {
             dealer.setWebsite(application.getWebsite().trim());
         }
+        if (application.getContactEmail() != null && !application.getContactEmail().isBlank()
+                && (dealer.getEmail() == null || dealer.getEmail().isBlank())) {
+            dealer.setEmail(application.getContactEmail().trim());
+        }
         if (application.getTagline() != null && !application.getTagline().isBlank()
                 && (dealer.getTagline() == null || dealer.getTagline().isBlank())) {
             dealer.setTagline(application.getTagline().trim());
         }
-        // Dealer.phone is an optional *extra* salon contact number — deliberately left unseeded
-        // so it doesn't look like a second, editable copy of the account's login phone.
+        // Dealer.phone is the public, buyer-facing salon contact number — distinct from the
+        // applicant's own verified account phone. Only what the applicant explicitly typed.
+        if (application.getPhone() != null && !application.getPhone().isBlank()
+                && (dealer.getPhone() == null || dealer.getPhone().isBlank())) {
+            dealer.setPhone(application.getPhone().trim());
+        }
         if (application.getNotes() != null && !application.getNotes().isBlank()
                 && (dealer.getDescription() == null || dealer.getDescription().isBlank())) {
             dealer.setDescription(application.getNotes().trim());
@@ -238,8 +280,30 @@ public class BusinessApplicationService {
                 && (dealer.getWhatsapp() == null || dealer.getWhatsapp().isBlank())) {
             dealer.setWhatsapp(application.getWhatsapp().trim());
         }
-        // Approval = live. Nothing gates the catalog entry any more.
-        dealer.setSalonStatus(SalonStatus.ACTIVE);
+        if (application.getWorkingHours() != null && !application.getWorkingHours().isBlank()
+                && (dealer.getWorkingHours() == null || dealer.getWorkingHours().isBlank())) {
+            dealer.setWorkingHours(application.getWorkingHours().trim());
+        }
+        if (application.getLogoUrl() != null && !application.getLogoUrl().isBlank()
+                && (dealer.getLogoUrl() == null || dealer.getLogoUrl().isBlank())) {
+            dealer.setLogoUrl(application.getLogoUrl().trim());
+        }
+        if (application.getCoverPhotoUrls() != null && !application.getCoverPhotoUrls().isEmpty()
+                && (dealer.getCoverPhotoUrls() == null || dealer.getCoverPhotoUrls().isEmpty())) {
+            List<String> covers = new ArrayList<>(application.getCoverPhotoUrls());
+            dealer.setCoverPhotoUrls(covers);
+            dealer.setCoverPhotoUrl(covers.get(0));
+        }
+        // "Əlavə xidmətlər" — the form is the source of truth for a fresh salon.
+        dealer.setOffersFinancing(application.isOffersFinancing());
+        dealer.setOffersTradeIn(application.isOffersTradeIn());
+        dealer.setOffersWarranty(application.isOffersWarranty());
+        dealer.setOffersTestDrive(application.isOffersTestDrive());
+        // Seeded, but not public: the owner previews and publishes (READY → ACTIVE) from the
+        // dashboard. Never downgrade a salon that is somehow already live.
+        if (dealer.getSalonStatus() != SalonStatus.ACTIVE) {
+            dealer.setSalonStatus(SalonStatus.READY);
+        }
         ensureBusinessVerificationSeed(dealer, application);
     }
 

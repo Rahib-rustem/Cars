@@ -21,13 +21,33 @@ abstract class _$BusinessApplicationResponseCWProxy {
 
   BusinessApplicationResponse address(String? address);
 
+  BusinessApplicationResponse addresses(List<String>? addresses);
+
   BusinessApplicationResponse website(String? website);
+
+  BusinessApplicationResponse contactEmail(String? contactEmail);
 
   BusinessApplicationResponse tagline(String? tagline);
 
   BusinessApplicationResponse contactPersonName(String? contactPersonName);
 
+  BusinessApplicationResponse phone(String? phone);
+
   BusinessApplicationResponse notes(String? notes);
+
+  BusinessApplicationResponse workingHours(String? workingHours);
+
+  BusinessApplicationResponse logoUrl(String? logoUrl);
+
+  BusinessApplicationResponse coverPhotoUrls(List<String>? coverPhotoUrls);
+
+  BusinessApplicationResponse offersFinancing(bool? offersFinancing);
+
+  BusinessApplicationResponse offersTradeIn(bool? offersTradeIn);
+
+  BusinessApplicationResponse offersWarranty(bool? offersWarranty);
+
+  BusinessApplicationResponse offersTestDrive(bool? offersTestDrive);
 
   BusinessApplicationResponse businessType(
     BusinessApplicationResponseBusinessTypeEnum? businessType,
@@ -73,10 +93,20 @@ abstract class _$BusinessApplicationResponseCWProxy {
     String? businessRegNo,
     String? city,
     String? address,
+    List<String>? addresses,
     String? website,
+    String? contactEmail,
     String? tagline,
     String? contactPersonName,
+    String? phone,
     String? notes,
+    String? workingHours,
+    String? logoUrl,
+    List<String>? coverPhotoUrls,
+    bool? offersFinancing,
+    bool? offersTradeIn,
+    bool? offersWarranty,
+    bool? offersTestDrive,
     BusinessApplicationResponseBusinessTypeEnum? businessType,
     List<String>? makes,
     bool? officialRequested,
@@ -126,8 +156,16 @@ class _$BusinessApplicationResponseCWProxyImpl
       this(address: address);
 
   @override
+  BusinessApplicationResponse addresses(List<String>? addresses) =>
+      this(addresses: addresses);
+
+  @override
   BusinessApplicationResponse website(String? website) =>
       this(website: website);
+
+  @override
+  BusinessApplicationResponse contactEmail(String? contactEmail) =>
+      this(contactEmail: contactEmail);
 
   @override
   BusinessApplicationResponse tagline(String? tagline) =>
@@ -138,7 +176,38 @@ class _$BusinessApplicationResponseCWProxyImpl
       this(contactPersonName: contactPersonName);
 
   @override
+  BusinessApplicationResponse phone(String? phone) => this(phone: phone);
+
+  @override
   BusinessApplicationResponse notes(String? notes) => this(notes: notes);
+
+  @override
+  BusinessApplicationResponse workingHours(String? workingHours) =>
+      this(workingHours: workingHours);
+
+  @override
+  BusinessApplicationResponse logoUrl(String? logoUrl) =>
+      this(logoUrl: logoUrl);
+
+  @override
+  BusinessApplicationResponse coverPhotoUrls(List<String>? coverPhotoUrls) =>
+      this(coverPhotoUrls: coverPhotoUrls);
+
+  @override
+  BusinessApplicationResponse offersFinancing(bool? offersFinancing) =>
+      this(offersFinancing: offersFinancing);
+
+  @override
+  BusinessApplicationResponse offersTradeIn(bool? offersTradeIn) =>
+      this(offersTradeIn: offersTradeIn);
+
+  @override
+  BusinessApplicationResponse offersWarranty(bool? offersWarranty) =>
+      this(offersWarranty: offersWarranty);
+
+  @override
+  BusinessApplicationResponse offersTestDrive(bool? offersTestDrive) =>
+      this(offersTestDrive: offersTestDrive);
 
   @override
   BusinessApplicationResponse businessType(
@@ -208,10 +277,20 @@ class _$BusinessApplicationResponseCWProxyImpl
     Object? businessRegNo = const $CopyWithPlaceholder(),
     Object? city = const $CopyWithPlaceholder(),
     Object? address = const $CopyWithPlaceholder(),
+    Object? addresses = const $CopyWithPlaceholder(),
     Object? website = const $CopyWithPlaceholder(),
+    Object? contactEmail = const $CopyWithPlaceholder(),
     Object? tagline = const $CopyWithPlaceholder(),
     Object? contactPersonName = const $CopyWithPlaceholder(),
+    Object? phone = const $CopyWithPlaceholder(),
     Object? notes = const $CopyWithPlaceholder(),
+    Object? workingHours = const $CopyWithPlaceholder(),
+    Object? logoUrl = const $CopyWithPlaceholder(),
+    Object? coverPhotoUrls = const $CopyWithPlaceholder(),
+    Object? offersFinancing = const $CopyWithPlaceholder(),
+    Object? offersTradeIn = const $CopyWithPlaceholder(),
+    Object? offersWarranty = const $CopyWithPlaceholder(),
+    Object? offersTestDrive = const $CopyWithPlaceholder(),
     Object? businessType = const $CopyWithPlaceholder(),
     Object? makes = const $CopyWithPlaceholder(),
     Object? officialRequested = const $CopyWithPlaceholder(),
@@ -255,10 +334,18 @@ class _$BusinessApplicationResponseCWProxyImpl
           ? _value.address
           // ignore: cast_nullable_to_non_nullable
           : address as String?,
+      addresses: addresses == const $CopyWithPlaceholder()
+          ? _value.addresses
+          // ignore: cast_nullable_to_non_nullable
+          : addresses as List<String>?,
       website: website == const $CopyWithPlaceholder()
           ? _value.website
           // ignore: cast_nullable_to_non_nullable
           : website as String?,
+      contactEmail: contactEmail == const $CopyWithPlaceholder()
+          ? _value.contactEmail
+          // ignore: cast_nullable_to_non_nullable
+          : contactEmail as String?,
       tagline: tagline == const $CopyWithPlaceholder()
           ? _value.tagline
           // ignore: cast_nullable_to_non_nullable
@@ -267,10 +354,42 @@ class _$BusinessApplicationResponseCWProxyImpl
           ? _value.contactPersonName
           // ignore: cast_nullable_to_non_nullable
           : contactPersonName as String?,
+      phone: phone == const $CopyWithPlaceholder()
+          ? _value.phone
+          // ignore: cast_nullable_to_non_nullable
+          : phone as String?,
       notes: notes == const $CopyWithPlaceholder()
           ? _value.notes
           // ignore: cast_nullable_to_non_nullable
           : notes as String?,
+      workingHours: workingHours == const $CopyWithPlaceholder()
+          ? _value.workingHours
+          // ignore: cast_nullable_to_non_nullable
+          : workingHours as String?,
+      logoUrl: logoUrl == const $CopyWithPlaceholder()
+          ? _value.logoUrl
+          // ignore: cast_nullable_to_non_nullable
+          : logoUrl as String?,
+      coverPhotoUrls: coverPhotoUrls == const $CopyWithPlaceholder()
+          ? _value.coverPhotoUrls
+          // ignore: cast_nullable_to_non_nullable
+          : coverPhotoUrls as List<String>?,
+      offersFinancing: offersFinancing == const $CopyWithPlaceholder()
+          ? _value.offersFinancing
+          // ignore: cast_nullable_to_non_nullable
+          : offersFinancing as bool?,
+      offersTradeIn: offersTradeIn == const $CopyWithPlaceholder()
+          ? _value.offersTradeIn
+          // ignore: cast_nullable_to_non_nullable
+          : offersTradeIn as bool?,
+      offersWarranty: offersWarranty == const $CopyWithPlaceholder()
+          ? _value.offersWarranty
+          // ignore: cast_nullable_to_non_nullable
+          : offersWarranty as bool?,
+      offersTestDrive: offersTestDrive == const $CopyWithPlaceholder()
+          ? _value.offersTestDrive
+          // ignore: cast_nullable_to_non_nullable
+          : offersTestDrive as bool?,
       businessType: businessType == const $CopyWithPlaceholder()
           ? _value.businessType
           // ignore: cast_nullable_to_non_nullable
@@ -349,13 +468,29 @@ BusinessApplicationResponse _$BusinessApplicationResponseFromJson(
     businessRegNo: $checkedConvert('businessRegNo', (v) => v as String?),
     city: $checkedConvert('city', (v) => v as String?),
     address: $checkedConvert('address', (v) => v as String?),
+    addresses: $checkedConvert(
+      'addresses',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
     website: $checkedConvert('website', (v) => v as String?),
+    contactEmail: $checkedConvert('contactEmail', (v) => v as String?),
     tagline: $checkedConvert('tagline', (v) => v as String?),
     contactPersonName: $checkedConvert(
       'contactPersonName',
       (v) => v as String?,
     ),
+    phone: $checkedConvert('phone', (v) => v as String?),
     notes: $checkedConvert('notes', (v) => v as String?),
+    workingHours: $checkedConvert('workingHours', (v) => v as String?),
+    logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
+    coverPhotoUrls: $checkedConvert(
+      'coverPhotoUrls',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
+    offersFinancing: $checkedConvert('offersFinancing', (v) => v as bool?),
+    offersTradeIn: $checkedConvert('offersTradeIn', (v) => v as bool?),
+    offersWarranty: $checkedConvert('offersWarranty', (v) => v as bool?),
+    offersTestDrive: $checkedConvert('offersTestDrive', (v) => v as bool?),
     businessType: $checkedConvert(
       'businessType',
       (v) => $enumDecodeNullable(
@@ -407,10 +542,20 @@ Map<String, dynamic> _$BusinessApplicationResponseToJson(
   'businessRegNo': ?instance.businessRegNo,
   'city': ?instance.city,
   'address': ?instance.address,
+  'addresses': ?instance.addresses,
   'website': ?instance.website,
+  'contactEmail': ?instance.contactEmail,
   'tagline': ?instance.tagline,
   'contactPersonName': ?instance.contactPersonName,
+  'phone': ?instance.phone,
   'notes': ?instance.notes,
+  'workingHours': ?instance.workingHours,
+  'logoUrl': ?instance.logoUrl,
+  'coverPhotoUrls': ?instance.coverPhotoUrls,
+  'offersFinancing': ?instance.offersFinancing,
+  'offersTradeIn': ?instance.offersTradeIn,
+  'offersWarranty': ?instance.offersWarranty,
+  'offersTestDrive': ?instance.offersTestDrive,
   'businessType':
       ?_$BusinessApplicationResponseBusinessTypeEnumEnumMap[instance
           .businessType],

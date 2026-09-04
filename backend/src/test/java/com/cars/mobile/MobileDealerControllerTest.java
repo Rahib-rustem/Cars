@@ -67,8 +67,9 @@ class MobileDealerControllerTest {
     @Test
     void getBusinessApplication_returnsTheApplicantsMostRecentApplication() {
         var application = new BusinessApplicationResponse(
-                1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null, null,
-                "Salon proqramına qoşulmaq istəyirik.", DealerBusinessType.SHOWROOM,
+                1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null, null, null,
+                null, null, "Salon proqramına qoşulmaq istəyirik.", null, null, null, false, false, false, false,
+                DealerBusinessType.SHOWROOM,
                 List.of(), false, true, List.of(), BusinessApplicationStatus.PENDING,
                 null, null, LocalDateTime.now(), "Rahib Rustemzade", "+994501112233", "rahib@example.com",
                 "+994501112233"
@@ -86,11 +87,13 @@ class MobileDealerControllerTest {
         var request = new BusinessApplicationRequest(
                 "Rahib", "Rustemzade", "rahib@example.com", null, "Avtoline Motors", "1234567890",
                 null, null, null, "Salon proqramına qoşulmaq istəyirik.",
-                List.of("BMW", "Audi"), List.of(), true, "+994501112233"
+                List.of("BMW", "Audi"), List.of(), true, "+994501112233",
+                null, null, null, null, null, null, null, null, null, null, null
         );
         var expected = new BusinessApplicationResponse(
-                1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null, null,
-                request.notes(), DealerBusinessType.SHOWROOM, request.makes(), true, true, request.documents(),
+                1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null, null, null,
+                null, null, request.notes(), null, null, null, false, false, false, false,
+                DealerBusinessType.SHOWROOM, request.makes(), true, true, request.documents(),
                 BusinessApplicationStatus.PENDING, null, null, LocalDateTime.now(),
                 "Rahib Rustemzade", "+994501112233", "rahib@example.com", request.whatsapp()
         );

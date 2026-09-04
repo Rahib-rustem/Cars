@@ -35,6 +35,28 @@ abstract class _$BusinessApplicationRequestCWProxy {
 
   BusinessApplicationRequest whatsapp(String? whatsapp);
 
+  BusinessApplicationRequest phone(String? phone);
+
+  BusinessApplicationRequest addresses(List<String>? addresses);
+
+  BusinessApplicationRequest city(String? city);
+
+  BusinessApplicationRequest workingHours(String? workingHours);
+
+  BusinessApplicationRequest logoUrl(String? logoUrl);
+
+  BusinessApplicationRequest coverPhotoUrls(List<String>? coverPhotoUrls);
+
+  BusinessApplicationRequest offersFinancing(bool? offersFinancing);
+
+  BusinessApplicationRequest offersTradeIn(bool? offersTradeIn);
+
+  BusinessApplicationRequest offersWarranty(bool? offersWarranty);
+
+  BusinessApplicationRequest offersTestDrive(bool? offersTestDrive);
+
+  BusinessApplicationRequest contactEmail(String? contactEmail);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BusinessApplicationRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -56,6 +78,17 @@ abstract class _$BusinessApplicationRequestCWProxy {
     List<String>? documents,
     bool? officialRequested,
     String? whatsapp,
+    String? phone,
+    List<String>? addresses,
+    String? city,
+    String? workingHours,
+    String? logoUrl,
+    List<String>? coverPhotoUrls,
+    bool? offersFinancing,
+    bool? offersTradeIn,
+    bool? offersWarranty,
+    bool? offersTestDrive,
+    String? contactEmail,
   });
 }
 
@@ -117,6 +150,47 @@ class _$BusinessApplicationRequestCWProxyImpl
       this(whatsapp: whatsapp);
 
   @override
+  BusinessApplicationRequest phone(String? phone) => this(phone: phone);
+
+  @override
+  BusinessApplicationRequest addresses(List<String>? addresses) =>
+      this(addresses: addresses);
+
+  @override
+  BusinessApplicationRequest city(String? city) => this(city: city);
+
+  @override
+  BusinessApplicationRequest workingHours(String? workingHours) =>
+      this(workingHours: workingHours);
+
+  @override
+  BusinessApplicationRequest logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
+
+  @override
+  BusinessApplicationRequest coverPhotoUrls(List<String>? coverPhotoUrls) =>
+      this(coverPhotoUrls: coverPhotoUrls);
+
+  @override
+  BusinessApplicationRequest offersFinancing(bool? offersFinancing) =>
+      this(offersFinancing: offersFinancing);
+
+  @override
+  BusinessApplicationRequest offersTradeIn(bool? offersTradeIn) =>
+      this(offersTradeIn: offersTradeIn);
+
+  @override
+  BusinessApplicationRequest offersWarranty(bool? offersWarranty) =>
+      this(offersWarranty: offersWarranty);
+
+  @override
+  BusinessApplicationRequest offersTestDrive(bool? offersTestDrive) =>
+      this(offersTestDrive: offersTestDrive);
+
+  @override
+  BusinessApplicationRequest contactEmail(String? contactEmail) =>
+      this(contactEmail: contactEmail);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BusinessApplicationRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -138,6 +212,17 @@ class _$BusinessApplicationRequestCWProxyImpl
     Object? documents = const $CopyWithPlaceholder(),
     Object? officialRequested = const $CopyWithPlaceholder(),
     Object? whatsapp = const $CopyWithPlaceholder(),
+    Object? phone = const $CopyWithPlaceholder(),
+    Object? addresses = const $CopyWithPlaceholder(),
+    Object? city = const $CopyWithPlaceholder(),
+    Object? workingHours = const $CopyWithPlaceholder(),
+    Object? logoUrl = const $CopyWithPlaceholder(),
+    Object? coverPhotoUrls = const $CopyWithPlaceholder(),
+    Object? offersFinancing = const $CopyWithPlaceholder(),
+    Object? offersTradeIn = const $CopyWithPlaceholder(),
+    Object? offersWarranty = const $CopyWithPlaceholder(),
+    Object? offersTestDrive = const $CopyWithPlaceholder(),
+    Object? contactEmail = const $CopyWithPlaceholder(),
   }) {
     return BusinessApplicationRequest(
       firstName: firstName == const $CopyWithPlaceholder()
@@ -196,6 +281,50 @@ class _$BusinessApplicationRequestCWProxyImpl
           ? _value.whatsapp
           // ignore: cast_nullable_to_non_nullable
           : whatsapp as String?,
+      phone: phone == const $CopyWithPlaceholder()
+          ? _value.phone
+          // ignore: cast_nullable_to_non_nullable
+          : phone as String?,
+      addresses: addresses == const $CopyWithPlaceholder()
+          ? _value.addresses
+          // ignore: cast_nullable_to_non_nullable
+          : addresses as List<String>?,
+      city: city == const $CopyWithPlaceholder()
+          ? _value.city
+          // ignore: cast_nullable_to_non_nullable
+          : city as String?,
+      workingHours: workingHours == const $CopyWithPlaceholder()
+          ? _value.workingHours
+          // ignore: cast_nullable_to_non_nullable
+          : workingHours as String?,
+      logoUrl: logoUrl == const $CopyWithPlaceholder()
+          ? _value.logoUrl
+          // ignore: cast_nullable_to_non_nullable
+          : logoUrl as String?,
+      coverPhotoUrls: coverPhotoUrls == const $CopyWithPlaceholder()
+          ? _value.coverPhotoUrls
+          // ignore: cast_nullable_to_non_nullable
+          : coverPhotoUrls as List<String>?,
+      offersFinancing: offersFinancing == const $CopyWithPlaceholder()
+          ? _value.offersFinancing
+          // ignore: cast_nullable_to_non_nullable
+          : offersFinancing as bool?,
+      offersTradeIn: offersTradeIn == const $CopyWithPlaceholder()
+          ? _value.offersTradeIn
+          // ignore: cast_nullable_to_non_nullable
+          : offersTradeIn as bool?,
+      offersWarranty: offersWarranty == const $CopyWithPlaceholder()
+          ? _value.offersWarranty
+          // ignore: cast_nullable_to_non_nullable
+          : offersWarranty as bool?,
+      offersTestDrive: offersTestDrive == const $CopyWithPlaceholder()
+          ? _value.offersTestDrive
+          // ignore: cast_nullable_to_non_nullable
+          : offersTestDrive as bool?,
+      contactEmail: contactEmail == const $CopyWithPlaceholder()
+          ? _value.contactEmail
+          // ignore: cast_nullable_to_non_nullable
+          : contactEmail as String?,
     );
   }
 }
@@ -236,6 +365,23 @@ BusinessApplicationRequest _$BusinessApplicationRequestFromJson(
     ),
     officialRequested: $checkedConvert('officialRequested', (v) => v as bool?),
     whatsapp: $checkedConvert('whatsapp', (v) => v as String?),
+    phone: $checkedConvert('phone', (v) => v as String?),
+    addresses: $checkedConvert(
+      'addresses',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
+    city: $checkedConvert('city', (v) => v as String?),
+    workingHours: $checkedConvert('workingHours', (v) => v as String?),
+    logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
+    coverPhotoUrls: $checkedConvert(
+      'coverPhotoUrls',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
+    offersFinancing: $checkedConvert('offersFinancing', (v) => v as bool?),
+    offersTradeIn: $checkedConvert('offersTradeIn', (v) => v as bool?),
+    offersWarranty: $checkedConvert('offersWarranty', (v) => v as bool?),
+    offersTestDrive: $checkedConvert('offersTestDrive', (v) => v as bool?),
+    contactEmail: $checkedConvert('contactEmail', (v) => v as String?),
   );
   return val;
 });
@@ -257,4 +403,15 @@ Map<String, dynamic> _$BusinessApplicationRequestToJson(
   'documents': ?instance.documents,
   'officialRequested': ?instance.officialRequested,
   'whatsapp': ?instance.whatsapp,
+  'phone': ?instance.phone,
+  'addresses': ?instance.addresses,
+  'city': ?instance.city,
+  'workingHours': ?instance.workingHours,
+  'logoUrl': ?instance.logoUrl,
+  'coverPhotoUrls': ?instance.coverPhotoUrls,
+  'offersFinancing': ?instance.offersFinancing,
+  'offersTradeIn': ?instance.offersTradeIn,
+  'offersWarranty': ?instance.offersWarranty,
+  'offersTestDrive': ?instance.offersTestDrive,
+  'contactEmail': ?instance.contactEmail,
 };

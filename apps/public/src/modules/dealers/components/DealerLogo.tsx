@@ -1,5 +1,6 @@
 import { cn } from '@/design-system';
 import { ListingImage } from '@/shared/components/ListingImage';
+import { CarIcon } from '@cars/ui/icons';
 
 /** First letter/digit of the name, upper-cased with Azerbaijani rules ("i" → "İ"). */
 export function dealerInitial(name: string): string {
@@ -31,8 +32,8 @@ interface DealerLogoProps {
 }
 
 /**
- * Salon/dealer logo with a name-initial fallback (§6.3) — a real logo is optional on the
- * single-step application, so every list/detail surface needs a graceful empty state.
+ * Salon/dealer logo with a default car-glyph fallback (§6.3) — a real logo is optional on
+ * the single-step application, so every list/detail surface needs a graceful empty state.
  */
 export function DealerLogo({ url, name, className, sizes = '64px' }: DealerLogoProps) {
   if (url) {
@@ -44,15 +45,11 @@ export function DealerLogo({ url, name, className, sizes = '64px' }: DealerLogoP
   }
   return (
     <div
-      className={cn(
-        'flex items-center justify-center font-bold uppercase leading-none',
-        initialTone(name),
-        className,
-      )}
+      className={cn('flex items-center justify-center', initialTone(name), className)}
       aria-label={name}
       role="img"
     >
-      {dealerInitial(name)}
+      <CarIcon className="h-[55%] w-[55%]" strokeWidth={1.75} />
     </div>
   );
 }

@@ -115,8 +115,21 @@ export const dashboardApi = {
     /** One-line activity subtitle. */
     tagline?: string;
     taxId?: string;
-    address?: string;
+    /** Public salon contact number — buyer-facing, not the applicant's account phone. */
+    phone?: string;
+    addresses?: string[];
+    city?: string;
     website?: string;
+    contactEmail?: string;
+    /** About the salon — free text, seeds the initial dealer description. */
+    notes?: string;
+    workingHours?: string;
+    logoUrl?: string;
+    coverPhotoUrls?: string[];
+    offersFinancing?: boolean;
+    offersTradeIn?: boolean;
+    offersWarranty?: boolean;
+    offersTestDrive?: boolean;
     officialRequested?: boolean;
     /** Full brand list when officialRequested (Distributor); otherwise empty. */
     makes: string[];

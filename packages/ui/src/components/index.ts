@@ -5,6 +5,7 @@ export {
   type BreadcrumbsProps,
 } from './Breadcrumbs';
 export { Input, type InputProps } from './Input';
+export { InfoTooltip, type InfoTooltipProps } from './InfoTooltip';
 export {
   FloatingLabelInput,
   type FloatingLabelInputProps,

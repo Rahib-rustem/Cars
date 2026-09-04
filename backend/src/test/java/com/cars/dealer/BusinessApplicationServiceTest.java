@@ -90,7 +90,9 @@ class BusinessApplicationServiceTest {
                 "Elnur", "Test", email, null,
                 co, "1234567", null, "https://test.az", null,
                 "Almaniyadan avtomobil idxal edirik.",
-                makes, List.of(), false, "+994501234567");
+                makes, List.of(), false, "+994501234567",
+                null, null, null, null, null, null, null, null, null, null, null
+        );
     }
 
     private BusinessApplicationRequest showroomRequest(String email) {
@@ -107,21 +109,78 @@ class BusinessApplicationServiceTest {
                 "Rauf", "Test", email, null,
                 co, "7654321", null, "https://showroom.az", null,
                 "Bakıda premium avtomobil satışı.",
-                makes, List.of(), officialRequested, "+994501234567");
+                makes, List.of(), officialRequested, "+994501234567",
+                null, null, null, null, null, null, null, null, null, null, null
+        );
     }
 
     @Test
-    void submit_doesNotCollectCityOrAddress_anymore() {
+    void submit_persistsFullSalonProfile_andApproveSeedsItOntoTheDealer() {
+        User buyer = newBuyer("fullprofile");
+        User admin = newAdmin("a-full");
+        BusinessApplicationRequest request = new BusinessApplicationRequest(
+                null, null, null, "Rəşad Məmmədov",
+                co, "1112223", null, "https://fullsalon.az", "Xarici avtomobil idxalı",
+                "Bakıda premium avtomobil salonu.",
+                List.of(), List.of(), false, "+994501234567",
+                "+994122223344", List.of("Nizami küç. 10", "Nizami küç. 12"), "Bakı", "B.e - Şənbə: 10:00 - 19:00",
+                "https://cdn/logo.png", List.of("https://cdn/cover.jpg", "https://cdn/cover2.jpg"),
+                true, false, true, true, "salon@prime.az");
+
+        BusinessApplicationResponse submitted = businessApplicationService.submit(buyer.getId(), request);
+        assertEquals("+994122223344", submitted.phone());
+        assertEquals(List.of("Nizami küç. 10", "Nizami küç. 12"), submitted.addresses());
+        assertEquals("Nizami küç. 10", submitted.address(), "legacy single address mirrors addresses[0]");
+        assertEquals("Bakı", submitted.city());
+        assertEquals("B.e - Şənbə: 10:00 - 19:00", submitted.workingHours());
+        assertEquals("https://cdn/logo.png", submitted.logoUrl());
+        assertEquals(List.of("https://cdn/cover.jpg", "https://cdn/cover2.jpg"), submitted.coverPhotoUrls());
+        assertTrue(submitted.offersFinancing());
+        assertFalse(submitted.offersTradeIn());
+        assertTrue(submitted.offersWarranty());
+        assertTrue(submitted.offersTestDrive());
+
+        businessApplicationService.approve(submitted.id(), admin);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertEquals("+994122223344", dealer.getPhone(), "public salon contact number is seeded, distinct from the account phone");
+        assertEquals(List.of("Nizami küç. 10", "Nizami küç. 12"), dealer.getAddresses());
+        assertEquals("Nizami küç. 10", dealer.getAddress());
+        assertEquals("Bakı", dealer.getCity());
+        assertEquals("B.e - Şənbə: 10:00 - 19:00", dealer.getWorkingHours());
+        assertEquals("https://cdn/logo.png", dealer.getLogoUrl());
+        assertEquals(List.of("https://cdn/cover.jpg", "https://cdn/cover2.jpg"), dealer.getCoverPhotoUrls());
+        assertEquals("https://cdn/cover.jpg", dealer.getCoverPhotoUrl(), "primary cover mirrors the first list entry");
+        assertEquals(Boolean.TRUE, dealer.getOffersFinancing());
+        assertEquals(Boolean.FALSE, dealer.getOffersTradeIn());
+        assertEquals(Boolean.TRUE, dealer.getOffersWarranty());
+        assertEquals(Boolean.TRUE, dealer.getOffersTestDrive());
+        assertEquals("Xarici avtomobil idxalı", dealer.getTagline());
+    }
+
+    @Test
+    void submit_omittingOptionalProfileFields_leavesThemNull_andDealerUsesDefaults() {
         User buyer = newBuyer("nolocation");
+        User admin = newAdmin("a-nolocation");
 
         BusinessApplicationResponse response = businessApplicationService.submit(
                 buyer.getId(), dilerRequest(buyer.getEmail(), List.of("BMW")));
 
-        assertNull(response.city(), "city is no longer part of the first-step request");
-        assertNull(response.address(), "address is no longer part of the first-step request");
+        assertNull(response.city());
+        assertNull(response.address());
+        assertNull(response.addresses());
+        assertNull(response.workingHours());
+        assertNull(response.logoUrl());
+        assertNull(response.coverPhotoUrls());
+        assertFalse(response.offersFinancing());
         assertEquals("Almaniyadan avtomobil idxal edirik.", response.notes());
         assertEquals("+994501234567", response.whatsapp());
-        assertEquals(List.of(), response.documents());
+
+        businessApplicationService.approve(response.id(), admin);
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertNull(dealer.getLogoUrl(), "no logo → the name-initial fallback covers it on the UI");
+        assertNull(dealer.getWorkingHours());
+        assertEquals(Boolean.FALSE, dealer.getOffersTestDrive());
     }
 
     @Test
@@ -132,7 +191,9 @@ class BusinessApplicationServiceTest {
                 "Rauf", "Test", buyer.getEmail(), null,
                 co, "7654321", null, null, null,
                 "Bakıda avtomobil satışı.",
-                List.of(), List.of(), false, "0501234567");
+                List.of(), List.of(), false, "0501234567",
+                null, null, null, null, null, null, null, null, null, null, null
+        );
 
         BusinessApplicationResponse submitted = businessApplicationService.submit(buyer.getId(), request);
         assertEquals("+994501234567", submitted.whatsapp());
@@ -206,7 +267,7 @@ class BusinessApplicationServiceTest {
     }
 
     @Test
-    void approve_dilerWithoutOfficialFlag_goesLiveImmediately_staysUnverified_noGrants() {
+    void approve_dilerWithoutOfficialFlag_seedsReadyNotLive_staysUnverified_noGrants() {
         User buyer = newBuyer("dilerapprove");
         User admin = newAdmin("a1");
         BusinessApplicationResponse submitted = businessApplicationService.submit(
@@ -218,7 +279,8 @@ class BusinessApplicationServiceTest {
         assertFalse(dealer.isVerified(), "the verified-trust badge is a separate, later flow");
         assertTrue(dealer.isOperatesSalon());
         assertEquals(DealerBusinessType.SHOWROOM, dealer.getBusinessType());
-        assertEquals(SalonStatus.ACTIVE, dealer.getSalonStatus(), "single-stage: approval takes the salon live");
+        assertEquals(SalonStatus.READY, dealer.getSalonStatus(),
+                "approval seeds the profile but never auto-publishes — the owner publishes it");
         assertEquals("https://test.az", dealer.getWebsite(), "website is pre-seeded from the application");
 
         List<DealerBrandAuthorization> auths = authorizationRepository.findByDealerIdOrderByMakeAsc(dealer.getId());
@@ -241,7 +303,8 @@ class BusinessApplicationServiceTest {
         assertTrue(dealer.isOperatesSalon());
         assertFalse(dealer.isVerified(), "verified-trust is the separate DealerVerificationRequest flow");
         assertEquals(DealerBusinessType.SHOWROOM, dealer.getBusinessType());
-        assertEquals(SalonStatus.ACTIVE, dealer.getSalonStatus());
+        assertEquals(SalonStatus.READY, dealer.getSalonStatus(),
+                "approval seeds the profile but never auto-publishes — the owner publishes it");
         assertEquals("https://showroom.az", dealer.getWebsite(), "website is pre-seeded from the application");
         assertEquals("Bakıda premium avtomobil satışı.", dealer.getDescription(), "notes seed the initial salon description");
         assertEquals("+994501234567", dealer.getWhatsapp(), "WhatsApp is pre-seeded from the application");
@@ -251,6 +314,35 @@ class BusinessApplicationServiceTest {
         assertEquals("7654321", verification.getTaxId());
         assertTrue(verification.getDocuments() == null || verification.getDocuments().isEmpty(),
                 "new applications no longer attach PDF documents");
+    }
+
+    @Test
+    void approve_publishNow_activatesImmediately_whenMinimalDataIsThere() {
+        User buyer = newBuyer("publishnow");
+        User admin = newAdmin("a2b");
+        BusinessApplicationResponse submitted = businessApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail()));
+
+        businessApplicationService.approve(submitted.id(), admin, true);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertEquals(SalonStatus.ACTIVE, dealer.getSalonStatus(),
+                "admin ticked \"approve & publish now\" and the seeded profile already has a name and a phone");
+        assertTrue(dealer.isVerified(), "activation flips the same verified flag the owner's own publish click would");
+    }
+
+    @Test
+    void approve_withoutPublishNow_neverGoesLive_evenWhenDataIsComplete() {
+        User buyer = newBuyer("nopublish");
+        User admin = newAdmin("a2c");
+        BusinessApplicationResponse submitted = businessApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail()));
+
+        businessApplicationService.approve(submitted.id(), admin, false);
+
+        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
+        assertEquals(SalonStatus.READY, dealer.getSalonStatus());
+        assertFalse(dealer.isVerified());
     }
 
     /**
@@ -270,7 +362,9 @@ class BusinessApplicationServiceTest {
                 "Rauf", "Test", buyer.getEmail(), null,
                 co, "9999999", null, "https://longnotes.az", null,
                 longNotes,
-                List.of(), List.of(), false, "+994501234567");
+                List.of(), List.of(), false, "+994501234567",
+                null, null, null, null, null, null, null, null, null, null, null
+        );
         BusinessApplicationResponse submitted = businessApplicationService.submit(buyer.getId(), request);
 
         businessApplicationService.approve(submitted.id(), admin);
@@ -415,7 +509,9 @@ class BusinessApplicationServiceTest {
         BusinessApplicationRequest clashing = new BusinessApplicationRequest(
                 "Nail", "Test", other.getEmail(), null,
                 "  " + co.toLowerCase() + "  ", "5550000", null, null, null, null,
-                List.of(), List.of(), false, null);
+                List.of(), List.of(), false, null,
+                null, null, null, null, null, null, null, null, null, null, null
+        );
 
         ApiException ex = assertThrows(ApiException.class,
                 () -> businessApplicationService.submit(other.getId(), clashing));
@@ -450,7 +546,9 @@ class BusinessApplicationServiceTest {
         BusinessApplicationRequest request = new BusinessApplicationRequest(
                 "Rauf", "Test", buyer.getEmail(), null,
                 co, null, null, null, "Avtomobillərin xaricdən gətirilməsi",
-                null, List.of(), List.of(), false, null);
+                null, List.of(), List.of(), false, null,
+                null, null, null, null, null, null, null, null, null, null, null
+        );
 
         BusinessApplicationResponse submitted = businessApplicationService.submit(buyer.getId(), request);
         assertEquals("Avtomobillərin xaricdən gətirilməsi", submitted.tagline());
@@ -466,7 +564,9 @@ class BusinessApplicationServiceTest {
         BusinessApplicationRequest request = new BusinessApplicationRequest(
                 null, null, null, "Rəşad Məmmədov",
                 co, null, null, null, null, null,
-                List.of(), List.of(), false, null);
+                List.of(), List.of(), false, null,
+                null, null, null, null, null, null, null, null, null, null, null
+        );
 
         businessApplicationService.submit(buyer.getId(), request);
 
@@ -481,7 +581,9 @@ class BusinessApplicationServiceTest {
         BusinessApplicationRequest request = new BusinessApplicationRequest(
                 "Aysu", "Test", buyer.getEmail(), null,
                 co, null, null, null, null, null,
-                List.of(), List.of(), false, null);
+                List.of(), List.of(), false, null,
+                null, null, null, null, null, null, null, null, null, null, null
+        );
 
         BusinessApplicationResponse response = businessApplicationService.submit(buyer.getId(), request);
 

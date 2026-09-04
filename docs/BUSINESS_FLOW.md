@@ -6,19 +6,30 @@
 > **Bu sənəd** `docs/DEALERS.md`-dəki köhnə iki-yol (SHOWROOM vs IMPORTER) modelini
 > əvəz edir. Köhnə sənəd tarixçi qalır; yeni qərar üçün buranı oxuyun.
 
-> ### ⚠️ Planlaşdırılan dəyişiklik (2026-09-03) — hələ tətbiq olunmayıb
+> ### ⚠️ Aşağıdakı §0/§1 köhnəlib — cari axın burada (2026-09-04)
 >
-> Aşağıdakı axın **cari kodu** təsvir edir. `codex/auto-services-flow` branch-ında
-> biznes müraciətini **iki mərhələdən bir mərhələyə** endirmək planlaşdırılır:
+> Biznes müraciəti **bir mərhələli**dir və §0/§1-də təsvir olunan
+> `PENDING_REVIEW → admin salon yoxlaması → READY → Aktiv et` addımı ilkin
+> müraciət üçün **artıq yoxdur** (o addım yalnız canlı salonun profil
+> DƏYİŞİKLİYini admin nəzərdən keçirəndə — `profileChangeStatus` — işə düşür).
 >
-> - **Əvvəl:** müraciət → admin təsdiqi → diler profili (loqo+cover məcburi) →
->   **admin salon yoxlaması** → diler aktivləşdirir → siyahıda görünür.
-> - **Sonra:** müraciət (əsas + istəyə bağlı sahələr birlikdə) → **admin təsdiqi
->   (bir dəfə)** → salon dərhal `ACTIVE` → sahib profili sonradan edit edir
->   (admin təkrar baxışı yoxdur). `verified` etimad nişanı ayrı/sonrakı proses.
-> - Forma sahələri yenidən işlənir; loqo/cover **optional** olur (yoxdursa adın
->   baş hərfi / ad mətn kimi göstərilir); dublikat Avtosalon adı yoxlanılır;
->   "Rəsmi nümayəndə" marka multi-select bərpa olunur.
+> - Müraciət (əsas + istəyə bağlı bütün sahələr birlikdə) → **admin təsdiqi
+>   (bir dəfə)** → salon `READY`-ə keçir — **dərhal `ACTIVE` OLMUR**. Sahib
+>   `/dashboard/verification`-dan profili nəzərdən keçirib "Yayımla" düyməsi
+>   ilə özü canlıya çıxarır (`activate()`, `dash.salon.form` UI).
+> - Admin approve dialoqunda **"Təsdiqlə və dərhal yayımla"** checkbox-u var —
+>   işarələnsə və minimal məlumat (şirkət adı + telefon) varsa, seed elə həmin
+>   anda `ACTIVE` olur; yoxsa `READY` qalır.
+> - **Yayımlama (`activate()`) qapısı bilərəkdən minimaldır: yalnız şirkət adı
+>   + əlaqə telefonu.** Loqo/cover/ünvan/təsvir optional — loqo yoxdursa
+>   default avtomobil ikonası, cover yoxdursa ad mətni göstərilir (§6.3).
+>   (Bu, `submit()`-in tələb etdiyi tam profil — ad+loqo+cover — ilə **eyni
+>   deyil**; o, salon profilini admin-ə göndərmək üçün ayrı, daha ağır bir
+>   qapıdır və dəyişməyib.)
+> - `verified` etimad nişanı ayrı/sonrakı proses olaraq qalır.
+> - Forma sahələri: loqo/cover **optional** (yoxdursa default avtomobil
+>   ikonası / ad mətni göstərilir); dublikat Avtosalon adı yoxlanılır;
+>   "Rəsmi nümayəndə" marka multi-select var.
 > - **"Avtosalon vs İmporter" bölgüsü ləğv** — bir tip (Avtosalon, `SHOWROOM`),
 >   içində iki rol: **Diler** (adi) və **Distributor** (`officialRepresentative`
 >   + `OFFICIAL_REPRESENTATIVE` marka qrantı). "İdxal edirəm" fəaliyyəti ayrıca tip

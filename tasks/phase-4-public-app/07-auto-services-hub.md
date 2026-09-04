@@ -23,7 +23,7 @@
 | D8 | Köhnə kabinet girişi | `/account/business` route + kabinet menyusu | **Silinir**. Redirect **yoxdur** (heç işlədilməyib, Google index yoxdur) |
 | D9 | Ödəniş | — | Bütün Avto xidmətlər səthi **tam pulsuz**; banner-də "pulsuz" açıq yazılır; heç bir tarif/premium copy-si yoxdur |
 | D10 | Sadə forma | ad/soyad/e-poçt/website/notes/fəaliyyət növü radio/marka/sənəd | **Yenidən işlənir (§6.2):** required = fəaliyyət növü (select, 4 seçim/3 disabled), müraciət edən şəxsin adı (tək sahə, hesaba yazılır), mobil (read-only, hesabdan), Avtosalon adı (dublikat blok). Optional = WhatsApp, ünvan, **VÖEN**, logo, cover, "Rəsmi nümayəndəyik", "Əlavə xidmətlər" açılan bölmə. |
-| D11 | Təsdiq mərhələləri | İki mərhələ: müraciət approve + salon profili approve (§6.1) | **Bir mərhələ:** tək müraciət → tək admin approve → salon dərhal `ACTIVE`. İkinci salon-profili baxışı ləğv. `verified` etimad nişanı ayrı/sonra qalır. |
+| D11 | Təsdiq mərhələləri | İki mərhələ: müraciət approve + salon profili approve (§6.1) | **Bir mərhələ:** tək müraciət → tək admin approve → salon `READY` (canlı DEYİL, §6.1.2). İkinci salon-profili baxışı ləğv. Sahib özü "Yayımla" ilə canlıya çıxarır; admin istəsə eyni anda yayımlaya bilər. `verified` etimad nişanı ayrı/sonra qalır. |
 | D12 | Admin növbəsi | — | **Dəyişmir**; mövcud "Biznes müraciətləri" növbəsi (yalnız Avtosalon tipi). "Düzəliş tələb et" (REJECTED + səbəb) qalır. |
 | D13 | İcazə sərhədi | — | `DealerBusinessType`-a yeni tip **əlavə edilmir**; `businessType` həmişə `SHOWROOM` (IMPORTER silinir → D19); `operatesSalon` radio geri qaytarılmır. Servis/mağaza/icarə gələcəkdə ayrı `business_profiles` modelində, `DEALER` elan səlahiyyəti almadan |
 | D14 | "Rəsmi nümayəndə" → marka seçimi | Bizim son edit-də silinmişdi (`makes: []`) | **Əvvəlki məntiqə qayıdış (§6.5):** checkbox işarələnəndə tam marka siyahısı multi-select; admin approve-da `OFFICIAL_REPRESENTATIVE` qrantı. İşarələnməyibsə adi salon. |
@@ -138,7 +138,7 @@ Mağaza/Servis üçün yanlış idi; 4 bərabər çip yalnız 1-i işlədiyi hal
 | BUYER, müraciəti yox | `autoServices.cta.create` | Sadə Avtosalon müraciət forması (mobil nömrə hesabdan, read-only) |
 | Müraciət `PENDING` | `autoServices.cta.status` "Müraciətin vəziyyəti" | Status ekranı (PENDING panel) — yeni müraciət **açılmır** |
 | Müraciət `REJECTED` | `autoServices.cta.reapply` "Müraciətə bax" | Status ekranı + forma yenidən açıq; imtina səbəbi (`reviewNote`) göstərilir |
-| Müraciət `APPROVED` (tək mərhələ → salon dərhal `ACTIVE`) | `autoServices.cta.dashboard` "İdarəetmə panelinə keç" | `/dashboard` (profili istənilən vaxt edit edir; ayrıca "profili tamamla" gate-i yoxdur) |
+| Müraciət `APPROVED` (tək mərhələ → salon `READY`, hələ canlı deyil) | `business.status.approved.showroom.cta` "Profilə keç və yayımla" | `/dashboard/verification` (nəzərdən keçirib "Yayımla" ilə `ACTIVE` edir) |
 | `alreadyADealer` (application row yoxdur, legacy) | `autoServices.cta.dashboard` | `/dashboard` |
 
 > **Qeyd (§6.1):** tək mərhələli axında `APPROVED` = salon canlıdır. Köhnə
@@ -200,39 +200,103 @@ müraciət (əsas + istəyə bağlı sahələr birlikdə) → PENDING → admin 
 ### 6.1.2 Tək mərhələli təsdiq
 
 - [ ] İkinci admin baxış mərhələsi (`salonStatus` DRAFT→PENDING→READY axını, `/dashboard/verification` submit gate) **ləğv olunur**
-- [x] **Q5 həll:** approve anında salon birbaşa `ACTIVE`-ə qoyulur (state machine tam silinmir, sadəcə DRAFT/PENDING/READY keçidləri istifadə olunmur). Mövcud `salonStatus IN (DRAFT, PENDING, READY)` dealer-lər üçün **bir dəfəlik migration** — bax §11 "Migration"
+- [x] **Q5 həll — DƏYİŞDİRİLDİ (2026-09-04):** ilk versiyada approve anında salon birbaşa `ACTIVE` olurdu. İstifadəçi: *"admin təsdiq etdikdən sonra Səhifə avtomatik publish olmur, admin istəsə publish edə bilər amma by default publish olmamalıdır, user özü publish edir"*. **İndi:** approve → salon `READY`-ə keçir (canlı DEYİL); sahib `/dashboard/verification`-dan nəzərdən keçirib "Yayımla" ilə (`activate()`) özü canlıya çıxarır. Admin approve dialoqunda **"Təsdiqlə və dərhal yayımla"** checkbox-u — işarələnsə (`publish: true`) minimal data varsa dərhal `ACTIVE`, yoxsa `READY` qalır. Mövcud `salonStatus IN (DRAFT, PENDING, READY)` dealer-lər üçün bir dəfəlik migration fikri **artıq lazım deyil** (READY onsuz da bu axının normal keçid statusudur).
+  - **`activate()` qapısı minimal** (istifadəçi: *"minimal data olmalıdır"* → sonra: *"ünvan və təsvir məcburi olmasın, bunlarsız da publish edə bilsin"*, *"hələlik ad və mobil nömrə ilə davam edək"*): yalnız **şirkət adı + əlaqə telefonu** (`DealerSalonService.requirePublishable`, `ErrorCode.SALON_COMPANY_REQUIRED`/`SALON_PHONE_REQUIRED` — hər ikisi mövcud idi). Telefon `dealer.phone` yoxdursa hesab nömrəsinə fallback edir (`SalonProfileData.publishedFrom`), ona görə demək olar həmişə keçir. `submit()`-in tələb etdiyi tam profil (ad+loqo+cover, `requireCompleteProfile`) **dəyişməyib** — bu, salon profilini admin-ə göndərmək üçün ayrı, daha ağır qapıdır (§6.1.2-dən əvvəlki köhnə axın, hələ də mövcuddur amma ilkin approve-u gate etmir).
+  - **Loqo yoxdursa default avtomobil ikonası** (istifadəçi: *"logo yoxdursa default avtomobil logosu yerləşdirək"*): `DealerLogo` fallback ad hərfindən (`dealerInitial`) → `CarIcon` glifinə dəyişdi (rəngli tonlu dairə saxlanıldı). `dealerInitial()` funksiya olaraq qalır (test edilir), sadəcə render-də istifadə olunmur.
+  - Bildiriş (`businessApplicationApproved`) + statuspanel (`business.status.approved.showroom.desc/.cta`) mətnləri "yayımlandı" yox, "hazırdır, özünüz yayımlayın" deyir; CTA `/dashboard/verification`-a keçir.
 - [ ] "Təsdiqlənmiş" (`verified`) etimad nişanı — **ayrı, sonrakı, istəyə bağlı** admin prosesi olaraq qalır (`DealerVerificationRequest`, VÖEN/sənəd yoxlaması). Salon bu nişan olmadan da canlıdır. Bax [[salon-review-vs-verify-systems]]
 
-### 6.2 Forma sahələri — yeni model (Q1–Q8 həll olundu)
+### 6.2 Forma sahələri — TAM forma ✅ (2026-09-04 — istifadəçi "bütün lazım olan fieldlər yoxdur, bir neçə field var" dedi; mövcud salon profil formundan istifadə et)
 
-| # | Sahə | Tələb | Qeyd |
-|---|---|---|---|
-| 1 | **Fəaliyyət növü** (select) | **required** | 4 seçim: Avtosalon (aktiv) + Mağaza / Servis / İcarə (disabled "Tezliklə"). Yalnız Avtosalon seçilə bilir. Daxili: `businessType = SHOWROOM` (yeganə dəyər) |
-| 2 | **Müraciət edən şəxsin adı** | **required** | Tək "Ad Soyad" sahəsi; giriş etmiş istifadəçidə prefill; submit-də hesaba yazılır (giriş etməmiş üçün OTP-dən sonra) |
-| 3 | **Mobil nömrə** | **required** | Giriş etmiş: hesabdan, form-da **read-only**, OTP yox. Giriş etməmiş: formada göstərilmir — "Müraciəti göndər"-dən sonra **OTP addımında** toplanır (§6.1.1) |
-| 4 | **Avtosalon adı** | **required** | `trim`, max 200; **dublikat ad yoxlanışı** (§6.4) |
-| 5 | **Subtitle** / fəaliyyət təsviri | optional | Qısa bir sətir (`tagline` — mövcud sahə), məs. "Avtomobillərin xaricdən gətirilməsi". Avtosalon kartında/səhifəsində və **elan detalında** (`SalonInfoCard`) göstərilir. Max ~120 simvol. Bu, "importer" tipini əvəz edir — kim idxal edirsə bunu yazır |
-| 6 | WhatsApp nömrə | optional | `normalizeAzPhone` yalnız doldurulubsa |
-| 7 | Ünvan | optional | Salon profilinə də yazılır |
-| 8 | VÖEN | optional | `verified` etimad nişanı üçün sonra toplanır; DTO-da `@NotBlank` götürülür |
-| 9 | Logo şəkli | optional | Yoxdursa §6.3 fallback |
-| 10 | Cover şəkli | optional | Yoxdursa §6.3 fallback |
-| 11 | **"Rəsmi nümayəndəyik" (Distributor)** checkbox | optional, default `false` | İşarələnir → **Distributor**; işarələnmir → **Diler** (adi avtosalon). İşarələnəndə §6.5 marka multi-select açılır |
-| 12 | **"Əlavə xidmətlər"** düyməsi | optional | Kliklədikdə açılan bölmə: test-drive, kredit/lizinq, trade-in/barter, zəmanət, avtomobil alışı, yeni/işlənmiş satış və s. İstəyən müraciət zamanı doldurur, istəməyən sonra profil editində. Doldurulmayan = "yox" |
+**Əvvəl → İndi:** forma yalnız ~8 sahə göstərirdi (ad, mobil, şirkət, tagline, VÖEN, ünvan, WhatsApp, rəsmi). Qalan §6.2 sahələri (logo, cover, iş saatları, haqqında, «Əlavə xidmətlər» toggle-ları) yox idi, `address` isə DTO-da olmadığı üçün backend tərəfindən **atılırdı**. İndi bütün §6.2 sahələri formadadır; `SalonVerificationView` (web) / `salon_screen` (mobil) komponentləri və i18n açarları **təkrar istifadə** olunur, validation yalnız ad+şirkət required olacaq şəkildə boşaldılıb.
 
-- [ ] CTA: **Müraciəti göndər** (`importer.submit`)
-- [ ] "Əlavə xidmətlər" default bağlıdır; forma qısa görünür, açılan bölmə yalnız istəyənə görünür
-- [ ] İlk yanlış sahəyə `scrollIntoView` + `focus` saxlanılır
-- [ ] `locked = pending || approved || alreadyADealer`; `REJECTED` locked deyil
-- [ ] `BusinessApplicationSkeleton` yeni forma uzunluğuna uyğunlaşdırılır
+**Peşəkar bölmələnmiş forma (Faza 4 redizayn — yalnız WEB)** (2026-09-04 — istifadəçi: "form professional deyil, inputlar səmərəsiz düzülüb; eyni təyinatlılar bir yerdə; müraciyət edən şəx ilə biznes məlumatları ayır; breadcrumb yoxdur; iconlarla guide olsun; uzun hint-lər 'i' iconunda; şəhər lazım deyil; VÖEN lazım deyil; optional web+email"). Mobil: **sonraya** ("ok olduqda mobile app-a keçərik") — hazırda yalnız DTO adları ilə compile-patch olunub.
+
+**Əvvəl → İndi (Faza 4):**
+| Sahə | Əvvəl | İndi |
+|---|---|---|
+| Müraciət edən şəxsin **mobil nömrəsi** | ayrıca sahə (read-only / hint) | **tamamilə silindi** — authed: submit avtomatik gedir; guest: aşağıdakı OTP modalı |
+| **VÖEN** (`taxId`) | optional input | **silindi** (istifadəçi: "lazım deyil"). DTO-da `taxId` optional qalır, forma göndərmir |
+| **Şəhər** (`city`) | `<CitySelect>` dropdown, ünvanla bir sətirdə | **silindi** (istifadəçi: "lazım deyil"). `dealer.city` profil redaktəsində qalır; `BusinessApplicationRequest.city` optional qalır, yeni forma göndərmir |
+| **Ünvan** | tək `address` sahəsi | çoxlu ünvan — `<AddressChipInput>` (`addresses: string[]` → yeni `business_applications.addresses` jsonb + `address` = `addresses[0]` sinxron) |
+| **Rəsmi nümayəndə** | "Rəsmi diler kimi müraciət et", formanın altında | mətn → **"Rəsmi nümayəndəyəm (Distributor)"**; blok **yuxarı** qaldırıldı (şirkət adından əvvəl); checked olduqda **ən azı 1 marka required** (`validate()` xətası) |
+| **Web sayt / E-poçt** | yox | optional `website` + `contactEmail` (yeni `business_applications.email`; `dealer.email` seed) |
+| Uzun hint mətnləri | inputun altında `hint` | inputun **sağında `<InfoTooltip>` "i" iconu** (hover/tap) |
+| Sahə guide-ları | yox | hər inputun **solunda icon** (`UserIcon`, `BuildingIcon`, `PhoneIcon`, `WhatsappIcon`, `GlobeIcon`, `MailIcon`, `SparkleIcon`) |
+| İş saatları | `<WorkingHoursPicker>` | + **"Hər gün"** checkbox — işarələnəndə həftə günü select-ləri kilidlənir (`WorkingHoursPicker` `everyDay` — `dash.salon.form.hoursEveryDay`) |
+| **Cover şəkli** | tək şəkil (`cover_photo_url`) | **çoxlu** (`<FileUpload multiple maxFiles={5}>` → `coverPhotoUrls: string[]` jsonb + `cover_photo_url` = `[0]` sinxron) |
+| Guest submit | "Formanı doldurun — sonda… Kod avtomatik hesab yaradır" info alert + ayrıca OTP modalı | alert **silindi**; **tək** `BusinessApplicationOtpModal` sihirbazı (aşağıda) |
+| Skeleton | kiçik/səhv (bir neçə sətir) | **tam formaya uyğun** — breadcrumb + başlıq + applicant + business bölmələri + submit (`BusinessApplicationSkeleton` + `FieldSkeleton`) |
+| Kollapslı bölmə | tamamilə silinmişdi | **geri qaytarıldı** — "Ətraflı məlumat (istəyə bağlı)" by default bağlı: iş saatları, haqqında, logo/cover, əlavə xidmətlər |
+
+**Yekun struktur:** breadcrumb (`Avto xidmətlər › Qoşul`) → `<h1>` + subtitle.
+- **Bölmə «Müraciət edən şəxs»**: yalnız Ad Soyad (`applicantName`, `<UserIcon>`, required, prefill, submit-də `patchUser` split).
+- **Bölmə «Avtosalon məlumatları»**: statik `<Badge variant="green">Avtosalon</Badge>` (select yox, "tezliklə" yox) → **Rəsmi nümayəndə** blok (`bg-gray-50` kart: `<Checkbox>` + hint + checked olduqda `<MakeMultiChipPicker>` + marka xətası) → Avtosalon adı (`<BuildingIcon>`, required) → Qısa təsvir (`tagline`, `<SparkleIcon>` + `<InfoTooltip>`, tam en) → grid: `phone` (`<PhoneIcon>` + tooltip) \| `whatsapp` (`<WhatsappIcon>` + tooltip) → grid: `website` (`<GlobeIcon>`, `type=url`) \| `contactEmail` (`<MailIcon>`, `type=email`) → `<AddressChipInput>` (tam en, çoxlu ünvan).
+- **Kollapslı «Ətraflı məlumat»** (by default bağlı): `<WorkingHoursPicker>` (+ "Hər gün") → Haqqında `<Textarea>` → logo `<FileUpload variant="avatar" maxFiles={1}>` + cover `<FileUpload variant="cover" multiple maxFiles={5}>` bordered card → 4 `<Checkbox>` xidmət grid.
+- **Submit** düyməsi.
+
+**OTP sihirbazı — `BusinessApplicationOtpModal` (TAP: hər yerə tətbiq ediləcək — §6.2A):**
+- Authed user → `submit()` birbaşa `doSubmit()` (POST) çağırır, telefon addımı yoxdur.
+- Guest → `submit()` (bütün sahələr valid) **bir** modal açır. `type Step = 'phone' | 'code' | 'done'`, **heç vaxt ikinci modal açılmır**:
+  1. **phone**: peşəkar mətn (`business.otp.phoneStep`) + telefon `<Input>` + "Kodu göndər". Submit → xəta yerində göstərilir **VƏ YA** telefon inputu yox olur, altında OTP inputu görünür.
+  2. **code**: `<Alert info>` (`business.otp.sent`) + `<OtpInput>` + "Təsdiqlə" + resend sayğacı. Səhv kod → yerində xəta. Düz kod → `onVerified(authResponse)` → parent `login()` + `doSubmit()`.
+  3. **done**: `<Alert success>` (`business.otp.success`) + **tək** "Bağla" düyməsi.
+- `onVerified` `{ ok, error? }` qaytarır ki, POST özü uğursuz olsa **əsl səbəb** eyni modalda qalsın (generic "yenidən cəhd" YOX — bax [[feedback-clear-error-causes]]).
+
+**Backend:** `BusinessApplication` entity + Flyway **V91** (`phone`, `addresses` jsonb, `email`, `working_hours`, `logo_url`, `cover_photo_urls` jsonb, `offers_*` ×4); `BusinessApplicationRequest` DTO (yeni sahələr **record sonunda**, positional test ctor-ları qorunur) + `submit()` (`addresses` trim/distinct + `address=[0]`, `contactEmail`, `phone`, `logoUrl`, `coverPhotoUrls`, `offers*`) + `seedShowroomProfileFromApplication()` → `dealer.setAddresses/setEmail/setPhone/setCoverPhotoUrls/setOffers*` (phone artıq buyer-facing seed olunur); `BusinessApplicationResponse` + `from()`/`withDocuments()`; OpenAPI + Dart client regen.
+**Admin:** `BusinessApplicationSummary` — `business.phone`, iş saatları, xidmət badge-ləri, `addresses` siyahısı, `coverPhotoUrls` thumbnail-ları (redundant `contactPersonName` sahəsi çıxarıldı).
+
+- [x] Breadcrumb (`Avto xidmətlər › Qoşul`) — `<Breadcrumbs>` (design system)
+- [x] Bölmələnmiş, 2 sütunlu grid; eyni təyinatlı sahələr qruplaşdırılıb (phone+whatsapp, website+email)
+- [x] Müraciət edənin şəxsi mobil sahəsi **silindi**; VÖEN **silindi**; şəhər **silindi**
+- [x] Sol icon guide-ları + sağ `<InfoTooltip>` hint-ləri
+- [x] `<AddressChipInput>` çoxlu ünvan; cover `multiple maxFiles={5}`; `WorkingHoursPicker` "Hər gün"
+- [x] "Rəsmi nümayəndə" mətni düzəldildi + yuxarı qaldırıldı + marka required
+- [x] Guest info alert silindi; tək `BusinessApplicationOtpModal` sihirbazı (phone→code→done)
+- [x] Tam formaya uyğun skeleton
+- [x] design-system komponentləri: `<WorkingHoursPicker>`, `<FileUpload>`, `<Breadcrumbs>`, `<Badge>`, `<Textarea>`, `<Checkbox>`, `<InfoTooltip>`, `<AddressChipInput>`, `<Modal>`, `<OtpInput>`
+- [x] Testlər: public `BusinessApplicationView.*.test.tsx` **4 fayla bölündü** (`.test` render/lock 2 · `.validation` 2 · `.submit` 2 · `.guest` OTP 2 = 8) — hər jsdom worker yalnız ~2 tam forma mount etsin (hamısı bir faylda → worker heap-i aşırdı). Full public suite: 36 fayl / 147 test yaşıl · backend `BusinessApplicationServiceTest` (28) — yaşıl
+- [ ] **Mobil Faza 4 redizaynı** — yuxarıdakı bütün dəyişikliklər Flutter formasına (`business_application_screen`) köçürülməli. Hazırda yalnız `coverPhotoUrls`/`addresses` DTO adları ilə compile-patch
+- [ ] **Mobil logo/cover şəkil yükləmə** — salon formundakı `_CoverAndLogoSection`/`_LogoAvatar` widget-lərini ortaq fayla çıxar, business remote data source-a `uploadImage` (mobil presign, salon repo ilə eyni) əlavə et, business controller-ə `setLogo/addCover` bağla
+
+### 6.2A TAP — OTP sihirbazını hər yerə tətbiq et (gələcək iş)
+
+İstifadəçi: "bu ümumiyyətlə bütün hər yerdə tətbiq eəcəyik! bunu task kimi yaz amma hələlik burada tətbiq edəcəyik!"
+
+- [ ] `BusinessApplicationOtpModal`-dakı **tək modal, 3 addım (phone → code → done), heç vaxt ikinci modal** naxışını ortaq komponentə çıxar (`@/modules/auth` altında, məs. `InlineOtpWizard`)
+- [ ] Mövcud guest-OTP-at-submit yerlərini bu naxışa keçir: `OtpAuthFlow`, `PublishOtpModal` (elan yayımı), mobil `InlineOtpSheet`
+- [ ] Davranış qaydaları: authed → addım yoxdur; guest → forma valid olduqda bir modal; error yerində; uğurda input-lar gizlənir, success + tək bağla düyməsi; əsl xəta səbəbi həmişə göstərilir
+- [ ] Web + mobil paritet
+
+### 6.6A Gələcək: çoxlu fəaliyyət növü (Mağaza / Servis / İcarə) — arxitektura qərarı
+
+**Sual (istifadəçi):** gələcəkdə Mağaza və s. əlavə olunanda — ayrı formlar, yoxsa bir dynamic form?
+
+**Tövsiyə: BİR dynamic form + bir endpoint + bir `business_applications` cədvəli** (`activityType` diskriminatoru ilə). Səbəb:
+- Paylaşılan sahələr üstünlük təşkil edir (ad, şirkət, telefon, ünvan, şəhər, iş saatları, logo, cover, haqqında) — bunlar bütün tiplər üçün eynidir.
+- Kataloq artıq vahid "Avto xidmətlər" hub-udur (tab-lar); admin növbəsi artıq vahiddir ("Səhifə müraciətləri" + tip çipi). Vahid müraciət axını buna uyğundur.
+- `DealerBusinessType` enum onsuz da gələcək `primaryType` üçün anchor kimi saxlanılıb (§15A.6).
+
+**Struktur:**
+- `activityType` sahəsi: yalnız 1 tip canlıdırsa **select göstərilmir** (statik `Badge`). ≥2 tip canlı olanda real `<Select>` olur; seçim tip-spesifik bölməni dəyişir, paylaşılan sahələr mount qalır (input itmir).
+- Tip-spesifik sahələr: Avtosalon → markalar / rəsmi nümayəndə / by-order; Mağaza → məhsul kateqoriyaları, çatdırılma; Servis → xidmət növləri, qəbul; İcarə → avtopark, günlük tarif. Bunlar **nullable sütunlar** və ya `jsonb type_specific` blob-da saxlanılır.
+- `BusinessApplicationRequest`-ə `activityType` + tip-spesifik sahələr (yalnız uyğun tip üçün doldurulan) əlavə olunur.
+
+- [ ] Bu yalnız Mağaza/Servis/İcarə canlı olanda başlanır — indi qeyd üçün
 
 ### 6.3 Logo / cover fallback — ✅ WEB TAMAMLANDI
 
-- [x] Ortaq komponent: `apps/public/src/modules/dealers/components/DealerLogo.tsx` — `DealerLogo` (baş hərf fallback + deterministik rəng) + `DealerCoverFallback` + `dealerInitial()` (`/[\p{L}\p{N}]/u` + `toLocaleUpperCase('az')`, "i"→"İ")
+- [x] Ortaq komponent: `apps/public/src/modules/dealers/components/DealerLogo.tsx` — `DealerLogo` + `DealerCoverFallback` + `dealerInitial()` (`/[\p{L}\p{N}]/u` + `toLocaleUpperCase('az')`, "i"→"İ")
+- [x] **Dəyişdi (2026-09-04 — istifadəçi "logo yoxdursa default avtomobil logosu yerləşdirək"):** loqo fallback baş hərfdən → `CarIcon` glifinə (rəngli tonlu dairə fon saxlanılıb; `dealerInitial()` funksiya olaraq qalır, test edilir, sadəcə render-də istifadə olunmur)
 - [x] `DealerCard` — logo → `DealerLogo`; cover yoxdursa ad mətn kimi
 - [x] `SalonInfoCard` (elan detalı) — `DealerLogo`; `BuildingIcon`/`ListingImage` importları getdi
 - [x] `DealerDetailView` header — `DealerLogo`; `DealerCoverSlider` (count===0) → ad mətn fallback
-- [x] Test: `DealerLogo.test.tsx` (4)
+- [x] Test: `DealerLogo.test.tsx` (4, fallback testi indi SVG glif yoxlayır)
+
+### 6.3A `/dashboard/verification` (salon profili) kiçik düzəlişlər — ✅ (2026-09-04)
+
+- [x] **Şəhər (`city`) sahəsi silindi** (istifadəçi: "dashboard/verification buradan Şəhər fieldi sil") — `CityGridPicker` importu və UI bloku çıxarıldı. `form.city`/`fieldErrors.city` state-i qalır (mövcud saxlanmış dəyəri qorumaq üçün), sadəcə redaktə edilə bilmir; payload-da hələ göndərilir (backend sahəsi silinmir)
+- [x] **"Hər gün" checkbox dizayna uyğunlaşdırıldı** (istifadəçi: "Hər gün checkbox bizim dizain-a uyğun deyil") — `WorkingHoursPicker`-də çılpaq `<input type="checkbox">` → paylaşılan `<Checkbox>` komponenti (`@cars/ui/components/Checkbox`, custom-çəkilmiş qutu, `CheckIcon`)
 - [ ] Mobil ekvivalent — §14 ilə
 
 ### 6.4 Dublikat ad yoxlanışı (yeni)
@@ -271,7 +335,7 @@ onun içində iki rol:
 | Q2 | Müraciət edən şəxsin adı — tək sahə? prefill? hesaba yazılır? | ✅ Tək "Ad Soyad" sahəsi, prefill, submit-də hesaba yazılır |
 | Q3 | Mobil nömrə — read-only, yoxsa redaktə? | ✅ **Read-only**, hesabdan; redaktə "Hesab" bölməsində |
 | Q4 | Fəaliyyət növü select — 1 seçim, yoxsa 4? | ✅ **4 seçim**, 3-ü disabled "Tezliklə" |
-| Q5 | `salonStatus` — silinir, yoxsa approve-da `ACTIVE`? migration? | ✅ Approve-da `ACTIVE`; mövcud DRAFT/PENDING/READY dealer-lər üçün **bir dəfəlik migration** |
+| Q5 | `salonStatus` — silinir, yoxsa approve-da `ACTIVE`? migration? | ✅ **Dəyişdi (2026-09-04):** Approve-da `READY` (canlı deyil), sahib "Yayımla" ilə `ACTIVE` edir; admin dialoqunda "dərhal yayımla" checkbox-u istəyə bağlı publish edir. Ayrıca migration lazım deyil (§6.1.2) |
 | Q6 | Fəaliyyət detalları — formada, yoxsa yalnız sonra? | ✅ **"Əlavə xidmətlər" düyməsi** — kliklədikdə açılan bölmə; istəyən müraciət zamanı doldurur, istəməyən sonra profil editində |
 | Q7 | Dublikat ad — yoxlama scope-u və davranışı | ✅ **Blok: canlı `Dealer` + `PENDING` müraciət**-ə qarşı; böyük/kiçik hərf + boşluqdan asılı olmayan; birbaşa blok, aydın xəta; admin flag yox |
 | Q8 | "Düzəliş tələb et" (CHANGES_REQUIRED) qalsın? | ✅ **Bəli** — `REJECTED` + səbəb, forma yenidən açıq (mövcud) |
@@ -453,7 +517,7 @@ filtri) və **§15A** (IMPORTER tipinin silinməsi). Bütün suallar qapalıdır
 - [x] Backend: `AdminController` GET `/business-applications?status=` (default PENDING); `BusinessApplicationService.byStatus(status, pageable)`; test `byStatus_filtersTheAdminQueue`
 - [x] Frontend: `useGetBusinessApplicationsQuery({ ...queryParams, status })`; RTK query tipi genişləndi
 - [x] Approve/reject/edit yalnız PENDING çipində görünür (cədvəl + detal modalı `reviewable` prop)
-- [x] Detal modalında approve xəbərdarlığı: "Təsdiqdən sonra səhifə dərhal yayımlanır" (`admin.business.approveGoesLive`)
+- [x] Detal modalında approve xəbərdarlığı **dəyişdi (2026-09-04):** "Təsdiqdən sonra səhifə dərhal yayımlanmır — sahib profili nəzərdən keçirib özü yayımlayır" (`admin.business.approveGoesLive`) + **"Təsdiqlə və dərhal yayımla"** checkbox-u (`admin.business.publishNowCheckbox`/`.publishNowHint`) → `approve({id, publish: true})`
 
 ### §15 qalan (kiçik / sonra)
 
@@ -746,7 +810,7 @@ error.dealer.companyNameTaken   = Bu adla artıq bir səhifə var. Başqa ad se�
 - [ ] `DEALER_ALREADY_HAS_BUSINESS_TYPE` konflikt
 - [ ] **Yeni:** eyni `companyName` (fərqli böyük-kiçik hərf/boşluq) ilə → `DEALER_COMPANY_NAME_TAKEN`
 - [ ] **Yeni:** `officialRequested=true` + `makes` → application-da `makes` saxlanılır; `false` → `makes=[]`
-- [ ] **Yeni (§6.1):** `approve` → `Dealer` yaranır, `Role.DEALER`, `salonStatus=ACTIVE`, `/avtosalonlar` read-model-də görünür; ikinci gate yoxdur
+- [ ] **Yeni (§6.1):** `approve` → `Dealer` yaranır, `Role.DEALER`, `salonStatus=READY` (`publish:true` + minimal data varsa `ACTIVE`), `READY` `/avtosalonlar` read-model-də **görünmür** — sahib "Yayımla" edəndən sonra görünür; ikinci admin gate yoxdur
 - [ ] **Yeni:** `approve` + `officialRequested` → `grantMakes(OFFICIAL_REPRESENTATIVE)` çağırılır
 - [ ] `verified` nişanı approve-dan **asılı deyil** (ayrı `DealerVerificationRequest`)
 - [ ] Köhnə client `email` göndərir, başqasında var → `AUTH_EMAIL_IN_USE`
@@ -823,7 +887,7 @@ error.dealer.companyNameTaken   = Bu adla artıq bir səhifə var. Başqa ad se�
 - [ ] Forma məcburi sahələri: fəaliyyət növü, müraciət edən şəxsin adı, mobil (read-only), Avtosalon adı; marka seçimi yalnız "Rəsmi nümayəndə" işarələnəndə
 - [ ] "Rəsmi nümayəndəyik" checkbox avtomatik status/marka qrantı vermir
 - [ ] Dublikat Avtosalon adı (canlı dealer + PENDING) → müraciət göndərilmir, aydın xəta
-- [ ] Approve **bir mərhələ** — salon dərhal `ACTIVE`, `/avtosalonlar`-da görünür; ikinci yoxlama yoxdur
+- [ ] Approve **bir mərhələ** — salon `READY`-ə keçir (canlı deyil); sahib özü yayımlayana qədər `/avtosalonlar`-da görünmür; ikinci admin yoxlaması yoxdur
 - [ ] Logo yoxdursa baş hərf, cover yoxdursa ad mətn (web + mobil + admin preview)
 - [ ] `PENDING` istifadəçi yeni müraciət yox, statusunu görür
 - [ ] `DEALER` istifadəçi yeni müraciət yox, dashboard keçidi görür

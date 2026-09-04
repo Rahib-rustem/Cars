@@ -32,13 +32,33 @@ class BusinessApplicationResponse {
 
     this.address,
 
+    this.addresses,
+
     this.website,
+
+    this.contactEmail,
 
     this.tagline,
 
     this.contactPersonName,
 
+    this.phone,
+
     this.notes,
+
+    this.workingHours,
+
+    this.logoUrl,
+
+    this.coverPhotoUrls,
+
+    this.offersFinancing,
+
+    this.offersTradeIn,
+
+    this.offersWarranty,
+
+    this.offersTestDrive,
 
     this.businessType,
 
@@ -88,8 +108,14 @@ class BusinessApplicationResponse {
   @JsonKey(name: r'address', required: false, includeIfNull: false)
   final String? address;
 
+  @JsonKey(name: r'addresses', required: false, includeIfNull: false)
+  final List<String>? addresses;
+
   @JsonKey(name: r'website', required: false, includeIfNull: false)
   final String? website;
+
+  @JsonKey(name: r'contactEmail', required: false, includeIfNull: false)
+  final String? contactEmail;
 
   @JsonKey(name: r'tagline', required: false, includeIfNull: false)
   final String? tagline;
@@ -97,8 +123,32 @@ class BusinessApplicationResponse {
   @JsonKey(name: r'contactPersonName', required: false, includeIfNull: false)
   final String? contactPersonName;
 
+  @JsonKey(name: r'phone', required: false, includeIfNull: false)
+  final String? phone;
+
   @JsonKey(name: r'notes', required: false, includeIfNull: false)
   final String? notes;
+
+  @JsonKey(name: r'workingHours', required: false, includeIfNull: false)
+  final String? workingHours;
+
+  @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
+  final String? logoUrl;
+
+  @JsonKey(name: r'coverPhotoUrls', required: false, includeIfNull: false)
+  final List<String>? coverPhotoUrls;
+
+  @JsonKey(name: r'offersFinancing', required: false, includeIfNull: false)
+  final bool? offersFinancing;
+
+  @JsonKey(name: r'offersTradeIn', required: false, includeIfNull: false)
+  final bool? offersTradeIn;
+
+  @JsonKey(name: r'offersWarranty', required: false, includeIfNull: false)
+  final bool? offersWarranty;
+
+  @JsonKey(name: r'offersTestDrive', required: false, includeIfNull: false)
+  final bool? offersTestDrive;
 
   @JsonKey(name: r'businessType', required: false, includeIfNull: false)
   final BusinessApplicationResponseBusinessTypeEnum? businessType;
@@ -150,10 +200,20 @@ class BusinessApplicationResponse {
           other.businessRegNo == businessRegNo &&
           other.city == city &&
           other.address == address &&
+          other.addresses == addresses &&
           other.website == website &&
+          other.contactEmail == contactEmail &&
           other.tagline == tagline &&
           other.contactPersonName == contactPersonName &&
+          other.phone == phone &&
           other.notes == notes &&
+          other.workingHours == workingHours &&
+          other.logoUrl == logoUrl &&
+          other.coverPhotoUrls == coverPhotoUrls &&
+          other.offersFinancing == offersFinancing &&
+          other.offersTradeIn == offersTradeIn &&
+          other.offersWarranty == offersWarranty &&
+          other.offersTestDrive == offersTestDrive &&
           other.businessType == businessType &&
           other.makes == makes &&
           other.officialRequested == officialRequested &&
@@ -177,10 +237,20 @@ class BusinessApplicationResponse {
       businessRegNo.hashCode +
       city.hashCode +
       address.hashCode +
+      addresses.hashCode +
       website.hashCode +
+      contactEmail.hashCode +
       tagline.hashCode +
       contactPersonName.hashCode +
+      phone.hashCode +
       notes.hashCode +
+      workingHours.hashCode +
+      logoUrl.hashCode +
+      coverPhotoUrls.hashCode +
+      offersFinancing.hashCode +
+      offersTradeIn.hashCode +
+      offersWarranty.hashCode +
+      offersTestDrive.hashCode +
       businessType.hashCode +
       makes.hashCode +
       officialRequested.hashCode +
