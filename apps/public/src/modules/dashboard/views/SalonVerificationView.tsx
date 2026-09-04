@@ -458,12 +458,6 @@ export function SalonVerificationView() {
                 maxLength={TAGLINE_MAX}
                 disabled={!canEdit}
               />
-              <Input
-                label={t('dash.verify.form.taxId')}
-                value={form.taxId}
-                onChange={(e) => setField('taxId', e.target.value)}
-                disabled={!canEdit}
-              />
             </section>
 
             <section className="space-y-4 border-t border-gray-100 pt-6">
@@ -474,10 +468,7 @@ export function SalonVerificationView() {
               />
               <div className="flex flex-col gap-5 rounded-2xl border border-gray-200 bg-gray-50/60 p-4 sm:flex-row sm:p-5">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-gray-700">
-                    {t('dash.salon.form.logo')}
-                    <span className="ml-1 text-red-500">*</span>
-                  </p>
+                  <p className="text-sm font-medium text-gray-700">{t('dash.salon.form.logo')}</p>
                   <p className="text-xs text-gray-500">{t('dash.salon.form.logoHint')}</p>
                   <FileUpload
                     ref={logoUploadRef}
@@ -511,10 +502,7 @@ export function SalonVerificationView() {
                   )}
                 </div>
                 <div className="min-w-0 flex-1 space-y-2 border-t border-gray-200 pt-5 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-                  <p className="text-sm font-medium text-gray-700">
-                    {t('dash.salon.form.cover')}
-                    <span className="ml-1 text-red-500">*</span>
-                  </p>
+                  <p className="text-sm font-medium text-gray-700">{t('dash.salon.form.cover')}</p>
                   <p className="text-xs text-gray-500">{t('dash.salon.form.coverHint')}</p>
                   <FileUpload
                     ref={coverUploadRef}

@@ -27,6 +27,7 @@ import { authApi } from '@/modules/auth/services/authApi';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { uploadFileViaPresign, importMediaFromUrl, resolveMediaUploadErrorMessage } from '@/shared/hooks/useMediaUpload';
 import { formatAzPhoneDisplay, normalizeAzPhone, parseAzPhoneInput } from '@/shared/utils/azPhone';
+import { splitPersonName } from '@/shared/utils/personName';
 import { MakeMultiChipPicker } from '../components/MakeMultiChipPicker';
 import { BusinessApplicationOtpModal } from '../components/BusinessApplicationOtpModal';
 import axios from 'axios';
@@ -35,14 +36,6 @@ const MAX_COVERS = 5;
 
 interface BusinessApplicationViewProps {
   embedded?: boolean;
-}
-
-function splitName(full: string): { firstName: string; lastName: string } {
-  const trimmed = full.trim().replace(/\s+/g, ' ');
-  const sep = trimmed.indexOf(' ');
-  return sep < 0
-    ? { firstName: trimmed, lastName: '' }
-    : { firstName: trimmed.slice(0, sep), lastName: trimmed.slice(sep + 1) };
 }
 
 function asList(value: string | string[] | undefined): string[] {
@@ -380,7 +373,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
       setApplication(saved);
       setJustSubmitted(true);
       setStatus(AsyncStatus.SUCCESS);
-      patchUser(splitName(applicantName));
+      patchUser(splitPersonName(applicantName));
       return { ok: true };
     } catch (err: unknown) {
       const message = err instanceof Error && err.message

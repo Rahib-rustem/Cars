@@ -23,9 +23,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Coverage for the two completeness gates: submit()'s (company name, logo, at least one
- * cover — address/hours/description stay optional) and activate()'s lighter "go live" gate
- * (company name + a reachable phone; logo/cover/address are optional there too).
+ * Coverage for submit() and activate() — both gated by the same minimal requirePublishable()
+ * check: company name + a reachable phone. Logo, cover, address, hours and description are
+ * all optional on both actions (product decision, 2026-09-04) — they fall back to the car
+ * glyph / name text on every public surface.
  */
 @SpringBootTest
 class DealerSalonServiceTest {
@@ -114,18 +115,26 @@ class DealerSalonServiceTest {
     }
 
     @Test
-    void submit_missingLogo_rejected() {
-        User user = newDealerUser("nologo");
-        submitAndExpect(user, r -> r.setLogoUrl("   "), ErrorCode.SALON_LOGO_REQUIRED);
+    void submit_missingLogoAndCover_stillSucceeds() {
+        // "Təsdiqə göndər" must never block on logo/cover — they fall back to the car glyph /
+        // name text everywhere (product decision, 2026-09-04). Only company name + a phone
+        // (here, the account's own — newDealerUser always sets one) are required.
+        User user = newDealerUser("nologocover");
+        SalonProfileRequest request = completeRequest();
+        request.setLogoUrl(null);
+        request.setCoverPhotoUrl(null);
+        request.setCoverPhotoUrls(List.of());
+
+        DealerSalonResponse response = dealerSalonService.submit(user.getId(), request);
+
+        assertEquals(SalonStatus.PENDING_REVIEW, response.getSalonStatus());
     }
 
     @Test
-    void submit_missingCover_rejected() {
-        User user = newDealerUser("nocover");
-        submitAndExpect(user, r -> {
-            r.setCoverPhotoUrl(null);
-            r.setCoverPhotoUrls(List.of());
-        }, ErrorCode.SALON_COVER_REQUIRED);
+    void submit_noReachablePhone_rejected() {
+        User user = newDealerUser("nophonesubmit");
+        jdbcTemplate.update("UPDATE users SET phone = '' WHERE id = ?", user.getId());
+        submitAndExpect(user, r -> r.setPhone(null), ErrorCode.SALON_PHONE_REQUIRED);
     }
 
     @Test

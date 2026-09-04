@@ -54,19 +54,20 @@ export function toPayload(form: FormState) {
   };
 }
 
-/** Company name, logo and at least one cover are required. Email is optional but must be valid if present.
- *  Staged (not-yet-uploaded) files count as present — the real upload runs on submit flush. */
+/** Only the company name is required to save/submit a profile — logo, cover, address, hours
+ *  and description are all optional and fall back gracefully (car glyph / name text) on every
+ *  public surface, so they must never block "Təsdiqə göndər" (product decision, 2026-09-04).
+ *  Email is optional but must be valid if present. The `hasPendingLogo`/`hasPendingCover`
+ *  params are kept for callers still passing them; they no longer affect the result. */
 export function validateSalonFields(
   form: FormState,
   hasPendingLogo = false,
   hasPendingCover = false,
 ): Partial<Record<keyof FormState, TranslationKey>> {
+  void hasPendingLogo;
+  void hasPendingCover;
   const errors: Partial<Record<keyof FormState, TranslationKey>> = {};
   if (!form.companyName.trim()) errors.companyName = 'error.salon.company_required';
-  if (!form.logoUrl.trim() && !hasPendingLogo) errors.logoUrl = 'error.salon.logo_required';
-  if (form.coverPhotoUrls.filter(Boolean).length === 0 && !hasPendingCover) {
-    errors.coverPhotoUrls = 'error.salon.cover_required';
-  }
   if (form.tagline.trim().length > TAGLINE_MAX) errors.tagline = 'error.salon.tagline_too_long';
   if (!isValidOptionalEmail(form.email)) errors.email = 'error.salon.email_invalid';
   return errors;
@@ -82,11 +83,9 @@ export function firstMissingRequiredField(
   hasPendingLogo = false,
   hasPendingCover = false,
 ): MissingRequiredField | null {
+  void hasPendingLogo;
+  void hasPendingCover;
   if (!form.companyName.trim()) return { field: 'companyName', message: 'error.salon.company_required' };
-  if (!form.logoUrl.trim() && !hasPendingLogo) return { field: 'logoUrl', message: 'error.salon.logo_required' };
-  if (form.coverPhotoUrls.filter(Boolean).length === 0 && !hasPendingCover) {
-    return { field: 'coverPhotoUrls', message: 'error.salon.cover_required' };
-  }
   if (form.tagline.trim().length > TAGLINE_MAX) return { field: 'tagline', message: 'error.salon.tagline_too_long' };
   if (!isValidOptionalEmail(form.email)) return { field: 'email', message: 'error.salon.email_invalid' };
   return null;

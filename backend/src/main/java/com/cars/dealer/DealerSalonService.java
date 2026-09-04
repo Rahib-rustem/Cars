@@ -82,7 +82,10 @@ public class DealerSalonService {
         assertCanEdit(dealer);
 
         SalonProfileData pending = mergeRequest(dealer.getPendingProfile(), request, dealer);
-        requireCompleteProfile(pending);
+        // Same minimal gate as activate(): a name and a phone. Logo/cover are optional —
+        // they fall back to the car glyph / name text everywhere, so they must never block
+        // "Təsdiqə göndər" (product decision, 2026-09-04).
+        requirePublishable(pending);
         dealer.setPendingProfile(pending);
 
         SalonStatus status = dealer.getSalonStatus() != null ? dealer.getSalonStatus() : SalonStatus.NONE;
@@ -530,6 +533,12 @@ public class DealerSalonService {
         }
     }
 
+    /**
+     * Heavier gate used only by the admin {@code verified}-trust-badge review ({@link #approve}
+     * and {@link #adminMarkReady}) — a logo and cover are reasonable to ask for before granting
+     * that badge. NOT used by {@link #submit}/{@link #activate} any more; see
+     * {@link #requirePublishable}.
+     */
     private void requireCompleteProfile(SalonProfileData profile) {
         if (profile == null || profile.getCompanyName() == null || profile.getCompanyName().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_COMPANY_REQUIRED);
@@ -543,9 +552,13 @@ public class DealerSalonService {
     }
 
     /**
-     * Gate for taking a salon live from the dashboard. Deliberately minimal — a public name
-     * and a phone customers can call. Everything else (logo, cover, address, hours, about)
-     * is optional and has a graceful fallback on the public pages.
+     * Gate for {@link #submit} and {@link #activate} — the two owner-facing actions that put
+     * a salon in front of the admin/public. Deliberately minimal — a public name and a phone
+     * customers can call. Everything else (logo, cover, address, hours, about) is optional
+     * and has a graceful fallback on the public pages, so it must never block either action
+     * (product decision, 2026-09-04). {@link #requireCompleteProfile} stays the (separate,
+     * heavier) gate for the optional {@code verified}-trust-badge admin review — see
+     * [[salon-review-vs-verify-systems]].
      */
     private void requirePublishable(SalonProfileData profile) {
         if (profile == null || profile.getCompanyName() == null || profile.getCompanyName().isBlank()) {

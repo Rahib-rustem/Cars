@@ -76,9 +76,11 @@ export function DashboardView() {
       <section>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-semibold text-gray-900">{t('dash.listings')}</h2>
-          <Link href="/dashboard/listings" className="text-sm font-medium text-primary-600 hover:underline">
-            {t('action.loadMore')} →
-          </Link>
+          {recentListings.length > 0 && (
+            <Link href="/dashboard/listings" className="text-sm font-medium text-primary-600 hover:underline">
+              {t('action.loadMore')} →
+            </Link>
+          )}
         </div>
         <div className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-card">
           {recentListings.length === 0 ? (

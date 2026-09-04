@@ -32,13 +32,15 @@ function form(overrides: Partial<FormState> = {}): FormState {
   };
 }
 
-describe('salon required media', () => {
-  it('requires a logo and at least one cover, unless a file is already staged', () => {
-    expect(validateSalonFields(form({ logoUrl: '', coverPhotoUrls: [] }))).toEqual({
-      logoUrl: 'error.salon.logo_required',
-      coverPhotoUrls: 'error.salon.cover_required',
+describe('salon optional media', () => {
+  it('never blocks on a missing logo or cover — they fall back gracefully everywhere', () => {
+    expect(validateSalonFields(form({ logoUrl: '', coverPhotoUrls: [] }))).toEqual({});
+  });
+
+  it('still requires the company name', () => {
+    expect(validateSalonFields(form({ companyName: '' }))).toEqual({
+      companyName: 'error.salon.company_required',
     });
-    expect(validateSalonFields(form({ logoUrl: '', coverPhotoUrls: [] }), true, true)).toEqual({});
   });
 });
 
