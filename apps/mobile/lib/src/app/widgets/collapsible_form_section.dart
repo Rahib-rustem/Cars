@@ -15,12 +15,29 @@ class CollapsibleFormSection extends StatelessWidget {
     required this.subtitle,
     required this.children,
     this.initiallyExpanded = false,
+    this.controller,
   });
 
   final String title;
   final String subtitle;
   final List<Widget> children;
   final bool initiallyExpanded;
+
+  /// Lets the caller keep the section open across a rebuild triggered from
+  /// deep inside it (e.g. an image upload's setState) by owning the
+  /// expanded/collapsed bool itself, in a field on its own State — plain
+  /// Dart state, not `ExpansionTile`'s implicit `PageStorage` restoration.
+  ///
+  /// That implicit path was tried first and reverted: `PageStorage` derives
+  /// each widget's storage key from the chain of `PageStorageKey`s above it,
+  /// so an explicit key on this tile was *also* picked up — as the same
+  /// identifier — by any unkeyed `Scrollable` nested in [children] (the
+  /// cover-photo picker's own horizontal thumbnail list, in practice). That
+  /// pair then read back each other's stored value — this tile's `bool`
+  /// interpreted as the thumbnail list's scroll-offset `double` — and threw
+  /// on the `as double?` cast the moment the section was expanded
+  /// (2026-09-05, istifadəçi: "form ətraflı kliklədikdə error olur").
+  final ExpansibleController? controller;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -29,6 +46,7 @@ class CollapsibleFormSection extends StatelessWidget {
     child: Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
+        controller: controller,
         initiallyExpanded: initiallyExpanded,
         title: Text(title, style: Theme.of(context).textTheme.titleSmall),
         subtitle: Text(

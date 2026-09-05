@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/core/media/image_hash.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_repository.dart';
@@ -32,6 +33,13 @@ final class SalonController extends ChangeNotifier {
   String tagline = '';
   String? logoUrl;
   List<String> coverPhotoUrls = [];
+
+  // See BusinessApplicationController's identical fields for why this has
+  // to be a local-file content hash, not a URL comparison (2026-09-05,
+  // istifadəçi: "eyni şəkili duplicate örtük şəkili kimi upload etməyə
+  // icazə vermə").
+  String? _logoHash;
+  final Map<String, String> _coverHashesByUrl = {};
   String website = '';
   List<String> addresses = [];
   String? city;
@@ -147,6 +155,12 @@ final class SalonController extends ChangeNotifier {
   }
 
   Future<void> setLogo(File file) async {
+    final hash = await imageContentHash(file);
+    if (_coverHashesByUrl.containsValue(hash)) {
+      failure = const ValidationFailure(code: 'media.duplicate_image');
+      notifyListeners();
+      return;
+    }
     uploadingLogo = true;
     failure = null;
     notifyListeners();
@@ -155,6 +169,7 @@ final class SalonController extends ChangeNotifier {
     switch (result) {
       case Success(value: final url):
         logoUrl = url;
+        _logoHash = hash;
       case Failure(failure: final value):
         failure = value;
     }
@@ -163,6 +178,7 @@ final class SalonController extends ChangeNotifier {
 
   void removeLogo() {
     logoUrl = null;
+    _logoHash = null;
     notifyListeners();
   }
 
@@ -172,6 +188,12 @@ final class SalonController extends ChangeNotifier {
 
   Future<void> addCoverPhoto(File file) async {
     if (coverPhotoUrls.length >= maxCovers) return;
+    final hash = await imageContentHash(file);
+    if (hash == _logoHash || _coverHashesByUrl.containsValue(hash)) {
+      failure = const ValidationFailure(code: 'media.duplicate_image');
+      notifyListeners();
+      return;
+    }
     uploadingCover = true;
     failure = null;
     notifyListeners();
@@ -180,6 +202,7 @@ final class SalonController extends ChangeNotifier {
     switch (result) {
       case Success(value: final url):
         coverPhotoUrls = [...coverPhotoUrls, url];
+        _coverHashesByUrl[url] = hash;
       case Failure(failure: final value):
         failure = value;
     }
@@ -187,6 +210,7 @@ final class SalonController extends ChangeNotifier {
   }
 
   void removeCoverPhoto(String url) {
+    _coverHashesByUrl.remove(url);
     coverPhotoUrls = coverPhotoUrls.where((item) => item != url).toList();
     notifyListeners();
   }

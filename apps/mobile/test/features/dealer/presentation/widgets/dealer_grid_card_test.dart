@@ -112,13 +112,13 @@ void main() {
     expect(find.text('Nərgiz Motors'), findsOneWidget);
   });
 
-  testWidgets('shows the description when provided, trimmed to 2 lines', (
+  testWidgets('shows the description when provided, trimmed to 3 lines', (
     tester,
   ) async {
     await pumpCard(tester, description: 'Premium salon, geniş stok.');
 
     final text = tester.widget<Text>(find.text('Premium salon, geniş stok.'));
-    expect(text.maxLines, 2);
+    expect(text.maxLines, 3);
   });
 
   testWidgets('hides the description row when it is blank', (tester) async {

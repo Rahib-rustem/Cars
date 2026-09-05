@@ -8,6 +8,17 @@ import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_repository.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_controller.dart';
 
+/// A real file with distinct byte content per `label` — `setLogo`/
+/// `addCoverPhoto` hash the file's actual bytes to catch duplicates, so a
+/// bare fake path (the old fixture style) throws instead of exercising
+/// that logic; two calls with the same label return files with identical
+/// content, on purpose, for the duplicate-rejection tests.
+File _tempImage(String label) {
+  final file = File('${Directory.systemTemp.path}/salon_test_$label.jpg');
+  file.writeAsStringSync('content-$label');
+  return file;
+}
+
 void main() {
   DealerSalon salon({
     SalonStatus status = SalonStatus.draft,
@@ -141,11 +152,11 @@ void main() {
       await controller.load();
 
       for (var i = 0; i < SalonController.maxCovers; i++) {
-        await controller.addCoverPhoto(File('cover$i.jpg'));
+        await controller.addCoverPhoto(_tempImage('cover$i'));
       }
       expect(controller.coverPhotoUrls.length, SalonController.maxCovers);
 
-      await controller.addCoverPhoto(File('overflow.jpg'));
+      await controller.addCoverPhoto(_tempImage('overflow'));
       expect(controller.coverPhotoUrls.length, SalonController.maxCovers);
     },
   );
@@ -160,10 +171,50 @@ void main() {
     );
     await controller.load();
 
-    await controller.setLogo(File('logo.jpg'));
+    await controller.setLogo(_tempImage('logo'));
 
     expect(controller.logoUrl, isNull);
     expect(controller.failure, isA<UnexpectedFailure>());
+  });
+
+  group('duplicate image detection', () {
+    test('rejects the same image being added as a cover twice', () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
+      await controller.addCoverPhoto(_tempImage('beach'));
+      expect(controller.coverPhotoUrls.length, 1);
+
+      await controller.addCoverPhoto(_tempImage('beach'));
+
+      expect(controller.coverPhotoUrls.length, 1);
+      expect(controller.failure, isA<ValidationFailure>());
+      expect(
+        (controller.failure as ValidationFailure).code,
+        'media.duplicate_image',
+      );
+    });
+
+    test('rejects a cover photo identical to the already-set logo', () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
+      await controller.setLogo(_tempImage('shared'));
+
+      await controller.addCoverPhoto(_tempImage('shared'));
+
+      expect(controller.coverPhotoUrls, isEmpty);
+      expect(controller.failure, isA<ValidationFailure>());
+    });
+
+    test('rejects a logo identical to an already-added cover photo', () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
+      await controller.addCoverPhoto(_tempImage('shared'));
+
+      await controller.setLogo(_tempImage('shared'));
+
+      expect(controller.logoUrl, isNull);
+      expect(controller.failure, isA<ValidationFailure>());
+    });
   });
 
   test('removeLogo clears the currently-set logo', () async {

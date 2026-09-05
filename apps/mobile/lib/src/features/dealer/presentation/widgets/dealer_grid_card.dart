@@ -279,56 +279,77 @@ class DealerGridCard extends StatelessWidget {
                             // (2026-09-05, istifadəçi: "sağa ox işarəsinin
                             // nə olduğunu anlamır" — a bare chevron read as
                             // decoration, not a "tap here" affordance).
-                            Semantics(
-                              label: context.l10n.dealerActiveListingsCount(
-                                activeListingCount,
+                            //
+                            // Both halves are Flexible — at this card's
+                            // width, "N" plus "Daha ətraflı ›" is a tight
+                            // fit even in Azerbaijani, and EN/RU run longer
+                            // still; wrapping instead of a bare Row on
+                            // either side is what keeps a locale change
+                            // from silently overflowing (caught by
+                            // dealer_grid_card_test.dart's own layout, not
+                            // by eye — this shipped without ever being run
+                            // against a live layout check).
+                            Flexible(
+                              child: Semantics(
+                                container: true,
+                                label: context.l10n.dealerActiveListingsCount(
+                                  activeListingCount,
+                                ),
+                                child: ExcludeSemantics(
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.directions_car_outlined,
+                                        size: 13,
+                                        color: colors.onSurfaceVariant,
+                                      ),
+                                      const SizedBox(width: 3),
+                                      Text(
+                                        '$activeListingCount',
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                              color: colors.onSurfaceVariant,
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 11,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
-                              child: ExcludeSemantics(
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.directions_car_outlined,
-                                      size: 13,
-                                      color: colors.onSurfaceVariant,
-                                    ),
-                                    const SizedBox(width: 3),
-                                    Text(
-                                      '$activeListingCount',
+                            ),
+                            const SizedBox(width: AppSpacing.xs),
+                            Flexible(
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      context.l10n.dealerCardCta,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: Theme.of(context)
                                           .textTheme
                                           .labelSmall
                                           ?.copyWith(
-                                            color: colors.onSurfaceVariant,
+                                            color: colors.primary,
                                             fontWeight: FontWeight.w700,
-                                            fontSize: 11,
+                                            fontSize: 10.5,
                                           ),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                  const SizedBox(width: 1),
+                                  Icon(
+                                    Icons.chevron_right_rounded,
+                                    size: 15,
+                                    color: colors.primary,
+                                  ),
+                                ],
                               ),
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  context.l10n.dealerCardCta,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context).textTheme.labelSmall
-                                      ?.copyWith(
-                                        color: colors.primary,
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 10.5,
-                                      ),
-                                ),
-                                const SizedBox(width: 1),
-                                Icon(
-                                  Icons.chevron_right_rounded,
-                                  size: 15,
-                                  color: colors.primary,
-                                ),
-                              ],
                             ),
                           ],
                         ),

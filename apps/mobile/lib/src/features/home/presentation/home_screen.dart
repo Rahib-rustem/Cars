@@ -15,14 +15,14 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionControllerProvider);
+    final authed = session.status == SessionStatus.authenticated;
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.appTitle),
         actions: [
           // The phone number already has a home for itself in Profile —
           // repeating it here next to the bell was redundant.
-          if (session.status == SessionStatus.authenticated)
-            const _NotificationBell(),
+          if (authed) const _NotificationBell(),
         ],
       ),
       body: SafeArea(
@@ -35,7 +35,6 @@ class HomeScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
@@ -50,71 +49,84 @@ class HomeScreen extends ConsumerWidget {
                       style: Theme.of(context).textTheme.bodyLarge,
                     ),
                     const SizedBox(height: AppSpacing.lg),
-                    FilledButton(
-                      onPressed: () => const CatalogRoute().go(context),
-                      child: Text(context.l10n.browseListings),
+                    // One hero CTA (the core "browse cars" action) + a grid
+                    // of everything else — a stack of same-weight full-width
+                    // buttons made every action look equally important, when
+                    // one of them clearly isn't (2026-09-05, istifadəçi:
+                    // "grid formada daha cool, daha müasir formada
+                    // düzəldək").
+                    _HeroAction(
+                      icon: Icons.directions_car_rounded,
+                      title: context.l10n.browseListings,
+                      subtitle: context.l10n.homeBrowseHint,
+                      onTap: () => const CatalogRoute().go(context),
                     ),
-                    const SizedBox(height: AppSpacing.sm),
-                    TextButton.icon(
-                      onPressed: () => const LegalRoute().push<void>(context),
-                      icon: const Icon(Icons.privacy_tip_outlined),
-                      label: Text(context.l10n.legalTitle),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    // Reachable without being logged in — the form itself
-                    // only asks for a phone number at final submit.
-                    FilledButton.icon(
-                      onPressed: () =>
-                          const CreateListingRoute().push<void>(context),
-                      icon: const Icon(Icons.add_circle_outline),
-                      label: Text(context.l10n.listingCreateTitle),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    // The Avto xidmətlər hub — open to everyone, mirrors web's
-                    // navbar link. Profile also has a card for it.
-                    OutlinedButton.icon(
-                      onPressed: () =>
-                          const DealerDirectoryRoute().push<void>(context),
-                      icon: const Icon(Icons.storefront_outlined),
-                      label: Text(context.l10n.autoServicesTitle),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    if (session.status == SessionStatus.authenticated)
-                      GridView.count(
-                        crossAxisCount: 2,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        mainAxisSpacing: AppSpacing.sm,
-                        crossAxisSpacing: AppSpacing.sm,
-                        childAspectRatio: 1.3,
-                        children: [
-                          _QuickActionTile(
-                            icon: Icons.directions_car_outlined,
+                    const SizedBox(height: AppSpacing.md),
+                    GridView.count(
+                      crossAxisCount: 2,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      mainAxisSpacing: AppSpacing.sm,
+                      crossAxisSpacing: AppSpacing.sm,
+                      childAspectRatio: 1.25,
+                      children: [
+                        _ActionTile(
+                          icon: Icons.add_circle_outline,
+                          label: context.l10n.listingCreateTitle,
+                          tone: _ActionTone.amber,
+                          onTap: () =>
+                              const CreateListingRoute().push<void>(context),
+                        ),
+                        _ActionTile(
+                          icon: Icons.storefront_outlined,
+                          label: context.l10n.autoServicesTitle,
+                          tone: _ActionTone.violet,
+                          onTap: () =>
+                              const DealerDirectoryRoute().push<void>(context),
+                        ),
+                        if (authed) ...[
+                          _ActionTile(
+                            icon: Icons.receipt_long_outlined,
                             label: context.l10n.managedListingsTitle,
+                            tone: _ActionTone.emerald,
                             onTap: () => const ManagedListingsRoute()
                                 .push<void>(context),
                           ),
-                          _QuickActionTile(
+                          _ActionTile(
                             icon: Icons.person_outline,
                             label: context.l10n.profileTitle,
+                            tone: _ActionTone.sky,
                             onTap: () =>
                                 const ProfileRoute().push<void>(context),
                           ),
-                          _QuickActionTile(
+                          _ActionTile(
                             icon: Icons.settings_outlined,
                             label: context.l10n.settingsTitle,
+                            tone: _ActionTone.rose,
                             onTap: () =>
                                 const SettingsRoute().push<void>(context),
                           ),
+                        ] else if (session.status ==
+                            SessionStatus.restoring) ...[
+                          const _ActionTileSkeleton(),
+                        ] else ...[
+                          _ActionTile(
+                            icon: Icons.login,
+                            label: context.l10n.authSignIn,
+                            tone: _ActionTone.sky,
+                            onTap: () => const OtpRoute().push<void>(context),
+                          ),
                         ],
-                      )
-                    else if (session.status == SessionStatus.restoring)
-                      const Center(child: CircularProgressIndicator())
-                    else
-                      OutlinedButton(
-                        onPressed: () => const OtpRoute().push<void>(context),
-                        child: Text(context.l10n.authSignIn),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Center(
+                      child: TextButton.icon(
+                        onPressed: () => const LegalRoute().push<void>(context),
+                        icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+                        label: Text(context.l10n.legalTitle),
                       ),
+                    ),
                   ],
                 ),
               ),
@@ -148,49 +160,184 @@ class _NotificationBell extends ConsumerWidget {
   }
 }
 
-class _QuickActionTile extends StatelessWidget {
-  const _QuickActionTile({
+/// The one action every visitor actually came here for — full-width,
+/// brand-colored, visually ahead of everything in the grid below it.
+class _HeroAction extends StatelessWidget {
+  const _HeroAction({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: AppColors.brand,
+    borderRadius: BorderRadius.circular(AppRadii.lg),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(AppRadii.lg),
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.brand, AppColors.brandDark],
+          ),
+          boxShadow: AppShadows.card,
+        ),
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Row(
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.18),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, color: Colors.white, size: 28),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Colors.white.withValues(alpha: 0.85),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.arrow_forward_rounded, color: Colors.white),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// A soft, name-of-the-tone accent per action — not one flat color repeated
+/// four times, which read as a single gray block rather than a set of
+/// distinct shortcuts.
+enum _ActionTone { amber, violet, emerald, sky, rose }
+
+({Color background, Color foreground}) _toneColors(_ActionTone tone) =>
+    switch (tone) {
+      _ActionTone.amber => (
+        background: const Color(0xFFFEF3C7),
+        foreground: const Color(0xFFB45309),
+      ),
+      _ActionTone.violet => (
+        background: const Color(0xFFEDE9FE),
+        foreground: const Color(0xFF6D28D9),
+      ),
+      _ActionTone.emerald => (
+        background: const Color(0xFFD1FAE5),
+        foreground: const Color(0xFF047857),
+      ),
+      _ActionTone.sky => (
+        background: const Color(0xFFE0F2FE),
+        foreground: const Color(0xFF0369A1),
+      ),
+      _ActionTone.rose => (
+        background: const Color(0xFFFFE4E6),
+        foreground: const Color(0xFFBE123C),
+      ),
+    };
+
+class _ActionTile extends StatelessWidget {
+  const _ActionTile({
     required this.icon,
     required this.label,
+    required this.tone,
     required this.onTap,
   });
 
   final IconData icon;
   final String label;
+  final _ActionTone tone;
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Card(
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.sm,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CircleAvatar(
-              backgroundColor: Theme.of(
+  Widget build(BuildContext context) {
+    final colors = _toneColors(tone);
+    return Material(
+      color: Theme.of(context).colorScheme.surface,
+      borderRadius: BorderRadius.circular(AppRadii.lg),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadii.lg),
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            border: Border.all(
+              color: Theme.of(
                 context,
-              ).colorScheme.primary.withValues(alpha: 0.12),
-              foregroundColor: Theme.of(context).colorScheme.primary,
-              child: Icon(icon),
+              ).colorScheme.outlineVariant.withValues(alpha: 0.5),
             ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-          ],
+          ),
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: colors.background,
+                  borderRadius: BorderRadius.circular(AppRadii.md),
+                ),
+                child: Icon(icon, color: colors.foreground, size: 22),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+class _ActionTileSkeleton extends StatelessWidget {
+  const _ActionTileSkeleton();
+
+  @override
+  Widget build(BuildContext context) => const Center(
+    child: SizedBox(
+      width: 24,
+      height: 24,
+      child: CircularProgressIndicator(strokeWidth: 2),
     ),
   );
 }

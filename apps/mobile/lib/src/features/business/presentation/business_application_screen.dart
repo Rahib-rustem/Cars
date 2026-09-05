@@ -9,6 +9,7 @@ import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/app/widgets/chip_list_field.dart';
 import 'package:avtoline_mobile/src/app/widgets/collapsible_form_section.dart';
 import 'package:avtoline_mobile/src/app/widgets/cover_and_logo_picker.dart';
+import 'package:avtoline_mobile/src/app/widgets/multi_select_dropdown_field.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/working_hours_field.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -33,9 +34,18 @@ class _BusinessApplicationScreenState
     extends ConsumerState<BusinessApplicationScreen> {
   bool _showForm = false;
   final _picker = ImagePicker();
+  // A plain field on this State, not ExpansionTile's own PageStorage-based
+  // restoration — see CollapsibleFormSection.controller for why.
+  final _detailsController = ExpansibleController();
 
   bool get _authenticated =>
       ref.read(sessionControllerProvider).status == SessionStatus.authenticated;
+
+  @override
+  void dispose() {
+    _detailsController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -52,20 +62,13 @@ class _BusinessApplicationScreenState
   @override
   Widget build(BuildContext context) {
     final controller = ref.watch(businessApplicationControllerProvider);
-    final authed =
-        ref.watch(sessionControllerProvider).status ==
-        SessionStatus.authenticated;
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.businessTitle)),
-      body: SafeArea(child: _body(context, controller, authed: authed)),
+      body: SafeArea(child: _body(context, controller)),
     );
   }
 
-  Widget _body(
-    BuildContext context,
-    BusinessApplicationController controller, {
-    required bool authed,
-  }) {
+  Widget _body(BuildContext context, BusinessApplicationController controller) {
     if (controller.loading) {
       return const _BusinessApplicationSkeleton();
     }
@@ -83,14 +86,10 @@ class _BusinessApplicationScreenState
         onReapply: () => setState(() => _showForm = true),
       );
     }
-    return _form(context, controller, authed: authed);
+    return _form(context, controller);
   }
 
-  Widget _form(
-    BuildContext context,
-    BusinessApplicationController controller, {
-    required bool authed,
-  }) {
+  Widget _form(BuildContext context, BusinessApplicationController controller) {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
@@ -108,15 +107,11 @@ class _BusinessApplicationScreenState
         ],
         // Applicant — personal, never shown on the public page. Their own
         // mobile number is confirmed via OTP at submit (guest) or taken
-        // straight from the account (authed) — never a form field here.
+        // straight from the account (authed) — never a form field here;
+        // the explanatory hint about *how* it gets confirmed was cut
+        // (2026-09-05, istifadəçi: "lazım deyil") — one less line before
+        // the first actual input.
         _sectionLabel(context, context.l10n.businessSectionApplicant),
-        Text(
-          authed
-              ? context.l10n.businessMobileHint
-              : context.l10n.businessMobileOtpHint,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: AppSpacing.sm),
         _field(
           label: context.l10n.businessApplicantName,
           initialValue: controller.applicantName,
@@ -125,45 +120,6 @@ class _BusinessApplicationScreenState
 
         const SizedBox(height: AppSpacing.lg),
         _sectionLabel(context, context.l10n.businessSectionBusiness),
-        // "Rəsmi nümayəndə" moved up, ahead of the company fields — ticking
-        // it is what actually determines Diler vs Distributor, so it reads
-        // as a decision made up front, not an afterthought at the bottom.
-        Card(
-          margin: EdgeInsets.zero,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CheckboxListTile(
-                  value: controller.officialRequested,
-                  onChanged: (value) =>
-                      controller.setOfficialRequested(value ?? false),
-                  title: Text(context.l10n.businessOfficialCheckbox),
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                ),
-                Text(
-                  context.l10n.businessOfficialHint,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                if (controller.officialRequested) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    context.l10n.businessOfficialMakesLabel,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  _MakesPicker(
-                    selected: controller.makes,
-                    onToggle: controller.toggleMake,
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.md),
         _field(
           label: context.l10n.businessCompanyName,
           initialValue: controller.companyName,
@@ -239,9 +195,44 @@ class _BusinessApplicationScreenState
           onAdd: controller.addAddress,
           onRemove: controller.removeAddress,
         ),
+        const SizedBox(height: AppSpacing.md),
+        // Last thing before "Ətraflı məlumat" — a decision to flag, not the
+        // form's opening move (2026-09-05, istifadəçi: "əlavə məlumat
+        // yazılan yerin yuxarısında göstərək").
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CheckboxListTile(
+                  value: controller.officialRequested,
+                  onChanged: (value) =>
+                      controller.setOfficialRequested(value ?? false),
+                  title: Text(context.l10n.businessOfficialCheckbox),
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                ),
+                Text(
+                  context.l10n.businessOfficialHint,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                if (controller.officialRequested) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  _MakesPicker(
+                    selected: controller.makes,
+                    onChanged: controller.setMakes,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
 
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         CollapsibleFormSection(
+          controller: _detailsController,
           title: context.l10n.businessSectionDetails,
           subtitle: context.l10n.businessSectionDetailsHint,
           children: [
@@ -257,7 +248,7 @@ class _BusinessApplicationScreenState
               maxLines: 3,
               onChanged: (value) => controller.about = value,
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.md),
             CoverAndLogoPicker(
               coverUrls: controller.coverPhotoUrls,
               logoUrl: controller.logoUrl,
@@ -270,7 +261,7 @@ class _BusinessApplicationScreenState
               onPickLogo: () => _pickLogo(controller),
               onRemoveLogo: controller.removeLogo,
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.md),
             Text(
               context.l10n.salonServices,
               style: Theme.of(context).textTheme.titleSmall,
@@ -364,6 +355,7 @@ class _BusinessApplicationScreenState
         'dealer.already_has_business_type' =>
           context.l10n.businessAlreadyHasType,
         'dealer.company_name_taken' => context.l10n.businessCompanyNameTaken,
+        'media.duplicate_image' => context.l10n.mediaDuplicateImageError,
         _ => context.l10n.businessSubmitError,
       };
 }
@@ -396,10 +388,10 @@ class _BusinessApplicationSkeleton extends StatelessWidget {
 }
 
 class _MakesPicker extends ConsumerStatefulWidget {
-  const _MakesPicker({required this.selected, required this.onToggle});
+  const _MakesPicker({required this.selected, required this.onChanged});
 
   final List<String> selected;
-  final ValueChanged<String> onToggle;
+  final ValueChanged<List<String>> onChanged;
 
   @override
   ConsumerState<_MakesPicker> createState() => _MakesPickerState();
@@ -427,38 +419,13 @@ class _MakesPickerState extends ConsumerState<_MakesPicker> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    if (_loading) {
-      // A thin LinearProgressIndicator reserved almost no height, so the
-      // Documents section + submit button below jumped down the moment
-      // the real (multi-row) chip Wrap replaced it — reserve roughly the
-      // same footprint with placeholder pills instead.
-      return const Wrap(
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.sm,
-        children: [
-          ShimmerBox(width: 72, height: 32, borderRadius: AppRadii.pill),
-          ShimmerBox(width: 96, height: 32, borderRadius: AppRadii.pill),
-          ShimmerBox(width: 64, height: 32, borderRadius: AppRadii.pill),
-          ShimmerBox(width: 88, height: 32, borderRadius: AppRadii.pill),
-          ShimmerBox(width: 60, height: 32, borderRadius: AppRadii.pill),
-          ShimmerBox(width: 100, height: 32, borderRadius: AppRadii.pill),
-        ],
-      );
-    }
-    return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
-      children: [
-        for (final make in _options)
-          FilterChip(
-            label: Text(make),
-            selected: widget.selected.contains(make),
-            onSelected: (_) => widget.onToggle(make),
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => MultiSelectDropdownField(
+    label: context.l10n.businessOfficialMakesLabel,
+    options: _options,
+    selected: widget.selected,
+    loading: _loading,
+    onChanged: widget.onChanged,
+  );
 }
 
 class _StatusPanel extends StatelessWidget {

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/core/media/image_hash.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/business/domain/business_application_repository.dart';
@@ -42,6 +43,15 @@ final class BusinessApplicationController extends ChangeNotifier {
   String _whatsapp = '';
   String? _logoUrl;
   List<String> _coverPhotoUrls = [];
+
+  // Content hashes of whatever's been picked *this session* — remote URLs
+  // are meaningless for spotting a duplicate (each upload gets its own
+  // filename even for identical bytes), so the check runs on the local
+  // file before it's ever sent (2026-09-05, istifadəçi: "eyni şəkili
+  // duplicate örtük şəkili kimi upload etməyə icazə vermə"). Pre-existing
+  // remote images from a loaded application aren't hashed retroactively.
+  String? _logoHash;
+  final Map<String, String> _coverHashesByUrl = {};
   bool officialRequested = false;
   bool offersFinancing = false;
   bool offersTradeIn = false;
@@ -116,6 +126,12 @@ final class BusinessApplicationController extends ChangeNotifier {
   }
 
   Future<void> setLogo(File file) async {
+    final hash = await imageContentHash(file);
+    if (_coverHashesByUrl.containsValue(hash)) {
+      failure = const ValidationFailure(code: 'media.duplicate_image');
+      notifyListeners();
+      return;
+    }
     uploadingLogo = true;
     failure = null;
     notifyListeners();
@@ -124,6 +140,7 @@ final class BusinessApplicationController extends ChangeNotifier {
     switch (result) {
       case Success(value: final url):
         _logoUrl = url;
+        _logoHash = hash;
       case Failure(failure: final value):
         failure = value;
     }
@@ -132,11 +149,18 @@ final class BusinessApplicationController extends ChangeNotifier {
 
   void removeLogo() {
     _logoUrl = null;
+    _logoHash = null;
     notifyListeners();
   }
 
   Future<void> addCoverPhoto(File file) async {
     if (_coverPhotoUrls.length >= maxCovers) return;
+    final hash = await imageContentHash(file);
+    if (hash == _logoHash || _coverHashesByUrl.containsValue(hash)) {
+      failure = const ValidationFailure(code: 'media.duplicate_image');
+      notifyListeners();
+      return;
+    }
     uploadingCover = true;
     failure = null;
     notifyListeners();
@@ -145,6 +169,7 @@ final class BusinessApplicationController extends ChangeNotifier {
     switch (result) {
       case Success(value: final url):
         _coverPhotoUrls = [..._coverPhotoUrls, url];
+        _coverHashesByUrl[url] = hash;
       case Failure(failure: final value):
         failure = value;
     }
@@ -152,6 +177,7 @@ final class BusinessApplicationController extends ChangeNotifier {
   }
 
   void removeCoverPhoto(String url) {
+    _coverHashesByUrl.remove(url);
     _setField(
       () => _coverPhotoUrls = _coverPhotoUrls.where((u) => u != url).toList(),
     );
@@ -234,6 +260,14 @@ final class BusinessApplicationController extends ChangeNotifier {
     makes = makes.contains(make)
         ? makes.where((item) => item != make).toList()
         : [...makes, make];
+    notifyListeners();
+  }
+
+  /// Replaces the whole selection at once — the multi-select dropdown
+  /// sheet only reports its final result on confirm, unlike a chip grid's
+  /// per-tap [toggleMake].
+  void setMakes(List<String> value) {
+    makes = value;
     notifyListeners();
   }
 

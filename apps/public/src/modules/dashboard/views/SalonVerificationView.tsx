@@ -32,6 +32,7 @@ import { getApiErrorMessage } from '@cars/shared/errors';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
+import { fileContentHash, isDuplicateImageHash } from '@/shared/utils/fileHash';
 import { validateImageFile } from '@cars/shared/media';
 import { writeSalonPreviewDraft } from '@/modules/dashboard/services/salonPreviewDraft';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
@@ -199,6 +200,10 @@ export function SalonVerificationView() {
   const [mediaBusy, setMediaBusy] = useState(false);
   const logoUploadRef = useRef<FileUploadHandle>(null);
   const coverUploadRef = useRef<FileUploadHandle>(null);
+  // See BusinessApplicationView's identical refs for why a duplicate has
+  // to be caught on the file's own content hash, before it ever uploads.
+  const logoHashRef = useRef<string | null>(null);
+  const coverHashesRef = useRef<Map<string, string>>(new Map());
   // "Basic" opens by default (the anchor section); the rest start collapsed behind a
   // one-line summary so the page reads as a short overview, not a wall of inputs.
   const [openSections, setOpenSections] = useState<Record<SalonSectionKey, boolean>>({
@@ -256,10 +261,19 @@ export function SalonVerificationView() {
     if (!check.ok) {
       throw new Error(t('dash.verify.error.image'));
     }
+    const hash = await fileContentHash(file);
+    const isDuplicate = isDuplicateImageHash(hash, {
+      logoHash: logoHashRef.current,
+      coverHashes: coverHashesRef.current.values(),
+    });
+    if (isDuplicate) throw new Error(t('media.duplicateImage'));
     setMediaBusy(true);
     setActionError('');
     try {
-      return await uploadFileViaPresign(file, mediaType);
+      const url = await uploadFileViaPresign(file, mediaType);
+      if (mediaType === 'LOGO') logoHashRef.current = hash;
+      else if (mediaType === 'COVER') coverHashesRef.current.set(url, hash);
+      return url;
     } finally {
       setMediaBusy(false);
     }
@@ -590,9 +604,9 @@ export function SalonVerificationView() {
                     variant="avatar"
                     value={form.logoUrl}
                     onChange={(v) => {
-                      setMediaField({
-                        logoUrl: typeof v === 'string' ? v : v[0] ?? '',
-                      });
+                      const next = typeof v === 'string' ? v : v[0] ?? '';
+                      if (!next) logoHashRef.current = null;
+                      setMediaField({ logoUrl: next });
                     }}
                     onUploadFile={(file) => handleUploadFile(file, 'LOGO')}
                     onImportUrl={(url) => handleImportUrl(url, 'LOGO')}
@@ -626,9 +640,11 @@ export function SalonVerificationView() {
                     maxFiles={MAX_COVERS}
                     value={form.coverPhotoUrls}
                     onChange={(v) => {
-                      setMediaField({
-                        coverPhotoUrls: Array.isArray(v) ? v : v ? [v] : [],
-                      });
+                      const next = Array.isArray(v) ? v : v ? [v] : [];
+                      for (const url of Array.from(coverHashesRef.current.keys())) {
+                        if (!next.includes(url)) coverHashesRef.current.delete(url);
+                      }
+                      setMediaField({ coverPhotoUrls: next });
                     }}
                     onUploadFile={(file) => handleUploadFile(file, 'COVER')}
                     onImportUrl={(url) => handleImportUrl(url, 'COVER')}

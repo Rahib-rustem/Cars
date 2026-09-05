@@ -5,6 +5,7 @@ import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/app/widgets/chip_list_field.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
@@ -98,19 +99,20 @@ void main() {
   }
 
   testWidgets(
-    'a guest opens the form directly — no sign-in wall — with a hint that the '
-    'phone is confirmed via OTP at submit',
+    'a guest opens the form directly — no sign-in wall, no explanatory '
+    'mobile-OTP hint cluttering the top of the form (2026-09-05, '
+    'istifadəçi: "bu text sil, lazım deyil")',
     (tester) async {
       await pumpGuest(tester, repository: _FakeRepository());
 
       expect(find.text('Şirkət adı'), findsOneWidget);
       expect(find.text('Müraciət edən şəxsin adı'), findsOneWidget);
-      // Grouped sections + the OTP-at-submit hint (shown at least once).
+      // Grouped sections, still — just without the hint line under them.
       expect(find.text('Müraciət edən şəxs'), findsOneWidget);
       expect(find.text('Avtosalon məlumatları'), findsOneWidget);
       expect(
         find.textContaining('SMS kodu ilə təsdiqləyəcəksiniz'),
-        findsWidgets,
+        findsNothing,
       );
       expect(find.text('Daxil ol'), findsNothing);
     },
@@ -205,9 +207,8 @@ void main() {
   });
 
   testWidgets(
-    'the distributor makes picker shows placeholder pills, not a thin '
-    'progress bar, while the make list loads — a bare LinearProgressIndicator '
-    'reserved too little height and the Documents section below it jumped',
+    'the makes dropdown is disabled with a spinner while the make list '
+    'loads, then opens the picker sheet once it has loaded',
     (tester) async {
       final pending = Completer<Result<List<VehicleOption>>>();
       await pump(
@@ -219,13 +220,19 @@ void main() {
       await tester.tap(find.text('Rəsmi nümayəndəyəm (Distributor)'));
       await tester.pump();
 
-      expect(find.byType(ShimmerBox), findsWidgets);
-      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      // Disabled while loading — tapping does nothing yet.
+      await tester.tap(find.text('Seçin'));
+      await tester.pump();
+      expect(find.text('BMW'), findsNothing);
 
       pending.complete(const Success([VehicleOption(id: 'bmw', name: 'BMW')]));
       await tester.pumpAndSettle();
 
-      expect(find.byType(ShimmerBox), findsNothing);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      await tester.tap(find.text('Seçin'));
+      await tester.pumpAndSettle();
+
       expect(find.text('BMW'), findsOneWidget);
     },
   );
@@ -280,9 +287,17 @@ void main() {
         find.widgetWithText(TextFormField, 'Avtosalonun əlaqə nömrəsi'),
         '0559998877',
       );
-      // Addresses are a chip list now (multiple addresses), not a plain
-      // text field — the only bare TextField on this screen.
-      await tester.enterText(find.byType(TextField), 'Nizami küç. 10');
+      // Addresses are a chip list now (multiple addresses) — its own "add"
+      // input is a bare TextField, but so is every TextFormField's own
+      // internal implementation, so it has to be scoped to ChipListField
+      // specifically or `find.byType(TextField)` matches all of them.
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(ChipListField),
+          matching: find.byType(TextField),
+        ),
+        'Nizami küç. 10',
+      );
       await tester.tap(find.byIcon(Icons.add));
       await tester.pumpAndSettle();
 
@@ -316,9 +331,40 @@ void main() {
     await tester.tap(find.text('Rəsmi nümayəndəyəm (Distributor)'));
     await tester.pumpAndSettle();
 
+    // The field itself (a closed dropdown, not a permanently-open chip
+    // grid — 2026-09-05, istifadəçi: "grid formada göstərmə, multiselect
+    // dropdown olsun").
     expect(find.text('Rəsmi təmsil etdiyiniz markalar'), findsOneWidget);
+    expect(find.text('BMW'), findsNothing);
+
+    await tester.tap(find.text('Seçin'));
+    await tester.pumpAndSettle();
+
     expect(find.text('BMW'), findsOneWidget);
   });
+
+  testWidgets(
+    'selecting makes in the picker sheet and confirming updates the closed '
+    "field's summary",
+    (tester) async {
+      await pump(tester, repository: _FakeRepository());
+      await tester.tap(find.text('Rəsmi nümayəndəyəm (Distributor)'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Seçin'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(CheckboxListTile, 'BMW'));
+      await tester.pump();
+      await tester.tap(find.text('Təsdiqlə (1)'));
+      await tester.pumpAndSettle();
+
+      // The closed field shows a compact "N seçildi" count, not the make
+      // names themselves — those only ever show inside the open sheet.
+      expect(find.text('1 seçildi'), findsOneWidget);
+      expect(find.text('Seçin'), findsNothing);
+      expect(find.text('BMW'), findsNothing);
+    },
+  );
 
   testWidgets(
     'shows the status panel with the review note instead of the form when '

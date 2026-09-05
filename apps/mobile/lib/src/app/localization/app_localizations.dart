@@ -124,6 +124,12 @@ abstract class AppLocalizations {
   /// **'Elanlara bax'**
   String get browseListings;
 
+  /// No description provided for @homeBrowseHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Minlərlə avtomobil elanı'**
+  String get homeBrowseHint;
+
   /// No description provided for @catalogTitle.
   ///
   /// In az, this message translates to:
@@ -1624,6 +1630,30 @@ abstract class AppLocalizations {
   /// **'Rəsmi təmsil etdiyiniz markalar'**
   String get businessOfficialMakesLabel;
 
+  /// No description provided for @multiSelectPlaceholder.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçin'**
+  String get multiSelectPlaceholder;
+
+  /// No description provided for @multiSelectCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} seçildi'**
+  String multiSelectCount(int count);
+
+  /// No description provided for @multiSelectConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiqlə'**
+  String get multiSelectConfirm;
+
+  /// No description provided for @multiSelectConfirmCount.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiqlə ({count})'**
+  String multiSelectConfirmCount(int count);
+
   /// No description provided for @businessApplicantName.
   ///
   /// In az, this message translates to:
@@ -1666,18 +1696,6 @@ abstract class AppLocalizations {
   /// **'Avtosalonun əlaqə nömrəsi'**
   String get businessPhone;
 
-  /// No description provided for @businessMobileHint.
-  ///
-  /// In az, this message translates to:
-  /// **'Şəxsi mobil nömrəniz hesabınızdan götürülür. Səhifədə görünmür.'**
-  String get businessMobileHint;
-
-  /// No description provided for @businessMobileOtpHint.
-  ///
-  /// In az, this message translates to:
-  /// **'Şəxsi mobil nömrənizi sonda SMS kodu ilə təsdiqləyəcəksiniz. Səhifədə görünmür.'**
-  String get businessMobileOtpHint;
-
   /// No description provided for @businessSectionDetails.
   ///
   /// In az, this message translates to:
@@ -1687,7 +1705,7 @@ abstract class AppLocalizations {
   /// No description provided for @businessSectionDetailsHint.
   ///
   /// In az, this message translates to:
-  /// **'İstəyə bağlı — indi doldurun və ya təsdiqdən sonra profildən tamamlayın.'**
+  /// **'İş saatları, təsvir, şəkillər'**
   String get businessSectionDetailsHint;
 
   /// No description provided for @businessRegNo.
@@ -1779,6 +1797,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu adla artıq bir səhifə var. Başqa ad seçin.'**
   String get businessCompanyNameTaken;
+
+  /// No description provided for @mediaDuplicateImageError.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu şəkil artıq əlavə edilib — loqo və örtük şəkilləri arasında (və örtük şəkillərinin öz aralarında) təkrar ola bilməz.'**
+  String get mediaDuplicateImageError;
 
   /// No description provided for @businessStatusPending.
   ///

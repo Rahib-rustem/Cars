@@ -29,7 +29,16 @@ class WorkingHoursField extends StatelessWidget {
     return InkWell(
       onTap: enabled ? () => _pick(context) : null,
       child: InputDecorator(
-        decoration: InputDecoration(labelText: context.l10n.salonWorkingHours),
+        // Explicit, not left to InputDecorator's isEmpty/isFocused
+        // defaults — with no real focus/text-entry cycle ever driving
+        // them, the label rendered inline over the value instead of
+        // floating clear of it, reading as clipped (2026-09-05,
+        // istifadəçi: "iş saatı label tam görünmür").
+        isEmpty: false,
+        decoration: InputDecoration(
+          labelText: context.l10n.salonWorkingHours,
+          floatingLabelBehavior: FloatingLabelBehavior.always,
+        ),
         child: Text(
           start != null && end != null
               ? '$start - $end'

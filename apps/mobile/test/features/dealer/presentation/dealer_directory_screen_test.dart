@@ -140,14 +140,24 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      // Row-paired via IntrinsicHeight, not a fixed-aspect-ratio SliverGrid
+      // (2026-09-05 — a uniform cell height either overflowed rich cards
+      // or left sparse ones full of empty space) — both cards should sit
+      // side by side at the same vertical position.
       expect(find.byType(DealerGridCard), findsNWidgets(2));
-      final gridDelegate =
-          tester.widget<SliverGrid>(find.byType(SliverGrid)).gridDelegate
-              as SliverGridDelegateWithFixedCrossAxisCount;
-      expect(gridDelegate.crossAxisCount, 2);
+      expect(find.byType(IntrinsicHeight), findsOneWidget);
+      final positions = find
+          .byType(DealerGridCard)
+          .evaluate()
+          .map((element) => tester.getTopLeft(find.byWidget(element.widget)))
+          .toList();
+      expect(positions[0].dy, positions[1].dy);
+      expect(positions[0].dx, isNot(positions[1].dx));
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.text('Avtoline Motors'));
+      // 'Avtoline Motors' has 2 matches with no cover photo set — the
+      // card's own title and the cover-fallback text both show the name.
+      await tester.tap(find.byType(DealerGridCard).first);
       await tester.pumpAndSettle();
 
       expect(find.text('dealer-page-avtoline-motors'), findsOneWidget);

@@ -26,6 +26,7 @@ import { dashboardApi } from '../services/dashboardApi';
 import { authApi } from '@/modules/auth/services/authApi';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { uploadFileViaPresign, importMediaFromUrl, resolveMediaUploadErrorMessage } from '@/shared/hooks/useMediaUpload';
+import { fileContentHash, isDuplicateImageHash } from '@/shared/utils/fileHash';
 import { formatAzPhoneDisplay, normalizeAzPhone, parseAzPhoneInput } from '@/shared/utils/azPhone';
 import { splitPersonName } from '@/shared/utils/personName';
 import { MakeMultiChipPicker } from '../components/MakeMultiChipPicker';
@@ -180,6 +181,14 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
 
   const logoUploadRef = useRef<FileUploadHandle>(null);
   const coverUploadRef = useRef<FileUploadHandle>(null);
+  // Content hashes of whatever's been picked this session, keyed by the
+  // resulting URL for cover photos (there can be several) — the resulting
+  // public URL differs per upload even for identical bytes, so a duplicate
+  // has to be caught on the file itself, before it ever uploads (a real
+  // report: the same photo could be picked as both the logo and a cover,
+  // or added as a cover twice, with no feedback that anything was wrong).
+  const logoHashRef = useRef<string | null>(null);
+  const coverHashesRef = useRef<Map<string, string>>(new Map());
 
   const fileUploadLabels = useMemo(
     () => ({
@@ -317,8 +326,17 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
   }
 
   async function handleUploadFile(file: File, mediaType: 'LOGO' | 'COVER'): Promise<string> {
+    const hash = await fileContentHash(file);
+    const isDuplicate = isDuplicateImageHash(hash, {
+      logoHash: logoHashRef.current,
+      coverHashes: coverHashesRef.current.values(),
+    });
+    if (isDuplicate) throw new Error(t('media.duplicateImage'));
     try {
-      return await uploadFileViaPresign(file, mediaType);
+      const url = await uploadFileViaPresign(file, mediaType);
+      if (mediaType === 'LOGO') logoHashRef.current = hash;
+      else coverHashesRef.current.set(url, hash);
+      return url;
     } catch (err: unknown) {
       throw new Error(resolveMediaUploadErrorMessage(err, t('common.error'), t));
     }
@@ -656,7 +674,11 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                         variant="avatar"
                         maxFiles={1}
                         value={logoUrl}
-                        onChange={(v) => setLogoUrl(Array.isArray(v) ? v[0] ?? '' : v)}
+                        onChange={(v) => {
+                          const next = Array.isArray(v) ? v[0] ?? '' : v;
+                          if (!next) logoHashRef.current = null;
+                          setLogoUrl(next);
+                        }}
                         onUploadFile={(file) => handleUploadFile(file, 'LOGO')}
                         onImportUrl={(url) => handleImportUrl(url, 'LOGO')}
                         labels={fileUploadLabels}
@@ -673,7 +695,13 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                         multiple
                         maxFiles={MAX_COVERS}
                         value={coverPhotoUrls}
-                        onChange={(v) => setCoverPhotoUrls(asList(v))}
+                        onChange={(v) => {
+                          const next = asList(v);
+                          for (const url of Array.from(coverHashesRef.current.keys())) {
+                            if (!next.includes(url)) coverHashesRef.current.delete(url);
+                          }
+                          setCoverPhotoUrls(next);
+                        }}
                         onUploadFile={(file) => handleUploadFile(file, 'COVER')}
                         onImportUrl={(url) => handleImportUrl(url, 'COVER')}
                         labels={fileUploadLabels}

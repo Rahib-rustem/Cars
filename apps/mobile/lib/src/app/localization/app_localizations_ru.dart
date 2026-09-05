@@ -22,6 +22,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get browseListings => 'Смотреть объявления';
 
   @override
+  String get homeBrowseHint => 'Тысячи объявлений об авто';
+
+  @override
   String get catalogTitle => 'Автомобили';
 
   @override
@@ -816,6 +819,22 @@ class AppLocalizationsRu extends AppLocalizations {
       'Марки, которые вы официально представляете';
 
   @override
+  String get multiSelectPlaceholder => 'Выберите';
+
+  @override
+  String multiSelectCount(int count) {
+    return 'Выбрано: $count';
+  }
+
+  @override
+  String get multiSelectConfirm => 'Подтвердить';
+
+  @override
+  String multiSelectConfirmCount(int count) {
+    return 'Подтвердить ($count)';
+  }
+
+  @override
   String get businessApplicantName => 'Имя заявителя';
 
   @override
@@ -837,19 +856,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessPhone => 'Контактный номер автосалона';
 
   @override
-  String get businessMobileHint =>
-      'Ваш личный номер берётся из аккаунта. На странице не показывается.';
-
-  @override
-  String get businessMobileOtpHint =>
-      'Личный номер вы подтвердите кодом из SMS в конце. На странице не показывается.';
-
-  @override
   String get businessSectionDetails => 'Подробнее';
 
   @override
-  String get businessSectionDetailsHint =>
-      'Необязательно — заполните сейчас или позже в профиле после одобрения.';
+  String get businessSectionDetailsHint => 'Часы работы, описание, фото';
 
   @override
   String get businessRegNo => 'Регистрационный номер';
@@ -900,6 +910,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get businessCompanyNameTaken =>
       'Страница с таким названием уже существует. Выберите другое название.';
+
+  @override
+  String get mediaDuplicateImageError =>
+      'Это изображение уже добавлено — нельзя использовать его и как логотип, и как обложку, а также нельзя добавить одну и ту же обложку дважды.';
 
   @override
   String get businessStatusPending => 'На рассмотрении';

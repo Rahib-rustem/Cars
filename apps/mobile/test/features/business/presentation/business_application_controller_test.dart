@@ -9,6 +9,19 @@ import 'package:avtoline_mobile/src/features/business/domain/business_applicatio
 import 'package:avtoline_mobile/src/features/business/domain/business_application_repository.dart';
 import 'package:avtoline_mobile/src/features/business/presentation/business_application_controller.dart';
 
+/// A real file with distinct byte content per `label` — `setLogo`/
+/// `addCoverPhoto` hash the file's actual bytes to catch duplicates, so a
+/// bare fake path (the old fixture style) throws instead of exercising
+/// that logic; two calls with the same label return files with identical
+/// content, on purpose, for the duplicate-rejection tests.
+File _tempImage(String label) {
+  final file = File(
+    '${Directory.systemTemp.path}/business_app_test_$label.jpg',
+  );
+  file.writeAsStringSync('content-$label');
+  return file;
+}
+
 void main() {
   test('load populates the existing application from the repository', () async {
     const application = BusinessApplication(
@@ -69,6 +82,15 @@ void main() {
     expect(controller.makes, ['Audi']);
   });
 
+  test('setMakes replaces the whole selection at once', () {
+    final controller = BusinessApplicationController(_FakeRepository())
+      ..toggleMake('BMW');
+
+    controller.setMakes(['Audi', 'Toyota']);
+
+    expect(controller.makes, ['Audi', 'Toyota']);
+  });
+
   test('addAddress ignores blanks and duplicates', () {
     final controller = BusinessApplicationController(_FakeRepository());
 
@@ -99,14 +121,14 @@ void main() {
       final controller = BusinessApplicationController(repository);
 
       for (var i = 0; i < BusinessApplicationController.maxCovers; i++) {
-        await controller.addCoverPhoto(File('cover$i.jpg'));
+        await controller.addCoverPhoto(_tempImage('cover$i'));
       }
       expect(
         controller.coverPhotoUrls.length,
         BusinessApplicationController.maxCovers,
       );
 
-      await controller.addCoverPhoto(File('overflow.jpg'));
+      await controller.addCoverPhoto(_tempImage('overflow'));
       expect(
         controller.coverPhotoUrls.length,
         BusinessApplicationController.maxCovers,
@@ -122,7 +144,7 @@ void main() {
       ),
     );
 
-    await controller.setLogo(File('logo.jpg'));
+    await controller.setLogo(_tempImage('logo'));
 
     expect(controller.logoUrl, isNull);
     expect(controller.failure, isA<UnexpectedFailure>());
@@ -130,12 +152,75 @@ void main() {
 
   test('removeLogo clears the currently-set logo', () async {
     final controller = BusinessApplicationController(_FakeRepository());
-    await controller.setLogo(File('logo.jpg'));
+    await controller.setLogo(_tempImage('logo'));
     expect(controller.logoUrl, isNotNull);
 
     controller.removeLogo();
 
     expect(controller.logoUrl, isNull);
+  });
+
+  group('duplicate image detection', () {
+    test('rejects the same image being added as a cover twice', () async {
+      final controller = BusinessApplicationController(_FakeRepository());
+      await controller.addCoverPhoto(_tempImage('beach'));
+      expect(controller.coverPhotoUrls.length, 1);
+
+      await controller.addCoverPhoto(_tempImage('beach'));
+
+      expect(controller.coverPhotoUrls.length, 1);
+      expect(controller.failure, isA<ValidationFailure>());
+      expect(
+        (controller.failure as ValidationFailure).code,
+        'media.duplicate_image',
+      );
+    });
+
+    test('rejects a cover photo identical to the already-set logo', () async {
+      final controller = BusinessApplicationController(_FakeRepository());
+      await controller.setLogo(_tempImage('shared'));
+
+      await controller.addCoverPhoto(_tempImage('shared'));
+
+      expect(controller.coverPhotoUrls, isEmpty);
+      expect(controller.failure, isA<ValidationFailure>());
+    });
+
+    test('rejects a logo identical to an already-added cover photo', () async {
+      final controller = BusinessApplicationController(_FakeRepository());
+      await controller.addCoverPhoto(_tempImage('shared'));
+
+      await controller.setLogo(_tempImage('shared'));
+
+      expect(controller.logoUrl, isNull);
+      expect(controller.failure, isA<ValidationFailure>());
+    });
+
+    test(
+      'removing a cover photo frees its hash up for reuse elsewhere',
+      () async {
+        final controller = BusinessApplicationController(_FakeRepository());
+        await controller.addCoverPhoto(_tempImage('reusable'));
+        final url = controller.coverPhotoUrls.single;
+
+        controller.removeCoverPhoto(url);
+        await controller.addCoverPhoto(_tempImage('reusable'));
+
+        expect(controller.coverPhotoUrls.length, 1);
+        expect(controller.failure, isNull);
+      },
+    );
+
+    test('does not reject two different images', () async {
+      final controller = BusinessApplicationController(_FakeRepository());
+
+      await controller.setLogo(_tempImage('logo-only'));
+      await controller.addCoverPhoto(_tempImage('cover-only'));
+
+      expect(controller.logoUrl, isNotNull);
+      expect(controller.coverPhotoUrls, hasLength(1));
+      expect(controller.failure, isNull);
+    });
   });
 
   group('canSubmit', () {

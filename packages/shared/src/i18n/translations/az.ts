@@ -1064,6 +1064,7 @@ const az = {
   'dash.salon.form.cover': 'Cover şəkillər',
   'dash.salon.form.logoHint': 'Profil kartında görünəcək.',
   'dash.salon.form.coverHint': 'İstəyə bağlı, ən çox 5 şəkil. Birdən çox olduqda profil başlığında slayd göstərilir.',
+  'media.duplicateImage': 'Bu şəkil artıq əlavə edilib — loqo və örtük şəkilləri arasında (və örtük şəkillərinin öz aralarında) təkrar ola bilməz.',
   'dash.salon.form.addressHint': 'Filiallarınız varsa, hər ünvanı ayrıca əlavə edin.',
   'dash.salon.form.uploadLogo': 'Loqo yüklə',
   'dash.salon.form.uploadCover': 'Cover yüklə',

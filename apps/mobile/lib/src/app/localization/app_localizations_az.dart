@@ -21,6 +21,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get browseListings => 'Elanlara bax';
 
   @override
+  String get homeBrowseHint => 'Minlərlə avtomobil elanı';
+
+  @override
   String get catalogTitle => 'Avtomobillər';
 
   @override
@@ -813,6 +816,22 @@ class AppLocalizationsAz extends AppLocalizations {
   String get businessOfficialMakesLabel => 'Rəsmi təmsil etdiyiniz markalar';
 
   @override
+  String get multiSelectPlaceholder => 'Seçin';
+
+  @override
+  String multiSelectCount(int count) {
+    return '$count seçildi';
+  }
+
+  @override
+  String get multiSelectConfirm => 'Təsdiqlə';
+
+  @override
+  String multiSelectConfirmCount(int count) {
+    return 'Təsdiqlə ($count)';
+  }
+
+  @override
   String get businessApplicantName => 'Müraciət edən şəxsin adı';
 
   @override
@@ -834,19 +853,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get businessPhone => 'Avtosalonun əlaqə nömrəsi';
 
   @override
-  String get businessMobileHint =>
-      'Şəxsi mobil nömrəniz hesabınızdan götürülür. Səhifədə görünmür.';
-
-  @override
-  String get businessMobileOtpHint =>
-      'Şəxsi mobil nömrənizi sonda SMS kodu ilə təsdiqləyəcəksiniz. Səhifədə görünmür.';
-
-  @override
   String get businessSectionDetails => 'Ətraflı məlumat';
 
   @override
-  String get businessSectionDetailsHint =>
-      'İstəyə bağlı — indi doldurun və ya təsdiqdən sonra profildən tamamlayın.';
+  String get businessSectionDetailsHint => 'İş saatları, təsvir, şəkillər';
 
   @override
   String get businessRegNo => 'Qeydiyyat nömrəsi';
@@ -897,6 +907,10 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get businessCompanyNameTaken =>
       'Bu adla artıq bir səhifə var. Başqa ad seçin.';
+
+  @override
+  String get mediaDuplicateImageError =>
+      'Bu şəkil artıq əlavə edilib — loqo və örtük şəkilləri arasında (və örtük şəkillərinin öz aralarında) təkrar ola bilməz.';
 
   @override
   String get businessStatusPending => 'Nəzərdən keçirilir';

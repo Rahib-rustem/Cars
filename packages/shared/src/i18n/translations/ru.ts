@@ -1049,6 +1049,7 @@ const ru: TranslationDictionary = {
   'dash.salon.form.cover': 'Обложки',
   'dash.salon.form.logoHint': 'Отображается на карточке дилера.',
   'dash.salon.form.coverHint': 'Необязательно, максимум 5 изображений. Несколько обложек листаются в шапке профиля.',
+  'media.duplicateImage': 'Это изображение уже добавлено — нельзя использовать его и как логотип, и как обложку, а также нельзя добавить одну и ту же обложку дважды.',
   'dash.salon.form.addressHint': 'Если у вас несколько филиалов, добавьте каждый адрес отдельно.',
   'dash.salon.form.uploadLogo': 'Загрузить логотип',
   'dash.salon.form.uploadCover': 'Загрузить обложку',

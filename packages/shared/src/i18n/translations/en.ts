@@ -1050,6 +1050,7 @@ const en: TranslationDictionary = {
   'dash.salon.form.cover': 'Cover photos',
   'dash.salon.form.logoHint': 'Shown on the dealer card.',
   'dash.salon.form.coverHint': 'Optional, up to 5 images. Multiple covers slide in the profile header.',
+  'media.duplicateImage': "This image has already been added — it can't be used as both the logo and a cover, or added as a cover twice.",
   'dash.salon.form.addressHint': 'If you have multiple branches, add each address separately.',
   'dash.salon.form.uploadLogo': 'Upload logo',
   'dash.salon.form.uploadCover': 'Upload cover',

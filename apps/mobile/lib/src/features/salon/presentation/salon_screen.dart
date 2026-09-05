@@ -109,6 +109,19 @@ class _SalonForm extends ConsumerStatefulWidget {
 
 class _SalonFormState extends ConsumerState<_SalonForm> {
   final _picker = ImagePicker();
+  // Plain fields on this State, not ExpansionTile's own PageStorage-based
+  // restoration — see CollapsibleFormSection.controller for why.
+  final _basicController = ExpansibleController();
+  final _contactController = ExpansibleController();
+  final _servicesController = ExpansibleController();
+
+  @override
+  void dispose() {
+    _basicController.dispose();
+    _contactController.dispose();
+    _servicesController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -155,6 +168,7 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
         ),
         const SizedBox(height: AppSpacing.lg),
         CollapsibleFormSection(
+          controller: _basicController,
           title: context.l10n.salonSectionBasic,
           subtitle: _basicSummary(context, controller),
           initiallyExpanded: true,
@@ -186,6 +200,7 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
         ),
         const SizedBox(height: AppSpacing.sm),
         CollapsibleFormSection(
+          controller: _contactController,
           title: context.l10n.salonSectionContact,
           subtitle: _contactSummary(context, controller),
           children: [
@@ -254,6 +269,7 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
         ),
         const SizedBox(height: AppSpacing.sm),
         CollapsibleFormSection(
+          controller: _servicesController,
           title: context.l10n.salonServices,
           subtitle: _servicesSummary(context, controller),
           children: [
@@ -387,6 +403,7 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
       switch (failure.code) {
         'validation.email' => context.l10n.profileEmailInvalid,
         'network.unavailable' => context.l10n.profileNetworkError,
+        'media.duplicate_image' => context.l10n.mediaDuplicateImageError,
         _ => context.l10n.salonSaveError,
       };
 }

@@ -21,6 +21,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get browseListings => 'Browse listings';
 
   @override
+  String get homeBrowseHint => 'Thousands of car listings';
+
+  @override
   String get catalogTitle => 'Vehicles';
 
   @override
@@ -816,6 +819,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessOfficialMakesLabel => 'Makes you officially represent';
 
   @override
+  String get multiSelectPlaceholder => 'Select';
+
+  @override
+  String multiSelectCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get multiSelectConfirm => 'Confirm';
+
+  @override
+  String multiSelectConfirmCount(int count) {
+    return 'Confirm ($count)';
+  }
+
+  @override
   String get businessApplicantName => 'Applicant name';
 
   @override
@@ -837,19 +856,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessPhone => 'Showroom contact number';
 
   @override
-  String get businessMobileHint =>
-      'Your personal mobile number comes from your account. Not shown on the page.';
-
-  @override
-  String get businessMobileOtpHint =>
-      'You\'ll confirm your personal mobile number with an SMS code at the end. Not shown on the page.';
-
-  @override
   String get businessSectionDetails => 'More details';
 
   @override
-  String get businessSectionDetailsHint =>
-      'Optional — add it now or complete it from your profile after approval.';
+  String get businessSectionDetailsHint => 'Hours, description, photos';
 
   @override
   String get businessRegNo => 'Registration number';
@@ -900,6 +910,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get businessCompanyNameTaken =>
       'A page with this name already exists. Choose a different name.';
+
+  @override
+  String get mediaDuplicateImageError =>
+      'This image has already been added — it can\'t be used as both the logo and a cover, or added as a cover twice.';
 
   @override
   String get businessStatusPending => 'Under review';
