@@ -51,7 +51,7 @@ void main() {
     (tester) async {
       await pumpApp(tester);
 
-      expect(find.byType(GridView), findsOneWidget);
+      expect(find.byKey(HomeScreen.actionGridKey), findsOneWidget);
       expect(find.text('Elanlarım'), findsOneWidget);
       expect(find.text('Mesajlar'), findsNothing);
       expect(find.text('Profil'), findsOneWidget);
@@ -80,10 +80,10 @@ void main() {
     (tester) async {
       await pumpApp(tester);
 
-      expect(find.byType(GridView), findsOneWidget);
+      expect(find.byKey(HomeScreen.actionGridKey), findsOneWidget);
       expect(
         find.descendant(
-          of: find.byType(GridView),
+          of: find.byKey(HomeScreen.actionGridKey),
           matching: find.text('Avto xidmətlər'),
         ),
         findsOneWidget,
@@ -98,7 +98,7 @@ void main() {
     expect(find.widgetWithText(InkWell, 'Elanlara bax'), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byType(GridView),
+        of: find.byKey(HomeScreen.actionGridKey),
         matching: find.text('Elanlara bax'),
       ),
       findsNothing,
@@ -113,7 +113,7 @@ void main() {
 
     expect(
       find.descendant(
-        of: find.byType(GridView),
+        of: find.byKey(HomeScreen.actionGridKey),
         matching: find.text('Daxil ol'),
       ),
       findsOneWidget,

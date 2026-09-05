@@ -12,6 +12,12 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
+  /// Lets widget tests find the quick-actions grid without depending on
+  /// its internal Column/Row layout (there's no single GridView anymore —
+  /// tiles pair up two-to-a-row so an odd one out spans the full row
+  /// instead of leaving a blank cell beside it).
+  static const actionGridKey = Key('home-action-grid');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionControllerProvider);
@@ -62,14 +68,9 @@ class HomeScreen extends ConsumerWidget {
                       onTap: () => const CatalogRoute().go(context),
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    GridView.count(
-                      crossAxisCount: 2,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      mainAxisSpacing: AppSpacing.sm,
-                      crossAxisSpacing: AppSpacing.sm,
-                      childAspectRatio: 1.25,
-                      children: [
+                    _ActionTileGrid(
+                      key: HomeScreen.actionGridKey,
+                      tiles: [
                         _ActionTile(
                           icon: Icons.add_circle_outline,
                           label: context.l10n.listingCreateTitle,
@@ -283,43 +284,46 @@ class _ActionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = _toneColors(tone);
     return Material(
-      color: Theme.of(context).colorScheme.surface,
+      color: colors.background,
       borderRadius: BorderRadius.circular(AppRadii.lg),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadii.lg),
         onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadii.lg),
-            border: Border.all(
-              color: Theme.of(
-                context,
-              ).colorScheme.outlineVariant.withValues(alpha: 0.5),
-            ),
+        splashColor: colors.foreground.withValues(alpha: 0.12),
+        highlightColor: colors.foreground.withValues(alpha: 0.06),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: AppSpacing.sm,
           ),
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          child: Row(
             children: [
               Container(
                 width: 40,
                 height: 40,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: colors.background,
-                  borderRadius: BorderRadius.circular(AppRadii.md),
+                  color: colors.foreground,
+                  shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: colors.foreground, size: 22),
+                child: Icon(icon, color: Colors.white, size: 20),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                label,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: colors.foreground,
+                  ),
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: colors.foreground.withValues(alpha: 0.55),
+                size: 20,
               ),
             ],
           ),
@@ -329,15 +333,64 @@ class _ActionTile extends StatelessWidget {
   }
 }
 
+/// Pairs tiles two to a row so every row reads as a deliberate set instead
+/// of a rigid grid — an odd tile out (an odd total, or the guest/loading
+/// slot swapping in a single tile) spans the full row on its own rather
+/// than leaving a blank cell beside it (2026-09-05, istifadəçi: "creaticv
+/// formada etməlliyik... ən ideal bir dizain olsun").
+class _ActionTileGrid extends StatelessWidget {
+  const _ActionTileGrid({super.key, required this.tiles});
+
+  final List<Widget> tiles;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (var i = 0; i < tiles.length; i += 2)
+        Padding(
+          padding: EdgeInsets.only(
+            bottom: i + 2 < tiles.length ? AppSpacing.sm : 0,
+          ),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: i + 1 < tiles.length
+                  ? [
+                      Expanded(child: tiles[i]),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(child: tiles[i + 1]),
+                    ]
+                  : [Expanded(child: tiles[i])],
+            ),
+          ),
+        ),
+    ],
+  );
+}
+
 class _ActionTileSkeleton extends StatelessWidget {
   const _ActionTileSkeleton();
 
   @override
-  Widget build(BuildContext context) => const Center(
-    child: SizedBox(
-      width: 24,
-      height: 24,
-      child: CircularProgressIndicator(strokeWidth: 2),
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(AppRadii.lg),
+    ),
+    child: const Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.sm,
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 40,
+            height: 40,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ],
+      ),
     ),
   );
 }
