@@ -234,7 +234,7 @@ class _BusinessApplicationScreenState
         CollapsibleFormSection(
           controller: _detailsController,
           title: context.l10n.businessSectionDetails,
-          subtitle: context.l10n.businessSectionDetailsHint,
+          summary: context.l10n.businessSectionDetailsHint,
           children: [
             WorkingHoursField(
               value: controller.workingHours,

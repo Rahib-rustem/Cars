@@ -961,7 +961,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salonSectionBasic => 'Basic info';
 
   @override
-  String get salonSectionContact => 'Contact';
+  String get salonSectionBasicHint =>
+      'Your company’s official name and short description';
+
+  @override
+  String get salonSectionMedia => 'Logo & cover';
+
+  @override
+  String get salonSectionMediaHint =>
+      'The first images customers see on your profile';
+
+  @override
+  String get salonSectionAbout => 'About';
+
+  @override
+  String get salonSectionAboutHint =>
+      'Introduce your showroom in a few sentences';
+
+  @override
+  String get salonSectionContact => 'Contact & location';
+
+  @override
+  String get salonSectionContactHint =>
+      'Where customers find you and how they reach you';
+
+  @override
+  String get salonSectionServicesHint => 'Pick what you offer customers';
 
   @override
   String salonContactFilledCount(int count, int total) {
@@ -972,6 +997,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String salonServicesSelectedCount(int count) {
     return '$count service(s) selected';
   }
+
+  @override
+  String get salonHasLogo => 'Has a logo';
+
+  @override
+  String salonCoverCount(int count) {
+    return '$count photo(s)';
+  }
+
+  @override
+  String get salonLoginPhone => 'The number you log in with';
+
+  @override
+  String get salonLoginPhoneHint =>
+      'This number can\'t be changed — it\'s used for login. The fields below are extra, optional contact numbers.';
 
   @override
   String get salonCompanyName => 'Company name';

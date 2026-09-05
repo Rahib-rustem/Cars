@@ -961,7 +961,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String get salonSectionBasic => 'Основная информация';
 
   @override
-  String get salonSectionContact => 'Контакты';
+  String get salonSectionBasicHint =>
+      'Официальное название компании и краткое описание';
+
+  @override
+  String get salonSectionMedia => 'Логотип и обложка';
+
+  @override
+  String get salonSectionMediaHint =>
+      'Первые изображения, которые видят клиенты в профиле';
+
+  @override
+  String get salonSectionAbout => 'О компании';
+
+  @override
+  String get salonSectionAboutHint =>
+      'Расскажите о салоне в нескольких предложениях';
+
+  @override
+  String get salonSectionContact => 'Контакты и адрес';
+
+  @override
+  String get salonSectionContactHint => 'Где вас найти и как с вами связаться';
+
+  @override
+  String get salonSectionServicesHint =>
+      'Выберите, что вы предлагаете клиентам';
 
   @override
   String salonContactFilledCount(int count, int total) {
@@ -972,6 +997,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String salonServicesSelectedCount(int count) {
     return 'Выбрано услуг: $count';
   }
+
+  @override
+  String get salonHasLogo => 'Есть логотип';
+
+  @override
+  String salonCoverCount(int count) {
+    return '$count фото';
+  }
+
+  @override
+  String get salonLoginPhone => 'Номер, с которым вы вошли';
+
+  @override
+  String get salonLoginPhoneHint =>
+      'Этот номер нельзя изменить — он используется для входа. Поля ниже — дополнительные, необязательные контактные номера.';
 
   @override
   String get salonCompanyName => 'Название компании';

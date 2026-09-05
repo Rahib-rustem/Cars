@@ -958,7 +958,31 @@ class AppLocalizationsAz extends AppLocalizations {
   String get salonSectionBasic => 'Əsas məlumat';
 
   @override
-  String get salonSectionContact => 'Əlaqə';
+  String get salonSectionBasicHint => 'Şirkətinizin rəsmi adı və qısa təsviri';
+
+  @override
+  String get salonSectionMedia => 'Loqo və örtük';
+
+  @override
+  String get salonSectionMediaHint =>
+      'Müştərilərin profildə ilk gördüyü şəkillər';
+
+  @override
+  String get salonSectionAbout => 'Haqqında';
+
+  @override
+  String get salonSectionAboutHint => 'Şirkətinizi bir neçə cümlə ilə tanıdın';
+
+  @override
+  String get salonSectionContact => 'Əlaqə və yerləşmə';
+
+  @override
+  String get salonSectionContactHint =>
+      'Müştərilər sizi harda tapsın, necə əlaqə saxlasın';
+
+  @override
+  String get salonSectionServicesHint =>
+      'Müştərilərə təklif etdiyiniz xidmətləri seçin';
 
   @override
   String salonContactFilledCount(int count, int total) {
@@ -969,6 +993,21 @@ class AppLocalizationsAz extends AppLocalizations {
   String salonServicesSelectedCount(int count) {
     return '$count xidmət seçilib';
   }
+
+  @override
+  String get salonHasLogo => 'Loqo var';
+
+  @override
+  String salonCoverCount(int count) {
+    return '$count şəkil';
+  }
+
+  @override
+  String get salonLoginPhone => 'Hesabınıza daxil olduğunuz nömrə';
+
+  @override
+  String get salonLoginPhoneHint =>
+      'Bu nömrə dəyişdirilə bilməz — girişdə istifadə olunur. Aşağıdakı sahələr əlavə, könüllü əlaqə nömrələridir.';
 
   @override
   String get salonCompanyName => 'Şirkət adı';

@@ -1894,11 +1894,53 @@ abstract class AppLocalizations {
   /// **'Əsas məlumat'**
   String get salonSectionBasic;
 
+  /// No description provided for @salonSectionBasicHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkətinizin rəsmi adı və qısa təsviri'**
+  String get salonSectionBasicHint;
+
+  /// No description provided for @salonSectionMedia.
+  ///
+  /// In az, this message translates to:
+  /// **'Loqo və örtük'**
+  String get salonSectionMedia;
+
+  /// No description provided for @salonSectionMediaHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Müştərilərin profildə ilk gördüyü şəkillər'**
+  String get salonSectionMediaHint;
+
+  /// No description provided for @salonSectionAbout.
+  ///
+  /// In az, this message translates to:
+  /// **'Haqqında'**
+  String get salonSectionAbout;
+
+  /// No description provided for @salonSectionAboutHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkətinizi bir neçə cümlə ilə tanıdın'**
+  String get salonSectionAboutHint;
+
   /// No description provided for @salonSectionContact.
   ///
   /// In az, this message translates to:
-  /// **'Əlaqə'**
+  /// **'Əlaqə və yerləşmə'**
   String get salonSectionContact;
+
+  /// No description provided for @salonSectionContactHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Müştərilər sizi harda tapsın, necə əlaqə saxlasın'**
+  String get salonSectionContactHint;
+
+  /// No description provided for @salonSectionServicesHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Müştərilərə təklif etdiyiniz xidmətləri seçin'**
+  String get salonSectionServicesHint;
 
   /// No description provided for @salonContactFilledCount.
   ///
@@ -1911,6 +1953,30 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'{count} xidmət seçilib'**
   String salonServicesSelectedCount(int count);
+
+  /// No description provided for @salonHasLogo.
+  ///
+  /// In az, this message translates to:
+  /// **'Loqo var'**
+  String get salonHasLogo;
+
+  /// No description provided for @salonCoverCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} şəkil'**
+  String salonCoverCount(int count);
+
+  /// No description provided for @salonLoginPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabınıza daxil olduğunuz nömrə'**
+  String get salonLoginPhone;
+
+  /// No description provided for @salonLoginPhoneHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu nömrə dəyişdirilə bilməz — girişdə istifadə olunur. Aşağıdakı sahələr əlavə, könüllü əlaqə nömrələridir.'**
+  String get salonLoginPhoneHint;
 
   /// No description provided for @salonCompanyName.
   ///

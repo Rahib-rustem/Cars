@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -15,11 +14,8 @@ import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/app/widgets/working_hours_field.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
-import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
-import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
-import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_controller.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_providers.dart';
@@ -110,14 +106,23 @@ class _SalonForm extends ConsumerStatefulWidget {
 class _SalonFormState extends ConsumerState<_SalonForm> {
   final _picker = ImagePicker();
   // Plain fields on this State, not ExpansionTile's own PageStorage-based
-  // restoration — see CollapsibleFormSection.controller for why.
+  // restoration — see CollapsibleFormSection.controller for why. Five
+  // sections, matching web's SalonVerificationView exactly (2026-09-05,
+  // istifadəçi: "veb necədirsə elə olmalıdır") — mobile previously had
+  // logo/cover pinned open above every section instead of its own
+  // collapsed "Media" group, and merged description into "Basic" instead
+  // of giving it web's separate "About" section.
   final _basicController = ExpansibleController();
+  final _mediaController = ExpansibleController();
+  final _aboutController = ExpansibleController();
   final _contactController = ExpansibleController();
   final _servicesController = ExpansibleController();
 
   @override
   void dispose() {
     _basicController.dispose();
+    _mediaController.dispose();
+    _aboutController.dispose();
     _contactController.dispose();
     _servicesController.dispose();
     super.dispose();
@@ -154,23 +159,11 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        CoverAndLogoPicker(
-          coverUrls: controller.coverPhotoUrls,
-          logoUrl: controller.logoUrl,
-          uploadingCover: controller.uploadingCover,
-          uploadingLogo: controller.uploadingLogo,
-          enabled: editable,
-          maxCovers: SalonController.maxCovers,
-          onAddCover: () => _pickCover(controller),
-          onRemoveCover: controller.removeCoverPhoto,
-          onPickLogo: () => _pickLogo(controller),
-          onRemoveLogo: controller.removeLogo,
-        ),
-        const SizedBox(height: AppSpacing.lg),
         CollapsibleFormSection(
           controller: _basicController,
+          icon: Icons.store_outlined,
           title: context.l10n.salonSectionBasic,
-          subtitle: _basicSummary(context, controller),
+          summary: _basicSummary(context, controller),
           initiallyExpanded: true,
           children: [
             _field(
@@ -188,7 +181,41 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
               maxLength: 80,
               onChanged: (value) => controller.tagline = value,
             ),
-            const SizedBox(height: AppSpacing.md),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        // Its own section, not pinned open above everything else — a big
+        // hero-style picker was the first thing a dealer saw on this
+        // screen, before they'd even found the company name field
+        // (2026-09-05, istifadəçi: "daxil oland kimi örtük şəkili açılır,
+        // nə haradadır bilinmir").
+        CollapsibleFormSection(
+          controller: _mediaController,
+          icon: Icons.image_outlined,
+          title: context.l10n.salonSectionMedia,
+          summary: _mediaSummary(context, controller),
+          children: [
+            CoverAndLogoPicker(
+              coverUrls: controller.coverPhotoUrls,
+              logoUrl: controller.logoUrl,
+              uploadingCover: controller.uploadingCover,
+              uploadingLogo: controller.uploadingLogo,
+              enabled: editable,
+              maxCovers: SalonController.maxCovers,
+              onAddCover: () => _pickCover(controller),
+              onRemoveCover: controller.removeCoverPhoto,
+              onPickLogo: () => _pickLogo(controller),
+              onRemoveLogo: controller.removeLogo,
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        CollapsibleFormSection(
+          controller: _aboutController,
+          icon: Icons.info_outline,
+          title: context.l10n.salonSectionAbout,
+          summary: _aboutSummary(context, controller),
+          children: [
             _field(
               label: context.l10n.salonDescription,
               initialValue: controller.description,
@@ -201,15 +228,10 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
         const SizedBox(height: AppSpacing.sm),
         CollapsibleFormSection(
           controller: _contactController,
+          icon: Icons.location_on_outlined,
           title: context.l10n.salonSectionContact,
-          subtitle: _contactSummary(context, controller),
+          summary: _contactSummary(context, controller),
           children: [
-            _CityField(
-              value: controller.city,
-              enabled: editable,
-              onChanged: controller.setCity,
-            ),
-            const SizedBox(height: AppSpacing.md),
             ChipListField(
               label: context.l10n.salonAddresses,
               values: controller.addresses,
@@ -217,6 +239,20 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
               addHint: context.l10n.salonAddAddress,
               onAdd: controller.addAddress,
               onRemove: controller.removeAddress,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            // Read-only — the account's own login number, shown for
+            // reference only; the fields below are separate, optional
+            // public contact numbers (mirrors web's own distinction here).
+            InputDecorator(
+              decoration: InputDecoration(
+                labelText: context.l10n.salonLoginPhone,
+                helperText: context.l10n.salonLoginPhoneHint,
+                helperMaxLines: 3,
+              ),
+              child: Text(
+                ref.watch(sessionControllerProvider).user?.phone ?? '—',
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             _field(
@@ -270,8 +306,9 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
         const SizedBox(height: AppSpacing.sm),
         CollapsibleFormSection(
           controller: _servicesController,
+          icon: Icons.auto_awesome_outlined,
           title: context.l10n.salonServices,
-          subtitle: _servicesSummary(context, controller),
+          summary: _servicesSummary(context, controller),
           children: [
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
@@ -419,6 +456,21 @@ String _basicSummary(BuildContext context, SalonController controller) {
   return tagline.isEmpty ? name : '$name · $tagline';
 }
 
+String _mediaSummary(BuildContext context, SalonController controller) {
+  final parts = <String>[
+    if (controller.logoUrl?.isNotEmpty ?? false) context.l10n.salonHasLogo,
+    if (controller.coverPhotoUrls.isNotEmpty)
+      context.l10n.salonCoverCount(controller.coverPhotoUrls.length),
+  ];
+  return parts.isEmpty ? context.l10n.salonSectionEmpty : parts.join(' · ');
+}
+
+String _aboutSummary(BuildContext context, SalonController controller) {
+  final about = controller.description.trim();
+  if (about.isEmpty) return context.l10n.salonSectionEmpty;
+  return about.length > 70 ? '${about.substring(0, 70)}…' : about;
+}
+
 String _contactSummary(BuildContext context, SalonController controller) {
   final filled = [
     controller.addresses.isNotEmpty,
@@ -513,145 +565,6 @@ class _StatusBanner extends StatelessWidget {
   }
 }
 
-class _CityField extends ConsumerWidget {
-  const _CityField({
-    required this.value,
-    required this.enabled,
-    required this.onChanged,
-  });
-
-  final String? value;
-  final bool enabled;
-  final ValueChanged<String?> onChanged;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final hasValue = (value ?? '').trim().isNotEmpty;
-    return InkWell(
-      onTap: enabled ? () => _openPicker(context, ref) : null,
-      child: InputDecorator(
-        decoration: InputDecoration(labelText: context.l10n.salonCity),
-        child: Text(
-          hasValue ? value! : context.l10n.listingLocationPlaceholder,
-        ),
-      ),
-    );
-  }
-
-  Future<void> _openPicker(BuildContext context, WidgetRef ref) async {
-    final selected = await showModalBottomSheet<ListingCatalogOption>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => _CitySheet(ref: ref),
-    );
-    if (selected != null) onChanged(selected.name);
-  }
-}
-
-class _CitySheet extends StatefulWidget {
-  const _CitySheet({required this.ref});
-
-  final WidgetRef ref;
-
-  @override
-  State<_CitySheet> createState() => _CitySheetState();
-}
-
-class _CitySheetState extends State<_CitySheet> {
-  final _search = TextEditingController();
-  Timer? _debounce;
-  var _loading = true;
-  List<ListingCatalogOption> _results = const [];
-
-  @override
-  void initState() {
-    super.initState();
-    _fetch('');
-  }
-
-  @override
-  void dispose() {
-    _debounce?.cancel();
-    _search.dispose();
-    super.dispose();
-  }
-
-  void _onQueryChanged(String value) {
-    _debounce?.cancel();
-    final trimmed = value.trim();
-    _debounce = Timer(
-      trimmed.isEmpty ? Duration.zero : const Duration(milliseconds: 300),
-      () => _fetch(trimmed),
-    );
-  }
-
-  Future<void> _fetch(String query) async {
-    setState(() => _loading = true);
-    final result = await widget.ref
-        .read(listingCatalogRepositoryProvider)
-        .getCities(search: query.isEmpty ? null : query);
-    if (!mounted) return;
-    setState(() {
-      _loading = false;
-      _results = switch (result) {
-        Success(value: final loaded) => loaded,
-        Failure() => const [],
-      };
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(
-      left: AppSpacing.lg,
-      right: AppSpacing.lg,
-      top: AppSpacing.lg,
-      bottom: MediaQuery.of(context).viewInsets.bottom + AppSpacing.lg,
-    ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          context.l10n.salonCity,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        TextField(
-          controller: _search,
-          autofocus: true,
-          decoration: InputDecoration(
-            isDense: true,
-            prefixIcon: const Icon(Icons.search, size: 18),
-            hintText: context.l10n.listingOptionSearchHint,
-          ),
-          onChanged: _onQueryChanged,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        SizedBox(
-          height: 320,
-          child: _loading
-              ? const Center(child: CircularProgressIndicator())
-              : _results.isEmpty
-              ? Center(child: Text(context.l10n.listingOptionSearchEmpty))
-              : GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisExtent: 44,
-                    crossAxisSpacing: AppSpacing.xs,
-                    mainAxisSpacing: AppSpacing.xs,
-                  ),
-                  itemCount: _results.length,
-                  itemBuilder: (context, index) {
-                    final city = _results[index];
-                    return OutlinedButton(
-                      onPressed: () => Navigator.of(context).pop(city),
-                      child: Text(city.name, overflow: TextOverflow.ellipsis),
-                    );
-                  },
-                ),
-        ),
-      ],
-    ),
-  );
-}
+// City picker removed (2026-09-05, mirrors web §6.3A — the field stays
+// readable/round-tripped via SalonController.city/setCity, it's just no
+// longer editable from this screen's UI, same as web's own form).

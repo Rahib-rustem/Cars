@@ -156,6 +156,67 @@ void main() {
   });
 
   testWidgets(
+    'there is no city field either — removed to match web, which dropped '
+    'it from this form (2026-09-05)',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+      await tester.tap(find.text('Əlaqə və yerləşmə'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Şəhər'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'logo/cover picking is its own collapsed "Loqo və örtük" section, not '
+    'pinned open above everything else (2026-09-05, istifadəçi: "daxil '
+    'oland kimi örtük şəkili açılır, nə haradadır bilinmir")',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+
+      expect(find.text('Loqo və örtük'), findsOneWidget);
+      expect(find.text('Örtük şəkillər'), findsNothing);
+
+      await tester.tap(find.text('Loqo və örtük'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Örtük şəkillər'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'description lives in its own "Haqqında" section, separate from the '
+    'always-visible company name/tagline',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+
+      expect(find.text('Təsvir'), findsNothing);
+
+      await tester.tap(find.text('Haqqında'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Təsvir'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'the account login phone shows read-only inside Contact, distinct from '
+    'the editable salon phone below it',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+      await tester.tap(find.text('Əlaqə və yerləşmə'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('+994123612964'), findsOneWidget);
+      expect(
+        find.widgetWithText(TextFormField, 'Telefon'),
+        findsOneWidget,
+        reason: 'the editable salon phone is a separate field',
+      );
+    },
+  );
+
+  testWidgets(
     'submit enables once a company name and phone are set — no logo/cover required',
     (tester) async {
       await pump(tester, repository: _FakeRepository(response: salon()));
@@ -164,8 +225,9 @@ void main() {
         find.widgetWithText(TextFormField, 'Şirkət adı'),
         'Berlin Avto Test',
       );
-      // Phone lives in the collapsed "Əlaqə" group — expand it first.
-      await tester.tap(find.text('Əlaqə'));
+      // Phone lives in the collapsed "Əlaqə və yerləşmə" group — expand it
+      // first.
+      await tester.tap(find.text('Əlaqə və yerləşmə'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.widgetWithText(TextFormField, 'Telefon'),
