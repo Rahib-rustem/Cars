@@ -140,11 +140,13 @@ void main() {
       );
       expect(submitButton.onPressed, isNull);
       expect(
-        find.widgetWithText(OutlinedButton, 'Ön izləmə'),
+        find.widgetWithText(TextButton, 'Ön izləmə'),
         findsOneWidget,
         reason:
             'Preview must be a clearly-labeled button, not just a bare '
-            'icon whose tooltip is invisible on touch devices',
+            'icon whose tooltip is invisible on touch devices — now sits '
+            'inline with the status chip instead of a second AppBar-icon '
+            'entry point (2026-09-05)',
       );
     },
   );

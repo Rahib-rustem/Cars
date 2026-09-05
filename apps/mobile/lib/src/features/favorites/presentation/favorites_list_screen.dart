@@ -123,13 +123,15 @@ class _FavoritesListScreenState extends ConsumerState<FavoritesListScreen> {
                     : width >= 700
                     ? 3
                     : 2;
+                final cellWidth =
+                    (width - AppSpacing.md * (columns - 1)) / columns;
                 return SliverGrid.builder(
                   itemCount: items.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: columns,
                     mainAxisSpacing: AppSpacing.md,
                     crossAxisSpacing: AppSpacing.md,
-                    mainAxisExtent: width >= 700 ? 278 : 248,
+                    mainAxisExtent: catalogListingCardHeight(cellWidth),
                   ),
                   itemBuilder: (context, index) => CatalogListingCard(
                     listing: items[index],

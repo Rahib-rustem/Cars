@@ -70,9 +70,14 @@ class CollapsibleFormSection extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.bodySmall,
         ),
+        // Top padding isn't cosmetic here: a floating label needs to poke
+        // up above the field's own box, and with 0 clearance above the
+        // first child it butted right up against the header divider,
+        // reading as cut off (istifadəçi: "company name label tam
+        // görünmür", 2026-09-05).
         childrenPadding: const EdgeInsets.fromLTRB(
           AppSpacing.md,
-          0,
+          AppSpacing.sm,
           AppSpacing.md,
           AppSpacing.md,
         ),

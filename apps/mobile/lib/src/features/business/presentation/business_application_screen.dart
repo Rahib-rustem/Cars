@@ -319,7 +319,11 @@ class _BusinessApplicationScreenState
     onChanged: onChanged,
     keyboardType: keyboardType,
     maxLines: maxLines,
-    decoration: InputDecoration(labelText: label, errorText: errorText),
+    decoration: InputDecoration(
+      labelText: label,
+      errorText: errorText,
+      floatingLabelBehavior: FloatingLabelBehavior.always,
+    ),
   );
 
   Future<void> _pickLogo(BusinessApplicationController controller) async {

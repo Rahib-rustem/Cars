@@ -38,17 +38,12 @@ class SalonScreen extends ConsumerWidget {
     }
     final controller = ref.watch(salonControllerProvider);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(context.l10n.salonTitle),
-        actions: [
-          if (controller.salon != null)
-            IconButton(
-              onPressed: () => const SalonPreviewRoute().push<void>(context),
-              icon: const Icon(Icons.visibility_outlined),
-              tooltip: context.l10n.salonPreview,
-            ),
-        ],
-      ),
+      // Preview lives inline with the status chip in the body (a single
+      // compact row) instead of a second, icon-only entry point here — two
+      // ways to reach the same action ate vertical space for no benefit
+      // (istifadəçi: "tiv sözü və preview səmərəsiz formada dayanıblar, yer
+      // itkisi var", 2026-09-05).
+      appBar: AppBar(title: Text(context.l10n.salonTitle)),
       body: SafeArea(child: _body(context, controller)),
     );
   }
@@ -136,15 +131,9 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
-        _StatusBanner(salon: salon),
-        const SizedBox(height: AppSpacing.md),
-        SizedBox(
-          width: double.infinity,
-          child: OutlinedButton.icon(
-            onPressed: () => const SalonPreviewRoute().push<void>(context),
-            icon: const Icon(Icons.visibility_outlined),
-            label: Text(context.l10n.salonPreview),
-          ),
+        _StatusBanner(
+          salon: salon,
+          onPreview: () => const SalonPreviewRoute().push<void>(context),
         ),
         const SizedBox(height: AppSpacing.md),
         if (controller.failure case final failure?) ...[
@@ -421,6 +410,7 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
       labelText: label,
       helperText: helperText,
       errorText: errorText,
+      floatingLabelBehavior: FloatingLabelBehavior.always,
     ),
   );
 
@@ -497,9 +487,10 @@ String _servicesSummary(BuildContext context, SalonController controller) {
 }
 
 class _StatusBanner extends StatelessWidget {
-  const _StatusBanner({required this.salon});
+  const _StatusBanner({required this.salon, required this.onPreview});
 
   final DealerSalon salon;
+  final VoidCallback onPreview;
 
   @override
   Widget build(BuildContext context) {
@@ -516,22 +507,36 @@ class _StatusBanner extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          spacing: AppSpacing.xs,
-          runSpacing: AppSpacing.xs,
+        Row(
           children: [
-            Chip(
-              label: Text(label, style: TextStyle(color: color)),
-              backgroundColor: color.withValues(alpha: 0.12),
-            ),
-            if (salon.profileChangeStatus == SalonProfileChangeStatus.pending)
-              Chip(
-                label: Text(
-                  context.l10n.salonChangePending,
-                  style: TextStyle(color: Colors.amber.shade800),
-                ),
-                backgroundColor: Colors.amber.withValues(alpha: 0.12),
+            Expanded(
+              child: Wrap(
+                spacing: AppSpacing.xs,
+                runSpacing: AppSpacing.xs,
+                children: [
+                  Chip(
+                    label: Text(label, style: TextStyle(color: color)),
+                    backgroundColor: color.withValues(alpha: 0.12),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  if (salon.profileChangeStatus ==
+                      SalonProfileChangeStatus.pending)
+                    Chip(
+                      label: Text(
+                        context.l10n.salonChangePending,
+                        style: TextStyle(color: Colors.amber.shade800),
+                      ),
+                      backgroundColor: Colors.amber.withValues(alpha: 0.12),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                ],
               ),
+            ),
+            TextButton.icon(
+              onPressed: onPreview,
+              icon: const Icon(Icons.visibility_outlined, size: 18),
+              label: Text(context.l10n.salonPreview),
+            ),
           ],
         ),
         if (_description(context) case final description?) ...[

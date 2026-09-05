@@ -197,13 +197,15 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                     : width >= 700
                     ? 3
                     : 2;
+                final cellWidth =
+                    (width - AppSpacing.md * (columns - 1)) / columns;
                 return SliverGrid.builder(
                   itemCount: catalog.items.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: columns,
                     mainAxisSpacing: AppSpacing.md,
                     crossAxisSpacing: AppSpacing.md,
-                    mainAxisExtent: width >= 700 ? 278 : 248,
+                    mainAxisExtent: catalogListingCardHeight(cellWidth),
                   ),
                   itemBuilder: (context, index) => CatalogListingCard(
                     listing: catalog.items[index],
