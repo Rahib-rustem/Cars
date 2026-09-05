@@ -8,10 +8,13 @@ import 'package:image_picker/image_picker.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/chip_list_field.dart';
+import 'package:avtoline_mobile/src/app/widgets/collapsible_form_section.dart';
+import 'package:avtoline_mobile/src/app/widgets/cover_and_logo_picker.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
+import 'package:avtoline_mobile/src/app/widgets/working_hours_field.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
-import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
@@ -106,13 +109,6 @@ class _SalonForm extends ConsumerStatefulWidget {
 
 class _SalonFormState extends ConsumerState<_SalonForm> {
   final _picker = ImagePicker();
-  final _addressField = TextEditingController();
-
-  @override
-  void dispose() {
-    _addressField.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -145,152 +141,147 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        _CoverAndLogoSection(
+        CoverAndLogoPicker(
           coverUrls: controller.coverPhotoUrls,
           logoUrl: controller.logoUrl,
           uploadingCover: controller.uploadingCover,
           uploadingLogo: controller.uploadingLogo,
           enabled: editable,
+          maxCovers: SalonController.maxCovers,
           onAddCover: () => _pickCover(controller),
           onRemoveCover: controller.removeCoverPhoto,
           onPickLogo: () => _pickLogo(controller),
           onRemoveLogo: controller.removeLogo,
         ),
         const SizedBox(height: AppSpacing.lg),
-        _field(
-          label: context.l10n.salonCompanyName,
-          initialValue: controller.companyName,
-          enabled: editable,
-          onChanged: (value) => controller.companyName = value,
+        CollapsibleFormSection(
+          title: context.l10n.salonSectionBasic,
+          subtitle: _basicSummary(context, controller),
+          initiallyExpanded: true,
+          children: [
+            _field(
+              label: context.l10n.salonCompanyName,
+              initialValue: controller.companyName,
+              enabled: editable,
+              onChanged: (value) => controller.companyName = value,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _field(
+              label: context.l10n.salonTagline,
+              initialValue: controller.tagline,
+              enabled: editable,
+              helperText: context.l10n.salonTaglineHint,
+              maxLength: 80,
+              onChanged: (value) => controller.tagline = value,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _field(
+              label: context.l10n.salonDescription,
+              initialValue: controller.description,
+              enabled: editable,
+              maxLines: 4,
+              onChanged: (value) => controller.description = value,
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.salonTagline,
-          initialValue: controller.tagline,
-          enabled: editable,
-          helperText: context.l10n.salonTaglineHint,
-          maxLength: 80,
-          onChanged: (value) => controller.tagline = value,
+        const SizedBox(height: AppSpacing.sm),
+        CollapsibleFormSection(
+          title: context.l10n.salonSectionContact,
+          subtitle: _contactSummary(context, controller),
+          children: [
+            _CityField(
+              value: controller.city,
+              enabled: editable,
+              onChanged: controller.setCity,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            ChipListField(
+              label: context.l10n.salonAddresses,
+              values: controller.addresses,
+              enabled: editable,
+              addHint: context.l10n.salonAddAddress,
+              onAdd: controller.addAddress,
+              onRemove: controller.removeAddress,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _field(
+              label: context.l10n.salonWebsite,
+              initialValue: controller.website,
+              enabled: editable,
+              keyboardType: TextInputType.url,
+              onChanged: (value) => controller.website = value,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _field(
+              label: context.l10n.salonPhone,
+              initialValue: controller.phone,
+              enabled: editable,
+              keyboardType: TextInputType.phone,
+              onChanged: (value) {
+                controller.phone = value;
+                setState(() {});
+              },
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _field(
+              label: context.l10n.salonWhatsapp,
+              initialValue: controller.whatsapp,
+              enabled: editable,
+              keyboardType: TextInputType.phone,
+              onChanged: (value) => controller.whatsapp = value,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _field(
+              label: context.l10n.salonEmail,
+              initialValue: controller.email,
+              enabled: editable,
+              keyboardType: TextInputType.emailAddress,
+              errorText: controller.hasValidEmail
+                  ? null
+                  : context.l10n.profileEmailInvalid,
+              onChanged: (value) {
+                controller.email = value;
+                setState(() {});
+              },
+            ),
+            const SizedBox(height: AppSpacing.md),
+            WorkingHoursField(
+              value: controller.workingHours,
+              enabled: editable,
+              onChanged: (value) => controller.workingHours = value,
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessTaxId,
-          initialValue: controller.taxId,
-          enabled: editable,
-          onChanged: (value) => controller.taxId = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.salonDescription,
-          initialValue: controller.description,
-          enabled: editable,
-          maxLines: 4,
-          onChanged: (value) => controller.description = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _CityField(
-          value: controller.city,
-          enabled: editable,
-          onChanged: controller.setCity,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _SectionLabel(context.l10n.salonAddresses),
-        const SizedBox(height: AppSpacing.xs),
-        _AddressChips(
-          addresses: controller.addresses,
-          enabled: editable,
-          onRemove: controller.removeAddress,
-        ),
-        if (editable) ...[
-          const SizedBox(height: AppSpacing.xs),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _addressField,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    hintText: context.l10n.salonAddAddress,
-                  ),
-                  onSubmitted: (_) => _addAddress(controller),
-                ),
-              ),
-              IconButton(
-                icon: const Icon(Icons.add),
-                onPressed: () => _addAddress(controller),
-              ),
-            ],
-          ),
-        ],
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.salonWebsite,
-          initialValue: controller.website,
-          enabled: editable,
-          keyboardType: TextInputType.url,
-          onChanged: (value) => controller.website = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.salonPhone,
-          initialValue: controller.phone,
-          enabled: editable,
-          keyboardType: TextInputType.phone,
-          onChanged: (value) => controller.phone = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.salonWhatsapp,
-          initialValue: controller.whatsapp,
-          enabled: editable,
-          keyboardType: TextInputType.phone,
-          onChanged: (value) => controller.whatsapp = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.salonEmail,
-          initialValue: controller.email,
-          enabled: editable,
-          keyboardType: TextInputType.emailAddress,
-          errorText: controller.hasValidEmail
-              ? null
-              : context.l10n.profileEmailInvalid,
-          onChanged: (value) {
-            controller.email = value;
-            setState(() {});
-          },
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _WorkingHoursField(
-          value: controller.workingHours,
-          enabled: editable,
-          onChanged: (value) => controller.workingHours = value,
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        _SectionLabel(context.l10n.salonServices),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(context.l10n.salonOffersFinancing),
-          value: controller.offersFinancing,
-          onChanged: editable ? controller.toggleFinancing : null,
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(context.l10n.salonOffersTradeIn),
-          value: controller.offersTradeIn,
-          onChanged: editable ? controller.toggleTradeIn : null,
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(context.l10n.salonOffersWarranty),
-          value: controller.offersWarranty,
-          onChanged: editable ? controller.toggleWarranty : null,
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(context.l10n.salonOffersTestDrive),
-          value: controller.offersTestDrive,
-          onChanged: editable ? controller.toggleTestDrive : null,
+        const SizedBox(height: AppSpacing.sm),
+        CollapsibleFormSection(
+          title: context.l10n.salonServices,
+          subtitle: _servicesSummary(context, controller),
+          children: [
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.l10n.salonOffersFinancing),
+              value: controller.offersFinancing,
+              onChanged: editable ? controller.toggleFinancing : null,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.l10n.salonOffersTradeIn),
+              value: controller.offersTradeIn,
+              onChanged: editable ? controller.toggleTradeIn : null,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.l10n.salonOffersWarranty),
+              value: controller.offersWarranty,
+              onChanged: editable ? controller.toggleWarranty : null,
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.l10n.salonOffersTestDrive),
+              value: controller.offersTestDrive,
+              onChanged: editable ? controller.toggleTestDrive : null,
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.lg),
         if (editable) ...[
@@ -308,7 +299,7 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
               Expanded(
                 child: FilledButton(
                   onPressed:
-                      controller.isComplete &&
+                      controller.isPublishable &&
                           controller.hasValidEmail &&
                           controller.canSubmitForm &&
                           !controller.submitting
@@ -319,10 +310,10 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
               ),
             ],
           ),
-          if (!controller.isComplete || !controller.hasValidEmail) ...[
+          if (!controller.isPublishable || !controller.hasValidEmail) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
-              controller.isComplete
+              controller.isPublishable
                   ? context.l10n.profileEmailInvalid
                   : context.l10n.salonIncomplete,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -380,11 +371,6 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
     ),
   );
 
-  void _addAddress(SalonController controller) {
-    controller.addAddress(_addressField.text);
-    _addressField.clear();
-  }
-
   Future<void> _pickLogo(SalonController controller) async {
     final file = await _picker.pickImage(source: ImageSource.gallery);
     if (file == null) return;
@@ -405,28 +391,40 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
       };
 }
 
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel(this.label, {this.required = false});
-  final String label;
-  final bool required;
+/// One-line "what's already here" summary per group, shown as the
+/// [ExpansionTile] subtitle while collapsed — mirrors web's accordion
+/// summaries (§ SalonVerificationView, 2026-09-05) so nothing reads as
+/// silently hidden.
+String _basicSummary(BuildContext context, SalonController controller) {
+  final name = controller.companyName.trim();
+  if (name.isEmpty) return context.l10n.salonSectionEmpty;
+  final tagline = controller.tagline.trim();
+  return tagline.isEmpty ? name : '$name · $tagline';
+}
 
-  @override
-  Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.titleSmall;
-    if (!required) return Text(label, style: style);
-    return Text.rich(
-      TextSpan(
-        text: label,
-        style: style,
-        children: [
-          TextSpan(
-            text: ' *',
-            style: style?.copyWith(color: Theme.of(context).colorScheme.error),
-          ),
-        ],
-      ),
-    );
-  }
+String _contactSummary(BuildContext context, SalonController controller) {
+  final filled = [
+    controller.addresses.isNotEmpty,
+    controller.phone.trim().isNotEmpty,
+    controller.whatsapp.trim().isNotEmpty,
+    controller.email.trim().isNotEmpty,
+    controller.workingHours.trim().isNotEmpty,
+  ].where((v) => v).length;
+  return filled > 0
+      ? context.l10n.salonContactFilledCount(filled, 5)
+      : context.l10n.salonSectionEmpty;
+}
+
+String _servicesSummary(BuildContext context, SalonController controller) {
+  final count = [
+    controller.offersFinancing,
+    controller.offersTradeIn,
+    controller.offersWarranty,
+    controller.offersTestDrive,
+  ].where((v) => v).length;
+  return count > 0
+      ? context.l10n.salonServicesSelectedCount(count)
+      : context.l10n.salonSectionEmpty;
 }
 
 class _StatusBanner extends StatelessWidget {
@@ -496,467 +494,6 @@ class _StatusBanner extends StatelessWidget {
       _ => null,
     };
   }
-}
-
-/// A big, legible hero cover banner with the logo overlapping its bottom
-/// edge — the standard business-page layout (Facebook/LinkedIn company
-/// pages) instead of a row of thumbnails so small the cover photo was
-/// unrecognizable. Extra cover photos (beyond the primary one shown in the
-/// banner) sit in a smaller row underneath.
-class _CoverAndLogoSection extends StatelessWidget {
-  const _CoverAndLogoSection({
-    required this.coverUrls,
-    required this.logoUrl,
-    required this.uploadingCover,
-    required this.uploadingLogo,
-    required this.enabled,
-    required this.onAddCover,
-    required this.onRemoveCover,
-    required this.onPickLogo,
-    required this.onRemoveLogo,
-  });
-
-  static const _logoDiameter = 96.0;
-  static const _secondaryDimension = 72.0;
-
-  final List<String> coverUrls;
-  final String? logoUrl;
-  final bool uploadingCover;
-  final bool uploadingLogo;
-  final bool enabled;
-  final VoidCallback onAddCover;
-  final ValueChanged<String> onRemoveCover;
-  final VoidCallback onPickLogo;
-  final VoidCallback onRemoveLogo;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final primaryCover = coverUrls.isNotEmpty ? coverUrls.first : null;
-    final secondaryCovers = coverUrls.length > 1
-        ? coverUrls.sublist(1)
-        : const <String>[];
-    final canAddMore = enabled && coverUrls.length < SalonController.maxCovers;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _SectionLabel(context.l10n.salonCoverPhotos, required: true),
-        const SizedBox(height: AppSpacing.xs),
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            AspectRatio(
-              aspectRatio: 16 / 9,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadii.lg),
-                child: Material(
-                  color: colors.surfaceContainerHighest,
-                  child: InkWell(
-                    onTap: enabled && !uploadingCover && primaryCover == null
-                        ? onAddCover
-                        : null,
-                    child: primaryCover == null
-                        ? Center(
-                            child: uploadingCover
-                                ? const CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  )
-                                : Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        Icons.add_photo_alternate_outlined,
-                                        color: colors.onSurfaceVariant,
-                                        size: 32,
-                                      ),
-                                      const SizedBox(height: AppSpacing.xs),
-                                      Text(
-                                        context.l10n.salonAddCoverPhoto,
-                                        style: TextStyle(
-                                          color: colors.onSurfaceVariant,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                          )
-                        : Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              Opacity(
-                                opacity: uploadingCover ? 0.4 : 1,
-                                child: AppNetworkImage(
-                                  url: primaryCover,
-                                  memoryWidth: 800,
-                                ),
-                              ),
-                              if (uploadingCover)
-                                const Center(
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                ),
-                            ],
-                          ),
-                  ),
-                ),
-              ),
-            ),
-            if (enabled && primaryCover != null && !uploadingCover)
-              Positioned(
-                top: AppSpacing.sm,
-                right: AppSpacing.sm,
-                child: _CircleIconButton(
-                  icon: Icons.close,
-                  background: colors.error,
-                  foreground: colors.onError,
-                  onTap: () => onRemoveCover(primaryCover),
-                  tooltip: context.l10n.salonRemove,
-                ),
-              ),
-            Positioned(
-              left: AppSpacing.md,
-              bottom: -_logoDiameter / 2,
-              child: _LogoAvatar(
-                logoUrl: logoUrl,
-                uploading: uploadingLogo,
-                enabled: enabled,
-                dimension: _logoDiameter,
-                onPick: onPickLogo,
-                onRemove: onRemoveLogo,
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: _logoDiameter / 2 + AppSpacing.sm),
-        if (secondaryCovers.isNotEmpty || canAddMore) ...[
-          SizedBox(
-            height: _secondaryDimension,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: secondaryCovers.length + (canAddMore ? 1 : 0),
-              separatorBuilder: (context, index) =>
-                  const SizedBox(width: AppSpacing.sm),
-              itemBuilder: (context, index) {
-                if (index >= secondaryCovers.length) {
-                  return _AddCoverTile(
-                    dimension: _secondaryDimension,
-                    uploading: uploadingCover,
-                    onTap: onAddCover,
-                  );
-                }
-                final url = secondaryCovers[index];
-                return _CoverTile(
-                  url: url,
-                  dimension: _secondaryDimension,
-                  enabled: enabled,
-                  onRemove: () => onRemoveCover(url),
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-        ],
-        Text(
-          '${coverUrls.length}/${SalonController.maxCovers}',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      ],
-    );
-  }
-}
-
-class _LogoAvatar extends StatelessWidget {
-  const _LogoAvatar({
-    required this.logoUrl,
-    required this.uploading,
-    required this.enabled,
-    required this.dimension,
-    required this.onPick,
-    required this.onRemove,
-  });
-
-  final String? logoUrl;
-  final bool uploading;
-  final bool enabled;
-  final double dimension;
-  final VoidCallback onPick;
-  final VoidCallback onRemove;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return SizedBox(
-      width: dimension,
-      height: dimension,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              shape: BoxShape.circle,
-            ),
-            child: ClipOval(
-              child: Material(
-                color: colors.surfaceContainerHighest,
-                child: InkWell(
-                  onTap: enabled && !uploading ? onPick : null,
-                  child: Tooltip(
-                    message: context.l10n.salonChangeLogo,
-                    child: logoUrl == null
-                        ? Center(
-                            child: uploading
-                                ? const CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  )
-                                : Icon(
-                                    Icons.add_a_photo_outlined,
-                                    color: colors.onSurfaceVariant,
-                                  ),
-                          )
-                        : Opacity(
-                            opacity: uploading ? 0.4 : 1,
-                            child: AppNetworkImage(
-                              url: logoUrl,
-                              memoryWidth: 192,
-                            ),
-                          ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          if (uploading && logoUrl != null)
-            const Positioned.fill(
-              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
-            ),
-          // No separate edit badge — the whole logo circle is already
-          // tappable (onPick above), so a second pencil icon crowding the
-          // same small avatar was a redundant affordance, not a clearer one.
-          if (enabled && !uploading && logoUrl != null)
-            Positioned(
-              top: 0,
-              right: 0,
-              child: _CircleIconButton(
-                icon: Icons.close,
-                background: colors.error,
-                foreground: colors.onError,
-                onTap: onRemove,
-                tooltip: context.l10n.salonRemove,
-                size: 20,
-                iconSize: 12,
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CircleIconButton extends StatelessWidget {
-  const _CircleIconButton({
-    required this.icon,
-    required this.background,
-    required this.foreground,
-    required this.onTap,
-    required this.tooltip,
-    this.size = 28,
-    this.iconSize = 16,
-  });
-
-  final IconData icon;
-  final Color background;
-  final Color foreground;
-  final VoidCallback onTap;
-  final String tooltip;
-  final double size;
-  final double iconSize;
-
-  @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
-    child: SizedBox(
-      width: size,
-      height: size,
-      child: Material(
-        color: background,
-        shape: const CircleBorder(),
-        elevation: 2,
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: Center(child: Icon(icon, size: iconSize, color: foreground)),
-        ),
-      ),
-    ),
-  );
-}
-
-class _CoverTile extends StatelessWidget {
-  const _CoverTile({
-    required this.url,
-    required this.dimension,
-    required this.enabled,
-    required this.onRemove,
-  });
-
-  final String url;
-  final double dimension;
-  final bool enabled;
-  final VoidCallback onRemove;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: dimension,
-    height: dimension,
-    child: Stack(
-      clipBehavior: Clip.none,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadii.md),
-          child: AppNetworkImage(url: url, memoryWidth: dimension.toInt() * 2),
-        ),
-        if (enabled)
-          Positioned(
-            top: -6,
-            right: -6,
-            child: _CircleIconButton(
-              icon: Icons.close,
-              background: Theme.of(context).colorScheme.error,
-              foreground: Theme.of(context).colorScheme.onError,
-              onTap: onRemove,
-              tooltip: context.l10n.salonRemove,
-            ),
-          ),
-      ],
-    ),
-  );
-}
-
-class _AddCoverTile extends StatelessWidget {
-  const _AddCoverTile({
-    required this.dimension,
-    required this.uploading,
-    required this.onTap,
-  });
-
-  final double dimension;
-  final bool uploading;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return SizedBox(
-      width: dimension,
-      height: dimension,
-      child: Material(
-        color: colors.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(AppRadii.md),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadii.md),
-          onTap: uploading ? null : onTap,
-          child: Center(
-            child: uploading
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Icon(
-                    Icons.add_photo_alternate_outlined,
-                    color: colors.onSurfaceVariant,
-                  ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AddressChips extends StatelessWidget {
-  const _AddressChips({
-    required this.addresses,
-    required this.enabled,
-    required this.onRemove,
-  });
-
-  final List<String> addresses;
-  final bool enabled;
-  final ValueChanged<String> onRemove;
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: AppSpacing.sm,
-    runSpacing: AppSpacing.sm,
-    children: [
-      for (final address in addresses)
-        Chip(
-          label: Text(address, overflow: TextOverflow.ellipsis),
-          onDeleted: enabled ? () => onRemove(address) : null,
-        ),
-    ],
-  );
-}
-
-class _WorkingHoursField extends StatelessWidget {
-  const _WorkingHoursField({
-    required this.value,
-    required this.enabled,
-    required this.onChanged,
-  });
-
-  final String value;
-  final bool enabled;
-  final ValueChanged<String> onChanged;
-
-  static final _pattern = RegExp(r'^(\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})$');
-
-  @override
-  Widget build(BuildContext context) {
-    final match = _pattern.firstMatch(value.trim());
-    final start = match?.group(1);
-    final end = match?.group(2);
-    return InkWell(
-      onTap: enabled ? () => _pick(context) : null,
-      child: InputDecorator(
-        decoration: InputDecoration(labelText: context.l10n.salonWorkingHours),
-        child: Text(
-          start != null && end != null
-              ? '$start - $end'
-              : context.l10n.salonWorkingHoursPlaceholder,
-        ),
-      ),
-    );
-  }
-
-  Future<void> _pick(BuildContext context) async {
-    final match = _pattern.firstMatch(value.trim());
-    final startInitial = match != null
-        ? _parseTime(match.group(1)!)
-        : const TimeOfDay(hour: 9, minute: 0);
-    final endInitial = match != null
-        ? _parseTime(match.group(2)!)
-        : const TimeOfDay(hour: 18, minute: 0);
-
-    final start = await showTimePicker(
-      context: context,
-      initialTime: startInitial,
-    );
-    if (start == null || !context.mounted) return;
-    final end = await showTimePicker(context: context, initialTime: endInitial);
-    if (end == null) return;
-    onChanged('${_format(start)} - ${_format(end)}');
-  }
-
-  TimeOfDay _parseTime(String value) {
-    final parts = value.split(':');
-    return TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
-  }
-
-  String _format(TimeOfDay time) =>
-      '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
 }
 
 class _CityField extends ConsumerWidget {

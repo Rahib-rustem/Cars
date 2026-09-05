@@ -149,6 +149,37 @@ void main() {
     },
   );
 
+  testWidgets('there is no VÖEN input on the salon form', (tester) async {
+    await pump(tester, repository: _FakeRepository(response: salon()));
+
+    expect(find.text('VÖEN'), findsNothing);
+  });
+
+  testWidgets(
+    'submit enables once a company name and phone are set — no logo/cover required',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Şirkət adı'),
+        'Berlin Avto Test',
+      );
+      // Phone lives in the collapsed "Əlaqə" group — expand it first.
+      await tester.tap(find.text('Əlaqə'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Telefon'),
+        '+994501234567',
+      );
+      await tester.pumpAndSettle();
+
+      final submitButton = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Təsdiqə göndər'),
+      );
+      expect(submitButton.onPressed, isNotNull);
+    },
+  );
+
   testWidgets(
     'a profile under review is read-only — no save/submit buttons, status shown',
     (tester) async {

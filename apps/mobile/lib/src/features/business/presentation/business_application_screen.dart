@@ -1,9 +1,16 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/chip_list_field.dart';
+import 'package:avtoline_mobile/src/app/widgets/collapsible_form_section.dart';
+import 'package:avtoline_mobile/src/app/widgets/cover_and_logo_picker.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
+import 'package:avtoline_mobile/src/app/widgets/working_hours_field.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
@@ -25,10 +32,10 @@ class BusinessApplicationScreen extends ConsumerStatefulWidget {
 class _BusinessApplicationScreenState
     extends ConsumerState<BusinessApplicationScreen> {
   bool _showForm = false;
+  final _picker = ImagePicker();
 
   bool get _authenticated =>
-      ref.read(sessionControllerProvider).status ==
-      SessionStatus.authenticated;
+      ref.read(sessionControllerProvider).status == SessionStatus.authenticated;
 
   @override
   void initState() {
@@ -99,19 +106,9 @@ class _BusinessApplicationScreenState
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        if (!authed) ...[
-          Card(
-            margin: EdgeInsets.zero,
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Text(
-                context.l10n.businessPublishGuestHint,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-        ],
+        // Applicant — personal, never shown on the public page. Their own
+        // mobile number is confirmed via OTP at submit (guest) or taken
+        // straight from the account (authed) — never a form field here.
         _sectionLabel(context, context.l10n.businessSectionApplicant),
         Text(
           authed
@@ -128,6 +125,45 @@ class _BusinessApplicationScreenState
 
         const SizedBox(height: AppSpacing.lg),
         _sectionLabel(context, context.l10n.businessSectionBusiness),
+        // "Rəsmi nümayəndə" moved up, ahead of the company fields — ticking
+        // it is what actually determines Diler vs Distributor, so it reads
+        // as a decision made up front, not an afterthought at the bottom.
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CheckboxListTile(
+                  value: controller.officialRequested,
+                  onChanged: (value) =>
+                      controller.setOfficialRequested(value ?? false),
+                  title: Text(context.l10n.businessOfficialCheckbox),
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                ),
+                Text(
+                  context.l10n.businessOfficialHint,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                if (controller.officialRequested) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    context.l10n.businessOfficialMakesLabel,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  _MakesPicker(
+                    selected: controller.makes,
+                    onToggle: controller.toggleMake,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
         _field(
           label: context.l10n.businessCompanyName,
           initialValue: controller.companyName,
@@ -141,100 +177,131 @@ class _BusinessApplicationScreenState
           onChanged: (value) => controller.tagline = value,
         ),
         const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessPhone,
-          initialValue: controller.phone,
-          keyboardType: TextInputType.phone,
-          onChanged: (value) => controller.phone = value,
+        // Same-purpose fields grouped on one row — phone + WhatsApp, then
+        // website + email.
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _field(
+                label: context.l10n.businessPhone,
+                initialValue: controller.phone,
+                keyboardType: TextInputType.phone,
+                onChanged: (value) => controller.phone = value,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: _field(
+                label: context.l10n.businessWhatsapp,
+                initialValue: controller.whatsapp,
+                keyboardType: TextInputType.phone,
+                onChanged: (value) => controller.whatsapp = value,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessWhatsapp,
-          initialValue: controller.whatsapp,
-          keyboardType: TextInputType.phone,
-          onChanged: (value) => controller.whatsapp = value,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _field(
+                label: context.l10n.businessWebsite,
+                initialValue: controller.website,
+                keyboardType: TextInputType.url,
+                onChanged: (value) => controller.website = value,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: _field(
+                label: context.l10n.salonEmail,
+                initialValue: controller.contactEmail,
+                keyboardType: TextInputType.emailAddress,
+                errorText: controller.hasValidEmail
+                    ? null
+                    : context.l10n.profileEmailInvalid,
+                onChanged: (value) {
+                  controller.contactEmail = value;
+                  setState(() {});
+                },
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.businessTaxId,
-          initialValue: controller.taxId,
-          onChanged: (value) => controller.taxId = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
+        ChipListField(
           label: context.l10n.businessAddress,
-          initialValue: controller.address,
-          onChanged: (value) => controller.address = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.salonCity,
-          initialValue: controller.city,
-          onChanged: (value) => controller.city = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.salonWorkingHours,
-          initialValue: controller.workingHours,
-          onChanged: (value) => controller.workingHours = value,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        _field(
-          label: context.l10n.salonDescription,
-          initialValue: controller.about,
-          maxLines: 3,
-          onChanged: (value) => controller.about = value,
+          values: controller.addresses,
+          enabled: true,
+          addHint: context.l10n.salonAddAddress,
+          onAdd: controller.addAddress,
+          onRemove: controller.removeAddress,
         ),
 
         const SizedBox(height: AppSpacing.lg),
-        _sectionLabel(context, context.l10n.salonServices),
-        SwitchListTile(
-          value: controller.offersFinancing,
-          onChanged: controller.setOffersFinancing,
-          title: Text(context.l10n.salonOffersFinancing),
-          contentPadding: EdgeInsets.zero,
-        ),
-        SwitchListTile(
-          value: controller.offersTradeIn,
-          onChanged: controller.setOffersTradeIn,
-          title: Text(context.l10n.salonOffersTradeIn),
-          contentPadding: EdgeInsets.zero,
-        ),
-        SwitchListTile(
-          value: controller.offersWarranty,
-          onChanged: controller.setOffersWarranty,
-          title: Text(context.l10n.salonOffersWarranty),
-          contentPadding: EdgeInsets.zero,
-        ),
-        SwitchListTile(
-          value: controller.offersTestDrive,
-          onChanged: controller.setOffersTestDrive,
-          title: Text(context.l10n.salonOffersTestDrive),
-          contentPadding: EdgeInsets.zero,
+        CollapsibleFormSection(
+          title: context.l10n.businessSectionDetails,
+          subtitle: context.l10n.businessSectionDetailsHint,
+          children: [
+            WorkingHoursField(
+              value: controller.workingHours,
+              enabled: true,
+              onChanged: (value) => controller.workingHours = value,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _field(
+              label: context.l10n.salonDescription,
+              initialValue: controller.about,
+              maxLines: 3,
+              onChanged: (value) => controller.about = value,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            CoverAndLogoPicker(
+              coverUrls: controller.coverPhotoUrls,
+              logoUrl: controller.logoUrl,
+              uploadingCover: controller.uploadingCover,
+              uploadingLogo: controller.uploadingLogo,
+              enabled: true,
+              maxCovers: BusinessApplicationController.maxCovers,
+              onAddCover: () => _pickCover(controller),
+              onRemoveCover: controller.removeCoverPhoto,
+              onPickLogo: () => _pickLogo(controller),
+              onRemoveLogo: controller.removeLogo,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text(
+              context.l10n.salonServices,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            SwitchListTile(
+              value: controller.offersFinancing,
+              onChanged: controller.setOffersFinancing,
+              title: Text(context.l10n.salonOffersFinancing),
+              contentPadding: EdgeInsets.zero,
+            ),
+            SwitchListTile(
+              value: controller.offersTradeIn,
+              onChanged: controller.setOffersTradeIn,
+              title: Text(context.l10n.salonOffersTradeIn),
+              contentPadding: EdgeInsets.zero,
+            ),
+            SwitchListTile(
+              value: controller.offersWarranty,
+              onChanged: controller.setOffersWarranty,
+              title: Text(context.l10n.salonOffersWarranty),
+              contentPadding: EdgeInsets.zero,
+            ),
+            SwitchListTile(
+              value: controller.offersTestDrive,
+              onChanged: controller.setOffersTestDrive,
+              title: Text(context.l10n.salonOffersTestDrive),
+              contentPadding: EdgeInsets.zero,
+            ),
+          ],
         ),
 
-        const SizedBox(height: AppSpacing.lg),
-        CheckboxListTile(
-          value: controller.officialRequested,
-          onChanged: (value) =>
-              controller.setOfficialRequested(value ?? false),
-          title: Text(context.l10n.businessOfficialCheckbox),
-          subtitle: Text(context.l10n.businessOfficialHint),
-          contentPadding: EdgeInsets.zero,
-          controlAffinity: ListTileControlAffinity.leading,
-        ),
-        if (controller.officialRequested) ...[
-          const SizedBox(height: AppSpacing.lg),
-          Text(
-            context.l10n.businessOfficialMakesLabel,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          _MakesPicker(
-            selected: controller.makes,
-            onToggle: controller.toggleMake,
-          ),
-        ],
         const SizedBox(height: AppSpacing.lg),
         FilledButton(
           onPressed: controller.canSubmit ? () => _submit(controller) : null,
@@ -255,13 +322,26 @@ class _BusinessApplicationScreenState
     required ValueChanged<String> onChanged,
     TextInputType? keyboardType,
     int maxLines = 1,
+    String? errorText,
   }) => TextFormField(
     initialValue: initialValue,
     onChanged: onChanged,
     keyboardType: keyboardType,
     maxLines: maxLines,
-    decoration: InputDecoration(labelText: label),
+    decoration: InputDecoration(labelText: label, errorText: errorText),
   );
+
+  Future<void> _pickLogo(BusinessApplicationController controller) async {
+    final file = await _picker.pickImage(source: ImageSource.gallery);
+    if (file == null) return;
+    await controller.setLogo(File(file.path));
+  }
+
+  Future<void> _pickCover(BusinessApplicationController controller) async {
+    final file = await _picker.pickImage(source: ImageSource.gallery);
+    if (file == null) return;
+    await controller.addCoverPhoto(File(file.path));
+  }
 
   Future<void> _submit(BusinessApplicationController controller) async {
     if (!_authenticated) {
@@ -288,6 +368,9 @@ class _BusinessApplicationScreenState
       };
 }
 
+/// Mirrors the real form's shape (applicant name, official card, company
+/// fields, collapsed details bar, submit) so the page doesn't collapse to a
+/// tiny spinner and then snap open to its full height once it loads.
 class _BusinessApplicationSkeleton extends StatelessWidget {
   const _BusinessApplicationSkeleton();
 
@@ -296,10 +379,16 @@ class _BusinessApplicationSkeleton extends StatelessWidget {
     child: ListView(
       padding: const EdgeInsets.all(AppSpacing.lg),
       children: [
-        for (var i = 0; i < 5; i++) ...[
+        const ShimmerBox(height: 56),
+        const SizedBox(height: AppSpacing.lg),
+        const ShimmerBox(height: 72, borderRadius: AppRadii.md),
+        const SizedBox(height: AppSpacing.md),
+        for (var i = 0; i < 4; i++) ...[
           const ShimmerBox(height: 56),
           const SizedBox(height: AppSpacing.md),
         ],
+        const ShimmerBox(height: 56, borderRadius: AppRadii.md),
+        const SizedBox(height: AppSpacing.lg),
         const ShimmerBox(height: 48),
       ],
     ),

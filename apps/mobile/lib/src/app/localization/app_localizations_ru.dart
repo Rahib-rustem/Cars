@@ -453,6 +453,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String dealerActiveListingsCount(int count) {
+    return '$count активных объявлений';
+  }
+
+  @override
   String get dealerListingsSectionTitle => 'Объявления';
 
   @override
@@ -793,16 +798,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Вид деятельности влияет только на значок объявления. После одобрения вы заполняете профиль, публикуете его и появляетесь в списке дилеров.';
 
   @override
-  String get businessActivitySalon => 'У меня есть физический салон';
-
-  @override
   String get businessActivityNoSalon => 'У меня нет физического салона';
 
   @override
   String get businessTypeShowroom => 'Автосалон';
 
   @override
-  String get businessOfficialCheckbox => 'Подать заявку как официальный дилер';
+  String get businessOfficialCheckbox =>
+      'Мы официальный представитель (дистрибьютор)';
 
   @override
   String get businessOfficialHint =>
@@ -820,9 +823,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessCompanyName => 'Название компании';
-
-  @override
-  String get businessTaxId => 'ИНН';
 
   @override
   String get businessAddress => 'Адрес';
@@ -884,10 +884,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Покупатели смогут связаться с вами в WhatsApp.';
 
   @override
-  String get businessPublishGuestHint =>
-      'Заполните форму — в конце вы подтвердите номер телефона кодом из SMS. Код автоматически создаёт аккаунт.';
-
-  @override
   String get businessOtpPrompt =>
       'Подтвердите номер телефона, чтобы отправить заявку';
 
@@ -927,7 +923,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessLoadError => 'Не удалось загрузить заявку.';
 
   @override
-  String get salonTitle => 'Профиль салона';
+  String get salonTitle => 'Профиль автосалона';
 
   @override
   String get salonLogo => 'Логотип';
@@ -943,6 +939,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get salonCoverPhotos => 'Обложки';
+
+  @override
+  String get salonSectionEmpty => 'Не заполнено';
+
+  @override
+  String get salonSectionBasic => 'Основная информация';
+
+  @override
+  String get salonSectionContact => 'Контакты';
+
+  @override
+  String salonContactFilledCount(int count, int total) {
+    return '$count/$total заполнено';
+  }
+
+  @override
+  String salonServicesSelectedCount(int count) {
+    return 'Выбрано услуг: $count';
+  }
 
   @override
   String get salonCompanyName => 'Название компании';
@@ -1007,7 +1022,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Перед отправкой укажите название компании и загрузите логотип и обложку.';
+      'Перед отправкой укажите название компании и номер телефона.';
 
   @override
   String get salonSaveError =>
@@ -1053,7 +1068,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get salonPreview => 'Предпросмотр';
 
   @override
-  String get salonPreviewTitle => 'Профиль салона — предпросмотр';
+  String get salonPreviewTitle => 'Профиль автосалона — предпросмотр';
 
   @override
   String get salonPreviewLive =>

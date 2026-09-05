@@ -958,6 +958,12 @@ abstract class AppLocalizations {
   /// **'{count} elan'**
   String dealerListingsCount(int count);
 
+  /// No description provided for @dealerActiveListingsCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} aktiv elan'**
+  String dealerActiveListingsCount(int count);
+
   /// No description provided for @dealerListingsSectionTitle.
   ///
   /// In az, this message translates to:
@@ -1588,12 +1594,6 @@ abstract class AppLocalizations {
   /// **'Fəaliyyət növü yalnız elan nişanına təsir edir. Təsdiqdən sonra profili doldurub dərc edirsiniz və dilerlər siyahısında görünürsünüz.'**
   String get businessActivityHint;
 
-  /// No description provided for @businessActivitySalon.
-  ///
-  /// In az, this message translates to:
-  /// **'Fiziki salonum var'**
-  String get businessActivitySalon;
-
   /// No description provided for @businessActivityNoSalon.
   ///
   /// In az, this message translates to:
@@ -1609,7 +1609,7 @@ abstract class AppLocalizations {
   /// No description provided for @businessOfficialCheckbox.
   ///
   /// In az, this message translates to:
-  /// **'Rəsmi diler kimi müraciət et'**
+  /// **'Rəsmi nümayəndəyəm (Distributor)'**
   String get businessOfficialCheckbox;
 
   /// No description provided for @businessOfficialHint.
@@ -1641,12 +1641,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Şirkət adı'**
   String get businessCompanyName;
-
-  /// No description provided for @businessTaxId.
-  ///
-  /// In az, this message translates to:
-  /// **'VÖEN'**
-  String get businessTaxId;
 
   /// No description provided for @businessAddress.
   ///
@@ -1756,12 +1750,6 @@ abstract class AppLocalizations {
   /// **'Alıcılar sizinlə WhatsApp üzərindən əlaqə saxlaya biləcək.'**
   String get businessWhatsappHint;
 
-  /// No description provided for @businessPublishGuestHint.
-  ///
-  /// In az, this message translates to:
-  /// **'Formanı doldurun — sonda mobil nömrənizi SMS kodu ilə təsdiqləyəcəksiniz. Kod avtomatik hesab yaradır.'**
-  String get businessPublishGuestHint;
-
   /// No description provided for @businessOtpPrompt.
   ///
   /// In az, this message translates to:
@@ -1837,7 +1825,7 @@ abstract class AppLocalizations {
   /// No description provided for @salonTitle.
   ///
   /// In az, this message translates to:
-  /// **'Salon profili'**
+  /// **'Avtosalon profili'**
   String get salonTitle;
 
   /// No description provided for @salonLogo.
@@ -1869,6 +1857,36 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Örtük şəkillər'**
   String get salonCoverPhotos;
+
+  /// No description provided for @salonSectionEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Doldurulmayıb'**
+  String get salonSectionEmpty;
+
+  /// No description provided for @salonSectionBasic.
+  ///
+  /// In az, this message translates to:
+  /// **'Əsas məlumat'**
+  String get salonSectionBasic;
+
+  /// No description provided for @salonSectionContact.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqə'**
+  String get salonSectionContact;
+
+  /// No description provided for @salonContactFilledCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count}/{total} dolduruldu'**
+  String salonContactFilledCount(int count, int total);
+
+  /// No description provided for @salonServicesSelectedCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} xidmət seçilib'**
+  String salonServicesSelectedCount(int count);
 
   /// No description provided for @salonCompanyName.
   ///
@@ -1993,7 +2011,7 @@ abstract class AppLocalizations {
   /// No description provided for @salonIncomplete.
   ///
   /// In az, this message translates to:
-  /// **'Təsdiqə göndərmək üçün şirkət adı, loqo və örtük şəkli lazımdır.'**
+  /// **'Təsdiqə göndərmək üçün şirkət adı və telefon lazımdır.'**
   String get salonIncomplete;
 
   /// No description provided for @salonSaveError.
@@ -2077,7 +2095,7 @@ abstract class AppLocalizations {
   /// No description provided for @salonPreviewTitle.
   ///
   /// In az, this message translates to:
-  /// **'Salon profili — ön izləmə'**
+  /// **'Avtosalon profili — ön izləmə'**
   String get salonPreviewTitle;
 
   /// No description provided for @salonPreviewLive.

@@ -453,6 +453,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String dealerActiveListingsCount(int count) {
+    return '$count active listings';
+  }
+
+  @override
   String get dealerListingsSectionTitle => 'Listings';
 
   @override
@@ -794,16 +799,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Activity type only affects the listing badge. After approval you fill in the profile, publish it, and appear in the dealers list.';
 
   @override
-  String get businessActivitySalon => 'I have a physical showroom';
-
-  @override
   String get businessActivityNoSalon => 'I do not have a physical showroom';
 
   @override
   String get businessTypeShowroom => 'Showroom';
 
   @override
-  String get businessOfficialCheckbox => 'Apply as an official dealer';
+  String get businessOfficialCheckbox =>
+      'We are an official representative (Distributor)';
 
   @override
   String get businessOfficialHint =>
@@ -820,9 +823,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessCompanyName => 'Company name';
-
-  @override
-  String get businessTaxId => 'Tax ID';
 
   @override
   String get businessAddress => 'Address';
@@ -884,10 +884,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Buyers will be able to reach you on WhatsApp.';
 
   @override
-  String get businessPublishGuestHint =>
-      'Fill in the form — at the end you\'ll confirm your mobile number with an SMS code. The code creates your account automatically.';
-
-  @override
   String get businessOtpPrompt =>
       'Confirm your mobile number to send the application';
 
@@ -943,6 +939,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salonCoverPhotos => 'Cover photos';
+
+  @override
+  String get salonSectionEmpty => 'Not filled in';
+
+  @override
+  String get salonSectionBasic => 'Basic info';
+
+  @override
+  String get salonSectionContact => 'Contact';
+
+  @override
+  String salonContactFilledCount(int count, int total) {
+    return '$count/$total filled in';
+  }
+
+  @override
+  String salonServicesSelectedCount(int count) {
+    return '$count service(s) selected';
+  }
 
   @override
   String get salonCompanyName => 'Company name';
@@ -1007,7 +1022,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Enter the company name and upload a logo and cover photo before submitting.';
+      'Enter the company name and a phone number before submitting.';
 
   @override
   String get salonSaveError =>

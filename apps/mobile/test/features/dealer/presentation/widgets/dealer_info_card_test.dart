@@ -29,15 +29,20 @@ void main() {
     );
   }
 
-  testWidgets('shows verified icon and official distributor text when official', (
-    tester,
-  ) async {
-    await pumpCard(tester, tagline: 'Avtomobillərdən daha çoxu.', official: true);
+  testWidgets(
+    'shows verified icon and official distributor text when official',
+    (tester) async {
+      await pumpCard(
+        tester,
+        tagline: 'Avtomobillərdən daha çoxu.',
+        official: true,
+      );
 
-    expect(find.byIcon(Icons.verified), findsOneWidget);
-    expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
-    expect(find.text('Avtomobillərdən daha çoxu.'), findsNothing);
-  });
+      expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
+      expect(find.text('Avtomobillərdən daha çoxu.'), findsNothing);
+    },
+  );
 
   testWidgets('keeps official distributor text when tagline is blank', (
     tester,
@@ -65,6 +70,14 @@ void main() {
 
     expect(find.text('Nərgiz Motors'), findsOneWidget);
     expect(find.text('Avtomobil lizinqi'), findsNothing);
+  });
+
+  testWidgets('shows the shared car-glyph fallback when there is no logo', (
+    tester,
+  ) async {
+    await pumpCard(tester);
+
+    expect(find.byIcon(Icons.directions_car_rounded), findsOneWidget);
   });
 
   testWidgets('shows description when provided', (tester) async {

@@ -56,7 +56,7 @@ qapalıdır (§15A.6). Açıq sual yoxdur.
 - [ ] Web route: `/avtosalonlar` — **dəyişmir** (SEO + paylaşılmış linklər)
 - [ ] `/avtosalonlar/{slug}` — **dəyişmir**
 - [ ] Canonical URL dəyişmir
-- [ ] Mobil: mövcud `dealer_directory_screen.dart` eyni struktura gətirilir
+- [x] Mobil: `dealer_directory_screen.dart` 2 sütunlu grid-ə keçdi (2026-09-05, §7-də təfsilatı)
 - [ ] Yeni `/xidmetler*` route **yaradılmır** (2-ci real kateqoriyaya qədər)
 
 ---
@@ -210,7 +210,7 @@ müraciət (əsas + istəyə bağlı sahələr birlikdə) → PENDING → admin 
 
 **Əvvəl → İndi:** forma yalnız ~8 sahə göstərirdi (ad, mobil, şirkət, tagline, VÖEN, ünvan, WhatsApp, rəsmi). Qalan §6.2 sahələri (logo, cover, iş saatları, haqqında, «Əlavə xidmətlər» toggle-ları) yox idi, `address` isə DTO-da olmadığı üçün backend tərəfindən **atılırdı**. İndi bütün §6.2 sahələri formadadır; `SalonVerificationView` (web) / `salon_screen` (mobil) komponentləri və i18n açarları **təkrar istifadə** olunur, validation yalnız ad+şirkət required olacaq şəkildə boşaldılıb.
 
-**Peşəkar bölmələnmiş forma (Faza 4 redizayn — yalnız WEB)** (2026-09-04 — istifadəçi: "form professional deyil, inputlar səmərəsiz düzülüb; eyni təyinatlılar bir yerdə; müraciyət edən şəx ilə biznes məlumatları ayır; breadcrumb yoxdur; iconlarla guide olsun; uzun hint-lər 'i' iconunda; şəhər lazım deyil; VÖEN lazım deyil; optional web+email"). Mobil: **sonraya** ("ok olduqda mobile app-a keçərik") — hazırda yalnız DTO adları ilə compile-patch olunub.
+**Peşəkar bölmələnmiş forma (Faza 4 redizayn)** (2026-09-04 — istifadəçi: "form professional deyil, inputlar səmərəsiz düzülüb; eyni təyinatlılar bir yerdə; müraciyət edən şəx ilə biznes məlumatları ayır; breadcrumb yoxdur; iconlarla guide olsun; uzun hint-lər 'i' iconunda; şəhər lazım deyil; VÖEN lazım deyil; optional web+email"). Əvvəlcə yalnız WEB (mobil "sonraya" ertələnmişdi), sonra istifadəçi "mobil app tam hazır et, veb necədirsə o formada" dedi — mobil `business_application_screen.dart` da 2026-09-05-də portlandı (aşağıda, "Mobil Faza 4 redizaynı" bəndi).
 
 **Əvvəl → İndi (Faza 4):**
 | Sahə | Əvvəl | İndi |
@@ -256,8 +256,8 @@ müraciət (əsas + istəyə bağlı sahələr birlikdə) → PENDING → admin 
 - [x] Tam formaya uyğun skeleton
 - [x] design-system komponentləri: `<WorkingHoursPicker>`, `<FileUpload>`, `<Breadcrumbs>`, `<Badge>`, `<Textarea>`, `<Checkbox>`, `<InfoTooltip>`, `<AddressChipInput>`, `<Modal>`, `<OtpInput>`
 - [x] Testlər: public `BusinessApplicationView.*.test.tsx` **4 fayla bölündü** (`.test` render/lock 2 · `.validation` 2 · `.submit` 2 · `.guest` OTP 2 = 8) — hər jsdom worker yalnız ~2 tam forma mount etsin (hamısı bir faylda → worker heap-i aşırdı). Full public suite: 36 fayl / 147 test yaşıl · backend `BusinessApplicationServiceTest` (28) — yaşıl
-- [ ] **Mobil Faza 4 redizaynı** — yuxarıdakı bütün dəyişikliklər Flutter formasına (`business_application_screen`) köçürülməli. Hazırda yalnız `coverPhotoUrls`/`addresses` DTO adları ilə compile-patch
-- [ ] **Mobil logo/cover şəkil yükləmə** — salon formundakı `_CoverAndLogoSection`/`_LogoAvatar` widget-lərini ortaq fayla çıxar, business remote data source-a `uploadImage` (mobil presign, salon repo ilə eyni) əlavə et, business controller-ə `setLogo/addCover` bağla
+- [x] **Mobil Faza 4 redizaynı (`business_application_screen.dart`, 2026-09-05)** — yuxarıdakı bütün dəyişikliklər Flutter formasına köçürüldü, veb ilə paritetdə: VÖEN sahəsi silindi; "Rəsmi nümayəndəyəm (Distributor)" bloku öz kartında **yuxarı** qaldırıldı (şirkət adından əvvəl), checked olduqda ən azı 1 marka required; telefon+WhatsApp və website+email cütləri `Row`-da qruplaşdırıldı; ünvan tək sahədən **çoxlu ünvan `ChipListField`**-ə keçdi (`addresses`); iş saatları/haqqında/logo-cover/xidmətlər `CollapsibleFormSection` (Flutter `ExpansionTile`) altında by-default bağlı qrupa yığıldı; guest info alert silindi (OTP-at-submit hinti kifayətdir); skeleton tam formaya uyğunlaşdırıldı (applicant + kart + 4 sahə + submit shimmer). Domain (`BusinessApplicationDraft`: `addresses/website/contactEmail/logoUrl/coverPhotoUrls/hasValidEmail`), remote data source, repository (`submit` bu sahələri ötürür) və controller (`addAddress/removeAddress/setLogo/removeLogo/addCoverPhoto/removeCoverPhoto`, `canSubmit` email validasiyası ilə) uyğun genişləndirildi. Dead ARB açarları (`businessTaxId`, istifadə edilməyən `businessActivitySalon`) silindi; `businessOfficialCheckbox` mətni veb ilə eyniləşdirildi. Testlər yazıldı/yeniləndi (`business_application_repository_impl_test.dart`, `business_application_controller_test.dart`, `business_application_screen_test.dart`) — çoxlu ünvan/logo-cover upload/email validasiyası ssenariləri daxil, işə salınmayıb (istifadəçi "test et" deyəndə)
+- [x] **Mobil logo/cover şəkil yükləmə** — salon formundakı loqo/cover widget-ləri ortaq fayla çıxarıldı (`app/widgets/cover_and_logo_picker.dart`, `collapsible_form_section.dart`, `chip_list_field.dart`, `working_hours_field.dart` — `salon_screen.dart` da bu paylaşılan widget-lərə keçirildi), business remote data source-a `uploadImage` (mobil presign, salon repo ilə eyni axın) əlavə olundu, business controller-ə `setLogo/addCoverPhoto` bağlandı
 
 ### 6.2A TAP — OTP sihirbazını hər yerə tətbiq et (gələcək iş)
 
@@ -300,7 +300,9 @@ müraciət (əsas + istəyə bağlı sahələr birlikdə) → PENDING → admin 
 - [x] **VÖEN (`taxId`) sahəsi silindi** (istifadəçi: "VÖEN silinsin") — input çıxarıldı; `dash.verify.form.taxId` açarı özü qalır (admin `DealerFormModal`/`DealersView`-da hələ istifadə olunur, ayrı, `verified` etimad axını sahəsidir)
 - [x] **"Təsdiqə göndər" + "Aktiv et" klikləyəndə "Loqonu yükləyin"/"Cover şəkil yükləyin" bloklayıcı xətaları silindi** (istifadəçi: "danışdıq ki çıxmasın, optionaldır") — backend: `DealerSalonService.submit()` `requireCompleteProfile()`(ad+loqo+cover) əvəzinə `requirePublishable()`(ad+telefon) istifadə edir — `activate()` ilə eyni minimal qapı. `requireCompleteProfile()` **yalnız** admin `verified`-nişan review-unda qalır (`approve(dealerId,...)`, `adminMarkReady()` — [[salon-review-vs-verify-systems]], qarışdırılmayıb). Frontend: `salonFormUtils.ts` `validateSalonFields`/`firstMissingRequiredField`-dən logo/cover yoxlaması çıxarıldı; loqo/cover başlıqlarındakı qırmızı `*` işarəsi silindi; cover/basic hint mətnləri "optional" dilinə uyğunlaşdırıldı. Fayl upload-un özündəki file type/size validasiyası (`FileUpload` `accept`, presign) **dəyişmədi** — sahə optional olsa da, faylın özü yüklənəndə hələ də doğrulanır
 - [x] **"Diler profili" → "Avtosalon profili"** (istifadəçi: "Diler profili yazmaq düzgündür? Başqa nə yaza bilərik?") — bu səhifəyə həm Diler, həm Distributor gəlir, "Diler" rol-spesifik ad səhv idi. `dash.salon.nav/.title/.active.desc/.active.descPending/.ready.desc`, `dash.verify.approved.desc`, `business.activity.hint` (az/en/ru) — "dilerlər siyahısında" → "Avtosalonlar siyahısında" (EN: "showrooms list", RU: "автосалонов")
-- [ ] Mobil ekvivalent — §14 ilə
+- [x] **Mobil ekvivalent (`salon_screen.dart`, 2026-09-05):** `SalonProfile.isComplete` (ad+loqo+cover) → `isPublishable` (ad+telefon, backend `requirePublishable()` ilə eyni) — `salon_controller.dart`, `salon_screen.dart` uyğunlaşdırıldı; VÖEN inputu silindi (`businessTaxId` açarı sonradan §6.2-də tamamilə silindi); cover üçün "*" tələb işarəsi silindi; sahələr 3 collapsible qrupa yığıldı (`_AccordionGroup` — Flutter `ExpansionTile`): Əsas məlumat (default açıq, ad+fəaliyyət+təsvir) · Əlaqə (şəhər+ünvan+veb+telefon+whatsapp+email+iş saatları) · Xidmətlər — hər qrupun bağlı halda bir sətirlik xülasəsi var (veb-in accordion-u ilə eyni fikir). "Salon profili" başlığı → "Avtosalon profili" (az/ru; en dəyişmədi, onsuz da rol-neytral idi). Yeni l10n açarları: `salonSectionEmpty/.Basic/.Contact`, `salonContactFilledCount`, `salonServicesSelectedCount`. Testlər yazıldı (`salon_profile_test.dart`, `salon_controller_test.dart`, `salon_screen_test.dart`) — VÖEN yoxdur + minimal-gate + accordion-tap ssenariləri daxil, işə salınmayıb (istifadəçi "test et" deyəndə). Mobil **iş saatları** widget-i hələ də köhnə "yalnız saat" formatındadır (gün-aralığı/"hər gün" dəstəyi yoxdur) — ayrıca gələcək iş kimi qeyd olunur, bu turda toxunulmadı.
+- [x] **`business_application_screen.dart` mobil Faza 4 portu** — §6.2-də təfsilatı ilə qeyd olundu (yuxarı, "Mobil Faza 4 redizaynı" bəndi)
+- [x] **Hesab adı redaktəsi paritetı yoxlanıldı (2026-09-05)** — veb `DealerAccountView.tsx` dəyişikliyi ("Ad Soyad email ilə eyni bölmədə redaktə edilsin") əslində öz `BuyerProfileView.tsx`-inin naxışını təkrar istifadə etdi. Mobildə bu naxış onsuz da var idi: `PersonalProfileScreen` (`profile/personal`, bütün istifadəçilər — o cümlədən dealer — üçün ortaq) → `ProfileForm` artıq `firstName`+`lastName`+`email` **bir formada, tək "Yadda saxla"** ilə göndərir, telefon isə həmişə `enabled: false`. Mobil dashboard-da (`dashboard_screen.dart`) ayrıca ad/email redaktə UI-si yoxdur (yalnız başlıqda `companyName` göstərilir), ona görə veb-dəki köhnə problem (ayrı-ayrı "Hesab" bölməsində yalnız email redaktə edilirdi) mobildə heç vaxt olmayıb — əlavə port lazım deyil
 
 ### 6.4 Dublikat ad yoxlanışı (yeni)
 
@@ -371,11 +373,49 @@ filtri) və **§15A** (IMPORTER tipinin silinməsi). Bütün suallar qapalıdır
 
 ## 7. Profil kartı — hər element
 
-- [ ] `DealerCard`: logo (yoxdursa §6.3 baş hərf), şirkət adı, fəaliyyət/tagline, ünvan + şəhər, `Rəsmi nümayəndə` nişanı, profilə keçid
-- [ ] Cover yoxdursa §6.3 mətn fallback
-- [ ] İzləyici / Paylaşım / reytinq **əlavə edilmir** (tunel kopyalanmır)
-- [ ] Grid: 2 sütun mobil, 3 md, 4 xl (mövcud)
-- [ ] Yalnız `ACTIVE` avtosalonlar
+- [x] `DealerCard`: logo (yoxdursa §6.3 baş hərf), şirkət adı, fəaliyyət/tagline, ünvan + şəhər, `Rəsmi nümayəndə` nişanı, profilə keçid
+- [x] Cover yoxdursa §6.3 mətn fallback
+- [x] İzləyici / Paylaşım / reytinq **əlavə edilmir** (tunel kopyalanmır)
+- [x] Grid: 2 sütun mobil, 3 md, 4 xl (mövcud, WEB)
+- [x] Yalnız `ACTIVE` avtosalonlar
+
+**Mobil grid (2026-09-05 — istifadəçi tunel.az skrinşotu göstərib: "dizain təxminən buna oxşasın, tam kopya olmaz amma iki sıra düzülüş idealdır, yaradıcı dizain olmalıdır"):**
+
+`dealer_directory_screen.dart` tək sütunlu `ListView` (`DealerInfoCard` sətirləri) → **2 sütunlu `SliverGrid`** (`CustomScrollView`: banner+tab-lar header sliver + grid sliver + `loadingMore` üçün alt spinner). Yeni `DealerGridCard` widget-i (`features/dealer/presentation/widgets/dealer_grid_card.dart`) — tunel-i hərfi-hərfinə kopyalamır, öz dizaynımızdadır: ad-hash-lənmiş rəngli header zolağı (cover foto API-də yoxdur, hər kart fərqli tonda) + üzərinə çıxan loqo (və ya loqo yoxdursa avtomobil qlifi, §6.3 web `DealerLogo.tsx` ilə eyni məntiq) → ad + `Rəsmi nümayəndə` nişanı → tagline/ünvan → alt zolaqda "N aktiv elan" çipi + ox. `DealerInfoCard` (elan detalında tək dealer sətri üçün) **toxunulmadı** — ayrı widget, ayrı istifadə yeri.
+
+Yan-tərəf düzəlişlər (eyni turda aşkarlanan, ayrıca fix tələb etməyən):
+- **Bug fix:** `DealerRepositoryImpl._mapSummary()` `officialRepresentative`-i heç vaxt map etmirdi → siyahıda "Rəsmi nümayəndə" nişanı əsla görünmürdü. Düzəldildi.
+- Yeni ortaq `DealerLogo` widget-i (`dealer_logo.dart`): loqo varsa şəkil (`BoxFit.contain` — `cover` deyil, loqo kəsilməsin deyə), yoxdursa ad-hash-lənmiş 6 ton (rose/amber/emerald/sky/violet/slate — web `initialTone()` ilə eyni) + avtomobil ikonu. `DealerInfoCard`-ın köhnə hərf-fallback-ı (`_initial()`) bu widget-ə keçirildi ki, eyni dealer-in loqosuz görünüşü grid-də və elan detalında **eyni** olsun (əvvəllər ikisi fərqli idi: grid ~~hərf~~, detal sətri də hərf — indi ikisi də ikon).
+- Yeni l10n açarı `dealerActiveListingsCount` ("{count} aktiv elan" — web `dealer.active.listings` ilə eyni mətn, mövcud `dealerListingsCount` ("{count} elan") fərqli semantika daşıdığı üçün ayrıca saxlanıldı).
+
+Testlər: `dealer_logo_test.dart`, `dealer_grid_card_test.dart` (yeni — overflow-reqressiya testi daxil, real grid-hüceyrə ölçüsündə), `dealer_info_card_test.dart` (fallback ikon testi), `dealer_directory_screen_test.dart` (grid-şəkilli skeleton + 2-sütun assert), `dealer_repository_impl_test.dart` (`officialRepresentative` map testi) — hamısı yazılıb, işə salınmayıb (istifadəçi "test et" deyəndə).
+
+**Kart v2 düzəlişi (2026-09-05 — simulatorda baxandan sonra istifadəçi: "cover şəkillər görünmür və kartlar sanki adamın gözünü qamaşdırır, tam da kart formasında görmək olmur, bir az rənglərə də diqqət edərsən, kartlarda əsas məlumatları göstərək: ad, qısa təsvir (varsa), təsvir (varsa), ünvan və elan sayı, gələcəkdə reytinq də kiçik formada ulduzlarla göstərəcəyik"):**
+
+Kök səbəb: `MobileDealerSummaryResponse` (backend) **qəsdən** `description`/`coverPhotoUrl`-u kəsirdi ("detail-only, yalnız profildə lazımdır" — köhnə javadoc), amma veb `DealerCard.tsx` əslində tam `DealerPublicResponse`-dan işlədiyi üçün onsuz da hər ikisini göstərirdi — mobil "yığcam" summary DTO-su bu tələbi qabaqcadan nəzərə almamışdı. İndi düzəldildi:
+
+- **Backend:** `MobileDealerSummaryResponse` record-a `description` + `coverPhotoUrl` əlavə edildi (`from()` mapper də), `docs/openapi/mobile-v1.json` + `avtoline_mobile_api` Dart paketi `scripts/generate-mobile-api.sh` ilə yenidən generasiya olundu. `MobileDealerSummaryResponseTest` yeniləndi.
+- **Mobil domain:** `DealerSummary`-yə `description`/`coverPhotoUrl` əlavə edildi, `DealerRepositoryImpl._mapSummary()` bunları map edir.
+- **Kart dizaynı yenidən işləndi** (`dealer_grid_card.dart`): əvvəlki versiyada bütün header zolağı ad-hash-lənmiş **doymuş** rənglə (rose/amber/…) doldurulmuşdu — bu "gözü qamaşdırdı". İndi: header **əsl cover foto** (varsa, `BoxFit.cover`) göstərir; yoxdursa **neytral** boz-slate gradient fallback (veb `DealerCoverFallback` ilə eyni məntiq) — ad-hash-lənmiş ton yalnız **kiçik loqo çipində** qalır (veb-də də belədir, mən əvvəlki turda bunu bütün header-ə səhv tətbiq etmişdim). Kartın "kart kimi görünməməsi" problemi üçün incə border-in yanına **kölgə** (`AppShadows.card`) əlavə olundu ki, səhifə fonundan aydın seçilsin. Header hündürlüyü 64→92px (daha real "cover" nisbəti). Yeni **təsvir sətri** (description, 2 sətrə qədər, tagline-dan sonra) əlavə olundu — kart tərkibi indi: ad + nişan → tagline/rəsmi mətn → təsvir (varsa) → ünvan (varsa) → alt zolaqda aktiv elan sayı. Kart hündürlüyünə uyğun `childAspectRatio` 0.72→0.62 (grid və skeleton).
+- **Reytinq (ulduzlar):** istifadəçi bunu **gələcək iş** kimi qeyd etdi (backend-də reytinq sistemi hələ yoxdur) — kodda `// TODO` şərhi qoyuldu, bu turda tətbiq edilmədi.
+
+Testlər yeniləndi: `dealer_grid_card_test.dart` (cover-varsa/yoxdursa, təsvir sətri, yeni ölçülərdə overflow-reqressiya), `dealer_repository_impl_test.dart` (mobil + backend `description`/`coverPhotoUrl` map testləri).
+
+**Vacib əməliyyat qeydi:** cover/təsvir simulatorda ilk baxışda **hələ də boş** görünürdü — səbəb backend kodunu dəyişəndən sonra canlı `mvn spring-boot:run` prosesinin restart edilməməsi idi (Java class-ları runtime-da hot-reload olmur). Backend restart edildi, bundan sonra düzgün göründü. **Nəticə:** bu layihədə backend DTO/response dəyişikliyi hər zaman canlı serverin restartını tələb edir — mobil/veb tərəf kodu nə qədər düzgün olsa da, server köhnə class-larla işləyərkən yeni sahələr həmişə `null` qayıdacaq.
+
+**Kart v3/v4 incəlik keçidi (2026-09-05 — eyni gündə ikinci baxışdan sonra istifadəçi: "cover şəkillər bir az kənara çıxır", "logo kənarına ağ boşluq verdiyin üçün qara logolarda kənar ağ görünür", "təsvir ilə ünvan bir-birindən seçilmir, font/rəng/düzülüşə də diqqət et", "sağa ox işarəsinin nə olduğunu bəzi userlər anlamır"):**
+
+- **Cover-un "kənara çıxması":** header-in `Stack`-i (`clipBehavior: Clip.none` — loqonun aşağı daşması üçün lazımdır) cover şəklinin özünü qorumurdu; indi cover/fallback ayrıca **`ClipRRect`** ilə (yalnız yuxarı künclər dəyirmi) örtülüb — kartın kənarından heç vaxt çıxa bilməz, loqonun daşması təsirlənmir. Header 92→108px (daha az aqressiv kəsim).
+- **Qara loqolarda ağ "halo":** `DealerLogo`-ya yeni `badge` parametri əlavə olundu — `true` olduqda loqo **ağ həlqə (2px) + yumşaq kölgə** ilə "nişan" kimi çərçivələnir (veb-in öz `border-2 border-white shadow-md`-i ilə eyni), ağ boşluq artıq təsadüfi görünmür, qəsdən dizayn edilmiş nişan kimi oxunur. Yalnız grid kartında (`badge: true`) — `DealerInfoCard`-ın sətir loqosu foto üzərinə çıxmadığı üçün `badge: false` (default) qalır.
+- **Təsvir/ünvan qarışması:** təsvir **kursiv**, ikon yoxdur ("salonun öz sözləri" kimi oxunur); ünvan **qalın + tünd rəng + lokasiya ikonu** (aydın "fakt" kimi seçilir) — aralarındakı boşluq 3→6px artırıldı ki, vizual olaraq ayrı bloklar kimi görünsün.
+- **Anlaşılmayan ox işarəsi:** alt zolaqdakı tək `chevron_right` ikonu **"Daha ətraflı ›"** mətni ilə əvəzləndi (mövcud `dealerCardCta` açarı, `DealerInfoCard`-la eyni söz — DRY). Yer açmaq üçün elan sayı "N aktiv elan" tam ifadəsindən **ikon+rəqəm** formatına (`🚗 128`) sıxıldı — tam ifadə `Semantics(label:...)` vasitəsilə screen reader üçün saxlanılıb, vizual olaraq yalnız rəqəm görünür. Bax [[feedback-mobile-ui-discoverability-and-structure]] (ikon-yalnız düymələr toxunma ilə aşkarlanmır — bu, elə həmin qaydanın başqa bir təzahürüdür).
+
+Testlər yeniləndi: `dealer_logo_test.dart` (`badge` parametri — ağ həlqə+kölgə var/yox, ölçü sabit qalır), `dealer_grid_card_test.dart` (ad/ünvan 2-sətir, Spacer-lə footer sabitlənməsi, kompakt say + `Semantics` etiketi, "Daha ətraflı" mətni).
+
+**Real-cihaz düzəlişi (2026-09-05 — istifadəçi simulator skrinşotu göndərdi):**
+
+- **"BOTTOM OVERFLOWED BY 2.4 PIXELS"** — real dilerlərdə (`Otokoç Azerbaijan – İkinci əl`: 2-sətirlik ad + "Rəsmi nümayəndə" + təsvir + ünvan birlikdə) hesabladığım worst-case hündürlükdən 2.4px artıq çıxdı. `childAspectRatio` 0.58→**0.5** (grid + skeleton), test-in bağlı hüceyrə ölçüsü 178×307→**178×356**. Yeni reqressiya testi əlavə olundu — məhz bu real kombinasiyanı (uzun ad + `official` + təsvir + ünvan) təkrarlayır, `pumpCard`-a `companyName` parametri əlavə edildi ki, bunu simulyasiya etmək mümkün olsun.
+- **Loqonun ətrafında ağ boşluq** (skrinşotda "111 Xəzər", "Kinetic Electro Cars" kimi tünd/qara loqolarda aydın görünürdü) — `DealerLogo`-nun daxili şəkil padding-i (`innerSize * 0.08`) çox böyük idi; çoxu yüklənən loqo artıq kvadrat, tünd fonlu, şəffaf olmayan şəkildir (əlavə "nəfəs yeri" lazım deyil) → `innerSize * 0.02`-yə endirildi.
 
 ---
 

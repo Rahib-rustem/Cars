@@ -3857,10 +3857,16 @@
           "tagline" : {
             "type" : "string"
           },
+          "description" : {
+            "type" : "string"
+          },
           "businessType" : {
             "type" : "string"
           },
           "logoUrl" : {
+            "type" : "string"
+          },
+          "coverPhotoUrl" : {
             "type" : "string"
           },
           "address" : {

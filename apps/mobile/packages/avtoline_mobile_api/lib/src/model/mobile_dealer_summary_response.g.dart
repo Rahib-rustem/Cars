@@ -13,9 +13,13 @@ abstract class _$MobileDealerSummaryResponseCWProxy {
 
   MobileDealerSummaryResponse tagline(String? tagline);
 
+  MobileDealerSummaryResponse description(String? description);
+
   MobileDealerSummaryResponse businessType(String? businessType);
 
   MobileDealerSummaryResponse logoUrl(String? logoUrl);
+
+  MobileDealerSummaryResponse coverPhotoUrl(String? coverPhotoUrl);
 
   MobileDealerSummaryResponse address(String? address);
 
@@ -41,8 +45,10 @@ abstract class _$MobileDealerSummaryResponseCWProxy {
     int? id,
     String? companyName,
     String? tagline,
+    String? description,
     String? businessType,
     String? logoUrl,
+    String? coverPhotoUrl,
     String? address,
     String? city,
     String? slug,
@@ -71,12 +77,20 @@ class _$MobileDealerSummaryResponseCWProxyImpl
       this(tagline: tagline);
 
   @override
+  MobileDealerSummaryResponse description(String? description) =>
+      this(description: description);
+
+  @override
   MobileDealerSummaryResponse businessType(String? businessType) =>
       this(businessType: businessType);
 
   @override
   MobileDealerSummaryResponse logoUrl(String? logoUrl) =>
       this(logoUrl: logoUrl);
+
+  @override
+  MobileDealerSummaryResponse coverPhotoUrl(String? coverPhotoUrl) =>
+      this(coverPhotoUrl: coverPhotoUrl);
 
   @override
   MobileDealerSummaryResponse address(String? address) =>
@@ -112,8 +126,10 @@ class _$MobileDealerSummaryResponseCWProxyImpl
     Object? id = const $CopyWithPlaceholder(),
     Object? companyName = const $CopyWithPlaceholder(),
     Object? tagline = const $CopyWithPlaceholder(),
+    Object? description = const $CopyWithPlaceholder(),
     Object? businessType = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
+    Object? coverPhotoUrl = const $CopyWithPlaceholder(),
     Object? address = const $CopyWithPlaceholder(),
     Object? city = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
@@ -134,6 +150,10 @@ class _$MobileDealerSummaryResponseCWProxyImpl
           ? _value.tagline
           // ignore: cast_nullable_to_non_nullable
           : tagline as String?,
+      description: description == const $CopyWithPlaceholder()
+          ? _value.description
+          // ignore: cast_nullable_to_non_nullable
+          : description as String?,
       businessType: businessType == const $CopyWithPlaceholder()
           ? _value.businessType
           // ignore: cast_nullable_to_non_nullable
@@ -142,6 +162,10 @@ class _$MobileDealerSummaryResponseCWProxyImpl
           ? _value.logoUrl
           // ignore: cast_nullable_to_non_nullable
           : logoUrl as String?,
+      coverPhotoUrl: coverPhotoUrl == const $CopyWithPlaceholder()
+          ? _value.coverPhotoUrl
+          // ignore: cast_nullable_to_non_nullable
+          : coverPhotoUrl as String?,
       address: address == const $CopyWithPlaceholder()
           ? _value.address
           // ignore: cast_nullable_to_non_nullable
@@ -189,8 +213,10 @@ MobileDealerSummaryResponse _$MobileDealerSummaryResponseFromJson(
     id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
     companyName: $checkedConvert('companyName', (v) => v as String?),
     tagline: $checkedConvert('tagline', (v) => v as String?),
+    description: $checkedConvert('description', (v) => v as String?),
     businessType: $checkedConvert('businessType', (v) => v as String?),
     logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
+    coverPhotoUrl: $checkedConvert('coverPhotoUrl', (v) => v as String?),
     address: $checkedConvert('address', (v) => v as String?),
     city: $checkedConvert('city', (v) => v as String?),
     slug: $checkedConvert('slug', (v) => v as String?),
@@ -213,8 +239,10 @@ Map<String, dynamic> _$MobileDealerSummaryResponseToJson(
   'id': ?instance.id,
   'companyName': ?instance.companyName,
   'tagline': ?instance.tagline,
+  'description': ?instance.description,
   'businessType': ?instance.businessType,
   'logoUrl': ?instance.logoUrl,
+  'coverPhotoUrl': ?instance.coverPhotoUrl,
   'address': ?instance.address,
   'city': ?instance.city,
   'slug': ?instance.slug,

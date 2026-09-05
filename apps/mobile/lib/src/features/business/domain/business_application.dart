@@ -15,12 +15,14 @@ final class BusinessApplication {
     this.businessRegNo,
     this.phone,
     this.address,
+    this.addresses,
     this.city,
     this.website,
     this.notes,
     this.workingHours,
     this.logoUrl,
     this.coverPhotoUrls,
+    this.contactEmail,
     this.offersFinancing = false,
     this.offersTradeIn = false,
     this.offersWarranty = false,
@@ -38,15 +40,22 @@ final class BusinessApplication {
   final String? tagline;
   final String? taxId;
   final String? businessRegNo;
+
   /// Public salon contact number (buyer-facing) — not the applicant's account phone.
   final String? phone;
+
+  /// First of [addresses] — kept for older readers; [addresses] is the source of truth.
   final String? address;
+  final List<String>? addresses;
   final String? city;
   final String? website;
   final String? notes;
   final String? workingHours;
   final String? logoUrl;
   final List<String>? coverPhotoUrls;
+
+  /// Public salon email (buyer-facing) — not the applicant's account email.
+  final String? contactEmail;
   final bool offersFinancing;
   final bool offersTradeIn;
   final bool offersWarranty;
@@ -69,9 +78,14 @@ final class BusinessApplicationDraft {
     this.taxId = '',
     this.phone = '',
     this.address = '',
+    this.addresses = const [],
     this.city = '',
+    this.website = '',
+    this.contactEmail = '',
     this.workingHours = '',
     this.about = '',
+    this.logoUrl,
+    this.coverPhotoUrls = const [],
     this.offersFinancing = false,
     this.offersTradeIn = false,
     this.offersWarranty = false,
@@ -84,12 +98,26 @@ final class BusinessApplicationDraft {
   final String applicantName;
   final String companyName;
   final String tagline;
+
+  /// No longer collected on the form (VÖEN — separate verified-trust flow) —
+  /// stays here, always empty, only so an older saved draft round-trips.
   final String taxId;
+
+  /// Public salon contact number (buyer-facing) — not the applicant's account phone.
   final String phone;
+
+  /// First of [addresses] — kept only as a fallback if [addresses] is empty.
   final String address;
+  final List<String> addresses;
   final String city;
+  final String website;
+
+  /// Public salon email (buyer-facing) — not the applicant's account email.
+  final String contactEmail;
   final String workingHours;
   final String about;
+  final String? logoUrl;
+  final List<String> coverPhotoUrls;
   final bool offersFinancing;
   final bool offersTradeIn;
   final bool offersWarranty;
@@ -104,4 +132,12 @@ final class BusinessApplicationDraft {
       (phone.trim().isEmpty || normalizeAzPhone(phone).isNotEmpty) &&
       (whatsapp.trim().isEmpty || normalizeAzPhone(whatsapp).isNotEmpty) &&
       (!officialRequested || makes.isNotEmpty);
+
+  /// Same optional-but-must-be-valid-if-present rule as the salon profile's
+  /// `hasValidEmail` — an empty email is fine, a malformed one isn't.
+  bool get hasValidEmail {
+    final value = contactEmail.trim();
+    if (value.isEmpty) return true;
+    return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value);
+  }
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -68,6 +69,75 @@ void main() {
     expect(controller.makes, ['Audi']);
   });
 
+  test('addAddress ignores blanks and duplicates', () {
+    final controller = BusinessApplicationController(_FakeRepository());
+
+    controller.addAddress('Nizami küç. 10');
+    controller.addAddress('Nizami küç. 10');
+    controller.addAddress('   ');
+
+    expect(controller.addresses, ['Nizami küç. 10']);
+  });
+
+  test('removeAddress removes only the matching entry', () {
+    final controller = BusinessApplicationController(_FakeRepository());
+    controller.addAddress('A');
+    controller.addAddress('B');
+
+    controller.removeAddress('A');
+
+    expect(controller.addresses, ['B']);
+  });
+
+  test(
+    'addCoverPhoto stops at maxCovers and appends the uploaded URL otherwise',
+    () async {
+      final repository = _FakeRepository(
+        stubUploadImage: (file, {required isLogo}) async =>
+            Success('https://cdn/${file.path}'),
+      );
+      final controller = BusinessApplicationController(repository);
+
+      for (var i = 0; i < BusinessApplicationController.maxCovers; i++) {
+        await controller.addCoverPhoto(File('cover$i.jpg'));
+      }
+      expect(
+        controller.coverPhotoUrls.length,
+        BusinessApplicationController.maxCovers,
+      );
+
+      await controller.addCoverPhoto(File('overflow.jpg'));
+      expect(
+        controller.coverPhotoUrls.length,
+        BusinessApplicationController.maxCovers,
+      );
+    },
+  );
+
+  test('setLogo surfaces an upload failure instead of throwing', () async {
+    final controller = BusinessApplicationController(
+      _FakeRepository(
+        stubUploadImage: (file, {required isLogo}) async =>
+            const Failure(UnexpectedFailure()),
+      ),
+    );
+
+    await controller.setLogo(File('logo.jpg'));
+
+    expect(controller.logoUrl, isNull);
+    expect(controller.failure, isA<UnexpectedFailure>());
+  });
+
+  test('removeLogo clears the currently-set logo', () async {
+    final controller = BusinessApplicationController(_FakeRepository());
+    await controller.setLogo(File('logo.jpg'));
+    expect(controller.logoUrl, isNotNull);
+
+    controller.removeLogo();
+
+    expect(controller.logoUrl, isNull);
+  });
+
   group('canSubmit', () {
     BusinessApplicationController validController() =>
         BusinessApplicationController(_FakeRepository())
@@ -90,6 +160,17 @@ void main() {
       expect((validController()..whatsapp = '123').canSubmit, isFalse);
     });
 
+    test('true when the contact email is left blank (it is optional)', () {
+      expect((validController()..contactEmail = '').canSubmit, isTrue);
+    });
+
+    test('false when a filled contact email is malformed', () {
+      expect(
+        (validController()..contactEmail = 'not-an-email').canSubmit,
+        isFalse,
+      );
+    });
+
     test('false for a Distributor with no make picked', () {
       final controller = validController()..setOfficialRequested(true);
       expect(controller.canSubmit, isFalse);
@@ -110,42 +191,50 @@ void main() {
     });
   });
 
-  test('submit returns true and stores the created application on success', () async {
-    const created = BusinessApplication(
-      companyName: 'Avtoline Motors',
-      status: BusinessApplicationStatus.pending,
-    );
-    final controller = BusinessApplicationController(
-      _FakeRepository(submitResult: created),
-    )
-      ..applicantName = 'Rəşad'
-      ..companyName = 'Avtoline Motors';
+  test(
+    'submit returns true and stores the created application on success',
+    () async {
+      const created = BusinessApplication(
+        companyName: 'Avtoline Motors',
+        status: BusinessApplicationStatus.pending,
+      );
+      final controller =
+          BusinessApplicationController(_FakeRepository(submitResult: created))
+            ..applicantName = 'Rəşad'
+            ..companyName = 'Avtoline Motors';
 
-    final submitted = await controller.submit();
+      final submitted = await controller.submit();
 
-    expect(submitted, isTrue);
-    expect(controller.application, created);
-    expect(controller.submitting, isFalse);
-  });
+      expect(submitted, isTrue);
+      expect(controller.application, created);
+      expect(controller.submitting, isFalse);
+    },
+  );
 
   test('submit returns false when the draft is invalid', () async {
-    final submitted = await BusinessApplicationController(_FakeRepository()).submit();
+    final submitted = await BusinessApplicationController(
+      _FakeRepository(),
+    ).submit();
     expect(submitted, isFalse);
   });
 
-  test('submit returns false and surfaces the failure on a remote error', () async {
-    final controller = BusinessApplicationController(
-      _FakeRepository(submitFailure: const NetworkFailure()),
-    )
-      ..applicantName = 'Rəşad'
-      ..companyName = 'Avtoline Motors';
+  test(
+    'submit returns false and surfaces the failure on a remote error',
+    () async {
+      final controller =
+          BusinessApplicationController(
+              _FakeRepository(submitFailure: const NetworkFailure()),
+            )
+            ..applicantName = 'Rəşad'
+            ..companyName = 'Avtoline Motors';
 
-    final submitted = await controller.submit();
+      final submitted = await controller.submit();
 
-    expect(submitted, isFalse);
-    expect(controller.failure, isA<NetworkFailure>());
-    expect(controller.submitting, isFalse);
-  });
+      expect(submitted, isFalse);
+      expect(controller.failure, isA<NetworkFailure>());
+      expect(controller.submitting, isFalse);
+    },
+  );
 }
 
 final class _FakeRepository implements BusinessApplicationRepository {
@@ -155,6 +244,7 @@ final class _FakeRepository implements BusinessApplicationRepository {
     this.submitResult,
     this.submitFailure,
     this.submitDelay = false,
+    this.stubUploadImage,
   });
 
   final BusinessApplication? application;
@@ -162,6 +252,8 @@ final class _FakeRepository implements BusinessApplicationRepository {
   final BusinessApplication? submitResult;
   final AppFailure? submitFailure;
   final bool submitDelay;
+  final Future<Result<String>> Function(File file, {required bool isLogo})?
+  stubUploadImage;
 
   final _submitGate = <void Function()>[];
 
@@ -194,4 +286,10 @@ final class _FakeRepository implements BusinessApplicationRepository {
           ),
     );
   }
+
+  @override
+  Future<Result<String>> uploadImage(File file, {required bool isLogo}) =>
+      stubUploadImage != null
+      ? stubUploadImage!(file, isLogo: isLogo)
+      : Future.value(Success('https://cdn/${file.path}'));
 }

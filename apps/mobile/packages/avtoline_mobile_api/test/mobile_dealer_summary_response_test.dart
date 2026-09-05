@@ -23,6 +23,11 @@ void main() {
       // TODO
     });
 
+    // String description
+    test('to test the property `description`', () async {
+      // TODO
+    });
+
     // String businessType
     test('to test the property `businessType`', () async {
       // TODO
@@ -30,6 +35,11 @@ void main() {
 
     // String logoUrl
     test('to test the property `logoUrl`', () async {
+      // TODO
+    });
+
+    // String coverPhotoUrl
+    test('to test the property `coverPhotoUrl`', () async {
       // TODO
     });
 

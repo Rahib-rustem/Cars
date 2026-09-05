@@ -24,9 +24,13 @@ class MobileDealerSummaryResponse {
 
     this.tagline,
 
+    this.description,
+
     this.businessType,
 
     this.logoUrl,
+
+    this.coverPhotoUrl,
 
     this.address,
 
@@ -50,11 +54,17 @@ class MobileDealerSummaryResponse {
   @JsonKey(name: r'tagline', required: false, includeIfNull: false)
   final String? tagline;
 
+  @JsonKey(name: r'description', required: false, includeIfNull: false)
+  final String? description;
+
   @JsonKey(name: r'businessType', required: false, includeIfNull: false)
   final String? businessType;
 
   @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
   final String? logoUrl;
+
+  @JsonKey(name: r'coverPhotoUrl', required: false, includeIfNull: false)
+  final String? coverPhotoUrl;
 
   @JsonKey(name: r'address', required: false, includeIfNull: false)
   final String? address;
@@ -85,8 +95,10 @@ class MobileDealerSummaryResponse {
           other.id == id &&
           other.companyName == companyName &&
           other.tagline == tagline &&
+          other.description == description &&
           other.businessType == businessType &&
           other.logoUrl == logoUrl &&
+          other.coverPhotoUrl == coverPhotoUrl &&
           other.address == address &&
           other.city == city &&
           other.slug == slug &&
@@ -99,8 +111,10 @@ class MobileDealerSummaryResponse {
       id.hashCode +
       companyName.hashCode +
       tagline.hashCode +
+      description.hashCode +
       businessType.hashCode +
       logoUrl.hashCode +
+      coverPhotoUrl.hashCode +
       address.hashCode +
       city.hashCode +
       slug.hashCode +

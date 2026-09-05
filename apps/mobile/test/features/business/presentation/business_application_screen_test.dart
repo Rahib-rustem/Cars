@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
@@ -164,47 +165,44 @@ void main() {
     },
   );
 
-  testWidgets(
-    'shows a content-shaped skeleton, not a bare spinner, while the '
-    'existing application is loading',
-    (tester) async {
-      tester.view.physicalSize = const Size(400, 2400);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final session = SessionController(_UnusedAuthRepository())
-        ..authenticated(const AuthUser(id: 1, phone: '+994501234567'));
-      final pending = Completer<Result<BusinessApplication?>>();
+  testWidgets('shows a content-shaped skeleton, not a bare spinner, while the '
+      'existing application is loading', (tester) async {
+    tester.view.physicalSize = const Size(400, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final session = SessionController(_UnusedAuthRepository())
+      ..authenticated(const AuthUser(id: 1, phone: '+994501234567'));
+    final pending = Completer<Result<BusinessApplication?>>();
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            businessApplicationRepositoryProvider.overrideWithValue(
-              _StallingRepository(pending),
-            ),
-            catalogRepositoryProvider.overrideWithValue(const _FakeCatalog()),
-            sessionControllerProvider.overrideWith((ref) => session),
-          ],
-          child: MaterialApp(
-            locale: const Locale('az'),
-            theme: AppTheme.light(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const BusinessApplicationScreen(),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          businessApplicationRepositoryProvider.overrideWithValue(
+            _StallingRepository(pending),
           ),
+          catalogRepositoryProvider.overrideWithValue(const _FakeCatalog()),
+          sessionControllerProvider.overrideWith((ref) => session),
+        ],
+        child: MaterialApp(
+          locale: const Locale('az'),
+          theme: AppTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const BusinessApplicationScreen(),
         ),
-      );
-      await tester.pump();
+      ),
+    );
+    await tester.pump();
 
-      expect(find.byType(ShimmerBox), findsWidgets);
-      expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byType(ShimmerBox), findsWidgets);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
 
-      pending.complete(const Success(null));
-      await tester.pumpAndSettle();
+    pending.complete(const Success(null));
+    await tester.pumpAndSettle();
 
-      expect(find.byType(ShimmerBox), findsNothing);
-    },
-  );
+    expect(find.byType(ShimmerBox), findsNothing);
+  });
 
   testWidgets(
     'the distributor makes picker shows placeholder pills, not a thin '
@@ -218,15 +216,13 @@ void main() {
         catalog: _StallingCatalog(pending),
       );
 
-      await tester.tap(find.text('Rəsmi diler kimi müraciət et'));
+      await tester.tap(find.text('Rəsmi nümayəndəyəm (Distributor)'));
       await tester.pump();
 
       expect(find.byType(ShimmerBox), findsWidgets);
       expect(find.byType(LinearProgressIndicator), findsNothing);
 
-      pending.complete(
-        const Success([VehicleOption(id: 'bmw', name: 'BMW')]),
-      );
+      pending.complete(const Success([VehicleOption(id: 'bmw', name: 'BMW')]));
       await tester.pumpAndSettle();
 
       expect(find.byType(ShimmerBox), findsNothing);
@@ -244,15 +240,11 @@ void main() {
       expect(find.text('Müraciət edən şəxsin adı'), findsOneWidget);
       expect(find.text('Qısa təsvir'), findsOneWidget);
       expect(find.text('Fiziki salonum var'), findsNothing);
-      expect(find.text('Rəsmi diler kimi müraciət et'), findsOneWidget);
+      expect(find.text('Rəsmi nümayəndəyəm (Distributor)'), findsOneWidget);
       final submitButton = tester.widget<FilledButton>(
         find.widgetWithText(FilledButton, 'Müraciəti göndər'),
       );
-      expect(
-        submitButton.onPressed,
-        isNull,
-        reason: 'no fields filled in yet',
-      );
+      expect(submitButton.onPressed, isNull, reason: 'no fields filled in yet');
     },
   );
 
@@ -267,8 +259,14 @@ void main() {
       expect(find.text('Müraciət edən şəxs'), findsOneWidget);
       expect(find.text('Avtosalon məlumatları'), findsOneWidget);
       // The salon phone and WhatsApp are distinct, both editable, in the business section.
-      expect(find.widgetWithText(TextFormField, 'Avtosalonun əlaqə nömrəsi'), findsOneWidget);
-      expect(find.widgetWithText(TextFormField, 'WhatsApp nömrəsi'), findsOneWidget);
+      expect(
+        find.widgetWithText(TextFormField, 'Avtosalonun əlaqə nömrəsi'),
+        findsOneWidget,
+      );
+      expect(
+        find.widgetWithText(TextFormField, 'WhatsApp nömrəsi'),
+        findsOneWidget,
+      );
 
       await tester.enterText(
         find.widgetWithText(TextFormField, 'Müraciət edən şəxsin adı'),
@@ -282,14 +280,21 @@ void main() {
         find.widgetWithText(TextFormField, 'Avtosalonun əlaqə nömrəsi'),
         '0559998877',
       );
-      await tester.enterText(
-        find.widgetWithText(TextFormField, 'Ünvan'),
-        'Nizami küç. 10',
-      );
+      // Addresses are a chip list now (multiple addresses), not a plain
+      // text field — the only bare TextField on this screen.
+      await tester.enterText(find.byType(TextField), 'Nizami küç. 10');
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+
+      // "Kredit" lives in the collapsed "Ətraflı məlumat" group.
+      await tester.tap(find.text('Ətraflı məlumat'));
+      await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(SwitchListTile, 'Kredit'));
       await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.widgetWithText(FilledButton, 'Müraciəti göndər'));
+      await tester.ensureVisible(
+        find.widgetWithText(FilledButton, 'Müraciəti göndər'),
+      );
       await tester.tap(find.widgetWithText(FilledButton, 'Müraciəti göndər'));
       await tester.pumpAndSettle();
 
@@ -301,20 +306,19 @@ void main() {
     },
   );
 
-  testWidgets(
-    'the make picker only appears after ticking official dealer',
-    (tester) async {
-      await pump(tester, repository: _FakeRepository());
+  testWidgets('the make picker only appears after ticking official dealer', (
+    tester,
+  ) async {
+    await pump(tester, repository: _FakeRepository());
 
-      expect(find.text('Rəsmi təmsil etdiyiniz markalar'), findsNothing);
+    expect(find.text('Rəsmi təmsil etdiyiniz markalar'), findsNothing);
 
-      await tester.tap(find.text('Rəsmi diler kimi müraciət et'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Rəsmi nümayəndəyəm (Distributor)'));
+    await tester.pumpAndSettle();
 
-      expect(find.text('Rəsmi təmsil etdiyiniz markalar'), findsOneWidget);
-      expect(find.text('BMW'), findsOneWidget);
-    },
-  );
+    expect(find.text('Rəsmi təmsil etdiyiniz markalar'), findsOneWidget);
+    expect(find.text('BMW'), findsOneWidget);
+  });
 
   testWidgets(
     'shows the status panel with the review note instead of the form when '
@@ -361,38 +365,35 @@ void main() {
     },
   );
 
-  testWidgets(
-    'shows a clear, specific message when the account already has a '
-    'business type — not the generic submit-error fallback',
-    (tester) async {
-      await pump(
-        tester,
-        repository: _FakeRepository(
-          submitFailure: const ServerFailure(
-            code: 'dealer.already_has_business_type',
-            statusCode: 409,
-          ),
+  testWidgets('shows a clear, specific message when the account already has a '
+      'business type — not the generic submit-error fallback', (tester) async {
+    await pump(
+      tester,
+      repository: _FakeRepository(
+        submitFailure: const ServerFailure(
+          code: 'dealer.already_has_business_type',
+          statusCode: 409,
         ),
-      );
+      ),
+    );
 
-      final controller = ProviderScope.containerOf(
-        tester.element(find.byType(BusinessApplicationScreen)),
-      ).read(businessApplicationControllerProvider);
-      controller
-        ..applicantName = 'Rəşad Məmmədov'
-        ..companyName = 'Avtoline Motors';
-      await controller.submit();
-      await tester.pumpAndSettle();
+    final controller = ProviderScope.containerOf(
+      tester.element(find.byType(BusinessApplicationScreen)),
+    ).read(businessApplicationControllerProvider);
+    controller
+      ..applicantName = 'Rəşad Məmmədov'
+      ..companyName = 'Avtoline Motors';
+    await controller.submit();
+    await tester.pumpAndSettle();
 
-      expect(
-        find.text(
-          'Hesabınız artıq biznes tipinə malikdir. Digər tipə keçmək üçün '
-          'hesabı silib yenidən müraciət etməlisiniz.',
-        ),
-        findsOneWidget,
-      );
-    },
-  );
+    expect(
+      find.text(
+        'Hesabınız artıq biznes tipinə malikdir. Digər tipə keçmək üçün '
+        'hesabı silib yenidən müraciət etməlisiniz.',
+      ),
+      findsOneWidget,
+    );
+  });
 }
 
 final class _FakeCatalog
@@ -459,7 +460,8 @@ final class _StallingCatalog
       const Success([]);
 
   @override
-  Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();
+  Future<Result<CatalogDetail>> getListing(int id) =>
+      throw UnimplementedError();
 
   @override
   Future<Result<String>> revealContactPhone(int id) =>
@@ -483,6 +485,10 @@ final class _StallingRepository implements BusinessApplicationRepository {
 
   @override
   Future<Result<BusinessApplication>> submit(BusinessApplicationDraft draft) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<String>> uploadImage(File file, {required bool isLogo}) =>
       throw UnimplementedError();
 }
 
@@ -510,6 +516,10 @@ final class _FakeRepository implements BusinessApplicationRepository {
       ),
     );
   }
+
+  @override
+  Future<Result<String>> uploadImage(File file, {required bool isLogo}) async =>
+      const Success('https://cdn/uploaded.jpg');
 }
 
 /// Guest OTP round-trip for the inline sheet — any code verifies.
@@ -529,8 +539,7 @@ final class _FakeAuth implements AuthRepository {
   Future<Result<AuthUser?>> restoreSession() async => const Success(null);
 
   @override
-  Future<Result<AuthUser>> validateSession() =>
-      throw UnimplementedError();
+  Future<Result<AuthUser>> validateSession() => throw UnimplementedError();
 
   @override
   Future<Result<void>> logout() async => const Success(null);

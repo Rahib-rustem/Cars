@@ -452,6 +452,11 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
+  String dealerActiveListingsCount(int count) {
+    return '$count aktiv elan';
+  }
+
+  @override
   String get dealerListingsSectionTitle => 'Elanlar';
 
   @override
@@ -792,16 +797,13 @@ class AppLocalizationsAz extends AppLocalizations {
       'Fəaliyyət növü yalnız elan nişanına təsir edir. Təsdiqdən sonra profili doldurub dərc edirsiniz və dilerlər siyahısında görünürsünüz.';
 
   @override
-  String get businessActivitySalon => 'Fiziki salonum var';
-
-  @override
   String get businessActivityNoSalon => 'Fiziki salonum yoxdur';
 
   @override
   String get businessTypeShowroom => 'Avtosalon';
 
   @override
-  String get businessOfficialCheckbox => 'Rəsmi diler kimi müraciət et';
+  String get businessOfficialCheckbox => 'Rəsmi nümayəndəyəm (Distributor)';
 
   @override
   String get businessOfficialHint =>
@@ -818,9 +820,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get businessCompanyName => 'Şirkət adı';
-
-  @override
-  String get businessTaxId => 'VÖEN';
 
   @override
   String get businessAddress => 'Ünvan';
@@ -882,10 +881,6 @@ class AppLocalizationsAz extends AppLocalizations {
       'Alıcılar sizinlə WhatsApp üzərindən əlaqə saxlaya biləcək.';
 
   @override
-  String get businessPublishGuestHint =>
-      'Formanı doldurun — sonda mobil nömrənizi SMS kodu ilə təsdiqləyəcəksiniz. Kod avtomatik hesab yaradır.';
-
-  @override
   String get businessOtpPrompt =>
       'Müraciəti göndərmək üçün mobil nömrənizi təsdiqləyin';
 
@@ -925,7 +920,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get businessLoadError => 'Müraciət məlumatı yüklənmədi.';
 
   @override
-  String get salonTitle => 'Salon profili';
+  String get salonTitle => 'Avtosalon profili';
 
   @override
   String get salonLogo => 'Loqo';
@@ -941,6 +936,25 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get salonCoverPhotos => 'Örtük şəkillər';
+
+  @override
+  String get salonSectionEmpty => 'Doldurulmayıb';
+
+  @override
+  String get salonSectionBasic => 'Əsas məlumat';
+
+  @override
+  String get salonSectionContact => 'Əlaqə';
+
+  @override
+  String salonContactFilledCount(int count, int total) {
+    return '$count/$total dolduruldu';
+  }
+
+  @override
+  String salonServicesSelectedCount(int count) {
+    return '$count xidmət seçilib';
+  }
 
   @override
   String get salonCompanyName => 'Şirkət adı';
@@ -1005,7 +1019,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Təsdiqə göndərmək üçün şirkət adı, loqo və örtük şəkli lazımdır.';
+      'Təsdiqə göndərmək üçün şirkət adı və telefon lazımdır.';
 
   @override
   String get salonSaveError => 'Salon profili yenilənmədi. Yenidən cəhd edin.';
@@ -1050,7 +1064,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get salonPreview => 'Ön izləmə';
 
   @override
-  String get salonPreviewTitle => 'Salon profili — ön izləmə';
+  String get salonPreviewTitle => 'Avtosalon profili — ön izləmə';
 
   @override
   String get salonPreviewLive => 'Bu profil hazırda ictimai kataloqda görünür.';

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
-import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
+import 'package:avtoline_mobile/src/features/dealer/presentation/widgets/dealer_logo.dart';
 
 /// Mirrors web's SalonInfoCard — logo, name, official seal (this listing's
 /// make only), address/city, and a "Profilə bax" CTA. Regular salons do not
@@ -53,31 +53,7 @@ class DealerInfoCard extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.sm),
           child: Row(
             children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerHighest.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(AppRadii.md),
-                  border: Border.all(
-                    color: colors.outlineVariant.withValues(alpha: 0.5),
-                  ),
-                ),
-                alignment: Alignment.center,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadii.md),
-                  child: logoUrl == null
-                      ? Text(
-                          _initial(companyName),
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: colors.onSurfaceVariant,
-                              ),
-                        )
-                      : AppNetworkImage(url: logoUrl, memoryWidth: 104),
-                ),
-              ),
+              DealerLogo(name: companyName, url: logoUrl),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Column(
@@ -209,11 +185,5 @@ class DealerInfoCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  /// First letter/digit of the name (§6.3 fallback when there's no logo).
-  static String _initial(String name) {
-    final match = RegExp(r'[\p{L}\p{N}]', unicode: true).firstMatch(name.trim());
-    return (match?.group(0) ?? '?').toUpperCase();
   }
 }

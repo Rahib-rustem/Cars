@@ -1068,6 +1068,11 @@ const en: TranslationDictionary = {
   'dash.salon.section.services': 'Services',
   'dash.salon.section.servicesHint': 'Pick what you offer customers',
   'dash.salon.section.documents': 'Documents & photos',
+  'dash.salon.section.empty': 'Not filled in',
+  'dash.salon.summary.hasLogo': 'Has a logo',
+  'dash.salon.summary.coverCount': '{{count}} photo(s)',
+  'dash.salon.summary.contactCount': '{{count}}/{{total}} filled in',
+  'dash.salon.summary.servicesCount': '{{count}} service(s) selected',
 
   'admin.login.subtitle':     'Admin Panel',
   'admin.badge':              'Admin',

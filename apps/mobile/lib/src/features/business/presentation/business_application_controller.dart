@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -11,8 +13,14 @@ final class BusinessApplicationController extends ChangeNotifier {
 
   final BusinessApplicationRepository _repository;
 
+  /// Same UX guard as the salon profile's own limit — the backend itself
+  /// doesn't cap the list.
+  static const maxCovers = 5;
+
   bool loading = false;
   bool submitting = false;
+  bool uploadingLogo = false;
+  bool uploadingCover = false;
   AppFailure? failure;
   BusinessApplication? application;
 
@@ -25,10 +33,15 @@ final class BusinessApplicationController extends ChangeNotifier {
   String _taxId = '';
   String _phone = '';
   String _address = '';
+  List<String> _addresses = [];
   String _city = '';
+  String _website = '';
+  String _contactEmail = '';
   String _workingHours = '';
   String _about = '';
   String _whatsapp = '';
+  String? _logoUrl;
+  List<String> _coverPhotoUrls = [];
   bool officialRequested = false;
   bool offersFinancing = false;
   bool offersTradeIn = false;
@@ -54,8 +67,16 @@ final class BusinessApplicationController extends ChangeNotifier {
   String get address => _address;
   set address(String value) => _setField(() => _address = value);
 
+  List<String> get addresses => _addresses;
+
   String get city => _city;
   set city(String value) => _setField(() => _city = value);
+
+  String get website => _website;
+  set website(String value) => _setField(() => _website = value);
+
+  String get contactEmail => _contactEmail;
+  set contactEmail(String value) => _setField(() => _contactEmail = value);
 
   String get workingHours => _workingHours;
   set workingHours(String value) => _setField(() => _workingHours = value);
@@ -66,15 +87,75 @@ final class BusinessApplicationController extends ChangeNotifier {
   String get whatsapp => _whatsapp;
   set whatsapp(String value) => _setField(() => _whatsapp = value);
 
+  String? get logoUrl => _logoUrl;
+
+  List<String> get coverPhotoUrls => _coverPhotoUrls;
+
+  bool get hasValidEmail => draft.hasValidEmail;
+
   void _setField(VoidCallback apply) {
     apply();
     notifyListeners();
   }
 
-  void setOffersFinancing(bool value) => _setField(() => offersFinancing = value);
+  void setOffersFinancing(bool value) =>
+      _setField(() => offersFinancing = value);
   void setOffersTradeIn(bool value) => _setField(() => offersTradeIn = value);
   void setOffersWarranty(bool value) => _setField(() => offersWarranty = value);
-  void setOffersTestDrive(bool value) => _setField(() => offersTestDrive = value);
+  void setOffersTestDrive(bool value) =>
+      _setField(() => offersTestDrive = value);
+
+  void addAddress(String value) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty || _addresses.contains(trimmed)) return;
+    _setField(() => _addresses = [..._addresses, trimmed]);
+  }
+
+  void removeAddress(String value) {
+    _setField(() => _addresses = _addresses.where((a) => a != value).toList());
+  }
+
+  Future<void> setLogo(File file) async {
+    uploadingLogo = true;
+    failure = null;
+    notifyListeners();
+    final result = await _repository.uploadImage(file, isLogo: true);
+    uploadingLogo = false;
+    switch (result) {
+      case Success(value: final url):
+        _logoUrl = url;
+      case Failure(failure: final value):
+        failure = value;
+    }
+    notifyListeners();
+  }
+
+  void removeLogo() {
+    _logoUrl = null;
+    notifyListeners();
+  }
+
+  Future<void> addCoverPhoto(File file) async {
+    if (_coverPhotoUrls.length >= maxCovers) return;
+    uploadingCover = true;
+    failure = null;
+    notifyListeners();
+    final result = await _repository.uploadImage(file, isLogo: false);
+    uploadingCover = false;
+    switch (result) {
+      case Success(value: final url):
+        _coverPhotoUrls = [..._coverPhotoUrls, url];
+      case Failure(failure: final value):
+        failure = value;
+    }
+    notifyListeners();
+  }
+
+  void removeCoverPhoto(String url) {
+    _setField(
+      () => _coverPhotoUrls = _coverPhotoUrls.where((u) => u != url).toList(),
+    );
+  }
 
   BusinessApplicationDraft get draft => BusinessApplicationDraft(
     applicantName: applicantName,
@@ -82,10 +163,17 @@ final class BusinessApplicationController extends ChangeNotifier {
     tagline: tagline,
     taxId: taxId,
     phone: phone,
-    address: address,
+    // Mirrors web's toPayload(): the first chip is the legacy singular
+    // address, for readers that haven't moved to the list yet.
+    address: addresses.isNotEmpty ? addresses.first : address,
+    addresses: addresses,
     city: city,
+    website: website,
+    contactEmail: contactEmail,
     workingHours: workingHours,
     about: about,
+    logoUrl: logoUrl,
+    coverPhotoUrls: coverPhotoUrls,
     offersFinancing: offersFinancing,
     offersTradeIn: offersTradeIn,
     offersWarranty: offersWarranty,
@@ -95,7 +183,7 @@ final class BusinessApplicationController extends ChangeNotifier {
     whatsapp: whatsapp,
   );
 
-  bool get canSubmit => !submitting && draft.isValid;
+  bool get canSubmit => !submitting && draft.isValid && hasValidEmail;
 
   Future<void> load() async {
     loading = true;
@@ -112,9 +200,14 @@ final class BusinessApplicationController extends ChangeNotifier {
           taxId = value.taxId ?? '';
           phone = value.phone ?? '';
           address = value.address ?? '';
+          _addresses = value.addresses?.toList() ?? const [];
           city = value.city ?? '';
+          website = value.website ?? '';
+          contactEmail = value.contactEmail ?? '';
           workingHours = value.workingHours ?? '';
           about = value.notes ?? '';
+          _logoUrl = value.logoUrl;
+          _coverPhotoUrls = value.coverPhotoUrls?.toList() ?? const [];
           offersFinancing = value.offersFinancing;
           offersTradeIn = value.offersTradeIn;
           offersWarranty = value.offersWarranty;

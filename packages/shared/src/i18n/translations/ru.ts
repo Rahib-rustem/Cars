@@ -1067,6 +1067,11 @@ const ru: TranslationDictionary = {
   'dash.salon.section.services': 'Услуги',
   'dash.salon.section.servicesHint': 'Выберите, что вы предлагаете клиентам',
   'dash.salon.section.documents': 'Документы и фото',
+  'dash.salon.section.empty': 'Не заполнено',
+  'dash.salon.summary.hasLogo': 'Есть логотип',
+  'dash.salon.summary.coverCount': '{{count}} фото',
+  'dash.salon.summary.contactCount': '{{count}}/{{total}} заполнено',
+  'dash.salon.summary.servicesCount': 'Выбрано услуг: {{count}}',
 
   'admin.login.subtitle':     'Панель администратора',
   'admin.badge':              'Админ',

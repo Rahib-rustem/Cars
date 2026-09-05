@@ -1082,6 +1082,11 @@ const az = {
   'dash.salon.section.services': 'Xidmətlər',
   'dash.salon.section.servicesHint': 'Müştərilərə təklif etdiyiniz xidmətləri seçin',
   'dash.salon.section.documents': 'Sənədlər və fotolar',
+  'dash.salon.section.empty': 'Doldurulmayıb',
+  'dash.salon.summary.hasLogo': 'Loqo var',
+  'dash.salon.summary.coverCount': '{{count}} şəkil',
+  'dash.salon.summary.contactCount': '{{count}}/{{total}} dolduruldu',
+  'dash.salon.summary.servicesCount': '{{count}} xidmət seçilib',
 
   // ── Admin ─────────────────────────────────────────────────────
   'admin.login.subtitle':     'Admin Panel',

@@ -65,7 +65,7 @@ final class SalonController extends ChangeNotifier {
     offersTestDrive: offersTestDrive,
   );
 
-  bool get isComplete => draft.isComplete;
+  bool get isPublishable => draft.isPublishable;
 
   bool get hasValidEmail => draft.hasValidEmail;
 
@@ -201,7 +201,7 @@ final class SalonController extends ChangeNotifier {
   }
 
   Future<bool> submit() async {
-    if (!isComplete || !hasValidEmail) return false;
+    if (!isPublishable || !hasValidEmail) return false;
     submitting = true;
     failure = null;
     notifyListeners();

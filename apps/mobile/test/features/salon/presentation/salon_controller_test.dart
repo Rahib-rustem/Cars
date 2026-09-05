@@ -71,37 +71,41 @@ void main() {
     },
   );
 
-  test('tagline is optional and is sent even when cleared so the published line can be wiped', () async {
-    final controller = SalonController(_FakeRepository(salonResult: salon()));
-    await controller.load();
-    controller.companyName = 'Berlin Avto Test';
-    controller.tagline = '  Lizing  ';
+  test(
+    'tagline is optional and is sent even when cleared so the published line can be wiped',
+    () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
+      controller.companyName = 'Berlin Avto Test';
+      controller.tagline = '  Lizing  ';
 
-    expect(controller.isComplete, isFalse);
-    expect(controller.draft.tagline, 'Lizing');
+      expect(controller.isPublishable, isFalse);
+      expect(controller.draft.tagline, 'Lizing');
 
-    controller.logoUrl = 'https://cdn/logo.png';
-    controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
-    expect(controller.isComplete, isTrue);
+      controller.phone = '+994501234567';
+      expect(controller.isPublishable, isTrue);
 
-    controller.tagline = '   ';
-    expect(controller.draft.tagline, '');
-    expect(controller.isComplete, isTrue);
-  });
+      controller.tagline = '   ';
+      expect(controller.draft.tagline, '');
+      expect(controller.isPublishable, isTrue);
+    },
+  );
 
-  test('isComplete mirrors the backend completeness gate exactly', () async {
-    final controller = SalonController(_FakeRepository(salonResult: salon()));
-    await controller.load();
+  test(
+    'isPublishable mirrors the backend requirePublishable() gate exactly',
+    () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
 
-    expect(controller.isComplete, isFalse);
+      expect(controller.isPublishable, isFalse);
 
-    controller.companyName = 'Berlin Avto Test';
-    expect(controller.isComplete, isFalse);
+      controller.companyName = 'Berlin Avto Test';
+      expect(controller.isPublishable, isFalse);
 
-    controller.logoUrl = 'https://cdn/logo.png';
-    controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
-    expect(controller.isComplete, isTrue);
-  });
+      controller.phone = '+994501234567';
+      expect(controller.isPublishable, isTrue);
+    },
+  );
 
   test('addAddress ignores blanks and duplicates', () async {
     final controller = SalonController(_FakeRepository(salonResult: salon()));
@@ -204,14 +208,13 @@ void main() {
       await controller.load();
       controller.companyName = 'Berlin Avto Test';
       controller.description = 'Etibarlı avtosalon';
-      controller.logoUrl = 'https://cdn/logo.png';
-      controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
+      controller.phone = '+994501234567';
       controller.addAddress('Bakı, Nərimanov');
       controller.setCity('Bakı');
       controller.workingHours = '09:00 - 18:00';
       controller.email = 'not-an-email';
 
-      expect(controller.isComplete, isTrue);
+      expect(controller.isPublishable, isTrue);
       expect(controller.hasValidEmail, isFalse);
       final submitted = await controller.submit();
 
@@ -242,8 +245,7 @@ void main() {
       await controller.load();
       controller.companyName = 'Berlin Avto Test';
       controller.description = 'Etibarlı avtosalon';
-      controller.logoUrl = 'https://cdn/logo.png';
-      controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
+      controller.phone = '+994501234567';
       controller.addAddress('Bakı, Nərimanov');
       controller.setCity('Bakı');
       controller.workingHours = '09:00 - 18:00';
