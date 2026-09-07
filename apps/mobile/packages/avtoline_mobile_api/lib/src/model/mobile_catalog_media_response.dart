@@ -18,63 +18,63 @@ part 'mobile_catalog_media_response.g.dart';
 class MobileCatalogMediaResponse {
   /// Returns a new [MobileCatalogMediaResponse] instance.
   MobileCatalogMediaResponse({
+    this.displayOrder,
+
+    this.height,
+
     this.id,
-
-    this.url,
-
-    this.type,
 
     this.primary,
 
-    this.displayOrder,
+    this.type,
+
+    this.url,
 
     this.width,
-
-    this.height,
   });
-
-  @JsonKey(name: r'id', required: false, includeIfNull: false)
-  final int? id;
-
-  @JsonKey(name: r'url', required: false, includeIfNull: false)
-  final String? url;
-
-  @JsonKey(name: r'type', required: false, includeIfNull: false)
-  final MobileCatalogMediaResponseTypeEnum? type;
-
-  @JsonKey(name: r'primary', required: false, includeIfNull: false)
-  final bool? primary;
 
   @JsonKey(name: r'displayOrder', required: false, includeIfNull: false)
   final int? displayOrder;
 
-  @JsonKey(name: r'width', required: false, includeIfNull: false)
-  final int? width;
-
   @JsonKey(name: r'height', required: false, includeIfNull: false)
   final int? height;
+
+  @JsonKey(name: r'id', required: false, includeIfNull: false)
+  final int? id;
+
+  @JsonKey(name: r'primary', required: false, includeIfNull: false)
+  final bool? primary;
+
+  @JsonKey(name: r'type', required: false, includeIfNull: false)
+  final MobileCatalogMediaResponseTypeEnum? type;
+
+  @JsonKey(name: r'url', required: false, includeIfNull: false)
+  final String? url;
+
+  @JsonKey(name: r'width', required: false, includeIfNull: false)
+  final int? width;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MobileCatalogMediaResponse &&
-          other.id == id &&
-          other.url == url &&
-          other.type == type &&
-          other.primary == primary &&
           other.displayOrder == displayOrder &&
-          other.width == width &&
-          other.height == height;
+          other.height == height &&
+          other.id == id &&
+          other.primary == primary &&
+          other.type == type &&
+          other.url == url &&
+          other.width == width;
 
   @override
   int get hashCode =>
-      id.hashCode +
-      url.hashCode +
-      type.hashCode +
-      primary.hashCode +
       displayOrder.hashCode +
-      width.hashCode +
-      height.hashCode;
+      height.hashCode +
+      id.hashCode +
+      primary.hashCode +
+      type.hashCode +
+      url.hashCode +
+      width.hashCode;
 
   factory MobileCatalogMediaResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileCatalogMediaResponseFromJson(json);

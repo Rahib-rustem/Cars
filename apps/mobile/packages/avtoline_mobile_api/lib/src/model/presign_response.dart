@@ -17,35 +17,35 @@ part 'presign_response.g.dart';
 )
 class PresignResponse {
   /// Returns a new [PresignResponse] instance.
-  PresignResponse({this.uploadUrl, this.publicUrl, this.width, this.height});
+  PresignResponse({this.height, this.publicUrl, this.uploadUrl, this.width});
 
-  @JsonKey(name: r'uploadUrl', required: false, includeIfNull: false)
-  final String? uploadUrl;
+  @JsonKey(name: r'height', required: false, includeIfNull: false)
+  final int? height;
 
   @JsonKey(name: r'publicUrl', required: false, includeIfNull: false)
   final String? publicUrl;
 
+  @JsonKey(name: r'uploadUrl', required: false, includeIfNull: false)
+  final String? uploadUrl;
+
   @JsonKey(name: r'width', required: false, includeIfNull: false)
   final int? width;
-
-  @JsonKey(name: r'height', required: false, includeIfNull: false)
-  final int? height;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PresignResponse &&
-          other.uploadUrl == uploadUrl &&
+          other.height == height &&
           other.publicUrl == publicUrl &&
-          other.width == width &&
-          other.height == height;
+          other.uploadUrl == uploadUrl &&
+          other.width == width;
 
   @override
   int get hashCode =>
-      uploadUrl.hashCode +
+      height.hashCode +
       publicUrl.hashCode +
-      width.hashCode +
-      height.hashCode;
+      uploadUrl.hashCode +
+      width.hashCode;
 
   factory PresignResponse.fromJson(Map<String, dynamic> json) =>
       _$PresignResponseFromJson(json);

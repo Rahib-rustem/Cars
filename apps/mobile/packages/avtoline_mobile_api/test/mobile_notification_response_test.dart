@@ -8,33 +8,28 @@ void main() {
   // TODO add properties to the entity
 
   group(MobileNotificationResponse, () {
-    // String id
-    test('to test the property `id`', () async {
-      // TODO
-    });
-
-    // String type
-    test('to test the property `type`', () async {
-      // TODO
-    });
-
     // String category
     test('to test the property `category`', () async {
       // TODO
     });
 
-    // String title
-    test('to test the property `title`', () async {
+    // DateTime createdAt
+    test('to test the property `createdAt`', () async {
       // TODO
     });
 
-    // String message
-    test('to test the property `message`', () async {
+    // String id
+    test('to test the property `id`', () async {
       // TODO
     });
 
     // String link
     test('to test the property `link`', () async {
+      // TODO
+    });
+
+    // String message
+    test('to test the property `message`', () async {
       // TODO
     });
 
@@ -48,8 +43,13 @@ void main() {
       // TODO
     });
 
-    // DateTime createdAt
-    test('to test the property `createdAt`', () async {
+    // String title
+    test('to test the property `title`', () async {
+      // TODO
+    });
+
+    // String type
+    test('to test the property `type`', () async {
       // TODO
     });
   });

@@ -7,23 +7,28 @@ void main() {
   // TODO add properties to the entity
 
   group(SalonProfileData, () {
+    // String address
+    test('to test the property `address`', () async {
+      // TODO
+    });
+
+    // List<String> addresses
+    test('to test the property `addresses`', () async {
+      // TODO
+    });
+
+    // String businessRegNo
+    test('to test the property `businessRegNo`', () async {
+      // TODO
+    });
+
+    // String city
+    test('to test the property `city`', () async {
+      // TODO
+    });
+
     // String companyName
     test('to test the property `companyName`', () async {
-      // TODO
-    });
-
-    // String description
-    test('to test the property `description`', () async {
-      // TODO
-    });
-
-    // String tagline
-    test('to test the property `tagline`', () async {
-      // TODO
-    });
-
-    // String logoUrl
-    test('to test the property `logoUrl`', () async {
       // TODO
     });
 
@@ -37,28 +42,13 @@ void main() {
       // TODO
     });
 
-    // String website
-    test('to test the property `website`', () async {
+    // String description
+    test('to test the property `description`', () async {
       // TODO
     });
 
-    // String address
-    test('to test the property `address`', () async {
-      // TODO
-    });
-
-    // List<String> addresses
-    test('to test the property `addresses`', () async {
-      // TODO
-    });
-
-    // String city
-    test('to test the property `city`', () async {
-      // TODO
-    });
-
-    // String phone
-    test('to test the property `phone`', () async {
+    // List<String> documents
+    test('to test the property `documents`', () async {
       // TODO
     });
 
@@ -67,18 +57,18 @@ void main() {
       // TODO
     });
 
-    // String whatsapp
-    test('to test the property `whatsapp`', () async {
-      // TODO
-    });
-
-    // String workingHours
-    test('to test the property `workingHours`', () async {
+    // String logoUrl
+    test('to test the property `logoUrl`', () async {
       // TODO
     });
 
     // bool offersFinancing
     test('to test the property `offersFinancing`', () async {
+      // TODO
+    });
+
+    // bool offersTestDrive
+    test('to test the property `offersTestDrive`', () async {
       // TODO
     });
 
@@ -92,13 +82,13 @@ void main() {
       // TODO
     });
 
-    // bool offersTestDrive
-    test('to test the property `offersTestDrive`', () async {
+    // String phone
+    test('to test the property `phone`', () async {
       // TODO
     });
 
-    // String businessRegNo
-    test('to test the property `businessRegNo`', () async {
+    // String tagline
+    test('to test the property `tagline`', () async {
       // TODO
     });
 
@@ -107,8 +97,18 @@ void main() {
       // TODO
     });
 
-    // List<String> documents
-    test('to test the property `documents`', () async {
+    // String website
+    test('to test the property `website`', () async {
+      // TODO
+    });
+
+    // String whatsapp
+    test('to test the property `whatsapp`', () async {
+      // TODO
+    });
+
+    // String workingHours
+    test('to test the property `workingHours`', () async {
       // TODO
     });
   });

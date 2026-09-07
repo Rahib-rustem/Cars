@@ -7,25 +7,25 @@ part of 'auth_response.dart';
 // **************************************************************************
 
 abstract class _$AuthResponseCWProxy {
-  AuthResponse token(String? token);
-
-  AuthResponse userId(int? userId);
+  AuthResponse dealerId(int? dealerId);
 
   AuthResponse email(String? email);
 
   AuthResponse firstName(String? firstName);
 
+  AuthResponse isSuperAdmin(bool? isSuperAdmin);
+
   AuthResponse lastName(String? lastName);
+
+  AuthResponse permissions(List<String>? permissions);
 
   AuthResponse phone(String? phone);
 
   AuthResponse role(AuthResponseRoleEnum? role);
 
-  AuthResponse dealerId(int? dealerId);
+  AuthResponse token(String? token);
 
-  AuthResponse isSuperAdmin(bool? isSuperAdmin);
-
-  AuthResponse permissions(List<String>? permissions);
+  AuthResponse userId(int? userId);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AuthResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -34,16 +34,16 @@ abstract class _$AuthResponseCWProxy {
   /// AuthResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   AuthResponse call({
-    String? token,
-    int? userId,
+    int? dealerId,
     String? email,
     String? firstName,
+    bool? isSuperAdmin,
     String? lastName,
+    List<String>? permissions,
     String? phone,
     AuthResponseRoleEnum? role,
-    int? dealerId,
-    bool? isSuperAdmin,
-    List<String>? permissions,
+    String? token,
+    int? userId,
   });
 }
 
@@ -54,10 +54,7 @@ class _$AuthResponseCWProxyImpl implements _$AuthResponseCWProxy {
   final AuthResponse _value;
 
   @override
-  AuthResponse token(String? token) => this(token: token);
-
-  @override
-  AuthResponse userId(int? userId) => this(userId: userId);
+  AuthResponse dealerId(int? dealerId) => this(dealerId: dealerId);
 
   @override
   AuthResponse email(String? email) => this(email: email);
@@ -66,7 +63,15 @@ class _$AuthResponseCWProxyImpl implements _$AuthResponseCWProxy {
   AuthResponse firstName(String? firstName) => this(firstName: firstName);
 
   @override
+  AuthResponse isSuperAdmin(bool? isSuperAdmin) =>
+      this(isSuperAdmin: isSuperAdmin);
+
+  @override
   AuthResponse lastName(String? lastName) => this(lastName: lastName);
+
+  @override
+  AuthResponse permissions(List<String>? permissions) =>
+      this(permissions: permissions);
 
   @override
   AuthResponse phone(String? phone) => this(phone: phone);
@@ -75,15 +80,10 @@ class _$AuthResponseCWProxyImpl implements _$AuthResponseCWProxy {
   AuthResponse role(AuthResponseRoleEnum? role) => this(role: role);
 
   @override
-  AuthResponse dealerId(int? dealerId) => this(dealerId: dealerId);
+  AuthResponse token(String? token) => this(token: token);
 
   @override
-  AuthResponse isSuperAdmin(bool? isSuperAdmin) =>
-      this(isSuperAdmin: isSuperAdmin);
-
-  @override
-  AuthResponse permissions(List<String>? permissions) =>
-      this(permissions: permissions);
+  AuthResponse userId(int? userId) => this(userId: userId);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AuthResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -93,26 +93,22 @@ class _$AuthResponseCWProxyImpl implements _$AuthResponseCWProxy {
   /// AuthResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   AuthResponse call({
-    Object? token = const $CopyWithPlaceholder(),
-    Object? userId = const $CopyWithPlaceholder(),
+    Object? dealerId = const $CopyWithPlaceholder(),
     Object? email = const $CopyWithPlaceholder(),
     Object? firstName = const $CopyWithPlaceholder(),
+    Object? isSuperAdmin = const $CopyWithPlaceholder(),
     Object? lastName = const $CopyWithPlaceholder(),
+    Object? permissions = const $CopyWithPlaceholder(),
     Object? phone = const $CopyWithPlaceholder(),
     Object? role = const $CopyWithPlaceholder(),
-    Object? dealerId = const $CopyWithPlaceholder(),
-    Object? isSuperAdmin = const $CopyWithPlaceholder(),
-    Object? permissions = const $CopyWithPlaceholder(),
+    Object? token = const $CopyWithPlaceholder(),
+    Object? userId = const $CopyWithPlaceholder(),
   }) {
     return AuthResponse(
-      token: token == const $CopyWithPlaceholder()
-          ? _value.token
+      dealerId: dealerId == const $CopyWithPlaceholder()
+          ? _value.dealerId
           // ignore: cast_nullable_to_non_nullable
-          : token as String?,
-      userId: userId == const $CopyWithPlaceholder()
-          ? _value.userId
-          // ignore: cast_nullable_to_non_nullable
-          : userId as int?,
+          : dealerId as int?,
       email: email == const $CopyWithPlaceholder()
           ? _value.email
           // ignore: cast_nullable_to_non_nullable
@@ -121,10 +117,18 @@ class _$AuthResponseCWProxyImpl implements _$AuthResponseCWProxy {
           ? _value.firstName
           // ignore: cast_nullable_to_non_nullable
           : firstName as String?,
+      isSuperAdmin: isSuperAdmin == const $CopyWithPlaceholder()
+          ? _value.isSuperAdmin
+          // ignore: cast_nullable_to_non_nullable
+          : isSuperAdmin as bool?,
       lastName: lastName == const $CopyWithPlaceholder()
           ? _value.lastName
           // ignore: cast_nullable_to_non_nullable
           : lastName as String?,
+      permissions: permissions == const $CopyWithPlaceholder()
+          ? _value.permissions
+          // ignore: cast_nullable_to_non_nullable
+          : permissions as List<String>?,
       phone: phone == const $CopyWithPlaceholder()
           ? _value.phone
           // ignore: cast_nullable_to_non_nullable
@@ -133,18 +137,14 @@ class _$AuthResponseCWProxyImpl implements _$AuthResponseCWProxy {
           ? _value.role
           // ignore: cast_nullable_to_non_nullable
           : role as AuthResponseRoleEnum?,
-      dealerId: dealerId == const $CopyWithPlaceholder()
-          ? _value.dealerId
+      token: token == const $CopyWithPlaceholder()
+          ? _value.token
           // ignore: cast_nullable_to_non_nullable
-          : dealerId as int?,
-      isSuperAdmin: isSuperAdmin == const $CopyWithPlaceholder()
-          ? _value.isSuperAdmin
+          : token as String?,
+      userId: userId == const $CopyWithPlaceholder()
+          ? _value.userId
           // ignore: cast_nullable_to_non_nullable
-          : isSuperAdmin as bool?,
-      permissions: permissions == const $CopyWithPlaceholder()
-          ? _value.permissions
-          // ignore: cast_nullable_to_non_nullable
-          : permissions as List<String>?,
+          : userId as int?,
     );
   }
 }
@@ -162,38 +162,38 @@ extension $AuthResponseCopyWith on AuthResponse {
 AuthResponse _$AuthResponseFromJson(Map<String, dynamic> json) =>
     $checkedCreate('AuthResponse', json, ($checkedConvert) {
       final val = AuthResponse(
-        token: $checkedConvert('token', (v) => v as String?),
-        userId: $checkedConvert('userId', (v) => (v as num?)?.toInt()),
+        dealerId: $checkedConvert('dealerId', (v) => (v as num?)?.toInt()),
         email: $checkedConvert('email', (v) => v as String?),
         firstName: $checkedConvert('firstName', (v) => v as String?),
+        isSuperAdmin: $checkedConvert('isSuperAdmin', (v) => v as bool?),
         lastName: $checkedConvert('lastName', (v) => v as String?),
+        permissions: $checkedConvert(
+          'permissions',
+          (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+        ),
         phone: $checkedConvert('phone', (v) => v as String?),
         role: $checkedConvert(
           'role',
           (v) => $enumDecodeNullable(_$AuthResponseRoleEnumEnumMap, v),
         ),
-        dealerId: $checkedConvert('dealerId', (v) => (v as num?)?.toInt()),
-        isSuperAdmin: $checkedConvert('isSuperAdmin', (v) => v as bool?),
-        permissions: $checkedConvert(
-          'permissions',
-          (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
-        ),
+        token: $checkedConvert('token', (v) => v as String?),
+        userId: $checkedConvert('userId', (v) => (v as num?)?.toInt()),
       );
       return val;
     });
 
 Map<String, dynamic> _$AuthResponseToJson(AuthResponse instance) =>
     <String, dynamic>{
-      'token': ?instance.token,
-      'userId': ?instance.userId,
+      'dealerId': ?instance.dealerId,
       'email': ?instance.email,
       'firstName': ?instance.firstName,
+      'isSuperAdmin': ?instance.isSuperAdmin,
       'lastName': ?instance.lastName,
+      'permissions': ?instance.permissions,
       'phone': ?instance.phone,
       'role': ?_$AuthResponseRoleEnumEnumMap[instance.role],
-      'dealerId': ?instance.dealerId,
-      'isSuperAdmin': ?instance.isSuperAdmin,
-      'permissions': ?instance.permissions,
+      'token': ?instance.token,
+      'userId': ?instance.userId,
     };
 
 const _$AuthResponseRoleEnumEnumMap = {

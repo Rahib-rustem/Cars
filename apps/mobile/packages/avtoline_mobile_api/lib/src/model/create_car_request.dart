@@ -19,169 +19,108 @@ part 'create_car_request.g.dart';
 class CreateCarRequest {
   /// Returns a new [CreateCarRequest] instance.
   CreateCarRequest({
-    required this.make,
+    this.availableByOrder,
 
-    required this.model,
-
-    required this.year,
-
-    required this.price,
-
-    this.priceCurrency,
-
-    required this.mileage,
-
-    this.mileageUnit,
-
-    required this.color,
-
-    required this.fuelType,
-
-    required this.transmission,
-
-    required this.condition,
+    this.barterPossible,
 
     this.bodyType,
 
-    this.engineSize,
+    required this.color,
 
-    this.horsepower,
+    required this.condition,
 
-    this.doors,
-
-    this.seats,
-
-    this.generationId,
-
-    this.modificationId,
-
-    this.drivetrain,
-
-    this.marketId,
-
-    this.extras,
-
-    this.description,
-
-    this.vin,
-
-    this.location,
-
-    this.country,
+    this.contactEmail,
 
     required this.contactName,
 
     required this.contactPhone,
 
-    this.contactEmail,
-
-    this.isOfficial,
-
-    this.hasShowroom,
-
-    this.vinVerified,
-
-    this.availableByOrder,
-
-    this.customsIncluded,
+    this.country,
 
     this.creditAvailable,
 
     this.creditRate,
 
-    this.barterPossible,
+    this.customsIncluded,
 
-    this.hasHit,
+    this.description,
 
-    this.painted,
+    this.doors,
+
+    this.drivetrain,
+
+    this.engineSize,
+
+    this.extras,
 
     this.forParts,
 
+    required this.fuelType,
+
+    this.generationId,
+
+    this.hasHit,
+
+    this.hasShowroom,
+
+    this.horsepower,
+
+    this.imageDimensions,
+
     required this.imageUrls,
+
+    this.isOfficial,
+
+    this.location,
+
+    required this.make,
+
+    this.marketId,
+
+    required this.mileage,
+
+    this.mileageUnit,
+
+    required this.model,
+
+    this.modificationId,
+
+    this.painted,
+
+    required this.price,
+
+    this.priceCurrency,
+
+    this.seats,
+
+    required this.transmission,
 
     this.videoUrl,
 
-    this.imageDimensions,
+    this.vin,
+
+    this.vinVerified,
+
+    required this.year,
   });
 
-  @JsonKey(name: r'make', required: true, includeIfNull: false)
-  final String make;
+  @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
+  final bool? availableByOrder;
 
-  @JsonKey(name: r'model', required: true, includeIfNull: false)
-  final String model;
-
-  // minimum: 1900
-  // maximum: 2030
-  @JsonKey(name: r'year', required: true, includeIfNull: false)
-  final int year;
-
-  // minimum: 0.01
-  @JsonKey(name: r'price', required: true, includeIfNull: false)
-  final num price;
-
-  @JsonKey(name: r'priceCurrency', required: false, includeIfNull: false)
-  final CreateCarRequestPriceCurrencyEnum? priceCurrency;
-
-  // minimum: 0
-  @JsonKey(name: r'mileage', required: true, includeIfNull: false)
-  final int mileage;
-
-  @JsonKey(name: r'mileageUnit', required: false, includeIfNull: false)
-  final CreateCarRequestMileageUnitEnum? mileageUnit;
-
-  @JsonKey(name: r'color', required: true, includeIfNull: false)
-  final String color;
-
-  @JsonKey(name: r'fuelType', required: true, includeIfNull: false)
-  final CreateCarRequestFuelTypeEnum fuelType;
-
-  @JsonKey(name: r'transmission', required: true, includeIfNull: false)
-  final CreateCarRequestTransmissionEnum transmission;
-
-  @JsonKey(name: r'condition', required: true, includeIfNull: false)
-  final CreateCarRequestConditionEnum condition;
+  @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
+  final bool? barterPossible;
 
   @JsonKey(name: r'bodyType', required: false, includeIfNull: false)
   final String? bodyType;
 
-  @JsonKey(name: r'engineSize', required: false, includeIfNull: false)
-  final int? engineSize;
+  @JsonKey(name: r'color', required: true, includeIfNull: false)
+  final String color;
 
-  @JsonKey(name: r'horsepower', required: false, includeIfNull: false)
-  final int? horsepower;
+  @JsonKey(name: r'condition', required: true, includeIfNull: false)
+  final CreateCarRequestConditionEnum condition;
 
-  @JsonKey(name: r'doors', required: false, includeIfNull: false)
-  final int? doors;
-
-  @JsonKey(name: r'seats', required: false, includeIfNull: false)
-  final int? seats;
-
-  @JsonKey(name: r'generationId', required: false, includeIfNull: false)
-  final String? generationId;
-
-  @JsonKey(name: r'modificationId', required: false, includeIfNull: false)
-  final String? modificationId;
-
-  @JsonKey(name: r'drivetrain', required: false, includeIfNull: false)
-  final String? drivetrain;
-
-  @JsonKey(name: r'marketId', required: false, includeIfNull: false)
-  final String? marketId;
-
-  @JsonKey(name: r'extras', required: false, includeIfNull: false)
-  final List<String>? extras;
-
-  @JsonKey(name: r'description', required: false, includeIfNull: false)
-  final String? description;
-
-  @JsonKey(name: r'vin', required: false, includeIfNull: false)
-  final String? vin;
-
-  @JsonKey(name: r'location', required: false, includeIfNull: false)
-  final String? location;
-
-  @JsonKey(name: r'country', required: false, includeIfNull: false)
-  final String? country;
+  @JsonKey(name: r'contactEmail', required: false, includeIfNull: false)
+  final String? contactEmail;
 
   @JsonKey(name: r'contactName', required: true, includeIfNull: false)
   final String contactName;
@@ -189,23 +128,8 @@ class CreateCarRequest {
   @JsonKey(name: r'contactPhone', required: true, includeIfNull: false)
   final String contactPhone;
 
-  @JsonKey(name: r'contactEmail', required: false, includeIfNull: false)
-  final String? contactEmail;
-
-  @JsonKey(name: r'isOfficial', required: false, includeIfNull: false)
-  final bool? isOfficial;
-
-  @JsonKey(name: r'hasShowroom', required: false, includeIfNull: false)
-  final bool? hasShowroom;
-
-  @JsonKey(name: r'vinVerified', required: false, includeIfNull: false)
-  final bool? vinVerified;
-
-  @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
-  final bool? availableByOrder;
-
-  @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
-  final bool? customsIncluded;
+  @JsonKey(name: r'country', required: false, includeIfNull: false)
+  final String? country;
 
   @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
   final bool? creditAvailable;
@@ -215,118 +139,194 @@ class CreateCarRequest {
   @JsonKey(name: r'creditRate', required: false, includeIfNull: false)
   final num? creditRate;
 
-  @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
-  final bool? barterPossible;
+  @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
+  final bool? customsIncluded;
 
-  @JsonKey(name: r'hasHit', required: false, includeIfNull: false)
-  final bool? hasHit;
+  @JsonKey(name: r'description', required: false, includeIfNull: false)
+  final String? description;
 
-  @JsonKey(name: r'painted', required: false, includeIfNull: false)
-  final bool? painted;
+  @JsonKey(name: r'doors', required: false, includeIfNull: false)
+  final int? doors;
+
+  @JsonKey(name: r'drivetrain', required: false, includeIfNull: false)
+  final String? drivetrain;
+
+  @JsonKey(name: r'engineSize', required: false, includeIfNull: false)
+  final int? engineSize;
+
+  @JsonKey(name: r'extras', required: false, includeIfNull: false)
+  final List<String>? extras;
 
   @JsonKey(name: r'forParts', required: false, includeIfNull: false)
   final bool? forParts;
 
+  @JsonKey(name: r'fuelType', required: true, includeIfNull: false)
+  final CreateCarRequestFuelTypeEnum fuelType;
+
+  @JsonKey(name: r'generationId', required: false, includeIfNull: false)
+  final String? generationId;
+
+  @JsonKey(name: r'hasHit', required: false, includeIfNull: false)
+  final bool? hasHit;
+
+  @JsonKey(name: r'hasShowroom', required: false, includeIfNull: false)
+  final bool? hasShowroom;
+
+  @JsonKey(name: r'horsepower', required: false, includeIfNull: false)
+  final int? horsepower;
+
+  @JsonKey(name: r'imageDimensions', required: false, includeIfNull: false)
+  final List<ImageDimension>? imageDimensions;
+
   @JsonKey(name: r'imageUrls', required: true, includeIfNull: false)
   final List<String> imageUrls;
+
+  @JsonKey(name: r'isOfficial', required: false, includeIfNull: false)
+  final bool? isOfficial;
+
+  @JsonKey(name: r'location', required: false, includeIfNull: false)
+  final String? location;
+
+  @JsonKey(name: r'make', required: true, includeIfNull: false)
+  final String make;
+
+  @JsonKey(name: r'marketId', required: false, includeIfNull: false)
+  final String? marketId;
+
+  // minimum: 0
+  @JsonKey(name: r'mileage', required: true, includeIfNull: false)
+  final int mileage;
+
+  @JsonKey(name: r'mileageUnit', required: false, includeIfNull: false)
+  final CreateCarRequestMileageUnitEnum? mileageUnit;
+
+  @JsonKey(name: r'model', required: true, includeIfNull: false)
+  final String model;
+
+  @JsonKey(name: r'modificationId', required: false, includeIfNull: false)
+  final String? modificationId;
+
+  @JsonKey(name: r'painted', required: false, includeIfNull: false)
+  final bool? painted;
+
+  // minimum: 0.01
+  @JsonKey(name: r'price', required: true, includeIfNull: false)
+  final num price;
+
+  @JsonKey(name: r'priceCurrency', required: false, includeIfNull: false)
+  final CreateCarRequestPriceCurrencyEnum? priceCurrency;
+
+  @JsonKey(name: r'seats', required: false, includeIfNull: false)
+  final int? seats;
+
+  @JsonKey(name: r'transmission', required: true, includeIfNull: false)
+  final CreateCarRequestTransmissionEnum transmission;
 
   @JsonKey(name: r'videoUrl', required: false, includeIfNull: false)
   final String? videoUrl;
 
-  @JsonKey(name: r'imageDimensions', required: false, includeIfNull: false)
-  final List<ImageDimension>? imageDimensions;
+  @JsonKey(name: r'vin', required: false, includeIfNull: false)
+  final String? vin;
+
+  @JsonKey(name: r'vinVerified', required: false, includeIfNull: false)
+  final bool? vinVerified;
+
+  // minimum: 1900
+  // maximum: 2030
+  @JsonKey(name: r'year', required: true, includeIfNull: false)
+  final int year;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is CreateCarRequest &&
-          other.make == make &&
-          other.model == model &&
-          other.year == year &&
-          other.price == price &&
-          other.priceCurrency == priceCurrency &&
-          other.mileage == mileage &&
-          other.mileageUnit == mileageUnit &&
-          other.color == color &&
-          other.fuelType == fuelType &&
-          other.transmission == transmission &&
-          other.condition == condition &&
+          other.availableByOrder == availableByOrder &&
+          other.barterPossible == barterPossible &&
           other.bodyType == bodyType &&
-          other.engineSize == engineSize &&
-          other.horsepower == horsepower &&
-          other.doors == doors &&
-          other.seats == seats &&
-          other.generationId == generationId &&
-          other.modificationId == modificationId &&
-          other.drivetrain == drivetrain &&
-          other.marketId == marketId &&
-          other.extras == extras &&
-          other.description == description &&
-          other.vin == vin &&
-          other.location == location &&
-          other.country == country &&
+          other.color == color &&
+          other.condition == condition &&
+          other.contactEmail == contactEmail &&
           other.contactName == contactName &&
           other.contactPhone == contactPhone &&
-          other.contactEmail == contactEmail &&
-          other.isOfficial == isOfficial &&
-          other.hasShowroom == hasShowroom &&
-          other.vinVerified == vinVerified &&
-          other.availableByOrder == availableByOrder &&
-          other.customsIncluded == customsIncluded &&
+          other.country == country &&
           other.creditAvailable == creditAvailable &&
           other.creditRate == creditRate &&
-          other.barterPossible == barterPossible &&
-          other.hasHit == hasHit &&
-          other.painted == painted &&
+          other.customsIncluded == customsIncluded &&
+          other.description == description &&
+          other.doors == doors &&
+          other.drivetrain == drivetrain &&
+          other.engineSize == engineSize &&
+          other.extras == extras &&
           other.forParts == forParts &&
+          other.fuelType == fuelType &&
+          other.generationId == generationId &&
+          other.hasHit == hasHit &&
+          other.hasShowroom == hasShowroom &&
+          other.horsepower == horsepower &&
+          other.imageDimensions == imageDimensions &&
           other.imageUrls == imageUrls &&
+          other.isOfficial == isOfficial &&
+          other.location == location &&
+          other.make == make &&
+          other.marketId == marketId &&
+          other.mileage == mileage &&
+          other.mileageUnit == mileageUnit &&
+          other.model == model &&
+          other.modificationId == modificationId &&
+          other.painted == painted &&
+          other.price == price &&
+          other.priceCurrency == priceCurrency &&
+          other.seats == seats &&
+          other.transmission == transmission &&
           other.videoUrl == videoUrl &&
-          other.imageDimensions == imageDimensions;
+          other.vin == vin &&
+          other.vinVerified == vinVerified &&
+          other.year == year;
 
   @override
   int get hashCode =>
-      make.hashCode +
-      model.hashCode +
-      year.hashCode +
-      price.hashCode +
-      priceCurrency.hashCode +
-      mileage.hashCode +
-      mileageUnit.hashCode +
-      color.hashCode +
-      fuelType.hashCode +
-      transmission.hashCode +
-      condition.hashCode +
+      availableByOrder.hashCode +
+      barterPossible.hashCode +
       bodyType.hashCode +
-      engineSize.hashCode +
-      horsepower.hashCode +
-      doors.hashCode +
-      seats.hashCode +
-      generationId.hashCode +
-      modificationId.hashCode +
-      drivetrain.hashCode +
-      marketId.hashCode +
-      extras.hashCode +
-      description.hashCode +
-      vin.hashCode +
-      location.hashCode +
-      country.hashCode +
+      color.hashCode +
+      condition.hashCode +
+      contactEmail.hashCode +
       contactName.hashCode +
       contactPhone.hashCode +
-      contactEmail.hashCode +
-      isOfficial.hashCode +
-      hasShowroom.hashCode +
-      vinVerified.hashCode +
-      availableByOrder.hashCode +
-      customsIncluded.hashCode +
+      country.hashCode +
       creditAvailable.hashCode +
       creditRate.hashCode +
-      barterPossible.hashCode +
-      hasHit.hashCode +
-      painted.hashCode +
+      customsIncluded.hashCode +
+      description.hashCode +
+      doors.hashCode +
+      drivetrain.hashCode +
+      engineSize.hashCode +
+      extras.hashCode +
       forParts.hashCode +
+      fuelType.hashCode +
+      generationId.hashCode +
+      hasHit.hashCode +
+      hasShowroom.hashCode +
+      horsepower.hashCode +
+      imageDimensions.hashCode +
       imageUrls.hashCode +
+      isOfficial.hashCode +
+      location.hashCode +
+      make.hashCode +
+      marketId.hashCode +
+      mileage.hashCode +
+      mileageUnit.hashCode +
+      model.hashCode +
+      modificationId.hashCode +
+      painted.hashCode +
+      price.hashCode +
+      priceCurrency.hashCode +
+      seats.hashCode +
+      transmission.hashCode +
       videoUrl.hashCode +
-      imageDimensions.hashCode;
+      vin.hashCode +
+      vinVerified.hashCode +
+      year.hashCode;
 
   factory CreateCarRequest.fromJson(Map<String, dynamic> json) =>
       _$CreateCarRequestFromJson(json);
@@ -339,29 +339,15 @@ class CreateCarRequest {
   }
 }
 
-enum CreateCarRequestPriceCurrencyEnum {
-  @JsonValue(r'AZN')
-  AZN(r'AZN'),
-  @JsonValue(r'USD')
-  USD(r'USD'),
-  @JsonValue(r'EUR')
-  EUR(r'EUR');
+enum CreateCarRequestConditionEnum {
+  @JsonValue(r'NEW')
+  NEW(r'NEW'),
+  @JsonValue(r'USED')
+  USED(r'USED'),
+  @JsonValue(r'CERTIFIED_PRE_OWNED')
+  CERTIFIED_PRE_OWNED(r'CERTIFIED_PRE_OWNED');
 
-  const CreateCarRequestPriceCurrencyEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
-}
-
-enum CreateCarRequestMileageUnitEnum {
-  @JsonValue(r'km')
-  km(r'km'),
-  @JsonValue(r'mi')
-  mi(r'mi');
-
-  const CreateCarRequestMileageUnitEnum(this.value);
+  const CreateCarRequestConditionEnum(this.value);
 
   final String value;
 
@@ -393,6 +379,36 @@ enum CreateCarRequestFuelTypeEnum {
   String toString() => value;
 }
 
+enum CreateCarRequestMileageUnitEnum {
+  @JsonValue(r'km')
+  km(r'km'),
+  @JsonValue(r'mi')
+  mi(r'mi');
+
+  const CreateCarRequestMileageUnitEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
+enum CreateCarRequestPriceCurrencyEnum {
+  @JsonValue(r'AZN')
+  AZN(r'AZN'),
+  @JsonValue(r'USD')
+  USD(r'USD'),
+  @JsonValue(r'EUR')
+  EUR(r'EUR');
+
+  const CreateCarRequestPriceCurrencyEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
 enum CreateCarRequestTransmissionEnum {
   @JsonValue(r'MANUAL')
   MANUAL(r'MANUAL'),
@@ -404,22 +420,6 @@ enum CreateCarRequestTransmissionEnum {
   CVT(r'CVT');
 
   const CreateCarRequestTransmissionEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
-}
-
-enum CreateCarRequestConditionEnum {
-  @JsonValue(r'NEW')
-  NEW(r'NEW'),
-  @JsonValue(r'USED')
-  USED(r'USED'),
-  @JsonValue(r'CERTIFIED_PRE_OWNED')
-  CERTIFIED_PRE_OWNED(r'CERTIFIED_PRE_OWNED');
-
-  const CreateCarRequestConditionEnum(this.value);
 
   final String value;
 

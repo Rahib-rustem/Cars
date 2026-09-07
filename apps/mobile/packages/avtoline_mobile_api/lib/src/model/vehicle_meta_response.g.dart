@@ -11,25 +11,25 @@ abstract class _$VehicleMetaResponseCWProxy {
 
   VehicleMetaResponse colors(List<VehicleColorResponse>? colors);
 
-  VehicleMetaResponse years(List<int>? years);
-
   VehicleMetaResponse engineVolumes(List<int>? engineVolumes);
 
-  VehicleMetaResponse fuelTypes(List<VehicleFuelTypeResponse>? fuelTypes);
+  VehicleMetaResponse extras(List<VehicleOptionResponse>? extras);
 
-  VehicleMetaResponse transmissions(List<VehicleOptionResponse>? transmissions);
+  VehicleMetaResponse fetchedAt(String? fetchedAt);
+
+  VehicleMetaResponse fuelTypes(List<VehicleFuelTypeResponse>? fuelTypes);
 
   VehicleMetaResponse gears(List<VehicleOptionResponse>? gears);
 
   VehicleMetaResponse markets(List<VehicleOptionResponse>? markets);
 
-  VehicleMetaResponse extras(List<VehicleOptionResponse>? extras);
-
   VehicleMetaResponse seats(List<VehicleOptionResponse>? seats);
 
   VehicleMetaResponse source_(String? source_);
 
-  VehicleMetaResponse fetchedAt(String? fetchedAt);
+  VehicleMetaResponse transmissions(List<VehicleOptionResponse>? transmissions);
+
+  VehicleMetaResponse years(List<int>? years);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `VehicleMetaResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -40,16 +40,16 @@ abstract class _$VehicleMetaResponseCWProxy {
   VehicleMetaResponse call({
     List<VehicleOptionResponse>? categories,
     List<VehicleColorResponse>? colors,
-    List<int>? years,
     List<int>? engineVolumes,
+    List<VehicleOptionResponse>? extras,
+    String? fetchedAt,
     List<VehicleFuelTypeResponse>? fuelTypes,
-    List<VehicleOptionResponse>? transmissions,
     List<VehicleOptionResponse>? gears,
     List<VehicleOptionResponse>? markets,
-    List<VehicleOptionResponse>? extras,
     List<VehicleOptionResponse>? seats,
     String? source_,
-    String? fetchedAt,
+    List<VehicleOptionResponse>? transmissions,
+    List<int>? years,
   });
 }
 
@@ -68,20 +68,20 @@ class _$VehicleMetaResponseCWProxyImpl implements _$VehicleMetaResponseCWProxy {
       this(colors: colors);
 
   @override
-  VehicleMetaResponse years(List<int>? years) => this(years: years);
-
-  @override
   VehicleMetaResponse engineVolumes(List<int>? engineVolumes) =>
       this(engineVolumes: engineVolumes);
 
   @override
-  VehicleMetaResponse fuelTypes(List<VehicleFuelTypeResponse>? fuelTypes) =>
-      this(fuelTypes: fuelTypes);
+  VehicleMetaResponse extras(List<VehicleOptionResponse>? extras) =>
+      this(extras: extras);
 
   @override
-  VehicleMetaResponse transmissions(
-    List<VehicleOptionResponse>? transmissions,
-  ) => this(transmissions: transmissions);
+  VehicleMetaResponse fetchedAt(String? fetchedAt) =>
+      this(fetchedAt: fetchedAt);
+
+  @override
+  VehicleMetaResponse fuelTypes(List<VehicleFuelTypeResponse>? fuelTypes) =>
+      this(fuelTypes: fuelTypes);
 
   @override
   VehicleMetaResponse gears(List<VehicleOptionResponse>? gears) =>
@@ -92,10 +92,6 @@ class _$VehicleMetaResponseCWProxyImpl implements _$VehicleMetaResponseCWProxy {
       this(markets: markets);
 
   @override
-  VehicleMetaResponse extras(List<VehicleOptionResponse>? extras) =>
-      this(extras: extras);
-
-  @override
   VehicleMetaResponse seats(List<VehicleOptionResponse>? seats) =>
       this(seats: seats);
 
@@ -103,8 +99,12 @@ class _$VehicleMetaResponseCWProxyImpl implements _$VehicleMetaResponseCWProxy {
   VehicleMetaResponse source_(String? source_) => this(source_: source_);
 
   @override
-  VehicleMetaResponse fetchedAt(String? fetchedAt) =>
-      this(fetchedAt: fetchedAt);
+  VehicleMetaResponse transmissions(
+    List<VehicleOptionResponse>? transmissions,
+  ) => this(transmissions: transmissions);
+
+  @override
+  VehicleMetaResponse years(List<int>? years) => this(years: years);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `VehicleMetaResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -116,16 +116,16 @@ class _$VehicleMetaResponseCWProxyImpl implements _$VehicleMetaResponseCWProxy {
   VehicleMetaResponse call({
     Object? categories = const $CopyWithPlaceholder(),
     Object? colors = const $CopyWithPlaceholder(),
-    Object? years = const $CopyWithPlaceholder(),
     Object? engineVolumes = const $CopyWithPlaceholder(),
+    Object? extras = const $CopyWithPlaceholder(),
+    Object? fetchedAt = const $CopyWithPlaceholder(),
     Object? fuelTypes = const $CopyWithPlaceholder(),
-    Object? transmissions = const $CopyWithPlaceholder(),
     Object? gears = const $CopyWithPlaceholder(),
     Object? markets = const $CopyWithPlaceholder(),
-    Object? extras = const $CopyWithPlaceholder(),
     Object? seats = const $CopyWithPlaceholder(),
     Object? source_ = const $CopyWithPlaceholder(),
-    Object? fetchedAt = const $CopyWithPlaceholder(),
+    Object? transmissions = const $CopyWithPlaceholder(),
+    Object? years = const $CopyWithPlaceholder(),
   }) {
     return VehicleMetaResponse(
       categories: categories == const $CopyWithPlaceholder()
@@ -136,22 +136,22 @@ class _$VehicleMetaResponseCWProxyImpl implements _$VehicleMetaResponseCWProxy {
           ? _value.colors
           // ignore: cast_nullable_to_non_nullable
           : colors as List<VehicleColorResponse>?,
-      years: years == const $CopyWithPlaceholder()
-          ? _value.years
-          // ignore: cast_nullable_to_non_nullable
-          : years as List<int>?,
       engineVolumes: engineVolumes == const $CopyWithPlaceholder()
           ? _value.engineVolumes
           // ignore: cast_nullable_to_non_nullable
           : engineVolumes as List<int>?,
+      extras: extras == const $CopyWithPlaceholder()
+          ? _value.extras
+          // ignore: cast_nullable_to_non_nullable
+          : extras as List<VehicleOptionResponse>?,
+      fetchedAt: fetchedAt == const $CopyWithPlaceholder()
+          ? _value.fetchedAt
+          // ignore: cast_nullable_to_non_nullable
+          : fetchedAt as String?,
       fuelTypes: fuelTypes == const $CopyWithPlaceholder()
           ? _value.fuelTypes
           // ignore: cast_nullable_to_non_nullable
           : fuelTypes as List<VehicleFuelTypeResponse>?,
-      transmissions: transmissions == const $CopyWithPlaceholder()
-          ? _value.transmissions
-          // ignore: cast_nullable_to_non_nullable
-          : transmissions as List<VehicleOptionResponse>?,
       gears: gears == const $CopyWithPlaceholder()
           ? _value.gears
           // ignore: cast_nullable_to_non_nullable
@@ -160,10 +160,6 @@ class _$VehicleMetaResponseCWProxyImpl implements _$VehicleMetaResponseCWProxy {
           ? _value.markets
           // ignore: cast_nullable_to_non_nullable
           : markets as List<VehicleOptionResponse>?,
-      extras: extras == const $CopyWithPlaceholder()
-          ? _value.extras
-          // ignore: cast_nullable_to_non_nullable
-          : extras as List<VehicleOptionResponse>?,
       seats: seats == const $CopyWithPlaceholder()
           ? _value.seats
           // ignore: cast_nullable_to_non_nullable
@@ -172,10 +168,14 @@ class _$VehicleMetaResponseCWProxyImpl implements _$VehicleMetaResponseCWProxy {
           ? _value.source_
           // ignore: cast_nullable_to_non_nullable
           : source_ as String?,
-      fetchedAt: fetchedAt == const $CopyWithPlaceholder()
-          ? _value.fetchedAt
+      transmissions: transmissions == const $CopyWithPlaceholder()
+          ? _value.transmissions
           // ignore: cast_nullable_to_non_nullable
-          : fetchedAt as String?,
+          : transmissions as List<VehicleOptionResponse>?,
+      years: years == const $CopyWithPlaceholder()
+          ? _value.years
+          // ignore: cast_nullable_to_non_nullable
+          : years as List<int>?,
     );
   }
 }
@@ -211,29 +211,26 @@ VehicleMetaResponse _$VehicleMetaResponseFromJson(Map<String, dynamic> json) =>
               )
               .toList(),
         ),
-        years: $checkedConvert(
-          'years',
-          (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
-        ),
         engineVolumes: $checkedConvert(
           'engineVolumes',
           (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
         ),
+        extras: $checkedConvert(
+          'extras',
+          (v) => (v as List<dynamic>?)
+              ?.map(
+                (e) =>
+                    VehicleOptionResponse.fromJson(e as Map<String, dynamic>),
+              )
+              .toList(),
+        ),
+        fetchedAt: $checkedConvert('fetchedAt', (v) => v as String?),
         fuelTypes: $checkedConvert(
           'fuelTypes',
           (v) => (v as List<dynamic>?)
               ?.map(
                 (e) =>
                     VehicleFuelTypeResponse.fromJson(e as Map<String, dynamic>),
-              )
-              .toList(),
-        ),
-        transmissions: $checkedConvert(
-          'transmissions',
-          (v) => (v as List<dynamic>?)
-              ?.map(
-                (e) =>
-                    VehicleOptionResponse.fromJson(e as Map<String, dynamic>),
               )
               .toList(),
         ),
@@ -255,15 +252,6 @@ VehicleMetaResponse _$VehicleMetaResponseFromJson(Map<String, dynamic> json) =>
               )
               .toList(),
         ),
-        extras: $checkedConvert(
-          'extras',
-          (v) => (v as List<dynamic>?)
-              ?.map(
-                (e) =>
-                    VehicleOptionResponse.fromJson(e as Map<String, dynamic>),
-              )
-              .toList(),
-        ),
         seats: $checkedConvert(
           'seats',
           (v) => (v as List<dynamic>?)
@@ -274,7 +262,19 @@ VehicleMetaResponse _$VehicleMetaResponseFromJson(Map<String, dynamic> json) =>
               .toList(),
         ),
         source_: $checkedConvert('source', (v) => v as String?),
-        fetchedAt: $checkedConvert('fetchedAt', (v) => v as String?),
+        transmissions: $checkedConvert(
+          'transmissions',
+          (v) => (v as List<dynamic>?)
+              ?.map(
+                (e) =>
+                    VehicleOptionResponse.fromJson(e as Map<String, dynamic>),
+              )
+              .toList(),
+        ),
+        years: $checkedConvert(
+          'years',
+          (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
+        ),
       );
       return val;
     }, fieldKeyMap: const {'source_': 'source'});
@@ -284,14 +284,14 @@ Map<String, dynamic> _$VehicleMetaResponseToJson(
 ) => <String, dynamic>{
   'categories': ?instance.categories?.map((e) => e.toJson()).toList(),
   'colors': ?instance.colors?.map((e) => e.toJson()).toList(),
-  'years': ?instance.years,
   'engineVolumes': ?instance.engineVolumes,
+  'extras': ?instance.extras?.map((e) => e.toJson()).toList(),
+  'fetchedAt': ?instance.fetchedAt,
   'fuelTypes': ?instance.fuelTypes?.map((e) => e.toJson()).toList(),
-  'transmissions': ?instance.transmissions?.map((e) => e.toJson()).toList(),
   'gears': ?instance.gears?.map((e) => e.toJson()).toList(),
   'markets': ?instance.markets?.map((e) => e.toJson()).toList(),
-  'extras': ?instance.extras?.map((e) => e.toJson()).toList(),
   'seats': ?instance.seats?.map((e) => e.toJson()).toList(),
   'source': ?instance.source_,
-  'fetchedAt': ?instance.fetchedAt,
+  'transmissions': ?instance.transmissions?.map((e) => e.toJson()).toList(),
+  'years': ?instance.years,
 };

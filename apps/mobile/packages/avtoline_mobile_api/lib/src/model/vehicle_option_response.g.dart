@@ -7,11 +7,11 @@ part of 'vehicle_option_response.dart';
 // **************************************************************************
 
 abstract class _$VehicleOptionResponseCWProxy {
+  VehicleOptionResponse iconUrl(String? iconUrl);
+
   VehicleOptionResponse id(String? id);
 
   VehicleOptionResponse name(String? name);
-
-  VehicleOptionResponse iconUrl(String? iconUrl);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `VehicleOptionResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -19,7 +19,7 @@ abstract class _$VehicleOptionResponseCWProxy {
   /// ```dart
   /// VehicleOptionResponse(...).copyWith(id: 12, name: "My name")
   /// ````
-  VehicleOptionResponse call({String? id, String? name, String? iconUrl});
+  VehicleOptionResponse call({String? iconUrl, String? id, String? name});
 }
 
 /// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfVehicleOptionResponse.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfVehicleOptionResponse.copyWith.fieldName(...)`
@@ -30,13 +30,13 @@ class _$VehicleOptionResponseCWProxyImpl
   final VehicleOptionResponse _value;
 
   @override
+  VehicleOptionResponse iconUrl(String? iconUrl) => this(iconUrl: iconUrl);
+
+  @override
   VehicleOptionResponse id(String? id) => this(id: id);
 
   @override
   VehicleOptionResponse name(String? name) => this(name: name);
-
-  @override
-  VehicleOptionResponse iconUrl(String? iconUrl) => this(iconUrl: iconUrl);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `VehicleOptionResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -46,11 +46,15 @@ class _$VehicleOptionResponseCWProxyImpl
   /// VehicleOptionResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   VehicleOptionResponse call({
+    Object? iconUrl = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
-    Object? iconUrl = const $CopyWithPlaceholder(),
   }) {
     return VehicleOptionResponse(
+      iconUrl: iconUrl == const $CopyWithPlaceholder()
+          ? _value.iconUrl
+          // ignore: cast_nullable_to_non_nullable
+          : iconUrl as String?,
       id: id == const $CopyWithPlaceholder()
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
@@ -59,10 +63,6 @@ class _$VehicleOptionResponseCWProxyImpl
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String?,
-      iconUrl: iconUrl == const $CopyWithPlaceholder()
-          ? _value.iconUrl
-          // ignore: cast_nullable_to_non_nullable
-          : iconUrl as String?,
     );
   }
 }
@@ -82,9 +82,9 @@ VehicleOptionResponse _$VehicleOptionResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('VehicleOptionResponse', json, ($checkedConvert) {
   final val = VehicleOptionResponse(
+    iconUrl: $checkedConvert('iconUrl', (v) => v as String?),
     id: $checkedConvert('id', (v) => v as String?),
     name: $checkedConvert('name', (v) => v as String?),
-    iconUrl: $checkedConvert('iconUrl', (v) => v as String?),
   );
   return val;
 });
@@ -92,7 +92,7 @@ VehicleOptionResponse _$VehicleOptionResponseFromJson(
 Map<String, dynamic> _$VehicleOptionResponseToJson(
   VehicleOptionResponse instance,
 ) => <String, dynamic>{
+  'iconUrl': ?instance.iconUrl,
   'id': ?instance.id,
   'name': ?instance.name,
-  'iconUrl': ?instance.iconUrl,
 };

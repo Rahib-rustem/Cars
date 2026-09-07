@@ -19,126 +19,126 @@ part 'inquiry_response.g.dart';
 class InquiryResponse {
   /// Returns a new [InquiryResponse] instance.
   InquiryResponse({
-    this.id,
-
-    this.message,
-
-    this.contactName,
-
-    this.contactEmail,
-
-    this.contactPhone,
-
-    this.read,
+    this.awaitingYourReply,
 
     this.canSend,
 
-    this.awaitingYourReply,
-
-    this.viewerRole,
-
     this.carId,
-
-    this.carTitle,
-
-    this.carSlug,
 
     this.carImageUrl,
 
+    this.carSlug,
+
+    this.carTitle,
+
+    this.contactEmail,
+
+    this.contactName,
+
+    this.contactPhone,
+
     this.createdAt,
+
+    this.id,
 
     this.lastMessageAt,
 
+    this.message,
+
     this.messages,
+
+    this.read,
+
+    this.viewerRole,
   });
-
-  @JsonKey(name: r'id', required: false, includeIfNull: false)
-  final int? id;
-
-  @JsonKey(name: r'message', required: false, includeIfNull: false)
-  final String? message;
-
-  @JsonKey(name: r'contactName', required: false, includeIfNull: false)
-  final String? contactName;
-
-  @JsonKey(name: r'contactEmail', required: false, includeIfNull: false)
-  final String? contactEmail;
-
-  @JsonKey(name: r'contactPhone', required: false, includeIfNull: false)
-  final String? contactPhone;
-
-  @JsonKey(name: r'read', required: false, includeIfNull: false)
-  final bool? read;
-
-  @JsonKey(name: r'canSend', required: false, includeIfNull: false)
-  final bool? canSend;
 
   @JsonKey(name: r'awaitingYourReply', required: false, includeIfNull: false)
   final bool? awaitingYourReply;
 
-  @JsonKey(name: r'viewerRole', required: false, includeIfNull: false)
-  final InquiryResponseViewerRoleEnum? viewerRole;
+  @JsonKey(name: r'canSend', required: false, includeIfNull: false)
+  final bool? canSend;
 
   @JsonKey(name: r'carId', required: false, includeIfNull: false)
   final int? carId;
 
-  @JsonKey(name: r'carTitle', required: false, includeIfNull: false)
-  final String? carTitle;
+  @JsonKey(name: r'carImageUrl', required: false, includeIfNull: false)
+  final String? carImageUrl;
 
   @JsonKey(name: r'carSlug', required: false, includeIfNull: false)
   final String? carSlug;
 
-  @JsonKey(name: r'carImageUrl', required: false, includeIfNull: false)
-  final String? carImageUrl;
+  @JsonKey(name: r'carTitle', required: false, includeIfNull: false)
+  final String? carTitle;
+
+  @JsonKey(name: r'contactEmail', required: false, includeIfNull: false)
+  final String? contactEmail;
+
+  @JsonKey(name: r'contactName', required: false, includeIfNull: false)
+  final String? contactName;
+
+  @JsonKey(name: r'contactPhone', required: false, includeIfNull: false)
+  final String? contactPhone;
 
   @JsonKey(name: r'createdAt', required: false, includeIfNull: false)
   final DateTime? createdAt;
 
+  @JsonKey(name: r'id', required: false, includeIfNull: false)
+  final int? id;
+
   @JsonKey(name: r'lastMessageAt', required: false, includeIfNull: false)
   final DateTime? lastMessageAt;
 
+  @JsonKey(name: r'message', required: false, includeIfNull: false)
+  final String? message;
+
   @JsonKey(name: r'messages', required: false, includeIfNull: false)
   final List<InquiryMessageResponse>? messages;
+
+  @JsonKey(name: r'read', required: false, includeIfNull: false)
+  final bool? read;
+
+  @JsonKey(name: r'viewerRole', required: false, includeIfNull: false)
+  final InquiryResponseViewerRoleEnum? viewerRole;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is InquiryResponse &&
-          other.id == id &&
-          other.message == message &&
-          other.contactName == contactName &&
-          other.contactEmail == contactEmail &&
-          other.contactPhone == contactPhone &&
-          other.read == read &&
-          other.canSend == canSend &&
           other.awaitingYourReply == awaitingYourReply &&
-          other.viewerRole == viewerRole &&
+          other.canSend == canSend &&
           other.carId == carId &&
-          other.carTitle == carTitle &&
-          other.carSlug == carSlug &&
           other.carImageUrl == carImageUrl &&
+          other.carSlug == carSlug &&
+          other.carTitle == carTitle &&
+          other.contactEmail == contactEmail &&
+          other.contactName == contactName &&
+          other.contactPhone == contactPhone &&
           other.createdAt == createdAt &&
+          other.id == id &&
           other.lastMessageAt == lastMessageAt &&
-          other.messages == messages;
+          other.message == message &&
+          other.messages == messages &&
+          other.read == read &&
+          other.viewerRole == viewerRole;
 
   @override
   int get hashCode =>
-      id.hashCode +
-      message.hashCode +
-      contactName.hashCode +
-      contactEmail.hashCode +
-      contactPhone.hashCode +
-      read.hashCode +
-      canSend.hashCode +
       awaitingYourReply.hashCode +
-      viewerRole.hashCode +
+      canSend.hashCode +
       carId.hashCode +
-      carTitle.hashCode +
-      carSlug.hashCode +
       carImageUrl.hashCode +
+      carSlug.hashCode +
+      carTitle.hashCode +
+      contactEmail.hashCode +
+      contactName.hashCode +
+      contactPhone.hashCode +
       createdAt.hashCode +
+      id.hashCode +
       lastMessageAt.hashCode +
-      messages.hashCode;
+      message.hashCode +
+      messages.hashCode +
+      read.hashCode +
+      viewerRole.hashCode;
 
   factory InquiryResponse.fromJson(Map<String, dynamic> json) =>
       _$InquiryResponseFromJson(json);

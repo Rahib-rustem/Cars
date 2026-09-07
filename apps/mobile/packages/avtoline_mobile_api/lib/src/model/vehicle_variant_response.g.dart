@@ -7,17 +7,17 @@ part of 'vehicle_variant_response.dart';
 // **************************************************************************
 
 abstract class _$VehicleVariantResponseCWProxy {
-  VehicleVariantResponse sourceFuelTypeId(String? sourceFuelTypeId);
-
-  VehicleVariantResponse sourceFuelTypeName(String? sourceFuelTypeName);
-
-  VehicleVariantResponse fuelType(String? fuelType);
+  VehicleVariantResponse batteryCapacity(double? batteryCapacity);
 
   VehicleVariantResponse engineVolume(int? engineVolume);
 
+  VehicleVariantResponse fuelType(String? fuelType);
+
   VehicleVariantResponse power(int? power);
 
-  VehicleVariantResponse batteryCapacity(double? batteryCapacity);
+  VehicleVariantResponse sourceFuelTypeId(String? sourceFuelTypeId);
+
+  VehicleVariantResponse sourceFuelTypeName(String? sourceFuelTypeName);
 
   VehicleVariantResponse sourceTransmissionId(String? sourceTransmissionId);
 
@@ -32,12 +32,12 @@ abstract class _$VehicleVariantResponseCWProxy {
   /// VehicleVariantResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   VehicleVariantResponse call({
+    double? batteryCapacity,
+    int? engineVolume,
+    String? fuelType,
+    int? power,
     String? sourceFuelTypeId,
     String? sourceFuelTypeName,
-    String? fuelType,
-    int? engineVolume,
-    int? power,
-    double? batteryCapacity,
     String? sourceTransmissionId,
     String? sourceTransmissionName,
     String? transmission,
@@ -52,26 +52,26 @@ class _$VehicleVariantResponseCWProxyImpl
   final VehicleVariantResponse _value;
 
   @override
-  VehicleVariantResponse sourceFuelTypeId(String? sourceFuelTypeId) =>
-      this(sourceFuelTypeId: sourceFuelTypeId);
-
-  @override
-  VehicleVariantResponse sourceFuelTypeName(String? sourceFuelTypeName) =>
-      this(sourceFuelTypeName: sourceFuelTypeName);
-
-  @override
-  VehicleVariantResponse fuelType(String? fuelType) => this(fuelType: fuelType);
+  VehicleVariantResponse batteryCapacity(double? batteryCapacity) =>
+      this(batteryCapacity: batteryCapacity);
 
   @override
   VehicleVariantResponse engineVolume(int? engineVolume) =>
       this(engineVolume: engineVolume);
 
   @override
+  VehicleVariantResponse fuelType(String? fuelType) => this(fuelType: fuelType);
+
+  @override
   VehicleVariantResponse power(int? power) => this(power: power);
 
   @override
-  VehicleVariantResponse batteryCapacity(double? batteryCapacity) =>
-      this(batteryCapacity: batteryCapacity);
+  VehicleVariantResponse sourceFuelTypeId(String? sourceFuelTypeId) =>
+      this(sourceFuelTypeId: sourceFuelTypeId);
+
+  @override
+  VehicleVariantResponse sourceFuelTypeName(String? sourceFuelTypeName) =>
+      this(sourceFuelTypeName: sourceFuelTypeName);
 
   @override
   VehicleVariantResponse sourceTransmissionId(String? sourceTransmissionId) =>
@@ -94,17 +94,33 @@ class _$VehicleVariantResponseCWProxyImpl
   /// VehicleVariantResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   VehicleVariantResponse call({
+    Object? batteryCapacity = const $CopyWithPlaceholder(),
+    Object? engineVolume = const $CopyWithPlaceholder(),
+    Object? fuelType = const $CopyWithPlaceholder(),
+    Object? power = const $CopyWithPlaceholder(),
     Object? sourceFuelTypeId = const $CopyWithPlaceholder(),
     Object? sourceFuelTypeName = const $CopyWithPlaceholder(),
-    Object? fuelType = const $CopyWithPlaceholder(),
-    Object? engineVolume = const $CopyWithPlaceholder(),
-    Object? power = const $CopyWithPlaceholder(),
-    Object? batteryCapacity = const $CopyWithPlaceholder(),
     Object? sourceTransmissionId = const $CopyWithPlaceholder(),
     Object? sourceTransmissionName = const $CopyWithPlaceholder(),
     Object? transmission = const $CopyWithPlaceholder(),
   }) {
     return VehicleVariantResponse(
+      batteryCapacity: batteryCapacity == const $CopyWithPlaceholder()
+          ? _value.batteryCapacity
+          // ignore: cast_nullable_to_non_nullable
+          : batteryCapacity as double?,
+      engineVolume: engineVolume == const $CopyWithPlaceholder()
+          ? _value.engineVolume
+          // ignore: cast_nullable_to_non_nullable
+          : engineVolume as int?,
+      fuelType: fuelType == const $CopyWithPlaceholder()
+          ? _value.fuelType
+          // ignore: cast_nullable_to_non_nullable
+          : fuelType as String?,
+      power: power == const $CopyWithPlaceholder()
+          ? _value.power
+          // ignore: cast_nullable_to_non_nullable
+          : power as int?,
       sourceFuelTypeId: sourceFuelTypeId == const $CopyWithPlaceholder()
           ? _value.sourceFuelTypeId
           // ignore: cast_nullable_to_non_nullable
@@ -113,22 +129,6 @@ class _$VehicleVariantResponseCWProxyImpl
           ? _value.sourceFuelTypeName
           // ignore: cast_nullable_to_non_nullable
           : sourceFuelTypeName as String?,
-      fuelType: fuelType == const $CopyWithPlaceholder()
-          ? _value.fuelType
-          // ignore: cast_nullable_to_non_nullable
-          : fuelType as String?,
-      engineVolume: engineVolume == const $CopyWithPlaceholder()
-          ? _value.engineVolume
-          // ignore: cast_nullable_to_non_nullable
-          : engineVolume as int?,
-      power: power == const $CopyWithPlaceholder()
-          ? _value.power
-          // ignore: cast_nullable_to_non_nullable
-          : power as int?,
-      batteryCapacity: batteryCapacity == const $CopyWithPlaceholder()
-          ? _value.batteryCapacity
-          // ignore: cast_nullable_to_non_nullable
-          : batteryCapacity as double?,
       sourceTransmissionId: sourceTransmissionId == const $CopyWithPlaceholder()
           ? _value.sourceTransmissionId
           // ignore: cast_nullable_to_non_nullable
@@ -161,17 +161,17 @@ VehicleVariantResponse _$VehicleVariantResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('VehicleVariantResponse', json, ($checkedConvert) {
   final val = VehicleVariantResponse(
+    batteryCapacity: $checkedConvert(
+      'batteryCapacity',
+      (v) => (v as num?)?.toDouble(),
+    ),
+    engineVolume: $checkedConvert('engineVolume', (v) => (v as num?)?.toInt()),
+    fuelType: $checkedConvert('fuelType', (v) => v as String?),
+    power: $checkedConvert('power', (v) => (v as num?)?.toInt()),
     sourceFuelTypeId: $checkedConvert('sourceFuelTypeId', (v) => v as String?),
     sourceFuelTypeName: $checkedConvert(
       'sourceFuelTypeName',
       (v) => v as String?,
-    ),
-    fuelType: $checkedConvert('fuelType', (v) => v as String?),
-    engineVolume: $checkedConvert('engineVolume', (v) => (v as num?)?.toInt()),
-    power: $checkedConvert('power', (v) => (v as num?)?.toInt()),
-    batteryCapacity: $checkedConvert(
-      'batteryCapacity',
-      (v) => (v as num?)?.toDouble(),
     ),
     sourceTransmissionId: $checkedConvert(
       'sourceTransmissionId',
@@ -189,12 +189,12 @@ VehicleVariantResponse _$VehicleVariantResponseFromJson(
 Map<String, dynamic> _$VehicleVariantResponseToJson(
   VehicleVariantResponse instance,
 ) => <String, dynamic>{
+  'batteryCapacity': ?instance.batteryCapacity,
+  'engineVolume': ?instance.engineVolume,
+  'fuelType': ?instance.fuelType,
+  'power': ?instance.power,
   'sourceFuelTypeId': ?instance.sourceFuelTypeId,
   'sourceFuelTypeName': ?instance.sourceFuelTypeName,
-  'fuelType': ?instance.fuelType,
-  'engineVolume': ?instance.engineVolume,
-  'power': ?instance.power,
-  'batteryCapacity': ?instance.batteryCapacity,
   'sourceTransmissionId': ?instance.sourceTransmissionId,
   'sourceTransmissionName': ?instance.sourceTransmissionName,
   'transmission': ?instance.transmission,

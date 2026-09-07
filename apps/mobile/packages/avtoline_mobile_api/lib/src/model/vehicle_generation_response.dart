@@ -22,15 +22,15 @@ class VehicleGenerationResponse {
 
     this.name,
 
-    this.yearsLabel,
+    this.photoUrl,
+
+    this.thumbnailUrl,
 
     this.yearFrom,
 
     this.yearTo,
 
-    this.photoUrl,
-
-    this.thumbnailUrl,
+    this.yearsLabel,
   });
 
   @JsonKey(name: r'id', required: false, includeIfNull: false)
@@ -39,8 +39,11 @@ class VehicleGenerationResponse {
   @JsonKey(name: r'name', required: false, includeIfNull: false)
   final String? name;
 
-  @JsonKey(name: r'yearsLabel', required: false, includeIfNull: false)
-  final String? yearsLabel;
+  @JsonKey(name: r'photoUrl', required: false, includeIfNull: false)
+  final String? photoUrl;
+
+  @JsonKey(name: r'thumbnailUrl', required: false, includeIfNull: false)
+  final String? thumbnailUrl;
 
   @JsonKey(name: r'yearFrom', required: false, includeIfNull: false)
   final int? yearFrom;
@@ -48,11 +51,8 @@ class VehicleGenerationResponse {
   @JsonKey(name: r'yearTo', required: false, includeIfNull: false)
   final int? yearTo;
 
-  @JsonKey(name: r'photoUrl', required: false, includeIfNull: false)
-  final String? photoUrl;
-
-  @JsonKey(name: r'thumbnailUrl', required: false, includeIfNull: false)
-  final String? thumbnailUrl;
+  @JsonKey(name: r'yearsLabel', required: false, includeIfNull: false)
+  final String? yearsLabel;
 
   @override
   bool operator ==(Object other) =>
@@ -60,21 +60,21 @@ class VehicleGenerationResponse {
       other is VehicleGenerationResponse &&
           other.id == id &&
           other.name == name &&
-          other.yearsLabel == yearsLabel &&
+          other.photoUrl == photoUrl &&
+          other.thumbnailUrl == thumbnailUrl &&
           other.yearFrom == yearFrom &&
           other.yearTo == yearTo &&
-          other.photoUrl == photoUrl &&
-          other.thumbnailUrl == thumbnailUrl;
+          other.yearsLabel == yearsLabel;
 
   @override
   int get hashCode =>
       id.hashCode +
       name.hashCode +
-      yearsLabel.hashCode +
+      photoUrl.hashCode +
+      thumbnailUrl.hashCode +
       yearFrom.hashCode +
       yearTo.hashCode +
-      photoUrl.hashCode +
-      thumbnailUrl.hashCode;
+      yearsLabel.hashCode;
 
   factory VehicleGenerationResponse.fromJson(Map<String, dynamic> json) =>
       _$VehicleGenerationResponseFromJson(json);

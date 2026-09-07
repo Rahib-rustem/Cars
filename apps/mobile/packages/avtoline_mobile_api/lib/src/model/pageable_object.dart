@@ -19,21 +19,21 @@ part 'pageable_object.g.dart';
 class PageableObject {
   /// Returns a new [PageableObject] instance.
   PageableObject({
-    this.paged,
+    this.offset,
 
     this.pageNumber,
 
     this.pageSize,
 
-    this.unpaged,
-
-    this.offset,
+    this.paged,
 
     this.sort,
+
+    this.unpaged,
   });
 
-  @JsonKey(name: r'paged', required: false, includeIfNull: false)
-  final bool? paged;
+  @JsonKey(name: r'offset', required: false, includeIfNull: false)
+  final int? offset;
 
   @JsonKey(name: r'pageNumber', required: false, includeIfNull: false)
   final int? pageNumber;
@@ -41,34 +41,34 @@ class PageableObject {
   @JsonKey(name: r'pageSize', required: false, includeIfNull: false)
   final int? pageSize;
 
-  @JsonKey(name: r'unpaged', required: false, includeIfNull: false)
-  final bool? unpaged;
-
-  @JsonKey(name: r'offset', required: false, includeIfNull: false)
-  final int? offset;
+  @JsonKey(name: r'paged', required: false, includeIfNull: false)
+  final bool? paged;
 
   @JsonKey(name: r'sort', required: false, includeIfNull: false)
   final SortObject? sort;
+
+  @JsonKey(name: r'unpaged', required: false, includeIfNull: false)
+  final bool? unpaged;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PageableObject &&
-          other.paged == paged &&
+          other.offset == offset &&
           other.pageNumber == pageNumber &&
           other.pageSize == pageSize &&
-          other.unpaged == unpaged &&
-          other.offset == offset &&
-          other.sort == sort;
+          other.paged == paged &&
+          other.sort == sort &&
+          other.unpaged == unpaged;
 
   @override
   int get hashCode =>
-      paged.hashCode +
+      offset.hashCode +
       pageNumber.hashCode +
       pageSize.hashCode +
-      unpaged.hashCode +
-      offset.hashCode +
-      sort.hashCode;
+      paged.hashCode +
+      sort.hashCode +
+      unpaged.hashCode;
 
   factory PageableObject.fromJson(Map<String, dynamic> json) =>
       _$PageableObjectFromJson(json);

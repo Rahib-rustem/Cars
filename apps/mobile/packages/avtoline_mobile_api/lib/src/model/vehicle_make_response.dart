@@ -20,11 +20,11 @@ class VehicleMakeResponse {
   VehicleMakeResponse({
     this.id,
 
-    this.name,
-
     this.logoUrl,
 
     this.modelCount,
+
+    this.name,
 
     this.popular,
   });
@@ -32,14 +32,14 @@ class VehicleMakeResponse {
   @JsonKey(name: r'id', required: false, includeIfNull: false)
   final String? id;
 
-  @JsonKey(name: r'name', required: false, includeIfNull: false)
-  final String? name;
-
   @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
   final String? logoUrl;
 
   @JsonKey(name: r'modelCount', required: false, includeIfNull: false)
   final int? modelCount;
+
+  @JsonKey(name: r'name', required: false, includeIfNull: false)
+  final String? name;
 
   @JsonKey(name: r'popular', required: false, includeIfNull: false)
   final bool? popular;
@@ -49,17 +49,17 @@ class VehicleMakeResponse {
       identical(this, other) ||
       other is VehicleMakeResponse &&
           other.id == id &&
-          other.name == name &&
           other.logoUrl == logoUrl &&
           other.modelCount == modelCount &&
+          other.name == name &&
           other.popular == popular;
 
   @override
   int get hashCode =>
       id.hashCode +
-      name.hashCode +
       logoUrl.hashCode +
       modelCount.hashCode +
+      name.hashCode +
       popular.hashCode;
 
   factory VehicleMakeResponse.fromJson(Map<String, dynamic> json) =>

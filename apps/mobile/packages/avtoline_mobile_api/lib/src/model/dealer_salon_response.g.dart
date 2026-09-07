@@ -7,11 +7,21 @@ part of 'dealer_salon_response.dart';
 // **************************************************************************
 
 abstract class _$DealerSalonResponseCWProxy {
+  DealerSalonResponse businessType(
+    DealerSalonResponseBusinessTypeEnum? businessType,
+  );
+
+  DealerSalonResponse canActivate(bool? canActivate);
+
+  DealerSalonResponse canDeactivate(bool? canDeactivate);
+
+  DealerSalonResponse canEdit(bool? canEdit);
+
+  DealerSalonResponse canSubmit(bool? canSubmit);
+
   DealerSalonResponse dealerId(int? dealerId);
 
-  DealerSalonResponse salonStatus(
-    DealerSalonResponseSalonStatusEnum? salonStatus,
-  );
+  DealerSalonResponse pending(SalonProfileData? pending);
 
   DealerSalonResponse profileChangeStatus(
     DealerSalonResponseProfileChangeStatusEnum? profileChangeStatus,
@@ -19,27 +29,17 @@ abstract class _$DealerSalonResponseCWProxy {
 
   DealerSalonResponse profileRejectReason(String? profileRejectReason);
 
-  DealerSalonResponse verified(bool? verified);
+  DealerSalonResponse published(SalonProfileData? published);
 
-  DealerSalonResponse tier(DealerSalonResponseTierEnum? tier);
-
-  DealerSalonResponse businessType(
-    DealerSalonResponseBusinessTypeEnum? businessType,
+  DealerSalonResponse salonStatus(
+    DealerSalonResponseSalonStatusEnum? salonStatus,
   );
 
   DealerSalonResponse slug(String? slug);
 
-  DealerSalonResponse published(SalonProfileData? published);
+  DealerSalonResponse tier(DealerSalonResponseTierEnum? tier);
 
-  DealerSalonResponse pending(SalonProfileData? pending);
-
-  DealerSalonResponse canActivate(bool? canActivate);
-
-  DealerSalonResponse canDeactivate(bool? canDeactivate);
-
-  DealerSalonResponse canSubmit(bool? canSubmit);
-
-  DealerSalonResponse canEdit(bool? canEdit);
+  DealerSalonResponse verified(bool? verified);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DealerSalonResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -48,20 +48,20 @@ abstract class _$DealerSalonResponseCWProxy {
   /// DealerSalonResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   DealerSalonResponse call({
-    int? dealerId,
-    DealerSalonResponseSalonStatusEnum? salonStatus,
-    DealerSalonResponseProfileChangeStatusEnum? profileChangeStatus,
-    String? profileRejectReason,
-    bool? verified,
-    DealerSalonResponseTierEnum? tier,
     DealerSalonResponseBusinessTypeEnum? businessType,
-    String? slug,
-    SalonProfileData? published,
-    SalonProfileData? pending,
     bool? canActivate,
     bool? canDeactivate,
-    bool? canSubmit,
     bool? canEdit,
+    bool? canSubmit,
+    int? dealerId,
+    SalonProfileData? pending,
+    DealerSalonResponseProfileChangeStatusEnum? profileChangeStatus,
+    String? profileRejectReason,
+    SalonProfileData? published,
+    DealerSalonResponseSalonStatusEnum? salonStatus,
+    String? slug,
+    DealerSalonResponseTierEnum? tier,
+    bool? verified,
   });
 }
 
@@ -72,12 +72,30 @@ class _$DealerSalonResponseCWProxyImpl implements _$DealerSalonResponseCWProxy {
   final DealerSalonResponse _value;
 
   @override
+  DealerSalonResponse businessType(
+    DealerSalonResponseBusinessTypeEnum? businessType,
+  ) => this(businessType: businessType);
+
+  @override
+  DealerSalonResponse canActivate(bool? canActivate) =>
+      this(canActivate: canActivate);
+
+  @override
+  DealerSalonResponse canDeactivate(bool? canDeactivate) =>
+      this(canDeactivate: canDeactivate);
+
+  @override
+  DealerSalonResponse canEdit(bool? canEdit) => this(canEdit: canEdit);
+
+  @override
+  DealerSalonResponse canSubmit(bool? canSubmit) => this(canSubmit: canSubmit);
+
+  @override
   DealerSalonResponse dealerId(int? dealerId) => this(dealerId: dealerId);
 
   @override
-  DealerSalonResponse salonStatus(
-    DealerSalonResponseSalonStatusEnum? salonStatus,
-  ) => this(salonStatus: salonStatus);
+  DealerSalonResponse pending(SalonProfileData? pending) =>
+      this(pending: pending);
 
   @override
   DealerSalonResponse profileChangeStatus(
@@ -89,41 +107,23 @@ class _$DealerSalonResponseCWProxyImpl implements _$DealerSalonResponseCWProxy {
       this(profileRejectReason: profileRejectReason);
 
   @override
-  DealerSalonResponse verified(bool? verified) => this(verified: verified);
+  DealerSalonResponse published(SalonProfileData? published) =>
+      this(published: published);
+
+  @override
+  DealerSalonResponse salonStatus(
+    DealerSalonResponseSalonStatusEnum? salonStatus,
+  ) => this(salonStatus: salonStatus);
+
+  @override
+  DealerSalonResponse slug(String? slug) => this(slug: slug);
 
   @override
   DealerSalonResponse tier(DealerSalonResponseTierEnum? tier) =>
       this(tier: tier);
 
   @override
-  DealerSalonResponse businessType(
-    DealerSalonResponseBusinessTypeEnum? businessType,
-  ) => this(businessType: businessType);
-
-  @override
-  DealerSalonResponse slug(String? slug) => this(slug: slug);
-
-  @override
-  DealerSalonResponse published(SalonProfileData? published) =>
-      this(published: published);
-
-  @override
-  DealerSalonResponse pending(SalonProfileData? pending) =>
-      this(pending: pending);
-
-  @override
-  DealerSalonResponse canActivate(bool? canActivate) =>
-      this(canActivate: canActivate);
-
-  @override
-  DealerSalonResponse canDeactivate(bool? canDeactivate) =>
-      this(canDeactivate: canDeactivate);
-
-  @override
-  DealerSalonResponse canSubmit(bool? canSubmit) => this(canSubmit: canSubmit);
-
-  @override
-  DealerSalonResponse canEdit(bool? canEdit) => this(canEdit: canEdit);
+  DealerSalonResponse verified(bool? verified) => this(verified: verified);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DealerSalonResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -133,62 +133,26 @@ class _$DealerSalonResponseCWProxyImpl implements _$DealerSalonResponseCWProxy {
   /// DealerSalonResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   DealerSalonResponse call({
-    Object? dealerId = const $CopyWithPlaceholder(),
-    Object? salonStatus = const $CopyWithPlaceholder(),
-    Object? profileChangeStatus = const $CopyWithPlaceholder(),
-    Object? profileRejectReason = const $CopyWithPlaceholder(),
-    Object? verified = const $CopyWithPlaceholder(),
-    Object? tier = const $CopyWithPlaceholder(),
     Object? businessType = const $CopyWithPlaceholder(),
-    Object? slug = const $CopyWithPlaceholder(),
-    Object? published = const $CopyWithPlaceholder(),
-    Object? pending = const $CopyWithPlaceholder(),
     Object? canActivate = const $CopyWithPlaceholder(),
     Object? canDeactivate = const $CopyWithPlaceholder(),
-    Object? canSubmit = const $CopyWithPlaceholder(),
     Object? canEdit = const $CopyWithPlaceholder(),
+    Object? canSubmit = const $CopyWithPlaceholder(),
+    Object? dealerId = const $CopyWithPlaceholder(),
+    Object? pending = const $CopyWithPlaceholder(),
+    Object? profileChangeStatus = const $CopyWithPlaceholder(),
+    Object? profileRejectReason = const $CopyWithPlaceholder(),
+    Object? published = const $CopyWithPlaceholder(),
+    Object? salonStatus = const $CopyWithPlaceholder(),
+    Object? slug = const $CopyWithPlaceholder(),
+    Object? tier = const $CopyWithPlaceholder(),
+    Object? verified = const $CopyWithPlaceholder(),
   }) {
     return DealerSalonResponse(
-      dealerId: dealerId == const $CopyWithPlaceholder()
-          ? _value.dealerId
-          // ignore: cast_nullable_to_non_nullable
-          : dealerId as int?,
-      salonStatus: salonStatus == const $CopyWithPlaceholder()
-          ? _value.salonStatus
-          // ignore: cast_nullable_to_non_nullable
-          : salonStatus as DealerSalonResponseSalonStatusEnum?,
-      profileChangeStatus: profileChangeStatus == const $CopyWithPlaceholder()
-          ? _value.profileChangeStatus
-          // ignore: cast_nullable_to_non_nullable
-          : profileChangeStatus as DealerSalonResponseProfileChangeStatusEnum?,
-      profileRejectReason: profileRejectReason == const $CopyWithPlaceholder()
-          ? _value.profileRejectReason
-          // ignore: cast_nullable_to_non_nullable
-          : profileRejectReason as String?,
-      verified: verified == const $CopyWithPlaceholder()
-          ? _value.verified
-          // ignore: cast_nullable_to_non_nullable
-          : verified as bool?,
-      tier: tier == const $CopyWithPlaceholder()
-          ? _value.tier
-          // ignore: cast_nullable_to_non_nullable
-          : tier as DealerSalonResponseTierEnum?,
       businessType: businessType == const $CopyWithPlaceholder()
           ? _value.businessType
           // ignore: cast_nullable_to_non_nullable
           : businessType as DealerSalonResponseBusinessTypeEnum?,
-      slug: slug == const $CopyWithPlaceholder()
-          ? _value.slug
-          // ignore: cast_nullable_to_non_nullable
-          : slug as String?,
-      published: published == const $CopyWithPlaceholder()
-          ? _value.published
-          // ignore: cast_nullable_to_non_nullable
-          : published as SalonProfileData?,
-      pending: pending == const $CopyWithPlaceholder()
-          ? _value.pending
-          // ignore: cast_nullable_to_non_nullable
-          : pending as SalonProfileData?,
       canActivate: canActivate == const $CopyWithPlaceholder()
           ? _value.canActivate
           // ignore: cast_nullable_to_non_nullable
@@ -197,14 +161,50 @@ class _$DealerSalonResponseCWProxyImpl implements _$DealerSalonResponseCWProxy {
           ? _value.canDeactivate
           // ignore: cast_nullable_to_non_nullable
           : canDeactivate as bool?,
-      canSubmit: canSubmit == const $CopyWithPlaceholder()
-          ? _value.canSubmit
-          // ignore: cast_nullable_to_non_nullable
-          : canSubmit as bool?,
       canEdit: canEdit == const $CopyWithPlaceholder()
           ? _value.canEdit
           // ignore: cast_nullable_to_non_nullable
           : canEdit as bool?,
+      canSubmit: canSubmit == const $CopyWithPlaceholder()
+          ? _value.canSubmit
+          // ignore: cast_nullable_to_non_nullable
+          : canSubmit as bool?,
+      dealerId: dealerId == const $CopyWithPlaceholder()
+          ? _value.dealerId
+          // ignore: cast_nullable_to_non_nullable
+          : dealerId as int?,
+      pending: pending == const $CopyWithPlaceholder()
+          ? _value.pending
+          // ignore: cast_nullable_to_non_nullable
+          : pending as SalonProfileData?,
+      profileChangeStatus: profileChangeStatus == const $CopyWithPlaceholder()
+          ? _value.profileChangeStatus
+          // ignore: cast_nullable_to_non_nullable
+          : profileChangeStatus as DealerSalonResponseProfileChangeStatusEnum?,
+      profileRejectReason: profileRejectReason == const $CopyWithPlaceholder()
+          ? _value.profileRejectReason
+          // ignore: cast_nullable_to_non_nullable
+          : profileRejectReason as String?,
+      published: published == const $CopyWithPlaceholder()
+          ? _value.published
+          // ignore: cast_nullable_to_non_nullable
+          : published as SalonProfileData?,
+      salonStatus: salonStatus == const $CopyWithPlaceholder()
+          ? _value.salonStatus
+          // ignore: cast_nullable_to_non_nullable
+          : salonStatus as DealerSalonResponseSalonStatusEnum?,
+      slug: slug == const $CopyWithPlaceholder()
+          ? _value.slug
+          // ignore: cast_nullable_to_non_nullable
+          : slug as String?,
+      tier: tier == const $CopyWithPlaceholder()
+          ? _value.tier
+          // ignore: cast_nullable_to_non_nullable
+          : tier as DealerSalonResponseTierEnum?,
+      verified: verified == const $CopyWithPlaceholder()
+          ? _value.verified
+          // ignore: cast_nullable_to_non_nullable
+          : verified as bool?,
     );
   }
 }
@@ -224,11 +224,21 @@ DealerSalonResponse _$DealerSalonResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('DealerSalonResponse', json, ($checkedConvert) {
   final val = DealerSalonResponse(
-    dealerId: $checkedConvert('dealerId', (v) => (v as num?)?.toInt()),
-    salonStatus: $checkedConvert(
-      'salonStatus',
+    businessType: $checkedConvert(
+      'businessType',
       (v) =>
-          $enumDecodeNullable(_$DealerSalonResponseSalonStatusEnumEnumMap, v),
+          $enumDecodeNullable(_$DealerSalonResponseBusinessTypeEnumEnumMap, v),
+    ),
+    canActivate: $checkedConvert('canActivate', (v) => v as bool?),
+    canDeactivate: $checkedConvert('canDeactivate', (v) => v as bool?),
+    canEdit: $checkedConvert('canEdit', (v) => v as bool?),
+    canSubmit: $checkedConvert('canSubmit', (v) => v as bool?),
+    dealerId: $checkedConvert('dealerId', (v) => (v as num?)?.toInt()),
+    pending: $checkedConvert(
+      'pending',
+      (v) => v == null
+          ? null
+          : SalonProfileData.fromJson(v as Map<String, dynamic>),
     ),
     profileChangeStatus: $checkedConvert(
       'profileChangeStatus',
@@ -241,33 +251,23 @@ DealerSalonResponse _$DealerSalonResponseFromJson(
       'profileRejectReason',
       (v) => v as String?,
     ),
-    verified: $checkedConvert('verified', (v) => v as bool?),
-    tier: $checkedConvert(
-      'tier',
-      (v) => $enumDecodeNullable(_$DealerSalonResponseTierEnumEnumMap, v),
-    ),
-    businessType: $checkedConvert(
-      'businessType',
-      (v) =>
-          $enumDecodeNullable(_$DealerSalonResponseBusinessTypeEnumEnumMap, v),
-    ),
-    slug: $checkedConvert('slug', (v) => v as String?),
     published: $checkedConvert(
       'published',
       (v) => v == null
           ? null
           : SalonProfileData.fromJson(v as Map<String, dynamic>),
     ),
-    pending: $checkedConvert(
-      'pending',
-      (v) => v == null
-          ? null
-          : SalonProfileData.fromJson(v as Map<String, dynamic>),
+    salonStatus: $checkedConvert(
+      'salonStatus',
+      (v) =>
+          $enumDecodeNullable(_$DealerSalonResponseSalonStatusEnumEnumMap, v),
     ),
-    canActivate: $checkedConvert('canActivate', (v) => v as bool?),
-    canDeactivate: $checkedConvert('canDeactivate', (v) => v as bool?),
-    canSubmit: $checkedConvert('canSubmit', (v) => v as bool?),
-    canEdit: $checkedConvert('canEdit', (v) => v as bool?),
+    slug: $checkedConvert('slug', (v) => v as String?),
+    tier: $checkedConvert(
+      'tier',
+      (v) => $enumDecodeNullable(_$DealerSalonResponseTierEnumEnumMap, v),
+    ),
+    verified: $checkedConvert('verified', (v) => v as bool?),
   );
   return val;
 });
@@ -275,24 +275,34 @@ DealerSalonResponse _$DealerSalonResponseFromJson(
 Map<String, dynamic> _$DealerSalonResponseToJson(
   DealerSalonResponse instance,
 ) => <String, dynamic>{
+  'businessType':
+      ?_$DealerSalonResponseBusinessTypeEnumEnumMap[instance.businessType],
+  'canActivate': ?instance.canActivate,
+  'canDeactivate': ?instance.canDeactivate,
+  'canEdit': ?instance.canEdit,
+  'canSubmit': ?instance.canSubmit,
   'dealerId': ?instance.dealerId,
-  'salonStatus':
-      ?_$DealerSalonResponseSalonStatusEnumEnumMap[instance.salonStatus],
+  'pending': ?instance.pending?.toJson(),
   'profileChangeStatus':
       ?_$DealerSalonResponseProfileChangeStatusEnumEnumMap[instance
           .profileChangeStatus],
   'profileRejectReason': ?instance.profileRejectReason,
-  'verified': ?instance.verified,
-  'tier': ?_$DealerSalonResponseTierEnumEnumMap[instance.tier],
-  'businessType':
-      ?_$DealerSalonResponseBusinessTypeEnumEnumMap[instance.businessType],
-  'slug': ?instance.slug,
   'published': ?instance.published?.toJson(),
-  'pending': ?instance.pending?.toJson(),
-  'canActivate': ?instance.canActivate,
-  'canDeactivate': ?instance.canDeactivate,
-  'canSubmit': ?instance.canSubmit,
-  'canEdit': ?instance.canEdit,
+  'salonStatus':
+      ?_$DealerSalonResponseSalonStatusEnumEnumMap[instance.salonStatus],
+  'slug': ?instance.slug,
+  'tier': ?_$DealerSalonResponseTierEnumEnumMap[instance.tier],
+  'verified': ?instance.verified,
+};
+
+const _$DealerSalonResponseBusinessTypeEnumEnumMap = {
+  DealerSalonResponseBusinessTypeEnum.SHOWROOM: 'SHOWROOM',
+};
+
+const _$DealerSalonResponseProfileChangeStatusEnumEnumMap = {
+  DealerSalonResponseProfileChangeStatusEnum.NONE: 'NONE',
+  DealerSalonResponseProfileChangeStatusEnum.PENDING: 'PENDING',
+  DealerSalonResponseProfileChangeStatusEnum.REJECTED: 'REJECTED',
 };
 
 const _$DealerSalonResponseSalonStatusEnumEnumMap = {
@@ -303,17 +313,7 @@ const _$DealerSalonResponseSalonStatusEnumEnumMap = {
   DealerSalonResponseSalonStatusEnum.ACTIVE: 'ACTIVE',
 };
 
-const _$DealerSalonResponseProfileChangeStatusEnumEnumMap = {
-  DealerSalonResponseProfileChangeStatusEnum.NONE: 'NONE',
-  DealerSalonResponseProfileChangeStatusEnum.PENDING: 'PENDING',
-  DealerSalonResponseProfileChangeStatusEnum.REJECTED: 'REJECTED',
-};
-
 const _$DealerSalonResponseTierEnumEnumMap = {
   DealerSalonResponseTierEnum.tIER1: 'TIER_1',
   DealerSalonResponseTierEnum.tIER2: 'TIER_2',
-};
-
-const _$DealerSalonResponseBusinessTypeEnumEnumMap = {
-  DealerSalonResponseBusinessTypeEnum.SHOWROOM: 'SHOWROOM',
 };

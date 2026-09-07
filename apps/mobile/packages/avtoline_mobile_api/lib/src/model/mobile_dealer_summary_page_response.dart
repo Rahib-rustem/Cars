@@ -19,6 +19,8 @@ part 'mobile_dealer_summary_page_response.g.dart';
 class MobileDealerSummaryPageResponse {
   /// Returns a new [MobileDealerSummaryPageResponse] instance.
   MobileDealerSummaryPageResponse({
+    this.hasNextPage,
+
     this.items,
 
     this.page,
@@ -28,9 +30,10 @@ class MobileDealerSummaryPageResponse {
     this.totalItems,
 
     this.totalPages,
-
-    this.hasNextPage,
   });
+
+  @JsonKey(name: r'hasNextPage', required: false, includeIfNull: false)
+  final bool? hasNextPage;
 
   @JsonKey(name: r'items', required: false, includeIfNull: false)
   final List<MobileDealerSummaryResponse>? items;
@@ -47,28 +50,25 @@ class MobileDealerSummaryPageResponse {
   @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
   final int? totalPages;
 
-  @JsonKey(name: r'hasNextPage', required: false, includeIfNull: false)
-  final bool? hasNextPage;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MobileDealerSummaryPageResponse &&
+          other.hasNextPage == hasNextPage &&
           other.items == items &&
           other.page == page &&
           other.size == size &&
           other.totalItems == totalItems &&
-          other.totalPages == totalPages &&
-          other.hasNextPage == hasNextPage;
+          other.totalPages == totalPages;
 
   @override
   int get hashCode =>
+      hasNextPage.hashCode +
       items.hashCode +
       page.hashCode +
       size.hashCode +
       totalItems.hashCode +
-      totalPages.hashCode +
-      hasNextPage.hashCode;
+      totalPages.hashCode;
 
   factory MobileDealerSummaryPageResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileDealerSummaryPageResponseFromJson(json);

@@ -19,19 +19,16 @@ part 'mobile_token_response.g.dart';
 class MobileTokenResponse {
   /// Returns a new [MobileTokenResponse] instance.
   MobileTokenResponse({
-    this.tokenType,
-
     this.accessToken,
 
     this.accessTokenExpiresInSeconds,
 
     this.refreshToken,
 
+    this.tokenType,
+
     this.user,
   });
-
-  @JsonKey(name: r'tokenType', required: false, includeIfNull: false)
-  final String? tokenType;
 
   @JsonKey(name: r'accessToken', required: false, includeIfNull: false)
   final String? accessToken;
@@ -46,6 +43,9 @@ class MobileTokenResponse {
   @JsonKey(name: r'refreshToken', required: false, includeIfNull: false)
   final String? refreshToken;
 
+  @JsonKey(name: r'tokenType', required: false, includeIfNull: false)
+  final String? tokenType;
+
   @JsonKey(name: r'user', required: false, includeIfNull: false)
   final AuthResponse? user;
 
@@ -53,18 +53,18 @@ class MobileTokenResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MobileTokenResponse &&
-          other.tokenType == tokenType &&
           other.accessToken == accessToken &&
           other.accessTokenExpiresInSeconds == accessTokenExpiresInSeconds &&
           other.refreshToken == refreshToken &&
+          other.tokenType == tokenType &&
           other.user == user;
 
   @override
   int get hashCode =>
-      tokenType.hashCode +
       accessToken.hashCode +
       accessTokenExpiresInSeconds.hashCode +
       refreshToken.hashCode +
+      tokenType.hashCode +
       user.hashCode;
 
   factory MobileTokenResponse.fromJson(Map<String, dynamic> json) =>

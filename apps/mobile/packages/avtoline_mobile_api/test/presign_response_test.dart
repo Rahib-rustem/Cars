@@ -7,8 +7,8 @@ void main() {
   // TODO add properties to the entity
 
   group(PresignResponse, () {
-    // String uploadUrl
-    test('to test the property `uploadUrl`', () async {
+    // int height
+    test('to test the property `height`', () async {
       // TODO
     });
 
@@ -17,13 +17,13 @@ void main() {
       // TODO
     });
 
-    // int width
-    test('to test the property `width`', () async {
+    // String uploadUrl
+    test('to test the property `uploadUrl`', () async {
       // TODO
     });
 
-    // int height
-    test('to test the property `height`', () async {
+    // int width
+    test('to test the property `width`', () async {
       // TODO
     });
   });

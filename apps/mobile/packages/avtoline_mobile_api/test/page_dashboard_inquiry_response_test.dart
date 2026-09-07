@@ -8,23 +8,13 @@ void main() {
   // TODO add properties to the entity
 
   group(PageDashboardInquiryResponse, () {
-    // int totalElements
-    test('to test the property `totalElements`', () async {
+    // List<DashboardInquiryResponse> content
+    test('to test the property `content`', () async {
       // TODO
     });
 
-    // int totalPages
-    test('to test the property `totalPages`', () async {
-      // TODO
-    });
-
-    // PageableObject pageable
-    test('to test the property `pageable`', () async {
-      // TODO
-    });
-
-    // int numberOfElements
-    test('to test the property `numberOfElements`', () async {
+    // bool empty
+    test('to test the property `empty`', () async {
       // TODO
     });
 
@@ -38,18 +28,23 @@ void main() {
       // TODO
     });
 
-    // int size
-    test('to test the property `size`', () async {
-      // TODO
-    });
-
-    // List<DashboardInquiryResponse> content
-    test('to test the property `content`', () async {
-      // TODO
-    });
-
     // int number
     test('to test the property `number`', () async {
+      // TODO
+    });
+
+    // int numberOfElements
+    test('to test the property `numberOfElements`', () async {
+      // TODO
+    });
+
+    // PageableObject pageable
+    test('to test the property `pageable`', () async {
+      // TODO
+    });
+
+    // int size
+    test('to test the property `size`', () async {
       // TODO
     });
 
@@ -58,8 +53,13 @@ void main() {
       // TODO
     });
 
-    // bool empty
-    test('to test the property `empty`', () async {
+    // int totalElements
+    test('to test the property `totalElements`', () async {
+      // TODO
+    });
+
+    // int totalPages
+    test('to test the property `totalPages`', () async {
       // TODO
     });
   });

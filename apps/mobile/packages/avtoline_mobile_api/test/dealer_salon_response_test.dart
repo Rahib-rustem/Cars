@@ -7,53 +7,8 @@ void main() {
   // TODO add properties to the entity
 
   group(DealerSalonResponse, () {
-    // int dealerId
-    test('to test the property `dealerId`', () async {
-      // TODO
-    });
-
-    // String salonStatus
-    test('to test the property `salonStatus`', () async {
-      // TODO
-    });
-
-    // String profileChangeStatus
-    test('to test the property `profileChangeStatus`', () async {
-      // TODO
-    });
-
-    // String profileRejectReason
-    test('to test the property `profileRejectReason`', () async {
-      // TODO
-    });
-
-    // bool verified
-    test('to test the property `verified`', () async {
-      // TODO
-    });
-
-    // String tier
-    test('to test the property `tier`', () async {
-      // TODO
-    });
-
     // String businessType
     test('to test the property `businessType`', () async {
-      // TODO
-    });
-
-    // String slug
-    test('to test the property `slug`', () async {
-      // TODO
-    });
-
-    // SalonProfileData published
-    test('to test the property `published`', () async {
-      // TODO
-    });
-
-    // SalonProfileData pending
-    test('to test the property `pending`', () async {
       // TODO
     });
 
@@ -67,13 +22,58 @@ void main() {
       // TODO
     });
 
+    // bool canEdit
+    test('to test the property `canEdit`', () async {
+      // TODO
+    });
+
     // bool canSubmit
     test('to test the property `canSubmit`', () async {
       // TODO
     });
 
-    // bool canEdit
-    test('to test the property `canEdit`', () async {
+    // int dealerId
+    test('to test the property `dealerId`', () async {
+      // TODO
+    });
+
+    // SalonProfileData pending
+    test('to test the property `pending`', () async {
+      // TODO
+    });
+
+    // String profileChangeStatus
+    test('to test the property `profileChangeStatus`', () async {
+      // TODO
+    });
+
+    // String profileRejectReason
+    test('to test the property `profileRejectReason`', () async {
+      // TODO
+    });
+
+    // SalonProfileData published
+    test('to test the property `published`', () async {
+      // TODO
+    });
+
+    // String salonStatus
+    test('to test the property `salonStatus`', () async {
+      // TODO
+    });
+
+    // String slug
+    test('to test the property `slug`', () async {
+      // TODO
+    });
+
+    // String tier
+    test('to test the property `tier`', () async {
+      // TODO
+    });
+
+    // bool verified
+    test('to test the property `verified`', () async {
       // TODO
     });
   });

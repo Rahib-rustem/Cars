@@ -12,6 +12,11 @@ void main() {
       // TODO
     });
 
+    // int inquiriesThisMonth
+    test('to test the property `inquiriesThisMonth`', () async {
+      // TODO
+    });
+
     // int pendingListings
     test('to test the property `pendingListings`', () async {
       // TODO
@@ -19,11 +24,6 @@ void main() {
 
     // int totalViews
     test('to test the property `totalViews`', () async {
-      // TODO
-    });
-
-    // int inquiriesThisMonth
-    test('to test the property `inquiriesThisMonth`', () async {
       // TODO
     });
   });

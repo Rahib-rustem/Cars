@@ -7,19 +7,19 @@ part of 'mobile_app_config_response.dart';
 // **************************************************************************
 
 abstract class _$MobileAppConfigResponseCWProxy {
-  MobileAppConfigResponse platform(String? platform);
+  MobileAppConfigResponse maintenance(bool? maintenance);
+
+  MobileAppConfigResponse maintenanceMessage(String? maintenanceMessage);
 
   MobileAppConfigResponse minimumSupportedVersion(
     String? minimumSupportedVersion,
   );
 
-  MobileAppConfigResponse updateRequired(bool? updateRequired);
-
-  MobileAppConfigResponse maintenance(bool? maintenance);
-
-  MobileAppConfigResponse maintenanceMessage(String? maintenanceMessage);
+  MobileAppConfigResponse platform(String? platform);
 
   MobileAppConfigResponse storeUrl(String? storeUrl);
+
+  MobileAppConfigResponse updateRequired(bool? updateRequired);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileAppConfigResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -28,12 +28,12 @@ abstract class _$MobileAppConfigResponseCWProxy {
   /// MobileAppConfigResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileAppConfigResponse call({
-    String? platform,
-    String? minimumSupportedVersion,
-    bool? updateRequired,
     bool? maintenance,
     String? maintenanceMessage,
+    String? minimumSupportedVersion,
+    String? platform,
     String? storeUrl,
+    bool? updateRequired,
   });
 }
 
@@ -45,19 +45,6 @@ class _$MobileAppConfigResponseCWProxyImpl
   final MobileAppConfigResponse _value;
 
   @override
-  MobileAppConfigResponse platform(String? platform) =>
-      this(platform: platform);
-
-  @override
-  MobileAppConfigResponse minimumSupportedVersion(
-    String? minimumSupportedVersion,
-  ) => this(minimumSupportedVersion: minimumSupportedVersion);
-
-  @override
-  MobileAppConfigResponse updateRequired(bool? updateRequired) =>
-      this(updateRequired: updateRequired);
-
-  @override
   MobileAppConfigResponse maintenance(bool? maintenance) =>
       this(maintenance: maintenance);
 
@@ -66,8 +53,21 @@ class _$MobileAppConfigResponseCWProxyImpl
       this(maintenanceMessage: maintenanceMessage);
 
   @override
+  MobileAppConfigResponse minimumSupportedVersion(
+    String? minimumSupportedVersion,
+  ) => this(minimumSupportedVersion: minimumSupportedVersion);
+
+  @override
+  MobileAppConfigResponse platform(String? platform) =>
+      this(platform: platform);
+
+  @override
   MobileAppConfigResponse storeUrl(String? storeUrl) =>
       this(storeUrl: storeUrl);
+
+  @override
+  MobileAppConfigResponse updateRequired(bool? updateRequired) =>
+      this(updateRequired: updateRequired);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileAppConfigResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -77,27 +77,14 @@ class _$MobileAppConfigResponseCWProxyImpl
   /// MobileAppConfigResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileAppConfigResponse call({
-    Object? platform = const $CopyWithPlaceholder(),
-    Object? minimumSupportedVersion = const $CopyWithPlaceholder(),
-    Object? updateRequired = const $CopyWithPlaceholder(),
     Object? maintenance = const $CopyWithPlaceholder(),
     Object? maintenanceMessage = const $CopyWithPlaceholder(),
+    Object? minimumSupportedVersion = const $CopyWithPlaceholder(),
+    Object? platform = const $CopyWithPlaceholder(),
     Object? storeUrl = const $CopyWithPlaceholder(),
+    Object? updateRequired = const $CopyWithPlaceholder(),
   }) {
     return MobileAppConfigResponse(
-      platform: platform == const $CopyWithPlaceholder()
-          ? _value.platform
-          // ignore: cast_nullable_to_non_nullable
-          : platform as String?,
-      minimumSupportedVersion:
-          minimumSupportedVersion == const $CopyWithPlaceholder()
-          ? _value.minimumSupportedVersion
-          // ignore: cast_nullable_to_non_nullable
-          : minimumSupportedVersion as String?,
-      updateRequired: updateRequired == const $CopyWithPlaceholder()
-          ? _value.updateRequired
-          // ignore: cast_nullable_to_non_nullable
-          : updateRequired as bool?,
       maintenance: maintenance == const $CopyWithPlaceholder()
           ? _value.maintenance
           // ignore: cast_nullable_to_non_nullable
@@ -106,10 +93,23 @@ class _$MobileAppConfigResponseCWProxyImpl
           ? _value.maintenanceMessage
           // ignore: cast_nullable_to_non_nullable
           : maintenanceMessage as String?,
+      minimumSupportedVersion:
+          minimumSupportedVersion == const $CopyWithPlaceholder()
+          ? _value.minimumSupportedVersion
+          // ignore: cast_nullable_to_non_nullable
+          : minimumSupportedVersion as String?,
+      platform: platform == const $CopyWithPlaceholder()
+          ? _value.platform
+          // ignore: cast_nullable_to_non_nullable
+          : platform as String?,
       storeUrl: storeUrl == const $CopyWithPlaceholder()
           ? _value.storeUrl
           // ignore: cast_nullable_to_non_nullable
           : storeUrl as String?,
+      updateRequired: updateRequired == const $CopyWithPlaceholder()
+          ? _value.updateRequired
+          // ignore: cast_nullable_to_non_nullable
+          : updateRequired as bool?,
     );
   }
 }
@@ -129,18 +129,18 @@ MobileAppConfigResponse _$MobileAppConfigResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('MobileAppConfigResponse', json, ($checkedConvert) {
   final val = MobileAppConfigResponse(
-    platform: $checkedConvert('platform', (v) => v as String?),
-    minimumSupportedVersion: $checkedConvert(
-      'minimumSupportedVersion',
-      (v) => v as String?,
-    ),
-    updateRequired: $checkedConvert('updateRequired', (v) => v as bool?),
     maintenance: $checkedConvert('maintenance', (v) => v as bool?),
     maintenanceMessage: $checkedConvert(
       'maintenanceMessage',
       (v) => v as String?,
     ),
+    minimumSupportedVersion: $checkedConvert(
+      'minimumSupportedVersion',
+      (v) => v as String?,
+    ),
+    platform: $checkedConvert('platform', (v) => v as String?),
     storeUrl: $checkedConvert('storeUrl', (v) => v as String?),
+    updateRequired: $checkedConvert('updateRequired', (v) => v as bool?),
   );
   return val;
 });
@@ -148,10 +148,10 @@ MobileAppConfigResponse _$MobileAppConfigResponseFromJson(
 Map<String, dynamic> _$MobileAppConfigResponseToJson(
   MobileAppConfigResponse instance,
 ) => <String, dynamic>{
-  'platform': ?instance.platform,
-  'minimumSupportedVersion': ?instance.minimumSupportedVersion,
-  'updateRequired': ?instance.updateRequired,
   'maintenance': ?instance.maintenance,
   'maintenanceMessage': ?instance.maintenanceMessage,
+  'minimumSupportedVersion': ?instance.minimumSupportedVersion,
+  'platform': ?instance.platform,
   'storeUrl': ?instance.storeUrl,
+  'updateRequired': ?instance.updateRequired,
 };

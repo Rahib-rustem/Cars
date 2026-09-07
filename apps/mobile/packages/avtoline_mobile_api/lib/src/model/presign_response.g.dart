@@ -7,13 +7,13 @@ part of 'presign_response.dart';
 // **************************************************************************
 
 abstract class _$PresignResponseCWProxy {
-  PresignResponse uploadUrl(String? uploadUrl);
+  PresignResponse height(int? height);
 
   PresignResponse publicUrl(String? publicUrl);
 
-  PresignResponse width(int? width);
+  PresignResponse uploadUrl(String? uploadUrl);
 
-  PresignResponse height(int? height);
+  PresignResponse width(int? width);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PresignResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -22,10 +22,10 @@ abstract class _$PresignResponseCWProxy {
   /// PresignResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PresignResponse call({
-    String? uploadUrl,
-    String? publicUrl,
-    int? width,
     int? height,
+    String? publicUrl,
+    String? uploadUrl,
+    int? width,
   });
 }
 
@@ -36,16 +36,16 @@ class _$PresignResponseCWProxyImpl implements _$PresignResponseCWProxy {
   final PresignResponse _value;
 
   @override
-  PresignResponse uploadUrl(String? uploadUrl) => this(uploadUrl: uploadUrl);
+  PresignResponse height(int? height) => this(height: height);
 
   @override
   PresignResponse publicUrl(String? publicUrl) => this(publicUrl: publicUrl);
 
   @override
-  PresignResponse width(int? width) => this(width: width);
+  PresignResponse uploadUrl(String? uploadUrl) => this(uploadUrl: uploadUrl);
 
   @override
-  PresignResponse height(int? height) => this(height: height);
+  PresignResponse width(int? width) => this(width: width);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PresignResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -55,28 +55,28 @@ class _$PresignResponseCWProxyImpl implements _$PresignResponseCWProxy {
   /// PresignResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PresignResponse call({
-    Object? uploadUrl = const $CopyWithPlaceholder(),
-    Object? publicUrl = const $CopyWithPlaceholder(),
-    Object? width = const $CopyWithPlaceholder(),
     Object? height = const $CopyWithPlaceholder(),
+    Object? publicUrl = const $CopyWithPlaceholder(),
+    Object? uploadUrl = const $CopyWithPlaceholder(),
+    Object? width = const $CopyWithPlaceholder(),
   }) {
     return PresignResponse(
-      uploadUrl: uploadUrl == const $CopyWithPlaceholder()
-          ? _value.uploadUrl
-          // ignore: cast_nullable_to_non_nullable
-          : uploadUrl as String?,
-      publicUrl: publicUrl == const $CopyWithPlaceholder()
-          ? _value.publicUrl
-          // ignore: cast_nullable_to_non_nullable
-          : publicUrl as String?,
-      width: width == const $CopyWithPlaceholder()
-          ? _value.width
-          // ignore: cast_nullable_to_non_nullable
-          : width as int?,
       height: height == const $CopyWithPlaceholder()
           ? _value.height
           // ignore: cast_nullable_to_non_nullable
           : height as int?,
+      publicUrl: publicUrl == const $CopyWithPlaceholder()
+          ? _value.publicUrl
+          // ignore: cast_nullable_to_non_nullable
+          : publicUrl as String?,
+      uploadUrl: uploadUrl == const $CopyWithPlaceholder()
+          ? _value.uploadUrl
+          // ignore: cast_nullable_to_non_nullable
+          : uploadUrl as String?,
+      width: width == const $CopyWithPlaceholder()
+          ? _value.width
+          // ignore: cast_nullable_to_non_nullable
+          : width as int?,
     );
   }
 }
@@ -94,18 +94,18 @@ extension $PresignResponseCopyWith on PresignResponse {
 PresignResponse _$PresignResponseFromJson(Map<String, dynamic> json) =>
     $checkedCreate('PresignResponse', json, ($checkedConvert) {
       final val = PresignResponse(
-        uploadUrl: $checkedConvert('uploadUrl', (v) => v as String?),
-        publicUrl: $checkedConvert('publicUrl', (v) => v as String?),
-        width: $checkedConvert('width', (v) => (v as num?)?.toInt()),
         height: $checkedConvert('height', (v) => (v as num?)?.toInt()),
+        publicUrl: $checkedConvert('publicUrl', (v) => v as String?),
+        uploadUrl: $checkedConvert('uploadUrl', (v) => v as String?),
+        width: $checkedConvert('width', (v) => (v as num?)?.toInt()),
       );
       return val;
     });
 
 Map<String, dynamic> _$PresignResponseToJson(PresignResponse instance) =>
     <String, dynamic>{
-      'uploadUrl': ?instance.uploadUrl,
-      'publicUrl': ?instance.publicUrl,
-      'width': ?instance.width,
       'height': ?instance.height,
+      'publicUrl': ?instance.publicUrl,
+      'uploadUrl': ?instance.uploadUrl,
+      'width': ?instance.width,
     };

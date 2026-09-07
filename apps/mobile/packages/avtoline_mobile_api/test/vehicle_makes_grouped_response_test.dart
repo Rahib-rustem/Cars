@@ -8,13 +8,13 @@ void main() {
   // TODO add properties to the entity
 
   group(VehicleMakesGroupedResponse, () {
-    // List<VehicleMakeResponse> popular
-    test('to test the property `popular`', () async {
+    // List<VehicleMakeResponse> other
+    test('to test the property `other`', () async {
       // TODO
     });
 
-    // List<VehicleMakeResponse> other
-    test('to test the property `other`', () async {
+    // List<VehicleMakeResponse> popular
+    test('to test the property `popular`', () async {
       // TODO
     });
 

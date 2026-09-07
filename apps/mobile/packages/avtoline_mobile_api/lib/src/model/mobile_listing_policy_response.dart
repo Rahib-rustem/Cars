@@ -18,23 +18,23 @@ part 'mobile_listing_policy_response.g.dart';
 class MobileListingPolicyResponse {
   /// Returns a new [MobileListingPolicyResponse] instance.
   MobileListingPolicyResponse({
-    this.sellerType,
+    this.eligibleOrderMakes,
 
     this.listingCreationAllowed,
 
-    this.orderListingsEnabled,
-
     this.orderListingRequired,
 
-    this.regularMinimumImages,
+    this.orderListingsEnabled,
 
     this.orderMinimumImages,
 
-    this.eligibleOrderMakes,
+    this.regularMinimumImages,
+
+    this.sellerType,
   });
 
-  @JsonKey(name: r'sellerType', required: false, includeIfNull: false)
-  final MobileListingPolicyResponseSellerTypeEnum? sellerType;
+  @JsonKey(name: r'eligibleOrderMakes', required: false, includeIfNull: false)
+  final List<String>? eligibleOrderMakes;
 
   @JsonKey(
     name: r'listingCreationAllowed',
@@ -43,42 +43,42 @@ class MobileListingPolicyResponse {
   )
   final bool? listingCreationAllowed;
 
-  @JsonKey(name: r'orderListingsEnabled', required: false, includeIfNull: false)
-  final bool? orderListingsEnabled;
-
   @JsonKey(name: r'orderListingRequired', required: false, includeIfNull: false)
   final bool? orderListingRequired;
 
-  @JsonKey(name: r'regularMinimumImages', required: false, includeIfNull: false)
-  final int? regularMinimumImages;
+  @JsonKey(name: r'orderListingsEnabled', required: false, includeIfNull: false)
+  final bool? orderListingsEnabled;
 
   @JsonKey(name: r'orderMinimumImages', required: false, includeIfNull: false)
   final int? orderMinimumImages;
 
-  @JsonKey(name: r'eligibleOrderMakes', required: false, includeIfNull: false)
-  final List<String>? eligibleOrderMakes;
+  @JsonKey(name: r'regularMinimumImages', required: false, includeIfNull: false)
+  final int? regularMinimumImages;
+
+  @JsonKey(name: r'sellerType', required: false, includeIfNull: false)
+  final MobileListingPolicyResponseSellerTypeEnum? sellerType;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MobileListingPolicyResponse &&
-          other.sellerType == sellerType &&
+          other.eligibleOrderMakes == eligibleOrderMakes &&
           other.listingCreationAllowed == listingCreationAllowed &&
-          other.orderListingsEnabled == orderListingsEnabled &&
           other.orderListingRequired == orderListingRequired &&
-          other.regularMinimumImages == regularMinimumImages &&
+          other.orderListingsEnabled == orderListingsEnabled &&
           other.orderMinimumImages == orderMinimumImages &&
-          other.eligibleOrderMakes == eligibleOrderMakes;
+          other.regularMinimumImages == regularMinimumImages &&
+          other.sellerType == sellerType;
 
   @override
   int get hashCode =>
-      sellerType.hashCode +
+      eligibleOrderMakes.hashCode +
       listingCreationAllowed.hashCode +
-      orderListingsEnabled.hashCode +
       orderListingRequired.hashCode +
-      regularMinimumImages.hashCode +
+      orderListingsEnabled.hashCode +
       orderMinimumImages.hashCode +
-      eligibleOrderMakes.hashCode;
+      regularMinimumImages.hashCode +
+      sellerType.hashCode;
 
   factory MobileListingPolicyResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileListingPolicyResponseFromJson(json);

@@ -17,7 +17,10 @@ part 'image_dimension.g.dart';
 )
 class ImageDimension {
   /// Returns a new [ImageDimension] instance.
-  ImageDimension({this.url, this.width, this.height});
+  ImageDimension({this.height, this.url, this.width});
+
+  @JsonKey(name: r'height', required: false, includeIfNull: false)
+  final int? height;
 
   @JsonKey(name: r'url', required: false, includeIfNull: false)
   final String? url;
@@ -25,19 +28,16 @@ class ImageDimension {
   @JsonKey(name: r'width', required: false, includeIfNull: false)
   final int? width;
 
-  @JsonKey(name: r'height', required: false, includeIfNull: false)
-  final int? height;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ImageDimension &&
+          other.height == height &&
           other.url == url &&
-          other.width == width &&
-          other.height == height;
+          other.width == width;
 
   @override
-  int get hashCode => url.hashCode + width.hashCode + height.hashCode;
+  int get hashCode => height.hashCode + url.hashCode + width.hashCode;
 
   factory ImageDimension.fromJson(Map<String, dynamic> json) =>
       _$ImageDimensionFromJson(json);

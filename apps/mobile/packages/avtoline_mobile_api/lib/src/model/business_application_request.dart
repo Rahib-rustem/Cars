@@ -18,56 +18,83 @@ part 'business_application_request.g.dart';
 class BusinessApplicationRequest {
   /// Returns a new [BusinessApplicationRequest] instance.
   BusinessApplicationRequest({
+    this.addresses,
+
+    this.applicantName,
+
+    this.businessRegNo,
+
+    this.city,
+
+    required this.companyName,
+
+    this.contactEmail,
+
+    this.coverPhotoUrls,
+
+    this.documents,
+
+    this.email,
+
     this.firstName,
 
     this.lastName,
 
-    this.email,
-
-    this.applicantName,
-
-    required this.companyName,
-
-    this.taxId,
-
-    this.businessRegNo,
-
-    this.website,
-
-    this.tagline,
-
-    this.notes,
+    this.logoUrl,
 
     this.makes,
 
-    this.documents,
-
-    this.officialRequested,
-
-    this.whatsapp,
-
-    this.phone,
-
-    this.addresses,
-
-    this.city,
-
-    this.workingHours,
-
-    this.logoUrl,
-
-    this.coverPhotoUrls,
+    this.notes,
 
     this.offersFinancing,
+
+    this.offersTestDrive,
 
     this.offersTradeIn,
 
     this.offersWarranty,
 
-    this.offersTestDrive,
+    this.officialRequested,
 
-    this.contactEmail,
+    this.phone,
+
+    this.tagline,
+
+    this.taxId,
+
+    this.website,
+
+    this.whatsapp,
+
+    this.workingHours,
   });
+
+  @JsonKey(name: r'addresses', required: false, includeIfNull: false)
+  final List<String>? addresses;
+
+  @JsonKey(name: r'applicantName', required: false, includeIfNull: false)
+  final String? applicantName;
+
+  @JsonKey(name: r'businessRegNo', required: false, includeIfNull: false)
+  final String? businessRegNo;
+
+  @JsonKey(name: r'city', required: false, includeIfNull: false)
+  final String? city;
+
+  @JsonKey(name: r'companyName', required: true, includeIfNull: false)
+  final String companyName;
+
+  @JsonKey(name: r'contactEmail', required: false, includeIfNull: false)
+  final String? contactEmail;
+
+  @JsonKey(name: r'coverPhotoUrls', required: false, includeIfNull: false)
+  final List<String>? coverPhotoUrls;
+
+  @JsonKey(name: r'documents', required: false, includeIfNull: false)
+  final List<String>? documents;
+
+  @JsonKey(name: r'email', required: false, includeIfNull: false)
+  final String? email;
 
   @JsonKey(name: r'firstName', required: false, includeIfNull: false)
   final String? firstName;
@@ -75,62 +102,20 @@ class BusinessApplicationRequest {
   @JsonKey(name: r'lastName', required: false, includeIfNull: false)
   final String? lastName;
 
-  @JsonKey(name: r'email', required: false, includeIfNull: false)
-  final String? email;
-
-  @JsonKey(name: r'applicantName', required: false, includeIfNull: false)
-  final String? applicantName;
-
-  @JsonKey(name: r'companyName', required: true, includeIfNull: false)
-  final String companyName;
-
-  @JsonKey(name: r'taxId', required: false, includeIfNull: false)
-  final String? taxId;
-
-  @JsonKey(name: r'businessRegNo', required: false, includeIfNull: false)
-  final String? businessRegNo;
-
-  @JsonKey(name: r'website', required: false, includeIfNull: false)
-  final String? website;
-
-  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
-  final String? tagline;
-
-  @JsonKey(name: r'notes', required: false, includeIfNull: false)
-  final String? notes;
+  @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
+  final String? logoUrl;
 
   @JsonKey(name: r'makes', required: false, includeIfNull: false)
   final List<String>? makes;
 
-  @JsonKey(name: r'documents', required: false, includeIfNull: false)
-  final List<String>? documents;
-
-  @JsonKey(name: r'officialRequested', required: false, includeIfNull: false)
-  final bool? officialRequested;
-
-  @JsonKey(name: r'whatsapp', required: false, includeIfNull: false)
-  final String? whatsapp;
-
-  @JsonKey(name: r'phone', required: false, includeIfNull: false)
-  final String? phone;
-
-  @JsonKey(name: r'addresses', required: false, includeIfNull: false)
-  final List<String>? addresses;
-
-  @JsonKey(name: r'city', required: false, includeIfNull: false)
-  final String? city;
-
-  @JsonKey(name: r'workingHours', required: false, includeIfNull: false)
-  final String? workingHours;
-
-  @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
-  final String? logoUrl;
-
-  @JsonKey(name: r'coverPhotoUrls', required: false, includeIfNull: false)
-  final List<String>? coverPhotoUrls;
+  @JsonKey(name: r'notes', required: false, includeIfNull: false)
+  final String? notes;
 
   @JsonKey(name: r'offersFinancing', required: false, includeIfNull: false)
   final bool? offersFinancing;
+
+  @JsonKey(name: r'offersTestDrive', required: false, includeIfNull: false)
+  final bool? offersTestDrive;
 
   @JsonKey(name: r'offersTradeIn', required: false, includeIfNull: false)
   final bool? offersTradeIn;
@@ -138,69 +123,84 @@ class BusinessApplicationRequest {
   @JsonKey(name: r'offersWarranty', required: false, includeIfNull: false)
   final bool? offersWarranty;
 
-  @JsonKey(name: r'offersTestDrive', required: false, includeIfNull: false)
-  final bool? offersTestDrive;
+  @JsonKey(name: r'officialRequested', required: false, includeIfNull: false)
+  final bool? officialRequested;
 
-  @JsonKey(name: r'contactEmail', required: false, includeIfNull: false)
-  final String? contactEmail;
+  @JsonKey(name: r'phone', required: false, includeIfNull: false)
+  final String? phone;
+
+  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
+  final String? tagline;
+
+  @JsonKey(name: r'taxId', required: false, includeIfNull: false)
+  final String? taxId;
+
+  @JsonKey(name: r'website', required: false, includeIfNull: false)
+  final String? website;
+
+  @JsonKey(name: r'whatsapp', required: false, includeIfNull: false)
+  final String? whatsapp;
+
+  @JsonKey(name: r'workingHours', required: false, includeIfNull: false)
+  final String? workingHours;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is BusinessApplicationRequest &&
+          other.addresses == addresses &&
+          other.applicantName == applicantName &&
+          other.businessRegNo == businessRegNo &&
+          other.city == city &&
+          other.companyName == companyName &&
+          other.contactEmail == contactEmail &&
+          other.coverPhotoUrls == coverPhotoUrls &&
+          other.documents == documents &&
+          other.email == email &&
           other.firstName == firstName &&
           other.lastName == lastName &&
-          other.email == email &&
-          other.applicantName == applicantName &&
-          other.companyName == companyName &&
-          other.taxId == taxId &&
-          other.businessRegNo == businessRegNo &&
-          other.website == website &&
-          other.tagline == tagline &&
-          other.notes == notes &&
-          other.makes == makes &&
-          other.documents == documents &&
-          other.officialRequested == officialRequested &&
-          other.whatsapp == whatsapp &&
-          other.phone == phone &&
-          other.addresses == addresses &&
-          other.city == city &&
-          other.workingHours == workingHours &&
           other.logoUrl == logoUrl &&
-          other.coverPhotoUrls == coverPhotoUrls &&
+          other.makes == makes &&
+          other.notes == notes &&
           other.offersFinancing == offersFinancing &&
+          other.offersTestDrive == offersTestDrive &&
           other.offersTradeIn == offersTradeIn &&
           other.offersWarranty == offersWarranty &&
-          other.offersTestDrive == offersTestDrive &&
-          other.contactEmail == contactEmail;
+          other.officialRequested == officialRequested &&
+          other.phone == phone &&
+          other.tagline == tagline &&
+          other.taxId == taxId &&
+          other.website == website &&
+          other.whatsapp == whatsapp &&
+          other.workingHours == workingHours;
 
   @override
   int get hashCode =>
+      addresses.hashCode +
+      applicantName.hashCode +
+      businessRegNo.hashCode +
+      city.hashCode +
+      companyName.hashCode +
+      contactEmail.hashCode +
+      coverPhotoUrls.hashCode +
+      documents.hashCode +
+      email.hashCode +
       firstName.hashCode +
       lastName.hashCode +
-      email.hashCode +
-      applicantName.hashCode +
-      companyName.hashCode +
-      taxId.hashCode +
-      businessRegNo.hashCode +
-      website.hashCode +
-      tagline.hashCode +
-      notes.hashCode +
-      makes.hashCode +
-      documents.hashCode +
-      officialRequested.hashCode +
-      whatsapp.hashCode +
-      phone.hashCode +
-      addresses.hashCode +
-      city.hashCode +
-      workingHours.hashCode +
       logoUrl.hashCode +
-      coverPhotoUrls.hashCode +
+      makes.hashCode +
+      notes.hashCode +
       offersFinancing.hashCode +
+      offersTestDrive.hashCode +
       offersTradeIn.hashCode +
       offersWarranty.hashCode +
-      offersTestDrive.hashCode +
-      contactEmail.hashCode;
+      officialRequested.hashCode +
+      phone.hashCode +
+      tagline.hashCode +
+      taxId.hashCode +
+      website.hashCode +
+      whatsapp.hashCode +
+      workingHours.hashCode;
 
   factory BusinessApplicationRequest.fromJson(Map<String, dynamic> json) =>
       _$BusinessApplicationRequestFromJson(json);

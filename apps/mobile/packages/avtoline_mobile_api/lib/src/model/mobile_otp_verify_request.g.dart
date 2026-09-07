@@ -7,15 +7,15 @@ part of 'mobile_otp_verify_request.dart';
 // **************************************************************************
 
 abstract class _$MobileOtpVerifyRequestCWProxy {
-  MobileOtpVerifyRequest phone(String phone);
+  MobileOtpVerifyRequest appVersion(String appVersion);
 
   MobileOtpVerifyRequest code(String code);
 
   MobileOtpVerifyRequest deviceId(String deviceId);
 
-  MobileOtpVerifyRequest platform(String platform);
+  MobileOtpVerifyRequest phone(String phone);
 
-  MobileOtpVerifyRequest appVersion(String appVersion);
+  MobileOtpVerifyRequest platform(String platform);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileOtpVerifyRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -24,11 +24,11 @@ abstract class _$MobileOtpVerifyRequestCWProxy {
   /// MobileOtpVerifyRequest(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileOtpVerifyRequest call({
-    String phone,
+    String appVersion,
     String code,
     String deviceId,
+    String phone,
     String platform,
-    String appVersion,
   });
 }
 
@@ -40,7 +40,8 @@ class _$MobileOtpVerifyRequestCWProxyImpl
   final MobileOtpVerifyRequest _value;
 
   @override
-  MobileOtpVerifyRequest phone(String phone) => this(phone: phone);
+  MobileOtpVerifyRequest appVersion(String appVersion) =>
+      this(appVersion: appVersion);
 
   @override
   MobileOtpVerifyRequest code(String code) => this(code: code);
@@ -49,11 +50,10 @@ class _$MobileOtpVerifyRequestCWProxyImpl
   MobileOtpVerifyRequest deviceId(String deviceId) => this(deviceId: deviceId);
 
   @override
-  MobileOtpVerifyRequest platform(String platform) => this(platform: platform);
+  MobileOtpVerifyRequest phone(String phone) => this(phone: phone);
 
   @override
-  MobileOtpVerifyRequest appVersion(String appVersion) =>
-      this(appVersion: appVersion);
+  MobileOtpVerifyRequest platform(String platform) => this(platform: platform);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileOtpVerifyRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -63,17 +63,17 @@ class _$MobileOtpVerifyRequestCWProxyImpl
   /// MobileOtpVerifyRequest(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileOtpVerifyRequest call({
-    Object? phone = const $CopyWithPlaceholder(),
+    Object? appVersion = const $CopyWithPlaceholder(),
     Object? code = const $CopyWithPlaceholder(),
     Object? deviceId = const $CopyWithPlaceholder(),
+    Object? phone = const $CopyWithPlaceholder(),
     Object? platform = const $CopyWithPlaceholder(),
-    Object? appVersion = const $CopyWithPlaceholder(),
   }) {
     return MobileOtpVerifyRequest(
-      phone: phone == const $CopyWithPlaceholder()
-          ? _value.phone
+      appVersion: appVersion == const $CopyWithPlaceholder()
+          ? _value.appVersion
           // ignore: cast_nullable_to_non_nullable
-          : phone as String,
+          : appVersion as String,
       code: code == const $CopyWithPlaceholder()
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
@@ -82,14 +82,14 @@ class _$MobileOtpVerifyRequestCWProxyImpl
           ? _value.deviceId
           // ignore: cast_nullable_to_non_nullable
           : deviceId as String,
+      phone: phone == const $CopyWithPlaceholder()
+          ? _value.phone
+          // ignore: cast_nullable_to_non_nullable
+          : phone as String,
       platform: platform == const $CopyWithPlaceholder()
           ? _value.platform
           // ignore: cast_nullable_to_non_nullable
           : platform as String,
-      appVersion: appVersion == const $CopyWithPlaceholder()
-          ? _value.appVersion
-          // ignore: cast_nullable_to_non_nullable
-          : appVersion as String,
     );
   }
 }
@@ -110,14 +110,14 @@ MobileOtpVerifyRequest _$MobileOtpVerifyRequestFromJson(
 ) => $checkedCreate('MobileOtpVerifyRequest', json, ($checkedConvert) {
   $checkKeys(
     json,
-    requiredKeys: const ['phone', 'code', 'deviceId', 'platform', 'appVersion'],
+    requiredKeys: const ['appVersion', 'code', 'deviceId', 'phone', 'platform'],
   );
   final val = MobileOtpVerifyRequest(
-    phone: $checkedConvert('phone', (v) => v as String),
+    appVersion: $checkedConvert('appVersion', (v) => v as String),
     code: $checkedConvert('code', (v) => v as String),
     deviceId: $checkedConvert('deviceId', (v) => v as String),
+    phone: $checkedConvert('phone', (v) => v as String),
     platform: $checkedConvert('platform', (v) => v as String),
-    appVersion: $checkedConvert('appVersion', (v) => v as String),
   );
   return val;
 });
@@ -125,9 +125,9 @@ MobileOtpVerifyRequest _$MobileOtpVerifyRequestFromJson(
 Map<String, dynamic> _$MobileOtpVerifyRequestToJson(
   MobileOtpVerifyRequest instance,
 ) => <String, dynamic>{
-  'phone': instance.phone,
+  'appVersion': instance.appVersion,
   'code': instance.code,
   'deviceId': instance.deviceId,
+  'phone': instance.phone,
   'platform': instance.platform,
-  'appVersion': instance.appVersion,
 };

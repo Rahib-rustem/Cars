@@ -7,8 +7,6 @@ part of 'mobile_token_response.dart';
 // **************************************************************************
 
 abstract class _$MobileTokenResponseCWProxy {
-  MobileTokenResponse tokenType(String? tokenType);
-
   MobileTokenResponse accessToken(String? accessToken);
 
   MobileTokenResponse accessTokenExpiresInSeconds(
@@ -16,6 +14,8 @@ abstract class _$MobileTokenResponseCWProxy {
   );
 
   MobileTokenResponse refreshToken(String? refreshToken);
+
+  MobileTokenResponse tokenType(String? tokenType);
 
   MobileTokenResponse user(AuthResponse? user);
 
@@ -26,10 +26,10 @@ abstract class _$MobileTokenResponseCWProxy {
   /// MobileTokenResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileTokenResponse call({
-    String? tokenType,
     String? accessToken,
     int? accessTokenExpiresInSeconds,
     String? refreshToken,
+    String? tokenType,
     AuthResponse? user,
   });
 }
@@ -39,10 +39,6 @@ class _$MobileTokenResponseCWProxyImpl implements _$MobileTokenResponseCWProxy {
   const _$MobileTokenResponseCWProxyImpl(this._value);
 
   final MobileTokenResponse _value;
-
-  @override
-  MobileTokenResponse tokenType(String? tokenType) =>
-      this(tokenType: tokenType);
 
   @override
   MobileTokenResponse accessToken(String? accessToken) =>
@@ -58,6 +54,10 @@ class _$MobileTokenResponseCWProxyImpl implements _$MobileTokenResponseCWProxy {
       this(refreshToken: refreshToken);
 
   @override
+  MobileTokenResponse tokenType(String? tokenType) =>
+      this(tokenType: tokenType);
+
+  @override
   MobileTokenResponse user(AuthResponse? user) => this(user: user);
 
   @override
@@ -68,17 +68,13 @@ class _$MobileTokenResponseCWProxyImpl implements _$MobileTokenResponseCWProxy {
   /// MobileTokenResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileTokenResponse call({
-    Object? tokenType = const $CopyWithPlaceholder(),
     Object? accessToken = const $CopyWithPlaceholder(),
     Object? accessTokenExpiresInSeconds = const $CopyWithPlaceholder(),
     Object? refreshToken = const $CopyWithPlaceholder(),
+    Object? tokenType = const $CopyWithPlaceholder(),
     Object? user = const $CopyWithPlaceholder(),
   }) {
     return MobileTokenResponse(
-      tokenType: tokenType == const $CopyWithPlaceholder()
-          ? _value.tokenType
-          // ignore: cast_nullable_to_non_nullable
-          : tokenType as String?,
       accessToken: accessToken == const $CopyWithPlaceholder()
           ? _value.accessToken
           // ignore: cast_nullable_to_non_nullable
@@ -92,6 +88,10 @@ class _$MobileTokenResponseCWProxyImpl implements _$MobileTokenResponseCWProxy {
           ? _value.refreshToken
           // ignore: cast_nullable_to_non_nullable
           : refreshToken as String?,
+      tokenType: tokenType == const $CopyWithPlaceholder()
+          ? _value.tokenType
+          // ignore: cast_nullable_to_non_nullable
+          : tokenType as String?,
       user: user == const $CopyWithPlaceholder()
           ? _value.user
           // ignore: cast_nullable_to_non_nullable
@@ -114,13 +114,13 @@ extension $MobileTokenResponseCopyWith on MobileTokenResponse {
 MobileTokenResponse _$MobileTokenResponseFromJson(Map<String, dynamic> json) =>
     $checkedCreate('MobileTokenResponse', json, ($checkedConvert) {
       final val = MobileTokenResponse(
-        tokenType: $checkedConvert('tokenType', (v) => v as String?),
         accessToken: $checkedConvert('accessToken', (v) => v as String?),
         accessTokenExpiresInSeconds: $checkedConvert(
           'accessTokenExpiresInSeconds',
           (v) => (v as num?)?.toInt(),
         ),
         refreshToken: $checkedConvert('refreshToken', (v) => v as String?),
+        tokenType: $checkedConvert('tokenType', (v) => v as String?),
         user: $checkedConvert(
           'user',
           (v) => v == null
@@ -134,9 +134,9 @@ MobileTokenResponse _$MobileTokenResponseFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$MobileTokenResponseToJson(
   MobileTokenResponse instance,
 ) => <String, dynamic>{
-  'tokenType': ?instance.tokenType,
   'accessToken': ?instance.accessToken,
   'accessTokenExpiresInSeconds': ?instance.accessTokenExpiresInSeconds,
   'refreshToken': ?instance.refreshToken,
+  'tokenType': ?instance.tokenType,
   'user': ?instance.user?.toJson(),
 };

@@ -18,17 +18,17 @@ part 'vehicle_variant_response.g.dart';
 class VehicleVariantResponse {
   /// Returns a new [VehicleVariantResponse] instance.
   VehicleVariantResponse({
-    this.sourceFuelTypeId,
-
-    this.sourceFuelTypeName,
-
-    this.fuelType,
+    this.batteryCapacity,
 
     this.engineVolume,
 
+    this.fuelType,
+
     this.power,
 
-    this.batteryCapacity,
+    this.sourceFuelTypeId,
+
+    this.sourceFuelTypeName,
 
     this.sourceTransmissionId,
 
@@ -37,23 +37,23 @@ class VehicleVariantResponse {
     this.transmission,
   });
 
+  @JsonKey(name: r'batteryCapacity', required: false, includeIfNull: false)
+  final double? batteryCapacity;
+
+  @JsonKey(name: r'engineVolume', required: false, includeIfNull: false)
+  final int? engineVolume;
+
+  @JsonKey(name: r'fuelType', required: false, includeIfNull: false)
+  final String? fuelType;
+
+  @JsonKey(name: r'power', required: false, includeIfNull: false)
+  final int? power;
+
   @JsonKey(name: r'sourceFuelTypeId', required: false, includeIfNull: false)
   final String? sourceFuelTypeId;
 
   @JsonKey(name: r'sourceFuelTypeName', required: false, includeIfNull: false)
   final String? sourceFuelTypeName;
-
-  @JsonKey(name: r'fuelType', required: false, includeIfNull: false)
-  final String? fuelType;
-
-  @JsonKey(name: r'engineVolume', required: false, includeIfNull: false)
-  final int? engineVolume;
-
-  @JsonKey(name: r'power', required: false, includeIfNull: false)
-  final int? power;
-
-  @JsonKey(name: r'batteryCapacity', required: false, includeIfNull: false)
-  final double? batteryCapacity;
 
   @JsonKey(name: r'sourceTransmissionId', required: false, includeIfNull: false)
   final String? sourceTransmissionId;
@@ -72,24 +72,24 @@ class VehicleVariantResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is VehicleVariantResponse &&
+          other.batteryCapacity == batteryCapacity &&
+          other.engineVolume == engineVolume &&
+          other.fuelType == fuelType &&
+          other.power == power &&
           other.sourceFuelTypeId == sourceFuelTypeId &&
           other.sourceFuelTypeName == sourceFuelTypeName &&
-          other.fuelType == fuelType &&
-          other.engineVolume == engineVolume &&
-          other.power == power &&
-          other.batteryCapacity == batteryCapacity &&
           other.sourceTransmissionId == sourceTransmissionId &&
           other.sourceTransmissionName == sourceTransmissionName &&
           other.transmission == transmission;
 
   @override
   int get hashCode =>
+      batteryCapacity.hashCode +
+      engineVolume.hashCode +
+      fuelType.hashCode +
+      power.hashCode +
       sourceFuelTypeId.hashCode +
       sourceFuelTypeName.hashCode +
-      fuelType.hashCode +
-      engineVolume.hashCode +
-      power.hashCode +
-      batteryCapacity.hashCode +
       sourceTransmissionId.hashCode +
       sourceTransmissionName.hashCode +
       transmission.hashCode;
