@@ -7,9 +7,9 @@ part of 'page_dashboard_inquiry_response.dart';
 // **************************************************************************
 
 abstract class _$PageDashboardInquiryResponseCWProxy {
-  PageDashboardInquiryResponse totalPages(int? totalPages);
-
   PageDashboardInquiryResponse totalElements(int? totalElements);
+
+  PageDashboardInquiryResponse totalPages(int? totalPages);
 
   PageDashboardInquiryResponse pageable(PageableObject? pageable);
 
@@ -36,8 +36,8 @@ abstract class _$PageDashboardInquiryResponseCWProxy {
   /// PageDashboardInquiryResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageDashboardInquiryResponse call({
-    int? totalPages,
     int? totalElements,
+    int? totalPages,
     PageableObject? pageable,
     int? numberOfElements,
     bool? first,
@@ -58,12 +58,12 @@ class _$PageDashboardInquiryResponseCWProxyImpl
   final PageDashboardInquiryResponse _value;
 
   @override
-  PageDashboardInquiryResponse totalPages(int? totalPages) =>
-      this(totalPages: totalPages);
-
-  @override
   PageDashboardInquiryResponse totalElements(int? totalElements) =>
       this(totalElements: totalElements);
+
+  @override
+  PageDashboardInquiryResponse totalPages(int? totalPages) =>
+      this(totalPages: totalPages);
 
   @override
   PageDashboardInquiryResponse pageable(PageableObject? pageable) =>
@@ -104,8 +104,8 @@ class _$PageDashboardInquiryResponseCWProxyImpl
   /// PageDashboardInquiryResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageDashboardInquiryResponse call({
-    Object? totalPages = const $CopyWithPlaceholder(),
     Object? totalElements = const $CopyWithPlaceholder(),
+    Object? totalPages = const $CopyWithPlaceholder(),
     Object? pageable = const $CopyWithPlaceholder(),
     Object? numberOfElements = const $CopyWithPlaceholder(),
     Object? first = const $CopyWithPlaceholder(),
@@ -117,14 +117,14 @@ class _$PageDashboardInquiryResponseCWProxyImpl
     Object? empty = const $CopyWithPlaceholder(),
   }) {
     return PageDashboardInquiryResponse(
-      totalPages: totalPages == const $CopyWithPlaceholder()
-          ? _value.totalPages
-          // ignore: cast_nullable_to_non_nullable
-          : totalPages as int?,
       totalElements: totalElements == const $CopyWithPlaceholder()
           ? _value.totalElements
           // ignore: cast_nullable_to_non_nullable
           : totalElements as int?,
+      totalPages: totalPages == const $CopyWithPlaceholder()
+          ? _value.totalPages
+          // ignore: cast_nullable_to_non_nullable
+          : totalPages as int?,
       pageable: pageable == const $CopyWithPlaceholder()
           ? _value.pageable
           // ignore: cast_nullable_to_non_nullable
@@ -181,11 +181,11 @@ PageDashboardInquiryResponse _$PageDashboardInquiryResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('PageDashboardInquiryResponse', json, ($checkedConvert) {
   final val = PageDashboardInquiryResponse(
-    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
     totalElements: $checkedConvert(
       'totalElements',
       (v) => (v as num?)?.toInt(),
     ),
+    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
     pageable: $checkedConvert(
       'pageable',
       (v) =>
@@ -219,8 +219,8 @@ PageDashboardInquiryResponse _$PageDashboardInquiryResponseFromJson(
 Map<String, dynamic> _$PageDashboardInquiryResponseToJson(
   PageDashboardInquiryResponse instance,
 ) => <String, dynamic>{
-  'totalPages': ?instance.totalPages,
   'totalElements': ?instance.totalElements,
+  'totalPages': ?instance.totalPages,
   'pageable': ?instance.pageable?.toJson(),
   'numberOfElements': ?instance.numberOfElements,
   'first': ?instance.first,

@@ -144,8 +144,9 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
   Future<MobileCatalogConfigResponse> getConfig() async {
     final response = await _api.config();
     final data = response.data;
-    if (data == null)
+    if (data == null) {
       throw const FormatException('Empty catalog config response');
+    }
     return data;
   }
 }

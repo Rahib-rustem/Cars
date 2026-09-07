@@ -21,8 +21,9 @@ List<CatalogFilterChipDisplay> catalogFilterChipDisplays(
     add('id', '${l10n.catalogFilterId}: $id');
   }
   if (filter.make case final make?) add('make', '${l10n.catalogMake}: $make');
-  if (filter.model case final model?)
+  if (filter.model case final model?) {
     add('model', '${l10n.catalogModel}: $model');
+  }
   if (filter.location case final location?) {
     add('location', '${l10n.catalogFilterLocation}: $location');
   }
@@ -43,31 +44,39 @@ List<CatalogFilterChipDisplay> catalogFilterChipDisplays(
   } else if (filter.availableByOrder == true) {
     add('availableByOrder', l10n.catalogAvailabilityByOrder);
   }
-  if (filter.creditAvailable ?? false)
+  if (filter.creditAvailable ?? false) {
     add('creditAvailable', l10n.catalogFilterCredit);
-  if (filter.barterPossible ?? false)
+  }
+  if (filter.barterPossible ?? false) {
     add('barterPossible', l10n.catalogFilterBarter);
-  if (filter.bodyType case final body?)
+  }
+  if (filter.bodyType case final body?) {
     add('bodyType', '${l10n.catalogFilterBodyType}: $body');
-  if (filter.fuelType case final fuel?)
+  }
+  if (filter.fuelType case final fuel?) {
     add('fuelType', '${l10n.catalogFilterFuelType}: $fuel');
+  }
   if (filter.transmission case final value?) {
     add('transmission', '${l10n.catalogFilterTransmission}: $value');
   }
-  if (filter.color case final value?)
+  if (filter.color case final value?) {
     add('color', '${l10n.catalogFilterColor}: $value');
+  }
   if (filter.drivetrain case final value?) {
     add('drivetrain', '${l10n.catalogFilterDrivetrain}: $value');
   }
   if (filter.hasHit == false) add('hasHit', l10n.catalogFilterNoHit);
   if (filter.painted == false) add('painted', l10n.catalogFilterNoPainted);
   if (filter.forParts == false) add('forParts', l10n.catalogFilterNoForParts);
-  if (filter.vinVerified == true)
+  if (filter.vinVerified == true) {
     add('vinVerified', l10n.catalogFilterVinVerified);
-  if (filter.sellerType == 'dealer')
+  }
+  if (filter.sellerType == 'dealer') {
     add('sellerType', l10n.catalogFilterSellerDealer);
-  if (filter.sellerType == 'private')
+  }
+  if (filter.sellerType == 'private') {
     add('sellerType', l10n.catalogFilterSellerPrivate);
+  }
   for (final extra in filter.extras) {
     add('extra:$extra', extra);
   }
