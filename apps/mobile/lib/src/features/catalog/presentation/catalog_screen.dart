@@ -84,9 +84,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-      ),
+      appBar: AppBar(automaticallyImplyLeading: false),
       body: SafeArea(child: _body()),
       floatingActionButton: FloatingActionButton(
         onPressed: _createListing,
@@ -115,9 +113,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         onPressed: _openFilters,
         icon: const Icon(Icons.tune, size: 18),
         label: Text(label),
-        style: OutlinedButton.styleFrom(
-          minimumSize: const Size.fromHeight(44),
-        ),
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
       ),
     );
   }
@@ -139,7 +135,9 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
           _filterTriggerBar(),
           Expanded(
             child: CatalogMessage(
-              icon: failure is NetworkFailure ? Icons.wifi_off : Icons.error_outline,
+              icon: failure is NetworkFailure
+                  ? Icons.wifi_off
+                  : Icons.error_outline,
               title: failure is NetworkFailure
                   ? context.l10n.catalogOfflineTitle
                   : context.l10n.catalogErrorTitle,

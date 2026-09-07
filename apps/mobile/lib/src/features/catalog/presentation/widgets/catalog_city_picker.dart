@@ -57,9 +57,16 @@ class CatalogCityPicker extends StatelessWidget {
                   onPressed: () => onChanged(null),
                   visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                  constraints: const BoxConstraints(
+                    minWidth: 28,
+                    minHeight: 28,
+                  ),
                 ),
-              const Icon(Icons.expand_more, size: 18, color: AppColors.mutedInk),
+              const Icon(
+                Icons.expand_more,
+                size: 18,
+                color: AppColors.mutedInk,
+              ),
               const SizedBox(width: AppSpacing.xxs),
             ],
           ),
@@ -69,9 +76,9 @@ class CatalogCityPicker extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: hasValue
               ? null
-              : Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.mutedInk,
-                ),
+              : Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: AppColors.mutedInk),
         ),
       ),
     );
@@ -81,10 +88,8 @@ class CatalogCityPicker extends StatelessWidget {
     final selected = await showModalBottomSheet<VehicleOption>(
       context: context,
       isScrollControlled: true,
-      builder: (context) => _CatalogCitySheet(
-        searchCities: searchCities,
-        initialQuery: value,
-      ),
+      builder: (context) =>
+          _CatalogCitySheet(searchCities: searchCities, initialQuery: value),
     );
     if (selected != null) {
       onChanged(selected.name);
@@ -93,10 +98,7 @@ class CatalogCityPicker extends StatelessWidget {
 }
 
 class _CatalogCitySheet extends StatefulWidget {
-  const _CatalogCitySheet({
-    required this.searchCities,
-    this.initialQuery,
-  });
+  const _CatalogCitySheet({required this.searchCities, this.initialQuery});
 
   final CatalogCitySearchFn searchCities;
   final String? initialQuery;

@@ -29,13 +29,14 @@ final inquiriesRepositoryProvider = Provider<InquiriesRepository>(
 /// Rebuilt (fresh count, un-acknowledged) whenever the session's auth
 /// status changes, so a logout/login never leaks the previous account's
 /// badge state into the next one.
-final unreadBadgeControllerProvider = ChangeNotifierProvider<UnreadBadgeController>((
-  ref,
-) {
-  final authenticated =
-      ref.watch(sessionControllerProvider).status ==
-      SessionStatus.authenticated;
-  final controller = UnreadBadgeController(ref.watch(inquiriesRepositoryProvider));
-  if (authenticated) controller.refresh();
-  return controller;
-});
+final unreadBadgeControllerProvider =
+    ChangeNotifierProvider<UnreadBadgeController>((ref) {
+      final authenticated =
+          ref.watch(sessionControllerProvider).status ==
+          SessionStatus.authenticated;
+      final controller = UnreadBadgeController(
+        ref.watch(inquiriesRepositoryProvider),
+      );
+      if (authenticated) controller.refresh();
+      return controller;
+    });

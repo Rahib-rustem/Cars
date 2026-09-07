@@ -41,19 +41,22 @@ void main() {
     expect(remote.device?.platform, 'IOS');
   });
 
-  test('forwards the remote data source dev-exposed OTP code untouched', () async {
-    final remote = _FakeAuthRemote()..sentCode = '111222';
-    final repository = _repository(
-      remote,
-      AccessTokenStore(),
-      _MemoryRefreshTokenStore(),
-    );
+  test(
+    'forwards the remote data source dev-exposed OTP code untouched',
+    () async {
+      final remote = _FakeAuthRemote()..sentCode = '111222';
+      final repository = _repository(
+        remote,
+        AccessTokenStore(),
+        _MemoryRefreshTokenStore(),
+      );
 
-    final result = await repository.sendOtp('+994501234567');
+      final result = await repository.sendOtp('+994501234567');
 
-    expect(result, isA<Success<String?>>());
-    expect((result as Success<String?>).value, '111222');
-  });
+      expect(result, isA<Success<String?>>());
+      expect((result as Success<String?>).value, '111222');
+    },
+  );
 
   test('restores a persisted session and rotates its tokens', () async {
     final access = AccessTokenStore();

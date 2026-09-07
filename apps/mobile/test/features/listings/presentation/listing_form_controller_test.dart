@@ -243,41 +243,44 @@ void main() {
     expect(controller.minimumImages, 7);
   });
 
-  test('a dealer without a salon is not forced into by-order — same as web', () async {
-    final controller = ListingFormController(
-      ownerId: 42,
-      catalog: _Catalog(
-        makes: const [bmw, audi],
-        models: const {
-          'bmw': [x5],
-          'audi': [a6],
-        },
-      ),
-      drafts: _MemoryDraftStore(),
-      policyRepository: const _PolicyRepository(
-        ListingPolicy(
-          sellerType: ListingSellerType.showroom,
-          listingCreationAllowed: true,
-          orderListingsEnabled: true,
-          orderListingRequired: false,
-          regularMinimumImages: 3,
-          orderMinimumImages: 7,
-          eligibleOrderMakes: [],
+  test(
+    'a dealer without a salon is not forced into by-order — same as web',
+    () async {
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: _Catalog(
+          makes: const [bmw, audi],
+          models: const {
+            'bmw': [x5],
+            'audi': [a6],
+          },
         ),
-      ),
-    );
+        drafts: _MemoryDraftStore(),
+        policyRepository: const _PolicyRepository(
+          ListingPolicy(
+            sellerType: ListingSellerType.showroom,
+            listingCreationAllowed: true,
+            orderListingsEnabled: true,
+            orderListingRequired: false,
+            regularMinimumImages: 3,
+            orderMinimumImages: 7,
+            eligibleOrderMakes: [],
+          ),
+        ),
+      );
 
-    await controller.initialize();
-    await controller.selectMake(bmw);
+      await controller.initialize();
+      await controller.selectMake(bmw);
 
-    expect(controller.draft.commercial.availableByOrder, isFalse);
-    expect(controller.canSelectOrderListing, isTrue);
-    expect(controller.minimumImages, 3);
+      expect(controller.draft.commercial.availableByOrder, isFalse);
+      expect(controller.canSelectOrderListing, isTrue);
+      expect(controller.minimumImages, 3);
 
-    await controller.setAvailableByOrder(true);
-    expect(controller.draft.commercial.availableByOrder, isTrue);
-    expect(controller.minimumImages, 7);
-  });
+      await controller.setAvailableByOrder(true);
+      expect(controller.draft.commercial.availableByOrder, isTrue);
+      expect(controller.minimumImages, 7);
+    },
+  );
 
   test(
     'a field with exactly one option fills itself in after the delay',
@@ -655,14 +658,17 @@ final class _Catalog implements ListingCatalogRepository {
   }) async => const Success([]);
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async => Success(makes);
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
+      Success(makes);
 
   @override
   Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
     final result = await getMakes();
     return switch (result) {
-      Success(value: final loaded) =>
-        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
       Failure(failure: final f) => Failure(f),
     };
   }
@@ -704,8 +710,10 @@ final class _DeferredCatalog implements ListingCatalogRepository {
   Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
     final result = await getMakes();
     return switch (result) {
-      Success(value: final loaded) =>
-        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
       Failure(failure: final f) => Failure(f),
     };
   }
@@ -749,8 +757,10 @@ final class _CascadeCatalog implements ListingCatalogRepository {
   Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
     final result = await getMakes();
     return switch (result) {
-      Success(value: final loaded) =>
-        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
       Failure(failure: final f) => Failure(f),
     };
   }
@@ -799,8 +809,10 @@ final class _SingleColorCatalog implements ListingCatalogRepository {
   Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
     final result = await getMakes();
     return switch (result) {
-      Success(value: final loaded) =>
-        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
       Failure(failure: final f) => Failure(f),
     };
   }

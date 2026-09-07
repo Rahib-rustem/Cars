@@ -465,9 +465,7 @@ final class ListingFormController extends ChangeNotifier {
   }
 
   Future<void> setCustomsIncluded(bool value) async {
-    await updateCommercial(
-      draft.commercial.copyWith(customsIncluded: value),
-    );
+    await updateCommercial(draft.commercial.copyWith(customsIncluded: value));
   }
 
   Future<void> selectModel(ListingCatalogOption? model) async {

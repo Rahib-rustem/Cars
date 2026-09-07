@@ -161,66 +161,63 @@ void main() {
     },
   );
 
-  testWidgets(
-    'shows a content-shaped skeleton while loading — a bare spinner '
-    'reserved almost no height, so the static sign-out button below it '
-    'visibly jumped down once the real content replaced it',
-    (tester) async {
-      final auth = SessionController(_Auth())
-        ..authenticated(const AuthUser(id: 1, phone: '+994501234567'));
-      final pending = Completer<Result<AccountProfile>>();
+  testWidgets('shows a content-shaped skeleton while loading — a bare spinner '
+      'reserved almost no height, so the static sign-out button below it '
+      'visibly jumped down once the real content replaced it', (tester) async {
+    final auth = SessionController(_Auth())
+      ..authenticated(const AuthUser(id: 1, phone: '+994501234567'));
+    final pending = Completer<Result<AccountProfile>>();
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            sessionControllerProvider.overrideWith((ref) => auth),
-            pushLifecycleCoordinatorProvider.overrideWith(
-              (ref) => PushLifecycleCoordinator(
-                session: auth,
-                messaging: _Messaging(),
-                devices: _Devices(),
-                locale: () => 'az',
-              ),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sessionControllerProvider.overrideWith((ref) => auth),
+          pushLifecycleCoordinatorProvider.overrideWith(
+            (ref) => PushLifecycleCoordinator(
+              session: auth,
+              messaging: _Messaging(),
+              devices: _Devices(),
+              locale: () => 'az',
             ),
-            profileControllerProvider.overrideWith(
-              (ref) => ProfileController(_StallingProfileRepository(pending))
-                ..load(),
-            ),
-          ],
-          child: MaterialApp(
-            locale: const Locale('az'),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: const ProfileScreen(),
           ),
-        ),
-      );
-      await tester.pump();
-
-      expect(find.byType(ShimmerBox), findsWidgets);
-      expect(find.byType(CircularProgressIndicator), findsNothing);
-      // The sign-out button is already in its final place even before the
-      // profile resolves — the skeleton reserves the space above it.
-      expect(find.text('Çıxış et'), findsOneWidget);
-
-      pending.complete(
-        const Success(
-          AccountProfile(
-            id: 1,
-            phone: '+994501234567',
-            role: 'BUYER',
-            activeListings: 0,
-            pendingListings: 0,
-            totalListings: 0,
-            canDeleteAccount: true,
+          profileControllerProvider.overrideWith(
+            (ref) =>
+                ProfileController(_StallingProfileRepository(pending))..load(),
           ),
+        ],
+        child: MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ProfileScreen(),
         ),
-      );
-      await tester.pumpAndSettle();
+      ),
+    );
+    await tester.pump();
 
-      expect(find.byType(ShimmerBox), findsNothing);
-    },
-  );
+    expect(find.byType(ShimmerBox), findsWidgets);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    // The sign-out button is already in its final place even before the
+    // profile resolves — the skeleton reserves the space above it.
+    expect(find.text('Çıxış et'), findsOneWidget);
+
+    pending.complete(
+      const Success(
+        AccountProfile(
+          id: 1,
+          phone: '+994501234567',
+          role: 'BUYER',
+          activeListings: 0,
+          pendingListings: 0,
+          totalListings: 0,
+          canDeleteAccount: true,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ShimmerBox), findsNothing);
+  });
 
   testWidgets(
     'a sign-out action sits at the bottom of the profile screen — moved '
@@ -325,8 +322,7 @@ final class _Messaging implements PushMessagingGateway {
   @override
   Future<PushPermission> permission() async => PushPermission.notDetermined;
   @override
-  Future<PushPermission> requestPermission() async =>
-      PushPermission.authorized;
+  Future<PushPermission> requestPermission() async => PushPermission.authorized;
   @override
   Future<String?> token() async => 'token';
   @override

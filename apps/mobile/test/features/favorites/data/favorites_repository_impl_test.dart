@@ -53,36 +53,39 @@ void main() {
     expect(result, isA<Failure<void>>());
   });
 
-  test('getFavorites maps a generated page into stable domain models', () async {
-    final repository = FavoritesRepositoryImpl(
-      _Remote(
-        ids: const [],
-        page: MobileCatalogPageResponse(
-          items: [
-            MobileCatalogListingResponse(
-              id: 7,
-              make: 'Toyota',
-              model: 'Camry',
-            ),
-          ],
-          page: 0,
-          totalPages: 2,
-          totalItems: 21,
-          hasNextPage: true,
+  test(
+    'getFavorites maps a generated page into stable domain models',
+    () async {
+      final repository = FavoritesRepositoryImpl(
+        _Remote(
+          ids: const [],
+          page: MobileCatalogPageResponse(
+            items: [
+              MobileCatalogListingResponse(
+                id: 7,
+                make: 'Toyota',
+                model: 'Camry',
+              ),
+            ],
+            page: 0,
+            totalPages: 2,
+            totalItems: 21,
+            hasNextPage: true,
+          ),
         ),
-      ),
-      const FailureMapper(),
-    );
+        const FailureMapper(),
+      );
 
-    final result = await repository.getFavorites();
+      final result = await repository.getFavorites();
 
-    expect(result, isA<Success<CatalogPage>>());
-    final page = (result as Success<CatalogPage>).value;
-    expect(page.items.single.id, 7);
-    expect(page.items.single.title, 'Toyota Camry');
-    expect(page.hasNextPage, isTrue);
-    expect(page.totalItems, 21);
-  });
+      expect(result, isA<Success<CatalogPage>>());
+      final page = (result as Success<CatalogPage>).value;
+      expect(page.items.single.id, 7);
+      expect(page.items.single.title, 'Toyota Camry');
+      expect(page.hasNextPage, isTrue);
+      expect(page.totalItems, 21);
+    },
+  );
 
   test('getFavorites maps a remote failure instead of throwing', () async {
     final repository = FavoritesRepositoryImpl(

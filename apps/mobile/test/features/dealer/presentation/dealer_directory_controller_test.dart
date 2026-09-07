@@ -14,7 +14,11 @@ void main() {
       const Success(
         DealerPage(
           items: [
-            DealerSummary(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerSummary(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ],
           page: 0,
           totalPages: 1,
@@ -44,23 +48,38 @@ void main() {
     expect(controller.failure, isA<NetworkFailure>());
   });
 
-  test('applySearch restarts pagination with the trimmed search term', () async {
-    final repository = _QueuedDealerRepository([
-      const Success(
-        DealerPage(items: [], page: 0, totalPages: 0, totalItems: 0, hasNextPage: false),
-      ),
-    ]);
-    final controller = DealerDirectoryController(repository);
+  test(
+    'applySearch restarts pagination with the trimmed search term',
+    () async {
+      final repository = _QueuedDealerRepository([
+        const Success(
+          DealerPage(
+            items: [],
+            page: 0,
+            totalPages: 0,
+            totalItems: 0,
+            hasNextPage: false,
+          ),
+        ),
+      ]);
+      final controller = DealerDirectoryController(repository);
 
-    await controller.applySearch('  avtoline  ');
+      await controller.applySearch('  avtoline  ');
 
-    expect(repository.searches, ['avtoline']);
-  });
+      expect(repository.searches, ['avtoline']);
+    },
+  );
 
   test('an empty search term is sent as null, not an empty string', () async {
     final repository = _QueuedDealerRepository([
       const Success(
-        DealerPage(items: [], page: 0, totalPages: 0, totalItems: 0, hasNextPage: false),
+        DealerPage(
+          items: [],
+          page: 0,
+          totalPages: 0,
+          totalItems: 0,
+          hasNextPage: false,
+        ),
       ),
     ]);
     final controller = DealerDirectoryController(repository);
@@ -75,7 +94,11 @@ void main() {
       const Success(
         DealerPage(
           items: [
-            DealerSummary(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
+            DealerSummary(
+              id: 1,
+              companyName: 'Avtoline Motors',
+              slug: 'avtoline-motors',
+            ),
           ],
           page: 0,
           totalPages: 2,
@@ -85,7 +108,9 @@ void main() {
       ),
       const Success(
         DealerPage(
-          items: [DealerSummary(id: 2, companyName: 'Baku Auto', slug: 'baku-auto')],
+          items: [
+            DealerSummary(id: 2, companyName: 'Baku Auto', slug: 'baku-auto'),
+          ],
           page: 1,
           totalPages: 2,
           totalItems: 2,
@@ -102,30 +127,37 @@ void main() {
     expect(controller.page?.hasNextPage, isFalse);
   });
 
-  test('a loadMore failure keeps existing items and sets partialFailure', () async {
-    final repository = _QueuedDealerRepository([
-      const Success(
-        DealerPage(
-          items: [
-            DealerSummary(id: 1, companyName: 'Avtoline Motors', slug: 'avtoline-motors'),
-          ],
-          page: 0,
-          totalPages: 2,
-          totalItems: 2,
-          hasNextPage: true,
+  test(
+    'a loadMore failure keeps existing items and sets partialFailure',
+    () async {
+      final repository = _QueuedDealerRepository([
+        const Success(
+          DealerPage(
+            items: [
+              DealerSummary(
+                id: 1,
+                companyName: 'Avtoline Motors',
+                slug: 'avtoline-motors',
+              ),
+            ],
+            page: 0,
+            totalPages: 2,
+            totalItems: 2,
+            hasNextPage: true,
+          ),
         ),
-      ),
-      const Failure(NetworkFailure()),
-    ]);
-    final controller = DealerDirectoryController(repository);
+        const Failure(NetworkFailure()),
+      ]);
+      final controller = DealerDirectoryController(repository);
 
-    await controller.load();
-    await controller.loadMore();
+      await controller.load();
+      await controller.loadMore();
 
-    expect(controller.page?.items.single.id, 1);
-    expect(controller.partialFailure, isTrue);
-    expect(controller.failure, isNull);
-  });
+      expect(controller.page?.items.single.id, 1);
+      expect(controller.partialFailure, isTrue);
+      expect(controller.failure, isNull);
+    },
+  );
 }
 
 final class _QueuedDealerRepository implements DealerRepository {

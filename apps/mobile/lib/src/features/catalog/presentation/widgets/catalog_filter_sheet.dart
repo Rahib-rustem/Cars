@@ -145,7 +145,9 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
   }
 
   Future<void> _applyPopularMake(String makeName) async {
-    final result = await ref.read(catalogRepositoryProvider).searchMakes(makeName);
+    final result = await ref
+        .read(catalogRepositoryProvider)
+        .searchMakes(makeName);
     if (!mounted) return;
     switch (result) {
       case Success(value: final options):
@@ -207,9 +209,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
               Expanded(child: _buildScrollBody(context))
             else
               Flexible(
-                child: SingleChildScrollView(
-                  child: _buildCompactBody(context),
-                ),
+                child: SingleChildScrollView(child: _buildCompactBody(context)),
               ),
             const SizedBox(height: AppSpacing.sm),
             Row(
@@ -256,9 +256,9 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
           Expanded(
             child: Text(
               context.l10n.catalogFiltersTitle,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
             ),
           ),
           IconButton(
@@ -487,9 +487,12 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       _optionDropdown(
         label: context.l10n.catalogFilterDoors,
         selectedId: _doors?.toString(),
-        options: const ['2', '3', '4', '5']
-            .map((value) => VehicleOption(id: value, name: value))
-            .toList(),
+        options: const [
+          '2',
+          '3',
+          '4',
+          '5',
+        ].map((value) => VehicleOption(id: value, name: value)).toList(),
         onSelected: (value) =>
             setState(() => _doors = value == null ? null : int.tryParse(value)),
       ),
@@ -542,86 +545,88 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
 
   Widget _historyChips(BuildContext context, {bool compact = false}) =>
       GridView.count(
-    crossAxisCount: 2,
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    crossAxisSpacing: AppSpacing.xxs,
-    mainAxisSpacing: AppSpacing.xxs,
-    childAspectRatio: compact ? 3.8 : 2.8,
-    children: [
-      CatalogFilterToggleChip(
-        label: context.l10n.catalogFilterNoHit,
-        active: _hasHit == false,
-        compact: compact,
-        onPressed: () => setState(() => _hasHit = _hasHit == false ? null : false),
-      ),
-      CatalogFilterToggleChip(
-        label: context.l10n.catalogFilterNoPainted,
-        active: _painted == false,
-        compact: compact,
-        onPressed: () =>
-            setState(() => _painted = _painted == false ? null : false),
-      ),
-      CatalogFilterToggleChip(
-        label: context.l10n.catalogFilterNoForParts,
-        active: _forParts == false,
-        compact: compact,
-        onPressed: () =>
-            setState(() => _forParts = _forParts == false ? null : false),
-      ),
-      CatalogFilterToggleChip(
-        label: context.l10n.catalogFilterVinVerified,
-        active: _vinVerified == true,
-        compact: compact,
-        onPressed: () =>
-            setState(() => _vinVerified = _vinVerified == true ? null : true),
-      ),
-    ],
-  );
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisSpacing: AppSpacing.xxs,
+        mainAxisSpacing: AppSpacing.xxs,
+        childAspectRatio: compact ? 3.8 : 2.8,
+        children: [
+          CatalogFilterToggleChip(
+            label: context.l10n.catalogFilterNoHit,
+            active: _hasHit == false,
+            compact: compact,
+            onPressed: () =>
+                setState(() => _hasHit = _hasHit == false ? null : false),
+          ),
+          CatalogFilterToggleChip(
+            label: context.l10n.catalogFilterNoPainted,
+            active: _painted == false,
+            compact: compact,
+            onPressed: () =>
+                setState(() => _painted = _painted == false ? null : false),
+          ),
+          CatalogFilterToggleChip(
+            label: context.l10n.catalogFilterNoForParts,
+            active: _forParts == false,
+            compact: compact,
+            onPressed: () =>
+                setState(() => _forParts = _forParts == false ? null : false),
+          ),
+          CatalogFilterToggleChip(
+            label: context.l10n.catalogFilterVinVerified,
+            active: _vinVerified == true,
+            compact: compact,
+            onPressed: () => setState(
+              () => _vinVerified = _vinVerified == true ? null : true,
+            ),
+          ),
+        ],
+      );
 
   Widget _extrasGrid(BuildContext context, {bool compact = false}) =>
       GridView.count(
-    crossAxisCount: 2,
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    crossAxisSpacing: AppSpacing.xxs,
-    mainAxisSpacing: AppSpacing.xxs,
-    childAspectRatio: compact ? 3.8 : 2.8,
-    children: [
-      for (final extra in _meta.extras)
-        CatalogFilterToggleChip(
-          label: extra.name,
-          active: _extras.contains(extra.name),
-          compact: compact,
-          onPressed: () => setState(() {
-            if (_extras.contains(extra.name)) {
-              _extras.remove(extra.name);
-            } else {
-              _extras.add(extra.name);
-            }
-          }),
-        ),
-    ],
-  );
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisSpacing: AppSpacing.xxs,
+        mainAxisSpacing: AppSpacing.xxs,
+        childAspectRatio: compact ? 3.8 : 2.8,
+        children: [
+          for (final extra in _meta.extras)
+            CatalogFilterToggleChip(
+              label: extra.name,
+              active: _extras.contains(extra.name),
+              compact: compact,
+              onPressed: () => setState(() {
+                if (_extras.contains(extra.name)) {
+                  _extras.remove(extra.name);
+                } else {
+                  _extras.add(extra.name);
+                }
+              }),
+            ),
+        ],
+      );
 
   Widget _popularMakesGrid(BuildContext context, {bool compact = false}) =>
       GridView.count(
-    crossAxisCount: 2,
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    crossAxisSpacing: AppSpacing.xxs,
-    mainAxisSpacing: AppSpacing.xxs,
-    childAspectRatio: compact ? 3.8 : 2.8,
-    children: [
-      for (final make in _popularMakes)
-        CatalogFilterToggleChip(
-          label: make,
-          active: _vehicles.makeDisplay.toLowerCase() == make.toLowerCase(),
-          compact: compact,
-          onPressed: () => _applyPopularMake(make),
-        ),
-    ],
-  );
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisSpacing: AppSpacing.xxs,
+        mainAxisSpacing: AppSpacing.xxs,
+        childAspectRatio: compact ? 3.8 : 2.8,
+        children: [
+          for (final make in _popularMakes)
+            CatalogFilterToggleChip(
+              label: make,
+              active: _vehicles.makeDisplay.toLowerCase() == make.toLowerCase(),
+              compact: compact,
+              onPressed: () => _applyPopularMake(make),
+            ),
+        ],
+      );
 
   Widget _listingIdField(BuildContext context) => TextField(
     key: const Key('catalogFilterListingId'),
@@ -670,7 +675,8 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     ],
   );
 
-  SizedBox _filterGap([double height = AppSpacing.xxs]) => SizedBox(height: height);
+  SizedBox _filterGap([double height = AppSpacing.xxs]) =>
+      SizedBox(height: height);
 
   Widget _optionDropdown({
     required String label,
@@ -760,7 +766,9 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     return const [];
   }
 
-  List<CatalogSuggestSection> _groupedMakeSections(CatalogGroupedMakes grouped) {
+  List<CatalogSuggestSection> _groupedMakeSections(
+    CatalogGroupedMakes grouped,
+  ) {
     final sections = <CatalogSuggestSection>[];
     if (grouped.popular.isNotEmpty) {
       sections.add(

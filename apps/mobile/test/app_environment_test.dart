@@ -42,20 +42,17 @@ void main() {
       );
     });
 
-    test(
-      'a non-empty override wins on every platform — a physical device '
-      "needs the Mac's real LAN address instead of a loopback alias",
-      () {
-        for (final platform in TargetPlatform.values) {
-          expect(
-            AppEnvironment.devApiBaseUri(
-              hostOverride: '192.168.1.13',
-              platform: platform,
-            ).toString(),
-            'http://192.168.1.13:8080/api/mobile/v1',
-          );
-        }
-      },
-    );
+    test('a non-empty override wins on every platform — a physical device '
+        "needs the Mac's real LAN address instead of a loopback alias", () {
+      for (final platform in TargetPlatform.values) {
+        expect(
+          AppEnvironment.devApiBaseUri(
+            hostOverride: '192.168.1.13',
+            platform: platform,
+          ).toString(),
+          'http://192.168.1.13:8080/api/mobile/v1',
+        );
+      }
+    });
   });
 }

@@ -49,7 +49,9 @@ class _CatalogFilterColorSelectState extends State<CatalogFilterColorSelect> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         InkWell(
-          borderRadius: BorderRadius.circular(CatalogFilterMetrics.borderRadius),
+          borderRadius: BorderRadius.circular(
+            CatalogFilterMetrics.borderRadius,
+          ),
           onTap: widget.enabled ? () => setState(() => _open = !_open) : null,
           child: InputDecorator(
             isFocused: _open,
@@ -136,11 +138,12 @@ class _CatalogFilterColorSelectState extends State<CatalogFilterColorSelect> {
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 6,
-                      mainAxisSpacing: AppSpacing.xxs + 2,
-                      crossAxisSpacing: AppSpacing.xxs + 2,
-                    ),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 6,
+                          mainAxisSpacing: AppSpacing.xxs + 2,
+                          crossAxisSpacing: AppSpacing.xxs + 2,
+                        ),
                     itemCount: widget.colors.length,
                     itemBuilder: (context, index) {
                       final color = widget.colors[index];

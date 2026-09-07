@@ -142,7 +142,9 @@ void main() {
     expect(whatsappLauncher.message, contains('Mercedes-Benz GLE 450 4MATIC'));
     expect(
       whatsappLauncher.message,
-      contains('https://avtoline.az/elanlar/42-mercedes-benz-gle-450-4matic-2025'),
+      contains(
+        'https://avtoline.az/elanlar/42-mercedes-benz-gle-450-4matic-2025',
+      ),
     );
 
     await tester.tap(find.byTooltip('Elanı paylaş'));

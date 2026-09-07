@@ -84,7 +84,8 @@ void main() {
 
 final class _Remote implements ListingCatalogRemoteDataSource {
   @override
-  Future<List<VehicleMakeResponse>> getMakes({String? search}) async => const [];
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async =>
+      const [];
 
   @override
   Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
@@ -123,7 +124,8 @@ final class _Remote implements ListingCatalogRemoteDataSource {
 
 final class _RemoteWithCategoryIcon implements ListingCatalogRemoteDataSource {
   @override
-  Future<List<VehicleMakeResponse>> getMakes({String? search}) async => const [];
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async =>
+      const [];
 
   @override
   Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
@@ -183,7 +185,8 @@ final class _RemoteWithMakeLogo implements ListingCatalogRemoteDataSource {
 
 final class _RemoteWithColorHex implements ListingCatalogRemoteDataSource {
   @override
-  Future<List<VehicleMakeResponse>> getMakes({String? search}) async => const [];
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async =>
+      const [];
 
   @override
   Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>

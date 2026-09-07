@@ -131,7 +131,9 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
           return InquiryThreadTile(
             thread: thread,
             onTap: () async {
-              await InquiryDetailRoute(inquiryId: thread.id).push<void>(context);
+              await InquiryDetailRoute(
+                inquiryId: thread.id,
+              ).push<void>(context);
               _controller.markThreadRead(thread.id);
             },
           );
@@ -163,11 +165,7 @@ class _InquiriesSkeleton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
         child: Row(
           children: [
-            const ShimmerBox(
-              width: 56,
-              height: 56,
-              borderRadius: AppRadii.sm,
-            ),
+            const ShimmerBox(width: 56, height: 56, borderRadius: AppRadii.sm),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(

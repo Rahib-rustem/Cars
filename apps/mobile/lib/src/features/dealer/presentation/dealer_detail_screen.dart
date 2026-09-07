@@ -203,8 +203,7 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
                 : width >= 700
                 ? 3
                 : 2;
-            final cellWidth =
-                (width - AppSpacing.md * (columns - 1)) / columns;
+            final cellWidth = (width - AppSpacing.md * (columns - 1)) / columns;
             return SliverGrid.builder(
               itemCount: items.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

@@ -134,7 +134,10 @@ class _CarThumbWithContactBadge extends StatelessWidget {
   /// (via a null return) when there isn't one, e.g. a name that's actually
   /// just a phone number ("+994...") would otherwise show a confusing "+".
   String? _contactInitial() {
-    final match = RegExp(r'\p{L}', unicode: true).firstMatch(thread.contactName);
+    final match = RegExp(
+      r'\p{L}',
+      unicode: true,
+    ).firstMatch(thread.contactName);
     return match?.group(0)?.toUpperCase();
   }
 }

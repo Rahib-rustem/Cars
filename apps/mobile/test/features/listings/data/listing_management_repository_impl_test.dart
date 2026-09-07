@@ -19,28 +19,34 @@ void main() {
     expect((result as Success<DateTime>).value, DateTime(2026, 1, 5));
   });
 
-  test('bump maps a response missing bumpedAt to an unexpected failure', () async {
-    final repository = ListingManagementRepositoryImpl(
-      _Remote(bumpResponse: CarResponse(id: 7)),
-      const FailureMapper(),
-    );
+  test(
+    'bump maps a response missing bumpedAt to an unexpected failure',
+    () async {
+      final repository = ListingManagementRepositoryImpl(
+        _Remote(bumpResponse: CarResponse(id: 7)),
+        const FailureMapper(),
+      );
 
-    final result = await repository.bump(7);
+      final result = await repository.bump(7);
 
-    expect(result, isA<Failure<DateTime>>());
-    expect((result as Failure<DateTime>).failure, isA<UnexpectedFailure>());
-  });
+      expect(result, isA<Failure<DateTime>>());
+      expect((result as Failure<DateTime>).failure, isA<UnexpectedFailure>());
+    },
+  );
 
-  test('bump maps a remote failure (e.g. cooldown not elapsed) instead of throwing', () async {
-    final repository = ListingManagementRepositoryImpl(
-      _Remote(bumpError: StateError('too soon')),
-      const FailureMapper(),
-    );
+  test(
+    'bump maps a remote failure (e.g. cooldown not elapsed) instead of throwing',
+    () async {
+      final repository = ListingManagementRepositoryImpl(
+        _Remote(bumpError: StateError('too soon')),
+        const FailureMapper(),
+      );
 
-    final result = await repository.bump(7);
+      final result = await repository.bump(7);
 
-    expect(result, isA<Failure<DateTime>>());
-  });
+      expect(result, isA<Failure<DateTime>>());
+    },
+  );
 }
 
 final class _Remote implements ListingManagementRemoteDataSource {

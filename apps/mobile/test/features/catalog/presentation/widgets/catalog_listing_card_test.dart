@@ -414,56 +414,53 @@ void main() {
   // hissədə... bottom overflowed by pixel errorudur", 2026-09-05, seen on
   // both the home catalog grid and a dealer's own listings grid).
   for (final cellWidth in [171.0, 200.0, 230.0, 260.0, 325.0]) {
-    testWidgets(
-      'a USD listing fits a $cellWidth-wide grid cell using '
-      'catalogListingCardHeight',
-      (tester) async {
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              catalogConfigProvider.overrideWith(
-                (ref) async => const CatalogConfig.fallback(),
+    testWidgets('a USD listing fits a $cellWidth-wide grid cell using '
+        'catalogListingCardHeight', (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            catalogConfigProvider.overrideWith(
+              (ref) async => const CatalogConfig.fallback(),
+            ),
+            favoritesControllerProvider.overrideWith(
+              (ref) => FavoritesController(
+                const _FakeFavoritesRepository(),
+                authenticated: false,
               ),
-              favoritesControllerProvider.overrideWith(
-                (ref) => FavoritesController(
-                  const _FakeFavoritesRepository(),
-                  authenticated: false,
-                ),
-              ),
-            ],
-            child: MaterialApp(
-              theme: AppTheme.light(),
-              locale: const Locale('az'),
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              home: Scaffold(
-                body: SizedBox(
-                  width: cellWidth,
-                  height: catalogListingCardHeight(cellWidth),
-                  child: const CatalogListingCard(
-                    listing: CatalogListing(
-                      id: 20,
-                      make: 'Changan',
-                      model: 'CS 55 Plus',
-                      year: 2026,
-                      mileage: 0,
-                      price: 19800,
-                      currency: 'USD',
-                      location: 'Bakı',
-                      fuelType: 'petrol',
-                      transmission: 'automatic',
-                    ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            locale: const Locale('az'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: SizedBox(
+                width: cellWidth,
+                height: catalogListingCardHeight(cellWidth),
+                child: const CatalogListingCard(
+                  listing: CatalogListing(
+                    id: 20,
+                    make: 'Changan',
+                    model: 'CS 55 Plus',
+                    year: 2026,
+                    mileage: 0,
+                    price: 19800,
+                    currency: 'USD',
+                    location: 'Bakı',
+                    fuelType: 'petrol',
+                    transmission: 'automatic',
                   ),
                 ),
               ),
             ),
           ),
-        );
-        await tester.pumpAndSettle();
+        ),
+      );
+      await tester.pumpAndSettle();
 
-        expect(tester.takeException(), isNull);
-      },
-    );
+      expect(tester.takeException(), isNull);
+    });
   }
 }
 

@@ -32,35 +32,29 @@ void main() {
     expect(cleared.vehicle.fuelTypeId, isNull);
   });
 
-  test(
-    're-picking a make after clearing it starts the year/cascade fresh '
-    'instead of resurrecting the previous pick',
-    () {
-      // Exactly the reported bug: make → model → year → cascade, clear
-      // the make, then pick the *same* make again — nothing from the
-      // earlier pass should still be sitting in the draft, since none of
-      // it necessarily still applies (a re-fetched profile could easily
-      // have a different year list, different generations, etc.).
-      final reselected = filledDraft().selectMake(null).selectMake(bmw);
+  test('re-picking a make after clearing it starts the year/cascade fresh '
+      'instead of resurrecting the previous pick', () {
+    // Exactly the reported bug: make → model → year → cascade, clear
+    // the make, then pick the *same* make again — nothing from the
+    // earlier pass should still be sitting in the draft, since none of
+    // it necessarily still applies (a re-fetched profile could easily
+    // have a different year list, different generations, etc.).
+    final reselected = filledDraft().selectMake(null).selectMake(bmw);
 
-      expect(reselected.makeId, 'bmw');
-      expect(reselected.modelId, isNull);
-      expect(reselected.year, isNull);
-      expect(reselected.vehicle.categoryId, isNull);
-      expect(reselected.vehicle.generationId, isNull);
-      expect(reselected.vehicle.fuelTypeId, isNull);
-    },
-  );
+    expect(reselected.makeId, 'bmw');
+    expect(reselected.modelId, isNull);
+    expect(reselected.year, isNull);
+    expect(reselected.vehicle.categoryId, isNull);
+    expect(reselected.vehicle.generationId, isNull);
+    expect(reselected.vehicle.fuelTypeId, isNull);
+  });
 
-  test(
-    'picking a different model clears the year and cascade, not just the '
-    'model itself',
-    () {
-      final reselected = filledDraft().selectModel(x5);
+  test('picking a different model clears the year and cascade, not just the '
+      'model itself', () {
+    final reselected = filledDraft().selectModel(x5);
 
-      expect(reselected.modelId, 'x5');
-      expect(reselected.year, isNull);
-      expect(reselected.vehicle.categoryId, isNull);
-    },
-  );
+    expect(reselected.modelId, 'x5');
+    expect(reselected.year, isNull);
+    expect(reselected.vehicle.categoryId, isNull);
+  });
 }

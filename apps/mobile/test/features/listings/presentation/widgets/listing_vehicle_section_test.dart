@@ -150,17 +150,20 @@ final class _Catalog implements ListingCatalogRepository {
   }) async => const Success([]);
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async => const Success([
-    ListingCatalogOption(id: 'bmw', name: 'BMW'),
-    ListingCatalogOption(id: 'audi', name: 'Audi'),
-  ]);
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
+      const Success([
+        ListingCatalogOption(id: 'bmw', name: 'BMW'),
+        ListingCatalogOption(id: 'audi', name: 'Audi'),
+      ]);
 
   @override
   Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
     final result = await getMakes();
     return switch (result) {
-      Success(value: final loaded) =>
-        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
       Failure(failure: final f) => Failure(f),
     };
   }
@@ -207,16 +210,17 @@ final class _SingleOptionCatalog implements ListingCatalogRepository {
   }) async => const Success([]);
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async => const Success([
-    ListingCatalogOption(id: 'bmw', name: 'BMW'),
-  ]);
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
+      const Success([ListingCatalogOption(id: 'bmw', name: 'BMW')]);
 
   @override
   Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
     final result = await getMakes();
     return switch (result) {
-      Success(value: final loaded) =>
-        Success((popular: loaded, other: const <ListingCatalogOption>[])),
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
       Failure(failure: final f) => Failure(f),
     };
   }

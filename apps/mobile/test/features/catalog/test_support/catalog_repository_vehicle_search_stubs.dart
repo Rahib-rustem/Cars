@@ -29,6 +29,5 @@ mixin CatalogRepositoryVehicleSearchStubs implements CatalogRepository {
   Future<Result<List<VehicleOption>>> searchModels(
     String makeId, {
     String query = '',
-  }) async =>
-      getModels(makeId);
+  }) async => getModels(makeId);
 }
