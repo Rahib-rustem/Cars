@@ -141,7 +141,11 @@ class _ProfileSkeleton extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Row(
               children: [
-                const ShimmerBox(width: 24, height: 24, borderRadius: AppRadii.sm),
+                const ShimmerBox(
+                  width: 24,
+                  height: 24,
+                  borderRadius: AppRadii.sm,
+                ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Column(

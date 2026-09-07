@@ -194,9 +194,7 @@ void main() {
     final repository = _FakeCatalogRepository([
       const Success(
         CatalogPage(
-          items: [
-            CatalogListing(id: 1, make: 'BMW', model: 'X5'),
-          ],
+          items: [CatalogListing(id: 1, make: 'BMW', model: 'X5')],
           page: 0,
           totalPages: 1,
           totalItems: 1,
@@ -440,7 +438,8 @@ final class _StallingFirstPageCatalogRepository
       const Success([]);
 
   @override
-  Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();
+  Future<Result<CatalogDetail>> getListing(int id) =>
+      throw UnimplementedError();
 
   @override
   Future<Result<String>> revealContactPhone(int id) =>
@@ -481,7 +480,8 @@ final class _StallingSecondPageCatalogRepository
       const Success([]);
 
   @override
-  Future<Result<CatalogDetail>> getListing(int id) => throw UnimplementedError();
+  Future<Result<CatalogDetail>> getListing(int id) =>
+      throw UnimplementedError();
 
   @override
   Future<Result<String>> revealContactPhone(int id) =>

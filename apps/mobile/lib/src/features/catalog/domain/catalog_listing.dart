@@ -1,4 +1,3 @@
-
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 
 final class CatalogListing {
@@ -71,7 +70,8 @@ final class CatalogListing {
       config.effectiveOrderListingsEnabled && availableByOrder;
 
   /// Back-compat for tests — compile-time flags only.
-  bool get showOfficialBadge => showOfficialBadgeFor(const CatalogConfig.fallback());
+  bool get showOfficialBadge =>
+      showOfficialBadgeFor(const CatalogConfig.fallback());
 
   bool get showSalonBadge => showSalonBadgeFor(const CatalogConfig.fallback());
 

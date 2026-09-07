@@ -19,13 +19,10 @@ void main() {
     expect(normalizeAzPhone('+994501234567'), '+994501234567');
   });
 
-  test(
-    'the country code without a leading "+" — the exact input that '
-    'created the duplicate account — still normalizes correctly',
-    () {
-      expect(normalizeAzPhone('994501234567'), '+994501234567');
-    },
-  );
+  test('the country code without a leading "+" — the exact input that '
+      'created the duplicate account — still normalizes correctly', () {
+    expect(normalizeAzPhone('994501234567'), '+994501234567');
+  });
 
   test('a local trunk-prefixed number (0XX...) drops the leading 0', () {
     expect(normalizeAzPhone('0501234567'), '+994501234567');

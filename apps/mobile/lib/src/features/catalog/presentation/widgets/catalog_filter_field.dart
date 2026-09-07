@@ -56,7 +56,9 @@ BoxDecoration catalogFilterGroupDecoration(
   required bool focused,
 }) {
   final theme = Theme.of(context);
-  final border = focused ? theme.colorScheme.primary : theme.colorScheme.outlineVariant;
+  final border = focused
+      ? theme.colorScheme.primary
+      : theme.colorScheme.outlineVariant;
   return BoxDecoration(
     color: theme.colorScheme.surface,
     borderRadius: BorderRadius.circular(CatalogFilterMetrics.borderRadius),

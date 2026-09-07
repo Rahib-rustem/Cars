@@ -35,7 +35,9 @@ class CatalogFilterToggleChip extends StatelessWidget {
         ),
         tapTargetSize: compact ? MaterialTapTargetSize.shrinkWrap : null,
         visualDensity: compact ? VisualDensity.compact : VisualDensity.standard,
-        side: BorderSide(color: active ? primary : theme.colorScheme.outlineVariant),
+        side: BorderSide(
+          color: active ? primary : theme.colorScheme.outlineVariant,
+        ),
         backgroundColor: active
             ? primary.withValues(alpha: 0.08)
             : theme.colorScheme.surface,

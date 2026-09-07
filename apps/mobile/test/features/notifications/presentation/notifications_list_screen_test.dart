@@ -26,10 +26,7 @@ void main() {
     final router = GoRouter(
       initialLocation: '/',
       routes: [
-        GoRoute(
-          path: '/',
-          builder: (_, _) => const NotificationsListScreen(),
-        ),
+        GoRoute(path: '/', builder: (_, _) => const NotificationsListScreen()),
         GoRoute(
           path: '/catalog/:listingId',
           builder: (_, _) => const Scaffold(body: Text('detail-stub')),

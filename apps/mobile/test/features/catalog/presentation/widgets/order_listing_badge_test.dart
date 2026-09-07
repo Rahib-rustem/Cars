@@ -15,15 +15,15 @@ void main() {
         locale: const Locale('az'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: OrderListingBadge(style: style),
-        ),
+        home: Scaffold(body: OrderListingBadge(style: style)),
       ),
     );
     await tester.pumpAndSettle();
   }
 
-  testWidgets('card style shows violet text chip without icons', (tester) async {
+  testWidgets('card style shows violet text chip without icons', (
+    tester,
+  ) async {
     await pumpBadge(tester, OrderListingBadgeStyle.card);
     expect(find.text('Sifarişlə'), findsOneWidget);
     expect(find.byType(Icon), findsNothing);

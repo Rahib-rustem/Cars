@@ -123,43 +123,42 @@ void main() {
     },
   );
 
-  testWidgets(
-    'renders threads and navigates to the thread on tap',
-    (tester) async {
-      const thread = InquiryThread(
-        id: 7,
-        role: InquiryRole.buyer,
-        messages: [],
-        read: false,
-        canSend: true,
-        awaitingYourReply: true,
-        contactName: 'Elvin',
-        listingTitle: 'Toyota Camry 2026',
-        preview: 'Salam',
-      );
-      final repository = _FakeInquiriesRepository(
-        Future.value(
-          const Success(
-            InquiryPage(
-              items: [thread],
-              page: 0,
-              hasNextPage: false,
-              totalItems: 1,
-            ),
+  testWidgets('renders threads and navigates to the thread on tap', (
+    tester,
+  ) async {
+    const thread = InquiryThread(
+      id: 7,
+      role: InquiryRole.buyer,
+      messages: [],
+      read: false,
+      canSend: true,
+      awaitingYourReply: true,
+      contactName: 'Elvin',
+      listingTitle: 'Toyota Camry 2026',
+      preview: 'Salam',
+    );
+    final repository = _FakeInquiriesRepository(
+      Future.value(
+        const Success(
+          InquiryPage(
+            items: [thread],
+            page: 0,
+            hasNextPage: false,
+            totalItems: 1,
           ),
         ),
-      );
-      await pumpScreen(tester, repository);
-      await tester.pumpAndSettle();
+      ),
+    );
+    await pumpScreen(tester, repository);
+    await tester.pumpAndSettle();
 
-      expect(find.text('Elvin'), findsOneWidget);
+    expect(find.text('Elvin'), findsOneWidget);
 
-      await tester.tap(find.text('Elvin'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Elvin'));
+    await tester.pumpAndSettle();
 
-      expect(find.text('detail-stub'), findsOneWidget);
-    },
-  );
+    expect(find.text('detail-stub'), findsOneWidget);
+  });
 
   testWidgets(
     'an unread thread stops showing bold + a dot once the user returns '

@@ -60,16 +60,25 @@ class VehicleOptionDropdown extends StatelessWidget {
             maxHeight: CatalogFilterMetrics.fieldHeight,
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(CatalogFilterMetrics.borderRadius),
+            borderRadius: BorderRadius.circular(
+              CatalogFilterMetrics.borderRadius,
+            ),
             borderSide: BorderSide(color: theme.colorScheme.outlineVariant),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(CatalogFilterMetrics.borderRadius),
+            borderRadius: BorderRadius.circular(
+              CatalogFilterMetrics.borderRadius,
+            ),
             borderSide: BorderSide(color: theme.colorScheme.outlineVariant),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(CatalogFilterMetrics.borderRadius),
-            borderSide: BorderSide(color: theme.colorScheme.primary, width: 1.2),
+            borderRadius: BorderRadius.circular(
+              CatalogFilterMetrics.borderRadius,
+            ),
+            borderSide: BorderSide(
+              color: theme.colorScheme.primary,
+              width: 1.2,
+            ),
           ),
         ),
         dropdownMenuEntries: options

@@ -118,8 +118,9 @@ void main() {
       dio.options.headers['Authorization'] =
           'Bearer ${hiddenTokens!.accessToken!}';
 
-      final unrelatedBytes =
-          await rootBundle.load('assets/qa/unrelated-app-icon.png');
+      final unrelatedBytes = await rootBundle.load(
+        'assets/qa/unrelated-app-icon.png',
+      );
       final unrelatedFile = File(
         '${Directory.systemTemp.path}/unrelated-app-icon.png',
       );
@@ -127,7 +128,9 @@ void main() {
         unrelatedBytes.buffer.asUint8List(),
         flush: true,
       );
-      addTearDown(() => unrelatedFile.delete().catchError((_) => unrelatedFile));
+      addTearDown(
+        () => unrelatedFile.delete().catchError((_) => unrelatedFile),
+      );
       final unrelated = await uploader.upload(
         ListingMediaAsset(
           localId: 'qa-unrelated-${DateTime.now().microsecondsSinceEpoch}',
@@ -180,7 +183,9 @@ void main() {
       )).data;
       expect(hiddenUnrelated?.id, isNotNull);
       print('QA_NINTH_UNRELATED_LISTING_ID=${hiddenUnrelated!.id}');
-      print('QA_NINTH_UNRELATED_INITIAL_STATUS=${hiddenUnrelated.status?.value}');
+      print(
+        'QA_NINTH_UNRELATED_INITIAL_STATUS=${hiddenUnrelated.status?.value}',
+      );
     },
     timeout: const Timeout(Duration(minutes: 8)),
   );

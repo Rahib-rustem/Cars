@@ -4,21 +4,19 @@ import 'package:avtoline_mobile/src/core/money/usd_azn.dart';
 String formatListingCardDigits(num value) {
   final digits = value.round().toString().replaceAll(RegExp(r'\D'), '');
   if (digits.isEmpty) return '0';
-  return digits.replaceAllMapped(
-    RegExp(r'\B(?=(\d{3})+(?!\d))'),
-    (_) => '.',
-  );
+  return digits.replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
 }
 
 String formatListingCardAzn(num value) => '${formatListingCardDigits(value)} ₼';
 
 /// Compact glyph for listing card/detail prices — full code goes in tooltip/semantics.
-String listingCardCurrencySymbol(String? currency) => switch (currency?.toUpperCase()) {
-  'USD' => r'$',
-  'EUR' => '€',
-  'AZN' => '₼',
-  final code => code ?? '',
-};
+String listingCardCurrencySymbol(String? currency) =>
+    switch (currency?.toUpperCase()) {
+      'USD' => r'$',
+      'EUR' => '€',
+      'AZN' => '₼',
+      final code => code ?? '',
+    };
 
 class ListingCardPriceRowData {
   const ListingCardPriceRowData({

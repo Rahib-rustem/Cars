@@ -24,7 +24,10 @@ class SignInRequiredView extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyLarge,
           ),
           const SizedBox(height: AppSpacing.md),
-          FilledButton(onPressed: onSignIn, child: Text(context.l10n.authSignIn)),
+          FilledButton(
+            onPressed: onSignIn,
+            child: Text(context.l10n.authSignIn),
+          ),
         ],
       ),
     ),

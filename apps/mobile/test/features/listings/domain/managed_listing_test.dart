@@ -21,7 +21,9 @@ void main() {
       createdAt: DateTime.now().subtract(const Duration(hours: 24, minutes: 1)),
     );
     final justUnder = listing(
-      createdAt: DateTime.now().subtract(const Duration(hours: 23, minutes: 59)),
+      createdAt: DateTime.now().subtract(
+        const Duration(hours: 23, minutes: 59),
+      ),
     );
 
     expect(justOver.bumpEligible, isTrue);

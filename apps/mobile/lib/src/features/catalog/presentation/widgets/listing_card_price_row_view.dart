@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price.dart';
 
 class _ForeignCurrencyGlyph extends StatelessWidget {
-  const _ForeignCurrencyGlyph({
-    required this.currency,
-    required this.style,
-  });
+  const _ForeignCurrencyGlyph({required this.currency, required this.style});
 
   final String currency;
   final TextStyle? style;
@@ -45,12 +42,7 @@ class ListingCardPriceRowView extends StatelessWidget {
   final TextStyle? foreignStyle;
 
   Text _priceText(String value, TextStyle? style) {
-    return Text(
-      value,
-      maxLines: 1,
-      softWrap: false,
-      style: style,
-    );
+    return Text(value, maxLines: 1, softWrap: false, style: style);
   }
 
   Widget _scaleToFit(Widget child) {
@@ -70,7 +62,8 @@ class ListingCardPriceRowView extends StatelessWidget {
     final showForeign =
         row.foreignAmount != null && row.foreignCurrency != null;
 
-    final foreign = foreignStyle ??
+    final foreign =
+        foreignStyle ??
         theme.textTheme.bodySmall?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
           fontWeight: FontWeight.w500,
@@ -78,7 +71,8 @@ class ListingCardPriceRowView extends StatelessWidget {
           fontSize: 11,
           fontFeatures: const [FontFeature.tabularFigures()],
         );
-    final primary = primaryStyle ??
+    final primary =
+        primaryStyle ??
         theme.textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.w700,
           height: 1.25,

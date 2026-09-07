@@ -42,7 +42,8 @@ void main() {
     expect(
       controller.devCode,
       isNull,
-      reason: 'the caller must opt in via showDevCode before this leaks '
+      reason:
+          'the caller must opt in via showDevCode before this leaks '
           'anywhere near a non-development build',
     );
   });
@@ -56,39 +57,33 @@ void main() {
     expect(controller.devCode, '654321');
   });
 
-  test(
-    'a phone typed without the leading "+" still normalizes to the exact '
-    'same +994XXXXXXXXX string as one typed with it — the backend does no '
-    'normalization of its own, so a mismatch here silently creates a second '
-    'account instead of matching the caller\'s real one',
-    () async {
-      final repository = _FakeAuthRepository();
-      final controller = OtpController(repository);
+  test('a phone typed without the leading "+" still normalizes to the exact '
+      'same +994XXXXXXXXX string as one typed with it — the backend does no '
+      'normalization of its own, so a mismatch here silently creates a second '
+      'account instead of matching the caller\'s real one', () async {
+    final repository = _FakeAuthRepository();
+    final controller = OtpController(repository);
 
-      await controller.send('994501234567');
+    await controller.send('994501234567');
 
-      expect(repository.phone, '+994501234567');
-    },
-  );
+    expect(repository.phone, '+994501234567');
+  });
 
-  test(
-    'an unresolvable phone is rejected before ever reaching the network — '
-    'no request is sent',
-    () async {
-      final repository = _FakeAuthRepository();
-      final controller = OtpController(repository);
+  test('an unresolvable phone is rejected before ever reaching the network — '
+      'no request is sent', () async {
+    final repository = _FakeAuthRepository();
+    final controller = OtpController(repository);
 
-      await controller.send('12345');
+    await controller.send('12345');
 
-      expect(controller.step, OtpStep.phone);
-      expect(controller.failure?.code, 'validation.phone');
-      expect(
-        repository.phone,
-        isNull,
-        reason: 'an invalid number must never be sent to the backend',
-      );
-    },
-  );
+    expect(controller.step, OtpStep.phone);
+    expect(controller.failure?.code, 'validation.phone');
+    expect(
+      repository.phone,
+      isNull,
+      reason: 'an invalid number must never be sent to the backend',
+    );
+  });
 }
 
 final class _FakeAuthRepository implements AuthRepository {

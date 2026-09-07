@@ -39,33 +39,30 @@ void main() {
     expect(controller.page?.hasNextPage, isFalse);
   });
 
-  test(
-    'markThreadRead flips just that thread\'s read flag in the already-'
-    'loaded page, leaving others untouched — the list previously kept '
-    'showing a thread as unread after it had actually been read on the '
-    'detail screen and the user navigated back',
-    () async {
-      final repository = _InquiriesRepository(
-        pages: [
-          const Success(
-            InquiryPage(
-              items: [_thread1, _thread2],
-              page: 0,
-              hasNextPage: false,
-              totalItems: 2,
-            ),
+  test('markThreadRead flips just that thread\'s read flag in the already-'
+      'loaded page, leaving others untouched — the list previously kept '
+      'showing a thread as unread after it had actually been read on the '
+      'detail screen and the user navigated back', () async {
+    final repository = _InquiriesRepository(
+      pages: [
+        const Success(
+          InquiryPage(
+            items: [_thread1, _thread2],
+            page: 0,
+            hasNextPage: false,
+            totalItems: 2,
           ),
-        ],
-      );
-      final controller = InquiriesController(repository);
-      await controller.load();
+        ),
+      ],
+    );
+    final controller = InquiriesController(repository);
+    await controller.load();
 
-      controller.markThreadRead(_thread1.id);
+    controller.markThreadRead(_thread1.id);
 
-      expect(controller.page?.items[0].read, isTrue);
-      expect(controller.page?.items[1].read, _thread2.read);
-    },
-  );
+    expect(controller.page?.items[0].read, isTrue);
+    expect(controller.page?.items[1].read, _thread2.read);
+  });
 
   test('markThreadRead is a no-op before any page has loaded', () async {
     final controller = InquiriesController(_InquiriesRepository());

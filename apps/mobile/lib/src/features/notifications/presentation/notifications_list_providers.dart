@@ -17,9 +17,8 @@ final notificationsApiProvider = Provider<MobileNotificationsApi>(
 
 final notificationsRemoteDataSourceProvider =
     Provider<NotificationsRemoteDataSource>(
-      (ref) => ApiNotificationsRemoteDataSource(
-        ref.watch(notificationsApiProvider),
-      ),
+      (ref) =>
+          ApiNotificationsRemoteDataSource(ref.watch(notificationsApiProvider)),
     );
 
 final notificationsRepositoryProvider = Provider<NotificationsRepository>(

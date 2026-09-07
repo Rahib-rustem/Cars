@@ -42,8 +42,7 @@ class CatalogQuickFilterChips extends StatelessWidget {
         label: l10n.catalogConditionNew,
         active: condition == 'NEW',
         compact: compact,
-        onPressed: () =>
-            onConditionChanged(condition == 'NEW' ? null : 'NEW'),
+        onPressed: () => onConditionChanged(condition == 'NEW' ? null : 'NEW'),
         expand: spread,
       ),
       CatalogFilterToggleChip(
@@ -59,18 +58,16 @@ class CatalogQuickFilterChips extends StatelessWidget {
           label: l10n.catalogAvailabilityInStock,
           active: availableByOrder == false,
           compact: compact,
-          onPressed: () => onAvailabilityChanged(
-            availableByOrder == false ? null : false,
-          ),
+          onPressed: () =>
+              onAvailabilityChanged(availableByOrder == false ? null : false),
           expand: spread,
         ),
         CatalogFilterToggleChip(
           label: l10n.catalogAvailabilityByOrder,
           active: availableByOrder == true,
           compact: compact,
-          onPressed: () => onAvailabilityChanged(
-            availableByOrder == true ? null : true,
-          ),
+          onPressed: () =>
+              onAvailabilityChanged(availableByOrder == true ? null : true),
           expand: spread,
         ),
       ],

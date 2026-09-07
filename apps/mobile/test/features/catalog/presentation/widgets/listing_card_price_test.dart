@@ -29,21 +29,24 @@ void main() {
     expect(row?.foreignIsApprox, isFalse);
   });
 
-  test('300.000 EUR listing stacks dual currency without ≈ when not by-order', () {
-    final row = buildListingCardPriceRow(
-      price: 300000,
-      currency: 'EUR',
-      availableByOrder: false,
-      orderListingsEnabled: true,
-      approxAzn: (azn) => '≈ $azn',
-    );
+  test(
+    '300.000 EUR listing stacks dual currency without ≈ when not by-order',
+    () {
+      final row = buildListingCardPriceRow(
+        price: 300000,
+        currency: 'EUR',
+        availableByOrder: false,
+        orderListingsEnabled: true,
+        approxAzn: (azn) => '≈ $azn',
+      );
 
-    expect(row?.foreignAmount, '300.000');
-    expect(row?.foreignCurrency, 'EUR');
-    expect(row?.primaryLabel, '555.000 ₼');
-    expect(row?.isApprox, isFalse);
-    expect(row?.foreignIsApprox, isFalse);
-  });
+      expect(row?.foreignAmount, '300.000');
+      expect(row?.foreignCurrency, 'EUR');
+      expect(row?.primaryLabel, '555.000 ₼');
+      expect(row?.isApprox, isFalse);
+      expect(row?.foreignIsApprox, isFalse);
+    },
+  );
 
   test('by-order foreign marks both lines approximate', () {
     final row = buildListingCardPriceRow(

@@ -69,16 +69,12 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   }
 
   @override
-  Future<Result<List<VehicleOption>>> getMakes() => _options(
-    () => _remote.getMakes(),
-    _makeOption,
-  );
+  Future<Result<List<VehicleOption>>> getMakes() =>
+      _options(() => _remote.getMakes(), _makeOption);
 
   @override
-  Future<Result<List<VehicleOption>>> searchMakes(String query) => _options(
-    () => _remote.searchMakes(query),
-    _makeOption,
-  );
+  Future<Result<List<VehicleOption>>> searchMakes(String query) =>
+      _options(() => _remote.searchMakes(query), _makeOption);
 
   @override
   Future<Result<CatalogGroupedMakes>> getGroupedMakes() async {
@@ -102,19 +98,15 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   }
 
   @override
-  Future<Result<List<VehicleOption>>> getModels(String makeId) => _options(
-    () => _remote.getModels(makeId),
-    _modelOption,
-  );
+  Future<Result<List<VehicleOption>>> getModels(String makeId) =>
+      _options(() => _remote.getModels(makeId), _modelOption);
 
   @override
   Future<Result<List<VehicleOption>>> searchModels(
     String makeId, {
     String query = '',
-  }) => _options(
-    () => _remote.searchModels(makeId, query: query),
-    _modelOption,
-  );
+  }) =>
+      _options(() => _remote.searchModels(makeId, query: query), _modelOption);
 
   @override
   Future<Result<CatalogMeta>> getMeta() async {
@@ -181,16 +173,11 @@ final class CatalogRepositoryImpl implements CatalogRepository {
           .map((item) => VehicleOption(id: item.id!, name: item.name!))
           .toList();
 
-  VehicleOption _makeOption(VehicleMakeResponse item) => VehicleOption(
-    id: item.id!,
-    name: item.name!,
-    logoUrl: item.logoUrl,
-  );
+  VehicleOption _makeOption(VehicleMakeResponse item) =>
+      VehicleOption(id: item.id!, name: item.name!, logoUrl: item.logoUrl);
 
-  VehicleOption _modelOption(VehicleModelResponse item) => VehicleOption(
-    id: item.id!,
-    name: item.name!,
-  );
+  VehicleOption _modelOption(VehicleModelResponse item) =>
+      VehicleOption(id: item.id!, name: item.name!);
 
   Future<Result<List<VehicleOption>>> _options<T>(
     Future<List<T>> Function() load,
@@ -266,7 +253,8 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       dealerName: source.dealerName,
       dealerSlug: source.dealerSlug,
       dealerVerified: source.dealerVerified ?? false,
-      dealerOfficialRepresentative: source.dealerOfficialRepresentative ?? false,
+      dealerOfficialRepresentative:
+          source.dealerOfficialRepresentative ?? false,
       isOfficial: source.isOfficial ?? false,
       hasShowroom: source.hasShowroom ?? false,
       contactName: source.contactName,

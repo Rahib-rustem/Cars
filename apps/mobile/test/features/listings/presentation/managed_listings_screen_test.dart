@@ -126,42 +126,41 @@ void main() {
     expect(find.text('Toyota Camry'), findsOneWidget);
   });
 
-  testWidgets(
-    'bumps an eligible listing and shows a success snackbar',
-    (tester) async {
-      final listing = ManagedListing(
-        id: 1,
-        make: 'Toyota',
-        model: 'Camry',
-        status: ManagedListingStatus.active,
-        createdAt: DateTime.now().subtract(const Duration(days: 2)),
-      );
-      final management = _RecordingManagementRepository();
-      final controller = ManagedListingsController(
-        _FakeListingRepository(
-          Success(
-            ManagedListingPage(
-              items: [listing],
-              page: 0,
-              totalItems: 1,
-              hasNextPage: false,
-            ),
+  testWidgets('bumps an eligible listing and shows a success snackbar', (
+    tester,
+  ) async {
+    final listing = ManagedListing(
+      id: 1,
+      make: 'Toyota',
+      model: 'Camry',
+      status: ManagedListingStatus.active,
+      createdAt: DateTime.now().subtract(const Duration(days: 2)),
+    );
+    final management = _RecordingManagementRepository();
+    final controller = ManagedListingsController(
+      _FakeListingRepository(
+        Success(
+          ManagedListingPage(
+            items: [listing],
+            page: 0,
+            totalItems: 1,
+            hasNextPage: false,
           ),
         ),
-        management,
-      )..load();
-      await pumpScreen(tester, controller);
-      await tester.pumpAndSettle();
+      ),
+      management,
+    )..load();
+    await pumpScreen(tester, controller);
+    await tester.pumpAndSettle();
 
-      expect(find.text('İrəli çək'), findsOneWidget);
+    expect(find.text('İrəli çək'), findsOneWidget);
 
-      await tester.tap(find.text('İrəli çək'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('İrəli çək'));
+    await tester.pumpAndSettle();
 
-      expect(management.bumpedIds, [1]);
-      expect(find.text('Elan irəli çəkildi'), findsOneWidget);
-    },
-  );
+    expect(management.bumpedIds, [1]);
+    expect(find.text('Elan irəli çəkildi'), findsOneWidget);
+  });
 
   testWidgets(
     'shows a disabled countdown instead of the bump action before the '
@@ -223,8 +222,10 @@ final class _FakeListingRepository implements ListingRepository {
   final Result<ManagedListingPage> _page;
 
   @override
-  Future<Result<ManagedListingPage>> mine({int page = 0, int size = 20}) async =>
-      _page;
+  Future<Result<ManagedListingPage>> mine({
+    int page = 0,
+    int size = 20,
+  }) async => _page;
 
   @override
   Future<Result<ListingDraft>> editDraft(int listingId) =>
@@ -246,8 +247,7 @@ final class _FakeManagementRepository implements ListingManagementRepository {
   Future<Result<void>> delete(int listingId) async => const Success(null);
 
   @override
-  Future<Result<DateTime>> bump(int listingId) async =>
-      Success(DateTime.now());
+  Future<Result<DateTime>> bump(int listingId) async => Success(DateTime.now());
 }
 
 final class _RecordingManagementRepository
